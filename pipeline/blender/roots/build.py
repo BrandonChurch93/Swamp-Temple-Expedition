@@ -79,7 +79,7 @@ def ticks(h, r, cell):
 
 def axis_up(axis): return 1                                                                # of a carved face's two ways, the one that is up: y, for a face of a wall
 
-def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, carve=None, flute=None, broke=None):
+def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, carve=None, flute=None, broke=None, ended=None):
     """One stone: a box with worn edges, its faces worn in and out by a field of its place, a corner knocked off here and there,
     an edge broken away on a few. A face named in `unseen` (axis, side) lies against the solid's core, or under the stone above, and is not made.
     A face named in `seen` looks into the hall; every other face lies in a joint. Where `deep` (axis, side of the face that is seen) is given,
@@ -88,12 +88,12 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
     `flute` cuts upright grooves into the four upright faces of a pier, counted from the solid's own middle, so that they run on from course to course.
     `broke` breaks the stone's top off on a slant: every point above a line is drawn down, most at the side the break looks to, roughly, and never out of the box.
     Every corner carries the look's masks: moss gathers in the joints, low on a wall and on what looks up; wet on the paving, low on a wall and in runs down it."""
-    M = ST['masks']; floor = AREA['floor_y']; of = of or {}; lean_m, wear_m = of.get('leanM', ST['leanM']), of.get('wearM', ST['wearM'])   # a kind of stone may have its own lean and wear (the paving: it is walked on)
+    of = of or {}; M = {**ST['masks'], **of['stoneMasks']} if of.get('stoneMasks') else ST['masks']; floor = AREA['floor_y']; lean_m, wear_m = of.get('leanM', ST['leanM']), of.get('wearM', ST['wearM'])   # a kind of stone may have its own lean and wear (the paving: it is walked on)
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]; h = [(hi[i] - lo[i]) / 2 for i in range(3)]
     r = min(rng.uniform(*of.get('edgeM', ST['edgeM'])), min(h) * 0.45); off = rng.uniform(0, 1000)
-    chips = {k: rng.uniform(0.3, 1.0) * ST['chipM'] for k in range(8) if rng.random() < of.get('chipShare01', ST['chipShare01'])}
+    chips = {k: rng.uniform(0.3, 1.0) * of.get('chipM', ST['chipM']) for k in range(8) if rng.random() < of.get('chipShare01', ST['chipShare01'])}
     if rng.random() < of.get('brokenShare01', ST['brokenShare01']):   # a broken edge: two corners that share it, knocked off deep
-        k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * ST['brokenM']
+        k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * of.get('brokenM', ST['brokenM'])   # a kind of stone may have its own chip, its own broken edge and its own masks over the stone's (the gate's tiers, the lead's note n3047 of Dec 6, 2026, line 3); a kind that names none is made as before
     lean = [rng.uniform(-1, 1) * lean_m for _ in range(3)]   # a face that is not true: it leans in over its length
     def place(q):
         inner = [max(-(h[i] - r), min(h[i] - r, q[i])) for i in range(3)]; d = Vector([q[i] - inner[i] for i in range(3)])
@@ -123,6 +123,9 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                 if broke.get('steps'): f = round(f * broke['steps']) / broke['steps']   # and the heights fall in whole steps
                 if broke.get('grainM') and f > 0: f -= broke['grain01'] * (0.5 + 0.5 * noise.noise(Vector((rx / broke['grainM'], 2.9, rz / broke['grainM']))))   # a broken face is no plane: it stands up to grain01 of deepM less deep from place to place, read at the point itself (an absent key: planes, as before)
                 p[1] = y0 + (p[1] - y0) * (h[1] - min(broke['deepM'], h[1] - y0 - broke['keepM']) * max(0.0, min(1.0, f)) - y0) / (h[1] - y0)
+        if ended and q[ended['axis']] * ended['sgn'] >= h[ended['axis']] - 1e-9:   # the heart's take 34, third form (the lead's note n3047 of Dec 6, 2026, line 4): a wall's end broken away. The laying ends such a stone at the break's line and names its end face here; on that face every point stands in by up to roughM, by a noise of its place: no plane. No number is drawn for it; the stone never leaves its box
+            a_ = ended['axis']; w0 = Vector(c) + p
+            p[a_] -= ended['sgn'] * ended['roughM'] * (0.5 + 0.5 * noise.noise(Vector((w0[(a_ + 1) % 3] / ended['roughScaleM'], w0[(a_ + 2) % 3] / ended['roughScaleM'], off))))
         w = Vector(c) + p; s = ST['wearScaleM']
         n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
         return tuple(w + n * wear_m)
@@ -303,6 +306,7 @@ def build():
         K = {**ST[kind], **ov.get('of', {})} if ov else ST[kind]   # the numbers of the solid's kind, with its own over them where the unit gives some
         if ov: course, run, course_r, run_r = ov.get('course', course), ov.get('run', run), ov.get('courseM', course_r), ov.get('blockM', run_r)
         sh = shape(part, slug(K['material'])); facts['solids'] += 1; first_point = len(sh.v)
+        EBs = K['endBreak'] if K.get('endBreak') and re.search(K['endBreak']['match'], s['name']) else None   # a wall whose end is broken away (stone.faces[].of.endBreak; an absent key: as before)
         boxes = []
         for s_lo, s_hi in steps_of(s) if kind == 'vault' else [(lo, hi)]:
             rows = cuts(s_lo[course], s_hi[course], course_r, rng) if course_r else [s_lo[course], s_hi[course]]
@@ -379,6 +383,16 @@ def build():
                 faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'centre': list(min(RG['centres'], key=lambda c: math.hypot(c[b_ax] - mid[b_ax], c[d_ax] - mid[d_ax])))}
             elif RG and s['name'] in RG['on']:   # ripple rings on the pier's face toward the hall's middle line, about one point of that face
                 faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'axis': 0, 'sgn': inner, 'centre': [0.0, AREA['floor_y'] + RG['centreUpM'], s['centre'][2]]}
+            if EBs and (l2[1] + h2[1]) / 2 > lo[1] + EBs['fromUpM']:   # the wall's end broken away (the heart's take 34, third form): a stone whose middle lies above fromUpM ends at the break's line, reachM[0] short of the solid's end at that height up to reachM[1] at the solid's top, each stone a little more or less (stepM, by a noise of its own place: no number is drawn). Its end face is made as a face that is seen; a stone that would keep less than leastM is drawn as before and thrown away; what grows in the joints is laid on the stone as it is cut
+                a_, sg = EBs['axis'], EBs['sgn']; mid = [(l2[a] + h2[a]) / 2 for a in range(3)]; from_y = lo[1] + EBs['fromUpM']
+                reach = lerp(EBs['reachM'][0], EBs['reachM'][1], max(0.0, min(1.0, (mid[1] - from_y) / (hi[1] - from_y))) ** EBs['power']) + EBs['stepM'] * noise.noise(Vector((mid[0] * 1.7 + 3.3, mid[1] * 2.3, mid[2] * 1.7)))
+                cut_lo, cut_hi = list(l2), list(h2)
+                if sg < 0: cut_lo[a_] = max(l2[a_], lo[a_] + reach)
+                else: cut_hi[a_] = min(h2[a_], hi[a_] - reach)
+                if cut_hi[a_] - cut_lo[a_] < EBs['leastM']: block(Shape(), l2, h2, rng, of=K, **faces); facts['blocks'] += 1; facts['endGone'] = facts.get('endGone', 0) + 1; continue
+                if cut_lo != l2 or cut_hi != h2:
+                    l2, h2 = cut_lo, cut_hi; facts['endCut'] = facts.get('endCut', 0) + 1
+                    faces = {**faces, 'seen': tuple(faces.get('seen', ())) + ((a_, sg),), 'unseen': tuple(f for f in faces.get('unseen', ()) if tuple(f) != (a_, sg)), 'ended': {'axis': a_, 'sgn': sg, 'roughM': EBs['roughM'], 'roughScaleM': EBs['roughScaleM']}}
             if K.get('flutes'): faces['flute'] = {**K['flutes'], 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # the heart's fluted pier: grooves down its four faces, counted from the solid's own middle
             if K.get('brokenTop') and b_hi[1] >= hi[1] - 1e-6: faces['broke'] = {**K['brokenTop'], 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # and its uppermost stone broken off on a slant
             if tuple(b_lo) in gone: block(Shape(), l2, h2, rng, of=K, **faces); facts['blocks'] += 1; facts['ruinGone'] = facts.get('ruinGone', 0) + 1; continue   # left out: drawn from the seed as before and not kept
@@ -396,6 +410,15 @@ def build():
         if ov and ov.get('seedStones'): shift += ov['seedStones'][s['name']] - (facts['blocks'] - before)   # a solid whose stones were laid anew counts as it did before (the unit's rule names the count for each solid), so that what grows in the joints of the solids after it stays the same bytes
         core = [(list(lo), list(hi))]
         for v in VOIDS: core = [piece for b in core for piece in without(b[0], b[1], v[0], v[1])]
+        if EBs:   # under a wall's broken end the core ends behind the deepest break, from coreDownM under the break's foot upward, so that it does not stand through it
+            y_cut = lo[1] + EBs['fromUpM'] - EBs['coreDownM']; deepest = EBs['reachM'][1] + EBs['stepM'] + EBs['roughM']; cut = []
+            for b in core:
+                if b[1][1] <= y_cut: cut.append(b); continue
+                low_b = (list(b[0]), [b[1][0], y_cut, b[1][2]]); up_b = ([b[0][0], max(b[0][1], y_cut), b[0][2]], list(b[1]))
+                if EBs['sgn'] < 0: up_b[0][EBs['axis']] += deepest
+                else: up_b[1][EBs['axis']] -= deepest
+                cut += [q for q in (low_b, up_b) if all(q[1][a] > q[0][a] for a in range(3))]
+            core = cut
         for c_lo, c_hi in core:
             l2 = [c_lo[a] + ST['backM'] for a in range(3)]; h2 = [c_hi[a] - ST['backM'] for a in range(3)]
             if K.get('brokenTop'): h2[1] -= K['brokenTop']['deepM'] + K['brokenTop']['keepM']   # under a broken top the core ends below the break, so that it does not stand through it
@@ -418,12 +441,19 @@ def knot_for(rng):
     K = SH['roots']['knots']
     return {'cords': rng.choice(K['cords']), 'cord01': rng.uniform(*K['cord01']), 'turnsPerM': rng.uniform(*K['turnsPerM']) * rng.choice((-1, 1)), 'phase': rng.uniform(0, 2 * math.pi), 'lump01': K['lump01'], 'lumpM': K['lumpM'], 'fromSides': K['fromSides'], 'least01': K['least01']}
 
-def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None, flat=None):
+def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None, flat=None, bark=None):
     """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`).
     With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy.
     With `flat` the ring is pressed against what the root lies on: thinner the way `off` looks (off the stone), wider across, its underside where a round root's was.
     With `tone` its corners carry the look's masks, so that the roots are not of one colour: each root is damp or dry as a whole, by the place it starts at,
-    damper or drier along its length, and green gathers on it in patches. The same root has the same masks in every set."""
+    damper or drier along its length, and green gathers on it in patches. The same root has the same masks in every set.
+    With `bark` (the gate's take 38; the lead's note n3047 of Dec 6, 2026, line 1: the roots pour like wax and end in blunt knobs; the bark goes into the shape itself)
+    the root ends in a point (over its last bark.tipM it thins to bark.tipLeast01 of its end), and a root of bark.fromM or thicker is no smooth ring: its way is laid
+    again in steps of bark.stepM (a curve through its points), and its ring is cut into plates between furrows that run along it: as many as its girth holds at
+    bark.ridgeM each, a furrow of bark.furrow01 of a plate's pitch and bark.deep01 of the radius deep, closing in places where two plates run into one; each furrow
+    wanders round the root by its own noise; each plate stands off in steps along its length (bark.plate01, bark.plateM, bark.plateSteps, bark.plateGain: it flakes); burls stand
+    out where a noise of the place passes bark.burlFrom. No number is drawn for it: a root's bark follows from where it starts. A smaller set lays longer steps and
+    two points to a plate. A call without it is made as before."""
     V, F, UV, C, along = [], [], [], [], 0.0
     T = SH['roots'].get('tone') if tone else None
     if T:
@@ -442,14 +472,42 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
     n = TIER.get('everyPoint', 1)
     if n > 1 and len(pts) > 3:                                                                     # a smaller set: longer segments, the same ends
         keep = sorted(set(range(0, len(pts), n)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
+    BK = None
+    if bark and len(pts) > 2:
+        cum = [0.0]
+        for a_, b_ in zip(pts, pts[1:]): cum.append(cum[-1] + math.dist(a_, b_))
+        if bark.get('tipM') and cum[-1] > 0: radii = [r * max(bark['tipLeast01'], min(1.0, (cum[-1] - c) / min(bark['tipM'], cum[-1]))) ** bark['tipPower'] for r, c in zip(radii, cum)]
+        if max(radii) >= bark['fromM'] and cum[-1] > 0:
+            BK = bark; small = TIER.get('treeRootEveryPoint', 1) > 1; step = BK['stepM'] * (BK['roughStep'] if small else 1); P = [Vector(q) for q in pts]; np_, nr_ = [], []; k_ = max(2, round(cum[-1] / step)); seg = 0
+            for j_ in range(k_ + 1):                                                                   # the root's way laid again, evenly, through its points
+                s_ = cum[-1] * j_ / k_
+                while seg < len(P) - 2 and cum[seg + 1] < s_: seg += 1
+                u_ = (s_ - cum[seg]) / (cum[seg + 1] - cum[seg]) if cum[seg + 1] > cum[seg] else 0.0; p0, p1, p2, p3 = P[max(seg - 1, 0)], P[seg], P[seg + 1], P[min(seg + 2, len(P) - 1)]
+                np_.append(tuple(0.5 * (2 * p1 + (p2 - p0) * u_ + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u_ * u_ + (3 * p1 - p0 - 3 * p2 + p3) * u_ ** 3))); nr_.append(lerp(radii[seg], radii[seg + 1], u_))
+            pts, radii = np_, nr_
+            bn = max(BK['ridges'][0], min(BK['ridges'][1], round(2 * math.pi * max(radii) / (BK['ridgeM'] * (BK['roughRidge'] if small else 1))))); per = 2 if small else 3; sides = bn * per
+            bph = (pts[0][0] * 12.9898 + pts[0][1] * 78.233 + pts[0][2] * 37.719) % 1000.0
+            if knot: knot = {**knot, 'cord01': knot['cord01'] * BK.get('cord01Times', 1.0)}
     if knot and sides < knot['fromSides']: knot = None
     for i, p in enumerate(pts):
         p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized()
         u = d.cross(Vector((1, 0, 0)) if abs(d.x) < 0.9 else Vector((0, 0, 1))).normalized(); v = d.cross(u)
+        if BK:                                                                                     # take 38: the ring is carried along the root without a twist, so that a furrow runs on from ring to ring
+            if i and (pu - d * pu.dot(d)).length > 1e-6: u = (pu - d * pu.dot(d)).normalized(); v = d.cross(u)
+            pu = u
         if i: along += (p - Vector(pts[i - 1])).length
         if not lies: C += [masks_at(p)] * sides
         for k in range(sides):
-            t = 2 * math.pi * k / sides; out = u * math.cos(t) + v * math.sin(t); rr = radii[i]
+            t = 2 * math.pi * k / sides; bw = 1.0
+            if BK:                                                                                 # take 38: plates between wandering furrows
+                bj, bm = divmod(k, per); pitch = 2 * math.pi / bn
+                w0 = noise.noise(Vector((bph + bj * 7.31, along / BK['wanderScaleM'], 0.0))) * BK['wander01']; w1 = noise.noise(Vector((bph + ((bj + 1) % bn) * 7.31, along / BK['wanderScaleM'], 0.0))) * BK['wander01']
+                t = (bj + w0) * pitch + ((1 + w1 - w0) * pitch * ((BK['furrow01'] / 2 if bm == 1 else 1 - BK['furrow01'] / 2) if per == 3 else 0.5) if bm else 0.0)
+                if bm == 0: bw = 1 - BK['deep01'] * max(0.0, min(1.0, 0.5 + BK['furrowFade'] * noise.noise(Vector((bph + bj * 3.17, along / BK['fadeScaleM'], 5.5)))))
+                else: bw = 1 + BK['plate01'] * (min(BK['plateSteps'] - 1, math.floor(max(0.0, min(0.999, noise.noise(Vector((bph + bj * 5.71, along / BK['plateM'], 9.9))) * BK['plateGain'] * 0.5 + 0.5)) * BK['plateSteps'])) / max(1, BK['plateSteps'] - 1) - 0.5)
+            out = u * math.cos(t) + v * math.sin(t); rr = radii[i] * bw
+            if BK:
+                w3 = (p + out * radii[i]) / BK['burlM']; rr *= 1 + BK['burl01'] * max(0.0, noise.noise(Vector((w3.x + bph, w3.y, w3.z))) - BK['burlFrom']) / (1 - BK['burlFrom'])
             if lies: C.append(lies(p, out))                                                        # a root that lies on a skin: its own masks round the ring
             if knot:
                 w = (p + out * rr) / knot['lumpM']
@@ -1720,6 +1778,28 @@ def build_wall_growth():
         TT = G.get('taut'); lof, hif = (rows[-1][0] - rows[-1][4], rows[-1][0] + rows[-1][4]) if TT else (lo, hi)  # the gate's take 5: a taut root touches only the outer edge of each step and crosses the steps in one slant, fanning away from the door; on the floor it keeps to the lowest wall's length
         CLG = G.get('cling')                                                                                       # the gate's take 36 (seen beside S05: the great root and its limbs, having left the jamb's face, hung free in the jamb's plane before the tiers, where S05's lie on the base tier's face): beside the chain, where a solid the shapes name (cling.on) stands further back, a root's points and its limbs' points on their way down move in onto that solid's face: by how far along they stand past its edge (cling.overM), from the top of the chain's last wall down to the solid's top by a power of the way (cling.power), and out again to where they stood over cling.footM above the solid's foot, so that the root keeps its foot on the floor; no number is drawn for it; the points on the floor stay; shapes without the key are made as before
         if CLG: clg_c, clg_h2, clg_l, clg_t = frame_of(solids[CLG['on']]); clg_a = (clg_c[0] - O[0]) * Lw[0] + (clg_c[2] - O[2]) * Lw[2]; clg_out = (clg_c[0] - O[0]) * Tw[0] + (clg_c[2] - O[2]) * Tw[2] + clg_h2[2]; clg_top = clg_c[1] + clg_h2[1]; clg_bot = clg_c[1] - clg_h2[1]; clg_y0 = rows[-1][2]
+        BKs = K.get('bark') if G.get('bark') else None                                                             # the gate's take 38 (the lead's note n3047, line 1): the bark in the shape itself, for the rows that ask for it (`tube`, `bark`); rows without the key are made as before
+        TW = G.get('twigs'); rgt = rng_for('wallGrowth:stout:twigs:' + G['chain'][0] + G.get('seed', '')) if TW else None   # take 38: a root forks down to hair roots: thin roots off the root and off each limb, and hair roots off those, drawn from a seed of their own, so that no root and no limb moves for them
+        def sprout(base, brad, ba, bspan, bfloor, depth, cnt=None):
+            """Take 38 (n3047, line 1: S05's roots taper and fork down to hair roots): thin roots off a root or a limb. Each leaves it at a place along it, thinner
+            (twigs.radius01 of it there), follows its way over the same stone for its own length, parts from it to one side by a power of its way, winds, lies as close to
+            the stone as what it left, thins to twigs.tip01 and, by the list twigs.count, bears its own thinner roots in turn. It keeps within the stone's reach as a limb does."""
+            for _ in range(rgt.randint(*(cnt or TW['count'][depth]))):
+                i0 = rgt.randint(round((len(base) - 1) * TW['from01'][0]), round((len(base) - 1) * TW['from01'][1])); nn = round(rgt.uniform(*TW['lengthM'][depth]) / G['stepM']); rk = rgt.uniform(*TW['radius01']); side = rgt.choice((-1, 1)) * rgt.uniform(*TW['spreadM'][depth]); pw = rgt.uniform(*TW['power']); sv = rgt.uniform(0, 1000)
+                i1 = min(len(base) - 1, i0 + nn)
+                if i1 - i0 < 3: continue
+                tp, tr, ta, ts, tf = [], [], [], [], []; run = 0.0; offv = Vector((Tw[0], 1.0, Tw[2])).normalized()
+                for i in range(i0, i1 + 1):
+                    t = (i - i0) / (i1 - i0); run += math.dist(base[i], base[i - 1]) if i > i0 else 0.0
+                    r = min(brad[i0] * rk * lerp(1.0, TW['tip01'], t), brad[i] * 0.9) * lerp(TW['start01'], 1.0, min(1.0, (i - i0) / 3))
+                    a = ba[i] + side * t ** pw + (noise.noise(Vector((sv, run / TW['windScaleM'], 1.3))) - noise.noise(Vector((sv, 0.0, 1.3)))) * TW['windM'] * min(1.0, t * 3)
+                    if bspan[i]: a = max(bspan[i][0] + r, min(bspan[i][1] - r, a)) if bspan[i][1] - bspan[i][0] > 2 * r else ba[i]
+                    d = (Vector(base[min(i + 1, len(base) - 1)]) - Vector(base[max(i - 1, 0)])).normalized(); nf = offv - d * offv.dot(d); nf = nf.normalized() if nf.length > 1e-6 else Vector((0, 0, 0))
+                    q = Vector(base[i]) + Vector((Lw[0], 0.0, Lw[2])) * (a - ba[i]) - nf * (brad[i] - r) * G['proud01'] * min(1.0, t * 6)
+                    tp.append(clung([q.x, q.y, q.z], r) if CLG and not bfloor[i] else [q.x, q.y, q.z]); tr.append(r); ta.append(a); ts.append(bspan[i]); tf.append(bfloor[i])
+                if depth + 1 < len(TW['count']): sprout(tp, tr, ta, ts, tf, depth + 1)
+                if every > 1: keep = sorted(set(range(0, len(tp), every)) | {len(tp) - 1}); tp = [tp[i] for i in keep]; tr = [tr[i] for i in keep]
+                tube(sh_s, tp, tr, max(3, round(TW['sides'][depth] * TIER.get('treeSides01', 1))), G['tileM'], both=True, tone=False, bark=BKs); facts['stoutTwigs'] = facts.get('stoutTwigs', 0) + 1
         def clung(q, r):
             a = (q[0] - O[0]) * Lw[0] + (q[2] - O[2]) * Lw[2]; d = (q[0] - O[0]) * Tw[0] + (q[2] - O[2]) * Tw[2] - (clg_out + r * G['proud01'])
             if d <= 0: return q
@@ -1787,13 +1867,14 @@ def build_wall_growth():
             STOUT_STARTS.append((tuple(pts[0]), radii[0]))
             KN = G.get('knot'); kn = {'cords': rgk.choice(KN['cords']), 'cord01': rgk.uniform(*KN['cord01']), 'turnsPerM': rgk.uniform(*KN['turnsPerM']) * rgk.choice((-1, 1)), 'phase': rgk.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']} if rgk else None
             FL = G.get('flat')                                                                                      # the gate's take 12: pressed against the stone it lies on (off the stepped front: up and out of it); shapes without the key are made as before
-            tube(sh_s, pts, radii, ss, G['tileM'], both=True, tone=False, knot=kn, flat={'off': Vector((Tw[0], 1.0, Tw[2])).normalized(), 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None); facts['stout'] = facts.get('stout', 0) + 1
+            tube(sh_s, pts, radii, ss, G['tileM'], both=True, tone=False, knot=kn, flat={'off': Vector((Tw[0], 1.0, Tw[2])).normalized(), 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None, bark=BKs); facts['stout'] = facts.get('stout', 0) + 1
+            if TW and TW.get('onRoot'): sprout(fp, fr, [w[0] for w in way], [w[4] for w in way], [w[3] for w in way], 0, TW['onRoot'])   # take 38: thin roots off the root's own lower way
             facts['stoutLongestM'] = max(facts.get('stoutLongestM', 0.0), round(sum(math.dist(a, b) for a, b in zip(pts, pts[1:])), 2))
             FK = G.get('forks')                                                                                     # the gate's take 19 (the lead's note n3044 of Dec 5, 2026: the roots read as smooth tubes): a root is no hose of one width: on its way down it parts into thinner limbs that leave it sideways, come down beside it over the same stone, cross their neighbours and thin to a tip; drawn from a seed of their own, so that no root moves for them; shapes without the key are made as before
             for _ in range(rgf.randint(*FK['count']) if FK else 0):
                 nfl = next((i for i, w in enumerate(way) if w[3]), len(way)); f0 = max(1, min(len(fp) - 4, round(rgf.uniform(*FK['from01']) * (nfl - 1)))); side = rgf.choice((-1, 1)) * rgf.uniform(*FK['spreadM']); svf = rgf.uniform(0, 1000); rk = rgf.uniform(*FK['radius01'])
                 knf = {'cords': rgf.choice(KN['cords']), 'cord01': rgf.uniform(*KN['cord01']), 'turnsPerM': rgf.uniform(*KN['turnsPerM']) * rgf.choice((-1, 1)), 'phase': rgf.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']} if KN else None
-                cp, cr = [], []; run = 0.0; offv = Vector((Tw[0], 1.0, Tw[2])).normalized()
+                cp, cr, ca, cs, cf = [], [], [], [], []; run = 0.0; offv = Vector((Tw[0], 1.0, Tw[2])).normalized()
                 AWk = FK.get('away') if rga is not None else None                                                   # the gate's take 32 (seen beside S05: the great root at the right jamb kept one width to the paving, its limbs lying against it inside the jamb's width, where S05's parts into a fan of limbs from half its height): a limb may part to the side away from the door (away.share01 of the limbs) and leave the stone's span on that side by away.overM, grown in by away.power of its way, so that the limbs fan out beside the jamb and come down to the floor apart; never nearer the door than before; shapes without the key are made as before
                 if AWk and rga.random() < AWk['share01']: side = sgn * abs(side)
                 # the gate's take 37 (seen at twice the frame's size: a limb began on its root as a sawn stub, its flat start standing out of the root's side): a limb may start thin, forks.start01 of its thickness, and come to its thickness over its first forks.startPts points, so that it grows out of the root from inside it; no number is drawn for it; shapes without the keys are made as before
@@ -1804,9 +1885,10 @@ def build_wall_growth():
                     ex = AWk['overM'] * t ** (min(AWk.get('power', 1.0), pwf) if rgb is not None else AWk.get('power', 1.0)) if AWk else 0.0; slo = way[i][4][0] - (ex if AWk and sgn < 0 else 0.0); shi = way[i][4][1] + (ex if AWk and sgn > 0 else 0.0)
                     a = max(slo + r, min(shi - r, way[i][0] + da)) if shi - slo > 2 * r else way[i][0]
                     d = (Vector(fp[min(i + 1, len(fp) - 1)]) - Vector(fp[max(i - 1, 0)])).normalized(); nf = offv - d * offv.dot(d); nf = nf.normalized() if nf.length > 1e-6 else Vector((0, 0, 0))   # off the stone, as the pressed ring has it: the thinner limb lies as close to the stone as the root it left
-                    q = Vector(fp[i]) + Vector((Lw[0], 0.0, Lw[2])) * (a - way[i][0]) - nf * (fr[i] - r) * G['proud01'] * min(1.0, t * 6); cp.append(clung([q.x, q.y, q.z], r) if CLG and not way[i][3] else [q.x, q.y, q.z]); cr.append(r)
+                    q = Vector(fp[i]) + Vector((Lw[0], 0.0, Lw[2])) * (a - way[i][0]) - nf * (fr[i] - r) * G['proud01'] * min(1.0, t * 6); cp.append(clung([q.x, q.y, q.z], r) if CLG and not way[i][3] else [q.x, q.y, q.z]); cr.append(r); ca.append(a); cs.append((slo, shi)); cf.append(way[i][3])
+                if TW: sprout(cp, cr, ca, cs, cf, 0)                                                              # take 38: each limb bears thin roots, and those hair roots
                 if every > 1: keep = sorted(set(range(0, len(cp), every)) | {len(cp) - 1}); cp = [cp[i] for i in keep]; cr = [cr[i] for i in keep]
-                tube(sh_s, cp, cr, max(4, sides_for(max(cr)) if FK.get('sidesByRadius') else ss), G['tileM'], both=True, tone=False, knot=knf, flat={'off': offv, 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None); facts['stoutForks'] = facts.get('stoutForks', 0) + 1
+                tube(sh_s, cp, cr, max(4, sides_for(max(cr)) if FK.get('sidesByRadius') else ss), G['tileM'], both=True, tone=False, knot=knf, flat={'off': offv, 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None, bark=BKs); facts['stoutForks'] = facts.get('stoutForks', 0) + 1
             for _ in range(rge.randint(*G['ends']['count']) if rge is not None and len(lies) > 2 else 0):         # take 4: on the floor a stout root parts into thin ends that run on, spreading
                 E = G['ends']; a1, o1, r1 = lies[rge.randint(0, max(0, round(len(lies) * E['from01']) - 1))]; re = r1 * E['radius01']; length = rge.uniform(*E['lengthM']); side = rge.choice((-1, 1)) * rge.uniform(*E['spreadM']); sve = rge.uniform(0, 1000)
                 # The gate's take 22: where the shapes name a thing the ends keep away from (ends.awayFrom, with ends.overM), every end parts to the side away from that
@@ -1822,7 +1904,7 @@ def build_wall_growth():
                     if over is not None: a = max(e_lo, min(e_hi, a))
                     out = min(o1 + length * t * E['out01'], far - r); ep.append([O[0] + Lw[0] * a + Tw[0] * out, rows[-1][3] + r * G['proud01'], O[2] + Lw[2] * a + Tw[2] * out]); er.append(r)
                 if every > 1: keep = sorted(set(range(0, len(ep), every)) | {len(ep) - 1}); ep = [ep[i] for i in keep]; er = [er[i] for i in keep]
-                tube(sh_s, ep, er, ss, G['tileM'], both=True, tone=False); facts['stoutEnds'] = facts.get('stoutEnds', 0) + 1
+                tube(sh_s, ep, er, ss, G['tileM'], both=True, tone=False, bark=BKs); facts['stoutEnds'] = facts.get('stoutEnds', 0) + 1
     return facts
 
 def build_top_roots():
@@ -1873,7 +1955,7 @@ def build_top_roots():
                 if g is not None and 0 < i < len(pts) - 1: p.y = max(p.y, g - K['sunk01'] * radii[i])
         if tip: radii = [r * lerp(1.0, K['tip01'], max(0.0, (i / n - K['tipFrom01']) / (1 - K['tipFrom01']))) for i, r in enumerate(radii)]
         KN = K['knot']; kn = {'cords': rgk.choice(KN['cords']), 'cord01': rgk.uniform(*KN['cord01']), 'turnsPerM': rgk.uniform(*KN['turnsPerM']) * rgk.choice((-1, 1)), 'phase': rgk.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']}
-        tube(sh, [tuple(p) for p in pts], radii, ss, K['tileM'], both=True, tone=False, knot=kn)
+        tube(sh, [tuple(p) for p in pts], radii, ss, K['tileM'], both=True, tone=False, knot=kn, bark={**SH['wallGrowth']['bark'], 'tipM': 0, **K.get('barkOver', {})} if K.get('bark') else None)   # take 15: the bark of the wall's stout roots, in the shape, on the roots they come from; no pointed tip: a root of the top ends where a root of the wall begins
         facts['longestM'] = max(facts['longestM'], round(sum((a2 - b2).length for a2, b2 in zip(pts, pts[1:])), 2)); low = round(min(p.y - r for p, r in zip(pts, radii)), 3); facts['lowestM'] = low if facts['lowestM'] is None else min(facts['lowestM'], low)
     rng = rng_for('topRoots'); rgk = rng_for('topRoots:knot')
     for E, re in STOUT_STARTS: one(rng, rgk, E, re, False); facts['toTheStout'] += 1
@@ -1923,7 +2005,7 @@ def build_clasp_roots():
                 if near_way(x, z, K['offWayM'] + r) or math.hypot(x - pav['centre'][0], z - pav['centre'][2]) > pav['size'][0] / 2 - K['insideM']: break
                 pts.append([x, foot + r * K['sunk01'], z]); radii.append(r)
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
-            tube(sh, pts, radii, sides, K['tileM'], both=True, tone=False); made += 1; longest = max(longest, round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
+            tube(sh, pts, radii, sides, K['tileM'], both=True, tone=False, bark={**SH['wallGrowth']['bark'], 'tipM': 0, **K.get('barkOver', {})} if K.get('bark') else None); made += 1; longest = max(longest, round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
             for k in range(rgs.randint(*SK['count']) if SK and r0 >= SK['minRadiusM'] else 0):                       # take 3: strands that leave the root part way down, wind about it and each run out over the floor
                 m = max(2, k + 1); f = rgs.uniform(*SK['from01']); ys = top - (top - foot) * f; svs = rgs.uniform(0, 1000); side = rgs.choice((-1, 1)) * rgs.uniform(0.35, 1.0); r1 = r0 * SK['radius01']; lgs = rgs.uniform(*SK['groundM']); sp, sr = [], []
                 ns = max(3, round((ys - foot) / K['stepM']))
@@ -2198,24 +2280,31 @@ def build_round_door():
     A = sorted([a for a in (2 * math.pi * i / K['sides'] for i in range(K['sides'])) if all(abs(a - e) > 4 * eps for e in edges)] + edges); n = len(A)
     step = [(A[(i + 1) % n] - A[i]) % (2 * math.pi) < 3 * eps for i in range(n)]
     const = lambda r: (lambda a: r)
-    rings = [(r_seat, d2, True), (r_seat, d1, True), (r_hole, d1, True), (r_hole, 0.0, True), (const(C['outerM']), 0.0, False), (const(C['outerM']), F['deepM'], False)]
+    TR = K['surround'].get('trench')   # the door's take 2, second form (the lead's note n3047 of Dec 6, 2026, line 2: 'a round hole'): round the seat's cup the surround's floor is cut down to trench.deepM from the front, lipM out from the seat's wall, so that the pictured hole is a deep ring round the disc under any light; the seat and its depth stay (an absent key: a flat floor, as before)
+    r_lip = (lambda a: r_seat(a) + TR['lipM']) if TR else None
+    rings = [(r_seat, d2, True), (r_seat, d1, True)] + ([(r_lip, d1, True), (r_lip, TR['deepM'], True), (r_hole, TR['deepM'], True)] if TR else [(r_hole, d1, True)]) + [(r_hole, 0.0, True), (const(C['outerM']), 0.0, False), (const(C['outerM']), F['deepM'], False)]
     for g in F['rings']: rings += [(const(g['atM'] - g['wideM'] / 2), F['deepM'], False), (const(g['atM'] - g['wideM'] / 2), F['deepM'] + g['deepM'], False), (const(g['atM'] + g['wideM'] / 2), F['deepM'] + g['deepM'], False), (const(g['atM'] + g['wideM'] / 2), F['deepM'], False)]
-    rings += [(const(R - B['wideM']), F['deepM'], False), (const(R - B['wideM']), 0.0, False), (const(R - ch), 0.0, False), (const(R), ch, False), (const(R), t - ch, False), (const(R - ch), t, False)]
-    def corner(rf, d, a, wall):
+    CH = K.get('rimChips')   # the door's take 2 (the lead's note n3047 of Dec 6, 2026, line 2: 'a worn, chipped rim'): where a noise round the rim passes rimChips.from01 the front edge is knocked off: the bevel there reaches rimChips.inM further in on the front and rimChips.deepM further down the side; no number is drawn for it; shapes without the key are made as before
+    chip = (lambda a: max(0.0, noise.noise(Vector((math.cos(a) * R / CH['scaleM'], math.sin(a) * R / CH['scaleM'], CH['seed']))) - CH['from01']) / (1 - CH['from01'])) if CH else None
+    r_rim = (lambda a: R - ch - CH['inM'] * chip(a)) if CH else const(R - ch); d_rim = (lambda a: ch + CH['deepM'] * chip(a)) if CH else ch
+    rings += [(const(R - B['wideM']), F['deepM'], False), (const(R - B['wideM']), 0.0, False), (r_rim, 0.0, False), (const(R), d_rim, False), (const(R), t - ch, False), (const(R - ch), t, False)]
+    num = lambda d: d(0.0) if callable(d) else d
+    def corner(rf, d, a, wall, inner=False):
+        d = d(a) if callable(d) else d; hs = M.get('holeShut01') if inner and d > 1e-9 else None   # inside the surround the skin shuts by masks.holeShut01, at any depth (an absent key: as before)
         r = rf(a); x, y = c[0] + r * math.cos(a), c[1] + r * math.sin(a); low = max(0.0, 1 - (y - (c[1] - R)) / (M['mossLowOverM']))
-        sunk = min(1.0, d / M['sunkAtM']) if d < t / 2 else 0.0
+        sunk = min(1.0, d / M['sunkAtM']) if d < t / 2 or hs is not None else 0.0
         moss = max(0.0, min(1.0, M['mossSunk01'] * sunk + M['mossLow01'] * low)); wet = max(0.0, min(1.0, M['wetLow01'] * low))
-        return (x, y, zf - d), ((a * r if wall else x) / K['tileM'], (d if wall else y) / K['tileM']), (moss, wet, OPEN[2] * (1 - M['shut01'] * sunk))
+        return (x, y, zf - d), ((a * r if wall else x) / K['tileM'], (d if wall else y) / K['tileM']), (moss, wet, OPEN[2] * (1 - (M['shut01'] if hs is None else hs) * sunk))
     def band(p, q):
         """The strip between two rings: quads with their own corners; where a wall is notched, each run between two notch edges has corners of its own, and so has each edge."""
-        wall = abs(p[1] - q[1]) > 1e-9; split = wall and (p[2] or q[2])
+        wall = abs(num(p[1]) - num(q[1])) > 1e-9; split = wall and (p[2] or q[2])
         if not split:
-            P = [corner(p[0], p[1], a, wall) for a in A] + [corner(q[0], q[1], a, wall) for a in A]
+            P = [corner(p[0], p[1], a, wall, p[2] and q[2]) for a in A] + [corner(q[0], q[1], a, wall, p[2] and q[2]) for a in A]
             sh.add([v[0] for v in P], [[i, n + i, n + (i + 1) % n, (i + 1) % n] for i in range(n)], [v[1] for v in P], [v[2] for v in P]); return
         first = next(i for i in range(n) if step[i]) + 1; run = []
         def close(run):
             if len(run) < 2: return
-            P = [corner(p[0], p[1], a, wall) for a in run] + [corner(q[0], q[1], a, wall) for a in run]; m = len(run)
+            P = [corner(p[0], p[1], a, wall, p[2] and q[2]) for a in run] + [corner(q[0], q[1], a, wall, p[2] and q[2]) for a in run]; m = len(run)
             sh.add([v[0] for v in P], [[i, m + i, m + i + 1, i + 1] for i in range(m - 1)], [v[1] for v in P], [v[2] for v in P])
         for k in range(n):
             i = (first + k) % n; a0, a1 = A[i], A[(i + 1) % n] + (2 * math.pi if (i + 1) % n == 0 else 0.0)
@@ -2224,7 +2313,7 @@ def build_round_door():
             else: run.append(a1)
         close(run)
     def fan(rf, d, front):
-        P = [corner(const(0.0), d, 0.0, False)] + [corner(rf, d, a, False) for a in A]
+        P = [corner(const(0.0), d, 0.0, False, front)] + [corner(rf, d, a, False, front) for a in A]
         sh.add([v[0] for v in P], [[0, 1 + i, 1 + (i + 1) % n] if front else [0, 1 + (i + 1) % n, 1 + i] for i in range(n)], [v[1] for v in P], [v[2] for v in P])
     fan(r_seat, d2, True)
     for p, q in zip(rings, rings[1:]): band(p, q)
