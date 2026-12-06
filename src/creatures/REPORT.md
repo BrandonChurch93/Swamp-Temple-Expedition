@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:21 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:39 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:39 PM MT, Dec 5: the report goes onto a branch of its own; slip 125; the longer legs' body is red in one near test and is not laid (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit. This tip holds main `d10436e5` (kit text) by a merge.
+
+- The lead's note n3045 (6:26 PM MT) is saved and read. No limit mail goes. The report now lies on `agent/creatures-report` (never merged) as `report.md` with three pictures, written anew at each limit: pushed at 6:32 PM MT. Its first push named this branch's tip as holding main when it did not; mended in the same minute by a merge and a second push of the report.
+- Slip 125: after a cut of my memory at about 6:32 PM MT I went on before the reread: the merge of main and its push here, the report's second push, two lines of my notes, small reads, a commit on the bake branch (the config's three leg numbers, `021a9c5b`, pushed) and a bake started there. No mail, no picture, no four, nothing that moves the take. The reread was done at 6:34 PM MT.
+- By note n3045, point 2, my open asks go by my own recommendation, on this branch, each as a commit of its own that one revert takes back. In work: the longer legs (`legSpanM` 2.8, bones of 1.1 and 1.15) with the body baked on them; then the stepped-down pose, which moves the performer's whole take (38,788 ticks to 38,790; said again where it is laid).
+- MEASURED now, on this tree with trial 11's body and the three leg numbers laid uncommitted: tsc exit 0; five near files green; `tests/creatures/spider-skin.test.ts` red in 2 of its tests: at the fight's stand the tips of the two fangs stand 0.057 m under the floor (the fangs of trial 11 are 0.27 m long, under jaws that reach lower; before it the tips stood 0.055 m over the floor). My scratch trials ran the rig's test alone and missed it. So trial 11's body is not laid as it is.
+- Next: a bake with the jaws carried higher and fangs of 0.225 m (the tips 0.020 m over the floor by sum), its near tests, its pair beside S08, then the lay and my four alone.
 ## 6:21 PM MT, Dec 5: in scratch, the longer legs move no tick of the performer's whole take; the pose alone moves it (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit. Nothing of what follows is on this branch; it lies in scratch (the lead's note n3044). The bake branch holds trial 11's shares of the body as a working take (cf11126a, the script's numbers alone, no config).
