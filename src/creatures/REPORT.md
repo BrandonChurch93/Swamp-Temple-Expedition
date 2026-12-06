@@ -1,9 +1,12 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:37 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:46 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:46 AM MT, Dec 6: heartbeat: my four still run on `2f4ab843` (the four have not run on this commit)
+
+- My four #15 run alone on `2f4ab8434b809415b29862e480657d8e81f2a957` since 9:30:05 AM; tsc exit 0 and build exit 0; the tests had not ended as I write. Their ends stand in the next entry. Beside them only reading and text: the hairs of a leg cover about a quarter of its skin where the eye looks square onto it (17 hairs a round, each 0.085 of the leg's radius wide; the bake's numbers), so the skin's own tone is what is seen there. Trial 35 follows the four.
 ## 9:37 AM MT, Dec 6: heartbeat: my four run on `2f4ab843`; read beside them: the legs' skin shows bare from the walker's eyes (the four have not run on this commit)
 
 - My four #15 run alone on `2f4ab8434b809415b29862e480657d8e81f2a957` (the twelfth take) since 9:30:05 AM; tsc exit 0 and build exit 0 so far. Beside them only reading and text.
