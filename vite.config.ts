@@ -12,7 +12,7 @@ import { readConfigFacts, readRawConfig } from './src/core/config-facts.ts';
 import { cutForPage, type PageData } from './src/core/page-config.ts';
 import { PUBLIC_DIR } from './src/core/public-dir.ts';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from './src/build/page-cut.ts';
-import { viewCameras } from './src/build/view-cameras.ts';
+import { unitBoxes, viewCameras } from './src/build/view-cameras.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule, type EmittedFile } from './src/build/notices.ts';
 import { MeshoptEncoder } from 'meshoptimizer';
 import { packSite } from './src/build/pack-site.ts';
@@ -106,7 +106,7 @@ function showcaseWorld(): Plugin {
       const lookPath = resolve(root, (raw as { look: { file: string } }).look.file);
       const lookFile = existsSync(lookPath) ? JSON.parse(readFileSync(lookPath, 'utf8')) : null;
       // The cameras of the judged views, found in the layout by the words of the whole config (src/build/view-cameras.ts).
-      const cameras = viewCameras(raw, sources.layout);
+      const cameras = { ...viewCameras(raw, sources.layout), unitBoxes: unitBoxes(sources.layout) };
       return `export const sources = ${JSON.stringify(sources)};\nexport const lookFile = ${JSON.stringify(lookFile)};\nexport const configPaths = ${JSON.stringify(paths)};\nexport const viewCameras = ${JSON.stringify(cameras)};\n`;
     },
   };

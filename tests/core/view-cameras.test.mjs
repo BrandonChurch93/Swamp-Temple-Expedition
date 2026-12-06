@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { rootPath } from '../../tools/lib/config.mjs';
 import { findViewCamera } from '../../tools/lib/world-core.mjs';
-import { viewCameras } from '../../src/build/view-cameras.ts';
-import { eyesLookingAt } from '../../src/core/view-camera.ts';
+import { unitBoxes, viewCameras } from '../../src/build/view-cameras.ts';
+import { distanceToBox, eyesLookingAt } from '../../src/core/view-camera.ts';
 
 const CONFIG = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
 const LAYOUT = JSON.parse(readFileSync(rootPath(...CONFIG.world.layout.path.split('/')), 'utf8'));
@@ -371,5 +371,39 @@ describe('the eyes of a camera that looks at a point', () => {
       expect(turned([1, 0, 0], eyes.q)[1], `${to}`).toBeCloseTo(0, 9);
     }
     expect(() => eyesLookingAt([1, 2, 3], [1, 2, 3])).toThrow(/looks? at the point it stands at/);
+  });
+});
+
+describe('the boxes of the units, for the order in which a visitor\'s page asks for the models', () => {
+  it('are the layout\'s own: one for every unit an area names, the area\'s `bounds`; and every unit of the config that has one area alone has its box', () => {
+    const boxes = unitBoxes(LAYOUT);
+    const named = LAYOUT.areas.filter((area) => typeof area.unit === 'string');
+    expect(named.length).toBeGreaterThan(0);
+    expect(Object.keys(boxes).sort()).toEqual([...new Set(named.map((area) => area.unit))].sort());
+    for (const area of named) {
+      if (named.filter((other) => other.unit === area.unit).length !== 1) continue;
+      expect(boxes[area.unit], area.unit).toEqual({ min: area.bounds.min, max: area.bounds.max });
+    }
+    // A unit whose `area` in the config is one area of the layout is that area's unit there: the two files name each other.
+    for (const [unit, row] of Object.entries(CONFIG.units)) {
+      const area = LAYOUT.areas.find((a) => String(a.id) === String(row.area));
+      if (area && area.unit === unit) expect(Object.hasOwn(boxes, unit), unit).toBe(true);
+    }
+    // The walker's first stop lies in the box of the first area's unit: that unit is 0 m off at the start.
+    const first = LAYOUT.areas[0];
+    expect(distanceToBox(first.path[0].p, boxes[first.unit])).toBe(0);
+  });
+
+  it('holds the box round every area of a unit of several, and nothing for an area without a unit or without a whole box; no layout gives none', () => {
+    const layout = { areas: [
+      { id: 'a', unit: 'one', bounds: { min: [0, 0, 0], max: [1, 2, 3] } },
+      { id: 'b', unit: 'one', bounds: { min: [-4, 1, 2], max: [0.5, 5, 2.5] } },
+      { id: 'c', bounds: { min: [0, 0, 0], max: [1, 1, 1] } },
+      { id: 'd', unit: 'two', bounds: { min: [0, 0], max: [1, 1, 1] } },
+      { id: 'e', unit: 'three' },
+    ] };
+    expect(unitBoxes(layout)).toEqual({ one: { min: [-4, 0, 0], max: [1, 5, 3] } });
+    expect(unitBoxes(null)).toEqual({});
+    expect(unitBoxes({})).toEqual({});
   });
 });

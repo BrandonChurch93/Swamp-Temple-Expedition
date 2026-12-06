@@ -72,6 +72,17 @@ export interface ViewCameras {
    * n2205, Dec 4, 2026, 1:08 AM MT, point 4). Left out where there is none.
    */
   pairs?: Record<string, string>;
+  /**
+   * The box of each unit that an area of the layout names as its own (`areas[].unit` with `bounds`), in the
+   * world's frame, in metres; a unit of several areas has the box round them all. A visitor's page asks for the
+   * models of the unit nearest the walker first by these (src/core/models.ts). Left out where the build hands none.
+   */
+  unitBoxes?: Record<string, { min: [number, number, number]; max: [number, number, number] }>;
+}
+
+/** How far a point lies from a box, in metres: 0 inside it. */
+export function distanceToBox(p: readonly number[], box: { min: readonly number[]; max: readonly number[] }): number {
+  return Math.hypot(...[0, 1, 2].map((i) => Math.max(box.min[i] - p[i], 0, p[i] - box.max[i])));
 }
 
 /**
