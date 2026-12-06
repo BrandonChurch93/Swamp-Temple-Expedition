@@ -1250,3 +1250,9 @@ Seen beside `S04` in the frame of 10:39 PM MT at its full size (STATED by eye), 
 - Prepared, not yet run: three numbers that stood as literals in the bake's scripts for the stone floors and the plinths (how far a joint is shifted, how far a bite stands out, a bite's stretch) are named in the data file with the same values (the brief of Dec 3: no number of the shape is a literal in the script). The scripts were `hero_builder`'s in this; they go to `agent/hero-bake` with the next bake, the data file with the next tested commit.
 
 At 11:21 PM MT the four on `11b06dc3` still runs (the tests; `tsc` 0 and build 0). Text alone; nothing beside it.
+
+## The four on `11b06dc3`: one red by an ended browser page, green alone (written 11:32 PM MT, Dec 5)
+
+MEASURED, alone, 10:49:03 to 11:22:52 PM MT, on `11b06dc3a1c236df01685645e3613923100bf569` (the paved way's flags and the kerbs' blocks; it holds `main` at `df66cb62`): `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm run determinism` 0; `npm test` 1: 212 of 213 files passed (2,264 passed, 1 failed, 1 expected fail, 2 skipped). The one red: `tests/core/page.test.mjs`, "the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize", by `page.waitForFunction: Target crashed`: the browser's page ended under the test. By the brief that is no red and no green. That file run again alone, 11:23 to 11:32 PM MT: 66 of 66 passed, in 554 s (880 s inside the four). Why the page ended is UNKNOWN; the disk had 5.6 GB free and the memory 4.3 GB.
+
+Since: `main` moved to `5c790972`, in `kit/PROGRESS.md` and `kit/CLOCK.json` alone (MEASURED by git); it is merged in (`7260a23f`). A scratch bake of three steps at the film tier runs now.
