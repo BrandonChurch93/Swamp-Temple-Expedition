@@ -1,9 +1,12 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:58 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:11 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:11 AM MT, Dec 6: heartbeat: my four still run on `31a51f3a` (the four have not run on this commit)
+
+- My four #16 run alone on `31a51f3a3e8b60b49584c944fcd7934d526fe361` since 10:51:49 AM; tsc exit 0 and build exit 0; the tests had not ended as I write. Their ends stand in the next entry. Beside them only reading and text: read in the bake's script why each feeler shows a bare cap at its knee from the walker's eyes (a feeler is held by one bone, so its skin has no round band at a joint and kinks there, and its hairs lie along it as a leg's do, so the outer side of the kink carries none that cover it). Next in scratch after the four: the feelers' hairs stood further off the skin there, and the jaws larger and furred.
 ## 10:58 AM MT, Dec 6: heartbeat: my four still run on `31a51f3a` (the four have not run on this commit); slip 179
 
 - My four #16 run alone on `31a51f3a3e8b60b49584c944fcd7934d526fe361` since 10:51:49 AM; tsc exit 0 and build exit 0; the tests had not ended as I write. Their ends stand in the next entry. Beside them only reading and text.
