@@ -51,10 +51,12 @@ describe('the sampler', () => {
     const whole = samplesOf(over);
     const turns = Array.from({ length: over }, (_, turn) => gatherSample(turn, over));
     turns.forEach((sample, turn) => {
-      // Its place in the pixel and its own noise are the sample's of that place; the cut of a sheet goes by its index and count.
+      // Its place in the pixel and its own noise are the sample's of that place.
       expect(sample.pixel).toEqual(whole[turn].pixel);
       expect(sample.dither).toBe(whole[turn].dither);
-      expect([sample.index, sample.count]).toEqual([turn, over]);
+      // It is the one sample of its frame in every frame: what a scene cuts by index and count is cut the same each time.
+      expect([sample.index, sample.count]).toEqual([0, 1]);
+      expect([sample.index, sample.count]).toEqual([samplesOf(1)[0].index, samplesOf(1)[0].count]);
       // One sample is the whole of its frame, with the lens shut to a point and the shutter not opened.
       expect(sample.weight).toBe(1);
       expect(sample.lens).toEqual([0, 0]);

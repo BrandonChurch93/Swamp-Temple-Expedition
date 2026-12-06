@@ -698,7 +698,7 @@ export class FrameRenderer {
    * `gather` is for the frames a page draws by itself, one after the other, and for no frame that is asked for:
    * the frame is laid into what the frames before it gathered, the new one at the share of a mean over `over`
    * frames (`gatherShare`), and a frame of one sample takes its place in the pixel and its noise from a frame of
-   * `over` samples, going round (`gatherSample`). So what one sample leaves coarse (the grain of the air's march,
+   * `over` samples, going round, and stays the one sample of its frame (`gatherSample`). So what one sample leaves coarse (the grain of the air's march,
    * the edge of a cut sheet, a stair-stepped edge) evens out over the frames as it does over the samples of a
    * tier with more. A frame drawn without it is a function of its own tick alone, as ever, and forgets what was
    * gathered; so does a diagnostic view.
