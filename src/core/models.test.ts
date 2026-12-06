@@ -47,7 +47,7 @@ describe('the order in which a visitor\'s page asks for the files of the models'
   it('asks for the nearest unit first, and for the next one only once nothing it asked for is still on its way', async () => {
     const { ModelsDrawer } = await import('./models.ts');
     const { asked, read, names } = reader();
-    const drawer = new ModelsDrawer('http://site.test/', read, null, null, true);
+    const drawer = new ModelsDrawer('http://site.test/', read, null, null, () => null);
     drawer.show(list, undefined, [0, 0, 0]);
     // The unit the walker stands in, each of its files once, in the list's order; nothing of the others yet.
     expect(names()).toEqual(['first/a', 'first/b']);
@@ -74,7 +74,7 @@ describe('the order in which a visitor\'s page asks for the files of the models'
   it('asks by where the walker stands at the time: a unit the walker has come near goes before one that was nearer at the start', async () => {
     const { ModelsDrawer } = await import('./models.ts');
     const { asked, read, names } = reader();
-    const drawer = new ModelsDrawer('http://site.test/', read, null, null, true);
+    const drawer = new ModelsDrawer('http://site.test/', read, null, null, () => null);
     drawer.show(list, undefined, [0, 0, 0]);
     // The walker is set down at the far end while the first unit is on its way.
     drawer.show(list, undefined, [0, 0, -38]);
@@ -86,7 +86,7 @@ describe('the order in which a visitor\'s page asks for the files of the models'
   it('waits, for one who waits for every file, a unit at a time in that order, to the last file', async () => {
     const { ModelsDrawer } = await import('./models.ts');
     const { asked, read, names } = reader();
-    const drawer = new ModelsDrawer('http://site.test/', read, null, null, true);
+    const drawer = new ModelsDrawer('http://site.test/', read, null, null, () => null);
     drawer.show(list, undefined, [0, 0, 0]);
     let done = false;
     const all = drawer.settled().then(() => { done = true; });
@@ -99,13 +99,34 @@ describe('the order in which a visitor\'s page asks for the files of the models'
     expect(names()).toEqual(['first/a', 'first/b', 'next/a', 'far/a', 'far/b']);
   });
 
+  it('takes a unit\'s distance from the page where the page knows the unit\'s place, and from its things where it does not', async () => {
+    const { ModelsDrawer } = await import('./models.ts');
+    const { distanceToBox } = await import('./view-camera.ts');
+    // Every thing at the origin, as a unit's file may carry its own places: the boxes alone tell the order.
+    const flat = [at('far', 'a', 0), at('next', 'a', 0), at('first', 'a', 0), at('carried', 'a', -19.5)];
+    const boxes: Record<string, { min: number[]; max: number[] }> = { far: { min: [-1, 0, -50], max: [1, 3, -40] }, next: { min: [-1, 0, -30], max: [1, 3, -22] }, first: { min: [-1, 0, -22], max: [1, 3, -18] } };
+    const { asked, read, names } = reader();
+    const drawer = new ModelsDrawer('http://site.test/', read, null, null, (unit, from) => (Object.hasOwn(boxes, unit) ? distanceToBox(from, boxes[unit]) : null));
+    // The walker stands in the box of `first` (0 m); `carried` has no box and its thing is 0.5 m off; `next` is 2 m off, `far` 20 m.
+    drawer.show(flat, undefined, [0, 0, -20]);
+    for (let i = 0; i < 4; i++) {
+      await expect.poll(() => asked.length).toBe(i + 1);
+      asked[i].come();
+    }
+    await drawer.settled();
+    expect(names()).toEqual(['first/a', 'carried/a', 'next/a', 'far/a']);
+    expect(distanceToBox([0, 0, -20], boxes.first)).toBe(0);
+    expect(distanceToBox([0, 0, -20], boxes.next)).toBe(2);
+    expect(distanceToBox([3, 5, -20], boxes.next)).toBeCloseTo(Math.hypot(2, 2, 2), 12);
+  });
+
   it('asks for every file as the list is laid where the page is a helper\'s, or where no place is told', async () => {
     const { ModelsDrawer } = await import('./models.ts');
     const helper = reader();
     new ModelsDrawer('http://site.test/', helper.read).show(list, undefined, [0, 0, 0]);
     expect(helper.names()).toEqual(['far/a', 'far/b', 'first/a', 'first/b', 'next/a']);
     const placeless = reader();
-    const drawer = new ModelsDrawer('http://site.test/', placeless.read, null, null, true);
+    const drawer = new ModelsDrawer('http://site.test/', placeless.read, null, null, () => null);
     drawer.show(list, undefined);
     expect(placeless.names()).toEqual(['far/a', 'far/b', 'first/a', 'first/b', 'next/a']);
     for (const file of placeless.asked) file.come();

@@ -102,6 +102,24 @@ function placesOf(views: Record<string, unknown>, cameras: Record<string, ViewCa
 }
 
 /** A place so many metres further from the point it looks at, on the line through the two. */
+/**
+ * The box of each unit that an area of the layout names as its own, for the order in which a visitor's page asks
+ * for the models (ViewCameras.unitBoxes). An area without a unit or without a whole box gives none.
+ */
+export function unitBoxes(layout: unknown): Record<string, { min: Triple; max: Triple }> {
+  const boxes: Record<string, { min: Triple; max: Triple }> = {};
+  for (const area of isRecord(layout) && Array.isArray(layout.areas) ? layout.areas.filter(isRecord) : []) {
+    const bounds = area.bounds;
+    if (typeof area.unit !== 'string' || area.unit === '' || !isRecord(bounds) || !isPoint(bounds.min) || !isPoint(bounds.max)) continue;
+    const { min, max } = bounds;
+    const has = Object.hasOwn(boxes, area.unit) ? boxes[area.unit] : null;
+    boxes[area.unit] = has === null
+      ? { min: [min[0], min[1], min[2]], max: [max[0], max[1], max[2]] }
+      : { min: [Math.min(has.min[0], min[0]), Math.min(has.min[1], min[1]), Math.min(has.min[2], min[2])], max: [Math.max(has.max[0], max[0]), Math.max(has.max[1], max[1]), Math.max(has.max[2], max[2])] };
+  }
+  return boxes;
+}
+
 function stoodBack(p: Triple, lookAt: Triple, metres: number): Triple {
   const away: Triple = [p[0] - lookAt[0], p[1] - lookAt[1], p[2] - lookAt[2]];
   const length = Math.hypot(...away);

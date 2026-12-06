@@ -184,8 +184,8 @@ export class ModelsDrawer {
   private readonly base: string;
   /** The name of the page's tier, asked each time a list is laid; null where the page has none to tell. */
   private readonly tierOf: (() => string) | null;
-  /** True where the files are asked for a unit at a time, the nearest first (the constructor's words). */
-  private readonly nearestFirst: boolean;
+  /** How far a unit lies from a place, where the files are asked for a unit at a time, the nearest first (the constructor's words); else null. */
+  private readonly distanceOf: ((unit: string, from: Vec3) => number | null) | null;
   /** The place the list was last laid for: the walker's eyes. Null until a list is laid with one. */
   private near: Vec3 | null = null;
 
@@ -193,19 +193,21 @@ export class ModelsDrawer {
    * `base` is the address the site's files are taken from (the page's own folder); `read` fetches a file's
    * bytes from an address under it. Both are handed in: the drawer names no place of its own. `tierOf` gives
    * the name of the page's tier at the time it is asked: a thing that names a file for that tier is drawn from it.
-   * `nearestFirst` is for a visitor's page (kit/02-SUBJECT.md, Performance and audio in the app, Progressive
+   * `distanceOf` is for a visitor's page (kit/02-SUBJECT.md, Performance and audio in the app, Progressive
    * loading; kit/03-METHOD.md: "Each area loads as the walker nears it"): the files are asked for a unit at a
    * time, the unit nearest the walker's eyes first and the next one once nothing asked for is still on its way,
-   * so that what stands round the walker is there first on a slow line. Left out, every file of a list is asked
-   * for as the list is laid, which serves a helper that waits for them all. What is drawn once every file is
-   * there is the same either way: the order of the draw is the list's own (`order`, below).
+   * so that what stands round the walker is there first on a slow line. It gives how far a unit lies from a
+   * place, in metres, or null for a unit it knows no place of: such a unit is as far as the nearest of its
+   * things, by their poses. Left out, every file of a list is asked for as the list is laid, which serves a
+   * helper that waits for them all. What is drawn once every file is there is the same either way: the order of
+   * the draw is the list's own (`order`, below).
    */
-  constructor(base: string, read: ModelReader, dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null = null, tierOf: (() => string) | null = null, nearestFirst = false) {
+  constructor(base: string, read: ModelReader, dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null = null, tierOf: (() => string) | null = null, distanceOf: ((unit: string, from: Vec3) => number | null) | null = null) {
     this.base = base;
     this.read = read;
     this.dressOf = dressOf;
     this.tierOf = tierOf;
-    this.nearestFirst = nearestFirst;
+    this.distanceOf = distanceOf;
     this.group.add(this.lights);
   }
 
@@ -284,7 +286,7 @@ export class ModelsDrawer {
   show(models: readonly BuiltModel[], lights: Lights | undefined, near: Vec3 | null = null): void {
     this.models = models;
     this.near = near;
-    const inWaves = this.nearestFirst && near !== null;
+    const inWaves = this.distanceOf !== null && near !== null;
     this.without.clear();
     const seen = new Set<string>();
     for (const thing of models) {
@@ -355,20 +357,22 @@ export class ModelsDrawer {
 
   /**
    * Asks for the files of one unit: of the units of the shown list that name a file not asked for yet, the one
-   * with a thing nearest the place the list is seen from (two as near: the one the list names first). It asks
+   * nearest the place the list is seen from (`distanceOf`; two as near: the one the list names first). It asks
    * for nothing while a file is still on its way, and is called again as each file it asked for comes; so the
    * units come one after the other, in the order of their distance at the time each is asked for. Gives false
    * where it asked for nothing.
    */
   private askNearest(): boolean {
     const near = this.near;
-    if (near === null || this.onItsWay) return false;
+    if (near === null || this.distanceOf === null || this.onItsWay) return false;
+    const told = new Map<string, number | null>();
     let unit: string | null = null;
     let least = Infinity;
     for (const thing of this.models) {
       if (this.files.has(this.fileOf(thing))) continue;
+      if (!told.has(thing.unit)) told.set(thing.unit, this.distanceOf(thing.unit, near));
       const [x, y, z] = thing.pose.p;
-      const d = (x - near[0]) ** 2 + (y - near[1]) ** 2 + (z - near[2]) ** 2;
+      const d = told.get(thing.unit) ?? Math.hypot(x - near[0], y - near[1], z - near[2]);
       if (unit === null || d < least) {
         unit = thing.unit;
         least = d;
@@ -447,7 +451,7 @@ export class ModelsDrawer {
 
   /** Resolves once every file the shown list names is loaded or has failed, and the list is laid again with them. */
   async settled(): Promise<void> {
-    if (!(this.nearestFirst && this.near !== null)) {
+    if (this.distanceOf === null || this.near === null) {
       await Promise.all(this.models.map((thing) => this.load(this.fileOf(thing)).done));
       return;
     }
