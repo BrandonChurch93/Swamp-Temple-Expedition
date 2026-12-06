@@ -97,7 +97,7 @@ wide less 0.05 m (walk.bodyWidthM, the config's), which the script checks on eve
 The shelves over his eyes do not move by a byte: the low ones draw from a seed of their own. Dressing: no solid of
 the layout moves and none is added, nothing carries a state, nothing is cut. STATED until the run.
 
-Take 11, the run (written Dec 5, 2026, 11:35 PM MT). It ran once, 11:26:31 PM MT, on 803ea281 (the script and the
+Take 11, the run (written Dec 5, 2026, 11:34 PM MT). It ran once, 11:26:31 PM MT, on 803ea281 (the script and the
 shapes of 683a6051), through at the first try. The script's line: 8 low shelves on 2 walls, 0.152 to 0.242 m
 across, 0.755 to 1.52 m over the floor, the most out of the wall 0.122 m; along the left wall at z -5.41, -5.44,
 -8.29, -10.92, along the right wall at z -3.39, -3.4, -8.93, -9.76. The climbing roots 0.024 to 0.049 m thick, the
@@ -108,3 +108,12 @@ sha256 042abb2e2a2ced181466a05b2c11351422badb3337e20980bcc6db977256b7bc. MEASURE
 agent/scenes-near-logrun as d2149173 (head 74b70121, pushed 11:33 PM MT). Seen beside the approved picture,
 unmarked: two shelves on the right wall at shoulder and hip height, one on the left beside the first log, a thin
 wavy root at the left edge; worst fault, the shelves read pale tan and flat, and of the four roots one reads.
+
+Take 12, written Dec 5, 2026, 11:35 PM MT beside a four, NOT RUN when these lines were written. Numbers of
+stone-shapes.json alone. In take 11's frame beside the approved picture the carved rings hardly read, and the
+right wall's near stretch, the frame's right third, is bare where the picture carries its rings largest. The
+rings are cut deeper on both walls (deepM 0.08; 0.05 before), and the right wall's ring nearest the path's first
+point stands further in (along01 0.78; 0.85 before, where the camera of S06 saw less than half of it). The fungi
+over the walker's eyes and the low fungi find their places clear of the moved ring by the script, so the right
+wall's shelves may move. The look builder's data of 11:07 PM MT says the same of the rings by its eye. STATED
+until the run.
