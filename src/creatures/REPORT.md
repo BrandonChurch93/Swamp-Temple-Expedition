@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:28 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:32 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:32 PM MT, Dec 5: slip 139; the four still runs on `af116525` (the four have not run on this commit)
+
+A heartbeat: text alone. The four run alone on `af1165256c7ad716f2311065bd2c886cd6876e3f` since 9:28:00 PM MT (tsc 0 and build 0 so far; the tests run); nothing runs beside them. Their printed ends go into the next entry and into the 10:55 PM MT report.
+
+- Slip 139 (mine, about 9:30 PM MT): after a cut of my memory I went on before reading my brief and notes again. What I did before the reread: changed the fur's tone in the bake tree (one number of `proportions.json` and its note, uncommitted), wrote three scratch scripts under `out/work/`, read lines of my own scripts and one sentence of my model's record, wrote one line of state, polled the four's status twice. No run, no bake, no commit, no push, no mail, no picture opened; nothing ran beside the four; nothing that moves the performer's take. The reread was then done whole (9:32 PM MT; no note later than n3045).
+- Prepared for after the four, as text alone: the heavy tests on the stance's trial 2 (scratch), and trial 21 on the bake branch (the hairs' tips less pale: 0.8 to 0.5 of the tone, so that the coat reads less as hard light spikes beside the fight's picture; a drawing alone, shown beside trial 20 and S08 before anything is laid).
 ## 9:28 PM MT, Dec 5: the stance in scratch (two trials); the four runs on `af116525` (the four have not run on this commit)
 
 A heartbeat: text alone. The four run now, alone, on `af1165256c7ad716f2311065bd2c886cd6876e3f` (begun 9:28:00 PM MT; it holds the face's lay `95a2c4c3`); their printed ends go into the next entry and into the 10:55 PM MT report.
