@@ -532,6 +532,10 @@ describe('a sample of a room that holds water', () => {
     // The glow is a part of the pool's own light, never the whole of it, and its length is longer than the soft rim
     // of the opening's edge (else it were that rim) and shorter than the room's half width (else the whole sheet
     // stood lit: a flat orange floor, as a rough trial at 1.2 m showed).
+    // Each of the two is the look file's own number under its own name.
+    expect(w.roomSiltSpread01).toBe(lookFile.water.roomSiltSpread01);
+    expect(w.roomSiltSpreadM).toBe(lookFile.water.roomSiltSpreadM);
+    expect(lookFile.water.roomSiltSpreadM).not.toBe(lookFile.water.roomSiltSpread01);
     expect(w.roomSiltSpread01).toBeGreaterThan(0.1);
     expect(w.roomSiltSpread01).toBeLessThan(0.6);
     expect(w.roomSiltSpreadM).toBeGreaterThan(2 * look.inside.shaftEdgeSoftM);
@@ -549,6 +553,9 @@ describe('a sample of a room that holds water', () => {
     expect(out(1.5)).toBeGreaterThan(0.5);
     expect(out(2.5)).toBeGreaterThan(out(1.5) + 0.8);
     expect(out(2.5)).toBeLessThan(2.5);
+    // Measured at the water, not at the opening: a metre farther out across the light is all but a metre more.
+    expect(out(2.5) - out(1.5)).toBeGreaterThan(0.95);
+    expect(out(2.5) - out(1.5)).toBeLessThan(1.05);
     expect(Math.abs(out(-2.5) - out(2.5))).toBeLessThan(0.2 * out(2.5));
     // Where the cut's light stands whole a place lies in the light; a place well outside it has none of the cut.
     const soft = look.inside.shaftEdgeSoftM;
