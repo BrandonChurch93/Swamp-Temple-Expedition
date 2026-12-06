@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:47 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:01 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:01 PM MT, Dec 6: the look's cone at nought, 0.25 and 0.6 measured; the number I would want named to look_builder (the four have not run on this commit)
+
+- MEASURED in the scratch tree (as in the entry before; restored after, never pushed), the fight at tick 520, film tier, three unmarked frames a view, the look's row `surfaces.rimConeByName` at 0, 0.25 and 0.6; "the animal's pixels" are those that nought against 0.6 moves by more than 2 of 255:
+  - from the walker's eyes (64,595 pixels, 7.0% of the frame): mean luma 19.95 / 24.90 / 30.88; lightest tenth 71.0 / 74.5 / 84.2; over luma 100: 759 / 1,043 / 1,529; over 150: none at any.
+  - from the scratch camera set back, the animal whole (23,925 pixels, 2.6%): mean 20.25 / 23.75 / 28.19; lightest tenth 52.0 / 55.4 / 63.0; over 100: 50 / 52 / 68; over 150: none.
+- SEEN beside S08, unmarked (STATED): at 0.25 a thin warm glow on the hairs' tips and the animal still a dark mass; at 0.6 the coat reads as brown fur and the hairs part from each other, nearer to S08 in both views, nothing burnt. Still far from S08: its fringe is pale, near the light's own colour, and thin along the outline; the row lifts the lit hairs in the surface's dark brown.
+- One line of data went to look_builder at 3:00 PM MT with these numbers and the number I would want, 0.6 (a copy lies in my scratch folder). The row is the look's; no tone of mine moves.
+- Next, worst first, as drawing alone: the fore body beside S08 (two furred lobes with dark middles where S08 has a round shield over the dark jaws), then the legs' joints.
+- This entry is text alone and does not move the performer's whole take.
 ## 2:47 PM MT, Dec 6: the look's cone at nought against 0.25, measured under the sixteenth take (the four have not run on this commit)
 
 - MEASURED in a scratch tree (the look's files of `agent/look` `221b4509` laid uncommitted under the sixteenth take's file, never pushed, restored after), the fight at tick 520, the film tier, 1280 by 720, two unmarked frames compared by code, the look's row `surfaces.rimConeByName` at nought against its 0.25:
