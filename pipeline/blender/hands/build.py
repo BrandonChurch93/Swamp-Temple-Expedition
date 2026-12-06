@@ -218,17 +218,18 @@ def detail(hand, CH):
             k = inside * faces * sstep(G['from01'], G['to01'], np.abs(a) / hw) * (1 - sstep(c.joints[2] - m(G['fade']), c.joints[2] + m(G['fade']), s))
             move -= m(G['depth']) * k; between = np.maximum(between, k)
         # the folds on the palm's side of each joint
-        F = D['flexCrease']
+        F = D['flexCrease']; side = 1 - sstep(F['sideFade01'][0], F['sideFade01'][1], np.abs(a) / hw) if F.get('sideFade01') else 1.0          # a fold fades toward the finger's sides
         for j in c.joints[1:]:
             g = bump(s - j, m(F['wide'])) + F['secondDepth01'] * bump(s - j + m(F['second']), m(F['wide']) * 0.7)
-            k = inside * front * g; move -= m(F['depth']) * k; crease = np.maximum(crease, np.clip(k, 0, 1))
+            k = inside * front * g * side; move -= m(F['depth']) * k; crease = np.maximum(crease, np.clip(k, 0, 1))
         k = inside * front * bump(s - (0.0 if name != 'thumb' else c.joints[1] * 0.2), m(F['wide']) * 1.3) * (name != 'thumb')
         move -= m(F['depth']) * k; crease = np.maximum(crease, np.clip(k, 0, 1))
         # the wrinkles over each knuckle
         K = D['knuckleWrinkle']
         for j in c.joints[1:]:
             U = K.get('uneven', {}); deep = U.get('deep01', [1.0]); shift = U.get('shift01', [0.0])          # each wrinkle its own depth and place: no even ladder
-            g = sum(deep[i % len(deep)] * bump(s - j - (i - (K['count'] - 1) / 2 + shift[i % len(shift)]) * m(K['gap']), m(K['wide'])) for i in range(K['count']))
+            bend = 1 - U.get('bend01', 0.0) * np.clip(np.abs(a) / hw, 0, 1) ** 2; reach = U.get('across01', [1.0])          # they draw together toward the finger's sides, an oval round the knuckle; each reaches its own way across
+            g = sum(deep[i % len(deep)] * bump(s - j - (i - (K['count'] - 1) / 2 + shift[i % len(shift)]) * m(K['gap']) * bend, m(K['wide'])) * (1 - sstep(reach[i % len(reach)] * 0.6, reach[i % len(reach)], np.abs(a) / hw)) for i in range(K['count']))
             kw = K.get('thumb01', 1.0) if name == 'thumb' else 1.0       # the thumb's knuckles are bent in the shut hand, their skin drawn smooth: less of the wrinkles and of their tone
             k = kw * inside * back * g * (1 - sstep(0.55, 0.95, np.abs(a) / hw)); move -= m(K['depth']) * k; crease = np.maximum(crease, np.clip(k * K.get('crease01', 0.6), 0, 1))
             knuckle = np.maximum(knuckle, kw * inside * back * bump(s - j, m(K['gap']) * K['count'] / 2) * (1 - sstep(0.55, 0.95, np.abs(a) / hw)))
