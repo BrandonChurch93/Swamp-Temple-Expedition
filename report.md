@@ -2,6 +2,20 @@
 
 Written Dec 6, 2026, 2:36 AM MT (clock read 02:36:37), whole, ahead of the limit of 2:55 AM MT. The whole report before it: 12:31 AM MT, Dec 6, added to eight times up to 1:59 AM MT. The next whole report: 4:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 3:11 AM MT (clock read 03:11:46), between two whole reports
+
+- New head of `agent/scenes-near-logrun`: `b641f58aeef1a2a25b2d7ec905766810a5510ba0` (pushed 3:11 AM MT): `e0afffb8`, on it the boardwalk's cut wood darker (`3fad91b5`) and main `ce91ad78`. NOT YET green or red: its four runs alone since 3:11:32 AM MT. The offer stays `aead008b` until it ends.
+- SLIP 69 on read-first, mine (MEASURED by the clock's reads 02:44:27 and 02:49:19): after a cut of my memory at about 2:44 AM MT my first step was not my memory file. I checked my second worktree out at the tools' batch 58 and started a frames job there, and waited on it; I read the memory file, the lead's notes n3046 to n3043 and my state, whole, only at 2:49 AM MT. Nothing was committed or pushed in between.
+- A frame that came out black, once (ask l below): the first still of `logrun.test` on `e0afffb8` (2:36 AM MT) was wholly black, 4,783 bytes, with exit 0 and no line of error. Drawn again on the same head it is whole (1,225,290 bytes; `p1.jpg`), and batch 58 alone is whole too. Cause UNKNOWN. By code the laid files of takes 13 and 14 hold no NaN, no normal of length 0 and no triangle without area (MEASURED).
+- Judged on batch 58, each beside its approved picture, unmarked: the log run, the landing, the crossing, the boardwalk. The log run's walls now wear the look builder's courses.
+- Mended, the boardwalk's cut ends and chips (the tools' stills on batch 58 name them as glowing orange): the colour sheet `cut-vine-wood.colour.png` made again out of the kept generated picture (untouched; nothing generated), 0.75 times as bright and with 0.8 of its colour (`tone` in `pipeline/generated/boardwalk/sheets.params.json`). MEASURED by code in the frame of `boardwalk.look` beside `LOOK`, the middle orange pixel in the same boxes: the chips 207, 136, 50 before and 177, 117, 52 after (`LOOK`'s 151, 96, 62); the hanging stub's cut end 169, 82, 19 before and 120, 59, 19 after (`LOOK`'s two 111, 71, 51 and 160, 78, 26). Ran before the commit: the boardwalk's tests with `tests/scenes`, 13 files of 13, 65 tests passed; `npx tsc --noEmit -p .` 0; `npm run parts` 0 (MEASURED).
+- The pictures are new, all three on batch 58:
+  `p1.jpg`: `logrun.test` beside the log run's approved picture, the stone's take 14 with the look's courses (`e0afffb8`). Worst fault: the walls are paler, drier and evener than the picture's dark, wet, mossed stone (the look's row); then the fungi's bright orange tan (ask j); then, mine: the picture has two large carved rings one over the other on the right wall, ours one small ring that reads (0.65 m; the next mend).
+  `p2.jpg`: `boardwalk.look` beside `LOOK`, with the cut wood toned (`b641f58a`), the NEWEST. Worst fault: the boards are pale grey green and clean where the picture's are dark, wet and mossed (ask a); the broken posts stand straight where the picture's lean.
+  `p3.jpg`: `landing.test` beside the landing's approved picture (`e0afffb8`). Worst fault: the boards read as pale and dark strips, clean, where the picture's are grey green and mossed; the posts are tall plain squared timbers; the boat's bow, which fills the picture's foreground, is not in our frame.
+- Ask l, NEW: a still gave a black frame with exit 0, once (above). Recommendation: the tools builder lets `tools/still.mjs` fail when every pixel of its frame is black; I draw such a frame again and change nothing of the tool.
+- Next: the four on `b641f58a`; then the log run's carved rings toward the picture's size (within the inventory's 0.6 to 1.0 m) and the pair further apart; then the crossing's old posts, whose tops read flat and whole where the picture's are split.
+
 ## Heads
 
 - `agent/scenes-near-logrun`: `e0afffb85328b2716766133587e91708a6ceae69` (pushed 2:36 AM MT): `aead008b` and the tools' green batch 58 (`41629f6f`) merged in, whole and unedited (ask k). NOT YET green or red: the four have not run on it.
@@ -34,7 +48,7 @@ All of it is the log run beside its approved picture (n3045: the worst fault of 
 - The tools' green batch 58 merged into my branch at 2:36 AM MT (`e0afffb8`), so that I see my parts with the look builder's courses of blocks on the log run's walls and with everything since batch 53. Frames of four of my views on it are being made as this is written (the log run, the landing, the boardwalk, the crossing); they are judged next, each beside its approved picture.
 - The words of each take, its run's numbers and what was seen stand in `pipeline/blender/logrun/logrun-stone-take-7.txt` on the bake branch, in `ASSETS.md` and in `src/scenes/REPORT-near.md`.
 
-## Pictures (the approved picture left, our frame right, film tier, unmarked)
+## Pictures as they were at 2:36 AM MT (written over at 3:11 AM MT: the three on this branch now are the ones the section "Added 3:11 AM MT" names; the approved picture left, our frame right, film tier, unmarked)
 
 - `p1.jpg`: `logrun.test` beside the log run's approved picture, the stone's take 13 (`15eaccbb`): one carved ring reads on the right wall four fifths of the way across and a third of the way down, where the picture has its upper ring and about its size. Worst fault: the walls are pale, flat and dry (the look's row); the shelves read as single flat tan lozenges.
 - `p2.jpg`: `boardwalk.look` beside `LOOK`, the boards' take 101 (unchanged since 8:51 PM MT, Dec 5). Worst fault: the boards read pale grey, dry and clean in the sun; the picture's are dark, wet and green, with litter and broken ends.
