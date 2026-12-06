@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon (status of 6:30 PM MT): may the superseded working pictures leave this chat's attached files? Earlier, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? One status an hour?
-- Open step: the second laying of batch 47 (`e21f2bac`): green by the tools (STATED); onto `main` as one merge after the lead's addendum 016 on the disc in `world/layout.json` (hands' `4ee5049ab`, note n2620) and the lead's check.
+- Open step: batch 49 (`54318f81`), green by the tools (STATED), holds batch 48: onto `main` as one merge after the lead's addendum 016 on the disc in `world/layout.json` (hands' `4ee5049ab`, note n2620) and the lead's check.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -901,6 +901,7 @@ Later calls:
 - Dec 4, 2026, 12:49 PM MT, in this chat: "I have fired your manager. Now I will communicate with you directly. Can you please give me an update on where you are in the process, what's left to build, if you're missing anything, and what your ETA is on completion? Are you still in the quality phase? If so, how many more hours do you have approved??" Applied: no mail goes to the manager from that minute; his questions are answered in this chat; what waited for the manager is the lead's call, or asked of him.
 - Dec 4, 2026, 2:17 PM MT, in this chat (whole: Decisions), his words to the Desert build, given here "so you have the same understanding": "I see, maybe there was a hiccup in the plan. You should be improving the graphical quality of everything across the board nonstop. The 36 hours isn't a hard budget. We can extend that at any time what I like to do is just have you run for 36 hours and then review on how good everything looks if something still need work we'll go from there as far as the king statues. They actually look really good. I'm not gonna 100% say they're approved now I'd like you to keep working on them as well as everything else. This is the part of the build where we really dial in the graphics and make everything look beautiful." Applied: look work on every area at once; the quality clock started 2:27 PM MT; at 36 hours his review, and no hour count stops the work.
 - Dec 4, 2026, 10:35 PM MT, in this chat: "I’ll get back with you about the prompt opening. Later in the build. As far as the sound, are you still waiting on my review on the audio?" Applied: answered here.
+- Dec 5, 2026, 7:28 PM MT, in this chat: "Are you blocked? Please keep working until the project is finished". Applied: answered here: not blocked, slowed by the re-readings after memory cuts; the build carries on.
 
 ## Blocked turns
 
@@ -926,7 +927,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 768 MB free (MEASURED Dec 5, 5:10 PM MT), under `work.freeDiskGb`.
+- Disk: 653 MB free (MEASURED Dec 5, 7:20 PM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -971,7 +972,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:55 PM MT, Dec 5, rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads | `54294623` for batch 48; `7c6461d0` |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5, rolling | `agent/tools` | Batch 50 on batch 49 | batch 49 `54318f81` green 5:57 PM MT, holds batch 48 (STATED) |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/scenes-near` | Note n3043: sunken plank's measure; dressing row; vines thinned off the two great heads | `4ad73258` in the second laying; `6edd825c`, `4b9118ad` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 8:55 PM MT, Dec 5, rolling | `agent/scenes-near` | Note n3045; n3046 met: its machine answers | answers since 7:05 PM (STATED); log run `6c60a46c` on git by 7:16 PM (MEASURED); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; tip `5aac379d`; pushes nothing that moves the take |
@@ -2413,6 +2414,15 @@ none
 - Dec 5, 2026, 6:14 PM MT: compaction, the three-hundred-and-twenty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: three look-up cells for addendum 016, a context block; side UNKNOWN.
 - Dec 5, 2026, 6:27 PM MT: Fault of order, cycle 328: reading and line came before Part A; note n3045 and the status went out with Part A unread. Nothing paid, published or opened.
 - Dec 5, 2026, 6:27 PM MT: Note n3045, 6:26 PM MT, to the ten builders: limits roll every 120 minutes from 6:55 PM; returns on report branches, no limit mails; asks by own recommendation.
+- Dec 5, 2026, 6:53 PM MT: compaction, the three-hundred-and-twenty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a look-up, log lines, commit, push, the 6:30 PM status, a mail; side UNKNOWN.
+- Dec 5, 2026, 7:03 PM MT: compaction, the three-hundred-and-thirtieth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, Waits read, git heads, a context block; side UNKNOWN.
+- Dec 5, 2026, 7:09 PM MT: Faults of order: the 6:30 PM status went with Part A and the reading unread; in cycle 330 line and note n3046 preceded Part A. Nothing paid or published.
+- Dec 5, 2026, 7:09 PM MT: `scenes_near_builder`, 6:49 PM MT: BLOCKED, its machine silent since 6:27 PM (STATED); on git `ececbd23`, log run `1369cc91`, bake `c163ff55` (MEASURED). Note n3046, 7:05 PM: ten tries, limit 7:25 PM.
+- Dec 5, 2026, 7:12 PM MT: compaction, the three-hundred-and-thirty-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one cell, the bookkeeping of 7:09 PM, then a bare context block; side UNKNOWN.
+- Dec 5, 2026, 7:16 PM MT: compaction, the three-hundred-and-thirty-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the cell of 7:12 PM, then a bare context block; side UNKNOWN.
+- Dec 5, 2026, 7:16 PM MT: `scenes_near_builder` answers again since about 7:05 PM (STATED, its report of 7:15 PM); log run `f1867945` at 7:12, `6c60a46c` at 7:16 PM (MEASURED); row level; no second builder.
+- Dec 5, 2026, 7:20 PM MT: compaction, the three-hundred-and-thirty-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: four cells from 7:16 PM on, then a bare context block; side UNKNOWN.
+- Dec 5, 2026, 7:32 PM MT: Fault of order, cycle 333: the reading, the line and the 7:21 PM status with its three files went before Part A, unread since. Nothing paid, published or opened.
 
 ## From planning (Dec 1, 2026)
 
