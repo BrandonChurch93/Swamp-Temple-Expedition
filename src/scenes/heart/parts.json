@@ -136,7 +136,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "fc5d151c",
+          "commit": "f2de169b",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -156,7 +156,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "fc5d151c",
+          "commit": "f2de169b",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
