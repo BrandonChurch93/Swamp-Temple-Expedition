@@ -1224,8 +1224,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
-     "bytes": 1652916,
-     "sha256": "a7c45ca1ddb26966754f9e723ceea3a84e74d80c410a22ffd8f005b86474d1bf",
+     "bytes": 1703104,
+     "sha256": "5b9889f51f606ea663ea9666d5603f4260f52ec9015d5efeb9e6e74342de37b2",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1236,8 +1236,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8430,
-       "points": 4184
+       "triangles": 8409,
+       "points": 4175
       },
       {
        "material": "fern",
@@ -1252,8 +1252,8 @@
        0.923
       ],
       [
-       0.8763,
-       -0.1749,
+       0.8795,
+       -0.1761,
        1.378
       ]
      ],
@@ -1314,7 +1314,7 @@
       "place": 0,
       "rootKeep": 0.0,
       "rootThick": 0.9,
-      "trunkHighM": 0.44,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.119,
       "carve": [
        "flatDisc",
@@ -1348,8 +1348,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
-     "bytes": 4616476,
-     "sha256": "c2a847e06786bb5d41f7d9e259f4fa834aa7508af53526a30a01e7ecedca7955",
+     "bytes": 4714380,
+     "sha256": "413d04d6d1c71297fecb72394b209df3bfb2261ba53e31ebbeb8a9910cc27b4b",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1360,8 +1360,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25872,
-       "points": 12903
+       "triangles": 25852,
+       "points": 12894
       },
       {
        "material": "fern",
@@ -1376,7 +1376,7 @@
        0.923
       ],
       [
-       0.8793,
+       0.8791,
        -0.176,
        1.378
       ]
@@ -1438,7 +1438,7 @@
       "place": 0,
       "rootKeep": 0.0,
       "rootThick": 0.9,
-      "trunkHighM": 0.44,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.119,
       "carve": [
        "flatDisc",
@@ -1472,8 +1472,8 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
-     "bytes": 8132312,
-     "sha256": "e9e006672e1a744556631e3b6b9aa6c1482ad93c066f9d22cf023b302e9afeb1",
+     "bytes": 8179808,
+     "sha256": "75edffa3e4537f167c02a17bede971ccdbe300389435f591d475e811964eb171",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1484,8 +1484,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 65998,
-       "points": 32964
+       "triangles": 65975,
+       "points": 32955
       },
       {
        "material": "fern",
@@ -1500,8 +1500,8 @@
        0.923
       ],
       [
-       0.8788,
-       -0.1759,
+       0.8792,
+       -0.176,
        1.378
       ]
      ],
@@ -1562,7 +1562,7 @@
       "place": 0,
       "rootKeep": 0.0,
       "rootThick": 0.9,
-      "trunkHighM": 0.44,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.119,
       "carve": [
        "flatDisc",
@@ -1604,7 +1604,7 @@
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
      "bytes": 1736860,
-     "sha256": "14596bbb370bdfe9172a86a049efadd81c31036aa8bf11b93b9b405b0937fd52",
+     "sha256": "bb1f60418c2fdc8dbc29d2c37feb157c9947b0f701fd0be4487008dc69046d5c",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1709,7 +1709,7 @@
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
      "bytes": 4976516,
-     "sha256": "85bd9ed956149b232fdbdff21598e15687bd4813ac0e35c6564460240108274d",
+     "sha256": "ecc25160bb61a82ab39b1f80f8b70c4507db374018d212180c695d9c9eb98326",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1814,7 +1814,7 @@
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
      "bytes": 4976516,
-     "sha256": "85bd9ed956149b232fdbdff21598e15687bd4813ac0e35c6564460240108274d",
+     "sha256": "ecc25160bb61a82ab39b1f80f8b70c4507db374018d212180c695d9c9eb98326",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1923,7 +1923,7 @@
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
      "bytes": 771256,
-     "sha256": "d7ae8ec92e0add749fead1b5aebaaa21551bcf2dbe560143a7b083376bbce0c6",
+     "sha256": "00a7f82be4dfd98ea2a896004f2b0f8c8e1b4a583646e8d26ecd967624375de8",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -2029,7 +2029,7 @@
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
      "bytes": 2217224,
-     "sha256": "2d9842e6b2c5ecec575ad011ab418cf03fc6a97ca69718dce7eb9136856942c5",
+     "sha256": "e28a15f955b0be6acd6a54fa800c024ab9b1d61311e7bcbe2b86e3ee4d78a20b",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -2135,7 +2135,7 @@
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
      "bytes": 2217224,
-     "sha256": "2d9842e6b2c5ecec575ad011ab418cf03fc6a97ca69718dce7eb9136856942c5",
+     "sha256": "e28a15f955b0be6acd6a54fa800c024ab9b1d61311e7bcbe2b86e3ee4d78a20b",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
