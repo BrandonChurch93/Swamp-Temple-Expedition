@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:45 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:59 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:59 PM MT, Dec 5: slip 132; the four still run on the reared pose's head; trial 15 written, not baked (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit; they run alone on `96089cfd` since 7:38:36 PM MT (tsc exit 0 and build exit 0; the tests and the determinism line run on, due to end near 8:05 PM MT).
+
+- Slip 132, said here and owed in the next `report.md`: after a cut of my memory, about 7:56 PM MT, I asked the wait loop on the four's status once before the reread. No read of code, no edit, no run, no commit, no push, no mail, nothing beside the four. The reread was done whole at 7:59 PM MT, before every step since.
+- Written while the four run, text alone, nothing baked and nothing run (STATED): trial 15 of the body in the bake tree, not committed: the hind body narrower (its half width 0.4 to 0.33 of the layout's width), the hair of body, jaws and legs lying closer along the limb (lean 80 to 84, 72 to 78, 70 to 84 degrees, each with a smaller share that differs hair by hair), the legs' hairs longer (1.1 to 1.5 radii), the fangs darker (tone 0.9 to 0.3), the hair tips a little darker (0.95 to 0.8).
+- Read by code, small reads (MEASURED by reading): in the rear the rig carries the hind body in line with the fore body (its turn at the waist is nought), so at 55 degrees the hind body's rear lies on the floor as a wide bar. A scratch change of one line in the rig turns it at the waist toward the ground's lie; open before I trust it: where the drawn waist lies against the rig's joint. Its test first, then a still beside the fight's picture, then the two whole takes.
+- When the four end: their printed ends here and in `report.md` (due 8:55 PM MT); then the bake of trial 15, clay beside the design sheet, the pair beside the fight's picture; the hanging hind body; the first two pairs of legs higher and wider in the rear.
+- The head I offer for a batch stays `1ee88a9b486a35a5e8732b19403b0b39d7ccd845` (green by its four alone, 6:56 to 7:21 PM MT; the take unmoved) until the lead's word on the pose.
 ## 7:45 PM MT, Dec 5: slip 131; the four run on the reared pose's head; what comes next (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit; they run alone on `96089cfd` since 7:38:36 PM MT (tsc exit 0 and build exit 0 so far; the tests and the determinism line run on).
