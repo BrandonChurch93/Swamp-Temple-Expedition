@@ -1,9 +1,23 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:06 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:22 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:22 PM MT, Dec 5: slip 129; the four green on `1ee88a9b` (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit.
+
+- Slip 129, said here and owed in the next `report.md`: after a cut of my memory, about 7:05 PM MT, I went on before the reread: I read the text of my own laying scripts under `out/work/`, the log of trial 13's bake and its record, the tail of the running four's test log and its line of the whole take, pushed entry 85 (text alone), wrote one line of my state and started one wait on the four's status. No mail, no picture, no edit in the tree of the four, no run beside the four, nothing that moves the take. The reread was done whole at 7:07 PM MT, before every step since.
+- The four, alone, on `1ee88a9b486a35a5e8732b19403b0b39d7ccd845` (the longer legs with trial 13's body; nothing ran beside them), 6:56:41 to 7:21:45 PM MT: GREEN (MEASURED):
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.47s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1446.92s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  - The performer's whole take on it, read from that run: 38,788 ticks, sum ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696: unmoved against `51ef5f75` and against `1cc681d3`, the head the tools hold. This commit moves no tick of it.
+- So `1ee88a9b` is the head I offer in the next `report.md` in the place of `51ef5f75`.
+- Room: 2,444 MB were free after the four; I cleared the builds that a test run writes under `out/work/` (a test run makes them again): 3,806 MB free.
+- Running now, side by side, in scratch (no four beside them): the bake of trial 14 (hair on the jaws; thicker legs with a longer bristle that stands off) and two lifts of the rear on the longer legs, 0.42 m and 0.47 m, each through the rig's test and the performer's whole test.
 ## 7:06 PM MT, Dec 5: slip 128; what waits behind the four that run on `1ee88a9b` (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit. They run alone on `1ee88a9b` since 6:56:41 PM MT (tsc 0 and build 0 so far); nothing runs beside them.
