@@ -189,6 +189,8 @@
   "kneeFoot": 1.3,
   "kneeNote": "A knee stands out of the bed beside the foot: kneeRadiusM is its girth under the head, kneeFoot is how much wider it is at the water for a knee as tall as it stands (it widens on into the bed), kneeHeadOfRadius is how long its round head is, in its own radius, kneeLean is how far the head stands off the foot, as a part of the height.",
   "kneeHeadOfRadius": 1.2,
+  "kneesClearOfNote": "Take 111 (Dec 6, 2026): by a trunk's name, boxes [x0, x1, z0, z1] of the world in which no knee of that trunk stands; its draws are made all the same, so that no other number of the trunk changes. The near trunk left of the break: LOOK shows open water with weed between that trunk's foot and the deck's end; ours had a row of knees there that read as posts beside the two torn boards on end (seen in the near pair of take 110). The box is the water between the trunk and the walker's way, from the deck's last run to the first metres of the crossing. Working numbers of the bake.",
+  "kneesClearOf": {"Near trunk left of the break": [[-3.2, 0.0, 35.0, 41.0]]},
   "rootMoss": 0.45,
   "rootMossNote": "How much moss the upper faces of the buttress roots gather over the rest of the trunk (look_builder, Dec 3, 2026, 9:20 AM MT: red can go higher there).",
   "uvRound": 2.4,

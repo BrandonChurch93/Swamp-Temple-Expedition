@@ -558,6 +558,12 @@ def trunk(s, part, rng):
         if in_the_way(kx, kz): continue
         # A knee: a cone that widens down to the water and on into the bed, with a blunt round head; it leans a little and is never straight.
         la = rng.uniform(0, 2 * math.pi); ln = hgt * rng.uniform(*T['kneeLean']); top = WATER_Y + hgt; low = BED_Y - 0.1; head = T['kneeHeadOfRadius'] * r0
+        # Take 111 (trunk.kneesClearOf: by a trunk's name, boxes [x0, x1, z0, z1] of the world): no knee of that trunk stands in such a box (LOOK shows open
+        # water between the near left trunk and the deck's end; ours stood there in a row, like posts). Its draws are made all the same, so that every
+        # number drawn after it is the one of the takes before. Without the key: as before.
+        clear_of = (T.get('kneesClearOf') or {}).get(s['name']) or []; left_out = any(x0 <= kx <= x1 and z0 <= kz <= z1 for x0, x1, z0, z1 in clear_of)
+        if clear_of: print('KNEE', s['name'], 'x', round(kx, 2), 'z', round(kz, 2), 'overWaterM', round(hgt, 2), 'left out' if left_out else 'stands')
+        if left_out: continue
         ys_ = [low + (top - head - low) * i / 8 for i in range(9)] + [top - head * (1 - math.sin(math.pi / 2 * i / 6)) for i in range(1, 7)]
         def knee_c(y): q = clamp((y - low) / (top - low)); return Vector((kx + math.cos(la) * ln * q * q + 0.03 * nz(kx, y * 3, 0), y, kz + math.sin(la) * ln * q * q + 0.03 * nz(0, y * 3, kz)))
         def knee_r(y):
