@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:43 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:52 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:52 PM MT, Dec 5: trial 25 laid in my tree and held back: one near test red (the four have not run on this commit)
+
+- Trial 25 (bones of 1.25 and 1.55 m, `kneeMinDegrees` 10, its body's two files, record, row and recipe) lies in my working tree, not committed and not pushed. Bake branch: `74f35d43`.
+- MEASURED with the whole lay, 10:45 to 10:51 PM MT: the performer's whole take does not move. My tree: 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4`. The batch's tree (`agent/tools-batch53`) with my files, the stance and the three numbers: 39,238 ticks, sum `1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005`; the performer's own whole test 90 green, the four strikes at ticks 20,978 / 21,261 / 21,539 / 21,817, the spider's eyes in his frame at 30 of 30 ticks each. tsc: exit 0.
+- RED, one of the 53 near tests: `tests/creatures/spider-skin.test.ts`, "puts every foot's tip on the rig's tip at every tick of a fight, the knee on the rig's side". As the spider is hurt (ticks 594 to 606 and again from 715 of that test's fight) the knee of the built leg stands up to 0.66 m from the rig's knee; the test's bound is 0.3 m (0.212 m was the most on the bones of 1.1 and 1.15 m). Every foot's tip is on the rig's tip and no joint is in the floor: those lines are green.
+- My reading (STATED, not yet measured): the rig's leg has two bones, the file's three (the foot's part is 0.3 of the lower bone: 0.465 m now, 0.345 m before). Where the body is thrown toward its feet, the two triangles fold differently, and more so with a lower bone much longer than the upper.
+- I do not widen the bound, and I do not push the lay while that test is red. Next: measure which of the two (the foot's share, or the two lengths apart) carries the 0.66 m, and mend it in the bake's rule of the foot or in the lengths; if neither brings it under 0.3 m with the arch kept, trial 25 stays a scratch and the tip stays as pushed.
 ## 10:43 PM MT, Dec 5: trial 25 seen and measured as a drawing alone; the report of 10:55 PM written; slip 142 (the four have not run on this commit)
 
 - Slip 142: after a cut of my memory (about 10:40 PM MT) I went on before reading my brief again. Done before the reread: a wait on a scratch measure; the report of 10:55 PM written and pushed on `agent/creatures-report` (`e4665ade`; text and three scratch stills); the bake branch pushed (`74f35d43`: the bones of 1.25 and 1.55 m and the trials of the hair there; that branch is never merged); the body's record written again from the two baked files (no Blender); a scratch script written. No edit in this branch's tree, no push to this branch, no mail, no picture opened, no four, nothing pushed that moves the take. The reread was done at 10:42 PM MT: no note of the lead later than n3045. The report of 10:55 PM does not say slip 142; the next one does.
