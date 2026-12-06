@@ -304,19 +304,19 @@
     ],
     "of": {
      "jointM": [
-      0.008,
-      0.02
+      0.014,
+      0.034
      ],
      "proudM": [
-      -0.012,
+      -0.03,
       0.008
      ],
      "edgeM": [
-      0.006,
-      0.016
+      0.012,
+      0.032
      ],
-     "leanM": 0.006,
-     "wearM": 0.008
+     "leanM": 0.012,
+     "wearM": 0.014
     },
     "note": "The left wall's face toward the room, and its end at the doorway: the doorway's near side, as S09 shows it."
    },
@@ -340,19 +340,19 @@
     ],
     "of": {
      "jointM": [
-      0.008,
-      0.02
+      0.014,
+      0.034
      ],
      "proudM": [
-      -0.012,
+      -0.03,
       0.008
      ],
      "edgeM": [
-      0.006,
-      0.016
+      0.012,
+      0.032
      ],
-     "leanM": 0.006,
-     "wearM": 0.008
+     "leanM": 0.012,
+     "wearM": 0.014
     },
     "note": "The doorway's far side."
    },
@@ -376,19 +376,19 @@
     ],
     "of": {
      "jointM": [
-      0.008,
-      0.02
+      0.014,
+      0.034
      ],
      "proudM": [
-      -0.012,
+      -0.03,
       0.008
      ],
      "edgeM": [
-      0.006,
-      0.016
+      0.012,
+      0.032
      ],
-     "leanM": 0.006,
-     "wearM": 0.008
+     "leanM": 0.012,
+     "wearM": 0.014
     },
     "note": "The stones over the doorway: their face and their underside."
    },
@@ -396,19 +396,19 @@
     "match": "^Right wall",
     "of": {
      "jointM": [
-      0.008,
-      0.02
+      0.014,
+      0.034
      ],
      "proudM": [
       -0.012,
       0.008
      ],
      "edgeM": [
-      0.006,
-      0.016
+      0.012,
+      0.032
      ],
-     "leanM": 0.006,
-     "wearM": 0.008
+     "leanM": 0.012,
+     "wearM": 0.014
     }
    },
    {
@@ -443,7 +443,8 @@
     "note": "The strip of roof left of the hole, off the room's middle line: slabs seen from below, as the two strips beside it."
    }
   ],
-  "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds. walk_builder's rows, for its 16 solids only; `of` holds tighter joints and flatter faces than the hall's numbers, as S09's large, tight blocks and the side room's take 2 have them. The build's own starting numbers."
+  "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds. walk_builder's rows, for its 16 solids only; `of` holds tighter joints and flatter faces than the hall's numbers, as S09's large, tight blocks and the side room's take 2 have them. The build's own starting numbers.",
+  "facesTake23Note": "Take 23 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; the page's still of take 22 beside S09: `my side walls are flat clean blocks with hair-line joints, where S09's are rough blocks with dark open joints and worn arrises, the same masonry as its back wall`): the left wall's three parts and the right wall take joints of 0.014 to 0.034 (were 0.008 to 0.02), worn edges of 0.012 to 0.032 (were 0.006 to 0.016), on the left wall faces that stand back by up to 0.03 (was 0.012; none farther forward than before: a block stands back from its solid's face or up to it, never past it, so no way is narrower), on the right wall as before (0.012), so that no slit opens behind the rims of its two heads, lean 0.012 and wear 0.014 (were 0.006 and 0.008): about half way to the numbers the back wall is laid with. The kerbs keep theirs. NOT YET BAKED when written."
  },
  "fullTier": "film",
  "tiers": {
@@ -1039,7 +1040,7 @@
      0.1,
      0.13
     ],
-    "inM": 0.02,
+    "inM": 0.04,
     "jambCuts01": [
      0.52
     ],
@@ -1055,7 +1056,7 @@
     },
     "note": "Take 5 (the lead's note n2930, point 5; S09 shows a moulded frame about the doorway at the left): dressing, no thing of the layout. Two bands of worn blocks on each jamb and over the head of the doorway in the left wall: an outer band 0.24 wide and 0.06 proud of the wall's face, an inner one 0.1 wide and 0.11 proud. Each block is built into the file of the wall it lies on (the near part, the part beyond the doorway, the part above it), beside the opening and over it and never in it: the doorway keeps its width and height. Proud of the wall's box by less than `proudM`.",
     "take6Note": "Take 6 (the lead's note n2940, point 5, the flooded room toward S09; gap 3 of the still of take 5: `two bands, without S09's deep moulded steps`): three bands now, 0.30, 0.19 and 0.09 wide and 0.05, 0.09 and 0.13 proud of the wall's face, each step under `proudM`; beside the opening and over it, never in it.",
-    "take23Note": "Take 23 (Dec 6, 2026; the lead's note n3045; the page's still of take 22 beside S09, held near at the doorway: `my jambs are three broad boards cut in three, each piece notched at its ends and bitten at its corners, where S09's frame is one moulding of fine steps that runs unbroken up the jamb and over the head`): four bands in place of three, 0.27, 0.20, 0.13 and 0.06 wide and 0.04, 0.07, 0.10 and 0.13 proud of the wall's face (steps of 0.07 across and 0.03 deep; the proudest under `proudM`); each jamb's band in two stones in place of three (`jambCuts01` 0.52); their worn edges finer (`edgeM` 0.005 to 0.009, was 0.012 to 0.02), so that the joint between two stones is a hair line and the steps keep their arrises; less wear (`wearM` 0.006, was 0.012) and few knocked corners (`chipShare01` 0.06, was 0.5: a corner knocked off was as deep as a band is wide). Beside the opening and over it, never in it. NOT YET BAKED when written."
+    "take23Note": "Take 23 (Dec 6, 2026; the lead's note n3045; the page's still of take 22 beside S09, held near at the doorway: `my jambs are three broad boards cut in three, each piece notched at its ends and bitten at its corners, where S09's frame is one moulding of fine steps that runs unbroken up the jamb and over the head`): four bands in place of three, 0.27, 0.20, 0.13 and 0.06 wide and 0.04, 0.07, 0.10 and 0.13 proud of the wall's face (steps of 0.07 across and 0.03 deep; the proudest under `proudM`); each jamb's band in two stones in place of three (`jambCuts01` 0.52); their worn edges finer (`edgeM` 0.005 to 0.009, was 0.012 to 0.02), so that the joint between two stones is a hair line and the steps keep their arrises; less wear (`wearM` 0.006, was 0.012) and few knocked corners (`chipShare01` 0.06, was 0.5: a corner knocked off was as deep as a band is wide). The bands reach 0.04 into the wall (`inM`, was 0.02), behind the faces of its blocks, which now stand back by up to 0.03. Beside the opening and over it, never in it. NOT YET BAKED when written."
    }
   ],
   "drops": [
