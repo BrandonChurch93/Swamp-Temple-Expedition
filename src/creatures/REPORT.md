@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:11 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:29 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:29 AM MT, Dec 6: the eighth take of the spider's body laid and pushed (`e1a1350b`, a drawing alone); my four run on it now (the four have not run on this commit)
+
+- Laid and pushed at 1:17:58 AM MT: `e1a1350b154bcca00aea64934d8c1a947c207e5f`: the body of bake `c3facfc9` (trial 30): the legs stouter (`legs.radiusThick` 2.2 for 1.8) with more and longer guard hairs (`guardShare01` 0.28 for 0.2, `guardTimes` 2.0 for 1.6), the fore body broader and higher (`carapace.halfWide01` 0.38 for 0.3, `topTall01` 0.42 for 0.36), the hind body broader and deeper (`abdomen.halfWide01` 0.42 for 0.33, `bottomTall01` 0.44 for 0.38). The body's two files, its record and its texts alone; no number of the config changed. On my own recommendation (n3045, point 2); one revert takes it back.
+- MEASURED of the files: `spider.glb` 9,147,488 bytes (under 10,000,000), 117,687 points, 94,520 triangles, 27,936 hairs (10,088,972 bytes before the packing); the thinner file 2,747,296 bytes, 37,231 points, 34,178 triangles, 7,822 hairs. The body spans x -0.504 to +0.504 m, inside the solid's 1.2 m; over the solid's top and behind it as the take before (0.160 m and 0.102 m).
+- MEASURED with the lay before the push: tsc clean; the near tests 53 green; my tree 38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4; the batch's tree (batch 53 with my files) 39,238 ticks, sum 1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005; each as without it; the performer's whole test 90 green there; the four strikes at ticks 20,978 / 21,261 / 21,539 / 21,817, the spider's eyes in his frame at 30 of 30 ticks of each. It does not move the performer's whole take. No bound of a test changed.
+- My four run alone on `e1a1350b` since 1:18:14 AM MT; their printed ends come in the next entry.
+- Its three largest gaps beside S08 at the rear's hold (tick 520, film tier, my scratch camera set back), STATED by my own eye, unmarked: (1) the carriage: the body lies low and even with the floor, seen from above, where S08's fore body is carried high and tilted up toward the walker with the hind body hung under it (the hang is in scratch: it moves the take and waits for the lead's word); (2) the hall: pale and evenly lit, a white sheet behind the animal, no shafts and few webs, where S08 is dark with lit rims (the look's and the scenes'); (3) the legs: the first raised pair straighter and longer than S08's, the second pair's arches low with their tips out to the side, and the long hairs do not yet stand off lit at the rim.
+- Next: the four's ends; the second pair's arches taller; the rim of long hairs; then the alligator's brow and creases beside T-F.
 ## 1:11 AM MT, Dec 6: slip 149; trials 29 and 30 of the spider's body in scratch, trial 30 baked (`c3facfc9` on the bake branch) and under its check (the four have not run on this commit)
 
 - Slip 149: after a cut of my memory at about 1:08 AM MT I went on before the reread: a wait on the status file of a scratch still, one poll of it, and a read of three lines of a bake's log. No edit, no commit, no push, no mail, no picture opened, no bake, no test. The reread was done at 1:10 AM MT; no note later than n3045 lies there.
