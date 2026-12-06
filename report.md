@@ -1,11 +1,11 @@
 # walk_builder: report
 
-Time: 1:54 PM MT, Dec 6, 2026 (clock). Written by the lead's note n3045, in the order of work the lead's note n3047 sets (received 1:00 PM MT; saved word for word; not answered by mail); this branch is never merged anywhere.
+Time: 2:47 PM MT, Dec 6, 2026 (clock). Written by the lead's note n3045, in the order of work the lead's note n3047 sets (received 1:00 PM MT; saved word for word; not answered by mail); this branch is never merged anywhere.
 
 Head: `agent/walk-rooms` at `c02c9e3c` (holds `main` `a6cf8183`; side room take 38, flooded take 35). Bake branch `agent/walk-rooms-bake` at `a71a4a01` (it imports `bpy`; it goes nowhere).
 
 Green or red, by which lines (MEASURED on this machine, one four at a time, nothing beside it):
-- `c02c9e3c` (side room take 38, flooded take 35; holds `main` `a6cf8183`): no four of its own yet; tsc 0 and my two rooms' tests (52 of 52) pass on its hand-in `f2756ce9` (1:32 PM MT), before the two merges of `main` that lie over it. Its four runs alone after this report.
+- `c02c9e3c` (side room take 38, flooded take 35; holds `main` `a6cf8183`): GREEN. Four 1:55 to 2:42 PM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0.
 - `7565affe` (side room take 37, flooded take 34; holds `main` `8a945818`): GREEN. Four 12:17 to 1:02 PM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0.
 - `7d635d28` (side room take 36, flooded take 33; holds `main` `237941d1`): GREEN. Four 10:48 to 11:33 AM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0.
 - `02f7b8c3`, `2e321a06`, `373bd416`, `90be28d8` (side room takes 34 and 35, flooded takes 31 and 32, their stills' gap lines): no four of their own; tsc 0 and my two rooms' tests pass on each hand-in. They lie under `7d635d28`.
@@ -19,9 +19,14 @@ Green or red, by which lines (MEASURED on this machine, one four at a time, noth
 - `4c50f69f`: GREEN (9:07 to 9:50 PM MT, Dec 5); it stands in the tools' batch 57 (STATED by the tools).
 - `8651aa6d` to `0d84dcf0` (side room takes 28 and 29, flooded takes 24 and 25, their stills and gap lines): no four of their own; tsc 0 and the two rooms' tests pass on each. Take 24 holds a fault of mine that take 25 takes back, so none of them is offered.
 
-FOR THE BATCH: `7565affe` if the lead's word on ask 8 is yes (it is green by its four and holds the second entry of `units.flooded.build.leavesM`, as every head of mine since `64bb7fa7`); without that word: none. `c02c9e3c` has no four yet.
+FOR THE BATCH: `c02c9e3c` if the lead's word on ask 8 is yes (it is green by its four and holds the second entry of `units.flooded.build.leavesM`, as every head of mine since `64bb7fa7`); without that word: none.
 
-Done since the report of 12:16 PM MT, by the six lines of n3047, worst first:
+Done since the report of 1:54 PM MT, and under it what that report held (the six lines of n3047, worst first):
+1. The four alone on `c02c9e3c`: GREEN (above). It holds side room take 38 and flooded take 35, their stills' gap lines and small copies.
+2. While the four ran (text alone, on the bake branch's tree, nothing baked): the next takes were written, by what the stills of 1:54 PM MT showed beside S11 and S09. Side room take 39: a longer trunk (take 38's was 1.8 skulls long where S11's is near 2.7, which read as a doll's) and shoulders 0.02 m wider apart; a jacket broader than the cage, so that its two fronts lie broad beside the ribs and carry their pockets and flaps toward the judged eye; the cage a barrel of its own before the jacket's round (n3047 line 2: `S11's cage is round and deep`); a flat turned-down collar with a point at each front in the place of the roll; fewer, rounder folds on sleeves and trouser legs. Flooded take 36: the side walls' hewn skin over the whole wall, deeper and darker in its hollows, more and darker streaks, stones less even; the near head turned less toward the judged eye, as S09's stands nearer its side.
+3. Since the four ended (2:42 PM MT): the first working look in the modelling program of side room take 39. By my eye beside S11: he reads as a grown man now, the fronts and their pockets are seen, the ribs stand before the jacket; but the folds of this first trial were too faint (sleeves and legs smooth again), and a front's pieces show as square steps at his right side. Both are being mended now; nothing of take 39 is handed in yet, so the pictures here are still the page's stills of take 38 and take 35.
+
+What the report of 1:54 PM MT held:
 1. The four alone on `7565affe`: GREEN (above).
 2. n3047 line 1, the skeleton's cloth (side room take 38, bake `a71a4a01`): his sleeves and trouser legs lie on the bone and hang under it, flatter than wide, and are crumpled in narrow sharp-topped ridges that wind round the limb; they keep clear of the bone and of a joint's knob; a dark rim runs round each sewn piece of the jacket. Still open of line 1: the jacket's body is a smooth shell, and its collar and pockets are hard to read at the judged eye's distance; the torn hems are as they were.
 3. n3047 line 2, the bones: the ribs slope down from the breastbone on a deeper chest; the skull has two eye hollows with a bridge of bone between them (before, the two ran into one dark band), a stronger brow, rough bone, darker stains with harder edges, and is turned farther toward the judged eye so that both hollows face it, as S11's do. Its seams are not to be seen from the judged eye.
@@ -53,9 +58,8 @@ Worst now, by name (beside S09, S10, S11, unmarked):
 4. S10, the fallen heads: no frame of the page (`views["flooded.under"]` is no key of the config in my tree). In working looks the toppled head's face is still hard to read under its roots.
 
 What comes next:
-- The four alone on `c02c9e3c`.
-- Then by n3047's lines, worst first, as the stills of this report show them: (line 1) the cloth: fewer, longer creases and a smooth outline, so that it reads as thin cloth and not as lumps; the jacket's body in folds, a thin collar, pockets that are read; (line 2) a round rib cage with a breastbone before it and the spine behind, the skull stained; (line 4) the side walls' hewn skin and streaks strong enough to be found in the page; (line 6) the near head's eyes narrow under lids, its planes sharper; (line 3) web veils between the threads; (line 5) the door frame's stones darker and worn.
-- Then my own list: the passage's walls and jambs; the toppled head's face beside S10; the lantern.
+- Side room take 39 to its hand-in (folds between take 38's ridges and this trial's smooth; the fronts' steps; then the skull's stains and the webs' haze), then flooded take 36 (side walls, near head), each by working looks beside its picture; then stills of both, alone, and their gap lines; then the four alone on that head.
+- By n3047's lines, worst first, as before; then my own list: the passage's walls and jambs; the toppled head's face beside S10; the lantern.
 - Next report: 4:55 PM MT.
 
 Asks, one line each, with my recommendation:
