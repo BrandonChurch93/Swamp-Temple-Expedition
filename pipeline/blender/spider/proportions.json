@@ -41,7 +41,7 @@
     "rings": 9, "around": 12, "bandRadii": 1.0, "bandMost01": 0.2, "capInside01": 0.3,
     "sideNames": ["left", "right"],
     "footNote": "The lead's note of Dec 3, 2026, 10:50 AM MT: three bones a leg, the foot's part set by rule. The rule: the foot's part is footLong01 of the config's lower leg long and stands footSteepDeg steep to the floor over the foot, leaning in toward the hip; the knee is then found between the hip and the ankle as the rig finds it, with the thigh and what is left of the lower leg. shin01 and foot01: the radius along the shin and along the foot's part, as upper01. lower01 stays for the feelers. The builder's starting numbers, by eye beside the sheet.",
-    "footLong01": 0.4, "footSteepDeg": 70,
+    "footLong01": 0.3, "footSteepDeg": 70,
     "shin01": [[0, 0.8], [0.06, 0.76], [0.3, 0.64], [0.7, 0.48], [0.88, 0.36], [0.95, 0.42], [1, 0.48]],
     "foot01": [[0, 0.48], [0.08, 0.44], [0.6, 0.32], [0.86, 0.26], [0.95, 0.2], [1, 0.1]]
   },
