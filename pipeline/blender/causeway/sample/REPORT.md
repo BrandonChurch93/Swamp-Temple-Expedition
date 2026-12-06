@@ -1017,3 +1017,19 @@ The looks: `looks/far-standing-heads-with-their-stumps-over-without-them-working
 SEEN, in plain words. Better: neither far head ends in a point; the far left one is round under its roots, the far right one ends at its band, as in `S04`. A low knot of the trunk's foot is left on each crown (seen in the grey look, hardly in the frame). Still wrong in this part of the frame, most of it not in my folders: no open water (the layout's, above); the far heads are near black where the picture's are a lit grey-brown with faces that read (the stone's row and the light are the look's); the fallen heads are small, half hidden and in shade; a curtain of red-brown stems stands across the way where the picture is open to the gate; grey boxes stand where the picture has the gate's front.
 
 The four on `5fbfe421` runs since 6:22 PM MT; the sample's tests (27 files, 298 tests), `tsc` and the build are green on it.
+
+## Where the heads stand beside `S04` by the number, and what is furthest now (written 6:23 PM MT, Dec 5; by hero_second_builder; text alone, written while the four ran on `5fbfe421`)
+
+MEASURED in the working frame of 6:22 PM MT (film tier, `causeway.test`, from the camera of `S04`) and in `S04`, each in a window round the head that I set by eye (so the windows are STATED; nothing is drawn on either picture), of 255: darkest tenth, median, lightest tenth; then the mean colour.
+
+| the head | ours | `S04` |
+|---|---|---|
+| near left, its face | 19, 28, 49; 32 34 26 | 12, 34, 70; 41 42 34 |
+| near right, its face | 20, 31, 58; 36 39 31 | 10, 27, 62; 36 36 29 |
+| far left | 26, 38, 67; 50 49 38 | 25, 81, 183; 100 98 88 |
+| far right | 21, 34, 57; 39 41 32 | 23, 80, 167; 101 95 81 |
+| right fallen head, where it shows | 29, 47, 62; 51 50 39 | 55, 76, 155 |
+
+What it says (STATED from the table): the two near heads stand about where the picture has them. The far end of the causeway is the gap: the far heads and the fallen heads have a median near half of the picture's and a lightest tenth near a third of it. In the picture they stand in lit haze; ours stand in clear, dark air. The stone's row is one for near and far heads, so this is air and light over the far end, which are the look's; sent to `look_builder` in one line at 6:23 PM MT.
+
+What is furthest from `S04` in my own area now, worst first: (1) the two fallen heads: small, half hidden by the wing, the kerb and the near plinth, in shade, and no water seen round them (the layout's water lies 1.2 m under the deck; the what-if above); (2) the far heads: near black where the picture's are lit, their faces do not read (the look's air and light); (3) a low knot of the trunk's foot left on the near right head's disc and on each far head's crown, and one root down the disc's edge; (4) the near right head's rods are dark and thin beside the picture's pale bars.
