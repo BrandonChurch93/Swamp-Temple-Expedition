@@ -1,0 +1,8 @@
+Boardwalk, the boards: take 102, dead leaves on the decks (deck.litter in shapes.json; deck_litter in build.py, commit fdf0a119).
+
+State when this was written (Dec 5, 2026, 7:47 PM MT, clock): NOT RUN. The four ran on agent/scenes-near-logrun 6c60a46c until 7:41 PM MT; its one red file runs alone now; the bake waits for it (two jobs at once at most on this machine, the lead's note n3046).
+
+What the take is to show at boardwalk.look beside LOOK: leaves in drifts on the boards, none at a board's ends, none on a snapped end.
+What is checked by code after it: the three deck files changed and no other; their rows name leaf-litter; the deck's own test of the points' moss and wet still holds (a leaf's points are neither mossy nor bare by its bounds).
+
+The look in words follows here once the take is seen.
