@@ -506,6 +506,8 @@ def things():
                 DR = K.get('drips')
                 for _ in range(DR['count'] if DR else 0):
                     q = spoke(wr.randrange(m), wr.uniform(0.3, 1.0)); ln = wr.uniform(*DR['longM']); sd = w_unit(hub, q); sd = w_unit((0.0, 0.0, 0.0), (sd[0], 0.0, sd[2])) if abs(sd[1]) < 0.95 else [1.0, 0.0, 0.0]; n_ = 3; pv = q
+                    ln = min(ln, q[1] - (s['centre'][1] - s['size'][1] / 2 + 0.01))   # no thread hangs under its thing's box (the floor)
+                    if ln < 0.01: continue
                     for c in range(1, n_ + 1):
                         nx = (q[0] + DR.get('driftM', 0.0) * wr.uniform(-1.0, 1.0) * c / n_, q[1] - ln * c / n_, q[2]); strip(pv, nx, sd, sd); pv = nx
             else:
