@@ -228,14 +228,16 @@ void main() {
   vec3 refl = texture(tMirror, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
   // The light on the water: the daylight the room throws back, whole, and of each shaft whose cone the place lies
   // in (the cone as the light itself has it: whole inside its inner angle, none outside its outer one, by how
-  // steeply it falls) the share the look file gives the sun's own light in the water: stained water swallows a beam.
+  // steeply it falls) the share the look file gives a shaft's own light in a room's water (roomSiltSun01).
   vec3 light = uSoft;
   for (int i = 0; i < ${cones}; i++) {
     vec3 d = normalize(vWorld - uConeAt[i].xyz);
     light += uConeLight[i] * (uDeepSun * smoothstep(uConeAt[i].w, uConeTo[i].w, dot(d, uConeTo[i].xyz)) * max(-d.y, 0.0));
   }
-  // What the water gives back of it, as the swamp's water does: its own dark colour as a share of the light on
-  // it, spread as a matte surface spreads it (the share of a half sphere: one over pi), less where the bed shows through.
+  // What the water gives back of it: water that stands under a roof holds silt, and the silt's own colour
+  // (roomSiltColour, apart from the swamp's dark water) is the share of the light on it that comes back, spread as a
+  // matte surface spreads it (the share of a half sphere: one over pi), less where the bed shows through. The eye
+  // sees down through that silt no farther than roomSightM (uSee.y), so a bed a metre down is a shade, not a floor.
   float kept = (through.r + through.g + through.b) / 3.0;
   gl_FragColor = vec4(refl * fres + uDeep * light * (0.3183098862 * (1.0 - fres) * (1.0 - kept)), 1.0);
 }
@@ -249,7 +251,7 @@ export function poolHue(deep: readonly number[]): [number, number, number] {
 /** The share of what lies under the water that comes through to an eye straight over it, red, green and blue: the shader's own sum at a square look. */
 export function poolThrough(water: LookNumbers['water'], depthM: number): [number, number, number] {
   const hue = poolHue(water.deepColour);
-  const fade = Math.exp(-depthM / water.murkSightM);
+  const fade = Math.exp(-depthM / water.roomSightM);
   return [hue[0] ** (depthM / water.seeIntoM) * fade, hue[1] ** (depthM / water.seeIntoM) * fade, hue[2] ** (depthM / water.seeIntoM) * fade];
 }
 
@@ -289,7 +291,7 @@ export class RoomWater {
     const hue = poolHue(w.deepColour);
     const shared = {
       tMirror: { value: null as THREE.Texture | null }, uResolution: { value: new THREE.Vector2(1, 1) },
-      uDeep: { value: new THREE.Vector3(w.deepColour[0], w.deepColour[1], w.deepColour[2]) }, uHue: { value: new THREE.Vector3(hue[0], hue[1], hue[2]) },
+      uDeep: { value: new THREE.Vector3(w.roomSiltColour[0], w.roomSiltColour[1], w.roomSiltColour[2]) }, uHue: { value: new THREE.Vector3(hue[0], hue[1], hue[2]) },
       uFresnel: { value: new THREE.Vector2(w.fresnelFloor01, w.fresnelPower) }, uBend: { value: new THREE.Vector2(w.rippleBend, w.bendFadePerM) },
       // The slope of a swell, its turn for each metre (the longest of the file's ripples), its speed (the slowest), and the time.
       uRipple: { value: new THREE.Vector4(w.rippleSlope, (2 * Math.PI) / w.rippleLengthM[1], w.rippleSpeedMps[0], 0) },
@@ -303,11 +305,11 @@ export class RoomWater {
       uFade: { value: new THREE.Vector2(...w.rippleFade) },
       // Under the surface: the length of water that lays its hue on a thing once, the length of sight in it, the
       // depth of the bed, and the square of the sine of the window's edge.
-      uSee: { value: new THREE.Vector4(1 / w.seeIntoM, 1 / w.murkSightM, 0, 1 - w.underWindowCos * w.underWindowCos) },
+      uSee: { value: new THREE.Vector4(1 / w.seeIntoM, 1 / w.roomSightM, 0, 1 - w.underWindowCos * w.underWindowCos) },
       // The room's light at the sample: each cone's place and the cosine of its outer angle, its way and the cosine
       // of its inner angle, its light; and the daylight the room throws back from above.
       uConeAt: { value: four() }, uConeTo: { value: four() }, uConeLight: { value: Array.from({ length: this.cones }, () => new THREE.Vector3()) },
-      uSoft: { value: new THREE.Vector3() }, uDeepSun: { value: w.deepSun01 },
+      uSoft: { value: new THREE.Vector3() }, uDeepSun: { value: w.roomSiltSun01 },
       // From under the surface: the cosine of the window's edge and its softness, the share of the light above
       // that shows in the window, the share of the murk the surface mirrors; and the murk's own light.
       uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: new THREE.Vector3() },

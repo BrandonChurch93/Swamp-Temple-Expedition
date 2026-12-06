@@ -169,13 +169,21 @@ describe('what the water lets through', () => {
     expect(poolHue([0, 0, 0])).toEqual([1, 1, 1]);
   });
 
-  it('at the room\'s own depth shows the bed in amber: most of the red, less of the green, little of the blue, and none of it brighter than it lies', () => {
+  it('at the room\'s own depth shows the bed as an amber shade through the silt, no floor: under a third of its red, less of the green, little of the blue', () => {
     const depth = room.waterY - room.bedY;
     const [r, g, b] = poolThrough(w, depth);
-    expect(r).toBeLessThanOrEqual(1);
-    expect(r).toBeGreaterThan(0.5);
+    // Restated on Dec 6, 2026: this line held most of the red through (over a half), and at flooded.test beside S09
+    // the bed then stood through the water as an orange tiled floor. Water under a roof holds silt (roomSightM).
+    expect(r).toBeLessThan(1 / 3);
+    expect(r).toBeGreaterThan(0.05);
+    expect(r).toBeCloseTo(Math.exp(-depth / w.roomSightM) * poolHue(w.deepColour)[0] ** (depth / w.seeIntoM), 12);
     expect(g).toBeLessThan(r);
     expect(b).toBeLessThan(g / 2);
+    // The eye sees down through a room's silt less far than through the swamp's murk, and less far than the room's water is deep here.
+    expect(w.roomSightM).toBeGreaterThan(0);
+    expect(w.roomSightM).toBeLessThan(w.murkSightM);
+    expect(w.roomSightM).toBeLessThan(depth);
+    expect(w.roomSightM).toBeGreaterThan(depth / 3);
     // No water, nothing taken; deeper water, less through.
     expect(poolThrough(w, 0)).toEqual([1, 1, 1]);
     const deeper = poolThrough(w, 2 * depth);
@@ -199,9 +207,9 @@ describe('what the water lets through', () => {
     const u = water.over.uniforms;
     expect((u.uFresnel.value as THREE.Vector2).toArray()).toEqual([w.fresnelFloor01, w.fresnelPower]);
     expect((u.uHue.value as THREE.Vector3).toArray()).toEqual(poolHue(w.deepColour));
-    expect((u.uDeep.value as THREE.Vector3).toArray()).toEqual([...w.deepColour]);
+    expect((u.uDeep.value as THREE.Vector3).toArray()).toEqual([...w.roomSiltColour]);
     expect((u.uSee.value as THREE.Vector4).x).toBeCloseTo(1 / w.seeIntoM, 9);
-    expect((u.uSee.value as THREE.Vector4).y).toBeCloseTo(1 / w.murkSightM, 9);
+    expect((u.uSee.value as THREE.Vector4).y).toBeCloseTo(1 / w.roomSightM, 9);
     expect((u.uSee.value as THREE.Vector4).w).toBeCloseTo(1 - w.underWindowCos ** 2, 9);
     expect((u.uRipple.value as THREE.Vector4).x).toBe(w.rippleSlope);
     // The two sheets read the same numbers: one set of uniforms but for which of the two each is.
@@ -465,9 +473,19 @@ describe('a sample of a room that holds water', () => {
     expect(coneLight[0].toArray()).toEqual([2, 1, 0.5]);
     expect(coneLight[1].toArray()).toEqual([0, 0, 0]);
     expect((u.uSoft.value as THREE.Vector3).toArray()).toEqual([0.125, 0.25, 0.5]);
-    // Of a shaft's light the water gives back the share the look file gives the sun's own light in it.
-    expect(u.uDeepSun.value).toBe(look.water.deepSun01);
-    expect(look.water.deepSun01).toBeLessThan(1);
+    // Of a shaft's light a room's water gives back the share the look file gives it (its silt lights up under a beam),
+    // more than the swamp's black water gives back of the sun, and never the whole of it.
+    expect(u.uDeepSun.value).toBe(look.water.roomSiltSun01);
+    expect(look.water.roomSiltSun01).toBeLessThan(0.6);
+    expect(look.water.roomSiltSun01).toBeGreaterThan(look.water.deepSun01);
+    // The silt's colour: an amber brown (red over green over blue), lighter than the swamp's black water in each
+    // number, and dark still: it gives back under a tenth of the light on it.
+    const silt = look.water.roomSiltColour;
+    expect(silt[0]).toBeGreaterThan(silt[1]);
+    expect(silt[1]).toBeGreaterThan(silt[2]);
+    for (let k = 0; k < 3; k += 1) expect(silt[k]).toBeGreaterThan(look.water.deepColour[k]);
+    expect(Math.max(...silt)).toBeLessThan(0.1);
+    expect(silt[2] / silt[0]).toBeGreaterThan(0.25);
     expect((u.uSee.value as THREE.Vector4).z).toBeCloseTo(room.waterY - room.bedY, 9);
     expect((u.uResolution.value as THREE.Vector2).toArray()).toEqual([64, 36]);
     expect((u.uRipple.value as THREE.Vector4).w).toBe(2.5);
