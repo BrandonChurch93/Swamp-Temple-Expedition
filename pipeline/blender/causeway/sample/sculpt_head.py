@@ -349,6 +349,7 @@ def main():
     elif a.stone:
         with open(os.path.join(a.repo, "config", "showcase.json")) as f:
             floors = json.load(f)["units"][os.path.basename(os.path.dirname(HERE))]["build"]["kinds"]["floors"]
+        N.j["stoneWalked"] = solid["kind"] in floors  # the bake lays less moss where feet go (bake.py)
         g = stone.build(N, (W, H, D), vox, seed=seed, walked=solid["kind"] in floors)  # a floor of the walk is trodden
     else:
         g = build_at(N, (W, H, D), vox, upto=a.upto, seed=seed)
@@ -369,8 +370,23 @@ def main():
             kept = int(round(kept * N("plinthKeptShare")))
         if a.stone:  # so is a floor or a wall
             kept = int(round(kept * N("stoneKeptShare")))
-        lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=None if a.plinth or a.stone else bake.away_from_the_walker(N, co, g.y0), N=N)
-        bake.unwrap(lo, N)
+        hidden_of = None
+        if a.stone and "stoneHidden" in N.n:  # what lies against another floor, wall or plinth is never seen: thinned first, and small on the sheet
+            import hidden
+            hidden_of = hidden.rule(a.repo, os.path.basename(os.path.dirname(HERE)), N, solid, (W, H, D))
+            lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=hidden_of(co).astype(np.float64), N=N, factor=N("stoneHidden")[2])
+        else:
+            lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=None if a.plinth or a.stone else bake.away_from_the_walker(N, co, g.y0), N=N)
+        if a.stone:  # the lighter mesh never passes the layout's box either: the thinning moves a point a little, most where the field's cell is coarse
+            cs = np.empty(len(lo.data.vertices) * 3, np.float32)
+            lo.data.vertices.foreach_get("co", cs)
+            cs = np.clip(cs.reshape(-1, 3), (-W / 2, -D / 2, 0.0), (W / 2, D / 2, H)).astype(np.float32)
+            lo.data.vertices.foreach_set("co", cs.ravel())
+            lo.data.update()
+        if hidden_of is not None:
+            print(hidden.sheet(lo, N, hidden_of, bake.unwrap))
+        else:
+            bake.unwrap(lo, N)
         print("STONE'S SHEET " + bake.uv_report(lo))
         print("LIGHTER triangles %d verts %d, unwrapped, in %.1fs; on the walker's side, in front and behind: %.3f of them" % (len(lo.data.polygons), len(lo.data.vertices), time.time() - t, bake.share_near(N, lo, g.y0)))
         mat, paths = bake.bake(N, ob, lo, a.out, a.name)

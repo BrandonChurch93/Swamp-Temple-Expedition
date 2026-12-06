@@ -17,7 +17,7 @@ def away_from_the_walker(N, co, y0):
     return np.clip((c0 - np.cos(a)) / (c0 - c1), 0.0, 1.0)
 
 
-def lighter_copy(hi, target_tris, name, tiny, away=None, N=None, which=0):
+def lighter_copy(hi, target_tris, name, tiny, away=None, N=None, which=0, factor=None):
     """The lighter mesh of the file. away: for each point of hi, 0 to 1; where it is high the mesh is thinned first (the far side of the head)."""
     tris = sum(len(p.vertices) - 2 for p in hi.data.polygons)
     mod = hi.modifiers.new("lighter", "DECIMATE")
@@ -25,7 +25,7 @@ def lighter_copy(hi, target_tris, name, tiny, away=None, N=None, which=0):
     vg = None
     if away is not None:
         steps, least = N("thinAway")[3:5]  # in how many steps of weight the far side is told from the near one (a count), and the weight of a point on the walker's side (a point of weight 0 is never thinned at all)
-        factor = N("thinAwayFactor")[which]  # how hard the far side is thinned before the near one (the thinning's own factor): the stone's, the roots'
+        factor = N("thinAwayFactor")[which] if factor is None else factor  # a stone floor or wall names its own (hidden.py); how hard the far side is thinned before the near one (the thinning's own factor): the stone's, the roots'
         steps = int(steps)
         vg = hi.vertex_groups.new(name="away")
         q = np.round(np.clip(away, 0.0, 1.0) * steps).astype(np.int64)
@@ -172,7 +172,7 @@ def detail_material(N, name="sculpt-detail"):
         cn.inputs["Detail"].default_value = 1.0
         links.new(tc.outputs["Object"], cn.inputs["Vector"])
         cluster = math_("ADD", math_("MULTIPLY", math_("SUBTRACT", 1.0, ramp(cn.outputs["Fac"], c_lo, c_hi)), c_most - c_least), c_least)
-    for scale, radius, keep, depth in N("pits"):
+    for scale, radius, keep, depth in N("stonePits" if N.j.get("stone") and "stonePits" in N.n else "pits"):  # a floor or a wall is dressed stone, pitted finer than a carved head
         v = nodes.new("ShaderNodeTexVoronoi")
         v.voronoi_dimensions = "3D"
         v.feature = "F1"
@@ -429,6 +429,8 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         moss = np.clip(up + N("mossInHollow") * (1.0 - open_) + N("mossPatch") * patch - N("mossLess") * (1.0 - hu) + high, 0, 1)
     else:
         high = mh[0] * np.clip(spread - begin, 0.0, 1.0) * np.clip((co[:, 2] / H - mh[1]) / (1.0 - mh[1]), 0.0, 1.0)
+        if N.j.get("stone") and "stoneMossHigh" in N.n:  # a stone floor or wall keeps a share of those patches: a small one where the walker treads, a larger one on a wall or a kerb
+            high = high * N("stoneMossHigh")[0 if N.j.get("stoneWalked") else 1]
         moss = np.clip(up + N("mossInHollow") * (1.0 - open_) + N("mossPatch") * patch - N("mossLess") * (1.0 - co[:, 2] / H) + high, 0, 1)
     # wet: streaks that run down the upright faces from the ledges, by the angle round the head
     ang = np.arctan2(co[:, 0], -co[:, 1])
@@ -465,19 +467,20 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         # the moss and the wet keep the shape's own measure.
         bs = N("browShade")  # the reach in metres, the steps of a way, how dark a point with every way shut is, the lift off the skin in metres, then the angles up in degrees
         reach, steps, dark, lift = float(bs[0]), int(bs[1]), float(bs[2]), float(bs[3])
-        flat = no.copy()
-        flat[:, 2] = 0.0
+        sky = way_up if lies and N.j.get("browShadeAsItLies") else np.array([0.0, 0.0, 1.0])  # a fallen head is shaded from the sky over it as it lies, where its data says so; else from its own crown, as it was carved
+        flat = no - np.outer(no @ sky, sky)
         ln = np.linalg.norm(flat, axis=1, keepdims=True)
         flat = np.where(ln > 1e-6, flat / np.maximum(ln, 1e-6), 0.0)
         shut = np.zeros(nv)
         for a in bs[4:]:
-            way = flat * math.cos(math.radians(a))
-            way[:, 2] = math.sin(math.radians(a))
+            way = flat * math.cos(math.radians(a)) + sky[None, :] * math.sin(math.radians(a))
             hit = np.zeros(nv, bool)
             for step in np.linspace(reach / steps, reach, steps):
                 hit |= sample_field(g, co + no * lift + way * step) < 0.0
             shut += hit
         lit = 1.0 - dark * shut / len(bs[4:])
+    if N.j.get("stone") and "stoneUprightShade" in N.n:  # an upright face of a floor or a wall sees half the sky: a riser stands darker than its tread
+        lit = lit * (1.0 - N("stoneUprightShade") * upright)
     col = np.stack([moss, wet, open_ * (1.0 - marks) * lit, np.ones(nv)], 1).astype(np.float32)
     ca = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
     ca.data.foreach_set("color", col.ravel())
