@@ -47,19 +47,19 @@
    "part": "logrun.left-wall",
    "file": "logrun-left-wall.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "log-run-wall-stone"
    ],
    "triangles": 35100,
-   "bytes": 1468776
+   "bytes": 1468772
   },
   {
    "part": "logrun.right-wall",
    "file": "logrun-right-wall.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "log-run-wall-stone"
    ],
    "triangles": 35105,
-   "bytes": 1476592
+   "bytes": 1476588
   },
   {
    "part": "logrun.roof-slabs-far",
