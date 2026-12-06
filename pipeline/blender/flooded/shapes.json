@@ -701,14 +701,14 @@
       "mouthTall01": 0.022,
       "lips01": 0.1,
       "chin01": 0.14,
-      "nose01": 0.2,
+      "nose01": 0.13,
       "noseWide01": 0.16,
       "brow01": 0.1,
       "browWide01": 0.36,
       "socket01": 0.18,
       "lid01": 0.2,
       "cheek01": 0.06,
-      "noseUnder01": 0.05,
+      "noseUnder01": 0.08,
       "seam01": 0.12,
       "seamTall01": 0.018,
       "browTall01": 0.09,
@@ -718,7 +718,14 @@
       "lipsWide": 0.65,
       "mouthWide01": 0.14,
       "bridge01": 0.08,
-      "edgeOn": 3.0
+      "edgeOn": 3.0,
+      "noseTip": {
+       "by01": 0.09,
+       "wide01": 0.1,
+       "at01": -0.17,
+       "tall01": 0.085
+      },
+      "browArch01": 0.05
      },
      "crackM": 0.006,
      "cracksOver01": 0.3,
@@ -730,7 +737,8 @@
       "shade01": 0.4,
       "pale01": 0.25
      },
-     "take30Note": "Take 30 (Dec 6, 2026, by toned working looks in the modelling program held beside the same cut of S09, unmarked; rounds a to g): the head turned 18 degrees (26 before), 180 by 180 cuts, the fine tone 0.1; `carve` darkens the hollows and pales the ridges point by point; the nose 0.2 with a bridge of 0.08 and wings of 0.16, the brow 0.1, the sockets 0.18; `edgeOn` 3 lets the features fade toward the outline (a crease ran along the whole jaw at 8); the ear narrower (10 degrees, 0.022 m, rim 0.15); the neck in 8 rings from inside the head down and a little into the wall (0.06 m long under the chin, radius 0.19 m, ending at 0.8 of it, shut below), what of it lies in the wall not drawn, its tone 0.6 of the stone's and its skin 0.7 open: half a short dark neck with a broken edge on the wall, where rounds a to f showed a pale pipe, then a pale tongue flat on the wall. Still wrong beside S09 in the last look: the nose is a long pointed beak with a flat underside where S09's is shorter with a round tip and wings; the brow is one straight ledge; the lids are pale slits; no moss on the crown."
+     "take30Note": "Take 30 (Dec 6, 2026, by toned working looks in the modelling program held beside the same cut of S09, unmarked; rounds a to g): the head turned 18 degrees (26 before), 180 by 180 cuts, the fine tone 0.1; `carve` darkens the hollows and pales the ridges point by point; the nose 0.2 with a bridge of 0.08 and wings of 0.16, the brow 0.1, the sockets 0.18; `edgeOn` 3 lets the features fade toward the outline (a crease ran along the whole jaw at 8); the ear narrower (10 degrees, 0.022 m, rim 0.15); the neck in 8 rings from inside the head down and a little into the wall (0.06 m long under the chin, radius 0.19 m, ending at 0.8 of it, shut below), what of it lies in the wall not drawn, its tone 0.6 of the stone's and its skin 0.7 open: half a short dark neck with a broken edge on the wall, where rounds a to f showed a pale pipe, then a pale tongue flat on the wall. Still wrong beside S09 in the last look: the nose is a long pointed beak with a flat underside where S09's is shorter with a round tip and wings; the brow is one straight ledge; the lids are pale slits; no moss on the crown.",
+     "take31Note": "Take 31 (Dec 6, 2026, text before a look; for the last working look of take 30 beside S09: `the nose is a long pointed beak with a flat underside`, `the brow is one straight ledge`): the nose's ridge lower (`nose01` 0.2 to 0.13) with a round ball at its tip above its foot (`noseTip`, a new optional key of `relief`) and a softer underside (`noseUnder01` 0.05 to 0.08); the brow arched over each eye (`browArch01` 0.05, a new optional key, default 0)."
     },
     "endsTake21": [
      {

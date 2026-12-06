@@ -1215,8 +1215,8 @@
       "to01": 0.99,
       "fromDeg": 60,
       "toDeg": 76,
-      "rollM": 0.03,
-      "proudM": 0.012
+      "rollM": 0.045,
+      "proudM": 0.03
      },
      "pockets": [
       {
@@ -1224,28 +1224,28 @@
        "to01": 0.72,
        "fromDeg": 78,
        "toDeg": 100,
-       "proudM": 0.012
+       "proudM": 0.024
       },
       {
        "from01": 0.69,
        "to01": 0.76,
        "fromDeg": 77,
        "toDeg": 101,
-       "proudM": 0.022
+       "proudM": 0.044
       },
       {
        "from01": 0.1,
        "to01": 0.3,
        "fromDeg": 76,
        "toDeg": 102,
-       "proudM": 0.012
+       "proudM": 0.024
       }
      ],
      "collar": {
       "at01": 1.05,
       "dip01": 0.07,
       "halfDeg": 150,
-      "M": 0.018
+      "M": 0.03
      },
      "note": "Take 15 (the working look of take 14 beside S11: `a doll's smooth trunk with a panel of ribs`): the open jacket as S11 has it: on either side of the opening a front turned back (from fromDeg to toDeg to either side of the breast's middle, standing rollM at its rolled edge and proudM at its outer one), a breast pocket with its flap and a lower pocket (each a piece standing proudM), and the collar, a roll round the neck from the back to either side of the opening that dips toward the breast. Shares of the line from pelvis to chest; degrees round the body; metres. By eye beside S11, unmarked.",
      "skirt": {
@@ -1413,7 +1413,7 @@
     "seed": 3
    },
    "clothStain": {
-    "base": 0.5,
+    "base": 0.42,
     "dark": 0.55,
     "scaleM": 0.11,
     "from01": 0.62,
@@ -1421,7 +1421,8 @@
     "seed": 11
    },
    "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's still of take 30 beside S11, by eye: `the bones are one clean cream as if of plastic, where S11's are a yellowed ivory stained brown; the jacket and trousers are a pale cream sack in the beam, where S11's are a dull olive khaki with dark stains at the knee and the breast`): `boneStain` and `clothStain`, the maker's tone (`_TONE`, which the look reads: `src/world/surfaces.ts`, `toneOf`) by a rule of the place: `base` all over, down to `base` times `dark` inside stains `scaleM` wide (they begin where a noise passes `from01` and are full `edge01` further). Two optional keys of the bake's code (`stained`). A step of my own that can be taken back: remove the two keys and bake again. No line of the look is changed; the bedroll, a file of its own, keeps the sheet's own colour.",
-   "take33Note": "Take 33 (Dec 6, 2026, by toned working looks in the modelling program from S11's eye, whole and narrowed to the skull; rounds a to d; for gap 1 and gap 3 of take 32's still as they stand in the RECIPE: `its skull a smooth pale egg with a wide row of teeth, high on a ball of a neck`, `no jacket to be told`, `the hat is a low pale disc on the bedroll`; and for what the same still shows held near beside S11: the bedroll pale cream where S11's is dark olive): the skull lower on its neck and leaning less forward (`upM` 0.14 to 0.105, `skullLean` z 0.6 to 0.25), its eyes' hollows rounder, larger and deeper (`eyeAt`, `eyeWide` 0.27, `eye01` 0.5), the nose's hollow wider (`noseWide`, `nose01` 0.34), finer cuts (72 by 96), and `dark01` 0.85: the maker's tone falls with the skin's openness, so that the hollows are dark holes; the bones darker (`boneStain.base` 0.72 to 0.6); the cloth darker (`clothStain.base` 0.74 to 0.5) with its folds' and creases' dark by the mask (`dark01` 0.6); the bedroll a dark stained cloth (`bedroll.stain`); the hat darker again (`tone` 0.8 to 0.5). Still wrong in the last look beside S11: the skull is a tall smooth egg without cheekbones or a jaw of its own, its teeth one even row of pegs; the jacket has no collar, lapels or pocket; the webs are hard lines."
+   "take33Note": "Take 33 (Dec 6, 2026, by toned working looks in the modelling program from S11's eye, whole and narrowed to the skull; rounds a to d; for gap 1 and gap 3 of take 32's still as they stand in the RECIPE: `its skull a smooth pale egg with a wide row of teeth, high on a ball of a neck`, `no jacket to be told`, `the hat is a low pale disc on the bedroll`; and for what the same still shows held near beside S11: the bedroll pale cream where S11's is dark olive): the skull lower on its neck and leaning less forward (`upM` 0.14 to 0.105, `skullLean` z 0.6 to 0.25), its eyes' hollows rounder, larger and deeper (`eyeAt`, `eyeWide` 0.27, `eye01` 0.5), the nose's hollow wider (`noseWide`, `nose01` 0.34), finer cuts (72 by 96), and `dark01` 0.85: the maker's tone falls with the skin's openness, so that the hollows are dark holes; the bones darker (`boneStain.base` 0.72 to 0.6); the cloth darker (`clothStain.base` 0.74 to 0.5) with its folds' and creases' dark by the mask (`dark01` 0.6); the bedroll a dark stained cloth (`bedroll.stain`); the hat darker again (`tone` 0.8 to 0.5). Still wrong in the last look beside S11: the skull is a tall smooth egg without cheekbones or a jaw of its own, its teeth one even row of pegs; the jacket has no collar, lapels or pocket; the webs are hard lines.",
+   "take34Note": "Take 34 (Dec 6, 2026, text before a look; for the page's still of take 33 beside S11, held unmarked: the jacket a pale sack with no collar, lapel or pocket to be read at the still's size; the hat a dark ring on the dark bedroll, hardly found): the turned-back fronts, the collar and the pockets stand twice as far off the cloth (`front.lapel.proudM` 0.012 to 0.03, `rollM` 0.03 to 0.045, `front.collar.M` 0.018 to 0.03, each pocket's `proudM` doubled); the cloth darker under the ray (`clothStain.base` 0.5 to 0.42); the hat paler than the bedroll again (`tone` 0.5 to 0.78: the bedroll went dark in take 33 and the hat with it)."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
@@ -1494,7 +1495,7 @@
     },
     "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 23 beside S11: `the hat is orange`): the hat wears the look's khaki cloth again in the place of its sheath leather. Two lines read against each other: take 11's line here (`S11's hat is darker than the bedroll: the hat in the look's dark leather`) and the look's own note on `khaki-cloth` (`the explorer's jacket and trousers, the hat and the bedroll`). The look names the hat's surface, so the look's line holds; in the page's still the leather drew the hat orange, further from S11's olive felt than the cloth is. By eye in a working look in the modelling program beside S11, unmarked.",
     "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the hat is a turned bowl with a round brim, where S11's is a slouch hat with a creased crown and a bent brim`): `slouch`: the crown is pinched across (`pinch01`, from `pinchFromM` up) and creased along its top (`creaseM` deep, `creaseWideM` wide); the whole is narrower across than along (`oval01`); the brim, outside `brimFromM`, is lifted in two waves (`brimWaveM`, `phase`) and curled up at its sides (`brimCurlM`). It only draws in and up: it stays inside its turned outline. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
-    "tone": 0.5,
+    "tone": 0.78,
     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the hat is not to be told from the bedroll it lies on, where S11's is a darker olive felt`): `tone`, the maker's tone on the hat's points alone (the hat and the bedroll are one surface in one file). Taken back by removing the key.",
     "take32Note": "Take 32 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 31 beside S11: `the hat is a low dark shape on the bedroll that reads as a stain`): the crown a fifth taller (0.103 m to 0.122 m at its rim) and the cloth paler than the bedroll's (`tone` 0.55 to 0.8), so that it stands off the cloth it lies on. To take it back: `tone` 0.55 and the profile's five last rows to [0.016, 0.095], [0.06, 0.09], [0.09, 0.082], [0.103, 0.06], [0.098, 0.03], [0.094, 0.0] from its fourth."
    },

@@ -58,11 +58,13 @@ def relief(u, v, P):
     u: across, -1 to 1; v: up, -1 to 1. A bald head: brow, closed eyes in their hollows, a broad nose, cheeks, lips, the mouth, the chin, the ears."""
     a = abs(u); e = outline(u, v, P); on = clamp(e * P.get('edgeOn', 8.0))   # `edgeOn` (take 30): how soon inside the outline the features stand whole; a lower number lets them fade over a wider band, so that no crease runs along a whole head's jaw
     d = P['dome01'] * math.sqrt(e)
-    brow = P['brow01'] * bell(v - 0.24, P.get('browTall01', 0.07)) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - P.get('browWide01', 0.5)), 0.12)   # `browWide01` (take 27): where the ridge begins to end toward the temple; `browTall01` (take 26): how tall the ridge is; a taller, lower one is a brow, a short high one sits on the head like a cap's edge
+    brow = P['brow01'] * bell(v - 0.24 - P.get('browArch01', 0.0) * (bell(a - 0.3, 0.25) - 0.6), P.get('browTall01', 0.07)) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - P.get('browWide01', 0.5)), 0.12)   # `browWide01` (take 27): where the ridge begins to end toward the temple; `browTall01` (take 26): how tall the ridge is; a taller, lower one is a brow, a short high one sits on the head like a cap's edge
     socket = bell(a - 0.31, 0.16) * bell(v - 0.11, 0.085); lid = P['lid01'] * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10, P.get('lidTall01', 0.04)) - P.get('seam01', 0.0) * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10 + P.get('seamDown01', 0.0), P.get('seamTall01', 0.02))   # a shut eye: the lid's bulge over the ball, and (take 23) the seam where the two lids meet, cut under its middle
     t = clamp((0.22 - v) / 0.44)   # `bridge01` (take 30, S09): how high the nose stands at its top, between the eyes, where it comes out of the brow; `noseRun`: how late it rises toward its tip (1: one straight ridge)
     along_nose = 1.0 if -0.22 <= v <= 0.24 else (bell(v + 0.22, P.get('noseUnder01', 0.045)) if v < -0.22 else bell(v - 0.24, 0.05))
     nose = (P.get('bridge01', 0.05) + P['nose01'] * t ** P.get('noseRun', 1.3)) * bell(u, 0.055 + P['noseWide01'] * t) * along_nose + 0.07 * bell(a - 0.13, 0.06) * bell(v + 0.2, 0.05)
+    NT = P.get('noseTip')   # take 31 (S09): the nose ends in no point: a round ball at its tip, above its foot, and (`browArch01`) the brow no straight ledge: it rises over each eye and falls toward the nose and the temple
+    if NT: nose += NT['by01'] * bell(u, NT['wide01']) * bell(v - NT['at01'], NT['tall01'])
     cheek = P.get('cheek01', 0.05) * bell(a - 0.42, 0.2) * bell(v + 0.1, 0.2)
     LW = P.get('lipsWide', 1.0)   # take 29 (S09): how wide the lips are, as a share of what they were: S09's mouth is small and shut, hardly wider than the nose
     lips = P['lips01'] * (bell(u, 0.26 * LW) * bell(v + 0.43, 0.045) + bell(u, 0.22 * LW) * bell(v + 0.6, 0.05)) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)   # the lips, on a muzzle that carries them forward
