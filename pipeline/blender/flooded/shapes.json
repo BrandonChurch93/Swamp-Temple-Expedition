@@ -567,17 +567,18 @@
       "at": "chin",
       "round": true,
       "longM": 0.24,
-      "overM": 0.14,
-      "bevelM": 0.14,
-      "rM": 0.17,
-      "in01": 0.85,
-      "end01": 1.18,
+      "overM": 0.24,
+      "bevelM": 0.18,
+      "rM": 0.15,
+      "in01": 0.7,
+      "end01": 1.35,
       "deepM": 0.0,
       "alongM": -0.05,
       "sides": 14,
       "roughSides": 8
      }
     ],
+    "take21Note": "Take 21 (the working look of take 20 beside S09: `the neck stands under the chin as a cup, wider at its rim than the jaw over it`): the neck is narrower where it meets the head and goes farther up into it (`rM` 0.17 to 0.15, `in01` 0.85 to 0.7, `overM` 0.14 to 0.24) and broadens more to its foot (`end01` 1.18 to 1.35, `bevelM` 0.14 to 0.18). Numbers only. NOT YET BAKED when written.",
     "take20Note": "Take 20 (Dec 5, 2026; the lead's note n3045: the worst fault of my part beside its picture; the page's still of take 17 beside S09: `the near head of the right wall is a broad mask seen side on, where S09's is a whole head turned to the viewer, with a neck`): narrower (`wide01` 0.8 to 0.66, the ears with it), turned farther along its wall toward the judged view (`turn01` 0.25 to 0.6, `turnBackM` 0.01 to 0.12, so that it keeps to its box along the wall), shorter in its box and at its upper end (`tall01`, `up01`), and under its chin a neck: a round stump about the wall's own face, standing `rM` out under the chin and behind it, down to the box's lower end (`ends`, the toppled head's own key; `alongM` sets it under the turned chin). All of it under `units.flooded.build.leavesOverEyeM` over the walker's eye keeps inside the box, as before; no way is made narrower. By eye in a working look in the modelling program beside S09, unmarked.",
     "take15Note": "Take 15 (Dec 5, 2026; gap 1 of take 14's line beside S09: `the near head of the right wall reads as a hood`): `out.riseM` 0.3 to 0.55: it leans out more gently from `leavesOverEyeM` over the walker's eye up, so that the face slants forward as a bowed head's does and the brow no longer hangs over it as a step. Nothing of it stands out of its box lower than before. By eye beside S09, unmarked: in the working look from S09's place the face reads again, brow, eye, nose and lips; it stands out less far at its crown.",
     "cracks": {
