@@ -108,7 +108,7 @@
      "share": 0.4
     },
     "hollow": {
-     "share": 0.9,
+     "share": 0.65,
      "tint": [
       0.72,
       0.65,
@@ -923,15 +923,15 @@
    "smoothTimes": 3,
    "note": " Take 26 (the lead's note n2100, point 1): inCrease 0.45 to 0.72, with the tone's crease: a crease read as a dark stroke drawn on."
   },
-  "between": {"from01": 0.5, "to01": 0.95, "fade": 0.02, "depth": 0.012, "note": "Hand take 40 (the lead's note n2370 of Dec 4, 2026, 4:39 AM MT, point 4: the groove between the fingers below the knuckles): the side of a finger that faces the finger beside it, along its first two bones, from from01 to to01 of its half width out from its middle, is drawn in by depth (in hands) and is darker in the tone (detail.tone.between) and in the sheet (skin.sheet.marks.between); fade is how far before and behind the last joint it fades out. The thumb, the forefinger's side toward the thumb and the little finger's outer side keep their skin."},
+  "between": {"from01": 0.5, "to01": 0.95, "fade": 0.02, "depth": 0.009, "note": "Hand take 40 (the lead's note n2370 of Dec 4, 2026, 4:39 AM MT, point 4: the groove between the fingers below the knuckles): the side of a finger that faces the finger beside it, along its first two bones, from from01 to to01 of its half width out from its middle, is drawn in by depth (in hands) and is darker in the tone (detail.tone.between) and in the sheet (skin.sheet.marks.between); fade is how far before and behind the last joint it fades out. The thumb, the forefinger's side toward the thumb and the little finger's outer side keep their skin."},
   "knuckle": {
    "take48Note": "Hand take 48 (the lead's notes n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (b), and n2590 of 5:14 PM MT, point 2: the fist; fingers parted on its back, knuckles with bone under them, narrower folds). The domes over the roots stand higher and are narrower (height 0.025, across 0.03, along 0.042; before 0.019, 0.036, 0.05), so that a bone's head reads under each; the hollows between them are deeper and narrower (0.022 and 0.018; before 0.017 and 0.022). With it: detail.between.depth 0.008 (before 0.005), detail.knuckleWrinkle wide 0.004 and gap 0.011 (before 0.006 and 0.014), detail.flexCrease.wide 0.008 (before 0.011).",
    "take49Note": "Hand take 49 (the same notes): take 48 was hardly seen from the walker's eyes, so the same numbers go a step further. The domes stand at 0.031 (0.025 in take 48), the hollows between them are 0.03 deep (0.022) and run 0.14 back onto the hand (0.11), and detail.between.depth is 0.012 (0.008).",
    "height": 0.031,
    "wideAcross": 0.03,
    "wideAlong": 0.042,
-   "valley": 0.03,
-   "valleyWide": 0.018,
+   "valley": 0.024,
+   "valleyWide": 0.021,
    "valleyLong": 0.14, "valleyNote": "Hand take 39: the hollows between the knuckles are deeper (0.017 where 0.009 was) and run further back onto the hand (0.11 where 0.07 was), and the domes over the roots are a little higher (0.019 where 0.016 was), so that from the walker's eyes the shut hand reads as four fingers side by side and not as one mound.",
    "secondHeight": 0.012,
    "secondWide": 0.026,
@@ -1199,9 +1199,9 @@
       125,
       200
      ],
-     "height": -0.0035,
-     "wide": 0.035,
-     "fold": 0.5
+     "height": -0.0015,
+     "wide": 0.05,
+     "fold": 0.15
     },
     {
      "name": "the muscle on the front of the upper arm",
