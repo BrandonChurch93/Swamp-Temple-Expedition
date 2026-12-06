@@ -12,8 +12,8 @@
     "sheath-leather"
    ],
    "triangles": 412,
-   "bytes": 19996,
-   "sha256": "1afb80bb5fe9e95bbfb565187e744184f688d28dba415113a71e1904bdd971fe"
+   "bytes": 19992,
+   "sha256": "04a038abb87c4f3df74e0f56ebef470eabe2adc7a47d9f769f5193f1a5f63de5"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -34,9 +34,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 3458,
-   "bytes": 210848,
-   "sha256": "f4a8a6cda2d5ef6ab0e780e27a96a5bb4bf62d889750285328028911fcf324fe"
+   "triangles": 3538,
+   "bytes": 216256,
+   "sha256": "a15296795a065dba5f9c13b58ffaaa0a3ee30ecadf460e31333ef4b6d6dba5a3"
   },
   {
    "part": "sideroom.cell-floor",
@@ -268,7 +268,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 28120,
+ "triangles": 28200,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -348,7 +348,7 @@
     "joints": 17,
     "sides": 5
    },
-   "fungi": 7,
+   "fungi": 9,
    "webs": 3
   }
  }
