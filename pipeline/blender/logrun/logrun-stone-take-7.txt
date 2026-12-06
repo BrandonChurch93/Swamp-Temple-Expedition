@@ -189,3 +189,25 @@ Why: the camera of S06 sees a hip-high shelf from under, and by the page's own l
 the look's two numbers (wetDarken01 0.5, hollowDarken01 0.45; read, not changed) an under side kept 0.45 of the
 row's pale colour, more than the walls keep of theirs. Now 0.225 of it. The row `bracket-fungus` is the look's.
 Laid only if the frame is nearer the picture than take 12's.
+
+Take 13, RUN Dec 6, 2026, 1:05:17 to 1:10 AM MT at the first try (script at cdaf1799; bake, laying, parts, the
+unit's tests and tsc each 0; one frame of logrun.test at the film tier). MEASURED by the script's own lines and by
+code on the laid files:
+- RINGS Left wall: middles at (y, z) 1.92/-11.32, 1.056/-9.16, 1.92/-6.16, 1.504/-4.36, 0.819/-4.36.
+  RINGS Right wall: 1.12/-10.6, 1.92/-8.2, 1.056/-5.44, 1.504/-4.204, 0.819/-4.204.
+- Walls: left 36,946 triangles, 1,535,736 bytes; right 36,139 triangles, 1,515,608 bytes (take 12: 34,452 and
+  34,491 triangles).
+- What the pairs cost: the hall's script cuts a block by the ring whose middle is nearest the BLOCK's middle, so
+  where two rings stand close a slice of one stays plain. Of 36 parts of each ring's disc (12 ways round, 3 bands
+  out) the fine net stands in: right wall 36, 30, 32, 35, 36 (in the order above, nearest the path's first point
+  first: 36 upper, 30 lower, then 32, 35, 36); left wall 36, 34, 36, 33, 31.
+- Fungi: 12 shelves over the eyes (lowest 2.014 m over the floor, 0.146 to 0.313 m across), 8 low shelves (0.357
+  to 1.52 m over the floor, 0.152 to 0.242 m across, most out of the wall 0.122 m, at z -5.41, -10.92, -5.44,
+  -8.29, -3.39, -5.41, -8.58, -3.39). The other parts as in take 12.
+- The unit's table: 24 files, 140,368 triangles, 7,529,400 bytes.
+Seen beside S06 and beside take 12's frame, unmarked: one ring reads on the right wall four fifths of the way
+across and a third of the way down, where the picture has its upper ring and about its size; the shelves read
+tan, no longer cream. So it is LAID (agent/scenes-near-logrun 59e82e50, then main merged: 15eaccbb). What did not
+come: the lower ring does not read (the wall's foot lies in flat shade in our frame and the frame's blur takes
+it), and the shelves are still flat lozenges. Worst fault left that is mine: the shelves' shape; then the
+climbing roots.
