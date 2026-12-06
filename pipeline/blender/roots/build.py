@@ -1739,10 +1739,17 @@ def build_wall_growth():
                 tube(sh_s, cp, cr, max(4, sides_for(max(cr)) if FK.get('sidesByRadius') else ss), G['tileM'], both=True, tone=False, knot=knf, flat={'off': offv, 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None); facts['stoutForks'] = facts.get('stoutForks', 0) + 1
             for _ in range(rge.randint(*G['ends']['count']) if rge is not None and len(lies) > 2 else 0):         # take 4: on the floor a stout root parts into thin ends that run on, spreading
                 E = G['ends']; a1, o1, r1 = lies[rge.randint(0, max(0, round(len(lies) * E['from01']) - 1))]; re = r1 * E['radius01']; length = rge.uniform(*E['lengthM']); side = rge.choice((-1, 1)) * rge.uniform(*E['spreadM']); sve = rge.uniform(0, 1000)
+                # The gate's take 22: where the shapes name a thing the ends keep away from (ends.awayFrom, with ends.overM), every end parts to the side away from that
+                # thing's middle and may run past the chain's walls on that side by overM: the great root's foot fans over the paving beside the door (S05) and none of
+                # its ends turns into the door's opening. The same draws as before: no other end moves. Without the key as before.
+                e_lo, e_hi = (lof - over, hif + over) if over is not None else (-1e9, 1e9)
+                if E.get('awayFrom'):
+                    c3 = solids[E['awayFrom']]['centre']; sgn = -1 if (c3[0] - O[0]) * Lw[0] + (c3[2] - O[2]) * Lw[2] > (lof + hif) / 2 else 1; side = sgn * abs(side)
+                    e_lo, e_hi = (e_lo - E['overM'], e_hi) if sgn < 0 else (e_lo, e_hi + E['overM'])
                 ne = max(3, round(length / G['stepM'])); ep, er = [], []; w0 = noise.noise(Vector((sve, 0.0, 1.3)))
                 for i in range(ne + 1):
                     t = i / ne; r = re * lerp(1.0, E['tip01'], t); a = a1 + side * t + (noise.noise(Vector((sve, length * t / G['windScaleM'], 1.3))) - w0) * G['windM']
-                    if over is not None: a = max(lof - over, min(hif + over, a))
+                    if over is not None: a = max(e_lo, min(e_hi, a))
                     out = min(o1 + length * t * E['out01'], far - r); ep.append([O[0] + Lw[0] * a + Tw[0] * out, rows[-1][3] + r * G['proud01'], O[2] + Lw[2] * a + Tw[2] * out]); er.append(r)
                 if every > 1: keep = sorted(set(range(0, len(ep), every)) | {len(ep) - 1}); ep = [ep[i] for i in keep]; er = [er[i] for i in keep]
                 tube(sh_s, ep, er, ss, G['tileM'], both=True, tone=False); facts['stoutEnds'] = facts.get('stoutEnds', 0) + 1
