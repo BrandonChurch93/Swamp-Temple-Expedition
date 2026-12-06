@@ -1857,63 +1857,63 @@
    "note": "rings from the seat up, each [how high, half across, half deep, how far back its middle lies]; square: how square its rings are (2 is round). After the view of the twelfth form beside T-D on Dec 5, 2026 (the lead's note n3030, point 4: the idol's mass; the built figure read as a bundle of bars with hollows between them, the picture's as one stone with its limbs cut on it): the body broader and deeper from the seat to the chest and its middle farther forward, so that it fills the lap between the knees and the hollows under the arms, and the thighs, the shins and the arms lie half sunk in it as a relief. After the second view of the one stone beside T-D (the built seat stood as a block with corners, the picture's is round as an egg): the rings rounder. After the fourth view of the one stone beside T-D (the lead's note n3040 of Dec 5, 2026, point 3; the built figure stood squat and upright, its head as high as its back): the back rises higher and rounder, one hunch that stands over the head and curves forward to it. After the fifth view (the hunch stood over the head as a second block and buried the ears on the crown; T-D's head is the figure's top, its back as high nearly): the back as high as the crown and no higher. After the sixth view (the back and the head stood as one broad lump, the ears on the crown sunk into the back's top): the back's top stands behind the head, not over it, so that a hollow lies at the neck and the ears stand free on the crown. After the view of the one stone at T-D's own angle, plain grey, beside T-D on Dec 5, 2026 (the lead's note n3043: the taller figure, the long back, the head looking down, the arm, the planes of the legs; the built figure read as an upright barrel): the back one long arc, from a seat tucked in under the hips out to its fullest a little under the middle and in again to a high shoulder that ends well before the back's fullest line; the trunk narrower across, so that the arm and the leg stand proud of it as slabs; the lower front cut away behind the shins. After the view of the ninth pass from a quarter before it, beside T-D (the two legs stood apart with air between them; T-D's figure is one closed crouch): the lower front comes forward again to the line of the shins, so that the lap between the knees is stone."
   },
   "head": {
-   "square": 3.2,
+   "square": 2.6,
    "rings": [
     [
-     0.1,
+     0.04,
      0.1,
      0.12,
-     -0.6
+     -0.64
     ],
     [
-     0.16,
-     0.22,
-     0.24,
-     -0.6
+     0.1,
+     0.23,
+     0.25,
+     -0.64
     ],
     [
-     0.26,
-     0.3,
+     0.2,
      0.32,
-     -0.57
-    ],
-    [
-     0.4,
      0.34,
-     0.37,
-     -0.52
+     -0.61
     ],
     [
-     0.56,
+     0.35,
+     0.37,
+     0.4,
+     -0.56
+    ],
+    [
+     0.52,
+     0.38,
+     0.41,
+     -0.5
+    ],
+    [
+     0.67,
      0.35,
      0.38,
-     -0.46
+     -0.44
     ],
     [
-     0.7,
-     0.33,
-     0.36,
-     -0.41
+     0.78,
+     0.28,
+     0.3,
+     -0.4
     ],
     [
-     0.81,
-     0.27,
-     0.29,
-     -0.38
-    ],
-    [
-     0.88,
+     0.85,
      0.17,
      0.18,
-     -0.36
+     -0.38
     ]
    ],
-   "note": "as the body's, from the jaw up: the head is bowed forward over the knees. After the fourth view of the one stone beside T-D: the whole head lower by 0.22, so that it hangs before the hunch with its jaw down between the knees; the ears on the crown and the rings on its sides go down with it. After the fifth view: lower by 0.05 in all, not by 0.22. After the same view: the head a rounded block before the shoulder, a little further forward, its top as high as the shoulder's."
+   "note": "as the body's, from the jaw up: the head is bowed forward over the knees. After the fourth view of the one stone beside T-D: the whole head lower by 0.22, so that it hangs before the hunch with its jaw down between the knees; the ears on the crown and the rings on its sides go down with it. After the fifth view: lower by 0.05 in all, not by 0.22. After the same view: the head a rounded block before the shoulder, a little further forward, its top as high as the shoulder's. After the view of the tenth pass beside T-D (the head stood as a broad block, high and upright; the picture's is a rounded mass bowed onto the knees): rounder in its rings, a little larger, lower and further forward; the ears and the side rings go with it."
   },
   "cap": {
    "at": [
-    -0.3,
-    0.84
+    -0.33,
+    0.81
    ],
    "radius01": 0.16,
    "high01": 0.11,
@@ -1923,8 +1923,8 @@
   },
   "ear": {
    "at": [
-    -0.47,
-    0.5
+    -0.52,
+    0.46
    ],
    "radii01": [
     0.13,
@@ -2080,10 +2080,10 @@
   },
   "oneStone": {
    "voxel01": 0.013,
-   "smoothTimes": 8,
+   "smoothTimes": 5,
    "smoothBy": 0.5,
    "triangles": 14000,
-   "note": "One stone (the lead's note n3040 of Dec 5, 2026, point 3: what is furthest from the approved picture; the fifteenth form beside T-D still read as a body with limbs laid on it as proud blocks, the picture's as one stone with its limbs cut on it). The closed forms are melted into one skin: voxel01 is the side of the cells the forms are filled into, a share of half the box across; smoothTimes and smoothBy soften that skin, so that a limb runs into the body by a round hollow and no seam stands between two forms; triangles is how many the skin keeps at most. The skin is then fitted back to the box the forms stood in, so the figure's size does not shrink. Without this key the forms stay as they are, set into one another. After the first view of the one stone beside T-D (the seams were gone, but the legs stood as soft lumps and the rings on the head's sides had melted away): finer cells and half the softening, so that a limb keeps its planes; the rings on the head's sides are no part of the skin: they are laid onto it after, as they were. After its second view (the rings stood again, the limbs kept their planes; the arm still read as a square beam laid on the side): a little more softening, with the limbs rounder and less proud in their own tables."
+   "note": "One stone (the lead's note n3040 of Dec 5, 2026, point 3: what is furthest from the approved picture; the fifteenth form beside T-D still read as a body with limbs laid on it as proud blocks, the picture's as one stone with its limbs cut on it). The closed forms are melted into one skin: voxel01 is the side of the cells the forms are filled into, a share of half the box across; smoothTimes and smoothBy soften that skin, so that a limb runs into the body by a round hollow and no seam stands between two forms; triangles is how many the skin keeps at most. The skin is then fitted back to the box the forms stood in, so the figure's size does not shrink. Without this key the forms stay as they are, set into one another. After the first view of the one stone beside T-D (the seams were gone, but the legs stood as soft lumps and the rings on the head's sides had melted away): finer cells and half the softening, so that a limb keeps its planes; the rings on the head's sides are no part of the skin: they are laid onto it after, as they were. After its second view (the rings stood again, the limbs kept their planes; the arm still read as a square beam laid on the side): a little more softening, with the limbs rounder and less proud in their own tables. After the same view (the limbs' planes met in soft corners): less softening, so that the creases stay."
   }
  }
 }
