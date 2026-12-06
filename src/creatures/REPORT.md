@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:37 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:47 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:47 AM MT, Dec 6: the alligator's head, take 28, laid (`658b4185`): the mouth's line, a rounder nose, a lower skull; a drawing alone (the four have not run on this commit)
+
+- Laid on this branch at `658b4185`, on my own recommendation (n3045, point 2; one revert takes it back): take 28 of the alligator's body, bake branch `f7d692c2`. The file `public/models/alligator/alligator.glb` has 1,340,296 bytes, sha256 `cba9fc26c810001b09dc56c94788b92cf323aa5b79da3a1ba3b5b400b61276c5`; its record, its row in `ASSETS.md` and its recipe go with it. No number of the config and no test changed.
+- MEASURED before the push, alone on the machine: tsc exit 0; the alligator's seven near files "Test Files  7 passed (7)", "Tests  47 passed (47)"; build exit 0. THE TAKE DOES NOT MOVE: the performer's whole take is the same with this lay and without it, on my tree (38,790 ticks, sum 6d846f9f) and on the batch's tree (the tools' batch 53 with my files: 39,238 ticks, sum 1a2f0e80; the performer's whole test there 90 passed). The record's heights of the spine's joints afloat move with this take (named under entry 138): by that measure they move the drawing alone.
+- Seen beside T-F (STATED, by my eye) and its three largest gaps: as named under entry 138. Nothing is called approved or finished.
+- The four have not run on this head; they run next, alone. I offer no head: the longer legs and the reared pose wait for the lead's word.
 ## 4:37 AM MT, Dec 6: the alligator's head, trial 28 on the bake branch (`f7d692c2`), not yet on the rig; slip 160 (the four have not run on this commit)
 
 - The head of this entry is `45c1cea0` (green by my four, 4:01:33 to 4:27:06 AM MT) with my report's text alone on top and main's kit text (`68b18504`, merged under this entry); the four have not run on it. I offer no head: the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`) in it move the take on the batch's tree and wait for the lead's word.
