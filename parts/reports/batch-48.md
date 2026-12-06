@@ -173,7 +173,7 @@ writes the pair.
 
 Disk: the most used by test builds in the run was 754 MB at 4:11:02 PM MT (148 readings); free after the run
 8,853 MB. `/tmp`: no `sound-test-*` folder older than 30 minutes lay there before or after (0 removed).
-`origin/main` moved again under the lines: `e0bca22f` at the fetch of 5:03 PM MT (two commits over `e5da77c9`,
+`origin/main` moved again under the lines: `e0bca22f` at the fetch of 5:00 PM MT (two commits over `e5da77c9`,
 `64065309` and `e0bca22f`: `kit/PROGRESS.md` alone, 5 lines in, 4 out). It is merged in after this report; no
 file that a line reads moves by it, so the lines are not run again. Kept logs: `out/work/kept-runs/b48s-fc41fe4/run`.
 
