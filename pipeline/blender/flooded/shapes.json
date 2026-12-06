@@ -691,7 +691,10 @@
       "browWide01": 0.36,
       "socket01": 0.28,
       "lid01": 0.18,
-      "cheek01": 0.06
+      "cheek01": 0.06,
+      "noseUnder01": 0.08,
+      "seam01": 0.13,
+      "seamTall01": 0.04
      },
      "crackM": 0.006
     },
@@ -794,7 +797,63 @@
      "scaleM": 0.045,
      "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. MEASURED from the baked set, the near head: 0.864 to 1.923, 1.181 on the mean (the pale patches lift the mean). A grey working look does not show it; the page's still does.",
      "take26Note": "Take 26 (Dec 6, 2026; gap 2 of the page's still of take 25 beside S09: `the near head is near black with a few pale flecks, where S09's is pale grey, pitted and streaked`): `base` 1.0 to 2.4, `blotch` 0.7 to 0.5. The look's sheet for this stone is very dark on the page (its colour is the look's line; the fallen heads of the causeway, which it was made for, were called too pale by the lead on Dec 5, 4:01 PM MT, and S09's wall heads are pale); the maker's tone lifts this room's two wall heads toward S09 without a word of the look's changed. A step of walk_builder's own on n3045, point 2, named in the report; it is taken back by setting `base` to 1."
-    }
+    },
+    "whole": {
+     "yawDeg": 45,
+     "centreOutM": 0.06,
+     "alongM": 0.0,
+     "wideM": 0.5,
+     "frontM": 0.26,
+     "backM": 0.24,
+     "square": 2.6,
+     "squareAround": 2.3,
+     "jawDeep01": 0.15,
+     "front01": 0.45,
+     "faceAt01": 0.74,
+     "reliefM": 0.2,
+     "outM": 0.0,
+     "riseM": 0.04,
+     "around": 110,
+     "down": 88,
+     "roughAround": 32,
+     "roughDown": 22,
+     "ear": {
+      "atDeg": 103,
+      "wideDeg": 20,
+      "mid01": -0.02,
+      "tall01": 0.2,
+      "M": 0.032,
+      "holeM": 0.012,
+      "plate01": 0.45,
+      "rimAt01": 0.85,
+      "rimWide01": 0.2,
+      "inner01": 0.35
+     },
+     "stone": {
+      "wornM": 0.006,
+      "wornScaleM": 0.2,
+      "pitM": 0.01,
+      "pitScaleM": 0.04,
+      "pitFrom01": 0.32
+     },
+     "face": {
+      "mouth01": 0.1,
+      "mouthTall01": 0.035,
+      "lips01": 0.14,
+      "chin01": 0.26,
+      "nose01": 0.4,
+      "noseWide01": 0.1,
+      "noseUnder01": 0.08,
+      "brow01": 0.21,
+      "browWide01": 0.36,
+      "socket01": 0.28,
+      "cheek01": 0.06
+     },
+     "crackM": 0.006
+    },
+    "tall01": 0.75,
+    "up01": -1.0,
+    "take28Note": "Take 28 (Dec 6, 2026; the lead's note n3045; the page's still of take 26 beside S09, by eye: `the far head is a dark flat lump on the wall, where S09's is a round bald head that looks toward the viewer over the water, its ring under its chin`): the far head in the round too (`whole`, as the near head's), turned `yawDeg` 45 along the wall toward S09's place, wholly inside its box (the lead's note n2940: the far head keeps to its box; `outM` 0, and it has no `out`), no neck (its chin stands at the water), `tall01` 0.75 at the box's lower end (`up01` -1) so that its chin stays by its ring. The ring is the layout's solid and is not touched. To take the step back: remove `whole`, `tall01` and `up01`."
    },
    {
     "material": "Causeway head stone pitted with lichen",

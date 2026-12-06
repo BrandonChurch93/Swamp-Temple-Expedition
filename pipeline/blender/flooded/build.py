@@ -56,7 +56,7 @@ def relief(u, v, P):
     d = P['dome01'] * math.sqrt(e)
     brow = P['brow01'] * bell(v - 0.24, P.get('browTall01', 0.07)) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - P.get('browWide01', 0.5)), 0.12)   # `browWide01` (take 27): where the ridge begins to end toward the temple; `browTall01` (take 26): how tall the ridge is; a taller, lower one is a brow, a short high one sits on the head like a cap's edge
     socket = bell(a - 0.31, 0.16) * bell(v - 0.11, 0.085); lid = P['lid01'] * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10, P.get('lidTall01', 0.04)) - P.get('seam01', 0.0) * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10 + P.get('seamDown01', 0.0), P.get('seamTall01', 0.02))   # a shut eye: the lid's bulge over the ball, and (take 23) the seam where the two lids meet, cut under its middle
-    t = clamp((0.22 - v) / 0.44); along_nose = 1.0 if -0.22 <= v <= 0.24 else (bell(v + 0.22, 0.045) if v < -0.22 else bell(v - 0.24, 0.05))
+    t = clamp((0.22 - v) / 0.44); along_nose = 1.0 if -0.22 <= v <= 0.24 else (bell(v + 0.22, P.get('noseUnder01', 0.045)) if v < -0.22 else bell(v - 0.24, 0.05))
     nose = (0.05 + P['nose01'] * t ** 1.3) * bell(u, 0.055 + P['noseWide01'] * t) * along_nose + 0.07 * bell(a - 0.13, 0.06) * bell(v + 0.2, 0.05)
     cheek = P.get('cheek01', 0.05) * bell(a - 0.42, 0.2) * bell(v + 0.1, 0.2)
     lips = P['lips01'] * (bell(u, 0.26) * bell(v + 0.43, 0.045) + bell(u, 0.22) * bell(v + 0.6, 0.05)) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)   # the lips, on a muzzle that carries them forward
@@ -221,14 +221,14 @@ def things():
                 for (x0, y0), (x1, y1) in zip(ln_, ln_[1:]):
                     dx, dy = x1 - x0, y1 - y0; t_ = clamp(((x - x0) * dx + (y - y0) * dy) / max(dx * dx + dy * dy, 1e-12)); best = min(best, math.hypot(x - x0 - t_ * dx, y - y0 - t_ * dy))
             return max(0.0, 1.0 - best / CR['wideM']) if crack_lines else 0.0
-        WH = K.get('whole') if av == 1 and not K.get('lies') and O else None   # take 27 (S09): a wall head in the round, no relief: a whole head stands in the wall, its back and its far ear inside the stone, its face out over the walker; the face's features are the relief's own, laid on the round
+        WH = K.get('whole') if av == 1 and not K.get('lies') else None   # take 27 (S09): a wall head in the round, no relief: a whole head stands in the wall, its back and its far ear inside the stone, its face out over the walker; the face's features are the relief's own, laid on the round
         if WH:
             nm_, nl_ = (WH['roughAround'], WH['roughDown']) if rough else (WH['around'], WH['down']); nu, nv = nm_, nl_; yaw = math.radians(WH['yawDeg'])
             o_ = [0.0, 0.0, 0.0]; o_[ax] = sgn; t_ = [0.0, 0.0, 0.0]; t_[au] = 1.0
             fw_ = [o_[i] * math.cos(yaw) + t_[i] * math.sin(yaw) for i in range(3)]; rt_ = [t_[i] * math.cos(yaw) - o_[i] * math.sin(yaw) for i in range(3)]
             c0 = [0.0, 0.0, 0.0]; c0[ax] = base + sgn * WH['centreOutM']; c0[au] = s['centre'][au] + WH.get('alongM', 0.0); c0[av] = cv
             a_, b_ = WH['wideM'] / 2, H2; KE = {**K, 'ear01': 0.0, **WH.get('face', {})}; EA = WH['ear']; WS = {**K, **WH.get('stone', {})}; n_, m_ = WH['square'], WH['squareAround']
-            def may(y): f = clamp((y - over_y) / WH['riseM']); return D * 0.99 + WH['outM'] * f * f * (3.0 - 2.0 * f)   # how far from the wall's face a point may stand at this height: its box's depth, and over the walker alone its allowance
+            def may(y): f = clamp((y - over_y) / WH['riseM']) if O else 0.0; return D * 0.99 + (WH['outM'] * f * f * (3.0 - 2.0 * f) if O else 0.0)   # how far from the wall's face a point may stand at this height: its box's depth, and over the walker alone its allowance
             def held(q):   # no point behind the wall's face, none farther out than it may, none past its box along the wall or over it
                 q = list(q); q[ax] = base + sgn * clamp(sgn * (q[ax] - base), 0.0, may(q[1])); q[au] = clamp(q[au], lo[au], hi[au]); q[1] = min(q[1], hi[1]); return q
             for i in range(nl_ + 1):
