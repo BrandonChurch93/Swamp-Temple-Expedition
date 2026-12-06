@@ -107,3 +107,31 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 - The roots over the tiers, take 15 (Dec 5, 2026, 6:51 AM MT): `wallGrowth`, both `stout` rows: count 3 and 2, radiusM 0.18 to 0.32, `flat` 1.0 and 1.0, taut.sag01 0.88 to 0.98, taut.fanM 0.1 to 0.6, with its `take15Note`; shapes only; from `7559e612` on.
 - A cap course on the tiers (Dec 5, 2026, 7:08 AM MT): `stone.faces`, the key `cap` (highM 0.2, backM 0.06, leastM 0.12) in the `of` of the rows `^Temple front, base tier`, `^Temple front, second tier` and `^Temple front|^Top blocks|^Wall above`, with its `capNote`; `build` of `pipeline/blender/roots/build.py` reads it; from `ec71dd25` on.
 - Stone in the corners of the door's opening (Dec 5, 2026, 7:18 AM MT): `doorCorners` (make ["upper"], upperFromM 2.3, lowerToM 0.8, behindM 0.02, thickM 0.2), made by `build_door_corners` of `pipeline/blender/roots/build.py`; one file, `stone-in-the-corners-of-the-round-door-opening.glb`, drawn as dressing; its row reads stand-in; from `598a26c4` on. The lower corners are made only when `make` names them, and are not handed in.
+
+## The look's rows laid on the made files (Dec 5, 2026, 9:13 AM MT)
+
+- The front's stone (the tiers, the top blocks, the wall above the lintel, the jambs and the lintel, the moss pads of the growth over the tiers, and the stone in the opening's upper corners) wears the look's `gate-front-stone`, and the round door wears `round-door-stone` (all wore `wet-wall-block-stone`); four lines of data (`stone.wall.material`, `wallGrowth` mossMaterial, `doorCorners.material`, `roundDoor.material`). On `agent/scenes-far-bake` at `a752d402`; run as above. 15 files of each set change, their shapes the same point for point; the others come out the same bytes.
+
+## The round door's lower corners (Dec 5, 2026, 11:51 AM MT)
+
+- By the lead's note n3030 of 11:45 AM MT, point 3 (the builder's own recommendation holds, the one nearest S05 from its camera; where he walks, the layout holds): the two lower corners of the door's opening are made as dressing with no stop, cut clear of the ways through the opening (MEASURED: the body on the way from the gate x -0.20 to 0.20 of the door's middle line, on the escape's way x -1.02 to -0.38; no stone nearer than 0.35 m on the right and 1.17 m on the left): on the right a low stone under the door's round and a block against the jamb, on the left the block against the jamb; seven stones in all with the upper corners' four. No point inside a solid of the layout by more than 0.01 m (1,169 points). On `agent/scenes-far-bake` at `a211f80f`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The front's walls drier (Dec 5, 2026, 12:50 PM MT)
+
+- The masks of the front's stone made drier by data (stone.masks: wallLowWet01 0.3 where it was 0.7, stainFrom01 0.55 where it was 0.25, stainWet01 0.7 where it was 1.0): look_builder MEASURED a mean of 0.92 in a tier's wet mask, which darkens its stone to about 0.4 times, where S05's tiers are dry. No shape changed; every file kept its triangles. On `agent/scenes-far-bake` at `9eb353b6`; run as above. 14 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 5, 2026, 12:57 PM MT)
+
+- Each root leaves the trunk's foot as a buttress and lies out over the top blocks and the tiers, bending over each edge in a round; five of them come down to where the five stout roots of the tiers begin and end there as thick as those begin, so that one root runs from the trunk to the paving; five more end as tips on the second and third tiers and the lintel; cords wound round each. A first take of 12:50 PM MT (0.34 to 0.5 m thick at the trunk, knees at the edges) was seen alone, read as folded sacks and was not kept. On `agent/scenes-far-bake` at `dd7a6fc4`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The roots over the temple front, take 19 (Dec 5, 2026, 5:27 PM MT)
+
+- The lead's note n3044 of Dec 5, 2026 (the gate's roots read as pale smooth tubes), the shape's share of it: the stout roots of the tiers are thinner (0.08 to 0.14 m) and stand among nine thin ones (0.035 to 0.09 m); each parts on its way down into thinner limbs that leave it sideways and cross their neighbours, thins to three tenths at its foot and wears deeper cords and closer lumps; one great root comes down the right jamb (the shapes of takes 16 and 17, never handed in, come with it). It wears the pale root bark that `main` holds: the look's row `gate-root-bark` is not on `main` yet, and the colour is the look's. On `agent/scenes-far-bake` at `de822ab1`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 5, 2026, 5:27 PM MT)
+
+- Take 19 with the roots of the tiers: each root over the top leads to one root of the tiers and is at most twice as thick as that root where it leaves the trunk (take 17's shapes, never handed in), with deeper cords and closer lumps; three more end as tips on the tops. On `agent/scenes-far-bake` at `de822ab1`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The gate's hung vines, take 7, and the thin roots of the growth, take 20 (Dec 5, 2026, 6:45 PM MT)
+
+- The hung vines, take 7: a strand hangs bare for at most three tenths of its own hang, so that the short strands on the faces of the left tiers carry leaves too, and six leafy strands for ten start at the lintel's left end: the green column before the left jamb is looser and the leaves reach over the left tiers (S05 has a loose net of leaves from the door's left over the left tiers). The growth, take 20: its thin roots on the tiers' faces finer (0.01 to 0.032 m) and straighter; seen alone it changed nothing to the builder's eye at 1,360 pixels. On `agent/scenes-far-bake` at `b203dd64`; run as above. 2 files of each set change; the others come out the same bytes.

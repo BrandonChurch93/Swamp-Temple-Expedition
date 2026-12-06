@@ -14,6 +14,11 @@ export interface ViewCamera {
   lookAt: [number, number, number];
   /** The height of its view, in degrees. */
   vfovDeg: number;
+  /**
+   * How far `p` stands back from the layout's own place for that camera, in metres, on the same line of sight
+   * (`views.<view>.setBackM` of the config). Left out where the view stands at the layout's place.
+   */
+  setBackM?: number;
 }
 
 /**

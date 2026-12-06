@@ -26,11 +26,13 @@ const at = (hand) => ({ head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, hands: { mai
 const apart = [0.22, 1.35, -0.3];
 const write = (name, take) => { mkdirSync(scratch, { recursive: true }); const file = join(scratch, name); writeFileSync(file, `${JSON.stringify(take)}\n`); return file; };
 
-// The limit of the one test that draws the world in fresh browser processes. MEASURED in the whole test with two
-// workers on Dec 5, 2026: 169 s (batch 39), then 222 s (batch 40), of the 240 s it had; STATED by another builder:
-// 288 s once in a whole run on its machine, and red by that alone. The limit is time for a loaded machine, nothing
-// else: the test draws what it drew before and compares what it compared before.
-const WORLD_DRAWS_LIMIT_MS = 480000;
+// The limit of the two tests that open the world in a browser: the one that draws it in fresh processes, and the
+// one that plays a take to the frame at which a hand stands at the head. MEASURED in the whole test with two
+// workers on Dec 5, 2026: 169 s (batch 39), then 222 s (batch 40), of the 240 s the first had; STATED by other
+// builders: 288 s, 330 s and 243 s in whole runs on their machines, each red by that alone and green when run
+// alone. 600 s by the lead's note n3030, point 3: a time limit checks the machine, not the build. The tests draw
+// what they drew before and compare what they compared before.
+const WORLD_DRAWS_LIMIT_MS = 600000;
 
 describe('npm run determinism -- --scene world, on the built page', () => {
   it.skipIf(!hasDist)(`draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was${notRun}`, () => {
@@ -86,7 +88,7 @@ describe('npm run determinism -- --scene world, on the built page', () => {
     expect(done.stderr.trim().split('\n')).toHaveLength(1);
     expect(existsSync(join(folderOf(names[1]), 'determinism.json'))).toBe(false);
     expect(done.stderr).toMatch(new RegExp(`the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "${START_PRESET}"\\. At frame ${later} of the take the page gives the hand "main" exactly the head's point|the preset "${START_PRESET}" is not built`));
-  }, 240000);
+  }, WORLD_DRAWS_LIMIT_MS);
 
   it('refuses in words, before a page is opened: another scene, the world without a take, a name without the world', () => {
     const other = run(['--scene', 'elsewhere']);

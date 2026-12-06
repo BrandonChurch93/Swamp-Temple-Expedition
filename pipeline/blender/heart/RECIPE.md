@@ -315,3 +315,33 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - In the row `^Fluted pier` of `stone.faces`: brokenTop.grainM 0.11, brokenTop.grain01 0.09, flutes.wornM 0.22, flutes.worn01 0.55, with their notes; `block` of `pipeline/blender/roots/build.py` reads them; on `agent/scenes-far-bake` at `ff1c1f5c`.
 - `fluted-pier-near-left.glb`: 8,290 triangles (the smaller set 6,866); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The look's rows laid on the made files (Dec 5, 2026, 9:13 AM MT)
+
+- The orchids' blossoms wear the look's `orchid` (they wore `pale-fungus`); their leaves and stems stay on `vine-leaf` (`orchids.bloomMaterial`, one line of data). On `agent/scenes-far-bake` at `a752d402`; run as above. 1 files of each set change, their shapes the same point for point; the others come out the same bytes.
+
+## The orchids, take 2 (Dec 5, 2026, 10:02 AM MT)
+
+- Why: in the still at `heart.test` beside S12 under the look's `orchid`, seen by the builder, they stood one stalk here and there and each blossom was a dot, where S12 has a close cluster left of the altar. A third place: five more beside the altar on its left hand toward the walker (`turn` 2.2 to 2.75 rad, `offM` 0 to 0.3), standing closer (`apartM` 0.3 to 0.2); two or three stems each, five to nine blossoms a stem, each 0.05 to 0.07 m across. 11 orchids, 50 leaves, 27 stems, 193 blossoms; 2 found no place. Data only (`orchids` of the shapes). On `agent/scenes-far-bake` at `53d57785`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The orchids, take 3 (Dec 5, 2026, 12:50 PM MT)
+
+- The orchids' leaves longer and broader, their stems taller, their blossoms larger (orchids: leaves 5 to 8, leafM 0.28 to 0.46, leafWidth01 0.11 to 0.16, stemM 0.38 to 0.6, bloomM 0.07 to 0.1), so that from heart.test the leaves show and the flowers stand over them. On `agent/scenes-far-bake` at `9eb353b6`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The passage walls fluted, take 2 (Dec 5, 2026, 1:50 PM MT)
+
+- The passage's two walls carry upright channels on the face the walker passes (ten across each wall's length, none on its ends), each course one stone along the passage with the fluted pier's tight joints, cut inside the layout's boxes; no solid moves and the camera is not changed. Why: at heart.test, S12's camera, the left passage wall fills the left third of the frame from 0.4 m as a plain dark face where S12 shows fluted stone. On `agent/scenes-far-bake` at `d56be9d8`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The passage walls fluted, take 3 (Dec 5, 2026, 2:32 PM MT)
+
+- The channels of the two fluted passage walls carry the moss mask at its full share (1.0; 0.5 before), so that the look can green them as S12's near fluted stone is mossed; shapes unchanged (the same sizes of file). On `agent/scenes-far-bake` at `fc5d151c`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## A fallen block carved with ripple rings before the passage wall, a first pass (Dec 5, 2026, 3:48 PM MT)
+
+- The shapes (`fallenBlock` of `pipeline/blender/heart/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_fallen_block`), on `agent/scenes-far-bake` at `41588cd9`. Run as above; every other file of the heart comes out the same bytes (the function runs only where the shapes hold the key).
+- One file, `fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb`: a slab whose face is a net cut with 5 rings about its middle, its outline worn, one upper corner broken off, laid back by `block.leanDeg` from upright and turned by `block.turnDeg`, its lowest point `sunkM` under the paving's top; behind it two rubble stones of the same making without rings; 10,186 triangles. Its place (`block.at`, `rubble[].at`) is given in the layout's metres; the script stops if a point of it stands nearer the walker's way than `offWayM` or in a box of `clearOf`.
+- Surface: `ripple-ring-carved-stone`. The page draws the file as dressing; its row reads stand-in until the lead has looked.
+
+## The fallen block before the passage wall, take 2 (Dec 5, 2026, 3:53 PM MT)
+
+- in the still of take 1 at heart.test beside S12, seen by the builder, the block stood upright as a pale smooth square cushion, where S12's is a dark mossed slab of broken outline that lies back and is turned in its own face: laid farther back (leanDeg 58, was 48), turned in its own face (rollDeg 17, a new key), facing a little to the left, its outline more broken, more moss and wet by its masks On `agent/scenes-far-bake` at `e1201bc0`; run as above. 1 files of each set change; the others come out the same bytes.

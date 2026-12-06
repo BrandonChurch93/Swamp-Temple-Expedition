@@ -176,6 +176,16 @@
    "sha256": "65cbbac520a16012ff3e398271f2ce3bfe1dfcb83d157539a6d34395f64b5ef6"
   },
   {
+   "part": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
+   "file": "fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 1670,
+   "bytes": 90884,
+   "sha256": "a443383778eac88bc03180ca9f25d78152ba0316ee94f5695fa256cb56573a46"
+  },
+  {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
    "file": "fallen-fragment-carved-with-ripple-rings-near-right.glb",
    "materials": [
@@ -250,12 +260,12 @@
    "part": "heart.orchids-at-the-foot-of-the-tree",
    "file": "orchids-at-the-foot-of-the-tree.glb",
    "materials": [
-    "pale-fungus",
+    "orchid",
     "vine-leaf"
    ],
-   "triangles": 3816,
-   "bytes": 322784,
-   "sha256": "1a47641a4020e1e949d331ef645e380bd1b5dd720370ddf526fa6194d7183633"
+   "triangles": 9144,
+   "bytes": 792496,
+   "sha256": "0d43b751566a64d8c945586c0351534b0f4de22507444bba363281f62bb48e47"
   },
   {
    "part": "heart.passage-landing",
@@ -284,9 +294,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1764,
-   "bytes": 124384,
-   "sha256": "7aa3b2bb01934f116fc0b0329e08ebe4214737306ca9944eb5f4cc90a88805bd"
+   "triangles": 5900,
+   "bytes": 302144,
+   "sha256": "cf36f07f654bd5fca729bb39dd76ae7ef72c663ba7019414fcbfb270ed4ab62f"
   },
   {
    "part": "heart.passage-wall-right",
@@ -294,9 +304,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1794,
-   "bytes": 123728,
-   "sha256": "2903654cd4af77641b840b649e2450fefcf55f4021f07a3d0bfa93f940355e24"
+   "triangles": 5844,
+   "bytes": 299232,
+   "sha256": "012bac121e4348ab366ddfdbb9b8e68e4fb661c26619a405e9614767882e991b"
   },
   {
    "part": "heart.pier-with-roots-near-right",
@@ -1307,7 +1317,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 158968,
+ "triangles": 174152,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1337,14 +1347,33 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.6277,
-    -1.0197,
-    -50.1757
+    -2.4014,
+    -1.0195,
+    -50.0421
    ],
    "max": [
-    1.4985,
-    -0.5914,
-    -45.5346
+    2.2922,
+    -0.4951,
+    -45.5073
+   ]
+  },
+  {
+   "part": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
+   "name": "Fallen block carved with ripple rings before the passage wall",
+   "at": "Chamber paving",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -1.4951,
+    -1.02,
+    -44.2304
+   ],
+   "max": [
+    -0.4712,
+    -0.2685,
+    -43.1627
    ]
   },
   {
@@ -1407,7 +1436,7 @@
  ],
  "stone": {
   "solids": 32,
-  "blocks": 598,
+  "blocks": 571,
   "leftOpen": [],
   "paving": 185,
   "litter": {
@@ -1522,44 +1551,71 @@
    ]
   },
   "orchids": {
-   "orchids": 8,
-   "leaves": 34,
-   "stems": 13,
-   "blossoms": 78,
-   "notMade": 0,
+   "orchids": 11,
+   "leaves": 75,
+   "stems": 30,
+   "blossoms": 204,
+   "notMade": 2,
    "feet": [
     [
      -2.15,
      -49.2
     ],
     [
-     -2.071,
-     -46.91
+     1.93,
+     -48.477
     ],
     [
-     -2.482,
-     -48.028
+     0.733,
+     -49.817
     ],
     [
-     1.298,
-     -49.444
+     -2.046,
+     -46.718
     ],
     [
-     -0.642,
-     -49.986
+     1.962,
+     -46.475
     ],
     [
-     0.676,
-     -45.745
+     -1.237,
+     -45.948
     ],
     [
-     -1.057,
-     -45.731
+     -1.333,
+     -46.158
     ],
     [
-     1.146,
-     -46.101
+     -0.927,
+     -45.911
+    ],
+    [
+     -0.773,
+     -45.743
+    ],
+    [
+     -1.131,
+     -46.133
+    ],
+    [
+     -1.105,
+     -45.753
     ]
+   ]
+  },
+  "fallenBlock": {
+   "stones": 3,
+   "rings": 5,
+   "points": 841,
+   "min": [
+    -1.495,
+    -1.02,
+    -44.23
+   ],
+   "max": [
+    -0.471,
+    -0.268,
+    -43.163
    ]
   },
   "tree": {

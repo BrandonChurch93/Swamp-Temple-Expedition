@@ -9,7 +9,8 @@
 //   floor its box lies on.
 //   The sheath: the same axes, its origin at its mouth: at the place where the blade rides, pointing down, turned
 //   with the body, so that the blade that rides stands in it.
-//   The lantern: its file's origin is its top, where it hangs: half the height of its box above the thing's place.
+//   The lantern: its file's origin is its top, the cap: half the height of its box above the thing's place. Its wire
+//   bail stands over that, and the place it hangs by is the bail's eye, a rise over the cap (hangRiseM).
 //   The two hooks (the lead's note n2510 of Dec 4, 2026, 2:59 PM MT, point 1): each file's origin is the middle of
 //   the box the walk measures its hook with (hands.build.beltHookM, postHookM), so each is laid at the place and the
 //   turn its grey box had. The post's hook runs out along its -z, away from the post, as high as the hole of the
@@ -26,7 +27,7 @@ import things from './things.json';
 /** A built thing of the hands: a key of hands.build.toolModels and of ./things.json. A plain thing of hands.items that has a file is one too, under its own id. */
 export type BuiltThing = 'blade' | 'sheath' | 'light' | 'beltHook' | 'postHook' | (string & {});
 
-interface ThingRecord { nodes: string[]; materials: string[]; boxM: { min: number[]; max: number[] }; ring?: { wireM: number; outerM: number; innerM: number } }
+interface ThingRecord { nodes: string[]; materials: string[]; boxM: { min: number[]; max: number[] }; ring?: { wireM: number; outerM: number; innerM: number; riseM?: number } }
 const THINGS = things.things as Record<string, ThingRecord>;
 const recordOf = (thing: BuiltThing): ThingRecord => {
   if (!Object.hasOwn(THINGS, thing)) throw new Error(`./things.json holds no built thing \`${thing}\`: the hand-in writes a row for each file it lays down`);
@@ -55,12 +56,22 @@ export function thingBox(thing: BuiltThing): { min: Vec3; max: Vec3 } {
   return { min: [box.min[0], box.min[1], box.min[2]], max: [box.max[0], box.max[1], box.max[2]] };
 }
 
-/** The ring of wire a built thing hangs by, as the bake made it and the hand-in wrote it (./things.json): how thick its wire is, and how wide the ring is outside and inside. It stands in the plane of the file's x and y, its top the top of the file's box. */
-export function thingRing(thing: BuiltThing): { wireM: number; outerM: number; innerM: number } {
+/**
+ * The ring of wire a built thing hangs by, as the bake made it and the hand-in wrote it (./things.json): how thick its wire is, and how wide the ring is outside and inside. It stands in the plane of the file's x and y, its top the top of the file's box.
+ * `riseM`: where the ring is the eye of a tall wire bail, how far the bail lifts it over where the ring alone stood, on the cap; nothing where the file has no such bail.
+ */
+export function thingRing(thing: BuiltThing): { wireM: number; outerM: number; innerM: number; riseM: number } {
   const ring = recordOf(thing).ring;
   if (!ring) throw new Error(`./things.json holds no ring of wire for the thing ${thing}`);
-  return { wireM: ring.wireM, outerM: ring.outerM, innerM: ring.innerM };
+  return { wireM: ring.wireM, outerM: ring.outerM, innerM: ring.innerM, riseM: ring.riseM ?? 0 };
 }
+
+/**
+ * How far the place the lantern hangs by stands over its top, where the ring alone had it: the rise of its wire bail (the lead's note n3030 of
+ * Dec 5, 2026, point 2). The lantern's body keeps its place in the hand and at the belt, so the hand and the belt's hook stand higher by this;
+ * on the post the hook keeps its place and the body hangs lower by it, as the landing's picture has it.
+ */
+export const hangRiseM = (): number => thingRing('light').riseM;
 
 /** The names of the materials a built thing's file wears, as the hand-in read them from the file. */
 export const thingMaterials = (thing: BuiltThing): string[] => [...recordOf(thing).materials];
@@ -94,8 +105,11 @@ export function lightPose(world: World, pose: Pose): Pose {
 /** The lantern as a thing to draw: its body and its flame, one file. */
 export const lightModel = (world: World, part: string, pose: Pose): BuiltModel => model(world, 'light', part, lightPose(world, pose));
 
-/** The hook on the belt as a thing to draw: its file's origin, the middle of its box, at the place where the light rides, turned with the body. */
-export const beltHookModel = (world: World, part: string, ride: Vec3, yawDeg: number): BuiltModel => model(world, 'beltHook', part, { p: [ride[0], ride[1], ride[2]], q: quatOfYaw(yawDeg) });
+/** Where the belt's hook is drawn: its file's origin, the middle of its box, over the place where the light rides by the rise of the lantern's bail, turned with the body: the bail's eye hangs in it and the lantern's body keeps its place. */
+export const beltHookPose = (ride: Vec3, yawDeg: number): Pose => ({ p: [ride[0], ride[1] + hangRiseM(), ride[2]], q: quatOfYaw(yawDeg) });
+
+/** The hook on the belt as a thing to draw. */
+export const beltHookModel = (world: World, part: string, ride: Vec3, yawDeg: number): BuiltModel => model(world, 'beltHook', part, beltHookPose(ride, yawDeg));
 
 /** The hook on the mooring post as a thing to draw: its file's origin, the middle of its box, at the middle the place gives the hook, turned as the thing that hangs on it. */
 export const postHookModel = (world: World, part: string, centre: Vec3, turnYDeg: number): BuiltModel => model(world, 'postHook', part, { p: [centre[0], centre[1], centre[2]], q: quatOfYaw(turnYDeg) });

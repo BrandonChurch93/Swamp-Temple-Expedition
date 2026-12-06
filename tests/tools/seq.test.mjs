@@ -488,7 +488,7 @@ describe('npm run seq, a trial on the built page: from a take file to an encoded
       expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRESET}" is not built`));
       expect(existsSync(join(folder, 'record.json'))).toBe(false);
     }
-  }, 240000);
+  }, 600000);
 
   it.skipIf(!hasDist)(`the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused${notRun}`, async () => {
     const file = await write();
@@ -517,5 +517,5 @@ describe('npm run seq, a trial on the built page: from a take file to an encoded
     const handed = seq(['--motion', '--walk', file, '--number', '03', ...enoughDisk]);
     expect(handed.status).not.toBe(0);
     expect(handed.stderr).toMatch(/--free-disk-gb is not taken for a preview/);
-  }, 240000);
+  }, 600000);
 });

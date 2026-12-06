@@ -7,7 +7,7 @@ import { headingOf, turnedBy } from '../walk/geometry.ts';
 import { floorAt } from '../walk/state.ts';
 import type { ToolPlace } from '../walk/types.ts';
 import { handAtRest } from '../capture/hand-rest.ts';
-import { lightPose, sheathPose } from './built.ts';
+import { beltHookPose, lightPose, sheathPose } from './built.ts';
 import { drawing, partOf } from './draw.ts';
 import { flameInFile, lightTool } from './light.ts';
 import { HAND_NAMES } from './numbers.ts';
@@ -65,8 +65,8 @@ describe('the hands on a walker who stands at a place in plan', () => {
         // The sheath's mouth and the belt's hook: on him.
         const mouth = ridePoint(w.world, blade, body) as Vec3;
         expect(modelOf(list, partOf('sheath'))?.pose).toEqual(sheathPose(mouth, yawDeg));
-        // The hook on his belt is a built file, its origin where the light rides.
-        expect(modelOf(list, partOf('beltHook'))?.pose.p ?? null).toEqual(ridePoint(w.world, light, body));
+        // The hook on his belt is a built file, its origin over where the light rides by the rise of the lantern's bail.
+        expect(modelOf(list, partOf('beltHook'))?.pose.p ?? null).toEqual(beltHookPose(ridePoint(w.world, light, body) as Vec3, yawDeg).p);
         const lantern = modelOf(list, partOf(light.id));
         const machete = modelOf(list, partOf(blade.id));
         if (place === 'rides') {

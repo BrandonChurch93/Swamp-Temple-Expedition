@@ -80,6 +80,8 @@
     "wordsPictureLetterHeightPxNote": "How many pixels high a capital is in the picture a line of letters is filled into: at film.finalResolution a letter fills that many pixels of the frame from 1 m, nearer than messages.readDistanceM, so the letters stay sharp at the film tier.",
     "wordsPictureMaxWidthPx": 4096,
     "wordsPictureMaxWidthPxNote": "The widest the picture of one line may be, in pixels; a longer line is filled smaller. The longest line of messages is 2918 pixels wide.",
+    "wordsSheetSharperSteps": 1,
+    "wordsSheetSharperStepsNote": "How many sizes sharper the letters' sheet is read where a line is drawn small. The sheet of a line is kept in smaller copies too, each half the size of the one before, and for a small line the drawer blends the two copies nearest to the line's size on the screen: a thin stroke then covers its pixel only in part, and small letters stand greyer than large ones. At 0 the read is the drawer's own, as it stood before this key, and nothing changes. Over 0 the sheet is read that many sizes nearer to the full sheet, at four places spread over the pixel, and the mean is taken: whiter, crisper letters with thinner strokes, and no flicker added as the head turns. The lead's notes n2990 and n3010 of Dec 5, 2026 (1, not 2: with one read a pixel a row of the letters' faces was lost at 2; the flicker mended first). MEASURED in the headset emulator's view, the two start messages at reading distance, the head turned 0.1 degree a frame over 12 frames: the middle of the letters 0.517 and 0.574 at 0, 0.580 and 0.612 at 1, 0.610 and 0.630 at 2; the whole light of a line changes from one frame to the next by 0.8% and 1.2% of itself at 0, by 0.3% and 1.0% at 1, by 0.3% and 1.1% at 2. With one read a pixel, as this key first stood (commit 0ed20556): 0.677 and 0.693 at 1, and 2.2% and 2.5% from frame to frame.",
     "wordsFadeInSeconds": 0.4,
     "wordsFadeInSecondsNote": "How long a line of floating words takes to come, in seconds, from nothing to whole, by a soft step: long enough that it does not jump into the view, short enough that it is whole before the walker has read its first word. It holds for a line whose folder says how long it has stood (Words.shownTicks of src/core/draw.ts); 0 is at once. The lead's note n2540 of Dec 4, 2026; the build's starting number.",
     "wordsFadeOutSeconds": 0.6,
@@ -1003,6 +1005,34 @@
         "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `crossing` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S03). Added Dec 4, 2026, 1:13 AM MT."
       }
     },
+    "crossing.walker": {
+      "unit": "crossing",
+      "camera": "at walk.eyeHeightM over the floor, at the walker's last stop before the steps (world/layout.json: the path point [1.2, -2.2, 23.9], the last stop of the path of area 2a), looking at the middle of the solid \"Fallen head lying in the water, left of the steps\"",
+      "fovDegrees": "formats.captureFovDegrees",
+      "tier": "film",
+      "format": "formats.sceneStill",
+      "beside": "none",
+      "state": {
+        "preset": "crossing",
+        "tick": 0,
+        "note": "The state and the tick of its pair (views.crossing.test.state; the lead's note n2205, a pair has one state and one tick): the world made anew from the preset `crossing` at tick 0, with the config's seed and no inputs. Added 3:57 PM MT, Dec 5, 2026, on the lead's note n3043 of 3:31 PM MT."
+      },
+      "place": {
+        "pathStop": {
+          "area": "2a",
+          "stop": "last"
+        },
+        "lookAtSolid": {
+          "area": "2a",
+          "name": "Fallen head lying in the water, left of the steps"
+        },
+        "note": "Read by code from world/layout.json (src/build/view-cameras.ts), so that no number of the layout stands here twice: the walker stands in plan at the last stop of the path of area 2a, his nearest standing place before the steps, his eyes at walk.eyeHeightM over the floor there, and looks at the centre of the solid named. The place and the target were named by look_builder (3:51 PM MT, Dec 5, 2026), who MEASURED 4.61 m from the eye to the target."
+      },
+      "lookTargets": [
+        "S03"
+      ],
+      "note": "The walker's still of the crossing (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT; the walker's-eyes pair beside S03, granted in n3040): what the walker sees of the fallen head from where he last stands before the steps, while crossing.test stands at the camera of S03. It stands at no picture's camera (beside is \"none\"): lookTargets names the unit's picture, read for the look of the place and of the head in it, not for the camera. His hands, his tools and his light are drawn, as in every walker's still."
+    },
     "causeway.test": {
       "unit": "causeway",
       "camera": "world/layout.json, the camera of S04",
@@ -1135,6 +1165,17 @@
         "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `flooded` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S09). Added Dec 4, 2026, 1:13 AM MT."
       }
     },
+    "flooded.under": {
+      "unit": "flooded",
+      "camera": "world/layout.json, the camera of S10",
+      "beside": "S10",
+      "state": {
+        "preset": "flooded",
+        "tick": 0,
+        "note": "A trial of engine_builder, not ruled (the lead's note n3030 of Dec 5, 2026, 11:45 AM MT, as tools_builder passed its point 5 on: a view at S10's camera): the world made anew from the preset `flooded` at tick 0, with the config's seed and no inputs: the same state and the same tick as views.flooded.test. To be checked beside its picture (S10). Added Dec 5, 2026, 12:58 PM MT."
+      },
+      "note": "The camera is the layout's own for S10 and stands under the water's top: the still shows the room from under the surface, whatever the walker's own head does in that state. A still beside a picture: no hands, no tools and no messages are drawn in it."
+    },
     "sideroom.test": {
       "unit": "sideroom",
       "camera": "world/layout.json, the camera of S11",
@@ -1219,9 +1260,9 @@
       "camera": "world/layout.json, the camera of S08",
       "beside": "S08",
       "state": {
-        "preset": "setback.roots.cutWebs",
-        "tick": 120,
-        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.roots.cutWebs` at tick 120, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.spider.walker.state), not the preset `roots`; which state and tick show the spider as S08 has it the lead asks of creatures_builder, and when it is named both views of the pair move to it together. To be checked beside its picture (S08). Added Dec 4, 2026, 1:13 AM MT."
+        "preset": "roots.rears",
+        "tick": 60,
+        "note": "The lead's note n3043 of Dec 5, 2026, 3:31 PM MT: the world made anew from the walk's preset `roots.rears` (the fight: the webs cut, the walker backed to the near end of the hall, the spider down and reared before its strike) at tick 60, with the config's seed and no inputs. The walk gives ticks 24 to 89 for the reared spider (walk_builder, 3:44 PM MT, Dec 5, 2026: risen by tick 24, the strike at tick 90) and the lead rules 60. The same state and the same tick as the walker's still of its pair (views.spider.walker.state). To be checked beside its picture (S08). Before it: the preset `setback.roots.cutWebs` at tick 120. Set 3:47 PM MT, Dec 5, 2026."
       },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; spider.walker is judged by every other critic."
     },
@@ -1233,9 +1274,9 @@
       "format": "formats.sceneStill",
       "beside": "none",
       "state": {
-        "preset": "setback.roots.cutWebs",
-        "tick": 120,
-        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset is the set-back point of the root hall after the webs are cut: the spider drops from tick 90 and from about tick 120 it waits in the open, on the floor of the hall, where a walker's still shows it whole. With the preset `roots` it would sit in its webs at the far end and the still would be the one of roots.walker. spider.test names no state of its own. UNKNOWN: the tick of this moment in the performer's whole take. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "preset": "roots.rears",
+        "tick": 60,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick: the state and the tick of its pair (views.spider.test.state; the lead's note n2205, a pair has one state and one tick), moved with it by the lead's note n3043 of Dec 5, 2026, 3:31 PM MT, to the walk's preset `roots.rears` at tick 60: the fight, the spider down and reared 2.5 m before the walker. Before it: the preset `setback.roots.cutWebs` at tick 120. Set 3:47 PM MT, Dec 5, 2026."
       },
       "place": {
         "ofView": "spider.test",
@@ -2497,9 +2538,9 @@
       "bendBelowMNote": "A thing lower than this over his feet, in metres, has him lower his head to it (by duckM at the most). The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "glanceCarryLowerM": 0.2,
       "glanceCarryLowerMNote": "How far the hand that carries a thing is lowered while he glances at the alligators as they make off, in metres, so that the thing does not stand between his eyes and the animal. Ruled by the lead from the frames (note n2485 of Dec 4, 2026); a number of the build (addendum 005, rule 23), free to tune.",
-      "readCarryLowerM": 0.53,
-      "readCarryLowerMNote": "How far the hand at his right is lowered while he reads the journal on the slab, in metres, so that what it carries does not lie over the slab in his view (the lead's note n2650 of Dec 4, 2026, point 2). A key of its own by the lead's ruling (note n2750 of Dec 4, 2026, c), set to what the code gave before it, twice glanceCarryLowerM, so that no tick moves; a number of the build (addendum 005, rule 23), free to tune.",
-      "lanternLook": { "units": ["roots", "sideroom", "heart"], "seconds": [2.8, 3.4], "easeSeconds": 0.7, "leftM": 0.28, "belowM": -0.04, "aheadM": 0.66, "nearestM": 0.415 },
+      "readCarryLowerM": 0.6,
+      "readCarryLowerMNote": "How far the hand at his right is lowered while he reads the journal on the slab, in metres, so that what it carries does not lie over the slab in his view (the lead's note n2650 of Dec 4, 2026, point 2). A key of its own by the lead's ruling (note n2750 of Dec 4, 2026, c). Its value is the smallest that takes the whole carried tool out of his frame from the start of his bend to the end of the reading, 0.6 m at most, measured by code on the frames of the whole take itself, with no room added (the lead's notes n2930, point 3 (2), and n2940, point 4, of Dec 5, 2026); it is measured again when the take moves, and the test of src/perform/ names a tool that stands in the frame; a number of the build (addendum 005, rule 23).",
+      "lanternLook": { "units": ["roots", "heart"], "seconds": [2.8, 3.4], "easeSeconds": 0.7, "leftM": 0.28, "belowM": -0.04, "aheadM": 0.66, "nearestM": 0.415 },
       "lanternLookNote": "The lantern at his looks: in the areas named (`units`) he raises the lantern into the lower left of his view where he stops to look (the murals, the webs, the first sight of the heart's tree), never across what he looks at. Where the lantern rides at his belt and his left hand is free he takes it into that hand for the look and puts it back after. The flooded room is not among the areas yet: the take has no stop to look above the water there (its stop is held while his hands work). `seconds`: the least and the most it is held up; `easeSeconds`: its way up and its way down; the place of the hand, in metres: `leftM` to the left of the line of his look, `belowM` below it (under 0: above it; the lantern hangs under the hand by its ring), `aheadM` along it; `nearestM`: the nearest to his eyes it comes where his arm (`armReachM`) does not reach that place: at a look up steeper than the arm can follow the lantern stays lower in his view rather than nearer, so that it does not fill the view or crowd what he looks at. The place is as far out as his arm reaches at a look down at a wall (the hall's murals) and a little over the line of his look, so that the lantern hangs whole below it, further out and lower, its foot inside the frame (the lead's note n2550 of Dec 4, 2026, point 4). At 0.415 the fist and the lantern's top alone stand in the corner at the first sight of the heart's tree, so that the tree and not the lantern holds the view (the lead's note n2590 of Dec 4, 2026, point 2). Named by the lead (note n2500 of Dec 4, 2026, point 2); the build's starting numbers (addendum 005, rule 23), free to tune."
     }
   },

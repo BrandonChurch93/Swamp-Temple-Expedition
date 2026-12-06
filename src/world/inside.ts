@@ -11,7 +11,7 @@
 // the heart's sun through the leaves; the net of light on the roof of the flooded room. The shaft in the mist, the
 // low mist and the dust are the room's air (./air.ts).
 import * as THREE from 'three';
-import type { LookNumbers, Triple } from './look.ts';
+import type { LookNumbers, ShaftSplit, Triple } from './look.ts';
 
 /** One shaft of daylight: `at` is the layout's place of it, `along` a unit direction the light travels, `halfWidthM` half its width at the opening. */
 export interface Shaft {
@@ -28,6 +28,25 @@ export interface Shaft {
   tint: Triple;
   /** The opening the light comes in by, where its place lies in one: the box's middle, its sizes, and the axis the wall or the roof is cut through. */
   opening?: { centre: Triple; size: Triple; out: number };
+  /** What hangs across the opening and lets the light through in gaps (`inside.shaftSplitByFire`): `across` is a unit way across the opening's face. */
+  split?: ShaftSplit;
+}
+
+/**
+ * How much of a shaft's light passes at `acrossM` metres from where the middle of the light meets the face of its
+ * opening, along the way the gaps
+ * follow one another: 1 in a gap, 0 behind what hangs between two gaps, eased over the row's `softM` at a gap's
+ * edge. The gaps lie `everyM` apart and wander from their even places, so that no two rays stand alike. This stands
+ * in for the shadow of the shapes that hang across the opening, which the cone does not cast yet. The air works the
+ * same lines out on the card (./air.ts, BEAM_SHARE).
+ */
+export function splitShareAt(split: ShaftSplit, acrossM: number): number {
+  const a = acrossM + split.wanderM * Math.sin(2 * Math.PI * acrossM / split.wanderEveryM);
+  const s = a / split.everyM;
+  // One gap lies at the opening's middle, where the middle of the light passes.
+  const d = Math.abs(s + 0.5 - Math.floor(s + 0.5) - 0.5) * split.everyM;
+  const t = Math.min(1, Math.max(0, (split.passM / 2 - d) / split.softM + 0.5));
+  return t * t * (3 - 2 * t);
 }
 
 /** The cut of one shaft by the edges of its opening: the cone's angle that holds the whole opening, and a square sheet of shares the cone's light is laid through. */
@@ -72,6 +91,9 @@ export function cutOf(shaft: Shaft, softM: number, soft01: number, cells: number
   // The camera's own way ahead, not the shaft's direction: straight down the two differ by the camera's small lean.
   const ahead = new THREE.Vector3().setFromMatrixColumn(frame, 2).negate();
   const spread = Math.tan(angle);
+  // Where the middle of the light meets the face: the gaps are counted from there, so that one gap holds it.
+  const toFace = (face - from[out]) / shaft.along[out];
+  const middle: Triple = [from[0] + shaft.along[0] * toFace, from[1] + shaft.along[1] * toFace, from[2] + shaft.along[2] * toFace];
   const share = new Uint8Array(cells * cells);
   for (let j = 0; j < cells; j += 1) {
     for (let i = 0; i < cells; i += 1) {
@@ -83,7 +105,9 @@ export function cutOf(shaft: Shaft, softM: number, soft01: number, cells: number
       const inA = size[sides[0]] / 2 - Math.abs(from[sides[0]] + ray[sides[0]] * reach - centre[sides[0]]);
       const inB = size[sides[1]] / 2 - Math.abs(from[sides[1]] + ray[sides[1]] * reach - centre[sides[1]]);
       const t = Math.min(1, Math.max(0, Math.min(inA, inB) / softM + 0.5));
-      share[j * cells + i] = Math.round(t * t * (3 - 2 * t) * FULL_SHARE);
+      // What hangs across the opening lets the light through in gaps (`inside.shaftSplitByFire`).
+      const gaps = shaft.split ? splitShareAt(shaft.split, [0, 1, 2].reduce((sum, k) => sum + (from[k] + ray[k] * reach - middle[k]) * shaft.split!.across[k], 0)) : 1;
+      share[j * cells + i] = Math.round(t * t * (3 - 2 * t) * gaps * FULL_SHARE);
     }
   }
   return { angle, cells, share };
@@ -147,7 +171,15 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
         opening = { centre: [centre[0], centre[1], centre[2]], size: [size[0], size[1], size[2]], out };
         halfWidthM = [0, 1, 2].filter((i) => i !== out).reduce((sum, i) => sum + size[i], 0) / 4;
       }
-      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, tint: [tint[0], tint[1], tint[2]], ...(opening ? { opening } : {}) });
+      const row = inside.shaftSplitByFire[fire.name];
+      let split: ShaftSplit | undefined;
+      if (row) {
+        if (!opening) throw new Error(`\`inside.shaftSplitByFire\` of the look file names "${fire.name}", whose place lies in no opening of world/layout.json: gaps lie across an opening.`);
+        const across = unit(row.across, `\`inside.shaftSplitByFire.${fire.name}.across\` of the look file`);
+        if (across[opening.out] !== 0) throw new Error(`\`inside.shaftSplitByFire.${fire.name}.across\` of the look file leaves the face of its opening: the gaps follow one another across the opening, not through it.`);
+        split = { ...row, across };
+      }
+      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, tint: [tint[0], tint[1], tint[2]], ...(opening ? { opening } : {}), ...(split ? { split } : {}) });
     }
   }
   for (const name of Object.keys(inside.shaftAlongByFire)) {
@@ -158,6 +190,9 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
   }
   for (const name of Object.keys(inside.shaftTintByFire)) {
     if (!shafts.some((s) => s.name === name)) throw new Error(`\`inside.shaftTintByFire\` of the look file names "${name}", and no inside area of world/layout.json has such an entry of \`fires\` in the state "${inside.shaftState}".`);
+  }
+  for (const name of Object.keys(inside.shaftSplitByFire)) {
+    if (!shafts.some((s) => s.name === name)) throw new Error(`\`inside.shaftSplitByFire\` of the look file names "${name}", and no inside area of world/layout.json has such an entry of \`fires\` in the state "${inside.shaftState}".`);
   }
   for (const name of Object.keys(inside.shaftMistTimesByFire)) {
     if (!shafts.some((s) => s.name === name)) throw new Error(`\`inside.shaftMistTimesByFire\` of the look file names "${name}", and no inside area of world/layout.json has such an entry of \`fires\` in the state "${inside.shaftState}".`);

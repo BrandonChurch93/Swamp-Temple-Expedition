@@ -141,6 +141,12 @@ describe('the outside\'s air and sky by place', () => {
     // The row differs from the file's own: more of the sky's and of the sun's light in the air, and gold.
     expect(fog.skyScatter).toBeGreaterThan(look.fog.skyScatter);
     expect(fog.sunScatter).toBeGreaterThan(look.fog.sunScatter);
+    // Thinner air than the file's own, so that the fallen head and the temple behind the heads keep their darks as
+    // S03 has them, and still a mist; what the thin air takes from the mist the sun's own share gives back in the
+    // rays, well over the file's own (the lead's note n3040 of Dec 5, 2026, point 3).
+    expect(fog.densityPerM).toBeLessThan(look.fog.densityPerM * 0.8);
+    expect(fog.densityPerM).toBeGreaterThan(look.fog.densityPerM * 0.3);
+    expect(fog.sunScatter).toBeGreaterThan(look.fog.sunScatter * 1.5);
     expect(fog.ambientTint[0]).toBeGreaterThan(fog.ambientTint[1]);
     expect(fog.ambientTint[1]).toBeGreaterThan(fog.ambientTint[2]);
     expect(sky.horizonColour[0]).toBeGreaterThan(sky.horizonColour[1]);

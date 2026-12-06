@@ -1,6 +1,467 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:18 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:55 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+
+
+## 4:55 PM MT, Dec 5: the limit mail is sent; the spider's trial 7 is laid on the rig as a head of its own (the four have not run on this commit)
+
+The four have not run on this head. They begin on it now, alone; their ends follow in the next entry.
+
+The limit mail (the lead's note n3043) went at 4:51 PM MT, low, with its file and four looks: the stepped-down pose of the rear from the scratch camera set back, trial 7 on that pose from the scratch camera set back and from the walker's eyes, each beside S08, and the alligator's head at the pass from a scratch camera, beside T-F. It names three asks, each with my recommendation: A, the stepped-down pose onto the rig (it moves the performer's whole take, so it stays in scratch until the lead's word); B, the body of trial 7 onto the rig; C, a trial of longer legs.
+
+Ask B, taken by the lead's notes n3010 (point 4a) and n3030 (point B): commit `daa399a3` lays the spider's body of the bake branch at `e73d0209` on the rig's own pose. What changed: heavier jaws, a fore body narrower than the hind body, thicker legs whose shin and foot's part taper to the foot, more and longer long hairs on the legs, darker tones of the skin, of the legs and of the hairs' roots. The bones, the joints, the leg lengths and the pose stand as they stood.
+
+MEASURED:
+- `public/models/spider/spider.glb`: 8,998,516 bytes where it was 9,323,736; 115,755 points, 93,077 triangles, 27,455 hairs.
+- `public/models/spider/spider.rough.glb`: 2,712,832 bytes where it was 2,795,620; 36,759 points, 33,830 triangles, 7,706 hairs.
+- Near tests on the laid tree: `tests/creatures/spider-model.test.ts`, `spider-skin.test.ts`, `spider-table.test.ts`, `spider.test.ts` and `world.test.ts`: 5 files, 50 tests passed, 33.52 s. `tests/world/surfaces.test.ts`: 21 passed.
+
+STATED, not yet measured: the commit changes the drawing alone, so the performer's whole take should stand at 38,788 ticks with its sum `ce21cbc7...`. The four measure it.
+
+Beside S08, the three largest gaps of the built spider, by my own eye: it stands squat, on short straight legs, where the picture's rears high on long bent legs; the fore body shows no eyes and little shape of its own; the hall behind it is evenly pale where the picture's is dark with one warm light (the last is the look's).
+
+Nothing here is called approved or finished. If the four are red, the head is not offered and the next entry names the test.
+
+Slip 122, logged: after a cut of my memory at about 4:51 PM MT I went on before the reread. I trimmed the mail's body, filled and sent the limit mail, wrote one line of my state, set the scratch tree back, read two older commits, and laid trial 7's seven files in this tree, uncommitted. No commit, push or picture was in it. The reread was done at 4:54 PM MT. The limit mail had gone by then, so this slip stands here and in my next mail to the lead.
+
+## 4:49 PM MT, Dec 5: the spider's trial 7 packed and on the rig's own pose; the limit mail is made ready (the four have not run on this commit)
+
+A heartbeat. The four have not run on this head; it is text alone over `1cc681d3`, whose four are green.
+
+MEASURED, in scratch and on the bake tree alone (nothing of it on this branch):
+
+- Trial 7's file packed by the bake's own `pack.py`: 9,924,540 to 8,998,516 bytes (the rig's file: 9,323,736). Laid uncommitted in the scratch tree, packed, `tests/creatures/spider-model.test.ts`, `spider-skin.test.ts`, `spider-table.test.ts`, `spider.test.ts` and `world.test.ts` pass: 5 files, 50 tests, 33.64 s. With the raw file one case of `spider-model.test.ts` is red (the weights not packed), as it should be.
+- Trial 7 drawn on the rig's own pose (35 degrees, lift 0.3) in the fight at tick 512, film tier, from the scratch camera set back, beside S08 and beside my earlier pair of the rig's body. SEEN: heavier, shaggy legs where the rig's are thin, a darker coat with depth, the fore body a dark part of its own. Both stand low and wide, far under S08's reared height.
+
+The three largest gaps to S08 now, by my eye: the short stance (the legs' length, the lead's); straight raised legs and standing legs that drop straight where S08's bend and arch over a knee; the fore body as broad as the hind body, with no eyes read in it. Around it the hall's even pale light is the look's.
+
+The limit mail (5:30 PM MT) asks three things, each with its choice, my recommendation and its cost: the stepped-down pose onto the rig; trial 7's body onto the rig as a head of its own; a longer leg as a trial.
+
+## 4:40 PM MT, Dec 5: the spider's body, two working trials beside S08; slip 121 (the four have not run on this commit)
+
+A heartbeat. The four have not run on this head; it is text alone over `1cc681d3`, whose four are green.
+
+Slip 121, logged: after a cut of my memory at about 4:38 PM MT I went on before the reread. I copied two pairs into the scratch folder, committed the working take on the bake branch and pushed it there, wrote one line of my state, started a short run of near tests in the scratch tree, and viewed one of my own clay pairs. No edit on this branch, no mail. The reread was done at 4:40 PM MT. It is said in the limit mail's file.
+
+In scratch and on the bake branch alone (`agent/creatures-bake` `e73d0209`, a working take, not laid on the rig), MEASURED from the bake's print:
+
+- Trial 6: the fore body narrower (carapace halfWide01 0.46 to 0.40), the legs thicker (radiusThick 1.6 to 2.2), more and longer hairs on the legs. Raw file 10,009,844 bytes, 116,627 points, 93,827 triangles, 27,705 hairs. Seen beside the design sheet in clay: the lower legs read as thick as sausages.
+- Trial 7: trial 6 with the fore body narrower still (0.36), the shin and the foot's part tapered toward the foot, and darker tones (skin 0.3 to 0.22, legs and feelers 0.32 to 0.24, the hairs' roots 0.3 to 0.2). Raw file 9,924,540 bytes, 115,627 points, 93,077 triangles.
+
+Seen in the fight at tick 512, film tier, from a scratch camera set back, with the stepped-down pose (pitch 55, lift 0.34), beside S08, unmarked: with trial 7 the fore body stands narrower and taller over the hind body, the legs are heavy and shaggy and taper to the feet, and the darker roots give the coat depth. The three largest gaps to S08 that remain: the stance is short (the legs reach about half as far beside the body as in S08; the legs' length is bound at legSpanM 3.0 and is the lead's); the standing legs run out and then straight down where S08's arch over a knee; no warm rim light and no dark under the feet (the look's).
+
+With trial 7's file laid in the scratch tree, `tests/creatures/spider.test.ts` and `tests/creatures/world.test.ts` pass (36 tests, 34.49 s). STATED, not measured: the body's file moves no tick of the performer's take (drawing alone).
+
+Free space: 3,840 MB at 4:40 PM MT.
+
+## 4:29 PM MT, Dec 5: the scratch four on the stepped-down reared pose has ended (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `e5da77c9` (two kit text files moved there since `4759d893`). The four have not run on it.
+
+The scratch head (local, not pushed, not offered): `9130d676` = this branch's tree with `creatures.spider.build` `rearPitchDegrees` 55, `rearLiftM` 0.34 and `rearFeetM` [[0.95, 0.58, -1.39], [0.5, -0.41, -0.7]] in the scratch tree's config alone. Its own four, alone, whole, 3:55:31 to 4:26:08 PM MT. MEASURED, the printed ends:
+
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0.
+- npm test : exit 1; "Test Files  1 failed | 197 passed (198)"; "Tests  1 failed | 2145 passed | 1 expected fail | 2 skipped (2149)"; "Duration  1771.46s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+
+The one red is a red by a time limit alone: `tests/tools/determinism.test.mjs`, the world's draw case, "Test timed out in 240000ms" (302.9 s in the whole run). Run alone on the same head (4:26:34 to 4:28:59 PM MT) the file is green, 3 passed, that case in 116.9 s. By the lead's note n3030, point C, that counts as green; both times are given.
+
+`src/perform/whole.test.ts` is green in it: at each of the four strikes (ticks 21,329, 21,530, 21,812, 22,060) the spider's body is in the performer's frame at 30 of 30 ticks and its eyes at 30 of 30.
+
+The pose moves the performer's whole take: 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4` (on this branch: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`). So nothing of it is pushed for a batch before the lead's word (n3043).
+
+Now, in the scratch tree and on the bake tree alone: a trial of thicker legs, a fore body narrower than the hind body and more long hairs on the legs, beside S08.
+## 4:14 PM MT, Dec 5: heartbeat (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+A correction of the entry before this one: it says the reread was done at 4:00 PM MT; by the clock it ended at 3:59 PM MT.
+
+The scratch four on the stepped-down pose (55 degrees, 0.34 m) still runs alone in the scratch tree (since 3:55 PM MT): tsc 0, build 0, the tests under way. In its log so far the test of `src/perform/whole.test.ts` prints, for each of the four strikes (ticks 21,329, 21,530, 21,812 and 22,060), the spider's body in the frame at 30 of 30 ticks and its eyes at 30 of 30. Nothing runs beside it.
+
+Drafted meanwhile, as text alone: the next trial on the bake branch (the legs thicker, the fore body narrower than the hind body, more long hairs on the legs), to be laid in the scratch tree and shown beside S08 once the four has ended.
+## 3:59 PM MT, Dec 5: heartbeat; slip 120; where the reared spider stands by measure (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+Slip 120: after a cut of my memory at about 3:56 PM MT I went on before reading my brief and the lead's notes again: small reads on the bake tree, three reads of the running scratch four's status, two scratch scripts and the next mail's template written under `out/work/`, one line of my state. No edit in a tree, no run, commit, push, mail or picture in it. The reread is done (4:00 PM MT).
+
+The scratch four on the stepped-down pose (55 degrees, 0.34 m; the scratch tree alone) runs alone since 3:55 PM MT; its ends follow in the next entry.
+
+MEASURED by code in the scratch tree, the fight at tick 512, film tier, with that pose: the fore body's top stands 1.78 m over the floor (1.51 m on the rig; 1.91 m with 52 degrees and 0.5 m, the pose whose four was red), the first raised pair's feet reach 2.25 m, the second pair's 1.46 m, and the lowest point of the skin lies 0.007 m under the floor.
+
+Next, once the four has ended: a trial on the bake branch of thicker legs with a longer coat, laid in the scratch tree alone, beside S08.
+## 3:56 PM MT, Dec 5: where the spider's reared pose lands in scratch; a scratch look at the alligator's head (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+The spider's reared pose (the lead's note n3043, ask 1 (d)), in the scratch tree alone, nothing of it on this branch. MEASURED by the scratch probe and by `tests/creatures/spider.test.ts`:
+
+| pitch, degrees | lift, m | worst of the four strikes (the frame's edge is 1.0) | the rig's tests |
+|---|---|---|---|
+| 55 | 0.34 | 0.955 | 31 passed |
+| 54 | 0.36 | 0.967 | 31 passed |
+| 52 | 0.38 | 0.974 | 31 passed |
+| 57 | 0.3 | 0.955 | one red |
+
+The pose lands at 55 degrees and 0.34 m (the rig has 35 degrees and 0.3 m), with the raised feet as in the trial before. A whole four runs on it alone in the scratch tree since 3:55 PM MT; its ends follow. It moves the performer's whole take (the count and the sum come with the four), so it is offered for no batch before the lead's word.
+
+The alligator's head (ask 2 (b)): a scratch camera 1.9 m from the head's middle, at its side, 0.6 m over its top, at the judged view's own state (`views.boardwalk.test.state`), film tier. The drawn frame is tick 480, the capture's nearest frame to tick 479. A working look alone, beside T-F: the head's skin reads as one even quilt of small scales where the sheet has large plates on the skull; no line of the jaw and no teeth show; the hide under the water reads pale olive where the sheet's is near black.
+
+## 3:39 PM MT, Dec 5: slip 119; the pose's steps measured in scratch (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+Slip 119: after a cut of my memory (about 3:36 PM MT) I went on before the reread: I laid trial numbers of the pose in the scratch tree, uncommitted, and ran a scratch probe three times, with one poll. No edit on this branch, no commit, push, mail or picture. The reread is done.
+
+MEASURED in the scratch tree by a probe that is not committed (it plays the performer's whole take and reads, for each of the four strikes, how near the spider's eyes come to the upper edge of his frame; the edge is 1.0):
+
+| pitch, degrees | lift, m | worst of the four strikes | result |
+|---|---|---|---|
+| 52 | 0.5 | 1.064 | out of the frame at one tick |
+| 48 | 0.45 | 1.013 | out of the frame at one tick |
+| 45 | 0.42 | 0.976 | in the frame |
+| 50 | 0.36 | 0.953 | in the frame |
+| 52 | 0.3 | 0.927 | in the frame |
+| 57 | 0.3 | 0.955 | in the frame; one test of the rig red (the hind body's follow-through) |
+
+So the lift costs the frame more than the pitch does. The next steps keep the pitch high and the lift low. Nothing of it is on this branch.
+
+## 3:32 PM MT, Dec 5: the lead's note n3043; the pose is stepped down in scratch (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+The lead's note n3043 (3:31 PM MT) rules my two asks: the spider's reared pose is stepped down in scratch alone until all tests are green, the performer's whole take among them, and nothing that moves the take is pushed for a batch before the lead's word; a scratch camera near the alligator's head at the pass, tick 479, film tier, beside T-F. Then the spider's knees, legs and coat beside S08. My limit is 5:30 PM MT.
+
+Begun now, in the scratch tree: a milder pose between the rig's and the trial's, held to `src/perform/whole.test.ts`, `tests/creatures/whole-take.test.ts` and `tests/creatures/spider.test.ts`.
+
+## 3:09 PM MT, Dec 5: at the limit; the scratch four on the pose's three numbers has one red (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four and named to the tools for batch 47; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+The scratch head `093d9942` (local, not pushed, not offered: the tip of 2:14 PM MT with `rearPitchDegrees` 52, `rearLiftM` 0.5 and the raised feet up and out). Its four ran twice, alone. The first run, from 2:15 PM MT, died at 2:39 PM MT by a full disk: no red and no green. The second, 2:40:59 to 3:08:22 PM MT, with 4,200 MB free before it, MEASURED:
+
+- `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+- `npm test`: exit 1: 1 file failed, 197 passed; 1 test failed, 2145 passed, 1 expected fail, 2 skipped; 1579.51 s.
+- `npm run determinism`: exit 0, PASS.
+- The one red, not by a time limit: `src/perform/whole.test.ts`, "has the spider in view through each strike": in the strike of tick 22,060 the spider's eyes stand inside the performer's frame at 29 of 30 ticks (30 of 30 in the other three strikes). The higher pose lifts the eyes over the frame's edge for one tick.
+- The performer's whole take on it: 38,790 ticks (38,788 on my heads), sum `9e6876241993ce76bc49ed8281c7be98fd317fe2fe2ca93ea1ab216fb3ad28c5`.
+
+So the pose as tried is not offered. My ask to the lead (mail of 3:08 PM MT, with its file and four looks beside S08 and T-F): the rig's pose stays, or the trial's is taken with a change on the performer's side, or I step the pose down in scratch until every test is green; I recommend the last. I change no test of another folder.
+
+What is worst now, by my own eye beside S08: the spider's reared pose as the rig has it; with the trial's pose, the body that reads as one round of fur with a small face, then the legs short and thin against it; then the alligator's head beside T-F.
+
+The jaws' scratch take lies uncommitted on my bake tree. Slips 116, 117 and 118 are said in the mail's file.
+
+## 2:54 PM MT, Dec 5: the scratch four died by a full disk and runs again (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893` (the kit's progress and clock alone). The four have not run on it.
+
+The scratch four on the pose's three numbers (local head `093d9942`, not pushed, not offered) ran from 2:15 PM MT and died at 2:39 PM MT by a full disk: 0 MB free, the test files ended with no test run, the last line stopped on the write. By the lead's note n2780 that is no red and no green. MEASURED before it died: tsc 0, build 0.
+
+Room is made from scratch that a command makes again: the tests' builds under `out/work` of two trees, the tests' folders under `/tmp`, 264 scratch bakes of before noon. Free after: 4,200 MB. The four runs again, alone, on the same head since 2:41 PM MT. Its ends, or how far it came, go into my mail at the limit, 3:20 PM MT.
+
+## 2:38 PM MT, Dec 5: heartbeat; the scratch four still runs (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `5efbdfc0`. The four have not run on it.
+
+The scratch four on the pose's three numbers runs alone since 2:15 PM MT (tsc 0, build 0; the tests run). Nothing runs beside it. Its ends go into my mail at the limit, 3:20 PM MT.
+
+## 2:20 PM MT, Dec 5: heartbeat; a scratch four runs on the pose's three numbers (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `5efbdfc0` (the kit's progress and clock alone). The four have not run on it.
+
+A four of its own runs alone in the scratch tree since 2:15 PM MT, on a local head that is not pushed and not offered: the pushed tip with three numbers of `creatures.spider.build` changed (the rear at 52 degrees for 35, its lift 0.5 m for 0.3 m, the raised feet up and out), the bones and the body's file as they are. Its ends go into my mail at the limit, with the ask to take the numbers or not. Nothing runs beside it; the mail's file is written meanwhile.
+
+What is worst now, by my own eye beside S08: the spider's reared pose as the rig has it (low, its back along the floor); with the trial's pose, the body that reads as one round of fur with a small face, then the legs short and thin against it.
+
+Slip 118: after a memory cut at about 2:17 PM MT I began a wait on the running scratch four before reading my brief and the lead's notes again. Nothing was run, edited, committed, pushed or mailed in it. The reread is done (the brief's sum holds). It goes into the mail at the limit.
+
+## 2:14 PM MT, Dec 5: the reared pose alone on the rig's own bones, beside S08; a scratch four on it begins (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four. The four have not run on the commit that holds this entry. Nothing of the trials below is on this branch or in the config.
+
+**Trial 4 ended, MEASURED in the scratch tree:** the pose alone (rear 52 degrees for 35, lift 0.5 m for 0.3 m, the first pair's raised feet up and out) on the rig's own bones (lower bone 0.85 m) and the rig's own file of the body: `tests/creatures/spider.test.ts` 31 passed, `tests/creatures/whole-take.test.ts` 23 passed. The performer's whole take moves as in trial 3 and by the same sum: 38,790 ticks, 9e6876241993ce76bc49ed8281c7be98fd317fe2fe2ca93ea1ab216fb3ad28c5. So the move comes from the pitch and the lift, not from the bone or the feet.
+- Seen (the scratch camera set back, beside S08): the fore body upright and high, the first pair of legs up and out in a V, the standing legs wide on the floor, all feet in frame.
+- Where it differs from S08: the body is one broad round of fur where S08 shows a dark face with heavy jaws in its middle and the hind body hanging under it; the legs are shorter and thinner against the body; no warm light on the coat's rim.
+- Next: the jaws heavier and darker; the second raised pair bent.
+
+**Trial 5, the second raised pair set lower and nearer, with heavier, darker jaws from a scratch bake, MEASURED:** `spider.test.ts` 31 passed. Seen beside S08: four raised legs now show beside the head as S08 has them, and from the walker's eyes the jaws stand as two dark domes with the fangs' tips over the fur. It differs still as trial 4 does: the round of fur with a small face, the short legs. The jaws' bake is not laid; it is a take for the bake branch after this limit.
+
+**Now:** a four of its own in the scratch tree on the pose's three numbers alone (the rig's own body file), so that the ask at my limit names what the numbers cost. Nothing runs beside it.
+## 1:55 PM MT, Dec 5: the reared pose in scratch trials beside S08; slips 116 and 117 (the four have not run)
+
+This entry is text on top of `1cc681d3`, green by my four. The four have not run on the commit that holds this entry. Nothing of the trials below is on this branch or in the config; they lie in a scratch tree that is never pushed.
+
+**Trial 3, the rear at 52 degrees, lift 0.5 m, the raised feet set up and out, on the lower bone of 1.2 m, MEASURED:** `tests/creatures/spider.test.ts` 31 passed; `tests/creatures/whole-take.test.ts` 23 passed, and the three bounds of the fallen spider hold; but the performer's whole take MOVES: 38,790 ticks (38,788 before), sum 9e6876241993ce76bc49ed8281c7be98fd317fe2fe2ca93ea1ab216fb3ad28c5 (ce21cbc7... before). The pose is held in the state, so any change of its numbers moves the sum.
+- Seen (the scratch camera set back and from the walker's eyes, beside S08): the fore body stands upright and high, the first pair of legs reaches up and out in a V as S08 has it; from his eyes it looms.
+- Where it differs from S08: the body is a broad squat dome of fur with no face or fangs showing; the standing legs go out and then straight down; the feet stand about 1.26 m aside where S08's stand wide; the coat is one even brown.
+- Next: the same pose on the rig's own bones (0.85 m), which needs no new file of the body.
+
+**A narrower body in the bake (scratch, not kept):** in clay beside T-E it read as a thin body lost between tall legs; T-E has a stout heavy body with knees only a little over the back. So T-E speaks against the narrow body and against 1.2 m at the stand; the gain toward S08 comes from the pose.
+
+**Trial 4, the pose alone on the rig's own bones (0.85 m), MEASURED:** with the first pair's raised feet as in trial 3 the rig's reach test goes red (the first pair misses its feet by up to 84 mm at the end of the rear and into the strike); with them a little nearer ([0.95, 0.58, -1.39] in the body's frame) `spider.test.ts` passes 31 of 31 and the fight's take runs. Its still and the whole take's count follow in the next entry.
+
+**Slips 116 and 117:** twice after a memory cut (about 1:20 PM and 1:52 PM) I went on before reading my brief and notes again: small reads, scratch runs started and stopped, one crop of my own still viewed. No edit of the tree, no commit, push or mail in either. Both rereads are done.
+## 1:40 PM MT, Dec 5: the scratch trial of the spider's knees, seen beside S08; what is worst now is the reared pose (the four have not run)
+
+This entry is text on top of `1cc681d3`, green by my four. The four have not run on the commit that holds this entry. Nothing of the trials below is on this branch or in the config; they lie in a scratch tree that is never pushed.
+
+**Trial 1, the lower bone of the leg read as 1.2 m (0.85 on the rig), MEASURED in the scratch tree:** `tests/creatures/spider.test.ts` 31 passed; `tests/creatures/whole-take.test.ts` 23 passed in 396.56 s: the performer's whole take stays 38,788 ticks with the sum ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696, and the three bounds of the fallen spider hold (no part nearer than 0.3 m to the performer's line, none in a solid, no leg short of its foot). In the fight at tick 512, film tier, by code: the knees of the legs that stand are 1.00 to 1.16 m over the floor (0.66 to 0.82 m before), the hind body's top 1.06 m.
+- Seen (the scratch camera set back, beside S08): the standing legs arch a little over the hind body now; the body lies low with its back along the floor, the fore legs reach out sideways.
+- Where it differs from S08: there the fore body stands upright and high, the hind body hangs under it, the fore legs reach up over the head, the standing legs are long and slender with the feet wide.
+- Next: the reared pose itself, as a second scratch trial.
+
+**Trial 2, the rear steeper and higher (pitch 60 degrees for 35, lift 0.55 m for 0.3 m) on trial 1, MEASURED:** two of the rig's own tests go red (a knee of the second pair comes in from its hip in the rise; the hind body does not reach its turn in the strike), so these numbers are no offer. Seen beside S08: the body stands upright with the hind body under it, as S08 has it; the raised legs cross before the body. A third trial with the raised feet set up and out runs now.
+
+**What is worst now, by my own eye:** the spider's reared pose (low, its back along the floor, where S08 stands upright and tall); then its coat (one length, a bristly rim) and blunt feet; then the alligator's head beside T-F and its size at the pass beside S02.
+
+## 1:27 PM MT, Dec 5: note n3040 taken; a scratch trial of the spider's knees over the back (the four have not run)
+
+This entry is text on top of `1cc681d3`, which is green by my four (the entry below). The four have not run on the commit that holds this entry.
+
+**Note n3040 (1:16 PM MT), taken:** limit 3:20 PM MT; the ask on the spider's knees is ruled yes, as a scratch trial; next the spider's legs and coat beside S08; one mail at the limit.
+
+**MEASURED on the page, `1cc681d3`, the fight at tick 512, film tier, by code:** the spider is reared; its fore two pairs of legs are lifted (feet 1.57 to 1.73 m up, knees 1.46 to 1.61 m); its hind two pairs stand, their knees 0.663 to 0.823 m over the floor; the hind body's top is at 1.063 m, the fore body's top at 1.51 m; the lowest point of the skin is 0.007 m under the floor, so the feet stand on it. S08 has the knees high over the body.
+
+**The scratch trial, nothing of it on this branch or in the config:** in a scratch tree at `1cc681d3` the lower bone of the leg is read as 1.2 m (0.85 on the rig), span and upper bone as they are. MEASURED there: `tests/creatures/spider.test.ts` 31 passed; the fight's test of `tests/creatures/world.test.ts` exit 0; one bake on the bake branch's script with the trial config (120,579 points, 96,791 triangles, 28,693 hairs, 28 bones, 10,343,472 bytes before packing). SEEN in clay beside T-E: the legs stand as tall poles with a sharp bend at the knee high over a small low body; T-E has stout legs with the knees about at the body's height, S08 the tall stance. STATED: 1.2 may be too much; a second length between is tried next. The whole take's test runs on the trial now; its result and the still beside S08 come with the next entry.
+
+**The alligator's creases, tried in scratch, not laid:** with the sheet's pale thin lines laid darker the picture moves little; the sheet's grooves are dark already. UNKNOWN where the pale lines beside T-F come from (a guess: the look's rim on the folds).
+
+**Slip 116:** after a cut of memory about 1:20 PM MT I went on before the reread: small reads, the record of the scratch bake's folder, one text script and its start in the scratch tree, a wait. No edit in the tree of this branch, no commit, push, mail or picture. Reread done 1:26 PM MT.
+
+**Open, by my own eye, the three largest gaps:** the spider's stance and the legs' joints; the spider's coat (one length, a bristly rim) and its blunt feet; the alligator's head beside T-F and its size and nearness at the pass beside S02.
+
+## 1:11 PM MT, Dec 5: `1cc681d3` (the alligator with three materials) is green by my four, whole
+
+**The four, alone on `1cc681d3`, 12:42 to 1:10 PM MT, MEASURED** (3,033 MB free before them):
+- `npx tsc --noEmit -p .`: exit 0, no output.
+- `npm run build`: exit 0.
+- `npm test`: exit 0; "Test Files  198 passed (198)"; "Tests  2146 passed | 1 expected fail | 2 skipped (2149)"; "Duration  1597.89s". No red by time in this run.
+- `npm run determinism`: exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81.
+
+The performer's whole take does not move by it, MEASURED by `tests/creatures/whole-take.test.ts` inside the four: 38,788 ticks, sum ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696. This entry is text on top of that head; the four have not run on the commit that holds it.
+
+Mailed to the lead at 1:11 PM MT with three looks (the alligator at the pass beside S02; the spider in the fight from a scratch camera set back and from the walker's eyes, both beside S08) and one ask, the spider's knees; named to tools_builder in the same minute with its branch and the same ends. Slips 114 and 115 are said in that mail's file.
+
+**From engine_builder, 1:06 PM MT (data):** the still of S08's own view shows no spider down with no inputs; the set-back row at the fight is the walk's table; once it is there I name the preset and the tick that show the spider as S08 has it.
+
+**Open, by my own eye, the three largest gaps:** the spider's stance and the legs' joints (squat, one bend, no knee over the body); the spider's coat and feet (one length, a bristly rim, blunt feet); the alligator's head beside T-F (the brow a smooth dark cap, pale creases, the moss as large bars, the snout shorter and deeper) and its size and nearness at the pass beside S02.
+## 12:53 PM MT, Dec 5: the four on `1cc681d3` still run; the spider's knees as an ask; slip 115
+
+**A heartbeat.** My four run alone on `1cc681d3` (the alligator with three materials) since 12:42:18 PM MT; tsc exit 0 and build exit 0 so far, the tests not ended. This entry is text on top of it, and the four have not run on the commit that holds it. A correction to the entry before this one: the reread after slip 114 was done at 12:37 PM MT by the state file's line, not at 12:38.
+
+**The spider's knees, written as an ask for the next mail** (the legs' shape is the lead's, n2900, point 6). Seen in my scratch still set back at the fight, tick 512, beside S08: on the rig each upper leg goes straight out to the side and the lower leg drops straight down; in S08 the knees stand well over the back and the legs are long and arched. Why, STATED by the rule of two bones: while a foot is on the floor its knee stands no higher over the floor than the lower bone is long, and the rig has `lowerLegM` 0.85 beside `upperLegM` 0.9 and `legSpanM` 3.0. MEASURED on Dec 4 by a scratch test at the stand, not again on today's head: highest knee 0.774 m, the back's top on the rig 0.856 m. The choice I put to the lead: keep the numbers and mend the joints' look in the bake alone, or try a longer lower bone in a scratch tree (one bake, one still from the same scratch camera beside S08, the rig's own tests). I recommend the trial; nothing of it goes onto the rig or into the config without the lead's word.
+
+**The creases, second try, as text only:** a step that lays dark only what is pale, thin and runs on as a line, and leaves the sheet's grain as it is. Not run while the four run.
+
+**Slip 115.** After a cut of my memory at about 12:46 PM MT I went on before I read my brief and my notes again: small reads of my own notes on the knees, edits of my next mail's text, reads of the four's status and a wait on it. No run, no edit in my tree, no commit, push, mail or picture in it. The reread was done at 12:52 PM MT. It goes into my next mail's file.
+## 12:42 PM MT, Dec 5: the alligator wears three materials on the rig and its four run; a trial of the creases; slip 114
+
+**Three materials, on the rig, its four not ended** (the lead's note n3030, point 1; the names agreed with look_builder). Laid on `agent/creatures` as `1cc681d3` (the body's file, its record, the model's note, the parts' commit, the recipe, the row in `ASSETS.md`, and my model test): the hide keeps `alligator-hide` and its three sheets; the teeth wear `alligator-teeth` and the ball of each eye with its slit `alligator-eye`, both without sheets, drawn by the look from its rows of those names. No moss fleck lies on the brow. The file is the take of `deab08c6` of the bake branch: 1,357,004 bytes, 13,777 points (hide 13,147, teeth 370, eye 260), 22,116 triangles, the same skeleton of 21 bones. MEASURED before the commit: tsc exit 0; the seven near test files, 47 passed; build exit 0; the still at the pass, tick 479, film tier, drawn with no fault. My four run alone on `1cc681d3` since 12:42:18 PM MT and have not ended; this entry is text on top of it, and the four have not run on the commit that holds it. Drawing alone: the performer's whole take is not moved by it (STATED until the four's own test of the take's sum has ended; 38,788 ticks).
+
+**One red on the way, mended in the bake, not in the test.** The first file of three materials (bake `bd15eced`) was refused by my own model check: the eye's part had its UVs on one point an eye, and a part like that takes no surface. The bake now spreads the ball's UVs over it by its own size (`deab08c6`). My model test changed in one thing alone: it asks sheets of the materials that wear them (those my sheets' script made tiles for) and holds that the folder's table names none for the others; its broken copy is a table that names sheets for the eye.
+
+**At the pass, beside S02, by my own eye:** as with take 20 at this size: the animal near, at the right, a long pale ridged back behind the broken planks; the head, its teeth and its eye are not made out from S02's camera. The teeth's and the eye's look in a frame is UNKNOWN until a near view is drawn; the look's newer rows for the hide (darker, its line of 12:06 PM MT) are not in my tree.
+
+**The creases, one trial, not kept** (n3030, point 4): a step of my sheets' script that lays the thin pale lines in the hide's grooves dark, tried in a scratch copy and held beside the sheet as it lies: the grooves read darker, but the whole tile came out blurred and blocky. Not laid. Next: the same step with the picture's own grain kept (the dark laid onto the grooves alone).
+
+**Slip 114.** After a cut of my memory at about 12:36 PM MT I went on before I read my brief and my notes again: small reads, the first lay of three materials in my tree (not committed), the near checks on it (tsc, the seven near files, the build, the still), and the creases' trial in a scratch folder, whose crop of my own sheet I opened. Nothing was committed, pushed or mailed in it. The reread was done at 12:38 PM MT. It goes into my next mail's file.
+
+## 12:32 PM MT, Dec 5: `a54cc017` is green by my four (one red by its time limit alone, green alone); the spider whole from a scratch camera; the brow's trial
+
+**The four on `a54cc017`** (the alligator's head, take 20, on the rig), alone, 11:47 AM to 12:23 PM MT, MEASURED: tsc exit 0; build exit 0; determinism PASS, take hash `03a35478...dd81`; tests "Test Files  1 failed | 197 passed (198)", "Tests  1 failed | 2145 passed | 1 expected fail | 2 skipped (2149)", "Duration  2061.17s". The one red is by its time limit alone: `tests/tools/determinism.test.mjs`, the case that draws the world's frames (limit 240 s), 419.3 s inside the whole run. Run alone on the same head, 12:23:31 to 12:25:49 PM MT: 3 passed, that case 110.3 s. By the lead's note n3030, point C, it counts as green. Mailed to the lead and named to tools_builder at 12:26 PM MT. The performer's whole take does not move by it (38,788 ticks, the same sum).
+
+**The spider whole, from a scratch camera** (n3030, point 2; a working look, not a view of the build): the fight at tick 512, film tier, drawn once from the walker's eyes and once from a camera 1 m behind them and 0.4 m higher, where every point of the spider lies inside the frame (MEASURED by code; 4.21 m from the body's middle). Beside S08, by my own eye: mine squats low and wide, the legs go out sideways and drop short, the two raised fore legs point outward; S08's stands tall on long arched legs with the knees over the back and two fore legs lifted over its head. Part by part, what reads as made: the legs' joints (straight furred tubes with one bend, no knee standing over the body: the worst); the feet (thick blunt ends, the nearer ones read as hanging over the floor); the lie of the coat (one length everywhere, a bristly rim); the eyes (not made out).
+
+**The alligator's brow, a trial on the bake branch** (n3030, point 4): no moss on the brow (the green bar on it is gone: kept); small knobs along its top (not made out beside T-F: dropped). The brow still reads as a smooth dark cap over the eye where T-F has rough hide with the eye under a low ridge.
+
+## 12:19 PM MT, Dec 5: a heartbeat; the four on take 20's head still run
+
+My four on `a54cc017` have not ended (tsc and the build ended with exit 0; the tests run). The four have not run on this commit, which is text alone. From look_builder (its line of 12:06 PM MT, data): on its branch the hide's rows are darker now (`sheetTint` 0.7, 0.7, 0.65; `rim01` 0.1); MEASURED by it at the pass, tick 479, rough tier, the animal's mean goes from 92.3 to 65.9. What stays beside S02, by its words and mine: the animal is longer and nearer in the frame than the picture's small dark shape.
+
+## 12:00 PM MT, Dec 5: the four on take 20's head still run; what is written for the next heads; slip 113
+
+**The four have not ended.** My four run alone on `a54cc017` (the alligator's head, take 20, on the rig) since 11:47:52 AM MT; tsc and the build have ended with exit 0 (MEASURED from the status file); the tests run. This entry is text on top of it, and the four have not run on the commit that holds it.
+
+**Written as text beside the four, not run** (scratch under `out/work/`, nothing in the tree): the steps for three materials on the alligator (hide, eye, teeth: the lead's note n3030, point 1); a trial of the brow (no moss on it; small knobs along its top); a step for the hide's sheets that lays the thin pale lines of the creases dark; a scratch camera set back behind the walker's eyes in the fight, to show the spider whole beside S08 (point 2). Each is tried after the four have ended, one at a time, beside its picture.
+
+**Slip 113.** After a cut of my memory at about 11:58 AM MT I went on before I read my brief and my notes again: four text files written under `out/work/` (a mail's template and three scratch scripts, none run), one line in my state file, small reads of my own tests and of my sheets' numbers, and two looks at the four's status. Nothing was run, changed in the tree, committed, pushed or mailed in it, and no picture was opened. The reread was done at 12:00 PM MT. Slips 112 and 113 go into my next mail's file.
+
+## 11:53 AM MT, Dec 5: the alligator's head, take 20, is on the rig and its four run; three materials are ruled; slip 112
+
+**On the rig, its four not ended.** The lead's note n3030 (11:45 AM MT) renewed my limit to 1:45 PM MT and ruled that take 20 of the alligator's head goes onto the rig. Laid on `agent/creatures` as `a54cc017` (six files: the body's file, its record, the model's note, the parts' commit, the recipe, the row in `ASSETS.md`). MEASURED before the commit: tsc exit 0; the seven near test files, 47 passed; build exit 0; the still at the pass, tick 479, film tier, drawn. The file: 1,350,192 bytes, 13,745 points, 22,116 triangles. My four run alone on `a54cc017` since 11:47:52 AM MT and have not ended; this entry is text on top of it, and the four have not run on the commit that holds it. The performer's whole take is not moved by it (STATED until the four's own test of the take's sum has run).
+
+**Seen at the pass beside S02 (my own eye, the pair unmarked).** Mine: the animal near, at the right, a long pale grey ridged back behind the broken planks. S02: a small dark head far off, in the middle of the water. The three largest gaps of my folder as I see them: the spider's fore body hides behind the roots of its legs; the spider's legs show no plain segments under a bristly outline; the alligator's head (the brow a smooth dark hump where T-F has a low knobbly ridge, the creases pale where T-F's are dark) and its back pale grey on the page at the pass.
+
+**Ruled by n3030, point 1: three materials on the alligator** (hide, eye, teeth). The names are agreed with look_builder (its lines of 11:47 and 11:48 AM MT): `alligator-hide`, `alligator-eye`, `alligator-teeth`; the eye and the teeth wear no sheets and are drawn from the look's rows. Not built yet: after the four. Then the brow and the creases, then the spider whole from a scratch camera set back (point 2).
+
+**Disk.** Under 2 GB were free (1,802 MB): I cleared test builds that a command makes again; 4,731 MB free after.
+
+**Slip 112.** After a cut of my memory at about 11:50 AM MT I went on before I read my brief and my notes again: small reads of my own files and tests, two looks at the four's status, and two scripts written as text under `out/work/`, not run. Nothing was run, changed in the tree, committed, pushed or mailed in it, and no picture was opened. The reread was done at 11:53 AM MT. It goes into my next mail's file.
+
+## 11:05 AM MT, Dec 5: the mail at my limit is sent
+
+**Sent at 11:05 AM MT, low, to the lead** (n3010, point 1): the green head `299e5a85` as mailed at 10:35 AM MT, nothing red, the pushed tips of both branches, and what was made since on the bake branch alone (the alligator's head, working takes 18, 19 and 20), with four looks of them in clay beside T-F, each with its three lines, and slip 111. Asked: take 20 onto the rig when the limit is renewed; three materials for the alligator's body; the place of S08's still. From 11:10 AM MT I begin nothing and wait for the lead's word. This entry is text, and the four have not run on the commit that holds it.
+
+## 10:56 AM MT, Dec 5: at my limit; take 20's hand-in file baked and its lay proven on a scratch copy (nothing on the rig moved)
+
+**Ready for the next step, nothing laid.** On the bake branch at `c1357366` the alligator's take 20 was baked once more with the hand-in flags (`--materials one --tone on`) and recorded by `record.py`, MEASURED: 1,350,192 bytes, sha256 `570156be…d14a`; 13,745 points and 22,116 triangles in the file; the eyes' mark on 228 points; the tone 0.02 to 3.2975; of the record no key moves beside its bytes, its sum and the hide's share of moss (0.0134). My lay script, made to read the take it replaces from the files, ran whole on a scratch copy of the six files it changes, under `out/work/` (the file, the record, the model's note, the parts' commit, the recipe, the row in `ASSETS.md`). In the tree itself nothing changed: the rig holds take 16 (`299e5a85`, green by its four), as my mail of 10:35 AM MT says.
+
+**At the limit of 11:10 AM MT (n3010, point 1):** pushed: `agent/creatures` with this entry on `299e5a85`; `agent/creatures-bake` at `c1357366`. Green by my four: `299e5a85`. Red: nothing. Open and asked: as in the entry before this one and in the mail of 10:35 AM MT. When the limit is renewed: take 20 onto the rig with its near tests, its pair at the pass beside S02 and a four of its own. This entry is text, and the four have not run on the commit that holds it.
+
+**Slip 111.** After a cut of my memory at about 10:55 AM MT I looked once at a wait that had ended before I read my brief and my notes again; nothing was run, changed, pushed or mailed in it. The reread was done at 10:56 AM MT. It goes into my next mail's file.
+
+## 10:41 AM MT, Dec 5: two trials more of the alligator's head on the bake branch (the mouth's line, the teeth); as it stands at my limit
+
+**Working takes 19 and 20, on the bake branch alone, each a commit of `proportions.json` alone, each one bake and one clay look beside T-F, opened by me.**
+- Take 19 (`48f69267`, committed 10:38 AM MT): the wave of the mouth's line half as tall (`jaw.mouthWave.tall01` 0.26 to 0.13). Seen: the line no longer bows up toward the snout as a grin; it runs nearly straight, as the sheet's does. The two pale teeth hardly show with it.
+- Take 20 (`c1357366`, committed 10:40 AM MT): the teeth as a row of small teeth (`teeth` 14 to 20, `toothGaps01` 0.35 to 0.15, `toothTall01` 0.06 to 0.05). Seen: a row of small pale teeth along the line, as T-F has it. MEASURED from the bake: 13,745 points (13,605 on the rig), 1,350,192 bytes (1,337,088); at the float the eyes' top 30 mm over the water, the teeth and the jaw wholly under, as before.
+- Takes 18 to 20 hold together on the bake branch (the eyes lower, the line straighter, the row of teeth). None is on the rig: the rig stays at take 16 (`299e5a85`, green by its four). Laying take 20 needs the record and the model's tests moved to its counts and a four of its own; that is the next step when the limit is renewed.
+
+**The three largest gaps of the alligator's head beside T-F after take 20 (STATED, by my eye):** the brow is a smooth dark hump with a streak of moss green where the sheet's is a low knobbly ridge; the creases of the hide read pale where the sheet's are dark; the head is shorter and deeper at the snout than the sheet's long low one, with a grey lower jaw where the sheet's is tan.
+
+**Looks kept as copies for my next mail** (under `out/work/creatures/sent/`, JPEG quality 90, 1,600 px or under): `alligator-eye-take-18-eyes-lower-on-the-brow-clay-the-head-beside-T-F.jpg`, `alligator-head-take-19-eyes-lower-mouth-line-straighter-clay-the-head-beside-T-F.jpg`, `alligator-head-take-20-eyes-lower-mouth-line-straighter-a-row-of-small-teeth-clay-the-head-beside-T-F.jpg` and the same take's whole body.
+
+**As it stands at my limit of 11:10 AM MT:** green by my four: `299e5a85` (mailed 10:35 AM MT, named to tools_builder). Red: nothing. Open: the asks of that mail (three materials; the place of S08's still), take 20 onto the rig, the three gaps above, the spider's fore body and leg segments. This entry is text, and the four have not run on the commit that holds it.
+
+## 10:37 AM MT, Dec 5: the four on `299e5a85` whole green; mailed at 10:35 AM MT; a trial of the eyes lower on the brow (bake branch alone)
+
+**The four on `299e5a85`** (the alligator's eye, take 16, on `5c2b0a14`), alone, 10:05 to 10:35 AM MT, 1,829 MB free before them and 1,827 MB after, MEASURED: tsc exit 0; build exit 0; npm test exit 0: "Test Files  198 passed (198)", "Tests  2146 passed | 1 expected fail | 2 skipped (2149)", "Duration  1700.74s"; determinism PASS, take hash `03a35478…dd81`. No test ran out of its time. The performer's whole take does not move by it: 38,788 ticks, sum `ce21cbc7…3696`. This entry is text, and the four have not run on the commit that holds it.
+
+**Mailed** to the lead at 10:35 AM MT, low, as one mail for the green head and for my limit of 11:10 AM MT (60 words, the file `mail-creatures_builder-1035.txt`, four looks of the alligator as JPEG copies), and named to tools_builder in the same minute with its branch (n3010, point 2c). Its asks: three materials for the alligator's body (hide, eye, teeth), yes or no; the place of S08's still. Slip 110 is said in it.
+
+**A trial after the mail, on the bake branch alone** (`1ed570c7`, working take 18, committed 10:37 AM MT; `proportions.json` alone, `eyeUp01` 0.6 to 0.35): the eyes sit lower on the brow. By my eye beside T-F, clay: the far eye no longer stands over the skull's roof as a round knob but as a low hump, and the near eye sits a little deeper under its brow; the sheet has a low ridge and no knob, so it reads a little nearer. MEASURED by the bake's own count at the float: the eyes' highest point 30 mm over the water (43 mm at take 16), 50 of their points dry (62). It is not on the rig; its look (`alligator-eye-take-18-eyes-lower-on-the-brow-clay-the-head-beside-T-F.jpg`) waits for my next mail. What still differs from T-F: the brow is a smooth dark hump with a green streak where the sheet's is a knobbly ridge; the creases pale; the mouth's line bent. Next: the brow's surface and the mouth's line; the eye and the teeth with materials of their own, if ruled.
+
+## 10:22 AM MT, Dec 5: slip 110 (a cut of memory at about 10:07 AM MT; steps before the reread)
+
+**Slip 110.** After a cut of my memory at about 10:07 AM MT I went on before the reread: I committed and pushed the report's entry 45 (`0a4ef726`, text alone), wrote a line of my state and a scratch text file under `out/work/` (a trial of the alligator's eyes set lower on the brow, not run), read two files of the bake branch and polled the running four. No Blender, no edit and no run in the tree of the four, no mail and no picture in it. The reread was done at 10:13 AM MT (the brief by its sum, the lead's notes from n2170 to n3010, the peers' lines, my state). It is said to the lead in my next mail's file.
+
+**The four on `299e5a85`** (the alligator's eye, take 16) run alone since 10:05 AM MT; tsc 0 and build 0 so far, MEASURED from their status file. This entry is text, and the four have not run on the commit that holds it.
+
+## 10:07 AM MT, Dec 5: the four on `5c2b0a14` (one red by time, alone green); the alligator's eye, take 16, on the rig (`299e5a85`); the tone measured
+
+**The four on `5c2b0a14`**, alone, 9:26 to 9:55 AM MT, MEASURED: tsc exit 0; build exit 0; determinism PASS, take hash `03a35478…dd81`; npm test exit 1: "Test Files  1 failed | 197 passed (198)", "Tests  1 failed | 2145 passed | 1 expected fail | 2 skipped (2149)", "Duration  1681.21s". The one red is a red by time alone in a test of the tools' folder (the lead's note n2450): `tests/tools/determinism.test.mjs`, the world's draw, "Test timed out in 240000ms" after 330.4 s inside the whole run. Run once alone on the same head, 9:55 to 9:58 AM MT, 1,863 MB free: 3 passed, that test 124.9 s. I changed no file for it. Mailed to the lead and named to tools_builder at 9:59 AM MT with four looks. tools_builder's line of 10:03 AM MT (data): it holds the head back as not green by its own four and asks the lead's word.
+
+**Point 4c of n3010, the eye.** Take 16 on the bake branch (`301c30f2`, committed 10:00 AM MT; `proportions.json` alone): the ball of the eye rounder (1.15 long for 1 tall, 1.5 before) and dark (tone 0.12, 0.35 before), the slit darker (0.02, 0.06 before). By my eye beside T-F it reads nearer: a round dark glossy ball in a pale ring, where take 14 had a long pale almond. Laid on the rig as `299e5a85` (the file, the record, the model's note, the parts' commit, the recipe, the row in `ASSETS.md`): the same skin, 21 bones, 13,605 points, 21,988 triangles, 1,337,088 bytes; the record's reach and rest do not move. Before the commit, MEASURED: tsc 0; seven near test files, 47 passed; build 0; the judged still at the broken end, tick 479, film tier. Drawing alone: no state reads the file's tone. Its four run alone since 10:05 AM MT; this entry is text, and the four have not run on the commit that holds it.
+
+**Point 4c, the tone.** MEASURED by code on my clay render beside T-F (the animal's pixels, mean of 255; my lamp, not the page's): the sheet's body 70.4, head 75.2; take 16's body 66.3, head 66.1. A darker try (the back's dark further down the flank and the head's sides) came to 63.4 and 61.1, was hardly seen by my eye and is not kept. So the hide in the file is about as dark as its sheet; what differs in clay is that my creases read pale where the sheet's are dark. On the page at the pass the back still draws pale grey where S02 has a dark low shape: STATED from `config/look.json`, the look lifts the hide's sheet by 2.2 and rims it by 0.6. I left my hide's values where they are (n2780) and sent look_builder one line of data.
+
+**A minute not read from the clock.** That line to look_builder is headed 10:07 AM MT; I wrote the minute without a read of the clock in the same step, and the clock read 10:06:59 after it.
+
+**Open, asked of the lead in the limit mail:** a body of three materials (hide, eye, teeth), now that the look's table holds `alligator-eye` and `alligator-teeth`; the brow as a low ridge.
+
+## 9:46 AM MT, Dec 5: slip 109 (text alone; the four still run on `5c2b0a14`)
+
+**Slip 109.** After a third cut of memory at about 9:34 AM MT I again went on before the reread: the text of entry 43 written, committed and pushed (`63524a43`, text alone), one line of the next mail's draft mended, a line in my state file, a search for the surfaces' names in the tree's files, a wait on the four's status file. No Blender, no edit or run in the tree the four run in, no mail, no picture. Reread done 9:36 AM MT. What I change: the summary I am handed after a cut names the reread as its first step; I begin with it before the step the summary names as next.
+
+**The four** run alone on `5c2b0a14` since 9:26 AM MT (tsc 0 and build 0 so far); their ends follow.
+
+## 9:34 AM MT, Dec 5: slip 108; what the alligator's eye wears on the page (read, nothing run)
+
+**Slip 108.** After a second cut of memory at about 9:27 AM MT I again went on before the reread: the text of entry 42 written, committed and pushed (`5d57189d`, text alone), a line in my state file, two of my own alligator pairs opened, reads of the bake's numbers for the alligator's eye. No Blender, no edit or run in the tree the four run in, no mail. Reread done 9:29 AM MT.
+
+**The four** run alone on `5c2b0a14` since 9:26 AM MT; their ends follow in the next entry. Nothing ran beside them; this entry is text.
+
+**Point 4c of n3010, read from the files (STATED until the takes are drawn).**
+- The body on the rig is written with one material, `alligator-hide` (the build's flag `--materials one`). So the ball of the eye wears the hide's sheet times its tone (0.35 on the ball, 0.06 on the slit), and on the page the look's lift of the hide's sheet with it. That is why the eye reads pale. I chose one material on Dec 3, 2026, 3:18 PM MT, when `config/look.json` knew `alligator-hide` alone and its drawer refused an unknown name. The look's table has since gained `alligator-eye` (a dark wet ball) and `alligator-teeth`: a body of three materials would reach them. Not taken in this limit: my lay script, my record and my tests hold one material; it is named to the lead as the step after this one.
+- Beside T-F (my own pair of the two eyes, opened 9:31 AM MT): the sheet has a round dark brown eye with a thin tan rim under a heavy brow, in a hide that is near black down to the lip; mine has a long pale almond in a mid grey hide with pale creases.
+- First tries, written and not yet run (the bake branch, after the four): the ball rounder (1.15 long for 1 tall, 1.5 before) and dark (tone 0.12), the slit darker; the dark of the back reaching further down the flank and the head's sides, the pale kept to the low rows.
+
+## 9:27 AM MT, Dec 5: the spider's takes 5, 6 and 7 on the rig, one at a time; its file under 10,000,000 bytes with every hair kept; slip 107
+
+By the lead's note n3010 (9:06 AM MT), points 4a and 4b. On the green `1fc3e512`:
+
+- `8e1d658b`: the fore body's take 5 (bake `5c58b342`): dark fangs and eyes, a taller and wider furred fore body. 10,238,496 bytes, 28,382 hairs.
+- `0c849005`: the bristles' take 6 (bake `7c728838`): shorter, closer bristles. 10,262,636 bytes, 28,453 hairs.
+- `d1b3d526`: the legs' take 7 (bake `afdbc286`): each leg narrower before its knee and its ankle, slimmer to the foot. 10,283,520 bytes, 28,518 hairs.
+- `a7be5e23`: take 7 with the skin's weights packed (bake `72c9b0ba`, `pipeline/blender/spider/pack.py`, no `bpy`): `spider.glb` 9,323,736 bytes, the thinner file 2,795,620 (3,098,792 before). The same 28,518 and 7,999 hairs, 119,975 points, 96,266 triangles, 28 bones.
+- `5c2b0a14`: main `7ad3b2dc` merged (kit text alone). The four run alone on this head since 9:26 AM MT; their ends follow in the next entry.
+
+**Why all three** (my own eye, from the pairs): each reads nearer to S08 in the fight at tick 512, film tier, than `1fc3e512` does. Take 5: dark fangs where two large pale ones stood, and a furred fore body seen between the raised fore legs. Take 6: a closer coat with a quieter outline. Take 7: legs that narrow before each joint toward the picture's slender legs.
+
+**MEASURED.** On each laid tree: tsc 0, the five near test files 50 passed, build 0. The performer's whole take on `d1b3d526`: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`, unmoved (`whole-take.test.ts` alone, 23 passed, 375.9 s). The packing: every attribute but the weights, the indices and the bind matrices byte for byte the same; the largest change of a weight 0.0000077; the fight's still at tick 512, film tier, differs from take 7 unpacked in 42 of 921,600 points of the frame, by 8 of 255 at the most. The new check in `tests/creatures/spider-model.test.ts` (a copy whose weights are not marked as shares is refused) was red once with the old reader of `tests/creatures/model.ts`.
+
+**STATED.** The weights as shares of a short are the format's own second form (glTF 2.0, Skinned Mesh Attributes); no extension is named in the file, so nothing was asked of the engine. The packed head changes drawing alone, so the take does not move with it (it is measured again inside the four).
+
+**The looks** (opened by me, unmarked, side by side, in my work folder under `sent/`):
+- Take 5 on the rig, the page at the film tier beside S08. Seen: the spider near and low at the frame's foot, brown fur, a furred fore body with a dark face between two raised stout fore legs. Differs: the picture has it further off, reared tall and whole in the frame, on long slender jointed legs, in a dark hall under warm shafts. Next: takes 6 and 7 on it.
+- Take 7 packed, on the rig, the same view. Seen: the same with a closer coat and fore legs that narrow before their thick furred ends. Differs: as above. Next: the fore body further forward and higher between the legs' roots.
+
+**The three largest gaps of my folder now** (STATED): the spider's fore body mostly hidden behind the legs' roots; no plain segments along its legs and an outline still bristly; the alligator's pale eye under a lump of a brow.
+
+**Slip 107.** After a cut of memory at about 9:09 AM MT I went on before the reread: a mend of a script under `out/work`, the lay of take 5 in the tree (uncommitted then), a line in my state file, the run of my check script, reads of the loader's code and of the file's numbers. No commit, push, mail, Blender or opened picture in it. Reread done 9:13 AM MT.
+
+## 8:30 AM MT, Dec 5: the spider's legs, working take 7 (a narrowing before each joint, a slimmer shin and foot), on no rig; the limit mail sent at 8:30 AM MT
+
+On the bristles' take 6. Bake `afdbc286` of `agent/creatures-bake`: the thigh narrows before the knee, the shin before the ankle, and the shin and the foot's part run slimmer to the tip. 10,283,520 bytes (hosted bound 10,485,760), 28,518 hairs, 96,266 triangles; the thinner file 3,098,792 bytes, 7,999 hairs; the hair's lowest point 0.006 m under the floor (MEASURED by the bake). It is not on `agent/creatures`: a four of its own would have ended past the limit of 8:50 AM MT.
+
+Two tries beside it are not kept: a milder narrowing (no gain by my eye), and thinner thighs on top of take 7 (no gain: the fore body stays hidden by where the legs' roots stand around it, STATED from the two clay renders).
+
+**The looks** (opened by me, unmarked, side by side):
+- Clay beside T-E. Seen: arched furred legs that taper to slimmer feet, a slight waist before each knee; a round furred hind body; a furred hump of the fore body between the legs' roots. Differs: the legs' roots still hide the fore body, which the sheet shows large and in plain sight; the joints are still not plain segments; the coat is bristly where the sheet's is plush. Next: the fore body carried further forward and higher between the legs' roots; then this take onto the rig.
+- On the true page (laid uncommitted on the tree of `087628ff`, the fight, tick 512, film tier, beside S08; the tree put back after it, 0 tracked files differ; before the still tsc 0, two near test files 12 passed, build 0, MEASURED). Seen: the spider near and low at the frame's foot, two raised fore legs that narrow before their thick furred ends, a furred fore body between them, the fangs and the eyes dark. Differs: the picture has it further off, reared tall and whole in the frame, with long slender jointed legs, in a dark hall under warm shafts. Next: as under the clay pair.
+
+The limit mail went to the lead at 8:30 AM MT (green `1fc3e512`; red none; open the three working takes), with slip 106 in its file.
+
+## 8:17 AM MT, Dec 5: at the limit of 8:50 AM MT (n2990): green, red, open; the bristles' take 6 on the page beside S08; slip 106
+
+**Green**: `1fc3e512` (the spider's legs, take 3, on the rig with its coat; it holds `e84230bd`, the alligator's head, take 14, and `7d52c4b9`). Its four alone, 7:33:15 to 7:59:53 AM MT, stand in the entry of 8:00 AM MT. The performer's whole take does not move with it (38788 ticks, sum `ce21cbc7...`, MEASURED).
+
+**Red**: nothing on a head of mine.
+
+**Open**: the spider's two working takes (the fore body, take 5, bake `5c58b342`; the bristles, take 6, bake `7c728838`) stand on the bake's tree and on no rig; a four of its own would have ended past the limit. Next: take 6 onto the rig, the near tests, the whole take's sum, its four alone. The heads pushed since `1fc3e512` hold text and merges of main alone; the four have not run on them.
+
+**The look, take 6 on the page** (the true page of `77f2c4cc`'s tree with take 6 laid uncommitted, the fight, tick 512, film tier, beside S08; opened by me, unmarked, side by side; the three tracked files put back after it, 0 differ, MEASURED by git). Before the still on the laid tree: tsc 0; two near test files, 12 passed; build 0 (MEASURED).
+- Seen: the spider near and low at the frame's foot, warm brown under a close coat, a furred fore body between two raised fore legs with thick furred ends, the fangs and eyes dark; the hall in even grey light.
+- Differs from S08: the picture has it further off, reared tall and whole in the frame, with long slender jointed legs, in a dark hall under warm shafts; here the frame's foot cuts the body, the legs read short and thick, and no joint is seen along them.
+- Next: a narrowing at each joint of a leg; the fore body carried further forward of the hips. Where it stands in S08's still is the lead's (n2900, point 6); the hall's light is the look's and the scene's.
+
+**The three largest gaps of my folder now**: (1) the spider's fore body, mostly hidden behind the legs' roots, its jaws a bare lump; (2) no segments along the spider's legs, and an outline still bristly against the sheet's plush coat; (3) the alligator's pale eye under a lump of a brow where its sheet has a dark eye under a low ridge.
+
+**Slip 106**: after a cut of my memory (about 8:15 AM MT) I went on before the reread: the limit mail's draft written and mended as a text file under `out/work`, waits on the still's status, one read of git's status. No edit in the tree, no Blender, no commit, push, mail or picture in it. The reread was done at 8:17 AM MT.
+
+## 8:13 AM MT, Dec 5: two working takes of the spider on the bake's tree (the fore body, take 5; the bristles, take 6), on no rig yet
+
+Both stand on the legs' take 3 (`1fc3e512`, green). Neither is on `agent/creatures`: a four of its own would end past the limit of 8:50 AM MT. MEASURED by the bake unless said otherwise.
+
+- **The fore body, take 5**, bake `5c58b342`: taller and wider (`topTall01` 0.36 for 0.18, `halfWide01` 0.46 for 0.43), its fur begun nearer the eyes, the jaws shorter, the fangs and the eyes dark by the tone (0.42 and 0.2, where they stood at 1), the body's bristles 0.0195 m apart for 0.018 m so that the file stays inside the hosted bound. 10,238,496 bytes, 28,382 hairs, 95,858 triangles; the thinner file 3,082,620 bytes, 7,945 hairs.
+- **The bristles, take 6**, bake `7c728838`, on take 5: the legs' bristles 0.55 radii long for 0.7, leaning 86 degrees for 83, their guard hairs 1.3 times for 1.5; the body's 0.1 m long for 0.13 m, leaning 80 degrees for 74. 10,262,636 bytes, 28,453 hairs, 96,071 triangles; the thinner file 3,090,668 bytes, 7,970 hairs. The lowest point of the hair lies 0.006 m under the floor in both.
+
+**The looks** (opened by me, unmarked, side by side):
+- Take 5, clay beside T-E. Seen: a furred hump of the fore body between the legs' roots, shorter jaws. Differs: the fore body is still mostly hidden behind the thick thighs where the sheet shows it large and in plain sight; the jaws are a bare lump. Next: the fore body carried further forward of the hips.
+- Take 6, clay beside T-E. Seen: a smoother, closer coat along the legs, fewer spikes at the outline. Differs: the outline is still bristly where the sheet is plush; no segments along a leg; the fore body as in take 5. Next: a narrowing at each joint of a leg.
+- Takes 5 and 6 in the fight, tick 512, film tier, beside S08, drawn in my scratch tree, which holds an older head of the look (so its hall is darker and hazier than the page of `1fc3e512`). Seen: the fangs dark, no pale horns; a furred fore body between the raised fore legs; in take 6 a closer outline with a short lit rim. Differs: the picture has the spider further off, reared tall and whole in the frame; here it stands near and the frame's foot cuts it. Next: take 6 onto the rig with a four of its own.
+
+**The three largest gaps of my folder now**: (1) the spider's fore body, mostly hidden behind the legs' roots, its jaws a bare lump; (2) no segments along the spider's legs, and an outline still bristly against the sheet's plush coat; (3) the alligator's pale eye under a lump of a brow where its sheet has a dark eye under a low ridge.
+
+From perform_builder (8:03 AM MT, data): `agent/perform` `0ba6713a` moves the performer's whole take once more (39,766 ticks). When it comes onto main, my take's count and sum move by it, not by a commit of mine.
+
+## 8:00 AM MT, Dec 5: `1fc3e512` is green by its four (the spider's legs, take 3, on the rig)
+
+**The four, alone on `1fc3e512`**, 7:33:15 to 7:59:53 AM MT, MEASURED: `npx tsc --noEmit -p .` exit 0, no output; `npm run build` exit 0, "built in 4.12s"; `npm test` exit 0, "Test Files  198 passed (198)", "Tests  2146 passed | 1 expected fail | 2 skipped (2149)", "Duration  1531.65s"; `npm run determinism` exit 0, PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `tests/tools/determinism.test.mjs` took 201.5 s as a file in this run. The performer's whole take does not move: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`. Named to the lead and to tools_builder at 8:00 AM MT; the head holds `e84230bd`.
+
+**Next** (n2940, point 5; limit 8:50 AM MT): a working take of the fore body on the bake's tree (taller and wider, its fur nearer the eyes, shorter jaws, the fangs and the eyes dark by the tone), as clay beside T-E; it goes onto no rig inside this limit.
+
+## 7:33 AM MT, Dec 5: the spider's legs, take 3, on the rig (`1fc3e512`; its four run now, not ended)
+
+**What is laid** (the lead's note n2940, point 5): commit `dbf9a161`, with main `2039c5c2` merged over it as `1fc3e512`. The file of bake `f5faec49` of `agent/creatures-bake`: each leg stout from the thigh down and standing as an arch, the foot thinner at its tip, the bristles closer (`shinBow01` 0.2 for 0.12, `footLong01` 0.4 for 0.32, `footSteepDeg` 70 for 62, the hair's `wideRadii` 0.085 for 0.07 and `leanDeg` 83 for 79). `public/models/spider/spider.glb` 10,316,060 bytes (under the hosted bound of the config), 28,610 hairs, 96,542 triangles; `spider.rough.glb` 3,113,576 bytes, 8,041 hairs; the record, the recipe and the row. No code changes; the bones, the joints and the rig's leg lengths stand where they stood.
+
+**MEASURED on the laid tree before the commit**: `npx tsc --noEmit -p .` exit 0; the five near files of the spider 50 passed; `npm run build` exit 0; `tests/creatures/whole-take.test.ts` 23 passed in 380.8 s. **The performer's whole take does not move**: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`. The four started alone on `1fc3e512` at 7:33 AM MT; their ends follow in the next entry. The lowest point of the hair lies 0.006 m under the floor (bound 0.008 m).
+
+**The two looks** (both opened by me, unmarked, side by side):
+- Clay beside the sheet T-E. Seen: stout arched legs under bristles down to narrower feet, a round furred hind body, bare pale jaws with two fangs in front. Differs: the fore body is small and hidden behind the legs' roots where the sheet has a large furred fore body; the bristles stand out as spikes where the sheet has a close plush coat; no segments are seen along a leg. Next: the fore body larger and furred over the jaws, inside the hosted bound.
+- The page at the film tier, the fight at tick 512, beside picture S08. Seen: the spider near and low at the frame's foot, brown and furred, two pale fangs, two fore legs raised with thick furred ends, the hall behind it grey and bright. Differs: the picture has it further off, reared tall and whole in the frame, dark against warm shafts of light among roots and webs; here the frame's lower edge cuts it and the fangs are pale and large. Next: darker fangs by the tone, then the fore body; the place of that still stays the lead's (n2900, point 6).
+
+**A fore body's take tried and not kept** (take 4, on these legs): 10,718,240 bytes, over the hosted bound of 10,485,760; no gain seen from the sheet's side.
+
+**The three largest gaps of my folder now**: (1) the spider's fore body, small and hidden with bare pale jaws; (2) the spider's bristles as spikes and no segments along a leg; (3) the alligator's pale eye under a lump of a brow where its sheet has a dark eye under a low ridge.
+
+**Slip 105**: after a cut of memory at about 7:22 AM MT I went on before the reread: small reads, the lay of this take in the tree (uncommitted then), a script under `out/work` and its run (tsc, the near tests, the build, one still of the fight), a line in my state file, a copy of the clay pair. No commit, push, mail or Blender in it. Reread done 7:26 AM MT. Slips 1 to 104 are said before.
+
+From tools_builder (7:24 AM MT, data): the limit of the draw test of `tests/tools/determinism.test.mjs` is 480 s in its batch 41; `e84230bd` is noted for batch 42.
 
 ## 7:18 AM MT, Dec 5: `e84230bd` is green by its four (the alligator's head, take 14, on the rig)
 

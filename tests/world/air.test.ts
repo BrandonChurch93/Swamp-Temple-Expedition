@@ -11,7 +11,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { InsideAir, airFrag, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, lampGlowOf, mistAt, specksOf } from '../../src/world/air.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
-import { InsideLook, type Shaft } from '../../src/world/inside.ts';
+import { InsideLook, type Shaft, splitShareAt } from '../../src/world/inside.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
 import { LIGHT_VIEW } from '../../src/world/outside.ts';
 
@@ -108,6 +108,80 @@ describe('the share of a shaft\'s light at a point of the air', () => {
   });
 });
 
+describe('the gaps the light of an opening comes through', () => {
+  // Gaps of this file's own across the hole of `down`: every half metre, a fifth of a metre wide, none of them wandering.
+  const split = { across: [1, 0, 0] as [number, number, number], everyM: 0.5, passM: 0.2, softM: 0.05, wanderM: 0, wanderEveryM: 1 };
+  const whole = beamOf(down, n.shaftSoft01);
+  const gapped = beamOf({ ...down, split }, n.shaftSoft01);
+  const fromY = down.through[1] + down.fromM;
+  const faceY = down.opening!.centre[1] - down.opening!.size[1] / 2;
+  const under = (onFace: number, y: number) => onFace * (fromY - y) / (fromY - faceY);
+
+  it('lets the light through in rays side by side: whole in a gap, none between two, a half at a gap\'s edge, and carried on from the light\'s place as the opening\'s own edge is', () => {
+    expect(whole.split).toBeNull();
+    expect(gapped.split).toEqual(split);
+    for (const y of [4, 2, 0]) {
+      expect(beamShareAt(gapped, [under(0, y), y, 0], softM)).toBe(1);
+      expect(beamShareAt(gapped, [under(split.everyM, y), y, 0], softM)).toBeCloseTo(1, 9);
+      expect(beamShareAt(gapped, [under(-split.everyM, y), y, 0], softM)).toBeCloseTo(1, 9);
+      expect(beamShareAt(gapped, [under(split.everyM / 2, y), y, 0], softM)).toBe(0);
+      expect(beamShareAt(gapped, [under(split.passM / 2, y), y, 0], softM)).toBeCloseTo(0.5, 9);
+      // Along the gaps, not across them, the light is as it is without them.
+      expect(beamShareAt(gapped, [under(0, y), y, under(0.3, y)], softM)).toBe(beamShareAt(whole, [under(0, y), y, under(0.3, y)], softM));
+      for (let k = -20; k <= 20; k += 1) {
+        const onFace = k * 0.057;
+        const p: [number, number, number] = [under(onFace, y), y, under(0.1, y)];
+        expect(beamShareAt(gapped, p, softM)).toBeCloseTo(beamShareAt(whole, p, softM) * splitShareAt(split, onFace), 9);
+      }
+    }
+    // Before the face the light leaves by there is none, gaps or not.
+    expect(beamShareAt(gapped, [0, faceY + 0.1, 0], softM)).toBe(0);
+  });
+
+  it('is handed to the mist and to the dust as two fours for each shaft, from the look file\'s row, and as no gaps for a shaft with no row (`inside.shaftSplitByFire`)', () => {
+    const withGaps = shafts.filter((s) => s.split);
+    expect(withGaps.length).toBe(Object.keys(n.shaftSplitByFire).length);
+    expect(withGaps.length).toBeGreaterThan(0);
+    expect(airFrag(24, 3)).toContain('uniform vec4 uSplit[3];');
+    expect(airFrag(24, 3)).toContain('uniform vec4 uGap[3];');
+    expect(airFrag(12, 0)).toContain('uniform vec4 uSplit[1];');
+    expect(airFrag(24, 3)).toContain('uSoftM, uSplit[k], uGap[k])');
+    const camera = new THREE.PerspectiveCamera(50, 2, 0.1, 100);
+    camera.updateMatrixWorld();
+    camera.updateProjectionMatrix();
+    const ctx = { camera, sceneTarget: { texture: new THREE.Texture(), depthTexture: new THREE.Texture() }, sample: { dither: 0 }, time: 3, width: 640, height: 360, diagnostic: null } as unknown as SampleContext;
+    const air = airOf();
+    const rooms = areas.filter((a) => !a.outside && shafts.some((s) => s.area === a.id));
+    let gaps = 0;
+    let none = 0;
+    for (const a of rooms) {
+      const mine = shafts.filter((s) => s.area === a.id);
+      const u = air.passOf(a.id, a.bounds, ctx).uniforms;
+      expect(u.uSplit.value.length).toBe(mine.length);
+      expect(u.uGap.value.length).toBe(mine.length);
+      const clouds = (air.dustOf(a.id, a.bounds, ctx).children as THREE.Points[]).map((c) => (c.material as THREE.ShaderMaterial).uniforms);
+      const dusty = mine.filter((s) => specksOf(config.seed, s, dustBoxOf(s, a.bounds, n.shaftEdgeSoftM), look.dust.perCubicM).length > 0);
+      expect(clouds.length).toBe(dusty.length);
+      mine.forEach((s, i) => {
+        const row = n.shaftSplitByFire[s.name];
+        const wantSplit = row ? [...s.split!.across, row.everyM] : [0, 0, 0, 0];
+        const wantGap = row ? [row.passM, row.softM, row.wanderM, row.wanderEveryM] : [0, 1, 0, 1];
+        expect(u.uSplit.value[i].toArray(), s.name).toEqual(wantSplit);
+        expect(u.uGap.value[i].toArray(), s.name).toEqual(wantGap);
+        const d = dusty.indexOf(s);
+        if (d >= 0) {
+          expect(clouds[d].uSplit.value.toArray(), s.name).toEqual(wantSplit);
+          expect(clouds[d].uGap.value.toArray(), s.name).toEqual(wantGap);
+        }
+        if (row) gaps += 1;
+        else none += 1;
+      });
+    }
+    expect(gaps).toBe(withGaps.length);
+    expect(none).toBeGreaterThan(0);
+  });
+});
+
 describe('the mist of a room', () => {
   const grain = (v: number) => look.fog.noiseFloor01 + look.fog.noiseGain * v;
 
@@ -174,7 +248,7 @@ describe('the mist\'s pass', () => {
     expect(u.uLight.value.length).toBe(roomShafts.length);
     roomShafts.forEach((s, i) => {
       const b = beamOf(s, n.shaftSoft01);
-      for (let k = 0; k < 3; k += 1) expect(u.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * s.tint[k] * n.shaftMistTimes / (4 * Math.PI), 12);
+      for (let k = 0; k < 3; k += 1) expect(u.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * s.tint[k] * n.shaftMistTimes * (n.shaftMistTimesByFire[s.name] ?? 1) / (4 * Math.PI), 12);
       expect(u.uFrom.value[i].toArray()).toEqual(b.from);
       expect(u.uAlong.value[i].toArray()).toEqual([...s.along]);
       expect(u.uHalf.value[i].toArray()).toEqual(b.face ? b.face.half : [-1, -1]);

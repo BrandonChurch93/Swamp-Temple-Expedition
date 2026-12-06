@@ -8,6 +8,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../src/build/page-cut.ts';
 import runner from '../../vitest.config.ts';
+import { MODEL_ENDING as MODEL_ENDING_OF_SITE } from '../../src/build/pack-site.ts';
 
 const dir = rootPath('out', 'work', 'test-site', 'dist');
 // Two test files build the site at the same time, each into a folder of its own; the bundler would refuse
@@ -22,6 +23,20 @@ function filesUnder(at) {
     else out.push(p);
   }
   return out.sort();
+}
+
+/**
+ * A file of the site against its file in the public folder: the same bytes, or a model the build wrote again
+ * with its geometry packed (src/build/pack-model.ts): then every view of it, unpacked, has the bytes of the
+ * public file's view, and its accessors and meshes are the same. Nothing else may differ.
+ */
+function sameAsShipped(site, own, name, pack, decoder) {
+  if (site.equals(own)) return true;
+  if (!name.endsWith(MODEL_ENDING_OF_SITE) || !pack.isPacked(pack.readGlb(site).json)) return false;
+  const views = (bytes) => { const { json, bin } = pack.readGlb(bytes); return { json, parts: (json.bufferViews ?? []).map((view) => Buffer.from(bin.buffer, bin.byteOffset + (view.byteOffset ?? 0), view.byteLength)) }; };
+  const a = views(own); const b = views(pack.plainModel(site, decoder));
+  return a.parts.length === b.parts.length && a.parts.every((part, at) => part.equals(b.parts[at]))
+    && JSON.stringify(a.json.accessors) === JSON.stringify(b.json.accessors) && JSON.stringify(a.json.meshes) === JSON.stringify(b.json.meshes);
 }
 
 /** The built files by their path in the site, with their text. */
@@ -83,10 +98,13 @@ describe('a decoder that ships as a file (addendum 005, rule 12)', () => {
 });
 
 describe('what the world loads ships from the public folder (kit/05-ARCHITECTURE.md, Folders)', () => {
-  it('is copied into the site by the build: the config names that folder by the one word the drawer of models cuts a path by, and every file under it lies in the site with the same bytes', async () => {
+  it('is copied into the site by the build: the config names that folder by the one word the drawer of models cuts a path by, and every file under it lies in the site with the same bytes, the geometry of a model packed at the most', async () => {
     const { resolveConfig } = await import('vite');
     const { PUBLIC_DIR } = await import('../../src/core/public-dir.ts');
     const { addressOfModel, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const pack = await import('../../src/build/pack-model.ts');
+    const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
+    await MeshoptDecoder.ready;
     const config = await resolveConfig({ root: ROOT, configFile: rootPath('vite.config.ts'), logLevel: 'error' }, 'build');
     const from = rootPath(PUBLIC_DIR);
     expect(config.publicDir.split('\\').join('/')).toBe(from.split('\\').join('/'));
@@ -96,7 +114,7 @@ describe('what the world loads ships from the public folder (kit/05-ARCHITECTURE
     for (const file of existsSync(from) ? filesUnder(from) : []) {
       const name = relative(from, file);
       expect(existsSync(join(dir, name)), name).toBe(true);
-      expect(readFileSync(join(dir, name)).equals(readFileSync(file)), name).toBe(true);
+      expect(sameAsShipped(readFileSync(join(dir, name)), readFileSync(file), name, pack, MeshoptDecoder), name).toBe(true);
     }
   });
 });

@@ -9,14 +9,18 @@
 // file is not read. Its `piece` is a label of the scene's own and names nothing in the file.
 //
 // A first version. It draws a model with the material its file gives it (colour, normal and the other maps
-// of glTF) under the lights of the kinds `far` and `dome`. Not built here: KTX2 maps, meshopt, skeletons and
-// actions, a material of the look's own, and the flat view's curve in a session.
+// of glTF) under the lights of the kinds `far` and `dome`. A file may hold quantized attributes
+// (KHR_mesh_quantization) and a compressed buffer (EXT_meshopt_compression): the loader is given the decoder
+// that comes with three itself (`modelLoader`, below; the lead's note n3030, point 1), so a heavy model can
+// keep its corners and still come under the host's cap. Not built here: KTX2 maps, a Draco buffer, skeletons
+// and actions, a material of the look's own, and the flat view's curve in a session.
 //
 // A thing may name a file for a tier beside its `file` (./draw.ts, `files`): the drawer is told the page's tier
 // by its name each time it lays a list, and loads and draws that tier's file (the lead's ruling of 4:21 PM MT,
 // Dec 3, 2026). The list is the same at every tier; the scene that hands it in is not told the tier.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clone as cloneWithSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
 import { rank, unrank } from './draw-order.ts';
@@ -25,6 +29,17 @@ import { PUBLIC_DIR } from './public-dir.ts';
 export { PUBLIC_DIR };
 /** The ending of a model's file: binary glTF (kit/06-ASSETS.md, Sizes and formats). */
 export const MODEL_ENDING = '.glb';
+
+/**
+ * The loader every model is read with. It decodes a compressed buffer (EXT_meshopt_compression) with the
+ * decoder that three carries (three/examples/jsm/libs/meshopt_decoder.module.js): part of the page's script,
+ * no file fetched beside it. A file without such a buffer is read as before; the decoder is not started for it.
+ */
+export function modelLoader(): GLTFLoader {
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  return loader;
+}
 
 /**
  * The least distance of a light from one place (./draw.ts, GroupLight, `leastM`; the lead's note n2160, Dec 4,
@@ -164,7 +179,7 @@ export class ModelsDrawer {
   /** The rank of each material that a placed shape wears, made again each time a list is laid. */
   private readonly worn = new Map<THREE.Material, number>();
   private lightsKey = '';
-  private readonly loader = new GLTFLoader();
+  private readonly loader = modelLoader();
   private readonly read: ModelReader;
   private readonly base: string;
   /** The name of the page's tier, asked each time a list is laid; null where the page has none to tell. */

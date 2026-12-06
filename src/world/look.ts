@@ -18,6 +18,13 @@ export interface GroupNumbers {
 /** A row of `inside.openSkyByArea` of the look file: the sky over a room that stands open to it, and its air. */
 export interface OpenSky { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow01: number; mistTimes: number; mistSky01: number; shaftHalfWidthM: number }
 
+/**
+ * The gaps across one opening (`inside.shaftSplitByFire`): `across` is the way across the opening the gaps follow
+ * one another, in the layout's frame; one gap every `everyM` metres, `passM` wide, its edge soft over `softM`; each
+ * gap wanders from its even place by up to `wanderM`, swinging once over `wanderEveryM` across the opening.
+ */
+export interface ShaftSplit { across: Triple; everyM: number; passM: number; softM: number; wanderM: number; wanderEveryM: number }
+
 export interface LookNumbers {
   /** One entry for each name of `look.lightGroups`, and no other. */
   lightGroups: Record<string, GroupNumbers>;
@@ -33,12 +40,24 @@ export interface LookNumbers {
      * stands as `shaftMistTimes` alone has it.
      */
     shaftMistTimesByFire: Record<string, number>;
+    /**
+     * `shaftSplitByFire`: what hangs across one opening (roots, the broken edge of a slab) and lets its light through
+     * in gaps, by the name of its entry of `fires` in world/layout.json: the light comes in as rays side by side, not
+     * as one slab. A shaft with no row comes in whole, as before this key stood.
+     */
+    shaftSplitByFire: Record<string, ShaftSplit>;
     shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; shaftEdgeSoftM: number; shaftCutCells: number; bounce01: number; bounceBelowTimes: number; lanternTimes: number; lanternLeastM: number;
     /**
      * `lanternTimesByArea`: the carried light's strength in one room, by its area's id in world/layout.json, times
      * this number in place of `lanternTimes`. A room with no row burns it by `lanternTimes`, as before the key stood.
      */
     lanternTimesByArea: Record<string, number>;
+    /**
+     * `bounceTimesByArea`: the daylight one room throws back (`bounce01`) on what stands in it, by its area's id in
+     * world/layout.json, times this number, and the length beyond the room's bounds over which that eases back to
+     * the common share. A room with no row is lit by `bounce01` alone, as before the key stood.
+     */
+    bounceTimesByArea: Record<string, { times: number; easeM: number }>;
     /** The air of the inside (./air.ts): the thin mist all through a room, the low mist on its floor and the height it thins over. */
     mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number;
     /**
@@ -69,7 +88,8 @@ export interface LookNumbers {
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
   /** What stands around a surface and comes back from it where it is wet, metal or glass. */
   /** `softLightByPlace`: the share of the soft light from all round that reaches a thing at a place, by the name of the place's solid in world/layout.json. */
-  surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number; softLightByPlace: Record<string, number> };
+  /** `sideLightByPlace`: the sun's light come round to one thing from the side, by the name of the place's solid in world/layout.json: the surface it falls on, the way to the light, its colour, its strength, the share of the soft light from all round left in its shade, and the length both ease out over beyond the box. */
+  surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number; softLightByPlace: Record<string, number>; sideLightByPlace: Record<string, { surface: string; toLight: Triple; colour: Triple; strength: number; shade01: number; easeM: number }> };
   /** The far trunks beyond the areas: how many, how far, how thick, how high, and the surface they wear. */
   farTrunks: { count: number; nearM: number; farM: number; girthM: readonly [number, number]; heightM: number; flare: number; flareHeightM: number; sinkM: number; topShare01: number; sides: number; surface: string };
   skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number; byArea: Record<string, { horizonColour: Triple; strength: number }> };
@@ -86,7 +106,7 @@ export interface LookNumbers {
   standIn: { albedo01: number; roughness01: number };
   surfaces: {
     rimGain: number; rimPower: number; rimAir01: number; rimWrap: number; mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; lichenUp: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossSoft: number; mossBreak: number; mossThin01: number; mossMask01: number; lichenFarShare01: number; lichenClusterM: number; lichenCluster01: number;
-    wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
+    wetBandM: number; wetDarken01: number; wetRoughness01: number; /** `wetSunMirror01`: what a wet, glossy surface mirrors of the sun, as a share of what it would mirror dry at that gloss: 1 leaves it whole, as before the key stood. */ wetSunMirror01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
     /** The sheets a maker lays beside a unit's models (./maps.ts). */
     sheets: { alphaCut01: number; anisotropy: number };
     /** `lanternThroughByName`: the share of the carried light on the far face of a surface that comes through its thin parts, by the surface's name; a surface without a row lets none through. It stands in for a thinness value at each point until the hands' file carries one. */
@@ -244,6 +264,17 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   for (const name of mistByFire.names()) {
     if (!(mistByFire.child(name).number('times') >= 0)) throw new Error(`\`inside.shaftMistTimesByFire\` of the look file gives the shaft "${name}" a number under 0: the mist sends 0 times or more of a shaft's light toward the eyes.`);
   }
+  const splitByFire = inside.child('shaftSplitByFire');
+  const splits: Record<string, ShaftSplit> = {};
+  for (const name of splitByFire.names()) {
+    const row = splitByFire.child(name);
+    const split: ShaftSplit = { across: row.triple('across'), everyM: row.number('everyM'), passM: row.number('passM'), softM: row.number('softM'), wanderM: row.number('wanderM'), wanderEveryM: row.number('wanderEveryM') };
+    if (!(Math.hypot(...split.across) > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a way across with no length: the gaps follow one another along a direction.`);
+    if (!(split.everyM > 0) || !(split.passM > 0) || !(split.passM <= split.everyM)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a gap ${split.passM} m wide every ${split.everyM} m: a gap is over 0 wide and no wider than the way to the next.`);
+    if (!(split.softM > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" an edge ${split.softM} m soft: an edge fades over a length over 0.`);
+    if (!(split.wanderM >= 0) || !(split.wanderEveryM > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a wander of ${split.wanderM} m over ${split.wanderEveryM} m: the wander is 0 or more, and it swings over a length over 0.`);
+    splits[name] = split;
+  }
   const fogByArea = top.child('fog').child('byArea');
   const skyByArea = top.child('sky').child('byArea');
   for (const id of [...fogByArea.names(), ...skyByArea.names()]) if (!areaIds.includes(id)) throw new Error(`\`fog.byArea\` or \`sky.byArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
@@ -265,6 +296,12 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!areaIds.includes(id)) throw new Error(`\`inside.lanternTimesByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
     if (!(lampByArea.child(id).number('times') >= 0)) throw new Error(`\`inside.lanternTimesByArea\` of the look file gives the area "${id}" a number under 0: the carried light burns 0 times or more.`);
   }
+  const bounceByArea = inside.child('bounceTimesByArea');
+  for (const id of bounceByArea.names()) {
+    if (!areaIds.includes(id)) throw new Error(`\`inside.bounceTimesByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+    if (!(bounceByArea.child(id).number('times') >= 0)) throw new Error(`\`inside.bounceTimesByArea\` of the look file gives the area "${id}" a number under 0: a room throws back 0 times its daylight or more.`);
+    if (!(bounceByArea.child(id).number('easeM') > 0)) throw new Error(`\`inside.bounceTimesByArea\` of the look file gives the area "${id}" an \`easeM\` of 0 or less: the room's own share eases back over a length, however short.`);
+  }
   for (const id of openSky.names()) if (!areaIds.includes(id)) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
   const openSkyRow = (r: Reader): OpenSky => {
     const row = { horizonColour: r.triple('horizonColour'), zenithColour: r.triple('zenithColour'), zenithAtUp01: r.number('zenithAtUp01'), strength: r.number('strength'), sunGlow01: r.number('sunGlow01'), mistTimes: r.number('mistTimes'), mistSky01: r.number('mistSky01'), shaftHalfWidthM: r.number('shaftHalfWidthM') };
@@ -279,6 +316,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const water = top.child('water');
   const surround = top.child('surround');
   const softByPlace = surround.child('softLightByPlace');
+  const sideByPlace = surround.child('sideLightByPlace');
   const far = top.child('farTrunks');
   const dust = top.child('dust');
   const standIn = top.child('standIn');
@@ -287,6 +325,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const byName = surfaces.child('byName');
   const lampThrough = surfaces.child('lanternThroughByName');
   const coats = surfaces.child('coatByName');
+  for (const name of sideByPlace.names()) if (!byName.names().includes(sideByPlace.child(name).text('surface'))) throw new Error(`\`surround.sideLightByPlace\` of the look file lays the light at "${name}" on "${sideByPlace.child(name).text('surface')}", and the look file has no surface of that name (surfaces.byName).`);
   for (const name of coats.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.coatByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
   const coatRow = (r: Reader): { sheen: number; soft01: number } => {
     const sheen = r.number('sheen');
@@ -334,12 +373,14 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftFromMByFire: Object.fromEntries(fromByFire.names().map((name) => [name, fromByFire.child(name).number('fromM')])),
       shaftTintByFire: Object.fromEntries(tintByFire.names().map((name) => [name, tintByFire.child(name).triple('tint')])),
       shaftMistTimesByFire: Object.fromEntries(mistByFire.names().map((name) => [name, mistByFire.child(name).number('times')])),
+      shaftSplitByFire: splits,
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),
       bounce01: inside.number('bounce01'), bounceBelowTimes: inside.number('bounceBelowTimes'), lanternTimes: inside.number('lanternTimes'), lanternLeastM: least0(inside, 'lanternLeastM'),
       mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'),
       openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
       lanternTimesByArea: Object.fromEntries(lampByArea.names().map((id) => [id, lampByArea.child(id).number('times')])),
+      bounceTimesByArea: Object.fromEntries(bounceByArea.names().map((id) => [id, { times: bounceByArea.child(id).number('times'), easeM: bounceByArea.child(id).number('easeM') }])),
     },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
     grade: {
@@ -362,6 +403,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       strength: surround.number('strength'), aboveColour: surround.triple('aboveColour'), belowColour: surround.triple('belowColour'),
       bankUp01: surround.number('bankUp01'), awayShare01: surround.number('awayShare01'), sidePx: whole(surround, 'sidePx', 8),
       softLightByPlace: Object.fromEntries(softByPlace.names().map((name) => [name, softByPlace.child(name).number('share01')])),
+      sideLightByPlace: Object.fromEntries(sideByPlace.names().map((name) => [name, { surface: sideByPlace.child(name).text('surface'), toLight: sideByPlace.child(name).triple('toLight'), colour: sideByPlace.child(name).triple('colour'), strength: sideByPlace.child(name).number('strength'), shade01: sideByPlace.child(name).number('shade01'), easeM: sideByPlace.child(name).number('easeM') }])),
     },
     farTrunks: {
       count: whole(far, 'count', 0), nearM: far.number('nearM'), farM: far.number('farM'), girthM: far.pair('girthM'), heightM: far.number('heightM'), flare: far.number('flare'),
@@ -390,7 +432,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       mossColour: surfaces.triple('mossColour'), lichenColour: surfaces.triple('lichenColour'), mossPatchM: surfaces.number('mossPatchM'), lichenM: surfaces.number('lichenM'), lichenUp: surfaces.number('lichenUp'),
       rimGain: surfaces.number('rimGain'), rimPower: surfaces.number('rimPower'), rimAir01: surfaces.number('rimAir01'), rimWrap: surfaces.number('rimWrap'),
       fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossSoft: surfaces.number('mossSoft'), mossBreak: surfaces.number('mossBreak'), mossThin01: surfaces.number('mossThin01'), mossMask01: surfaces.number('mossMask01'), lichenFarShare01: surfaces.number('lichenFarShare01'), lichenClusterM: surfaces.number('lichenClusterM'), lichenCluster01: surfaces.number('lichenCluster01'),
-      wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
+      wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), wetSunMirror01: share01(surfaces, 'wetSunMirror01'), hollowDarken01: surfaces.number('hollowDarken01'),
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
       sheets: { alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
       lanternThroughByName: Object.fromEntries(lampThrough.names().map((name) => [name, shareOf(lampThrough.child(name), 'share01')])),

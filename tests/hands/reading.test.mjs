@@ -17,6 +17,10 @@
 // floating words turned off (`setWords(false)`, the engine's call for capture) and taking what differs: so the
 // reading holds on grey stand-ins and under a look alike (the lead's word of Dec 3, 2026, 11:18 AM MT), and one
 // page serves both pictures (the lead's word of Dec 3, 2026, 6:10 PM MT).
+// Both pictures of a reading come from a settled scene: away from every line of words they are one picture,
+// pixel for pixel, or both are drawn again and the record says so (`unsettled`; the lead's note n3043, Dec 5,
+// 2026). Past its reading place a start message is read where the words are half as far from his eyes, or,
+// where a solid stops him before that, at the nearest place of that walk (`nearestOnTheWay` in the record).
 // Not read here: the emulator's view (the page draws nothing into a headset session yet).
 // A run that the machine ended (the browser closed under it, or the graphics context lost while a frame was
 // drawn) is run once more, on pages opened anew, and says so; every other failure stands as it came
@@ -47,6 +51,11 @@ const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
  * a busy machine does not turn it red by time alone: alone it ends in about a sixth of it (MEASURED, Dec 3, 2026).
  */
 const TEST_MS = 1800000;
+/**
+ * How often the two frames of a reading are drawn again where they stand apart away from every line of words:
+ * the file's own bound, no number of the world.
+ */
+const DRAWN_AGAIN = 2;
 const DEG = 180 / Math.PI;
 /**
  * The page that walks the way to each reading is opened this many times smaller each way than the preview's. Of the
@@ -273,8 +282,8 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       // any pixel differs where the state has the line: where the line stands, from end to end, is read from those.
       // A pixel of a letter's face is one that is lighter than there by more than half of the most any is: how
       // bright the letters are is read from those.
-      const rgb = Buffer.from(got.pixels.base64, 'base64');
-      const rgbBare = Buffer.from(gotBare.pixels.base64, 'base64');
+      let rgb = Buffer.from(got.pixels.base64, 'base64');
+      let rgbBare = Buffer.from(gotBare.pixels.base64, 'base64');
       expect([gotBare.pixels.width, gotBare.pixels.height]).toEqual([size.width, size.height]);
       // The frame is kept, unmarked, whether the reading holds or not.
       writeOut(out(`${name}.png`), encodePng(rgb, size.width, size.height));
@@ -296,6 +305,42 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
         return { x, y, half: (perM * lineLengthM(node.world, m.text, m.letterHeightM)) / 2 / away + capital, up: capital };
       });
       const anothers = (x, y) => others.some((o) => Math.abs(x - o.x) <= o.half && Math.abs(y - o.y) <= o.up);
+      // Both frames come from a settled scene (the lead's note n3043, Dec 5, 2026): away from every line of words
+      // that shows, the frame with the words and the frame without them are one picture, pixel for pixel. Where
+      // they are not (something of the world that came between the two draws, on a busy machine), the pair is no
+      // reading of the words: it is kept as it came (`<name>.apart.png`, `<name>.apart.ground.png`), both frames
+      // are drawn again, DRAWN_AGAIN times at most, and the record says how many pixels stood apart, in which
+      // columns and rows, and how often the pair was drawn again (`unsettled`). A line's own place is taken
+      // wide for this: two capitals past each end, three above and below.
+      const linesHere = [{ x: cx, y: cy, half: halfPx + 2 * capitalPx, up: Math.max(rowsUp, 3) * capitalPx }, ...others.map((o) => ({ x: o.x, y: o.y, half: o.half + o.up, up: 3 * o.up }))];
+      const apartAway = () => {
+        let [pixels, x0, x1, y0, y1] = [0, Infinity, -Infinity, Infinity, -Infinity];
+        for (let y = 0; y < size.height; y += 1) for (let x = 0; x < size.width; x += 1) {
+          if (differs(x, y) === 0 || linesHere.some((o) => Math.abs(x - o.x) <= o.half && Math.abs(y - o.y) <= o.up)) continue;
+          pixels += 1;
+          [x0, x1, y0, y1] = [Math.min(x0, x), Math.max(x1, x), Math.min(y0, y), Math.max(y1, y)];
+        }
+        return pixels === 0 ? null : { pixels, fromColumn: x0, toColumn: x1, fromRow: y0, toRow: y1 };
+      };
+      // Apart in the very same pixels on the next draw: that is of the words themselves (a rim that reaches past
+      // the place taken for a line), no unsettled scene: `steady`, and nothing more is drawn for it.
+      const apart = [];
+      let apartStill = apartAway();
+      let steady = false;
+      while (apartStill !== null && !steady && apart.length < DRAWN_AGAIN) {
+        apart.push(apartStill);
+        writeOut(out(`${name}.apart.png`), encodePng(rgb, size.width, size.height));
+        writeOut(out(`${name}.apart.ground.png`), encodePng(rgbBare, size.width, size.height));
+        rgb = Buffer.from((await drawn(readFrame)).pixels.base64, 'base64');
+        rgbBare = Buffer.from((await drawnBare(readFrame)).pixels.base64, 'base64');
+        writeOut(out(`${name}.png`), encodePng(rgb, size.width, size.height));
+        writeOut(out(`${name}.ground.png`), encodePng(rgbBare, size.width, size.height));
+        apartStill = apartAway();
+        steady = apartStill !== null && JSON.stringify(apartStill) === JSON.stringify(apart[apart.length - 1]);
+      }
+      const unsettled = apart.length === 0 ? null : { drawnAgain: apart.length, apart, apartStill, steady };
+      if (unsettled && !steady) console.warn(`${name}: the frame with the words and the frame without them stood apart away from every line: ${JSON.stringify(unsettled)}`);
+      const apartSays = apartStill === null || steady ? '' : ` (no settled scene: the two frames stand apart at ${apartStill.pixels} pixels away from every line, columns ${apartStill.fromColumn} to ${apartStill.toColumn}, rows ${apartStill.fromRow} to ${apartStill.toRow}, after ${apart.length} more draws)`;
       const box = { x0: Math.max(0, Math.floor(cx - halfPx - 2 * capitalPx)), x1: Math.min(size.width - 1, Math.ceil(cx + halfPx + 2 * capitalPx)), y0: Math.max(0, Math.floor(cy - rowsUp * capitalPx)), y1: Math.min(size.height - 1, Math.ceil(cy + rowsUp * capitalPx)) };
       let [most, mostEitherWay] = [0, 0];
       for (let y = box.y0; y <= box.y1; y += 1) for (let x = box.x0; x <= box.x1; x += 1) { if (anothers(x, y)) continue; most = Math.max(most, lighter(x, y)); mostEitherWay = Math.max(mostEitherWay, differs(x, y)); }
@@ -319,8 +364,8 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
         } else if (Math.abs(x - cx) > halfPx + capitalPx || Math.abs(y - cy) > 2 * capitalPx) ground.push(bright(r, g, b));
       }
       // Drawn from end to end where the state has the line: the first and the last letter are there, and no letter beyond.
-      expect(Math.abs(left - (cx - halfPx)), `${id}: the first letter`).toBeLessThan(capitalPx);
-      expect(Math.abs(right - (cx + halfPx)), `${id}: the last letter`).toBeLessThan(capitalPx);
+      expect(Math.abs(left - (cx - halfPx)), `${id}: the first letter${apartSays}`).toBeLessThan(capitalPx);
+      expect(Math.abs(right - (cx + halfPx)), `${id}: the last letter${apartSays}`).toBeLessThan(capitalPx);
       // As high as the engine's key gives: a capital and the tall small letters, and no more than twice a capital.
       const highPx = low - top + 1;
       expect(highPx, `${id}: the height of the letters`).toBeGreaterThanOrEqual(Math.floor(capitalPx));
@@ -353,6 +398,7 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const toShadow = (lettersAre + 0.05) / (shadowIs + 0.05);
       expect(toShadow, `${name}: letters ${lettersAre} against ${shadowIs} round them (ground ${groundIs})`).toBeGreaterThanOrEqual(WORDS_LEAST);
       const record = {
+        unsettled,
         message: name, text, tick: state.tick, eyes: state.walker.head.p, at, distanceM: far, letterHeightM: letterM,
         shownTicks: wordsOf(state).shownTicks, goesInTicks: wordsOf(state).goesInTicks,
         capitalPx, lettersHighPx: highPx, facesHighPx: faceLow - faceTop + 1, lineFromPx: left, lineToPx: right, lettersBrightness: lettersAre,
@@ -413,12 +459,26 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       // Past the reading place (the lead's ruling, Dec 3, 2026, 5:30 AM MT): he walks on until the words are half
       // as far from his eyes, stops and looks at them. They are whole in the frame, beside their thing, and their
       // letters stand no higher in it than at the reading place.
+      // Where the way ahead never brings them that near (the lantern hangs on its post under his eyes, and the
+      // post stops him before it: with it `hands.build.postHookBelowTopM` under the post's top or lower, the
+      // words stay farther from his eyes than half the reading distance), he stops at the frame of that walk
+      // at which they were nearest, and the record says so (`nearestOnTheWay`). What is held of that place is
+      // the same either way.
       await load([walk]);
       state = await stateAt(frame);
-      while (apartOf(state.walker.head.p, wordsOf(state).at) > read / 2 && frame < bound) { frame += 1; state = await stateAt(frame); }
+      const apartAt = (s) => apartOf(s.walker.head.p, wordsOf(s).at);
+      let nearest = { frame, state };
+      while (apartAt(state) > read / 2 && frame < bound) {
+        frame += 1;
+        state = await stateAt(frame);
+        if (apartAt(state) < apartAt(nearest.state)) nearest = { frame, state };
+      }
+      const halfAsFar = apartAt(state) <= read / 2;
+      if (!halfAsFar) ({ frame, state } = nearest);
       expect(frame, `${id} past the reading place`).toBeLessThan(bound);
       expect(wordsOf(state).showing, `${id} past the reading place`).toBe(true);
       const past = await lookAndRead(id, item.take, [walk], tickOf(frame), state, { hands }, 3, `${id}.past`);
+      past.nearestOnTheWay = !halfAsFar;
       expect(past.distanceM, `${id} past the reading place`).toBeLessThan(record.distanceM - step);
       expect(past.letterHeightM).toBeLessThan(record.letterHeightM);
       expect(past.capitalPx, `${id}: a capital past the reading place`).toBeLessThanOrEqual(record.capitalPx * (1 + 1e-9));

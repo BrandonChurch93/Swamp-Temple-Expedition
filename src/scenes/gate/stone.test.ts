@@ -122,6 +122,34 @@ describe('the made stone of the gate', () => {
     expect(boxFaults({ ...a, part: `${a.part}-of-no-thing` }, b.min, b.max, stone.proudM)).not.toEqual([]);
   });
 
+  it('holds the dressing behind the door\'s plane (the stone in the corners of its opening) clear of every way of the layout, the escape\'s through the opening too: below the walker\'s eyes no point nearer to a way than half the body\'s width, seen from above; a point on the escape\'s way in that plane is caught', () => {
+    // The lead's note n3030 of Dec 5, 2026, 11:45 AM MT, point 3: the lower corners are the builder's to make; where he walks, the layout holds.
+    const folder = dirname(stone.models);
+    const eyes = (config.walk as unknown as { eyeHeightM: number }).eyeHeightM;
+    const ways = (sources.layout.areas as unknown as { unit: string; path?: { p: number[] }[] }[]).map((a) => ({ unit: a.unit, way: (a.path ?? []).map((q) => q.p) })).filter((a) => a.way.length > 1);
+    expect(ways.length).toBeGreaterThan(1);
+    const door = thingOf(sources, UNIT, 'door') as unknown as Solid;
+    const floor = areaOf(sources, UNIT).path[0].p[1];
+    const behind = bake.dressing.filter((d) => d.max[2] < door.centre[2]);
+    expect(behind.length).toBeGreaterThan(0);
+    let low = 0;
+    for (const d of behind) {
+      const points = allPoints(readGlb(resolve(ROOT, folder, bake.parts.find((r) => r.part === d.part)!.file))).filter((p) => p[1] < floor + eyes);
+      low += points.length;
+      for (const { unit, way } of ways) expect(dressingFaults(points, [], way, config.walk.bodyWidthM), `${d.part} on the way of ${unit}`).toEqual([]);
+      // Red on a broken copy: one point more where the escape's way crosses that plane.
+      const out = ways.find((a) => a.unit === 'escape')!.way;
+      const z = (d.min[2] + d.max[2]) / 2;
+      const i = out.findIndex((b, k) => k > 0 && (out[k - 1][2] - z) * (b[2] - z) <= 0);
+      expect(i).toBeGreaterThan(0);
+      const t = (z - out[i - 1][2]) / (out[i][2] - out[i - 1][2]);
+      const on = [out[i - 1][0] + t * (out[i][0] - out[i - 1][0]), floor + eyes / 2, z];
+      expect(dressingFaults([...points, on], [], out, config.walk.bodyWidthM)).not.toEqual([]);
+    }
+    // The lower corners are made: stone stands below the walker's eyes behind the door's plane.
+    expect(low).toBeGreaterThan(0);
+  });
+
   it('holds the front\'s dressing to its own rule: no thing of the layout, its box the table\'s and inside the area, clear of the door that rolls and of the vines that are cut and off the walker\'s way, drawn with the stone at every state and with no grey box; a point in the door\'s box or on the way is caught', () => {
     const folder = dirname(stone.models);
     const area = areaOf(sources, UNIT) as unknown as { bounds: { min: number[]; max: number[] }; path: { p: number[] }[] };

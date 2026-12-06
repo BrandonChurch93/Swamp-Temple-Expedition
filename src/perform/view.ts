@@ -430,6 +430,17 @@ export interface Carry {
   spans: { thing: string; from: number; to: number }[];
   onFace: number[];
   states: { tick: number; at: string }[];
+  /**
+   * Each time he lets go of a thing both of his hands carried: the first tick it is out of his hands (`from`), the
+   * tick both hands hold it again (`to`, -1 while they do not), where his feet stood at `from`, the first tick
+   * after `from` at which the table stands in another state than at `from` (`cut`: the cut's end; -1 while it
+   * does not), the furthest his feet went from where they stood in plan before the cut's end (`wentM`), the
+   * furthest the thing lay from his feet in plan in that time (`layM`), and how far it lay from his feet in plan
+   * at the last tick before both hands held it again (`takenM`). Where the table never steps on while it lies,
+   * the two furthest are of the whole time it lies. The lead's note n3043 of Dec 5, 2026, Ask B: the line of
+   * n2930, point 3 (5), on his feet "holds for the cut alone".
+   */
+  downs: { thing: string; from: number; to: number; feet: Vec3; cut: number; wentM: number; layM: number; takenM: number }[];
 }
 
 /**
@@ -443,12 +454,28 @@ export function carryWatch(world: World): Carry & { see: (was: WorldState, input
   const onFace: number[] = [];
   const states: Carry['states'] = [];
   const half = new Map(world.table.tools.map((tool) => { const size = sizeOf(world, tool); return [tool.id, Math.min(size[0], size[2]) / 2]; }));
+  const downs: Carry['downs'] = [];
   const see = (_was: WorldState, _inputs: unknown, state: WorldState): void => {
     const at = state.walker.table.at;
     if (states[states.length - 1]?.at !== at) states.push({ tick: state.tick, at });
     const slot = slotOf<HandsSlot>(state, HANDS);
     const id = slot.hands[HAND_NAMES[0]].holds;
-    if (id === null || !HAND_NAMES.every((name) => slot.hands[name].holds === id)) return;
+    const both = id !== null && HAND_NAMES.every((name) => slot.hands[name].holds === id);
+    const feet = state.walker.feet;
+    const before = spans[spans.length - 1];
+    const down = downs[downs.length - 1];
+    if (!both && before !== undefined && before.to === state.tick - 1) downs.push({ thing: before.thing, from: state.tick, to: -1, feet: [feet[0], feet[1], feet[2]], cut: -1, wentM: 0, layM: 0, takenM: 0 });
+    else if (down !== undefined && down.to < 0) {
+      if (both && id === down.thing) down.to = state.tick;
+      else {
+        const lies = slot.things[down.thing]?.pose;
+        if (down.cut < 0 && at !== states.filter((one) => one.tick <= down.from).pop()?.at) down.cut = state.tick;
+        if (down.cut < 0) down.wentM = Math.max(down.wentM, Math.hypot(feet[0] - down.feet[0], feet[2] - down.feet[2]));
+        if (lies && down.cut < 0) down.layM = Math.max(down.layM, Math.hypot(feet[0] - lies.p[0], feet[2] - lies.p[2]));
+        if (lies) down.takenM = Math.hypot(feet[0] - lies.p[0], feet[2] - lies.p[2]);
+      }
+    }
+    if (id === null || !both) return;
     const last = spans[spans.length - 1];
     if (last !== undefined && last.thing === id && last.to === state.tick - 1) last.to = state.tick; else spans.push({ thing: id, from: state.tick, to: state.tick });
     const pose = slot.things[id]?.pose;
@@ -461,7 +488,7 @@ export function carryWatch(world: World): Carry & { see: (was: WorldState, input
     const far = (eye[1] - pose.p[1]) / -ahead[1];
     if (Math.hypot(eye[0] + ahead[0] * far - pose.p[0], eye[2] + ahead[2] * far - pose.p[2]) <= (half.get(id) ?? 0)) onFace.push(state.tick);
   };
-  return { see, spans, onFace, states };
+  return { see, spans, onFace, states, downs };
 }
 
 /**
@@ -486,6 +513,81 @@ export function carryFaults(world: World, watch: Carry, log: readonly { tick: nu
   for (const thing of new Set(watch.spans.map((one) => one.thing))) {
     const looks = log.filter((one) => one.kind === 'held' && span(one.tick)?.thing === thing).length;
     if (looks !== 1) out.push(`his record has ${looks} looks on the way at \`${thing}\`, which he carries in both hands: one is asked`);
+  }
+  return out;
+}
+
+/**
+ * What is wrong where he sets down the thing both of his hands carry to cut what bars the way (walk_builder's place
+ * 2; the lead's note n2930 of Dec 5, 2026, point 3 (5)), in words: of each time he let it go and took it up again
+ * with a step of the table between (the cut). Nothing where he set it down at his stand before what he cuts: from
+ * the tick it is out of his hands to the cut's end his feet go no further than a step (walk.stepLengthM) from
+ * where they stood, so that he does not walk on from it to his stand; it lies no further from his feet than that
+ * step and the reach of an arm (performer.build.armReachM) in that time; and at the last tick before both hands
+ * hold it again it lies no further from his feet than that: where he stepped away from it after the cut, for
+ * the breath at the way he opened, he walked back to it (the lead's note n3043 of Dec 5, 2026, Ask B: the line
+ * on his feet "holds for the cut alone"; "walks back to the disc, takes it up"). Where he never sets it down and
+ * takes it up again about a step of the table, that is named.
+ */
+export function downFaults(world: World, watch: Carry): string[] {
+  const step = world.sources.config.walk.stepLengthM;
+  const reach = step + buildOf(world).armReachM;
+  const out: string[] = [];
+  const about = watch.downs.filter((one) => one.to >= 0 && watch.states.some((state) => state.tick > one.from && state.tick <= one.to));
+  if (about.length === 0) out.push('at no place does he set down the thing both of his hands carry, have the table step on, and take it up again');
+  for (const one of about) {
+    const where = `he sets \`${one.thing}\` down at tick ${one.from} (in \`${watch.states.filter((state) => state.tick <= one.from).pop()?.at}\`) and takes it up again at tick ${one.to}`;
+    if (one.wentM > step) out.push(`${where}: up to the cut's end his feet go ${one.wentM.toFixed(2)} m from where they stood as he set it down, further than a step (${step} m): it was not set down at his stand before what he cuts`);
+    if (one.layM > reach) out.push(`${where}: up to the cut's end it lies ${one.layM.toFixed(2)} m from his feet at the most, further than a step and an arm's reach (${reach.toFixed(2)} m)`);
+    if (one.takenM > reach) out.push(`${where}: as he takes it up it lies ${one.takenM.toFixed(2)} m from his feet, further than a step and an arm's reach (${reach.toFixed(2)} m): he did not walk back to it`);
+  }
+  return out;
+}
+
+/**
+ * What is wrong with what he sees as he takes up again a thing he set down at his stand (the lead's note n2930 of
+ * Dec 5, 2026, point 3 (5), its look), in words: of each thing the watch saw him set down and take up again, the
+ * taking up the view's watch saw in that time. Nothing where its grip stands in his frame at that tick no nearer
+ * the frame's edge than a quarter of the way from the middle to the edge: it lies before him to be seen, not at
+ * the lower edge under his chin. Where he takes up again no thing he set down, that is named.
+ */
+export function retakeFaults(pickUps: readonly Seen[], watch: Carry): string[] {
+  const out: string[] = [];
+  const again = watch.downs.filter((one) => one.to >= 0);
+  if (again.length === 0) out.push('he takes up again no thing that both of his hands set down');
+  for (const one of again) {
+    const seen = pickUps.filter((s) => s.what === one.thing && s.tick > one.from && s.tick <= one.to).pop();
+    if (seen === undefined) { out.push(`no taking up of \`${one.thing}\` was seen between tick ${one.from} and tick ${one.to}`); continue; }
+    if (!inFrame(seen.framed, 1 / 4)) out.push(`\`${one.thing}\`, set down at tick ${one.from}, is taken up again at tick ${seen.tick} with its grip at x ${seen.framed.x.toFixed(2)}, y ${seen.framed.y.toFixed(2)} of his frame (1 is the edge): nearer the edge than a quarter, or outside`);
+  }
+  return out;
+}
+
+/**
+ * What is wrong with the time of his one look at the thing both of his hands carry (the lead's note n2930 of Dec 5,
+ * 2026, point 3 (5): the look has its own place in time and waits for no turn among his other looks), in words: of
+ * the looks of the kind `held` of his record, judged by the spans the watch saw. The look is due once he has
+ * carried the thing for the longest look of a stop and the longest gap between two looks
+ * (performer.build.lookSeconds, wayLookGapSeconds). Nothing where it begins no sooner than that after both hands
+ * took the thing up, where no look in turn at what stands tall (the kind `trunk`) is begun between the tick it is
+ * due and the tick it begins, and where it is let go no later than the shortest look beside the way (wayLookSeconds) before the hands let the thing go:
+ * no act at the leg's end cuts it short.
+ */
+export function heldTimeFaults(world: World, watch: Carry, log: readonly { tick: number; until: number; kind: string }[]): string[] {
+  const n = buildOf(world);
+  const dt = world.tickSeconds;
+  const due = n.lookSeconds[1] + n.wayLookGapSeconds[1];
+  const out: string[] = [];
+  for (const one of log) {
+    if (one.kind !== 'held') continue;
+    const span = watch.spans.find((s) => s.from <= one.tick && one.tick <= s.to);
+    if (span === undefined) { out.push(`the look at the thing he carries from tick ${one.tick} lies in no span in which both of his hands carry a thing`); continue; }
+    const after = (one.tick - span.from) * dt;
+    if (after < due - dt) out.push(`the look at \`${span.thing}\` from tick ${one.tick} begins ${after.toFixed(2)} s after both hands took it up: sooner than it is due (${due.toFixed(2)} s)`);
+    const first = log.find((other) => other.kind === 'trunk' && other.tick < one.tick && (other.tick - span.from) * dt >= due);
+    if (first !== undefined) out.push(`the look at \`${span.thing}\` from tick ${one.tick} begins ${after.toFixed(2)} s after both hands took it up, after a look in turn at what stands tall (from tick ${first.tick}) that began when it was due already (${due.toFixed(2)} s): it waited for a turn`);
+    const left = (span.to - (one.until < 0 ? span.to : one.until)) * dt;
+    if (left < n.wayLookSeconds[0]) out.push(`the look at \`${span.thing}\` from tick ${one.tick} is let go ${left.toFixed(2)} s before his hands let the thing go: nearer to that than the shortest look beside the way lasts (${n.wayLookSeconds[0]} s)`);
   }
   return out;
 }

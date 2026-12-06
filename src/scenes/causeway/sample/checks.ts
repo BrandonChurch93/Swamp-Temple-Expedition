@@ -169,6 +169,13 @@ export interface ModelLimits {
   noseBetween: [number, number];
   /** A triangle whose area is under the square of this length, in metres, has no area (head.json, `meshNoAreaM`). */
   noAreaM: number;
+  /**
+   * A head that bears a flat disc wider and taller than its box (head.json, `variantDiscCarve`; the lead's note
+   * n3043, ask 2): from `fromM` over its foot upward the stone may pass the layout's box sideways by `sideM`
+   * (across, and front to back) and above by `overM` more than `fitToleranceM`; under that height the plain
+   * tolerance holds, and the nose is looked for there. The layout's box and its solid stay as they are.
+   */
+  discOver?: { fromM: number; sideM: [number, number]; overM: number };
   /** True for a fallen head without roots: its file holds the stone alone, no roots and no ferns. */
   stoneAlone?: boolean;
   /** True for a fallen head in a net of roots: its file holds the stone and the roots, and no ferns. */
@@ -302,8 +309,19 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       const out = limits.fitToleranceM;
       const lo = stone ? [-size[0] / 2 - out, -out, -size[2] / 2 - out] : [-size[0] / 2 - side, -below, -size[2] / 2 - side];
       const hi = stone ? [size[0] / 2 + out, size[1] + out, size[2] / 2 + out] : [size[0] / 2 + side, size[1] + over, size[2] / 2 + side];
-      const min = [0, 1, 2].map((k) => pos.reduce((m, p) => Math.min(m, p[k]), Infinity));
-      const max = [0, 1, 2].map((k) => pos.reduce((m, p) => Math.max(m, p[k]), -Infinity));
+      // a disc that stands over the box: its points, from its underside up, keep to a wider and taller box of
+      // their own; every measure of the stone below is then taken under the disc
+      const disc = stone ? limits.discOver : undefined;
+      const under = disc ? pos.filter((p) => p[1] < disc.fromM) : pos;
+      if (disc) {
+        const wide = [size[0] / 2 + out + disc.sideM[0], size[1] + out + disc.overM, size[2] / 2 + out + disc.sideM[1]];
+        const past = pos.filter((p) => p[1] >= disc.fromM && (Math.abs(p[0]) > wide[0] || p[1] > wide[1] || Math.abs(p[2]) > wide[2])).length;
+        if (past > 0) faults.push(`${past} points of the disc of "${name}" stand out of the reach the data gives the disc over the layout's box.`);
+        if (under.length === 0) faults.push(`the stone of "${name}" has no point under its disc.`);
+        hi[1] = disc.fromM + out; // the stone under the disc ends at the disc's underside
+      }
+      const min = [0, 1, 2].map((k) => under.reduce((m, p) => Math.min(m, p[k]), Infinity));
+      const max = [0, 1, 2].map((k) => under.reduce((m, p) => Math.max(m, p[k]), -Infinity));
       if (!stone) {
         const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
         const [c, s] = [Math.cos(turn), Math.sin(turn)];
@@ -336,7 +354,7 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
         }
         if (outward < 0.8 * pos.length) faults.push(`only ${outward} of ${pos.length} normals of the stone point outward.`);
         // glTF's +z is its front: the point furthest to +z is the nose, in the middle, between its underside and the brow
-        const tip = pos.reduce((a, b) => (b[2] > a[2] ? b : a));
+        const tip = (under.length > 0 ? under : pos).reduce((a, b) => (b[2] > a[2] ? b : a));
         const [n0, n1] = limits.noseBetween;
         if (!limits.noFace && (Math.abs(tip[0]) > size[0] / 4 || tip[1] < n0 * size[1] || tip[1] > n1 * size[1])) faults.push('the point of the stone furthest to +z is not the nose: +z is not the face.');
       }
@@ -648,7 +666,49 @@ export function sheetFaults(
 
 /** A record of another head of the unit, with what variants.py drew for it as the bake wrote it down. */
 export interface OtherRecord extends TierRecord {
-  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number };
+  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carve?: string[] };
+}
+
+/**
+ * What is wrong with the numbers a head is said to have in the place of the sample head's (head.json,
+ * `variantDiscCarve`; the lead's note n3043 of Dec 5, 2026, ask 2). Nothing where every tier's record of a head that
+ * `bears` the disc or the fringe names exactly the data's `names`, and the record of every other head names none.
+ */
+export function discCarveFaults(table: Record<string, { tiers: Record<string, OtherRecord> }>, names: readonly string[], bears: (head: string) => boolean): string[] {
+  const faults: string[] = [];
+  const want = [...names].sort().join(', ');
+  for (const [head, row] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const said = record.variant?.carve;
+      if (bears(head)) {
+        if (said === undefined || [...said].sort().join(', ') !== want) faults.push(`"${head}" at ${tier}: the record names ${said === undefined ? 'no numbers' : `"${said.join(', ')}"`} of its own, the data "${want}".`);
+      } else if (said !== undefined) faults.push(`"${head}" at ${tier}: the record names numbers of its own, the data gives this head none.`);
+    }
+  }
+  return faults;
+}
+
+/**
+ * The points of a file's stone that stand out of the layout's box of its solid by more than `outM`, in the world's
+ * metres: where a disc or a rod passes the box (the box stays the layout's; the lead's note n3043, ask 2).
+ */
+export function stoneOutOfBox(bytes: Uint8Array, stone: string, solid: LayoutSolid, outM: number): number[][] {
+  const glb = readGlb(bytes);
+  const size = solid.size ?? [0, 0, 0];
+  const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+  const [c, s] = [Math.cos(turn), Math.sin(turn)];
+  const foot = solid.centre[1] - size[1] / 2;
+  const found: number[][] = [];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const p of rowsOf(glb, prim.attributes.POSITION)) {
+        if (Math.abs(p[0]) <= size[0] / 2 + outM && Math.abs(p[2]) <= size[2] / 2 + outM && p[1] <= size[1] + outM) continue;
+        found.push([solid.centre[0] + c * p[0] + s * p[2], foot + p[1], solid.centre[2] - s * p[0] + c * p[2]]);
+      }
+    }
+  }
+  return found;
 }
 
 /**
@@ -692,7 +752,41 @@ export function discFaults(bytes: Uint8Array, stone: string, solid: LayoutSolid,
 /** One record of a fallen head: the stone alone, upright in its file, with the head's own measures as the bake wrote them. */
 export interface FallenRecord extends TierRecord {
   lying?: { tall: number; wide: number; deep: number };
-  variant?: { head: string; seedAdd: number };
+  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number };
+}
+
+/**
+ * What is wrong with the band of the heads that bear a fringe (the data's `fallenFringeBand` for the fallen heads,
+ * take 15, and `variantFringeBand` for the upright other heads: the
+ * band's break and the bites out of its lower edge are cut after the fringe is laid and bit it off whole, so
+ * such a head keeps a share of the break and bites of its own). `rodsOf` gives the data's count of rods for a
+ * head by its name; `breakM` is the break's size on every other head; `keep` the data's share and its count of
+ * bites. Nothing where every tier's record of a head with a fringe says the data's rods, a break of the share
+ * at most and the data's bites, and no record of a head without a fringe says a fringe's band.
+ */
+export function fringeBandFaults(
+  fallen: Record<string, { tiers: Record<string, FallenRecord | undefined> }>,
+  rodsOf: (name: string) => number,
+  breakM: number,
+  keep: { breakShare: number; bites: number },
+): string[] {
+  const faults: string[] = [];
+  const most = breakM * keep.breakShare;
+  for (const [name, head] of Object.entries(fallen)) {
+    const rods = rodsOf(name);
+    for (const [tier, record] of Object.entries(head.tiers)) {
+      const v = record?.variant;
+      if (!v) continue;
+      if (rods > 0) {
+        if (v.fringeRods !== rods) faults.push(`"${name}" at ${tier}: the record says ${v.fringeRods ?? 'no'} rods of a fringe, the data ${rods}.`);
+        if (v.bandBreakM === undefined || v.bandBreakM > most + 1e-3) faults.push(`"${name}" at ${tier}: the band's break is ${v.bandBreakM ?? 'not said'} m, over ${most.toFixed(3)} m: it bites the fringe off.`);
+        if (v.bandBites !== keep.bites) faults.push(`"${name}" at ${tier}: ${v.bandBites ?? 'no count of'} bites out of the band's edge, the data has ${keep.bites} for a head with a fringe.`);
+      } else if (v.fringeRods || v.bandBites !== undefined) {
+        faults.push(`"${name}" at ${tier}: the record says a fringe's band, the data gives this head no fringe.`);
+      }
+    }
+  }
+  return faults;
 }
 
 /**
@@ -827,6 +921,97 @@ export function posedReach(thing: BuiltModel, bytes: Uint8Array, skins: readonly
     }
   }
   return { low, high, fromPathM: off, meshes };
+}
+
+/** What a mound under a fallen head is held to: the bed, the water, its own numbers and the walker's way. */
+export interface MoundLimits {
+  /** The top of the bed under the head's box, and the water's top, in metres. */
+  bedTop: number;
+  water: number;
+  /** How high the mound's flat top stands over the bed, and how far its rim may lie under the bed's top, in metres (the data's `fallenBeforeMound`). */
+  highM: number;
+  sunkM: number;
+  /** How far the mound's plan may reach about the plan of the head's box, in metres, and half the walker's body. */
+  outOfBoxM: number;
+  halfBodyM: number;
+  /** The share of the way out over which the top is flat, and by what share the rim draws in at most. */
+  flatShare: number;
+  edgeVary: number;
+  /** How far the lowest point of the head's stone may miss the mound's top, in metres (the data's `fallenRestM`). */
+  restM: number;
+  /** The material names: the silt, then the broken stone. */
+  materials: readonly [string, string];
+}
+
+/**
+ * What is wrong with the mound of silt and broken stone a fallen head rests on (the lead's note n3010 of Dec 5,
+ * 2026, point 3), as a thing to draw, against the head's box of the layout and the head as it is laid (`head`,
+ * with the bytes of its file and its stone's name). Nothing where: it is a built model of the unit, a piece of
+ * the head's own part, never scaled and turned about the upright alone; its file holds the silt and the broken
+ * stone and no other skin; the mound rests on the bed (its rim at the bed's top or under it by the data's
+ * margin at most, no point of it higher over the bed than the data's height, its top at that height), lies
+ * whole under the water, reaches out of the box's plan no further than the data has it and less than half the
+ * walker's body, with no broken stone over the silt's top; and the head's stone rests on the mound: its lowest
+ * point stands at the mound's top, to the data's rest, over the mound's flat top.
+ */
+export function moundFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, file: string, head: { thing: BuiltModel; bytes: Uint8Array; stone: string }, limits: MoundLimits): string[] {
+  const faults: string[] = [];
+  const near = 1e-4;
+  if (thing.is !== 'model' || thing.standIn !== false) faults.push('the mound is not a built model.');
+  if (thing.unit !== unit || thing.part !== head.thing.part || thing.piece === undefined) faults.push(`the mound is not a piece of the head's own part of the unit ${unit}.`);
+  if (thing.file !== file) faults.push('the mound does not name the file of its record.');
+  const q = thing.pose.q;
+  if (Math.abs(Math.hypot(q[0], q[1], q[2], q[3]) - 1) > 1e-9) faults.push('the mound\'s pose is no plain turn: it would scale the model.');
+  if (Math.abs(turnedAs(q, [0, 1, 0])[1] - 1) > 1e-9) faults.push('the mound does not lie flat: its pose turns it off the upright.');
+  let glb: Glb;
+  try { glb = readGlb(bytes); } catch (e) { return [...faults, (e as Error).message]; }
+  const skins = (glb.json.meshes ?? []).flatMap((mesh) => mesh.primitives.map((prim) => glb.json.materials?.[prim.material ?? -1]?.name ?? ''));
+  if (skins.join('|') !== limits.materials.join('|')) faults.push(`the mound's file holds the skins ${skins.join(', ')}: it should hold the silt and the broken stone, ${limits.materials.join(', ')}.`);
+  const placed = (of: BuiltModel, from: Uint8Array, names: readonly string[]): number[][] => {
+    const g = readGlb(from);
+    const out: number[][] = [];
+    for (const mesh of g.json.meshes ?? []) {
+      for (const prim of mesh.primitives) {
+        if (!names.includes(g.json.materials?.[prim.material ?? -1]?.name ?? '')) continue;
+        for (const point of rowsOf(g, prim.attributes.POSITION)) {
+          const w = turnedAs(of.pose.q, point);
+          out.push([w[0] + of.pose.p[0], w[1] + of.pose.p[1], w[2] + of.pose.p[2]]);
+        }
+      }
+    }
+    return out;
+  };
+  const silt = placed(thing, bytes, [limits.materials[0]]);
+  const broken = placed(thing, bytes, [limits.materials[1]]);
+  if (silt.length === 0 || broken.length === 0) return [...faults, 'the mound has no silt or no broken stone.'];
+  const ys = silt.map((p) => p[1]);
+  const low = Math.min(...ys);
+  const high = Math.max(...ys);
+  if (low > limits.bedTop + near || low < limits.bedTop - limits.sunkM - near) faults.push(`the mound does not rest on the bed: its rim stands at ${low.toFixed(3)} m, the bed's top at ${limits.bedTop.toFixed(3)} m.`);
+  if (Math.abs(high - limits.bedTop - limits.highM) > near) faults.push(`the mound's top does not stand the data's ${limits.highM} m over the bed: it stands at ${high.toFixed(3)} m, the bed's top at ${limits.bedTop.toFixed(3)} m.`);
+  if (high >= limits.water) faults.push(`the mound does not lie under the water: its top stands at ${high.toFixed(3)} m, the water at ${limits.water.toFixed(3)} m.`);
+  const brokenHigh = Math.max(...broken.map((p) => p[1]));
+  if (brokenHigh > high) faults.push(`a broken stone stands over the mound's top, where the head lies: ${brokenHigh.toFixed(3)} m over ${high.toFixed(3)} m.`);
+  if (Math.min(...broken.map((p) => p[1])) < limits.bedTop - limits.sunkM - near) faults.push('a broken stone reaches under the bed.');
+  // in the box's own plan: how far the mound stands out of it
+  const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+  const inPlan = (at: readonly number[]): [number, number] => {
+    const dx = at[0] - solid.centre[0];
+    const dz = at[2] - solid.centre[2];
+    return [dx * Math.cos(turn) - dz * Math.sin(turn), dx * Math.sin(turn) + dz * Math.cos(turn)];
+  };
+  const size = solid.size ?? [0, 0, 0];
+  const out = Math.max(...[...silt, ...broken].map((p) => { const [a, b] = inPlan(p); return Math.max(Math.abs(a) - size[0] / 2, Math.abs(b) - size[2] / 2); }));
+  if (out > limits.outOfBoxM + near || out >= limits.halfBodyM) faults.push(`the mound stands ${out.toFixed(3)} m out of the plan of the head's box: the data has ${limits.outOfBoxM} m, and half the walker's body is ${limits.halfBodyM} m.`);
+  // the head on the mound
+  const stone = placed(head.thing, head.bytes, [head.stone]);
+  if (stone.length === 0) return [...faults, `the head's file has no mesh of the material "${head.stone}".`];
+  const lowest = stone.reduce((least, p) => (p[1] < least[1] ? p : least));
+  if (Math.abs(lowest[1] - high) > limits.restM) faults.push(`the head's stone does not rest on the mound: its lowest point stands at ${lowest[1].toFixed(3)} m, the mound's top at ${high.toFixed(3)} m.`);
+  const [a, b] = inPlan(lowest);
+  const flat = limits.flatShare * (1 - limits.edgeVary);
+  if ((a / ((size[0] / 2 + limits.outOfBoxM) * flat)) ** 2 + (b / ((size[2] / 2 + limits.outOfBoxM) * flat)) ** 2 > 1) faults.push(`the head's lowest point does not lie over the mound's flat top: it lies ${a.toFixed(3)} m along the box and ${b.toFixed(3)} m across it from the middle.`);
+  return faults;
 }
 
 /**

@@ -78,7 +78,7 @@
     "height": "near-right-head-flat-disc-and-fringe.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1337416
+     "height": 1298361
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -88,7 +88,7 @@
     "height": "near-right-head-flat-disc-and-fringe.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1470109
+     "height": 1383575
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -98,7 +98,7 @@
     "height": "near-right-head-flat-disc-and-fringe.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 529596
+     "height": 470576
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -108,7 +108,7 @@
     "height": "fallen-head-in-the-water-left.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1410649
+     "height": 1440134
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -118,7 +118,7 @@
     "height": "fallen-head-in-the-water-left.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 492705
+     "height": 497723
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -128,7 +128,7 @@
     "height": "fallen-head-in-the-water-right.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1394922
+     "height": 1373846
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -138,7 +138,7 @@
     "height": "fallen-head-in-the-water-right.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 510475
+     "height": 472818
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -148,7 +148,7 @@
     "height": "fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1239319
+     "height": 1243824
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -158,7 +158,7 @@
     "height": "fallen-head-lying-in-the-water-left-of-the-steps.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 449544
+     "height": 447239
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -625,8 +625,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
-     "bytes": 2001720,
-     "sha256": "bb995027a6719fca2c1fdd7b176f948b1cce8e860070665bc22c037c4dd6c92a",
+     "bytes": 2003352,
+     "sha256": "3fe7a98754d84e68dada558c12410d67777b07b17723af9252fc733085b493de",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -637,8 +637,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8195,
-       "points": 3038
+       "triangles": 8121,
+       "points": 3012
       },
       {
        "material": "fern",
@@ -653,8 +653,8 @@
        0.8875
       ],
       [
-       0.905,
-       -0.1854,
+       0.8928,
+       -0.1809,
        1.325
       ]
      ],
@@ -688,7 +688,7 @@
       "place": 1,
       "rootKeep": 1.0,
       "rootThick": 1.2,
-      "trunkHighM": 0.66,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
        1.84,
@@ -712,8 +712,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5564816,
-     "sha256": "6267b8ce5b4c45be97ace3d096eddcc601df9b8e1c3250b6665dba3fa79a27f1",
+     "bytes": 5657508,
+     "sha256": "bf3a16d0864c9f4003dc92199939b3b748243dee9ffc98e627f167f6e80ae815",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -724,8 +724,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25619,
-       "points": 11757
+       "triangles": 25552,
+       "points": 11731
       },
       {
        "material": "fern",
@@ -740,8 +740,8 @@
        0.8875
       ],
       [
-       0.8864,
-       -0.1786,
+       0.8925,
+       -0.1808,
        1.325
       ]
      ],
@@ -775,7 +775,7 @@
       "place": 1,
       "rootKeep": 1.0,
       "rootThick": 1.2,
-      "trunkHighM": 0.66,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
        1.84,
@@ -799,8 +799,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5564816,
-     "sha256": "6267b8ce5b4c45be97ace3d096eddcc601df9b8e1c3250b6665dba3fa79a27f1",
+     "bytes": 5657508,
+     "sha256": "bf3a16d0864c9f4003dc92199939b3b748243dee9ffc98e627f167f6e80ae815",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -811,8 +811,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25619,
-       "points": 11757
+       "triangles": 25552,
+       "points": 11731
       },
       {
        "material": "fern",
@@ -827,8 +827,8 @@
        0.8875
       ],
       [
-       0.8864,
-       -0.1786,
+       0.8925,
+       -0.1808,
        1.325
       ]
      ],
@@ -862,7 +862,7 @@
       "place": 1,
       "rootKeep": 1.0,
       "rootThick": 1.2,
-      "trunkHighM": 0.66,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
        1.84,
@@ -890,8 +890,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-right-head-plain-brow-band.rough.glb",
-     "bytes": 1807060,
-     "sha256": "33395e93531466b7dff2f5d414887649b5d3205385c744422b3fcd4b2db20c19",
+     "bytes": 1781888,
+     "sha256": "4131c643c6e556f3d222dbcddf885222b75fcc538c05c68758d651edcdf06bfc",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -902,8 +902,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8385,
-       "points": 4197
+       "triangles": 8382,
+       "points": 4196
       },
       {
        "material": "fern",
@@ -918,8 +918,8 @@
        0.8875
       ],
       [
-       0.9162,
-       -0.1895,
+       0.9166,
+       -0.1896,
        1.325
       ]
      ],
@@ -976,7 +976,7 @@
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
-      "trunkHighM": 0.264,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.578,
       "lean": [
        1.15,
@@ -1000,8 +1000,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 4995448,
-     "sha256": "637466a180d4cfd6ea0599dac774d09cd160ae8792000055d0eda211929b99df",
+     "bytes": 4998156,
+     "sha256": "b30ccf8574b1cf71c14581a87217c36d09c8edc9fdf6fa56449ebd6a35f67022",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1012,8 +1012,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25835,
-       "points": 12916
+       "triangles": 25831,
+       "points": 12915
       },
       {
        "material": "fern",
@@ -1028,8 +1028,8 @@
        0.8875
       ],
       [
-       0.9165,
-       -0.1896,
+       0.9162,
+       -0.1895,
        1.325
       ]
      ],
@@ -1086,7 +1086,7 @@
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
-      "trunkHighM": 0.264,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.578,
       "lean": [
        1.15,
@@ -1110,8 +1110,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 4995448,
-     "sha256": "637466a180d4cfd6ea0599dac774d09cd160ae8792000055d0eda211929b99df",
+     "bytes": 4998156,
+     "sha256": "b30ccf8574b1cf71c14581a87217c36d09c8edc9fdf6fa56449ebd6a35f67022",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1122,8 +1122,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25835,
-       "points": 12916
+       "triangles": 25831,
+       "points": 12915
       },
       {
        "material": "fern",
@@ -1138,8 +1138,8 @@
        0.8875
       ],
       [
-       0.9165,
-       -0.1896,
+       0.9162,
+       -0.1895,
        1.325
       ]
      ],
@@ -1196,7 +1196,7 @@
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
-      "trunkHighM": 0.264,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.578,
       "lean": [
        1.15,
@@ -1224,20 +1224,20 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
-     "bytes": 1940984,
-     "sha256": "c8442ddca35d85447111df1e26d302265faf91c2f168ba29340b3f1e1b5675ea",
+     "bytes": 1703104,
+     "sha256": "5b9889f51f606ea663ea9666d5603f4260f52ec9015d5efeb9e6e74342de37b2",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 10726,
-       "points": 5399
+       "triangles": 10731,
+       "points": 5349
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8397,
-       "points": 4034
+       "triangles": 8409,
+       "points": 4175
       },
       {
        "material": "fern",
@@ -1247,13 +1247,13 @@
      ],
      "plantFeet": [
       [
-       0.728,
-       -0.559,
+       0.7294,
+       -0.5604,
        0.923
       ],
       [
-       0.8934,
-       -0.1812,
+       0.8795,
+       -0.1761,
        1.378
       ]
      ],
@@ -1262,14 +1262,14 @@
      "voxelM": 0.007,
      "seed": 68459,
      "boxMin": [
-      -1.0101,
-      -0.8783,
+      -1.2352,
+      -1.1308,
       -0.0
      ],
      "boxMax": [
-      0.9966,
-      0.967,
-      2.6332
+      1.2187,
+      1.3001,
+      3.0227
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -1278,35 +1278,54 @@
       "seedAdd": 66523,
       "roots": {
        "takenOut": [
+        1,
         2,
         3,
         4,
+        5,
+        6,
         7,
         8,
+        9,
+        10,
         11,
         12,
         13,
         14,
+        15,
         16,
+        17,
+        18,
         19,
-        20
+        20,
+        21,
+        22
        ],
-       "turned": 10
+       "turned": 0
       },
       "rootsNotHeldOff": {
        "takenOut": [
+        2,
         3,
         4
        ],
        "turned": 1
       },
       "place": 0,
-      "rootKeep": 0.45,
+      "rootKeep": 0.0,
       "rootThick": 0.9,
-      "trunkHighM": 0.44,
-      "bandBreakM": 0.34,
+      "trunkHighM": 0.0,
+      "bandBreakM": 0.119,
+      "carve": [
+       "flatDisc",
+       "fringe",
+       "gridMarginM",
+       "mossHigh",
+       "mossInHollow"
+      ],
       "flatDisc": 1,
       "fringeRods": 13,
+      "bandBites": 5,
       "lean": [
        2.05,
        49.7
@@ -1320,8 +1339,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 529596,
-      "sha256": "1f0fcfc7861a91a7d1d571b40d046f2f355d0d977f550de10d19a25cc0141a04",
+      "bytes": 470576,
+      "sha256": "5bcdb872c6001369bedfb424328b47646fbc7b82de2a17e5155eaa6b6ff8716b",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1329,20 +1348,20 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
-     "bytes": 5141320,
-     "sha256": "eb95e0f48b75df54329726fa23efbcc55c455f54f8f7370aaa23bd3b647c61cf",
+     "bytes": 4714380,
+     "sha256": "413d04d6d1c71297fecb72394b209df3bfb2261ba53e31ebbeb8a9910cc27b4b",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 32926,
-       "points": 16496
+       "triangles": 32930,
+       "points": 16446
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25834,
-       "points": 12753
+       "triangles": 25852,
+       "points": 12894
       },
       {
        "material": "fern",
@@ -1352,13 +1371,13 @@
      ],
      "plantFeet": [
       [
-       0.7278,
-       -0.5588,
+       0.7283,
+       -0.5594,
        0.923
       ],
       [
-       0.8939,
-       -0.1813,
+       0.8791,
+       -0.176,
        1.378
       ]
      ],
@@ -1367,14 +1386,14 @@
      "voxelM": 0.007,
      "seed": 68459,
      "boxMin": [
-      -1.0101,
-      -0.8783,
+      -1.2352,
+      -1.1308,
       -0.0
      ],
      "boxMax": [
-      0.9966,
-      0.967,
-      2.6332
+      1.2187,
+      1.3001,
+      3.0227
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -1383,35 +1402,54 @@
       "seedAdd": 66523,
       "roots": {
        "takenOut": [
+        1,
         2,
         3,
         4,
+        5,
+        6,
         7,
         8,
+        9,
+        10,
         11,
         12,
         13,
         14,
+        15,
         16,
+        17,
+        18,
         19,
-        20
+        20,
+        21,
+        22
        ],
-       "turned": 10
+       "turned": 0
       },
       "rootsNotHeldOff": {
        "takenOut": [
+        2,
         3,
         4
        ],
        "turned": 1
       },
       "place": 0,
-      "rootKeep": 0.45,
+      "rootKeep": 0.0,
       "rootThick": 0.9,
-      "trunkHighM": 0.44,
-      "bandBreakM": 0.34,
+      "trunkHighM": 0.0,
+      "bandBreakM": 0.119,
+      "carve": [
+       "flatDisc",
+       "fringe",
+       "gridMarginM",
+       "mossHigh",
+       "mossInHollow"
+      ],
       "flatDisc": 1,
       "fringeRods": 13,
+      "bandBites": 5,
       "lean": [
        2.05,
        49.7
@@ -1425,8 +1463,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1470109,
-      "sha256": "d6a52402ccd30ec37b88299268c2b1d4033195b4db6363b07bb1d6aaca7799e5",
+      "bytes": 1383575,
+      "sha256": "d99dadf7e7166d2c8146c8a87d61ef4cf6cb85d0e8cc09a3cf84ec642373d783",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1434,20 +1472,20 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
-     "bytes": 8780348,
-     "sha256": "e107a771f92bf1e69b8af5e09d58bdaccc10c24c9ff224796825201e29f336c3",
+     "bytes": 8179808,
+     "sha256": "75edffa3e4537f167c02a17bede971ccdbe300389435f591d475e811964eb171",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 94987,
-       "points": 47528
+       "triangles": 94997,
+       "points": 47478
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 65966,
-       "points": 32814
+       "triangles": 65975,
+       "points": 32955
       },
       {
        "material": "fern",
@@ -1457,13 +1495,13 @@
      ],
      "plantFeet": [
       [
-       0.7279,
-       -0.5589,
+       0.728,
+       -0.559,
        0.923
       ],
       [
-       0.8963,
-       -0.1822,
+       0.8792,
+       -0.176,
        1.378
       ]
      ],
@@ -1472,14 +1510,14 @@
      "voxelM": 0.007,
      "seed": 68459,
      "boxMin": [
-      -1.0101,
-      -0.8783,
+      -1.2352,
+      -1.1308,
       -0.0
      ],
      "boxMax": [
-      0.9966,
-      0.967,
-      2.6332
+      1.2187,
+      1.3001,
+      3.0227
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -1488,35 +1526,54 @@
       "seedAdd": 66523,
       "roots": {
        "takenOut": [
+        1,
         2,
         3,
         4,
+        5,
+        6,
         7,
         8,
+        9,
+        10,
         11,
         12,
         13,
         14,
+        15,
         16,
+        17,
+        18,
         19,
-        20
+        20,
+        21,
+        22
        ],
-       "turned": 10
+       "turned": 0
       },
       "rootsNotHeldOff": {
        "takenOut": [
+        2,
         3,
         4
        ],
        "turned": 1
       },
       "place": 0,
-      "rootKeep": 0.45,
+      "rootKeep": 0.0,
       "rootThick": 0.9,
-      "trunkHighM": 0.44,
-      "bandBreakM": 0.34,
+      "trunkHighM": 0.0,
+      "bandBreakM": 0.119,
+      "carve": [
+       "flatDisc",
+       "fringe",
+       "gridMarginM",
+       "mossHigh",
+       "mossInHollow"
+      ],
       "flatDisc": 1,
       "fringeRods": 13,
+      "bandBites": 5,
       "lean": [
        2.05,
        49.7
@@ -1530,8 +1587,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1337416,
-      "sha256": "f49064f34875ed64a0ac2518b64b312bca5066996ec7af70343fb838b0d64eda",
+      "bytes": 1298361,
+      "sha256": "e998a84ea196af9f4170f4b17d9d820fe9c4f020b4df5e7af2553e187b033bbc",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1546,8 +1603,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 1722344,
-     "sha256": "2e59870f68111a8ec51d462a924c701f58a54aafa5c81689a7ee8b5e04b7dbfa",
+     "bytes": 1736860,
+     "sha256": "bb1f60418c2fdc8dbc29d2c37feb157c9947b0f701fd0be4487008dc69046d5c",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1558,8 +1615,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8395,
-       "points": 4062
+       "triangles": 8381,
+       "points": 4046
       }
      ],
      "plantFeet": [],
@@ -1568,14 +1625,14 @@
      "voxelM": 0.007,
      "seed": 48459,
      "boxMin": [
-      -0.9904,
-      -0.8728,
+      -0.9852,
+      -0.8823,
       -0.0
      ],
      "boxMax": [
-      0.9844,
-      0.9516,
-      2.524
+      0.9797,
+      0.9476,
+      2.5252
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -1609,9 +1666,23 @@
        0.642788
       ],
       "carve": [
+       "browOutM",
        "browShade",
+       "eyeCornerPit",
+       "eyeSinkM",
+       "eyeSlit",
+       "flatDisc",
+       "fringe",
+       "lidBallM",
+       "lidInnerM",
+       "lidLine",
+       "lidOuterM",
+       "lidRidgeM",
+       "mossInHollow",
        "mouthCutM",
        "mouthCutWidthM",
+       "noseRootOutM",
+       "noseSideSlope",
        "noseTipOutM",
        "socketDepthM"
       ],
@@ -1628,8 +1699,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
-      "bytes": 492705,
-      "sha256": "0ea57ae9c738bf65f306a7129cc31433bab394f839e997dc2e6f287e80ae03ab",
+      "bytes": 497723,
+      "sha256": "1305331ca7cb8343fb198abc4246d2c9c80235c962c95e26efb34121570f1b6b",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1637,8 +1708,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4974508,
-     "sha256": "cbaf850941479fe6ba2048db9a7f99d783b1eebe444aaaf75e9d8dcd1204e239",
+     "bytes": 4976516,
+     "sha256": "ecc25160bb61a82ab39b1f80f8b70c4507db374018d212180c695d9c9eb98326",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1649,8 +1720,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25835,
-       "points": 12781
+       "triangles": 25819,
+       "points": 12765
       }
      ],
      "plantFeet": [],
@@ -1659,14 +1730,14 @@
      "voxelM": 0.007,
      "seed": 48459,
      "boxMin": [
-      -0.9904,
-      -0.8728,
+      -0.9852,
+      -0.8823,
       -0.0
      ],
      "boxMax": [
-      0.9844,
-      0.9516,
-      2.524
+      0.9797,
+      0.9476,
+      2.5252
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -1700,9 +1771,23 @@
        0.642788
       ],
       "carve": [
+       "browOutM",
        "browShade",
+       "eyeCornerPit",
+       "eyeSinkM",
+       "eyeSlit",
+       "flatDisc",
+       "fringe",
+       "lidBallM",
+       "lidInnerM",
+       "lidLine",
+       "lidOuterM",
+       "lidRidgeM",
+       "mossInHollow",
        "mouthCutM",
        "mouthCutWidthM",
+       "noseRootOutM",
+       "noseSideSlope",
        "noseTipOutM",
        "socketDepthM"
       ],
@@ -1719,8 +1804,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1410649,
-      "sha256": "599548bd2079966ce472d4d2c6d67bbed872948275b1f0a5221a2d3824b0a8c2",
+      "bytes": 1440134,
+      "sha256": "f8aace489a74ba05554c2dfaedd669c8a1e794e88ad875ab0104f42e76b1def2",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1728,8 +1813,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4974508,
-     "sha256": "cbaf850941479fe6ba2048db9a7f99d783b1eebe444aaaf75e9d8dcd1204e239",
+     "bytes": 4976516,
+     "sha256": "ecc25160bb61a82ab39b1f80f8b70c4507db374018d212180c695d9c9eb98326",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1740,8 +1825,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25835,
-       "points": 12781
+       "triangles": 25819,
+       "points": 12765
       }
      ],
      "plantFeet": [],
@@ -1750,14 +1835,14 @@
      "voxelM": 0.007,
      "seed": 48459,
      "boxMin": [
-      -0.9904,
-      -0.8728,
+      -0.9852,
+      -0.8823,
       -0.0
      ],
      "boxMax": [
-      0.9844,
-      0.9516,
-      2.524
+      0.9797,
+      0.9476,
+      2.5252
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -1791,9 +1876,23 @@
        0.642788
       ],
       "carve": [
+       "browOutM",
        "browShade",
+       "eyeCornerPit",
+       "eyeSinkM",
+       "eyeSlit",
+       "flatDisc",
+       "fringe",
+       "lidBallM",
+       "lidInnerM",
+       "lidLine",
+       "lidOuterM",
+       "lidRidgeM",
+       "mossInHollow",
        "mouthCutM",
        "mouthCutWidthM",
+       "noseRootOutM",
+       "noseSideSlope",
        "noseTipOutM",
        "socketDepthM"
       ],
@@ -1810,8 +1909,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1410649,
-      "sha256": "599548bd2079966ce472d4d2c6d67bbed872948275b1f0a5221a2d3824b0a8c2",
+      "bytes": 1440134,
+      "sha256": "f8aace489a74ba05554c2dfaedd669c8a1e794e88ad875ab0104f42e76b1def2",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1823,15 +1922,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
-     "bytes": 799512,
-     "sha256": "4f7febff8532d235a04cfb4e44ae8aebac12138e7d2148778b728d178b907ddc",
+     "bytes": 771256,
+     "sha256": "00a7f82be4dfd98ea2a896004f2b0f8c8e1b4a583646e8d26ecd967624375de8",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 10732,
-       "points": 5373
+       "triangles": 10736,
+       "points": 5341
       }
      ],
      "plantFeet": [],
@@ -1840,14 +1939,14 @@
      "voxelM": 0.007,
      "seed": 46198,
      "boxMin": [
-      -0.9465,
-      -0.862,
-      -0.0
+      -0.9497,
+      -0.8751,
+      0.0
      ],
      "boxMax": [
-      0.9452,
-      0.9121,
-      2.4965
+      0.9584,
+      0.9056,
+      2.4948
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -1885,14 +1984,30 @@
        0.258819
       ],
       "carve": [
+       "browOutM",
        "browShade",
+       "eyeCornerPit",
+       "eyeSinkM",
+       "eyeSlit",
+       "flatDisc",
+       "fringe",
+       "lidBallM",
+       "lidInnerM",
+       "lidLine",
+       "lidOuterM",
+       "lidRidgeM",
+       "mossInHollow",
        "mouthCutM",
        "mouthCutWidthM",
+       "noseRootOutM",
+       "noseSideSlope",
        "noseTipOutM",
        "socketDepthM"
       ],
       "flatDisc": 1,
-      "fringeRods": 13
+      "fringeRods": 13,
+      "bandBreakM": 0.119,
+      "bandBites": 5
      },
      "lying": {
       "tall": 2.444,
@@ -1904,8 +2019,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
-      "bytes": 510475,
-      "sha256": "67d8a24b00fd8054b9d07d891959ce51a0f7f2db135995aba4bdcbbef5b28b30",
+      "bytes": 472818,
+      "sha256": "07515c676b48cb8cec0a5b77576390b1aeaf1419f40ae3ea6c0b93581cdf133f",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1913,15 +2028,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2249672,
-     "sha256": "ef46690a91747ded1120bfe0c2b3f5237a8901082d0a63251ba5b79ffe01d8fb",
+     "bytes": 2217224,
+     "sha256": "e28a15f955b0be6acd6a54fa800c024ab9b1d61311e7bcbe2b86e3ee4d78a20b",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 32929,
-       "points": 16470
+       "triangles": 32932,
+       "points": 16438
       }
      ],
      "plantFeet": [],
@@ -1930,14 +2045,14 @@
      "voxelM": 0.007,
      "seed": 46198,
      "boxMin": [
-      -0.9465,
-      -0.862,
-      -0.0
+      -0.9497,
+      -0.8751,
+      0.0
      ],
      "boxMax": [
-      0.9452,
-      0.9121,
-      2.4965
+      0.9584,
+      0.9056,
+      2.4948
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -1975,14 +2090,30 @@
        0.258819
       ],
       "carve": [
+       "browOutM",
        "browShade",
+       "eyeCornerPit",
+       "eyeSinkM",
+       "eyeSlit",
+       "flatDisc",
+       "fringe",
+       "lidBallM",
+       "lidInnerM",
+       "lidLine",
+       "lidOuterM",
+       "lidRidgeM",
+       "mossInHollow",
        "mouthCutM",
        "mouthCutWidthM",
+       "noseRootOutM",
+       "noseSideSlope",
        "noseTipOutM",
        "socketDepthM"
       ],
       "flatDisc": 1,
-      "fringeRods": 13
+      "fringeRods": 13,
+      "bandBreakM": 0.119,
+      "bandBites": 5
      },
      "lying": {
       "tall": 2.444,
@@ -1994,8 +2125,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1394922,
-      "sha256": "eba2bfb298e3fe0700b23a1da20247f1b8c0dc3f0ad91e6d1a7f37f8463a5d1e",
+      "bytes": 1373846,
+      "sha256": "85f59c0503b576c3348c7c530cc0ce0844b37291e68b71d07cd248f0ebc4e550",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2003,15 +2134,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2249672,
-     "sha256": "ef46690a91747ded1120bfe0c2b3f5237a8901082d0a63251ba5b79ffe01d8fb",
+     "bytes": 2217224,
+     "sha256": "e28a15f955b0be6acd6a54fa800c024ab9b1d61311e7bcbe2b86e3ee4d78a20b",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 32929,
-       "points": 16470
+       "triangles": 32932,
+       "points": 16438
       }
      ],
      "plantFeet": [],
@@ -2020,14 +2151,14 @@
      "voxelM": 0.007,
      "seed": 46198,
      "boxMin": [
-      -0.9465,
-      -0.862,
-      -0.0
+      -0.9497,
+      -0.8751,
+      0.0
      ],
      "boxMax": [
-      0.9452,
-      0.9121,
-      2.4965
+      0.9584,
+      0.9056,
+      2.4948
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -2065,14 +2196,30 @@
        0.258819
       ],
       "carve": [
+       "browOutM",
        "browShade",
+       "eyeCornerPit",
+       "eyeSinkM",
+       "eyeSlit",
+       "flatDisc",
+       "fringe",
+       "lidBallM",
+       "lidInnerM",
+       "lidLine",
+       "lidOuterM",
+       "lidRidgeM",
+       "mossInHollow",
        "mouthCutM",
        "mouthCutWidthM",
+       "noseRootOutM",
+       "noseSideSlope",
        "noseTipOutM",
        "socketDepthM"
       ],
       "flatDisc": 1,
-      "fringeRods": 13
+      "fringeRods": 13,
+      "bandBreakM": 0.119,
+      "bandBites": 5
      },
      "lying": {
       "tall": 2.444,
@@ -2084,8 +2231,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1394922,
-      "sha256": "eba2bfb298e3fe0700b23a1da20247f1b8c0dc3f0ad91e6d1a7f37f8463a5d1e",
+      "bytes": 1373846,
+      "sha256": "85f59c0503b576c3348c7c530cc0ce0844b37291e68b71d07cd248f0ebc4e550",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2100,15 +2247,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.glb",
-     "bytes": 749604,
-     "sha256": "19b2d272a7a00b559183b5f94f369e1dbab576da7f90c6554f4643a447b579d6",
+     "bytes": 776260,
+     "sha256": "9544e8570ef4057cba72e1593ba64289cf35cdc73f43b92de9cfb98dbc285d9a",
      "layoutSolid": "Fallen head lying in the water, left of the steps",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 10738,
-       "points": 5379
+       "triangles": 10740,
+       "points": 5373
       }
      ],
      "plantFeet": [],
@@ -2117,14 +2264,14 @@
      "voxelM": 0.007,
      "seed": 58887,
      "boxMin": [
-      -0.7091,
-      -0.6857,
-      -0.0
+      -0.6863,
+      -0.6362,
+      0.0
      ],
      "boxMax": [
-      0.7058,
-      0.6827,
-      1.7952
+      0.6913,
+      0.6704,
+      1.7994
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -2161,9 +2308,23 @@
        0.573576
       ],
       "carve": [
+       "browOutM",
        "browShade",
+       "eyeCornerPit",
+       "eyeSinkM",
+       "eyeSlit",
+       "flatDisc",
+       "fringe",
+       "lidBallM",
+       "lidInnerM",
+       "lidLine",
+       "lidOuterM",
+       "lidRidgeM",
+       "mossInHollow",
        "mouthCutM",
        "mouthCutWidthM",
+       "noseRootOutM",
+       "noseSideSlope",
        "noseTipOutM",
        "socketDepthM"
       ]
@@ -2178,8 +2339,8 @@
       "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
-      "bytes": 449544,
-      "sha256": "8046c0355a2395e9fae8da9b25f39a88d7c63bcd6aace6907cd545c44dc8339c",
+      "bytes": 447239,
+      "sha256": "24dd4a955ef7f5a5738f6e1797d77e9a2e1f945e75faba8e319b3e94f9164250",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2187,15 +2348,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb",
-     "bytes": 2280420,
-     "sha256": "7b14e55ac981911b8a91220e6425e8cb86f9469e9732f554a67fbd2b74faef56",
+     "bytes": 2343308,
+     "sha256": "78a6a3084e4257473de0057613cb21961bb6199cf41819b1af6e99bacaabf3d8",
      "layoutSolid": "Fallen head lying in the water, left of the steps",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 32932,
-       "points": 16476
+       "triangles": 32934,
+       "points": 16470
       }
      ],
      "plantFeet": [],
@@ -2204,14 +2365,14 @@
      "voxelM": 0.007,
      "seed": 58887,
      "boxMin": [
-      -0.7091,
-      -0.6857,
-      -0.0
+      -0.6863,
+      -0.6362,
+      0.0
      ],
      "boxMax": [
-      0.7058,
-      0.6827,
-      1.7952
+      0.6913,
+      0.6704,
+      1.7994
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -2248,9 +2409,23 @@
        0.573576
       ],
       "carve": [
+       "browOutM",
        "browShade",
+       "eyeCornerPit",
+       "eyeSinkM",
+       "eyeSlit",
+       "flatDisc",
+       "fringe",
+       "lidBallM",
+       "lidInnerM",
+       "lidLine",
+       "lidOuterM",
+       "lidRidgeM",
+       "mossInHollow",
        "mouthCutM",
        "mouthCutWidthM",
+       "noseRootOutM",
+       "noseSideSlope",
        "noseTipOutM",
        "socketDepthM"
       ]
@@ -2265,8 +2440,8 @@
       "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1239319,
-      "sha256": "0610ea4fcf78cfa4596c48b9b4d144174be6e26739061bb1d7d2504db52ea1d5",
+      "bytes": 1243824,
+      "sha256": "872a04657f51e03c7555e58f458f0f240295d295bd5e6aed41d628e2a8b55f99",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2274,15 +2449,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb",
-     "bytes": 2280420,
-     "sha256": "7b14e55ac981911b8a91220e6425e8cb86f9469e9732f554a67fbd2b74faef56",
+     "bytes": 2343308,
+     "sha256": "78a6a3084e4257473de0057613cb21961bb6199cf41819b1af6e99bacaabf3d8",
      "layoutSolid": "Fallen head lying in the water, left of the steps",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 32932,
-       "points": 16476
+       "triangles": 32934,
+       "points": 16470
       }
      ],
      "plantFeet": [],
@@ -2291,14 +2466,14 @@
      "voxelM": 0.007,
      "seed": 58887,
      "boxMin": [
-      -0.7091,
-      -0.6857,
-      -0.0
+      -0.6863,
+      -0.6362,
+      0.0
      ],
      "boxMax": [
-      0.7058,
-      0.6827,
-      1.7952
+      0.6913,
+      0.6704,
+      1.7994
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -2335,9 +2510,23 @@
        0.573576
       ],
       "carve": [
+       "browOutM",
        "browShade",
+       "eyeCornerPit",
+       "eyeSinkM",
+       "eyeSlit",
+       "flatDisc",
+       "fringe",
+       "lidBallM",
+       "lidInnerM",
+       "lidLine",
+       "lidOuterM",
+       "lidRidgeM",
+       "mossInHollow",
        "mouthCutM",
        "mouthCutWidthM",
+       "noseRootOutM",
+       "noseSideSlope",
        "noseTipOutM",
        "socketDepthM"
       ]
@@ -2352,8 +2541,8 @@
       "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1239319,
-      "sha256": "0610ea4fcf78cfa4596c48b9b4d144174be6e26739061bb1d7d2504db52ea1d5",
+      "bytes": 1243824,
+      "sha256": "872a04657f51e03c7555e58f458f0f240295d295bd5e6aed41d628e2a8b55f99",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2362,6 +2551,39 @@
   }
  },
  "fallenBeforeNote": "The fallen heads of the unit before this one on the route that have a built form (the data's fallenBefore; the lead's note n2940 of Dec 5, 2026, point 6), by their names in world/layout.json: for each, the record of the file drawn at each tier of the config, as under fallen. The files lie in this unit's folder, whose bake makes them; the scene lays each over its own box in that unit's area (src/scenes/causeway/sample/head.ts, fallenBeforeHead).",
+ "fallenBeforeMounds": {
+  "Fallen head lying in the water, left of the steps": {
+   "tier": "rough",
+   "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.mound.glb",
+   "bytes": 28168,
+   "sha256": "43bf8b437530e5ac9841882639d75646f53c573f81fc6434eb23138ec774d4ff",
+   "layoutSolid": "Fallen head lying in the water, left of the steps",
+   "meshes": [
+    {
+     "material": "silt-floor",
+     "triangles": 684,
+     "points": 361
+    },
+    {
+     "material": "fallen-causeway-head-stone-pale-with-lichen",
+     "triangles": 84,
+     "points": 168
+    }
+   ],
+   "seed": 3150811657,
+   "mound": {
+    "highM": 0.35,
+    "halfM": [
+     1.08,
+     0.78
+    ],
+    "sunkM": 0.02,
+    "stones": 7,
+    "note": "The mound of silt and broken stone under a fallen head of the unit before this one (mound.py; the lead's note n3010 of Dec 5, 2026, point 3): in the file's own axes y is up and the middle of its foot lies at the origin, on the bed. Its flat top stands highM over the bed, its plan reaches halfM along and across the box of the layout, its rim lies sunkM under the bed's top. One file for every tier. Metres."
+   }
+  }
+ },
+ "fallenBeforeMoundsNote": "The mounds of silt and broken stone that the fallen heads of the unit before this one rest on (the data's fallenBeforeMound; the lead's note n3010 of Dec 5, 2026, point 3), by the heads' names in world/layout.json: one record each, written by mound.py, its one file drawn at every tier. The record's mound says how high its flat top stands over the bed and how far its plan reaches; the scene sets it on the bed under the head's box (src/scenes/causeway/sample/head.ts, fallenBeforeMound).",
  "plinths": {
   "Plinth of the far left head": {
    "tiers": {

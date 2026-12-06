@@ -2,7 +2,8 @@
 // may name one. A bad value is repaired to the nearest good one with a console note; it never fails a visitor.
 // A preset is a name only until the state behind it exists: `built` says which, from the seam to the one
 // state (./world.ts). The set-back points come from the walk, by the names it gives them, where the page
-// has a state; a page with none lists none.
+// has a state; a page with none lists none. So do the states that a preset of their own name starts the world
+// in (the seam's `enters`: the fight of the root hall): the walk names them, and they stand last in the list.
 
 export interface Preset {
   name: string;
@@ -26,7 +27,7 @@ export const LOOK_SAMPLE_AFTER = 'after';
 /** The name of the preset at the start of the escape. */
 export const ESCAPE_START_PRESET = 'escape.start';
 
-/** The names: from the config's units, and the set-back points as the walk names them (the seam's `setBacks`), last. */
+/** The names: from the config's units, and last what the walk names itself: the set-back points (the seam's `setBacks`), then the states a preset of their own name enters (its `enters`). */
 export function presetList(units: readonly string[], lookSample: string | null, setBacks: readonly Pick<Preset, 'name' | 'what'>[] = []): Preset[] {
   const list: Preset[] = [{ name: START_PRESET, what: 'the start: the landing', built: false }];
   for (const unit of units) list.push({ name: unit, what: `the start of the unit ${unit}`, built: false });

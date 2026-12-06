@@ -19,7 +19,7 @@ import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
 import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, surfaceMaterial } from './surfaces.ts';
-import type { SoftPlace } from './surfaces.ts';
+import type { RoomSoft, SidePlace, SoftPlace } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -43,6 +43,10 @@ export interface OutsideFacts {
   shore?: readonly ShoreFoot[];
   /** The places where less of the soft light from all round reaches a thing (./surfaces.ts, softPlacesOf). Left out, it is whole everywhere. */
   soft?: readonly SoftPlace[];
+  /** The rooms that throw back their daylight by a number of their own (./surfaces.ts, roomSoftOf). Left out, none does. */
+  rooms?: readonly RoomSoft[];
+  /** The places where the sun's light comes round to a thing from the side (./surfaces.ts, sidePlacesOf). Left out, it does nowhere. */
+  side?: readonly SidePlace[];
 }
 
 /**
@@ -841,6 +845,8 @@ export class OutsideLook implements DrawableScene {
   private seconds = 0;
   private rings: Ring[] = [];
   /** What the stand-ins' surface needs to know of the water: its height, how deep the eye sees into it, and whether this pass looks into it. */
+  /** 1 where the group of the sun is drawn, 0 where another group is drawn alone: the side light by place is the sun's (./surfaces.ts, SIDE). */
+  private readonly sideOn = { value: 1 };
   private readonly into = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
   private readonly surfaces = new Map<string | null, THREE.MeshStandardMaterial>();
   /** How deep an eye sees into water, as the surfaces have it: the water that stands in a room lays its own loss and sets this aside for its sample. */
@@ -1027,7 +1033,7 @@ export class OutsideLook implements DrawableScene {
   private surface(name: string | null): THREE.MeshStandardMaterial {
     let have = this.surfaces.get(name);
     if (!have) {
-      have = surfaceMaterial(name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft }, 'attribute');
+      have = surfaceMaterial(name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn }, 'attribute');
       this.surfaces.set(name, have);
     }
     return have;
@@ -1093,7 +1099,7 @@ export class OutsideLook implements DrawableScene {
       const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint} ${thin} ${coat}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat);
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have);
@@ -1200,6 +1206,7 @@ export class OutsideLook implements DrawableScene {
     const s = look.lightGroups[sun];
     const k = look.sky;
     this.sun.intensity = s.strength * on(sun);
+    this.sideOn.value = on(sun);
     this.skyLight.intensity = k.strength * on(sky);
     this.scene.environmentIntensity = look.surround.strength * on(sky);
     this.sky.visible = alone === null;

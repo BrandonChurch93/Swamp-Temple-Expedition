@@ -132,10 +132,19 @@ def variant(data, seed, name, place=None):
         tk[3], tk[4] = round(tk[3] * share, 3), round(tk[4] * share, 4)
         n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * v("variantBandBreakSizeEach")[place], 3)
         said.update({"place": place, "rootKeep": keep, "rootThick": more, "trunkHighM": tk[3], "bandBreakM": n["bandBreak"]["v"][2]})
+        if (v("variantFlatDiscEach")[place] or v("variantFringeEach")[place]) and "variantDiscCarve" in n:  # the head that bears the disc or the fringe has numbers of its own in the place of the sample head's, each by its name in this file (as fallenCarve gives a fallen head its own)
+            for key, value in v("variantDiscCarve").items():
+                n[key]["v"] = copy.deepcopy(value)
+            said["carve"] = sorted(v("variantDiscCarve"))
         n["flatDisc"]["v"][0], n["fringe"]["v"][0] = v("variantFlatDiscEach")[place], v("variantFringeEach")[place]
         if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:  # said of the head that bears them alone, so that the record of a head without reads as its bake wrote it
             said.update({"flatDisc": n["flatDisc"]["v"][0], "fringeRods": n["fringe"]["v"][0]})
             n["keptTriangles"]["v"] = v("variantDiscKeptTriangles")  # the disc and the rods add seams: fewer triangles keep the stone under stonePointsUnder
+        if n["fringe"]["v"][0] and "variantFringeBand" in n:  # as a fallen head that bears a fringe: the break and the bites are cut after the fringe is laid and would bite it off
+            band = v("variantFringeBand")
+            n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * band["breakShare"], 3)
+            n["bandChips"]["v"] = list(band["bandChips"])
+            said.update({"bandBreakM": n["bandBreak"]["v"][2], "bandBites": n["bandChips"]["v"][0]})
     d["seedAdd"] = said["seedAdd"]
     said.update({"lean": d["lean"], "bandBreakAt": n["bandBreak"]["v"][0], "chipCount": n["chipCount"]["v"], "keptTriangles": n["keptTriangles"]["v"]})
     said["note"] = "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
@@ -168,7 +177,7 @@ def main():
         own = copy.deepcopy(data)
         for key, value in own["numbers"]["fallenBefore"]["v"].items():
             was = own["numbers"][key]["v"]
-            own["numbers"][key]["v"] = [value, value] if isinstance(was, list) else copy.deepcopy(value)
+            own["numbers"][key]["v"] = [value, value] if isinstance(was, list) and not isinstance(value, list) else copy.deepcopy(value)  # a number a side takes the one number for both sides; a number that is a list itself (fallenMoss) is taken whole
         lying.append((s, own, own_way))
     for s, data_of, way in lying:
         d, said = variant(data_of, config["seed"], s["name"])
@@ -181,6 +190,7 @@ def main():
         side = 0 if s["centre"][0] < way else 1
         if "fallenSizeShare" in n:  # the same carving as a standing head, lying: its own size, larger than its box of the layout
             d["lyingSizeM"] = said["lyingSizeM"] = [round(v * n["fallenSizeShare"]["v"][side], 4) for v in standing]
+            d["lyingShare"] = n["fallenSizeShare"]["v"][side]  # the bake builds the carving at the standing head's size and brings it to this share whole: the numbers of the shape that are in metres were set for the standing head
         if "fallenTiltDeg" in n:  # the way up as the scene lays the head, in the file's own axes (x right, y back, z up): moss and wet go by it
             over = math.radians(-(1 if side else -1) * (90 - n["fallenTiltDeg"]["v"][side]))
             # the scene turns the head about its own long line first (fallenFaceUpDeg, src/scenes/causeway/sample/head.ts, fallenHead), then lays it over: the way up goes back through both
@@ -201,6 +211,11 @@ def main():
             n["flatDisc"]["v"][0], n["fringe"]["v"][0] = n["fallenFlatDiscEach"]["v"][side], n["fallenFringeEach"]["v"][side]
             if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:
                 said.update({"flatDisc": n["flatDisc"]["v"][0], "fringeRods": n["fringe"]["v"][0]})
+            if n["fringe"]["v"][0] and "fallenFringeBand" in n:  # the band's break and the bites out of its lower edge are cut after the fringe is laid and would bite it off: a fallen head that bears a fringe keeps a share of the break and bites of its own
+                keep = n["fallenFringeBand"]["v"]
+                n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * keep["breakShare"], 3)
+                n["bandChips"]["v"] = list(keep["bandChips"])
+                said.update({"bandBreakM": n["bandBreak"]["v"][2], "bandBites": n["bandChips"]["v"][0]})
         path = os.path.join(out, slug(s["name"]) + ".json")
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")

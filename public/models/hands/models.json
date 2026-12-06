@@ -46,8 +46,8 @@
     "rusted-tin",
     "lantern-flame"
    ],
-   "triangles": 47972,
-   "bytes": 2474620
+   "triangles": 49576,
+   "bytes": 2581516
   },
   {
    "thing": "beltHook",
@@ -69,10 +69,10 @@
     "post-hook"
    ],
    "materials": [
-    "rusted-tin"
+    "lantern-tin"
    ],
-   "triangles": 1332,
-   "bytes": 70172
+   "triangles": 1552,
+   "bytes": 88184
   },
   {
    "thing": "disc",
@@ -84,7 +84,7 @@
     "disc-stone-pitted-grey"
    ],
    "triangles": 49916,
-   "bytes": 2134360
+   "bytes": 2092192
   },
   {
    "thing": "idol",
@@ -95,8 +95,8 @@
    "materials": [
     "idol-stone-mottled-green"
    ],
-   "triangles": 6184,
-   "bytes": 364260
+   "triangles": 15920,
+   "bytes": 734052
   }
  ],
  "maps": {
@@ -140,7 +140,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 65386
+    "colour": 65337
    },
    "wornBy": [
     "machete",
@@ -176,7 +176,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 804971
+    "colour": 756286
    },
    "wornBy": [
     "lantern"
@@ -187,12 +187,36 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 17378
+    "colour": 17400
    },
    "wornBy": [
     "lantern"
    ],
    "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+  },
+  "disc-stone-pitted-grey": {
+   "colour": "disc-stone-pitted-grey.colour.png",
+   "sizePx": 1024,
+   "bytes": {
+    "colour": 465095
+   },
+   "wornBy": [
+    "disc"
+   ],
+   "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json",
+   "of": "disc"
+  },
+  "idol-stone-mottled-green": {
+   "colour": "idol-stone-mottled-green.colour.png",
+   "sizePx": 1024,
+   "bytes": {
+    "colour": 869880
+   },
+   "wornBy": [
+    "idol"
+   ],
+   "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json",
+   "of": "idol"
   }
  },
  "mapsByFile": {
@@ -229,17 +253,32 @@
    }
   },
   "post-hook.glb": {
-   "rusted-tin": {
+   "lantern-tin": {
+    "colour": "post-hook-iron.colour.png",
+    "sizePx": 256,
+    "bytes": {
+     "colour": 35698
+    },
     "of": "postHook"
    }
   },
   "disc.glb": {
    "disc-stone-pitted-grey": {
+    "colour": "disc-stone-pitted-grey.colour.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 465095
+    },
     "of": "disc"
    }
   },
   "idol.glb": {
    "idol-stone-mottled-green": {
+    "colour": "idol-stone-mottled-green.colour.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 869880
+    },
     "of": "idol"
    }
   }

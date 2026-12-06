@@ -1,8 +1,198 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2940
+# Report of look_builder: the rounds of the lead's notes n2480 to n3010
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written at 5:49:59 PM MT, Dec 5, 2026 (the clock): the round of the note n3044: the boardwalk's planks and the duckweed beside LOOK
+
+- The lead's fault (n3044, the lead's look of 4:01 PM MT): "Boardwalk look: planks too clean; weed too yellow." View `boardwalk.look`, beside `LOOK`.
+- MEASURED: `2e1da10b` (the torrents' row; main `64065309` in it) is green by my four alone (4:53:52 to 5:28:14 PM MT: tsc 0, build 0, determinism 0, test 0: 201 files, 2225 tests passed, 1 expected fail, 2 skipped; 1958.20 s). Named to the tools at 5:28 PM MT.
+- Taken: `water.weedColour` [0.29, 0.22, 0.06] to [0.16, 0.145, 0.055]; `surfaces.byName["dock-and-boardwalk-wood"]`: `moss01` 0.1 to 0.45 (under the posts' 0.5, which the branch's own test holds), `sheetTint` [0.33, 0.255, 0.275] to [0.2, 0.17, 0.16]. The row is worn by the dock, the boardwalk and the crossing's plank alike.
+- MEASURED at `boardwalk.look` (before, rough / with the rows, film / LOOK): the deck's window (shares of the frame: x 0.34 to 0.64, y 0.80 to 0.97), mean of 255: 103.2 (128/105/75) / 92.4 (115/98/63) / 79.6 (102/78/58); its lightest tenth above 170 / 162 / 129. The lit weed's middle colour: (177, 136, 38) / (140, 105, 41) / LOOK in the sun (178, 108, 44), in the shade (119, 105, 47).
+- Not taken: the planks' `wetGloss01` 1 to 0.3 and a darker tint still ([0.17, 0.135, 0.12]): neither moved the deck's window (88.2 and 88.4 against 88.7, rough).
+- One new case (`tests/world/surfaces.test.ts`: the planks mossed and darker than the posts under their sheets; the weed dull and olive); eight broken copies fail as they must (run27). Own tests 223 pass, tsc 0.
+- SEEN (trio opened, unmarked): before, lemon-yellow weed and pale beige planks; now the weed is olive and the planks a darker green-khaki with moss. DIFFERS: LOOK's planks are darker still, wet and brown, with chips, leaves and vines lying on them; its left trunk stands in warm orange light; its heads are large and clear. Ours: the lit strips of the deck stay pale (162 against 129), the haze is grey, the heads small.
+- Largest gaps of this view: (1) the deck's lit strips, still pale; what holds them is UNKNOWN (not the tint, not the gloss); (2) no litter on the planks (shapes: the near builder's); (3) the warm light on the near trunks.
+
+## Written at 3:52:13 PM MT, Dec 5, 2026 (the clock): the round of the note n3043: the log run's shaft beside S06
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The limit is 5:30 PM MT, Dec 5 (n3043).
+
+- MEASURED: `87245db1` is green by my four alone (2:28 to 3:02 PM MT, Dec 5: tsc 0, build 0, determinism 0, test 0: 201 files, 2222 tests passed, 1 expected fail, 2 skipped; 1959.27 s). Named to the tools at 3:02 PM MT.
+- The lead's words (n3043): "the log run is dark and has no shaft ... give the log run its shaft beside S06. Without it no stone there reads." MEASURED in my tree with the log run's shapes merged as scratch (view `logrun.test`, rough): the hole's light was there, as one broad slab with no rays (far end 125.8, floor 64.5, the brightest fiftieth 188.7).
+- A new key, named here and in the limit mail: `inside.shaftSplitByFire`. What hangs across an opening lets its light through in gaps, so the light stands in the air as rays side by side. A row by the opening's name: `across` (the way the gaps follow one another, in the opening's face), `everyM`, `passM`, `softM`, `wanderM`, `wanderEveryM`. It stands in for the shadow of the shapes that hang across the hole, which the cone does not cast. The lamp's sheet (`src/world/inside.ts`, `cutOf`), the mist and the dust (`src/world/air.ts`) take the same lines, counted from where the middle of the light meets the face. A shaft with no row is as it was. One row: "Hole in the roof of the log run": across x, a gap 0.09 m wide every 0.34 m, edge 0.07 m, wander 0.09 m over 1.3 m.
+- With it, for that hole: `inside.shaftAlongByFire` [0.406, -0.862, 0.304] to [0.44, -0.845, 0.3]; `inside.shaftFromMByFire` 6 to 3.2 (the rays fan); `inside.shaftMistTimesByFire` 2.0 to 3.6.
+- Two lines that read against each other, named: n2400 "Name a key to me before you add one" and n3042 "send the lead no mail before your limit unless you are blocked". Taken: the key is added and named at the limit, since n3043 orders the outcome; one word of the lead and it is removed.
+- A case restated, named: `tests/world/inside.test.ts`, "cuts a shaft by the edges of its own opening": inside the opening a shaft with gaps passes the gap's share (worked out in the test by `splitShareAt`), not the whole light; the cell at the light's middle passes more than half. For every shaft with no row the case is as strict as it was.
+- FOUND by the new case of `tests/world/air.test.ts` and mended before any push: a shaft with no row was handed a spacing of 1 (the fourth number of an empty four of the drawing library), which would have halved the mist's light of every shaft with no row.
+- MEASURED: own tests 222 pass, tsc 0; 26 broken copies fail as they must (nine of the row, one of the direction, sixteen of the code). CORRECTED: the message of commit `d1031c87` says 27; the log holds 26.
+- MEASURED at `logrun.test` (windows of my own, by shares of the frame; before, rough / with the row, film / S06): frame 52.0 / 47.3 / 76.0; far end 125.8 / 89.0 / 135.1; left wall 26.6 / 26.7 / 55.2; right wall 39.3 / 39.3 / 46.7; floor 64.5 / 56.6 / 99.6; the brightest fiftieth 188.7 / 190.8 / 203.8.
+- SEEN (trio opened, unmarked): before, a broad cream-gold wash fills the far end and no ray stands in it; now five or six golden rays fan down from the hole, two of them broad, with lit strips on the paving between dark ones. DIFFERS: S06's rays are thinner and stand in a pale blue-grey haze; its walls are dark, mossed and carved with rings, its floor wet with litter; ours has clean, flat, pale walls and a dry floor. A trial of the room's thrown-back light at 4.5 made the walls paler and flatter and was refused.
+- MEASURED: `2f2c68c3` (the rays; main `4759d893` in it) is green by my four alone (3:58:02 to 4:33:57 PM MT, Dec 5: tsc 0, build 0, determinism 0, test 0: 201 files, 2225 tests passed, 1 expected fail, 2 skipped; 2086.29 s). Named to the tools at 4:34 PM MT. `242bce77` is that head with main `e5da77c9` merged (progress text only; no four).
+- The torrents beside S13 (n3043: "the water's row stays yours"; view `escape.test`). FOUND: the streaks of `torrent-water` follow each face's own direction, not the flow's, so the deep relief of the take before drew fine lines that turn from face to face, like woven wire. A coarser grain made it a herring-bone: refused. Taken: `reliefM` 0.05 to 0.004 and `through01` 0.5 to 0.3 (0.3 and not the trial's 0.15: this branch's own test holds the light that comes through at 0.3 or more, the lead's words "light in it"; `roughness01` stays 0.28 for the same test). MEASURED (mean of 255 and fine contrast; left torrent / right torrent): the file, rough 73.6 fine 35.7 / 160.6 fine 42.4; the take before, film 85.2 fine 21.1 / 180.8 fine 26.0; the row, film 104.6 (129/101/67) fine 16.9 / 158.0 (182/156/108) fine 15.6; S13 102.1 fine 18.1 / 106.0 fine 16.6. New test lines hold the relief over 0 and under 0.01; four broken copies fail (run26).
+- SEEN (trio opened, unmarked): with the row the two slopes are smoother and the fine lines far fainter; pale flecks drift over them; they still read as draped cloth or sand, not as water. DIFFERS: S13 has torn, splashing water with spray and foam over a dark wet floor, dark roots and boulders in the air; ours has two smooth pale slopes, a flat tan floor and a bright cone of light on the right slope. The tearing and the spray are shapes (named to the far builder by the lead).
+- Largest gaps of this view: (1) the walls' stone: clean and flat where S06 is mossed, wet and carved (moss by the shapes' point colour; the row is shared with the hall and the heart); (2) the haze of the far end (89.0 against 135.1); (3) the rays' count and thinness.
+
+## Written at 2:27:23 PM MT, Dec 5, 2026 (the clock): the round of the notes n3040 and n3042: the gate's bark and side light, the heart's near wall, the crossing's air
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The limit is 3:20 PM MT, Dec 5 (n3040, n3042).
+
+- MEASURED: `584aff33` is green by my four alone (12:36 to 1:16 PM MT, Dec 5: tsc 0, build 0, determinism 0, test 0: 201 files, 2222 tests passed, 1 expected fail, 2 skipped; 2268.82 s). Named to the tools at 1:17 PM MT.
+- The gate beside S05 (view `gate.test`; n3040: "the gate's root bark and side light"). `gate-front-stone`: `seamM` 0 to 0.55 (courses) and `moss01` 0.45 to 0.55. `gate-root-bark`: `grainM` [0.3, 0.012] to [0.6, 0.05], `reliefM` 0.006 to 0.02, `furrow01` 0.5 to 0.8 (furrows that read from the paving). The stone rows of `surround.sideLightByPlace`: colour [1, 0.62, 0.3] to [1, 0.76, 0.5]; strength 4.5 to 5.5 on the right side, 3 to 3.3 on the lintel and the wall above it. MEASURED at film (first take of the round before / this take / S05): door 82.4 / 82.4 / 85.2; lintel 82.8 / 86.5 / 86.1; right tier 46.8 / 58.9 / 64.2; left tier 33.6 / 32.8 / 37.2; thick root 43.7 / 45.3 / 54.1; frame 66.3 / 68.8 / 81.1. SEEN: the right tiers and the lintel read as coursed blocks; the roots are brown with some furrow. DIFFERS: S05 is darker, greyer and mossed, its door carved with a hole, its roots thinner and many, forest behind it; ours cream stone, a flat tan disc, a white sky behind.
+- A trial refused: `seamM` 0.5 on `wet-wall-block-stone` drew a moire of fine curved lines on the heart's near wall (the grain's direction turns on that wall). Not taken.
+- The heart's near wall beside S12 (view `heart.test`; n3040: "the heart's near wall"): the row "Passage wall, left": colour [1, 0.9, 0.7] to [1, 0.95, 0.7], strength 3 to 3.2. MEASURED at film on the wall's window: 60.3 (70, 59, 42) before; 62.7 (71, 62, 43) now; S12's near pier 63.1 (72, 63, 38). DIFFERS: flat block faces where S12 has a fluted mossed pier; no rays; a white strip at the frame's foot. STATED by the wall's maker (1:58 PM MT): its newer head flutes both passage walls.
+- The crossing's air beside S03 (n3040, point 3: what is furthest from the approved picture: the temple and the heads stood washed in the mist). `fog.byArea` 2a: `densityPerM` 0.05 to 0.03, `sunScatter` 0.4 to 0.6. MEASURED at film, view `crossing.test` (before / now / S03): the fallen head's window, lightest tenth over darkest: 3.2 / 3.9 / 5.5 times; the window of the heads and the temple: spread of the luminance 37.2 / 43.5 / 53.9 (S03 on its own window), lightest tenth above 165 / 177 / 214. The view `causeway.test`, which the row moves too, at rough: spread 52.9 / 55.3 (S04 65.4).
+- The plank at the crossing: CORRECTED at 2:53 PM MT, Dec 5, 2026: an earlier line here said its file carries no sheets and is drawn by the row's plain colour. That was a wrong inference. Read by code after its maker's word of 2:50 PM MT: no model file of that folder holds pictures; `src/world/maps.ts` lays sheets by the material's name from the folder's table, and the table has rows for both of the plank's woods, so the plank wears the dock's sheets. MEASURED: a trial of `wetGloss01` 0 moved nothing. The cause of its pale tan is UNKNOWN; its maker measures its point colours and its unwrap next. Not cured in this round.
+- The pair owed from the walker's eyes beside S03: the lead grants a view key (n3040); until it stands on main, a film still of the preset `crossing` (the boardwalk's broken end) stands in for it on the builder's machine, named as what it is.
+- Each new test line fails on broken copies of what it guards (out/work/broken/run24.py on the builder's machine: 15 copies fail).
+- The looks of this round, each beside its approved picture, unmarked: `pipeline/blender/look/records/looks/`.
+
+What is furthest from the approved pictures now, in plain words: (1) the torrents: smooth pale slopes, not torn water with spray, the right one far too bright in the beam; (2) stone without carving: the gate's door is a flat tan disc, the heart's walls flat blocks, where S05 and S12 have carved rings, flutes and moss in patches; (3) the crossing: no clear steps and no plank that reads, the temple's front still paler than S03's.
+
+## Written at 12:35:50 PM MT, Dec 5, 2026 (the clock): the round of the note n3030: rows by place and by part for the gate, the alligator, the heart's way in, the torrents, the crossing's head
+
+The lead's note n3030 (Dec 5, 2026, 11:45 AM MT), point 4: "each a row by place or by part, each with a pair". No code of `src/world/` changed in this round: rows of `config/look.json` and cases of `tests/world/surfaces.test.ts`.
+
+What was laid, in the note's order. Every measure is MEASURED on a scratch tree of the tools' batch 45 (76313688) with the newest heads of the far scenes (54cf8060) and the creatures (de1d1ed7) and this branch's `src/world` and look file; the windows are the quality team's own, by shares of the frame; the numbers are means of 255.
+
+- (a) The gate beside S05 (view `gate.test`). FOUND: the front is dark by light, not by its row: the layout's sun stands behind the temple, and the stone's colour 1.67 times up moved the tiers by 2 of 255. A new row `surfaces.byName['gate-root-bark']` (dark warm brown, wet, never the stone's colour; the maker of the gate's roots wears the name once it is on main). `gate-front-stone` and `round-door-stone` lighter. Eight rows of `surround.sideLightByPlace` at the front: the round door, the lintel, the wall above it, the right jamb, the three right tiers, the right top blocks; the left side has no row and stays in shade, as S05 has it. Rough before, film with rows of strength 3, rough with the right side at 4.5, S05: door 47.3, 82.4, 82.0, 85.2; lintel 38.9, 82.8, 82.9, 86.1; tier right 40.0, 46.8, 56.1, 64.2; tier left 37.0, 33.6, 34.6, 37.2; frame 65.1, 66.3, 68.2, 81.1. The 4.5 step and the bark's lighter colour are measured at the rough tier only.
+- (b) The alligator at the pass (view `boardwalk.test`, tick 479). Names agreed with its maker: `alligator-hide`, `alligator-eye`, `alligator-teeth`. The hide: sheetTint [2.2, 2.2, 2.0] to [0.7, 0.7, 0.65], rim01 0.6 to 0.1; the teeth: roughness01 0.3 to 0.6; the eye's row stands. The animal's moved pixels: rough before 92.3, their lightest tenth 151.8; film with the row 64.5 and 136.0. The lead's note n2260, point 3 (Dec 4) had raised the hide so that the low sun catches the ridges; n3030 names the pale back: the newer one is taken, and both are named here. The eye and the teeth are STATED, not measured in a frame.
+- (c) The heart beside S12 (view `heart.test`). FOUND by trials: the dark shape at the frame's left, where S12 has its near pier, is the passage's left wall; the built fluted pier stands hidden behind it from S12's camera. One row of `surround.sideLightByPlace` on "Passage wall, left" (surface `wet-wall-block-stone`, pale soft daylight). The window: rough before 31.1; film with the row 60.3; S12's pier 63.1. The shape and the framing are logged, not cured.
+- (d) The torrents beside S13 (view `escape.test`). `torrent-water`: paler, the foam held under white paper, rougher, longer streaks, and `through01` 0.5: the daylight through it. Left torrent: rough before 66.4, film with the row 85.2, S13 102.1; right: 128.8, 180.8, S13 106.0 (ours over, in the beam). FOUND: the fine speckle moves with no number of the row; it is in the files' own points and marks.
+- (e) The crossing's fallen head beside S03 (view `crossing.test`): the row's `shade01` 0.2 to 0.03 and the fallen heads' stone `moss01` 0.25 to 0.39. The head's window at film: mean 111, 88, 59; the darkest tenth below 47, the lightest above 152, 3.2 times; S03: 82, 73, 52; 27; 149; 5.5 times. The plank is not begun in this round: the cause of its pale is UNKNOWN (a trial of lichen01 0 moved nothing, Dec 5, 10:58 AM MT).
+
+Each case fails on broken copies of what it guards (out/work/broken/run23.py on the builder's machine: 52 copies fail; one copy first passed, "no row for the lintel", since the wall above the lintel carries the word too: the case now wants both rows, and the copy fails).
+
+What is still wrong, in plain words, beside the pictures: the gate's stone is flat tan faces without courses, carved rings or moss in patches, and its roots are smooth thick tubes; the alligator is long and near with pale glints on its plates, where S02's is a small dark low shape; the heart shows flat block faces where S12 has a fluted mossy pier, and no rays cut by the crown; the torrents read as smooth pale slopes, not torn water, and the escape's floor is a flat tan sheet; the crossing's head is lighter and flatter than S03's. OWED: the pair from the walker's eyes at his nearest standing place beside S03: no view of the config stands there and the still tool takes no place; asked of the lead.
+
+## Written at 9:40:35 AM MT, Dec 5, 2026 (the clock): the round of the note n3010: a key for one room's soft light, a key for a wet surface's mirrored sun, a side light by place at the crossing's fallen head
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 11:10 AM MT, Dec 5 (n3010).
+
+### The head before this part
+
+- MEASURED: `abe3e497` is green by my four alone (7:56 to 8:29 AM MT, Dec 5). STATED by n3010: it goes into batch 43 and so onto `main`.
+- Pushed since, the four not run on any of them: `b66ce7e0` (9:15, keys A and B), `7b86a9b5` (9:17), `c9f9584b` (9:31, the side light's key), `e36e9e42` (9:35, the row's numbers and the page's case).
+
+### Key A: one room's soft light (n3010, point 4; my ask 1)
+
+- `inside.bounceTimesByArea`: a row by an area's id with `times` and `easeM`. The soft light on the surfaces inside the area's bounds is multiplied by `times`, eased over `easeM` at the bounds; the mist is unmoved. An empty table lays no line into any surface: the default leaves every other place unmoved, and a test holds that.
+- The one row: area 5 (the log run), `times` 2.5, `easeM` 0.3.
+- MEASURED, rough tier, view `logrun.test`, mean luminance of 255, before the key / with the key / S06: frame 42.5 / 55.5 / 76.0; far end 124.2 / 126.9 / 135.1; left wall 20.7 / 30.2 / 55.2; right wall 25.9 / 41.3 / 46.7; floor 57.5 / 66.6 / 99.6.
+- SEEN (the pair opened by me, unmarked): with the key the blocks of both walls and the roof read; the slab of light on the floor as before. DIFFERS: no narrow rays, no moss, no wet floor; the left wall 30.2 against S06's 55.2. NEXT: the hole's cut for narrow rays (the shape is near's).
+
+### Key B: a wet surface's mirrored sun (n3010, point 4; my ask 3)
+
+- `surfaces.wetSunMirror01`: the share of the sun's mirrored light that a wet surface keeps. It stands at 1, and at 1 no line is laid: every place is drawn as before, and a test holds that.
+- MEASURED, a trial at 0.3, view `crossing.test`, rough: the plank's window, lightest quarter, 131.8 to 123.2; the frame 72.6 to 72.4; 0.99% of the frame moved by more than 8 of 255.
+- So the sun's mirror is a small part of the plank's pale. My reading in the mails of 8:42 and 8:46 AM MT ("the rest the sun mirrored off the flat wet top") was STATED and is WRONG.
+- MEASURED, other trials on the same window: `rim01` 0 on `dock-and-boardwalk-wood`: 126.1; `wetDarken01` 0.75: 125.6; the sun out: 54.5; the mist's sun out: 102.7. UNKNOWN: what makes the slab pale under the sun.
+- MEASURED after the four, 10:58 AM MT, a trial of `lichen01` 0 on `dock-and-boardwalk-wood` (0.1 in the file), `crossing.test`, rough, against the frame of the file as it stands: no pixel moved by more than 8 of 255; the largest move 7; 392 pixels by more than 2. The lichen is not the cause. The file keeps 0.1.
+
+### The side light by place (n3010, point 5)
+
+- A new key, `surround.sideLightByPlace`, added on my reading of point 5's words "a row or a light by place" as the grant. Named to the lead in the mail after this writing.
+- A row is named by a solid of the layout and holds `surface`, `toLight`, `colour`, `strength`, `shade01` and `easeM`, each with its note. Inside the solid's box, eased out over `easeM`, the named surface takes one more direct light of the sun's group from `toLight`, and its soft light is multiplied by `shade01`. No shadow is cast and the mist is unmoved. A surface the row does not name is unmoved; an empty table lays no line.
+- The one row: "Fallen head lying in the water, left of the steps", surface `fallen-causeway-head-stone-pale-with-lichen`, `toLight` [0.85, 0.5, -0.35], `colour` [1, 0.62, 0.3], `strength` 11, `shade01` 0.2, `easeM` 0.45.
+- Why the row names its surface: the box of "Flight side wall, left" overlaps the head's box (MEASURED from the layout), and a first trial through `surround.softLightByPlace` darkened that wall. That row was taken out again.
+- MEASURED, view `crossing.test` (S03's camera), the stone's window (0.19 to 0.31 of the width, 0.56 to 0.66 of the height; in S03 0.20 to 0.31 and 0.54 to 0.66), luminance of 255:
+  - no row, rough: darkest tenth below 71, lightest above 111, 1.6 times; mean 101/92/74.
+  - the row, rough: below 55, above 166, 3.1 times; mean 118/97/68; lightest tenth 205/177/122.
+  - the row, film: below 58, above 165, 2.8 times; mean 118/98/68; lightest tenth 205/176/121.
+  - S03: below 27, above 149, 5.5 times; mean 82/73/52; lightest tenth 216/179/119.
+- MEASURED, the rest of the crossing: against the frame without the row, 2.01% of the frame moved by more than 8 of 255, all inside 0.172 to 0.330 of the width and 0.537 to 0.794 of the height (about the head and the water under it).
+- The trials ran on hero's take 2 of the head, drawn by two scratch lines in a scratch tree's `src/scenes/crossing/draw.ts` that were never pushed. STATED by hero's report: no head of any branch draws the built head in the crossing yet.
+- SEEN (two pairs opened by me, unmarked, rough before / film with the row / S03): the brow, the eye's hollow, the nose and the lips read in warm light, with shade under the brow and on the left. DIFFERS: ours is pale ochre and gold over the whole face where S03's stone is dark grey-green with moss and takes the warm light only on brow, nose and cheek; the darkest tenth stays near 55 against 27; the head lies flatter and deeper in the water. NEXT: the stone's row darker and mossed; the row's box when hero lifts the head.
+- Open: when hero lifts the head 0.35 m, its crown stands up to about 0.5 m over the layout's box, beyond the row's ease of 0.45 m. The row's `easeM` or the layout's box must follow.
+- STATED: the darkest tenth cannot reach 27 by the row alone. The crossing's mist (0.05 per m over about 14 m to the head) lifts the dark, and the stone's own row is pale.
+
+### Tests and broken copies
+
+- Seven cases for keys A and B and four for the side light at the end of `tests/world/surfaces.test.ts`; one case for the side light at the end of `tests/world/index.test.ts`.
+- MEASURED: 26 broken copies of the two keys' code fail their cases, and 36 of the side light's code fail theirs. One copy passed at first; a guard was added and it then failed.
+- Restated, to name: two cases of `tests/world/index.test.ts` ("drawn as before, letter for letter", for the tone and for the tint and field) now hand the plain surface the rooms too, as the page does.
+- MEASURED: own tests 215 pass; tsc 0.
+
+### Data from scenes_far_builder, 9:28 AM MT (STATED by it; its pictures not opened by me)
+
+- My four rows are worn by its made files. At film tier the gate's front stone reads near black beside S05; the torrents' sheets show a fine even speckle and nothing glints beside S13; the round door reads as a dull brown disc with faint rings; the orchid's blossoms are pink and a few pixels each.
+
+### The three largest gaps, by my own eye
+
+1. The crossing beside S03: pale mist over everything where S03 is clear and deep; the fallen head pale gold where S03's is dark mossed stone.
+2. The gate's front stone near black beside S05, and the torrents' speckle beside S13 (far's data).
+3. The log run beside S06: no narrow rays, no moss, no wet floor; the left wall 30.2 against 55.2.
+
+### Slips of this round
+
+- Slip 64: named in the mail of 8:46 AM MT.
+- Slip 65: after a memory cut, nine steps of point 5 before the brief file was read again at 9:20 AM MT (reads, measures, a crop pair opened, a scratch tree moved). Nothing was committed, pushed or mailed in them.
+- Slip 66: after a memory cut, six steps before the brief file was read again at 9:39 AM MT: the words check and the staged list, a commit and a push (`e36e9e42`), a film still started, two reads of this file, one poll. No mail in them.
+- Each time the brief file was then read in part only: lines 1 to 62 and from the newest note to the end, the rest held by summary. The file no longer fits whole between two cuts.
+
+## Written at 7:55:25 AM MT, Dec 5, 2026 (the clock): the round of the notes n2990 and n3000: the wet plank, wakes and rings, the log run's light, the orchid's row
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 9:10 AM MT, Dec 5 (n3000).
+
+### The head before this part
+
+- MEASURED: `b4f23035f4a6bcfc3a6391e96a7a2a8d071f49a3` green, the four alone, 6:39:09 to 7:15:32 AM MT: tsc 0, build 0, determinism PASS, 201 files, 2201 passed, 1 expected fail, 2 skipped. It holds the part below (the key `inside.shaftMistTimesByFire`, the rows of area 2a, the vines' row, the hall's beam).
+
+### The wet plank: the water's stain on what stands under the swamp's surface (n2940, point 6, third)
+
+- Seen at the walker's place of the crossing (`npm run still -- --scene world --preset crossing`, rough, scratch tree): the sunken plank on the path (y -1.346 to -1.164, the water at -1.2, MEASURED from its file and `world/layout.json`) read pale grey-tan and flat, as a dry board on the surface. Read in `src/world/surfaces.ts`: what stands under the swamp's surface lost its light evenly, grey, where the room's water lays the water's own hue on it.
+- Changed, with no new key and no new number (`waterHue`, `stainUnder`, and the surface's lines): the water's hue (its dark colour over its largest share, as the room's water has it; `poolHue` is now that one function) is laid on a thing under the surface once for each `water.seeIntoM` of water, over the light's way down to it and the bent way up to the eye. `water.seeIntoM` stands at 0.3: nothing is deepened. A thing 0.1 m under the surface keeps red 1, green 0.86, blue 0.61 of what it kept; 0.2 m under: 1, 0.74, 0.37.
+- MEASURED, rough tier, 1280 wide, scratch tree (batch 37 with the hero's branch and this branch's `src/world`), the share of the frame moved by more than 8 of 255 and the mean colour there, before to after: the walker's place of the crossing 0.41 percent, 136/118/95 to 136/113/81; `crossing.test` 0.33 percent, 112/95/76 to 106/90/69; `boardwalk.look` 0.52 percent, 121/98/73 to 121/91/57. Seen: the plank a little browner and warmer; it still reads a pale flat slab on the water. Differs from S03 and LOOK: their planks are dark, wet and broken at the waterline; mine has its shape whole. MEASURED by reading, 7:57 AM MT: a wet band stands already (`surfaces.wetBandM` 0.35 m over the water, `surfaces.wetDarken01` 0.5), and the plank, whose top is 0.036 m over the water, lies in it whole; it reads pale all the same. Next: the plank's own row (its colour and wet gloss) measured beside the planks of LOOK and S03, on a frame at the walker's place.
+- Two trials after the green abe3e497, none laid (MEASURED 8:35 AM MT, the walker's place of the crossing, rough, scratch tree; a window on the slab set by eye, unmarked, columns 480 to 750 and rows 505 to 560 of 1280 by 720, its lightest quarter): as it stands 155/135/107; with `surfaces.wetRoughness01` 0.9 for 0.4: 165/138/101; with `surfaces.wetDarken01` 0.75 for 0.5: 147/129/103. Half of what colour the wet board keeps moves the slab by a twentieth, and a duller wet moves it up, not down: the slab's paleness is not its colour. What it is, is UNKNOWN: light mirrored off the water over it or off its flat top toward the low sun ahead, or light in the air before it. Next: the same frame with one light group alone, and with the water's sheet taken out, to see which lays the pale on it; no number is changed before that. The plank wears `dock-and-boardwalk-wood`, the dry boards' row (MEASURED from its file).
+- Two trials more, none laid (MEASURED 8:39 AM MT, the same frame and window, its lightest quarter as the mean of 255, and the frame): as it stands 132.4 and 72.6; the water's mirror out (`water.mirrorScale01` 0): 125.0 and 67.0; the sun out (`lightGroups.sun.strength` 0): 54.3 and 26.9. So the water's mirror does not lay the pale on the slab; the sun does, and the slab falls with the whole frame when the sun goes. With the trials above (its colour halved moves it by a twentieth), And the sun's light in the air out (`fog.sunScatter` 0, in the common number and in the rows by area): 103.2 and 33.5. So about a fifth of the slab's pale is the sun's light in the air before it; the rest is the sun on the slab itself, and since its colour moves it so little, STATED, not proved: the sun mirrored off its flat wet top toward the low sun ahead. Next: the surface's mirrored share of the sun on a wet top, read in `src/world/surfaces.ts` and tried on this frame and on `boardwalk.look`. No number is changed.
+- Read at 8:42 AM MT in `src/world/surfaces.ts` (MEASURED by reading; what follows from it is STATED): a surface is the drawer's standard material, which mirrors a small share of a light straight on and far more at a flat angle; the wet band sets its roughness and darkens its colour, and no number of the look scales what it mirrors of the sun. A flat wet top under a low sun ahead therefore mirrors more than it scatters, which fits the measures above. Three ways on, none taken: a number for the mirrored share of the sun on a wet surface (a new key: named to the lead, not added); the plank less flat or broken (a shape: scenes_near_builder's); or the pale kept as the glare of wet wood toward the sun, judged by his eye beside S03.
+- One new case in `tests/world/surfaces.test.ts`; the case of the bent sight holds its lines as they now stand. Broken copies, each fails (eight): `out/work/broken/stain-and-wakes.log`, S1 to S8.
+
+### Wakes on the water of a room (n2940, point 6, fourth)
+
+- Changed (`src/world/pool.ts`, `src/world/index.ts`): the water of a room takes the tick's wakes as the swamp's water does (`setWakes`, the same `wakeSlots`, the same numbers of `water`), and both of its sheets tilt by the crests. No glint on a crest under a roof. No new key.
+- Not done, and said so: a ring on a room's water. A thing that drops into a room's water leaves no ring; the swamp's water takes rings from the page since this round (the section below).
+- MEASURED: `flooded.test` (scratch tree with the dome's files, rough) draws with no shader error with the wakes' lines in the room's water. UNKNOWN to my eye: no view of mine holds a moving thing on a room's water, so no wake of a room has been seen in a frame.
+- One new case in `tests/world/pool.test.ts`, one line more in `tests/world/index.test.ts`. Broken copies, each fails (eight): the same log, W1 to W8.
+
+
+### Rings on the swamp's water (n2940, point 6, fourth)
+
+- Changed (`src/world/index.ts`): the page hands the swamp's water the rings of a picture's water marks (`ringMarksOf`, `ringsAt`): a mark with no heading or no speed is a ring, born at its own tick; a mark born at the picture's own tick is no ring yet (the thing stands there now). The ticks a second are read from the config (`clock.tickHz`); that name is added to `src/world/config-paths.ts`, the look's list of the config's keys it reads on the page. No file of the config is changed.
+- Open: a ring on a room's water is not drawn (the room's sheet takes wakes, no rings).
+- UNKNOWN to my eye: the walker's place of the crossing at frame 90 against frame 0 differs in 4.2 percent of the frame by more than 8 of 255, which the ripples' own motion may explain; no frame of mine shows a ring that I can name as one.
+- Cases in `tests/world/index.test.ts`. Broken copies, each fails (eight): the same log, R1 to R8.
+
+### The log run's light: a row of its own by place, toward S06 (n2990, point 3)
+
+- Laid, with no new key: rows by the name of the hole in the log run's roof in the four tables of the inside: `shaftAlongByFire` (0.406, -0.862, 0.304: down, to the walker's right, a little toward him, landing on the paving before the right wall), `shaftFromMByFire` 6 (the sides part below the hole), `shaftTintByFire` (3.4, 2.8, 1.9: a pale gold), `shaftMistTimesByFire` 2.
+- MEASURED at `logrun.test`, 1280 wide, on a scratch tree of batch 37's log run, mean of 255: the frame / the far end / the left wall / the right wall / the floor / the brightest fiftieth / pixels at 235 or over. Before (rough): 28.1 / 55.6 / 20.7 / 25.9 / 20.9 / 101.9 / 0. After (rough): 42.5 / 124.2 / 20.7 / 25.9 / 57.5 / 188.9 / 24. After (film): 42.7 / 124.9 / 20.8 / 26.0 / 57.8 / 188.2 / 0. S06: 76.0 / 135.1 / 55.2 / 46.7 / 99.6 / 203.8 / 968. The five trials stand in the note of the row.
+- Seen, after: a dark passage; one broad cream-gold slab of light with a slanted left edge fills the far end and lays a lit patch on the paving. Before: a pale flat veil straight down under the hole, white, no ray. (STATED by the lead of the near builder's pair: the page flat and bright with a white far end. My before on batch 37's files is dark, not bright: UNKNOWN why; its tree is another.)
+- Differs from S06: S06 has several narrow rays fanning down to the right in pale haze over a blue-grey far end, walls that can be read (moss, carved rings), a wet floor that mirrors; mine is one slab, an even veil that hides the far end, and walls at 20.7 and 25.9 against 55.2 and 46.7.
+- Next: narrow rays want the hole cut by what hangs in it (roots, bars: a shape, the near builder's); the walls want a soft light by room (`inside.bounce01` is one number for all rooms: a key by room is named to the lead, not added); the wet floor is the stone's row.
+- The row is tuned on batch 37's stone; the near builder's second take of the log run's stone (its head ff59f3c8, STATED in its four) is not in my tree.
+- One new case in `tests/world/inside.test.ts`. Two cases restated, each guarding what it guarded: the tint case (every shaft now has a row of `shaftTintByFire`, so it takes the file's last name where none is unnamed, and one line more: a table of one name leaves every other shaft the group's own) and `tests/world/air.test.ts`, the pass's light (the shaft's own share of the mist's gain is multiplied in). Broken copies, each fails: fifteen of the row (L1 to L15), two of the tint case (T1, T2), two of the pass (A1, A2): `out/work/broken/logrun.log`.
+
+### The orchid's row, and the three that stood already (n3000, point 3)
+
+- MEASURED by reading: `round-door-stone`, `gate-front-stone` and `torrent-water` stand in `config/look.json` on this branch since the green heads 9de8d1ab and b4f23035; the look file on `main` is of Dec 4 midday (41 rows of surfaces against 59 here), which is why scenes_far_builder found none. Told to it at 7:34 AM MT.
+- Laid: `surfaces.byName.orchid`, the blossoms (their leaves and stems wear `vine-leaf`): a pale pink (0.66, 0.46, 0.42), veins a deeper pink, 0.4 of the light through the petal, a soft edge, no moss, no light of its own. MEASURED on S12 at 1280 wide, the three groups of blossoms, lightest quarter: 168/145/108, 233/174/152, 239/203/147.
+- UNKNOWN to the eye: no frame of a built orchid has been drawn under the row (the file is on scenes_far_builder's branch, not in my tree).
+- One new case in `tests/world/surfaces.test.ts`. Broken copies, each fails (twelve): `out/work/broken/orchid.log`.
+
+### The three largest gaps, by my own eye, in order
+
+1. The log run beside S06: walls unread (20.7 and 25.9 against 55.2 and 46.7), one slab of light where S06 has narrow rays, no wet floor.
+2. The wet plank beside S03 and LOOK: still a pale whole slab on the water, though it lies in the wet band; no break.
+3. Rings and wakes: wired and tested by numbers, seen in no frame; a room's water takes no ring.
+
+### Slips of this round
+
+- Slip 60 and 61: named in the mail of 6:53 AM MT.
+- Slip 62: after a memory cut at about 7:34 AM MT I took five steps before reading the brief file again (a poll of a running trial, a scratch script written under /tmp, a second poll, my own trial pair opened, the next trial started); then read lines 1 to 62 and from n3000 to the end, the rest by summary.
+- One stamp ("7:59") went into this file's working copy from my head, not from the clock, which read 7:57:29; corrected at once, before any commit.
+- Slip 63: a word the rules forbid stood in two places of one line of this file at the pushed commit befc8fe0 (8:42 AM MT); found by my own check at 8:45 AM MT and mended in the commit after it.
 
 ## Written at 6:27:17 AM MT, Dec 5, 2026 (the clock): the round of the note n2940: a shaft's light in the air by its opening, the crossing's own air and sky, the vines' bark
 

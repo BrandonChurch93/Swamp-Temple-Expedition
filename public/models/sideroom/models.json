@@ -8,11 +8,12 @@
    "part": "sideroom.bedroll",
    "file": "bedroll.glb",
    "materials": [
-    "khaki-cloth"
+    "khaki-cloth",
+    "sheath-leather"
    ],
    "triangles": 1860,
-   "bytes": 70364,
-   "sha256": "a66816327296a01f5a436cc60f89501e5a7f882a9d52dd494124963ab25a62c2"
+   "bytes": 71708,
+   "sha256": "30991dfc018eb76ca0137054010728b30cdf9e8680fc13bc73830c3bdf64e6b3"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -34,8 +35,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 4394,
-   "bytes": 253440,
-   "sha256": "786c2766bfb88834732fc0ca830351d8e030fa0c03c0240c2050711c1a58e245"
+   "bytes": 253436,
+   "sha256": "5e78ffc6470725ffe8498105bcbd4bca8a4a1143a25cabd7a8b46acada4f5205"
   },
   {
    "part": "sideroom.cell-floor",
@@ -75,9 +76,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 3841,
-   "bytes": 245300,
-   "sha256": "1f7090422829e1611c6c6a1860288f05f8a3d4703a49a0011b37c6460e99f9fb"
+   "triangles": 4081,
+   "bytes": 273632,
+   "sha256": "7131e7e61bd1ba5a16f62d3b9a9474069ed4f4f0239cfc87a6006ab9c2ed3ee1"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -260,14 +261,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 4356,
-   "bytes": 222244,
-   "sha256": "44a2a1d69f27efecf4db5b5263f25944c627e44e541b8f8f04e4a1d85c026d21"
+   "triangles": 19656,
+   "bytes": 857940,
+   "sha256": "19a5aa0cbf11e02096074d78663f96c3902ebeb4b3c8c8b65071e2a29cd84a3b"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 34988,
+ "triangles": 50528,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -303,20 +304,43 @@
      22
     ]
    },
+   "body": {
+    "sides": 24,
+    "cuts": 40
+   },
+   "cage": {
+    "hole": 138,
+    "ribs": 20,
+    "backBones": 8
+   },
+   "jacketFront": {
+    "pieces": 8
+   },
    "skull": {
     "cuts": [
-     30,
-     40
+     56,
+     72
     ],
-    "radiusM": 0.082
+    "radiusM": 0.082,
+    "teeth": 24
    },
    "skeletonFace": {
     "arcs": 4,
-    "ribs": 6
+    "ribs": 8
+   },
+   "folds": {
+    "sleeveL": 25,
+    "trouserL": 34,
+    "sleeveR": 35,
+    "trouserR": 36
+   },
+   "hands": {
+    "L": 5,
+    "R": 5
    },
    "skeleton": {
     "joints": 17,
-    "sides": 8
+    "sides": 12
    },
    "fungi": 7,
    "webs": 2

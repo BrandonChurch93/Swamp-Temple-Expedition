@@ -28,7 +28,24 @@ describe('the cameras of the judged views', () => {
       const found = findViewCamera(view, CONFIG, LAYOUT);
       if (found.ok && found.how === 'layout') {
         withOne += 1;
-        expect(cameras[view], view).toEqual({ key: CONFIG.views[view].beside, area: found.area, p: found.camera.p, lookAt: found.camera.look_at, vfovDeg: found.camera.vfov_deg });
+        const back = CONFIG.views[view].setBackM;
+        if (back === undefined) expect(cameras[view], view).toEqual({ key: CONFIG.views[view].beside, area: found.area, p: found.camera.p, lookAt: found.camera.look_at, vfovDeg: found.camera.vfov_deg });
+        else {
+          // A view whose eye is set back: the same point looked at and the same height of view, the place on the
+          // layout's own line of sight, that many metres further from the point, and still inside its area.
+          const { p, lookAt, ...rest } = cameras[view];
+          expect(rest, view).toEqual({ key: CONFIG.views[view].beside, area: found.area, vfovDeg: found.camera.vfov_deg, setBackM: back });
+          expect(lookAt, view).toEqual(found.camera.look_at);
+          const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+          expect(back, view).toBeGreaterThan(0);
+          expect(far(p, found.camera.p), view).toBeCloseTo(back, 9);
+          expect(far(p, lookAt), view).toBeCloseTo(far(found.camera.p, lookAt) + back, 9);
+          const { bounds } = LAYOUT.areas.find((area) => String(area.id) === found.area);
+          for (const axis of [0, 1, 2]) {
+            expect(p[axis], `${view}, axis ${axis}`).toBeGreaterThan(bounds.min[axis]);
+            expect(p[axis], `${view}, axis ${axis}`).toBeLessThan(bounds.max[axis]);
+          }
+        }
       } else {
         expect(cameras[view], view).toBeUndefined();
       }
@@ -40,6 +57,34 @@ describe('the cameras of the judged views', () => {
     const judged = Object.entries(CONFIG.views).filter(([, view]) => view.unit === sample && CONFIG.keys[view.beside]).map(([name]) => name);
     expect(judged.length).toBeGreaterThan(1);
     for (const view of judged) expect(cameras[view], view).toBeDefined();
+  });
+
+  it('stand back by `setBackM` on the layout\'s own line of sight where a view asks for it, look at the same point, and say why where the value is no number of metres above 0', () => {
+    const [view] = Object.entries(CONFIG.views).find(([name, v]) => CONFIG.keys[v.beside] && v.setBackM === undefined && viewCameras(CONFIG, LAYOUT).cameras[name]);
+    const own = viewCameras(CONFIG, LAYOUT).cameras[view];
+    const copy = (value) => JSON.parse(JSON.stringify(value));
+    const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    for (const metres of [0.25, 1.5]) {
+      const asked = copy(CONFIG);
+      asked.views[view].setBackM = metres;
+      const read = viewCameras(asked, LAYOUT);
+      expect(read.without).toEqual({});
+      const { p, lookAt, vfovDeg, setBackM } = read.cameras[view];
+      expect(setBackM).toBe(metres);
+      expect(lookAt).toEqual(own.lookAt);
+      expect(vfovDeg).toBe(own.vfovDeg);
+      expect(far(p, own.p)).toBeCloseTo(metres, 9);
+      expect(far(p, lookAt)).toBeCloseTo(far(own.p, lookAt) + metres, 9);
+    }
+    for (const bad of [0, -1, '1', null, Number.NaN]) {
+      const asked = copy(CONFIG);
+      asked.views[view].setBackM = bad;
+      const read = viewCameras(asked, LAYOUT);
+      expect(read.cameras[view], String(bad)).toBeUndefined();
+      expect(read.without[view], String(bad)).toMatch(/setBackM/);
+    }
+    // Asked of nothing, nothing moves.
+    expect(own.setBackM).toBeUndefined();
   });
 
   it('say why a view that names a key has no camera: a key the config lacks, a picture no camera carries, a picture two carry, a camera with no point to look at', () => {
@@ -82,7 +127,10 @@ describe('the stills that sit beside a picture', () => {
     // the look sample's view beside the look pick; the stills beside none and the film are not among them.
     const [sample] = Object.entries(CONFIG.units).find(([, unit]) => unit.lookSample === true);
     expect(handsLeftOut).toContain(`${sample}.look`);
-    expect(handsLeftOut.filter((view) => view !== `${sample}.look`).every((view) => view.endsWith('.test'))).toBe(true);
+    // Each other one is a view of its own unit, named after it: `<unit>.test` at the unit's first picture, and
+    // `<unit>.<another word>` where the unit has a second picture with a camera of its own in the layout.
+    for (const view of handsLeftOut.filter((name) => name !== `${sample}.look`)) expect(view.startsWith(`${CONFIG.views[view].unit}.`), view).toBe(true);
+    for (const unit of new Set(handsLeftOut.map((view) => CONFIG.views[view].unit))) expect(handsLeftOut, unit).toContain(`${unit}.test`);
     const none = names.filter((view) => besideOf(view) === 'none');
     const film = names.filter((view) => besideOf(view) === undefined);
     expect(none.length).toBeGreaterThan(0);
@@ -212,6 +260,47 @@ describe('the places of the stills beside no picture', () => {
     for (const [beside, walker] of Object.entries(own.pairs)) expect(own.states[beside], `${beside} and ${walker}`).toEqual(own.states[walker]);
   });
 
+  it('take a place from the layout by its names: `pathStop` an area and a stop of its path, `lookAtSolid` an area and a solid\'s centre, the numbers the layout has and none written twice; and say why where a name finds nothing', () => {
+    const copy = (value) => JSON.parse(JSON.stringify(value));
+    const area = LAYOUT.areas.find((a) => (a.path ?? []).length > 1 && (a.solids ?? []).some((solid) => (a.solids ?? []).filter((other) => other.name === solid.name).length === 1));
+    const solid = area.solids.find((one) => area.solids.filter((other) => other.name === one.name).length === 1);
+    const twice = copy(LAYOUT);
+    const twin = twice.areas.find((a) => a.id === area.id);
+    twin.solids.push(copy(solid));
+    const [view] = Object.entries(CONFIG.views).find(([, v]) => v.beside === 'none' && v.place?.ofView === undefined && v.place !== undefined) ?? Object.entries(CONFIG.views).find(([, v]) => v.beside === 'none');
+    const asked = (place) => { const config = copy(CONFIG); config.views[view].place = place; return config; };
+    const last = area.path[area.path.length - 1].p;
+    const first = area.path[0].p;
+    const byName = { pathStop: { area: area.id, stop: 'last' }, lookAtSolid: { area: area.id, name: solid.name } };
+    expect(viewCameras(asked(byName), LAYOUT).places[view]).toEqual({ at: [last[0], last[2]], look: { point: solid.centre } });
+    expect(viewCameras(asked({ pathStop: { area: area.id, stop: 0 } }), LAYOUT).places[view]).toEqual({ at: [first[0], first[2]], look: null });
+    expect(viewCameras(asked({ lookAtSolid: byName.lookAtSolid }), LAYOUT).places[view]).toEqual({ at: null, look: { point: solid.centre } });
+    // One of the two by name, the other by its numbers.
+    expect(viewCameras(asked({ p: [1, 2], lookAtSolid: byName.lookAtSolid }), LAYOUT).places[view]).toEqual({ at: [1, 2], look: { point: solid.centre } });
+    expect(viewCameras(asked({ pathStop: byName.pathStop, lookAt: [1, 2, 3] }), LAYOUT).places[view]).toEqual({ at: [last[0], last[2]], look: { point: [1, 2, 3] } });
+    const why = (place, layout = LAYOUT) => { const read = viewCameras(asked(place), layout); expect(read.places[view]).toBeUndefined(); return read.placesWithout[view]; };
+    expect(why({ pathStop: byName.pathStop, p: [1, 2] })).toMatch(/`pathStop` together with `p`/);
+    expect(why({ lookAtSolid: byName.lookAtSolid, lookAt: [1, 2, 3] })).toMatch(/`lookAtSolid` together with `lookAt`/);
+    expect(why({ pathStop: 'last' })).toMatch(/no object with an area and a stop/);
+    expect(why({ pathStop: { area: 'no such area', stop: 0 } })).toMatch(/which the layout does not have/);
+    for (const stop of [area.path.length, -1, 0.5, 'first', undefined]) expect(why({ pathStop: { area: area.id, stop } }), String(stop)).toMatch(/which that path does not have/);
+    expect(why({ lookAtSolid: { area: area.id } })).toMatch(/no object with an area and a name/);
+    expect(why({ lookAtSolid: { area: 'no such area', name: solid.name } })).toMatch(/which the layout does not have/);
+    expect(why({ lookAtSolid: { area: area.id, name: 'no such solid' } })).toMatch(/0 solids of that area have the name/);
+    expect(why({ lookAtSolid: byName.lookAtSolid }, twice)).toMatch(/2 solids of that area have the name/);
+    // Every place of the config that names the layout finds what it names, and where the view's own words carry
+    // the path point for `npm run world` (tools/lib/world-core.mjs), they carry the numbers of that stop.
+    for (const [name, described] of Object.entries(CONFIG.views)) {
+      const stop = described.place?.pathStop;
+      if (stop === undefined) continue;
+      const path = LAYOUT.areas.find((a) => String(a.id) === String(stop.area)).path;
+      const stood = path[stop.stop === 'last' ? path.length - 1 : stop.stop].p;
+      expect(viewCameras(CONFIG, LAYOUT).places[name].at, name).toEqual([stood[0], stood[2]]);
+      const words = String(described.camera).match(/world\/layout\.json: the path point \[([^\]]+)\]/);
+      if (words) expect(words[1].split(',').map((n) => Number(n.trim())), name).toEqual(stood);
+    }
+  });
+
   it('say why a place cannot be read: on a view beside a picture, of a view without a camera, with both ways at once, with numbers that are none, with nothing in it', () => {
     const odd = copy(CONFIG);
     for (const described of Object.values(odd.views)) delete described.place;
@@ -228,7 +317,7 @@ describe('the places of the stills beside no picture', () => {
     expect(places).toEqual({});
     expect(placesWithout[beside]).toMatch(/drawn from a camera of the layout, beside its picture/);
     expect(placesWithout[a]).toMatch(/has no camera of the layout/);
-    expect(placesWithout[b]).toMatch(/`ofView` together with `p` or `lookAt`/);
+    expect(placesWithout[b]).toMatch(/`ofView` together with `p`, `pathStop`, `lookAt` or `lookAtSolid`/);
     expect(placesWithout[c]).toMatch(/not two numbers, x and z/);
     expect(placesWithout[d]).toMatch(/not three numbers/);
     expect(placesWithout[e]).toMatch(/names neither/);

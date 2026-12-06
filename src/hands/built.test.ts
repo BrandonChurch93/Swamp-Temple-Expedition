@@ -15,7 +15,7 @@ import type { ToolPlace, ToolRow } from '../walk/types.ts';
 import { readLook } from '../world/look.ts';
 import { sheetsOf } from '../world/maps.ts';
 import { surfaceMaterial, surfaceNames } from '../world/surfaces.ts';
-import { bladePose, hasFile, lightPose, sheathPose, thingBox, thingFile, thingMaterials, thingRing, type BuiltThing } from './built.ts';
+import { beltHookPose, bladePose, hangRiseM, hasFile, lightPose, sheathPose, thingBox, thingFile, thingMaterials, thingRing, type BuiltThing } from './built.ts';
 import { drawing, partOf } from './draw.ts';
 import { HANDS, buildOf } from './numbers.ts';
 import { bodyOf, foundPose, gripPoint, isRound, kindOf, postHook, ridePoint, ridePose, sizeOf, topOfThing, type PostHook } from './places.ts';
@@ -38,7 +38,7 @@ const tools = record.tools as unknown as {
   sheets: Record<string, { bytes: number; sha256: string }>;
   table: { bytes: number; sha256: string; file: string };
   more: { branch: string; commit: string; things: string[] };
-  record: Record<string, { boxM: number[]; figure?: { boxM: number[]; ears: number; rings: number; limbs: number }; carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; pitDeepM: number; lugFromM: number; lugHighM: number; lugHalfWideM: number } }>;
+  record: Record<string, { boxM: number[]; figure?: { boxM: number[]; ears: number; rings: number; limbs: number }; carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; rollHighM?: number; pitDeepM: number; lugFromM: number; lugHighM: number; lugHalfWideM: number } }>;
 };
 const sha = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 const toolOf = (w: Walk, kind: 'blade' | 'light'): ToolRow => w.world.table.tools.find((t) => kindOf(w.world, t.id) === kind) as ToolRow;
@@ -202,9 +202,17 @@ describe('the built things the hands hold', () => {
     }
     // Every row of the table is worn by a thing, and every sheet of the record is a row's.
     // (The hands' own row, the sheet of their skin, lies in the same table: ./rig.test.ts holds it.)
-    const ofThings = Object.keys(table.maps).filter((name) => name !== (record as unknown as { skinSheet?: { material: string } }).skinSheet?.material);
+    // A plain thing's own sheet (the stone disc's, the idol's) lies there as well, its row marked with the thing it is of: the test of the plain things below holds it.
+    const rows = table.maps as Record<string, { sizePx: number; of?: string }>;
+    const skin = (record as unknown as { skinSheet?: { material: string } }).skinSheet?.material;
+    const ofThings = Object.keys(rows).filter((name) => name !== skin && rows[name].of === undefined);
+    const ofPlain = Object.keys(rows).filter((name) => name !== skin && rows[name].of !== undefined);
     expect([...sheeted].sort()).toEqual(ofThings.sort());
-    expect(Object.keys(tools.sheets).sort()).toEqual(ofThings.map((name) => sheetsOf(table, name)?.colour).sort());
+    // A sheet that stands under a file's own name alone (the post hook's dark iron: the name of its material holds the
+    // lantern's sheet in `maps`) is of the record as well. The hands' own files are ./rig.test.ts's.
+    const byFile = ((table as unknown as { mapsByFile?: Record<string, Record<string, { colour?: string }>> }).mapsByFile ?? {});
+    const ofFiles = Object.values(byFile).flatMap((own) => Object.entries(own)).filter(([name, row]) => name !== skin && row.colour !== undefined && row.colour !== sheetsOf(table, name)?.colour).map(([, row]) => row.colour);
+    expect(Object.keys(tools.sheets).sort()).toEqual([...[...ofThings, ...ofPlain].map((name) => sheetsOf(table, name)?.colour), ...ofFiles].sort());
     // What the look does with a name it does not know: no surface is made, and the name is said. So no file of the hands may wear one.
     const strange = `${[...worn][0]}-of-no-look`;
     expect(known).not.toContain(strange);
@@ -261,8 +269,11 @@ describe('the built things the hands hold', () => {
         if (tool === lantern) {
           expect(drawn.file).toBe(thingFile(w.world, 'light'));
           expect(drawn.pose).toEqual(lightPose(w.world, thing.pose));
-          // Its top is the point a hand closes on, and the top the walk reckons; it stands upright as the thing does.
-          expect(drawn.pose.p).toEqual(gripPoint(w.world, tool, thing.pose));
+          // Its top is the point a hand closes on, and the top the walk reckons; it stands upright as the thing does. Where it hangs
+          // on the post's hook as it was found, a hand closes on the place it hangs by, the rise of its bail over its top (./places.ts, gripPoint).
+          const closesOn = gripPoint(w.world, tool, thing.pose);
+          expect([closesOn[0], closesOn[2]]).toEqual([drawn.pose.p[0], drawn.pose.p[2]]);
+          if (place === 'found') expect(closesOn[1]).toBeCloseTo(drawn.pose.p[1] + hangRiseM(), 9); else expect(closesOn[1]).toBe(drawn.pose.p[1]);
           expect(drawn.pose.p[1]).toBeCloseTo(topOfThing(w.world, tool, thing.pose), 9);
           expect(drawn.pose.q).toEqual(thing.pose.q);
           if (place === 'down') expect(Math.min(...cornersAt('light', drawn.pose).map((c) => c[1]))).toBeCloseTo(floorAt(w.world.ground, thing.pose.p[0], thing.pose.p[2]) ?? slot.body.feet[1], 3);
@@ -342,10 +353,25 @@ describe('the built things the hands hold', () => {
       const parts = primitivesOf(bytes);
       expect([...new Set(parts.map((p) => p.material))]).toEqual(thingMaterials(hook));
       for (const material of thingMaterials(hook)) {
-        // A surface of the look, drawn as the look makes it: under the file's own name the table names no sheet for
-        // it, so the sheet another thing wears under the same material's name is not laid on the hook.
+        // A surface of the look. Under the file's own name the table names no sheet for it, or one colour sheet of
+        // the hook's own (the post hook's dark iron), of the record, a square of the size its row says, this file's
+        // faces inside it: so the sheet another thing wears under the same material's name is never laid on a hook.
         expect(known, `${hook}: ${material}`).toContain(material);
-        expect(sheetsOf(table, material, path), `${hook}: ${material}`).toBeNull();
+        const own = sheetsOf(table, material, path);
+        if (own === null) continue;
+        expect(own.colour, `${hook}: ${material}`).not.toBeNull();
+        expect([own.normal, own.height, own.alpha], `${hook}: ${material}`).toEqual([null, null, false]);
+        expect(own.colour, `${hook}: ${material}`).not.toBe(sheetsOf(table, material)?.colour);
+        expect(Object.keys(tools.sheets), `${hook}: ${material}`).toContain(own.colour);
+        const row = (table as unknown as { mapsByFile: Record<string, Record<string, { sizePx: number; of?: string }>> }).mapsByFile[path.slice(path.lastIndexOf('/') + 1)][material];
+        expect(row.of, `${hook}: ${material}`).toBe(hook);
+        const picture = readFileSync(resolve(folder, own.colour as string));
+        expect([...picture.subarray(0, PNG.length)]).toEqual(PNG);
+        expect(pngSize(picture), `${hook}: ${material}`).toEqual([row.sizePx, row.sizePx]);
+        for (const part of parts.filter((p) => p.material === material)) {
+          expect(part.placesMin, `${hook}: ${material}`).not.toBeNull();
+          for (const v of [...(part.placesMin as number[]), ...(part.placesMax as number[])]) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(1); }
+        }
       }
       points[hook] = pointsOf(bytes);
       expect(points[hook].length).toBeGreaterThan(0);
@@ -370,12 +396,20 @@ describe('the built things the hands hold', () => {
     }
     expect(belt.max[1] - belt.min[1]).toBeGreaterThan(n.beltHookM[1] * 0.9);
     expect(belt.max[0] - belt.min[0]).toBeGreaterThan(n.beltHookM[0] / 2);
-    // Where the lantern rides, the top of its ring stands inside the hook's box, between the hook's lowest point and its top.
+    // Where the lantern rides, the top of its ring stands inside the hook's box, between the hook's lowest point and its top:
+    // the hook is drawn over the riding place by the rise of the lantern's bail, and the lantern's body keeps its place
+    // (the lead's note n3030 of Dec 5, 2026, point 2).
     const body = bodyOf(w.state.walker);
     const ride = ridePoint(w.world, light, body) as Vec3;
     const riding = lightPose(w.world, ridePose(w.world, light, body) as Pose);
-    expect(riding.p[1] + ringTop).toBeGreaterThan(ride[1] + belt.min[1]);
-    expect(riding.p[1] + ringTop).toBeLessThan(ride[1] + belt.max[1]);
+    const beltAt = beltHookPose(ride, body.yawDeg);
+    expect(beltAt.p).toEqual([ride[0], ride[1] + hangRiseM(), ride[2]]);
+    expect(riding.p[1]).toBeCloseTo(ride[1] - n.beltHookM[1] / 2, 9);
+    expect(riding.p[1] + ringTop).toBeGreaterThan(beltAt.p[1] + belt.min[1]);
+    expect(riding.p[1] + ringTop).toBeLessThan(beltAt.p[1] + belt.max[1]);
+    // The bail's rise is what its eye stands over where the ring alone stood: the ring's top stood less than its own breadth over the lantern's top.
+    expect(ringTop - hangRiseM()).toBeGreaterThan(0);
+    expect(ringTop - hangRiseM()).toBeLessThan(ring.outerM);
 
     // The post's hook (the lead's note n2560, point 2, Dec 4, 2026): a short stout forged hook lying flat down the
     // post's face, an eye with a nail at its top, its foot bent out and up; the lantern hangs in its crook, as
@@ -440,7 +474,7 @@ describe('the built things the hands hold', () => {
     expect(barHalfAcross * 2).toBeLessThan(ring.innerM);
     // Each hook is drawn at its box's place: the belt's at the riding place when the lantern rides or is in a hand, the post's at the place of ./places.ts.
     const list = drawing.draw(placed(w, light, 'rides'), 0, w.world);
-    expect(modelsOf(list, partOf('beltHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'beltHook'), { p: ride, q: quatOfYaw(body.yawDeg) }]]);
+    expect(modelsOf(list, partOf('beltHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'beltHook'), beltAt]]);
     expect(modelsOf(list, partOf('postHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'postHook'), { p: hook.centre, q: quatOfYaw(hook.turnYDeg) }]]);
     expect(faultsOf(list, units)).toEqual([]);
   });
@@ -471,7 +505,27 @@ describe('the built things the hands hold', () => {
       expect([...new Set(primitivesOf(bytes).map((p) => p.material))]).toEqual(thingMaterials(tool.id));
       for (const material of thingMaterials(tool.id)) {
         expect(known, `${tool.id}: ${material}`).toContain(material);
-        expect(sheetsOf(table, material, path), `${tool.id}: ${material}`).toBeNull();
+        // A plain thing wears the look's own surface, or a colour sheet of its own (the lead's note n2940, point 5: the
+        // stone's pattern is the maker's, how dark it stands the look's). Its own, and no other thing's: the row stands
+        // under the file's own name and under the material's, marked with this thing; the sheet is a square picture of
+        // the size its row says, in the record; this file's faces lie inside its one square, and no other file of the
+        // table wears the material.
+        const own = sheetsOf(table, material, path);
+        if (own === null) continue;
+        expect(own.colour, `${tool.id}: ${material}`).not.toBeNull();
+        expect([own.normal, own.height, own.alpha], `${tool.id}: ${material}`).toEqual([null, null, false]);
+        expect(sheetsOf(table, material)?.colour, `${tool.id}: ${material}`).toBe(own.colour);
+        const row = (table.maps as Record<string, { sizePx: number; of?: string }>)[material];
+        expect(row.of, `${tool.id}: ${material}`).toBe(tool.id);
+        const picture = readFileSync(resolve(folder, own.colour as string));
+        expect([...picture.subarray(0, PNG.length)]).toEqual(PNG);
+        expect(pngSize(picture), `${tool.id}: ${material}`).toEqual([row.sizePx, row.sizePx]);
+        expect(Object.keys(tools.sheets), `${tool.id}: ${material}`).toContain(own.colour);
+        for (const part of primitivesOf(bytes).filter((p) => p.material === material)) {
+          expect(part.placesMin, `${tool.id}: ${material}`).not.toBeNull();
+          for (const v of [...(part.placesMin as number[]), ...(part.placesMax as number[])]) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(1); }
+        }
+        expect((table.parts as unknown as { thing: string; materials: string[] }[]).filter((part) => part.materials.includes(material)).map((part) => part.thing), `${tool.id}: ${material}`).toEqual([tool.id]);
       }
       const size = sizeOf(w.world, tool);
       const points = pointsOf(bytes);
@@ -535,7 +589,12 @@ describe('the built things the hands hold', () => {
       expect(Math.max(...points.filter((p) => out(p) < carved.bodyRadiusM / 10).map((p) => p[1]))).toBeCloseTo(size[1] / 2, 4);
       expect(carved.faceM).toBeLessThan(size[1] / 2);
       const face = points.filter((p) => p[1] > 0 && out(p) > carved.bodyRadiusM * 0.3 && out(p) < Math.min(carved.bodyRadiusM * 0.85, carved.lugFromM));
-      expect(Math.max(...face.map((p) => p[1]))).toBeLessThanOrEqual(carved.faceM + 1e-5);
+      // The rolls: round bands that stand over the face between the grooves, no higher than the record says and under the lugs' tops.
+      const rollHighM = carved.rollHighM ?? 0;
+      expect(rollHighM).toBeGreaterThanOrEqual(0);
+      expect(rollHighM).toBeLessThan(carved.lugHighM);
+      expect(Math.max(...face.map((p) => p[1]))).toBeLessThanOrEqual(carved.faceM + rollHighM + 1e-5);
+      if (rollHighM > 0) expect(Math.max(...face.map((p) => p[1]))).toBeGreaterThan(carved.faceM + rollHighM / 2);
       // The rings: cut under the face all the way round; the pits: deeper than a ring, each a run of its own, told
       // apart by half the angle from one pit to the next.
       expect(carved.rings).toBeGreaterThan(0);

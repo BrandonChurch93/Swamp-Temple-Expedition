@@ -13,6 +13,7 @@ import { builtModels, modelsFolder, type ModelTable } from '../boardwalk/models.
 import { ownParts, stairPart, stillStandIns } from '../standins.ts';
 import { UNIT } from './system.ts';
 import { MAPS_BY_FILE, sheetsOf } from '../../world/maps.ts';
+import { builtBefore } from '../causeway/sample/head.ts';
 
 /** The table of the folder as this file reads it: the sheets of the folder by material, and the rows for one file alone. */
 type SheetRow = { colour?: string | null; normal?: string | null; height?: string | null };
@@ -181,7 +182,14 @@ describe('the built way down off the broken end', () => {
     expect(tableFaults([...parts, `${UNIT}.no-thing-of-the-layout`], ownParts(sources, UNIT), laid)).not.toEqual([]);
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
     const models = list.filter((thing) => thing.is === 'model');
-    expect(models.map((thing) => thing.part).sort()).toEqual(parts);
+    // Beside the table's things the unit draws the fallen head left of the steps, which the causeway's sample folder hands in
+    // (the lead's note n2990, Dec 5, 2026, point 5): a thing the layout lays in this area, and not one of the table's.
+    const before = builtBefore(sources).map((model) => model.part);
+    expect(before).not.toEqual([]);
+    expect(before.filter((part) => !laid.includes(part) || parts.includes(part))).toEqual([]);
+    expect(models.map((thing) => thing.part).sort()).toEqual([...parts, ...before].sort());
+    // A broken copy, the drawing without the head: the table's things alone are not what is drawn.
+    expect(models.map((thing) => thing.part).sort()).not.toEqual(parts);
     expect(models.every((thing) => thing.unit === UNIT && thing.standIn === false)).toBe(true);
     expect(standInsOf(list).filter((thing) => models.some((model) => model.part === thing.part))).toEqual([]);
     // The sheets of a file are those of the table a unit names for the file's folder (src/world/maps.ts): the other table beside this one.

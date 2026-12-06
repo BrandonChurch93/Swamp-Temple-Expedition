@@ -1,3 +1,321 @@
+# The hands: report at the limit of the lead's note n3030
+
+Written 1:05 PM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for the note n3010 stands below; the reports before it stand as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The four on `615c3f2c` is red by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since main holds the desktop reach at 0.75; that test is green with the engine's 0.9. Since the four before it the lantern has its tall wire bail, the idol stands as one mass with its arm from the back, and the disc has a round boss with rolls on its face. The whole take is the same.
+
+## Branch and commits
+
+- `agent/hands`; the four ran alone on `615c3f2cd45fbf0fbf9a3da0ac9b3996c96acce4`, 12:33:55 to 1:04:46 PM MT; this report's lines lie on top of it.
+- Over `bfcbc677` it holds `facd1452` (the lantern's tall wire bail, the lead's note n3030, point 2), a merge of main (`460dc850`, main `a67ecfde`), `af26383d` (the idol as one mass, its arm from the back, a quieter grain; the disc's boss a round dome, its face in rolls) and a merge of main (`615c3f2c`, main `ca2e0313`). Both merges brought the kit's progress and clock texts alone.
+- The bake's scripts and tables lie on `agent/hands-bake` (`39dec104`, `dd15defa`, `d01d2de1`, `2a10597d`, `f3e63c4c`). No line of `config/` is changed. No kept frame and no kept sum is changed.
+
+## The four
+
+- Red by `tests/scenes/hands-on-desk.test.ts` alone (its one case, from a desktop): 203 test files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,776.46 s; build exit 0; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc exit 0. 2,812 MB free at its start, 2,815 MB at its end.
+- `tests/scenes/hands-on-desk.test.ts` alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 8.65 s, at 1:05 PM MT. The head goes as a pair with the engine's `fd3d85b3` (`agent/core-state`), as the lead's note n3030, point 3, has it for the heads before.
+- The logs are kept under `out/work/hands/logs-kept/` (git ignores them).
+
+## After the four
+
+- The lantern's tin darker, its rust less and duller (the bake's `ef8b9d77`; `public/models/hands/lantern-tin.colour.png` alone changes, the lantern's file not a byte). Beside the landing's picture the tin stood rust-orange in broad patches. The four has not run on it. Measured on it: the whole take the same, byte for byte (1:18 PM MT); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0 (1:16 PM MT).
+- Its looks, `out/look/hands-lantern-on-the-post-from-his-eyes-film.png` and `out/look/hands-lantern-bail-held-near-film.png`: the tin reads dark grey with a green cast on the cap, the foot no longer orange. Largest gaps beside the landing's picture: (1) the post's hook, a straight pale bar that reads as wood with its eye far up the post; (2) the tin's green cast and its even dull face, where the picture's steel is cold grey with bright worn edges; (3) the bail's arch, broad and round where the picture's runs up narrow.
+- A line of this report corrected: under Open, the post's hook. A hook's row under `mapsByFile` in `public/models/hands/models.json` names no sheet for each material the hook wears (the hand-in writes it, and `src/hands/built.test.ts` holds it), so the hook can wear the name of the lantern's tin and is drawn in the look's flat colour of that name; no sheet of the lantern is laid on it. What I wrote to the lead at 1:06 PM MT, that the name alone would bind the lantern's sheet, was wrong.
+- Written 1:31 PM MT, Dec 5 (the lead's note n3040, point 3: what is furthest from the approved picture first; that is the idol). The bake's `edaf5077`: the idol's fifteenth form (the limbs squarer in their sections, the arm broader and nearer the body) and the post's hook named in the lantern's tin, its bar stouter and rounder (ask B(a) of the mail of 12:35 PM MT, taken by the lead's note n3040: what is left of B as recommended). The four has not run on it. Measured: the whole take the same, byte for byte (1:30 PM MT; 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0.
+- Its looks, `out/look/hands-idol-left-quarter-film.png` beside T-D and `out/look/hands-lantern-on-the-post-from-his-eyes-film.png` beside the landing's picture. The idol's three largest gaps: (1) it still reads as a body with limbs laid on it as proud blocks, each with its own ends and dark seams, the arm a square beam bent at the elbow, where T-D is one stone with its limbs cut on it; (2) it is squat and upright, as its solid in the layout is nearly a cube, where T-D's back is one tall round hunch with the head bowed low before it; (3) the stone is an even green with dark veins, without T-D's chalky grey tops, brown hollows and wet polish. The hook's three largest gaps: (1) the bar still reads pale tan in the lantern's own light, where the picture's is dark rust-brown iron: the name alone did not darken it enough, and a sheet of its own is the way left; (2) it stands as a straight bar from the bail up to a point, where the picture's is a J crook the bail hangs in, its shank against the post; (3) no flat pad with a bolt head at its top.
+- Written 1:44 PM MT, Dec 5: the idol as one stone (the bake's `583d0d72`; the table `idol`, its key `oneStone`): the closed forms are filled into cells and drawn as one skin, softened, thinned to 14,000 triangles and fitted back to the box the forms stood in. Measured: `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0 (1:43 PM MT). The whole take is NOT measured on this head (the idol's file and its sheet alone change; no number the performer reads); the four has not run on it. Its look, `out/look/hands-idol-left-quarter-film.png`, beside T-D: the seams and the limbs' own ends are gone, and it reads as one stone. Three largest gaps: (1) the softening took too much: the legs stand as soft lumps without planes and the rings on the head's sides melted away; (2) the arm stands off the side as the arm of a chair (out, down, forward), where T-D's upper arm is one slab that slants from the shoulder down and forward to the elbow; (3) squat and upright, an even green without chalky tops, brown hollows or wet polish, as before.
+- Written 1:58 PM MT, Dec 5: the one stone's third pass (the bake's `480face0`; a second pass, `aa3c06f4`, was viewed and not handed in on a commit of its own: finer cells, less softening, the rings on the head's sides laid onto the skin after, the upper arm one straight run). The arm rounder, thinner and nearer the middle; the hand, the thigh and the shin rounder; the seat's rings rounder; the chalky skin paler and far more of it on the faces that look up; more brown on the faces that look down. Measured: the whole take the same, byte for byte (1:57 PM MT; 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0. The four has not run on it. Its look, `out/look/hands-idol-left-quarter-film.png`, beside T-D: one stone with a round seat, its rings back, pale tops. Three largest gaps: (1) the arm still stands on the side with a flat top as the arm of a chair, and the hand ends as a blunt stub before the knee, where T-D's arm is one slab from the shoulder and its hand is folded over the knee; (2) squat and upright, as its solid in the layout is nearly a cube, where T-D's back is one tall round hunch with the head bowed low before it; (3) the pale tops read tan and the brown stains orange-red in the heart's warm light, where T-D's crust is cold grey and its hollows dull brown; no wet polish.
+- Written 2:02 PM MT, Dec 5: the one stone's fourth pass (the bake's `8d404e89`): the hand runs on and down over the knee's front; the brown stains darker and greyer. Measured: the whole take the same, byte for byte (2:05 PM MT; 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0. Its look, `out/look/hands-idol-left-quarter-film.png`, beside T-D: one stone with a round seat, the rings on the head, pale tops, the hand folded over the knee. Three largest gaps: (1) squat and upright, as its solid in the layout is nearly a cube (0.285 by 0.288 by 0.267 m), where T-D's figure is about half again as high as it is deep, its back one tall round hunch with the head bowed low before it; (2) the upper arm stands on the side with a flat top, as the arm of a chair, where T-D's is one slab that runs out of the shoulder's round; the legs are soft lumps where T-D's thigh and shin are two clear planes that meet in a crease; (3) the pale tops read tan in the heart's warm light where T-D's crust is cold grey-white with crisp lichen flecks, and the green has no wet polish.
+- A row of `ASSETS.md` mended in its words: the row of 1:58 PM MT said the post's hook was handed in again and named the table `postHook`; the hook's file did not change a byte in that hand-in. The row now names the idol and the disc alone.
+- Written 2:37 PM MT, Dec 5: the four ran alone on `deb4a77d2d2bbb0a02ce1cae68f68d79ade149e0` (the head of 2:02 PM MT with main `5efbdfc0` merged in, two files under `kit/` alone), 2:06:05 to 2:36:06 PM MT. Red by `tests/scenes/hands-on-desk.test.ts` alone (its one case, from a desktop): 203 test files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,734.59 s; build exit 0; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc exit 0. 2,741 MB free at its start, 2,695 MB at its end. That test alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 8.50 s, at 2:36 PM MT. The head goes as a pair with the engine's `fd3d85b3` (`agent/core-state`). The logs are kept under `out/work/hands/logs-kept/` (git ignores them). A merge of main (`4759d893`, two files under `kit/` alone) lies on top; the four has not run on it.
+- A line of this report corrected: the lines of 1:31 PM and 2:02 PM MT above say the idol is squat as its solid in the layout is nearly a cube, and that T-D's figure is about half again as high as deep. Looked at again beside T-D, unmarked, by eye (STATED, no measure): T-D's figure is about 1.2 times as high as it is deep, and the solid (0.285 by 0.288 by 0.267 m) gives 1.08. The solid is a small part of that gap; the form is most of it: the back does not rise as one tall round hunch and the head is not bowed low before it. No change of the solid is asked.
+- A trial, not on this head (1:32 to 1:36 PM MT, on `069bf96f`): `hands.build.postHookBelowTopM` set from 0.15 to 0.2 in the tree for the runs alone and taken out again (the lead's note n3040 says yes to the number; the brief's rule 5 keeps `config/` from a builder: both lines are named to the lead, and the number is left to be written in the batch that takes this head). With 0.2 the whole take keeps its 38,788 ticks; 547 inputs differ, the first at tick 1,523, the last at tick 2,092; sum `b8e69a86b741820e629fcfce20af732c6bf35c0999edd75e0e9d3b3e6654dad7`; build exit 0; `src/hands` 12 files, 72 tests green.
+- Written 2:56 PM MT, Dec 5: the one stone's sixth pass (the bake's `7fe1ae51`; a fifth, `0bd913b0`, with the hunch standing over a head hung lower by 0.22, was viewed and not handed in on a commit: the hunch stood over the head as a second block and buried the ears on the crown, where T-D's head is the figure's top). The back is raised to the crown's height, rounder and broader at the shoulders; the head, its ears and its rings lower by 0.05. The top of the figure's box in `src/hands/things.json` is 0.006 m lower by the hand-in (y 0.141 to 0.135 m in the file, so the figure is 0.282 m high where it was 0.288: the ears no longer stand over the crown's line). The four has not run on it. Measured: the whole take the same, byte for byte (2:56 PM MT; 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0. Its look, `out/look/hands-idol-left-quarter-film.png`, beside T-D: the back and the head rise as one hunched mass and the head no longer stands as a block on a lower lump. What it lost: the two ears on the crown are low swells now and the head's own outline behind is gone into the back. Three largest gaps: (1) the head and the back are one broad lump, where T-D's head is a clear block with a hollow at the neck, an ear on its crown and a face that looks down; (2) the upper arm stands on the side with a flat top as the arm of a chair, where T-D's is one slab out of the shoulder's round, and the legs are soft lumps where T-D's thigh and shin are two planes that meet in a crease; (3) the pale tops read tan in the heart's warm light where T-D's crust is cold grey-white with crisp flecks, and nothing is wet or polished.
+- Written 3:04 PM MT, Dec 5: the one stone's seventh pass (the bake's `8f5ec003`): the back's top stands behind the head, as high as the crown, so that a hollow lies at the neck and the two ears stand free on the crown again. The four has not run on it. Measured: the whole take the same, byte for byte (3:04 PM MT; 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0. Its look, `out/look/hands-idol-left-quarter-film.png`, beside T-D (T-D shows its figure from the side, the built look is a quarter from the left before it). Three largest gaps: (1) it is still a ball with a broad box of a head on it, where T-D's figure is tall, its back one long arc from the seat to the neck, its head a clear block whose face looks down; (2) the arm is short and stands on the side with a flat top as the arm of a chair, where T-D's is one long slab that slants from the shoulder across the whole body to the knee; the legs are soft lumps and the feet two pegs, where T-D's thigh and shin are broad planes that meet in a crease; (3) the pale tops read tan and the green olive in the heart's warm light, where T-D's is a cold grey-white crust with crisp flecks over a deep green that is polished and wet.
+
+- Written 3:36 PM MT, Dec 5: the four ran alone on `4ade7474df8959ffeb1766ed7b1ac248bf2000dc` (the one stone's seventh pass), 3:05:51 to 3:35:22 PM MT. Red by `tests/scenes/hands-on-desk.test.ts` alone (its one case, from a desktop): 203 test files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,706.83 s; build exit 0; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc exit 0. 2,667 MB free at its start, 2,666 MB at its end. That test alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 8.53 s (3:36 PM MT). It goes as a pair with the engine's head, as before.
+- A line of this report corrected: the lines above that give the idol's solid in the layout as 0.285 by 0.288 by 0.267 m gave the box of the built figure. The solid in `world/layout.json` is a cube, 0.3 m each way (read by code, 3:36 PM MT); the built figure stands inside it.
+- Written 3:54 PM MT, Dec 5: the one stone's eighth pass of the idol (the lead's note n3043: the idol first, the taller figure, the long back, the head looking down, the arm, the planes of the legs), bake `6812d5d6` on `agent/hands-bake` (its commit's subject calls it the twentieth form: a miscount of mine, this is the eighth pass of the one stone). The figure was first held alone, plain grey, at T-D's own angle beside T-D, four times, and the forms moved by that: the back one long arc from a tucked seat out to its fullest under the middle and in to a high shoulder; the trunk narrower across, so that arm and leg stand proud of it; the upper arm near upright to an elbow at the middle's height, the forearm flat along the thigh to a hand folded over the knee; the hip far back, the thigh long, the shin down and back to a foot under the knee; the lower front cut away behind the shins. The built box is 0.2363 by 0.29 by 0.252 m inside the 0.3 m cube, MEASURED from the file. The whole take does not move: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, MEASURED 3:53 PM MT; `src/hands` 72 of 72 green, tsc exit 0; NO FOUR on this head yet. Look: `out/look/hands-idol-left-quarter-film.png`, beside T-D. Three largest gaps: (1) the head is a broad box with a flat side, as wide as the trunk, where T-D's is a rounded mass bowed down onto the hand, and the whole figure is as deep as it is high where T-D's is taller than deep (its solid is a cube); (2) arm, thigh and shin are bars with soft round ends and no crease where they meet, where T-D's are broad slabs with flat planes and cut creases, the shin's edge sharp; (3) the surface is pale olive and tan with soft dark veins, where T-D's is a cold grey-white crust with crisp flecks over a deep green that is polished and wet.
+- Written 4:05 PM MT, Dec 5: the hook on the mooring post (the lead's note n3043, ask B (b): the hooks' own dark forged-iron sheet by script, and the hook's form as a J crook with a pad), bake `28666b2c` on `agent/hands-bake`. The hook has a colour sheet of its own, `public/models/hands/post-hook-iron.colour.png` (256 px, 35,698 bytes), made by script from the swatch `hookIron`; the table names it under `mapsByFile`, the hook's own file, so that the lantern keeps the look's tin under the same material name (`pipeline/blender/hands/handin.py`; `src/hands/built.test.ts` and `tests/hands/sheets.test.mjs` read a file's own sheet, both green). A pad stands behind the eye, a forged plate with two rivets (`post_hook()`, the table `postHook.pad`). The whole take does not move: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, MEASURED 4:04 PM MT; `src/hands` 72 of 72 green, tsc exit 0; NO FOUR on this head yet. Look: `out/look/hands-lantern-on-the-post-from-his-eyes-film.png` (tick 1600), beside the landing's picture. What is seen: the bar is dark rust-brown now and no longer pale. Three largest gaps: (1) the top of the shank, the eye and the new pad are not seen at all: they lie inside the drawn post, and the foot and the nail's head alone show, so the hook reads as a peg out of the wood with a knob over it, where the picture's is a whole J crook on a pad on the post's face (so it stood before this pass too; the hook stands on the face of the layout's solid, `src/hands/places.ts`, `postHook`; the post's drawn face is a datum of the near builder's, `public/models/boardwalk/landing.models.json`, the key `post`, STATED by it at 4:02 PM MT as not on `main` yet, and not in this tree); (2) the lantern's tin is a pale green-grey with a broad flat cap, where the picture's is a dark sooted grey with a stepped chimney, and its flame is a small white bulb where the picture's is a tall orange tongue; (3) the bail is a broad round arch with a dip at the hook, where the picture's is a tall narrow wire loop.
+- Written 4:28 PM MT, Dec 5: `tests/hands/reading.test.mjs`, two mends (the lead's note n3043; the tools builder's line of 4:12 PM MT). The four has not run on it. (1) Under load: the red that the near builder had inside its four on `4b9118ad` (`machete.take: the first letter: expected 43.09 to be less than 21.33`, the reading past the reading place) did not come again here: the file ran beside four busy loops and the emulator's test and was green, 1 of 1, in 536 s (4:05 to 4:14 PM MT; 263 s alone by the near builder's word). Its cause is UNKNOWN. What the numbers give (MEASURED): 43.09 is two capitals and the fraction of the floor, so the left end read was the first column of the place searched, 29 pixels left of any pixel that differs in a pair drawn here; a pixel there stood apart by more than a quarter of the most. By code (STATED): the page's frame waits on the files of every shown model and on every sheet before it draws, the draw reads no clock, and both trees have the same two loaders. The mend holds the pair itself: away from every line of words that shows (two capitals past each end, three above and below), the frame with the words and the frame without them must be one picture, pixel for pixel; where they are not, the pair is kept as it came (`<name>.apart.png`), both frames are drawn again, twice at most, the record says so (`unsettled`), and a red of the first or the last letter names the pixels that stand apart. Apart in the very same pixels on the next draw is taken as of the words themselves (`steady`). MEASURED on this tree, alone, 4:28 PM MT: green, 1 of 1, 225 s; twelve of the fourteen pairs have no pixel apart away from the lines; two, at the shut way, have 21 and 2 pixels apart just past a line's place, the same on the next draw. (2) With the lantern 0.2 m under the post's top (the lead's ask A; the value is the tools builder's to write) the words to take it float 0.65 m under his eyes where the post stops him, 0.778 m from them: the walk past the reading place never came to half the reading distance (0.75 m) and the test went red at its bound of frames. Now he stops, where a solid stops him before that, at the frame of that walk at which the words were nearest, and the record says so (`nearestOnTheWay`); what is held of that place is the same. MEASURED with 0.2 set in the tree for the runs alone and taken out again (4:16 to 4:20 PM MT): this test green, 1 of 1, 204 s; `tests/hands/emulator.test.mjs` red at its line 245 against the kept pair (the lantern's line stands 12 rows lower) and green, 1 of 1, 46 s, once the pair that the same run draws at 0.2 (`out/work/hands/reading/messages-emulator.png` and `.ground.png`) lies in `tests/hands/stills/`. That kept pair is the tools builder's to write in the batch that takes the value in (the lead's note n2630); it is not changed here. Two lines that read against each other, named to the lead: the ruling of Dec 3, 2026, 5:30 AM MT (he walks on until the words are half as far) and ask A of n3043 (0.2 m), under which no place on that walk is half as far.
+- Written 4:59 PM MT, Dec 5: the four ran alone on `1b817c12994e0801f851fadea6872093bb2213d9` (the idol's eighth pass, the hook's own sheet and pad, the reading test's two mends), 4:29:09 to 4:58:22 PM MT. Red by `tests/scenes/hands-on-desk.test.ts` alone (its one case, from a desktop): 203 test files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,691.11 s; build exit 0; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc exit 0. 2,613 MB free at its start, 2,612 MB at its end. That test alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 8.17 s (4:58 PM MT). It goes as a pair with the engine's head, as before. Inside the four `tests/hands/reading.test.mjs` was green in 380 s (225 s alone) and its two frames stood apart at no reading save the two steady ones; `tests/hands/emulator.test.mjs` green in 63 s.
+- Written 5:08 PM MT, Dec 5: the one stone's ninth pass of the idol (the lead's note n3043: the idol first), bake `c1a8f8ad` on `agent/hands-bake`: the head narrower and rounder, the thigh and the shin deeper and folded close; the arm as it was (a trial arm that began higher read as a plank to the top and was taken back). The four has not run on it. Measured: the whole take the same, byte for byte (5:08 PM MT; 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0. Its look, `out/look/hands-idol-left-quarter-film.png`, beside T-D. Three largest gaps: (1) the two legs stand apart with air between them and the back's edge juts as a slab behind, where T-D's figure is one closed crouch, knees together under the arm; (2) the head is still a broad block that sits high, where T-D's is bowed down onto the knees, and the arm is a thin bar where T-D's is a broad slab with a crease; (3) the stone is pale olive and tan in soft blotches, where T-D's is a cold grey-white crust over deep wet green with dark veins.
+- Written 5:19 PM MT, Dec 5: the one stone's tenth pass of the idol (the lead's note n3044: the idol goes on beside its picture), bake `990b5361` on `agent/hands-bake`: the lower front of the body comes forward again to the line of the shins, so that the lap between the knees is stone and no air stands between the legs; the shoulder begins inside the back and the upper arm slants forward and down to the elbow, broader and rounder; the hip not so far back, so that no end stands out behind the seat. The four has not run on it. Measured: the whole take the same, byte for byte (5:19 PM MT; 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0. Its look, `out/look/hands-idol-left-quarter-film.png`, beside T-D. Three largest gaps: (1) the stone is a pale olive and tan in soft blotches under the heart's warm light, where T-D's is a cold grey-white crust with crisp flecks over deep, wet green with dark veins; (2) the head is a broad block that sits high and upright, where T-D's is bowed down onto the knees, and the upper arm is a flat plank with a square edge, where T-D's is a broad slab that runs into the back; (3) the knees and the shins are boxes with soft corners, where T-D's are planes that meet in cut creases.
+- Written 5:41 PM MT, Dec 5: the idol's stone (the third of the tenth pass's gaps), bake `4aa95cbe` on `agent/hands-bake`; the form does not change. Four trials of the swatch's layers, each seen at the film tier beside T-D: an even emerald with white caps as of snow (`2156aa9c`), a pale cream nearly all over (`8bb6c393`), an even fade from the crown down (`e616ec8e`): none of the three is on a head; the fourth is: a grey-green crust, the green deeper and bluer, the pale skin in broad mottled zones set by the noise first and only a little by the face's direction. The four has not run on it. Measured: the whole take the same, byte for byte (5:40 PM MT; 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0. Its look, `out/look/hands-idol-left-quarter-film.png`, beside T-D. Three largest gaps: (1) the head is a broad block that sits high and upright, where T-D's is bowed down onto the knees, and the upper arm is a flat plank with a square edge, where T-D's is a broad slab that runs into the back; (2) the stone's zones are soft and blurred, without grain: T-D's crust is a crisp grey-white with flecks and pits over a deep, wet green, and brown lies in its hollows; (3) the knees and the shins are boxes with soft corners, where T-D's are planes that meet in cut creases.
+## The whole take
+
+- 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before, measured after the bail (12:01 PM MT) and after the idol and the disc (12:30 PM MT). No tick moves.
+- Why the tall bail moves no tick: the place the performer closes on at the post is reckoned as before the tall bail, to the last bit (`hangsAtY` in `src/hands/places.ts`); in the hand and on the belt the lantern's body keeps its place.
+
+## What was built
+
+- The tall bail: the bail's eye stands 0.084 m higher over the cap (`ring.riseM` in `src/hands/things.json`, from the bake). In the hand and on the belt the body keeps its place; the drawn hand closes 0.084 m higher and the belt's hook is drawn 0.084 m higher (`hangRiseM`, `beltHookPose` in `src/hands/built.ts`). On the post the hook and the place the lantern hangs by stay; the body hangs 0.084 m lower under them.
+- The idol: the body broader, deeper and farther forward, the limbs half sunk in it; the upper arm from high on the back to the elbow; the stone's fine grain quieter.
+- The disc: the boss a round dome; three bands of the face swell to round rolls between the grooves (the record's `carved.rollHighM`, 0.0075 m; `src/hands/built.test.ts` holds the file to it). Size, lugs and underside as before.
+- The reach: not built in this stretch.
+
+## The newest looks, each beside its picture, and the three largest gaps of each
+
+- `out/look/hands-lantern-on-the-post-from-his-eyes-film.png` (tick 1,600 of the whole take), beside the landing's picture. (1) The post's hook reads as a straight pale bar of wood with its eye far up the post, where the picture has a short dark hook of rusted iron whose crook holds the bail at the post's shoulder; (2) the tin is rust-orange and green in patches where the picture's is dark grey steel with little rust; (3) the bail's arch is broad and round at its top where the picture's runs up narrow to the crook.
+- `out/look/hands-idol-left-quarter-film.png`, beside T-D. (1) The upper arm stands as a flat slab at the back's corner where the picture's is a round bar out of the shoulder; (2) the figure is a block with flat sides and does not lean, where the picture's back is one round hunch bowed over the knees; (3) the stone is one even green without shine, where the picture's has a chalky grey skin on the tops, brown in the hollows and a wet polish.
+- `out/look/hands-disc-carried-eyes-set-up-and-back-film.png`, beside T-C. (1) The boss stays low and flat in this light, and dark blots of the stone's sheet lie on it, where the picture's is a high round knob; (2) the stone is smooth and dark green-brown where the picture's is grey, pitted, cracked and wet; (3) the lugs are low small blocks where the picture's stand as heavy blocks over the rim.
+
+## Lines that read against each other
+
+- The note of `hands.build.postHookBelowTopM` in the config ("How far below the top of the mooring post the top of the lantern hangs") against the lead's note n3030, point 2 ("On the post S01 decides: hook and body where the picture has them"). Read here as the place the lantern hangs by, the bail's eye; the body's top hangs 0.084 m under it. No key is changed.
+- The note of `hands.build.beltHookAtM` in the config (the hook's place on the belt) against n3030, point 2 ("the hand and the belt's hook go higher by the bail's height"): the belt's hook is drawn 0.084 m over the key's place. No key is changed.
+
+## Open
+
+- The post's hook in a dark iron: first the look's flat colour of the lantern's tin (see After the four), later a small sheet of the hook's own, made by script.
+- The lantern's height on the post (`hands.build.postHookBelowTopM`, the lead's to change): asked.
+- UNKNOWN: `disc.glb` of the bake `f3e63c4c` has the same length and other bytes than the one of `2a10597d` from the same table; the cause is not found.
+- The reach's three gaps; the idol's lean and round back and its stone's skin; the disc's stone, the boss's height, the lugs; the tin's colour; the cords; the tone.
+
+# The hands: report at the limit of the lead's note n3010
+
+Written 10:29 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for the note n2990 stands below; the reports before it stand as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The four on `b4f0a8d0` is red by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since main holds the desktop reach at 0.75; that test is green with the engine's 0.9. Since the four before it the lantern has a wire bail in a first, low form, the idol its twelfth form with the hand on the knee, and the disc a lower face with steeper lugs. The whole take is the same.
+
+## Branch and commits
+
+- `agent/hands`; the four ran alone on `b4f0a8d0cf15ba4da4afdb5140eaa5139db6a20e`, 9:53:41 to 10:29:24 AM MT; this report's lines lie on top of it (`71e0a785`), and over them `3efd919f`, on which the four has not run (see After the four).
+- Over `33e7b3c4` it holds `1bdb212c` (the lantern's wire bail, a first form; the idol's twelfth form), `fce53db0` (the idol's hand lies on the knee; the disc's face lower, its lugs steeper) and a merge of main (`b4f0a8d0`, main `7ad3b2dc`: the kit's progress and clock texts alone).
+- The bake's scripts and tables lie on `agent/hands-bake` (`543c1033`, `bc236d6a`, `2a83f822`). No line of `config/` is changed. No kept frame and no kept sum is changed since `c21b72be`.
+
+## The four
+
+- Red by `tests/scenes/hands-on-desk.test.ts` alone (its one case, from a desktop): 203 test files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 2,045.33 s; build exit 0; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc exit 0.
+- `tests/scenes/hands-on-desk.test.ts` alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 8.90 s, at 10:29 AM MT.
+- The logs are kept under `out/work/hands/logs-kept/` (git ignores them).
+
+## After the four
+
+- `3efd919f` (pushed 10:41 AM MT; the bake's `0e449e3f`): the idol's stone in broader zones. Beside T-D the twelfth form's stone read as one even speckle of pale dots: the pale flecks are fewer and duller, the dark veins broader and stronger, the green in broader patches, the chalky grey skin in broad soft zones on the faces that look up; the hand's block is narrower and thicker. The row `hands.idol` in `src/hands/parts.json` no longer names a form's number in its text.
+- The four has not run on `3efd919f`. Measured on it: the whole take the same, byte for byte (10:40 AM MT); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0; `tests/hands` and `tests/tools/gate.test.mjs` 7 files, 29 tests green, 259.12 s (10:45 AM MT).
+- Its look, `out/look/hands-idol-left-quarter-film.png`, beside T-D: the pale dots are gone, dark veins show. Three largest gaps: (1) the form is still separate blocks, the hands square blocks beside the head, where T-D is one round mass with the forearm and hand as one bar onto the knee; no root holds it; (2) the pale zones lie on the sides as well as the tops and read tan in the heart's warm light, where T-D's chalky skin is grey and lies on the crown and shoulders; the green duller, the veins thinner and fewer, no brown earth in the hollows; (3) soft edges where T-D's planes meet crisply, and the ring on the head is raised where T-D's is cut in. This takes the place of the idol's line under The newest looks below.
+- A new look, `out/look/hands-lantern-on-the-post-from-his-eyes-film.png` (tick 1,600 of the whole take): the lantern on the post's hook as he looks down on it, beside the landing's picture. Three largest gaps: (1) the bail's top lies on the cap's top where the picture's stands tall; (2) the hook is a straight pale-brown bar that reads as wood where the picture's is a rusted iron hook bent up at its end, and the post is a pale box (the post is `scenes_near_builder`'s); (3) the tin is rust-orange and green where the picture's is a dark grey steel.
+- Written 11:19 AM MT, Dec 5: the four ran alone on `3accc392` (which holds `3efd919f` and the report's lines over it), 10:47:34 to 11:18:26 AM MT, and is red by `tests/scenes/hands-on-desk.test.ts` alone: 203 test files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,768.40 s; build exit 0; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc exit 0. That test alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 8.69 s, at 11:18 AM MT. 2,882 MB free after it. The line above that says the four has not run on `3efd919f` was true when it was written.
+- STATED by `engine_builder` at 10:42 AM MT: `71e0a785` merged onto its `fd3d85b3` in scratch, the emulator's test and the reading test green with the kept pair as it is.
+
+## The whole take
+
+- 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before, measured after each change of the files (last at 10:40 AM MT, on `3efd919f`). No tick moves.
+
+## What was built
+
+- The lantern's wire bail (the table `lantern.bail` in the bake's `tools.json`; without the table the ring is drawn as before): one wire from a pin at each tube's shoulder up and in over the cap; its top is the upper half of the ring the file had, so the hook and the forefinger take it where they took the ring. `lantern.glb`: 49,576 triangles with its flame (47,972 before), 2,580,900 bytes, the same box and the same record of the ring. The machete and the sheath came out the same bytes.
+- The idol's twelfth form: the upper arm down to a sharp elbow at the figure's side, the forearm forward to the knee of its own side, the hand one flat block on the knee; the stone's layers duller, the crust smaller.
+- The disc: the upper face lower under the box's top (0.26 of the height, from 0.18), the lugs' shoulders steeper (0.35 from 0.7), the rings deeper (0.19 from 0.15); 0.4 by 0.1 by 0.4 m as before.
+- The reach: not built in this stretch.
+
+## The newest looks, each beside its picture, and the three largest gaps of each
+
+- `out/look/hands-lantern-bail-held-near-film.png`. (1) The bail is low and wide over the cap where the landing's picture has it tall and narrow; (2) it ends in a pin's head at each tube's shoulder where the picture's ends in loops through eyes on the tubes' sides, and no ring lies on the cap; (3) the tin is rust-orange and green where the picture's is a dark grey steel.
+- `out/look/hands-idol-left-quarter-film.png`. (1) The form is separate blocks, the hands square blocks before the head, where T-D is one round mass with the forearm as one bar onto the knee; no root holds it; (2) the stone is one even speckle of pale flecks where T-D has broad zones of green with dark veins, brown earth and a chalky skin; (3) soft edges where T-D's planes meet crisply, and the ring on the head is raised where T-D's is cut in.
+- `out/look/hands-disc-carried-eyes-set-up-and-back-film.png` and `out/look/hands-disc-carried-from-his-eyes-film.png`. (1) The rings and studs glow orange by the riding lantern (the look's light); (2) the boss is low and flat, the rings narrower than T-C's rolls, and from his own eyes only the rim and the near face show; (3) the cracks read as drawn lines, and no mud, moss or wet lies on the stone.
+
+## Two pictures that read differently
+
+- The lantern's own picture T-B shows a small ring lying on the cap and an eye at each tube's side, and no bail. The landing's picture hangs the lantern on the post's hook by a tall wire bail. By the note n2610, point 6, the bail is built; the built file has the bail and no ring on the cap. Named to the lead, not settled here.
+
+## Free disk
+
+- 2,895 MB free after the four.
+
+## Open, top first
+
+- The idol: one mass with cut planes, the forearm and hand as one bar, the lean; zones in the stone.
+- The disc: a rounder boss, broader rolls, cracks with depth.
+- The reach's three gaps (the fingers go from half shut to shut in one tick; a plain thing's hands return to the device's place at the closing; at a desktop with 0.90 the drawn hands stand 0.218 and 0.353 m over the disc's top): not built; the trial stays behind `hands.build.reachTrial`, false.
+- The tall bail (the lead is asked which gives way: the lantern's place or the hooks' and the hand's), the lantern on the post's hook from near beside the landing's picture, the cords, the tone.
+- The post's hook from the landing's data, when `scenes_near_builder` names it.
+- `tests/scenes/hands-on-desk.test.ts` is red until main holds the engine's 0.9.
+- The lead's ruling on the emulator's kept pair of `c21b72be` (n2630, point 2); the pair stays until then. STATED by `engine_builder` at 10:12 AM MT: with its newer read (`agent/core-state` `fd3d85b3`) the emulator's test and the reading test are green on `220c8e76` with the pair as it is.
+
+## Slips
+
+- A fourteenth time the re-read after a cut came late (about 9:11 AM MT): the bail's code and table were written, the baseline compared and one bake run before it.
+- A cut near 9:55 AM MT: the notes were read whole by 9:55:19 AM MT; whether two light steps just before that (a frame viewed, a mail's draft) fell after the cut is UNKNOWN.
+- Between 8:19 and 9:35 AM MT no push went to `agent/hands` (76 minutes); the bake branch was pushed at 9:17 AM MT.
+- No blocked-turn notice.
+
+# The hands: report at the limit of the lead's note n2990
+
+Written 8:19 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for the note n2940 stands below with what was built under both notes, section by section; the reports before it stand as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The four on `220c8e76` is red by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since main holds the desktop reach at 0.75; that test is green with the engine's 0.9. Since the four before it the idol and the disc each wear a colour sheet of their own, the idol has its tenth and eleventh forms, and the disc a chipped rim and broader, deeper rings. The whole take is the same.
+
+## Branch and commits
+
+- `agent/hands`; the four ran alone on `220c8e7628cca23205f0e642e5a7549f67968c4f`, 7:44:41 to 8:18:42 AM MT; this report's lines alone lie on top of it.
+- Over `b18f0e64` it holds `260fc147` (the stones' own colour sheets), `59736fb6` (the idol's tenth form), `32087fc6` (the idol's stone darker, its wear by its form), `c21b72be` (the emulator's kept pair drawn again at the engine's ask; the lead is asked whether it stands beside n2630, point 2), `e83db49b` (the idol's sheet, a third view; the disc's rim chipped), `5713c839` (the idol's eleventh form; the disc's rings broader and deeper), `1defd82f` (the idol's limbs squarer), and two merges of main (`e48f8fe3`, `220c8e76`: the kit's progress and clock texts alone).
+- It holds the look's `2535bb07`. No line of `config/` is changed by it.
+
+## The four
+
+- Red by `tests/scenes/hands-on-desk.test.ts` alone (its one case, from a desktop): 203 test files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,965.28 s; build exit 0; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc exit 0.
+- `tests/scenes/hands-on-desk.test.ts` alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 9.02 s, at 8:19 AM MT.
+- The logs are kept under `out/work/hands/logs-kept/` (git ignores them).
+
+## The whole take
+
+- 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before, measured after each change of the files (last at 7:44 AM MT). No tick moves.
+
+## Free disk
+
+- 3,214 MB free after the four.
+
+## Open, top first
+
+- The idol: the limbs as one mass with cut planes, the hand a flat block over the knee; a thin grainy crust in the place of large patches; a darker green with veins that show; the lean of the whole figure.
+- The disc: a deeper carving and taller lugs; cracks with depth; the lantern's orange on it is the look's.
+- The reach's three gaps (the fingers go from half shut to shut in one tick; a plain thing's hands return to the device's place at the closing; at a desktop with 0.90 the drawn hands stand 0.218 and 0.353 m over the disc's top): not built in this stretch.
+- The hook's tall wire bail, the cords and the tone (note n2610, point 6): not begun. The post's hook from scenes_near_builder's datum.
+- `tests/scenes/hands-on-desk.test.ts` is red on this branch alone until main holds the engine's 0.9.
+- A correction: in the step on `1defd82f` the path given for the maps test was wrong, so `tests/hands/sheets.test.mjs` ran there and `tests/world/maps.test.ts` did not; the four on `220c8e76` ran both: `tests/hands/sheets.test.mjs` 1 of 1 and `tests/world/maps.test.ts` 20 of 20 passed.
+
+# The hands: report for the lead's note n2940
+
+Written 6:31 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol and the disc each wear a colour sheet of their own, made by script from their pictures' stones (the idol a dark grey-green crust with the jade's green through it, veins, stains and lichen; the disc a dark grey with a little olive, cracks, chips and pits); how dark each stands stays the look's row. The whole take is the same. The two reds the engine names are my tests as main has them, mended on this branch.
+
+## Point 4 of the note: the two reds
+
+- `tests/hands/emulator.test.mjs:245` and `tests/hands/reading.test.mjs:596` are my tests as main has them. On this branch both are mended since `0d7b2e41`, `52362531`, `3fac2f2b` and `682b2e24`, all in `b18f0e64`.
+- In a scratch tree, never committed: `b18f0e64` with the engine's `agent/core-state` `19c5cb44` merged in (clean; `engine.desktopHandFarM` 0.9): `tests/hands/emulator.test.mjs` green (53 s), `tests/hands/reading.test.mjs` green (223 s), `tests/scenes/hands-on-desk.test.ts` green (13 s), 6:03 to 6:08 AM MT. engine_builder was told at 6:08 AM MT, the lead at 6:09 AM MT.
+
+## Point 5 of the note: which stone
+
+- Found: neither the idol nor the disc had a colour sheet, so the look drew its own grain in the row's two colours and both read as one even tone. The look's rule is that a maker's colour sheet is the surface's own colour (the row's `sheetTint` times it).
+- Built: `pipeline/blender/hands/tools.py` on `agent/hands-bake` `ef344753` unwraps the idol and the disc each onto one square and bakes the wear layers of their swatches (`--things more --sheets <folder>`); a new layer key `vein` draws a thin line where the noise crosses the layer's value. `handin.py` puts each sheet beside its file and names it in `public/models/hands/models.json` under `mapsByFile` by the file's name and under `maps` by the material's, marked with the thing it is of.
+- Files: `public/models/hands/idol-stone-mottled-green.colour.png` (736,122 bytes) and `disc-stone-pitted-grey.colour.png` (470,808 bytes), 1,024 px square each; `idol.glb` 364,876 bytes and `disc.glb` 2,133,744 bytes, the same shapes with places for the sheet. Rows in `ASSETS.md`. No picture was generated.
+- Two views: the first sheets read pale cream with a net of thin lines (idol) and a mid grey with graphic cracks (disc); the second, kept, are darker with fewer, softer veins and with pale patches of lichen.
+- Tests: `src/hands/built.test.ts` now holds that a plain thing's sheet, where the table names one, is its own: under its file's name and its material's, marked with the thing, a square PNG of the size its row says, in the record, the file's faces inside the square, and no other file of the table wearing the material. Broken copy B61: the idol's row marked as the disc's turns it red. `tests/hands/sheets.test.mjs` reads the corners of both things on their sheets' drawn places.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves).
+- `src/hands` with `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts`: 14 files, 93 tests, green; tsc 0.
+
+## Point 5 of the note: the idol's tenth form
+
+- The two ears are round lumps on the crown, broad and low, in the place of flat plates (the cap's new key `round` in `pipeline/blender/hands/tools.json`; `agent/hands-bake` `de8150cd`); the back's three top rings stand lower than the head's top. `public/models/hands/idol.glb`: 381,644 bytes, 6,664 triangles, 0.2568 m wide, 0.2882 m high, 0.27 m deep; its sheet baked again on the new unwrap. Row in `ASSETS.md`.
+- Two views: the first ears stood as narrow knobs; the second, kept, are broader and lower. The dip at the neck does not show from the left quarter.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` 21 of 21, tsc 0.
+- A correction: the rows of 4:01 and 4:29 AM MT in `ASSETS.md` and the reports before name the ninth form 0.27 m high and 0.2867 m deep; by the file's bytes it is 0.2867 m high and 0.27 m deep.
+
+## Point 5 of the note: the idol's stone, darker, and its wear by its form
+
+- Written 7:01 AM MT, Dec 5, 2026, under the lead's note n2990 (the new limit 8:50 AM MT; n2940's list in its order).
+- The crust and the greens of the idol's sheet stand darker and cooler (`agent/hands-bake` `8a15ffdb`): the stone stood lighter and more yellow-green than T-D's dark blue-green jade.
+- A layer of wear may carry the new key `up` in `pipeline/blender/hands/tools.json` ([from, to, how much] of the face's upward share is added to the layer's noise; `tools.py`, `agent/hands-bake` `6fa370bc`): the pale grey crust lies more on the faces that look up, the brown stains more under the overhangs. The disc's layers carry no such key; its sheet and its file did not change a byte.
+- `public/models/hands/idol-stone-mottled-green.colour.png` 784,797 bytes; `idol.glb` 381,648 bytes, the same shape. Row in `ASSETS.md`.
+- Two views beside T-D: the darker stone alone; then the wear by form, kept: pale crust on the head's top, the shoulder and the knees, brown under the arm and at the foot.
+- A third view, kept (`agent/hands-bake` `1e707f91`; sheet 1,024 px, the shape the same): the brown a dull earth brown (it read orange-red in the heart's warm light), the crust's rims ragged, black mottling a centimetre or two across in the green, a fine grey grain over all of it. Row in `ASSETS.md`.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` green, tsc 0.
+
+## Point 5 of the note: the idol's eleventh form
+
+- Written 7:31 AM MT, Dec 5, 2026. The gap named beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh; the built arm fell straight down at the side and ran forward as a flat bar.
+- Built: the arm's path in `pipeline/blender/hands/tools.json` (`agent/hands-bake` `7267fca4`): the elbow well forward and low, two points close together so that the corner stays sharp. `public/models/hands/idol.glb` 6,664 triangles, 0.2587 m wide, 0.2882 m high, 0.27 m deep; its sheet baked again on the new unwrap; its box in `src/hands/things.json` follows. Row in `ASSETS.md`.
+- One view beside T-D, kept: the arm comes down from the shoulder at a slant to an elbow on the thigh, and the forearm runs on across the knees.
+- A second view (7:40 AM MT; `agent/hands-bake` `8d0f2a82`), kept: the gap named beside T-D was that its limbs are cut planes with hard edges where the built ones read as rounded bars. The arm, the thigh and the shin are squarer in their sections (`square` 9, 16 sides). `idol.glb` 7,000 triangles, 384,056 bytes, 0.2606 m wide, 0.2882 m high, 0.27 m deep. Seen beside T-D: the upper arm and the legs show flat faces that meet at edges; the gain is small. Row in `ASSETS.md`.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` green, tsc 0.
+
+## Point 5 of the note: the disc's stone, its rim chipped
+
+- Written 7:19 AM MT, Dec 5, 2026. The gap named beside T-C: its rim chipped and broken where the built rim was a clean round.
+- Built: the table `chips` of the disc in `pipeline/blender/hands/tools.json` (`agent/hands-bake` `8cce2676`): ten places between the lugs, drawn by rule from a seed, where the upper edge is broken down. The lugs stay whole; the outer wall under a break and the underside do not change; the disc fills its box as before.
+- `public/models/hands/disc.glb` and `disc-stone-pitted-grey.colour.png` (baked again on the new shape; the same swatch and layers). Row in `ASSETS.md`.
+- One view beside T-C, kept: from the eyes set up and back the rim's outline is broken in notches; from his own eyes one break shows at the rim's upper edge.
+- A second view, kept (`agent/hands-bake` `dba4ac8d`): each ripple ring broader and deeper (0.015 m), since T-C's bands are broad rolls between deep grooves; the grooves read darker from the eyes set up and back. Row in `ASSETS.md`.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` green, tsc 0.
+
+## The looks, each from the walker's eyes at the film tier (1,280 by 720), beside its picture
+
+- `out/look/hands-idol-left-quarter-film.png` (beside T-D): a darker green stone with black mottling, pale grey crust with ragged rims on the head's top, the shoulder and the knees, pale flecks, a dull brown low at the back; the arm at a slant from the shoulder to an elbow on the thigh, the limbs with flat faces. Its three largest gaps: (1) the shape: the limbs are separate blocks set against one another where T-D's cut planes run into one another in one mass, its elbow a sharp point and its hand a flat block over the knee; the built view stands more front-on than T-D's side-on fold, and no root holds it; (2) the crust is laid on in a few large pale patches where T-D's is a thin grainy skin over most of the stone with the green through it in streaks; (3) the green is a clearer, lighter green than T-D's, and the dark veins hardly show.
+- `out/look/hands-disc-carried-eyes-set-up-and-back-film.png` and `out/look/hands-disc-carried-from-his-eyes-film.png` (beside T-C): a dark grey stone with a little olive, thin cracks, pits and paler worn fields, its rim broken in notches. Its three largest gaps: (1) the rings and the studs glow orange where the riding lantern lights them (the look's light, 0.39 m from the disc); (2) the carving is shallow beside T-C's: its bands are broad raised rolls with deep grooves and its lugs tall blocks, the built rings thin cuts and the lugs low; (3) the cracks read as drawn lines, not as breaks with depth, and no mud or moss lies on the stone.
+
+## Slips
+
+- An eleventh time the re-read after a cut came late (about 6:10 AM MT): four commands came before it (a read of a test, the edit of `src/hands/built.test.ts`, a read of `ASSETS.md`, one wait). Then all sixteen notes and the state's tail were read.
+- A twelfth time (about 6:54 AM MT): one command came before it (a helper script written under /tmp and one wait on the take's measure). Then all seventeen notes and the state's tail were read.
+- A thirteenth time (about 7:32 AM MT): one wait on the take's measure came before it. Then all seventeen notes, the engine's line of 6:58 AM MT and the state's tail were read.
+
+## Open
+
+- The idol: a sharper elbow, limbs that run into one another; wear that follows the form; a darker, bluer green.
+- The disc: the rim's chips; the orange of the lantern on it is the look's.
+- The reach's three gaps (the fingers go from half shut to shut in one tick; a plain thing's hands return to the device's place at the closing; at a desktop with 0.90 the drawn hands stand 0.218 and 0.353 m over the disc's top).
+- The hook's tall wire bail, the cords and the tone (note n2610, point 6): not begun. The post's hook from scenes_near_builder's datum.
+- `tests/scenes/hands-on-desk.test.ts` is red on this branch alone until main holds the engine's 0.9.
+
+# The hands: report at the limit of the lead's note n2930
+
+Written 5:03 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol is folded as its picture has it (the lean, the folded arm, the shin tucked under, the head a rounded block) and wears the look's green stone; the disc wears the look's pitted grey stone; the whole take is the same. The four on the newest head is red by the one desktop test that waits on the engine's 0.9, and green in all else.
+
+## Branch and commits
+
+- `agent/hands` `32d4e0980c43348d6ea1ef3e61fd3b93ebf86b90`: the four alone, 4:31:38 to 5:02:40 AM MT: RED by `tests/scenes/hands-on-desk.test.ts` alone. Build 0; 203 files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,788.03 s; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc 0. With `engine.desktopHandFarM` 0.9 in the tree, uncommitted and put back, that test green (9.21 s, 5:03 AM MT).
+- It holds, over `643c5852` (= `99ea395a`, which note n2930 point 3 puts into batch 38, and the report before, alone): `44c74ff0` (the idol's ninth form), `c56cf0f6` (the ninth form after its fifth view), `aa1d8c71` (a merge of `agent/look` `2535bb07`, which look_builder names green by its four, STATED: it brings the rows `idol-stone-mottled-green` and `disc-stone-pitted-grey`), `9f47f947` (the idol and the disc baked under those rows), and a merge of main `5d7d5179` (the kit's texts alone).
+- This head holds the look's `2535bb07` and can be laid only after it or with it. `c56cf0f6` is the last head of the hands without the look's.
+- `agent/hands-bake` `b4f25d37`: the two names in the table `materials` of `pipeline/blender/hands/tools.json`. Before it `ee092f74` and `c5442c57` (the ninth form's fifth and fourth views), `79d5349a`, `008ef242`, `ed6573e4` (its third, second and first).
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to or changed in the config
+
+- None.
+
+## The whole take
+
+- `npm run perform -- --take whole` on `9f47f947`'s tree (4:29 AM MT): 38,788 ticks, the sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the file the same byte for byte as before the ninth form, before the look's merge and before the two rows.
+
+## The idol (n2930, point 4)
+
+- `public/models/hands/idol.glb`: 6,184 triangles, 364,260 bytes, 0.2568 m wide, 0.27 m high, 0.2867 m deep, in the look's row `idol-stone-mottled-green`.
+- The ninth form, in five views beside T-D, nearly side-on and from the left quarter: the whole figure leans forward, its back one slope from the seat up and over to the head; the head a rounded block with a round chin, tipped, its two ears low lumps on the crown; the shoulders' hump behind the head; the upper arm one slope from the shoulder to an elbow over the thigh, the forearm flat along the thigh to the knee; the shin tucked back under the thigh to a wedge of a foot under the seat.
+- Gaps beside T-D: the ears are flat round plates against T-D's rounded lumps, and the head runs into the back with no dip of a neck; no wear, chips or roots, and the feet end in flat cuts; under the green row no film frame was drawn (below), so the mottling is unseen: at the rough tier the idol is one even pale green, lighter than T-D's dark jade.
+
+## The disc (n2700, point 1)
+
+- `public/models/hands/disc.glb`: 49,916 triangles, 2,134,360 bytes, the same shape, in the look's row `disc-stone-pitted-grey`.
+- Gaps beside T-C, from rough frames alone: the stone reads grey-green with soft blotches, not T-C's neutral dark grey with crisp cracks, chips and specks of moss; the riding lantern lights its face orange (the look's light); T-C's slab is seen thick, with bold square lugs, where the built one is 0.10 m thick by the ruling of n2620 and its lugs are low; from his own eyes the frame cuts the disc.
+
+## Frames under the look's head
+
+- With `agent/look` `2535bb07` merged, a frame of the world at the heart at the film tier, 2,720 by 1,530, took 149.6 s for the first on this machine (beside a take's measure), and the browser closed during the second; at the preview tier and that size twelve frames were not done in 240 s; at the rough tier, 1,280 by 720, a frame took 1.4 s. Before the merge the two film frames of the idol with their walk took about a minute together. So the looks under the two rows are rough frames, and the film looks in `out/look/` are those of the forms before the rows. Cause UNKNOWN to me; look_builder has the line.
+- Added 5:09 AM MT: with nothing else running, one film-tier frame at 1,280 by 720 (the preview format) came for each: the disc in 75 s, the idol in 185 s for the whole run of the tool. These two are now the looks `out/look/hands-idol-left-quarter-film.png` and `out/look/hands-disc-carried-eyes-set-up-and-back-film.png`, replaced in place. Seen in them: the idol a mid yellow-green with faint darker clouding, far lighter and more even than T-D's dark jade with white flecks and rust; the disc grey-green with broad dark blotches and its rings lit orange, against T-C's neutral dark grey with crisp cracks. The third look, the disc from his own eyes, is still of before the rows.
+
+## Free disk
+
+- 3,480 MB at the start of the four, 3,478 MB at its end.
+
+## Open
+
+- The idol: its ears as lumps, a neck's dip, wear; a film frame under its green row. The disc: a film frame under its grey row beside T-C; the lantern's orange on its face.
+- The reach: the fingers shut from half to whole in the one tick he closes; at a plain thing the drawn hands go back to the device's place in that tick; in the desktop take at 0.90 the drawn hands end 0.218 and 0.353 m over the disc's top. Not touched under n2930.
+- The hook's form with the tall wire bail (n2610, point 6): not begun; it moves the lantern's ring and with it numbers the performer reads, so it needs a head and a four of its own. The cords of the hand and the wrist, the tone: not begun. The post's hook from scenes_near_builder's datum (not on main).
+- `tests/scenes/hands-on-desk.test.ts` is red until main holds the engine's 0.9.
+
+## Slips
+
+- A tenth late re-read: after the memory cut near 5:07 AM MT one wait on the film frames' command came before the notes were read again (5:08 AM MT). Nothing was changed in that step.
+- A ninth late re-read: after the memory cut near 3:51 AM MT one wait on the take's measure came before the notes were read again (3:53 AM MT). Nothing was changed in that step.
+- A word the rules forbid stood in a note of the bake's table for the minutes between writing and the check before the bake; it was changed before any commit.
+- Once a command of mine was refused by the machine's tool (two short waits in a row in the place of one check); I waited by one check after that. No turn was blocked.
+
 # The hands: report at the limit of the lead's note n2920
 
 Written 2:44 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
@@ -858,3 +1176,24 @@ One ruling: from the walker's eyes the back of the hand covers the hooked forefi
 ## Main since the run began
 
 Main stood at `0f826b62` at 12:41 PM MT, 46 commits past `610c1239`; it holds `e9d567fb` of this branch. It is not merged here: the four have not run on it.
+
+## The tall bail (n3030, point 2), Dec 5, 2026, 12:02 PM MT
+
+The lead's note n3030 of Dec 5, 2026, point 2: the lantern's body keeps its place; the hand and the belt's hook go higher by the bail's height; on the post the landing's picture decides.
+
+- Built, MEASURED: the lantern's wire bail is a tall arch; its eye stands 0.084 m higher over the cap than before (`ring.riseM` in `src/hands/things.json`, read by `hangRiseM()` in `src/hands/built.ts`). In the hand and on the belt the body keeps its place; the drawn hand closes that much higher (it follows the top of the thing's own box) and the belt's hook is drawn that much higher. On the post the hook and the place the lantern hangs by stay where they were, and the body hangs 0.084 m lower under them.
+- The whole take does not move, MEASURED: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the same file as before the change. The place the performer closes on at the post is reckoned as before the tall bail, to the last bit (`hangsAtY` in `src/hands/places.ts`).
+- `src/hands`: 12 files, 72 tests green; `tsc` 0; build 0. The four have not run on this head as this is written.
+- Looks, from the walker's own eyes at the film tier: `out/look/hands-lantern-on-the-post-from-his-eyes-film.png` (tick 1,600 of the whole take), `out/look/hands-lantern-bail-held-near-film.png`.
+- Beside the landing's picture the three largest gaps, by my own eye: (1) the post's hook reads as a straight pale bar of wood with its eye far up the post, where the picture has a short dark hook of rusted iron whose crook holds the bail at the post's shoulder; (2) the lantern's tin is rust-orange and green in patches, where the picture's is dark grey steel with little rust; (3) the bail's arch is broad and round at its top, where the picture's runs up narrow to the crook, and the post behind is a blank pale solid (not mine).
+- Two lines that read against each other, named: the config's note on `hands.build.postHookBelowTopM` (0.15: "How far below the top of the mooring post the top of the lantern hangs") and n3030 point 2 (on the post the picture decides: hook and body where the picture has them). I read the key as the place the lantern hangs by, the bail's eye; the body's top hangs 0.084 m under it. By my eye on an unmarked cut of the picture (STATED) the crook lies near 0.20 m and the cap near 0.30 m under the post's top. The config's note on `hands.build.beltHookAtM` likewise names the hook's place, and the belt's hook is drawn 0.084 m over it. No key is changed or added.
+
+## The idol's mass, the disc's boss and rolls (n3030, point 4), Dec 5, 2026, 12:26 PM MT
+
+- The idol, its thirteenth and fourteenth forms (bake `dd15defa`, `d01d2de1` on `agent/hands-bake`): the body is broader and deeper from the seat to the chest and its middle lies farther forward, so that the thighs, the shins and the arms lie half sunk in one mass; the upper arm runs from high on the back down and forward to the elbow; the stone's fine grain is nearer the stone's own colour and lies on less of it, so that the veins and the broad zones carry the stone.
+- The disc (bake `dd15defa`, `2a10597d`, `f3e63c4c`): the boss is a round dome; three bands of the face swell to round rolls between the grooves, the band of the pits stays flat. Its size, its lugs and its underside did not change. The record says how high a roll stands over the face (`carved.rollHighM`, 0.0075 m), and `src/hands/built.test.ts` holds the file to it: no point of the face over the face's own height and that, and the rolls there.
+- Looks, from the walker's own eyes at the film tier: `out/look/hands-idol-left-quarter-film.png`, `out/look/hands-disc-carried-eyes-set-up-and-back-film.png`.
+- Beside `T-D` the idol's three largest gaps, by my own eye: (1) the upper arm stands as a flat slab at the back's corner, where the picture's is a round bar that grows out of the shoulder; (2) the figure is a block with flat sides and does not lean, where the picture's back is one round hunch bowed forward over the knees; (3) the stone is one even green without shine, where the picture's has a chalky grey skin on the tops, brown in the hollows and a wet polish.
+- Beside `T-C` the disc's three largest gaps: (1) the boss stays low and flat in this light and dark blots of the stone's sheet lie on it, where the picture's is a high round knob; (2) the stone is smooth and dark green-brown, where the picture's is grey, pitted, cracked and wet; (3) the lugs are low small blocks, where the picture's stand as heavy blocks over the rim.
+- The whole take does not move, MEASURED at 12:30 PM MT with the files of the bake `2a10597d` in the tree: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the same file as before. The bake `f3e63c4c` after it adds the record's one number; its `disc.glb` has the same length and other bytes than `2a10597d`'s from the same table, cause UNKNOWN; the look of the disc was drawn from `2a10597d`'s file.
+- `src/hands`: 12 files, 72 tests green; `tsc` 0 (12:33 PM MT). The four have not run on this head as this is written.

@@ -5,7 +5,9 @@
 // the kit's material with UVs, hung on a skeleton whose bones are the record's by name, the spine a chain on the
 // middle line of the solid of world/layout.json and exactly its length. Its sheets lie beside it, in the folder's
 // table by the material's name, as the look finds them, and are the bytes their script wrote out of a generated
-// picture that stays untouched. The bones the rig sets at a tick put the
+// picture that stays untouched. The hide wears sheets; the eye and the teeth have none and are drawn from the
+// look's rows of their names (the lead's note n3030 of Dec 5, 2026, point 1; look_builder's line of that day,
+// 11:48 AM MT: a material with no maps in the unit's table is drawn by its row alone), so the table names none for them. The bones the rig sets at a tick put the
 // file's own joints where the rig's chain has them; afloat, little of the body lies over the water, the head's top
 // and a row along the back, and no dry head and no dry back; and the drawing hands in one thing an animal, the
 // whole file with its bones. Each check is shown once failing on a broken copy of what it guards.
@@ -118,17 +120,29 @@ describe('the sheets the built body wears', () => {
     ...(path.slice(0, path.lastIndexOf('/')) === folder ? [] : [`the table "${path}" does not lie beside the model, in "${folder}"`]),
   ];
   const made = sheets.tiles as Record<string, SheetRow>;
-  const faults = (table: unknown, record = made, reader = read) => sheetFaults(folder, table, record, body.material, repo.hostedFileMaxMb, reader);
+  /** The materials of the mesh that wear sheets: those the sheets' script made tiles for. The others wear none. */
+  const sheeted = body.material.filter((material) => material in made);
+  const bare = body.material.filter((material) => !(material in made));
+  const faults = (table: unknown, record = made, reader = read) => sheetFaults(folder, table, record, sheeted, repo.hostedFileMaxMb, reader);
+  /** What is wrong with a table that names sheets for a material no sheets were made for: the look would ask for files that are not there. */
+  const bareFaults = (table: unknown): string[] => bare.filter((material) => (table as { maps?: Record<string, unknown> }).maps?.[material] !== undefined).map((material) => `${material}: the table names sheets for it, and none were made.`);
 
-  it('lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh, each the bytes its script wrote', () => {
+  it('lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh that wears sheets, each the bytes its script wrote, and none for a material that wears none', () => {
     expect(body.material.length).toBeGreaterThan(0);
+    // Every tile the script made is of a material of the mesh, and the mesh's first material, the hide, wears them.
+    expect(sheeted).toEqual(Object.keys(made));
+    expect(sheeted).toContain(body.material[0]);
+    expect(bareFaults(text(tablePath))).toEqual([]);
     expect(tableFaults(tablePath)).toEqual([]);
     expect(faults(text(tablePath))).toEqual([]);
   });
 
   it('fails on broken copies: no table entry, a sheet under another name, one that is missing, one changed, one that is no square of a power of two, and a generated picture that was touched', () => {
     const table = text(tablePath) as { maps: Record<string, Record<string, string>> };
-    const [material] = body.material;
+    const [material] = sheeted;
+    // A table that names sheets for a material that has none (the eye, the teeth), where the body has such a material.
+    for (const other of bare.slice(0, 1)) expect(bareFaults({ maps: { ...table.maps, [other]: table.maps[material] } }).join(' ')).toMatch(/none were made/);
+    expect(bare.length).toBe(body.material.length - sheeted.length);
     const [kind] = SHEET_KINDS;
     const name = table.maps[material][kind];
     expect(faults({ maps: {} }).join(' ')).toMatch(/names no sheets for it/);

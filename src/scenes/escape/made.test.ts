@@ -4,21 +4,23 @@
 // within the share the config lets a stone stand proud or fall short; the page draws each handed-in file at every
 // state of the table wherever the escape has its thing's grey box, moved as that box is moved from its place in
 // the layout (into the roof's hole, along its fall, down with the room), and never both; the smaller set names
-// the same things; and a made file whose row of parts.json does not name it is not handed in. Nothing here judges
-// how the stone looks.
+// the same things; and a made file whose row of parts.json does not name it is not handed in. The dressing (the
+// torrents through the side walls of the hall: the table names it under `dressing`) is no thing of the layout and
+// has no box there: it is held to its own rule, inside the area it names, off the walker's way out, drawn only
+// once the escape has begun and lower with the temple. Nothing here judges how the stone or the water looks.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { areaOf, partOf } from '../area.ts';
-import { slotAt, withSink } from '../logrun/blockout.ts';
-import { sinkingOf } from './sinking.ts';
+import { boundsOf, slotAt, withSink } from '../logrun/blockout.ts';
+import { goesDown, sinkingOf } from './sinking.ts';
 import { drawing, greyDrawing } from './draw.ts';
 import { ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
 import { pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
-import { bake, handedIn, handedInBy, madeOf, type Made } from './made.ts';
-import { mechanism, UNIT, type EscapeSlot } from './system.ts';
+import { bake, dressingOf, handedIn, handedInBy, madeOf, type Made } from './made.ts';
+import { begun, mechanism, UNIT, type EscapeSlot } from './system.ts';
 import rows from './parts.json';
 
 interface Solid { name: string; kind: string; centre: number[]; size?: number[]; turn_y_deg?: number }
@@ -66,6 +68,30 @@ function boxFaults(row: Made, min: number[], max: number[], proudM: number): str
   return [...faults, ...short.flatMap((v, i) => (v > proudM ? [`${row.part}: falls ${v} m short of its box on axis ${i}`] : []))];
 }
 
+/** True for a part of the dressing: a made file that is no thing of the layout. */
+const isDressing = (part: string): boolean => bake.dressing.some((d) => d.part === part);
+
+/**
+ * The faults of the dressing's points: a point farther out of the area it names than the config lets a stone stand
+ * proud, or one nearer the walker's way out, seen from above, than half his body is wide.
+ */
+function dressingFaults(points: number[][], room: { min: readonly number[]; max: readonly number[] }, way: number[][], bodyWidthM: number, proudM: number): string[] {
+  const faults: string[] = [];
+  const off = (p: number[]): number => Math.min(...way.slice(1).map((b, i) => {
+    const a = way[i];
+    const l2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2;
+    const u = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[2] - a[2]) * (b[2] - a[2])) / l2));
+    return Math.hypot(p[0] - (a[0] + u * (b[0] - a[0])), p[2] - (a[2] + u * (b[2] - a[2])));
+  }));
+  for (const p of points) {
+    if ([0, 1, 2].some((i) => p[i] < room.min[i] - proudM || p[i] > room.max[i] + proudM)) { faults.push(`a point at ${p.join(', ')} lies outside its area`); break; }
+  }
+  for (const p of points) {
+    if (off(p) < bodyWidthM / 2) { faults.push(`a point at ${p.join(', ')} lies ${off(p)} m from the walker's way out, inside his body's width`); break; }
+  }
+  return faults;
+}
+
 describe('the made things of the escape', () => {
   it('reads the table the config names (`units.escape.build.stone.models`), and a table read from another place is caught', () => {
     const code = readFileSync(resolve(__dirname, 'made.ts'), 'utf8');
@@ -106,12 +132,15 @@ describe('the made things of the escape', () => {
     const folder = dirname(stone.models);
     expect(stone.proudM).toBeGreaterThan(0);
     const bounds = new Map(bake.parts.map((row) => [row.part, squareBounds(allPoints(readGlb(resolve(ROOT, folder, row.file))), solidOfPart(row.part))]));
-    for (const row of bake.parts) {
+    // The dressing is no thing of the layout and has no box of its own there: it is held by its own test below.
+    const things = bake.parts.filter((row) => !isDressing(row.part));
+    expect(things.length).toBe(bake.parts.length - bake.dressing.length);
+    for (const row of things) {
       const b = bounds.get(row.part)!;
       expect(boxFaults(row, b.min, b.max, stone.proudM), row.part).toEqual([]);
     }
     // Red on broken copies: the file a metre to one side; a part id of no thing.
-    const a = bake.parts[0];
+    const a = things[0];
     const b = bounds.get(a.part)!;
     expect(boxFaults(a, b.min.map((v, i) => v + (i === 0 ? 1 : 0)), b.max.map((v, i) => v + (i === 0 ? 1 : 0)), stone.proudM)).not.toEqual([]);
     // The file half as high as its box (a stone that does not fill its thing).
@@ -136,7 +165,7 @@ describe('the made things of the escape', () => {
     let [moved, held, sunk] = [0, 0, 0];
     for (const slot of slots()) {
       const [grey, list] = [standInsOf(greyDrawing(slot, world)), draw(slot)];
-      for (const row of handedIn) {
+      for (const row of handedIn.filter((r) => !isDressing(r.part))) {
         const centre = solidOfPart(row.part)!.centre;
         const boxes = grey.filter((s) => s.part === row.part);
         const files = modelsOf(list).filter((m) => m.part === row.part);
@@ -177,6 +206,59 @@ describe('the made things of the escape', () => {
     const without = { parts: rows.parts.map((row) => (row.id === first.part ? { ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => !f.endsWith(`/${first.file}`)) } } : row)) };
     expect(handedInBy(without).map((row) => row.part)).toEqual(handedIn.filter((row) => row.part !== first.part).map((row) => row.part));
     expect(handedInBy({ parts: [] })).toEqual([]);
+  });
+
+  it('holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table\'s and inside the area it names, off the walker\'s way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught', () => {
+    const folder = dirname(stone.models);
+    const walk = json<{ walk: { bodyWidthM: number } }>('config', 'showcase.json').walk;
+    const way = (areaOf(sources, UNIT).path as { p: number[] }[]).map((q) => q.p);
+    expect(bake.dressing.length).toBeGreaterThan(0);
+    for (const d of bake.dressing) {
+      expect(solidOfPart(d.part), d.part).toBeUndefined();
+      const row = handedIn.find((r) => r.part === d.part);
+      expect(row, d.part).toBeDefined();
+      const points = allPoints(readGlb(resolve(ROOT, folder, row!.file)));
+      const b = squareBounds(points, undefined);
+      [0, 1, 2].forEach((i) => { expect(Math.abs(b.min[i] - d.min[i]), `${d.part} min ${i}`).toBeLessThan(1e-3); expect(Math.abs(b.max[i] - d.max[i]), `${d.part} max ${i}`).toBeLessThan(1e-3); });
+      const room = boundsOf(sources.layout.areas.find((a) => a.id === d.area)!);
+      expect(dressingFaults(points, room, way, walk.bodyWidthM, stone.proudM), d.part).toEqual([]);
+      // Red on broken copies: a point on the walker's way through that area; a point a metre outside the area.
+      const on = way.find((p) => p[0] >= room.min[0] && p[0] <= room.max[0] && p[2] >= room.min[2] && p[2] <= room.max[2])!;
+      expect(dressingFaults([...points, [on[0], on[1] + 1, on[2]]], room, way, walk.bodyWidthM, stone.proudM)).not.toEqual([]);
+      expect(dressingFaults([...points, [room.max[0] + stone.proudM + 1, room.min[1] + 1, room.min[2] + 1]], room, way, walk.bodyWidthM, stone.proudM)).not.toEqual([]);
+    }
+    /** What is wrong with where a drawing has the dressing: in every state of the escape its file once, lower by what the temple is down; in every other state nothing of it; never a grey box. */
+    function drawnFaults(draw: (slot: EscapeSlot) => DrawList): string[] {
+      const faults: string[] = [];
+      let [shown, held, sunk] = [0, 0, 0];
+      const down = goesDown(world);
+      for (const slot of slots()) {
+        const list = draw(slot);
+        for (const d of bake.dressing) {
+          const files = modelsOf(list).filter((m) => m.part === d.part);
+          if (standInsOf(list).some((s) => s.part === d.part)) faults.push(`${slot.at}: ${d.part} is drawn as a grey box`);
+          const want = begun(slot, world) ? 1 : 0;
+          if (files.length !== want) { faults.push(`${slot.at}: ${files.length} files of ${d.part} drawn where the escape has ${want} of it`); continue; }
+          if (want === 0) { held += 1; continue; }
+          shown += 1;
+          const m = down(d.min.map((v, i) => (v + d.max[i]) / 2)) ? slot.sink?.downM ?? 0 : 0;
+          if (m > 0) sunk += 1;
+          if (files[0].pose.p.some((v, k) => Math.abs(v - [0, -m, 0][k]) > 1e-12) || files[0].pose.q.some((v, k) => v !== [0, 0, 0, 1][k])) faults.push(`${slot.at}: ${d.part} is drawn moved by ${files[0].pose.p.join(' ')}, and the temple is ${m} m down`);
+          if (files[0].file !== madeOf(sources, d.part)!.file || files[0].unit !== UNIT || files[0].standIn !== false) faults.push(`${slot.at}: ${d.part} is not drawn as its handed-in file`);
+        }
+      }
+      if (shown === 0) faults.push('no state has the dressing in the scene: the drawing is not tried');
+      if (held === 0) faults.push('no state has the dressing out of the scene: the holding back is not tried');
+      if (sunk === 0) faults.push('no state has the dressing down with its room: the going down is not tried');
+      return faults;
+    }
+    expect(drawnFaults((slot) => drawing.draw(slot, 0, world))).toEqual([]);
+    expect(dressingOf(sources, 1).map((m) => m.pose.p)).toEqual(bake.dressing.map(() => [0, -1, 0]));
+    // Red on broken copies: the dressing drawn in every state; left out; left up where the temple has gone down.
+    const always = (slot: EscapeSlot): DrawList => { const list = drawing.draw(slot, 0, world); return modelsOf(list).some((m) => isDressing(m.part)) ? list : [...list, ...dressingOf(sources)]; };
+    expect(drawnFaults(always)).not.toEqual([]);
+    expect(drawnFaults((slot) => drawing.draw(slot, 0, world).filter((t) => !(t.is === 'model' && isDressing(t.part))))).not.toEqual([]);
+    expect(drawnFaults((slot) => drawing.draw(slot, 0, world).map((t) => (t.is === 'model' && isDressing(t.part) ? madeOf(sources, t.part)! : t)))).not.toEqual([]);
   });
 
   it('names in each smaller set the same things under the same file names, each a file beside its table and no heavier than the full set\'s; a set that lacks a thing is caught', () => {

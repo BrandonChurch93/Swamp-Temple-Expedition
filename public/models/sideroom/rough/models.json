@@ -8,11 +8,12 @@
    "part": "sideroom.bedroll",
    "file": "bedroll.glb",
    "materials": [
-    "khaki-cloth"
+    "khaki-cloth",
+    "sheath-leather"
    ],
    "triangles": 412,
-   "bytes": 18652,
-   "sha256": "7c996e5b76c831770475ed05cfdc6783f55c5e06a19badd1a113bda0a522b561"
+   "bytes": 19996,
+   "sha256": "f49a4ad3b55e8bc5ca1b499dc82347fbe58bb48da4cb8bc0a18d6fd2f7a23039"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -35,7 +36,7 @@
    ],
    "triangles": 3458,
    "bytes": 210848,
-   "sha256": "6e83dfa6bd7a2be3c1baaf4c364e1bff980ec5d0c273c18bd618dc0fd276b20f"
+   "sha256": "4af90a2e7067659b41ba319696a5203947e4cbe2aafc6e4d1a5bd56566356d0e"
   },
   {
    "part": "sideroom.cell-floor",
@@ -75,9 +76,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 3147,
-   "bytes": 202028,
-   "sha256": "15641f01fcd6eb9d770b800277efb82fd7862dd37f29b71c696ba744f0887df7"
+   "triangles": 3227,
+   "bytes": 211472,
+   "sha256": "b2ff7c9754e4d39550317a63b6d2fbe7fa8e70e9ea211fc8b89666460a80cd5d"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -260,14 +261,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 1816,
-   "bytes": 115748,
-   "sha256": "7323fc26ebc1486d2cdc7ac0633c144554788e6154287faf969bd15feb22f87c"
+   "triangles": 4414,
+   "bytes": 256680,
+   "sha256": "2895a189f3b28712bba593ed64977411c38c5631eb71b5c688f439fe323c73b0"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 24943,
+ "triangles": 27621,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -303,16 +304,39 @@
      9
     ]
    },
+   "body": {
+    "sides": 8,
+    "cuts": 12
+   },
+   "cage": {
+    "hole": 14,
+    "ribs": 20,
+    "backBones": 8
+   },
+   "jacketFront": {
+    "pieces": 8
+   },
    "skull": {
     "cuts": [
-     14,
-     18
+     18,
+     24
     ],
-    "radiusM": 0.082
+    "radiusM": 0.082,
+    "teeth": 12
    },
    "skeletonFace": {
     "arcs": 4,
-    "ribs": 6
+    "ribs": 8
+   },
+   "folds": {
+    "sleeveL": 10,
+    "trouserL": 14,
+    "sleeveR": 15,
+    "trouserR": 15
+   },
+   "hands": {
+    "L": 5,
+    "R": 5
    },
    "skeleton": {
     "joints": 17,

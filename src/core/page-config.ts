@@ -63,6 +63,7 @@ export interface PageConfig {
     wordsStrongerShadowSoftTimes: number;
     wordsPictureLetterHeightPx: number;
     wordsPictureMaxWidthPx: number;
+    wordsSheetSharperSteps: number;
     wordsFadeInSeconds: number;
     wordsFadeOutSeconds: number;
     headsetStickDeadZone01: number;
@@ -158,6 +159,7 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.wordsStrongerShadowSoftTimes': 'number',
   'engine.wordsPictureLetterHeightPx': 'number',
   'engine.wordsPictureMaxWidthPx': 'number',
+  'engine.wordsSheetSharperSteps': 'number',
   'engine.wordsFadeInSeconds': 'number',
   'engine.wordsFadeOutSeconds': 'number',
   'engine.headsetStickDeadZone01': 'number',

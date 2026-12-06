@@ -3338,9 +3338,13 @@ describe('the page in the headset emulator', () => {
     const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
     const size = CONFIG.formats.preview;
     const skies = [];
-    // The small look, plain and with a grade of its own: the eye follows the flat view in both.
+    // The small look, plain and with a grade of its own: the eye follows the flat view in both. The words that float
+    // are left out of these pictures: a pixel is counted as drawn here where it is not black, and the shadow under a
+    // letter may be black. MEASURED Dec 5, 2026 with engine.wordsSheetSharperSteps at 1: one pixel of 460,800 of an
+    // eye stood black under the line of the small world (460,799 counted), and none with the words left out. The
+    // words in a session are read by their own tests above.
     for (const grade of [null, EYE_GRADE]) {
-      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [LOOK_WORD.draws]: '1', ...(grade === null ? {} : { [LOOK_WORD.grade]: grade }) }, EMULATOR, size, 'light');
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [WORDS_WORD]: WORDS_OFF, [LOOK_WORD.draws]: '1', ...(grade === null ? {} : { [LOOK_WORD.grade]: grade }) }, EMULATOR, size, 'light');
       await page.evaluate((eyeHeightM) => {
         window.emulator.stereoEnabled = true;
         window.emulator.primaryInputMode = 'controller';

@@ -136,7 +136,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "404e0df0",
+          "commit": "fc5d151c",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -156,7 +156,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "404e0df0",
+          "commit": "fc5d151c",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -810,6 +810,21 @@
         "by": "stand-in",
         "files": [
           "public/models/heart/stone/orchids-at-the-foot-of-the-tree.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ]
+      }
+    },
+    {
+      "id": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
+      "name": "Fallen block carved with ripple rings before the passage wall",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "public/models/heart/stone/fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
           "src/scenes/heart/stone.ts"
