@@ -2,6 +2,16 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the boardwalk's cut wood darker and less orange; the tools' batch 58 merged in (the lead's note n3045)
+
+Written Dec 6, 2026, 3:09 AM MT (clock). The head before it, `e0afffb8`: `aead008b` (take 14; its four alone, 1:59:19 to 2:35:22 AM MT, each exit 0, 233 files of 233, 2,497 tests passed, 1 expected fail, 2 skipped: MEASURED) and the tools' green batch 58 (`41629f6f`) merged in whole. The four have not run on `e0afffb8` nor on the head this section is laid on when it is written.
+
+- What is new: one file made again, `public/models/boardwalk/cut-vine-wood.colour.png`, the sheet the cut ends of the stems and the chips on the planks wear; one key of its row in `pipeline/generated/boardwalk/sheets.params.json` (`tone`: keepColour 0.8, gain 0.75) and the new size in `models.json`. The generated picture is read and stays untouched; no picture is generated. No shape changes, no solid moves, no line of the page's code changes.
+- Why: in the frame of `boardwalk.look` on batch 58 the cut ends and the chips read a bright, full orange, brighter than the approved picture's (the tools' stills name them as glowing). MEASURED by code in the frame beside `LOOK`, the middle orange pixel in the same boxes: the chips 207, 136, 50 before and 177, 117, 52 after (`LOOK`'s 151, 96, 62); the hanging stub's cut end 169, 82, 19 before and 120, 59, 19 after (`LOOK`'s two 111, 71, 51 and 160, 78, 26).
+- Seen beside `LOOK`, unmarked (frame of `boardwalk.look`, film tier), and beside the frame before: the cut ends read brown orange as the picture's, no longer lit from inside; the chips still read a little brighter than the picture's, which lie wet in shade. Worst fault that stays: the boards are pale grey green and clean where the picture's are dark, wet and mossed (the look's keys; my masks stand at the bound of my test); the broken posts stand straight where the picture's lean.
+- A frame that came out black, once: the first still of `logrun.test` on `e0afffb8` (2:36 AM MT) was wholly black with exit 0 (4,783 bytes); drawn again on the same head it is whole (1,225,290 bytes), and so is batch 58 alone. Cause UNKNOWN; by code the laid files of takes 13 and 14 hold no NaN, no normal of length 0 and no triangle without area (MEASURED).
+- Ran before the commit: the lines the commit's message names. MEASURED.
+
 ## agent/scenes-near-logrun: the log run's stone take 14: the bracket fungi domed, thicker and in layers (the lead's note n3045)
 
 Written Dec 6, 2026, 1:57 AM MT (clock). The head before it, `15eaccbb` (take 13 and main `2b734d85`): its four alone, 1:14:40 to 1:50:53 AM MT, each exit 0 (`npm run build`, `npm test` with 233 files of 233 and 2,497 tests passed, 1 expected fail, 2 skipped, `npx tsc --noEmit -p .`, `npm run determinism`). MEASURED. The head this section is laid on: the four have not run on it when it is written.
