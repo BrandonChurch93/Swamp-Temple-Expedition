@@ -1209,3 +1209,12 @@ What is still wrong beside `S04`, in plain words:
 - The top edge of each step wavers in its outline, as if melted; a cut stone has a straight edge with chips out of it.
 - The far end is grey boxes behind red-brown stems; the picture is open to the gate in lit haze. Not mine.
 - The fallen heads lie dry and flat; no water round them (ask 1).
+
+## Next take, prepared while the four runs: the paved way's flags and the kerbs' blocks (written 10:17 PM MT, Dec 5; text alone, nothing baked, the four on `d43fdeba` still runs)
+
+Beside `S04` the worst of my own stone is now the paved way's flags (large, swollen, soft at their edges) and the kerbs (one long low bank). Prepared, not baked and not committed, to be tried in scratch when the four has ended:
+
+- A kind of stone thing gets numbers of its own in the place of the common ones (`stoneOwnEach` in the data file, by the place of its kind among the config's kinds; `variants.py` writes them into the thing's data file). The paved way: flags of 0.32 to 0.6 m (0.55 to 1.1 now), joints 0.035 m wide with a harder edge, a flatter top. The walls (kerbs and the flight's side walls): blocks of 0.35 to 0.6 m along the top, each sunk by up to 0.06 m, joints 0.12 m deep, so that a kerb reads as a row of blocks.
+- The thinning is asked again where it ends under its count (`stoneThinAgain`): the seen stone is owed the triangles that plain hidden stone gave back.
+- The kerbs get files at the tiers `preview` and `film` as the paved way has, if the scratch take shows the gain beside `S04`.
+- A test for `stoneOwnEach` beside the scene's code, with its broken copies. Not yet run: n2870 point 3 allows `tsc` in a second tree beside the four, n3030 point C says nothing beside it; the later holds, so it waits.
