@@ -1705,7 +1705,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1744,7 +1744,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1783,7 +1783,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1822,7 +1822,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1861,7 +1861,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1950,7 +1950,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "0b2bf54783ab9417a4b1a633bb2ce0c958901a4f",
+              "commit": "81eb64ec3c13b6741e607b6d56b3865901f2269b",
               "path": "pipeline/blender/boardwalk/build.py"
             },
             "planned": null,
@@ -1959,11 +1959,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-pale-roots-under-the-surface-on-the-path.glb",
-              "sha256": "037d08ce9cd8e732b37fd0a0da3764d9463146cdcc68554e963ef8052a956375"
+              "sha256": "9f1700b338808da7d3653c2cf23d8fd7815440b59514707b8e051f42ef0adbd1"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2002,7 +2002,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2041,7 +2041,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2080,7 +2080,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2119,7 +2119,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2158,7 +2158,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2197,7 +2197,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2236,7 +2236,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2275,7 +2275,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
+              "sha256": "fb7cc65c422e327b68d0dd5bed44993abe2f38a3e8229fbc9593065d9e7bfa51"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
