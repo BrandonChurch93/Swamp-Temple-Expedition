@@ -136,7 +136,7 @@ The times of the slow tests in this run (seconds; beside them the run of batch 4
 
 GREEN: all five lines exit 0 on `c21ff4ef`, once, alone. Over that commit the head holds only this report and
 a merge of `main` (`d0b6c409`: `kit/CLOCK.json` and `kit/PROGRESS.md` alone, three commits over `d5881767`,
-read at the fetch of 5:57 PM MT, after the lines; no file that a line reads moves by it, so the lines are not
+read at the fetch of 5:56 PM MT, after the lines; no file that a line reads moves by it, so the lines are not
 run again).
 
 The two heads on trial stand: near's `d172cda2` (`tests/core/page.test.mjs` alone, 69 of 69, in the lines' own
