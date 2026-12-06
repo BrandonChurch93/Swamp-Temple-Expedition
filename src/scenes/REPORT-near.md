@@ -2,6 +2,15 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the log run's stone take 13: the carved rings smaller and in pairs where the picture has them; the fungi darker by their masks (the lead's note n3045)
+
+Written Dec 6, 2026, 1:13 AM MT (clock). The head before it, `0ce499a6` (take 12): its four alone, 12:28:45 to 1:05:04 AM MT, each exit 0 (`npm run build`, `npm test` with 233 files of 233 and 2,497 tests passed, 1 expected fail, 2 skipped, `npx tsc --noEmit -p .`, `npm run determinism`). MEASURED. The head this section is laid on: the four have not run on it when it is written.
+
+- What is new: no file and no part; six files of the unit made again. The two walls with their rings 0.65 m across (1.2 m before; the inventory says 0.6 to 1.0), 0.05 m deep, five a wall: on each wall the ring nearest the path's first point is now two, one over the other (middles 1.504 and 0.819 m over the floor), as S06 has two on each wall. The four files of bracket fungi with darker masks: under sides wet and closed, tops wetter, the rim pale as before. Their measures stand in `ASSETS.md`. No solid moves and none is added; no line of the page's code changes.
+- What the rings cannot do: a block is cut by the ring whose middle is nearest the block's own middle (the hall of roots' script, read unchanged), so where two rings stand close a slice of one stays plain. By code on the laid files, of 36 parts of each ring's disc the right wall's five rings hold the fine net in 36, 30, 32, 35 and 36, the left wall's in 36, 34, 36, 33 and 31. MEASURED.
+- Seen beside S06, unmarked (frame of `logrun.test`, film tier), and beside take 12's frame: one ring reads on the right wall where the picture has its upper ring, and about its size; the shelves read tan, no longer cream. Worst fault: the ring under it does not read, since the wall's foot lies in flat shade in our frame; the shelves are still flat lozenges; the walls are pale (the look builder's walls on `agent/look` are not in this head).
+- Ran before the commit: `npx vitest run --maxWorkers=2 src/scenes/logrun tests/scenes` 19 files of 19, 88 tests passed; `npx tsc --noEmit -p .` exit 0; `npm run parts` exit 0 (90 stand-in, 255 built, 0 fallback, 2 ended). MEASURED.
+
 ## agent/scenes-near-logrun: the log run's stone take 12: broken wood on the floor, the carved rings deeper, the fungi's tops darker (the lead's note n3045)
 
 Written Dec 6, 2026, 12:27 AM MT (clock). The head before it, `74b70121` (take 11): its four alone, 11:33:46 PM to 12:06:50 AM MT: `npm run build` 0, `npm test` 1 (232 files of 233 passed; the one red file `tests/core/page.test.mjs`, a closed browser), `npx tsc --noEmit -p .` 0, `npm run determinism` 0; that file alone on the same head, 12:06:59 to 12:20:30 AM MT, exit 0, 69 tests of 69: green by the lead's note n3043 e. MEASURED. The head this section is laid on: the four have not run on it when it is written.
