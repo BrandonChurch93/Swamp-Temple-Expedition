@@ -202,27 +202,27 @@
     "note": "Its middle lies on the area's middle line: the side that looks away is named.",
     "of": {
      "jointM": [
-      0.004,
-      0.009
+      0.003,
+      0.006
      ],
      "proudM": [
       -0.004,
       0.003
      ],
      "edgeM": [
-      0.004,
-      0.008
+      0.003,
+      0.006
      ],
      "leanM": 0.003,
      "chipShare01": 0.04,
      "brokenShare01": 0,
      "near": {
       "withinM": 1.1,
-      "cell01": 0.22,
-      "hewnM": 0.009,
-      "hewnScaleM": 0.09,
-      "pitM": 0.013,
-      "pitScaleM": 0.07,
+      "cell01": 0.15,
+      "hewnM": 0.016,
+      "hewnScaleM": 0.11,
+      "pitM": 0.02,
+      "pitScaleM": 0.08,
       "pitFrom01": 0.2,
       "pitShut01": 0.5,
       "hewnShut01": 0.45,
@@ -231,7 +231,8 @@
      "wearM": 0.007,
      "take29Note": "Take 29 (Dec 6, 2026; gap 1 of the page's still of take 28 beside S11: `the passage's wall and jamb at the left fill near half of the frame as huge smooth bulging brown shapes`): the faces' broad swell (`wearM`, 0.018 over 0.55 m) is what bulges half a metre from the eye; on the passage's two walls and the jambs it is now 0.007, so that the faces are flat as S11's hewn blocks are and the hewn, pitted skin is what is left on them. The one knocked-off corner that stood in S11's view at the left read as a round soap corner 0.24 m long (seen in a grey working look of this take): a chip on these stones is now 0.02 m deep at most (`chipM`), a nick.",
      "chipM": 0.02
-    }
+    },
+    "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped."
    },
    {
     "match": "^Side passage wall, north",
@@ -239,34 +240,35 @@
     "away": 1,
     "of": {
      "jointM": [
-      0.004,
-      0.009
+      0.003,
+      0.006
      ],
      "proudM": [
       -0.004,
       0.003
      ],
      "edgeM": [
-      0.004,
-      0.008
+      0.003,
+      0.006
      ],
      "leanM": 0.003,
      "chipShare01": 0.04,
      "brokenShare01": 0,
      "near": {
       "withinM": 1.1,
-      "cell01": 0.22,
-      "hewnM": 0.009,
-      "hewnScaleM": 0.09,
-      "pitM": 0.013,
-      "pitScaleM": 0.07,
+      "cell01": 0.15,
+      "hewnM": 0.016,
+      "hewnScaleM": 0.11,
+      "pitM": 0.02,
+      "pitScaleM": 0.08,
       "pitFrom01": 0.2,
       "pitShut01": 0.5,
       "hewnShut01": 0.45
      },
      "wearM": 0.007,
      "chipM": 0.02
-    }
+    },
+    "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped."
    },
    {
     "match": "passage roof|^Cell roof",
@@ -329,34 +331,35 @@
     "note": "A jamb stands free at the cell's mouth: its four sides are seen, and its top under the roof.",
     "of": {
      "jointM": [
-      0.004,
-      0.009
+      0.003,
+      0.006
      ],
      "proudM": [
       -0.004,
       0.003
      ],
      "edgeM": [
-      0.004,
-      0.008
+      0.003,
+      0.006
      ],
      "leanM": 0.003,
      "chipShare01": 0.04,
      "brokenShare01": 0,
      "near": {
       "withinM": 1.1,
-      "cell01": 0.22,
-      "hewnM": 0.009,
-      "hewnScaleM": 0.09,
-      "pitM": 0.013,
-      "pitScaleM": 0.07,
+      "cell01": 0.15,
+      "hewnM": 0.016,
+      "hewnScaleM": 0.11,
+      "pitM": 0.02,
+      "pitScaleM": 0.08,
       "pitFrom01": 0.2,
       "pitShut01": 0.5,
       "hewnShut01": 0.45
      },
      "wearM": 0.007,
      "chipM": 0.02
-    }
+    },
+    "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped."
    },
    {
     "match": "^Cell (back wall|wall,)",
@@ -947,8 +950,8 @@
     0.6
    ],
    "skullNote": "Jaw and skull turned about one line that leans a little out from the wall and toward the passage (across, up, out): (metres up from the chin, radius in metres). The eyes are the hollow between two bands of bone (face.arcs).",
-   "sleeveM": 0.05,
-   "trouserM": 0.058,
+   "sleeveM": 0.042,
+   "trouserM": 0.05,
    "boneM": 0.013,
    "thinBoneM": 0.008,
    "neckM": 0.017,
@@ -1150,43 +1153,43 @@
     "rings": [
      [
       -0.06,
-      0.09,
+      0.085,
       0.07
      ],
      [
       0.08,
-      0.12,
-      0.085
+      0.11,
+      0.082
      ],
      [
       0.32,
-      0.122,
-      0.085
+      0.112,
+      0.082
      ],
      [
       0.5,
-      0.125,
-      0.09
-     ],
-     [
-      0.72,
-      0.16,
-      0.1
-     ],
-     [
-      0.9,
-      0.19,
-      0.1
-     ],
-     [
-      1.0,
-      0.185,
+      0.115,
       0.085
      ],
      [
+      0.72,
+      0.14,
+      0.092
+     ],
+     [
+      0.9,
+      0.162,
+      0.092
+     ],
+     [
+      1.0,
+      0.156,
+      0.08
+     ],
+     [
       1.09,
-      0.07,
-      0.05
+      0.065,
+      0.048
      ]
     ],
     "note": "Take 14 (the lead's note n3040: the skeleton first; the still of take 13 beside S11: `the jacket is a plain tube`): the jacket as a body in the place of the turned tube: at each share of the line from pelvis to chest, half its width across the shoulders and half its depth from breast to back, in metres: the hips, the waist drawn in, the chest, the shoulders broad and flat, the collar drawn in to the neck. The ribs, the breastbone and the dark of the open jacket lie on this body's own round. `torso` is not built while this key stands. By eye beside S11, unmarked.",
@@ -1381,7 +1384,8 @@
     "count": 5,
     "from01": 0.25,
     "M": 0.021
-   }
+   },
+   "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S11: `the skeleton's jacket and trousers are a lumpy pale sack with thick soft limbs, where S11's is a jacket over thin limbs`): the jacket narrower across the shoulders and the chest (`body.rings`: half its width at the shoulders 0.19 to 0.162 on a trunk 0.36 m long), the sleeves and the trouser legs thinner (`sleeveM` 0.05 to 0.042, `trouserM` 0.058 to 0.05). The joints stay where they were; nothing comes nearer to the walker's way."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {

@@ -94,7 +94,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
     lean = [rng.uniform(-1, 1) * lean_m for _ in range(3)]   # a face that is not true: it leans in over its length
     TN = ST.get('tone'); T = [] if TN else None   # take 24 of the flooded room, take 28 of the side room: each stone has a tone of its own, from its place alone (no draw of the stone's own numbers is used for it), and is mottled over its faces
     if TN: own = lerp(TN['block'][0], TN['block'][1], int(hashlib.sha256(f'{c[0]:.3f} {c[1]:.3f} {c[2]:.3f}'.encode()).hexdigest()[:8], 16) / 0xffffffff)
-    NR = of.get('near'); PIT = {}   # a stone that the judged view's eye stands close to (the side room, take 27: S11's eye is half a metre from the passage's walls): finer cells, and a hewn, pitted skin, always inward
+    seen_faces = {(int(a_), int(g_)) for a_, g_ in seen}; NR = of.get('near'); PIT = {}   # a stone that the judged view's eye stands close to (the side room, take 27: S11's eye is half a metre from the passage's walls): finer cells, and a hewn, pitted skin, always inward
     close = bool(NR) and any(math.sqrt(sum(max(lo[i] - cam['p'][i], 0.0, cam['p'][i] - hi[i]) ** 2 for i in range(3))) <= NR['withinM'] for cam in AREA.get('cameras', ()))
     def place(q):
         inner = [max(-(h[i] - r), min(h[i] - r, q[i])) for i in range(3)]; d = Vector([q[i] - inner[i] for i in range(3)])
@@ -109,7 +109,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         if carve and q[carve['axis']] * carve['sgn'] >= h[carve['axis']] - 1e-9: p[carve['axis']] -= carve['sgn'] * carve['deepM'] * groove(q)
         w = Vector(c) + p; s = ST['wearScaleM']
         if close:
-            o_ = d.normalized() if d.length > 1e-9 else Vector((0, 0, 0)); s3, s4 = NR['hewnScaleM'], NR['pitScaleM']
+            sd = [1 if d[i] > 1e-9 else -1 if d[i] < -1e-9 else 0 for i in range(3)]; o_ = Vector([sd[i] if (i, sd[i]) in seen_faces else 0 for i in range(3)]); o_ = o_.normalized() if o_.length > 1e-9 else o_; s3, s4 = NR['hewnScaleM'], NR['pitScaleM']   # take 30 of the side room: the skin is cut into the faces that are seen alone. Until then it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip (seen in a grey working look in the modelling program: `stones like dented tins with raised rims, the joints black bands`)
             hewn = 0.5 + 0.5 * noise.noise(Vector((w.x / s3, w.y / s3, w.z / s3 + off + 3.3)))
             pit = max(0.0, abs(noise.noise(Vector((w.x / s4 + 11.9, w.y / s4, w.z / s4 + off)))) - NR['pitFrom01']) / (1.0 - NR['pitFrom01'])
             PIT[tuple(q)] = pit + NR.get('hewnShut01', 0.0) / NR['pitShut01'] * hewn * hewn; w = w - o_ * (NR['hewnM'] * hewn + NR['pitM'] * pit)   # take 28: the hollows of the hewn skin are darker too (`hewnShut01`), so that the skin shows under a flat light

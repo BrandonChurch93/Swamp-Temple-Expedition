@@ -54,11 +54,11 @@ def relief(u, v, P):
     u: across, -1 to 1; v: up, -1 to 1. A bald head: brow, closed eyes in their hollows, a broad nose, cheeks, lips, the mouth, the chin, the ears."""
     a = abs(u); e = outline(u, v, P); on = clamp(e * 8.0)
     d = P['dome01'] * math.sqrt(e)
-    brow = P['brow01'] * bell(v - 0.24, 0.07) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - 0.5), 0.12)
+    brow = P['brow01'] * bell(v - 0.24, P.get('browTall01', 0.07)) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - 0.5), 0.12)   # `browTall01` (take 26): how tall the ridge is; a taller, lower one is a brow, a short high one sits on the head like a cap's edge
     socket = bell(a - 0.31, 0.16) * bell(v - 0.11, 0.085); lid = P['lid01'] * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10, P.get('lidTall01', 0.04)) - P.get('seam01', 0.0) * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10 + P.get('seamDown01', 0.0), P.get('seamTall01', 0.02))   # a shut eye: the lid's bulge over the ball, and (take 23) the seam where the two lids meet, cut under its middle
     t = clamp((0.22 - v) / 0.44); along_nose = 1.0 if -0.22 <= v <= 0.24 else (bell(v + 0.22, 0.045) if v < -0.22 else bell(v - 0.24, 0.05))
     nose = (0.05 + P['nose01'] * t ** 1.3) * bell(u, 0.055 + P['noseWide01'] * t) * along_nose + 0.07 * bell(a - 0.13, 0.06) * bell(v + 0.2, 0.05)
-    cheek = 0.05 * bell(a - 0.42, 0.2) * bell(v + 0.1, 0.2)
+    cheek = P.get('cheek01', 0.05) * bell(a - 0.42, 0.2) * bell(v + 0.1, 0.2)
     lips = P['lips01'] * (bell(u, 0.26) * bell(v + 0.43, 0.045) + bell(u, 0.22) * bell(v + 0.6, 0.05)) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)   # the lips, on a muzzle that carries them forward
     mouth = bell(u, P['mouthWide01']) * bell(v + 0.515, P['mouthTall01']); chin = P['chin01'] * bell(u, 0.2) * bell(v + 0.78, 0.12)
     E = P.get('eyes')   # open eyes (T-I): the ball of the eye between two lids, a ring cut into it and the pupil sunk in its middle, in the place of the shut lid
@@ -74,7 +74,7 @@ def relief(u, v, P):
     if BA:
         band = clamp((BA['tall'] / 2 - abs(v - BA['at'])) / BA['edge']) * clamp((BA['wide'] - a) / BA['edge']); fr = (u / BA['wide'] * BA['cuts'] / 2) % 1.0
         d = max(d, band * (BA['top01'] - BA['cut01'] * clamp((0.1 - abs(fr - 0.5)) / 0.04)))
-    ear = bell(a - P['earAt01'], 0.065) * bell(v - 0.02, 0.2); d = max(d, P['ear01'] * ear)
+    ear = bell(a - P['earAt01'], P.get('earWide01', 0.065)) * bell(v - P.get('earMid01', 0.02), P.get('earTall01', 0.2)); d = max(d, P['ear01'] * ear)   # `earMid01`, `earTall01`, `earWide01` (take 26): S09's ears are long, their lobes hang to the jaw
     open01 = clamp(1.0 - 1.5 * mouth * (P['mouth01'] / 0.2) - 0.8 * socket + 6.0 * lid - (3.0 * bell(rr, E['pupilWide01']) if E else 0.0)) * clamp(0.35 + e * 5.0 + ear * 3.0)
     return clamp(d, 0.0, 0.98), open01, (e > 0.004 or ear > 0.08 or band > 0.02)
 

@@ -316,9 +316,12 @@
       0.022
      ],
      "leanM": 0.012,
-     "wearM": 0.014
+     "wearM": 0.014,
+     "chipM": 0.085,
+     "chipShare01": 0.45
     },
-    "note": "The left wall's face toward the room, and its end at the doorway: the doorway's near side, as S09 shows it."
+    "note": "The left wall's face toward the room, and its end at the doorway: the doorway's near side, as S09 shows it.",
+    "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25."
    },
    {
     "match": "^Left wall, beyond the doorway",
@@ -352,9 +355,12 @@
       0.022
      ],
      "leanM": 0.012,
-     "wearM": 0.014
+     "wearM": 0.014,
+     "chipM": 0.085,
+     "chipShare01": 0.45
     },
-    "note": "The doorway's far side."
+    "note": "The doorway's far side.",
+    "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25."
    },
    {
     "match": "^Left wall, above the doorway",
@@ -388,9 +394,12 @@
       0.022
      ],
      "leanM": 0.012,
-     "wearM": 0.014
+     "wearM": 0.014,
+     "chipM": 0.085,
+     "chipShare01": 0.45
     },
-    "note": "The stones over the doorway: their face and their underside."
+    "note": "The stones over the doorway: their face and their underside.",
+    "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25."
    },
    {
     "match": "^Right wall",
@@ -408,8 +417,11 @@
       0.022
      ],
      "leanM": 0.012,
-     "wearM": 0.014
-    }
+     "wearM": 0.014,
+     "chipM": 0.085,
+     "chipShare01": 0.45
+    },
+    "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25."
    },
    {
     "match": "^Roof slabs, back left edge",
@@ -543,14 +555,14 @@
     "wide01": 0.62,
     "jaw01": 0.26,
     "dome01": 0.6,
-    "brow01": 0.26,
+    "brow01": 0.19,
     "nose01": 0.34,
     "noseWide01": 0.085,
     "mouthWide01": 0.2,
     "mouthTall01": 0.04,
     "mouth01": 0.22,
     "earAt01": 0.68,
-    "ear01": 0.3,
+    "ear01": 0.24,
     "pitM": 0.022,
     "pitScaleM": 0.05,
     "streakM": 0.12,
@@ -562,7 +574,7 @@
     "chin01": 0.2,
     "materialNote": "The layout and the inventory give the wall heads no surface of their own (the inventory's words: pitted wet grey stone with green streaks). S09's heads are paler than the wall behind them and pitted: the look's causeway head stone, pitted with lichen, is the nearest it names. The builder's choice, by eye.",
     "socket01": 0.26,
-    "lid01": 0.13,
+    "lid01": 0.2,
     "wornM": 0.02,
     "wornScaleM": 0.14,
     "pitFrom01": 0.12,
@@ -614,21 +626,28 @@
      "dark01": 0.85
     },
     "take19Note": "Take 19 (Dec 5, 2026; gap 3 of the still of take 17 beside S09: `the right wall's two heads stand as dark masses with no neck, crack or moss to be seen`): `cracks`, on both heads of the right wall: `count` wandering lines over the face (each of `segs` steps of `stepM`, turning by up to `turn` at each; `seed` draws them the same each time), cut `M` deep at the line and falling to nothing over `wideM` beside it, their bottom dark by `dark01` (the look's blue mask). The near head's cells finer (`cellM` 0.02 to 0.016), so that a crack has points enough. One optional key of the bake's code. By eye in a working look in the modelling program beside S09, unmarked: the cracks read as faint creases on the brow, no more. A second optional key, `tufts` (a cushion of moss on the near head's crown: low lumps, wholly moss by the look's mask), was baked once and taken out of this file again: in the working look it read as a row of beads on the crown, worse than none. The code for it stays and draws nothing while no head names it.",
-    "lidWide01": 0.12,
-    "lidTall01": 0.06,
-    "seam01": 0.07,
+    "lidWide01": 0.14,
+    "lidTall01": 0.075,
+    "seam01": 0.09,
     "seamDown01": 0.035,
     "seamTall01": 0.022,
     "tone": {
-     "base": 1.0,
-     "blotch": 0.7,
+     "base": 2.4,
+     "blotch": 0.5,
      "blotchScaleM": 0.12,
      "blotchFrom01": 0.56,
      "blotchEdge01": 0.06,
      "M": 0.18,
      "scaleM": 0.045,
-     "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. MEASURED from the baked set, the near head: 0.864 to 1.923, 1.181 on the mean (the pale patches lift the mean). A grey working look does not show it; the page's still does."
-    }
+     "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. MEASURED from the baked set, the near head: 0.864 to 1.923, 1.181 on the mean (the pale patches lift the mean). A grey working look does not show it; the page's still does.",
+     "take26Note": "Take 26 (Dec 6, 2026; gap 2 of the page's still of take 25 beside S09: `the near head is near black with a few pale flecks, where S09's is pale grey, pitted and streaked`): `base` 1.0 to 2.4, `blotch` 0.7 to 0.5. The look's sheet for this stone is very dark on the page (its colour is the look's line; the fallen heads of the causeway, which it was made for, were called too pale by the lead on Dec 5, 4:01 PM MT, and S09's wall heads are pale); the maker's tone lifts this room's two wall heads toward S09 without a word of the look's changed. A step of walk_builder's own on n3045, point 2, named in the report; it is taken back by setting `base` to 1."
+    },
+    "browTall01": 0.1,
+    "cheek01": 0.1,
+    "earTall01": 0.27,
+    "earMid01": -0.04,
+    "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 24 beside S09: `the head is still a dark shape whose brow sits on it like a cap, its eyes not to be read`; held beside S09 in a grey working look: `the eyes are slits under a sharp ridge, the cheeks flat, the ear a small flap, where S09's head has heavy lids over round eyes, cheekbones, and long ears whose lobes hang to the jaw`): the brow lower and taller, a swell and no edge (`brow01` 0.26 to 0.19, `browTall01` 0.07 to 0.1, a new optional key); the shut lids rounder and fuller over the ball (`lid01` 0.13 to 0.2, `lidWide01` 0.12 to 0.14, `lidTall01` 0.06 to 0.075), their seam a little deeper (`seam01` 0.07 to 0.09); cheekbones (`cheek01` 0.05 to 0.1, a new optional key); the ears longer and lower, and broad and low so that they lie against the head and stand off it like no fin (`earTall01` 0.2 to 0.27, `earMid01` 0.02 to -0.04, `earWide01` 0.065 to 0.1, new optional keys; `ear01` 0.3 to 0.24). A key that a head does not name keeps the number the script had, so no other head changes.",
+    "earWide01": 0.1
    },
    {
     "take23Note": "Take 23 (Dec 5, 2026; with the near head): pits wider than its cells so that they show (`pitScaleM` 0.022 to 0.05, `pitM` 0.022), the stone worn deeper (`wornM` 0.02), pits from a lower mark (`pitFrom01` 0.12). It keeps to its box (MEASURED: 0.0093 m at the most, the cells' own rounding). By eye in a working look in the modelling program beside S09, unmarked. Still wrong there: from S09's place it is a thin profile.",
@@ -701,14 +720,15 @@
      "dark01": 0.85
     },
     "tone": {
-     "base": 1.0,
-     "blotch": 0.7,
+     "base": 2.4,
+     "blotch": 0.5,
      "blotchScaleM": 0.12,
      "blotchFrom01": 0.56,
      "blotchEdge01": 0.06,
      "M": 0.18,
      "scaleM": 0.045,
-     "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. MEASURED from the baked set, the near head: 0.864 to 1.923, 1.181 on the mean (the pale patches lift the mean). A grey working look does not show it; the page's still does."
+     "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. MEASURED from the baked set, the near head: 0.864 to 1.923, 1.181 on the mean (the pale patches lift the mean). A grey working look does not show it; the page's still does.",
+     "take26Note": "Take 26 (Dec 6, 2026; gap 2 of the page's still of take 25 beside S09: `the near head is near black with a few pale flecks, where S09's is pale grey, pitted and streaked`): `base` 1.0 to 2.4, `blotch` 0.7 to 0.5. The look's sheet for this stone is very dark on the page (its colour is the look's line; the fallen heads of the causeway, which it was made for, were called too pale by the lead on Dec 5, 4:01 PM MT, and S09's wall heads are pale); the maker's tone lifts this room's two wall heads toward S09 without a word of the look's changed. A step of walk_builder's own on n3045, point 2, named in the report; it is taken back by setting `base` to 1."
     }
    },
    {
