@@ -602,18 +602,26 @@ describe('the page in a window', () => {
     const size = { width: 2 * SIZE.width, height: 2 * SIZE.height };
     const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
     await holdFrames(page);
-    // The picture on a page's canvas, three bytes a pixel.
-    const shownOn = (which) => which.evaluate(() => {
-      const view = document.getElementById('view');
-      const flat = document.createElement('canvas');
-      [flat.width, flat.height] = [view.width, view.height];
-      const pen = flat.getContext('2d');
-      pen.drawImage(view, 0, 0);
-      const px = pen.getImageData(0, 0, flat.width, flat.height).data;
-      const rgb = [];
-      for (let i = 0; i < px.length; i += 4) rgb.push(px[i], px[i + 1], px[i + 2]);
-      return { width: flat.width, height: flat.height, rgb };
-    });
+    // The picture on a page's canvas, three bytes a pixel. The bytes come over as one word, as the interface
+    // hands its own pixels over: a list of as many numbers costs seconds each time it is handed from the page.
+    const shownOn = async (which) => {
+      const got = await which.evaluate(() => {
+        const view = document.getElementById('view');
+        const flat = document.createElement('canvas');
+        [flat.width, flat.height] = [view.width, view.height];
+        const pen = flat.getContext('2d');
+        pen.drawImage(view, 0, 0);
+        const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+        let word = '';
+        for (let y = 0; y < flat.height; y += 1) {
+          const row = [];
+          for (let i = 4 * y * flat.width; i < 4 * (y + 1) * flat.width; i += 4) row.push(px[i], px[i + 1], px[i + 2]);
+          word += String.fromCharCode(...row);
+        }
+        return { width: flat.width, height: flat.height, base64: btoa(word) };
+      });
+      return { width: got.width, height: got.height, rgb: Buffer.from(got.base64, 'base64') };
+    };
     // The page is held to its ticks: a frame is handed out so long after the one before as so many ticks last.
     const tickMs = 1000 / CONFIG.clock.tickHz;
     const most = CONFIG.clock.maxCatchUpTicks;
