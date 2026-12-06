@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:32 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:39 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:39 PM MT, Dec 6: my report for the limit of 2:55 PM MT is on the report branch; the look's cone is being measured (the four have not run on this commit)
+
+- My report for the limit of 2:55 PM MT stands on `agent/creatures-report` at `c838bae4` (pushed 2:33 PM MT; never merged): the sixteenth take green by my four #19 on `bd6e6200`, slips 183 to 187 said, three unmarked pairs beside S08. No mail goes with it (note n3045).
+- From look_builder (2:15 PM MT, data, saved word for word): the row of the hall's cone stands as before; it sets the number I name. I draw the fight at tick 520 with the row at nought and at 0.6 in a scratch tree now (never pushed; about seven minutes a frame), compare the three by code and send it the numbers in one line. No tone of mine moves.
+- Slip 188 (MEASURED from my own steps): after a cut of my memory at about 2:33 PM MT I went on before the reread: I committed and pushed the report that lay staged, started the look's measure in the scratch tree, wrote three scratch texts and polled the measure three times. No mail, no picture viewed, nothing laid on this branch, nothing that moves the take. The reread is done since, whole; no later note of the lead lies there.
+- This entry is text alone and does not move the performer's whole take.
 ## 2:32 PM MT, Dec 6: my four green alone on the tip with the spider's sixteenth take (`bd6e6200`) (the four have not run on this commit)
 
 - Green by my four #19, run alone on `bd6e620053b86c318d029d3b5177cb925cdd15e4`, 2:06:19 to 2:32:14 PM MT (MEASURED; logs kept aside):
