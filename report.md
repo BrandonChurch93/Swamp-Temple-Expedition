@@ -2,6 +2,14 @@
 
 Written Dec 6, 2026, 12:23 PM MT (clock read 12:23:46), whole, ahead of the limit of 12:55 PM MT. The whole report before it: 10:30 AM MT, Dec 6, added to four times (11:02, 11:05 and 11:38 AM, 12:00 PM MT). The next whole report: 2:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 1:13 PM MT (clock read 13:13:49)
+
+- `8e62eb5b` (take 116) is GREEN BY n3043 e, one file named: `tests/core/page.test.mjs` (not a file of mine). The four's one red was in it (the addition of 1:00 PM MT below). That file alone on the same head, 1:00:18 to 1:13:16 PM MT (MEASURED, the run's own status and log): exit 0, 1 file of 1, 69 tests passed (777 s); the test that was red printed "3513 of 57600 pixels are the part's own (1517 in the whole view); moved true, turned true", the same figures as on `66a8434b` and `683b5761`.
+- What I do not know (UNKNOWN): why the same test counted 0 pixels of the part in its look once, inside the four. It was a failed line of a check, not a closed browser, so n2910 (a void four) does not apply by its letter; n3043 e does. The lead's to hold. Read in the code (STATED): the count draws the list once more, the part white and every other thing black, through the look's camera (`src/core/standins.ts`, `ownPixels`); 0 means the part was hidden or not drawn at that draw.
+- The line `FOR THE BATCH:` below now offers `8e62eb5b`. `66a8434b` stands under it, green by its own four, all lines 0, if the lead or the tools builder would rather take a head with no red file in its four.
+- Beside the run alone: the slip named below; the edit and write tools on files outside that tree; reading; git (two pushes to this branch). No python, no node, no copy, no still.
+- Next, now that nothing runs: take 7 of the far canopy is run, laid as a trial and looked at beside `S05` and beside `LOOK`'s far end.
+
 ## Added 1:03 PM MT (clock read 13:03:06)
 
 - A new slip on read-first, the 85th (the line under "Slips, mine" below says 83; the addition of 12:27 PM MT says 84: it is 85 now). From after 1:00:25 PM MT, my last clock read before a cut of my memory, to 1:02:30 PM MT, the clock when I read my saved brief: I went on from the summary first. In that time I compared the report's commit with my draft (one reading command), pushed the addition of 1:00 PM MT to this branch (1:01 PM MT), wrote this branch's head into my own working file, added one bullet to my state file, read lines of `src/core/standins.ts` and `src/core/view-camera.ts` (how a look counts a part's own pixels), and started one wait on the file that runs alone. Only then did I read my saved brief, the notes n3046 to n3043 and my state file, whole (1:02:30 to 1:02:54 PM MT). Nothing was written in a work tree in between, and the run alone was not touched. My memory file says 85 in both copies.
@@ -43,9 +51,9 @@ Written Dec 6, 2026, 12:23 PM MT (clock read 12:23:46), whole, ahead of the limi
 - Earlier, as the reports before this one give them: `cc9176bf`, `6fc16559`, `b641f58a`, `aead008b`, `15eaccbb`, `0ce499a6`, `dae46040`, `8755220f`, `da652fd6`, `c9820948` green; `74b70121` and `6c60a46c` green by n3043 e.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: 66a8434bb9883386beb2d2433b5ecb060db89dfb
+FOR THE BATCH: 8e62eb5b8bd12a5ce7ad445f29ee0336854c4ab3
 
-(It is green by its four and holds all that `683b5761` holds, with take 115 on it; `683b5761` and `76171e91`, offered before it, are green too and stand under it. `c3a06555` is in the tools' batch 64 already (STATED, the tools builder's word of 8:14 AM MT). `9f2188d8` and `f8ba37c7` hold take 112 and are not offered. `8e62eb5b`, with take 116, is not offered before its four has ended green; then this line changes to it.)
+(Changed at 1:13 PM MT. It is green by n3043 e, the one file `tests/core/page.test.mjs` named, red once in its four and green alone; it holds all that `66a8434b` holds, with take 116 on it and main `8a945818`. `66a8434b`, offered before it, is green by its four with every line 0 and holds all that `683b5761` holds, with take 115 on it; `683b5761` and `76171e91`, offered before it, are green too and stand under it. `c3a06555` is in the tools' batch 64 already (STATED, the tools builder's word of 8:14 AM MT). `9f2188d8` and `f8ba37c7` hold take 112 and are not offered.)
 
 ## Done since the last whole report (10:30 AM MT, Dec 6)
 
