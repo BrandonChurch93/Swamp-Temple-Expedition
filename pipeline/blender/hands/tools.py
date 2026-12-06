@@ -124,6 +124,12 @@ def wear(kind):
             geo = nt.nodes.new('ShaderNodeNewGeometry'); gz = nt.nodes.new('ShaderNodeSeparateXYZ'); link(geo.outputs['Normal'], gz.inputs[0])
             g = nt.nodes.new('ShaderNodeMapRange'); g.inputs['From Min'].default_value = w['up'][0]; g.inputs['From Max'].default_value = w['up'][1]; g.inputs['To Min'].default_value = 0.0; g.inputs['To Max'].default_value = w['up'][2]; link(gz.outputs['Z'], g.inputs['Value'])
             ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; link(nz.outputs['Fac'], ad.inputs[0]); link(g.outputs[0], ad.inputs[1]); link(ad.outputs[0], mr.inputs['Value'])
+        if 'hollow' in w:       # more of the layer in the hollows of the thing's own shape (between the limbs, under the chin): [how far it looks, in metres; how much], added to what the mask reads, so a stain gathers in the creases and not on the outer planes
+            ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.samples = 32; ao.only_local = True; ao.inputs['Distance'].default_value = w['hollow'][0]
+            inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; link(ao.outputs['AO'], inv.inputs[1])
+            hm = nt.nodes.new('ShaderNodeMath'); hm.operation = 'MULTIPLY'; link(inv.outputs[0], hm.inputs[0]); hm.inputs[1].default_value = w['hollow'][1]
+            src = mr.inputs['Value'].links[0].from_socket
+            ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; link(src, ad.inputs[0]); link(hm.outputs[0], ad.inputs[1]); link(ad.outputs[0], mr.inputs['Value'])
         if 'by' in w:       # drawn in by a number the shape wrote on its points (the blade's edge), not by noise
             an = nt.nodes.new('ShaderNodeAttribute'); an.attribute_name = w['by']; link(an.outputs['Fac'], mr.inputs['Value'])
             if 'scuff' in w:       # the number is moved up and down by the layer's own noise, so the band's rim is ragged and the band patchy
