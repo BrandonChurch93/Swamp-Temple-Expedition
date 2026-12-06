@@ -40,9 +40,9 @@
    "materials": [
     "fern"
    ],
-   "triangles": 7564,
-   "bytes": 1317784,
-   "sha256": "4ad2fe6d4070562171807e9fa701ec7bd4c0200fff7d788813f4d8d062e87e10"
+   "triangles": 10220,
+   "bytes": 1779928,
+   "sha256": "9f8d73f35cb2f9a789000b900c4c95f9aebe96fe60738df1eee08cc402250972"
   },
   {
    "part": "gate.forecourt-paving",
@@ -2042,9 +2042,9 @@
     "hanging-root-curtain",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 115634,
-   "bytes": 4805108,
-   "sha256": "fa05fed16bce31453925ea109d928a2a6bed61a183adff22ba4e43b6c3b52cb9"
+   "triangles": 164238,
+   "bytes": 7655140,
+   "sha256": "e6a13aac7cf2f5735874b20bf4ed282a292a72504923ca4feb60d43644145e61"
   },
   {
    "part": "gate.round-stone-door",
@@ -2052,9 +2052,9 @@
    "materials": [
     "round-door-stone"
    ],
-   "triangles": 5120,
-   "bytes": 328784,
-   "sha256": "addd7ae1b84ab31ac02f81320b8ae88d2487298311766c71136553d1c33eb227"
+   "triangles": 9856,
+   "bytes": 627352,
+   "sha256": "5e6207e5143ad6302ff6161dc2c24cec3b97027779636357e2394044bdb6d2e6"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2083,9 +2083,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 14153,
-   "bytes": 594884,
-   "sha256": "449bc532522887c402b35894eaacfb95450e191503e7fea01f53e0dbcc4d0c54"
+   "triangles": 11990,
+   "bytes": 512468,
+   "sha256": "90e6a94676b442b61114608cc6b96e36e411459f1062b0bfd17cb57cc073c292"
   },
   {
    "part": "gate.temple-front-base-tier-right",
@@ -2093,9 +2093,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 18677,
-   "bytes": 815856,
-   "sha256": "085acd484666d8725c0e9cd8bcf19909aeaf81091b30b5bf7f3bbc63ecfee844"
+   "triangles": 17003,
+   "bytes": 751772,
+   "sha256": "56141e57d8e3d7883afde90b7dbb02e0cadcbc94c30ea5e18549627e9b84a3a0"
   },
   {
    "part": "gate.temple-front-second-tier-left",
@@ -2103,9 +2103,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 13166,
-   "bytes": 550272,
-   "sha256": "ed554ffaa743fbebec46ffbf8a2fdff42b48394262ed16107514752cffd5d076"
+   "triangles": 10576,
+   "bytes": 453024,
+   "sha256": "8dbbab512aad56927451f7505b84377758ea7c1a87389160b8bc77889a9634e7"
   },
   {
    "part": "gate.temple-front-second-tier-right",
@@ -2113,9 +2113,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 11795,
-   "bytes": 484644,
-   "sha256": "70c01d5cd86198025052ebcc2894bb35478f5cce81dd3d2c7aa27ff48b96fd7c"
+   "triangles": 9390,
+   "bytes": 395284,
+   "sha256": "dc3fa7d5c3f08e24429bc9595255b951bafbd43ec4f7dc9e107e54a1c72d5749"
   },
   {
    "part": "gate.temple-front-third-tier-left",
@@ -2123,9 +2123,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 3452,
-   "bytes": 171992,
-   "sha256": "d5faa55d1260978020ccd2c16d6cf74003475fefbdeffc78044dcc7cd92ed998"
+   "triangles": 3242,
+   "bytes": 163228,
+   "sha256": "2f8adde38801d803519a6640e01f098c79b1ecd11f81626e7c4171d26c3d2e3c"
   },
   {
    "part": "gate.temple-front-third-tier-right",
@@ -2133,9 +2133,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 3378,
-   "bytes": 167408,
-   "sha256": "c13f9cc2c18990ec2d88e6b140d0183c06f737024e6736680965a479d1c354e8"
+   "triangles": 3186,
+   "bytes": 159532,
+   "sha256": "675ef50a967861fda814744979f3b448122a6d73d8e665937cdca23998892c8a"
   },
   {
    "part": "gate.top-blocks-left",
@@ -2143,9 +2143,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 3076,
-   "bytes": 155824,
-   "sha256": "cb836c698f36782c297320b0202cba503b07a26e48bcb381b10f9ee1058ed0dd"
+   "triangles": 2892,
+   "bytes": 148220,
+   "sha256": "53f738b5d5caa380df83a563d9ef3d409a0a5dc3cc6f7f09dd13b4aa08a5f36a"
   },
   {
    "part": "gate.top-blocks-right",
@@ -2153,9 +2153,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 2942,
-   "bytes": 150312,
-   "sha256": "c584b1aaceb1bd6b02ee483fa175a7415ddaa054b1f30a20b7d7e01e7d45545d"
+   "triangles": 2780,
+   "bytes": 143520,
+   "sha256": "72ac3829c928e7e48dd79dc1ffd60eb2d0d85fccad91075f3512fad9ed6ccb8f"
   },
   {
    "part": "gate.trunk-in-the-fog-left-of-the-front",
@@ -2183,14 +2183,14 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 2258,
-   "bytes": 112620,
-   "sha256": "9cac78eb1b83d53ec9d412b8d5a5135829fbd01184264c74867f4d0e4173d00a"
+   "triangles": 2120,
+   "bytes": 106976,
+   "sha256": "7a7f0d6417e1919fe744db9c8310b401afac9b1720c4d30ff6b4dac08087e991"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 293014,
+ "triangles": 339292,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2201,14 +2201,14 @@
     "Leafy vines and hanging roots over the door"
    ],
    "min": [
-    -5.507,
+    -5.6105,
     -0.021,
-    -2.8338
+    -2.867
    ],
    "max": [
-    4.855,
-    5.7014,
-    1.7541
+    5.7283,
+    5.6649,
+    1.8679
    ]
   },
   {
@@ -2240,13 +2240,13 @@
    ],
    "min": [
     -5.5302,
-    -0.0193,
+    -0.0253,
     -2.6926
    ],
    "max": [
     5.4995,
     5.7249,
-    3.5824
+    3.5796
    ]
   },
   {
@@ -2285,94 +2285,139 @@
    "feet": []
   },
   "stepFerns": {
-   "ferns": 17,
-   "fronds": 197,
+   "ferns": 26,
+   "fronds": 273,
    "notMade": 0,
    "feet": [
     [
-     -4.58,
+     -4.354,
      1.08,
      -0.285
     ],
     [
-     -5.03,
+     -5.134,
      1.08,
      0.104
     ],
     [
-     -4.693,
+     -4.55,
      1.08,
      0.008
     ],
     [
-     4.301,
+     -5.182,
      1.08,
-     0.221
+     -0.466
     ],
     [
-     4.111,
+     -3.93,
      1.08,
-     -0.217
+     0.169
     ],
     [
-     -3.823,
+     3.891,
+     1.08,
+     0.295
+    ],
+    [
+     4.515,
+     1.08,
+     -0.087
+    ],
+    [
+     3.522,
+     1.08,
+     -0.213
+    ],
+    [
+     5.219,
+     1.08,
+     -0.329
+    ],
+    [
+     -4.043,
      2.33,
-     -0.554
+     -0.977
     ],
     [
-     -3.881,
+     -3.396,
      2.33,
-     -0.97
+     -1.008
     ],
     [
-     2.966,
+     -2.949,
      2.33,
-     -0.822
+     -0.752
     ],
     [
-     -3.636,
+     2.667,
+     2.33,
+     -0.664
+    ],
+    [
+     3.542,
+     2.33,
+     -0.764
+    ],
+    [
+     3.878,
+     2.33,
+     -1.122
+    ],
+    [
+     -3.121,
      3.73,
-     -1.629
+     -1.577
     ],
     [
-     2.184,
+     -4.094,
      3.73,
-     -1.744
+     -2.254
     ],
     [
-     -3.122,
+     4.286,
+     3.73,
+     -2.422
+    ],
+    [
+     2.704,
+     3.73,
+     -1.321
+    ],
+    [
+     -3.553,
      5.48,
-     -2.428
+     -2.543
     ],
     [
-     3.448,
+     3.626,
      5.48,
-     -2.306
+     -2.33
     ],
     [
-     -3.959,
+     -4.153,
      -0.02,
-     1.333
+     1.437
     ],
     [
-     -4.057,
+     -4.312,
      -0.02,
-     0.879
+     1.007
     ],
     [
-     -3.436,
+     -3.338,
      -0.02,
-     1.24
+     1.221
     ],
     [
-     4.382,
+     4.108,
      -0.02,
-     1.056
+     1.036
     ],
     [
-     3.815,
+     3.303,
      -0.02,
-     0.673
+     1.411
     ]
    ]
   },
@@ -2403,6 +2448,7 @@
    "forks": 29,
    "runOn": 13,
    "stout": 25,
+   "stoutTwigs": 209,
    "stoutLongestM": 8.09,
    "stoutForks": 25,
    "stoutEnds": 47
@@ -2429,9 +2475,9 @@
    "seatDeepM": 0.1,
    "keyways": 4,
    "notches": 4,
-   "sides": 128,
-   "triangles": 5120,
-   "volumeM3": 1.4275,
+   "sides": 224,
+   "triangles": 9856,
+   "volumeM3": 1.1925,
    "fullCylinderM3": 1.5928
   },
   "doorCorners": {

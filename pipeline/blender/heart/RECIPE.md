@@ -401,3 +401,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart's passage walls, their flutes' take 5 (the heart's take 33) (Dec 6, 2026, 1:06 PM MT)
 
 - Seen beside S12: the two fluted walls at the passage's mouth, 0.40 m from the camera, stood as ruled boards with straight lips. The ribs now have rows of points up each stone (flutes.rowM), their faces stand in and out by a noise of their place, each stone its own (flutes.rough), and bites are taken out of the ribs' edges (flutes.nicks); no number is drawn for it; the pier, which names none of the keys, keeps its bytes. On `agent/scenes-far-bake` at `ec1be57c`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The heart, take 34: the passage wall at the frame's left broken at its end (Dec 6, 2026, 2:07 PM MT)
+
+- The lead's note n3047 of Dec 6, 2026, line 4 ('takes less of the frame'). The left passage wall's stones above 1.3 m over its foot end short of the wall's end toward the heart: by 0.3 m there up to 0.95 m at its top, each stone a little more or less; the end face of such a stone is made and rough; what grows in the joints lies on the stone as cut; the core ends behind the break. The solid of the layout keeps its box (n2690). On `agent/scenes-far-bake` at `9c389b32`; run as above. 1 files of each set change; the others come out the same bytes.
