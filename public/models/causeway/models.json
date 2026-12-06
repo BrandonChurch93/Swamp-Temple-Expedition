@@ -599,8 +599,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 1848620,
-   "sha256": "cc4c1b0ba2ecbf144bee179df4fdd0a7b543b9d07c30c0242240ebc3542ba893",
+   "bytes": 1856340,
+   "sha256": "947c7c8412080d8adb5ced312b0bcdd2ef6a83382d1877b1e2451834166df779",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -611,8 +611,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 8266,
-     "points": 4023
+     "triangles": 8252,
+     "points": 3991
     },
     {
      "material": "fern",
@@ -622,8 +622,8 @@
    ],
    "plantFeet": [
     [
-     0.7509,
-     -0.5811,
+     0.7343,
+     -0.5651,
      0.923
     ],
     [
@@ -660,7 +660,24 @@
      1.4
     ],
     "openLead": 0.25,
-    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead)."
+    "over": {
+     "eyeZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.286
+      }
+     ],
+     "noseBaseZ": [],
+     "mouthZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.379
+      }
+     ]
+    },
+    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
    },
    "heightSheet": {
     "file": "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
@@ -675,8 +692,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5220956,
-   "sha256": "82e228eb6153b131bd2e759edef063cbb42b6879cb95e5cf834576ee6d81a096",
+   "bytes": 5140860,
+   "sha256": "6733fd7643bfed12814dd258c7688c4b671ea706d353240688826315f0a765ee",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -687,8 +704,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 25704,
-     "points": 12742
+     "triangles": 25691,
+     "points": 12710
     },
     {
      "material": "fern",
@@ -698,8 +715,8 @@
    ],
    "plantFeet": [
     [
-     0.751,
-     -0.5813,
+     0.7349,
+     -0.5657,
      0.923
     ],
     [
@@ -736,7 +753,24 @@
      1.4
     ],
     "openLead": 0.25,
-    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead)."
+    "over": {
+     "eyeZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.286
+      }
+     ],
+     "noseBaseZ": [],
+     "mouthZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.379
+      }
+     ]
+    },
+    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
    },
    "heightSheet": {
     "file": "public/models/causeway/head-wrapped-in-roots.preview.stone-height.png",
@@ -751,20 +785,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9300304,
-   "sha256": "163674d79bcb2549d98cd63ccf9bb4e4665674c159766d039161b3865cd94135",
+   "bytes": 9203988,
+   "sha256": "c38a3831577eefac81832662d87aa3ac7c83ed678a98f95e4df753a970d7f21b",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 103234,
-     "points": 51617
+     "triangles": 103504,
+     "points": 51752
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 65827,
-     "points": 32803
+     "triangles": 65813,
+     "points": 32771
     },
     {
      "material": "fern",
@@ -774,8 +808,8 @@
    ],
    "plantFeet": [
     [
-     0.751,
-     -0.5813,
+     0.7347,
+     -0.5655,
      0.923
     ],
     [
@@ -812,7 +846,24 @@
      1.4
     ],
     "openLead": 0.25,
-    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead)."
+    "over": {
+     "eyeZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.286
+      }
+     ],
+     "noseBaseZ": [],
+     "mouthZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.379
+      }
+     ]
+    },
+    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
    },
    "unseen": {
     "note": "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched. An unseen triangle that shares a point with a seen one (the ring) stays as it is; thinnedFrom counts the triangles inside the ring that hold a point that may move.",
@@ -820,11 +871,11 @@
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 105799,
-    "unseen": 11323,
-    "thinnedFrom": 3737,
-    "gone": 2565,
+    "unseen": 10067,
+    "thinnedFrom": 3363,
+    "gone": 2295,
     "turns": 2,
-    "ringKept": 6683,
+    "ringKept": 5887,
     "nearestEyePlaceM": 0.47,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,

@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootsOverFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -495,6 +495,29 @@ describe('the sample causeway head: a file for each tier', () => {
     // an other head whose record speaks of the turn says the others' own: told from one that says the sample head's
     told[Object.keys(told)[0]].roots = { lines: 1, ease: list('variantRootEase'), thickFrom: list('variantRootThickFrom'), openLead: lead };
     expect(has(rootEaseFaults(told, list('variantRootEase'), list('variantRootThickFrom'), false, leadOfOthers), /were turned aside over/)).toBe(true);
+  });
+
+  it("leaves the sample head's eyes, nose and mouth free of every root save those the data lays across the face on purpose (take 24; the lead's word on run v75): the record of every tier says which lines lie over each of the three, and each comes from rootsNotHeldOff; told from a record that is silent, from one silent on one height, and from one with a root of the list roots over an eye", () => {
+    const heights = ['eyeZ', 'noseBaseZ', 'mouthZ'];
+    const free = ['rootsNotHeldOff'];
+    // the three heights are the data's own names: a starting number or a height measured on the sheet
+    for (const name of heights) expect(data.numbers[name] ?? data.measured[name], name).toBeDefined();
+    for (const name of [...free, 'roots']) expect(data.numbers[name], name).toBeDefined();
+    const said = (): Record<string, { roots?: RootsSaid }> => JSON.parse(JSON.stringify(Object.fromEntries(TIERS.map((t) => [t, headTable.tiers[t]])))) as Record<string, { roots?: RootsSaid }>;
+    expect(rootsOverFaults(said(), heights, free)).toEqual([]);
+    // the take's own number: the sample head's roots bridge wider hollows than the other heads' do, which keep what they were baked with
+    expect(data.numbers.rootBridgeM.v as number).toBeGreaterThan(data.numbers.variantRootBridgeM.v as number);
+    let c = said();
+    delete c[TIERS[0]].roots!.over;
+    expect(has(rootsOverFaults(c, heights, free), /does not say which roots lie over the face/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots!.over![heights[1]];
+    expect(has(rootsOverFaults(c, heights, free), /does not say which roots lie over the height "noseBaseZ"/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.over![heights[0]].push({ line: '0/3', list: 'roots', at: -0.52 });
+    expect(has(rootsOverFaults(c, heights, free), /lies over the height "eyeZ", -0.52 m from the middle; the face is left free/)).toBe(true);
+    // a root the data lays across the face on purpose may lie there, and is named: none is passed over in silence
+    expect(rootsOverFaults(said(), heights, [])).toEqual(expect.arrayContaining([expect.stringMatching(/of the list "rootsNotHeldOff" lies over/)]));
   });
 
   it('is told from a table with a tier missing, misnamed, too heavy, with other maps, for another thing, or with one file twice', () => {

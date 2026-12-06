@@ -800,7 +800,9 @@ export function fallenRootFaults(table: Record<string, { tiers: Record<string, F
 }
 
 /** What a bake says of the roots it laid: how many lines, how each was eased, and which roots were laid thicker. */
-export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number }
+/** One line of roots that a bake found lying over an eye, the nose or the mouth: its name, the data's list it comes from, where it crosses that height (metres from the head's middle). */
+export interface RootOver { line: string; list: string; at: number }
+export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; over?: Record<string, RootOver[]> }
 
 /**
  * The roots as the data has them (head.json; take 22): a record that says how its roots were laid says the
@@ -830,6 +832,36 @@ export function rootEaseFaults(records: Record<string, { roots?: RootsSaid }>, e
     if (!same(said.ease, ease)) faults.push(`${name}: its roots were eased by ${JSON.stringify(said.ease)}, the data has ${JSON.stringify(ease)}`);
     if (!same(said.thickFrom, thickFrom)) faults.push(`${name}: its thick roots were laid by ${JSON.stringify(said.thickFrom)}, the data has ${JSON.stringify(thickFrom)}`);
     if (said.openLead === undefined ? must : said.openLead !== openLead) faults.push(`${name}: its roots were turned aside over ${String(said.openLead)} of the head's height above an open place, the data has ${String(openLead)}`);
+  }
+  return faults;
+}
+
+/**
+ * The face left free (the lead's word on run v75: eyes, nose and mouth left free; take 24). A record of the
+ * sample head says which lines of its roots lie over an eye, the nose and the mouth, measured by the bake on
+ * the lines where each crosses that height (`over`, by the data's name of the height). Every height of
+ * `heights` has to be said, and every line said there comes from a list of `free` (the roots the data lays
+ * across the face on purpose): a root of another list, or a fork of one, over one of the three is a fault.
+ * Nothing where it holds.
+ */
+export function rootsOverFaults(records: Record<string, { roots?: RootsSaid }>, heights: readonly string[], free: readonly string[]): string[] {
+  const faults: string[] = [];
+  for (const [name, record] of Object.entries(records)) {
+    const over = record.roots?.over;
+    if (over === undefined) {
+      faults.push(`${name}: the record does not say which roots lie over the face`);
+      continue;
+    }
+    for (const height of heights) {
+      const found = over[height];
+      if (found === undefined) {
+        faults.push(`${name}: the record does not say which roots lie over the height "${height}"`);
+        continue;
+      }
+      for (const one of found) {
+        if (!free.includes(one.list)) faults.push(`${name}: the root ${one.line} of the list "${one.list}" lies over the height "${height}", ${String(one.at)} m from the middle; the face is left free`);
+      }
+    }
   }
   return faults;
 }
