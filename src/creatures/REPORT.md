@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:18 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:31 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:31 AM MT, Dec 6: the spider's coat, trial 33 in scratch (a warm brown in the hall where it stood near black); its lay is under its check (the four have not run on this commit)
+
+- Worst first beside S08 of what is mine without moving the take: the animal stood near black in the hall (MEASURED in my set-back frame of the fight, tick 520, film tier: a median of 40 of 255 in the animal's own frame box, where the middle of S08 has 91), and by the look's code no rim of light falls on it inside (the rim is the sun's alone; named to the look in my report).
+- Trial 33, three scratch trials (a to c), each baked, laid in a scratch tree and drawn at the film tier at tick 520 of the fight, from the walker's eyes and from my scratch camera set back, beside S08, unmarked. One new number of the bake's own table, read by its script at two places: a guard hair's tip may carry a tone of its own. 33 a (the guards' tips at the look's own colour, every hair's tip a shade paler): the animal stayed dark. 33 b (the guards' tips three times and twice the look's colour): a warm brown set back, but straw needles on the legs and the underside from the walker's eyes. 33 c, between them (legs 2.0, body 1.5; a hair's root 0.2 for 0.15, its tip 0.6 for 0.43): set back the animal reads as a warm brown fur with strands, nearer S08 than the tenth take; from the walker's eyes the pale hairs are soft. Taken: bake `71973094f2ac35ef720b4bb543420a0fcff4b79d` on the bake branch (never merged). The shape, the bones and every hair's place are as in the tenth take; the two files have the same sizes (9,285,508 and 2,778,068 bytes).
+- Its lay stands uncommitted on my tree under its check (tsc, the near tests, the whole take on my tree and on the batch's tree, the performer's whole test there). It is pushed only if the take's ticks and sum are the same with it and without it on both trees.
+- Its three largest gaps beside S08 after it (STATED by my own eye): 1. the legs: straight poles spread in a V where S08's are thick, bend at every joint and arch over the body (the pose waits for the lead's word); 2. no lit rim: S08's hair glows amber against a dark hall with shafts of light, mine is evenly lit in a grey hall (the hall's light is the look's); 3. the hair reads as fine straight strokes, where S08's is a soft dense fuzz.
 ## 8:18 AM MT, Dec 6: my four green alone on the tip with the alligator's take 31 and the spider's tenth take (`e1972991`) (the four have not run on this commit)
 
 - Green by my four, run alone on `e1972991a9f0e5cdf4f80db4b76bd321af9b326d`, 7:51:31 to 8:17:49 AM MT (MEASURED; logs kept aside):
