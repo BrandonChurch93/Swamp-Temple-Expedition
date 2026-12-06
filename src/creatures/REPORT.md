@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:04 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:13 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:13 AM MT, Dec 6: heartbeat: trial 34 of the spider in scratch (stouter legs, a looser lie of the coat), seen beside S08 (the four have not run on this commit)
+
+- Trial 34 runs in scratch on the bake tree alone; nothing of it is laid yet. 34a: `legs.radiusThick` 3.0 for 2.2. Seen in my set-back frame of the fight (tick 520, film tier) beside S08, unmarked: a raised leg's part is now about five and a half times as long as thick (S08: about four and a half to five), where the eleventh take's legs read as thin poles. File 9,116,784 bytes; lowest point 0.008 m under the floor, as before (MEASURED by the bake).
+- 34b: 34a and the coat lying less close (`leanDeg` 74 for 84, `leanDiffer01` 0.45, legs and body). Seen: the outline of every leg and of the body is a soft shaggy edge, nearer S08's fuzz than the eleventh take's fine straight strokes; from the walker's eyes the pale long hairs still stand off a little like straw at the knees. 28,067 hairs; 9,189,776 bytes (under the cap of 10,000,000).
+- Three largest gaps of 34b beside S08 (STATED): the legs stand as straight parts in a V where S08's arch at the knees (the pose is the lead's to rule); the hall is lit evenly, no light from behind on the hairs' rim (the look's); the hind body ends in a fringe of hairs that hang down where S08 has a round furred ball.
+- Next: 34b through my lay check on both trees (a drawing alone or it is not laid), then my four on the head that holds it.
 ## 9:04 AM MT, Dec 6: my four green alone on the tip with the spider's eleventh take (`dd7054e2`) (the four have not run on this commit)
 
 - Green by my four #14, run alone on `dd7054e2bc2ccfc3630da7b369d5767a7191f5fc`, 8:38:28 to 9:04:05 AM MT (MEASURED; logs kept aside):
