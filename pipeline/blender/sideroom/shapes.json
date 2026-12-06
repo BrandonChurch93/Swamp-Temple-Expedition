@@ -1225,21 +1225,24 @@
       "fromDeg": 60,
       "toDeg": 76,
       "rollM": 0.045,
-      "proudM": 0.03
+      "proudM": 0.03,
+      "alongEdge": true,
+      "foot01": 0.15,
+      "taper": 0.7
      },
      "pockets": [
       {
        "from01": 0.52,
        "to01": 0.72,
-       "fromDeg": 78,
-       "toDeg": 100,
+       "fromDeg": 60,
+       "toDeg": 88,
        "proudM": 0.024
       },
       {
        "from01": 0.69,
        "to01": 0.76,
-       "fromDeg": 77,
-       "toDeg": 101,
+       "fromDeg": 59,
+       "toDeg": 89,
        "proudM": 0.03
       },
       {
@@ -1302,7 +1305,8 @@
       "inM": 0.012,
       "M": 0.0055
      },
-     "waist01": 0.4
+     "waist01": 0.4,
+     "straight": true
     },
     "twistDeg": 50,
     "folds": {
@@ -1455,7 +1459,8 @@
     "knobM": 0.0095,
     "heelM": 0.024
    },
-   "take35Note": "Take 35 (Dec 6, 2026, text before a look; for gap 1 of the page's still of take 34 beside S11 as it stands in the RECIPE): the jacket stands open in a V (`body.cage.waist01` 0.4, a new optional key: the opening at the waist is that share of its width at the collar; `body.sides` 24 to 48 so that its edge runs in fine steps), where a square window of even ribs stood; the bones darker (`boneStain.base` 0.6 to 0.48; the skull's `tone01` 0.8 to 0.85 of that), toward S11's brown bones. The bones' colour is the look's; the maker's tone only darkens it."
+   "take35Note": "Take 35 (Dec 6, 2026, text before a look; for gap 1 of the page's still of take 34 beside S11 as it stands in the RECIPE): the jacket stands open in a V (`body.cage.waist01` 0.4, a new optional key: the opening at the waist is that share of its width at the collar; `body.sides` 24 to 48 so that its edge runs in fine steps), where a square window of even ribs stood; the bones darker (`boneStain.base` 0.6 to 0.48; the skull's `tone01` 0.8 to 0.85 of that), toward S11's brown bones. The bones' colour is the look's; the maker's tone only darkens it.",
+   "take37Note": "Take 37 (Dec 6, 2026, text before a look; gap 1 of the page's still of take 35 beside S11: `its two edges are ragged steps, no lapel, collar or pocket is to be read`): `body.cage.straight`, a new optional key: on every ring of the jacket the same column of points lies on the opening's edge, so that its two edges are straight lines from collar to waist and no steps; the dark inside follows the same V. `body.front.lapel.alongEdge` (with `foot01` 0.15 and `taper` 0.7), new: each turned-back front runs along that edge, broad at the collar and to a point at its foot, where it lay at one angle of the round before and left the edge. The breast pocket and its flap nearer the front (60 to 88 degrees of the round, 78 to 100 before), where the judged eye sees them."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {

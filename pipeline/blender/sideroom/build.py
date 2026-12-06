@@ -242,15 +242,23 @@ def things():
             return FB['M'] * w_ * (0.6 * math.sin(2 * math.pi * t * L / FB['longM'] + FB['slant'] * math.sin(a) + 0.7) + 0.4 * math.sin(2 * math.pi * t * L / FB['shortM'] - 2.0 * a + 2.1))
         def shell(t, a, proud=0.0): w_, d_ = oval(t); proud = proud + crease(t, a); return tuple(J['pelvis'][i] + ta_[i] * t * L + bf[i] * math.cos(a) * (d_ + proud) + bs[i] * math.sin(a) * (w_ + proud) for i in range(3))
         m_ = BD['roughSides'] if rough else BD['sides']; cuts = BD['roughCuts'] if rough else BD['cuts']; t0_, t1_ = BD['rings'][0][0], BD['rings'][-1][0]; V, F_, UV, MK = [], [], [], []
+        CG = BD.get('cage'); ST8 = bool(CG and CG.get('straight'))   # `straight` (take 37, S11): the opening's two edges are straight lines, no steps: on every ring the same column of points lies on the edge, the columns before it spread evenly over the opening and those behind it over the rest of the round
+        edge = (lambda t: math.radians(CG['halfDeg']) * (CG.get('waist01', 1.0) + (1.0 - CG.get('waist01', 1.0)) * max(0.0, min(1.0, (t - CG['from01']) / (CG['to01'] - CG['from01']))))) if CG else None
+        kc = max(1, int(round(m_ * math.radians(CG['halfDeg']) * (1.0 + CG.get('waist01', 1.0)) / 2 / (2 * math.pi)))) if ST8 else 0
+        def ang(t, k):   # the angle of column k on the ring at t, 0 at the breast
+            if not ST8: return math.pi + 2 * math.pi * k / m_
+            j = k - m_ // 2; e_ = edge(t); sg_ = 1 if j >= 0 else -1; j = abs(j)
+            return sg_ * (e_ * j / kc if j <= kc else e_ + (math.pi - e_) * (j - kc) / (m_ / 2 - kc))
         for i in range(cuts + 1):
             t = t0_ + (t1_ - t0_) * i / cuts
-            for k in range(m_): a = math.pi + 2 * math.pi * k / m_; V.append(shell(t, a)); UV.append((k / m_ * 0.9, t * L)); MK.append((0.0, 0.0, 1.0 - FB['dark01'] * max(0.0, min(1.0, -crease(t, a) / FB['M']))) if FB and FB.get('dark01') else OPEN)   # take 33 (S11): the bottom of a fold is darker by the look's blue mask (`folds.dark01`), so that the jacket's folds are seen in a flat light too
-        CG = BD.get('cage'); hole = []   # take 17 (S11): the jacket stands open over the chest: its faces there are left out, and the ribs stand free before the dark inside
+            for k in range(m_): a = ang(t, k); V.append(shell(t, a)); UV.append((k / m_ * 0.9, t * L)); MK.append((0.0, 0.0, 1.0 - FB['dark01'] * max(0.0, min(1.0, -crease(t, a) / FB['M']))) if FB and FB.get('dark01') else OPEN)   # take 33 (S11): the bottom of a fold is darker by the look's blue mask (`folds.dark01`), so that the jacket's folds are seen in a flat light too
+        hole = []   # take 17 (S11): the jacket stands open over the chest: its faces there are left out, and the ribs stand free before the dark inside
         wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi; t_of = lambda i: t0_ + (t1_ - t0_) * i / cuts
         for i in range(cuts):
             for k in range(m_):
                 k1 = (k + 1) % m_
-                if CG and abs(wrap(math.pi + 2 * math.pi * (k + 0.5) / m_)) < math.radians(CG['halfDeg']) * (CG.get('waist01', 1.0) + (1.0 - CG.get('waist01', 1.0)) * (t_of(i + 0.5) - CG['from01']) / (CG['to01'] - CG['from01'])) and CG['from01'] < t_of(i + 0.5) < CG['to01']: hole.append((i, k)); continue   # `waist01` (take 35, S11): the jacket stands open in a V: at the waist the opening is this share of its width at the collar
+                if ST8 and -kc <= k - m_ // 2 < kc and CG['from01'] < t_of(i + 0.5) < CG['to01']: hole.append((i, k)); continue
+                if CG and not ST8 and abs(wrap(math.pi + 2 * math.pi * (k + 0.5) / m_)) < math.radians(CG['halfDeg']) * (CG.get('waist01', 1.0) + (1.0 - CG.get('waist01', 1.0)) * (t_of(i + 0.5) - CG['from01']) / (CG['to01'] - CG['from01'])) and CG['from01'] < t_of(i + 0.5) < CG['to01']: hole.append((i, k)); continue   # `waist01` (take 35, S11): the jacket stands open in a V: at the waist the opening is this share of its width at the collar
                 F_.append([i * m_ + k, i * m_ + k1, (i + 1) * m_ + k1, (i + 1) * m_ + k])
         a_, b_, c_ = (V[k] for k in F_[0][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3))); mid = along(J['pelvis'], ta_, t0_ * L)
         if sum(nrm[k] * (a_[k] - mid[k]) for k in range(3)) < 0: F_ = [q[::-1] for q in F_]   # wound so that it looks outward
@@ -262,7 +270,7 @@ def things():
         if hole:
             tlo, thi = t_of(min(i for i, _ in hole)), t_of(max(i for i, _ in hole) + 1); half = max(abs(wrap(math.pi + 2 * math.pi * (k + e) / m_)) for _, k in hole for e in (0, 1)); rows_, cols_ = (CG['roughRows'], CG['roughCols']) if rough else (CG['rows'], CG['cols'])
             def sunk(u, v):   # the dark inside: a bowl sunk from the opening's own edge
-                p = shell(tlo + (thi - tlo) * u, half * (2 * v - 1)); dp = CG['deepM'] * max(0.0, math.sin(math.pi * u) * math.sin(math.pi * v)) ** CG['bowl']; return tuple(p[i] - bf[i] * dp for i in range(3))
+                p = shell(tlo + (thi - tlo) * u, (edge(tlo + (thi - tlo) * u) if ST8 else half) * (2 * v - 1)); dp = CG['deepM'] * max(0.0, math.sin(math.pi * u) * math.sin(math.pi * v)) ** CG['bowl']; return tuple(p[i] - bf[i] * dp for i in range(3))
             V = [sunk(i / rows_, j / cols_) for i in range(rows_ + 1) for j in range(cols_ + 1)]; nc = cols_ + 1
             Fq = [[i * nc + j, i * nc + j + 1, (i + 1) * nc + j + 1, (i + 1) * nc + j] for i in range(rows_) for j in range(cols_)]
             a_, b_, c_ = (V[k] for k in Fq[0][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3)))
@@ -282,8 +290,9 @@ def things():
         FR = BD.get('front')
         if FR:   # take 15 (S11): the open jacket's turned-back fronts, its collar and its breast pockets, each a raised piece on the body's own round
             def piece(t0, t1, a0, a1, proud, rows, cols, proud_in=None, proud_of=None):   # `proud_in`: how far it stands at `a0`, where a front is rolled back; `proud_of`: how far it stands at a share of its length and of its width
-                P = [[shell(t0 + (t1 - t0) * i / rows, a0 + (a1 - a0) * j / cols, (proud_of(i / rows, j / cols) if proud_of else proud if proud_in is None else proud_in + (proud - proud_in) * j / cols)) for j in range(cols + 1)] for i in range(rows + 1)]
-                B = [[shell(t0 + (t1 - t0) * i / rows, a0 + (a1 - a0) * j / cols, 0.0) for j in range(cols + 1)] for i in range(rows + 1)]
+                A0 = a0 if callable(a0) else (lambda u, a0=a0: a0); A1 = a1 if callable(a1) else (lambda u, a1=a1: a1)   # take 37: a piece's two sides may each be a rule of the share along it (a front that runs along the opening's slanted edge)
+                P = [[shell(t0 + (t1 - t0) * i / rows, A0(i / rows) + (A1(i / rows) - A0(i / rows)) * j / cols, (proud_of(i / rows, j / cols) if proud_of else proud if proud_in is None else proud_in + (proud - proud_in) * j / cols)) for j in range(cols + 1)] for i in range(rows + 1)]
+                B = [[shell(t0 + (t1 - t0) * i / rows, A0(i / rows) + (A1(i / rows) - A0(i / rows)) * j / cols, 0.0) for j in range(cols + 1)] for i in range(rows + 1)]
                 V = [q for row in P for q in row] + [q for row in B for q in row]; nc = cols + 1; nb = (rows + 1) * nc; F = []
                 for i in range(rows):
                     for j in range(cols): F.append([i * nc + j, i * nc + j + 1, (i + 1) * nc + j + 1, (i + 1) * nc + j])
@@ -296,7 +305,10 @@ def things():
                 cloth.add(V, G, [(0.5 + q[0] - mid[0], q[1]) for q in V], [OPEN] * len(V))
             rad = math.radians; lp = FR['lapel']; pieces = 0
             for sg in (1, -1):
-                piece(lp['from01'], lp['to01'], sg * rad(lp['fromDeg']), sg * rad(lp['toDeg']), lp['proudM'], 3 if rough else 8, 1 if rough else 3, proud_in=lp['rollM']); pieces += 1
+                if ST8 and lp.get('alongEdge'):   # take 37 (S11): the turned-back front runs along the opening's own edge, broad at the collar and to a point at its foot
+                    le = lambda u, sg=sg: sg * edge(lp['from01'] + (lp['to01'] - lp['from01']) * u)
+                    piece(lp['from01'], lp['to01'], le, lambda u, sg=sg: le(u) + sg * rad(lp['toDeg'] - lp['fromDeg']) * (lp['foot01'] + (1.0 - lp['foot01']) * u ** lp['taper']), lp['proudM'], 3 if rough else 12, 1 if rough else 3, proud_in=lp['rollM']); pieces += 1
+                else: piece(lp['from01'], lp['to01'], sg * rad(lp['fromDeg']), sg * rad(lp['toDeg']), lp['proudM'], 3 if rough else 8, 1 if rough else 3, proud_in=lp['rollM']); pieces += 1
                 for pk in FR['pockets']: piece(pk['from01'], pk['to01'], sg * rad(pk['fromDeg']), sg * rad(pk['toDeg']), pk['proudM'], 1 if rough else 2, 1 if rough else 3); pieces += 1
                 SKT = FR.get('skirt')
                 if SKT:   # take 22 (S11): below the waist the jacket's fronts hang loose and stand off the hips, their hem in waves
