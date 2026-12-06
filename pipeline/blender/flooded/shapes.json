@@ -626,7 +626,7 @@
      "blotchScaleM": 0.12,
      "blotchFrom01": 0.56,
      "blotchEdge01": 0.25,
-     "M": 0.18,
+     "M": 0.1,
      "scaleM": 0.045,
      "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. MEASURED from the baked set, the near head: 0.864 to 1.923, 1.181 on the mean (the pale patches lift the mean). A grey working look does not show it; the page's still does.",
      "take26Note": "Take 26 (Dec 6, 2026; gap 2 of the page's still of take 25 beside S09: `the near head is near black with a few pale flecks, where S09's is pale grey, pitted and streaked`): `base` 1.0 to 2.4, `blotch` 0.7 to 0.5. The look's sheet for this stone is very dark on the page (its colour is the look's line; the fallen heads of the causeway, which it was made for, were called too pale by the lead on Dec 5, 4:01 PM MT, and S09's wall heads are pale); the maker's tone lifts this room's two wall heads toward S09 without a word of the look's changed. A step of walk_builder's own on n3045, point 2, named in the report; it is taken back by setting `base` to 1."
@@ -638,7 +638,7 @@
     "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 24 beside S09: `the head is still a dark shape whose brow sits on it like a cap, its eyes not to be read`; held beside S09 in a grey working look: `the eyes are slits under a sharp ridge, the cheeks flat, the ear a small flap, where S09's head has heavy lids over round eyes, cheekbones, and long ears whose lobes hang to the jaw`): the brow lower and taller, a swell and no edge (`brow01` 0.26 to 0.19, `browTall01` 0.07 to 0.1, a new optional key); the shut lids rounder and fuller over the ball (`lid01` 0.13 to 0.2, `lidWide01` 0.12 to 0.14, `lidTall01` 0.06 to 0.075), their seam a little deeper (`seam01` 0.07 to 0.09); cheekbones (`cheek01` 0.05 to 0.1, a new optional key); the ears longer and lower, and broad and low so that they lie against the head and stand off it like no fin (`earTall01` 0.2 to 0.27, `earMid01` 0.02 to -0.04, `earWide01` 0.065 to 0.1, new optional keys; `ear01` 0.3 to 0.24). A key that a head does not name keeps the number the script had, so no other head changes.",
     "earWide01": 0.1,
     "whole": {
-     "yawDeg": 26,
+     "yawDeg": 18,
      "centreOutM": 0.15,
      "alongM": 0.0,
      "wideM": 0.54,
@@ -652,8 +652,8 @@
      "reliefM": 0.26,
      "outM": 0.295,
      "riseM": 0.04,
-     "around": 120,
-     "down": 96,
+     "around": 180,
+     "down": 180,
      "roughAround": 36,
      "roughDown": 24,
      "ear": {
@@ -694,9 +694,9 @@
       "chin01": 0.14,
       "nose01": 0.38,
       "noseWide01": 0.14,
-      "brow01": 0.2,
+      "brow01": 0.16,
       "browWide01": 0.36,
-      "socket01": 0.34,
+      "socket01": 0.26,
       "lid01": 0.2,
       "cheek01": 0.06,
       "noseUnder01": 0.05,
@@ -707,10 +707,19 @@
       "lidTall01": 0.05,
       "seamDown01": 0.03,
       "lipsWide": 0.65,
-      "mouthWide01": 0.14
+      "mouthWide01": 0.14,
+      "bridge01": 0.12
      },
      "crackM": 0.006,
-     "cracksOver01": 0.3
+     "cracksOver01": 0.3,
+     "carve": {
+      "down01": 0.022,
+      "around01": 0.028,
+      "M": 0.006,
+      "dark01": 0.7,
+      "shade01": 0.4,
+      "pale01": 0.25
+     }
     },
     "endsTake21": [
      {

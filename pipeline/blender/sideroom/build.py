@@ -206,7 +206,7 @@ def things():
         h = K['base01'] + sum(f['rise01'] * step((((u if f['along'] == 'x' else v) - f['at01'] + wob) * f['side']) / K['foldSoft01'] + 0.5) for f in K['folds'])
         h += K['wrinkle01'] * abs(noise.noise(Vector((x / K['wrinkleM'], 7.1, z / (K['wrinkleM'] * K['wrinkleLong'])))))
         return lo[1] + K['edgeM'] + (H - K['edgeM']) * min(1.0, h) * rim
-    sheet(shape(part(s), slug(K['material'])), [[(lo[0] + s['size'][0] * i / nx, high(lo[0] + s['size'][0] * i / nx, lo[2] + s['size'][2] * j / nz), lo[2] + s['size'][2] * j / nz) for j in range(nz + 1)] for i in range(nx + 1)])
+    sheet(stained(shape(part(s), slug(K['material'])), K.get('stain')), [[(lo[0] + s['size'][0] * i / nx, high(lo[0] + s['size'][0] * i / nx, lo[2] + s['size'][2] * j / nz), lo[2] + s['size'][2] * j / nz) for j in range(nz + 1)] for i in range(nx + 1)])
     facts['bedroll'] = {'cells': [nx, nz]}
 
     K = T['skeleton']; s = solids[K['thing']]; lo, hi = box_of(s); n = K['roughSides'] if rough else K['sides']
@@ -241,10 +241,10 @@ def things():
             w_ = FB['chest01'] + (1.0 - FB['chest01']) * (1.0 - max(0.0, min(1.0, (t - FB['waistTo01']) / max(1e-9, 1.0 - FB['waistTo01']))))
             return FB['M'] * w_ * (0.6 * math.sin(2 * math.pi * t * L / FB['longM'] + FB['slant'] * math.sin(a) + 0.7) + 0.4 * math.sin(2 * math.pi * t * L / FB['shortM'] - 2.0 * a + 2.1))
         def shell(t, a, proud=0.0): w_, d_ = oval(t); proud = proud + crease(t, a); return tuple(J['pelvis'][i] + ta_[i] * t * L + bf[i] * math.cos(a) * (d_ + proud) + bs[i] * math.sin(a) * (w_ + proud) for i in range(3))
-        m_ = BD['roughSides'] if rough else BD['sides']; cuts = BD['roughCuts'] if rough else BD['cuts']; t0_, t1_ = BD['rings'][0][0], BD['rings'][-1][0]; V, F_, UV = [], [], []
+        m_ = BD['roughSides'] if rough else BD['sides']; cuts = BD['roughCuts'] if rough else BD['cuts']; t0_, t1_ = BD['rings'][0][0], BD['rings'][-1][0]; V, F_, UV, MK = [], [], [], []
         for i in range(cuts + 1):
             t = t0_ + (t1_ - t0_) * i / cuts
-            for k in range(m_): a = math.pi + 2 * math.pi * k / m_; V.append(shell(t, a)); UV.append((k / m_ * 0.9, t * L))
+            for k in range(m_): a = math.pi + 2 * math.pi * k / m_; V.append(shell(t, a)); UV.append((k / m_ * 0.9, t * L)); MK.append((0.0, 0.0, 1.0 - FB['dark01'] * max(0.0, min(1.0, -crease(t, a) / FB['M']))) if FB and FB.get('dark01') else OPEN)   # take 33 (S11): the bottom of a fold is darker by the look's blue mask (`folds.dark01`), so that the jacket's folds are seen in a flat light too
         CG = BD.get('cage'); hole = []   # take 17 (S11): the jacket stands open over the chest: its faces there are left out, and the ribs stand free before the dark inside
         wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi; t_of = lambda i: t0_ + (t1_ - t0_) * i / cuts
         for i in range(cuts):
@@ -258,7 +258,7 @@ def things():
         for i, t in ((0, t0_), (cuts, t1_)):
             V.append(along(J['pelvis'], ta_, t * L)); UV.append((0.45, t * L)); c0 = len(V) - 1
             for k in range(m_): k1 = (k + 1) % m_; q = [c0, i * m_ + k1, i * m_ + k] if i == 0 else [c0, i * m_ + k, i * m_ + k1]; F_.append(q[::-1] if flip else q)
-        cloth.add(V, F_, UV, [OPEN] * len(V)); facts['body'] = {'sides': m_, 'cuts': cuts}
+        cloth.add(V, F_, UV, MK + [OPEN] * (len(V) - len(MK))); facts['body'] = {'sides': m_, 'cuts': cuts}
         if hole:
             tlo, thi = t_of(min(i for i, _ in hole)), t_of(max(i for i, _ in hole) + 1); half = max(abs(wrap(math.pi + 2 * math.pi * (k + e) / m_)) for _, k in hole for e in (0, 1)); rows_, cols_ = (CG['roughRows'], CG['roughCols']) if rough else (CG['rows'], CG['cols'])
             def sunk(u, v):   # the dark inside: a bowl sunk from the opening's own edge
@@ -426,7 +426,7 @@ def things():
             g = r * (1 + FO['amp01'] * (0.6 * math.sin(2 * math.pi * s_ / FO['longM'] + ph[0]) + 0.4 * math.sin(2 * math.pi * s_ / FO['shortM'] + ph[1]))); sag = FO['sagM'] * math.sin(2 * math.pi * s_ / (FO['longM'] * 1.7) + ph[2])
             lev = (1.0 - d[1] * d[1]) if LP else 0.0; wd = 1.0 + ((LP['wide01'] - 1.0) * lev if LP else 0.0); fl = 1.0 - ((1.0 - LP['flat01']) * lev if LP else 0.0); hang = LP['hangM'] * lev if LP else 0.0
             cloth.add([tuple(q[a] + u[a] * sag - w[a] * hang + max(0.55 * r, g * (1 + FO['ridge01'] * math.sin(3 * 2 * math.pi * k / n_ + ph[3] + s_ / FO['shortM'])) - (crease(s_, k) if CR else 0.0)) * (math.cos(2 * math.pi * k / n_) * wd * u[a] + math.sin(2 * math.pi * k / n_) * fl * w[a]) for a in range(3)) for k in range(n_)], [],
-                      [(2 * math.pi * r * k / n_, s_) for k in range(n_)], [OPEN] * n_); rings.append(base)
+                      [(2 * math.pi * r * k / n_, s_) for k in range(n_)], [(0.0, 0.0, 1.0 - CR['dark01'] * min(1.0, crease(s_, k) / CR['M'])) for k in range(n_)] if CR and CR.get('dark01') else [OPEN] * n_); rings.append(base)   # take 33: a crease's bottom darker by the blue mask (`creases.dark01`)
         for i in range(len(rings) - 1):
             for k in range(n_): k1 = (k + 1) % n_; cloth.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
         facts.setdefault('folds', {})[key] = len(rings)

@@ -790,7 +790,15 @@
    "wrinkleM": 0.07,
    "wrinkleLong": 4,
    "note": "The bedroll as it lies folded on the floor: a sheet over the layout's box whose height (a share of the box's) is a base layer, a rise where a fold lays one layer over another (each fold: along which way, at which share, on which side, how much), and long wrinkles; it falls to edgeM at the rim over rimM. Not handed in: the look holds no surface for canvas.",
-   "take22Note": "Take 22 (Dec 5, 2026; the still of take 19 beside S11: `he sits on a flat pale pad where S11 has a rumpled dark blanket`): deeper and shorter wrinkles (`wrinkle01`, `wrinkleM`) and a third fold. Numbers only. By eye in a working look in the modelling program beside S11, unmarked."
+   "take22Note": "Take 22 (Dec 5, 2026; the still of take 19 beside S11: `he sits on a flat pale pad where S11 has a rumpled dark blanket`): deeper and shorter wrinkles (`wrinkle01`, `wrinkleM`) and a third fold. Numbers only. By eye in a working look in the modelling program beside S11, unmarked.",
+   "stain": {
+    "base": 0.55,
+    "dark": 0.6,
+    "scaleM": 0.16,
+    "from01": 0.58,
+    "edge01": 0.15,
+    "seed": 5
+   }
   },
   "skeleton": {
    "thing": "Skeleton sitting against the back wall",
@@ -1293,7 +1301,8 @@
      "slant": 1.6,
      "waistTo01": 0.45,
      "chest01": 0.6,
-     "note": "Take 19 (Dec 5, 2026; gap 2 of take 18's line beside S11: `his clothes are a smooth tight sack with no fold`): folds run round the jacket: two waves (`longM` and `shortM` long along the trunk, the first slanted round it by `slant`), standing and sinking by `M`; whole up to `waistTo01` of the line from pelvis to chest, where the cloth is bunched over the hips, and from there fading to `chest01` of that at the chest. The lapels, pockets and collar ride on the folded cloth. `cuts` 14 to 40 so that the folds have rings to stand on; the belly a little flatter (rings 2 and 3), since no flesh fills it. By eye beside S11, unmarked."
+     "note": "Take 19 (Dec 5, 2026; gap 2 of take 18's line beside S11: `his clothes are a smooth tight sack with no fold`): folds run round the jacket: two waves (`longM` and `shortM` long along the trunk, the first slanted round it by `slant`), standing and sinking by `M`; whole up to `waistTo01` of the line from pelvis to chest, where the cloth is bunched over the hips, and from there fading to `chest01` of that at the chest. The lapels, pockets and collar ride on the folded cloth. `cuts` 14 to 40 so that the folds have rings to stand on; the belly a little flatter (rings 2 and 3), since no flesh fills it. By eye beside S11, unmarked.",
+     "dark01": 0.6
     }
    },
    "folds": {
@@ -1323,7 +1332,8 @@
      "bunch": 0.9,
      "bunchM": 0.06,
      "stepM": 0.008,
-     "sides": 18
+     "sides": 18,
+     "dark01": 0.6
     },
     "limp": {
      "roundM": 0.05,
@@ -1402,8 +1412,8 @@
     "seed": 3
    },
    "clothStain": {
-    "base": 0.74,
-    "dark": 0.5,
+    "base": 0.5,
+    "dark": 0.55,
     "scaleM": 0.11,
     "from01": 0.62,
     "edge01": 0.12,
@@ -1482,7 +1492,7 @@
     },
     "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 23 beside S11: `the hat is orange`): the hat wears the look's khaki cloth again in the place of its sheath leather. Two lines read against each other: take 11's line here (`S11's hat is darker than the bedroll: the hat in the look's dark leather`) and the look's own note on `khaki-cloth` (`the explorer's jacket and trousers, the hat and the bedroll`). The look names the hat's surface, so the look's line holds; in the page's still the leather drew the hat orange, further from S11's olive felt than the cloth is. By eye in a working look in the modelling program beside S11, unmarked.",
     "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the hat is a turned bowl with a round brim, where S11's is a slouch hat with a creased crown and a bent brim`): `slouch`: the crown is pinched across (`pinch01`, from `pinchFromM` up) and creased along its top (`creaseM` deep, `creaseWideM` wide); the whole is narrower across than along (`oval01`); the brim, outside `brimFromM`, is lifted in two waves (`brimWaveM`, `phase`) and curled up at its sides (`brimCurlM`). It only draws in and up: it stays inside its turned outline. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
-    "tone": 0.8,
+    "tone": 0.42,
     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the hat is not to be told from the bedroll it lies on, where S11's is a darker olive felt`): `tone`, the maker's tone on the hat's points alone (the hat and the bedroll are one surface in one file). Taken back by removing the key.",
     "take32Note": "Take 32 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 31 beside S11: `the hat is a low dark shape on the bedroll that reads as a stain`): the crown a fifth taller (0.103 m to 0.122 m at its rim) and the cloth paler than the bedroll's (`tone` 0.55 to 0.8), so that it stands off the cloth it lies on. To take it back: `tone` 0.55 and the profile's five last rows to [0.016, 0.095], [0.06, 0.09], [0.09, 0.082], [0.103, 0.06], [0.098, 0.03], [0.094, 0.0] from its fourth."
    },

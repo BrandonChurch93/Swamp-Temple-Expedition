@@ -60,8 +60,9 @@ def relief(u, v, P):
     d = P['dome01'] * math.sqrt(e)
     brow = P['brow01'] * bell(v - 0.24, P.get('browTall01', 0.07)) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - P.get('browWide01', 0.5)), 0.12)   # `browWide01` (take 27): where the ridge begins to end toward the temple; `browTall01` (take 26): how tall the ridge is; a taller, lower one is a brow, a short high one sits on the head like a cap's edge
     socket = bell(a - 0.31, 0.16) * bell(v - 0.11, 0.085); lid = P['lid01'] * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10, P.get('lidTall01', 0.04)) - P.get('seam01', 0.0) * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10 + P.get('seamDown01', 0.0), P.get('seamTall01', 0.02))   # a shut eye: the lid's bulge over the ball, and (take 23) the seam where the two lids meet, cut under its middle
-    t = clamp((0.22 - v) / 0.44); along_nose = 1.0 if -0.22 <= v <= 0.24 else (bell(v + 0.22, P.get('noseUnder01', 0.045)) if v < -0.22 else bell(v - 0.24, 0.05))
-    nose = (0.05 + P['nose01'] * t ** 1.3) * bell(u, 0.055 + P['noseWide01'] * t) * along_nose + 0.07 * bell(a - 0.13, 0.06) * bell(v + 0.2, 0.05)
+    t = clamp((0.22 - v) / 0.44)   # `bridge01` (take 30, S09): how high the nose stands at its top, between the eyes, where it comes out of the brow; `noseRun`: how late it rises toward its tip (1: one straight ridge)
+    along_nose = 1.0 if -0.22 <= v <= 0.24 else (bell(v + 0.22, P.get('noseUnder01', 0.045)) if v < -0.22 else bell(v - 0.24, 0.05))
+    nose = (P.get('bridge01', 0.05) + P['nose01'] * t ** P.get('noseRun', 1.3)) * bell(u, 0.055 + P['noseWide01'] * t) * along_nose + 0.07 * bell(a - 0.13, 0.06) * bell(v + 0.2, 0.05)
     cheek = P.get('cheek01', 0.05) * bell(a - 0.42, 0.2) * bell(v + 0.1, 0.2)
     LW = P.get('lipsWide', 1.0)   # take 29 (S09): how wide the lips are, as a share of what they were: S09's mouth is small and shut, hardly wider than the nose
     lips = P['lips01'] * (bell(u, 0.26 * LW) * bell(v + 0.43, 0.045) + bell(u, 0.22 * LW) * bell(v + 0.6, 0.05)) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)   # the lips, on a muzzle that carries them forward
@@ -210,7 +211,7 @@ def things():
             f = clamp((y - over_y) / O['riseM']); return O['M'] * f * f * (3.0 - 2.0 * f)
         cv = s['centre'][av] + K.get('up01', 0.0) * (s['size'][av] / 2 - H2)   # `up01`: 1 lifts the head to its box's upper end, where it takes less than the whole length
         cell = K['roughCellM'] if rough else K['cellM']; nu, nv = max(8, round(2 * W2 / cell)), max(10, round(2 * H2 / cell)); rng = rng_for(s['name']); off = rng.uniform(0, 1000)
-        sh = shape(part(s), slug(K['material'])); V, UV, M, AT = [], [], [], []
+        sh = shape(part(s), slug(K['material'])); V, UV, M, AT = [], [], [], []; TN = None; DS = []   # TN: the maker's tone of each point where the head gives it point by point (`whole.carve`); DS: how far each point of a whole head stands off its plain round
         TO = K.get('tone')   # take 24 (S09): a wall head's stone is not of one tone: pale patches of lichen with a hard edge, and a fine mottle, as one number a point (`_TONE`), by a rule of the place for every point of the head
         if TO: sh.tone_at = lambda p, TO=TO, off=off: TO['base'] * (1.0 + TO['blotch'] * clamp((0.5 + 0.5 * noise.noise(Vector((p[0] / TO['blotchScaleM'], p[1] / TO['blotchScaleM'], p[2] / TO['blotchScaleM'] + off))) - TO['blotchFrom01']) / TO['blotchEdge01'])) * (1.0 + TO['M'] * noise.noise(Vector((p[0] / TO['scaleM'] + 3.1, p[1] / TO['scaleM'], p[2] / TO['scaleM'] + off))))
         CR = K.get('cracks'); crack_lines = []   # take 19 (S09): cracks run over a wall head: wandering lines cut into its stone, dark at their bottom
@@ -259,8 +260,17 @@ def things():
                     q = held([q0[k] + nw[k] * disp for k in range(3)])
                     run = max(0.0, noise.noise(Vector((q[au] / K['streakM'], q[av] / (K['streakM'] * K['streakLong']), off + 7.0))))
                     o1 = clamp(o1 - EA.get('dark01', 0.5) * hole) * (1.0 - (CR['dark01'] * crk if CR else 0.0))
-                    V.append(tuple(q)); UV.append((a_ * ph, q[1])); AT.append((u if front > 0 else 9.0, v, False))
+                    V.append(tuple(q)); UV.append((a_ * ph, q[1])); AT.append((u if front > 0 else 9.0, v, False)); DS.append(feat * WH['reliefM'] + EA['M'] * ear - EA['holeM'] * hole)
                     M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - o1)), K['wet01'], o1))
+            CV = WH.get('carve')   # take 30 (S09): the carving is drawn onto the stone as old stone wears: what lies lower than the round about it (the seam of the lids, the line of the mouth, under the nose and the brow, behind the ear) is darker by the blue mask and by the maker's tone, what stands higher (the nose's ridge, the lips, the lids, the ear's rim) is paler by the tone; "about it" is the mean of the cells within `down01` of the rows and `around01` of the columns, and `M` is the step that counts as a whole one
+            if CV:
+                ri, rj = max(1, round(CV['down01'] * nl_)), max(1, round(CV['around01'] * nm_))
+                cb1 = [sum(DS[i * nm_ + (j + k_) % nm_] for k_ in range(-rj, rj + 1)) / (2 * rj + 1) for i in range(nl_ + 1) for j in range(nm_)]
+                cb2 = [sum(cb1[min(nl_, max(0, i + k_)) * nm_ + j] for k_ in range(-ri, ri + 1)) / (2 * ri + 1) for i in range(nl_ + 1) for j in range(nm_)]
+                TN = []
+                for k_ in range(len(DS)):
+                    dv = (DS[k_] - cb2[k_]) / CV['M']; hol, rid = clamp(-dv), clamp(dv); mk = M[k_]
+                    M[k_] = (mk[0], mk[1], mk[2] * (1.0 - CV['dark01'] * hol)); TN.append((sh.tone_at(V[k_]) if sh.tone_at else 1.0) * (1.0 - CV['shade01'] * hol + CV['pale01'] * rid))
             F = []
             for i in range(nl_):
                 for j in range(nm_):
@@ -417,7 +427,7 @@ def things():
                     taper(ws, pts, [max(0.0008, r0 * (1.0 - i_ / nc) ** 0.7) for i_ in range(nc + 1)], 3); blades += 1
             facts.setdefault('weeds', []).append({'thing': K['thing'], 'blades': blades})
         used = sorted({k for q in F for k in q}); at = {k: n_ for n_, k in enumerate(used)}
-        sh.add([V[k] for k in used], [[at[k] for k in q] for q in F], [UV[k] for k in used], [M[k] for k in used]); heads += 1
+        sh.add([V[k] for k in used], [[at[k] for k in q] for q in F], [UV[k] for k in used], [M[k] for k in used], [TN[k] for k in used] if TN else None); heads += 1
         facts.setdefault('heads', []).append({'thing': K['thing'], 'cells': [nu, nv], 'faces': len(F)})
     return facts
 
