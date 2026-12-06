@@ -1219,11 +1219,16 @@ def reeds(part, trees, door):
             for bi in range(rng.randint(*Rd['blades'])):
                 o = Vector((bx + rng.gauss(0, Rd['spreadM']), WATER_Y - 0.25, bz + rng.gauss(0, Rd['spreadM']))); hgt = rng.uniform(*Rd['heightM']); wd = rng.uniform(*Rd['widthM'])
                 ya = rng.uniform(0, 2 * math.pi); out = Vector((math.cos(ya), 0, math.sin(ya))); sidev = Vector((-out.z, 0, out.x)); bend = rng.uniform(*(Rd.get('bendOfHeight') or (0.05, 0.45))) * hgt; steps = 7  # take 113 (reeds.bendOfHeight): how far a blade's tip leans out, as a part of its height; without the key as before
+                # Take 113, second run (reeds.twistDeg, reeds.bothSides): a blade's flat side lay square to its lean, so one that leans across the eye's line was seen on edge, as a line;
+                # twistDeg turns the flat side out of that square by a draw of its own per blade. A blade is one sheet whose surface is drawn from its front alone, so about half
+                # the blades of a clump were not drawn from any one side; bothSides lays the sheet a second time, facing the other way. Without the keys: no draw more, one sheet, as before.
+                if Rd.get('twistDeg'): tw_ = math.radians(rng.uniform(*Rd['twistDeg'])); sidev = (sidev * math.cos(tw_) + out * math.sin(tw_)).normalized()
                 P, UV, C = [], [], []
                 for st in range(steps + 1):
                     g = st / steps; cen = o + Vector((0, (hgt + 0.25) * g, 0)) + out * (bend * g * g); half = wd * (1 - g) ** 0.6 + 0.001
                     P.append([tuple(cen - sidev * half), tuple(cen + sidev * half)]); UV.append([(0, g), (1, g)]); C.append([(0, 1.0 if g < 0.2 else 0.0, 0)] * 2)
                 sh.grid(P, UV, C, tuple(o - out))
+                if Rd.get('bothSides'): sh.grid(P, UV, C, tuple(o + out * 3))
 
 def torn_planks(part, door, rng):
     """At the break: boards that stand on end beside it, and boards that float (the outline asks for both; world/layout.json, the note of the loose plank)."""

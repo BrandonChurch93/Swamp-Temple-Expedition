@@ -1,5 +1,5 @@
-Boardwalk, the reeds: take 113. WRITTEN, NOT RUN (written 7:04 AM MT, Dec 6, 2026, by the clock, beside a four, with the edit
-tool alone; nothing baked, nothing laid, nothing measured by code yet).
+Boardwalk, the reeds: take 113. RUN twice (first written 7:04 AM MT, Dec 6, 2026, by the clock, beside a four, with the edit tool
+alone; one row changed at 7:33 AM MT before the first run; two keys added at 7:44 AM MT before the second run).
 
 Seen before the take (the frame of `boardwalk.look` with take 112 beside LOOK, unmarked, film tier, whole): our reeds read as thin straight
 pale lines that stand up the lower left and the lower right of the frame. LOOK has one low bushy clump at its left edge, by the foot of the
@@ -8,22 +8,46 @@ near trunk left of the break, its blades broad and arched outward, and low dark 
 What the take changes, and nothing else:
 - `shapes.json`, `reeds`: blades in a clump 22 to 40 (14 to 30 before); heightM 0.45 to 1.0 (0.5 to 1.4 before); widthM, half a blade's
   width at its foot, 0.012 to 0.026 (0.008 to 0.02 before); bendOfHeight, a new key, 0.2 to 0.7; of besideTheWalk the first clump stands at
-  -1.9, 3.0 (-1.45, 3.1 before) and a seventh at -3.36, -0.95. The note `take113Note` says the same.
-- `build.py`, `reeds`: how far a blade's tip leans out, as a part of its height, is read from `reeds.bendOfHeight`; without the key it is
-  0.05 to 0.45, as it was. One line.
-- Every clump of the unit changes by it (the reeds have one stream of their own); no other shape of the bake changes: to be MEASURED after
-  the run (every other file of the bake the same as the laid one, byte for byte).
+  -2.2, 3.0 (-1.45, 3.1 before) and a seventh at -3.36, -0.95. In the second run two more new keys: twistDeg -65 to 65 and bothSides true.
+  The note `take113Note` says the same.
+- `build.py`, `reeds`: how far a blade's tip leans out, as a part of its height, is read from `reeds.bendOfHeight` (without the key 0.05
+  to 0.45, as it was); with `reeds.twistDeg` a blade's flat side is turned out of the square to its lean by a draw of its own; with
+  `reeds.bothSides` each blade's sheet is laid a second time, facing the other way. Without the keys: no draw more, one sheet, as before.
+- Every clump of the unit changes by it (the reeds have one stream of their own). MEASURED after each run: of the 74 files of the bake's
+  folder only `reeds.glb` and the table `models.json` differ from take 112's folder, byte for byte.
 
 Where the numbers come from:
-- The first clump's place: STATED, by hand through the layout's camera of LOOK: at -1.45, 3.1 it stood 2.9 m before the camera at the
-  frame's left edge, its foot under the frame's lower edge, so that only blades were seen, as lines. At -1.9, 3.0 it stands outside the
-  frame's left edge by about half a metre, beside the walk as before.
+- The first clump's place: at -1.45, 3.1 it stood before the camera of LOOK at the frame's left edge, its foot under the frame's lower
+  edge, so that only blades were seen, as lines. MEASURED by code before the first run (`out/work/near/scratch/reed_spots.py`, through the
+  layout's camera of LOOK): at -2.2, 3.0 its foot stands outside the frame's left edge (at -0.194 of the frame's width), 3.16 m from the
+  camera, 2.89 m in plan from the middle of the alligator's line. (First written -1.9, 3.0: that was 0.31 m outside the frame's edge,
+  less than a blade may lean.)
 - The seventh clump: STATED, by hand: LOOK's clump has its foot at about 0.03 of the frame's width and 0.80 of its height, which on the
-  water is about 6.5 m from the camera, x -3.05, z 39.5. That lies about 0.47 m from the middle of the alligator's line (the layout's
-  moving solid, half its width 0.45 m), on the trunk's side of it. So the clump is set 0.55 m further from the line, toward the trunk: world
-  x -3.36, z 39.05. To be MEASURED by code before the run (`out/work/near/scratch/reed_spots.py`): each clump's place in the frame and how
-  far it lies from that line and from the walker's path.
-- The four numbers of the blades: CHOSEN, by eye from LOOK's clump (about 0.9 m high in the picture by the same hand reckoning).
+  water is about 6.5 m from the camera, x -3.05, z 39.5; that lies about 0.47 m from the middle of the alligator's line (the layout's moving
+  solid, half its width 0.45 m), on the trunk's side of it. So the clump is set 0.55 m further from the line, toward the trunk: world
+  x -3.36, z 39.05. MEASURED by code before the first run: its foot stands in the frame at 0.025 of the width, 0.763 of the height, 7.09 m
+  from the camera, its highest blade's top at 0.511 of the height; 1.02 m in plan from the middle of the alligator's line, clear of half the
+  animal's width and two spreads of the clump by 0.21 m; 0.51 m outside the side of the near trunk left of the break.
+- The numbers of the blades: CHOSEN, by eye from LOOK's clump.
 
-What it is not: the colour of the blades is the look's row `reed` in `config/look.json`, not a number of this bake. Reeds stop nobody and
-are no solid; `world/layout.json` is not touched.
+The first run (7:33:54 to 7:34:18 AM MT, exit 0): `reeds.glb` 8,568 triangles, 601,316 bytes, sha256
+99c1e1e87e67139bf413478e290f4ab7b6b4f692472f027f877ab90d0a512ec0 (laid before: 6,048 triangles, 424,916 bytes). Laid on my working tree,
+frames of `boardwalk.look`, `boardwalk.test` and `crossing.test` taken. SEEN at 7:43 AM MT beside LOOK, unmarked, whole and the lower left
+and lower right near: the lines at the lower left are gone and a low clump stands at the left edge by the trunk's foot; but it is sparse,
+its blades thin and dark, where LOOK's is a dense fan of broad blades. `crossing.test` shows no reed.
+
+Why it was sparse (read in the script): the surface `reed` is drawn from its front alone (every surface of this bake but the hanging moss
+and the cards is), and a blade was one sheet: about half the blades of a clump were not drawn from any one side. And a blade's flat side
+lay square to its lean, so a blade that leans across the eye's line was seen on edge.
+
+The second run (7:44:45 to 7:45:11 AM MT, exit 0), with twistDeg and bothSides: `reeds.glb` 17,332 triangles, 1,214,804 bytes, sha256
+10c7cb17bdd4820248b4344fb6e100f8a5644cab4f4c8af6d87298bb5ebfc900. Laid, frames of `boardwalk.look` and `boardwalk.test` taken. SEEN at
+7:54 AM MT beside LOOK, unmarked, whole and the same two pieces near: at the left edge a tuft of a dozen or so blades with breadth stands
+at the trunk's foot, where LOOK has its clump; in the lower right corner a dense clump of arched blades, where LOOK has its dark grass;
+a clump more stands by the knees before the right trunks. They read as grass, not as lines. Kept.
+
+Still differs: LOOK's left clump is brighter, green with orange tips, and LOOK's lower right is dark green with cattail heads; ours is
+olive and gold, with no heads. The colour is the look's row `reed` in `config/look.json`, not a number of this bake. The file weighs
+1.2 MB where it weighed 0.4 MB.
+
+What it is not: reeds stop nobody and are no solid; `world/layout.json` is not touched.
