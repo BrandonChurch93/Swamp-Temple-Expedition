@@ -513,6 +513,8 @@ def sheet(hand, folder, pressed):
     wideTone = noise(M['mottle']['sizeM'], 1).outputs[0]
     colour = mix('MULTIPLY', 1.0, colour, mix('MIX', step(wideTone, M['mottle']['from'], M['mottle']['to']), M['mottle']['darker'], M['mottle']['paler']))
     F = M['flush']; colour = mix('MULTIPLY', 1.0, colour, mix('MIX', step(noise(F['sizeM'], 1).outputs[0], F['from'], F['to']), F['cooler'], F['redder']))          # wide, soft change in the ground itself
+    if 'along' in M:          # a tint that comes in from the wrist to the elbow: the arm is not of one tone along its length
+        G = M['along']; colour = mix('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(G['at'][1]), m(G['at'][0]))), G['share']), colour, G['tint'])
     S = M['sun']; colour = mix('MULTIPLY', calc('MULTIPLY', step(faces.outputs['Z'], S['from'], S['to']), S['share']), colour, S['tint'])          # the back of the hand and of the arm, which the sun has browned
     colour = mix('MULTIPLY', calc('MULTIPLY', under, M['under']['share']), colour, M['under']['tint'])
     colour = mix('MULTIPLY', calc('MULTIPLY', hollow, M['hollow']['share']), colour, M['hollow']['tint'])

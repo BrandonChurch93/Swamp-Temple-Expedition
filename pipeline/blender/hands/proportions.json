@@ -75,9 +75,9 @@
      0.93
     ],
     "markM": 0.006,
-    "markShare": 0.1,
-    "markSize": 0.22,
-    "markTone": 0.8,
+    "markShare": 0.16,
+    "markSize": 0.27,
+    "markTone": 0.62,
     "overAll": [0.9495, 1.0319, 1.0812],
     "overAllNote": "Hand take 44: one tint over the whole sheet, set so that the sheet's mean colour stands where it stood in take 43 after the marks changed (MEASURED over the sheet's own places; the numbers are in ASSETS.md). The arm's shade in the look is not the sheet's to move."
    },
@@ -128,7 +128,8 @@
     "vein": {
      "cellM": 0.03,
      "along": 0.42,
-     "wide01": 0.15,
+     "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. A vein of the sheet is a line now and no patch: in the height it reaches 0.1 of its cell to each side (was 0.15), in the colour 0.12 (was 0.3), a little bluer (0.52, 0.72, 0.84); it runs on up the arm (armFadeAt -0.5 to -1.5, was -0.2 to -0.85) and keeps nearly its whole strength on the palm's side (lessUnder 0.1, was 0.35), where the skin is palest.",
+     "wide01": 0.1,
      "breakM": 0.05,
      "breakFrom": 0.38,
      "breakTo": 0.52,
@@ -136,7 +137,7 @@
       0.42,
       0.56
      ],
-     "lessUnder": 0.35,
+     "lessUnder": 0.1,
      "rise": 0.9,
      "share": 0.9,
      "tint": [
@@ -144,50 +145,41 @@
       0.8,
       0.9
      ],
-     "tone": {"wide01": 0.3, "share": 0.85, "tint": [0.6, 0.78, 0.88], "armFadeAt": [-0.2, -0.85]},
+     "tone": {"wide01": 0.12, "share": 0.9, "tint": [0.52, 0.72, 0.84], "armFadeAt": [-0.5, -1.5]},
      "toneNote": "Hand take 44 (the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 5; the fault named by the builder at 10:32 AM MT: the sheet was an even ground with marks drawn hard upon it). In the colour a vein is a wide, soft, faint shade (tone: how wide of its cell, how much of the tint is laid on, the tint) and thins out up the arm: whole from armFadeAt[0] hands behind the wrist toward the hand, gone at armFadeAt[1] (negative is behind the wrist). With the lantern held up the veins stood as a grey net over the whole forearm. share and tint above are no longer read; the height keeps its veins as they were (wide01, rise)."
     },
     "hair": {
-     "acrossM": 0.0013,
-     "alongM": 0.014,
-     "wide01": 0.3,
+     "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The hairs are wider and longer (a cell 0.0019 m across and 0.02 m along, was 0.0013 and 0.014; wide01 0.26), more of them are drawn (the sets' shares 0.7, 0.55, 0.4, were 0.55, 0.45, 0.3), none is fainter than 0.7 of the strongest (least, was 0.5; thinnest 0.7, was 0.55), and they are darker (share 0.9, tint 0.34, 0.25, 0.2; were 0.62 and 0.5, 0.37, 0.29).",
+     "acrossM": 0.0019,
+     "alongM": 0.02,
+     "wide01": 0.26,
      "drawn": 0.85,
-     "sets": [{"turnDeg": 13, "long01": 1.0, "drawn": 0.55}, {"turnDeg": -21, "long01": 0.8, "drawn": 0.45}, {"turnDeg": 34, "long01": 0.6, "drawn": 0.3}],
-     "least": 0.5,
+     "sets": [{"turnDeg": 13, "long01": 1.0, "drawn": 0.7}, {"turnDeg": -21, "long01": 0.8, "drawn": 0.55}, {"turnDeg": 34, "long01": 0.6, "drawn": 0.4}],
+     "least": 0.7,
      "thickM": 0.035,
      "thickFrom": 0.3,
      "thickTo": 0.7,
-     "thinnest": 0.55,
+     "thinnest": 0.7,
      "setsNote": "Hand take 44 (the same note and fault): the hairs stood as even dashes of one length. They are drawn in sets: every hair of a set lies turned by turnDeg from the arm's length and is long01 of alongM long, and drawn of its cells carry a hair; each hair has a strength of its own between least and 1; and the hairs stand thick and thin in patches thickM wide (thinnest of their strength in the thin ones). drawn above is no longer read.",
      "take46Note": "Hand take 46 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (a): the skin read smooth as wax from the walker's own eyes). No hair was seen at an arm's length. The hairs are finer and longer (acrossM was 0.0022, alongM 0.012, wide01 0.36), more of the cells carry one (sets: drawn was 0.5, 0.42, 0.3; long01 was 1, 0.6, 0.38), none is fainter than half (least was 0.2, thinnest 0.3), they are laid on darker (share was 0.5, tint [0.62, 0.5, 0.42]) and they thin out sooner on the back of the hand (fadeAt was [0.1, 0.45]). The veins' shade in the colour is stronger (vein.tone: wide01 was 0.34, share 0.38, tint [0.8, 0.88, 0.93]) and their rise in the height is 0.9 (was 0.6); the hollows between the cords are darker (hollow: share was 0.7, tint [0.8, 0.74, 0.72]).",
      "fadeAt": [
       0.0,
       0.36
      ],
-     "share": 0.62,
-     "tint": [
-      0.5,
-      0.37,
-      0.29
-     ]
+     "share": 0.9,
+     "tint": [0.34, 0.25, 0.2]
     },
     "hairNote": "Take 41 (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 3: from the walker's eyes the bare forearm read large and smooth beside the built vines): short hairs drawn into the sheet's colour, along the arm, on its back and its sides, none on the palm's side. Each lies in a cell acrossM wide and alongM long; it is wide01 of a cell wide at its foot and soft to half of that; drawn is the share of the cells that hold one; they thin out over the back of the hand between fadeAt[0] and fadeAt[1] of a hand before the wrist; share and tint as for the other marks. The colour alone: the height is not changed by them. The builder's numbers, by eye from the page's frames at the walker's eye.",
     "mottle": {
-     "sizeM": 0.045,
+     "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The patches of paler and darker are smaller (0.032 m, was 0.045) and stand further apart (darker 0.8, 0.76, 0.74, was 0.88, 0.86, 0.85; paler 1.12, 1.1, 1.07, was 1.08, 1.07, 1.05); the flush goes from a cooler 0.93, 1.0, 1.03 to a redder 1.13, 0.93, 0.89; the small dark marks are larger and darker (markSize 0.27, markShare 0.16, markTone 0.62); along: a tint of its own that comes in from the wrist to the elbow (at, in hands, where it begins and where it is whole), so that the arm is not of one tone along its length.",
+     "sizeM": 0.032,
      "from": 0.35,
      "to": 0.65,
-     "darker": [
-      0.88,
-      0.86,
-      0.85
-     ],
-     "paler": [
-      1.08,
-      1.07,
-      1.05
-     ]
+     "darker": [0.8, 0.76, 0.74],
+     "paler": [1.12, 1.1, 1.07]
     },
-    "flush": {"sizeM": 0.11, "from": 0.3, "to": 0.7, "cooler": [0.97, 1.0, 1.01], "redder": [1.07, 0.95, 0.92]},
+    "flush": {"sizeM": 0.11, "from": 0.3, "to": 0.7, "cooler": [0.93, 1.0, 1.03], "redder": [1.13, 0.93, 0.89]},
+    "along": {"at": [-0.15, -1.35], "share": 1.0, "tint": [0.86, 0.82, 0.8]},
     "sun": {"from": 0.1, "to": 0.8, "share": 1.0, "tint": [0.9, 0.86, 0.81]},
     "groundNote": "Hand take 44 (the same note and fault): wide, soft change in the ground itself, so that the skin is not one even tone where the light washes the marks out. flush: patches sizeM wide go from a cooler to a redder tint. sun: the skin that faces up as the hand lies in its file, palm down (the back of the hand, of the fingers and of the arm), is browner by tint, from where its normal leans up by from to where it leans up by to. The knuckles' share went from 0.4 to 0.5 with them."
    }
@@ -966,8 +958,9 @@
      0.115,
      -0.07
     ],
-    "height": 0.014,
-    "wide": 0.085,
+    "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The bone at the wrist is a clearer swell again, still wide and no knob (take 47 had it lower after the lead's note n2484 named a knob on the outline: height 0.02, wide 0.08; were 0.014, 0.085); the two cords on the palm's side stand higher (0.009, was 0.006).",
+    "height": 0.02,
+    "wide": 0.08,
     "take47Note": "Hand take 47 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (c): the bump on the forearm's upper outline gone). Held up before the eyes, the bone at the wrist stood on the arm's upper outline as a knob. It is lower and wider, a swell of the wrist and no knob: height was 0.032, wide 0.05.",
     "take46Note": "Hand take 46 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (a): the skin read smooth as wax from the walker's own eyes). The bone at the wrist stands higher, so that it is seen as a bump on the little finger's side: height was 0.022. This is in the skin's shape, not in the sheet."
    },
@@ -978,8 +971,8 @@
     ],
     "from": -0.6,
     "to": -0.02,
-    "height": 0.006,
-    "wide": 0.014
+    "height": 0.009,
+    "wide": 0.015
    }
   },
   "tone": {"between": 0.2, 
@@ -1023,6 +1016,7 @@
   },
   "arm": {
    "note": "The arm's own relief, pressed into the skin with the hand's (the same note of the lead's). Each form lies along a line on the arm: behind is how far behind the wrist the line starts and ends, in hands; roundDeg is where round the arm it starts and ends (0 the little finger's side, 90 the back, 180 the thumb's side, 270 the palm's side; a line with one place is a spot); height is how far the skin stands out along it (negative sinks in), wide how far to each side it reaches; fade01 is the share of the line over which it comes in and goes out at its ends; fold says the form is a fold of the skin and how deep the tone takes it for a crease (detail.tone). from is how far behind the wrist the arm's forms are whole. As the hand lies in its file, palm down, the hollow of the elbow faces the thumb's side and the back, and the elbow's point the little finger's side and the palm's side. The builder's starting numbers, by eye.",
+   "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The forms of the arm stand out more, so that the forearm is no smooth cone: the two ends of the bones at the wrist (0.018 and 0.016 high, 0.06 and 0.05 wide; were 0.012, 0.014, 0.05, 0.045), the bone's line (0.011, was 0.008), the furrow down the back (0.009 deep, was 0.006), the muscles of the thumb's side (0.035, was 0.028); and seven stretches of three veins stand out of the skin (0.0055 high, 0.014 to each side): up the thumb's side, over the back, and up the palm's side with one branch.",
    "from": 0.02,
    "forms": [
     {
@@ -1077,8 +1071,8 @@
       172,
       172
      ],
-     "height": 0.012,
-     "wide": 0.05
+     "height": 0.018,
+     "wide": 0.06
     },
     {
      "name": "the end of the bone on the little finger's side",
@@ -1090,9 +1084,16 @@
       40,
       40
      ],
-     "height": 0.014,
-     "wide": 0.045
+     "height": 0.016,
+     "wide": 0.05
     },
+    {"name": "a vein up the thumb's side of the forearm, its first stretch", "behind": [0.12, 0.55], "roundDeg": [166, 140], "height": 0.0055, "wide": 0.014},
+    {"name": "a vein up the thumb's side of the forearm, its second stretch", "behind": [0.55, 1.15], "roundDeg": [140, 152], "height": 0.0055, "wide": 0.014},
+    {"name": "a vein over the back of the forearm, its first stretch", "behind": [0.2, 0.6], "roundDeg": [102, 80], "height": 0.0055, "wide": 0.014},
+    {"name": "a vein over the back of the forearm, its second stretch", "behind": [0.6, 1.0], "roundDeg": [80, 106], "height": 0.0055, "wide": 0.014},
+    {"name": "a vein up the palm's side of the forearm, its first stretch", "behind": [0.14, 0.6], "roundDeg": [252, 232], "height": 0.0055, "wide": 0.014},
+    {"name": "a vein up the palm's side of the forearm, its second stretch", "behind": [0.6, 1.2], "roundDeg": [232, 246], "height": 0.0055, "wide": 0.014},
+    {"name": "a branch of the vein of the palm's side toward the thumb's side", "behind": [0.6, 0.95], "roundDeg": [232, 204], "height": 0.0055, "wide": 0.014},
     {
      "name": "the bone's line down the little finger's side, from the wrist to the elbow's point",
      "behind": [
@@ -1103,7 +1104,7 @@
       35,
       -25
      ],
-     "height": 0.008,
+     "height": 0.011,
      "wide": 0.028,
      "fade01": 0.15
     },
@@ -1117,7 +1118,7 @@
       95,
       70
      ],
-     "height": -0.006,
+     "height": -0.009,
      "wide": 0.04,
      "fade01": 0.2
     },
@@ -1131,7 +1132,7 @@
       150,
       125
      ],
-     "height": 0.028,
+     "height": 0.035,
      "wide": 0.14,
      "fade01": 0.3
     },
