@@ -398,13 +398,20 @@ def things():
             run += dist(a, b)
             if CR: bends.append(run)
         Q.append((pts[-1], run)); rings = []
+        LP = FO.get('limp')   # take 25 (S11): empty cloth hangs on a bone: its bends are round, and where the limb lies level it is flatter than it is wide and hangs under its line
+        if LP:
+            def eased(i):
+                wnd = min(LP['roundM'], Q[i][1], run - Q[i][1]); near_ = [q_ for q_, s2 in Q if abs(s2 - Q[i][1]) <= wnd + 1e-9]
+                return tuple(sum(q_[a_] for q_ in near_) / len(near_) for a_ in range(3))
+            Q = [(eased(i), Q[i][1]) for i in range(len(Q))]
         def crease(s_, k):   # metres drawn in at this place: each family a row of sharp valleys that winds round the limb, deeper near a bend; each valley runs only part of the way round, and that part wanders along the limb
             near = 1.0 + CR['bunch'] * max((math.exp(-((s_ - sb) / CR['bunchM']) ** 2) for sb in bends[:-1]), default=0.0)
             return CR['M'] * near * sum(sh_ * (1.0 - abs(math.sin(math.pi * (s_ / pm + tw * k / n_) + c0))) ** CR['sharp'] * (0.5 + 0.5 * math.sin(2 * math.pi * (k / n_ + s_ / (CR['roundM'] * pm / CR['pitchM'][0])) + c1)) for pm, tw, sh_, (c0, c1) in zip(CR['pitchM'], CR['winds'], CR['share'], cph))
         for i, (q, s_) in enumerate(Q):
             d = unit(tuple(Q[min(i + 1, len(Q) - 1)][0][a] - Q[max(i - 1, 0)][0][a] for a in range(3))); u, w = frame(d); base = len(cloth.v)
             g = r * (1 + FO['amp01'] * (0.6 * math.sin(2 * math.pi * s_ / FO['longM'] + ph[0]) + 0.4 * math.sin(2 * math.pi * s_ / FO['shortM'] + ph[1]))); sag = FO['sagM'] * math.sin(2 * math.pi * s_ / (FO['longM'] * 1.7) + ph[2])
-            cloth.add([tuple(q[a] + u[a] * sag + max(0.55 * r, g * (1 + FO['ridge01'] * math.sin(3 * 2 * math.pi * k / n_ + ph[3] + s_ / FO['shortM'])) - (crease(s_, k) if CR else 0.0)) * (math.cos(2 * math.pi * k / n_) * u[a] + math.sin(2 * math.pi * k / n_) * w[a]) for a in range(3)) for k in range(n_)], [],
+            lev = (1.0 - d[1] * d[1]) if LP else 0.0; wd = 1.0 + ((LP['wide01'] - 1.0) * lev if LP else 0.0); fl = 1.0 - ((1.0 - LP['flat01']) * lev if LP else 0.0); hang = LP['hangM'] * lev if LP else 0.0
+            cloth.add([tuple(q[a] + u[a] * sag - w[a] * hang + max(0.55 * r, g * (1 + FO['ridge01'] * math.sin(3 * 2 * math.pi * k / n_ + ph[3] + s_ / FO['shortM'])) - (crease(s_, k) if CR else 0.0)) * (math.cos(2 * math.pi * k / n_) * wd * u[a] + math.sin(2 * math.pi * k / n_) * fl * w[a]) for a in range(3)) for k in range(n_)], [],
                       [(2 * math.pi * r * k / n_, s_) for k in range(n_)], [OPEN] * n_); rings.append(base)
         for i in range(len(rings) - 1):
             for k in range(n_): k1 = (k + 1) % n_; cloth.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
