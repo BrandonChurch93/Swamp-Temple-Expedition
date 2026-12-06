@@ -312,7 +312,7 @@ def lantern():
     sh.lathe(prof('tank'), 'tin', n, base); sh.lathe(prof('burner'), 'brass', n, base); sh.lathe(prof('plate'), 'tin', n, base)
     g = prof('globe'); w = N['globeWall01'] * R
     sh.lathe(g + [(r - w, z) for r, z in reversed(g)] + [g[0]], 'glass', n, base)
-    sh.lathe(prof('gallery'), 'tin', n, base); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), 'brass', 12, base)
+    sh.lathe(prof('gallery'), 'tin', n, base); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), 'brass', N.get('wickAround', 12), base)
     sh.lathe(prof('neck'), 'rust', n, base); sh.lathe(prof('top'), 'tin', n, base)       # the cap stands clear of the chimney: dark between, posts round it
     Po = N['posts']
     for k in range(Po['count']):
