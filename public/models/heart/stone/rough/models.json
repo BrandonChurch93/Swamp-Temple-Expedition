@@ -182,8 +182,8 @@
     "ripple-ring-carved-stone"
    ],
    "triangles": 1670,
-   "bytes": 90768,
-   "sha256": "c8f1a97ff18ed51d0ed52ed78465516b4a1f3e919b207db5de1075c0eb1b049c"
+   "bytes": 90772,
+   "sha256": "30627a96802cd2dae29672406291942f2351bb69d245a4d46d935dbd32b8c877"
   },
   {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
@@ -1368,14 +1368,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -1.2801,
+    -1.2865,
     -1.02,
     -44.2407
    ],
    "max": [
-    -0.2372,
-    -0.2529,
-    -43.1565
+    -0.2248,
+    -0.0701,
+    -43.2162
    ]
   },
   {
@@ -1619,14 +1619,14 @@
    "rings": 5,
    "points": 841,
    "min": [
-    -1.28,
+    -1.286,
     -1.02,
     -44.241
    ],
    "max": [
-    -0.237,
-    -0.253,
-    -43.157
+    -0.225,
+    -0.07,
+    -43.216
    ]
   },
   "tree": {
