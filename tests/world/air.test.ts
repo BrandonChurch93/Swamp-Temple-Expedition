@@ -9,9 +9,9 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
-import { InsideAir, airFrag, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, lampGlowOf, mistAt, murkBeamOf, roomMurkOf, specksOf } from '../../src/world/air.ts';
+import { InsideAir, airFrag, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, hazeOf, lampGlowOf, mistAt, mistShareAt, murkBeamOf, roomMurkOf, specksOf } from '../../src/world/air.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
-import { InsideLook, type Shaft, splitShareAt } from '../../src/world/inside.ts';
+import { InsideLook, type Shaft, cutOf, shaftsOf, splitShareAt } from '../../src/world/inside.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
 import { LIGHT_VIEW } from '../../src/world/outside.ts';
 
@@ -374,6 +374,108 @@ describe('the mist\'s pass', () => {
     const withRow = (name: string, times: number) => ({ ...lookFile, inside: { ...lookFile.inside, shaftMistTimesByFire: { ...lookFile.inside.shaftMistTimesByFire, [name]: { times, timesNote: 'a row of the test' } } } });
     expect(() => readLook(withRow(named, -0.1), config.look.lightGroups, ids)).toThrow(/under 0/);
     expect(readLook(withRow(named, 0), config.look.lightGroups, ids).inside.shaftMistTimesByFire[named]).toBe(0);
+  });
+
+  it('holds a share of a shaft\'s whole light in the mist between its rays, by its row\'s own number, and leaves the stone and a row without the number as they stand (the lead\'s note n3045 of Dec 5, 2026: the log run beside S06, whose rays stand in a glow of their own light; `haze01` of `inside.shaftSplitByFire`)', () => {
+    const file = lookFile.inside.shaftSplitByFire as Record<string, Record<string, unknown> | string>;
+    const hazed = shafts.filter((s) => s.split && s.split.haze01 !== undefined);
+    expect(hazed.length).toBeGreaterThan(0);
+    // Not every row names it: a row without the number keeps plain air between its rays.
+    const dry = shafts.filter((s) => s.split && s.split.haze01 === undefined);
+    expect(dry.length).toBeGreaterThan(0);
+    for (const s of dry) expect(hazeOf(beamOf(s, n.shaftSoft01)), s.name).toBe(0);
+    for (const s of shafts.filter((x) => !x.split)) {
+      const b = beamOf(s, n.shaftSoft01);
+      expect(hazeOf(b), s.name).toBe(0);
+      expect(mistShareAt(b, [s.through[0] + s.along[0], s.through[1] + s.along[1], s.through[2] + s.along[2]], n.shaftEdgeSoftM)).toBe(beamShareAt(b, [s.through[0] + s.along[0], s.through[1] + s.along[1], s.through[2] + s.along[2]], n.shaftEdgeSoftM));
+    }
+    for (const s of hazed) {
+      const row = file[s.name] as Record<string, number>;
+      const split = s.split!;
+      // The number is the look file's own, under its own name, a share.
+      expect(split.haze01, s.name).toBe(row.haze01);
+      expect(split.haze01!).toBeGreaterThan(0);
+      expect(split.haze01!).toBeLessThanOrEqual(1);
+      expect(typeof (file[s.name] as Record<string, unknown>).haze01Note).toBe('string');
+      const b = beamOf(s, n.shaftSoft01);
+      // The haze is that share of what the gaps let through on the mean: a gap's width over the step to the next, each way the row names.
+      const second = !b.face && split.crossEveryM !== undefined && split.crossPassM !== undefined ? split.crossPassM / split.crossEveryM : 1;
+      expect(hazeOf(b)).toBeCloseTo(split.haze01! * split.passM / split.everyM * second, 12);
+      expect(hazeOf(b)).not.toBeCloseTo(split.haze01! * split.everyM / split.passM * second, 6);
+      expect(hazeOf(b)).not.toBeCloseTo(split.haze01!, 6);
+      expect(hazeOf({ ...b, split: { ...split, haze01: split.haze01! / 2 } })).toBeCloseTo(hazeOf(b) / 2, 12);
+      expect(hazeOf({ ...b, split: { ...split, passM: split.passM / 2 } })).toBeCloseTo(hazeOf(b) / 2, 12);
+      expect(hazeOf({ ...b, split: { ...split, everyM: split.everyM * 2 } })).toBeCloseTo(hazeOf(b) / 2, 12);
+      expect(hazeOf({ ...b, split: null })).toBe(0);
+      // A ray stays lighter than the haze beside it, and the haze is seen: a glow, no wall of light and no dark gap.
+      expect(hazeOf(b)).toBeGreaterThan(0.05);
+      expect(hazeOf(b)).toBeLessThan(0.5);
+      // Across the light, a metre on from where it passes its place: in a ray the mist holds the ray and the haze,
+      // between two rays the haze alone, beside the whole light nothing.
+      const across = split.across;
+      let inRay = 0;
+      let between = 0;
+      let beside = 0;
+      for (let d = -3; d <= 3; d += 0.004) {
+        const p: [number, number, number] = [s.through[0] + s.along[0] + across[0] * d, s.through[1] + s.along[1] + across[1] * d, s.through[2] + s.along[2] + across[2] * d];
+        const rays = beamShareAt(b, p, n.shaftEdgeSoftM);
+        const whole = beamShareAt({ ...b, split: null }, p, n.shaftEdgeSoftM);
+        const mist = mistShareAt(b, p, n.shaftEdgeSoftM);
+        expect(mist).toBeCloseTo(rays + hazeOf(b) * whole, 12);
+        expect(mist).toBeGreaterThanOrEqual(rays);
+        if (whole === 0) { beside += 1; expect(mist).toBe(0); }
+        if (whole === 1 && rays === 0) { between += 1; expect(mist).toBeCloseTo(hazeOf(b), 12); }
+        if (whole === 1 && rays === 1) { inRay += 1; expect(mist).toBeCloseTo(1 + hazeOf(b), 12); }
+      }
+      expect(inRay).toBeGreaterThan(0);
+      expect(between).toBeGreaterThan(0);
+      expect(beside).toBeGreaterThan(0);
+      // The pass is handed the same number for this shaft and 0 for a shaft without it, in the room's own order.
+      const room = areas.find((a) => a.id === s.area)!;
+      const roomShafts = shafts.filter((x) => x.area === room.id);
+      const pass = new InsideAir({ look, seed: config.seed, shafts, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) }).passOf(room.id, room.bounds, ctx);
+      expect(pass.uniforms.uHaze.value).toEqual(roomShafts.map((x) => hazeOf(beamOf(x, n.shaftSoft01))));
+      expect(pass.uniforms.uHaze.value[roomShafts.indexOf(s)]).toBe(hazeOf(b));
+      // The stone takes the rays alone: the sheet that cuts this shaft's light on the surfaces is the same without the number.
+      const { haze01: _none, ...bare } = split;
+      const plain = shaftsOf(layout, { ...n, shaftSplitByFire: { ...n.shaftSplitByFire, [s.name]: bare } }).find((x) => x.name === s.name)!;
+      expect(plain.split!.haze01).toBeUndefined();
+      const a = cutOf(s, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
+      const c = cutOf(plain, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
+      expect(a === null).toBe(c === null);
+      if (a && c) expect(Array.from(a.share)).toEqual(Array.from(c.share));
+      // And so do the specks' and the rays' own share.
+      expect(beamShareAt(beamOf(plain, n.shaftSoft01), [s.through[0] + s.along[0], s.through[1] + s.along[1], s.through[2] + s.along[2]], n.shaftEdgeSoftM)).toBe(beamShareAt(b, [s.through[0] + s.along[0], s.through[1] + s.along[1], s.through[2] + s.along[2]], n.shaftEdgeSoftM));
+    }
+    // A room none of whose shafts names the number is handed 0 for each of them: plain air between its rays.
+    const plainRooms = areas.filter((a) => !a.outside && shafts.some((x) => x.area === a.id) && !hazed.some((x) => x.area === a.id));
+    expect(plainRooms.length).toBeGreaterThan(0);
+    for (const room of plainRooms) {
+      const pass = new InsideAir({ look, seed: config.seed, shafts, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) }).passOf(room.id, room.bounds, ctx);
+      const handed = pass.uniforms.uHaze.value as number[];
+      expect(handed.length, String(room.id)).toBeGreaterThan(0);
+      for (const v of handed) expect(v, String(room.id)).toBe(0);
+    }
+    // On the card: one number a shaft, and a second line after the rays' own, the whole light of the opening at
+    // that share (no gaps: the way across and the spacing are 0), before the place under a room's water is weighed.
+    const text = airFrag(24, 3);
+    expect(text).toContain('uniform float uHaze[3];');
+    const rays = text.indexOf('for (int k = 0; k < SHAFTS; k++) S += uLight[k] * beamShare(');
+    const haze = text.indexOf('for (int k = 0; k < SHAFTS; k++) if (uHaze[k] > 0.0) S += uLight[k] * (uHaze[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, vec4(0.0), uGap[k]));');
+    expect(rays).toBeGreaterThan(0);
+    expect(haze).toBeGreaterThan(rays);
+    expect(text.indexOf('if (uSunk.z > 0.5 && p.y < uSunk.x) {')).toBeGreaterThan(haze);
+    expect(text.split('uHaze[k]').length - 1).toBe(2);
+    // The look file's reader takes a row with or without the number, and refuses a share outside 0 to 1.
+    const name = hazed[0].name;
+    const withRow = (row: Record<string, unknown>) => readLook({ ...lookFile, inside: { ...lookFile.inside, shaftSplitByFire: { ...lookFile.inside.shaftSplitByFire, [name]: row } } }, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+    const row = file[name] as Record<string, unknown>;
+    expect(withRow({ ...row, haze01: 0 }).inside.shaftSplitByFire[name].haze01).toBe(0);
+    expect(withRow({ ...row, haze01: 1 }).inside.shaftSplitByFire[name].haze01).toBe(1);
+    expect(() => withRow({ ...row, haze01: -0.1 })).toThrow(/a haze of -0\.1/);
+    expect(() => withRow({ ...row, haze01: 1.5 })).toThrow(/a haze of 1\.5/);
+    const { haze01: _gone, haze01Note: _note, ...rest } = row;
+    expect(withRow(rest).inside.shaftSplitByFire[name].haze01).toBeUndefined();
   });
 
   it('is handed the sample: its picture and depth, its size, its time, its share of the dither and the eye', () => {
