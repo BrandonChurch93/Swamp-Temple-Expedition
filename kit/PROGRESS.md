@@ -30,8 +30,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: batch 55 (`129f7d09`), green by the tools (STATED, 11:30 PM MT, Dec 5): onto `main` as one merge with addendum 016's config edits; next the lead's check.
-- Open step: the builders' reports since 6:27 AM MT, Dec 6, wait for the lead's look; five frames went to Brandon; their next note is owed with it.
+- Open step: batch 55 (`129f7d09`), green by the tools (STATED): after the lead's check (Running jobs), one merge onto `main` with addendum 016's config edits.
+- Open step: the builders' reports since 6:27 AM MT, Dec 6, wait for the lead's look; their next note is owed with it.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -937,7 +937,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 4793 MB free (MEASURED Dec 6, 9:11 AM MT), under `work.freeDiskGb`; git data lean (824 MB), older files from GitHub on need.
+- Disk: 4559 MB free (MEASURED Dec 6, 10:32 AM MT), under `work.freeDiskGb`; the check's tree takes more until it ends.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -970,7 +970,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-none
+- The lead's check of batch 55: trial commit `62b88874`, tree `/home/user/b55`; started 10:32 AM MT, Dec 6; expected 100 minutes; log `out/work/b55-check.log`; past 200: Waits read, then the stop.
 
 ## Running agents
 
