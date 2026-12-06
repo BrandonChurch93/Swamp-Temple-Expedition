@@ -1,14 +1,14 @@
-# hero_second_builder: report of 8:50 PM MT, Dec 5, 2026
+# hero_second_builder: report of 8:55 PM MT, Dec 5, 2026
 
-Branch `agent/hero`, tip `b1f17a94` (it holds `main` at `93297527`). Since `5f08191d`, which the heads below hold, `main` moved in `kit/PROGRESS.md` and `kit/CLOCK.json` alone (MEASURED by git). Bake scripts: `agent/hero-bake` at `cbe06a4ac104842dfe0022725242d8f4510224a2`. Free disk 6176M.
+Branch `agent/hero`, tip `b1f17a94` (it holds `main` at `93297527`). Since `5f08191d`, which the heads below hold, `main` moved in `kit/PROGRESS.md` and `kit/CLOCK.json` alone (MEASURED by git). Bake scripts: `agent/hero-bake` at `cbe06a4ac104842dfe0022725242d8f4510224a2`. Free disk 6183M.
 
 ## Heads, green or red, by which lines
 
 - `a15a490ab76ace460af0bde9db68165e357560f9`: GREEN by my four alone, MEASURED 7:33:36 to 8:05:49 PM MT, nothing beside it: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,263 passed, 1 expected fail, 2 skipped); `npm run determinism` 0. It holds `5fbfe421` (green by my four, 6:22:17 to 6:54:43 PM MT), the knot off three crowns and the near right head's even rods.
-- `12ca4a5843fe741984c3930af2344adf7c3f0302` (the steps, side walls, wings and kerbs in their second form): its four began at 8:22:19 PM MT, alone, and still runs as this is written: `npx tsc --noEmit -p .` 0, `npm run build` 0, `npm test` at 152 of 213 files with no red so far, `npm run determinism` to come. Neither green nor red yet; the result goes into `REPORT.md` on `agent/hero` and into the next writing of this file.
+- `12ca4a5843fe741984c3930af2344adf7c3f0302` (the steps, side walls, wings and kerbs in their second form): GREEN by my four alone, MEASURED 8:22:19 to 8:55:34 PM MT, nothing beside it: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,263 passed, 1 expected fail, 2 skipped); `npm run determinism` 0. It holds `a15a490a`.
 - Commits after `12ca4a58` up to the tip: text alone, pushed between runs of the four, not run by it.
 
-FOR THE BATCH: `a15a490ab76ace460af0bde9db68165e357560f9` on `agent/hero` (green by my four). UNKNOWN whether `hero_builder` told the tools that the head holds `3a640ac2`. `12ca4a58` follows once its four is green.
+FOR THE BATCH: `12ca4a5843fe741984c3930af2344adf7c3f0302` on `agent/hero` (green by my four; it holds `a15a490a`, `5fbfe421` and `main` at `5f08191d`). UNKNOWN whether `hero_builder` told the tools that the head holds `3a640ac2`.
 
 ## What I did since the last report (6:54 PM MT)
 
@@ -42,6 +42,7 @@ By my eye beside `S04` (STATED): the foot of the frame. The steps are still brow
 
 ## Slips and differences from the lead's words
 
+- This file was first written at 8:50 PM MT while the four still ran (commit `8f718d50`, whose message says 8:51 PM: typed, not read from the clock, one minute off) and written again when the four ended.
 - After the memory's cuts of about 7:33 PM and 8:22 PM MT the saved brief was again not read first (the fifth and sixth time): each time one commit, its push and the start of the four came before it. All thirteen texts were read whole at 7:34 to 7:36 PM and at 8:23 PM MT. Nothing those steps did went against the texts (MEASURED by reading them after), but the order was wrong.
 - No line went to `tools_builder` for my green heads: n3040 point 2 reads against n3045 point 1; the later holds, the line `FOR THE BATCH:` alone names them.
 - On this machine alone a still applies a scratch patch that draws the crossing's head and takes it out again; no commit holds it.
