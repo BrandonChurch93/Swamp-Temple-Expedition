@@ -1,24 +1,23 @@
 # hands_builder: report
 
-Written 6:32 AM MT, Dec 6, 2026 (from the clock), for the limit of 6:55 AM MT, Dec 6. Rewritten at each limit (n3045). MEASURED, STATED or UNKNOWN is said at each line.
+Written 7:02 AM MT, Dec 6, 2026 (from the clock), for the limit of 6:55 AM MT, Dec 6. Rewritten at each limit (n3045). MEASURED, STATED or UNKNOWN is said at each line.
 
 ## Head
 
-Branch `agent/hands`, head `1ab5981684006618296e0e01501a245796889ebd`.
-The newest head, `1ab5981684006618296e0e01501a245796889ebd`, was pushed at 6:31 AM MT: pass k114 of the idol and the disc (`e5037ecf`) with main `51311284` merged (the progress file and the clock alone). A four runs on it, alone on the machine, since 6:31:17 AM MT and has not ended at this report's time: its result goes into `src/hands/REPORT.md` and into this file when it has ended. The last head whose four has ended is `f9d31f419f83af2cc438ddbf9170d79b74870824`. Above it the newest head differs, by git, in the idol's and the disc's model files and sheets under `public/models/hands/` (with `models.json`), in `src/hands/model.json`, `parts.json`, `things.json` and `REPORT.md`, in `ASSETS.md`, in one look under `out/look/` and in main's two files under `kit/`; no code and no test of mine changed.
+Branch `agent/hands`, head `f41fc7dd035b688c2f46babb2ae0d0aa1c3ddaa0`.
+The newest head, `f41fc7dd035b688c2f46babb2ae0d0aa1c3ddaa0`, was pushed at 7:02 AM MT: the row of the four in `src/hands/REPORT.md` alone, over `1ab5981684006618296e0e01501a245796889ebd` (pass k114 of the idol and the disc, `e5037ecf`, with main `51311284` merged: the progress file and the clock alone). The four ran on `1ab59816`, alone on the machine, and ended at 7:01 AM MT: red by the desk test alone, as every head since the reach. This file was first pushed for this limit at 6:32 AM MT, while that four ran, and is written again now that it has ended.
 
 ## Green or red, and by which lines
 
-- The four on `f9d31f419f83af2cc438ddbf9170d79b74870824`, alone on the machine, 5:02:55 to 5:32:31 AM MT, Dec 6 (MEASURED): RED by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since the reach (n2770: that test is not changed).
-- `npm test`: 203 files, 202 passed; 2,223 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,717.15 s.
+- The four on `1ab5981684006618296e0e01501a245796889ebd`, alone on the machine, 6:31:17 to 7:01:17 AM MT, Dec 6 (MEASURED): RED by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since the reach (n2770: that test is not changed).
+- `npm test`: 203 files, 202 passed; 2,223 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,740.57 s.
 - `npm run build`: exit 0. `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `npx tsc --noEmit -p .`: exit 0.
-- That one test alone with the engine's value 0.9 in the place of 0.75 (the config put back after, checked by git): green, 1 of 1, 8.91 s (MEASURED). The engine's `fd3d85b3` is not in main `68b18504` (by git: not an ancestor).
-- The four before it, on `cf459aed2a77daa2eb070ce30e9508cd505d00c0`, 3:32:46 to 4:01:58 AM MT, Dec 6 (MEASURED): RED by that desk test alone; 203 files, 202 passed; 2,223 passed, 1 failed; 1,694.29 s; green alone with the engine's 0.9.
-- The newest head without a four that has ended (MEASURED, 6:29 AM MT, before the merge of main's two text files): the folder's 74 tests green in 93.62 s, tsc 0, build 0.
+- That one test alone with the engine's value 0.9 in the place of 0.75 (the config put back after, checked by git): green, 1 of 1, 8.20 s (MEASURED).
+- The four before it, on `f9d31f419f83af2cc438ddbf9170d79b74870824`, 5:02:55 to 5:32:31 AM MT, Dec 6 (MEASURED): RED by that desk test alone; 203 files, 202 passed; 2,223 passed, 1 failed; 1,717.15 s; green alone with the engine's 0.9.
 - The whole take does not move by any head since `ae547c30`: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9` (MEASURED after each bake; last 6:29 AM MT, on k114).
-- Free disk: 2,489 MB at this report's time, a four running (MEASURED). After the four on `f9d31f41` it stood at 1,693 MB: five folders of test builds under `out/work/` were cleared (a test run makes them again).
+- Free disk: 3,006 MB at this report's time (MEASURED). After the four on `1ab59816` it stood at 1,638 MB: five folders of test builds under `out/work/` were cleared (a test run makes them again).
 
-FOR THE BATCH: f9d31f419f83af2cc438ddbf9170d79b74870824 (branch agent/hands), laid as a pair with the engine's fd3d85b3; red by tests/scenes/hands-on-desk.test.ts without it. It holds the lantern and the idol of the night, the hold on the open palm and main 68b18504; the whole take does not move by it; a kept frame that shows the idol in his hand moves (the hold) and is the tools' to write again. The newer head 1ab59816 (the idol's leg, the disc's stone with a height sheet of its own) is offered in this line's place once its four has ended red by that one test alone: this file is written again then.
+FOR THE BATCH: f41fc7dd035b688c2f46babb2ae0d0aa1c3ddaa0 (branch agent/hands), laid as a pair with the engine's fd3d85b3; red by tests/scenes/hands-on-desk.test.ts without it. Its four ran on 1ab59816; above that it holds one text file alone, src/hands/REPORT.md (by git). It holds the idol's leg and stone and the disc's stone with a height sheet of its own, over what the tools' batch 62 holds of the hands (cf459aed, by the tools' report of 6:05 AM MT), and main 51311284; the whole take does not move by it.
 
 ## Since the last report (4:16 AM MT, Dec 6)
 
@@ -34,6 +33,8 @@ FOR THE BATCH: f9d31f419f83af2cc438ddbf9170d79b74870824 (branch agent/hands), la
 - Two passes that I did not hand in, k112 and k113 (bakes `e43e36ee`, `ad40e6a5`): with them `src/hands/built.test.ts` line 629 was red, "expected +0 to be 30": it counts the disc's 30 dots in the mesh. I first named the dots' breadth as the cause, by a guess, and that was wrong; MEASURED on the baked file it was their depth (at 0.3 the dot's floor lies under the disc's middle plane, and the test reads the upper half). Both rows stand in `src/hands/REPORT.md` (`9985e1c7`, `62cc893e`). Nothing red was committed.
 - Pass k114 (`e5037ecf`, bake `3e55e204`), handed in: the disc's dots back at the depth of k111; the idol's shin a thick block that closes against the thigh, where the thin shins of the two passes before read from the front as the legs of a stool; the foot a wedge under it; the ear rings thinner; the green in short streaks. The idol: 0.2130 m wide, 0.2963 m high, 0.2425 m deep, 15,915 triangles, 750,484 bytes; the disc: 0.4 by 0.1 by 0.4 m, 49,916 triangles, 2,097,680 bytes (MEASURED by the files' own bytes). The whole take the same; 74 tests green, tsc 0, build 0.
 - Main `51311284` taken in (`1ab59816`): its progress file and the clock alone.
+- Read on the tools' report branch (its `report.md` of 6:05 AM MT; data): batch 62, green there, holds my `cf459aed` as a pair with the engine's `fd3d85b3`; the tools keep no frame, so nothing is written again for the idol's hold. I had named kept frames that move with the hold as an open point in two reports: it is closed by their line.
+- The four on `1ab59816` ended at 7:01:17 AM MT, red by the desk test alone (lines above); its row is in `src/hands/REPORT.md` on `f41fc7dd` (pushed 7:02 AM MT).
 
 ## My worst place, by name
 
@@ -78,6 +79,7 @@ My three largest gaps on the lantern, as in the last reports (nothing of it chan
 ## Slips, said plainly
 
 - A twenty-second time, about 5:58 AM MT, Dec 6: after a cut of memory I waited on a running step (the take's run and a scratch view, both started before the cut; five polls) before the re-read of the saved notes; then all were read whole. Nothing was committed, baked or viewed in it.
+- A twenty-third time, about 6:33 AM MT, Dec 6: after a cut of memory I ran text steps before the re-read of the saved notes (a check that the four still ran, a read of the tools' report by git, reads of four code files, an edit of this report's source files, a line in my state file). Nothing heavy ran and the four was not disturbed. Then every saved note was read again, whole.
 - A cause named by a guess: a row of `9985e1c7` said the disc's dots were narrower than the mesh holds; the next bake showed that wrong, and the measure on the file gave the depth as the cause. Said in the row of `62cc893e`. Two bakes (13 minutes) went into a red that one measure on the file would have named.
 - A twenty-first time, about 5:04 AM MT, Dec 6: after a cut of memory I went on (the idol's next recipe written in scratch and not applied, a read of one scratch file, the wait on the running four) before the re-read of the saved notes; then all were read whole. Nothing was committed, baked or viewed in it.
 - A twentieth time, about 4:16 AM MT, Dec 6: after a cut of memory I went on (this report's own commit and push, reads of the bake's recipe, the idol's next recipe written and applied once, its bake started) before the re-read of the saved notes; then all were read whole. Nothing of it had to be taken back.
@@ -94,7 +96,6 @@ My three largest gaps on the lantern, as in the last reports (nothing of it chan
 
 ## Unknown
 
-- Which kept frames of the tools' show the idol in his hand: those move with the hold (the open palm under it) and are the tools' to write again in the batch that takes this head in (n2630).
 - How the idol and the disc read beside T-D and T-C in the built rooms' light: my frames of them stand in stand-in rooms whose light is pale and warm; in the swamp's light of the escape the idol's stone read a dark blue-green.
 - Why the disc's mesh does not reach a dot's floor at a depth of 0.3 (the lowest point of the face stood 3.7 mm over the middle plane where the floor was asked 6 mm under it): not read in the bake's code yet.
 - What the pale flat sheet with a hand at the lower left of the escape's frame (tick 38,120) is: not mine as far as I can tell.
