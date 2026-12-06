@@ -31,6 +31,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon (status of 6:30 PM MT): may the superseded working pictures leave this chat's attached files? Earlier, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? One status an hour?
 - Open step: batch 55 (`129f7d09`), green by the tools (STATED, 11:30 PM MT, Dec 5): onto `main` as one merge with the config edits of addendum 016, after room on the disk and the lead's check.
+- Open step: the builders' reports on their report lines since 6:27 AM MT, Dec 6, wait for the lead's look; three frames of them went to Brandon; their next note is owed with it.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -932,7 +933,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 144 MB free (MEASURED Dec 6, 6:41 AM MT), under `work.freeDiskGb`.
+- Disk: 616 MB free (MEASURED Dec 6, 7:38 AM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2460,6 +2461,13 @@ none
 - Dec 6, 2026, 6:35 AM MT: compaction, the three-hundred-and-fifty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a line pushed, two frames shared, a status sent, then a wake-up; side UNKNOWN.
 - Dec 6, 2026, 6:38 AM MT: compaction, the three-hundred-and-fifty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one call, a line pushed and two rules read, a context block; side UNKNOWN.
 - Dec 6, 2026, 6:41 AM MT: Status made: the clock ticked, no time added; first line asks of the planning folders, the disk at 144 MB; three builders' frames of 6:27 and 6:32 AM attached, opened by the lead.
+- Dec 6, 2026, 7:03 AM MT: compaction, the three-hundred-and-fifty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one call, a script stopped before its line, then a context block; side UNKNOWN.
+- Dec 6, 2026, 7:03 AM MT: Fault of the lead, by its own summary: after the 358th no reading stood in the chat when three frames were opened (6:39 AM) and four files attached (6:50 AM); read since.
+- Dec 6, 2026, 7:03 AM MT: Status made, this turn's last message: clock ticked; first line asks of the planning folders; its frames and preview went 6:50 AM. One cut before this stands in no line: its script stopped.
+- Dec 6, 2026, 7:38 AM MT: Room on the disk (004 r10): `dist`, loose git objects that lie in packs and old copies of attached files removed, 485 MB freed; 616 MB free now; planning folders untouched.
+- Dec 6, 2026, 7:42 AM MT: compaction, the three-hundred-and-sixtieth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the removal call and the muted notice, then a context block; side UNKNOWN.
+- Dec 6, 2026, 7:47 AM MT: compaction, the three-hundred-and-sixty-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the call that wrote the line before this, then a context block; side UNKNOWN.
+- Dec 6, 2026, 7:54 AM MT: compaction, the three-hundred-and-sixty-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the call that wrote the line before this, then a context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
