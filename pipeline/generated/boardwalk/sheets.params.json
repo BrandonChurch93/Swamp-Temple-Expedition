@@ -5,7 +5,8 @@
   "swamp-trunk-bark-grey": {"from": "swamp-trunk-bark.generated.png", "sizePx": 2048, "reliefSizePx": 1024, "tileM": [1.5, 2.0], "reliefM": 0.03, "seamBand": 0.14, "flatten": 0.7, "grainPx": 90, "tone": {"keepColour": 0.1, "gain": 0.8}, "reliefOf": "swamp-trunk-bark"},
   "dock-and-boardwalk-wood": {"from": "dock-and-boardwalk-wood.generated.png", "sizePx": 2048, "reliefSizePx": 1024, "tileM": [1.0, 1.0], "reliefM": 0.004, "seamBand": 0.14, "flatten": 0.85, "grainPx": 40},
   "leafy-door-vines": {"from": "leafy-door-vines.generated.png", "sizePx": 1024, "reliefSizePx": 1024, "tileM": [0.25, 0.5], "reliefM": 0.006, "seamBand": 0.14, "flatten": 0.7, "grainPx": 50},
-  "cut-vine-wood": {"from": "cut-vine-wood.generated.png", "sizePx": 512, "reliefSizePx": 512, "tileM": [0.1, 0.1], "reliefM": 0.003, "seamBand": 0.14, "flatten": 0.6, "grainPx": 30}
+  "cut-vine-wood": {"from": "cut-vine-wood.generated.png", "sizePx": 512, "reliefSizePx": 512, "tileM": [0.1, 0.1], "reliefM": 0.003, "seamBand": 0.14, "flatten": 0.6, "grainPx": 30, "tone": {"keepColour": 0.8, "gain": 0.75},
+   "toneNote": "Dec 6, 2026 (the lead's note n3045: the worst fault beside the approved picture; the tools' stills on batch 58 name the cut ends and the chips of the boardwalk as glowing orange): MEASURED in the frame of boardwalk.look beside LOOK, by code, the middle orange pixel of the chips on the planks: ours 207, 136, 50; LOOK's 151, 96, 62. So the colour sheet is made 0.75 times as bright and keeps 0.8 of its colour beside its grey. Working numbers, by the pair."}
  },
  "faces": {
   "log-cut-end": {"sizePx": 1024, "seed": 6, "rings": 31, "ringWander": 0.03, "ringLobes": [[3, 0.05], [7, 0.025]], "ringSharp": 3.0, "ringDark": 0.26, "heart": [0.15, 0.1, 0.07], "rim": [0.33, 0.24, 0.165], "rimFrom": 0.8, "rimDark": 0.55, "checks": 9, "checkWide": 0.012, "checkLong": [0.35, 0.95], "checkBend": 0.25, "checkDark": 0.3, "grainPx": 1.2, "grain": 0.16, "wanderPx": 60}
