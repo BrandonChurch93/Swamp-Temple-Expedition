@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:06 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:24 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:24 AM MT, Dec 6: the four green, alone, on the seventh take `66298b3d` (the four have not run on this commit)
+
+- MEASURED: the four ran alone on `66298b3d684d25cbf744bf784f4dd2cd4e9963bc` (the seventh take of the spider's body: a darker tone, a drawing alone; main `5c790972` in), 11:58:49 PM MT, Dec 5, to 12:24:28 AM MT, Dec 6, nothing beside them but text and git in a second tree. All four green:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.59s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1478.95s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- Since that head my branch has gained my report's text alone.
+- That head does not move the performer's whole take against the head before it (MEASURED before its push on my tree and on the batch's tree, entry of 11:59 PM MT, Dec 5). The branch still holds the longer legs and the reared pose, which move the take on the batch's tree and wait for the lead's word; I offer no head (notes n3043 and n3044).
+- Disk: 1,312 MB free after the four (under 2 GB); I cleared the test builds under `out/work/` of my trees, which a test run makes again: 2675 MB after.
+- Next: `report.md` on `agent/creatures-report` by 12:55 AM MT; the raised pairs of the rear in scratch.
 ## 12:06 AM MT, Dec 6: slip 146 said; the four still run on the seventh take (the four have not run on this commit)
 
 - Slip 146. My memory was cut at about 12:01 AM MT, Dec 6, and I went on before the reread: one wait on the four's status file and one read of it. No edit, no commit, no push, no mail, no picture, no bake and no test came before the reread. The reread was done at 12:06 AM MT (the saved brief, its sum as the lead's note n2170 names it; the lead's notes from n2170 to n3045, none later; the peers' lines; the state's newest lines). The reread comes first.
