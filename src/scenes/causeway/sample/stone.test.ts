@@ -72,7 +72,7 @@ describe('the stone floors and walls of the causeway: the table', () => {
 
   it('is told from a table with a thing left out, a thing that is no stone floor or wall, a tier missing, a record of another thing, a box of another height, a record that does not say what it is, too many triangles, and two things that are copies', () => {
     const first = names[0];
-    const lightest = TIERS.find((t) => stones[first].tiers[t].tier === t)!;
+    const lightest = TIERS.find((t) => t !== FULL && stones[first].tiers[t].tier === t)!; // a tier that has a file of its own and a count of triangles to keep (the heaviest tier has none)
     let c = fresh();
     delete c[first];
     expect(faultsOfTable(c).filter((f) => NOT_YET.test(f)).length).toBe(faultsOfTable().filter((f) => NOT_YET.test(f)).length + 1);
