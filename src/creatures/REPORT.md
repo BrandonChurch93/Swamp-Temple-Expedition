@@ -1,9 +1,25 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:22 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:39 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:39 PM MT, Dec 5: slip 130; trial 14's body and the steeper reared pose on the branch (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit; they run alone on `96089cfd` since 7:38:36 PM MT.
+
+- Slip 130, said here and owed in the next `report.md`: after a cut of my memory, about 7:34 PM MT, I went on before the reread: I fetched, merged `origin/main` (kit text) into `agent/creatures` and pushed it with the body's commit `0dcf6010` under it (drawing alone), wrote one line of my state, mended one note line in my own laying script under `out/work/` and ran it in the tree (the pose laid, not committed), ran tsc and the near tests, and read two small texts. No mail, no picture, no four, nothing that moves the take pushed. The reread was done whole at 7:37 PM MT, before every step since.
+- Two lifts of the rear on the longer legs, in scratch (MEASURED 7:29 PM MT, pitch 55 degrees): 0.42 m and 0.47 m both keep the rig's own test green (31 passed) and both turn the performer's whole test red (1 failed, 47 passed): at tick 22,060, in the fourth strike, the spider's eyes stand in his frame at 29 of 30 ticks (strikes one to three: 30 of 30). So the pose keeps the lift 0.34 m. A rear carried higher needs the performer's glance to follow the eyes up in the fourth strike; that is the performer's, named as an ask in `report.md`.
+- Trial 14 of the body (bake branch `b33ee4df6069873805c9138b134b2e2ee110adb3`): hair on the jaws; legs 1.8 times the bone's radius (1.5 before); the legs' bristle longer (1.1 radii for 0.7), thicker and standing off more (lean 70 degrees for 86). MEASURED: `spider.glb` 8,882,680 bytes (114,251 points, 91,952 triangles, 27,080 hairs); the rough tier's file 2,688,424 bytes (36,423 points, 33,581 triangles, 7,623 hairs).
+- SEEN, trial 14 beside the fight's picture (scratch camera set back, tick 512, film tier, pose 55 degrees and 0.34 m), unmarked, beside trial 13's pair: the legs read thick and shaggy and the jaws hairy: nearer the picture than trial 13. Its three largest gaps:
+  1. The stance: the body lies near the floor with the hind body on it, the first pair is raised in a low V at the sides where the picture's stand high, and the standing legs go out and then down; the picture's fore body is carried about 1.2 m up.
+  2. Light and tone: an even mid brown in a pale, empty hall; the picture's is dark and lit from behind among shafts and webs (the hall's light and its webs are the look's and the scenes').
+  3. The face and the hind body: the fangs read as two pale cones; the hind body is a wide furred bar where the picture's hangs round below.
+  Beside its design sheet, in clay: the bristles stand off like a brush where the sheet's fur lies softer.
+- On the branch, each a commit of its own:
+  - `0dcf6010a35bfd1e4940e27bd4897c862b85e96b`: trial 14's body (drawing alone; STATED: it moves no tick of the take; tsc exit 0; near tests 53 passed).
+  - `96089cfd05161892d467c642a745fa03bf5134d8`: the reared pose (`creatures.spider.build` alone: `rearPitchDegrees` 35 to 55, `rearLiftM` 0.3 to 0.34, `rearFeetM` and their notes), by the lead's note n3045, point 2. THE PERFORMER'S WHOLE TAKE MOVES by it (MEASURED in scratch, 6:09 PM MT): 38,788 to 38,790 ticks; sum ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696 to 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4. One revert takes it back. It is not offered for a batch before the lead's word; the head I offer stays `1ee88a9b`.
+- Next: the four's ends on `96089cfd`; `report.md` by 8:55 PM MT; then the stance, in scratch first.
 ## 7:22 PM MT, Dec 5: slip 129; the four green on `1ee88a9b` (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit.
