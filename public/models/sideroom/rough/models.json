@@ -95,9 +95,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 870,
-   "bytes": 46540,
-   "sha256": "a90e2a0cbbc45c3600c58da41deb5768e520fef09e27f26dd768b50f49f3d610"
+   "triangles": 696,
+   "bytes": 39196,
+   "sha256": "98b2b9c88c24f8d5a63ce16fb1a82c7ce954a41107e828bb296fc15beca7aa99"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -105,9 +105,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2024,
-   "bytes": 94280,
-   "sha256": "15a7c8c17845bef2fe59c0bbfd7d49ede0e79068a6a63883fbe8dee9d19e0f5b"
+   "triangles": 1868,
+   "bytes": 88484,
+   "sha256": "1209cace2ff1300a5598734cdaf5cced682002c086da70154d9b4d239df70d40"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -238,9 +238,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 5683,
-   "bytes": 306264,
-   "sha256": "1dc7279c4066378fd732bd173ed8492053281edafeed43ee2308c48607829908"
+   "triangles": 6225,
+   "bytes": 332976,
+   "sha256": "fd9f23869b2bca9a3ad9d0456949f595d26dac1ebc8ece34a30be97b786cbf6f"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -248,9 +248,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 4961,
-   "bytes": 263832,
-   "sha256": "fd74445cd9ecaf1e5c3b65e6394999dca5be42737923ec693ff7efd14519937c"
+   "triangles": 5557,
+   "bytes": 292668,
+   "sha256": "d4553dee4bdf24c3b14430be7236b4492231570eef72d52160558df19ba887e6"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 5462,
-   "bytes": 357812,
-   "sha256": "30acfd3d9be5d5ae49ea9855330e2e198821eeb96f2905d9efbd983cb55a4262"
+   "triangles": 5472,
+   "bytes": 358352,
+   "sha256": "dab6c87da7d53e009d379eaaad72a4ba2c42bfe4520a0e42bfe9b7f62db30e51"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 37431,
+ "triangles": 38249,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -328,7 +328,7 @@
     "ribs": 8
    },
    "folds": {
-    "sleeveL": 12,
+    "sleeveL": 13,
     "trouserL": 14,
     "sleeveR": 16,
     "trouserR": 15

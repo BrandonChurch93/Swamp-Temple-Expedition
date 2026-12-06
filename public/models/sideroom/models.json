@@ -95,9 +95,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 10602,
-   "bytes": 423736,
-   "sha256": "eb04d21d4f50e8cba1157fd2f286536e9c25b8bb07c2baa6b6a5dfa5df6cb496"
+   "triangles": 7692,
+   "bytes": 315916,
+   "sha256": "cfcdba980692e4cb0f87c7d053798627d19f48b3dc0d9572005c9f74a57cb069"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -105,9 +105,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 40320,
-   "bytes": 1532724,
-   "sha256": "4bec9a41e9312cdeb70cb9795366246e7dcbf41968482f6208261142a8eea231"
+   "triangles": 30932,
+   "bytes": 1191152,
+   "sha256": "acc712aa30cd851142aa3df5c8211bee64e485bdd2ff5770d24024716e4c2bc0"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -238,9 +238,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 23765,
-   "bytes": 1051192,
-   "sha256": "414f55e952135800c2f3ae670b133793a21ac8964fa67a69a25571f214830412"
+   "triangles": 31599,
+   "bytes": 1393160,
+   "sha256": "fb37767b6000cc74a1d410866dabc901aca8c9a44b7043369e95072c42b841c2"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -248,9 +248,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 24649,
-   "bytes": 1061356,
-   "sha256": "d7a7842982abd8d7f874223e9b46a1da7a6d2c2b636233de9055d227f85f11f1"
+   "triangles": 29865,
+   "bytes": 1293952,
+   "sha256": "36cb0dd0a83166fb4f6da932507b50eba2bc819242e9deb7c68c0ca8b9c32ead"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 95556,
-   "bytes": 5449484,
-   "sha256": "3f79a7081edb4aef143ab335a872f71c9356995598f1e0b7e3d8ce473facd899"
+   "triangles": 95636,
+   "bytes": 5452184,
+   "sha256": "4ef38a4051f0ae75626a643f4eff33755f9671b13641650e0a4669846e42d2d5"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 294648,
+ "triangles": 295480,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -328,7 +328,7 @@
     "ribs": 8
    },
    "folds": {
-    "sleeveL": 122,
+    "sleeveL": 123,
     "trouserL": 145,
     "sleeveR": 169,
     "trouserR": 157

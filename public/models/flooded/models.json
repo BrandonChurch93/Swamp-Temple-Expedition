@@ -170,9 +170,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 5472,
-   "bytes": 238164,
-   "sha256": "48393384d4128c9beac5e2fc5816e8435132a9747ccae8549f1e18251815db4d"
+   "triangles": 7432,
+   "bytes": 322584,
+   "sha256": "354761f4103fee47d934347408564843c743985654f905aed413616c741f9e16"
   },
   {
    "part": "flooded.left-wall-beyond-the-doorway",
@@ -181,9 +181,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 23948,
-   "bytes": 1023708,
-   "sha256": "d20800b9b35cfb7ca97beea30908fd8e6793ad86e5cb3da0ef89db640ed2f566"
+   "triangles": 28538,
+   "bytes": 1220992,
+   "sha256": "affa364eb9c719a2d91d21d139741d4d925decb20b1446af0856c15fb5a6ddb3"
   },
   {
    "part": "flooded.left-wall-near-part",
@@ -192,9 +192,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 57368,
-   "bytes": 2413184,
-   "sha256": "d7b551716b88932ab7a4b6c0dbb57a447507b5d26f41cee20fa6cd42f0cb82a2"
+   "triangles": 61982,
+   "bytes": 2611508,
+   "sha256": "9bd47050c15ba4c2f8d0e6a5826f4f244a63aeec95c14c5b2b613a6e9da203c9"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
@@ -514,7 +514,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 348450,
+ "triangles": 359614,
  "dressing": [],
  "stone": {
   "solids": 38,

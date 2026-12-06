@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 36, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 37, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -25,9 +25,9 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Kerb along the right ledge | `kerb-along-the-right-ledge.glb` | 1,618 |
 | Kerb along the widened left end, front | `kerb-along-the-widened-left-end-front.glb` | 654 |
 | Kerb along the widened left end, side | `kerb-along-the-widened-left-end-side.glb` | 600 |
-| Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 5,472 |
-| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 23,948 |
-| Left wall, near part | `left-wall-near-part.glb` | 57,368 |
+| Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 7,432 |
+| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 28,538 |
+| Left wall, near part | `left-wall-near-part.glb` | 61,982 |
 | Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 2,520 |
 | Right wall | `right-wall.glb` | 51,730 |
 | Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 9,690 |
@@ -526,5 +526,16 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The back wall's three files are the same bytes: plain stone, no head, no ray.
 - To take any of it back: set the numbers as take 35 had them; the code then draws as take 35 did.
 - 50 files. The full set 348,450 triangles and 15,039,344 bytes, the smaller set 64,648 triangles and 3,622,964 bytes. 4 files new or changed, 46 the same bytes as take 35 (MEASURED). The walls' files stand 0.134 m out of their boxes at most, the near head of the right wall 0.1682 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 37 of `walk_builder` (Dec 6, 2026, 4:46 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `7646acc0`; the same command as above, in that branch's tree.
+- On the lead's note n3047 of Dec 6, 2026, line 5, `the frame is plain; S09's is stepped stone`, and on the gap line of take 36's still beside S09 as it stands above, `the door frame is a stack of plain pale bands, paler than the wall it stands in, where S09's is dark worn stepped stone`; seen in working looks in the modelling program from S09's eye, beside S09, unmarked.
+- `things.frames[0].of.near` and `of.streak`, new on the frame: the left wall's own numbers, copied (`near`: `withinM` 7.5, `cell01` 0.2, `hewnM` 0.035, `hewnScaleM` 0.16, `pitM` 0.045, `pitScaleM` 0.07, `pitFrom01` 0.2, `pitShut01` 0.65, `hewnShut01` 0.7, `tone01` 0.9; `streak`: `by01` 0.85, `wideM` 0.12, `longM` 3.0, `from01` 0.14, `edge01` 0.22). No band moves; the frame keeps its steps.
+- Passed over, not mine: the far head's size (its box is the layout's, 0.9 m wide by the lead's note n2940; ask 10); deeper steps of the frame than `units.flooded.build.proudM` allows (ask 12).
+- The back wall's three files are the same bytes: plain stone, no head, no ray.
+- To take it back: remove the two keys; the code then draws as take 36 did.
+- 50 files. The full set 359,614 triangles and 15,519,372 bytes, the smaller set 67,436 triangles and 3,749,608 bytes. 3 files new or changed, 47 the same bytes as take 36 (MEASURED): the three files of the left wall, which hold the frame's bands. The bake also gave other bytes for the near head's file and the right wall's with no change of shape (1 tangent of 48,978 and 2 of 30,432 differ by 0.0001, no other number; MEASURED); those two stay as take 36 had them. The walls' files stand 0.129 m out of their boxes at most, the near head of the right wall 0.1682 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 
