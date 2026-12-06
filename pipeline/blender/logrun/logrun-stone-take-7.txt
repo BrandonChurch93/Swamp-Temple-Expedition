@@ -211,3 +211,17 @@ tan, no longer cream. So it is LAID (agent/scenes-near-logrun 59e82e50, then mai
 come: the lower ring does not read (the wall's foot lies in flat shade in our frame and the frame's blur takes
 it), and the shelves are still flat lozenges. Worst fault left that is mine: the shelves' shape; then the
 climbing roots.
+
+Take 14, written Dec 6, 2026, 1:17 to 1:23 AM MT beside the four on 15eaccbb, NOT RUN when these lines were
+written (no python runs beside a four, so not even its syntax is checked). The shelves' shape, for both rows of
+them (stone-shapes.json, wallFungi, `shapeTake14Note`; stone.py, build_wall_fungi and build_low_fungi):
+- thicker: thickOfAcross 0.4 to 0.6 (was 0.32 to 0.5);
+- the top a dome: crownOfThick 0.6 (was 0.4) and a new key crownPow 2 (the rise falls to the rim late);
+- layers, a new key: over every shelf that found its place one or two more, each 0.6 to 0.85 of the one under it
+  in every measure, its under side 1.05 to 1.4 of its own thickness over that one's rim, aside within that one's
+  width. A layer seeks no place: it is dropped where it would stand too high, on a carved ring or on a pier; the
+  two checks at the end of a low shelf (out of the wall, where a log swings) hold for it as for every shelf.
+What take 13's frame shows besides, and what I do not know yet: the shelves high on the right wall, seen from
+under, read bright orange tan, brighter than the wall, though their under side's masks (wet 1, open 0) should
+leave 0.225 of the row's colour by the page's line (STATED, by hand). Whether the masks reach the page as written
+is UNKNOWN until the four has ended and the files' COLOR_0 can be read by code.

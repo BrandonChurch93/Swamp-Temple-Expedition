@@ -123,10 +123,14 @@ def build_wall_fungi():
         lo, hi = box_of(found[0]); inw = 1 if found[0]['centre'][0] < G['MID'][0] else -1; face = hi[0] if inw > 0 else lo[0]; top = hi[1] - K['underRoofM']
         rng = G['rng_for']('wallFungi:' + name); part = f"{G['UNIT']}.{slug(K['name'] + ': ' + name)}"; sh = G['shape'](part, mat)
         n = K['perWall']; a0, a1 = K['acrossM']; across = [a0 + (i + rng.uniform(0.15, 0.85)) * (a1 - a0) / n for i in range(n)]; rng.shuffle(across); mine = []
-        for D in across:
+        LY = K.get('layers'); queue = [(D, None) for D in across]                                             # take 14: (across, None) a shelf that seeks its place; (across, (y, z, out, thick)) a smaller shelf laid over one that has it
+        while queue:
+            D, lay = queue.pop(0)
             half = D / 2; dp = D * rng.uniform(*K['outOfAcross']); tk = D * rng.uniform(*K['thickOfAcross']); seedv = rng.uniform(0, 1000)
+            if lay is not None: dp, tk = lay[2], lay[3]
             z0, z1 = lo[2] + K['fromEndM'] + half, hi[2] - K['fromEndM'] - half
             for _try in range(K['tries']):
+                if lay is not None: y, z = lay[0], lay[1]; break
                 if mine and rng.random() < K['tierShare01']:                                                    # just over or under the one before, a little aside: they grow in tiers
                     py, pz, ph = mine[-1]; y = py + rng.choice((-1, 1)) * (ph + half) * rng.uniform(*K['tierStepOfAcross']); z = pz + rng.uniform(-1, 1) * (ph + half) * K['tierAsideOfAcross']
                 else: y = rng.uniform(low + tk, top); z = rng.uniform(z0, z1)
@@ -136,10 +140,20 @@ def build_wall_fungi():
                 if any(abs(z - oz) < (half + oh) * K['nearestOfWidths'] and abs(y - oy) < (half + oh) * K['nearestUpOfWidths'] for oy, oz, oh in mine): continue
                 break
             else: raise SystemExit(f'no place for a bracket fungus on "{name}"')
+            if lay is None and LY:                                                                          # take 14: bracket fungi grow in layers: over this shelf one or two smaller ones, each close over the one under it and a little aside
+                py, pz, pD, pdp, ptk = y, z, D, dp, tk; more = []
+                for _l in range(rng.randint(*LY['count'])):
+                    f = rng.uniform(*LY['ofAcross']); lD, ldp, ltk = pD * f, pdp * f, ptk * f
+                    ly = py + ltk * rng.uniform(*LY['stepOfThick']); lz = pz + rng.uniform(-1, 1) * (pD - lD) / 2 * LY['aside01']
+                    if ly > top or any(re.search(m, name) and math.hypot(lz - c[2], ly - c[1]) < ring + K['clearM'] for m, c, ring in carved): break
+                    if any(b[0][2] - lD / 2 - K['clearM'] < lz < b[1][2] + lD / 2 + K['clearM'] and b[0][1] < ly < b[1][1] for b in piers): break
+                    more.append((lD, (ly, lz, ldp, ltk))); py, pz, pD, pdp, ptk = ly, lz, lD, ldp, ltk
+                queue[0:0] = more
+            if lay is not None: facts['layers'] = facts.get('layers', 0) + 1
             mine.append((y, z, half)); bx = face - inw * K['intoWallM']; reach = dp + K['intoWallM']
             def at(i, j, up):
                 phi = -math.pi / 2 + math.pi * i / na; rho = j / nr; edge = 1 + K['wave01'] * noise.noise(Vector((seedv, i * 0.9, 0.0)))
-                if up: yv = tk * K['crownOfThick'] * (1 - rho) * (1 + K['bumpOfThick'] * noise.noise(Vector((seedv, i * 1.0, j * 1.0))))
+                if up: yv = tk * K['crownOfThick'] * (1 - rho ** K.get('crownPow', 1.0)) * (1 + K['bumpOfThick'] * noise.noise(Vector((seedv, i * 1.0, j * 1.0))))   # take 14: crownPow over 1 domes the top (it stays high and falls to the rim late), where 1 was a flat cone
                 else:                                                                                            # take 8: a blunt lip: the under side keeps a share of the thickness out to its last ring but one, which stands close under the rim
                     rim = K.get('rimOfThick', 0.0)
                     if j < nr: rho = 1 - (1 - rho) ** 2; yv = -tk * (rim + (1 - rim) * (1 - rho) ** 0.7)
@@ -190,11 +204,15 @@ def build_low_fungi():
         free.sort(key=lambda f: abs((f[0] + f[1]) / 2 - start[2]))                                             # the nearest to the path's first point first
         rng = G['rng_for']('wallFungi:low:' + name); part = f"{G['UNIT']}.{slug(L['name'] + ': ' + name)}"; sh = G['shape'](part, mat)
         n = L['perWall']; a0, a1 = L['acrossM']; across = [a0 + (i + rng.uniform(0.15, 0.85)) * (a1 - a0) / n for i in range(n)]; rng.shuffle(across); mine = []
-        for k, D in enumerate(across):
+        LY = K.get('layers'); queue = [(k, D, None) for k, D in enumerate(across)]                            # take 14: as over the eyes: (gap's turn, across, None) seeks its place; (.., .., (y, z, out, thick)) is laid over a shelf that has it
+        while queue:
+            k, D, lay = queue.pop(0)
             half = D / 2; wide = half * (1 + K['wave01']); dp = min(D * rng.uniform(*K['outOfAcross']), dpmax); tk = D * rng.uniform(*K['thickOfAcross']); seedv = rng.uniform(0, 1000)
+            if lay is not None: dp, tk = lay[2], lay[3]
             fits = [f for f in free if f[1] - f[0] >= 2 * wide]
             if not fits: raise SystemExit(f'no length of "{name}" that the logs leave alone is wide enough for a low bracket fungus {round(D, 3)} m across')
             for _try in range(K['tries']):
+                if lay is not None: y, z = lay[0], lay[1]; break
                 f = fits[(k + _try // L['triesAGap']) % len(fits)]                                             # one gap after another, the nearest first
                 near, far = (f[1] - wide, f[0] + wide) if abs(f[1] - start[2]) < abs(f[0] - start[2]) else (f[0] + wide, f[1] - wide)
                 z = near + (far - near) * rng.random() ** L['nearPow']; y = rng.uniform(floor + L['overFloorM'][0] + tk, floor + L['overFloorM'][1])
@@ -203,10 +221,20 @@ def build_low_fungi():
                 if any(abs(z - oz) < (half + oh) * K['nearestOfWidths'] and abs(y - oy) < (half + oh) * L['nearestUpOfWidths'] for oy, oz, oh in mine): continue
                 break
             else: raise SystemExit(f'no place for a low bracket fungus on "{name}"')
+            if lay is None and LY:                                                                          # take 14: the layers; a layer is narrower than the shelf under it and stands within its width, so it keeps to the length the logs leave alone
+                py, pz, pD, pdp, ptk = y, z, D, dp, tk; more = []
+                for _l in range(rng.randint(*LY['count'])):
+                    f = rng.uniform(*LY['ofAcross']); lD, ldp, ltk = pD * f, pdp * f, ptk * f
+                    ly = py + ltk * rng.uniform(*LY['stepOfThick']); lz = pz + rng.uniform(-1, 1) * (pD - lD) / 2 * LY['aside01']
+                    if ly > floor + L['overFloorM'][1] or any(re.search(m, name) and math.hypot(lz - c[2], ly - c[1]) < ring + K['clearM'] for m, c, ring in carved): break
+                    if any(b[0][2] - lD / 2 - K['clearM'] < lz < b[1][2] + lD / 2 + K['clearM'] and b[0][1] < ly < b[1][1] for b in piers): break
+                    more.append((k, lD, (ly, lz, ldp, ltk))); py, pz, pD, pdp, ptk = ly, lz, lD, ldp, ltk
+                queue[0:0] = more
+            if lay is not None: facts['layers'] = facts.get('layers', 0) + 1
             mine.append((y, z, half)); bx = face - inw * K['intoWallM']; reach = dp + K['intoWallM']
             def at(i, j, up):
                 phi = -math.pi / 2 + math.pi * i / na; rho = j / nr; edge = 1 + K['wave01'] * noise.noise(Vector((seedv, i * 0.9, 0.0)))
-                if up: yv = tk * K['crownOfThick'] * (1 - rho) * (1 + K['bumpOfThick'] * noise.noise(Vector((seedv, i * 1.0, j * 1.0))))
+                if up: yv = tk * K['crownOfThick'] * (1 - rho ** K.get('crownPow', 1.0)) * (1 + K['bumpOfThick'] * noise.noise(Vector((seedv, i * 1.0, j * 1.0))))   # take 14: the dome, as over the eyes
                 else:
                     rim = K.get('rimOfThick', 0.0)
                     if j < nr: rho = 1 - (1 - rho) ** 2; yv = -tk * (rim + (1 - rim) * (1 - rho) ** 0.7)
