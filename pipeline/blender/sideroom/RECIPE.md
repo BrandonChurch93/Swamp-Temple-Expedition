@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 422 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 18,588 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 19,656 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 18's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 19's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -284,3 +284,11 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - His hands (`things.skeleton.hand`, see its `note`): from each wrist the bones of the palm spread, on each a finger of three bones curled toward the floor, a knob at each joint, the first the thumb; the four pins of `fingers` are not built while that key stands.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 49,460 triangles and 2,605,916 bytes, the smaller set 27,553 triangles and 1,680,396 bytes.
+
+## Take 19 (Dec 5, 2026, 5:59 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `42403321`; the same command as take 1.
+- For gap 2 of the still of take 18 beside S11 (`his clothes are a smooth tight sack with no fold`).
+- The skeleton's jacket (`things.skeleton.body.folds`, see its `note`; `cuts`, `roughCuts`, `rings`): folds run round it in two waves, whole where the cloth is bunched over the hips and fainter over the chest; the lapels, pockets and collar ride on the folded cloth; more rings along the trunk so that the folds have something to stand on; the belly a little flatter.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 50,528 triangles and 2,648,220 bytes, the smaller set 27,621 triangles and 1,683,156 bytes.

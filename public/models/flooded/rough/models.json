@@ -51,8 +51,8 @@
     "causeway-head-stone-pitted-with-lichen"
    ],
    "triangles": 752,
-   "bytes": 32116,
-   "sha256": "ca8f796fd7382eda23a4b8f405335ea65627a89389d46bba3c9884456b16739f"
+   "bytes": 31780,
+   "sha256": "9ecb45551bd339908aa44af3003b40b45325bc3da46efc8c70edecfb92ca6af5"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -452,8 +452,8 @@
     "pale-root-bark-of-the-temple-tree"
    ],
    "triangles": 1584,
-   "bytes": 78468,
-   "sha256": "63db448b45cb89190f6260af0a02431c3388f58199e413aaf473ddcba6fab31b"
+   "bytes": 78472,
+   "sha256": "0694a38e9ce06246271bff5cf00b8992f0c112d941c68a1f0d475ba62b02f487"
   },
   {
    "part": "flooded.sunken-plank",
