@@ -1712,7 +1712,7 @@
      "thread01": 0.6,
      "gauze01": 0.12,
      "note": "The web in the corner between the left jamb, the left wall and the lantern (S11, lower left): its holds on the jamb's edge, at its foot, on the lantern and on the wall, in the layout's frame. It keeps within `proudM` of the left wall's box and 0.3 m from the walker's way.",
-     "strandM": 0.0025,
+     "strandM": 0.0012,
      "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
      "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): seven rings of thinner threads (0.005 m) that hang deeper between their spokes (`scallop01` 0.32, `sagM` 0.06), toward S11's dense sagging webs. By eye.",
      "take20Note": "Take 20: twelve rings of thinner threads (0.004 m), denser, toward S11's dusty sheets; threads still, since the look draws a whole sheet of this surface as a veil.",
@@ -1732,12 +1732,13 @@
      "take23Note": "Take 23 (Dec 5, 2026; gap 2 of the still of take 21 beside S11: `the two webs by him read as stiff nets of straight thread, where S11's are torn soft sheets`), for all three webs: each ring hangs in a curve between its spokes (`ringCuts` spans of thread, drawn toward the hub by `scallop01` at its middle and `ringSagM` down), at a share of each spoke unlike by `wobble01`; `torn01` of the spans are torn away; `drips.count` loose threads hang down from the spokes, each `drips.longM` long and `driftM` off the plumb. `seed` draws them the same each time. The smaller set keeps the plain net. One optional set of keys of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
      "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the webs are hard white lines as of wire, where S11's are fine grey threads`): every web's `strandM` 0.004 to 0.0025 and its `thread01` down by 0.25.",
      "fine": {
-      "rings": 36,
-      "strandM": 0.0012,
+      "rings": 60,
+      "strandM": 0.0006,
       "wobble01": 0.5,
       "torn01": 0.12
      },
-     "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `a few hard lines for webs where S11's are soft dusty sheets over him and the wall`), for all three webs: `fine`, a new optional key: 36 more rings of threads 0.0012 m wide between the net's own, at unlike shares of each spoke, a few spans torn: thinner than a point of the picture at the judged eye's distance, so that they draw together as a grey haze. No sheet is laid (take 10: the look draws a whole sheet of this surface as a closed veil). The smaller set keeps the plain net."
+     "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `a few hard lines for webs where S11's are soft dusty sheets over him and the wall`), for all three webs: `fine`, a new optional key: 36 more rings of threads 0.0012 m wide between the net's own, at unlike shares of each spoke, a few spans torn: thinner than a point of the picture at the judged eye's distance, so that they draw together as a grey haze. No sheet is laid (take 10: the look draws a whole sheet of this surface as a closed veil). The smaller set keeps the plain net.",
+     "take37Note": "Take 37 (Dec 6, 2026, text before a look; gap 3 of the page's still of take 35 beside S11: `hard white lines on the left wall, where S11's are soft dusty sheets`): this web hangs 1.3 m from the judged eye, where a thread 0.0025 m wide is three to four points of the picture wide: its own threads 0.0012 m wide, its fine ones 0.0006 m and 60 rings of them (36 before). The two webs by the skeleton: their own threads 0.0018 m (0.0025 before)."
     },
     {
      "of": "Skeleton sitting against the back wall",
@@ -1781,7 +1782,7 @@
      "thread01": 0.55,
      "gauze01": 0.1,
      "note": "The web behind the skeleton's head, from the corner of the back wall and the left wall to his shoulder (S11). It hangs from him and is built into his file, inside the allowance `units.sideroom.build.leavesM` holds for him.",
-     "strandM": 0.0025,
+     "strandM": 0.0018,
      "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
      "take11Note": "Take 11 (the still of take 10: the web stood over the skull, higher than S11's): the web hangs behind his head and shoulder now, between the left wall, the back wall, his shoulder and his skull.",
      "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): seven rings of thinner threads (0.005 m) that hang deeper between their spokes (`scallop01` 0.32, `sagM` 0.06), toward S11's dense sagging webs. By eye.",
@@ -1848,7 +1849,7 @@
      "thread01": 0.55,
      "gauze01": 0.1,
      "note": "Take 20 (Dec 5, 2026; gap 2 of the still of take 19 beside S11: `the webs are a few threads`): a second web on his right, the side the judged view sees: from his skull and his right shoulder to the left wall beside and over him, as S11 has the webs spread from his head over the wall. Its holds in the layout's frame, each over the skeleton's own box or on the wall's face behind it, so that it comes no nearer to the walker's way than he does.",
-     "strandM": 0.0025,
+     "strandM": 0.0018,
      "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
      "ringCuts": 5,
      "seed": 33,
