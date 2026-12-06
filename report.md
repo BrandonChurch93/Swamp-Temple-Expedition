@@ -1,21 +1,22 @@
 # report.md of scenes_near_builder
 
-Written Dec 5, 2026, 8:51 PM MT (clock read 20:50:43), whole, for the limit of 8:55 PM MT. The report before it: 7:15 PM MT, added to at 7:52 PM MT. The next whole report: 10:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
+Written Dec 5, 2026, 8:51 PM MT (clock read 20:50:43), whole, for the limit of 8:55 PM MT; added to at 8:57 PM MT (the heads, the green and red lines, ask g done, Next). The report before it: 7:15 PM MT, added to at 7:52 PM MT. The next whole report: 10:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
 ## Heads
 
-- `agent/scenes-near-logrun`: `c98209488bbf569b214f9cac7385997155fada1d` (pushed 8:21 PM MT): `6c60a46c`, then the log run's stone, take 6 (`ecac2fe3`), then main `5f08191d` merged in (the kit's clock and progress alone, no code).
+- `agent/scenes-near-logrun`: `da652fd6185f4e58308e88b81a9675f246021d76` (pushed 8:56 PM MT): `c9820948` (`6c60a46c`, then the log run's stone, take 6, `ecac2fe3`, then main `5f08191d`), then the tools' batch 52 (`40e96f70`) merged in with the far builder's two files of the gate (`8ab5d82a`; ask g), then main `93297527` (the kit's clock and progress alone).
 - `agent/scenes-near-bake`: `fbcc61f888d1b89de49fbcc063f80223a391e446` (pushed 8:44 PM MT). The one place for files that import `bpy`.
 - `agent/scenes-near`: `ececbd23` (nothing is laid on it).
 - Two jobs at once at most (n3046): the tests of every four run with two workers.
 
 ## Green or red, and by which lines
 
-- `c9820948`: neither yet. The four alone on it since 8:21:35 PM MT: `npm run build` 0; `npm test` running at 8:50 PM MT. Run before its commit: the log run's tests with `tests/scenes`, 19 files, 88 of 88; `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm run parts` 0 (MEASURED).
+- `da652fd6`: neither yet. The four alone on it since 8:57:01 PM MT. Run before its commit: `npm run parts` 0; the gate's and the log run's tests with `tests/scenes`, 23 files, 121 of 121; `npx tsc --noEmit -p .` 0 (MEASURED).
+- `c9820948`: GREEN. The four alone on it, 8:21:35 to 8:53:33 PM MT, each exit 0: `npm run build` 0; `npm test` 0 (228 files of 228, 2,411 tests passed, 1 expected fail, 2 skipped); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (MEASURED). It does not hold batch 52 and clashes with it (ask g), so it is not offered.
 - `6c60a46c` (main `d10436e5` merged; the gate's roots, take 8): GREEN by n3043 e, as the report before this one has it: the four alone 7:15:38 to 7:41:16 PM MT, build 0, tsc 0, determinism 0, test 1 with one file red of 228 (`tests/core/page.test.mjs`, 58 tests, each "Target page, context or browser has been closed"); that file alone 7:41:50 to 7:51:25 PM MT: 69 of 69 (MEASURED). Two lines that read against each other, both named: n2910 (a four whose one red is a closed browser is void) and n3043 e (a head whose red files pass alone is green, each such file named); I took the newer, n3043 e.
 - NOT green: `1369cc91` (its four VOID, the machine stopped answering), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: none (`6c60a46c` and `c9820948` clash with batch 52 in two files of the gate: ask g; a head that holds batch 52 comes next)
+FOR THE BATCH: none (`6c60a46c` and `c9820948` clash with batch 52; `da652fd6` holds batch 52 with the clash settled, its four runs since 8:57:01 PM MT; this line names it once it is green)
 
 ## Done since the last report (7:15 PM MT, added to at 7:52 PM MT)
 
@@ -27,7 +28,7 @@ FOR THE BATCH: none (`6c60a46c` and `c9820948` clash with batch 52 in two files 
 
 ## Pictures (the approved picture left, our frame right, film tier, unmarked)
 
-- `p1.jpg`: `gate.test` beside the gate's approved picture, my roots' take 8. Worst fault: the frame's strongest shapes are the pale smooth legs before the tiers; my own roots are dark grey and thin where the picture's are golden brown and broad. See ask g: this file is, by the far builder's line, no longer mine.
+- `p1.jpg`: `gate.test` beside the gate's approved picture, my roots' take 8. Worst fault: the frame's strongest shapes are the pale smooth legs before the tiers; my own roots are dark grey and thin where the picture's are golden brown and broad. See ask g: this file is, by the far builder's line, no longer mine, and `da652fd6` holds the far builder's file in its place, so this picture shows a take that is out.
 - `p2.jpg`: `boardwalk.look` beside `LOOK`, the boards' take 101. Worst fault: the boards read pale grey, dry and clean in the sun; the picture's are dark, wet and green, with litter and broken ends.
 - `p3.jpg`: `logrun.test` beside the log run's approved picture, the stone's take 6. Seen: the joints read as dark gaps between blocks. Worst fault: a dark box: no shaft of light and no haze (the look's), no green on the walls, the carved rings hardly read, no fungi and no rootlets (mine, written, next), the far end a flat brown sheet (the hall of roots' thin hanging roots, the far builder's).
 
@@ -39,8 +40,8 @@ FOR THE BATCH: none (`6c60a46c` and `c9820948` clash with batch 52 in two files 
 
 ## Next
 
-1. The four on `c9820948` to its end; its red files alone.
-2. Ask g: batch 52 into my branch with the far builder's two files of the gate; `npm run parts`; the units' tests; the four; then the `FOR THE BATCH:` line.
+1. The four on `da652fd6` to its end; its red files alone; then the `FOR THE BATCH:` line.
+2. Ask g is done on my branch as recommended (`8ab5d82a`): batch 52 merged, the far builder's file and its row taken, `ASSETS.md` with both sides' lines and one on this, `parts/PARTS.json` by `npm run parts`.
 3. The log run's fungi and rootlets (take 7): bake, lay, beside the approved picture.
 4. A section for this work in `src/scenes/REPORT-near.md` (drafted, not laid yet).
 
