@@ -21,9 +21,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 36491,
-   "bytes": 2805300,
-   "sha256": "f05c356968428a1d261314715579001892a6aa4a4ebae1a1f94cd3f3f3fa4e06"
+   "triangles": 37615,
+   "bytes": 2851420,
+   "sha256": "2597b88bfcb5ba23585ae9bc867ddf7955578f372e7d5c4f5cc5a23379ada76b"
   },
   {
    "part": "heart.chamber-wall-run-1",
@@ -211,9 +211,9 @@
    "materials": [
     "fern"
    ],
-   "triangles": 10224,
-   "bytes": 1780584,
-   "sha256": "3452ce23765596af995a9d1dd226dc4cc101b81e49665187e0b3a9915fc2af18"
+   "triangles": 10056,
+   "bytes": 1751356,
+   "sha256": "5483165ea10ba237c6a8730633a4660e39735304a9df567c2232906af4cceede"
   },
   {
    "part": "heart.fluted-pier-near-left",
@@ -265,7 +265,7 @@
    ],
    "triangles": 9144,
    "bytes": 792496,
-   "sha256": "0d43b751566a64d8c945586c0351534b0f4de22507444bba363281f62bb48e47"
+   "sha256": "db99a28be8d6d79b47e1c30c259375a4233e568d4dca2f38d394495f0d9ed06e"
   },
   {
    "part": "heart.passage-landing",
@@ -274,9 +274,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 324,
-   "bytes": 23160,
-   "sha256": "7054df43f0d0c2eb0501198dfb049364e65c7985bbc2b374b89752370a7e72d7"
+   "triangles": 320,
+   "bytes": 22800,
+   "sha256": "0b816cf2d13a55688682416bb9b4df0828186b1b584f674ce31545595ef99e1c"
   },
   {
    "part": "heart.passage-roof",
@@ -324,9 +324,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 1848,
-   "bytes": 102140,
-   "sha256": "fcf5419cd68cc26379fef6b64a2ef4dbf6a44567e263105a4e6806cf79b358e8"
+   "triangles": 2136,
+   "bytes": 118204,
+   "sha256": "38f4efdbbc403ae81049f9bc0ff2c2dfc913f621b4fe20c43bebd386058a8492"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1302,9 +1302,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 1051,
-   "bytes": 83792,
-   "sha256": "f96c59989de0278f3f346aa34fe91df1ce642895ec0d231eac194af06c5d305a"
+   "triangles": 1047,
+   "bytes": 83432,
+   "sha256": "a7e8c5aa3c22007847309304dcb281adc7a476b58ef39f593509994dd5f68ae5"
   },
   {
    "part": "heart.thick-root-across-the-altar-front",
@@ -1319,7 +1319,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 182802,
+ "triangles": 184038,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1330,14 +1330,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -3.7142,
-    -1.0203,
-    -50.2223
+    -3.801,
+    -1.0454,
+    -50.3925
    ],
    "max": [
     3.7822,
-    -0.4299,
-    -42.3639
+    -0.4795,
+    -42.4226
    ]
   },
   {
@@ -1350,12 +1350,12 @@
    ],
    "min": [
     -2.4014,
-    -1.0195,
+    -1.0405,
     -50.0421
    ],
    "max": [
     2.2922,
-    -0.4951,
+    -0.511,
     -45.5073
    ]
   },
@@ -1387,14 +1387,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.5224,
+    -2.4953,
     -1.0266,
-    -49.9871
+    -49.9856
    ],
    "max": [
-    2.5294,
+    2.5251,
     3.3807,
-    -45.9312
+    -45.6499
    ]
   },
   {
@@ -1438,23 +1438,23 @@
  ],
  "stone": {
   "solids": 32,
-  "blocks": 571,
+  "blocks": 600,
   "leftOpen": [],
-  "paving": 185,
+  "paving": 214,
   "endCut": 4,
   "ruinGone": 21,
   "litter": {
-   "pieces": 5392,
+   "pieces": 5176,
    "leavesAtTheFeet": 0,
-   "twigs": 142,
+   "twigs": 141,
    "heaps": 23,
    "leavesInHeaps": 3428,
    "feet": []
   },
   "ferns": {
-   "ferns": 26,
-   "fronds": 253,
-   "notMade": 2,
+   "ferns": 25,
+   "fronds": 246,
+   "notMade": 3,
    "feet": [
     [
      -1.841,
@@ -1493,72 +1493,68 @@
      -48.287
     ],
     [
-     2.738,
-     -47.892
+     2.461,
+     -47.111
     ],
     [
-     -0.932,
-     -45.736
+     -1.25,
+     -46.105
     ],
     [
-     0.941,
-     -46.146
+     0.666,
+     -45.919
     ],
     [
-     1.459,
-     -46.71
+     2.319,
+     -47.97
     ],
     [
-     1.945,
-     -46.292
+     1.058,
+     -49.43
     ],
     [
-     -1.437,
-     -49.329
+     0.411,
+     -50.213
     ],
     [
-     2.055,
-     -48.996
+     -3.577,
+     -43.862
     ],
     [
-     -1.772,
-     -42.92
+     -3.017,
+     -44.259
     ],
     [
-     -3.478,
-     -44.261
+     2.356,
+     -42.919
     ],
     [
-     1.899,
-     -42.947
+     1.951,
+     -43.195
     ],
     [
-     3.222,
-     -44.016
+     1.239,
+     -46.108
     ],
     [
-     -1.45,
-     -46.063
+     -1.401,
+     -45.626
     ],
     [
-     -1.366,
-     -45.542
+     1.564,
+     -44.375
     ],
     [
-     1.515,
-     -46.034
+     1.544,
+     -45.508
     ],
     [
-     1.178,
-     -43.481
+     -0.81,
+     -42.845
     ],
     [
-     -0.822,
-     -42.8
-    ],
-    [
-     -1.264,
-     -42.956
+     -1.298,
+     -42.937
     ]
    ]
   },
@@ -1638,10 +1634,12 @@
    "roots": {
     "thick": 4,
     "thin": 5,
-    "tried": 17,
+    "tried": 21,
     "longestM": 5.42,
     "forks": 5,
-    "stout": 7
+    "stout": 7,
+    "gripRight": 2,
+    "gripLeft": 2
    }
   },
   "wallGrowth": {
