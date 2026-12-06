@@ -2,6 +2,17 @@
 
 Written Dec 6, 2026, 2:36 AM MT (clock read 02:36:37), whole, ahead of the limit of 2:55 AM MT. The whole report before it: 12:31 AM MT, Dec 6, added to eight times up to 1:59 AM MT. The next whole report: 4:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 4:15 AM MT (clock read 04:15:47), between two whole reports
+
+- New head of `agent/scenes-near-logrun`: `6fc165597d55ded4485db973b1c2521436562236` (pushed 4:15 AM MT) = the green `b641f58a` + `d577560c` (below) + main `485eec6d`. NOT YET green or red: its four runs alone since 4:15:19 AM MT. The offer stays `b641f58a` until it ends.
+- Mended, the worst fault of mine beside the approved pictures after the cut wood (`d577560c`; takes 107 to 109 of the boardwalk's bake, script at `2d00b8d5` on the bake branch, whose head is `f6373090`): the broken timbers at the boardwalk's end lean as the picture's do (the loose plank on end 12.85 degrees, its top aslant; the two torn boards on end 3.34 and 17.25 degrees; the two snapped posts 12.16 and 9.76 degrees), and the crossing's five old posts end split and aslant (tops torn 0.14 to 0.3 m deep, six columns across a top; before one notch each). Drawn things only: no solid of the layout moves and none is added. Nine model files, their rows, `ASSETS.md`, `src/scenes/REPORT-near.md`.
+- A fault found on the way, older than these takes, and mended (take 109): of the two torn boards on end at the left of the deck's end one had no face toward the walker; one saw a thin pale edge, the pale line of its top, and the water through it. Cause, read in the bake's script: a board's underside is wound as chance has it, because nobody sees under a deck, and a board on end turns that side to the walker. The boards on end are now wound from their true middle.
+- Ran before the commit (MEASURED): `npm run parts` 0; the boardwalk's and the crossing's tests with `tests/scenes`, 15 files of 15, 77 tests passed; `npx tsc --noEmit -p .` 0.
+- Two pictures are new; `p1.jpg` stays as the section of 3:11 AM MT names it:
+  `p2.jpg`: `boardwalk.look` beside `LOOK`, with takes 107 to 109 (`6fc16559`), the NEWEST. Worst fault: the boards of the deck are pale grey green and clean where the picture's are dark, wet and mossed (ask a); then: the boards on end are near black against the light where the picture's catch it warm, and wider and shorter than the picture's.
+  `p3.jpg`: `crossing.test` beside the crossing's approved picture, with take 108 (`6fc16559`). Worst fault: the sunken plank and the pale roots under the water in the foreground do not read; then, mine: the old posts are thin and dark where the picture's are thick, grey and lit, with splits down their length. The stair and the heads beyond are the causeway's.
+- Next: the four on `6fc16559`; then the crossing's foreground (the sunken plank and the pale roots, with the look builder's water) and the old posts' girth, each beside the picture.
+
 ## Added 3:49 AM MT (clock read 03:49:14), between two whole reports
 
 - GREEN: `b641f58aeef1a2a25b2d7ec905766810a5510ba0` of `agent/scenes-near-logrun`, by its four, alone on the machine, 3:11:32 to 3:48:25 AM MT (MEASURED): `npm run build` 0; `npm test` 0 (233 files of 233 passed; 2,518 tests passed, 1 expected fail, 2 skipped; 2,151 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`). The `FOR THE BATCH:` line below names it now.
