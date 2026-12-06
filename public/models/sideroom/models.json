@@ -33,9 +33,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 11131,
-   "bytes": 575180,
-   "sha256": "53e68703e6e4da318fb7091d354a1f49ce64d751eb982b3cc098b3515604b8b3"
+   "triangles": 28575,
+   "bytes": 1317300,
+   "sha256": "2e173d47bee6bba49fb2bdb3d686bf8c906cfbbb080317217fd8ad8ff9e542b4"
   },
   {
    "part": "sideroom.cell-floor",
@@ -75,9 +75,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 13689,
-   "bytes": 1025928,
-   "sha256": "125bdc36792ab877d8520f9ab092694964473fb880045c979e00204f32b18b72"
+   "triangles": 31621,
+   "bytes": 1942836,
+   "sha256": "e79e7f655d1ef0f96f7d1b2237ee1e1a64cab63d72d889dacc12344fa87ff4b6"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -107,7 +107,7 @@
    ],
    "triangles": 40320,
    "bytes": 1532724,
-   "sha256": "4bec9a41e9312cdeb70cb9795366246e7dcbf41968482f6208261142a8eea231"
+   "sha256": "7ca651a034ddaa0f9a170027f9d40951dba3f11b8c09c8bdd8ad9c080e51e111"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -240,7 +240,7 @@
    ],
    "triangles": 23765,
    "bytes": 1051192,
-   "sha256": "df93fe69e771b585401ddb5980e8a47d659909f37975a148e11de2e95560e4b5"
+   "sha256": "f1edf0d4b5435cac3a277a5a8a8b3a5dbe1bcae6247f2e27e1b49a31fd70914b"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 46296,
-   "bytes": 2645592,
-   "sha256": "d716bee2d8c2cdd85123899e124f47cfacf44222698c4bdfc3421de0a1485762"
+   "triangles": 47892,
+   "bytes": 2724472,
+   "sha256": "0d5ee255886bd9f35d53493badd93f4d5ac1f4a471c2bbe82581b1da62395391"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 202184,
+ "triangles": 239156,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -308,7 +308,7 @@
     "cuts": 40
    },
    "cage": {
-    "hole": 304,
+    "hole": 324,
     "ribs": 20,
     "backBones": 9
    },

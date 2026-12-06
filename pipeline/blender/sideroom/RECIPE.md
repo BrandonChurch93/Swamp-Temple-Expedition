@@ -32,8 +32,8 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage wall, south | `side-passage-wall-south.glb` | 24,649 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
 | Cell floor | `cell-floor.glb` | 6,792 |
-| Cell back wall | `cell-back-wall.glb` | 11,131 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 13,689 |
+| Cell back wall | `cell-back-wall.glb` | 28,575 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 31,621 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,842 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 10,602 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 40,320 |
@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 1,532 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 46,296 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 47,892 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 36's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 37's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -497,3 +497,15 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The skeleton and the dressing are as in take 35. No solid moves; nothing stands nearer than 0.3 m to the walker's way.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 20 files new, 5 the same bytes (MEASURED). 25 files. The full set 202,184 triangles and 10,026,452 bytes, the smaller set 33,989 triangles and 2,116,000 bytes.
+
+## Take 37 (Dec 6, 2026, 11:50 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `8076add4`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for the three gaps of the page's still of take 35 beside S11 as they stand above, and by toned working looks in the modelling program from S11's eye, whole, narrowed to the skeleton and narrowed to his chest, beside the same cut of S11, unmarked. No still of the page was drawn of take 36; the next still is of this take.
+- The skeleton's jacket, for gap 1 (`its two edges are ragged steps, no lapel, collar or pocket is to be read`): `body.cage.straight`, a new optional key read by the bake's code: on every ring the same column of points lies on the opening's edge, so that its two edges are straight lines from collar to waist; the dark inside follows the same V; the opening a little wider (`cage.halfDeg` 60 to 66, `waist01` 0.4 to 0.45). `body.front.lapel.alongEdge`, new: each turned-back front runs along that edge, broad at the collar, to a point at its foot (`toDeg` 76 to 86, `rollM` 0.045 to 0.022, `proudM` 0.03 to 0.014: in the first working look it stood off the chest like a fin). `body.front.fine`, new: a sewn piece is cut as finely as the body under it; with fewer cuts its edge ran in a zigzag. The breast pocket and its flap nearer the front (70 to 94 degrees of the round, 78 to 100 before) and flatter.
+- His cloth, for `his cloth is stuffed tubes of a mottled olive that reads as moss or felt`, where S11's `hangs in creases`: the creases round his sleeves and trouser legs fewer and darker at their bottom (`folds.creases.pitchM` 0.035 and 0.06 to 0.05 and 0.085, `M` 0.012 to 0.015, `dark01` 0.6 to 0.7, `sharp` 6 to 3); the jacket's folds longer and softer (`body.folds.longM` 0.1 to 0.14, `shortM` 0.06 to 0.09, `M` 0.014 to 0.012, `dark01` 0.6 to 0.9); the sleeves thinner (`sleeveM` 0.052 to 0.045). In the working look the opening is a clean V with a facing band along each edge; the sleeves and trouser legs are still doughy tubes beside S11's hanging cloth, and no button is built. The mottle is the look's (ask 7).
+- The cell's back wall and the wall he sits against, for gap 2 (`the back wall flat pale grey stones under a hard white ray`, where S11's stones are `rough, pitted and mossed, each of its own tone`): a row of their own in `stone.faces` with `of.near`: a hewn, pitted skin cut inward into the seen faces on cells of 0.028 m in the full set, its hollows dark by the look's blue mask and by the maker's tone (`tone01` 0.65); the stones' edges rounder and their joints wider (`edgeM` 0.01 to 0.022, `jointM` 0.008 to 0.016); every stone stays inside its own box. The first working look, on coarser cells, showed no skin at all. In the working look the two walls read as worn, mottled stones now; no moss is seen on them (the look's moss is near black, ask 7).
+- The webs, for gap 3 (`hard white lines on the left wall, where S11's are soft dusty sheets`): the web on the left wall 1.3 m from the judged eye has threads 0.0012 m wide and 60 rings of fine ones 0.0006 m wide; the two by the skeleton 0.0018 m (0.0025 before).
+- No solid moves; nothing stands nearer than 0.3 m to the walker's way.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 5 files new, 20 the same bytes (MEASURED). Of the 5, three are changed (the skeleton and the two cell walls); `jamb-right-of-the-camera.glb` and `side-passage-wall-north.glb` differ from take 36's in the exporter's tangents alone, 1 and 5 numbers by 0.0002 at most (MEASURED by reading both files' numbers); no point of them moves. 25 files. The full set 239,156 triangles and 11,764,360 bytes, the smaller set 36,671 triangles and 2,245,620 bytes.
