@@ -1844,6 +1844,12 @@ def build_top_roots():
     for k2 in range(K['more']):                                                                                    # the others: each top named in `endOn` in its turn, so that both sides of the door wear them
         lo, hi = ends[k2 % len(ends)]; r = rng.uniform(*K['moreRadiusM']); x = rng.uniform(lo[0] + K['insideM'], hi[0] - K['insideM']); z = rng.uniform(max(lo[2] + K['insideM'], hi[2] - K['fromFrontM'][1]), hi[2] - K['fromFrontM'][0])
         one(rng, rgk, (x, hi[1] + r * (1 - K['sunk01']), z), r, True); facts['more'] += 1
+    MD = K.get('middle')                                                                                           # the top roots' take 5: roots down the middle, from the trunk onto one top named in `on`, ending there as tips; drawn after all the others from seeds of their own, so that every other root keeps its way (shapes without the key are made as before)
+    if MD:
+        rgm = rng_for('topRoots:middle'); rgmk = rng_for('topRoots:middle:knot'); lo, hi = box_of(solids[MD['on']])
+        for _ in range(MD['count']):
+            r = rgm.uniform(*MD['radiusM']); x = (lo[0] + hi[0]) / 2 + rgm.uniform(-MD['halfAcrossM'], MD['halfAcrossM']); z = rgm.uniform(hi[2] - MD['fromFrontM'][1], hi[2] - MD['fromFrontM'][0])
+            one(rgm, rgmk, (x, hi[1] + r * (1 - K['sunk01']), z), r, True); facts['middle'] = facts.get('middle', 0) + 1
     return facts
 
 def build_clasp_roots():
