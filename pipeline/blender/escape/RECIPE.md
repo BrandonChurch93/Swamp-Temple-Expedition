@@ -51,3 +51,7 @@ The scripts themselves import `bpy` and live only on the bake branch (`agent/sce
 ## The torrents, take 9, for the look builder's scratch alone: the water carries the way it runs (Dec 5, 2026, 6:35 PM MT)
 
 - Every point of the torrents' water carries the way the water runs there as the file's own point attribute `_ALONG` (three numbers, the layout's frame, which is the file's): down its own arc on the sheet, on each ribbon and on each jet, straight down on foam, drops and froth (the look builder's mails of Dec 5, 2026, 4:55 PM and 6:34 PM MT). No point moves and no triangle is added. This branch, `agent/scenes-far-take9`, is offered to no batch: under `main`'s row the water shows ribs across the fall, SEEN by the builder; the look builder turns its row first. On `agent/scenes-far-bake` at `ff42df4d`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The torrents, take 10, for the look's scratch only (Dec 5, 2026, 7:38 PM MT)
+
+- Every point of the torrents carries its place in the flow as the file's own attribute `_FLOW`, two numbers in metres: across the fall (the file's z) and down the fall (on a ribbon and a jet how far the water has run from the lip along its own arc; on foam and drops how far under the lip's upper edge); `_ALONG` stays; no point moves. On this third branch only, offered to no batch (the look builder's mail of 7:17 PM MT). On `agent/scenes-far-bake` at `6759b4e3`; run as above. 1 files of each set change; the others come out the same bytes.
