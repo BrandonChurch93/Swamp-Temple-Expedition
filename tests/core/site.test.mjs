@@ -59,6 +59,33 @@ const CARRIED = [
   { address: 'https://github.com/opentypejs/opentype.js/issues/675', from: 'opentype.js' },
 ];
 
+/**
+ * A reader that says whether a text holds any of these starts, in one read of the text: a table of the starts'
+ * first two letters says at each place of the text whether a start can begin there, and only there are the
+ * starts with those two letters laid against the text. Each start has two letters or more.
+ */
+function readerOfStarts(starts) {
+  const TABLE = 1 << 16;
+  const keyOf = (a, b) => ((a * 257) ^ b) & (TABLE - 1);
+  const begins = new Uint8Array(TABLE);
+  const byKey = new Map();
+  for (const start of starts) {
+    const key = keyOf(start.charCodeAt(0), start.charCodeAt(1));
+    begins[key] = 1;
+    byKey.set(key, [...(byKey.get(key) ?? []), start]);
+  }
+  return (text) => {
+    let a = text.charCodeAt(0);
+    for (let at = 0; at + 1 < text.length; at += 1) {
+      const b = text.charCodeAt(at + 1);
+      const key = keyOf(a, b);
+      if (begins[key] === 1 && byKey.get(key).some((start) => text.startsWith(start, at))) return true;
+      a = b;
+    }
+    return false;
+  };
+}
+
 /** The text of a built file without the addresses a package carries in it, each taken out as the one exact string it is. */
 function withoutCarried(f) {
   let text = f.text;
@@ -187,10 +214,19 @@ describe('the built site carries only what the page reads', () => {
     const kept = long.filter((text) => !starts.has(text.slice(0, 60)) && !worldFiles.some((file) => file.includes(text.slice(0, 60))));
     expect(kept.length).toBeGreaterThan(50);
     const files = built().filter((f) => f.name !== NOTICES);
+    // Each file is read through once for all the words together, and word by word only where that one read
+    // finds any: asked word by word, every file was read through twice for every word (MEASURED Dec 5, 2026,
+    // with the built models in the site: 36.8 s alone for this test, 3.8 s so; in a whole run of the near
+    // builder's the file stood red by a time-out). The words asked for are the same.
+    const startsOf = (text) => [text.slice(0, 60), JSON.stringify(text).slice(1, -1).slice(0, 60)];
+    const holdsAny = readerOfStarts([...new Set(kept.flatMap(startsOf))]);
+    // The one read finds what the word by word read finds: each word's two starts, in the middle of other text.
+    for (const text of kept) for (const start of startsOf(text)) expect(holdsAny(`a ${start} b`), start).toBe(true);
+    expect(holdsAny(`a ${kept[0].slice(1, 60)} b`)).toBe(false);
     const found = [];
-    for (const text of kept) {
-      const asWritten = JSON.stringify(text).slice(1, -1);
-      for (const f of files) if (f.text.includes(text.slice(0, 60)) || f.text.includes(asWritten.slice(0, 60))) found.push(`${f.name}: ${text.slice(0, 60)}`);
+    for (const f of files) {
+      if (!holdsAny(f.text)) continue;
+      for (const text of kept) if (startsOf(text).some((start) => f.text.includes(start))) found.push(`${f.name}: ${text.slice(0, 60)}`);
     }
     expect(found).toEqual([]);
     // No address of a service besides: what a package carries in its own words (CARRIED) is taken out first, each as its one exact string.

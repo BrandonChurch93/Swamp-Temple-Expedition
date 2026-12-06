@@ -42,9 +42,39 @@ const PAGE_WAIT_MS = Math.ceil(SLOWEST_FRAME_SECONDS * UNDER_LOAD * FRAMES_A_WAI
 const TEST_MS = 2 * PAGE_WAIT_MS;
 /** How often the page is asked while a test waits on it. */
 const ASK_EVERY_MS = 50;
+/** How many times a test is run at most: once, and once more where its browser ended under it. */
+const TWO_RUNS = 2;
 
-/** A test with the file's timeout. */
-const test = (name, run) => it(name, run, TEST_MS);
+/**
+ * A test with the file's timeout, run once more where the browser ended under it.
+ *
+ * A browser or a page of it that ends under a test (the machine's memory beside a whole run) is no word on the
+ * page: by the build's rule such a red is no red and no green. Left as it was, one ended browser took every test
+ * after it with it: MEASURED Dec 5, 2026, in the near builder's whole run 58 tests of this file were red, 1 at
+ * `page.evaluate` and 57 at `browser.newContext`, each with "Target page, context or browser has been closed", and
+ * the file alone was green, 69 of 69. So a test under which the browser ended, or a page of it crashed, is run
+ * once more in a browser started anew, and the run's own text names it. A test that fails with its browser and
+ * its pages alive fails as before: nothing is tried twice for an answer of the page.
+ */
+const test = (name, run) =>
+  it(
+    name,
+    async () => {
+      const endedBefore = ended;
+      try {
+        await run();
+      } catch (error) {
+        if (ended === endedBefore && launched?.browser.isConnected()) throw error;
+        const first = String(error?.message ?? error).split('\n')[0];
+        console.warn(`tests/core/page.test.mjs: the browser or a page of it ended under "${name}" (${first}); the test is run once more in a browser started anew.`);
+        for (const context of open.splice(0)) await context.close().catch(() => undefined);
+        await launched?.browser.close().catch(() => undefined);
+        launched = await launchBrowser();
+        await run();
+      }
+    },
+    TWO_RUNS * TEST_MS,
+  );
 
 /** Waits until the page itself says so: `ask` runs in the page and answers true. */
 const waitOnPage = (page, ask, arg) => page.waitForFunction(ask, arg, { polling: ASK_EVERY_MS, timeout: PAGE_WAIT_MS });
@@ -119,10 +149,21 @@ const SIZE = { width: 320, height: 180 };
 const servers = {};
 let launched;
 const open = [];
+/** How many times a page of this file crashed so far: a test reads it before and after itself. */
+let ended = 0;
+
+/** The file's browser, started anew where the one before has ended, so that one ended browser takes one test at most. */
+async function theBrowser() {
+  if (!launched?.browser.isConnected()) launched = await launchBrowser();
+  return launched.browser;
+}
 
 async function openAt(query, init, size = SIZE, site = 'shipped') {
-  const { context, page } = await openPage(launched.browser, size);
+  const { context, page } = await openPage(await theBrowser(), size);
   open.push(context);
+  page.on('crash', () => {
+    ended += 1;
+  });
   // Every call that waits on this page (its load, its answers, a picture of it) takes the file's one timeout.
   context.setDefaultTimeout(PAGE_WAIT_MS);
   const said = [];
