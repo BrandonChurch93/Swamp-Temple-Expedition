@@ -38,7 +38,7 @@ def build(N, size, vox, seed=0, walked=False):
     # a joint is never narrower than a few cells, so that a coarse field still holds it; its depth and its edge grow with it
     width = max(N("stoneJointWidthM"), N("stoneJointCells") * vox)
     depth = N("stoneJointDepthM") * width / N("stoneJointWidthM")
-    soft = N("plinthJointEdgeM") * width / N("stoneJointWidthM")
+    soft = N("stoneJointEdgeM" if "stoneJointEdgeM" in N.n else "plinthJointEdgeM") * width / N("stoneJointWidthM")  # a floor's blocks are worn rounder at their joints than a plinth's
     course = min(N("stoneCourseM"), H)
     lo_s, hi_s = N("stoneSlabM")
     long_x = W >= D  # the rows of slabs follow the longer side of the top
@@ -93,7 +93,7 @@ def build(N, size, vox, seed=0, walked=False):
                     cut(g, lo, hi, lambda X, Y, Z, F, c=c, x_side=x_side: np.minimum(np.minimum(width / 2 - np.abs((Y if x_side else X) - c), np.minimum(top - Z, Z - bottom)), F + depth), soft)
         top = bottom
     # wear: the stone's skin moves in and out a little, large and small, by the seed, as the head's does
-    for cellM, ampM in N("wear"):
+    for cellM, ampM in N("stoneWear" if "stoneWear" in N.n else "wear"):  # rough hewn where the data names a wear of the floors' own
         g.F += (ampM * form.noise3(g.F.shape, max(cellM / vox, 1.0), rng)).astype(np.float32)
     # bites off the top edges and the upright corners, by the seed: so many a metre of the top's rim
     lo_r, hi_r = N("plinthChipRadiusM")

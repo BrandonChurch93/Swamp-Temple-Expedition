@@ -453,6 +453,8 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         wet = np.clip((N("wetBase") + streak + drips) * upright + N("wetInHollow") * (1.0 - open_), 0, 1)
     if N.j.get("stone"):  # water stands and runs on the top of a stone floor or wall
         wet = np.clip(wet + N("stoneWetTop") * np.clip(no[:, 2], 0.0, 1.0), 0, 1)
+        if "stoneWetUpright" in N.n:  # and runs down its upright faces: the risers of S04 are wet
+            wet = np.clip(wet + N("stoneWetUpright") * upright, 0, 1)
     marks = fine_hollow(N, lo, height_name) if height_name and "pitShade" in N.n else np.zeros(nv)  # the moss and the wet keep the shape's own measure; the blue alone knows the marks
     if sheet and "pitShadeUnderSheet" in N.n:
         marks = marks * N("pitShadeUnderSheet")  # where a height sheet goes with the file, the page darkens the marks by the sheet: the blue is turned down so that the two do not double
