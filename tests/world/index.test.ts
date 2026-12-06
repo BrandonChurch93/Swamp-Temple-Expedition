@@ -480,7 +480,7 @@ describe('the tone of a built shape', () => {
 
   // The torrents beside S13 (the lead's note n3043: "the water's row stays yours"; the far builder's take 10 of
   // 7:38 PM MT, Dec 5, 2026: every point of the water carries `_FLOW`, metres across the fall and down it).
-  it('lays the grain of running water by the maker\'s own flow coordinates of each point, before any direction: long down the fall and narrow across it, with no place of the world in it', () => {
+  it('lays the grain of running water by the maker\'s own flow coordinates of each point, before any direction: long down the fall and narrow across it on a face turned any way', () => {
     const hook = makeLook(facts);
     const name = surfaceNames(look)[0];
     const own = new THREE.MeshStandardMaterial({ name });
@@ -515,32 +515,35 @@ describe('the tone of a built shape', () => {
     // after the world's line and before the grain is first read.
     expect(sa.fragmentShader.split('#define LOOK_FLOW\n').length).toBe(2);
     expect(sa.fragmentShader.replace('#define LOOK_FLOW\n', '')).toBe(sb.fragmentShader);
-    const flowLine = 'sfGp = vec3(vLookFlow.x / uSfGrain.y, vLookFlow.y / uSfGrain.x, 0.0) + uSfSeed;';
+    const flowLine = 'sfGp = vec3(sfP.x / uSfGrain.y, vLookFlow.y / uSfGrain.x, sfP.z / uSfGrain.y);';
     expect(sa.fragmentShader.split(flowLine).length).toBe(2);
     const at = (text: string) => sa.fragmentShader.indexOf(text);
     expect(at('vec3 sfGp = ')).toBeGreaterThan(0);
     expect(at('#ifdef LOOK_FLOW\n    //')).toBeGreaterThan(at('vec3 sfGp = '));
     expect(at(flowLine)).toBeGreaterThan(at('#ifdef LOOK_FLOW\n    //'));
     expect(at('sfFbm(sfGp)')).toBeGreaterThan(at(flowLine));
-    expect(flowLine).not.toMatch(/sfP|vLookWorld|sfG\b/);
+    // The height of the place is not in it (the way down is the flow's alone), nor a direction, nor the flow's first number.
+    expect(flowLine).not.toMatch(/sfP\.y|vLookWorld|sfG\b|vLookFlow\.x/);
+    expect(flowLine.match(/sfP\.[xz] \/ uSfGrain\.y/g)).toHaveLength(2);
     // The order: the flow's coordinates, then the maker's direction, then the tangents, then up; the name is the
     // file's `_FLOW` in small letters.
     expect(grainFrom((n) => n === FLOW_ATTRIBUTE || n === ALONG_ATTRIBUTE || n === 'tangent')).toBe('flow');
     expect(grainFrom((n) => n === ALONG_ATTRIBUTE || n === 'tangent')).toBe('along');
     expect(FLOW_ATTRIBUTE).toBe('_FLOW'.toLowerCase());
-    // The same line in numbers: the first number over the grain's width, the second over its length, the seed
-    // added, nothing third.
-    const seed: [number, number, number] = [7, 11, 13];
+    // The same line in numbers: the place on the ground plan over the grain's width, the flow's way down over its length.
     const grainM: [number, number] = [3, 0.25];
-    expect(flowGrainPlace([0.5, 1.5], grainM, seed)).toEqual([0.5 / 0.25 + 7, 1.5 / 3 + 11, 13]);
-    // One metre down the fall moves the grain's place by far less than one metre across it: streaks down the fall.
-    const here = flowGrainPlace([0, 0], grainM, seed);
-    const down = flowGrainPlace([0, 1], grainM, seed);
-    const beside = flowGrainPlace([1, 0], grainM, seed);
+    expect(flowGrainPlace([0.5, 9, -2], [4, 1.5], grainM)).toEqual([0.5 / 0.25, 1.5 / 3, -2 / 0.25]);
+    // One metre down the fall moves the grain's place by far less than one metre to either side on the ground plan, and
+    // the height alone and the flow's first number alone move it not at all: streaks down the fall on every face.
+    const here = flowGrainPlace([0, 0, 0], [0, 0], grainM);
+    const down = flowGrainPlace([0, -1, 0], [0, 1], grainM);
+    const besideX = flowGrainPlace([1, 0, 0], [0, 0], grainM);
+    const besideZ = flowGrainPlace([0, 0, 1], [1, 0], grainM);
     const moved = (p: number[]) => Math.hypot(p[0] - here[0], p[1] - here[1], p[2] - here[2]);
-    expect(down[0]).toBe(here[0]);
-    expect(beside[1]).toBe(here[1]);
-    expect(moved(beside)).toBeGreaterThan(moved(down) * 8);
+    expect(flowGrainPlace([0, -1, 0], [0, 0], grainM)).toEqual(here);
+    expect(flowGrainPlace([0, 0, 0], [1, 0], grainM)).toEqual(here);
+    expect(moved(besideX)).toBeGreaterThan(moved(down) * 8);
+    expect(moved(besideZ)).toBeGreaterThan(moved(down) * 8);
   });
 });
 

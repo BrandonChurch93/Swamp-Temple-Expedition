@@ -414,10 +414,12 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   }
   vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
   #ifdef LOOK_FLOW
-    // Running water: the grain is laid by the maker's own flow coordinates of the point, in metres (across the fall,
-    // down the fall along its own arc), and not by the place in the world: the streaks run down the fall over every
-    // fold of it and never lie across it (see flowGrainPlace).
-    sfGp = vec3(vLookFlow.x / uSfGrain.y, vLookFlow.y / uSfGrain.x, 0.0) + uSfSeed;
+    // Running water: the grain's long way is the maker's own way down the fall (the flow's second number, metres from
+    // the lip along the fall's own arc), and its narrow way is the place on the ground plan of the world (x and z), so that a face
+    // of the water turned any way has a number that runs across it: the streaks run down the fall over every fold and
+    // side of it and never lie across it (see flowGrainPlace). The flow's first number (across the fall) is not asked:
+    // on a face turned to it, it is one number, and the grain there lay in bands across the fall.
+    sfGp = vec3(sfP.x / uSfGrain.y, vLookFlow.y / uSfGrain.x, sfP.z / uSfGrain.y);
   #endif
   // Where a pixel is wider than the grain, the grain goes to its mean: no single bright or dark pixels far off.
   float sfWide = length(fwidth(vLookWorld));
@@ -914,12 +916,13 @@ export function grainFrom(has: (attribute: string) => boolean): 'flow' | 'along'
 
 /**
  * The place the made grain is read at for a point of running water (the shader's own line under LOOK_FLOW): the
- * flow's across over the grain's width, its way down over the grain's length, and nothing third, moved by the seed.
- * Two points one under the other on the fall differ in the second number alone, so with a long grain and a narrow
- * one the grain changes slowly down the fall and fast across it: streaks down the fall.
+ * point's place on the ground plan of the world (its x and z, the seed added as for every surface) over the grain's width, and the
+ * flow's way down over the grain's length. Two points one under the other on the fall differ in the second number
+ * alone, so with a long grain and a narrow one the grain changes slowly down the fall and fast across it, on a face
+ * turned any way: streaks down the fall. The height of the place is not in it, nor the flow's first number.
  */
-export function flowGrainPlace(flow: readonly [number, number], grainM: readonly [number, number], seed: readonly [number, number, number]): [number, number, number] {
-  return [flow[0] / grainM[1] + seed[0], flow[1] / grainM[0] + seed[1], seed[2]];
+export function flowGrainPlace(place: readonly [number, number, number], flow: readonly [number, number], grainM: readonly [number, number]): [number, number, number] {
+  return [place[0] / grainM[1], flow[1] / grainM[0], place[2] / grainM[1]];
 }
 
 /**

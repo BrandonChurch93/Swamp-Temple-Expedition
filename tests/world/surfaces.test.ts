@@ -305,8 +305,11 @@ describe('a surface of the look', () => {
     expect(torrent.colour[0]).toBeGreaterThan(torrent.colour[1]);
     expect(torrent.colour[1]).toBeGreaterThan(torrent.colour[2]);
     expect(Math.max(...torrent.colour)).toBeLessThan(0.4);
-    // Streaked along the flow: the grain far longer one way than the other, most of the relief in furrows.
-    expect(torrent.grainM[1] / torrent.grainM[0]).toBeGreaterThanOrEqual(4);
+    // Streaked along the flow: the grain far longer along its way (the first number, as the drawer reads the pair)
+    // than across it (the second), most of the relief in furrows. Restated on Dec 5, 2026: this line held the pair
+    // the other way round, which lay the grain across a way that runs down the fall.
+    expect(torrent.grainM[0] / torrent.grainM[1]).toBeGreaterThanOrEqual(4);
+    expect(torrent.grainM[1]).toBeLessThanOrEqual(0.1);
     expect(torrent.furrow01).toBeGreaterThan(0.5);
     // The streaks follow each face's own direction, not the flow's: a deep relief draws fine lines that turn from
     // face to face (seen at escape.test, Dec 5). Until the shapes carry the flow's way the relief is nearly flat,
