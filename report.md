@@ -1,60 +1,65 @@
 # hands_builder: report
 
-Written 4:16 AM MT, Dec 6, 2026 (from the clock), for the limit of 4:55 AM MT, Dec 6. Rewritten at each limit (n3045). MEASURED, STATED or UNKNOWN is said at each line.
+Written 6:32 AM MT, Dec 6, 2026 (from the clock), for the limit of 6:55 AM MT, Dec 6. Rewritten at each limit (n3045). MEASURED, STATED or UNKNOWN is said at each line.
 
 ## Head
 
-Branch `agent/hands`, head `81ef3af92cd1d37b7446f3acb107c4b8063ed7a2`.
-Pushed 4:13 AM MT, Dec 6: the idol's legs, head and stone (bake `3c23a303`) and one row of my report, above `cf459aed2a77daa2eb070ce30e9508cd505d00c0` (pushed 3:32 AM MT), on which the four ran: a merge of main `7ad9dd66` (the lead's progress file and the clock alone) over the hold on the open palm and five passes of the idol. No four has run on the newest head itself: by the four it differs from `cf459aed` in nine files alone: the idol's model and two sheets, their records, the newest look and two rows (MEASURED by git).
+Branch `agent/hands`, head `1ab5981684006618296e0e01501a245796889ebd`.
+The newest head, `1ab5981684006618296e0e01501a245796889ebd`, was pushed at 6:31 AM MT: pass k114 of the idol and the disc (`e5037ecf`) with main `51311284` merged (the progress file and the clock alone). A four runs on it, alone on the machine, since 6:31:17 AM MT and has not ended at this report's time: its result goes into `src/hands/REPORT.md` and into this file when it has ended. The last head whose four has ended is `f9d31f419f83af2cc438ddbf9170d79b74870824`. Above it the newest head differs, by git, in the idol's and the disc's model files and sheets under `public/models/hands/` (with `models.json`), in `src/hands/model.json`, `parts.json`, `things.json` and `REPORT.md`, in `ASSETS.md`, in one look under `out/look/` and in main's two files under `kit/`; no code and no test of mine changed.
 
 ## Green or red, and by which lines
 
-- The four on `cf459aed2a77daa2eb070ce30e9508cd505d00c0`, alone on the machine, 3:32:46 to 4:01:58 AM MT, Dec 6 (MEASURED): RED by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since the reach (n2770: that test is not changed).
-- `npm test`: 203 files, 202 passed; 2,223 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,694.29 s.
+- The four on `f9d31f419f83af2cc438ddbf9170d79b74870824`, alone on the machine, 5:02:55 to 5:32:31 AM MT, Dec 6 (MEASURED): RED by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since the reach (n2770: that test is not changed).
+- `npm test`: 203 files, 202 passed; 2,223 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,717.15 s.
 - `npm run build`: exit 0. `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `npx tsc --noEmit -p .`: exit 0.
-- That one test alone with the engine's value 0.9 in the place of 0.75 (the config put back after, checked by git): green, 1 of 1, 8.29 s (MEASURED). The engine's `fd3d85b3` is not in main `7ad9dd66` (by git: not an ancestor).
-- The four before it, on `8e03bb0d63ee22c5f1fa63f495c9b8fa0f3c2111`, 1:44:43 to 2:14:54 AM MT, Dec 6 (MEASURED): RED by that desk test alone; 203 files, 202 passed; 2,222 passed, 1 failed; 1,751.71 s; green alone with the engine's 0.9.
-- The whole take does not move by any head since `ae547c30`: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9` (MEASURED after each bake; last 4:13 AM MT on the newest head's files).
-- Free disk: 3,126 MB (MEASURED). After the four it stood at 1,774 MB: five folders of test builds under `out/work/` were cleared (a test run makes them again).
+- That one test alone with the engine's value 0.9 in the place of 0.75 (the config put back after, checked by git): green, 1 of 1, 8.91 s (MEASURED). The engine's `fd3d85b3` is not in main `68b18504` (by git: not an ancestor).
+- The four before it, on `cf459aed2a77daa2eb070ce30e9508cd505d00c0`, 3:32:46 to 4:01:58 AM MT, Dec 6 (MEASURED): RED by that desk test alone; 203 files, 202 passed; 2,223 passed, 1 failed; 1,694.29 s; green alone with the engine's 0.9.
+- The newest head without a four that has ended (MEASURED, 6:29 AM MT, before the merge of main's two text files): the folder's 74 tests green in 93.62 s, tsc 0, build 0.
+- The whole take does not move by any head since `ae547c30`: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9` (MEASURED after each bake; last 6:29 AM MT, on k114).
+- Free disk: 2,489 MB at this report's time, a four running (MEASURED). After the four on `f9d31f41` it stood at 1,693 MB: five folders of test builds under `out/work/` were cleared (a test run makes them again).
 
-FOR THE BATCH: cf459aed2a77daa2eb070ce30e9508cd505d00c0 (branch agent/hands), laid as a pair with the engine's fd3d85b3; red by tests/scenes/hands-on-desk.test.ts without it. It holds the lantern and the idol of the night and the hold on the open palm; the whole take does not move by it; a kept frame that shows the idol in his hand moves (the hold) and is the tools' to write again.
+FOR THE BATCH: f9d31f419f83af2cc438ddbf9170d79b74870824 (branch agent/hands), laid as a pair with the engine's fd3d85b3; red by tests/scenes/hands-on-desk.test.ts without it. It holds the lantern and the idol of the night, the hold on the open palm and main 68b18504; the whole take does not move by it; a kept frame that shows the idol in his hand moves (the hold) and is the tools' to write again. The newer head 1ab59816 (the idol's leg, the disc's stone with a height sheet of its own) is offered in this line's place once its four has ended red by that one test alone: this file is written again then.
 
-## Since the last report (2:16 AM MT, Dec 6)
+## Since the last report (4:16 AM MT, Dec 6)
 
-- A new scratch view for the idol: it holds the idol in his hand at the film tier and turns round it, so that the figure is seen from its own side, as T-D shows it, and from the front quarter. It lies under `out/work/` (git ignores it); no code, test or record reads it.
-- Found with it (MEASURED): in his hand the forearm ended inside the idol and no hand was seen. A frame of the whole take at tick 38,120 (the escape's glance) showed the same: the idol fills the lower right corner of the frame and no hand is round it.
-- The hold, mended in the drawing alone (`e1190392`): a plain thing of one hand that is not round lies on his open palm, the palm up under the middle of its underside (`palmUnder` in `src/hands/rig.ts`). The thing stays where the state has it; no number the performer reads moved. Its test in `src/hands/rig.test.ts` was shown red once on a broken copy (the line taken out: `expected 0.34999999999999987 to be close to 0.17499999999999988`).
-- The idol's form from its own side, six passes (`e1190392`, `0ccacbfc`, `b560f3d5`, `3aba5d0e`, `81ef3af9`; bakes `9e7a771e`, `0eebdb7d`, `b6a7c8c9`, `b4f0075c`, `b2325eeb`, `3c23a303`): the back round and as high as the shoulder (17 rings where 10 stood), the head shorter and deeper with its crown and cap the highest point, a steep upper arm to an elbow and a forearm that lies on the thigh, the hand a plain mitten over the knee, the knee under the hand, a shin that runs down from the knee to a short foot with a crease between thigh and shin, the head a block with rounded corners. 15,920 triangles, 759,808 bytes; 0.2047 m wide, 0.2948 m high, 0.2263 m deep, inside its cube of the layout (MEASURED).
-- The idol's stone, five passes (the last darker at its base, the green in smaller patches under finer dark clouds): a pale grey base with patches of a deep dull green and dark clouds; the net of thin cracks on a third of the stone (it lay over all of it), the grain's bumps lower, the pits far fewer. One pass stood too pale and plain and one too green (bright as grass, pushed as `b560f3d5` and said so in its message): both taken back in the next pass.
-- The stone disc's file was written again by three of those bakes: 4 bytes of its tangents differ, nothing else (MEASURED byte by byte on the last).
-- The whole take after the hold and after the first, third, fourth, fifth and sixth pass: 38,788 ticks, the same sha256 (MEASURED, last 4:13 AM MT); the folder's 74 tests green, tsc 0, build 0.
-- Main `7ad9dd66` taken in (`cf459aed`): the lead's progress file and the clock alone.
-- The four, alone, on `cf459aed` (lines above), and the desk test alone with the engine's 0.9. After it five folders of test builds were cleared: 1,774 MB free before, 3,139 MB after (MEASURED).
-- A frame of the whole take at tick 38,120 on the newest head (`p3.jpg`): the idol on his palm in the swamp's light.
+- The idol's form beside T-D, four passes, each held in his hand in the scratch view and judged from its own side and from the front quarter (`60b695cb`, `5b56bd70`, `f29fea6f`, `b5d0a4d7`; bakes `89820ae2`, `85468063`, `e1078793`, `486ee742`): the one stone smoothed nine times where twice, so that no edge stands hard; the crown a low dome; the folded leg a thick block that fills the lower front of the figure, its knee up under the hand; the forearm laid on the thigh and the hand over the knee; the shin leaning back from the knee to the foot; the head deeper from front to back than it is high, a loaf as the picture's, its knob toward the back of the crown; the thigh a ledge over a narrower shin, so that from the front the leg reads as two blocks; the chin rounded.
+- The idol's stone, two passes with them: the broad veins a clear green on fewer places; the dark clouds soft-edged and a little lighter; the fine dark speckle on fewer places.
+- After those four passes the figure was 0.2047 m wide, 0.2963 m high and 0.2425 m deep by the file's own bytes, inside its cube of the layout (0.3 m); 15,920 triangles, 748,216 bytes (MEASURED); the newest numbers stand in the last line of this list.
+- The stone disc's file was written again by one of those bakes: its tangents alone differ; places, normals, sheet places, colours and faces are the same bytes (MEASURED by the file's own parts).
+- The whole take after each pass: 38,788 ticks, the same sha256 (MEASURED, last 5:01 AM MT); the folder's 74 tests green, tsc 0, build 0.
+- Main `68b18504` taken in (`f9d31f41`): the lead's addendum 016 on the stone disc's size (text under `kit/` alone: the layout's bytes come with the batch), its progress file and the clock.
+- The four on `f9d31f41`, alone, 5:02:55 to 5:32:31 AM MT (MEASURED): red by the desk test alone, as above; its row is in `src/hands/REPORT.md` (`1740796a`).
+- The idol, pass k111 (`73ab4621`, bake `f6e7236e`): the arm one slope from the shoulder to the hand on the knee; the stone's mottling finer and denser, the pale skin quieter; the crown rounder.
+- The stone disc beside T-C, seen for the first time from near as two hands carry it (a scratch view from over his shoulder): its stone has a height sheet of its own now, a new file `public/models/hands/disc-stone-pitted-grey.height.png` (1,024 px, one grey channel: the chisel's rough face, grain, cracks, chips and pits as relief), listed in `public/models/hands/models.json`; then fewer, thinner cracks, the worn patches and the stains nearer the stone's own grey, and the lugs' flanks steeper so that they read as blocks.
+- Two passes that I did not hand in, k112 and k113 (bakes `e43e36ee`, `ad40e6a5`): with them `src/hands/built.test.ts` line 629 was red, "expected +0 to be 30": it counts the disc's 30 dots in the mesh. I first named the dots' breadth as the cause, by a guess, and that was wrong; MEASURED on the baked file it was their depth (at 0.3 the dot's floor lies under the disc's middle plane, and the test reads the upper half). Both rows stand in `src/hands/REPORT.md` (`9985e1c7`, `62cc893e`). Nothing red was committed.
+- Pass k114 (`e5037ecf`, bake `3e55e204`), handed in: the disc's dots back at the depth of k111; the idol's shin a thick block that closes against the thigh, where the thin shins of the two passes before read from the front as the legs of a stool; the foot a wedge under it; the ear rings thinner; the green in short streaks. The idol: 0.2130 m wide, 0.2963 m high, 0.2425 m deep, 15,915 triangles, 750,484 bytes; the disc: 0.4 by 0.1 by 0.4 m, 49,916 triangles, 2,097,680 bytes (MEASURED by the files' own bytes). The whole take the same; 74 tests green, tsc 0, build 0.
+- Main `51311284` taken in (`1ab59816`): its progress file and the clock alone.
 
 ## My worst place, by name
 
-Still the jade idol (`hands.idol`) beside T-D (SR3 12 Idol Anchor), now for its stone first: its green in soft patches, where the picture's is dense, fine dark-green mottling under a soft polish. Then its hard edges: it reads as blocks where the picture's figure is soft-edged. After it the stone disc's face beside T-C, then the lantern (`hands.lantern`) beside T-B on main's rows of the look (the look's branch holds the mend, asks 5 and 6).
+Still the jade idol (`hands.idol`) beside T-D (SR3 12 Idol Anchor). Its legs are nearer now; what is worst is its build and its arm: the figure is squat, the head as high as the shoulder and as wide as the body, where the picture's back is a long arc that rises over a smaller, bowed head; and the arm is one bar from the shoulder to the knee, where the picture's upper arm hangs down the side and the forearm lies flat along the thigh. After it the stone disc's face beside T-C (a small high boss, narrow ridges, a rough-hewn stone), then the lantern (`hands.lantern`) beside T-B on main's rows of the look (the look's branch holds the mend, asks 5 and 6).
 
 ## The pictures
 
-Each is unmarked, at the film tier (`p3.jpg` at the preview format of the film tier).
+Each is unmarked, at the film tier, of pass k114 (`e5037ecf`; the newest head holds the same files).
 
-- `p1.jpg`: T-D at the left; beside it the idol of the newest head (`81ef3af9`) held on his open palm in a scratch view, from its own side and from the front quarter. Worst fault: the stone is paler than T-D's and its green lies in soft patches, where T-D's is dense, fine dark-green mottling with clear green streaks under a soft polish.
-- `p2.jpg`: T-D at the left; at the right the same idol where it waits at the heart, from the walker's eyes (the rooms on my tree are stand-ins, their light pale). Worst fault: the figure reads as blocks: the head a cube with a hard upper edge, the arms stubs with square ends, the feet round pegs, where T-D's limbs are soft-edged and lie against the body.
-- `p3.jpg`: the whole take at tick 38,120 (the escape's glance) on the newest head, the idol on his palm in the swamp's light; no approved picture shows this view. Worst fault: the idol stands so near his eyes that only its head and shoulder are in the frame and no hand is seen under it (where the hand is held in the take is the performer's); the head's top is flat with a hard edge.
+- `p1.jpg`: T-D at the left; beside it the idol held on his open palm in a scratch view, from its own side and from the front quarter. Worst fault: the arm is one sloping bar with a knob for a hand and a dark gap under it, and the figure is squat, where T-D's upper arm hangs down the side, the forearm lies along the thigh and the back rises in a long arc over the bowed head.
+- `p2.jpg`: T-D at the left; at the right the same idol where it waits at the heart, from the walker's eyes (the rooms on my tree are stand-ins, their light pale and warm, and nothing stands under the idol there). Worst fault: the stone reads as pale cream with green blots, a toy's, where T-D's is a grey chalky crust over dark green with black veins.
+- `p3.jpg`: T-C at the left; at the right the stone disc as two hands carry it, from over his shoulder in a scratch view (the lantern at his belt lights it orange from below). Worst fault: the stone is smooth and of one flat tone with its cracks drawn as thin black lines, and the boss is wide and low, where T-C's stone is rough-hewn with chisel marks and its boss a small high knob; two square patches of another tone show on the rim.
 
-My three largest gaps on the idol now: (1) the stone is still too pale and its green lies in splashes, where T-D's is a darker stone of dense, fine dark-green mottling under a soft polish, with earth in broad stains and pale lichen in small clusters; (2) the figure reads as blocks: the head's top flat and hard at its upper edge where T-D's crown is a low dome, the head standing off the back with a gap, the hands and feet ending square; (3) from the front the arms read as flippers that end beside the knees, where T-D's hand lies on the knee. Nothing here is called finished.
+My three largest gaps on the idol now: (1) the stone reads khaki to cream with bright green blots in the pale warm light of my stand-in rooms, where T-D's is a grey chalky crust over dark green with black veins and tan lichen; (2) the arm is one bar from the shoulder to the knee with a knob for a hand and a dark gap under it; (3) the figure is squat, its head as high as its shoulder and as wide as its body. Nothing here is called finished.
 
-My three largest gaps on the lantern, as in the last report (nothing of it changed since): (1) the tin still dark green-grey and matt on main's row (ask 6 holds the mend); (2) the globe clear to its top and the flame a pale flat tongue, where T-B's glass is smoked at its top and an orange flame warms glass and burner; (3) the cap red-brown from below where T-B's is black-grey with flecks of rust and carries a wire loop; the tubes have no pressed seam and no squared shoulder.
+My three largest gaps on the disc now: (1) the stone is smooth and of one flat tone, its cracks thin black drawn lines, with two square patches of another tone on the rim where the sheet's pieces meet; T-C's is rough-hewn with chisel marks and its cracks are broken edges; (2) the boss is wide and low, the bands broad and flat, the dots wide dimples; T-C has a small high knob, narrow ridges and small drilled holes; (3) the lugs lie inside the round edge where T-C's stand out past the rim.
+
+My three largest gaps on the lantern, as in the last reports (nothing of it changed since): (1) the tin still dark green-grey and matt on main's row (ask 6 holds the mend); (2) the globe clear to its top and the flame a pale flat tongue, where T-B's glass is smoked at its top and an orange flame warms glass and burner; (3) the cap red-brown from below where T-B's is black-grey with flecks of rust and carries a wire loop; the tubes have no pressed seam and no squared shoulder.
 
 ## What comes next
 
-1. The idol, on: softer edges (the head's crown a low dome, the hands and feet rounded at their ends, the head against the back); the stone's fine dense mottling and clear streaks, judged in the take's own light; the hand on the knee.
-2. The disc's stone beside T-C (grey, pitted, cracked and wet, with a height sheet of its own; the boss low; the lugs small).
-3. The lantern's glass smoked at its top, a wire loop on the cap, the tubes' seam.
-4. The reach's three gaps (behind `hands.build.reachTrial`, false), cords, tone.
-5. A four on the newest head before the next limit, alone on the machine.
+1. The four on the newest head to its end; its row; this file's `FOR THE BATCH:` line written again by it.
+2. The idol, on: the arm in two parts (the upper arm down the side, the forearm along the thigh, the hand flat on the knee); the back taller over a smaller, bowed head; then the stone's tone, judged in the take's own light.
+3. The disc beside T-C: the boss smaller and higher, the bands narrow ridges, a chisel's grain in the height sheet, the square patches on the rim gone; then whether the lugs can stand out past the rim without a gap at his palms (a change of the bake's own code, weighed first).
+4. The lantern's glass smoked at its top, a wire loop on the cap, the tubes' seam.
+5. The reach's three gaps (behind `hands.build.reachTrial`, false), cords, tone.
 
 ## Asks, each with my recommendation (taken, by n3045 point 2; each can be taken back on my branch)
 
@@ -72,6 +77,10 @@ My three largest gaps on the lantern, as in the last report (nothing of it chang
 
 ## Slips, said plainly
 
+- A twenty-second time, about 5:58 AM MT, Dec 6: after a cut of memory I waited on a running step (the take's run and a scratch view, both started before the cut; five polls) before the re-read of the saved notes; then all were read whole. Nothing was committed, baked or viewed in it.
+- A cause named by a guess: a row of `9985e1c7` said the disc's dots were narrower than the mesh holds; the next bake showed that wrong, and the measure on the file gave the depth as the cause. Said in the row of `62cc893e`. Two bakes (13 minutes) went into a red that one measure on the file would have named.
+- A twenty-first time, about 5:04 AM MT, Dec 6: after a cut of memory I went on (the idol's next recipe written in scratch and not applied, a read of one scratch file, the wait on the running four) before the re-read of the saved notes; then all were read whole. Nothing was committed, baked or viewed in it.
+- A twentieth time, about 4:16 AM MT, Dec 6: after a cut of memory I went on (this report's own commit and push, reads of the bake's recipe, the idol's next recipe written and applied once, its bake started) before the re-read of the saved notes; then all were read whole. Nothing of it had to be taken back.
 - A nineteenth time, about 2:46 AM MT: after a cut of memory I went on (the take's run on the tree with the hold, a script of facts, a read of my own rows, a scratch recipe written and not applied) before the re-read of the saved notes. Nothing was committed and no picture viewed in it. Then every saved note was read again, whole.
 - An eighteenth time, about 2:27 AM MT: after a cut of memory a read of `src/hands/places.ts` with a search of the config, and one look whether a running still had ended, came before the re-read. Nothing was committed in it. Then every saved note was read again, whole.
 - Two commits on my bake branch (`agent/hands-bake`, `9e7a771e` and `0eebdb7d`; never laid in a batch) carry the co-author line twice: my message held it and my scratch script added it. They are pushed and I do not rewrite pushed history; the script now strips a second one.
@@ -86,8 +95,9 @@ My three largest gaps on the lantern, as in the last report (nothing of it chang
 ## Unknown
 
 - Which kept frames of the tools' show the idol in his hand: those move with the hold (the open palm under it) and are the tools' to write again in the batch that takes this head in (n2630).
-- How the idol reads beside T-D in the built heart's light: my frames of it stand in stand-in rooms. In the swamp's light of the escape (`p3.jpg`) the stone reads a dark blue-green, far darker than in the pale scratch view of `p1.jpg`: I weigh the stone's tone by the take's frame from now on.
+- How the idol and the disc read beside T-D and T-C in the built rooms' light: my frames of them stand in stand-in rooms whose light is pale and warm; in the swamp's light of the escape the idol's stone read a dark blue-green.
+- Why the disc's mesh does not reach a dot's floor at a depth of 0.3 (the lowest point of the face stood 3.7 mm over the middle plane where the floor was asked 6 mm under it): not read in the bake's code yet.
 - What the pale flat sheet with a hand at the lower left of the escape's frame (tick 38,120) is: not mine as far as I can tell.
 - The lantern on the post beside the landing's picture after the changes of the night: the frames from the boat stand too far off to judge it; the landing on my tree is drawn in stand-ins.
+- Whether lugs that stand out past the disc's rim would open a gap at his palms: not measured.
 - Which step of the unwrapping makes two bakes of one recipe differ (the disc's 4 bytes of tangents).
-- How the lantern and the idol read with all three rows of the look's branch together under the built rooms' light: my scratch frames stand in stand-in rooms.
