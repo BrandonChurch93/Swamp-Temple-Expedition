@@ -2394,6 +2394,12 @@ none
 - Dec 5, 2026, 4:01 PM MT: The lead's look at four stills: boardwalk planks too clean, weed too yellow; fallen heads pale, no water round them; gate roots pale tubes; spider's hall bright, no webs.
 - Dec 5, 2026, 4:05 PM MT: compaction, the three-hundred-and-twenty-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this and its commit, then a context block; side UNKNOWN.
 - Dec 5, 2026, 4:52 PM MT: compaction, the three-hundred-and-twenty-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a line, its commit, four stills and a status before this reading; side UNKNOWN.
+- Dec 5, 2026, 5:00 PM MT: compaction, the three-hundred-and-twenty-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: heads and disk edited, a commit and push before this reading; side UNKNOWN.
+- Dec 5, 2026, 5:00 PM MT: Possible fault, side UNKNOWN (a cut's summary, STATED): a commit and push, four shared stills and the 4:06 PM MT status may have gone out before a reading.
+- Dec 5, 2026, 5:00 PM MT: `e0bca22f4` holds only the disk figure and three heads; its message names faults and mails as logged, which failed then; logged now. The 4:54 PM MT reading got no line.
+- Dec 5, 2026, 5:00 PM MT: Limit mails, early (STATED): `scenes_far_builder` 4:44 PM MT, `dcea2e10`, bake `ed923a64`; `perform_builder` 4:47 PM MT, `a7dcaba9` green, tip `464339fb`; `creatures_builder` 4:51 PM MT, tip `5aac379d`, bake `e73d0209`.
+- Dec 5, 2026, 5:05 PM MT: compaction, the three-hundred-and-twenty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, three more, their commit and push; side UNKNOWN.
+- Dec 5, 2026, 5:05 PM MT: `tools_builder`, 5:02 PM MT: batch 48 green on the second laying, merge `061b06d5` (STATED); first laying red by a hook value, taken out; batch 49 laid.
 
 ## From planning (Dec 1, 2026)
 
