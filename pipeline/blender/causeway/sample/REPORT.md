@@ -1286,3 +1286,12 @@ A slip of words, put right before this commit: the note of `chipStretch` in `hea
 The four runs alone on `7b257b862eff7cdf4efc86adaffa3c2b7118bdb7` in a second clone since 12:09 AM MT, Dec 6 (`tsc` 0 and the build 0 so far, MEASURED; the tests and the determinism line still run). Beside it: no bake, no build, no still, no test; text and cuts of pictures alone.
 
 What comes next, worst first beside `S04` (STATED by eye): (1) the steps' treads flatter, so that a film of water can lie on them when the look draws one; (2) the two fallen heads, which read as flat pale slabs on dry ground: one scratch bake with the faces' shade taken from the sky as they lie, judged from the camera of `S04` and from the walker's two nearest standing places; (3) the near left head's roots on its plinth, which from the camera of `S04` read as a pale curtain of thin strands where the picture and the sheet have few thick ones: a scratch bake alone, shown as a pair, since the plinth's net stands by an earlier word of the lead to `hero_builder`; the pushed head keeps it until the lead says otherwise.
+
+### Dec 6, 12:29 AM MT: two scratch takes made ready (text alone)
+
+The four on `7b257b86` still runs alone (`tsc` 0 and the build 0, MEASURED; the tests run). Made ready beside it, as text, and run only after it ends, one after the other:
+
+1. The three nearest steps at `film` with the paved way's flatter wear (0.008, 0.006 and 0.004 m at 0.5, 0.16 and 0.05 m, where the steps have 0.02, 0.012 and 0.005 m): whether the treads then lie flat as the treads of `S04` do, and whether the risers still read as hewn by their joints, sunk blocks and bitten edges alone. If the risers go smooth with it, the wear gets a number of its own for the faces that look up.
+2. The two fallen heads at `preview` (the file the page draws at `film` too) with the faces' shade taken from the sky over them as they lie (the data's `browShadeAsItLies`), where it is taken from their own crown now: whether sockets, nose and mouth then read darker from the camera of `S04`.
+
+Each is laid for one still alone and taken out again; a take is kept only if it is nearer the picture, and then baked whole with its recipe and rows.
