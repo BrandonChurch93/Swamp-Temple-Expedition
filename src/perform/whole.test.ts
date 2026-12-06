@@ -30,7 +30,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { asideSpanFaults, carryFaults, carryWatch, downFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch } from './view.ts';
+import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch } from './view.ts';
 import { middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -1859,6 +1859,23 @@ describe('the first whole take', () => {
     expect(faults.length).toBe(carry.downs.filter((d) => d.to >= 0).length);
     expect(faults.every((line) => line.includes('nearer the edge than a quarter'))).toBe(true);
     expect(retakeFaults(view.pickUps, { ...carry, downs: [] })).toEqual(['he takes up again no thing that both of his hands set down']);
+  });
+
+  it('carries the thing in both hands low (the lead\'s notes n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame\'s lower edge", and n3044, Ask B: "the disc carried low behind a new key", performer.build.carryLowerM): at every tick both hands carry it and his look is no lower than his look on the way (performer.build.walkLookDownDeg and the idle drift of his head below the flat), no point of it as the hands draw it stands in his frame', () => {
+    const room = { stepM: n.idleHandM, leastM: Infinity, tick: -1 };
+    const faults = carriedLowFaults(world, carry.drawn, room);
+    console.info(`the whole take: both hands carry a thing at ${carry.drawn.length} ticks; with performer.build.carryLowerM at ${n.carryLowerM} m, at the ticks his look is no lower than his look on the way the thing as it is drawn could rise ${Number.isFinite(room.leastM) ? `${room.leastM.toFixed(3)} m (by steps of ${n.idleHandM} m; tick ${room.tick})` : 'by no measured way'} before a point of it entered his frame.${faults.length > 0 ? ` Named: ${faults.join('; ')}` : ''}`);
+    expect(carry.drawn.length).toBeGreaterThan(0);
+    expect(faults).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who carries the thing where his hands had it before performer.build.carryLowerM, that much higher, before his chest, is named for the thing in his frame; and a take in which he carries nothing at such a look is named', () => {
+    const high = carry.drawn.map((row) => ({ ...row, pose: { p: [row.pose.p[0], row.pose.p[1] + n.carryLowerM, row.pose.p[2]] as Vec3, q: row.pose.q } }));
+    const faults = carriedLowFaults(world, high);
+    console.info(`the whole take, broken: ${faults.length} spans named; the first: ${faults[0]}`);
+    expect(faults.length).toBeGreaterThan(0);
+    expect(faults.every((line) => line.includes('carried in both hands, stands in his frame from tick'))).toBe(true);
+    expect(carriedLowFaults(world, [])).toEqual(['at no tick does he carry a thing in both hands at a look no lower than his look on the way']);
   });
 
   it('looks at the thing he carries in its own time (the lead\'s note n2930, point 3 (5)): the look begins no sooner than he has carried it for the longest look of a stop and the longest gap between two looks, no look in turn at what stands tall is begun between the tick it is due and the tick it begins, and it is let go no later than the shortest look beside the way before his hands let the thing go', () => {

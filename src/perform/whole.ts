@@ -1276,6 +1276,7 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     mine = null;
     aside = null;
     p.paceNow = 1;
+    p.carryHigh = false;
   };
   // The carved heads that stand upright beside the causeway, as world/layout.json has them (the solids of the kind `statue` of the unit the note names, taller than they are wide), each with the unit of its area.
   const heads = carvedHeads(p.world).map((x) => ({ unit: 'causeway', centre: x.centre, size: x.size }));
@@ -1317,6 +1318,8 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     const at = (): Vec3 => { const pose = handsOf(p).things[id]?.pose; return pose ? [pose.p[0], pose.p[1], pose.p[2]] : [p.feet[0], p.feet[1], p.feet[2]]; };
     mine = at;
     p.gaze = at;
+    // For this one look he lifts it before his chest, into his view (performer.build.carryLowerM is taken off his hands until the look ends).
+    p.carryHigh = true;
     aside = null;
     p.paceNow = between(n.wayLookFootingPaceTimes);
     until = tick + ticksOf(between(n.wayLookFootingSeconds));
