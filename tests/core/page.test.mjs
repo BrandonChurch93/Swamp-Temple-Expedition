@@ -3851,6 +3851,110 @@ describe('a call the graphics side refused', () => {
   });
 });
 
+describe('a graphics context that is taken from the page for a while', () => {
+  test('holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one', async () => {
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, { width: 2 * SIZE.width, height: 2 * SIZE.height }, 'light');
+    await holdFrames(page);
+    // The page is held to its ticks: a frame is handed out so long after the one before as so many ticks last.
+    const tickMs = 1000 / CONFIG.clock.tickHz;
+    const most = CONFIG.clock.maxCatchUpTicks;
+    const frameAfter = async (ticks) => expect(await page.evaluate((ms) => window.frame(ms), ticks * tickMs), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const now = () => page.evaluate(() => {
+      const notice = document.getElementById('notice');
+      return { tick: window.showcase.state().tick, shown: window.showcase.info().shown, notice: notice.hidden ? null : notice.textContent };
+    });
+    // The picture on the page's canvas, three bytes a pixel.
+    const picture = () => page.evaluate(() => {
+      const view = document.getElementById('view');
+      const flat = document.createElement('canvas');
+      [flat.width, flat.height] = [view.width, view.height];
+      const pen = flat.getContext('2d');
+      pen.drawImage(view, 0, 0);
+      const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+      const rgb = [];
+      for (let i = 0; i < px.length; i += 4) rgb.push(px[i], px[i + 1], px[i + 2]);
+      return rgb;
+    });
+    // Longer than the clock runs in one frame: it runs its most and carries nothing over. Then half a tick is
+    // carried, so that a frame of whole ticks runs just those whatever the last bit of the sum says.
+    await frameAfter(2 * most);
+    await frameAfter(1.5);
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const before = await now();
+    const pictureBefore = await picture();
+    expect(before.shown.lost, 'no context was lost yet').toBe(0);
+    expect(before.notice, 'the page says nothing yet').toBe(null);
+    expect(before.shown.gathered, 'the page gathers its frames').toBeGreaterThan(1);
+
+    // The page's own context gives its render path only the extensions proved portable, so the one that takes a
+    // context away and gives it back is asked of the browser itself.
+    await page.evaluate(() => {
+      const view = document.getElementById('view');
+      window.contextSaid = [];
+      view.addEventListener('webglcontextlost', () => window.contextSaid.push('lost'));
+      view.addEventListener('webglcontextrestored', () => window.contextSaid.push('back'));
+      window.taker = WebGL2RenderingContext.prototype.getExtension.call(view.getContext('webgl2'), 'WEBGL_lose_context');
+      window.taker.loseContext();
+    });
+    await waitOnPage(page, () => window.contextSaid.includes('lost'));
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const lost = await now();
+    expect(lost.tick, 'the world waits at its tick while nothing can be drawn').toBe(before.tick);
+    expect(lost.shown.frames, 'no frame is counted as shown while nothing can be drawn').toBe(before.shown.frames);
+    expect(lost.shown.lost).toBe(1);
+    expect(lost.notice).toMatch(/picture is lost.*the world waits/);
+
+    await page.evaluate(() => window.taker.restoreContext());
+    await waitOnPage(page, () => window.contextSaid.includes('back'));
+    await frameAfter(1);
+    const back = await now();
+    expect(back.notice, 'the words are taken away when the picture is back').toBe(null);
+    expect(back.tick, 'the ticks go on from where they stood').toBe(before.tick + 1);
+    expect(back.shown.frames).toBe(before.shown.frames + 1);
+    expect(back.shown.lost).toBe(1);
+    expect(back.shown.gathered, 'what was gathered went with the old buffers').toBeLessThan(before.shown.gathered);
+    const pictureBack = await picture();
+    expect(pictureBack.length).toBe(pictureBefore.length);
+    let fromBefore = 0;
+    let fromEmpty = 0;
+    for (let i = 0; i < pictureBefore.length; i += 1) {
+      fromBefore += Math.abs(pictureBack[i] - pictureBefore[i]);
+      fromEmpty += pictureBefore[i];
+    }
+    console.log(`a context lost and given back: the picture after it stands ${(fromBefore / pictureBefore.length).toFixed(2)} of 255 from the one before, an empty one ${(fromEmpty / pictureBefore.length).toFixed(2)}`);
+    expect(fromEmpty, 'the picture before is not empty').toBeGreaterThan(0);
+    expect(fromBefore).toBeLessThan(fromEmpty);
+    // The drawing goes on: more frames are shown and gathered, and the page named no fault.
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const on = await now();
+    expect(on.tick).toBe(back.tick + most);
+    expect(on.shown.gathered).toBeGreaterThan(back.shown.gathered);
+    expect(on.notice).toBe(null);
+    expect(await page.evaluate(() => window.showcase.state().fault ?? null), 'state() names no fault').toBe(null);
+    // A window of another size after it: the buffers of the old size were made before the loss, and three.js
+    // deletes them by handles of the context that is gone. The graphics side refuses that, and it is no fault
+    // of a frame: the page draws on in the new buffers and names none.
+    const next = { width: 3 * SIZE.width, height: 3 * SIZE.height };
+    await page.setViewportSize(next);
+    await framesUntil(page, shownAt, { size: next, after: on.shown.frames });
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const resized = await now();
+    expect([resized.shown.width, resized.shown.height]).toEqual([next.width, next.height]);
+    expect(resized.shown.frames).toBeGreaterThan(on.shown.frames + most);
+    expect(resized.notice, 'no words on the page after the resize').toBe(null);
+    expect(await page.evaluate(() => window.showcase.state().fault ?? null), 'state() names no fault after the resize').toBe(null);
+    const refused = await page.evaluate(() => {
+      const gl = document.getElementById('view').getContext('webgl2');
+      const codes = [];
+      for (let e = gl.getError(); e !== gl.NO_ERROR && codes.length < 8; e = gl.getError()) codes.push(`0x${e.toString(16)}`);
+      return codes;
+    });
+    console.log(`a context lost and given back, then a resize: the graphics side refused ${refused.length === 0 ? 'nothing' : refused.join(', ')} of the old buffers' dropping`);
+    expect(said.filter((line) => /error/i.test(line)), 'the page said no error').toEqual([]);
+    await page.context().close();
+  });
+});
+
 describe('the page where it cannot draw', () => {
   test('says so loudly in a browser with no WebGL2, and its ready fails instead of hanging', async () => {
     const { page } = await openAt({ mode: 'capture' }, () => {

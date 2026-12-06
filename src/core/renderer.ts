@@ -511,6 +511,29 @@ export class FrameRenderer {
     return this.gathered?.turn ?? 0;
   }
 
+  /**
+   * True while the graphics context is taken from the page (a driver that starts anew, a tab laid aside on a
+   * phone or a headset): no call draws anything until it is given back.
+   */
+  get lost(): boolean {
+    return this.renderer.getContext().isContextLost();
+  }
+
+  /**
+   * After the graphics context was lost and given back: three.js makes every buffer anew at the next draw, and
+   * what was gathered went with the old ones, so the gathering starts anew too. The old buffers are forgotten
+   * and not deleted: three.js would delete them by the handles of the context that is gone, and the graphics
+   * side refuses such a call (MEASURED in tests/core/page.test.mjs: WebGL error 0x502 at the next check). What
+   * was refused of that kind since the context came back (a resize before the first frame drops buffers of the
+   * old size) is read away here, so that the check of the first frame speaks of that frame alone.
+   */
+  givenBack(): void {
+    this.gathered = null;
+    const gl = this.renderer.getContext();
+    const most = 64;
+    for (let n = 0; n < most && gl.getError() !== gl.NO_ERROR; n += 1);
+  }
+
   private dropGathered(): void {
     if (!this.gathered) return;
     for (const target of this.gathered.into) target.dispose();
