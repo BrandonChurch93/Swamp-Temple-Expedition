@@ -640,9 +640,9 @@
       0.037
      ],
      "perMetre": 6.0,
-     "detail": 5.0,
-     "from": 0.37,
-     "to": 0.54
+     "detail": 7.0,
+     "from": 0.41,
+     "to": 0.47
     },
     {
      "note": "deeper green in the middles of the patches After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): bluer and deeper.",
@@ -684,14 +684,14 @@
     {
      "note": "brown stains in a few broad patches; more of them under the overhangs; a dull earth brown (the first read orange-red in the heart's warm light); after the view of the one stone beside T-D: more of them on the faces that look down; after the third view (the stains stood orange-red in the heart's warm light): darker and greyer, and a little less of them After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): fewer and greyer.",
      "colour": [
-      0.026,
-      0.027,
-      0.024
+      0.05,
+      0.036,
+      0.022
      ],
      "perMetre": 6.0,
      "detail": 7.0,
-     "from": 0.66,
-     "to": 0.8,
+     "from": 0.6,
+     "to": 0.7,
      "up": [
       -0.05,
       -0.8,
@@ -706,14 +706,26 @@
       0.215
      ],
      "perMetre": 9.0,
-     "detail": 4.0,
-     "from": 0.52,
-     "to": 0.68,
+     "detail": 7.0,
+     "from": 0.56,
+     "to": 0.61,
      "up": [
       -0.3,
       0.85,
       0.12
      ]
+    },
+    {
+     "note": "pale patches of lichen the size of a thumbnail, hard at their rims, strewn over crust and green alike (T-D: crisp grey-white speckles, not soft zones).",
+     "colour": [
+      0.17,
+      0.18,
+      0.175
+     ],
+     "perMetre": 42.0,
+     "detail": 5.0,
+     "from": 0.67,
+     "to": 0.69
     },
     {
      "note": "a fine grey grain over all of it, the weathered skin of the stone; after the view of the thirteenth form beside T-D (the grain stood as an even speckle of pale dots over the whole figure, the picture's stone is smooth between its zones): nearer the stone's own colour and on less of it After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): cooler.",
@@ -736,8 +748,8 @@
      ],
      "perMetre": 140.0,
      "detail": 2.0,
-     "from": 0.765,
-     "to": 0.8
+     "from": 0.72,
+     "to": 0.74
     },
     {
      "note": "fine dark pits",
