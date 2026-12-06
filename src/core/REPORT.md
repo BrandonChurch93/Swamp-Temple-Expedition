@@ -1090,3 +1090,10 @@ Written 1:29 PM MT, Dec 5, from the clock.
 - Against batch 58 (72f24da3), pixels that differ by more than 8 of 255, MEASURED: boardwalk.look 0.3 in 100 at both tiers (0.8 in the upper third); spider.test 2.3 in 100; crossing.walker none; flooded.under none. Mean light 0.288, 0.289, 0.238, 0.268, 0.333, as on batch 58. The gathering does not touch a still: a still is drawn through the interface, sample by sample.
 - Seen, the film stills of boardwalk.look and spider.test, STATED: the pictures of batch 58. boardwalk.look: the cut ends and the chips still glow orange; spider.test: the shafts still stand as broad pale bars over the right half.
 - The four have not run on this commit of words.
+
+### Stills on batch 60 (written 3:48 AM MT, Dec 6, from the clock)
+
+- Batch 60 (8cf9d98d; it holds my 99e3e94a with the gathering and lacks cdf41ff2) as laid, 3:33 to 3:47 AM MT, 1280 x 720, MEASURED: boardwalk.look preview sha256 c7a9c826b1ef4846127f613468b1f2b4897d43e7ea8e97587a967873beb22c4a, film 5bbe2f2ee0a664fac22e5e4c5546ec04e89b24156d41dd1f9adf0109804fa065 (n2940: the pair); spider.test film cd70a0fcace9441107c15bfaed3ca2ef3fbf3f867a88334cd9de6987d5afa711; crossing.walker film 50865fb438cdfa2f99460f0d7ef0f34dae79b8925bb10dc2018e9404de958706; flooded.under film a2dda58a18f6928c11bc6c95c0b1ad7e21161758d6f8d61cb46cb3d175a5292b.
+- Against batch 59 (09ae2124), pixels that differ by more than 8 of 255, MEASURED: boardwalk.look 0.2 in 100 at both tiers; spider.test 0.4 in 100; crossing.walker 6.9 in 100 (the upper and the middle third); flooded.under 27.7 in 100, its mean light 0.333 to 0.357.
+- Seen, the film stills of crossing.walker and flooded.under, STATED. crossing.walker beside S03: the fallen head stands sand yellow with moss on its crown, the trunks behind it smooth and pale, the machete's blade at the lower right. flooded.under beside S10: lighter green murk; the top's ripples still rows of flat pale spots; the smooth green ring stands large at the right before the toppled head; a pale bare root at the lower left.
+- The four have not run on this commit of words.
