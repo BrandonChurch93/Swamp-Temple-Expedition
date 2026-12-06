@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon (status of 6:30 PM MT): may the superseded working pictures leave this chat's attached files? Earlier, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? One status an hour?
-- Open step: batch 55 (`129f7d09`), green by the tools (STATED, 11:30 PM MT, Dec 5): onto `main` as one merge with addendum 016's config edits; first the lean git copy (room: about 2 GB), then the lead's check.
+- Open step: batch 55 (`129f7d09`), green by the tools (STATED, 11:30 PM MT, Dec 5): onto `main` as one merge with addendum 016's config edits; the room is made; next the lead's check.
 - Open step: the builders' reports on their report lines since 6:27 AM MT, Dec 6, wait for the lead's look; five frames of them went to Brandon; their next note is owed with it.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -937,7 +937,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 568 MB free (MEASURED Dec 6, 8:09 AM MT), under `work.freeDiskGb`; a lean copy of the git data is ready to take the old one's place.
+- Disk: 4793 MB free (MEASURED Dec 6, 9:11 AM MT), under `work.freeDiskGb`; the git data is a lean copy of 824 MB; files of older commits come from GitHub when a step needs them.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2477,6 +2477,13 @@ none
 - Dec 6, 2026, 8:09 AM MT: Status made, this turn's last message: clock ticked; first line asks of the planning folders, disk at 568 MB; two builders' frames of 7:34 and 7:53 AM attached, opened by the lead.
 - Dec 6, 2026, 8:13 AM MT: compaction, the three-hundred-and-sixty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the call that shared the three files, then a context block; side UNKNOWN.
 - Dec 6, 2026, 8:16 AM MT: compaction, the three-hundred-and-sixty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the last line logged and pushed, then a context block; side UNKNOWN.
+- Dec 6, 2026, 8:51 AM MT: compaction, the three-hundred-and-sixty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this logged, a status sent, then a wake-up; side UNKNOWN.
+- Dec 6, 2026, 9:00 AM MT: compaction, the three-hundred-and-sixty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one call that logged and pushed a line, then a context block; side UNKNOWN.
+- Dec 6, 2026, 9:02 AM MT: The disk ran full when the first commit from the lean copy fetched files from GitHub; the unfinished download was removed, then the old git data; nothing of the build was lost.
+- Dec 6, 2026, 9:02 AM MT: Room on the disk (004 r10): the old git data removed, a lean copy in its place, 5126 MB freed; 5608 MB free now; local-only commits kept in the lean copy; planning folders untouched.
+- Dec 6, 2026, 9:11 AM MT: compaction, the three-hundred-and-sixty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: four calls that made room on the disk, then a context block; side UNKNOWN.
+- Dec 6, 2026, 9:11 AM MT: Status made, this turn's last message: clock ticked; first line asks of the planning folders; frames of 7:34 and 7:53 AM attached again. By its summary, one cut before the 367th has no line.
+- Dec 6, 2026, 9:14 AM MT: compaction, the three-hundred-and-sixty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one call that logged, ticked and pushed, then a context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
