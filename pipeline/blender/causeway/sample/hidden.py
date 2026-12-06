@@ -70,6 +70,28 @@ def rule(repo, unit, N, solid, size):
     return hidden
 
 
+def plain(g, hidden, size):
+    """The field of a stone floor or wall with its hidden stone made plain: where a cell is hidden, the field is
+    the layout's box itself, without joints, sunk slabs, wear or chips. Hidden stone that keeps them is thinned
+    first and hard, folds over itself and then holds its triangles: MEASURED on the paved way at the tier rough,
+    Dec 5, 2026, its foot held 4,400 of 6,387 triangles in 133 m2 of folds where the foot is 45 m2, and its top
+    325. Plain, it thins to a few triangles. Returns how many cells were made plain."""
+    import form
+    W, H, D = size
+    mid, half = (0.0, 0.0, H / 2), (W / 2, D / 2, H / 2)
+    X, Y = np.meshgrid(g.ax[0].astype(np.float64), g.ax[1].astype(np.float64), indexing="ij")
+    co = np.stack([X.ravel(), Y.ravel(), np.zeros(X.size)], 1)
+    cells = 0
+    for k in range(g.n[2]):  # one layer of cells at a time
+        co[:, 2] = float(g.ax[2][k])
+        m = hidden(co).reshape(X.shape)
+        if m.any():
+            layer = g.F[:, :, k]
+            layer[m] = form.rbox(X, Y, float(g.ax[2][k]), mid, half, 0.0).astype(np.float32)[m]
+            cells += int(m.sum())
+    return cells
+
+
 def sheet(lo, N, hidden, unwrap):
     """The lighter mesh's one sheet of UV, with its hidden triangles laid small: the mesh is parted along the line
     between seen and hidden, the hidden parts are made small for the unwrap alone and set back after it."""

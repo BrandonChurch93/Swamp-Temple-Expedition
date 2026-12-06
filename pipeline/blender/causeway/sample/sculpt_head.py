@@ -351,6 +351,9 @@ def main():
             floors = json.load(f)["units"][os.path.basename(os.path.dirname(HERE))]["build"]["kinds"]["floors"]
         N.j["stoneWalked"] = solid["kind"] in floors  # the bake lays less moss where feet go (bake.py)
         g = stone.build(N, (W, H, D), vox, seed=seed, walked=solid["kind"] in floors)  # a floor of the walk is trodden
+        if "stoneHidden" in N.n:  # what lies against another floor, wall or plinth is never seen: plain in the field, so that it thins to a few triangles
+            import hidden
+            print("PLAIN cells of hidden stone: %d" % hidden.plain(g, hidden.rule(a.repo, os.path.basename(os.path.dirname(HERE)), N, solid, (W, H, D)), (W, H, D)))
     else:
         g = build_at(N, (W, H, D), vox, upto=a.upto, seed=seed)
     print("FIELD cells %s in %.1fs" % (g.n, time.time() - t))
