@@ -15,8 +15,8 @@ import * as THREE from 'three';
 import { Random } from '../core/random.ts';
 import { passMaterial, type SampleContext } from '../core/renderer.ts';
 import { airOfTheRun } from './over-air.ts';
-import type { Shaft } from './inside.ts';
-import { lanternTimesAt, type LookNumbers, type Triple } from './look.ts';
+import { splitShareAt, type Shaft } from './inside.ts';
+import { lanternTimesAt, type LookNumbers, type ShaftSplit, type Triple } from './look.ts';
 
 /** A box of the layout: an area's bounds. */
 export interface AirBox { min: Triple; max: Triple }
@@ -29,6 +29,8 @@ export interface Beam {
   face: { at: Triple; out: Triple; sideA: Triple; sideB: Triple; half: [number, number] } | null;
   /** The cosines of the round cone's edge and of where its soft rim begins. */
   cone: [number, number];
+  /** What hangs across the opening and lets the light through in gaps (`inside.shaftSplitByFire`); null where the light comes in whole. */
+  split: ShaftSplit | null;
 }
 
 const AXES: readonly Triple[] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
@@ -38,15 +40,20 @@ export function beamOf(shaft: Shaft, soft01: number): Beam {
   const from: Triple = [shaft.through[0] - shaft.along[0] * shaft.fromM, shaft.through[1] - shaft.along[1] * shaft.fromM, shaft.through[2] - shaft.along[2] * shaft.fromM];
   const angle = Math.atan2(shaft.halfWidthM, shaft.fromM);
   const cone: [number, number] = [Math.cos(angle), Math.cos(angle * (1 - soft01))];
-  if (!shaft.opening) return { from, along: shaft.along, face: null, cone };
+  if (!shaft.opening) return { from, along: shaft.along, face: null, cone, split: null };
   const { centre, size, out } = shaft.opening;
   const way = Math.sign(shaft.along[out]);
   const sides = [0, 1, 2].filter((i) => i !== out);
   const at: [number, number, number] = [centre[0], centre[1], centre[2]];
   at[out] = centre[out] + way * size[out] / 2;
   const outward: Triple = [out === 0 ? way : 0, out === 1 ? way : 0, out === 2 ? way : 0];
-  return { from, along: shaft.along, face: { at, out: outward, sideA: AXES[sides[0]], sideB: AXES[sides[1]], half: [size[sides[0]] / 2, size[sides[1]] / 2] }, cone };
+  return { from, along: shaft.along, face: { at, out: outward, sideA: AXES[sides[0]], sideB: AXES[sides[1]], half: [size[sides[0]] / 2, size[sides[1]] / 2] }, cone, split: shaft.split ?? null };
 }
+
+/** A beam's gaps as the card takes them: the way across and the spacing (0 where the light comes in whole). */
+const splitOf = (b: Beam): THREE.Vector4 => (b.split ? new THREE.Vector4(b.split.across[0], b.split.across[1], b.split.across[2], b.split.everyM) : new THREE.Vector4(0, 0, 0, 0));
+/** And the gap's width, its soft edge, its wander and the wander's length (lengths over 0 where there are no gaps, so that nothing is divided by 0). */
+const gapOf = (b: Beam): THREE.Vector4 => (b.split ? new THREE.Vector4(b.split.passM, b.split.softM, b.split.wanderM, b.split.wanderEveryM) : new THREE.Vector4(0, 1, 0, 1));
 
 const dot = (a: Triple, b: Triple): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const ease = (t: number): number => t * t * (3 - 2 * t);
@@ -73,12 +80,17 @@ export function beamShareAt(beam: Beam, p: Triple, softM: number): number {
   const hit: Triple = [beam.from[0] + ray[0] * reach - f.at[0], beam.from[1] + ray[1] * reach - f.at[1], beam.from[2] + ray[2] * reach - f.at[2]];
   const inA = f.half[0] - Math.abs(dot(hit, f.sideA));
   const inB = f.half[1] - Math.abs(dot(hit, f.sideB));
-  return ease(Math.min(1, Math.max(0, Math.min(inA, inB) / softM + 0.5)));
+  const whole = ease(Math.min(1, Math.max(0, Math.min(inA, inB) / softM + 0.5)));
+  if (!beam.split) return whole;
+  // The gaps are counted from where the middle of the light meets the face, as `cutOf` counts them.
+  const toFace = dot([f.at[0] - beam.from[0], f.at[1] - beam.from[1], f.at[2] - beam.from[2]], f.out) / dot(beam.along, f.out);
+  const middle: Triple = [beam.from[0] + beam.along[0] * toFace - f.at[0], beam.from[1] + beam.along[1] * toFace - f.at[1], beam.from[2] + beam.along[2] * toFace - f.at[2]];
+  return whole * splitShareAt(beam.split, dot(hit, beam.split.across) - dot(middle, beam.split.across));
 }
 
 /** The same share on the card, for one beam handed in whole. */
 const BEAM_SHARE = /* glsl */ `
-float beamShare(vec3 p, vec3 from, vec3 along, vec3 faceAt, vec3 faceOut, vec3 sideA, vec3 sideB, vec2 halfSize, vec2 cone, float softM) {
+float beamShare(vec3 p, vec3 from, vec3 along, vec3 faceAt, vec3 faceOut, vec3 sideA, vec3 sideB, vec2 halfSize, vec2 cone, float softM, vec4 split, vec4 gap) {
   vec3 ray = p - from;
   if (halfSize.x < 0.0) {
     float c = dot(normalize(ray), along);
@@ -92,7 +104,16 @@ float beamShare(vec3 p, vec3 from, vec3 along, vec3 faceAt, vec3 faceOut, vec3 s
   float inA = halfSize.x - abs(dot(hit, sideA));
   float inB = halfSize.y - abs(dot(hit, sideB));
   float t = clamp(min(inA, inB) / softM + 0.5, 0.0, 1.0);
-  return t * t * (3.0 - 2.0 * t);
+  float whole = t * t * (3.0 - 2.0 * t);
+  // What hangs across the opening lets the light through in gaps (splitShareAt in ./inside.ts): split is the way
+  // across and the gaps' spacing (0: no gaps), gap the gap's width, its soft edge, its wander and the wander's length.
+  if (split.w <= 0.0) return whole;
+  // The gaps are counted from where the middle of the light meets the face.
+  vec3 middle = from + along * (dot(faceAt - from, faceOut) / dot(along, faceOut)) - faceAt;
+  float across = dot(hit - middle, split.xyz);
+  float s = (across + gap.z * sin(6.283185307179586 * across / gap.w)) / split.w;
+  float g = clamp((gap.x * 0.5 - abs(fract(s + 0.5) - 0.5) * split.w) / gap.y + 0.5, 0.0, 1.0);
+  return whole * g * g * (3.0 - 2.0 * g);
 }
 `;
 
@@ -163,6 +184,8 @@ uniform vec3 uSideA[${Math.max(shafts, 1)}];
 uniform vec3 uSideB[${Math.max(shafts, 1)}];
 uniform vec2 uHalf[${Math.max(shafts, 1)}];
 uniform vec2 uCone[${Math.max(shafts, 1)}];
+uniform vec4 uSplit[${Math.max(shafts, 1)}];
+uniform vec4 uGap[${Math.max(shafts, 1)}];
 uniform vec3 uLight[${Math.max(shafts, 1)}];
 out vec4 outColor;
 const int STEPS = ${steps};
@@ -206,7 +229,7 @@ void main() {
     float n = texture(tNoise, p * uNoiseScale + uDrift * uTime).r;
     float dens = (uMist.x + uMist.y * exp(-max(p.y - uMist.w, 0.0) / uMist.z)) * (uNoise.x + uNoise.y * n);
     vec3 S = uAmbient;
-    for (int k = 0; k < SHAFTS; k++) S += uLight[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM);
+    for (int k = 0; k < SHAFTS; k++) S += uLight[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, uSplit[k], uGap[k]);
     float a = exp(-dens * stepLen);
     L += T * S * (1.0 - a);
     T *= a;
@@ -253,6 +276,8 @@ uniform vec3 uSideB;
 uniform vec2 uHalf;
 uniform vec2 uCone;
 uniform float uSoftM;
+uniform vec4 uSplit;
+uniform vec4 uGap;
 varying float vLight;
 ${BEAM_SHARE}
 void main() {
@@ -264,7 +289,7 @@ void main() {
   gl_PointSize = max(px, 1.0);
   // A speck smaller than a pixel is drawn a pixel wide and as much dimmer as it is smaller.
   float cover = min(px, 1.0);
-  vLight = beamShare(p, uFrom, uAlong, uFaceAt, uFaceOut, uSideA, uSideB, uHalf, uCone, uSoftM) * cover * cover;
+  vLight = beamShare(p, uFrom, uAlong, uFaceAt, uFaceOut, uSideA, uSideB, uHalf, uCone, uSoftM, uSplit, uGap) * cover * cover;
 }
 `;
 
@@ -389,6 +414,7 @@ export class InsideAir {
       uSideA: { value: list((b) => vec(b.face ? b.face.sideA : none), vec(none)) }, uSideB: { value: list((b) => vec(b.face ? b.face.sideB : none), vec(none)) },
       uHalf: { value: list((b) => new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : -1), new THREE.Vector2(-1, -1)) },
       uCone: { value: list((b) => new THREE.Vector2(b.cone[0], b.cone[1]), new THREE.Vector2(0, 1)) },
+      uSplit: { value: list((b) => splitOf(b), new THREE.Vector4(0, 0, 0, 0)) }, uGap: { value: list((b) => gapOf(b), new THREE.Vector4(0, 1, 0, 1)) },
       // Air that sent a shaft's light to all sides alike would give a share of one in the whole sphere. Mist does not:
       // its drops send most of the light on along its way and to the sides near it, so a beam seen across the room
       // stands bright against the haze beside it. `inside.shaftMistTimes` is that gain, for the shafts alone; the
@@ -418,7 +444,7 @@ export class InsideAir {
           uFrom: { value: vec(b.from) }, uAlong: { value: vec(b.along) }, uFaceAt: { value: vec(b.face ? b.face.at : none) }, uFaceOut: { value: vec(b.face ? b.face.out : none) },
           uSideA: { value: vec(b.face ? b.face.sideA : none) }, uSideB: { value: vec(b.face ? b.face.sideB : none) },
           uHalf: { value: new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : -1) }, uCone: { value: new THREE.Vector2(b.cone[0], b.cone[1]) },
-          uSoftM: { value: n.shaftEdgeSoftM },
+          uSoftM: { value: n.shaftEdgeSoftM }, uSplit: { value: splitOf(b) }, uGap: { value: gapOf(b) },
           // A speck gives the light back to all sides as a plain surface does, `dust.brightness` of it.
           uColour: { value: vec(lightOf(shaft), look.dust.brightness / Math.PI) },
         },

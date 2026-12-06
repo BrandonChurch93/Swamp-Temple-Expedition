@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
-import { InsideLook, cutOf, shaftsOf } from '../../src/world/inside.ts';
+import { InsideLook, cutOf, shaftsOf, splitShareAt } from '../../src/world/inside.ts';
 import { LIGHT_VIEW } from '../../src/world/outside.ts';
 import { readLook } from '../../src/world/look.ts';
 
@@ -234,18 +234,25 @@ describe('the lights of the inside', () => {
           const deep = reach > 0 ? Math.min(inA, inB) : -Infinity;
           const share = cut!.share[j * cut!.cells + k];
           const slack = 1e-6;
+          // Where the look file lays gaps across this opening (`inside.shaftSplitByFire`), what passes inside its
+          // edges is the gap's share at that place of the face, counted from where the middle of the light meets the
+          // face and worked out here; with no row it is the whole light.
+          const toFace = (opening.face - from[opening.out]) / s.along[opening.out];
+          const gaps = s.split ? splitShareAt(s.split, [0, 1, 2].reduce((sum, c) => sum + (ray[c] * reach - s.along[c] * toFace) * s.split!.across[c], 0)) : 1;
           if (deep > n.shaftEdgeSoftM / 2 + slack) {
-            expect(share).toBe(255);
-            whole += 1;
-            wholeAcross[0].add(k);
-            wholeAcross[1].add(j);
+            expect(share).toBe(Math.round(255 * gaps));
+            if (share === 255) {
+              whole += 1;
+              wholeAcross[0].add(k);
+              wholeAcross[1].add(j);
+            }
           } else if (deep < -n.shaftEdgeSoftM / 2 - slack) {
             expect(share).toBe(0);
             none += 1;
           } else if (Math.abs(deep) > slack) {
             between += 1;
             // Across the edge the light fades: more than half inside the opening's edge, less than half outside it.
-            if (deep > 0.05 * n.shaftEdgeSoftM) expect(share).toBeGreaterThan(127);
+            if (deep > 0.05 * n.shaftEdgeSoftM && gaps === 1) expect(share).toBeGreaterThan(127);
             if (deep < -0.05 * n.shaftEdgeSoftM) expect(share).toBeLessThan(128);
           }
         }
@@ -254,14 +261,25 @@ describe('the lights of the inside', () => {
       expect(none).toBeGreaterThan(whole);
       expect(between).toBeGreaterThan(0);
       shapes.add(`${wholeAcross[0].size} by ${wholeAcross[1].size}`);
-      // The light that passes the middle of that face passes whole.
+      // The light that passes the middle of that face passes whole. Where gaps lie across the opening
+      // (`inside.shaftSplitByFire`) one gap holds the middle of the light, and it is that place of the face which
+      // passes whole: where the light's own middle line meets the face.
       const middle = [0, 0, 0];
       middle[opening.out] = opening.face;
       middle[opening.sides[0]] = opening.centre[opening.sides[0]];
       middle[opening.sides[1]] = opening.centre[opening.sides[1]];
+      if (s.split) {
+        const toFace = (opening.face - from[opening.out]) / s.along[opening.out];
+        for (const c of opening.sides) middle[c] = from[c] + s.along[c] * toFace;
+        expect(Math.abs(middle[opening.sides[0]] - opening.centre[opening.sides[0]])).toBeLessThan(opening.size[opening.sides[0]] / 2);
+        expect(Math.abs(middle[opening.sides[1]] - opening.centre[opening.sides[1]])).toBeLessThan(opening.size[opening.sides[1]] / 2);
+      }
       const seen = new THREE.Vector3(middle[0], middle[1], middle[2]).project(camera);
       const cell = (v: number) => Math.min(cut!.cells - 1, Math.max(0, Math.floor((v + 1) / 2 * cut!.cells)));
-      expect(cut!.share[cell(seen.y) * cut!.cells + cell(seen.x)]).toBe(255);
+      // A gap is narrower than a few cells of the sheet and its edge is soft: the cell that holds the gap's middle
+      // passes more than half; an opening with no gaps passes whole there.
+      if (s.split) expect(cut!.share[cell(seen.y) * cut!.cells + cell(seen.x)]).toBeGreaterThan(127);
+      else expect(cut!.share[cell(seen.y) * cut!.cells + cell(seen.x)]).toBe(255);
     }
     expect(cutOnes).toBeGreaterThan(0);
     // The openings of this world are not all of one shape seen from their lights, and the sheets are not either.
@@ -396,6 +414,108 @@ describe('the lights of the inside', () => {
       expect(at).toBeGreaterThan(area.bounds.min[k]);
       expect(at).toBeLessThan(area.bounds.max[k]);
     }
+  });
+
+  it('lets the light of the log run\'s hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead\'s note n3043: the log run\'s shaft beside S06)', () => {
+    const shafts = shaftsOf(layout, n);
+    const table = lookFile.inside.shaftSplitByFire as Record<string, Record<string, unknown> | string>;
+    const rows = Object.keys(table).filter((k) => k !== 'note');
+    expect(Object.keys(n.shaftSplitByFire).sort()).toEqual([...rows].sort());
+    const logRun = layout.areas.find((a) => a.unit === views['logrun.test'].unit)!;
+    const beam = shafts.find((s) => s.area === String(logRun.id))!;
+    expect(rows).toContain(beam.name);
+    for (const s of shafts) expect(s.split !== undefined, s.name).toBe(rows.includes(s.name));
+    const split = beam.split!;
+    const row = table[beam.name] as { across: number[]; everyM: number; passM: number; softM: number; wanderM: number; wanderEveryM: number };
+    expect([split.everyM, split.passM, split.softM, split.wanderM, split.wanderEveryM]).toEqual([row.everyM, row.passM, row.softM, row.wanderM, row.wanderEveryM]);
+    // The gaps follow one another across the passage, in the face of the hole: a unit way, none of it through the roof.
+    const o = openingOf(fires.find((f) => f.fire.name === beam.name)!, beam.along)!;
+    expect(length(split.across)).toBeCloseTo(1, 12);
+    expect(split.across[o.out]).toBe(0);
+    expect(Math.abs(split.across[0])).toBeGreaterThan(Math.abs(split.across[2]));
+    // One gap lies at the hole's middle, where the middle of the light passes; half a gap's width from a gap's middle
+    // half the light passes; the edge fades over its own length and is no knife's edge and no blur wider than the gap.
+    const even = { ...split, wanderM: 0 };
+    expect(splitShareAt(even, 0)).toBe(1);
+    expect(splitShareAt(even, split.everyM)).toBeCloseTo(1, 9);
+    expect(splitShareAt(even, split.everyM / 2)).toBe(0);
+    expect(splitShareAt(even, split.passM / 2)).toBeCloseTo(0.5, 9);
+    expect(splitShareAt(even, -split.passM / 2)).toBeCloseTo(0.5, 9);
+    expect(splitShareAt(even, split.passM / 2 - split.softM / 4)).toBeCloseTo(0.75 * 0.75 * (3 - 1.5), 9);
+    expect(split.softM).toBeGreaterThan(0.01);
+    expect(split.softM).toBeLessThan(split.passM);
+    // Walked across the hole's whole width: several rays, four at the least and no comb of a dozen; most of the
+    // width is closed, yet more than a tenth of the light comes in; and no two gaps lie alike (the wander).
+    const width = o.size[split.across.indexOf(Math.max(...split.across.map(Math.abs)))];
+    const steps = 4000;
+    let passed = 0;
+    const middles: number[] = [];
+    let entered: number | null = null;
+    for (let k = 0; k <= steps; k += 1) {
+      const a = (k / steps - 0.5) * width;
+      const share = splitShareAt(split, a);
+      expect(share).toBeGreaterThanOrEqual(0);
+      expect(share).toBeLessThanOrEqual(1);
+      passed += share / (steps + 1);
+      if (share >= 0.5 && entered === null) entered = a;
+      if (share < 0.5 && entered !== null) {
+        middles.push((entered + a) / 2);
+        entered = null;
+      }
+    }
+    expect(middles.length).toBeGreaterThanOrEqual(4);
+    expect(middles.length).toBeLessThanOrEqual(10);
+    expect(passed).toBeGreaterThan(0.1);
+    expect(passed).toBeLessThan(0.45);
+    const ways = middles.slice(1).map((m, k) => m - middles[k]);
+    expect(Math.max(...ways) - Math.min(...ways)).toBeGreaterThan(0.05 * split.everyM);
+    expect(split.wanderM).toBeLessThan(split.everyM / 2);
+    // The sheet the lamp is laid through holds the gaps: along the middle row of the hole it is whole in a gap and
+    // closed between two, where the same shaft with an empty table is whole all the way.
+    const count = (s: (typeof shafts)[number]) => {
+      const cut = cutOf(s, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells)!;
+      let open = 0;
+      let shut = 0;
+      for (const b of cut.share) {
+        if (b === 255) open += 1;
+        if (b === 0) shut += 1;
+      }
+      return { open, shut, cut };
+    };
+    const whole = shaftsOf(layout, { ...n, shaftSplitByFire: {} }).find((s) => s.name === beam.name)!;
+    expect(whole.split).toBeUndefined();
+    const split0 = count(beam);
+    const whole0 = count(whole);
+    expect(split0.cut.angle).toBe(whole0.cut.angle);
+    expect(split0.open).toBeGreaterThan(0);
+    expect(split0.open).toBeLessThan(whole0.open * 0.5);
+    expect(split0.shut).toBeGreaterThan(whole0.shut);
+    for (let k = 0; k < whole0.cut.share.length; k += 1) expect(split0.cut.share[k]).toBeLessThanOrEqual(whole0.cut.share[k]);
+    // An empty table changes nothing: every other shaft's sheet is the same with it, byte for byte.
+    const bare = shaftsOf(layout, { ...n, shaftSplitByFire: {} });
+    for (const [k, s] of shafts.entries()) {
+      if (s.name === beam.name) continue;
+      expect(bare[k]).toEqual(s);
+      const a = cutOf(s, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
+      const b = cutOf(bare[k], n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
+      expect(a === null ? null : Array.from(a.share)).toEqual(b === null ? null : Array.from(b.share));
+    }
+    // Loud failures: a name the layout lacks, a shaft in no opening, a way through the roof, and rows that are no gaps.
+    const noOpening = shafts.find((s) => !s.opening);
+    expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { 'no such hole': split } })).toThrow(/no such hole/);
+    if (noOpening) expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { [noOpening.name]: split } })).toThrow(/lies in no opening/);
+    const through: [number, number, number] = [0, 0, 0];
+    through[o.out] = 1;
+    expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { [beam.name]: { ...split, across: through } } })).toThrow(/leaves the face/);
+    const withRow = (change: Record<string, unknown>) => ({ ...lookFile, inside: { ...lookFile.inside, shaftSplitByFire: { ...table, [beam.name]: { ...(table[beam.name] as object), ...change } } } });
+    const areaIds = layout.areas.map((a) => String(a.id));
+    expect(() => readLook(withRow({ passM: row.everyM * 1.5 }), config.look.lightGroups, areaIds)).toThrow(/a gap/);
+    expect(() => readLook(withRow({ passM: 0 }), config.look.lightGroups, areaIds)).toThrow(/a gap/);
+    expect(() => readLook(withRow({ everyM: 0 }), config.look.lightGroups, areaIds)).toThrow(/a gap/);
+    expect(() => readLook(withRow({ softM: 0 }), config.look.lightGroups, areaIds)).toThrow(/soft/);
+    expect(() => readLook(withRow({ wanderM: -0.1 }), config.look.lightGroups, areaIds)).toThrow(/wander/);
+    expect(() => readLook(withRow({ wanderEveryM: 0 }), config.look.lightGroups, areaIds)).toThrow(/wander/);
+    expect(() => readLook(withRow({ across: [0, 0, 0] }), config.look.lightGroups, areaIds)).toThrow(/no length/);
   });
 
   it('gives the log run one pale gold shaft from the hole in its roof, slanting down to the walker\'s right onto the paving, spread below the hole and seen in the passage\'s haze (the lead\'s note n2990, point 3, beside S06)', () => {
