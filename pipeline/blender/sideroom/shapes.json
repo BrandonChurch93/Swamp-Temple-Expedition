@@ -1089,10 +1089,10 @@
      0.9
     ],
     "eyeWide": [
-     0.25,
-     0.25
+     0.27,
+     0.27
     ],
-    "eye01": 0.42,
+    "eye01": 0.5,
     "noseAt": [
      0,
      -0.44,
@@ -1404,8 +1404,8 @@
    },
    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S11: `the skeleton's jacket and trousers are a lumpy pale sack with thick soft limbs, where S11's is a jacket over thin limbs`): the jacket narrower across the shoulders and the chest (`body.rings`: half its width at the shoulders 0.19 to 0.162 on a trunk 0.36 m long), the sleeves and the trouser legs thinner (`sleeveM` 0.05 to 0.042, `trouserM` 0.058 to 0.05). The joints stay where they were; nothing comes nearer to the walker's way.",
    "boneStain": {
-    "base": 0.72,
-    "dark": 0.4,
+    "base": 0.6,
+    "dark": 0.5,
     "scaleM": 0.045,
     "from01": 0.42,
     "edge01": 0.3,

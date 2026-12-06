@@ -56,7 +56,7 @@ def relief(u, v, P):
     """A carved head as a relief on a wall: how far it stands out at a point of its box's face, as a share of the box's depth,
     how open its skin lies there (the look's blue mask), and whether the point belongs to the head at all.
     u: across, -1 to 1; v: up, -1 to 1. A bald head: brow, closed eyes in their hollows, a broad nose, cheeks, lips, the mouth, the chin, the ears."""
-    a = abs(u); e = outline(u, v, P); on = clamp(e * 8.0)
+    a = abs(u); e = outline(u, v, P); on = clamp(e * P.get('edgeOn', 8.0))   # `edgeOn` (take 30): how soon inside the outline the features stand whole; a lower number lets them fade over a wider band, so that no crease runs along a whole head's jaw
     d = P['dome01'] * math.sqrt(e)
     brow = P['brow01'] * bell(v - 0.24, P.get('browTall01', 0.07)) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - P.get('browWide01', 0.5)), 0.12)   # `browWide01` (take 27): where the ridge begins to end toward the temple; `browTall01` (take 26): how tall the ridge is; a taller, lower one is a brow, a short high one sits on the head like a cap's edge
     socket = bell(a - 0.31, 0.16) * bell(v - 0.11, 0.085); lid = P['lid01'] * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10, P.get('lidTall01', 0.04)) - P.get('seam01', 0.0) * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10 + P.get('seamDown01', 0.0), P.get('seamTall01', 0.02))   # a shut eye: the lid's bulge over the ball, and (take 23) the seam where the two lids meet, cut under its middle
@@ -283,10 +283,15 @@ def things():
             F = [q for q in F if any(sgn * (V[k][ax] - base) > 1e-6 for k in q)]   # what lies wholly in the wall is not drawn
             NK = WH.get('neck')
             if NK:   # the neck: from inside the head, under its middle, down and back into the wall, as S09's necks go; no stump under the chin
-                base_v = len(sh.v); top = [c0[k] + fw_[k] * NK['frontM'] for k in range(3)]; top[1] = cv - b_ * NK['from01']
+                base_v = len(sh.v); base_f = len(sh.f); top = [c0[k] + fw_[k] * NK['frontM'] for k in range(3)]; top[1] = cv - b_ * NK['from01']
                 end_ = list(c0); end_[ax] = base - sgn * NK['intoM']; end_[1] = cv - b_ - NK['longM']; mid_ = [(top[k] + end_[k]) / 2 for k in range(3)]
-                taper(sh, [tuple(top), tuple(mid_), tuple(end_)], [NK['rM'] * NK['in01'], NK['rM'], NK['rM'] * NK['end01']], NK['roughSides'] if rough else NK['sides'], mask=(clamp(K['moss01'] * 0.6), K['wet01'], 1.0))
+                if 'rings' in NK:   # take 30 (S09): the neck in many rings, so that what of it lies in the wall falls away ring by ring and half a round neck stands on the wall; shut at its lower end; its tone a share of the stone's own under the head (it stands in the head's shade)
+                    nr = NK['roughRings'] if rough else NK['rings']; path = [tuple(top[k] + (end_[k] - top[k]) * i_ / nr for k in range(3)) for i_ in range(nr + 1)] + [tuple(end_)]
+                    rad = [NK['rM'] * (NK['in01'] + (NK['end01'] - NK['in01']) * i_ / nr) for i_ in range(nr + 1)] + [0.004]
+                    taper(sh, path, rad, NK['roughSides'] if rough else NK['sides'], mask=(clamp(K['moss01'] * 0.6), K['wet01'], NK.get('open01', 1.0)), tone=(sh.tone_at(tuple(top)) if sh.tone_at else 1.0) * NK['tone01'] if 'tone01' in NK else None)
+                else: taper(sh, [tuple(top), tuple(mid_), tuple(end_)], [NK['rM'] * NK['in01'], NK['rM'], NK['rM'] * NK['end01']], NK['roughSides'] if rough else NK['sides'], mask=(clamp(K['moss01'] * 0.6), K['wet01'], 1.0))
                 for i_ in range(base_v, len(sh.v)): q = held(sh.v[i_]); q[1] = max(q[1], lo[1]); sh.v[i_] = tuple(q)
+                sh.f[base_f:] = [q for q in sh.f[base_f:] if sum(sgn * (sh.v[k][ax] - base) for k in q) / len(q) > NK.get('keepM', 0.012)]   # take 30: what of the neck lies wholly in the wall is not drawn (it lay flat on the wall's face as a pale band)
         else:
             at_uv = lambda i, j: (-1 + 2 * i / nu, -1 + 2 * j / nv); IN = [relief(*at_uv(i, j), K)[2] for j in range(nv + 1) for i in range(nu + 1)]
             F = [q for q in ([j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i] for j in range(nv) for i in range(nu)) if any(IN[k] for k in q)]   # beside the head the wall shows
