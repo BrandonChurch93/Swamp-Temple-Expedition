@@ -1,10 +1,10 @@
 # perform_builder: report
 
-Time: 6:50 PM MT, Dec 5, 2026 (from the clock). The limit of 6:55 PM MT (notes n3044, n3045). MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
+Time: 6:56 PM MT, Dec 5, 2026 (from the clock). The report of the limit of 6:55 PM MT (notes n3044, n3045), first laid at 6:50 PM MT and set right once at this time: p3 and its line were wrong (see my slips). MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
-- Branch `agent/perform`, head `dfa33cce`, pushed; a merge of `main` (`d10436e5`, text of the kit alone) over `861d1801`, which holds the code. Below, `861d1801` is the head the runs ran on.
+- Branch `agent/perform`, head `3ee6d59e`, pushed; text and looks alone over `dfa33cce`, a merge of `main` (`d10436e5`, text of the kit alone) over `861d1801`, which holds the code. Below, `861d1801` is the head the runs ran on.
 
 ## Green or red, and by which lines
 
@@ -40,19 +40,17 @@ Time: 6:50 PM MT, Dec 5, 2026 (from the clock). The limit of 6:55 PM MT (notes n
 
 - `p1.jpg`: left, his view at tick 9,896 on batch 42 with the walking look tried there (take `041044ad`), as he passes the place S05 was taken from, the disc in both hands, carried low; right, S05. It shows the deck up the middle, a carved head with pale roots at each side of the foreground, the temple's front in the upper middle with the round door, hung with vines, pale root arms across it; no disc, no hand. Worst fault: the round door stands small and dark in the upper third, half under vines and roots, where the picture has it fill the frame in warm light; of that, mine is that his eyes are 0.58 m over that camera, so the deck fills the lower half.
 - `p2.jpg`: left, the same place before the mend (`60d9f0c1` on batch 42, tick 9,870, take `d49767d4`); right, S05. It shows his look on the way, 7.7 degrees down: deck, the two carved heads, no disc. Worst fault: the temple's front is cut off at the top edge of his frame: he passes the picture's place without a look at it (the fault p1 mends).
-- `p3.jpg`: his look aside at a carved head on the deck, the disc carried low (`60d9f0c1` on batch 42, tick 10,270, take `d49767d4`); no approved picture has this view, so it stands alone. It shows a trunk, flat plates of canopy, pale roots at the left edge. Worst fault: his eyes go over the carved head: only its top stands at the lower edge of his frame.
+- `p3.jpg`: his look at a carved head as he passes it on the deck, the disc carried low, on batch 42 with the walking look tried there (take `041044ad`, tick 10,090; the look runs from tick 10,034 for 103 ticks); no approved picture has this view, so it stands alone. It shows the far right head upright in the middle of his frame, its face toward him, a root over it, trunks and plates of canopy behind, the fallen head at the lower right; no disc, no hand. Worst fault: the canopy behind the head reads as flat dark plates, and the fallen head is paler than all else in his frame; of his look itself I see no fault here.
 
 ## My worst place now, by name
 
-- By a look (p3): the look at a carved head he passes aims over the head. Next on my list.
 - By measure, not by a fresh look: the gate's breath stands 4.0 m from the door where S05's camera stands 12.5 m (S05's own place is served by the walking look now); his look up the flight stands 1.5 m under S04's camera; the crossing's look 2.85 m from S03's camera and 1.53 m under it; the hall of roots 2.19 m off, 1.37 m over, 20 degrees off.
 
 ## What comes next
 
 1. The four on a batch with `861d1801`'s `src/perform` (the tools' newest batch as its base), alone on the machine; its end goes into the next report.
-2. The look at a carved head that goes over the head (p3): measure it, mend it, a look of it.
-3. The value of `carryLowerM` once addendum 016 is in a batch (my ask A below, by my own recommendation).
-4. Then the next worst place of my area beside its approved picture, as named above.
+2. The value of `carryLowerM` once addendum 016 is in a batch (my ask A below, by my own recommendation).
+3. Then the next worst place of my area beside its approved picture, as named above: first his look up the flight, 1.5 m under S04's camera, held beside S04 by a fresh look.
 
 ## Asks, one line each, with my recommendation (n3045, point 2: I go by my recommendation, on my branch, where it can be taken back)
 
@@ -85,6 +83,8 @@ FOR THE BATCH: none
 
 - After my memory was cut again at about 6:33 PM MT I looked at one pair, started a take and a still in the scratch tree and wrote this report's frame before I read the lead's note again, whole (6:34:42 PM). Rule 1 says first.
 - That take and still ran beside the deciding run of `src/perform` (6:33 to 6:39 PM MT); a deciding run runs alone (n2100). Its red was the test's own, not the load's; the run this report's green rests on ran alone.
+
+- This report's first form (6:50 PM MT) showed as p3 a look of tick 10,270 and called it his look at a carved head whose aim goes over the head. Wrong: by the test's own line the look at a carved head of that take ran from tick 9,977 for 149 ticks; tick 10,270 is a later look aside and up, at trunks. I had named the file so without reading the look's ticks. The file under `out/look/` is renamed, p3 is the true look at a carved head now, and the mend I had put next on my list for it is struck: there was no such fault.
 
 ## Disk
 
