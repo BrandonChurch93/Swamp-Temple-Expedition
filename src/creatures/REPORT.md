@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:13 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:23 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:23 AM MT, Dec 6: heartbeat: the alligator's head at full size beside T-F, trial 29 in scratch (the four have not run on this commit)
+
+- In scratch on the bake tree, nothing laid, nothing pushed: I drew the bake's plain render at the sheet's full size (it was half) and laid the head, snout to eye, beside T-F. STATED from that pair, the largest gaps of take 28's head: (1) its hide is the trunk's scales, each a large brick, where the sheet's head has dark plates with a fine pebbling and a pale stippled band along both lips; (2) the snout's tip is a faceted corner with a step at the nostril where the sheet's is a round bulb, and a sharp dark crest stands over the eye where the sheet has a low round brow; (3) the teeth are small white points where the sheet's are larger, uneven and ivory, hanging over the lower lip.
+- Trial 29 so far: the sheet laid 6.5 times finer on the head than on the trunk (2.6 before): the head reads as a dark, finely grained hide, nearer the sheet (STATED). The eye's opening taller (the upper lid opens to 30 degrees where 27 stood) with a thicker rim of lid: an open almond, as the sheet's. A first try at heavier, lower lids read as a shut slit and is dropped.
+- MEASURED by one pair of renders: the eye's ball reads pale in the bake's render because the bright room is mirrored in the glossy ball; with the ball made rough for one render it is dark brown. So the pale eye is the working render's, not the file's colour; on the page the look's row draws the eye.
+- Next: the crest over the eye lower, the snout's tip rounder, the lips' pale band; then the checks (the near files and the whole take on both trees) before any lay.
+- This entry lies under a merge of main (`e821dbad`: the kit's text alone, `kit/PROGRESS.md`).
 ## 5:13 AM MT, Dec 6: my four green alone on the tip with the alligator's take 28 (`765a5429`) (the four have not run on this commit)
 
 - Green by my four, run alone on `765a54297fde6606d1a4186f6090156a317b45af`, 4:47:53 to 5:13:31 AM MT (MEASURED; logs kept aside):
