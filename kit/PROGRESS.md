@@ -237,6 +237,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 5, 2026, 5:20 PM MT: working frames of the limit mail of 5:11 PM MT (causeway and boardwalk take 95, crossing take 96), copies under `out/work/share/s1705/`; unreviewed.
 - Dec 5, 2026, 9:54 PM MT: four working frames from the builders' reports of 8:42 to 8:54 PM MT (idol's eighteenth pass, hall of roots look, spider reared, flooded room take 19), copies under `out/work/share/s2153/`; unopened, unreviewed.
 - Dec 6, 2026, 1:43 AM MT, the status that follows this line: 3 frames from the newest builders' reports on git, attached unopened under their builders' words; preview 04 again.
+- Dec 6, 2026, 5:29 AM MT, the status: two working frames from builders' reports, attached as copies from `out/work/st0530/`, each film tier, a scratch tree: the gate at `gate.test` beside S05 (report of 5:14 AM MT, 1600x450) and the log run at `logrun.test` beside S06 (report of 5:08 AM MT, 2008x560).
 
 ## Clock
 
@@ -930,7 +931,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 244 MB free (MEASURED Dec 6, 4:21 AM MT), under `work.freeDiskGb`.
+- Disk: 173 MB free (MEASURED Dec 6, 5:29 AM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2450,6 +2451,10 @@ none
 - Dec 6, 2026, 4:27 AM MT: Status made, this turn's last message: addendum 016 on main, batch 55 still to merge; first line asks again of the attached pictures; no new picture attached.
 - Dec 6, 2026, 4:31 AM MT: compaction, the three-hundred-and-fifty-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the last line, a status tick pushed, a context block; side UNKNOWN.
 - Dec 6, 2026, 4:34 AM MT: compaction, the three-hundred-and-fifty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line of the cut before, pushed, and a context block; side UNKNOWN.
+- Dec 6, 2026, 5:22 AM MT: compaction, the three-hundred-and-fifty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line of the cut before, pushed, a status sent, a wake-up; side UNKNOWN.
+- Dec 6, 2026, 5:23 AM MT: Room on the disk (addendum 004, rule 10): the package caches of npm, pip, uv, yarn and node-gyp removed, 2 MB freed; 180 MB free now; the planning folders untouched.
+- Dec 6, 2026, 5:29 AM MT: compaction, the three-hundred-and-fifty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line of the cut before, pushed, then room on the disk; side UNKNOWN.
+- Dec 6, 2026, 5:29 AM MT: Status made: the clock ticked; first line asks of the planning folders, the disk at 173 MB; two builders' frames of 5:08 and 5:14 AM attached, opened by the lead.
 
 ## From planning (Dec 1, 2026)
 
