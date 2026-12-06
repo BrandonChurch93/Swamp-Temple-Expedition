@@ -70,8 +70,9 @@ def root(sh, rng, S, T, r0, r1, fall, hang, R_, key):
     ds = R_['stepM']; S, T = Vector(S), Vector(T); flat = Vector((T.x - S.x, 0, T.z - S.z)); L = flat.length; side = Vector((-flat.z, 0, flat.x)).normalized()
     bow = rng.uniform(*R_['bowM']) * rng.choice((-1, 1)); kk = rng.random() * 99; n = max(8, int(L / ds))
     pts, rad = [], []; y = S.y; low = FLOOR_Y + R_['endAboveFloorM']
+    Kn = R_.get('kinks')  # short bends on top of the long wander (take 6: the roots read straight as rafters)
     for i in range(n + 1):
-        t = i / n; p = S.lerp(T, t) + side * (bow * 4 * t * (1 - t) + R_['wanderM'] * nz(kk, t * L * 0.9, 0) * math.sin(math.pi * t))
+        t = i / n; p = S.lerp(T, t) + side * (bow * 4 * t * (1 - t) + R_['wanderM'] * nz(kk, t * L * 0.9, 0) * math.sin(math.pi * t) + (Kn['m'] * nz(kk + 5, t * L * Kn['perM'], 2) * math.sin(math.pi * t) if Kn else 0.0))
         r = r0 + (r1 - r0) * t ** 0.8
         ground = top_at(p.x, p.z, r) - R_['sunkOfRadius'] * r
         y = S.y if i == 0 else max(ground, y - fall * (Vector((p.x, 0, p.z)) - Vector((pts[-1].x, 0, pts[-1].z))).length)

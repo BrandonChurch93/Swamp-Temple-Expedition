@@ -341,15 +341,16 @@
     1.0
    ],
    "bareMoss": [
-    0.4,
-    0.9
+    0.55,
+    1.0
    ],
    "patchPerM": 1.6,
-   "patchOver": 0.7,
-   "stain": {"deep": [0.15, 0.85], "perM": 1.1},
+   "patchOver": 0.6,
+   "stain": {"deep": [0.55, 1.0], "perM": 1.1},
+   "stain98Note": "Take 98 (take 97 beside LOOK: the boards still pale in the sun, the moss a dark speckle seen only from near): stain deep 0.15, 0.85 to 0.55, 1.0; bareMoss 0.4, 0.9 to 0.55, 1.0; patchOver 0.7 to 0.6; wet 0.6, 1.0 to 0.85, 1.0. Not run when this was written.",
    "stainNote": "Take 97 (the lead's note n3044 of Dec 5, 2026, 5:11 PM MT: \"Boardwalk look: planks too clean\"; beside LOOK the boards are dark, wet and green with moss over most of their length). stain: the face of a board reads dark in broad blotches, by the points' blue (deep: from, to; perM: how many blotches to the metre). bareMoss 0.08, 0.4 to 0.4, 0.9 and patchOver 0.82 to 0.7: moss on the face between the seams, not in the seams alone. Working numbers, tuned by takes. Not run when this was written.",
    "wet": [
-    0.6,
+    0.85,
     1.0
    ],
    "seamWet": 0.9,
