@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:37 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:44 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:44 AM MT, Dec 6: the alligator's head, take 29, laid and pushed: a drawing alone, MEASURED (the four have not run on this commit)
+
+- Laid and pushed as `3f50d069e7d443e00c90c4ce123f14f8a5997023` (5:43:46 AM MT; on my own recommendation, the lead's note n3045, point 2; one revert takes it back): `public/models/alligator/alligator.glb` (1,340,296 bytes, sha256 `4b72fb0609ac8251fad87d055151073e743a9c329c7c8548d144d8d8f4c89bd6`; two bakes at these numbers gave this same file), its record, its row in `ASSETS.md` and its recipe. From the bake branch `1e4df573` (never merged). No number of the config and no test changed. No bound of a test changed.
+- IT DOES NOT MOVE THE PERFORMER'S WHOLE TAKE. MEASURED on the lay before its push, alone on the machine (5:37:11 to 5:43:21 AM MT): on my tree 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4`; on the batch's tree (the tools' batch 53 with my files) 39,238 ticks, sum `1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005`; each as without it; the performer's whole test there "Tests 90 passed (90)". Before that: `npx tsc --noEmit -p .` exit 0; the alligator's seven near files "Test Files  7 passed (7)", "Tests  47 passed (47)"; `npm run build` exit 0.
+- What it is, beside the design sheet `T-F` in the bake's plain render at the sheet's full size (no water, no look): the head's hide 6.5 times finer than the trunk's (2.6 before), dark and finely grained where scales the size of bricks stood; the upper jaw near black, the lower jaw tan, a paler band in the points' tone and tint along the line of the mouth; the eye's opening a taller almond in a wider rim of lid; the lower jaw's tip nearer the snout's tip.
+- Its three largest gaps beside `T-F`, STATED by my own eye on that pair: (1) the snout from the side: a faceted block at the tip with a pale facet under it and a hard-edged step up to the eye, where the sheet's top line runs in one soft curve from a round nostril pad to the brow; (2) the teeth: a few small white points, where the sheet's are larger, uneven and ivory and hang over the lower lip; (3) the hide's grain: fine even rows, like cloth, where the sheet's upper jaw is pebbled and stippled with tan along the lip; the band I wrote is faint on the upper lip in the render. In that render the eye's ball reads pale because the bright room mirrors in it (MEASURED by one render pair); the page draws it by the look's dark amber row.
+- Next: my four alone on the tip that holds this entry.
 ## 5:37 AM MT, Dec 6: heartbeat: slip 163; the alligator's take 29 on the bake branch, its lay under check (the four have not run on this commit)
 
 - Slip 163, said plainly: after my memory was cut at about 5:34 AM MT I went on before the reread. On the bake tree I set the working picture's size back, added the notes of take 29 to the bake's file, baked the record twice, committed and pushed the bake branch (`1e4df573`, never merged); in my work tree I laid take 29 without a commit and began its near checks. No push to `agent/creatures`, no mail, no picture viewed. The reread was done at 5:36 AM MT: the brief's sum holds, and no note is newer than n3045.
