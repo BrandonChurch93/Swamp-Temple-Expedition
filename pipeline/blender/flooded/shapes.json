@@ -998,23 +998,23 @@
       "noseUnder01": 0.08,
       "brow01": 0.14,
       "browWide01": 0.36,
-      "socket01": 0.14,
+      "socket01": 0.22,
       "cheek01": 0.06,
       "eyes": {
        "tall": 1.25,
-       "wide01": 0.17,
-       "open01": 0.095,
-       "ball01": 0.18,
-       "lid01": 0.0,
-       "ring01": 0.06,
+       "wide01": 0.12,
+       "open01": 0.055,
+       "ball01": 0.2,
+       "lid01": 0.1,
+       "ring01": 0.0,
        "ringAt01": 0.105,
        "ringWide01": 0.05,
-       "pupil01": 0.16,
+       "pupil01": 0.05,
        "pupilWide01": 0.035,
-       "rim01": 0.08,
+       "rim01": 0.05,
        "rimAt": 1.3,
        "rimWide": 0.3,
-       "groove01": 0.04,
+       "groove01": 0.05,
        "grooveAt": 0.95,
        "grooveWide": 0.25
       },
@@ -1036,9 +1036,11 @@
        "M": 0.02,
        "shade01": 0.4,
        "pale01": 0.25
-      }
+      },
+      "cutM": 0.004
      },
-     "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 2 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the far head is a small dark mottled mask with two large dark hollows for eyes, like a skull`): the fine mottle of its tone fainter and its patches' edge softer (`tone.M` 0.18 to 0.08, `blotchEdge01` 0.06 to 0.2); the pupil half as wide and the ring round it shallower (`eyes.pupilWide01` 0.07 to 0.035, `ring01` 0.1 to 0.06), so that an eye is a ball with a small dark middle and no hollow; 160 by 160 cuts (130 by 110); the near head's `carve` on it too, and its `edgeOn` 3. It keeps to its box."
+     "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 2 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the far head is a small dark mottled mask with two large dark hollows for eyes, like a skull`): the fine mottle of its tone fainter and its patches' edge softer (`tone.M` 0.18 to 0.08, `blotchEdge01` 0.06 to 0.2); the pupil half as wide and the ring round it shallower (`eyes.pupilWide01` 0.07 to 0.035, `ring01` 0.1 to 0.06), so that an eye is a ball with a small dark middle and no hollow; 160 by 160 cuts (130 by 110); the near head's `carve` on it too, and its `edgeOn` 3. It keeps to its box.",
+     "take33Note": "Take 33 (Dec 6, 2026, text before a look; gap 2 of the page's still of take 31 beside S09: `the far head is a small dark mask with two wide ringed eyes that stare, like a doll's, over the water`): its eyes smaller, between lids, with no ring and a faint pupil (`eyes.wide01` 0.17 to 0.12, `open01` 0.095 to 0.055, `lid01` 0 to 0.1, `ring01` 0.06 to 0, `pupil01` 0.16 to 0.05, `rim01` 0.08 to 0.05); they stay open (the lead's note n3010, point 5). Its sockets deeper (`socket01` 0.14 to 0.22), so that the eyes lie in shade as S09's do; the near head's `carve.cutM` 0.004. It keeps to its box."
     },
     "tall01": 0.75,
     "up01": -1.0,
