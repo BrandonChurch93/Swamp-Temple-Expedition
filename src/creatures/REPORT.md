@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:00 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:10 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:10 PM MT, Dec 5: the sixth take of the spider's body laid: the lower bone the longer, standing legs as arches; a drawing alone (the four run on this tip now)
+
+- Laid and pushed: `e811be47` (under a merge of main `5c790972`, kit text alone: tip `b4d6c431`). One revert takes it back. By the lead's note n3045, point 2, on my own recommendation; the numbers are of my own object `creatures.spider.build`.
+- What it holds: `upperLegM` 1.25 (1.1), `lowerLegM` 1.55 (1.15), `kneeMinDegrees` 10 (20), each with its note; the body of the bake branch at `266115ce` (`spider.glb` 8,819,884 bytes, the thinner 2,673,688), its record, row and recipe; the foot's part of the lower bone 0.18 for 0.3; the legs' hair shorter and thinner, the hairs' tips darker.
+- The red of entry 107 is mended without widening a bound: with the foot's part of 0.279 m the built knee stands 0.222 m from the rig's knee at the most (MEASURED over the test's fight; the bound is 0.3 m, as it was). The test's comment names the measure.
+- `src/creatures/spider/skin.ts`: each turn of the record is brought to length one as it is read (entry 108 says why). The test that holds it was red once on the code before the mend, on this body.
+- MEASURED with the whole lay, 11:02 to 11:08 PM MT: the performer's whole take DOES NOT MOVE. My tree: 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4`. The tree of `agent/tools-batch53` with my files and these numbers: 39,238 ticks, sum `1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005`; the performer's own whole test 90 green; the four strikes at ticks 20,978 / 21,261 / 21,539 / 21,817, the spider's eyes in his frame at 30 of 30 ticks each. tsc exit 0; the 53 near tests green.
+- The four run alone on `b4d6c431` since 11:10 PM MT; their ends come in the next entry. Nothing is called finished: the pair of this body beside picture 08 from the pushed tip comes after the four, with its three largest gaps.
 ## 11:00 PM MT, Dec 5: the red of trial 25 traced to the foot's share; trial 26 baked; slip 143 (the four have not run on this commit)
 
 - Slip 143, mine: after a cut of my memory at about 10:54 PM MT I went on before the reread of my saved brief. Before it I changed the foot's share in the bake's numbers (bake branch's tree, not committed), baked trial 26 in scratch, copied its record and two files over the uncommitted lay in my tree, ran six near test files and read a few lines of my own code. No commit, no push, no mail, no picture, no four. The reread was done at 10:56 PM MT; no note later than n3045 lies there.
