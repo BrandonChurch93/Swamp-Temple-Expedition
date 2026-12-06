@@ -196,7 +196,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "e530b1cd",
+          "commit": "04487d39",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -228,7 +228,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "af8ee45b",
+          "commit": "04487d39",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -588,7 +588,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "dd577ef1",
+          "commit": "04487d39",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -608,7 +608,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "dd577ef1",
+          "commit": "04487d39",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -664,7 +664,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "f83db854",
+          "commit": "04487d39",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -684,7 +684,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "e530b1cd",
+          "commit": "04487d39",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -796,7 +796,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "221d1ff1",
+          "commit": "04487d39",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -846,7 +846,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "dbaf6a6c",
+          "commit": "04487d39",
           "path": "pipeline/blender/heart/stone.py"
         }
       }

@@ -21,9 +21,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 43277,
-   "bytes": 3096628,
-   "sha256": "1cb4cd351c1a2b836bc98e173782f3c245e1fd23148fea4aaf2d742b61423b7c"
+   "triangles": 44075,
+   "bytes": 3125504,
+   "sha256": "c9f40e5ca73803924481ed1e8262c9ed34260b181f00e9094057a72ceecb0362"
   },
   {
    "part": "heart.chamber-wall-run-1",
@@ -211,9 +211,9 @@
    "materials": [
     "fern"
    ],
-   "triangles": 10224,
-   "bytes": 1780588,
-   "sha256": "dcd5535b65cf8d2964ebb50ae71ad7a569c83b745d3e26a187a12fd17e54c385"
+   "triangles": 10056,
+   "bytes": 1751360,
+   "sha256": "cbc50b11b67fdd7c54898b4bf7d3eee4bfc6e53221f7f27fb5f160259576cee1"
   },
   {
    "part": "heart.fluted-pier-near-left",
@@ -231,9 +231,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 5376,
-   "bytes": 197716,
-   "sha256": "05d48e783125a3a5465ad25522316908421e39635485e3d664a78c4a54d13af8"
+   "triangles": 7680,
+   "bytes": 281432,
+   "sha256": "dc2468f95c1a24a7c85968364c81039a44a7abee31d7bab95afb9c5f95be5cdb"
   },
   {
    "part": "heart.giant-tree-of-the-heart-trunk",
@@ -241,9 +241,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 57120,
-   "bytes": 1969848,
-   "sha256": "0eecdc1c8b658288314aa2d9cd1e6d97ec98f76b123996de7a36c577da7ae1fc"
+   "triangles": 81600,
+   "bytes": 2810236,
+   "sha256": "85a06debbc9f33089c5a5b45ed871d7b7b8c25fce5949621123e9e3c926d1d20"
   },
   {
    "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
@@ -265,7 +265,7 @@
    ],
    "triangles": 9144,
    "bytes": 792504,
-   "sha256": "c355f4bdea0fee7106bf82675a02fba9f1ed57329e675dab9585d61be5e1b355"
+   "sha256": "7d862ec2e2a20939f09d25b29098b0bba70025e748fa842fcbed8e47db874e60"
   },
   {
    "part": "heart.passage-landing",
@@ -274,9 +274,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 536,
-   "bytes": 32060,
-   "sha256": "b7f483d98c8cea994bf808475e7b8362a3c8e60c3c8856abdbdd3d84a7d95e8e"
+   "triangles": 532,
+   "bytes": 31700,
+   "sha256": "95a9335b6ac3458a55d8a00b797352db0a84ea08ea70bf9187e516805ebf0649"
   },
   {
    "part": "heart.passage-roof",
@@ -324,9 +324,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 8982,
-   "bytes": 397788,
-   "sha256": "398be86a099a75f2b138da59ca69a23cecc96e8c511086cdaee9dbc1986ac9c3"
+   "triangles": 43608,
+   "bytes": 1657408,
+   "sha256": "cb5b402f1fb8d80510ade377223bb09274a6c8c5fe6c7d850e43f4841c7cce43"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1302,9 +1302,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 1283,
-   "bytes": 93756,
-   "sha256": "d5b70de7c818f9b14bf9fffe44ef15d3820fbe617ecf6e6114de21f999c092b5"
+   "triangles": 1279,
+   "bytes": 93396,
+   "sha256": "dffaaa9dd8e8cbcc046e43ba0038527ea4815db3930d9cc10a810f6e8408176f"
   },
   {
    "part": "heart.thick-root-across-the-altar-front",
@@ -1312,14 +1312,14 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 2232,
-   "bytes": 92328,
-   "sha256": "fba3e75c2013bd2075432ede02fa879be880b7f7e559e3091c9647cc3a569505"
+   "triangles": 2688,
+   "bytes": 108520,
+   "sha256": "dbd9731b30dcfe7657240307b2ef0ec4bcf8c230e196db470e49289b006d798a"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 417060,
+ "triangles": 479548,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1330,14 +1330,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -3.7142,
-    -1.0203,
-    -50.2223
+    -3.801,
+    -1.0454,
+    -50.3925
    ],
    "max": [
     3.7822,
-    -0.4299,
-    -42.3639
+    -0.4795,
+    -42.4226
    ]
   },
   {
@@ -1350,12 +1350,12 @@
    ],
    "min": [
     -2.4014,
-    -1.0195,
+    -1.0405,
     -50.0421
    ],
    "max": [
     2.2922,
-    -0.4951,
+    -0.511,
     -45.5073
    ]
   },
@@ -1387,14 +1387,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.5226,
-    -1.0321,
-    -49.9874
+    -2.4956,
+    -1.0521,
+    -49.9856
    ],
    "max": [
-    2.5294,
+    2.5252,
     3.3803,
-    -45.9312
+    -45.6493
    ]
   },
   {
@@ -1438,23 +1438,23 @@
  ],
  "stone": {
   "solids": 32,
-  "blocks": 571,
+  "blocks": 600,
   "leftOpen": [],
-  "paving": 185,
+  "paving": 214,
   "endCut": 4,
   "ruinGone": 21,
   "litter": {
-   "pieces": 5392,
+   "pieces": 5176,
    "leavesAtTheFeet": 0,
-   "twigs": 142,
+   "twigs": 141,
    "heaps": 23,
    "leavesInHeaps": 3428,
    "feet": []
   },
   "ferns": {
-   "ferns": 26,
-   "fronds": 253,
-   "notMade": 2,
+   "ferns": 25,
+   "fronds": 246,
+   "notMade": 3,
    "feet": [
     [
      -1.841,
@@ -1493,72 +1493,68 @@
      -48.287
     ],
     [
-     2.738,
-     -47.892
+     2.461,
+     -47.111
     ],
     [
-     -0.932,
-     -45.736
+     -1.25,
+     -46.105
     ],
     [
-     0.941,
-     -46.146
+     0.666,
+     -45.919
     ],
     [
-     1.459,
-     -46.71
+     2.319,
+     -47.97
     ],
     [
-     1.945,
-     -46.292
+     1.058,
+     -49.43
     ],
     [
-     -1.437,
-     -49.329
+     0.411,
+     -50.213
     ],
     [
-     2.055,
-     -48.996
+     -3.577,
+     -43.862
     ],
     [
-     -1.772,
-     -42.92
+     -3.017,
+     -44.259
     ],
     [
-     -3.478,
-     -44.261
+     2.356,
+     -42.919
     ],
     [
-     1.899,
-     -42.947
+     1.951,
+     -43.195
     ],
     [
-     3.222,
-     -44.016
+     1.239,
+     -46.108
     ],
     [
-     -1.45,
-     -46.063
+     -1.401,
+     -45.626
     ],
     [
-     -1.366,
-     -45.542
+     1.564,
+     -44.375
     ],
     [
-     1.515,
-     -46.034
+     1.544,
+     -45.508
     ],
     [
-     1.178,
-     -43.481
+     -0.81,
+     -42.845
     ],
     [
-     -0.822,
-     -42.8
-    ],
-    [
-     -1.264,
-     -42.956
+     -1.298,
+     -42.937
     ]
    ]
   },
@@ -1631,17 +1627,19 @@
    ]
   },
   "tree": {
-   "sides": 224,
+   "sides": 320,
    "flareRings": 13,
    "trunkRings": 128,
    "lying": 3,
    "roots": {
     "thick": 4,
     "thin": 5,
-    "tried": 17,
+    "tried": 21,
     "longestM": 5.49,
     "forks": 5,
-    "stout": 7
+    "stout": 7,
+    "gripRight": 2,
+    "gripLeft": 2
    }
   },
   "wallGrowth": {
