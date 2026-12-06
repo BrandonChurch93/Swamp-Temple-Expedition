@@ -664,9 +664,9 @@
   },
   "jade": {
    "colour": [
-    0.08,
-    0.105,
-    0.085
+    0.052,
+    0.07,
+    0.06
    ],
    "rough": 0.55,
    "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a dark grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's. After the second view beside T-D: the crust and the greens darker and cooler (the stone stood lighter and more yellow-green than the picture's dark blue-green jade). After the third view: the pale crust lies more on the faces that look up and the brown stains more on those that look down (the layer key up), since the picture's wear follows the form. After the fourth view: the brown a dull earth brown, the crust's rims ragged, black mottling in the green and a fine grey grain over all of it. After the fifth view (the eleventh form beside T-D): the greens duller and greyer (the stone stood a clear emerald where the picture's is a dull grey-green), the veins darker so that they show, the pale crust in fewer, smaller and greyer patches, and the fine grey grain over more of the stone, a thin grainy skin. After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): the crust and every layer cooler, the greens deeper and broader, the pale crust whiter with a harder rim, the brown stains fewer and greyer. After the view of that cooler stone beside T-D (the built stone stood an even emerald with white caps as of snow on its tops; the picture's crust is a soft grey over broad zones, its green duller): the crust under all of it greyer and lighter, the greens duller and on less of the stone, the pale skin greyer, softer at its rim and on the sides too. After the next view beside T-D (the built stone stood pale cream nearly all over, green in the lap alone): the crust under all of it darker again, between the two; the green on more of the stone; the pale skin in more, softer patches on the tops and some on the sides. After the measure of the fourteenth pass beside T-D by code (the built stone's middle stood at 0.413, 0.392, 0.259 of 1 with a middle brightness of 0.359 and a middle saturation of 0.408; the picture's at 0.310, 0.300, 0.253, 0.276 and 0.203): darker, bluer and less strong in colour. After the next measure (0.350, 0.315, 0.217; still more red and less blue than the picture, its zones soft and broad where the picture's are small and crisp): bluer, in smaller zones with harder rims. After the measure of the sixteenth pass beside T-D (0.342, 0.316, 0.232 against the picture's 0.310, 0.300, 0.253: under the heart's warm light still more red and less blue): a little bluer and less red. After the view of the seventeenth pass beside T-D (dark green lay over most of the stone in large soft zones with pale patches on top, as a hide in two tones; the picture's green is a light dull jade, near the pale skin in brightness, and the dark is in thin veins and small flecks alone): the crust lighter. After the measure of that lighter stone beside T-D (0.374, 0.352, 0.262, middle brightness 0.325, middle saturation 0.313, against the picture's 0.310, 0.300, 0.253, 0.276 and 0.203: too light, too yellow under the heart's warm light, its dark marks gone): darker and bluer.",
@@ -710,9 +710,9 @@
     {
      "note": "dark veins of the stone; after the view of the twelfth form beside T-D (its veins are the stone's clearest marks, the built ones hardly showed): broader and stronger After that measure: broader, and on more of the stone.",
      "colour": [
-      0.005,
       0.012,
-      0.009
+      0.03,
+      0.022
      ],
      "perMetre": 12.0,
      "detail": 3.0,
@@ -744,9 +744,9 @@
     {
      "note": "the pale grey chalky skin of the weathered crust, on the faces that look up, so that it lies on the crown, the shoulders and the tops of the limbs as the picture has it; after the view of the twelfth form beside T-D (a soft chalky skin over the tops in broad zones, not small patches with hard rims): broader, its rims soft; after the view of the one stone beside T-D (the built stone read as an even green, the picture's crown, shoulders and the tops of its limbs are pale grey over broad faces): paler, and far more of it on the faces that look up After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): whiter and cooler, its rim harder. After the view of that cooler stone beside T-D (the built stone stood an even emerald with white caps as of snow on its tops; the picture's crust is a soft grey over broad zones, its green duller): greyer, its rim soft again, and some of it on the sides. After the next view beside T-D (the built stone stood pale cream nearly all over, green in the lap alone): more of it, in patches. After the next view (the pale skin lay as one even fade from the crown down, the picture's lies in broad mottled zones with the green between): its place set by the noise first, in broader zones, and only a little by the face's direction. After the measure of the fourteenth pass beside T-D by code (the built stone's middle stood at 0.413, 0.392, 0.259 of 1 with a middle brightness of 0.359 and a middle saturation of 0.408; the picture's at 0.310, 0.300, 0.253, 0.276 and 0.203): darker, bluer and less strong in colour. After the next measure (0.350, 0.315, 0.217; still more red and less blue than the picture, its zones soft and broad where the picture's are small and crisp): bluer, in smaller zones with harder rims. After the measure of the sixteenth pass beside T-D (0.342, 0.316, 0.232 against the picture's 0.310, 0.300, 0.253: under the heart's warm light still more red and less blue): a little bluer and less red. After the view of the seventeenth pass beside T-D (dark green lay over most of the stone in large soft zones with pale patches on top, as a hide in two tones; the picture's green is a light dull jade, near the pale skin in brightness, and the dark is in thin veins and small flecks alone): a little darker, on more of the stone. After the measure of that lighter stone beside T-D (0.374, 0.352, 0.262, middle brightness 0.325, middle saturation 0.313, against the picture's 0.310, 0.300, 0.253, 0.276 and 0.203: too light, too yellow under the heart's warm light, its dark marks gone): darker and bluer. After the view of the eighteenth pass beside T-D (the picture's crown and shoulder are nearly white, the built ones mid grey): paler, and more of it on the faces that look up. After the view of the nineteenth pass beside T-D (the built stone lighter than the picture's in the middle and with no true darks: lum p10/50/90 0.218/0.325/0.518 against 0.144/0.276/0.484; the pale skin lay over the sides too): less of the pale skin off the tops, and bluer under the warm light. After the view of the stone with its height sheet beside T-D (the built stone mid green-grey over most of it, lighter in its darks than the picture: light at the tenth part 0.200 against 0.144; its lichen small dots, the picture's crisp white clusters): the pale skin lighter. After the view of the twentieth pass beside T-D (Dec 5, 2026: the built green a dark moss with blue in it; the picture's patches are a light, clear jade green, and its figure stands in shade where the built one is lit from the front, so that a measure of the two middles had drawn the stone too dark): the pale skin a little greener.",
      "colour": [
-      0.16,
-      0.19,
-      0.17
+      0.11,
+      0.135,
+      0.125
      ],
      "perMetre": 14.0,
      "detail": 7.0,
@@ -761,9 +761,9 @@
     {
      "note": "dark veins of the stone once more, over the pale skin too, thin and many: in the picture they run over green and crust alike and are the stone's clearest marks After the view of the sixteenth pass (they lay on the pale skin as a net of cracks in dried mud): thinner and fainter. After the measure of that lighter stone beside T-D (0.374, 0.352, 0.262, middle brightness 0.325, middle saturation 0.313, against the picture's 0.310, 0.300, 0.253, 0.276 and 0.203: too light, too yellow under the heart's warm light, its dark marks gone): stronger again. After the view of the nineteenth pass beside T-D (the built stone lighter than the picture's in the middle and with no true darks: lum p10/50/90 0.218/0.325/0.518 against 0.144/0.276/0.484; the pale skin lay over the sides too): the thin veins fully dark.",
      "colour": [
-      0.006,
-      0.014,
-      0.013
+      0.03,
+      0.05,
+      0.04
      ],
      "perMetre": 22.0,
      "detail": 4.0,
@@ -774,9 +774,9 @@
     {
      "note": "dark dirt in the creases of the shape (T-D: the lines between arm, thigh and shin are dark and sharp; the built figure's were as light as its planes): by the hollows alone After the view of the nineteenth pass beside T-D (the built stone lighter than the picture's in the middle and with no true darks: lum p10/50/90 0.218/0.325/0.518 against 0.144/0.276/0.484; the pale skin lay over the sides too): more dark in the creases.",
      "colour": [
-      0.03,
+      0.022,
       0.02,
-      0.012
+      0.014
      ],
      "perMetre": 30.0,
      "detail": 4.0,
@@ -879,7 +879,7 @@
    ],
    "high": 0.6,
    "highNote": "How high the bare crust stands in the stone's height sheet, 0 the deepest to 1 the highest (the layers below that name `high` cut into it or stand over it). After the view of the nineteenth pass beside T-D (Dec 5, 2026: the built stone smooth, with a sheen in long stripes; the picture's matt, grained and pitted): the stone gets a height sheet, baked by rule from these layers as its colour is, and the page bends the light by it.",
-   "paleNote": "After the view of the idol beside T-D with the stone's row matt and bare (Dec 6, 2026): the stone stood dark blue-grey with pale patches on it, where the picture's is a pale grey-green stone with darker green mottling, brown earth in its creases and a nearly white crust in small patches. The base is paler and greener, the fine dark mottle covers less, the grain is grey-green and not blue, the dirt in the hollows is brown, the pale skin whiter."
+   "paleNote": "After the view of the idol beside T-D with the stone's row matt and bare (Dec 6, 2026): the stone stood dark blue-grey with pale patches on it, where the picture's is a pale grey-green stone with darker green mottling, brown earth in its creases and a nearly white crust in small patches. The base is paler and greener, the fine dark mottle covers less, the grain is grey-green and not blue, the dirt in the hollows is brown, the pale skin whiter. Then, after the view of that pass beside T-D: the base stood paler and yellower than the picture's, the fine veins read as a net of dark cracks and the earth in the creases red; the base is a third darker and cooler, the fine veins soft, the broad veins dark green, the earth duller."
   },
   "hookIron": {
    "note": "The mooring post's hook (the hands' ask B (b) of Dec 5, 2026, carried on by the lead's note n3030, point B: beside the landing's picture the built hook read pale in the lantern's own light, the picture's is dark forged iron, rust-brown). It wears the look's surface of the lantern's tin by that name and a colour sheet of its own under its file's name, far darker than the lantern's: black forge scale, dull brown rust in patches, a few paler specks. The builder's starting numbers.",
