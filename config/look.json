@@ -882,6 +882,50 @@
         "shade01Note": "The build's starting number, set by the quality team at 7:23 PM MT, Dec 5, 2026, with stills of the causeway beside S04 (view causeway.test, rough tier, 1280 wide, on a scratch tree with the builders' newest shapes; the lead's note n3045 of Dec 5, 2026: the worst fault of one's own part beside its approved picture; the hero builder's measure of 6:23 PM MT: the two far standing heads near black where S04 has them in lit haze); it is tuned by measuring, and every change is logged. The share of the soft light from all round that still reaches the head: whole. LOG 7:23 PM MT, Dec 5: set with the row, after one trial at causeway.test, rough.",
         "easeM": 0.3,
         "easeMNote": "The build's starting number, set by the quality team at 7:23 PM MT, Dec 5, 2026, with stills of the causeway beside S04 (view causeway.test, rough tier, 1280 wide, on a scratch tree with the builders' newest shapes; the lead's note n3045 of Dec 5, 2026: the worst fault of one's own part beside its approved picture; the hero builder's measure of 6:23 PM MT: the two far standing heads near black where S04 has them in lit haze); it is tuned by measuring, and every change is logged. The length beyond the head's box over which the light eases out to none, m. LOG 7:23 PM MT, Dec 5: set with the row, after one trial at causeway.test, rough."
+      },
+      "Left wall": {
+        "surface": "log-run-wall-stone",
+        "surfaceNote": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. The left wall of the log run (the first solid of that name in world/layout.json is the log run's; the row lights only what wears this surface, and only the log run's two walls wear it): the daylight of the roof's hole, come along the wall from the far end, as S06 has the carved rings and the courses read in a raking light. LOG 10:47 PM MT, Dec 5: set with the row's other numbers by stills at logrun.test, rough: the walls 29.0 and 48.4 of 255 (before 26.6 and 36.9; S06 55.2 and 46.7).",
+        "toLight": [
+          0.45,
+          0.5,
+          -0.75
+        ],
+        "toLightNote": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. The way from the wall to the light: up and along the run to the hole in its roof (the layout's fire \"Hole in the roof of the log run\" stands at z -8.7, the camera of S06 before the run's near end), and a little out of the wall, so that the light rakes the face and the carving reads. LOG 10:47 PM MT, Dec 5: set with the row's other numbers by stills at logrun.test, rough: the walls 29.0 and 48.4 of 255 (before 26.6 and 36.9; S06 55.2 and 46.7).",
+        "colour": [
+          1,
+          0.9,
+          0.7
+        ],
+        "colourNote": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. Warm daylight, as the shaft's own; nothing here gives light by itself: it is the hole's daylight thrown along the wall. LOG 10:47 PM MT, Dec 5: set with the row's other numbers by stills at logrun.test, rough: the walls 29.0 and 48.4 of 255 (before 26.6 and 36.9; S06 55.2 and 46.7).",
+        "strength": 1.3,
+        "strengthNote": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. LOG 10:46 PM MT, Dec 5: trials at logrun.test, rough: 2.5 with the row's wet gloss whole read as beaten tin (the right wall 64.2 of 255 over S06's 46.7): refused; 1.3 with wetGloss01 0.25 stands: left wall 29.0, right wall 48.4 (S06 55.2 and 46.7; before 26.6 and 36.9).",
+        "shade01": 1,
+        "shade01Note": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. The whole of it falls off on a face turned from the light, as the heart's passage wall has it. LOG 10:47 PM MT, Dec 5: set with the row's other numbers by stills at logrun.test, rough: the walls 29.0 and 48.4 of 255 (before 26.6 and 36.9; S06 55.2 and 46.7).",
+        "easeM": 0.2,
+        "easeMNote": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. The length beyond the wall's box over which the light eases out, so that no line stands at the wall's end; as the heart's passage wall has it. LOG 10:47 PM MT, Dec 5: set with the row's other numbers by stills at logrun.test, rough: the walls 29.0 and 48.4 of 255 (before 26.6 and 36.9; S06 55.2 and 46.7)."
+      },
+      "Right wall": {
+        "surface": "log-run-wall-stone",
+        "surfaceNote": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. The right wall of the log run (the first solid of that name in world/layout.json is the log run's; the row lights only what wears this surface, and only the log run's two walls wear it): the daylight of the roof's hole, come along the wall from the far end, as S06 has the carved rings and the courses read in a raking light. LOG 10:47 PM MT, Dec 5: set with the row's other numbers by stills at logrun.test, rough: the walls 29.0 and 48.4 of 255 (before 26.6 and 36.9; S06 55.2 and 46.7).",
+        "toLight": [
+          -0.45,
+          0.5,
+          -0.75
+        ],
+        "toLightNote": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. The way from the wall to the light: up and along the run to the hole in its roof (the layout's fire \"Hole in the roof of the log run\" stands at z -8.7, the camera of S06 before the run's near end), and a little out of the wall, so that the light rakes the face and the carving reads. LOG 10:47 PM MT, Dec 5: set with the row's other numbers by stills at logrun.test, rough: the walls 29.0 and 48.4 of 255 (before 26.6 and 36.9; S06 55.2 and 46.7).",
+        "colour": [
+          1,
+          0.9,
+          0.7
+        ],
+        "colourNote": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. Warm daylight, as the shaft's own; nothing here gives light by itself: it is the hole's daylight thrown along the wall. LOG 10:47 PM MT, Dec 5: set with the row's other numbers by stills at logrun.test, rough: the walls 29.0 and 48.4 of 255 (before 26.6 and 36.9; S06 55.2 and 46.7).",
+        "strength": 1.3,
+        "strengthNote": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. LOG 10:46 PM MT, Dec 5: trials at logrun.test, rough: 2.5 with the row's wet gloss whole read as beaten tin (the right wall 64.2 of 255 over S06's 46.7): refused; 1.3 with wetGloss01 0.25 stands: left wall 29.0, right wall 48.4 (S06 55.2 and 46.7; before 26.6 and 36.9).",
+        "shade01": 1,
+        "shade01Note": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. The whole of it falls off on a face turned from the light, as the heart's passage wall has it. LOG 10:47 PM MT, Dec 5: set with the row's other numbers by stills at logrun.test, rough: the walls 29.0 and 48.4 of 255 (before 26.6 and 36.9; S06 55.2 and 46.7).",
+        "easeM": 0.2,
+        "easeMNote": "The build's starting number, set by the quality team at 10:46 PM MT, Dec 5, 2026, beside S06 (view logrun.test, rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f); it is tuned by measuring, and every change is logged. The length beyond the wall's box over which the light eases out, so that no line stands at the wall's end; as the heart's passage wall has it. LOG 10:47 PM MT, Dec 5: set with the row's other numbers by stills at logrun.test, rough: the walls 29.0 and 48.4 of 255 (before 26.6 and 36.9; S06 55.2 and 46.7)."
       }
     }
   },
@@ -3289,13 +3333,13 @@
         "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
       },
       "log-run-wall-stone": {
-        "note": "The stone of the log run's two walls (S06: dark, mossed, carved blocks under the rays of the roof's hole). A row of its own, added by the quality team at 7:27 PM MT, Dec 5, 2026 and proposed to the near builder by mail at 7:27 PM MT, so that the log run's walls can be tuned beside S06 without moving the hall of roots and the heart, which wear wet-wall-block-stone (a trial of that shared row's moss01 at 0.6 was refused at 3:58 PM MT, Dec 5, 2026). Its numbers start as that row's, each with that row's own note, so nothing moves when the walls' files first wear it; no file wears it yet. The name is the build's own; it is named in report.md of the branch agent/look-report for the lead's word. Nothing in it gives light by itself.",
+        "note": "The stone of the log run's two walls (S06: dark, mossed, carved blocks under the rays of the roof's hole). A row of its own, added by the quality team at 7:27 PM MT, Dec 5, 2026 and proposed to the near builder by mail at 7:27 PM MT, so that the log run's walls can be tuned beside S06 without moving the hall of roots and the heart, which wear wet-wall-block-stone (a trial of that shared row's moss01 at 0.6 was refused at 3:58 PM MT, Dec 5, 2026). Its numbers start as that row's, each with that row's own note, so nothing moved when the walls' files first wore it; from 10:46 PM MT, Dec 5, 2026 its numbers are its own (the near builder's two wall files wear it on agent/scenes-near-logrun 8755220f, STATED by it at 10:01 PM MT). The name is the build's own; it is named in report.md of the branch agent/look-report for the lead's word. Nothing in it gives light by itself.",
         "colour": [
-          0.15,
-          0.152,
-          0.14
+          0.1,
+          0.105,
+          0.09
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 10:46 PM MT, Dec 5, 2026: [0.15, 0.152, 0.14] to [0.1, 0.105, 0.09], beside S06 at logrun.test (rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f, whose two wall files wear this row): the walls read as smooth pale plaster where S06 has dark mossed blocks (SEEN, pair unmarked). MEASURED as the mean of 255, left wall / right wall: before 26.6 / 36.9; with this row and its two rows of surround.sideLightByPlace 29.0 / 48.4 with green moss in patches and the carved rings read; S06 55.2 / 46.7.",
         "darkColour": [
           0.035,
           0.036,
@@ -3305,20 +3349,20 @@
         "roughness01": 0.8,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
-          0.5,
-          0.5
+          0.15,
+          0.15
         ],
-        "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres.",
-        "furrow01": 0.35,
-        "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
-        "reliefM": 0.008,
-        "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
+        "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres. LOG 10:46 PM MT, Dec 5, 2026: [0.5, 0.5] to [0.15, 0.15], beside S06 at logrun.test (rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f, whose two wall files wear this row): the walls read as smooth pale plaster where S06 has dark mossed blocks (SEEN, pair unmarked). MEASURED as the mean of 255, left wall / right wall: before 26.6 / 36.9; with this row and its two rows of surround.sideLightByPlace 29.0 / 48.4 with green moss in patches and the carved rings read; S06 55.2 / 46.7.",
+        "furrow01": 0.6,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0). LOG 10:46 PM MT, Dec 5, 2026: 0.35 to 0.6, beside S06 at logrun.test (rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f, whose two wall files wear this row): the walls read as smooth pale plaster where S06 has dark mossed blocks (SEEN, pair unmarked). MEASURED as the mean of 255, left wall / right wall: before 26.6 / 36.9; with this row and its two rows of surround.sideLightByPlace 29.0 / 48.4 with green moss in patches and the carved rings read; S06 55.2 / 46.7.",
+        "reliefM": 0.015,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres. LOG 10:46 PM MT, Dec 5, 2026: 0.008 to 0.015, beside S06 at logrun.test (rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f, whose two wall files wear this row): the walls read as smooth pale plaster where S06 has dark mossed blocks (SEEN, pair unmarked). MEASURED as the mean of 255, left wall / right wall: before 26.6 / 36.9; with this row and its two rows of surround.sideLightByPlace 29.0 / 48.4 with green moss in patches and the carved rings read; S06 55.2 / 46.7.",
         "seamM": 0,
         "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
-        "moss01": 0.3,
-        "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
-        "lichen01": 0,
-        "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
+        "moss01": 0.75,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it. LOG 10:46 PM MT, Dec 5, 2026: 0.3 to 0.75, beside S06 at logrun.test (rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f, whose two wall files wear this row): the walls read as smooth pale plaster where S06 has dark mossed blocks (SEEN, pair unmarked). MEASURED as the mean of 255, left wall / right wall: before 26.6 / 36.9; with this row and its two rows of surround.sideLightByPlace 29.0 / 48.4 with green moss in patches and the carved rings read; S06 55.2 / 46.7.",
+        "lichen01": 0.05,
+        "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it. LOG 10:46 PM MT, Dec 5, 2026: 0 to 0.05, beside S06 at logrun.test (rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f, whose two wall files wear this row): the walls read as smooth pale plaster where S06 has dark mossed blocks (SEEN, pair unmarked). MEASURED as the mean of 255, left wall / right wall: before 26.6 / 36.9; with this row and its two rows of surround.sideLightByPlace 29.0 / 48.4 with green moss in patches and the carved rings read; S06 55.2 / 46.7.",
         "metal01": 0,
         "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
         "glow": 0,
@@ -3333,8 +3377,8 @@
         "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
         "carried01": 0,
         "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
-        "mossMaskTimes": 1,
-        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
+        "mossMaskTimes": 2,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface. LOG 10:46 PM MT, Dec 5, 2026: 1 to 2, beside S06 at logrun.test (rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f, whose two wall files wear this row): the walls read as smooth pale plaster where S06 has dark mossed blocks (SEEN, pair unmarked). MEASURED as the mean of 255, left wall / right wall: before 26.6 / 36.9; with this row and its two rows of surround.sideLightByPlace 29.0 / 48.4 with green moss in patches and the carved rings read; S06 55.2 / 46.7.",
         "rim01": 0,
         "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
         "clear01": 0,
@@ -3343,8 +3387,8 @@
         "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
         "lichenMore": 0,
         "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
-        "wetGloss01": 1,
-        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte.",
+        "wetGloss01": 0.25,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte. LOG 10:46 PM MT, Dec 5, 2026: 1 to 0.25, beside S06 at logrun.test (rough tier, 1280 wide, on a scratch tree with the near builder's log run of agent/scenes-near-logrun 8755220f, whose two wall files wear this row): the walls read as smooth pale plaster where S06 has dark mossed blocks (SEEN, pair unmarked). MEASURED as the mean of 255, left wall / right wall: before 26.6 / 36.9; with this row and its two rows of surround.sideLightByPlace 29.0 / 48.4 with green moss in patches and the carved rings read; S06 55.2 / 46.7.",
         "secondTint": [
           1,
           1,
