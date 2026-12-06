@@ -9,7 +9,7 @@
     "alligator-eye"
   ],
   "bytes": 1357004,
-  "sha256": "327e319ce4159cb7666219c159695110c494166661ce052cf36230afe4c964f6",
+  "sha256": "e836889a444ebb3bd91fedb248d0fe77e58ee298158d080cf63740140d94e29e",
   "bones": [
     "head",
     "trunk-1",
@@ -264,7 +264,7 @@
   "restSpanM": {
     "low": [
       -1.22377,
-      -0.48299,
+      -0.50243,
       -1.9
     ],
     "high": [
@@ -283,7 +283,7 @@
         "toneFrom": 0.0563,
         "toneTo": 3.2975,
         "wetMost": 0.8,
-        "mossShare": 0.0131
+        "mossShare": 0.0138
       },
       {
         "material": "alligator-teeth",
