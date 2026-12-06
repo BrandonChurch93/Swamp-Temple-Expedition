@@ -178,21 +178,23 @@
    "part": "flooded.left-wall-beyond-the-doorway",
    "file": "left-wall-beyond-the-doorway.glb",
    "materials": [
+    "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 3648,
-   "bytes": 187356,
-   "sha256": "5ea606ea7ee6b3e41c2978a9adbd092de7defaa60fa94ac59f35bf8453752d57"
+   "triangles": 4368,
+   "bytes": 222904,
+   "sha256": "bb23dd339bc56315a1f83b16940c59899e194361c06bab650049966ff1514bd1"
   },
   {
    "part": "flooded.left-wall-near-part",
    "file": "left-wall-near-part.glb",
    "materials": [
+    "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 7286,
-   "bytes": 367312,
-   "sha256": "f8288b5ae05ce6c62f781b200035cda4854bdd2903d34880bf7979131c7ec4cb"
+   "triangles": 8906,
+   "bytes": 445504,
+   "sha256": "3e4b3dba15877a362c4e33fa09a10da07d79327e4a7d470a129d562fd33c5cb0"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
@@ -208,11 +210,12 @@
    "part": "flooded.right-wall",
    "file": "right-wall.glb",
    "materials": [
+    "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 6298,
-   "bytes": 351060,
-   "sha256": "152b67fb7922fa19aef4cac144f7a2b847863250bde018de3c4c932ce2f927fe"
+   "triangles": 9178,
+   "bytes": 488940,
+   "sha256": "4c6cf0b69194711f3a98aa2bd2b74729f287f06f424f03a319fa894091b986f0"
   },
   {
    "part": "flooded.ring-back-wall-left-head",
@@ -452,8 +455,8 @@
     "pale-root-bark-of-the-temple-tree"
    ],
    "triangles": 10904,
-   "bytes": 428088,
-   "sha256": "95f2374dc2c39b1159043721c51c67862c1e4fc1e0f9aff4061837396a58a10e"
+   "bytes": 428092,
+   "sha256": "f01bf7f7cdfa5daadf60865698da3f9d8adabd1ae098c7689aa42edd39154092"
   },
   {
    "part": "flooded.sunken-plank",
@@ -508,7 +511,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 84430,
+ "triangles": 89650,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -524,6 +527,20 @@
     "strands": 15,
     "sides": 6
    },
+   "hangs": [
+    {
+     "on": "Right wall",
+     "strands": 16
+    },
+    {
+     "on": "Left wall, near part",
+     "strands": 9
+    },
+    {
+     "on": "Left wall, beyond the doorway",
+     "strands": 4
+    }
+   ],
    "rings": [
     {
      "thing": "Ring, back wall left head",
