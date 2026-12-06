@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:27 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:37 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:37 AM MT, Dec 6: the alligator's head, trial 28 on the bake branch (`f7d692c2`), not yet on the rig; slip 160 (the four have not run on this commit)
+
+- The head of this entry is `45c1cea0` (green by my four, 4:01:33 to 4:27:06 AM MT) with my report's text alone on top and main's kit text (`68b18504`, merged under this entry); the four have not run on it. I offer no head: the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`) in it move the take on the batch's tree and wait for the lead's word.
+- Trial 28 of the alligator's head, by numbers of `proportions.json` alone, each with its note, on the branch `agent/creatures-bake` at `f7d692c2` (never merged; it alone holds `bpy`). Seen beside the sheet T-F in five steps (STATED, by my eye): the mouth's line now runs low and even along the snout and sweeps up under the eye (one wave where one and a half stood, a thinner slit); the nose closes over a longer way to a smaller ring, rounder from above too; the top line over the eye is lower, so no dome stands there and no notch falls to the neck. The picture's own pose has the head turned 9 degrees toward the eye where 14 stood (the file's bytes are the same at either turn, MEASURED).
+- MEASURED on the record of the new file (1,340,296 bytes, as before) against take 27's: the heights of the spine's joints afloat move (the nose 0.2474 to 0.2661 m, the tail's end -0.434 to -0.4589 m: the pose afloat is solved anew for the lower skull; eye 29 mm, nostril 12 mm, plate 10 mm dry, as near as before), the rest's lowest point rises 16 mm, the moss's share falls from 0.0057 to 0.0051. The joints' heights are read by the drawing of the skin. Whether the performer's whole take moves by them is measured on both trees before anything is laid on this branch; if it moves, it is not pushed (n3043, n3044) and I say so.
+- The two bytes that differ between bakes of the same numbers (named under entry 135, cause then UNKNOWN) are found, MEASURED: one tangent of one point (its second number -0.0936 in one bake, -0.0937 in the next; the file keeps four decimals and that number lies on the edge between them). What in the bake makes it fall to either side is still UNKNOWN.
+- Its three largest gaps beside T-F, by my eye: (1) the head's hide: small even scales in rows where the sheet has smooth dark plates, a pale lip and bosses on the neck; the flank brown where the sheet's is grey black; (2) the eye small and pale, without the heavy lid; (3) the snout's tip still ends in a corner where the sheet's is a round bulb with the nostril's bump on it. Nothing is called approved or finished.
+- Slip 160 (about 4:34 AM MT): after a cut of my memory I went on before the reread: I added the four notes of trial 28 on the bake tree, baked the file twice for its record, compared the bytes, and committed and pushed the bake branch (`f7d692c2`: that branch alone, never merged). No edit in this tree, no push to this branch, no test run, no picture, no mail. The reread was done at 4:37 AM MT.
+- Next: trial 28 onto the rig in scratch, its near tests, the take's measure on both trees; then my four alone on the head that holds it.
 ## 4:27 AM MT, Dec 6: my four green alone on the tip with the alligator's take 27 (`45c1cea0`); slip 159 (the four have not run on this commit)
 
 - GREEN by my four, run alone on `45c1cea0351a6f0116aa0ef03d64f129286d53b5`, 4:01:33 to 4:27:06 AM MT (MEASURED; logs kept aside):
