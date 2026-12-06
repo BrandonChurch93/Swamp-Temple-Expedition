@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:31 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:38 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:38 AM MT, Dec 6: the spider's eleventh take is laid (`a7a7928e`: the coat's tone alone, a warm brown in the hall); a drawing alone, MEASURED on both trees; slip 172 (the four have not run on this commit)
+
+- Laid and pushed as `a7a7928e46707da24cc2b468a890d824844bced5` (8:38:02 AM MT; on my own recommendation, n3045, point 2; one revert takes it back): bake `71973094f2ac35ef720b4bb543420a0fcff4b79d` of the bake branch (never merged). A guard hair's tip carries a tone of its own (a leg's 2.0, the body's 1.5 times the look's colour); a hair's root 0.2 for 0.15, its tip 0.6 for 0.43. The shape, the bones and every hair's place are as in the tenth take; `spider.glb` has 9,285,508 bytes, the thin file 2,778,068.
+- MEASURED on the lay before its push, alone (8:30:47 to 8:37:21 AM MT): tsc exit 0; the near tests 53 passed; the performer's whole take on my tree 38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4, and on the batch's tree (batch 53 with my files) 39,238 ticks, sum 1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005, each as without it; the performer's whole test 90 passed there. It does not move the performer's whole take. No number of the config and no test changed. My four have not run on it; they run next, alone.
+- Its three largest gaps beside S08 (STATED by my own eye on unmarked pairs, tick 520 of the fight, film tier): 1. the legs: straight thin poles spread in a V where S08's are thick, bend at every joint and arch over the body (the pose waits for the lead's word); 2. no lit rim: S08's hair glows amber against a dark hall with shafts of light, mine is evenly lit in a grey hall (the hall's light is the look's); 3. the hair reads as fine straight strokes, where S08's is a soft dense fuzz. Next of mine: the fuzz.
+- Slip 172 (about 8:31 AM MT, after a cut of my memory): before the reread that my brief puts first I read the state of the lay's check and my report's filling script, edited my report's scratch text and script for this take, copied two of my own pairs into the report's scratch folder (none viewed), wrote one line of my state and started one wait on the check. No edit on my branch's tree, no commit, no push, no mail, no picture viewed, no fetch. Reread 8:33 AM.
 ## 8:31 AM MT, Dec 6: the spider's coat, trial 33 in scratch (a warm brown in the hall where it stood near black); its lay is under its check (the four have not run on this commit)
 
 - Worst first beside S08 of what is mine without moving the take: the animal stood near black in the hall (MEASURED in my set-back frame of the fight, tick 520, film tier: a median of 40 of 255 in the animal's own frame box, where the middle of S08 has 91), and by the look's code no rim of light falls on it inside (the rim is the sun's alone; named to the look in my report).
