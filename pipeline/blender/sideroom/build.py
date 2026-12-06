@@ -303,7 +303,8 @@ def things():
                 for q in F:   # each face looks away from the piece's own middle
                     a, b, c = V[q[0]], V[q[1]], V[q[2]]; nr = cross(tuple(b[k] - a[k] for k in range(3)), tuple(c[k] - a[k] for k in range(3))); ce = tuple(sum(V[k_][k] for k_ in q) / len(q) for k in range(3))
                     G.append(q if sum(nr[k] * (ce[k] - mid[k]) for k in range(3)) >= 0 else q[::-1])
-                cloth.add(V, G, [(0.5 + q[0] - mid[0], q[1]) for q in V], [OPEN] * len(V))
+                SM = 0.0 if rough else FR.get('seam01', 0.0); edge_ = (OPEN[0], OPEN[1], OPEN[2] * (1.0 - SM))   # `seam01` (take 38, S11): a sewn piece is read by its edge: the points along its rim, and its sides down to the body, stand that much deeper by the look's blue mask, a dark line round a pocket, a flap and a front as a seam's shadow draws it
+                cloth.add(V, G, [(0.5 + q[0] - mid[0], q[1]) for q in V], [edge_ if SM and (k_ >= nb or k_ // nc in (0, rows) or k_ % nc in (0, cols)) else OPEN for k_ in range(len(V))])
             rad = math.radians; lp = FR['lapel']; pieces = 0
             for sg in (1, -1):
                 if ST8 and lp.get('alongEdge'):   # take 37 (S11): the turned-back front runs along the opening's own edge, broad at the collar and to a point at its foot

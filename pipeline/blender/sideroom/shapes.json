@@ -1315,7 +1315,8 @@
       "fall": 1.4
      },
      "take22Note": "Take 22 (Dec 5, 2026; the working look of take 21 beside S11: `the jacket is a tight body suit drawn in to the hips, where S11's hangs open and loose over his lap`): `skirt`: below the waist a loose front hangs on either side, from `from01` to `to01` of the line from pelvis to chest and from `fromDeg` to `toDeg` round it; it stands `topM` off the body at its upper end and by `flareM` more at its hem (falling off by the power `fall`), the hem in `waves` waves of `waveM`. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
-     "fine": true
+     "fine": true,
+     "seam01": 0.7
     },
     "cage": {
      "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; gap 3 of the still of take 26 beside S11: `his cloth is closed over him, where S11's jacket hangs open`): the jacket stands open wider and lower (`halfDeg` 45 to 60, `from01` 0.34 to 0.24: the bones of his back show under the ribs), its turned-back fronts, pockets and skirts moved out with the opening's edge (`front.lapel` 60 to 76 degrees, the pockets 15 degrees farther round, `front.skirt.fromDeg` 45). By eye in a working look in the modelling program beside S11, unmarked.",
