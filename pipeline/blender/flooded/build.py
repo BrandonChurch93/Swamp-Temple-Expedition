@@ -269,10 +269,15 @@ def things():
                 ri, rj = max(1, round(CV['down01'] * nl_)), max(1, round(CV['around01'] * nm_))
                 cb1 = [sum(DS[i * nm_ + (j + k_) % nm_] for k_ in range(-rj, rj + 1)) / (2 * rj + 1) for i in range(nl_ + 1) for j in range(nm_)]
                 cb2 = [sum(cb1[min(nl_, max(0, i + k_)) * nm_ + j] for k_ in range(-ri, ri + 1)) / (2 * ri + 1) for i in range(nl_ + 1) for j in range(nm_)]
-                TN = []
+                TN = []; WD = CV.get('wide'); cw2 = None   # `wide` (take 31): a second, wider round about each point, for the broad forms (under the brow, beside the nose, under the lip and the cheekbone), so that the face is drawn by its tone where the page's light is flat
+                if WD:
+                    wi, wj = max(1, round(WD['down01'] * nl_)), max(1, round(WD['around01'] * nm_))
+                    cw1 = [sum(DS[i * nm_ + (j + k_) % nm_] for k_ in range(-wj, wj + 1)) / (2 * wj + 1) for i in range(nl_ + 1) for j in range(nm_)]
+                    cw2 = [sum(cw1[min(nl_, max(0, i + k_)) * nm_ + j] for k_ in range(-wi, wi + 1)) / (2 * wi + 1) for i in range(nl_ + 1) for j in range(nm_)]
                 for k_ in range(len(DS)):
-                    dv = (DS[k_] - cb2[k_]) / CV['M']; hol, rid = clamp(-dv), clamp(dv); mk = M[k_]
-                    M[k_] = (mk[0], mk[1], mk[2] * (1.0 - CV['dark01'] * hol)); TN.append((sh.tone_at(V[k_]) if sh.tone_at else 1.0) * (1.0 - CV['shade01'] * hol + CV['pale01'] * rid))
+                    dv = (DS[k_] - cb2[k_]) / CV['M']; hol, rid = clamp(-dv), clamp(dv); mk = M[k_]; broad = 1.0
+                    if WD: dw = (DS[k_] - cw2[k_]) / WD['M']; broad = 1.0 - WD['shade01'] * clamp(-dw) + WD['pale01'] * clamp(dw)
+                    M[k_] = (mk[0], mk[1], mk[2] * (1.0 - CV['dark01'] * hol)); TN.append((sh.tone_at(V[k_]) if sh.tone_at else 1.0) * (1.0 - CV['shade01'] * hol + CV['pale01'] * rid) * broad)
             F = []
             for i in range(nl_):
                 for j in range(nm_):
