@@ -89,14 +89,15 @@
     1.5
    ],
    "jointM": [
-    0.012,
-    0.035
+    0.008,
+    0.022
    ],
-   "wearM": 0.045,
+   "wearM": 0.035,
    "edgeM": [
-    0.03,
-    0.085
+    0.014,
+    0.04
    ],
+   "take8Note": "Take 8: the tools' batch 52 brought the look's shafts of light into the log run, and in that light take 6's blocks read as cushions: edges round over 0.03 to 0.085 m and joints up to 0.035 m wide. S06's blocks have flat faces, tight joints and broken, not rounded, edges. So: edgeM 0.014 to 0.04 (0.03 to 0.085), jointM 0.008 to 0.022 (0.012 to 0.035), wearM 0.035 (0.045). The blocks still stand back and forward of one another (proudM) and half of their corners are chipped.",
    "proudM": [
     -0.07,
     0.03
@@ -273,8 +274,10 @@
   "perWall": 6,
   "acrossM": [0.14, 0.32],
   "outOfAcross": [0.5, 0.75],
-  "thickOfAcross": [0.2, 0.34],
+  "thickOfAcross": [0.32, 0.5],
   "crownOfThick": 0.4,
+  "rimOfThick": 0.4,
+  "rimNote": "Take 8: take 7's shelves ended in a knife edge and read as pale blades on the wall. A bracket fungus has a blunt lip: at its rim the shelf is still rimOfThick of its thickness thick, and the under side turns up to the rim in its last ring. Thicker too (thickOfAcross 0.32 to 0.5, was 0.2 to 0.34), and fewer stand in a column (tierShare01 0.35, tierAsideOfAcross 0.9).",
   "bumpOfThick": 0.25,
   "droopOfAcross": 0.06,
   "wave01": 0.14,
@@ -287,9 +290,9 @@
   "underRoofM": 0.2,
   "fromEndM": 0.3,
   "clearM": 0.05,
-  "tierShare01": 0.5,
+  "tierShare01": 0.35,
   "tierStepOfAcross": [0.5, 0.8],
-  "tierAsideOfAcross": 0.5,
+  "tierAsideOfAcross": 0.9,
   "nearestOfWidths": 0.9,
   "nearestUpOfWidths": 0.45,
   "tries": 400,

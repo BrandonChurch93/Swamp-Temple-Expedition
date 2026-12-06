@@ -139,7 +139,11 @@ def build_wall_fungi():
             mine.append((y, z, half)); bx = face - inw * K['intoWallM']; reach = dp + K['intoWallM']
             def at(i, j, up):
                 phi = -math.pi / 2 + math.pi * i / na; rho = j / nr; edge = 1 + K['wave01'] * noise.noise(Vector((seedv, i * 0.9, 0.0)))
-                yv = (tk * K['crownOfThick'] * (1 - rho) * (1 + K['bumpOfThick'] * noise.noise(Vector((seedv, i * 1.0, j * 1.0))))) if up else -tk * (1 - rho) ** 0.7
+                if up: yv = tk * K['crownOfThick'] * (1 - rho) * (1 + K['bumpOfThick'] * noise.noise(Vector((seedv, i * 1.0, j * 1.0))))
+                else:                                                                                            # take 8: a blunt lip: the under side keeps a share of the thickness out to its last ring but one, which stands close under the rim
+                    rim = K.get('rimOfThick', 0.0)
+                    if j < nr: rho = 1 - (1 - rho) ** 2; yv = -tk * (rim + (1 - rim) * (1 - rho) ** 0.7)
+                    else: yv = 0.0
                 return (bx + inw * rho * math.cos(phi) * reach * edge, y + yv - K['droopOfAcross'] * D * rho, z + inw * rho * math.sin(phi) * half * edge)
             def masks(j, up):
                 rho = j / nr
