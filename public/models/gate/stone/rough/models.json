@@ -2124,8 +2124,8 @@
     "vine-leaf"
    ],
    "triangles": 33975,
-   "bytes": 2014752,
-   "sha256": "9480b618880b75b20344c564ba4b44c377f5d904bd9dc3b55adffa7224201f14"
+   "bytes": 2014756,
+   "sha256": "76e1f92c0e40324c447b67864fd808ac7185cb840ac8c5683ae00127b1ab548b"
   },
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
@@ -2313,12 +2313,12 @@
     "Leafy vines and hanging roots over the door"
    ],
    "min": [
-    -4.9906,
+    -5.1559,
     0.0192,
     -2.6621
    ],
    "max": [
-    3.0147,
+    3.0963,
     5.5728,
     0.9908
    ]
@@ -2473,7 +2473,7 @@
    "strands": 132,
    "leaves": 1474,
    "notMade": 0,
-   "longestM": 4.066
+   "longestM": 4.162
   },
   "trees": [
    {
