@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:33 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:56 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:56 PM MT, Dec 6: the spider's eighteenth take laid (the fangs as hooks, two slim crescents); my four run on it now (the four have not run on this commit)
+
+- Laid as `5baca265` on this branch, a commit of its own that one revert takes back (the lead's note n3045, point 2, by my own recommendation): the body of the bake branch at `ad1d850f` (never merged). The build there draws a fang's middle line as an arc as long as the fang, down and then toward the other fang, its rings square to the arc; at nought degrees it writes the seventeenth take's bytes (MEASURED). The numbers of the bake's table, by the pair beside S08 at the rear's hold: the arc 80 degrees, turned mostly inward (0.03 for 0.12 backward), the fang longer and thinner (0.9 for 0.6 of the config's length, 0.7 for 0.9 thick), of twelve rings for eight.
+- MEASURED in the bake: 146,843 points, 116,597 triangles, 35,167 hairs (as before), `spider.glb` 9,632,836 bytes (9,624,884 before; under the cap of 10,000,000); the thinner file 9,099 hairs, 2,624,784 bytes; the lowest point 0.006 m under the floor, as before. Three runs of the bake wrote the same bytes for both files. The two fangs' bones lie where the fangs now hang; every other bone is as in the seventeenth take.
+- A drawing alone, MEASURED on the lay before its commit, alone (4:35:41 to 4:42:16 PM MT): tsc exit 0; the near tests 53 passed; the performer's whole take on my tree 38,790 ticks, sum 6d846f9f, and on the batch's tree (batch 53 with my files) 39,238 ticks, sum 1a2f0e80, each as without it; the performer's whole test 90 passed there. It does not move the performer's whole take. No number of the config and no test changed.
+- SEEN beside the takes before it, unmarked, tick 520 of the hall's run, film tier (STATED): two slim dark crescents under the jaws, their tips toward each other, where two spikes stood.
+- Its three largest gaps beside S08, named by me (STATED): the stance (the low body between straight legs; the pose waits for the lead's word); the coat (straight hairs, the long ones round the jaws as needles; no pale thin fringe against the light); the fore body's underside (a straight lower edge where S08 has a round mass) with the crescents shorter and rooted nearer together than S08's.
+- My four #21 run alone on `5baca265` since 4:42 PM MT; their ends come in a later entry.
+- SLIP 192 (mine, about 4:32 PM MT): after a cut of my memory I took two steps before the reread: I reworded one note of the bake's table, committed and pushed the bake branch (`ad1d850f`), ran the bake three times, wrote and pushed entry 208 of this report (text alone), fetched my four branches by name, brought my tree forward to that entry and wrote one line of my state. No mail, no picture viewed, nothing laid, nothing that moves the take. The reread was done whole at 4:34 PM MT (no later note of the lead).
+- This entry is text alone and does not move the performer's whole take.
 ## 4:33 PM MT, Dec 6: the bake writes the same bytes run after run; the hooks kept over the floor (the four have not run on this commit)
 
 - The open point of the bake, mended on the bake branch (`549baa99`, never merged): where the grain has no one way (the top and bottom of an eye's or a jaw's ball, a closed end) `pack.py` now sets `_ALONG` itself, from the places, the UVs, the normals and the triangles alone: a point of three triangles or more whose triangles' own ways add up to under half their count takes the way of its first triangle, square to its normal. 22 points in each file. MEASURED: eight runs of the build wrote two kinds of film file and four of the thinner before the packing; packed, all eight were one film file and one thinner file. Against the packing before, a file differs in `_ALONG` alone, at those 22 points.
