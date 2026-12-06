@@ -597,7 +597,7 @@
     0.048
    ],
    "rough": 0.85,
-   "note": "The disc's stone as T-C has it: a dark grey with a little olive in it, paler where it is worn, dark stains, thin dark cracks, pale chips and fine pits. No moss in it: the moss is the look's. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it). After the view beside T-C of Dec 6, 2026: the cracks darker and a little wider, the stains softer at their edges and less black, the worn patches smaller and on more of the face. Then, from near (the worn patches stood out as pale blotches and the stains as black ones, a camouflage where the picture's stone is one grey; short cracks on the boss read as signs): the patches and the stains nearer the stone's own tone, the cracks fewer, longer and half as wide, so that they stand as thin sharp breaks and not as soft scribbles.",
+   "note": "The disc's stone as T-C has it: a dark grey with a little olive in it, paler where it is worn, dark stains, thin dark cracks, pale chips and fine pits. No moss in it: the moss is the look's. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it). After the view beside T-C of Dec 6, 2026: the cracks darker and a little wider, the stains softer at their edges and less black, the worn patches smaller and on more of the face. Then, from near (the worn patches stood out as pale blotches and the stains as black ones, a camouflage where the picture's stone is one grey; short cracks on the boss read as signs): the patches and the stains nearer the stone's own tone, the cracks fewer, longer and half as wide, so that they stand as thin sharp breaks and not as soft scribbles. Then (from near beside T-C the cracks read as lines drawn on the stone with a pen, many and black; the picture has a few fine breaks): fewer, thinner and a little less black, in the colour and in the height alike.",
    "wear": [
     {
      "note": "paler worn patches",
@@ -626,13 +626,13 @@
     {
      "note": "thin dark cracks",
      "colour": [
-      0.012,
-      0.012,
-      0.012
+      0.022,
+      0.022,
+      0.02
      ],
-     "perMetre": 5.5,
+     "perMetre": 3.5,
      "detail": 4.0,
-     "vein": 0.006,
+     "vein": 0.004,
      "from": 0.5,
      "to": 1.0
     },
@@ -678,9 +678,9 @@
     },
     {
      "note": "height alone: the thin dark cracks are cut into the stone, on the colour's own lines",
-     "perMetre": 5.5,
+     "perMetre": 3.5,
      "detail": 4.0,
-     "vein": 0.006,
+     "vein": 0.004,
      "from": 0.5,
      "to": 1.0,
      "high": 0.0
@@ -1961,10 +1961,10 @@
    "note": "under01: how far the upper face lies under the top of the box, of the height. rim01: how far the rim round the face rises back toward the top, of that drop; rimFrom01: from which share of the radius it rises. bevel01: the worn edge, of the height. After the view of Dec 5, 2026 beside T-C with the deeper rings (the lead's note n3010, point 6): the face lies lower (0.26 from 0.18), so that the boss and the lugs stand higher over it, as the picture's blocks do."
   },
   "boss": {
-   "radius01": 0.19,
+   "radius01": 0.15,
    "soft01": 0.55,
    "dome": 0.5,
-   "note": "radius01: how wide the boss in the middle is; it rises to the top of the box. soft01: how much of its radius its shoulder takes. dome: where it is given, the boss is a round dome: its height falls from the middle as (1 - (r / radius)^2)^dome, a half ball at 0.5 (the lead's note n3030, point 4: the disc's boss; T-C's boss is a round knob, the built one was a flat-topped button with a soft shoulder), and soft01 is not read."
+   "note": "radius01: how wide the boss in the middle is; it rises to the top of the box. soft01: how much of its radius its shoulder takes. dome: where it is given, the boss is a round dome: its height falls from the middle as (1 - (r / radius)^2)^dome, a half ball at 0.5 (the lead's note n3030, point 4: the disc's boss; T-C's boss is a round knob, the built one was a flat-topped button with a soft shoulder), and soft01 is not read. Then (beside T-C from near: the picture's boss is a small high knob, the built one a broad low lens): narrower, the same height."
   },
   "rings": {
    "at01": [
@@ -2231,28 +2231,28 @@
    "path": [
     [
      0.4,
-     0.17,
-     0.74
+     0.42,
+     0.76
     ],
     [
-     0.49,
-     0.02,
-     0.52
+     0.47,
+     0.3,
+     0.5
     ],
     [
-     0.52,
-     -0.17,
-     0.38
+     0.51,
+     0.14,
+     0.14
     ],
     [
-     0.5,
-     -0.35,
-     0.28
+     0.47,
+     -0.2,
+     0.09
     ],
     [
-     0.46,
-     -0.5,
-     0.22
+     0.44,
+     -0.52,
+     0.15
     ]
    ],
    "wide01": 0.2,
@@ -2260,7 +2260,7 @@
    "sides": 16,
    "square": 2.8,
    "smooth": 0,
-   "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror. Its last point lies past the middle line, well back and low, under the other arm: the two wrists cross at the middle at a clear slant, and no end shows. up: z, as the foot's: where the forearm runs across the figure, a depth counted across would lie along its way and its sections would turn over one another (that showed as a cuff, then as broken facets). taper: the share of its section at the shoulder and at the wrist (a limb with none is of one thickness). The eleventh form (Dec 5, 2026, beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh): the elbow stands well forward and low, two points close together so that the corner stays sharp. The same morning, a second view of the eleventh form (beside T-D: its limbs are cut planes with hard edges, the built ones read as rounded bars): the arm, the thigh and the shin squarer in their sections. Twelfth form (the lead's note n3010 of Dec 5, 2026, point 6: the eleventh form and on), after the eleventh beside T-D: the upper arm comes down from the shoulder to a sharp elbow at the figure's side, and the forearm runs forward from it to the knee of its own side, as the picture's does; the two forearms no longer cross before the knees, and the path is not rounded. After the view of the thirteenth form beside T-D (the picture's upper arm runs as one bar from the shoulder high on the back down and forward to the elbow, the built one dropped straight from under the head): the shoulder farther back and higher, the elbow farther out, so that the bar stands clear of the broader body. After the first view of the one stone beside T-D (the built arm stood off the side as the arm of a chair: out, down, forward; the picture's upper arm is one slab that slants from the shoulder high on the back straight down and forward to the elbow): the upper arm one straight run from the shoulder to the elbow, without the point between, and the shoulder farther out, so that the slab lies along the body's side. After the second view of the one stone: the arm rounder in its section, thinner and nearer the middle, so that it lies half sunk in the body's side and not on it as a beam. After the view at T-D's angle (n3043): the upper arm a broad slab near upright from the shoulder to an elbow at the middle's height, the forearm flat along the thigh to the knee; no taper at the shoulder. After the same view (the upper arm stood as an upright plank with a square end at the shoulder): the shoulder begins inside the back, farther back, and the upper arm slants forward and down to the elbow, broader and rounder in its section. After the view of the seventeenth pass beside T-D (the upper arm stood as a square beam; the picture's is a broad soft plane out of the shoulder, slimmer to the wrist): broader seen from the side, flatter on the body, tapering. After the view of the stone's clusters beside T-D (Dec 5, 2026: the built arm a thin limb from the shoulder to the knee, the picture's a broad flat one, as broad as the thigh, laid along the figure's side): broader and a little deeper. After the view from its own side in his hand beside T-D (Dec 6, 2026: the built arm read as one thick slab on a slant from the shoulder to the knee; the picture's upper arm is a slim bar that goes steeply down to a sharp elbow at the figure's middle height, and the forearm runs straight across from there to the knee): the shoulder farther forward and higher, the elbow lower, two points close to the elbow so that it stays a corner (no rounding of the path), the forearm straight across, and the section half as thick seen from the side. After the next view from its own side (the upper arm still read as a broad slab: where the arm runs down, its breadth lies along the figure's side): the section near round, as thick one way as the other, and the shoulder farther out so that the arm stands proud of the body. After the view that followed (the forearm stood as a thin stick over a dark gap): thicker, and lower, so that it lies on the thigh. After the view of Dec 6, 2026 beside T-D with the softer edges (the built legs thin ridges low on a round belly, the forearm a free bar; the picture's folded leg fills the lower front of the figure, its knee up under the hand and the chin, and the forearm lies on the thigh): the thigh and the shin thicker, the knee higher and further forward, the shin straight down from it, the forearm and the hand laid on the thigh and over the knee. Then, beside T-D from its own side (the picture's arm one broad bar that slopes from the shoulder to the knee; the built one fell steeply behind the head and ran flat under it as a thin bar): the path one slope from shoulder to wrist, the bar broader.",
+   "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror. Its last point lies past the middle line, well back and low, under the other arm: the two wrists cross at the middle at a clear slant, and no end shows. up: z, as the foot's: where the forearm runs across the figure, a depth counted across would lie along its way and its sections would turn over one another (that showed as a cuff, then as broken facets). taper: the share of its section at the shoulder and at the wrist (a limb with none is of one thickness). The eleventh form (Dec 5, 2026, beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh): the elbow stands well forward and low, two points close together so that the corner stays sharp. The same morning, a second view of the eleventh form (beside T-D: its limbs are cut planes with hard edges, the built ones read as rounded bars): the arm, the thigh and the shin squarer in their sections. Twelfth form (the lead's note n3010 of Dec 5, 2026, point 6: the eleventh form and on), after the eleventh beside T-D: the upper arm comes down from the shoulder to a sharp elbow at the figure's side, and the forearm runs forward from it to the knee of its own side, as the picture's does; the two forearms no longer cross before the knees, and the path is not rounded. After the view of the thirteenth form beside T-D (the picture's upper arm runs as one bar from the shoulder high on the back down and forward to the elbow, the built one dropped straight from under the head): the shoulder farther back and higher, the elbow farther out, so that the bar stands clear of the broader body. After the first view of the one stone beside T-D (the built arm stood off the side as the arm of a chair: out, down, forward; the picture's upper arm is one slab that slants from the shoulder high on the back straight down and forward to the elbow): the upper arm one straight run from the shoulder to the elbow, without the point between, and the shoulder farther out, so that the slab lies along the body's side. After the second view of the one stone: the arm rounder in its section, thinner and nearer the middle, so that it lies half sunk in the body's side and not on it as a beam. After the view at T-D's angle (n3043): the upper arm a broad slab near upright from the shoulder to an elbow at the middle's height, the forearm flat along the thigh to the knee; no taper at the shoulder. After the same view (the upper arm stood as an upright plank with a square end at the shoulder): the shoulder begins inside the back, farther back, and the upper arm slants forward and down to the elbow, broader and rounder in its section. After the view of the seventeenth pass beside T-D (the upper arm stood as a square beam; the picture's is a broad soft plane out of the shoulder, slimmer to the wrist): broader seen from the side, flatter on the body, tapering. After the view of the stone's clusters beside T-D (Dec 5, 2026: the built arm a thin limb from the shoulder to the knee, the picture's a broad flat one, as broad as the thigh, laid along the figure's side): broader and a little deeper. After the view from its own side in his hand beside T-D (Dec 6, 2026: the built arm read as one thick slab on a slant from the shoulder to the knee; the picture's upper arm is a slim bar that goes steeply down to a sharp elbow at the figure's middle height, and the forearm runs straight across from there to the knee): the shoulder farther forward and higher, the elbow lower, two points close to the elbow so that it stays a corner (no rounding of the path), the forearm straight across, and the section half as thick seen from the side. After the next view from its own side (the upper arm still read as a broad slab: where the arm runs down, its breadth lies along the figure's side): the section near round, as thick one way as the other, and the shoulder farther out so that the arm stands proud of the body. After the view that followed (the forearm stood as a thin stick over a dark gap): thicker, and lower, so that it lies on the thigh. After the view of Dec 6, 2026 beside T-D with the softer edges (the built legs thin ridges low on a round belly, the forearm a free bar; the picture's folded leg fills the lower front of the figure, its knee up under the hand and the chin, and the forearm lies on the thigh): the thigh and the shin thicker, the knee higher and further forward, the shin straight down from it, the forearm and the hand laid on the thigh and over the knee. Then, beside T-D from its own side (the picture's arm one broad bar that slopes from the shoulder to the knee; the built one fell steeply behind the head and ran flat under it as a thin bar): the path one slope from shoulder to wrist, the bar broader. Then (beside the picture from the side: the built arm ran in one straight slope from the shoulder to a stump in the air under the chin, with a dark wedge between it and the thigh; the picture's arm is in two parts): the shoulder farther back and a little higher, the upper arm down the side to an elbow low on the flank, the forearm from there forward along the thigh's top to the knee.",
    "up": "z",
    "taper": [
     1.1,
@@ -2270,19 +2270,19 @@
   "hand": {
    "path": [
     [
-     0.46,
-     -0.46,
-     0.22
-    ],
-    [
      0.44,
-     -0.62,
-     0.21
+     -0.5,
+     0.15
     ],
     [
-     0.42,
-     -0.78,
-     0.1
+     0.43,
+     -0.68,
+     0.14
+    ],
+    [
+     0.41,
+     -0.84,
+     0.04
     ]
    ],
    "wide01": 0.15,
@@ -2294,7 +2294,7 @@
     1.0,
     0.6
    ],
-   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut). After its first view: the block shorter, lower and bent down over the knee's round, so that it lies on the knee and does not stand out before it as a stub. After the second view of the twelfth form beside T-D (the built hands stood as broad flat blocks, wider than the forearms; the picture's forearm and hand run as one bar onto the knee): the hand's section nearer the forearm's end, narrower and thicker. After the third view of the one stone beside T-D (the built hand ended as a blunt stub before the knee, the picture's is folded down over it): the hand runs on and down over the knee's front, thinner at its end. After the view at T-D's angle (n3043): the hand folded over the knee's front, inside the figure's depth. After the view of the stone's clusters beside T-D (Dec 5, 2026: the built arm a thin limb from the shoulder to the knee, the picture's a broad flat one, as broad as the thigh, laid along the figure's side): the hand broader with the arm. After the view that followed (the hand's end stood up as a fin where its path bent sharply down): a plain mitten that runs on from the forearm and droops a little over the knee."
+   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut). After its first view: the block shorter, lower and bent down over the knee's round, so that it lies on the knee and does not stand out before it as a stub. After the second view of the twelfth form beside T-D (the built hands stood as broad flat blocks, wider than the forearms; the picture's forearm and hand run as one bar onto the knee): the hand's section nearer the forearm's end, narrower and thicker. After the third view of the one stone beside T-D (the built hand ended as a blunt stub before the knee, the picture's is folded down over it): the hand runs on and down over the knee's front, thinner at its end. After the view at T-D's angle (n3043): the hand folded over the knee's front, inside the figure's depth. After the view of the stone's clusters beside T-D (Dec 5, 2026: the built arm a thin limb from the shoulder to the knee, the picture's a broad flat one, as broad as the thigh, laid along the figure's side): the hand broader with the arm. After the view that followed (the hand's end stood up as a fin where its path bent sharply down): a plain mitten that runs on from the forearm and droops a little over the knee. Then: the hand goes on from the forearm's new end, flat over the knee and down its front."
   },
   "thigh": {
    "path": [
@@ -2306,7 +2306,7 @@
     [
      0.35,
      -0.2,
-     -0.2
+     -0.13
     ],
     [
      0.34,
@@ -2319,7 +2319,7 @@
    "sides": 16,
    "square": 3.5,
    "smooth": 0,
-   "note": "from the hip forward and up to the knee, and on a little way down the shin, so that its end lies inside the shin and no end shows at the knee. After the view at T-D's angle (n3043): the hip far back and low, the thigh long, rising gently to the knee, broad as a slab. After the same view (the hip's end stood out behind the tucked seat as a stub): the hip not so far back. After the view of the seventeenth pass beside T-D (the picture's thigh is a broad plane from the hip, slimmer to the knee): broader at the hip. After its grey view (the thigh still a thin beam, its hip end a stub on the body's side, a gap under it): far broader seen from the side, so that it fills the place between forearm and shin, its hip end inside the body. Its hip end further inside the body, so that no cut end shows on the body's side. After the view from its own side in his hand beside T-D (Dec 6, 2026): the knee lower, so that the forearm, straight across, lies on it. After the view that followed (the knee's corner stood up before the hand as a fin): the knee lower and slimmer, under the hand. After the view that followed (thigh and shin stood as flat wedges run together): the thigh slimmer and rising to the knee, so that a crease opens between it and the shin. After the view of Dec 6, 2026 beside T-D with the softer edges (the built legs thin ridges low on a round belly, the forearm a free bar; the picture's folded leg fills the lower front of the figure, its knee up under the hand and the chin, and the forearm lies on the thigh): the thigh and the shin thicker, the knee higher and further forward, the shin straight down from it, the forearm and the hand laid on the thigh and over the knee.",
+   "note": "from the hip forward and up to the knee, and on a little way down the shin, so that its end lies inside the shin and no end shows at the knee. After the view at T-D's angle (n3043): the hip far back and low, the thigh long, rising gently to the knee, broad as a slab. After the same view (the hip's end stood out behind the tucked seat as a stub): the hip not so far back. After the view of the seventeenth pass beside T-D (the picture's thigh is a broad plane from the hip, slimmer to the knee): broader at the hip. After its grey view (the thigh still a thin beam, its hip end a stub on the body's side, a gap under it): far broader seen from the side, so that it fills the place between forearm and shin, its hip end inside the body. Its hip end further inside the body, so that no cut end shows on the body's side. After the view from its own side in his hand beside T-D (Dec 6, 2026): the knee lower, so that the forearm, straight across, lies on it. After the view that followed (the knee's corner stood up before the hand as a fin): the knee lower and slimmer, under the hand. After the view that followed (thigh and shin stood as flat wedges run together): the thigh slimmer and rising to the knee, so that a crease opens between it and the shin. After the view of Dec 6, 2026 beside T-D with the softer edges (the built legs thin ridges low on a round belly, the forearm a free bar; the picture's folded leg fills the lower front of the figure, its knee up under the hand and the chin, and the forearm lies on the thigh): the thigh and the shin thicker, the knee higher and further forward, the shin straight down from it, the forearm and the hand laid on the thigh and over the knee. Then: the thigh's middle higher, so that its top meets the forearm that lies along it and no dark gap stands between the two.",
    "taper": [
     1.15,
     0.8
@@ -2381,11 +2381,11 @@
   },
   "oneStone": {
    "voxel01": 0.013,
-   "smoothTimes": 9,
+   "smoothTimes": 7,
    "smoothBy": 0.5,
    "triangles": 14000,
    "note": "One stone (the lead's note n3040 of Dec 5, 2026, point 3: what is furthest from the approved picture; the fifteenth form beside T-D still read as a body with limbs laid on it as proud blocks, the picture's as one stone with its limbs cut on it). The closed forms are melted into one skin: voxel01 is the side of the cells the forms are filled into, a share of half the box across; smoothTimes and smoothBy soften that skin, so that a limb runs into the body by a round hollow and no seam stands between two forms; triangles is how many the skin keeps at most. The skin is then fitted back to the box the forms stood in, so the figure's size does not shrink. Without this key the forms stay as they are, set into one another. After the first view of the one stone beside T-D (the seams were gone, but the legs stood as soft lumps and the rings on the head's sides had melted away): finer cells and half the softening, so that a limb keeps its planes; the rings on the head's sides are no part of the skin: they are laid onto it after, as they were. After its second view (the rings stood again, the limbs kept their planes; the arm still read as a square beam laid on the side): a little more softening, with the limbs rounder and less proud in their own tables. After the same view (the limbs' planes met in soft corners): less softening, so that the creases stay.",
-   "smoothNote": "After the same view: the planes of knee and shin stood soft; two softenings, not four, keep their ridges. After the view of the idol where it waits (Dec 6, 2026: it read as blocks with hard edges; the picture's figure is soft-edged, worn by hands): smoothed nine times where it was smoothed twice."
+   "smoothNote": "After the same view: the planes of knee and shin stood soft; two softenings, not four, keep their ridges. After the view of the idol where it waits (Dec 6, 2026: it read as blocks with hard edges; the picture's figure is soft-edged, worn by hands): smoothed nine times where it was smoothed twice. Then (beside the picture the built figure read as moulded from soft clay, the picture's as cut in flat planes with hard edges between them): seven times in the place of nine."
   }
  }
 }
