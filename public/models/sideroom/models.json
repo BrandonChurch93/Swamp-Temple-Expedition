@@ -261,14 +261,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 22812,
-   "bytes": 1177272,
-   "sha256": "e744d68a8294e92a845c5ba4f6cbf68fe7a2ef0748c08ba2414e773b323a1f7a"
+   "triangles": 32280,
+   "bytes": 1525280,
+   "sha256": "35e2d5ff5b1c64e797e632b4161f47c722a1a3ca3e89d6b413e486f74b7bf1da"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 57341,
+ "triangles": 66809,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -329,10 +329,10 @@
     "ribs": 8
    },
    "folds": {
-    "sleeveL": 25,
-    "trouserL": 34,
-    "sleeveR": 35,
-    "trouserR": 36
+    "sleeveL": 66,
+    "trouserL": 91,
+    "sleeveR": 96,
+    "trouserR": 98
    },
    "rags": {
     "sleeveL": 6,
