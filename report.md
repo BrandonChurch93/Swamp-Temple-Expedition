@@ -1,11 +1,11 @@
 # hands_builder: report
 
-Written 10:16 PM MT, Dec 5, 2026 (from the clock), for the limit of 10:55 PM MT. Rewritten at each limit (n3045). MEASURED, STATED or UNKNOWN is said at each line.
+Written 10:32 PM MT, Dec 5, 2026 (from the clock), for the limit of 10:55 PM MT. Rewritten at each limit (n3045). MEASURED, STATED or UNKNOWN is said at each line.
 
 ## Head
 
-Branch `agent/hands`, head `ce364c8474c946cfcc577cf36689f6eedcfbcad4`.
-Pushed 10:15 PM MT. It is the idol's twentieth pass. No four has run on it (STATED); the four ran on `2dcf596a`, three commits under it: above that one lie a line of my report (`829b64a8`), the twentieth pass (`d23d93a8`: the idol's file, its two sheets, the records of the bake, the look, text) and a mended line of my report (`ce364c84`).
+Branch `agent/hands`, head `318fb29a4e18266df0dceb4ff95c5db57266ecf3`.
+Pushed 10:31 PM MT. It is the idol's stone after its twentieth pass. No four has run on it (STATED); the four ran on `2dcf596a`, four commits under it: above that one lie a line of my report (`829b64a8`), the twentieth pass (`d23d93a8`: the idol's file, its two sheets, the records of the bake, the look, text), a mended line of my report (`ce364c84`) and the stone's colour (`318fb29a`: the idol's colour sheet, the records, the look, text).
 
 ## Green or red, and by which lines
 
@@ -14,10 +14,10 @@ Pushed 10:15 PM MT. It is the idol's twentieth pass. No four has run on it (STAT
 - `npm run build`: exit 0. `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `npx tsc --noEmit -p .`: exit 0.
 - That one test alone with the engine's value 0.9 in the place of 0.75 (the config put back after, checked by git): green, 1 of 1, 8.04 s (MEASURED). The engine's `fd3d85b3` is not in main `93297527` (by git: not an ancestor).
 - The new height sheet in `public/models/hands` turned no other builder's test red (MEASURED by that four).
-- The whole take does not move by any head since `ae547c30`: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9` (MEASURED after each bake, last 10:14 PM MT on the twentieth pass).
-- Free disk: 2191 MB (MEASURED).
+- The whole take does not move by any head since `ae547c30`: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9` (MEASURED after each bake, last 10:31 PM MT on the head).
+- Free disk: 2182 MB (MEASURED).
 
-FOR THE BATCH: 2dcf596a4c6f72fb535f81c67d284681bb1f2461 (branch agent/hands), laid as a pair with the engine's fd3d85b3; red by tests/scenes/hands-on-desk.test.ts without it. The newer head ce364c84 (the idol alone above it; its folder tests, tsc, build and the whole take green) has no four yet and is not offered.
+FOR THE BATCH: 2dcf596a4c6f72fb535f81c67d284681bb1f2461 (branch agent/hands), laid as a pair with the engine's fd3d85b3; red by tests/scenes/hands-on-desk.test.ts without it. The newer head 318fb29a (the idol alone above it; its folder tests, tsc, build and the whole take green) has no four yet and is not offered.
 
 ## Since the last report (8:42 PM MT)
 
@@ -30,6 +30,8 @@ FOR THE BATCH: 2dcf596a4c6f72fb535f81c67d284681bb1f2461 (branch agent/hands), la
 - Main `93297527` taken in (`2dcf596a`): two text files of the lead's log.
 - The four, alone, on `2dcf596a` (lines above); a line of it in `src/hands/REPORT.md` (`829b64a8`).
 - The idol, twentieth pass (`d23d93a8`, bake `14715599`): the arm as broad as the thigh and a little deeper, the hand broader with it; the lichen on more of the stone. 0.2204 m across, 0.2832 m high, 0.2184 m deep by the file's own bytes; its box in `src/hands/things.json` follows; the whole take does not move (MEASURED).
+- A second scratch frame with the look's row of the idol's stone changed for that one frame (the look's file put back by git after, checked; nothing of it committed), MEASURED: at roughness 0.75 with the row's wet gloss, moss and lichen at 0 the tan sheen stripes and the ochre blotches go and the stone reads matt and grey-green. One line to the look's builder, 10:24 PM MT (ask 4).
+- The stone's colour (`318fb29a`, bake `d9bd4769`): the green lighter with less blue, the deep green with less blue, the pale skin a little greener. Why: T-D's figure stands in shade and the built one is lit from the front, so the measure of the two middles, which I had followed since the fourteenth pass, drew the stone too dark and too blue. By the numbers this pass is farther from the picture (mean 0.374, 0.345, 0.255 against 0.310, 0.300, 0.253; middle saturation 0.331 against 0.203), by my eye nearer in the green's hue: both said.
 - The post's hook: nothing changed; 0.15 stays in the laying (n3044). The lantern, the disc, the reach: nothing changed.
 
 ## My worst place, by name
@@ -40,15 +42,15 @@ The jade idol where it waits at the heart (`hands.idol`), beside T-D (SR3 12 Ido
 
 Each is T-D, cut to the figure, at the left and the built idol at the right, from the walker's eyes at the film tier, unmarked. The built one is seen from its front left quarter; T-D shows the figure from its side.
 
-- `p1.jpg`: the twentieth pass (`d23d93a8`), the newest: the broad arm, the height sheet, the lichen in clusters. Worst fault: the stone's colour: brown and dark moss under the heart's warm light and tan stand-in walls, where T-D's is a pale cool grey-green with clear light-green patches and blue-black veins.
-- `p2.jpg`: the first head with the height sheet (`183365ce`). Worst fault: the arm a thin limb; the stone an even mossy green over the shins, its lichen small dots.
-- `p3.jpg`: the nineteenth pass (`48f97037`), before the height sheet. Worst fault: the surface smooth, a tan sheen in long stripes down the shins.
+- `p1.jpg`: the newest (`318fb29a`): the broad arm, the height sheet, the lichen in clusters, the greens lighter and clearer. Worst fault: brown and ochre over the shins and the head's front with a tan sheen, where T-D's stone is matt, pale and cool.
+- `p2.jpg`: the twentieth pass (`d23d93a8`), the green before it was made clearer. Worst fault: the stone's colour: brown and dark moss, the green dull and blue.
+- `p3.jpg`: the first head with the height sheet (`183365ce`). Worst fault: the arm a thin limb; the stone an even mossy green over the shins, its lichen small dots.
 
-My three largest gaps on the idol now: (1) the stone's colour: brown and dark moss where T-D's is a pale cool grey-green with clear light-green patches and blue-black veins; by the measure its darks are lighter and its colour stronger than the picture's (light at the tenth part 0.200 against 0.144; middle saturation 0.314 against 0.203), and its red higher (0.373 against 0.310): the heart's warm light on tan stand-in walls is part of it; (2) the form from his eyes: the head a large smooth dome where T-D's is a squarer block with a flat side and its face turned down; the shins two upright posts, the planes at knee and shin softer than the picture's cut ones; (3) the surface's light: a tan sheen still on the shins and the head's front, where T-D's is matt (ask 4). Nothing here is called finished.
+My three largest gaps on the idol now: (1) brown and ochre over the shins and the head's front with a tan sheen, where T-D's stone is matt, pale and cool: by the scratch frame most of it is the look's row of the stone (ask 4), the rest the heart's warm light on tan stand-in walls; (2) the form from his eyes: the head a large smooth dome where T-D's is a squarer block with a flat side and its face turned down; the shins two upright posts, the planes at knee and shin softer than the picture's cut ones; (3) the pale skin: grey-brown patches with soft rims, where T-D's is a nearly white chalky crust over crown, shoulder and knee. Nothing here is called finished.
 
 ## What comes next
 
-1. The idol, on: the head squarer with a flat side and its face turned down; the stone's patches a lighter, clearer green on a paler grey; the planes of knee and shin harder.
+1. The idol, on: the head squarer with a flat side and its face turned down; the pale skin whiter and harder at its rim on crown, shoulder and knee; the planes of knee and shin harder.
 2. The lantern on the post's hook: tin, cap, flame, the bail, beside the landing's picture. Then the disc's stone (grey, pitted, cracked and wet as T-C has it, with a height sheet of its own; the boss low; the lugs small), the reach's three gaps (behind `hands.build.reachTrial`, false), cords, tone.
 3. A frame of the idol carried in his hand through the escape.
 4. A four on the newest head before the next limit, alone on the machine.
@@ -58,7 +60,7 @@ My three largest gaps on the idol now: (1) the stone's colour: brown and dark mo
 1. The post's drawn face: I read it from the near builder's datum (`public/models/boardwalk/landing.models.json`, key `post`) once that file is on main; until then the hook stays as built. Recommendation taken.
 2. The idol's cube in the layout stays; the figure is built narrower inside it. Recommendation taken, in `86e98a72`. No edit of the layout.
 3. `hands.build.postHookBelowTopM` at 0.2: 0.15 stays in the laying until the lead's word (n3044). The emulator's kept pair at 0.2 is the tools builder's to draw when the value goes in (n2630).
-4. New: the look's roughness of the idol's stone (`surfaces.byName.idol-stone-mottled-green.roughness01` in `config/look.json`, 0.55). At 0.55 the stone shows a tan sheen in long stripes down the shins and on the head's front; T-D's stone is matt. My recommendation: 0.75 (a scratch frame at 0.85 was matt, the stripes gone). It is the look builder's number: one line went to it at 8:48 PM MT. I change nothing under `config/`; what I can do on my side (the height sheet) is done.
+4. New: the look's row of the idol's stone (`surfaces.byName.idol-stone-mottled-green` in `config/look.json`: `roughness01` 0.55, `wetGloss01` 1, `moss01` 0.1, `lichen01` 0.3). With it the stone shows a tan sheen in long stripes and ochre blotches over the baked sheet, which now carries its own lichen, wear and height; T-D's stone is matt. My recommendation: `roughness01` 0.75, `wetGloss01` 0, `moss01` 0, `lichen01` 0 (MEASURED in a scratch frame: the stripes and blotches go, the stone reads matt and grey-green). They are the look builder's numbers: lines went to it at 8:48 PM and 10:24 PM MT. I change nothing under `config/`; what I can do on my side (the height sheet, the stone's own colour) is done or going on.
 
 ## Two lines that read against each other (named, not settled by me)
 
