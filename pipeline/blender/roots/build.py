@@ -104,6 +104,9 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         if carve and q[carve['axis']] * carve['sgn'] >= h[carve['axis']] - 1e-9: p[carve['axis']] -= carve['sgn'] * carve['deepM'] * groove(q)
         w = Vector(c) + p; s = ST['wearScaleM']
         n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
+        if ST.get('fineM'):   # a second, finer unevenness on top of the wear: a hewn face, where the wear alone gives a smooth swell (the side room, take 25)
+            s2 = ST['fineScaleM']; n2 = Vector((noise.noise(Vector((w.x / s2 + 5.3, w.y / s2, w.z / s2 + off))), noise.noise(Vector((w.x / s2 + 41.1, w.y / s2, w.z / s2 + off))), noise.noise(Vector((w.x / s2, w.y / s2 + 23.9, w.z / s2 + off)))))
+            return tuple(w + n * wear_m + n2 * ST['fineM'])
         return tuple(w + n * wear_m)
     def groove(q):
         """How deep the carving is at a point of the carved face, 0 to 1: rings of one pitch about the carving's middle, none beyond the last ring."""

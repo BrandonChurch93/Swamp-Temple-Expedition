@@ -323,6 +323,9 @@
   "take4Note": "Take 4 (Dec 5, 2026): more moss on the walls, as S11 shows it in patches on the blocks' faces up to mid height and in the joints: faceLow01 0.3 to 0.55, jointHigh01 0.35 to 0.55, patchM 0.7 to 0.45. The build's own starting numbers, by eye beside S11, unmarked.",
   "take5Note": "Take 5 (Dec 5, 2026, after the pair of take 4 beside S11, unmarked): the cushions of moss stood as five-sided knobs on the walls up to the roof; S11 has moss as tufts along the walls' feet. From this take they are set only in the lowest joints (growth.belowM 2.4 to 0.7), more of them (perM 1.5 to 3), smaller and flatter (radiusM, bulge01 0.55 to 0.35), of seven sides. The passage's two walls and the two jambs, seen from half a metre, showed joints and steps of some centimetres; S11's left edge is a tight, flat face. They take numbers of their own (faces, of: jointM, proudM, edgeM, leanM). The build's own starting numbers, by eye.",
   "take7Note": "Take 7 (Dec 5, 2026, after the pair of take 5 beside S11, unmarked): the jambs and the passage's walls still showed dark notches from half a metre: a broken edge (brokenM 0.07) reads there as a slot. They take shares of their own (faces, of): no broken edge, few knocked corners. The build's own starting numbers, by eye.",
+  "fineM": 0.006,
+  "fineScaleM": 0.2,
+  "fineNote": "Take 25, the faces: `fineM` and `fineScaleM`: a second, finer unevenness on a block's faces, on top of the wear (so many metres, in lumps so many metres across): S11's blocks are hewn and pitted, and the wear alone gave a smooth swell. The film tier cuts a face finer for it (`tiers.film.cellM` 0.3 becomes 0.14); the smaller set keeps its 0.8. One optional key of the hall's script (`pipeline/blender/roots/build.py`), which lays the stone; without the key nothing changes. NOT YET BAKED when written.",
   "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 2 of the still of take 23 beside S11: `the back wall's blocks are pale puffed pillows with broad dark joints, where S11's are flat rough faces, close jointed`): the cell's blocks keep take 21's uneven faces, wear, knocked corners and broken edges, but their joints are close again and their edges sharp (`jointM` 0.015 to 0.04 back to 0.007 to 0.02, `edgeM` 0.012 to 0.035 back to 0.005 to 0.014): it was the broad joint and the round edge together that made a pillow of each block. Numbers only. NOT YET BAKED when written.",
   "take21Note": "Take 21 (Dec 5, 2026; the lead's note n3044; gap 3 of the still of take 19 beside S11: `the walls are smooth blocks`): the cell's stone is rougher, toward the flooded room's and the hall's numbers: wider open joints (`jointM`), faces that stand farther before and behind their neighbours' (`proudM`), rounder worn edges (`edgeM`), deeper wear over a shorter length (`wearM`, `wearScaleM`), more and deeper knocked corners and broken edges (`chipM`, `chipShare01`, `brokenShare01`). Numbers only; every face stays within `units.sideroom.build.proudM` of its box. By eye beside S11, unmarked."
  },
@@ -1578,7 +1581,7 @@
    "cellM": 0.8
   },
   "film": {
-   "cellM": 0.3
+   "cellM": 0.14
   }
  },
  "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets), as the hall's: the same things in the same places; the smaller set cuts a stone's faces coarser."
