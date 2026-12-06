@@ -1713,7 +1713,14 @@
       "driftM": 0.012
      },
      "take23Note": "Take 23 (Dec 5, 2026; gap 2 of the still of take 21 beside S11: `the two webs by him read as stiff nets of straight thread, where S11's are torn soft sheets`), for all three webs: each ring hangs in a curve between its spokes (`ringCuts` spans of thread, drawn toward the hub by `scallop01` at its middle and `ringSagM` down), at a share of each spoke unlike by `wobble01`; `torn01` of the spans are torn away; `drips.count` loose threads hang down from the spokes, each `drips.longM` long and `driftM` off the plumb. `seed` draws them the same each time. The smaller set keeps the plain net. One optional set of keys of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
-     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the webs are hard white lines as of wire, where S11's are fine grey threads`): every web's `strandM` 0.004 to 0.0025 and its `thread01` down by 0.25."
+     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the webs are hard white lines as of wire, where S11's are fine grey threads`): every web's `strandM` 0.004 to 0.0025 and its `thread01` down by 0.25.",
+     "fine": {
+      "rings": 36,
+      "strandM": 0.0012,
+      "wobble01": 0.5,
+      "torn01": 0.12
+     },
+     "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `a few hard lines for webs where S11's are soft dusty sheets over him and the wall`), for all three webs: `fine`, a new optional key: 36 more rings of threads 0.0012 m wide between the net's own, at unlike shares of each spoke, a few spans torn: thinner than a point of the picture at the judged eye's distance, so that they draw together as a grey haze. No sheet is laid (take 10: the look draws a whole sheet of this surface as a closed veil). The smaller set keeps the plain net."
     },
     {
      "of": "Skeleton sitting against the back wall",
@@ -1774,6 +1781,12 @@
        0.22
       ],
       "driftM": 0.012
+     },
+     "fine": {
+      "rings": 36,
+      "strandM": 0.0012,
+      "wobble01": 0.5,
+      "torn01": 0.12
      }
     },
     {
@@ -1832,6 +1845,12 @@
        0.22
       ],
       "driftM": 0.012
+     },
+     "fine": {
+      "rings": 36,
+      "strandM": 0.0012,
+      "wobble01": 0.5,
+      "torn01": 0.12
      }
     }
    ]

@@ -552,6 +552,19 @@ def things():
                             u = c / RC; hang = 4.0 * u * (1.0 - u); q = [a[k] + (b[k] - a[k]) * u for k in range(3)]; q = [q[k] + (hub[k] - q[k]) * K['scallop01'] * hang for k in range(3)]; q[1] -= K.get('ringSagM', 0.0) * hang * r / rings; q = tuple(q)
                             if prev is not None: strip(prev, q, w_unit(hub, prev), w_unit(hub, q))
                             prev = q
+                FN = K.get('fine')   # take 34 (S11): the webs are soft dusty sheets: between the net's threads lie many finer ones, each thinner than a point of the picture at the judged eye's distance, so that together they draw as a grey haze and no line; no sheet is laid, since the look draws a whole sheet of this surface as a closed veil
+                if FN:
+                    keep_w = w_w; w_w = FN['strandM'] / 2
+                    for r in range(1, FN['rings'] + 1):
+                        fs = [min(1.0, (r - 0.5) / FN['rings'] * (1.0 + FN.get('wobble01', 0.0) * wr.uniform(-1.0, 1.0))) for _ in range(m)]
+                        for j in range(m):
+                            j1 = (j + 1) % m; a, b = spoke(j, fs[j]), spoke(j1, fs[j1]); prev = None
+                            if wr.random() < FN.get('torn01', 0.0): continue
+                            for c in range(RC + 1):
+                                u = c / RC; hang = 4.0 * u * (1.0 - u); q = [a[k] + (b[k] - a[k]) * u for k in range(3)]; q = [q[k] + (hub[k] - q[k]) * K['scallop01'] * hang for k in range(3)]; q[1] -= K.get('ringSagM', 0.0) * hang * r / FN['rings']; q = tuple(q)
+                                if prev is not None: strip(prev, q, w_unit(hub, prev), w_unit(hub, q))
+                                prev = q
+                    w_w = keep_w
                 DR = K.get('drips')
                 for _ in range(DR['count'] if DR else 0):
                     q = spoke(wr.randrange(m), wr.uniform(0.3, 1.0)); ln = wr.uniform(*DR['longM']); sd = w_unit(hub, q); sd = w_unit((0.0, 0.0, 0.0), (sd[0], 0.0, sd[2])) if abs(sd[1]) < 0.95 else [1.0, 0.0, 0.0]; n_ = 3; pv = q
