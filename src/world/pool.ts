@@ -47,9 +47,41 @@ export function sheetInPlan(sheet: ArrayLike<number>, box: Box, nearM: number): 
 }
 
 /**
- * The sheets of water of a picture that are a room's (sheetInPlan) at the height of its water: their triangles in the world's
+ * True where a sheet of water (its triangles, nine numbers each) reaches into the plan of a room's box: one of its
+ * triangles and the plan have ground in common (no line parts them: the plan's two ways and each edge of the
+ * triangle are tried). A sheet that only comes within `nearM` of the plan from outside does not reach into it.
+ */
+export function sheetReachesPlan(sheet: ArrayLike<number>, box: Box, nearM: number): boolean {
+  const { min, max } = box;
+  const lo = [min[0] + nearM, min[2] + nearM];
+  const hi = [max[0] - nearM, max[2] - nearM];
+  if (!(hi[0] > lo[0]) || !(hi[1] > lo[1])) return false;
+  const corners = [[lo[0], lo[1]], [hi[0], lo[1]], [hi[0], hi[1]], [lo[0], hi[1]]];
+  for (let i = 0; i + 8 < sheet.length; i += 9) {
+    const t = [[sheet[i], sheet[i + 2]], [sheet[i + 3], sheet[i + 5]], [sheet[i + 6], sheet[i + 8]]];
+    let apart = false;
+    for (let k = 0; !apart && k < 2; k += 1) apart = Math.max(t[0][k], t[1][k], t[2][k]) <= lo[k] || Math.min(t[0][k], t[1][k], t[2][k]) >= hi[k];
+    for (let e = 0; !apart && e < 3; e += 1) {
+      const [a, b] = [t[e], t[(e + 1) % 3]];
+      const [nx, nz] = [b[1] - a[1], a[0] - b[0]];
+      if (nx === 0 && nz === 0) continue;
+      const own = t.map(([x, z]) => (x - a[0]) * nx + (z - a[1]) * nz);
+      const plan = corners.map(([x, z]) => (x - a[0]) * nx + (z - a[1]) * nz);
+      apart = Math.max(...own) <= Math.min(...plan) || Math.min(...own) >= Math.max(...plan);
+    }
+    if (!apart) return true;
+  }
+  return false;
+}
+
+/**
+ * The sheets of water of a picture that are a room's at the height of its water: their triangles in the world's
  * frame, and the parts whose every stand-in is such a sheet (the drawer's own sheets of those parts are hidden
- * while the look draws the water). A sheet that lies outside the room's box or at another height is not the room's.
+ * while the look draws the water). A sheet is the room's where it stands at the height of the room's water and
+ * lies in the room's plan (sheetInPlan) or reaches into it (sheetReachesPlan): the water of a passage that stands
+ * at the room's own height at its doorway is one water with the room's, and wears its look. A sheet that lies
+ * outside the room's plan or at another height is not the room's. Which room holds water at all is another
+ * question (wetRoomOf): a sheet that only reaches in makes no room wet.
  */
 export function roomSheetsOf(picture: WorldPicture, roundSides: number, room: WetRoom, nearM: number): { triangles: Float32Array; parts: string[] } {
   const triangles: number[] = [];
@@ -58,7 +90,7 @@ export function roomSheetsOf(picture: WorldPicture, roundSides: number, room: We
   for (const thing of picture.things) {
     if (thing.is !== 'standin') continue;
     const sheet = thing.shape.kind === 'water' ? standInTriangles({ ...picture, things: [thing] }, roundSides).water : null;
-    let inRoom = sheet !== null && sheetInPlan(sheet, room.bounds, nearM);
+    let inRoom = sheet !== null && (sheetInPlan(sheet, room.bounds, nearM) || sheetReachesPlan(sheet, room.bounds, nearM));
     for (let i = 0; sheet !== null && inRoom && i < sheet.length; i += 3) inRoom = Math.abs(sheet[i + 1] - room.waterY) < nearM;
     if (sheet !== null && inRoom) {
       own.add(thing.part);

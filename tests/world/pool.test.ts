@@ -13,7 +13,7 @@ import type { WorldPicture } from '../../src/core/standins.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
 import { LIGHT_VIEW, standInTriangles, wakeSlots, type Wake } from '../../src/world/outside.ts';
 import { readLook } from '../../src/world/look.ts';
-import { RoomWater, poolHue, poolThrough, roomSheetsOf, sheetInPlan, wetRoomOf } from '../../src/world/pool.ts';
+import { RoomWater, poolHue, poolThrough, roomSheetsOf, sheetInPlan, sheetReachesPlan, wetRoomOf } from '../../src/world/pool.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -126,8 +126,28 @@ describe('the sheets of a room\'s water', () => {
       const part = sized('next.water', dryMid[0] + dx, y, dryMid[2] + dz, shallow, long);
       expect(sheetInPlan(standInTriangles(pictureOf([part], dryMid), sides).water, dryRoom.bounds, near), `${dx}, ${dz}`).toBe(false);
       expect(wetRoomOf(pictureOf([part], dryMid), sides, dryRoom, near), `${dx}, ${dz}`).toBeNull();
-      expect(roomSheetsOf(pictureOf([part], dryMid), sides, { bounds: dryRoom.bounds, waterY: y, bedY: floor }, near).parts).toEqual([]);
+      // It makes no room wet; but in a room that holds water at that very height it is one water with the room's (the
+      // water of a passage at the room's doorway) and wears the room's look, whole; at another height it does not.
+      const tris = standInTriangles(pictureOf([part], dryMid), sides).water;
+      expect(sheetReachesPlan(tris, dryRoom.bounds, near), `${dx}, ${dz}`).toBe(true);
+      const reached = roomSheetsOf(pictureOf([part], dryMid), sides, { bounds: dryRoom.bounds, waterY: y, bedY: floor }, near);
+      expect(reached.parts, `${dx}, ${dz}`).toEqual(['next.water']);
+      expect(reached.triangles).toEqual(tris);
+      expect(roomSheetsOf(pictureOf([part], dryMid), sides, { bounds: dryRoom.bounds, waterY: y + 2 * near, bedY: floor }, near).parts, `${dx}, ${dz}`).toEqual([]);
     }
+    // A sheet that lies beside the room and only meets its wall (edge to edge, or within the small length of it) reaches into no plan.
+    for (const gap of [0, -near / 2, near]) {
+      const beside = sized('beside.water', dryRoom.bounds.max[0] + long + gap, y, dryMid[2], shallow, long);
+      const tris = standInTriangles(pictureOf([beside], dryMid), sides).water;
+      expect(sheetReachesPlan(tris, dryRoom.bounds, near), `${gap}`).toBe(false);
+      expect(roomSheetsOf(pictureOf([beside], dryMid), sides, { bounds: dryRoom.bounds, waterY: y, bedY: floor }, near).parts, `${gap}`).toEqual([]);
+    }
+    // A triangle that passes a corner of the plan slantwise: the box round it holds ground of the plan, the triangle none.
+    const [cx, cz] = [dryRoom.bounds.max[0], dryRoom.bounds.max[2]];
+    expect(sheetReachesPlan([cx + wide, y, cz - deep / 4, cx - wide / 4, y, cz + deep, cx + wide, y, cz + deep], dryRoom.bounds, near)).toBe(false);
+    expect(sheetReachesPlan([cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx + wide, y, cz + deep], dryRoom.bounds, near)).toBe(false);
+    expect(sheetReachesPlan([cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx - wide / 4, y, cz - deep / 4], dryRoom.bounds, near)).toBe(true);
+    expect(sheetReachesPlan([], dryRoom.bounds, near)).toBe(false);
     expect(sheetInPlan([], dryRoom.bounds, near)).toBe(false);
     // No sheet, a box alone, a sheet beside the room, one over its roof and one under its floor: no water.
     expect(wetRoomOf(pictureOf([], dryMid), sides, dryRoom, near)).toBeNull();
