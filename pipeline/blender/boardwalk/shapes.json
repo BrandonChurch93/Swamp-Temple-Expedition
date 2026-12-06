@@ -267,18 +267,18 @@
   ],
   "plankThickM": 0.04,
   "litter": {
-   "note": "Take 102 (the lead's note n3044 of Dec 5, 2026: \"Boardwalk look: planks too clean\"; the look builder, 6:28 PM MT that day: what the deck at boardwalk.look still lacks beside LOOK is litter on the planks). Dead leaves on the boards of this unit's decks, in the deck's own file, in the surface the hall of roots' and the log run's floors wear for theirs (a working name of the look, ruled in by the lead on Dec 3, 2026, 9:48 PM MT). perSquareM: leaves tried to the square metre of a board's top; a try is kept by the drift there (thin01 where the drift is thinnest, all of them where it is thickest; driftM: how wide a drift is; driftPower: how sharply they gather). pieceM: a leaf's length; widthOfLength: its width; overBoardM: how far over its board's top it lies (over the top's own grain and bow); curlM: how far its rim curls up; fromEndM: how far from a board's end none lies. mask: the points' moss, wet and hollow of a leaf (between the bounds the deck's test keeps for mossy and bare boards, so that a leaf is counted as neither). Working numbers, by eye beside LOOK. Not run when this was written.",
+   "note": "Take 102 (the lead's note n3044 of Dec 5, 2026: \"Boardwalk look: planks too clean\"; the look builder, 6:28 PM MT that day: what the deck at boardwalk.look still lacks beside LOOK is litter on the planks). Dead leaves on the boards of this unit's decks, in the deck's own file, in the surface the hall of roots' and the log run's floors wear for theirs (a working name of the look, ruled in by the lead on Dec 3, 2026, 9:48 PM MT). perSquareM: leaves tried to the square metre of a board's top; a try is kept by the drift there (thin01 where the drift is thinnest, all of them where it is thickest; driftM: how wide a drift is; driftPower: how sharply they gather). pieceM: a leaf's length; widthOfLength: its width; overBoardM: how far over its board's top it lies (over the top's own grain and bow); curlM: how far its rim curls up; fromEndM: how far from a board's end none lies. mask: the points' moss, wet and hollow of a leaf (between the bounds the deck's test keeps for mossy and bare boards, so that a leaf is counted as neither). Working numbers, by eye beside LOOK. Take 102 (60 to the square metre, 0.05 to 0.12 long, wet 0.9): the leaves hardly read at boardwalk.look, small and of the wet wood's own tone, only their gloss shows. Take 103: 80, 0.07 to 0.16 long, dry (wet 0.15), a little higher over the board.",
    "material": "Leaf litter",
-   "perSquareM": 60,
-   "pieceM": [0.05, 0.12],
-   "widthOfLength": [0.35, 0.6],
-   "overBoardM": [0.008, 0.012],
+   "perSquareM": 80,
+   "pieceM": [0.07, 0.16],
+   "widthOfLength": [0.4, 0.65],
+   "overBoardM": [0.01, 0.014],
    "curlM": 0.006,
    "fromEndM": 0.1,
    "driftM": 0.9,
    "driftPower": 2.0,
    "thin01": 0.08,
-   "mask": [0.45, 0.9, 0.0]
+   "mask": [0.45, 0.15, 0.0]
   },
   "overhangM": [
    0.0,
