@@ -125,7 +125,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/landing-landing-platform-of-the-dock.glb",
-              "sha256": "8fefc0e0cd3f13bcffeb5a4482dd976de6f44300edd563325324482adec4fe67"
+              "sha256": "31d199b9b058c2fba6629cdd4a60379eedfdbd6e6c0a3085946b441b648c1fcf"
             },
             {
               "path": "public/models/boardwalk/landing.models.json",
@@ -164,7 +164,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/landing-boardwalk-first-run-from-the-platform.glb",
-              "sha256": "02bbfb78006bfda846640f4746b06773705976820d862ab680b6b15eecaaaa5c"
+              "sha256": "acd222ed486ede1c1dd9faa9af85746277e14ef2699756228f8d95b3326c801f"
             },
             {
               "path": "public/models/boardwalk/landing.models.json",
@@ -990,7 +990,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/boardwalk-bend-1.glb",
-              "sha256": "d54495c15889052166d0d47aaf9e732d680ff38332a98c84cf8cd6504591736f"
+              "sha256": "a55b4d2f89202457a247b1ca7d9a92460801101c8ce24c5c8c07da66bc477a17"
             },
             {
               "path": "public/models/boardwalk/models.json",
@@ -1029,7 +1029,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/boardwalk-bend-2.glb",
-              "sha256": "77a6e674bca5cebf700bd3f48988aecc76dfb22f23d10c59066b10dce309945a"
+              "sha256": "08d0434eccbcc4d24cd01746de87bfd54d33e08e0b5af2f63551e58314300544"
             },
             {
               "path": "public/models/boardwalk/models.json",
@@ -1068,7 +1068,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/boardwalk-last-run-to-the-break.glb",
-              "sha256": "26e5f275c6f2e42badfb7e88878ac207f81dbbfc098bbba7fd132c72a7bbb8d6"
+              "sha256": "aa3cf6c74d8c77785c84dd63ca5376c1d0e0cb5a4091dfe1b8f624582ba7a175"
             },
             {
               "path": "public/models/boardwalk/models.json",
@@ -1963,7 +1963,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-sunken-plank-on-the-path.glb",
-              "sha256": "df14f1c7e333cbcd27ed010816daa75f6b32aa55792e63d6cbb248e93d669248"
+              "sha256": "24115b77ec625e5eab2a37e482e5003a326db2b78d0f2d7ff60b7bead3420bd3"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
@@ -4661,7 +4661,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "86b9d946ecbf097fbf5f96cc8c5eb184d04ec8467b01fa41fbaf93e4b2dc0f87"
+              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4786,7 +4786,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "86b9d946ecbf097fbf5f96cc8c5eb184d04ec8467b01fa41fbaf93e4b2dc0f87"
+              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4822,7 +4822,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "86b9d946ecbf097fbf5f96cc8c5eb184d04ec8467b01fa41fbaf93e4b2dc0f87"
+              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4858,7 +4858,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "86b9d946ecbf097fbf5f96cc8c5eb184d04ec8467b01fa41fbaf93e4b2dc0f87"
+              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4890,11 +4890,11 @@
           "files": [
             {
               "path": "public/models/gate/roots-over-the-temple-top.glb",
-              "sha256": "0f9bd14803ebeb3f4c49fc12a33abed201abaa36e7624b9a711ebe4c66de9eb6"
+              "sha256": "040a08f3794f7a9fc729b60c68b434247aa2e14e5ceee1dad231b17ceead5a3f"
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "86b9d946ecbf097fbf5f96cc8c5eb184d04ec8467b01fa41fbaf93e4b2dc0f87"
+              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4930,7 +4930,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "86b9d946ecbf097fbf5f96cc8c5eb184d04ec8467b01fa41fbaf93e4b2dc0f87"
+              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4962,11 +4962,11 @@
           "files": [
             {
               "path": "public/models/gate/thin-roots-beside-the-door.glb",
-              "sha256": "1d5aedc9c783db218a3a93ff28a228112b8272285e92eb9795554b79df6e8e91"
+              "sha256": "9f5afba59268184967ed2b8b12105444f6184cb687cf237da172fa763ecd8a6b"
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "86b9d946ecbf097fbf5f96cc8c5eb184d04ec8467b01fa41fbaf93e4b2dc0f87"
+              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
             },
             {
               "path": "src/scenes/gate/draw.ts",
