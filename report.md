@@ -42,7 +42,7 @@ FOR THE BATCH: none (the tools' own commits ride in the batch branches).
 2. Two lines meet. n3045: "take the heads their FOR THE BATCH: lines offer"; batch 40's order: lay "the head that ran, not its later merge of main". Reading taken: the offered head is laid where git shows it differs from the head its four ran on only by merges of main and by text files; else the head that ran is laid and the builder is told in my report.md.
 3. tests/tools/sound-scratch.test.mjs was red once in perform's four (STATED, 6:06 PM MT): in its inner run the afterEach hook of tests/sound/helpers.mjs passed its 10 s limit under load; alone 3 of 3. Recommendation, taken: green by n3030 C; I change nothing, since tests/sound/ is not the tools'. If the lead gives the word, I give that hook the limit of the config's tests in one line.
 4. The Judged list of kit/PROGRESS.md is behind views (see above). Recommendation: the lead runs npm run judged after batch 50 is on main (n3043 f).
-5. The three counts of 1024 x 1024 in the tools stay as they are until ruled (my limit mail of 3:18 PM MT).
+5. The three counts of 1024 x 1024 in the tools stay as they are until ruled (n3010, point 6; ask c of my mail of 2:34 PM MT). They count a megabyte as 1,048,576 bytes.
 
 ## Pictures
 
