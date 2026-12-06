@@ -30,7 +30,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon (status of 6:30 PM MT): may the superseded working pictures leave this chat's attached files? Earlier, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? One status an hour?
-- Open step: batch 55 (`129f7d09`), green by the tools (STATED, 11:30 PM MT, Dec 5): onto `main` as one merge with the config edits of addendum 016, after room on the disk and the lead's check.
+- Open step: batch 55 (`129f7d09`), green by the tools (STATED, 11:30 PM MT, Dec 5): onto `main` as one merge with addendum 016's config edits; first the lean git copy (room: about 2 GB), then the lead's check.
+- Open step: the builders' reports on their report lines since 6:27 AM MT, Dec 6, wait for the lead's look; five frames of them went to Brandon; their next note is owed with it.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -238,6 +239,11 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 5, 2026, 9:54 PM MT: four working frames from the builders' reports of 8:42 to 8:54 PM MT (idol's eighteenth pass, hall of roots look, spider reared, flooded room take 19), copies under `out/work/share/s2153/`; unopened, unreviewed.
 - Dec 6, 2026, 1:43 AM MT, the status that follows this line: 3 frames from the newest builders' reports on git, attached unopened under their builders' words; preview 04 again.
 - Dec 6, 2026, 5:29 AM MT, the status: two working frames from builders' reports, attached as copies from `out/work/st0530/`, each film tier, a scratch tree: the gate at `gate.test` beside S05 (report of 5:14 AM MT, 1600x450) and the log run at `logrun.test` beside S06 (report of 5:08 AM MT, 2008x560).
+- Dec 6, 2026, 6:41 AM MT, the status: three working frames from builders' reports, attached as copies from `out/work/st0638/`, opened by the lead first: the spider reared in the fight beside S08 (report of 6:32 AM MT, 1600x450, film tier, a scratch camera), the idol on the open palm beside T-D (report of 6:32 AM MT, 2275x900, a scratch view) and the log run at `logrun.test`, takes 6 and 7 beside S06 (report of 6:27 AM MT, 1599x300, film tier); preview 04 again.
+- Dec 6, 2026, 8:09 AM MT, the status of the hour. Three files, delivered attached in the chat:
+  - `Swamp Temple Expedition - Gate beside S05, Take 30 of the Growth, Roots Pale Smooth Tubes over Near-Black Tiers, Thin Orange Strands, the Door a Flat Dim Disc, Pale Stand-In Slabs in Front, No Warm Light, Builder's Report of 7.53 AM, Dec 6, Working Frame - 1600x450`: `p1.jpg` of the far scenes' report line, opened by the lead; a scratch tree, film tier, not on `main`.
+  - `Swamp Temple Expedition - Log Run, S06 beside the Page, Take 15 of the Stone, Light as Broad Flat Cream Stripes, Walls Even Grey-Green Blocks with Faint Rings, Flat Tan Chips on the Walls, Builder's Report of 7.34 AM, Dec 6, Working Frame - 2008x560`: `p1.jpg` of the near scenes' report line, opened by the lead; its branch's head, not on `main`.
+  - `Swamp Temple Expedition - Preview 04 - Blockout Walk - 1280x720`: the newest finished preview, attached again, unchanged.
 
 ## Clock
 
@@ -931,7 +937,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 173 MB free (MEASURED Dec 6, 5:29 AM MT), under `work.freeDiskGb`.
+- Disk: 568 MB free (MEASURED Dec 6, 8:09 AM MT), under `work.freeDiskGb`; a lean copy of the git data is ready to take the old one's place.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2456,6 +2462,20 @@ none
 - Dec 6, 2026, 5:29 AM MT: compaction, the three-hundred-and-fifty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line of the cut before, pushed, then room on the disk; side UNKNOWN.
 - Dec 6, 2026, 5:29 AM MT: Status made: the clock ticked; first line asks of the planning folders, the disk at 173 MB; two builders' frames of 5:08 and 5:14 AM attached, opened by the lead.
 - Dec 6, 2026, 5:33 AM MT: Part A and the reader read again at 5:32 AM, after two pictures were opened at 5:30: a reader ran 5:28:39 AM, but whether it stood in the chat then is UNKNOWN.
+- Dec 6, 2026, 6:35 AM MT: compaction, the three-hundred-and-fifty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a line pushed, two frames shared, a status sent, then a wake-up; side UNKNOWN.
+- Dec 6, 2026, 6:38 AM MT: compaction, the three-hundred-and-fifty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one call, a line pushed and two rules read, a context block; side UNKNOWN.
+- Dec 6, 2026, 6:41 AM MT: Status made: the clock ticked, no time added; first line asks of the planning folders, the disk at 144 MB; three builders' frames of 6:27 and 6:32 AM attached, opened by the lead.
+- Dec 6, 2026, 7:03 AM MT: compaction, the three-hundred-and-fifty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one call, a script stopped before its line, then a context block; side UNKNOWN.
+- Dec 6, 2026, 7:03 AM MT: Fault of the lead, by its own summary: after the 358th no reading stood in the chat when three frames were opened (6:39 AM) and four files attached (6:50 AM); read since.
+- Dec 6, 2026, 7:03 AM MT: Status made, this turn's last message: clock ticked; first line asks of the planning folders; its frames and preview went 6:50 AM. One cut before this stands in no line: its script stopped.
+- Dec 6, 2026, 7:38 AM MT: Room on the disk (004 r10): `dist`, loose git objects that lie in packs and old copies of attached files removed, 485 MB freed; 616 MB free now; planning folders untouched.
+- Dec 6, 2026, 7:42 AM MT: compaction, the three-hundred-and-sixtieth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the removal call and the muted notice, then a context block; side UNKNOWN.
+- Dec 6, 2026, 7:47 AM MT: compaction, the three-hundred-and-sixty-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the call that wrote the line before this, then a context block; side UNKNOWN.
+- Dec 6, 2026, 7:54 AM MT: compaction, the three-hundred-and-sixty-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the call that wrote the line before this, then a context block; side UNKNOWN.
+- Dec 6, 2026, 8:09 AM MT: compaction, the three-hundred-and-sixty-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the window before, reading to two frames opened, a context block; side UNKNOWN.
+- Dec 6, 2026, 8:09 AM MT: After the 363rd the reading was not printed anew: the print made for the 362nd stands whole in the chat; a diff from disk, printed, showed what changed since.
+- Dec 6, 2026, 8:09 AM MT: Status made, this turn's last message: clock ticked; first line asks of the planning folders, disk at 568 MB; two builders' frames of 7:34 and 7:53 AM attached, opened by the lead.
+- Dec 6, 2026, 8:13 AM MT: compaction, the three-hundred-and-sixty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the call that shared the three files, then a context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
