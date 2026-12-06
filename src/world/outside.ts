@@ -18,8 +18,8 @@ import { airOfTheRun } from './over-air.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
-import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, surfaceMaterial, thrownUniforms } from './surfaces.ts';
-import type { RoomSoft, SidePlace, SoftPlace, Thrown } from './surfaces.ts';
+import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, glowUniforms, surfaceMaterial, thrownUniforms } from './surfaces.ts';
+import type { Glow, RoomSoft, SidePlace, SoftPlace, Thrown } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -849,6 +849,8 @@ export class OutsideLook implements DrawableScene {
   private readonly sideOn = { value: 1 };
   /** The light that the lit pools of a room's water throw up on what stands over the water: every surface shares it, and the look sets it by sample (./surfaces.ts, THROWN). */
   readonly thrown: Thrown = thrownUniforms();
+  /** The glow of a room's shafts in its mist, as a wet surface mirrors it: set by sample. */
+  readonly glow: Glow = glowUniforms();
   private readonly into = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
   private readonly surfaces = new Map<string | null, THREE.MeshStandardMaterial>();
   /** How deep an eye sees into water, as the surfaces have it: the water that stands in a room lays its own loss and sets this aside for its sample. */
@@ -1035,7 +1037,7 @@ export class OutsideLook implements DrawableScene {
   private surface(name: string | null): THREE.MeshStandardMaterial {
     let have = this.surfaces.get(name);
     if (!have) {
-      have = surfaceMaterial(name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown }, 'attribute');
+      have = surfaceMaterial(name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown, glow: this.glow }, 'attribute');
       this.surfaces.set(name, have);
     }
     return have;
@@ -1101,7 +1103,7 @@ export class OutsideLook implements DrawableScene {
       const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint} ${thin} ${coat}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat);
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown, glow: this.glow }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have);

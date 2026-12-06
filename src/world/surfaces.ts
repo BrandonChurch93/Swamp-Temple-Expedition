@@ -26,6 +26,8 @@ export interface SurfaceFacts {
   sideOn?: { value: number };
   /** The light that the lit pools of a room's water throw up on what stands over the water (thrownUniforms): the look sets it by sample. Left out, none is thrown. */
   thrown?: Thrown;
+  /** The glow of a room's shafts in its mist, as a wet surface mirrors it (glowUniforms): the look sets it by sample. Left out, none is mirrored. */
+  glow?: Glow;
 }
 
 /** A row of `inside.bounceTimesByArea` of the look file: the box of the room's bounds in world/layout.json, its own times and the length it eases over. */
@@ -346,6 +348,128 @@ const THROWN = /* glsl */ `
 /** The lines of the shader that lay the light a room's water throws up, and the net's own functions, for the tests. */
 export const thrownLines: string = THROWN;
 export const thrownParsLines: string = thrownPars(true);
+
+// The glow a wet stone mirrors. A shaft's light stands in a room's mist as a glow (./air.ts lays it over the
+// finished picture as the sample's last pass), so no light of the drawer's carries it and a wet floor under it
+// mirrored nothing of it. The surfaces work that mirror out themselves: each beam of the room the eye stands in
+// is handed in by sample as a cone of lit mist round its own middle line, and a wet point looks along its own
+// mirrored line of sight for where that line passes the cone nearest.
+/** How many beams a wet surface mirrors the glow of at once. */
+export const GLOW_BEAMS = 2;
+/** What still water sends back of a light that meets it square on: the mirror's share at a square look (water's own number, no number of the look). */
+const WATER_SQUARE = 0.02;
+/** A beam as a wet surface mirrors it: where its light starts, its way, how much wider its half width grows a metre of the way, where along the way its lit mist begins and ends, and what a metre of sight through it sends on at a mist of 1 a metre. */
+export interface GlowBeam { from: Triple; along: Triple; widenPerM: number; startM: number; endM: number; light: Triple }
+/** The room's mist as the mirror reads it: the thin mist and the low mist a metre, the low mist's height, and the floor. */
+export type GlowMist = readonly [number, number, number, number];
+/** The uniforms of the mirrored glow, shared by every surface. */
+export interface Glow {
+  /** Where each beam's light starts, and how much its half width grows a metre of its way. */
+  uSfGlowFrom: { value: THREE.Vector4[] };
+  /** Each beam's way, and where along it the lit mist begins. */
+  uSfGlowAlong: { value: THREE.Vector4[] };
+  /** What a metre of sight through each beam sends on, and where along its way the lit mist ends. */
+  uSfGlowLight: { value: THREE.Vector4[] };
+  uSfGlowMist: { value: THREE.Vector4 };
+  /** The share of the glow a wet surface mirrors (`inside.wetGlow01`). */
+  uSfGlow: { value: number };
+}
+/** The mirrored glow's uniforms with no beam in them: nothing is mirrored until the look hands beams in. */
+export function glowUniforms(): Glow {
+  return {
+    uSfGlowFrom: { value: Array.from({ length: GLOW_BEAMS }, () => new THREE.Vector4(0, 0, 0, 0)) },
+    uSfGlowAlong: { value: Array.from({ length: GLOW_BEAMS }, () => new THREE.Vector4(0, -1, 0, 0)) },
+    uSfGlowLight: { value: Array.from({ length: GLOW_BEAMS }, () => new THREE.Vector4(0, 0, 0, 0)) },
+    uSfGlowMist: { value: new THREE.Vector4(0, 0, 1, 0) },
+    uSfGlow: { value: 0 },
+  };
+}
+/** Sets the mirrored glow for a sample: the beams of the room the eye stands in (at most GLOW_BEAMS, the others are put out), the room's mist, and the look file's share. */
+export function setGlow(glow: Glow, beams: readonly GlowBeam[], mist: GlowMist, share01: number): void {
+  for (let i = 0; i < GLOW_BEAMS; i += 1) {
+    const beam = i < beams.length ? beams[i] : null;
+    glow.uSfGlowFrom.value[i].set(beam ? beam.from[0] : 0, beam ? beam.from[1] : 0, beam ? beam.from[2] : 0, beam ? beam.widenPerM : 0);
+    glow.uSfGlowAlong.value[i].set(beam ? beam.along[0] : 0, beam ? beam.along[1] : -1, beam ? beam.along[2] : 0, beam ? beam.startM : 0);
+    glow.uSfGlowLight.value[i].set(beam ? beam.light[0] : 0, beam ? beam.light[1] : 0, beam ? beam.light[2] : 0, beam ? beam.endM : 0);
+  }
+  glow.uSfGlowMist.value.set(mist[0], mist[1], mist[2], mist[3]);
+  glow.uSfGlow.value = beams.length > 0 ? share01 : 0;
+}
+/** The mirror's share of what meets a wet face, by the cosine between the face's normal and the way to the eye: water's own share at a square look, the whole at a look along the face. */
+export function wetMirrorAt(cosine: number): number {
+  return WATER_SQUARE + (1 - WATER_SQUARE) * (1 - Math.min(1, Math.max(0, cosine))) ** 5;
+}
+/**
+ * What a wet point at `p` (its normal `normal`, the unit way to the eye `toEye`, its roughness) mirrors of one
+ * beam's glow, before the mirror's share, the wet's own gloss and the look file's share: the shader's own lines.
+ * The mirrored line of sight is followed to where it passes nearest the beam's middle line, between where the
+ * lit mist begins and ends; there the beam is as wide as its way has made it, the mirror as blurred as the
+ * roughness spreads it over the way, and the glow is the mist's light a metre times the way through the beam.
+ */
+export function glowAt(p: Triple, normal: Triple, toEye: Triple, roughness01: number, beam: GlowBeam, mist: GlowMist): Triple {
+  const d3 = (a: Triple, b: Triple): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const nv = d3(normal, toEye);
+  const r: Triple = [2 * nv * normal[0] - toEye[0], 2 * nv * normal[1] - toEye[1], 2 * nv * normal[2] - toEye[2]];
+  const w: Triple = [p[0] - beam.from[0], p[1] - beam.from[1], p[2] - beam.from[2]];
+  const b = d3(r, beam.along);
+  const den = Math.max(1 - b * b, 0.0001);
+  const d = d3(r, w);
+  const t = Math.min(beam.endM, Math.max(beam.startM, (d3(beam.along, w) - b * d) / den));
+  const s = b * t - d;
+  if (!(s > 0)) return [0, 0, 0];
+  const c: Triple = [w[0] + r[0] * s - beam.along[0] * t, w[1] + r[1] * s - beam.along[1] * t, w[2] + r[2] * s - beam.along[2] * t];
+  const wide = beam.widenPerM * t;
+  const blur = roughness01 * roughness01 * s;
+  const w2 = Math.max(wide * wide + blur * blur, 0.000001);
+  const dens = mist[0] + mist[1] * Math.exp(-Math.max(beam.from[1] + beam.along[1] * t - mist[3], 0) / mist[2]);
+  const chord = Math.min(2 * wide / Math.sqrt(den), beam.endM - beam.startM);
+  const k = dens * chord * wide * wide / w2 * Math.exp(-d3(c, c) / w2);
+  return [beam.light[0] * k, beam.light[1] * k, beam.light[2] * k];
+}
+const glowPars = (on: boolean) => (on ? `#define LOOK_GLOW ${GLOW_BEAMS}\nuniform vec4 uSfGlowFrom[LOOK_GLOW];\nuniform vec4 uSfGlowAlong[LOOK_GLOW];\nuniform vec4 uSfGlowLight[LOOK_GLOW];\nuniform vec4 uSfGlowMist;\nuniform float uSfGlow;\n` : '');
+const GLOW = /* glsl */ `
+#if defined( LOOK_GLOW )
+{
+  float sfGOn = uSfGlow * sfWetGloss;
+  #if defined( LOOK_THROWN )
+    // The room's mirror in its water is drawn turned over: the glow is left out of it.
+    if (uSfThrowTurned > 0.5) sfGOn = 0.0;
+  #endif
+  if (sfGOn > 0.0) {
+    vec3 sfGN = inverseTransformDirection(geometryNormal, viewMatrix);
+    vec3 sfGV = inverseTransformDirection(geometryViewDir, viewMatrix);
+    vec3 sfGR = reflect(-sfGV, sfGN);
+    float sfGMirror = ${WATER_SQUARE} + ${1 - WATER_SQUARE} * pow(1.0 - clamp(dot(sfGN, sfGV), 0.0, 1.0), 5.0);
+    float sfGSpread = material.roughness * material.roughness;
+    vec3 sfGSum = vec3(0.0);
+    for (int i = 0; i < LOOK_GLOW; i++) {
+      if (uSfGlowLight[i].r + uSfGlowLight[i].g + uSfGlowLight[i].b > 0.0) {
+        vec3 sfGA = uSfGlowAlong[i].xyz;
+        vec3 sfGW = vLookWorld - uSfGlowFrom[i].xyz;
+        float sfGB = dot(sfGR, sfGA);
+        float sfGDen = max(1.0 - sfGB * sfGB, 0.0001);
+        float sfGD = dot(sfGR, sfGW);
+        float sfGT = clamp((dot(sfGA, sfGW) - sfGB * sfGD) / sfGDen, uSfGlowAlong[i].w, uSfGlowLight[i].w);
+        float sfGS = sfGB * sfGT - sfGD;
+        if (sfGS > 0.0) {
+          vec3 sfGC = sfGW + sfGR * sfGS - sfGA * sfGT;
+          float sfGWide = uSfGlowFrom[i].w * sfGT;
+          float sfGBlur = sfGSpread * sfGS;
+          float sfGW2 = max(sfGWide * sfGWide + sfGBlur * sfGBlur, 0.000001);
+          float sfGDens = uSfGlowMist.x + uSfGlowMist.y * exp(-max(uSfGlowFrom[i].y + sfGA.y * sfGT - uSfGlowMist.w, 0.0) / uSfGlowMist.z);
+          float sfGChord = min(2.0 * sfGWide / sqrt(sfGDen), uSfGlowLight[i].w - uSfGlowAlong[i].w);
+          sfGSum += uSfGlowLight[i].rgb * (sfGDens * sfGChord * sfGWide * sfGWide / sfGW2 * exp(-dot(sfGC, sfGC) / sfGW2));
+        }
+      }
+    }
+    reflectedLight.indirectSpecular += sfGSum * (sfGMirror * sfGOn);
+  }
+}
+#endif
+`;
+/** The lines of the shader that lay the mirrored glow, for the tests. */
+export const glowLines: string = GLOW;
+export const glowParsLines: string = glowPars(true);
 
 // What a wet surface mirrors of the sun (`surfaces.wetSunMirror01`): three.js adds up what every light that falls
 // straight on a surface is mirrored by; here the part the sun (the lights of one direction) adds is kept apart and,
@@ -1241,6 +1365,9 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
   // The light a room's water throws up: the look's own shared uniforms, set by sample.
   const thrown = facts.thrown ?? null;
   if (thrown) Object.assign(uniforms, thrown);
+  // The glow of the room's shafts as a wet surface mirrors it: the look's own shared uniforms, set by sample.
+  const glow = facts.glow ?? null;
+  if (glow) Object.assign(uniforms, glow);
   // The sun's mirrored part on a wet surface: its lines are laid only where the look file's share is not 1.
   const wetSun = s.wetSunMirror01 !== 1;
   if (field) {
@@ -1258,14 +1385,14 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'flow' ? `\nattribute vec2 ${FLOW_ATTRIBUTE};\nvarying vec2 vLookFlow;` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grain === 'flow' ? `vLookFlow = ${FLOW_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${sidePars(side.length)}${thrownPars(thrown !== null)}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${sidePars(side.length)}${thrownPars(thrown !== null)}${glowPars(glow !== null)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}\n${COAT_SOFT}`)
       .replace('#include <lights_fragment_begin>', wetSun ? sunMirrorChunk() : '#include <lights_fragment_begin>')
-      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)
+      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${glow ? GLOW : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}${rooms.length > 0 ? `-rooms${rooms.length}` : ''}${side.length > 0 ? `-side${side.length}` : ''}${wetSun ? '-wetsun' : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}${rooms.length > 0 ? `-rooms${rooms.length}` : ''}${side.length > 0 ? `-side${side.length}` : ''}${wetSun ? '-wetsun' : ''}${thrown ? '-thrown' : ''}${glow ? '-glow' : ''}`;
   material.name = name ?? '';
   return material;
 }

@@ -59,7 +59,7 @@ export interface LookNumbers {
      */
     bounceTimesByArea: Record<string, { times: number; easeM: number }>;
     /** The air of the inside (./air.ts): the thin mist all through a room, the low mist on its floor and the height it thins over. */
-    mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number;
+    mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number; /** The share of a shaft's glow in the mist that a wet surface mirrors: 1 = as still water mirrors it. */ wetGlow01: number;
     /**
      * `openSkyByArea`: a room of the inside that stands open to the sky, by its area's id in world/layout.json: the
      * sky seen above its walls, how many times the common mist its air holds, and the share of the sky's light that mist sends on.
@@ -416,7 +416,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),
       bounce01: inside.number('bounce01'), bounceBelowTimes: inside.number('bounceBelowTimes'), lanternTimes: inside.number('lanternTimes'), lanternLeastM: least0(inside, 'lanternLeastM'),
-      mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'),
+      mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'), wetGlow01: share01(inside, 'wetGlow01'),
       openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
       lanternTimesByArea: Object.fromEntries(lampByArea.names().map((id) => [id, lampByArea.child(id).number('times')])),
       bounceTimesByArea: Object.fromEntries(bounceByArea.names().map((id) => [id, { times: bounceByArea.child(id).number('times'), easeM: bounceByArea.child(id).number('easeM') }])),

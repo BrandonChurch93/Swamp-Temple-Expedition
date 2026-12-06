@@ -20,7 +20,7 @@ import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Ring, type Wake } from './outside.ts';
 import { RoomWater, coneFactsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
-import { THROWN_POOLS, roomSoftOf, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
+import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
 
 /** What the page hands the look at its start. */
 export interface LookFactsIn {
@@ -338,6 +338,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         const sunk = stands && !pooled ? stands : null;
         // The light the lit pools of the room's water throw up on the roof and walls over it: none where no water stands.
         setThrown(outside.thrown, stands ? thrownPoolsOf(coneFactsOf(inside), stands, look.water.roomThrow01, THROWN_POOLS) : [], look.water.roomThrowM, look.water.roomThrowEveryM, look.water.underRippleTurnsPerS * ctx.time);
+        // The glow of the room's shafts in its mist, as a wet surface mirrors it: none in the view of the light, where no mist is laid.
+        const glow = room ? air.glowOf(room.id, room.bounds, GLOW_BEAMS) : null;
+        setGlow(outside.glow, glow ? glow.beams : [], glow ? glow.mist : [0, 0, 1, 0], look.inside.wetGlow01);
         let dry = (): void => undefined;
         try {
           if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under, outside.thrown.uSfThrowTurned);
@@ -372,6 +375,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       outside.showAlone(ctx.diagnostic === LIGHT_VIEW ? group : null);
       // Under the open sky no room's water throws its light up.
       setThrown(outside.thrown, [], look.water.roomThrowM, look.water.roomThrowEveryM, 0);
+      setGlow(outside.glow, [], [0, 0, 1, 0], look.inside.wetGlow01);
       outside.setGuest(scene.group);
       try {
         outside.drawSample(ctx);

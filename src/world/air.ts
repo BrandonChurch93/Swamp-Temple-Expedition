@@ -17,6 +17,7 @@ import { passMaterial, type SampleContext } from '../core/renderer.ts';
 import { airOfTheRun } from './over-air.ts';
 import { crossShareAt, crossWayOf, splitShareAt, type Shaft } from './inside.ts';
 import { lanternTimesAt, type LookNumbers, type ShaftSplit, type Triple } from './look.ts';
+import type { GlowBeam, GlowMist } from './surfaces.ts';
 
 /** A box of the layout: an area's bounds. */
 export interface AirBox { min: Triple; max: Triple }
@@ -118,6 +119,36 @@ export function beamShareAt(beam: Beam, p: Triple, softM: number): number {
 export function mistShareAt(beam: Beam, p: Triple, softM: number): number {
   const haze = hazeOf(beam);
   return beamShareAt(beam, p, softM) + (haze > 0 ? haze * beamShareAt({ ...beam, split: null }, p, softM) : 0);
+}
+
+/**
+ * A room's beams as a wet surface mirrors their glow (./surfaces.ts, glowAt): each shaft that comes down on the
+ * room's floor, as a cone of lit mist round its own middle line. The lit mist begins where the light leaves its
+ * opening (at its start for a light that lies in none) and ends where the middle line meets the floor; its half
+ * width grows with the way as the opening's own mean half size does, or as the round cone's edge. What a metre of
+ * sight through it sends on is what the pass lays there on the mean: the shaft's light and gain, times what its
+ * gaps let through and the haze between them hold (the whole light where it comes in whole), times the drifting
+ * grain's mean. A shaft that runs up or along, or starts under the floor, has no glow to mirror. At most `most`.
+ */
+export function glowBeamsOf(look: LookNumbers, shafts: readonly Shaft[], openings: string, floorY: number, most: number): GlowBeam[] {
+  const light = look.lightGroups[openings];
+  const grain = look.fog.noiseFloor01 + look.fog.noiseGain / 2;
+  const beams: GlowBeam[] = [];
+  for (const shaft of shafts) {
+    if (beams.length >= most) break;
+    const b = beamOf(shaft, look.inside.shaftSoft01);
+    if (!(b.along[1] < 0) || !(b.from[1] > floorY)) continue;
+    const endM = (b.from[1] - floorY) / -b.along[1];
+    const f = b.face;
+    const startM = f ? dot([f.at[0] - b.from[0], f.at[1] - b.from[1], f.at[2] - b.from[2]], f.out) / dot(b.along, f.out) : 0;
+    if (!(endM > startM)) continue;
+    const widenPerM = f ? (f.half[0] + f.half[1]) / 2 / startM : Math.tan(Math.acos(b.cone[0]));
+    const s = b.split;
+    const second = s && !f && s.crossEveryM !== undefined && s.crossPassM !== undefined ? s.crossPassM / s.crossEveryM : 1;
+    const gain = beamGainOf(look, shaft.name) * ((s ? (s.passM / s.everyM) * second : 1) + hazeOf(b)) * grain * light.strength;
+    beams.push({ from: b.from, along: b.along, widenPerM, startM, endM, light: [light.colour[0] * shaft.tint[0] * gain, light.colour[1] * shaft.tint[1] * gain, light.colour[2] * shaft.tint[2] * gain] });
+  }
+  return beams;
 }
 
 /** The same share on the card, for one beam handed in whole (./pool.ts lays a shaft's light on a room's water by it too). */
@@ -458,6 +489,17 @@ export class InsideAir {
   /** Says where the carried light is now, or that nobody carries one (null): its glow stands in the mist round it. */
   setLantern(at: Triple | null): void {
     this.lampAt = at;
+  }
+
+  /** The beams of a room and its mist, as a wet surface mirrors their glow: the pass's own shafts, floor and mist. */
+  glowOf(id: string, box: AirBox, most: number): { beams: GlowBeam[]; mist: GlowMist } {
+    const { look, openings } = this.facts;
+    const floor = this.facts.floors[id] ?? box.min[1];
+    const open = openAirOf(look, id);
+    return {
+      beams: glowBeamsOf(look, this.facts.shafts.filter((s) => s.area === id), openings, floor, most),
+      mist: [look.inside.mistPerM * open.mistTimes, look.inside.lowMistPerM * open.mistTimes, look.inside.lowMistHeightM, floor],
+    };
   }
 
   /** How many steps the mist's march takes: the fog's own number for the tier. */
