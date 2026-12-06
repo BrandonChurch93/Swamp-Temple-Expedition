@@ -1,0 +1,34 @@
+Take 118 of the boardwalk's bake: the landing's hanging moss, hung where a limb is seen in the landing's own picture
+Written Dec 6, 2026, 4:31 PM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture.
+The lead's note n2260, point 1 (the boardwalk's moss): "narrower, thinner strands, hung where a limb is seen."
+
+WHY
+In the frame of landing.test (the layout's camera of S01) on my head 3bf78143, beside the landing's picture S01,
+unmarked: long green strands of moss hang into the frame's top near the camera, from limbs that lie over the frame.
+The picture's moss is grey wisps high on the trunks.
+
+MEASURED before the take (my scratch measure over the laid files of 3bf78143, through the layout's camera of S01,
+4:26 PM MT): of the tresses of the material hanging-moss in the landing's seven trunk files, 830 have a point in the
+frame; 610 of them hang from a point outside the frame; the nearest is 3.75 m from the camera.
+
+FOUND (read in build.py): the bake left a tress out where it shows in a judged frame while the point it hangs from
+lies outside that frame (take 47), but the judged frames were this unit's own two (the boardwalk's pictures) alone.
+The landing's trunks are made by this bake too, and were never judged by the landing's picture.
+
+WHAT (build.py, shapes.json; no sheet is made or changed, no solid moves, none is added)
+- judged_cameras(unit, area): the cameras of the pictures a unit is judged beside; without a unit, this one.
+- moss.whereALimbIsSeenInUnits (shapes.json): ["landing"]. While the trunks of a unit named there are made, that
+  unit's cameras are added to the judged ones; after them the list is this unit's own again.
+- The MOSS line of the bake's output names the count of those cameras (judgedCamerasOfOtherUnits).
+- The crossing is not named there: its trunks are judged as before.
+
+RUN (Dec 6, 2026, 4:31:12 to 4:31:37 PM MT, exit 0; the bake's own MOSS line)
+- judgedCameras 2, judgedCamerasOfOtherUnits landing 1.
+- tresses laid 5,077 (before the take 5,687); left out where no limb is seen 2,178 (before 1,568): 610 more.
+- left out by the landing's trunks: giant trunk beside the dock 99, trunk left 146, trunk right of the boardwalk 76,
+  trunk far right 43, trunk right near 200, trunk far left 26, trunk left far 20 (610 in all; before the take none).
+- Besides the files that always differ and are never laid, the landing's seven trunk files differ from the laid
+  ones, and nothing else.
+
+LAID, SEEN
+Not yet: this file is completed with the next commit (laid as a trial, seen beside S01, kept or taken back).

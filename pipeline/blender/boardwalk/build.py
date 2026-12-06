@@ -603,12 +603,12 @@ def trunk(s, part, rng):
                 fsh.grid([[at(i, j, top) for j in range(nr + 1)] for i in range(na + 1)], [[(i / na, j / nr) for j in range(nr + 1)] for i in range(na + 1)],
                          [[(0, 0, 0)] * (nr + 1)] * (na + 1), tuple(base + out * (dp * 0.4) + Vector((0, tk * 0.1 if not top else -tk * 0.3, 0))))
 
-def judged_cameras():
-    """The cameras of the pictures this unit is judged beside (config/showcase.json, views of this unit; world/layout.json, the camera of the key's picture)."""
+def judged_cameras(unit=None, area=None):
+    """The cameras of the pictures a unit is judged beside (config/showcase.json, views of the unit; world/layout.json, the camera of the key's picture). Without a unit: this one."""
     out = []
     for view in CFG['views'].values():
-        if not isinstance(view, dict) or view.get('unit') != UNIT or view.get('beside') not in CFG['keys']: continue
-        for c in AREA.get('cameras') or []:
+        if not isinstance(view, dict) or view.get('unit') != (unit or UNIT) or view.get('beside') not in CFG['keys']: continue
+        for c in (area or AREA).get('cameras') or []:
             if c['picture'] != CFG['keys'][view['beside']]['now']: continue
             ahead = (Vector(c['look_at']) - Vector(c['p'])).normalized(); right = ahead.cross(Vector((0, 1, 0))).normalized()
             out.append((Vector(c['p']), ahead, right, right.cross(ahead), math.tan(math.radians(c['vfov_deg']) / 2), c['picture_size'][0] / c['picture_size'][1]))
@@ -620,6 +620,8 @@ def hangs_from_nothing(top, low):
     """A tress that shows in a judged frame while the point of the limb it hangs from lies outside that frame: there it would hang from nothing that is seen."""
     return any(not in_frame(cam, top) and any(in_frame(cam, top.lerp(low, t)) for t in (0.25, 0.5, 0.75, 1.0)) for cam in JUDGED)
 JUDGED = judged_cameras(); MOSS = {'laid': 0, 'left': 0, 'leftBy': {}, 'laidBy': {}}
+# Take 118: the trunks of another unit named in `moss.whereALimbIsSeenInUnits` are judged by that unit's own pictures too (its cameras are added while its trunks are made).
+JUDGED_OF_OTHER_UNITS = {}
 
 # The look limbs (the lead's note n2340, Dec 4, 2026, 3:55 AM MT, point 4: thin limbs with moss at the top edge of the look picture's frame).
 # Read from `units.<unit>.build.lookLimbs` of the config; where the key is not there, nothing of this is built.
@@ -1918,7 +1920,7 @@ def maps(out):
 
 GAPS = None
 def build():
-    global GAPS, AREA, DOOR
+    global GAPS, AREA, DOOR, JUDGED
     GAPS = canopy(f'{UNIT}.canopy')
     solids = AREA['solids']; trees = [s for s in solids if s['kind'] == 'tree']; door = AREA['doors'][0]['p'] if AREA.get('doors') else None
     for s in solids:
@@ -1943,6 +1945,9 @@ def build():
         # the keys named there stand in for the trunk's and the liana's while it is made, and this unit's own trunks, made before, keep every byte.
         Ov = SH.get('trunksOfOtherUnitsBuild') or {}; own_trunk, own_liana = SH['trunk'], SH['liana']
         SH['trunk'] = {**own_trunk, **(Ov.get('trunk') or {})}; SH['liana'] = {**own_liana, **(Ov.get('liana') or {})}
+        own_judged = JUDGED
+        if unit_ in (SH['moss'].get('whereALimbIsSeenInUnits') or []):
+            JUDGED_OF_OTHER_UNITS[unit_] = judged_cameras(unit_, there); JUDGED = own_judged + JUDGED_OF_OTHER_UNITS[unit_]
         try:
             for s in there['solids']:
                 if s['kind'] != 'tree' or s['name'] not in names: continue
@@ -1955,7 +1960,7 @@ def build():
                         if material in PARTS[part_]: raise SystemExit(f'{part_} wears {material} already')
                         PARTS[part_][material] = sh_
                 print('TRUNK OF', unit_, s['name'], sorted(PARTS[part_]))
-        finally: AREA, DOOR = here, door_here; SH['trunk'], SH['liana'] = own_trunk, own_liana
+        finally: AREA, DOOR = here, door_here; SH['trunk'], SH['liana'] = own_trunk, own_liana; JUDGED = own_judged
     # The lead's note n2500 (Dec 4, 2026, 2:38 PM MT), point 2: a first built pass over another unit whose things are this unit's kinds of thing (the landing: its dock,
     # its posts, its sunken plank, its bed), by the names world/layout.json gives them; each is made by this bake's own way for its kind, from a stream of its own
     # (the unit's name stands in the stream's name, so that no thing reads as a copy of a thing of this unit), and lies in this folder with a row in that unit's table.
@@ -2001,7 +2006,8 @@ def build():
     for s in solids:
         if s['kind'] == 'prop' and 'curtain' in s['name'].lower(): curtain(s, f"{UNIT}.{slug(s['name'])}", rng_for(s['name']), trees)
     reeds(f'{UNIT}.reeds', trees, door or [AREA['solids'][0]['centre'][0], 0, AREA['solids'][0]['centre'][2]])
-    print('MOSS', json.dumps({'tressesLaid': MOSS['laid'], 'leftOutWhereNoLimbIsSeen': MOSS['left'], 'leftOutByPart': MOSS['leftBy'], 'laidUnderForksByPart': MOSS['laidBy'], 'judgedCameras': len(JUDGED)}))
+    print('MOSS', json.dumps({'tressesLaid': MOSS['laid'], 'leftOutWhereNoLimbIsSeen': MOSS['left'], 'leftOutByPart': MOSS['leftBy'], 'laidUnderForksByPart': MOSS['laidBy'], 'judgedCameras': len(JUDGED),
+                              'judgedCamerasOfOtherUnits': {k: len(v) for k, v in JUDGED_OF_OTHER_UNITS.items()}}))
 
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
