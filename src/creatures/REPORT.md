@@ -1,9 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:10 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:18 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:18 AM MT, Dec 6: my four green alone on the tip with the alligator's take 31 and the spider's tenth take (`e1972991`) (the four have not run on this commit)
+
+- Green by my four, run alone on `e1972991a9f0e5cdf4f80db4b76bd321af9b326d`, 7:51:31 to 8:17:49 AM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.76s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1518.69s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- This is the second start of four #13. The first, at 7:50:00 AM MT, ran into the full disk of the entry before and was stopped before its tests had ended: no red and no green (the lead's note n2780).
+- The head of this entry is that head with my report's text alone on top (entries 157 to 159 and this one, and main's kit text of `69a93389` and `81d6c58f`); the four have not run on it. `e1972991` holds the alligator's take 31 (`a0654060`: the snout's tip a round dome, the teeth as pegs) and the spider's tenth take (`43e8f972`: the face from the walker's eyes), each MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it). It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 2614 MB free after the four; I cleared the page builds its tests wrote (1,371 MB, made again by any test run) and it stands at 3,981 MB.
+- Next, worst first beside S08 (STATED): the spider's coat stands near black with no lit rim of hair from the walker's eyes; a trial in scratch gives a guard hair a paler tip and the coat a little paler tips, judged beside S08 before anything is laid. The legs' pose waits for the lead's word.
+- Main moved to `c1402fd7646477a64688b0f90a771f22bdc46dfc` (the kit's text alone: PROGRESS and CLOCK); it is merged on top of this entry.
 ## 8:10 AM MT, Dec 6: four #13 still run alone on `e1972991`; slip 171 (the four have not run on this commit)
 
 - My four #13 run alone on `e1972991a9f0e5cdf4f80db4b76bd321af9b326d` since 7:51:31 AM MT (tsc and the build ended with exit 0; the tests run; their end is due about 8:17 AM MT). Beside them I write text alone. Their printed ends come in the next entry.
