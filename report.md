@@ -1,6 +1,6 @@
 # engine_builder: report
 
-Time: 2:25 PM MT, Dec 6 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
+Time: 2:27 PM MT, Dec 6 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
 
 FOR THE BATCH: agent/core-state 6e1e176e6e1c099aacfe5abaea125decb2e37fa7 (the five ran alone on d4155de2 under it and is green but for the hands' own two reds; over d4155de2 lie words in src/core/REPORT.md and main's kit files alone). New in it since batch 69 (87d82e53, which by git holds my ab3d7cf2 and the hands' f5ba7f81), one commit, to be taken back alone: a gathered frame of a visitor's page is the one sample of its frame, so the cards stand still there (65cc3ead: src/core/sampler.ts; no still moves by it). Batch 69 holds, by git, the seven before it (the gathering e088f5e3, what rides with the eyes cdf41ff2, what moves by itself b84917a4, the lost graphics context a715fbb8, the held-up things 1d63b866, the packed pixels of one page test 8d3c0303, the test scene's one program ab3d7cf2) and the test 43c67292. Should none be wanted, c86ab9c6 is the head without the eight.
 
@@ -116,6 +116,7 @@ FOR THE BATCH: agent/core-state 6e1e176e6e1c099aacfe5abaea125decb2e37fa7 (the fi
 ## Slips and other lines
 - SLIPS 91 and 92 were told in the report of 12:48 PM MT.
 - SLIP 93, logged in out/work/notes/slips.txt: after a cut of my memory at about 1:07 PM MT, Dec 6, two steps were taken before the saved brief was read again: a note of my own state and one poll of the run of a visitor's frames in the other tree. Nothing in any tree was touched in them; then the seven files were read whole (n3045 with my notes, n3044, n3043, n3042, and the three newest mails of builders).
+- SLIP 94, logged in out/work/notes/slips.txt: after a cut of my memory shortly before 2:25 PM MT, Dec 6, seven steps were taken before the saved brief was read again: the five's logs read (twice, with the tests' build folders removed), the record of the five committed, main merged and the work branch pushed (6e1e176e), this report filled and pushed (6c5e47df), a note of my own state, and the stills on batch 69 started in the other tree. They were the steps my state notes named as next; none is taken back; then the seven files were read whole. MEASURED (the log).
 - No push of the work branch between 12:48 PM and 1:39 PM MT (51 minutes, over the 20 of the rule): the runs of a visitor's frames ran, and nothing was committed until the mend was measured.
 - No push of the work branch between 1:39 PM and 2:25 PM MT (46 minutes): the five ran alone and nothing is edited in the tree under it.
 - Pushes of the work branch since the report of 12:48 PM MT: 1:39 PM MT (d4155de2: the mend of the cards 65cc3ead, with main merged) and 2:25 PM MT (6e1e176e: the record of the five, with main merged).
