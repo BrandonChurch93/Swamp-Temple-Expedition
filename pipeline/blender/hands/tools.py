@@ -599,7 +599,10 @@ def unwrap(objs):
         # A wire marked plain is too thin for places of its own: its faces would lie under a pixel and the bake would draw nothing on
         # them. All its faces are drawn together, very small, onto the middle of the material's broadest other face, so every corner
         # of it reads a drawn place of its own material.
-        thin = []; broad = (0.0, None)
+        # The face is the broadest one whose place, with the sheet turned over, is the sheet's empty ground (no face within the
+        # bake's margin of it): a sheet handed in the other way up then shows on the wire as it does on every other thing.
+        thin = []; faces = []; px = S['px'].get(kind, S['px']['default']); near = S['marginPx'] + S['plainClearPx']
+        taken = [bytearray(px) for _ in range(px)]
         for o in wears:
             i = [k.material for k in o.material_slots].index(mat); uv = o.data.uv_layers.active.data; mark = o.data.attributes.get('plain')
             for f in o.data.polygons:
@@ -607,10 +610,16 @@ def unwrap(objs):
                 if mark and all(mark.data[v].value > 0.5 for v in f.vertices): thin.append((uv, f)); continue
                 pts = [Vector(uv[li].uv) for li in f.loop_indices]; mid = sum(pts, Vector((0.0, 0.0))) / len(pts)
                 area = abs(sum(pts[k].x * pts[(k + 1) % len(pts)].y - pts[(k + 1) % len(pts)].x * pts[k].y for k in range(len(pts)))) / 2
-                if area > broad[0]: broad = (area, mid)
-        if thin and broad[1] is not None:
+                faces.append((area, mid))
+                x0 = max(0, int(min(q.x for q in pts) * px) - near); x1 = min(px, int(max(q.x for q in pts) * px) + near + 1)
+                for y in range(max(0, int(min(q.y for q in pts) * px) - near), min(px, int(max(q.y for q in pts) * px) + near + 1)): taken[y][x0:x1] = b'\x01' * (x1 - x0)
+        if thin and faces:
+            faces.sort(key=lambda k: -k[0])
+            free = [mid for area, mid in faces if not taken[min(px - 1, int((1 - mid.y) * px))][min(px - 1, int(mid.x * px))]]
+            print('PLAIN', kind, len(thin), 'faces of thin wire;', len(free), 'of', len(faces), 'other faces lie over empty ground with the sheet turned over')
+            at = free[0] if free else faces[0][1]
             for uv, f in thin:
-                for li in f.loop_indices: uv[li].uv = broad[1] + (Vector(uv[li].uv) - Vector((0.5, 0.5))) * S['plainPlace01']
+                for li in f.loop_indices: uv[li].uv = at + (Vector(uv[li].uv) - Vector((0.5, 0.5))) * S['plainPlace01']
 
 def sheets(objs, folder, worn_only=False):
     """Bakes the layers of wear into one colour sheet for each material, by the faces' own places in it, and writes each beside

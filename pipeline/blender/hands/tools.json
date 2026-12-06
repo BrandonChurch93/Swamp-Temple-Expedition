@@ -1770,7 +1770,9 @@
   },
   "fileOfNote": "A swatch whose sheet is not named by its material: the post's hook wears the name of the lantern's tin and a sheet of its own, so its sheet's file is named here and stands in the page's table under the hook's file alone (mapsByFile), never in the place of the lantern's.",
   "plainPlace01": 0.002,
-  "plainPlace01Note": "A wire marked plain is laid, whole, into a square this share of the sheet's side, on the middle of the broadest other face of its material: every corner of it then reads a drawn place. With places of its own the faces of the lantern's twists lay under a pixel and the bake drew nothing on one in seven of them (tests/hands/sheets.test.mjs, Dec 5, 2026)."
+  "plainPlace01Note": "A wire marked plain is laid, whole, into a square this share of the sheet's side, on the middle of the broadest other face of its material: every corner of it then reads a drawn place. With places of its own the faces of the lantern's twists lay under a pixel and the bake drew nothing on one in seven of them (tests/hands/sheets.test.mjs, Dec 5, 2026).",
+  "plainClearPx": 2,
+  "plainClearPxNote": "The plain wire's place is on a face whose place with the sheet turned over has no face nearer than the bake's margin (marginPx) and this many pixels more: empty ground for sure."
  },
  "beltHook": {
   "note": "The hook on the walker's belt, where the lantern rides (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey box). A strap of leather looped over the belt, a brass rivet on each of its faces, and a hook of brass wire under it. Every length is a share of the box the config gives the hook (hands.build.beltHookM: across, up, deep), measured from the box's middle; the shape stays inside that box, and the file's origin is the box's middle. The builder's starting numbers.",
