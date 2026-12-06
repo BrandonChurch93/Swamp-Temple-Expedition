@@ -937,7 +937,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 5608 MB free (MEASURED Dec 6, 9:02 AM MT), under `work.freeDiskGb`; the git data is a lean copy: files of older commits come from GitHub when a step needs them.
+- Disk: 4793 MB free (MEASURED Dec 6, 9:11 AM MT), under `work.freeDiskGb`; the git data is a lean copy of 824 MB; files of older commits come from GitHub when a step needs them.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2481,6 +2481,8 @@ none
 - Dec 6, 2026, 9:00 AM MT: compaction, the three-hundred-and-sixty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one call that logged and pushed a line, then a context block; side UNKNOWN.
 - Dec 6, 2026, 9:02 AM MT: The disk ran full when the first commit from the lean copy fetched files from GitHub; the unfinished download was removed, then the old git data; nothing of the build was lost.
 - Dec 6, 2026, 9:02 AM MT: Room on the disk (004 r10): the old git data removed, a lean copy in its place, 5126 MB freed; 5608 MB free now; local-only commits kept in the lean copy; planning folders untouched.
+- Dec 6, 2026, 9:11 AM MT: compaction, the three-hundred-and-sixty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: four calls that made room on the disk, then a context block; side UNKNOWN.
+- Dec 6, 2026, 9:11 AM MT: Status made, this turn's last message: clock ticked; first line asks of the planning folders; frames of 7:34 and 7:53 AM attached again. By its summary, one cut before the 367th has no line.
 
 ## From planning (Dec 1, 2026)
 
