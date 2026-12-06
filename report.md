@@ -1,10 +1,10 @@
 # creatures_builder: report
 
-Written 8:22 PM MT, Dec 5, 2026 (clock), for the limit of 8:55 PM MT (the lead's note n3045). No mail goes with it.
+Written 8:26 PM MT, Dec 5, 2026 (clock), for the limit of 8:55 PM MT (the lead's note n3045). No mail goes with it.
 
 ## Head
 
-- `agent/creatures`, pushed tip `09d99138467462ad94ed34fad5517a6a5460a884` (main `5f08191d` in). It is my report's text on top of `b139a93d49cba346d97b3cc6127c4854740f4a7f` (trial 15's body, a drawing alone, laid at 8:18 PM MT on `96089cfd05161892d467c642a745fa03bf5134d8`). The four have not run on `b139a93d` or on the tip; on `b139a93d`: tsc exit 0, my six near test files green (53 tests).
+- `agent/creatures`, pushed tip `f9ee8a2fb2b376040bc193884f85de473a73dd9b` (main `5f08191d` in). It is my report's text on top of `b139a93d49cba346d97b3cc6127c4854740f4a7f` (trial 15's body, a drawing alone, laid at 8:18 PM MT on `96089cfd05161892d467c642a745fa03bf5134d8`). The four have not run on `b139a93d` or on the tip; on `b139a93d`: tsc exit 0, my six near test files green (53 tests).
 - `agent/creatures-bake` `515fe61ad043f552791e4cf4ff1178f3dfc60ff9` (never merged; the only place of `bpy`).
 
 ## Green or red, and by which lines
@@ -70,7 +70,7 @@ The spider in the fight, the hall of roots, tick 512, beside S08. Its three larg
 
 ## Slips (mine; no mail carried them)
 
-Nine times in this stretch, after a cut of my memory, I went on before reading my brief and notes again; each time the reread was then done whole, and no step of those went to the lead by mail or ran beside a four:
+Ten times in this stretch, after a cut of my memory, I went on before reading my brief and notes again; each time the reread was then done whole, and no step of those went to the lead by mail or ran beside a four:
 - 125 (about 6:31 PM MT): two lines of state, small reads, the bake branch's three leg numbers committed and pushed, trial 11's bake started.
 - 126 (about 6:39 PM MT): the jaws' numbers edited in the bake tree and trial 12 baked, a report entry pushed, my own clay pair viewed, the bake branch pushed, an uncommitted lay taken out of my tree.
 - 127 (about 6:47 PM MT): the near tests read, one comment of my test mended, commit `1ee88a9b` made and pushed.
@@ -80,9 +80,10 @@ Nine times in this stretch, after a cut of my memory, I went on before reading m
 - 131 (about 7:42 PM MT): four small reads, one of them my own pair viewed.
 - 132 (about 7:56 PM MT): one ask of the wait on the four's status.
 - 133 (about 8:12 PM MT): one word of a report entry mended and the entry pushed, a lay's script written under my work folder, three asks of a still's status.
+- 134 (about 8:22 PM MT): this report and its three pictures committed and pushed to the report branch as first written, one line of state, two stretches of the rig and the spider's build numbers read.
 
 ## Machine
 
-- Free on the work disk: 2,202 MB. I cleared 1,364 MB of the builds that a test run writes under `out/work/` at 7:22 PM MT; a test run makes them again.
+- Free on the work disk: 2,195 MB. I cleared 1,364 MB of the builds that a test run writes under `out/work/` at 7:22 PM MT; a test run makes them again.
 - `/tmp/sound-test-*` folders: 0. `/tmp`: 2202 MB free.
-- The long report: `src/creatures/REPORT.md` on `agent/creatures`, entries 22 to 91.
+- The long report: `src/creatures/REPORT.md` on `agent/creatures`, entries 22 to 92.
