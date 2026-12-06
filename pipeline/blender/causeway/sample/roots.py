@@ -182,6 +182,8 @@ def lay(N, L, size, foot, seed):
     up = N("rootStartUp")    # where on the trunk a root begins: two shares of the trunk's height
     flat0, flat1 = N("rootFlatFrom"), N("rootCrownFlat")
     sit0 = N("rootSitOut")
+    thick = N("rootThickFrom")  # from which radius at the trunk a root of the lists is laid thicker, and by how much
+    ease = N("rootEase")     # how often a root's line is eased, how often its thickness, and how far at most a point of the eased line is lifted back out of the stone, in metres (0: not lifted)
     stall = N("rootStall")   # a root stands still where, over this many steps, it has made less than this share of their length; it is then let go straight down for this many steps
     todo = []
     named = []
@@ -189,6 +191,8 @@ def lay(N, L, size, foot, seed):
     def root_of(entry):
         """One root of a list: its five numbers and, where a sixth stands, the share of the slow swing it keeps (without one it keeps the whole)."""
         a_top, a_foot, r_top, r_foot, wander, *more = entry
+        if r_top >= thick[0]:  # a root thick at the trunk is laid thicker still, at the trunk and at the foot alike
+            r_top, r_foot = r_top * thick[1], r_foot * thick[1]
         return a_top, a_foot, r_top, r_foot, wander, (more[0] if more else 1.0)
 
     sure = N("rootForkAt")   # forks that are sure, each: which root of the list (from 0), at which share of the way down the head, how far the child parts round the head in degrees, the child's share of the thickness, the share the root itself keeps
@@ -329,10 +333,15 @@ def lay(N, L, size, foot, seed):
         if len(pts) > 4:
             pts = np.array(pts)
             rad = np.array(rad)
-            for _ in range(2):  # ease the line
+            for _ in range(int(ease[0])):  # ease the line
                 pts[1:-1] = 0.25 * pts[:-2] + 0.5 * pts[1:-1] + 0.25 * pts[2:]
-            for _ in range(6):  # and its thickness: slow swells, no beads
+            for _ in range(int(ease[1])):  # and its thickness: slow swells, no beads
                 rad[1:-1] = 0.25 * rad[:-2] + 0.5 * rad[1:-1] + 0.25 * rad[2:]
+            if ease[2]:  # a line eased long cuts the stone's corners: where it has sunk under its own seat it is lifted back onto the skin; where it hangs free over a hollow it stays, as a root bridges one
+                for k in range(1, len(pts) - 1 - int(dv[0])):  # the dive at its end stays in the ground
+                    under = rad[k] * sit0 - val(pts[k])
+                    if under > 0.0:
+                        pts[k] = pts[k] + grad(pts[k]) * min(under, ease[2])
             out.append((pts, rad, np.array(lie)))
             named.append("/".join(str(k) for k in name))
             print("ROOT %2d stream %s fork-depth %d, %.3f m thick, leaves at %4.0f deg, %5.2f m long, from z %.2f to z %.2f, %s; least way made %.2f of its steps at %.2f of the height" % (

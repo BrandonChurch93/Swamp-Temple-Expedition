@@ -251,7 +251,7 @@ def face_planes(N, H, x, z, upto=None):
         nose = smax(nose, wing, ks)
         nb = N("noseBall")  # the tip swells: a blunt ball at the ridge's end
         qb = 1.0 - (ax / nb[0]) ** 2 - ((z - (znb + nb[2])) / nb[1]) ** 2
-        nose = smax(nose, nb[3] * np.clip(qb, 0.0, 1.0) ** nb[4] - 10.0 * np.clip(-qb, 0.0, None), ks)
+        nose = smax(nose, nb[3] * np.clip(qb, 0.0, 1.0) ** nb[4] - N("noseBallFall") * np.clip(-qb, 0.0, None), ks)
         ch = N("noseChip")  # the broken tip: a plane across one lower corner
         nose = smin(nose, ch[0] + ch[1] * x + ch[2] * (z - zt), k)
         nose = nose - N("noseTopSlope") * np.maximum(z - zr, 0.0) - N("noseUnderSlope") * np.maximum(znb - z, 0.0)
@@ -274,7 +274,7 @@ def face_planes(N, H, x, z, upto=None):
         # the lips: full, their height running out toward the corners
         lh = N("lipHalfM")
         taper = np.sqrt(np.clip(1.0 - (ax / lh) ** 2, 0.0, 1.0)) ** N("lipTaperPower")
-        zz = zm + (z - zm) / np.maximum(taper, 0.05)
+        zz = zm + (z - zm) / np.maximum(taper, N("lipTaperLeast"))
         # the upper lip's two peaks: its edge dips in the middle
         bow = N("lipBow")
         zz = np.where(zz > zm, zm + (zz - zm) * (1.0 + bow[1] * sstep(1.0 - ax / bow[0])), zz)
@@ -359,9 +359,10 @@ def build(data, size, vox, upto=None, seed=0):
             y = y0
         return (x, y - out, z)
 
-    def add(parts, k, cut=False, pad=0.25):
+    def add(parts, k, cut=False, pad=None):
         """parts: a function of (X, Y, Z) on a box; joined to the stone, or cut from it."""
         lo, hi, fn = parts
+        pad = N("partPadM") if pad is None else pad
         s, X, Y, Z = g.box(np.array(lo) - pad, np.array(hi) + pad)
         d = fn(X, Y, Z)
         if cut:
@@ -373,7 +374,7 @@ def build(data, size, vox, upto=None, seed=0):
         p = np.array(pts)
         return p.min(0) - r, p.max(0) + r
 
-    def relief(pts_uz, width, depth, zpad=0.1):
+    def relief(pts_uz, width, depth):
         """A line cut into (depth > 0) or raised from (depth < 0) the face, seen from the front."""
         P = [(u * W / 2, zf * H) for u, zf in pts_uz]
         p = np.array(P)
@@ -544,7 +545,7 @@ def build(data, size, vox, upto=None, seed=0):
         c = tip - nrm * nk[2]
         s, X, Y, Z = g.box(tip - nk[8], tip + nk[8])
         plane = (X - c[0]) * nrm[0] + (Y - c[1]) * nrm[1] + (Z - c[2]) * nrm[2]
-        rough = nk[6] * np.clip(noise3(plane.shape, max(nk[7] / vox, 1.0), np.random.default_rng(seed + 5)), -2.0, 2.0)
+        rough = nk[6] * np.clip(noise3(plane.shape, max(nk[7] / vox, 1.0), np.random.default_rng(seed + 5)), -N("noseChipRoughMost"), N("noseChipRoughMost"))
         near = nk[8] - np.sqrt((X - tip[0]) ** 2 + (Y - tip[1]) ** 2 + (Z - tip[2]) ** 2)  # only the tip is broken off
         g.F[s] = smax(g.F[s], np.minimum(plane + rough, near).astype(np.float32), N("noseBreakEdgeM"))
     # chips knocked off the edges: blunt bites at seeded places on the skin

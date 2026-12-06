@@ -400,12 +400,14 @@ def main():
         print("SKIN", bake.skin_colour(N, g, lo, seed, a.name + ".height", sheet="sheet" in paths))
         ob.hide_render = True
         parts, fern_feet, unseen_facts = [lo], [], None
+        root_lines = None  # how many roots were laid on this head, where any were
         if a.lying and N.j.get("lyingRoots"):  # a fallen head in a net of roots (the lead's note n2620, point 2): the trunk's knot on its crown and the roots over its stone, as on a standing head; no fern, no lean
             gc = g if not a.fine else build_at(N, (W, H, D), N("voxelM"), seed=seed)
             foot = lying_footing(N, (W, H, D))
             t = time.time()
             rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
             print("ROOTS %d lines, triangles %d in %.1fs (a fallen head: the roots end at its foot, the break)" % (nroots, len(rt.data.polygons), time.time() - t))
+            root_lines = nroots
             parts = [lo, rt]
         if not a.lying and not a.plinth and not a.stone:
             bare = bool(N.j.get("standingBare"))  # a standing head the data leaves plain (variants.py, variantBareEach): the stone alone with its lean; no root is laid on it and no fern set
@@ -415,6 +417,7 @@ def main():
                 t = time.time()
                 rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
                 print("ROOTS %d lines, triangles %d in %.1fs; on the walker's side, in front and behind: %.3f of them" % (nroots, len(rt.data.polygons), time.time() - t, bake.share_near(N, rt, g.y0)))
+                root_lines = nroots
                 import fern
                 t = time.time()
                 fn, fern_feet = fern.build(N, [lo, rt], (W, H, D), g.y0, seed, N.j["tierTriangles"])
@@ -481,6 +484,9 @@ def main():
                 rec["plinth"] = {"wide": W, "tall": H, "deep": D, "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."}
             if a.stone:
                 rec["stone"] = {"wide": W, "tall": H, "deep": D, "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."}
+            if root_lines is not None:
+                rec["roots"] = {"lines": root_lines, "ease": list(N("rootEase")), "thickFrom": list(N("rootThickFrom")),
+                                "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom)."}
             if unseen_facts:
                 rec["unseen"] = unseen_facts
             if "sheet" in paths:
