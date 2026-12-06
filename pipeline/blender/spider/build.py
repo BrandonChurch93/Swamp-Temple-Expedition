@@ -149,8 +149,9 @@ def body_hairs(sh):
             across_it = along.cross(out).normalized()
             foot = at - out * H['sunkM']
             long_m = H['longM'] * (1 - H['differ01'] * chance(97, i, j, 1))
-            if chance(97, i, j, 4) < H.get('guardShare01', 0): long_m *= H['guardTimes']  # a guard hair, as on the legs
-            lean = math.radians(H['leanDeg'] * (1 - H.get('leanDiffer01', H['differ01']) * chance(97, i, j, 2)))
+            guard = chance(97, i, j, 4) < H.get('guardShare01', 0)  # a guard hair, as on the legs
+            if guard: long_m *= H['guardTimes']
+            lean = math.radians((H.get('guardLeanDeg', H['leanDeg']) if guard else H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(97, i, j, 2)))
             uv = (UVS['bodyU01'] * ((a / TWO_PI) % 1), (z - Z_FROM) / (Z_TO - Z_FROM))
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
             sh.tip = True
@@ -202,8 +203,9 @@ def jaw_hairs(sh, middle, half, row, bind, seed):
             across_it = along.cross(out).normalized()
             foot = middle + off - out * H['sunkM']
             long_m = H['longM'] * (1 - H['differ01'] * chance(seed, i, j, 1))
-            if chance(seed, i, j, 3) < H.get('guardShare01', 0): long_m *= H['guardTimes']
-            lean = math.radians(H['leanDeg'] * (1 - H.get('leanDiffer01', H['differ01']) * chance(seed, i, j, 2)))
+            guard = chance(seed, i, j, 3) < H.get('guardShare01', 0)
+            if guard: long_m *= H['guardTimes']
+            lean = math.radians((H.get('guardLeanDeg', H['leanDeg']) if guard else H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(seed, i, j, 2)))
             uv = strip_uv(row, (b / TWO_PI) % 1, i / n)
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
             sh.tip = H.get('tipTone', True)  # a jaw's hair may be darker at its tip than the body's (S08: the jaws dark under a paler fore body)
@@ -263,7 +265,8 @@ def hairs(sh, rows, row, across):
             long_m = (H['longRadii'] * radius + H['longThick01'] * thick) * (1 - H['differ01'] * chance(row, i, j, 1))
             lean = math.radians(H['leanDeg'] * (1 - H.get('leanDiffer01', H['differ01']) * chance(row, i, j, 2)))
             # A guard hair: one in so many stands longer than the rest, where its tip then still stands over the floor.
-            if chance(row, i, j, 3) < H.get('guardShare01', 0) and (foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m * H['guardTimes']).y > GROUND: long_m *= H['guardTimes']
+            lean_guard = math.radians(H.get('guardLeanDeg', H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(row, i, j, 2)))
+            if chance(row, i, j, 3) < H.get('guardShare01', 0) and (foot + (out * math.cos(lean_guard) + along * math.sin(lean_guard)) * long_m * H['guardTimes']).y > GROUND: long_m, lean = long_m * H['guardTimes'], lean_guard
             wide = H['wideRadii'] * radius
             # No hair into the floor (legs.hair.underFloorM): one whose tip or root would stand lower than that under the floor at the stand is left out.
             tip_at = foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m
