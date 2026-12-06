@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:59 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:10 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:10 AM MT, Dec 6: four #13 still run alone on `e1972991`; slip 171 (the four have not run on this commit)
+
+- My four #13 run alone on `e1972991a9f0e5cdf4f80db4b76bd321af9b326d` since 7:51:31 AM MT (tsc and the build ended with exit 0; the tests run; their end is due about 8:17 AM MT). Beside them I write text alone. Their printed ends come in the next entry.
+- Slip 171, mine: after a cut of my memory (about 8:04 AM MT) I went on before the reread of my saved brief and the lead's notes: one poll of my own wait on the four, which answered that they still run. Nothing else came before the reread: no edit, no commit, no push, no mail, no picture, no script. The reread is done (8:09 AM MT): the brief's sum holds, and no note of the lead is newer than n3045.
+- Next, after the four's ends (STATED): a trial of the spider's coat in scratch (a guard hair's tip paler, the coat's tips a little paler), judged beside S08 from the walker's eyes; laid only if it reads nearer and is measured as a drawing alone on both trees.
+- Main moved to `81d6c58f079fab02ebfb3c14de7569f57e03517b` (the kit's text alone: PROGRESS and CLOCK); it is merged on top of this entry.
 ## 7:59 AM MT, Dec 6: four #13 run alone on `e1972991`; slip 170 (the four have not run on this commit)
 
 - My four #13 run alone on `e1972991a9f0e5cdf4f80db4b76bd321af9b326d` (the alligator's take 31 and the spider's tenth take) since 7:51:31 AM MT; tsc and the build have ended with exit 0, the tests run. Beside them I write text alone (this entry and the report of 8:55 AM MT); nothing else runs on the machine. Their ends come in the next entry.
