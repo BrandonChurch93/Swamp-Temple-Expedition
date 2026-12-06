@@ -180,7 +180,19 @@
     "match": "^Side passage landing",
     "thin": 1,
     "away": -1,
-    "note": "The landing is deeper than it is long: its face is its top."
+    "note": "The landing is deeper than it is long: its face is its top.",
+    "of": {
+     "near": {
+      "withinM": 1.9,
+      "cell01": 0.3,
+      "hewnM": 0.004,
+      "hewnScaleM": 0.07,
+      "pitM": 0.009,
+      "pitScaleM": 0.1,
+      "pitFrom01": 0.3,
+      "pitShut01": 0.5
+     }
+    }
    },
    {
     "match": "^Side passage wall, south",
@@ -345,6 +357,27 @@
      0.65
     ],
     "note": "Take 3: the cell's three walls in S11's courses. ESTIMATED by eye from S11, unmarked: the seated skeleton (0.85 m in the layout) stands a little over three courses high, and a block is one and a half to two courses long. The inventory's ESTIMATED 0.35 to 0.45 high and 0.5 to 0.9 long stays for the passage's walls, which S11 shows in larger blocks at the picture's left edge."
+   },
+   {
+    "match": "^Cell floor",
+    "of": {
+     "crackShare01": 0.4,
+     "crackAt01": [
+      0.3,
+      0.7
+     ],
+     "near": {
+      "withinM": 1.9,
+      "cell01": 0.3,
+      "hewnM": 0.004,
+      "hewnScaleM": 0.07,
+      "pitM": 0.009,
+      "pitScaleM": 0.1,
+      "pitFrom01": 0.3,
+      "pitShut01": 0.5
+     }
+    },
+    "note": "Take 27 (S11: `the cell's floor is of broken flags, where mine is of whole flat slabs`): two in five of the cell's flags lie cracked in two, off their middle, across their longer way; and the flags within `near.withinM` of S11's eye take the hewn, pitted skin in finer cells, as the passage's walls do. NOT YET BAKED when written."
    }
   ],
   "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds.",
