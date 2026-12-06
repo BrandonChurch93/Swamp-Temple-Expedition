@@ -12,12 +12,12 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 19, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 21, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
-| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 5,066 |
-| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 5,380 |
+| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 4,278 |
+| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 3,724 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
 | Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
@@ -315,5 +315,16 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The right wall's two heads: `cracks`, wandering lines cut into the face; the near head's cells finer. In the working look they read as faint creases on the brow, no more. A cushion of moss on the near head's crown (`tufts`) was baked once and taken out again: it read as a row of beads.
 - The toppled head: three roots across it again, steeply slanted and waved, crossing the runs.
 - 50 files. The full set 96,226 triangles and 4,590,328 bytes, the smaller set 39,448 triangles and 2,335,880 bytes. 6 files new or changed, 44 the same bytes as take 18 (MEASURED). The walls' files stand 0.138 m out of their boxes at most, the near head of the right wall 0.1894 m, the latter within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 21 of `walk_builder` (Dec 5, 2026, 9:57 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `bd3e7493`; the same command as above, in that branch's tree.
+- On the lead's note n3045 of Dec 5, 2026, for gaps 2 and 3 of the still of take 19 beside S09 (`the right wall's near head is a broad dark mask seen side on, where S09's is a pale whole head turned to the viewer, with a neck`; `the hanging roots are pale threads on a dark wall where S09's are dark and tangled`). Take 20 (bake `815ea857`) was baked and not handed in: its neck was a whole round stump about the wall's face, half of it behind that face and so out of its thing's box under the walker's eye; `src/scenes/flooded/made.test.ts` caught it (red). Take 21 holds take 20's changes and mends that.
+- The near head: narrower (`wide01` 0.8 to 0.66, the ears with it), turned farther along its wall toward the judged view (`turn01` 0.25 to 0.6; `turnBackM` 0.12 keeps it in its box along the wall), shorter in its box and at its upper end (`tall01` 0.8, `up01` 1), and under its chin a neck (`ends`, the toppled head's own key, with `alongM` and `keepIn`): a round stump about the wall's own face, narrow where it goes up into the head and broadening to its foot at the box's lower end; what of it would lie behind the wall's face is laid flat on that face (`keepIn`). In the working look it reads as a head on a neck, no longer as a mask; it is still seen more from its side than S09's.
+- The far head: narrower and turned as the near one (`wide01` 0.64, `turn01` 0.5, `turnBackM` 0.08). It keeps to its box (the lead's note n2940). In the working look it reads as a thin face in profile where S09's is a whole round head: a relief on a wall that is seen from so far to its side shows its profile.
+- The hanging roots of the three walls wear the look's `hanging-root-curtain` in the place of the pale root bark of the temple tree (the look's words: the roots that hang through the hall of roots' roof and cling to its walls, warm orange-brown strands; S09's are thin red-brown strands), and hang longer (`long01` 0.55 to 1). The builder's choice among the look's surfaces: the layout and the inventory name none for them (they are dressing). None hangs lower than before.
+- No way is made narrower: under `units.flooded.build.leavesOverEyeM` over the walker's eye nothing of the near head or its neck is out of its box (the room's own test measures it from the made file).
+- 50 files. The full set 93,782 triangles and 4,520,804 bytes, the smaller set 39,184 triangles and 2,329,600 bytes. 5 files new or changed, 45 the same bytes as take 20 (MEASURED). The walls' files stand 0.138 m out of their boxes at most, the near head of the right wall 0.2029 m, the latter within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 
