@@ -460,8 +460,8 @@ describe('the mist\'s pass', () => {
     // that share (no gaps: the way across and the spacing are 0), before the place under a room's water is weighed.
     const text = airFrag(24, 3);
     expect(text).toContain('uniform float uHaze[3];');
-    const rays = text.indexOf('for (int k = 0; k < SHAFTS; k++) S += uLight[k] * beamShare(');
-    const haze = text.indexOf('for (int k = 0; k < SHAFTS; k++) if (uHaze[k] > 0.0) S += uLight[k] * (uHaze[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, vec4(0.0), uGap[k]));');
+    const rays = text.indexOf('for (int k = 0; k < SHAFTS; k++) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * beamShare(');
+    const haze = text.indexOf('for (int k = 0; k < SHAFTS; k++) if (uHaze[k] > 0.0) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * (uHaze[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, vec4(0.0), uGap[k]));');
     expect(rays).toBeGreaterThan(0);
     expect(haze).toBeGreaterThan(rays);
     expect(text.indexOf('if (uSunk.z > 0.5 && p.y < uSunk.x) {')).toBeGreaterThan(haze);

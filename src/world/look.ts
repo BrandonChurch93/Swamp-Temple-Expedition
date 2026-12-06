@@ -23,7 +23,7 @@ export interface OpenSky { horizonColour: Triple; zenithColour: Triple; zenithAt
  * one another, in the layout's frame; one gap every `everyM` metres, `passM` wide, its edge soft over `softM`; each
  * gap wanders from its even place by up to `wanderM`, swinging once over `wanderEveryM` across the opening.
  */
-export interface ShaftSplit { across: Triple; everyM: number; passM: number; softM: number; wanderM: number; wanderEveryM: number; crossEveryM?: number; crossPassM?: number; haze01?: number }
+export interface ShaftSplit { across: Triple; everyM: number; passM: number; softM: number; wanderM: number; wanderEveryM: number; crossEveryM?: number; crossPassM?: number; /** How far the shaft's glow in the mist thins as its light spreads below its opening: 0 not at all, 1 by the square of the way. */ spread01?: number; haze01?: number }
 
 export interface LookNumbers {
   /** One entry for each name of `look.lightGroups`, and no other. */
@@ -277,11 +277,12 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const splits: Record<string, ShaftSplit> = {};
   for (const name of splitByFire.names()) {
     const row = splitByFire.child(name);
-    const split: ShaftSplit = { across: row.triple('across'), everyM: row.number('everyM'), passM: row.number('passM'), softM: row.number('softM'), wanderM: row.number('wanderM'), wanderEveryM: row.number('wanderEveryM'), ...(row.has('crossEveryM') || row.has('crossPassM') ? { crossEveryM: row.number('crossEveryM'), crossPassM: row.number('crossPassM') } : {}), ...(row.has('haze01') ? { haze01: row.number('haze01') } : {}) };
+    const split: ShaftSplit = { across: row.triple('across'), everyM: row.number('everyM'), passM: row.number('passM'), softM: row.number('softM'), wanderM: row.number('wanderM'), wanderEveryM: row.number('wanderEveryM'), ...(row.has('crossEveryM') || row.has('crossPassM') ? { crossEveryM: row.number('crossEveryM'), crossPassM: row.number('crossPassM') } : {}), ...(row.has('haze01') ? { haze01: row.number('haze01') } : {}), ...(row.has('spread01') ? { spread01: row.number('spread01') } : {}) };
     if (!(Math.hypot(...split.across) > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a way across with no length: the gaps follow one another along a direction.`);
     if (!(split.everyM > 0) || !(split.passM > 0) || !(split.passM <= split.everyM)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a gap ${split.passM} m wide every ${split.everyM} m: a gap is over 0 wide and no wider than the way to the next.`);
     if (split.crossEveryM !== undefined && (!(split.crossEveryM > 0) || !(split.crossPassM! > 0) || !(split.crossPassM! <= split.crossEveryM))) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a gap ${split.crossPassM} m wide every ${split.crossEveryM} m the second way: both are lengths over 0, and a gap is no wider than the step from one to the next.`);
     if (split.haze01 !== undefined && (!(split.haze01 >= 0) || !(split.haze01 <= 1))) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a haze of ${split.haze01}: what the mist between the rays holds is a share, 0 to 1, of the whole light.`);
+    if (split.spread01 !== undefined && (!(split.spread01 >= 0) || !(split.spread01 <= 1))) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a spread of ${split.spread01}: how far its glow thins as the light spreads is a share, 0 to 1.`);
     if (!(split.softM > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" an edge ${split.softM} m soft: an edge fades over a length over 0.`);
     if (!(split.wanderM >= 0) || !(split.wanderEveryM > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a wander of ${split.wanderM} m over ${split.wanderEveryM} m: the wander is 0 or more, and it swings over a length over 0.`);
     splits[name] = split;
