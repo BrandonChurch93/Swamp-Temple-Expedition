@@ -67,8 +67,10 @@ def relief(u, v, P):
     if NT: nose += NT['by01'] * bell(u, NT['wide01']) * bell(v - NT['at01'], NT['tall01'])
     cheek = P.get('cheek01', 0.05) * bell(a - 0.42, 0.2) * bell(v + 0.1, 0.2)
     LW = P.get('lipsWide', 1.0)   # take 29 (S09): how wide the lips are, as a share of what they were: S09's mouth is small and shut, hardly wider than the nose
-    lips = P['lips01'] * (bell(u, 0.26 * LW) * bell(v + 0.43, 0.045) + bell(u, 0.22 * LW) * bell(v + 0.6, 0.05)) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)   # the lips, on a muzzle that carries them forward
-    mouth = bell(u, P['mouthWide01']) * bell(v + 0.515, P['mouthTall01']); chin = P['chin01'] * bell(u, 0.2) * bell(v + 0.78, 0.12)
+    LP = P.get('lipsAt')   # `lipsAt` (take 35, S09): where the two lips and the line between them lie and how tall each is; S09's lips lie close under the nose, one thin line between them, the lower the smaller: far apart and as tall as the nose's foot they read as a stack of ridges (the page's still of take 34)
+    if LP: lips = P['lips01'] * (bell(u, 0.26 * LW) * bell(v - LP['upper'], LP['upperTall']) + LP['lower01'] * bell(u, 0.22 * LW) * bell(v - LP['lower'], LP['lowerTall'])) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)
+    else: lips = P['lips01'] * (bell(u, 0.26 * LW) * bell(v + 0.43, 0.045) + bell(u, 0.22 * LW) * bell(v + 0.6, 0.05)) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)   # the lips, on a muzzle that carries them forward
+    mouth = bell(u, P['mouthWide01']) * bell(v - (LP['line'] if LP else -0.515), P['mouthTall01']); chin = P['chin01'] * bell(u, 0.2) * bell(v + 0.78, 0.12)
     E = P.get('eyes')   # open eyes (T-I): the ball of the eye between two lids, a ring cut into it and the pupil sunk in its middle, in the place of the shut lid
     if E:
         rr = math.hypot(a - 0.31, (v - 0.10) * E['tall']); almond = bell(a - 0.31, E['wide01']) * bell(v - 0.10, E['open01'])
@@ -302,8 +304,12 @@ def things():
                     rad = [NK['rM'] * (NK['in01'] + (NK['end01'] - NK['in01']) * i_ / nr) for i_ in range(nr + 1)] + [0.004]
                     taper(sh, path, rad, NK['roughSides'] if rough else NK['sides'], mask=(clamp(K['moss01'] * 0.6), K['wet01'], NK.get('open01', 1.0)), tone=(sh.tone_at(tuple(top)) if sh.tone_at else 1.0) * NK['tone01'] if 'tone01' in NK else None)
                 else: taper(sh, [tuple(top), tuple(mid_), tuple(end_)], [NK['rM'] * NK['in01'], NK['rM'], NK['rM'] * NK['end01']], NK['roughSides'] if rough else NK['sides'], mask=(clamp(K['moss01'] * 0.6), K['wet01'], 1.0))
-                for i_ in range(base_v, len(sh.v)): q = held(sh.v[i_]); q[1] = max(q[1], lo[1]); sh.v[i_] = tuple(q)
-                sh.f[base_f:] = [q for q in sh.f[base_f:] if sum(sgn * (sh.v[k][ax] - base) for k in q) / len(q) > NK.get('keepM', 0.012)]   # take 30: what of the neck lies wholly in the wall is not drawn (it lay flat on the wall's face as a pale band)
+                if NK.get('through'):   # `through` (take 35, S09): the neck goes into the wall as a neck does: a point of it behind the wall's face stays there (no further than `intoM`), and a face is drawn if one of its points stands before the wall, so that the neck meets the wall in one clean line, drawn by the wall's own stones; held flat on the wall's face its end was a saw's teeth (the page's still of take 34)
+                    for i_ in range(base_v, len(sh.v)): q0_ = sh.v[i_]; q = held(q0_); q[1] = max(q[1], lo[1]); q[ax] = q0_[ax] if sgn * (q0_[ax] - base) < 0.0 else q[ax]; sh.v[i_] = tuple(q)
+                    sh.f[base_f:] = [q for q in sh.f[base_f:] if any(sgn * (sh.v[k][ax] - base) > 1e-6 for k in q)]
+                else:
+                    for i_ in range(base_v, len(sh.v)): q = held(sh.v[i_]); q[1] = max(q[1], lo[1]); sh.v[i_] = tuple(q)
+                    sh.f[base_f:] = [q for q in sh.f[base_f:] if sum(sgn * (sh.v[k][ax] - base) for k in q) / len(q) > NK.get('keepM', 0.012)]   # take 30: what of the neck lies wholly in the wall is not drawn (it lay flat on the wall's face as a pale band)
         else:
             at_uv = lambda i, j: (-1 + 2 * i / nu, -1 + 2 * j / nv); IN = [relief(*at_uv(i, j), K)[2] for j in range(nv + 1) for i in range(nu + 1)]
             F = [q for q in ([j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i] for j in range(nv) for i in range(nu)) if any(IN[k] for k in q)]   # beside the head the wall shows

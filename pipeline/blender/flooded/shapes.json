@@ -319,23 +319,23 @@
      "wearM": 0.014,
      "chipM": 0.085,
      "chipShare01": 0.45,
-     "cell01": 0.4,
+     "cell01": 0.3,
      "near": {
       "withinM": 2.8,
       "cell01": 0.2,
       "hewnM": 0.02,
       "hewnScaleM": 0.16,
-      "pitM": 0.022,
-      "pitScaleM": 0.09,
+      "pitM": 0.03,
+      "pitScaleM": 0.07,
       "pitFrom01": 0.2,
       "pitShut01": 0.65,
       "hewnShut01": 0.45,
-      "tone01": 0.5
+      "tone01": 0.65
      },
      "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the stones are smooth dark brown blocks with no stain, moss or wet streak to be found`): the stones within 2.8 m of a judged eye (4.5 m in the first bake: 68,000 triangles more in the full set and 14,000 in the smaller one, for stones that are small in the frame) of this room carry the hewn, pitted skin the side room's jambs have (`near`, the stone script's own key since the side room's take 27: finer cells, a skin cut inward into the seen faces alone, its hollows dark by the look's blue mask). No stone moves; the skin is always inward.",
      "streak": {
-      "by01": 0.55,
-      "wideM": 0.22,
+      "by01": 0.75,
+      "wideM": 0.14,
       "longM": 3.0,
       "from01": 0.0,
       "edge01": 0.3
@@ -380,23 +380,23 @@
      "wearM": 0.014,
      "chipM": 0.085,
      "chipShare01": 0.45,
-     "cell01": 0.4,
+     "cell01": 0.3,
      "near": {
       "withinM": 2.8,
       "cell01": 0.2,
       "hewnM": 0.02,
       "hewnScaleM": 0.16,
-      "pitM": 0.022,
-      "pitScaleM": 0.09,
+      "pitM": 0.03,
+      "pitScaleM": 0.07,
       "pitFrom01": 0.2,
       "pitShut01": 0.65,
       "hewnShut01": 0.45,
-      "tone01": 0.5
+      "tone01": 0.65
      },
      "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the stones are smooth dark brown blocks with no stain, moss or wet streak to be found`): the stones within 2.8 m of a judged eye (4.5 m in the first bake: 68,000 triangles more in the full set and 14,000 in the smaller one, for stones that are small in the frame) of this room carry the hewn, pitted skin the side room's jambs have (`near`, the stone script's own key since the side room's take 27: finer cells, a skin cut inward into the seen faces alone, its hollows dark by the look's blue mask). No stone moves; the skin is always inward.",
      "streak": {
-      "by01": 0.55,
-      "wideM": 0.22,
+      "by01": 0.75,
+      "wideM": 0.14,
       "longM": 3.0,
       "from01": 0.0,
       "edge01": 0.3
@@ -441,23 +441,23 @@
      "wearM": 0.014,
      "chipM": 0.085,
      "chipShare01": 0.45,
-     "cell01": 0.4,
+     "cell01": 0.3,
      "near": {
       "withinM": 2.8,
       "cell01": 0.2,
       "hewnM": 0.02,
       "hewnScaleM": 0.16,
-      "pitM": 0.022,
-      "pitScaleM": 0.09,
+      "pitM": 0.03,
+      "pitScaleM": 0.07,
       "pitFrom01": 0.2,
       "pitShut01": 0.65,
       "hewnShut01": 0.45,
-      "tone01": 0.5
+      "tone01": 0.65
      },
      "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the stones are smooth dark brown blocks with no stain, moss or wet streak to be found`): the stones within 2.8 m of a judged eye (4.5 m in the first bake: 68,000 triangles more in the full set and 14,000 in the smaller one, for stones that are small in the frame) of this room carry the hewn, pitted skin the side room's jambs have (`near`, the stone script's own key since the side room's take 27: finer cells, a skin cut inward into the seen faces alone, its hollows dark by the look's blue mask). No stone moves; the skin is always inward.",
      "streak": {
-      "by01": 0.55,
-      "wideM": 0.22,
+      "by01": 0.75,
+      "wideM": 0.14,
       "longM": 3.0,
       "from01": 0.0,
       "edge01": 0.3
@@ -486,23 +486,23 @@
      "wearM": 0.014,
      "chipM": 0.085,
      "chipShare01": 0.45,
-     "cell01": 0.4,
+     "cell01": 0.3,
      "near": {
-      "withinM": 2.8,
-      "cell01": 0.2,
+      "withinM": 3.6,
+      "cell01": 0.15,
       "hewnM": 0.02,
       "hewnScaleM": 0.16,
-      "pitM": 0.022,
-      "pitScaleM": 0.09,
+      "pitM": 0.03,
+      "pitScaleM": 0.07,
       "pitFrom01": 0.2,
       "pitShut01": 0.65,
       "hewnShut01": 0.45,
-      "tone01": 0.5
+      "tone01": 0.65
      },
      "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the stones are smooth dark brown blocks with no stain, moss or wet streak to be found`): the stones within 2.8 m of a judged eye (4.5 m in the first bake: 68,000 triangles more in the full set and 14,000 in the smaller one, for stones that are small in the frame) of this room carry the hewn, pitted skin the side room's jambs have (`near`, the stone script's own key since the side room's take 27: finer cells, a skin cut inward into the seen faces alone, its hollows dark by the look's blue mask). No stone moves; the skin is always inward.",
      "streak": {
-      "by01": 0.55,
-      "wideM": 0.22,
+      "by01": 0.75,
+      "wideM": 0.14,
       "longM": 3.0,
       "from01": 0.0,
       "edge01": 0.3
@@ -772,7 +772,8 @@
       "roughRings": 3,
       "tone01": 0.4,
       "open01": 0.7,
-      "keepM": 0.012
+      "keepM": 0.012,
+      "through": true
      },
      "stone": {
       "wornM": 0.009,
@@ -782,9 +783,9 @@
       "pitFrom01": 0.25
      },
      "face": {
-      "mouth01": 0.06,
-      "mouthTall01": 0.03,
-      "lips01": 0.15,
+      "mouth01": 0.07,
+      "mouthTall01": 0.014,
+      "lips01": 0.1,
       "chin01": 0.18,
       "nose01": 0.13,
       "noseWide01": 0.16,
@@ -828,6 +829,14 @@
        "groove01": 0.05,
        "grooveAt": 0.95,
        "grooveWide": 0.35
+      },
+      "lipsAt": {
+       "upper": -0.385,
+       "upperTall": 0.035,
+       "lower": -0.485,
+       "lowerTall": 0.04,
+       "lower01": 0.8,
+       "line": -0.435
       }
      },
      "crackM": 0.01,
