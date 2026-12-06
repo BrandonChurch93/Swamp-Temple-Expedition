@@ -1107,3 +1107,13 @@ Written 1:29 PM MT, Dec 5, from the clock.
 - A middle rule tried and dropped, MEASURED: such a pixel mixed half and half with what the world's way gives: 6.2, 5.7, 5.7, 6.2 and 6.1, 5.4, 7.7 where it moved, the second leg fainter but there; on the boat 4.17 and 4.78.
 - Tests: no new one. The small grey world of the tests holds nothing that moves by itself, and a live page cannot be held to a tick from outside; the measure above stands for the mend. The two tests of the gathering in `tests/core/page.test.mjs` are green on it alone (2 passed, 23.81 s); `src/core` 11 files, 112 tests green; tsc 0. What was measured is the rule written as a share of one; the commit writes the same rule plainly (the new frame alone); that the two give the same picture is STATED, not drawn again.
 - The four have not run on this commit. It can be taken back alone.
+
+
+### The five alone on 7c46914e (written 5:47 AM MT, Dec 6, from the clock)
+
+- The head with the mend above (b84917a4) and main 68b18504, nothing beside it on the machine, 5:02 to 5:46 AM MT, MEASURED: tsc 0; build 0; tests "Test Files  2 failed | 208 passed (210)", "Tests  2 failed | 2279 passed | 1 expected fail | 2 skipped (2284)", 1926.07 s; determinism PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81, unmoved; perform 0; walk 0 (38788 inputs, 19395 frames); world determinism PASS in 475 s, drawn frames 2fe85d5f27461d50299fb9f1c534142f287dbae70d847e5cced080182e09088c, unmoved.
+- The two reds are the hands' own, with the words they had before: tests/hands/emulator.test.mjs:245 "the kept still's line 0, toColumn: expected 5 to be less than or equal to 4"; tests/hands/reading.test.mjs:596 "dropped-dropped, looking at machete.dropped.shutWay: the lines stand in 3 runs of rows: expected 3 to be 2".
+- Inside that run: tests/core/page.test.mjs 71 of 71 in 592.7 s; tests/core/site.test.mjs 15 of 15 in 39.2 s.
+- The disk fell to 1.8 GB free while the tests ran (5:28 AM MT): the kept frames of yesterday's measure of the flicker (out/work/flick, 283 MB; its numbers stand in this record, its script draws them again) were removed, 2.1 GB after. After the run the tests' build folders and the build of the main tree were removed (a run makes them again): 2.1 GB before that, 3.3 GB after it.
+- A slip, told in the report: after the cut of memory of about 5:01 AM MT five steps were taken before the saved brief was read again (SLIP 85).
+- The four have not run on this commit of words.
