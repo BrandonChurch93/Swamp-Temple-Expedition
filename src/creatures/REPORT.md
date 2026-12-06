@@ -1,8 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:55 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:09 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 5:09 PM MT, Dec 5: a heartbeat while the four run on `51ef5f75` (the four have not run on this commit)
+
+A heartbeat: text alone over `51ef5f75`. The four have not run on this commit.
+
+MEASURED so far on `51ef5f75` (the spider's trial 7 on the rig, commit `daa399a3`, with main `64065309` in), alone on the machine since 4:56:08 PM MT: tsc 0, build 0; the tests run. No red is printed up to this entry. The ends follow in the next entry.
 
 ## 4:55 PM MT, Dec 5: the limit mail is sent; the spider's trial 7 is laid on the rig as a head of its own (the four have not run on this commit)
 
