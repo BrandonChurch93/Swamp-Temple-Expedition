@@ -30,8 +30,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: batch 55 (`129f7d09`), green by the tools (STATED, 11:30 PM MT, Dec 5): onto `main` as one merge with addendum 016's config edits; next the lead's check.
-- Open step: the builders' reports since 6:27 AM MT, Dec 6, wait for the lead's look; five frames went to Brandon; their next note is owed with it.
+- Open step: batch 55 (`129f7d09`), green by the tools (STATED): after the lead's check (Running jobs), one merge onto `main` with addendum 016's config edits.
+- Open step: the builders' reports since 6:27 AM MT, Dec 6, wait for the lead's look; their next note is owed with it.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -937,7 +937,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 4793 MB free (MEASURED Dec 6, 9:11 AM MT), under `work.freeDiskGb`; git data lean (824 MB), older files from GitHub on need.
+- Disk: 4559 MB free (MEASURED Dec 6, 10:32 AM MT), under `work.freeDiskGb`; the check's tree takes more until it ends.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -970,7 +970,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-none
+- The lead's check of batch 55: trial commit `62b88874`, tree `/home/user/b55`; started 10:32 AM MT, Dec 6; expected 100 minutes; log `out/work/b55-check.log`; past 200: Waits read, then the stop.
 
 ## Running agents
 
@@ -980,9 +980,9 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3043: packing into the build; preset `roots.rears`; three views rows | `94159423` in the second laying; `agent/core-pack` `0f86de48`; trial `738ac462` |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads | `54294623` for batch 48; `7c6461d0` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 56 on batch 55 | batch 55 `129f7d09` green 11:30 PM MT (STATED) |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 67 | batch 66 `44048dff` green (STATED 10:30 AM, Dec 6); batch 55 in the lead's check |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3045 | answers since 7:05 PM (STATED); log run `6c60a46c` on git by 7:16 PM (MEASURED); bake `c163ff55` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3045 | `683b5761` green and offered (STATED 10:30 AM, Dec 6); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; tip `5aac379d`; pushes nothing that moves the take |
@@ -2487,6 +2487,7 @@ none
 - Dec 6, 2026, 10:05 AM MT: compaction, the three-hundred-and-seventieth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this logged, a status sent, then a wake-up; side UNKNOWN.
 - Dec 6, 2026, 10:20 AM MT: compaction, the three-hundred-and-seventy-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: Part A read, then a context block; two earlier cuts unlogged; side UNKNOWN.
 - Dec 6, 2026, 10:25 AM MT: compaction, the three-hundred-and-seventy-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: two cells edited and pushed before the reading, then a context block; side UNKNOWN.
+- Dec 6, 2026, 10:37 AM MT: compaction, the three-hundred-and-seventy-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one line logged, the check of a batch started, a context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
