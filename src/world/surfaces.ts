@@ -255,8 +255,10 @@ export const sideLines: string = SIDE;
 /** How many lit pools throw their light up at once. */
 export const THROWN_POOLS = 2;
 /** The least of the net of lines, and what its lines add: together their mean over a wall is about 1. */
-const RIPPLE_FLOOR = 0.25;
-const RIPPLE_LINES = 2.5;
+const RIPPLE_FLOOR = 0.15;
+const RIPPLE_LINES = 4.35;
+/** How thin the net's lines are: the power their rise is raised to. */
+const RIPPLE_THIN = 8;
 /** The uniforms of the thrown light, shared by every surface: each pool's middle at the water's top with its reach squared, its light, the net's numbers, and 1 where the world is drawn turned over at the water. */
 export interface Thrown {
   uSfThrowAt: { value: THREE.Vector4[] };
@@ -292,19 +294,26 @@ export function thrownNetAt(u: number, v: number, t: number): number {
   const y1 = v + 0.9 * Math.sin(0.91 * u - 0.8 * t);
   const x2 = x1 + 0.45 * Math.sin(2.1 * y1 - 1.3 * t);
   const y2 = y1 + 0.45 * Math.sin(1.9 * x1 + 1.1 * t);
-  return Math.pow(1 - 0.5 * Math.abs(Math.sin(x2) + Math.sin(y2)), 4);
+  return Math.pow(1 - 0.5 * Math.abs(Math.sin(x2) + Math.sin(y2)), RIPPLE_THIN);
 }
 /** The ripples of light at the point (u, v) of a face: two sheets of the net, the second turned, wider and running the other way, so that no row of meshes stands; its mean over a wall is about 1. */
 export function thrownRippleAt(u: number, v: number, t: number): number {
   return RIPPLE_FLOOR + RIPPLE_LINES * (0.6 * thrownNetAt(u, v, t) + 0.4 * thrownNetAt(0.51 * u + 0.37 * v, 0.51 * v - 0.37 * u, -t));
 }
-/** How much of a pool's thrown light reaches the point `p` before the ripples and the face's own turn: none at the water's top or under it, else the reach squared over the reach squared and the way squared. */
+/**
+ * How much of a pool's thrown light reaches the point `p` before the ripples and the face's own turn: none at the
+ * water's top or under it; else the reach squared over the reach squared and the way squared, times the fourth
+ * power of the way's rise over its length: the water throws its light up, so the roof over the pool takes it whole
+ * and a wall beside the pool next to none.
+ */
 export function thrownShareAt(p: Triple, pool: Triple, reachM: number): number {
   if (p[1] <= pool[1]) return 0;
-  const far2 = (p[0] - pool[0]) ** 2 + (p[1] - pool[1]) ** 2 + (p[2] - pool[2]) ** 2;
-  return reachM * reachM / (reachM * reachM + far2);
+  const rise = p[1] - pool[1];
+  const far2 = (p[0] - pool[0]) ** 2 + rise ** 2 + (p[2] - pool[2]) ** 2;
+  const up2 = rise * rise / far2;
+  return (reachM * reachM / (reachM * reachM + far2)) * up2 * up2;
 }
-const thrownPars = (on: boolean) => (on ? `#define LOOK_THROWN ${THROWN_POOLS}\nuniform vec4 uSfThrowAt[LOOK_THROWN];\nuniform vec3 uSfThrowLight[LOOK_THROWN];\nuniform vec2 uSfThrowWave;\nuniform float uSfThrowTurned;\nfloat sfNet(vec2 q, float t) {\n  vec2 a = q + 0.9 * sin(vec2(0.83 * q.y + t, 0.91 * q.x - 0.8 * t));\n  vec2 b = a + 0.45 * sin(vec2(2.1 * a.y - 1.3 * t, 1.9 * a.x + 1.1 * t));\n  return pow(1.0 - 0.5 * abs(sin(b.x) + sin(b.y)), 4.0);\n}\nfloat sfRipple(vec2 q, float t) {\n  return ${RIPPLE_FLOOR.toFixed(2)} + ${RIPPLE_LINES.toFixed(2)} * (0.6 * sfNet(q, t) + 0.4 * sfNet(vec2(0.51 * q.x + 0.37 * q.y, 0.51 * q.y - 0.37 * q.x), -t));\n}\n` : '');
+const thrownPars = (on: boolean) => (on ? `#define LOOK_THROWN ${THROWN_POOLS}\nuniform vec4 uSfThrowAt[LOOK_THROWN];\nuniform vec3 uSfThrowLight[LOOK_THROWN];\nuniform vec2 uSfThrowWave;\nuniform float uSfThrowTurned;\nfloat sfNet(vec2 q, float t) {\n  vec2 a = q + 0.9 * sin(vec2(0.83 * q.y + t, 0.91 * q.x - 0.8 * t));\n  vec2 b = a + 0.45 * sin(vec2(2.1 * a.y - 1.3 * t, 1.9 * a.x + 1.1 * t));\n  return pow(1.0 - 0.5 * abs(sin(b.x) + sin(b.y)), ${RIPPLE_THIN.toFixed(1)});\n}\nfloat sfRipple(vec2 q, float t) {\n  return ${RIPPLE_FLOOR.toFixed(2)} + ${RIPPLE_LINES.toFixed(2)} * (0.6 * sfNet(q, t) + 0.4 * sfNet(vec2(0.51 * q.x + 0.37 * q.y, 0.51 * q.y - 0.37 * q.x), -t));\n}\n` : '');
 const THROWN = /* glsl */ `
 #if defined( LOOK_THROWN ) && defined( RE_Direct )
 {
@@ -321,7 +330,9 @@ const THROWN = /* glsl */ `
         vec3 sfQ = sfAt * uSfThrowWave.x;
         float sfRip = sfFace.x * sfRipple(sfQ.zy, uSfThrowWave.y) + sfFace.y * sfRipple(sfQ.xz, uSfThrowWave.y) + sfFace.z * sfRipple(sfQ.xy, uSfThrowWave.y);
         IncidentLight sfThrown;
-        sfThrown.color = uSfThrowLight[i] * (sfRip * uSfThrowAt[i].w / (uSfThrowAt[i].w + dot(sfTo, sfTo)));
+        float sfFar2 = dot(sfTo, sfTo);
+        float sfUp2 = sfTo.y * sfTo.y / sfFar2;
+        sfThrown.color = uSfThrowLight[i] * (sfRip * uSfThrowAt[i].w / (uSfThrowAt[i].w + sfFar2) * sfUp2 * sfUp2);
         if (uSfThrowTurned > 0.5) sfTo.y = -sfTo.y;
         sfThrown.direction = normalize((viewMatrix * vec4(sfTo, 0.0)).xyz);
         sfThrown.visible = true;
