@@ -131,6 +131,10 @@ def body_hairs(sh):
     H, kind, e = BD['hair'], sh.tag, 2 / BD['sectionRound']
     sh.tag = 'hair'
     along = Vector((0, 0, 1))
+    follow, under_long = H.get('followSkin01', 0), H.get('underLong01', 1)
+    def skin_at(a, z):
+        half, mid, over, under = body_section(z)
+        return Vector((half * spow(math.cos(a), e), mid + (over if math.sin(a) >= 0 else under) * spow(math.sin(a), e), z))
     n = max(1, round((Z_TO - Z_FROM) * (1 - H['skipFront01'] - H['skipEnd01']) / H['stepM']))
     for i in range(n + 1):
         z_round = lerp(Z_FROM, Z_TO, H['skipFront01'] + (1 - H['skipFront01'] - H['skipEnd01']) * i / n)
@@ -146,16 +150,26 @@ def body_hairs(sh):
             at = Vector((half * spow(math.cos(a), e), mid + (over if math.sin(a) >= 0 else under) * spow(math.sin(a), e), z))
             if (at - middle).length < H['wideM']: continue
             out = (at - middle).normalized()
-            across_it = along.cross(out).normalized()
+            lie = along
+            if follow:
+                # The skin's own lie at this place: along it toward the abdomen's end, and square to it, so that a bristle follows the round of a lump to its end.
+                run = skin_at(a, min(z + H['stepM'] / 4, Z_TO)) - skin_at(a, max(z - H['stepM'] / 4, Z_FROM))
+                round_it = skin_at(a + 0.01, z) - skin_at(a - 0.01, z)
+                if run.length > 1e-9 and round_it.length > 1e-9:
+                    square = round_it.cross(run).normalized()
+                    z_mid = (Z_WAIST + Z_TO) / 2 if z > Z_WAIST else (Z_FROM + Z_WAIST) / 2
+                    if square.dot(at - Vector((0, body_section(z_mid)[1], z_mid))) < 0: square = -square
+                    out, lie = (out * (1 - follow) + square * follow).normalized(), (along * (1 - follow) + run.normalized() * follow).normalized()
+            across_it = lie.cross(out).normalized()
             foot = at - out * H['sunkM']
-            long_m = H['longM'] * (1 - H['differ01'] * chance(97, i, j, 1))
+            long_m = H['longM'] * (1 - H['differ01'] * chance(97, i, j, 1)) * lerp(1, under_long, clamp(-math.sin(a)))
             guard = chance(97, i, j, 4) < H.get('guardShare01', 0)  # a guard hair, as on the legs
             if guard: long_m *= H['guardTimes']
             lean = math.radians((H.get('guardLeanDeg', H['leanDeg']) if guard else H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(97, i, j, 2)))
             uv = (UVS['bodyU01'] * ((a / TWO_PI) % 1), (z - Z_FROM) / (Z_TO - Z_FROM))
-            base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
+            base = [sh.point(foot + across_it * (H['wideM'] / 2) - lie * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - lie * (H['wideM'] / 2), uv), sh.point(foot + lie * (H['wideM'] / 2), uv)]
             sh.tip = H.get('guardTipTone', True) if guard else True  # a guard hair's tip may be paler than the coat's (S08: the long hairs lit at the rim)
-            tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
+            tip = sh.point(foot + (out * math.cos(lean) + lie * math.sin(lean)) * long_m, uv)
             sh.tip = False
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
     sh.tag = kind
