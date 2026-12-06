@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:33 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:42 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:42 PM MT, Dec 6: the legs' coat shorter and closer, trials 39a and 39b in scratch (the four have not run on this commit)
+
+- Nothing laid: this entry is text alone. Both trials are in scratch on the bake tree (the bake's own table, uncommitted), each a bake and two stills at tick 520 of the hall's run, film tier, seen beside the fourteenth take and beside S08, unmarked. They change the drawing's file alone; no number of the config, no test.
+- Trial 39a (`legs.hair`: `longRadii` 0.7 for 1.0, `longThick01` 0.14 for 0.22, `leanDeg` 80 for 74, `guardShare01` 0.15 for 0.28, `guardTimes` 1.4 for 1.6, `wideRadii` 0.11 for 0.085). MEASURED: `spider.glb` 9,833,360 bytes (more hairs near the feet now end over the floor and are kept), the thinner file 2,914,656 bytes. SEEN: from my set-back camera each leg's outline is cleaner and nearer to S08's short pelt; from the walker's eyes the near leg shows bare skin between short spikes: the cover is lost. Not taken.
+- Trial 39b (on 39a: `wideRadii` 0.16, `leanDeg` 84, `longRadii` 0.85, `longThick01` 0.16). MEASURED: `spider.glb` 9,747,736 bytes, the thinner file 2,894,644 bytes. SEEN: from the walker's eyes the near leg is covered again, by short broad spikes that lie along it; set back the legs' outline stays a little cleaner than the fourteenth take's. A small step, STATED by my own eye; still spikes, not a pelt, and the long straight hairs that fan toward the walker come from the body and from the leg that points at him, which these numbers do not reach.
+- What it shows me (STATED): with one straight three-sided spike a hair and about 300 bytes a hair, cover and softness pull against each other inside the byte cap. Next in scratch: the body's long hairs shorter where they face the walker, and a hair of two parts that bends over toward the foot, weighed by its bytes; I lay a step only when it is MEASURED as a drawing alone on both trees.
+- My four #17 are green on `b6e4b80b` (entry 186); the newest green head stands.
 ## 12:33 PM MT, Dec 6: my four green alone on the tip with the spider's fourteenth take (`b6e4b80b`) (the four have not run on this commit)
 
 - Green by my four #17, run alone on `b6e4b80b51088c27bf5257b83181d082bfba1831`, 12:06:55 to 12:32:48 PM MT (MEASURED; logs kept aside):
