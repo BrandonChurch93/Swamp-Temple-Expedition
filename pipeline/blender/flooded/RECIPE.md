@@ -12,12 +12,12 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 28, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 29, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
 | Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 22,068 |
-| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 19,814 |
+| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 19,894 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
 | Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
@@ -25,11 +25,11 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Kerb along the right ledge | `kerb-along-the-right-ledge.glb` | 1,618 |
 | Kerb along the widened left end, front | `kerb-along-the-widened-left-end-front.glb` | 654 |
 | Kerb along the widened left end, side | `kerb-along-the-widened-left-end-side.glb` | 600 |
-| Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 1,180 |
-| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 5,034 |
-| Left wall, near part | `left-wall-near-part.glb` | 9,968 |
+| Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 2,208 |
+| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 9,602 |
+| Left wall, near part | `left-wall-near-part.glb` | 21,728 |
 | Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 2,520 |
-| Right wall | `right-wall.glb` | 10,876 |
+| Right wall | `right-wall.glb` | 17,716 |
 | Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 9,690 |
 | Ring under the surface | `ring-under-the-surface.glb` | 560 |
 | Ring, back wall left head | `ring-back-wall-left-head.glb` | 560 |
@@ -420,5 +420,17 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - No solid moves; the walker's way is as wide as it was. To take the far head back: remove its `whole`, `tall01` and `up01`, bake.
 - Two working looks in the modelling program beside S09, unmarked. Still wrong there: the far head's eyes read as empty hollows, as of a mask; the near head's neck is a smooth tube and its lower cheek lumpy.
 - 50 files. The full set 146,384 triangles and 7,051,520 bytes, the smaller set 42,036 triangles and 2,608,212 bytes. 2 files new or changed, 48 the same bytes as take 27 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.2070 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 29 of `walk_builder` (Dec 6, 2026, 7:13 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `e5a50f54`; the same command as above, in that branch's tree.
+- On the lead's note n3045 of Dec 5, 2026, for gaps 1 and 2 of the page's still of take 28 beside S09 (`it reads as kneaded clay: dark blotches of moss and lichen break up its shape, its brow stands out like a cap's edge over a short blunt nose, its ear reads as a dark hole in a bump`; `it is near black, its eyes are empty hollows as of a mask`; `the side walls' stones are clean and smooth as cut clay where S09's are rough hewn, stained and mossed in their joints`).
+- The near head: turned toward S09's eye (`whole.yawDeg` 8 to 26: S09 shows it three quarters on), held inside what `units.flooded.build.leavesM` allows; its neck a short thick stub back into the wall behind the jaw and no tube down the wall (`whole.neck`); moss thinner by its mask (`moss01` 0.3 to 0.1), the tone's patches fainter (`tone.blotch` 0.35 to 0.15); the face cut clearer: a shorter, broader nose with a sharper underside, a sharper brow, deeper sockets with a smaller lid and a thin seam, a small shut mouth (`lipsWide`, a new optional key of `relief`), less chin; the ear further forward and standing off the head (`whole.ear.atDeg` 103 to 90, `M` 0.035), its hollow shallower and hardly darker by the mask (`ear.holeM`, `ear.dark01`, a new optional key). By working looks in the modelling program from S09's eye, narrowed to the head, beside the same cut of S09, unmarked.
+- The far head: paler by its tone (`tone.base` 2.4 to 3.0), less moss (`moss01` 0.4 to 0.15), shallower sockets with a fuller ball in each (`whole.face.socket01` 0.28 to 0.14, `eyes.ball01` 0.18). It keeps to its box.
+- The left wall's three parts and the right wall (`stone.faces`, their rows' `of.cell01` 0.4, a new optional key of the stone script's `block`): the masks and the maker's tone stand at the corners of a face's cells; with cells of 0.3 m a run of 0.35 m across could not draw, with 0.12 m it can. The tone's mottle is stronger (`stone.tone.M` 0.2 to 0.3). No stone moves; no draw of a stone's numbers is added or dropped. To take it back: remove `cell01` from the four rows.
+- The hanging roots of the three walls and of the hole in the roof (`things.hangs`, `things.drops`): the pale root bark of the temple tree again, as before take 21, each strand with a tone of its own (`tone`, a new optional key: 0.4 to 0.75 on the walls, 0.6 to 1.0 under the hole), by the row's seed and the strand's number alone; no strand moves. For gap 2 of the same still (`the roots at the right wall are bright orange cords where S09's are thin and pale`): the look's hanging root curtain draws bright orange on the page.
+- No solid moves; the walker's way is as wide as it was.
+- 50 files. The full set 170,660 triangles and 8,121,032 bytes, the smaller set 42,044 triangles and 2,620,244 bytes. 31 files new or changed, 19 the same bytes as take 28 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1818 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 

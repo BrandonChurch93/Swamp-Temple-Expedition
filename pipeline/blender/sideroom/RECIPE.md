@@ -32,9 +32,9 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage wall, south | `side-passage-wall-south.glb` | 24,649 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
 | Cell floor | `cell-floor.glb` | 6,792 |
-| Cell back wall | `cell-back-wall.glb` | 6,707 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 6,869 |
-| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 4,790 |
+| Cell back wall | `cell-back-wall.glb` | 11,131 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 10,569 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,842 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 10,602 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 40,320 |
 | Cell roof, main | `cell-roof-main.glb` | 1,668 |
@@ -44,9 +44,9 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
 | Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 32,172 |
 | Bedroll | `bedroll.glb` | 1,860 |
-| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
+| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 31's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 32's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -431,3 +431,15 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - Seen in grey working looks alone, which show no tone: the page's still of this take is the first look at these tones. Still wrong by the still of take 30 and not touched here: the jacket is a lumpy sack, the near walls' stones are smooth with dark clouds.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 7 files new, 18 the same bytes (MEASURED). 25 files. The full set 172,610 triangles and 8,034,976 bytes, the smaller set 33,535 triangles and 2,073,096 bytes.
+
+## Take 32 (Dec 6, 2026, 7:13 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `e5a50f54`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for gap 2 of the page's still of take 31 beside S11 (`the brackets on the walls are thick now but pale tan with a dark three-cornered notch in each rim, where S11's are dark brown above with pale rims; the lantern is browner but still orange, the two cans are still bright orange`) and of gap 1 (`the stain on the bones hardly shows`).
+- The brackets (`things.dressing.fungi`): the underside waves with the top and the rim has a thickness of its own (`rimM` 0.006, a new optional key); the notch was the top's wave dipping under a flat underside. Their tops darker (`tone.top` 0.5 to 0.28, `rim` 1.25 to 0.8, `under` 1.15 to 0.9).
+- The maker's tone: the lantern 0.5 to 0.38, the two cans 0.6 to 0.35; the bones' stain darker and over more of them (`things.skeleton.boneStain`: `base` 0.82 to 0.72, `dark` 0.5 to 0.4, `from01` 0.5 to 0.42).
+- The hat (`things.dressing.hat`): the crown a fifth taller and its cloth paler than the bedroll's (`tone` 0.55 to 0.8); the journal's writing (`things.journal.writing`): thinner strokes, shorter words, closer lines. For gap 2 of the same still (`the hat is a low dark shape on the bedroll that reads as a stain`; `the journal's writing is thick dashes where S11's is fine handwriting`).
+- The cell's three walls (`stone.faces[6].of.cell01` 0.5; 0.07 m cells at the film tier, the rough set keeps its own): the hewn skin, the masks and the maker's tone draw finer than a stone; more moss by the mask low on a wall's face and in its joints (`stone.masks.faceLow01` 0.55 to 0.8, `jointHigh01` 0.55 to 0.7). For the cell's back wall in the same still: flat pale grey stones where S11's are dark, stained and green with moss low down. No stone moves.
+- No solid moves; nothing is nearer to the walker's way than it was. Each number is taken back by setting it to what it was.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 22 files new, 3 the same bytes (MEASURED). 25 files. The full set 184,940 triangles and 8,606,880 bytes, the smaller set 33,689 triangles and 2,091,272 bytes.
