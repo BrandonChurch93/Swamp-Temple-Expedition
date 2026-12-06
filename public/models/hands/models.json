@@ -214,8 +214,8 @@
    "colour": "idol-stone-mottled-green.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 946350,
-    "height": 428958
+    "colour": 960641,
+    "height": 432696
    },
    "wornBy": [
     "idol"
@@ -286,8 +286,8 @@
     "height": "idol-stone-mottled-green.height.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 946350,
-     "height": 428958
+     "colour": 960641,
+     "height": 432696
     },
     "of": "idol"
    }
