@@ -1,11 +1,11 @@
 # engine_builder: report
 
-Time: 6:29 PM MT, Dec 5, 2026 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
+Time: 6:52 PM MT, Dec 5, 2026 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
 
-FOR THE BATCH: agent/core-state 33c7f075c04532b1a719f83ac1f27a34fb82a399
+FOR THE BATCH: agent/core-state 830e81d37c67ace32e9e9ed7487f3499836b9ac1
 
 ## Head
-- agent/core-state 33c7f075c04532b1a719f83ac1f27a34fb82a399 (git ls-remote, pushed 6:28 PM MT). MEASURED. It is 6182a7ee (the work, which batch 50 holds) + main d10436e5 + commits of words in src/core/REPORT.md alone. By git it differs from 6182a7ee in kit/CLOCK.json, kit/PROGRESS.md and src/core/REPORT.md alone.
+- agent/core-state 830e81d37c67ace32e9e9ed7487f3499836b9ac1 (git ls-remote, pushed 6:44 PM MT). MEASURED. It is 6182a7ee (the work, which batch 50 holds) + main d10436e5 + commits of words in src/core/REPORT.md alone. By git it differs from 6182a7ee in kit/CLOCK.json, kit/PROGRESS.md and src/core/REPORT.md alone.
 - agent/core-pack 66b870666a382027b36921ac272c1de2a8dff794: unchanged; batches 49 and 50 hold it.
 - agent/core-state-report (this branch): made off main, never merged anywhere.
 
@@ -24,6 +24,7 @@ FOR THE BATCH: agent/core-state 33c7f075c04532b1a719f83ac1f27a34fb82a399
 - n3043, the eye of flooded.under set back: the key views.<view>.setBackM is built and tested, and NOT set. MEASURED: at the layout's camera the toppled head's middle lies 3.03 m off, 89 in 100 down the frame; 0.6 m back a step of the stair covers the lower fifth and hides the head's lower half; at 1.25 m the steps fill the lower third; at 1.9 m the eye is out of the water. The stair stands behind the camera and the head at its foot.
 - The black block at the lower left of flooded.under: cause MEASURED. It is the open side of the deep pool: the layout's solid "Left wall, near part" ends at y -2.2, the pool's floor lies at y -3.2, each other side of the pool has a kerb and this one has no solid. 987 in 1000 of the empty places' rays from S10's camera land in that band.
 - Stills at the film tier, 1280 x 720, on batch 49 with my head merged in scratch (twice: the same bytes both times) and on batch 50 itself, 6:13 to 6:24 PM MT. boardwalk.look preview sha256 b895cd2cfb86ffc6bcd686c0c6ab8c54355907a7e2a70a7083fe4f0323385111 (75 s) and film 80796133e279fd7263326d8cee2dd2326761518889c1dd14f1bae07b20874d0e (209 s): the same bytes on batches 49 and 50. crossing.walker a4382c4b9c1d930ec955c92bcff53a0c101baa957680a7b24817fb1aab9b0323 (100 s): the same on both. spider.test c85be002c8cce70618467b8189f7e20ea180ac574b6810b255a92d479d8cc4a8 on batch 50 (232 s): 2.5 in 100 of its pixels moved against batch 49, most in the left third; which commit moved them is UNKNOWN.
+- The flicker of the floating words in the flat view (the trial moved from the emulator; scratch, never committed; on batch 50 as built): one take, the first start message at reading distance, the head turning 0.1 degree a frame over 12 frames at 1280 x 720, each frame drawn with the words and without. At the rough tier (one sample), MEASURED 6:34 to 6:39 PM MT: the line's whole light changes from one frame to the next by 0.46% of itself in the mean, 1.23% at the most. The preview tier (4 samples) and the film tier (16 samples) are being drawn now: UNKNOWN until the run ends (the film tier takes about an hour on this machine).
 - Brightness beside the pictures, by code (mean, median, ninth tenth; the picture's in brackets): spider.test 0.257, 0.135, 0.730 (S08: 0.305, 0.262, 0.607); boardwalk.look 0.303, 0.257, 0.574 (LOOK: 0.331, 0.294, 0.640); crossing.walker 0.284, 0.224, 0.549 (S03: 0.387, 0.341, 0.720); flooded.under 0.221, 0.133, 0.520 (S10: 0.335, 0.327, 0.576). All four stand darker than their pictures and less blue; flooded.under is brown where S10 is green. MEASURED.
 
 ## Keys of config/showcase.json written on agent/core-state (commit 6182a7ee), each by n3043
@@ -36,7 +37,7 @@ FOR THE BATCH: agent/core-state 33c7f075c04532b1a719f83ac1f27a34fb82a399
 - The lead's faults of 4:01 PM MT. Boardwalk look (planks too clean; weed too yellow): they stand on batch 50, the same bytes as on batch 49; neither is the engine's. Spider's hall (too bright; no webs): at roots.rears the hall is darker than S08 on the whole and brighter in the beam alone; the webs are cut by the state (src/walk/areas/06-roots.ts, line 15: "the webs cut, the spider down"), a few threads hang at the left wall.
 
 ## Next
-1. The flicker of the floating words at the film tier in the flat view: UNKNOWN today. The morning's trial (the emulator, rough tier) is moved to the flat view and the film tier, a short run of frames while the head turns.
+1. The flicker at the preview and film tiers: the run ends, its numbers go into src/core/REPORT.md and here.
 2. boardwalk.look, preview and film, on each new batch (n2940), named by sha256.
 3. Then the worst fault of the engine's own drawing beside its picture: the lid of the room's water seen from below, if the look builder does not take it (ask D).
 
@@ -60,8 +61,8 @@ FOR THE BATCH: agent/core-state 33c7f075c04532b1a719f83ac1f27a34fb82a399
 - p3.jpg: flooded.under at the film tier on batch 49 with my head, beside S10. Worst fault: nothing of S10's green water, rays, fish and silt; a pale flat lid for the surface, the toppled head cut by the frame's lower edge, a black block at the lower left.
 
 ## Slips and other lines
-- SLIP 74: after the cut of about 3:56 PM MT nine steps ran before the reread of the saved brief. SLIP 75: after the cut of about 5:47 PM MT four steps ran before it; nothing was pushed or mailed in either, and after the second eleven of the 75 files were read whole, newest first. SLIP 76: after the cut of about 6:27 PM MT three steps ran before it: a commit of words in src/core/REPORT.md, a merge of main d10436e5 with the push of 33c7f075 (kit files and those words alone), and the first draft of this file. Then six files were read whole (n3045, n3044, n3043, n3042 and the two newest mails), which is the scope of ask C; the other 70 were not read again.
+- SLIP 74: after the cut of about 3:56 PM MT nine steps ran before the reread of the saved brief. SLIP 75: after the cut of about 5:47 PM MT four steps ran before it; nothing was pushed or mailed in either, and after the second eleven of the 75 files were read whole, newest first. SLIP 76: after the cut of about 6:27 PM MT three steps ran before it: a commit of words in src/core/REPORT.md, a merge of main d10436e5 with the push of 33c7f075 (kit files and those words alone), and the first draft of this file. Then six files were read whole (n3045, n3044, n3043, n3042 and the two newest mails), which is the scope of ask C; the other 70 were not read again. When the flicker was taken up, n3040 was read whole again (its topic).
 - Pushes later than 20 minutes: 3:35 to 4:34 PM MT and 4:34 to 5:32 PM MT, while a five ran alone in the tree.
-- Disk: 1.4 GB free at 3:32 PM MT and 1.2 GB at 5:23 PM MT; each time I removed the tests' build folders (out/work/test-*), which a test run makes again; 3.4 GB free at 6:29 PM MT.
+- Disk: 1.4 GB free at 3:32 PM MT and 1.2 GB at 5:23 PM MT; each time I removed the tests' build folders (out/work/test-*), which a test run makes again; 2.0 GB free at 6:43 PM MT with a build in scratch: the main tree's dist (139 MB, made again by npm run build) removed, 2.2 GB free.
 - A time written from memory (5:33 PM MT for the emulator test's run alone) was mended in the record to the clock's two readings round it, 5:30 and 5:32 PM MT.
 - The limit mail drafted for 6:55 PM MT was not sent (n3045). One line went to tools_builder at 6:12 PM MT, before n3045, naming 496a708e.
