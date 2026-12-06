@@ -189,8 +189,15 @@ void main() { outColor = vec4(texelFetch(tColor, ivec2(gl_FragCoord.xy), 0).rgb,
  * Gathers a frame into what the frames before it left (`gather` of a draw): each pixel's place in the world is
  * read from the frame's depth and looked up where the frame before saw it, so that a turn of the head moves what
  * was gathered with the picture. What comes from before is held inside the lowest and the highest of the new
- * frame's nine pixels round the place: a thing that moved, or a place that was hidden, leaves no trail. A place
- * the frame before did not see takes the new frame alone. In linear light, before the grade.
+ * frame's nine pixels round the place: a thing that moved, or a place that was hidden, leaves no trail. In linear
+ * light, before the grade.
+ * What rides with the eyes (a hand, the tool in it) does not stand in the world: while the head turns it stays at
+ * its place of the picture. So beside the picture the depth of each pixel's thing before the eyes is kept (in the
+ * fourth channel, which nothing after reads). A pixel whose thing was not where the world's way says, as deep as
+ * that way says, but was at the pixel's own place as deep as now, takes what was gathered at its own place where
+ * that lies within the new frame's nine pixels: a hand keeps its outline and a thin handle stays whole through a
+ * turn. A pixel that was at neither takes what the
+ * world's way gives, held as above; one the frame before did not see at all takes the new frame alone.
  * What was gathered is read between its pixels by a curve through four of them each way (the Catmull-Rom spline,
  * in nine reads that each mix two pixels), not by a straight mix of two: read so, frame after frame while the
  * head moves, the picture keeps its edges, where the straight mix softens it a little more with every frame. At
@@ -230,17 +237,33 @@ vec3 before(vec2 at) {
     + texture(tBefore, vec2(t3.x, t3.y)).rgb * (w3.x * w3.y);
   return c;
 }
+// Whether what was gathered held a thing so deep before the eyes at a pixel: between the least and the most of the
+// nine depths round it. The depths are kept as half floats, eleven bits of each: so much they may be off.
+bool wasThere(ivec2 q, float deep) {
+  ivec2 last = ivec2(uSize) - 1;
+  float lo = deep;
+  float hi = deep;
+  bool first = true;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      float d = texelFetch(tBefore, clamp(q + ivec2(i, j), ivec2(0), last), 0).a;
+      lo = first ? d : min(lo, d);
+      hi = first ? d : max(hi, d);
+      first = false;
+    }
+  }
+  float off = hi / 1024.0;
+  return deep >= lo - off && deep <= hi + off;
+}
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   vec4 now = texelFetch(tNow, p, 0);
-  outColor = now;
-  if (uHas == 0) return;
   vec2 uv = gl_FragCoord.xy / uSize;
   vec4 world = uBackToWorld * vec4(uv * 2.0 - 1.0, texelFetch(tDepth, p, 0).r * 2.0 - 1.0, 1.0);
-  vec4 was = uWorldToBefore * (world / world.w);
-  if (was.w <= 0.0) return;
-  vec2 at = was.xy / was.w * 0.5 + 0.5;
-  if (any(lessThan(at, vec2(0.0))) || any(greaterThan(at, vec2(1.0)))) return;
+  // How deep before the eyes the pixel's thing stands: kept beside the picture for the frame after this one.
+  float deep = 1.0 / world.w;
+  outColor = vec4(now.rgb, deep);
+  if (uHas == 0) return;
   vec3 lo = now.rgb;
   vec3 hi = now.rgb;
   ivec2 last = ivec2(uSize) - 1;
@@ -251,9 +274,20 @@ void main() {
       hi = max(hi, c);
     }
   }
-  vec3 held = before(at);
+  vec4 was = uWorldToBefore * (world / world.w);
+  vec2 at = was.w > 0.0 ? was.xy / was.w * 0.5 + 0.5 : vec2(-1.0);
+  bool seen = was.w > 0.0 && all(greaterThanEqual(at, vec2(0.0))) && all(lessThanEqual(at, vec2(1.0)));
+  // What stands in the world stood, the frame before, where its depth says, and as deep as the way there says.
+  bool stood = seen && wasThere(ivec2(at * uSize), was.w);
+  // What rides with the eyes (a hand, the tool in it) stood at this same place of the picture, as deep as now, and
+  // what was gathered of it there lies within the new frame's nine pixels (a floor keeps its depth at a pixel
+  // through a turn too, but not what is drawn on it).
+  vec3 own = stood ? now.rgb : before(uv);
+  bool rode = !stood && wasThere(p, deep) && !(any(isnan(own)) || any(isinf(own))) && all(greaterThanEqual(own, lo)) && all(lessThanEqual(own, hi));
+  if (!stood && !rode && !seen) return;
+  vec3 held = rode ? own : before(at);
   if (any(isnan(held)) || any(isinf(held))) return;
-  outColor = vec4(mix(clamp(held, lo, hi), now.rgb, uShare), now.a);
+  outColor = vec4(mix(clamp(held, lo, hi), now.rgb, uShare), deep);
 }
 `;
 
