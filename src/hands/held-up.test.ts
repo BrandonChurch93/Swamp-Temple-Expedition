@@ -60,9 +60,10 @@ describe('the hands held up into the walker\'s own view', () => {
     expect(HAND_NAMES.filter((h) => inFrame(seen(slot, slot.hands[h].pose.p))), 'the hands in the frame at the state\'s own rest').toEqual([]);
   });
 
-  it('lie where the config\'s keys put them: each hand on its side and held out halfway to the farthest reach, the lantern\'s middle as far under the eyes as a resting hand, the blade\'s tip at the height of the eyes', () => {
+  it('lie where the config\'s keys put them: each hand on its side and held out as far as a hand is reached, the lantern\'s middle half as far under the eyes as a reach starts, the blade\'s tip at the height of the eyes', () => {
     const w = new Walk({ preset: view.state.preset });
-    const [sideM, downM, nearM, farM] = HELD_UP_PATHS.map((p) => at(p) as number);
+    const [sideM, reachDownM, farM] = HELD_UP_PATHS.map((p) => at(p) as number);
+    const downM = reachDownM / 2;
     const up = heldUpSlot(w.world, w.hands);
     const eyesY = up.body.feet[1] + up.body.eyesUpM;
     const light = lightTool(w.world);
@@ -70,14 +71,14 @@ describe('the hands held up into the walker\'s own view', () => {
     if (!light || !blade) throw new Error('The table has no light or no blade.');
     for (const h of HAND_NAMES) {
       const s = seen(up, up.hands[h].pose.p);
-      expect(s.aheadM, `${h}: ahead`).toBeCloseTo((nearM + farM) / 2, 9);
+      expect(s.aheadM, `${h}: ahead`).toBeCloseTo(farM, 9);
       expect(Math.abs(s.across * acrossTan * s.aheadM), `${h}: to its side`).toBeCloseTo(sideM, 9);
     }
     const [main, other] = HAND_NAMES.map((h) => seen(up, up.hands[h].pose.p).across);
     expect(Math.sign(main)).toBe(-Math.sign(other));
     expect(eyesY - (up.things[light.id].pose as { p: Vec3 }).p[1], 'the lantern\'s middle under the eyes').toBeCloseTo(downM, 9);
     const lightHand = handsHolding(up, light.id)[0];
-    expect(up.hands[lightHand].pose.p[1], 'the fist over the lantern stands higher than a resting hand').toBeGreaterThan(eyesY - downM);
+    expect(up.hands[lightHand].pose.p[1], 'the fist over the lantern stands higher than the hand with the blade').toBeGreaterThan(eyesY - downM);
     const bladeHand = handsHolding(up, blade.id)[0];
     expect(eyesY - up.hands[bladeHand].pose.p[1], 'the hand with the blade under the eyes').toBeCloseTo(downM, 9);
     expect(bladeEnds(w.world, up.things[blade.id].pose as { p: Vec3; q: [number, number, number, number] }).tip[1], 'the blade\'s tip at the height of the eyes').toBeCloseTo(eyesY, 9);

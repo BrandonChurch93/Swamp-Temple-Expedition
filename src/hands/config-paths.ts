@@ -6,7 +6,7 @@
 // The unit of the hands is named by one key of it, the one the hands read: the table of the unit's built files
 // (`units.hands.build.models`), to whose folder the hands hold their files and which the look asks for by that
 // key. Every thing the hands draw carries the unit, and the page holds it to the units of the config it carries.
-// The four keys of `engine` at the list's end place the hands held up into the walker's view (./held-up.ts).
+// The three keys of `engine` at the list's end place the hands held up into the walker's view (./held-up.ts).
 // ./config-paths.test.ts holds this list to what the hands' code reads.
 export const configPaths: readonly string[] = [
   'units.hands.build.models',
@@ -21,7 +21,6 @@ export const configPaths: readonly string[] = [
   'engine.wordsFadeInSeconds',
   'engine.wordsFadeOutSeconds',
   'engine.desktopHandSideM',
-  'engine.desktopHandRestDownM',
-  'engine.desktopHandRestNearM',
+  'engine.desktopHandDownM',
   'engine.desktopHandFarM',
 ];
