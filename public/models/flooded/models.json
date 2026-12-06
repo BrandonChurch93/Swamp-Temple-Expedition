@@ -451,9 +451,9 @@
     "causeway-head-stone-pitted-with-lichen",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 10784,
-   "bytes": 423112,
-   "sha256": "99b6a5a785751d98da9a56e6e472fc5fdaa2b077620bef982c648a295cf89ce9"
+   "triangles": 10904,
+   "bytes": 428088,
+   "sha256": "c7b815bb3e93f492540771a3fc1d1f1d02ee1465e9fd97b0e5e1b89df1f94cb7"
   },
   {
    "part": "flooded.sunken-plank",
@@ -508,7 +508,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 84310,
+ "triangles": 84430,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -579,7 +579,7 @@
       40,
       70
      ],
-     "faces": 3640
+     "faces": 3700
     },
     {
      "thing": "Sunken head, pitted, on its side",

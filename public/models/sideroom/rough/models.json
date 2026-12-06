@@ -261,14 +261,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 2764,
-   "bytes": 170504,
-   "sha256": "10817da259d9f30af74b27fbc752cb20d8ad3bcfa597c5374603b149ef1d16dc"
+   "triangles": 3860,
+   "bytes": 219476,
+   "sha256": "57e207b2317e0758960310e9733d8a79bab53fefaa0ac6a83ad269d99aec8164"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 25971,
+ "triangles": 27067,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -308,15 +308,21 @@
     "sides": 8,
     "cuts": 7
    },
+   "cage": {
+    "hole": 8,
+    "ribs": 20,
+    "backBones": 8
+   },
    "jacketFront": {
     "pieces": 8
    },
    "skull": {
     "cuts": [
-     14,
-     18
+     18,
+     24
     ],
-    "radiusM": 0.082
+    "radiusM": 0.082,
+    "teeth": 12
    },
    "skeletonFace": {
     "arcs": 4,
