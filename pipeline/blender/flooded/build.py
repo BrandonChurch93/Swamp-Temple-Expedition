@@ -237,7 +237,7 @@ def things():
                 field = lambda scale, z: noise.noise(Vector((p[au] / scale, p[av] / scale, off + z)))
                 worn = K['wornM'] * field(K['wornScaleM'], 3.0) - K['pitM'] * max(0.0, abs(field(K['pitScaleM'], 0.0)) - K['pitFrom01']) / (1.0 - K['pitFrom01'])   # the stone worn in and out, and pitted where the field runs high
                 crk = crack_at(u * W2, v * H2); worn -= CR['M'] * crk if CR else 0.0; open01 = open01 * (1.0 - (CR['dark01'] * crk if CR else 0.0))
-                lean = out_at(p[av]) * math.sqrt(clamp(outline(u, v, K) * O['full01'])) if O else 0.0   # the whole face comes forward, its sides fall back to the wall as the sides of a head do
+                lean = out_at(p[av]) * math.sqrt(clamp(outline(u, v, K) * O['full01'])) * (1.0 - math.copysign(O.get('faceTurn01', 0.0), K.get('turn01', 1.0)) * u) if O else 0.0   # the whole face comes forward, its sides fall back to the wall as the sides of a head do
                 stand = 0.0 if k in rim or not inside else min(D * 0.99, max(K['standM'], d * D + worn)) + lean
                 p[ax] = base + sgn * stand
                 if K.get('turn01'): p[au] += K['turn01'] * stand - K.get('turnBackM', 0.0)   # take 14 (S09): the face is turned along its wall toward the judged view: a point goes along the wall by this share of how far it stands out, and the whole head a little back the other way, so that it keeps to its box
