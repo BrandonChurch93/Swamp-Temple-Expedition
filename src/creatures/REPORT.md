@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:29 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:35 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:35 PM MT, Dec 5: the four GREEN on the tip of the sixth take, `b4d6c431` (the four have not run on this commit, which adds this text alone)
+
+- MEASURED, alone on the machine, 11:10:01 to 11:35:19 PM MT, on `b4d6c431402c2caa2fec68c22b5fcbca32bcc351` (the sixth take of the spider's body laid, `e811be47`, under main `5c790972`):
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.90s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1460.37s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head moves the performer's whole take on neither tree (entry 109: my tree 38,790 ticks, sum `6d846f9f...`; the tree of `agent/tools-batch53` with my files 39,238 ticks, sum `1a2f0e80...`), measured against my own tip before it. Against the batch's tree as the tools hold it my branch still moves the take by its two older commits (the longer legs `1ee88a9b`, the reared pose `96089cfd`), which wait for the lead's word.
+- The work disk stood at 1,370 MB free after the four (under 2 GB): I cleared the test builds under the ignored folder of my trees (a test run makes them again); 2,732 MB free after.
+- Next: the pair of this pushed tip beside picture 08, unmarked, with its three largest gaps. Nothing is called finished.
 ## 11:29 PM MT, Dec 5: the four still run on the tip of the sixth take (the four have not run on this commit)
 
 - The four run alone on `b4d6c431` since 11:10:01 PM MT: tsc exit 0, build exit 0, the whole test under way. Beside them only text. Their ends come in the next entry.
