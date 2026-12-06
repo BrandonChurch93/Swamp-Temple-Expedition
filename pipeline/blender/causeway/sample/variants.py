@@ -111,7 +111,9 @@ def variant(data, seed, name, place=None, roots=None):
     it bears the flat disc and the fringe (the lists of
     head.json that end in `Each`); no draw is added for it, so what the chance stream gave a head before stays.
     `roots` is given for a fallen head that lies in roots, where the data has the two numbers for it
-    (fallenRootKeepThick): the share of the roots it keeps and by how much each is thicker; no draw is added for it either."""
+    (fallenRootKeepThick): the share of the roots it keeps and by how much each is thicker; no draw is added for it either.
+    An upright other head the data leaves bare (variantBareEach) keeps no root at all and says so (`standingBare` in
+    its data, `bare` in what it says); no draw is added or left out for it."""
     d = copy.deepcopy(data)
     n = d["numbers"]
     own = int(hashlib.sha256(name.encode("utf-8")).hexdigest()[:8], 16)
@@ -170,6 +172,11 @@ def variant(data, seed, name, place=None, roots=None):
             said.update({"bandBreakM": n["bandBreak"]["v"][2], "bandBites": n["bandChips"]["v"][0]})
     if roots is not None:
         said.update({"rootKeep": keep, "rootThick": more})
+    if place is not None and "variantBareEach" in n and v("variantBareEach")[place]:  # a head the unit's picture has plain: no root stays on it, the first of a list neither; drawn above all the same, so that its other draws stand where they stood
+        for key in ("roots", "rootsNotHeldOff"):
+            said[key] = {"takenOut": [i for i, row in enumerate(data["numbers"][key]["v"]) if row is not None], "turned": 0}
+            n[key]["v"] = [None for _ in v(key)]
+        d["standingBare"] = said["bare"] = True  # the bake lays no root and sets no fern: the file holds the stone alone
     d["seedAdd"] = said["seedAdd"]
     said.update({"lean": d["lean"], "bandBreakAt": n["bandBreak"]["v"][0], "chipCount": n["chipCount"]["v"], "keptTriangles": n["keptTriangles"]["v"]})
     said["note"] = "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
