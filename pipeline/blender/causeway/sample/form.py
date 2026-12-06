@@ -487,10 +487,11 @@ def build(data, size, vox, upto=None, seed=0):
                 y = g.front_y(x, z)
                 pts.append((x, (yb if y is None else min(y, yb + fr[6])) + fr[5], z))
             lo_, hi_ = bounds(pts, fr[4])
+            thin = fr[14] if len(fr) > 14 and fr[14] > 0 else 1.0  # a fifteenth number over 0: the rod is a slat, as thick front to back as this share of its width (the sheet T-H: broad flat slats); without it round
             if len(fr) > 13 and fr[13] > 0:  # a fourteenth number over 0: the rod ends flat, a cut bar (the sheet T-H), not round
-                add((lo_, hi_, lambda X, Y, Z, pts=pts, zend=zt - long: np.maximum(tube(X, Y, Z, pts, [fr[4]] * len(pts)), zend - Z)), fr[9], pad=fr[10])
+                add((lo_, hi_, lambda X, Y, Z, pts=pts, zend=zt - long: np.maximum(tube(X, Y, Z, pts, [fr[4]] * len(pts), thin), zend - Z)), fr[9], pad=fr[10])
             else:
-                add((lo_, hi_, lambda X, Y, Z, pts=pts: tube(X, Y, Z, pts, [fr[4]] * len(pts))), fr[9], pad=fr[10])
+                add((lo_, hi_, lambda X, Y, Z, pts=pts: tube(X, Y, Z, pts, [fr[4]] * len(pts), thin)), fr[9], pad=fr[10])
     # the side behind the ear: the cloth of the headband hangs down there, a flap in low relief, a groove inside its edge, pleats across it
     fl = N("sideFlap")
     if fl[4] > 0:
@@ -551,7 +552,8 @@ def build(data, size, vox, upto=None, seed=0):
     lo_r, hi_r = N("chipRadiusM")
     # first the spalls of the skin, then the bites out of the headband's lower edge
     bc = N("bandChips")
-    places = [(rng.uniform(-0.95, 0.95), rng.uniform(*N("chipZ")), rng.uniform(lo_r, hi_r), True) for _ in range(nchips)]
+    ca = N("chipAcrossMost")  # how far from the middle a spall may sit, as a share of half the width
+    places = [(rng.uniform(-ca, ca), rng.uniform(*N("chipZ")), rng.uniform(lo_r, hi_r), True) for _ in range(nchips)]
     places += [(rng.uniform(-bc[1], bc[1]), N("bandBottomZ") + rng.uniform(bc[2], bc[3]), rng.uniform(bc[4], bc[5]), False) for _ in range(int(bc[0]))]
     for u, zf, r, flat in places:
         x = u * W / 2; z = zf * H
@@ -561,8 +563,9 @@ def build(data, size, vox, upto=None, seed=0):
         ya, yb = g.front_y(x - r, z), g.front_y(x + r, z)
         if flat and (ya is None or yb is None or max(abs(ya - y), abs(yb - y)) > N("chipFlatness") * r):
             continue  # a spall comes off a flat of the skin, not out of a hollow
-        c = (x + rng.uniform(-r, r) * 0.3, y - r * rng.uniform(*N("chipOut")), z)
-        rr = (r * rng.uniform(0.8, 1.6), r, r * rng.uniform(0.6, 1.2))
+        c = (x + rng.uniform(-r, r) * N("chipAsideShare"), y - r * rng.uniform(*N("chipOut")), z)
+        cs = N("chipStretch")  # a bite's half sizes as parts of its radius: across, then upward
+        rr = (r * rng.uniform(*cs[0]), r, r * rng.uniform(*cs[1]))
         s, X, Y, Z = g.box(np.array(c) - 2 * np.array(rr), np.array(c) + 2 * np.array(rr))
         g.F[s] = smax(g.F[s], -ell(X, Y, Z, c, rr), N("chipEdgeM"))
     bb = N("bandBreak")  # the band's broken lower edge: where across, how far over the lower edge (shares), how large, how far out of the skin its middle lies (share of its size), how wide and how tall (shares)
