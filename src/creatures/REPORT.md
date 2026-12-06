@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:08 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:20 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:20 AM MT, Dec 6: heartbeat: two more scratch trials (a coat that covers more; finer hairs): the pale bars stay; named to the look (the four have not run on this commit)
+
+- Trial 35b (scratch, not taken): the legs' coat wider and denser (`legs.hair.wideRadii` 0.13 for 0.085, `around` 20 for 17). MEASURED: the file grows to 10,197,556 bytes, over the cap of 10,000,000 (three more hairs a round cost 1.0 MB), and the pale pixels on the animal from the walker's eyes go from 15,816 to 16,840: the wider hairs shine pale on their own faces. SEEN beside the twelfth take, unmarked: the bars stand as before.
+- Trial 35c (scratch, not taken): finer hairs on the legs (`wideRadii` 0.05). MEASURED: 15,816 to 15,601 pale pixels, the animal's mean unchanged (50, 34, 22). SEEN: no difference worth a lay; the broad pale facets are the legs' skin where it turns edge on to the eye, and the row of short pale steps at a raised knee is the skin's rings there.
+- So no change of my file's coat or tone mends the bars: with every tone at 0 they keep three quarters of their light (entry before this one). I sent `look_builder` one line of data at about 10:10 AM with the numbers and my recommendation (take the shine off the surface `spider-hair-and-fangs` in the drawer, or scale it by a number of its row). I change neither its row nor its file and do not move my tones to make up for it. That line carries the stamp "10:12 AM MT (clock)", which I wrote without reading the clock in the same step: it ran one to two minutes ahead. The bake branch's working tree is back at `31d2e2b6`; nothing of the three trials is laid.
+- Next: `report.md` of 10:55 AM, then the next worst of my part beside S08: the hind body's end (a brush of hanging hairs where S08 has a round furred ball).
 ## 10:08 AM MT, Dec 6: heartbeat: two scratch trials on the legs' pale bars: it is not the skin's tone, it is light that does not depend on the tone (the four have not run on this commit)
 
 - Trial 35a (scratch, nothing laid): the tone of the skin of the legs, the feelers and the body at 0.07 for 0.17 / 0.18. MEASURED in the frame from the walker's eyes (tick 520, film tier) against the twelfth take: the animal's mean goes from 38, 24, 14 to 32, 20, 13 of 255, but the pale bars stay (their pixels 110, 94, 78 before and 109, 94, 77 after). My reading in entry 168, that the bars are the skin's own tone, was wrong.
