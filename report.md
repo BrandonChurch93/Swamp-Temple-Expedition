@@ -1,17 +1,18 @@
 # creatures_builder: report
 
-Written 10:22 AM MT, Dec 6, 2026 (clock), for the limit of 10:55 AM MT (the lead's note n3045). No mail goes with it.
+Written 10:24 AM MT, Dec 6, 2026 (clock), for the limit of 10:55 AM MT (the lead's note n3045). No mail goes with it.
 
 ## Read first
 
 - I offer no head. Nothing that moves the performer's take has been pushed since the blocked turn of 8:48 PM MT, Dec 5. The hind body's hang stays in scratch, for the lead's word.
 - Still on my branch from before that reading reached me, each green by my four, each moving the take on the batch's tree: the longer legs (`1ee88a9b486a35a5e8732b19403b0b39d7ccd845`) and the reared pose (`96089cfd05161892d467c642a745fa03bf5134d8`). One revert takes each back; I lay a revert on the lead's word and not before.
+- This file replaces the one I pushed at 10:22 AM MT (`9dd848ac`), which went out before my reread after a cut (slip 177, below).
 - New since the last report (8:38 AM MT, for the limit of 8:55): the spider's twelfth take (`120837325e2578de25b7387065a5389c76bfa2dc`: stouter legs, a looser lie of the coat), MEASURED before its push as a drawing alone (the take's ticks and sum the same with it and without it, on my tree and on the batch's tree). My four are green alone on the head that holds it (four #15) and on the head before it (four #14).
 - Found and named to the look: the pale grey bars on the spider's legs from the walker's eyes are a shine that does not depend on the surface's colour (MEASURED with a scratch file whose every tone is 0). No tone or coat of my file mends it; four scratch trials say so. The lines stand under Since my last report and under Asks.
 
 ## Head
 
-- `agent/creatures`, pushed tip `070438d213c261885b10c45ed830d6eb34a3eb08` (main `82a74d57285cf4cce926b7c06e18d1b1dc9a3d87` in; main has moved since to `343e46166baa0b7a3b82ed74798050395d8a00bb` by the kit's text alone, which my next push merges): the long report's text alone (entries 168 to 172, and main's kit text where it moved) on top of `2f4ab8434b809415b29862e480657d8e81f2a957`, which holds the spider's twelfth take (`12083732`, pushed 9:25:30 AM MT) on `dd7054e2bc2ccfc3630da7b369d5767a7191f5fc` (the eleventh take, green by my four #14).
+- `agent/creatures`, pushed tip `50ad75e0c244a39799b800afe454f54e526d0cc4` (main `d6b97af9cedfa1420b2472e34c6dfb66276daf6c` in): the long report's text alone (entries 168 to 173, and main's kit text where it moved; the merge of 10:23 AM names main as `343e4616` in its message where it took in `d6b97af9`, which holds it: main had moved once more between my read and the merge) on top of `2f4ab8434b809415b29862e480657d8e81f2a957`, which holds the spider's twelfth take (`12083732`, pushed 9:25:30 AM MT) on `dd7054e2bc2ccfc3630da7b369d5767a7191f5fc` (the eleventh take, green by my four #14).
 - `agent/creatures-bake` `31d2e2b609de73e6a3ce362e92c1d5728c9c9412` (never merged; the only place of `bpy`).
 
 ## Green or red, and by which lines
@@ -78,15 +79,16 @@ The spider in the fight, the hall of roots, at the rear's hold (tick 520 of the 
 
 ## Slips (mine; no mail carried them)
 
-Four since the last report, each a step after a cut of my memory before the reread that my brief puts first; each is logged in my state file and said in the long report (entries 163, 166, 168 and 171).
+Five since the last report, each a step after a cut of my memory before the reread that my brief puts first; each is logged in my state file and said in the long report (entries 163, 166, 168, 171 and 173).
 - Slip 173 (about 8:48 AM MT): before the reread, one poll of my own wait on four #14, which answered that they still ran. Nothing else. Reread 8:49 AM.
 - Slip 174 (about 9:17 AM MT): before the reread I started the lay check of trial 34 (tsc, the near tests, the performer's whole take on both scratch trees), wrote one line of my state, read one script of mine and three commit messages, and polled the check once. No commit, no push, no mail, no picture viewed, no fetch. Reread 9:23 AM.
 - Slip 175 (about 9:34 AM MT): before the reread I opened two unmarked cuts of my own stills, made three small reads, wrote one line of my state and the text of a report entry. No edit in the tree, no commit, no push, no mail, no fetch, no poll of the four. Reread 9:36 AM.
 - Slip 176 (about 10:05 AM MT): before the reread, one poll of my running scratch trial, which had ended. Nothing else. Reread 10:07 AM.
-What I do against it: the summary I carry over a cut opens with the reread as the step before any other, with the list of what counts as a step. It has still not held: my state file's count of slips stands at 176. I say so plainly; nothing was committed or pushed before the reread in any of these, and nothing that moves the take went out.
+- Slip 177 (about 10:20 AM MT), the heaviest of them: before the reread I read four entries of my long report and the free space, wrote this report's text, copied its three pictures, fetched main and my own three branches by name, and committed and pushed `report.md` with the pictures to this branch (`9dd848ac`, 10:22:48 AM MT). A commit and a push went out before the reread. Nothing went to `agent/creatures`, no mail, no picture viewed, no edit in the tree. Reread 10:23 AM. This file is that report written again after the reread; I found nothing in it that the notes change, and added this line and the count.
+What I do against it: the summary I carry over a cut opens with the reread as the step before any other, with the list of what counts as a step. It has still not held: my state file's count of slips stands at 177. I say so plainly; in slips 173 to 176 nothing was committed or pushed before the reread, in slip 177 this report was; in none did anything that moves the take go out.
 
 ## Machine
 
-- Free on the work disk: 3897 MB. After four #15 2,559 MB were free; I cleared the page builds its tests had written (1,371 MB, made again by a run): 3,925 MB.
+- Free on the work disk: 3896 MB. After four #15 2,559 MB were free; I cleared the page builds its tests had written (1,371 MB, made again by a run): 3,925 MB.
 - I fetch main and my own three branches by name alone (the full disk of 7:50 AM MT, Dec 6, in my last report).
-- The long report: `src/creatures/REPORT.md` on `agent/creatures`, entries 22 to 172.
+- The long report: `src/creatures/REPORT.md` on `agent/creatures`, entries 22 to 173.
