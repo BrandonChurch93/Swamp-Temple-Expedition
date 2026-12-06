@@ -153,3 +153,20 @@ where a piece would lie in a wall or a pier or stand higher than a step the walk
 and keeps every piece off the line of the layout's path by 0.2 m. Dressing: no solid of the layout moves and none
 is added, nothing carries a state, nothing is cut, they stop nobody. The page's rule of the dressing lets a part
 lie on a floor no higher than a step (take 10); no page code changes. STATED until the run.
+
+Take 12, the run (Dec 6, 2026, 12:20:48 to 12:25 AM MT, at 64928d74, when the four on 74b70121 and its one red
+file alone had ended): the bake ran at the first try, exit 0. MEASURED by the script's own line and the laid files:
+- the broken wood: 10 pieces, 0.339 to 0.979 m long, the highest point 0.04 m over the floor; 202 triangles,
+  25,492 bytes; its box x -1.156 to 1.040, z -11.221 to -1.969;
+- the walls: left 34,452 triangles, 1,439,012 bytes (the same count and size as take 10's, new bytes); right
+  34,491 triangles, 1,453,528 bytes (35,105 and 1,476,588 before: its ring moved);
+- the low shelves: 0.755 to 1.216 m over the floor (take 11: to 1.52), none further out of the wall than 0.126 m
+  (take 11: 0.122); the right wall's four stand at z -3.38, -3.38, -8.12, -11.46 (take 11: -3.39, -3.4, -8.93,
+  -9.76), since the ring moved; the four files of fungi keep their triangles and sizes, with new bytes (masks);
+- the unit's table: 24 files, 136,226 triangles, 7,370,600 bytes;
+- on the laid tree: the log run's tests with tests/scenes, 19 files of 19, 88 tests passed; tsc 0; parts 0.
+Seen beside S06, unmarked, and beside take 11's frame: a carved ring reads on the right wall at the frame's upper
+right, where take 11 showed none; pale lengths of board read on the floor at the frame's foot. So it is LAID
+(agent/scenes-near-logrun 0ce499a6). What did not move to the eye: the shelves read pale tan and flat as before
+(the darker tops do not show in the shaft's light). Worst fault left that is mine: the shelves; then the ring's
+height in the frame (S06 has two, at mid height and low; ours stands high).
