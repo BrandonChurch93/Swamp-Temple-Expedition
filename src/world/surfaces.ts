@@ -41,6 +41,8 @@ export interface RoomSoft {
   easeM: number;
   /** How wet the room's floor stands, 0 to 1 (`inside.wetFloorByArea`); left out, the floor is as dry as its shape has it. */
   wet01?: number;
+  /** The colour of the room's thrown-back daylight, three shares (`inside.bounceTintByArea`); left out, the light's own colour. */
+  tint?: Triple;
 }
 
 /** A place of `surround.sideLightByPlace` of the look file: the box of its solid in world/layout.json, the way from a point there to the light, and the light. */
@@ -135,7 +137,9 @@ export function sideShareAt(place: SidePlace, p: Triple): number {
  * outside (one with a fog of its own), a number under 0 or a length of 0 or less is a loud failure. No row: no
  * place, and every room is lit as it was before the key stood.
  */
-export function roomSoftOf(layout: unknown, byArea: Readonly<Record<string, { times: number; easeM: number }>>, wetByArea: Readonly<Record<string, { wet01: number }>> = {}): RoomSoft[] {
+export function roomSoftOf(layout: unknown, byArea: Readonly<Record<string, { times: number; easeM: number }>>, wetByArea: Readonly<Record<string, { wet01: number }>> = {}, tintByArea: Readonly<Record<string, { tint: Triple }>> = {}): RoomSoft[] {
+  // The colour of a room's thrown-back light lies in the room's box, and the box is the one of the room's own row.
+  for (const id of Object.keys(tintByArea)) if (!(id in byArea)) throw new Error(`\`inside.bounceTintByArea\` of the look file names the area "${id}", and \`inside.bounceTimesByArea\` has no row of that id: the colour lies in that row's box.`);
   // A wet floor lies in a room's box, and the box is the one of the room's own row.
   for (const id of Object.keys(wetByArea)) if (!(id in byArea)) throw new Error(`\`inside.wetFloorByArea\` of the look file names the area "${id}", and \`inside.bounceTimesByArea\` has no row of that id: the wet floor lies in that row's box.`);
   const areas = (layout as { areas?: unknown } | null)?.areas;
@@ -150,7 +154,9 @@ export function roomSoftOf(layout: unknown, byArea: Readonly<Record<string, { ti
     const [lo, hi] = [area.bounds.min as number[], area.bounds.max as number[]];
     const wet = wetByArea[id];
     if (wet && (!(wet.wet01 >= 0) || !(wet.wet01 <= 1))) throw new Error(`\`inside.wetFloorByArea\` of the look file gives the area "${id}" the number ${wet.wet01}: a floor is wet by a share from 0 to 1.`);
-    return { id, at: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], half: [(hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2, (hi[2] - lo[2]) / 2], times: row.times, easeM: row.easeM, ...(wet ? { wet01: wet.wet01 } : {}) };
+    const tint = tintByArea[id]?.tint;
+    if (tint && (tint.length !== 3 || !tint.every((t) => t >= 0) || !tint.some((t) => t > 0))) throw new Error(`\`inside.bounceTintByArea\` of the look file gives the area "${id}" the tint ${tint.join(', ')}: a light's share is 0 or more, and one of the three is over 0.`);
+    return { id, at: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], half: [(hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2, (hi[2] - lo[2]) / 2], times: row.times, easeM: row.easeM, ...(wet ? { wet01: wet.wet01 } : {}), ...(tint ? { tint: [tint[0], tint[1], tint[2]] as Triple } : {}) };
   });
 }
 
@@ -248,6 +254,39 @@ const ROOM = /* glsl */ `
 `;
 /** The lines of the shader that lay a room's own share of its thrown-back daylight, for the tests. */
 export const roomLines: string = ROOM;
+
+// The colour of a room's thrown-back daylight (`inside.bounceTintByArea`): one colour for each room of roomPars,
+// white where the room has no row. Its lines, its numbers and its word in the program's key are laid only where a
+// room has a row, so that a look without one draws letter for letter as before.
+const roomTintPars = (count: number) => (count > 0 ? `#define LOOK_ROOM_TINT\nuniform vec3 uSfRoomTint[LOOK_ROOMS];\n` : '');
+const ROOM_TINT = /* glsl */ `
+#if defined(LOOK_ROOMS) && defined(LOOK_ROOM_TINT)
+{
+  // The soft light from all round takes the room's own colour inside the room's box, eased out beyond it as the room's times are (roomTintAt below is the same line).
+  vec3 sfRoomTint = vec3(1.0);
+  for (int i = 0; i < LOOK_ROOMS; i++) {
+    float sfOff = length(max(abs(vLookWorld - uSfRoomAt[i]) - uSfRoomHalf[i], 0.0));
+    sfRoomTint *= mix(uSfRoomTint[i], vec3(1.0), smoothstep(0.0, uSfRoomTimes[i].y, sfOff));
+  }
+  #if defined( RE_IndirectDiffuse )
+    irradiance *= sfRoomTint;
+  #endif
+}
+#endif
+`;
+/** The lines of the shader that lay the colour of a room's thrown-back daylight, for the tests. */
+export const roomTintLines: string = ROOM_TINT;
+/** The colour the rooms' thrown-back daylight is taken times at the point `p` of the world: the shader's own line, for the tests. */
+export function roomTintAt(rooms: readonly RoomSoft[], p: Triple): Triple {
+  const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const out: [number, number, number] = [1, 1, 1];
+  for (const r of rooms) {
+    const off = Math.hypot(...([0, 1, 2] as const).map((i) => Math.max(Math.abs(p[i] - r.at[i]) - r.half[i], 0)));
+    const t = step(0, r.easeM, off);
+    for (const i of [0, 1, 2] as const) out[i] *= (r.tint ? r.tint[i] : 1) * (1 - t) + t;
+  }
+  return out;
+}
 
 // The sun's light come round to one thing from the side (`surround.sideLightByPlace`): one more light of the sun's
 // kind on what stands in the place's box and wears the row's surface, eased out to none beyond it, handed to the surface as three.js hands it
@@ -1515,6 +1554,9 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
   // A room's wet floor (`inside.wetFloorByArea`): its lines, its numbers and its word in the program's key are laid only where a room has a row, so that a look without one draws letter for letter as before.
   const wetFloor = rooms.some((r) => (r.wet01 ?? 0) > 0);
   if (wetFloor) uniforms.uSfRoomWet = { value: rooms.map((r) => r.wet01 ?? 0) };
+  // The colour of a room's thrown-back daylight (`inside.bounceTintByArea`): laid only where a room has a row.
+  const roomTint = rooms.some((r) => r.tint !== undefined);
+  if (roomTint) uniforms.uSfRoomTint = { value: rooms.map((r) => new THREE.Vector3(...(r.tint ?? [1, 1, 1]))) };
   // A place's side light falls on the one surface its row names, and on no other that stands in the box.
   const side = (facts.side ?? []).filter((p) => p.surface === name);
   if (side.length > 0) {
@@ -1551,14 +1593,14 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'flow' ? `\nattribute vec2 ${FLOW_ATTRIBUTE};\nvarying vec2 vLookFlow;` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grain === 'flow' ? `vLookFlow = ${FLOW_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${roomWetPars(wetFloor ? rooms.length : 0)}${sidePars(side.length)}${thrownPars(thrown !== null)}${glowPars(glow !== null)}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${roomWetPars(wetFloor ? rooms.length : 0)}${roomTintPars(roomTint ? rooms.length : 0)}${sidePars(side.length)}${thrownPars(thrown !== null)}${glowPars(glow !== null)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY.replace(FLOOR_WET_PLACE, wetFloor ? FLOOR_WET : '')}\n${COAT_SOFT}`)
       .replace('#include <lights_fragment_begin>', wetSun ? sunMirrorChunk() : '#include <lights_fragment_begin>')
-      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${glow ? GLOW : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}\n${COAT_MIRROR}\n${RIM_CONE}`)
+      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${glow ? GLOW : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}${roomTint ? ROOM_TINT : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}\n${COAT_MIRROR}\n${RIM_CONE}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}${rooms.length > 0 ? `-rooms${rooms.length}` : ''}${wetFloor ? '-wetfloor' : ''}${side.length > 0 ? `-side${side.length}` : ''}${wetSun ? '-wetsun' : ''}${thrown ? '-thrown' : ''}${glow ? '-glow' : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}${rooms.length > 0 ? `-rooms${rooms.length}` : ''}${wetFloor ? '-wetfloor' : ''}${roomTint ? '-roomtint' : ''}${side.length > 0 ? `-side${side.length}` : ''}${wetSun ? '-wetsun' : ''}${thrown ? '-thrown' : ''}${glow ? '-glow' : ''}`;
   material.name = name ?? '';
   return material;
 }
