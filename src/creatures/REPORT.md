@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:13 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:23 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:23 AM MT, Dec 6: heartbeat: the spider's trial 34 baked as its twelfth take and under my lay check; slip 174 (the four have not run on this commit)
+
+- Slip 174 (MEASURED from my own steps): after a cut of my memory at about 9:17 AM I went on before the reread: I started the lay check of trial 34 (tsc, the near tests, the performer's whole take on both scratch trees), wrote one line of my state, read one script of mine and three commit messages, and polled the check once. No commit, no push, no mail, no picture viewed, no fetch in that time. The reread was done at 9:23 AM (the saved brief's sum as it must be; no note of the lead after n3045). The reread comes first; this was the failure to do so again.
+- Trial 34 as taken (bake branch `31d2e2b609de73e6a3ce362e92c1d5728c9c9412`, never merged): `legs.radiusThick` 3.0 for 2.2; `leanDeg` 74 for 84 and `leanDiffer01` 0.45 for 0.25 and 0.3 on the legs' and the body's hair; the foot's tip kept as thin as it was (`foot01` ends at 0.16 and 0.073 for 0.2 and 0.1). MEASURED by the bake: with the thicker leg and the old foot numbers the foot's skin stood 0.0081 m under the floor, over the 0.008 m of n2290; with the thinner tip the lowest point is 0.006 m under it. 118,259 points, 94,928 triangles, 28,072 hairs; 9,191,316 bytes (under the cap of 10,000,000); the thin file 2,757,648 bytes, 7,851 hairs.
+- Found (MEASURED): two bakes of the same numbers give files of the same size that differ in 40 bytes, all in the tangents of a few points. The recipe says so from this take on; the row's sums are those of the files laid.
+- The take lies in my working tree, not committed. It is committed only if my check finds it a drawing alone on both trees (my tip: 38,790 ticks, sum `6d846f9f...`; batch 53 with my files: 39,238 ticks, sum `1a2f0e80...`). So far in the check: tsc exit 0; the near tests 53 passed.
+- Next: the check's end; the lay's commit and push if unmoved; my four alone on that head; fresh stills of the laid file beside S08.
 ## 9:13 AM MT, Dec 6: heartbeat: trial 34 of the spider in scratch (stouter legs, a looser lie of the coat), seen beside S08 (the four have not run on this commit)
 
 - Trial 34 runs in scratch on the bake tree alone; nothing of it is laid yet. 34a: `legs.radiusThick` 3.0 for 2.2. Seen in my set-back frame of the fight (tick 520, film tier) beside S08, unmarked: a raised leg's part is now about five and a half times as long as thick (S08: about four and a half to five), where the eleventh take's legs read as thin poles. File 9,116,784 bytes; lowest point 0.008 m under the floor, as before (MEASURED by the bake).
