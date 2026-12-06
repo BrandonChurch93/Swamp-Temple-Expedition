@@ -176,7 +176,7 @@ export interface ModelLimits {
    * tolerance holds, and the nose is looked for there. The layout's box and its solid stay as they are.
    */
   discOver?: { fromM: number; sideM: [number, number]; overM: number };
-  /** True for a fallen head without roots: its file holds the stone alone, no roots and no ferns. */
+  /** True for a fallen head without roots, for an upright head the data leaves bare, for a plinth and for a stone floor or wall: the file holds the stone alone, no roots and no ferns. */
   stoneAlone?: boolean;
   /** True for a fallen head in a net of roots: its file holds the stone and the roots, and no ferns. */
   noPlant?: boolean;
@@ -369,7 +369,7 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
     }
   }
   for (const want of [limits.materials.stone, ...(limits.stoneAlone ? [] : limits.noPlant ? [limits.materials.roots] : [limits.materials.roots, limits.materials.plant])]) if (!seen.includes(want)) faults.push(`the file has no mesh of the material "${want}".`);
-  if (limits.stoneAlone) for (const name of seen) if (name !== limits.materials.stone) faults.push(`the file of a fallen head has a mesh of the material "${name}": it holds the stone alone.`);
+  if (limits.stoneAlone) for (const name of seen) if (name !== limits.materials.stone) faults.push(`the file has a mesh of the material "${name}": it holds the stone alone.`);
   if (limits.noPlant && !limits.stoneAlone && seen.includes(limits.materials.plant)) faults.push(`the file of a fallen head in roots has a mesh of the material "${limits.materials.plant}": it holds the stone and the roots, no fern.`);
   // a fern grows out of the head: each clump begins at its foot, and its foot lies on the stone or on a root
   const leaves = placed.get(limits.materials.plant);
@@ -666,7 +666,35 @@ export function sheetFaults(
 
 /** A record of another head of the unit, with what variants.py drew for it as the bake wrote it down. */
 export interface OtherRecord extends TierRecord {
-  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carve?: string[] };
+  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carve?: string[]; bare?: boolean; roots?: { takenOut: number[]; turned: number }; rootsNotHeldOff?: { takenOut: number[]; turned: number } };
+}
+
+/**
+ * What is wrong with the upright other heads that the data leaves bare (head.json, `variantBareEach`: a head that
+ * the unit's picture has as plain stone bears no root and no fern). Nothing where every tier's record of a head
+ * that is `bare` says so, says that each of the `rootCounts` roots of the data's two lists was taken out, and names
+ * the one mesh of the `stone`; and the record of every other head does not say it and names more than the stone.
+ */
+export function bareFaults(table: Record<string, { tiers: Record<string, OtherRecord> }>, bare: (head: string) => boolean, stone: string, rootCounts: { roots: number; rootsNotHeldOff: number }): string[] {
+  const faults: string[] = [];
+  for (const [head, row] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const said = record.variant?.bare === true;
+      const others = record.meshes.filter((m) => m.material !== stone).map((m) => m.material);
+      if (bare(head)) {
+        if (!said) faults.push(`"${head}" at ${tier}: the data leaves this head bare, its record does not say so.`);
+        if (others.length > 0) faults.push(`"${head}" at ${tier}: the data leaves this head bare, its record names a mesh of "${others.join('", "')}".`);
+        for (const list of ['roots', 'rootsNotHeldOff'] as const) {
+          const out = record.variant?.[list]?.takenOut.length;
+          if (out !== rootCounts[list]) faults.push(`"${head}" at ${tier}: a bare head has every root taken out, its record has ${String(out)} of the ${rootCounts[list]} of "${list}".`);
+        }
+      } else {
+        if (said) faults.push(`"${head}" at ${tier}: the record says the head is bare, the data gives this head its roots.`);
+        if (others.length === 0) faults.push(`"${head}" at ${tier}: the record names the stone alone, the data gives this head its roots.`);
+      }
+    }
+  }
+  return faults;
 }
 
 /**

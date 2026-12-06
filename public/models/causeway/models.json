@@ -1070,8 +1070,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-right-head-plain-brow-band.rough.glb",
-     "bytes": 1688940,
-     "sha256": "9bb342e146ad8fe8831a87ea5ca9b65b0b44339e126ffd907d994ef18dd054e4",
+     "bytes": 760076,
+     "sha256": "a6d77311d01d159a88b96b71359b08c1417b989696bf422fc2f94f6402a93684",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1079,30 +1079,9 @@
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 10742,
        "points": 5371
-      },
-      {
-       "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8426,
-       "points": 4198
-      },
-      {
-       "material": "fern",
-       "triangles": 816,
-       "points": 2448
       }
      ],
-     "plantFeet": [
-      [
-       0.7459,
-       -0.5763,
-       0.8875
-      ],
-      [
-       0.9142,
-       -0.1888,
-       1.325
-      ]
-     ],
+     "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
      "voxelM": 0.007,
@@ -1124,11 +1103,15 @@
       "seedAdd": 87318,
       "roots": {
        "takenOut": [
+        0,
         1,
         2,
         3,
+        4,
         5,
         6,
+        7,
+        8,
         9,
         10,
         11,
@@ -1144,20 +1127,23 @@
         21,
         22
        ],
-       "turned": 3
+       "turned": 0
       },
       "rootsNotHeldOff": {
        "takenOut": [
+        0,
+        2,
         3,
         4
        ],
-       "turned": 1
+       "turned": 0
       },
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
       "trunkHighM": 0.0,
       "bandBreakM": 0.578,
+      "bare": true,
       "lean": [
        1.15,
        60.9
@@ -1180,8 +1166,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 4685024,
-     "sha256": "5a9e5b93e663cd965a43b3d2ddf60350a4a91f749545444485d02b83682239ea",
+     "bytes": 2336088,
+     "sha256": "45a1fa14761ad42ade348ba645ba5cea06f2f4385ebce7ed809d469bf55f3261",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1189,30 +1175,9 @@
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 32936,
        "points": 16468
-      },
-      {
-       "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25865,
-       "points": 12917
-      },
-      {
-       "material": "fern",
-       "triangles": 1184,
-       "points": 3552
       }
      ],
-     "plantFeet": [
-      [
-       0.7457,
-       -0.5761,
-       0.8875
-      ],
-      [
-       0.9161,
-       -0.1894,
-       1.325
-      ]
-     ],
+     "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 2048,
      "voxelM": 0.007,
@@ -1234,11 +1199,15 @@
       "seedAdd": 87318,
       "roots": {
        "takenOut": [
+        0,
         1,
         2,
         3,
+        4,
         5,
         6,
+        7,
+        8,
         9,
         10,
         11,
@@ -1254,20 +1223,23 @@
         21,
         22
        ],
-       "turned": 3
+       "turned": 0
       },
       "rootsNotHeldOff": {
        "takenOut": [
+        0,
+        2,
         3,
         4
        ],
-       "turned": 1
+       "turned": 0
       },
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
       "trunkHighM": 0.0,
       "bandBreakM": 0.578,
+      "bare": true,
       "lean": [
        1.15,
        60.9
@@ -1290,8 +1262,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 4685024,
-     "sha256": "5a9e5b93e663cd965a43b3d2ddf60350a4a91f749545444485d02b83682239ea",
+     "bytes": 2336088,
+     "sha256": "45a1fa14761ad42ade348ba645ba5cea06f2f4385ebce7ed809d469bf55f3261",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1299,30 +1271,9 @@
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 32936,
        "points": 16468
-      },
-      {
-       "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25865,
-       "points": 12917
-      },
-      {
-       "material": "fern",
-       "triangles": 1184,
-       "points": 3552
       }
      ],
-     "plantFeet": [
-      [
-       0.7457,
-       -0.5761,
-       0.8875
-      ],
-      [
-       0.9161,
-       -0.1894,
-       1.325
-      ]
-     ],
+     "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 2048,
      "voxelM": 0.007,
@@ -1344,11 +1295,15 @@
       "seedAdd": 87318,
       "roots": {
        "takenOut": [
+        0,
         1,
         2,
         3,
+        4,
         5,
         6,
+        7,
+        8,
         9,
         10,
         11,
@@ -1364,20 +1319,23 @@
         21,
         22
        ],
-       "turned": 3
+       "turned": 0
       },
       "rootsNotHeldOff": {
        "takenOut": [
+        0,
+        2,
         3,
         4
        ],
-       "turned": 1
+       "turned": 0
       },
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
       "trunkHighM": 0.0,
       "bandBreakM": 0.578,
+      "bare": true,
       "lean": [
        1.15,
        60.9

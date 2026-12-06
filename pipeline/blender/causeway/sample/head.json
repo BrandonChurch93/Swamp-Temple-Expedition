@@ -1937,6 +1937,14 @@
    ],
    "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. The share of the roots the head keeps, in the place of variantRootKeep (which still holds for every other thing variants.py writes): each root but the first of its list is taken out with the rest of that chance. The near right head: 0.45 until Dec 5, 2026, 3:49 PM MT; 0 since (the first root of each list alone), with the wider disc of variantDiscCarve: the sheet T-H shows one thin vine over that head and the unit's approved picture no tree on it, and under the disc's overhang two of the further roots found no way down in the first scratch bake (one ended in the air, one gave no number)."
   },
+  "variantBareEach": {
+   "v": [
+    0,
+    0,
+    1
+   ],
+   "note": "Starting number. Whether an upright other head of the causeway bears nothing but its stone: 1 for a head with no root on it and no fern, 0 for a head with them. One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right), as variantRootKeepEach. STATED from the unit's approved picture held beside the page's frame of Dec 6, 2026, from that picture's camera: the far right head, which the layout names plain, is bare stone there; with the four thin roots its share of variantRootKeepEach left it (the first root of each list always stayed), the light from behind lit their far edges and the head read as drawn round with a pale line. variants.py takes every root out of such a head's lists after its draws, so that no draw of this head or of another moves, and writes `standingBare` into its data; the bake lays no root on it and sets no fern, and its file holds the stone alone, with its lean. Its numbers of variantRootKeepEach, variantRootThickEach and variantTrunkEach are drawn with and bear on nothing while this stands at 1."
+  },
   "variantRootThickEach": {
    "v": [
     0.9,

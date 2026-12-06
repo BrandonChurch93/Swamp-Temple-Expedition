@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { discCarveFaults, discFaults, fringeBandFaults, modelFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, stoneOutOfBox, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
+import { bareFaults, discCarveFaults, discFaults, fringeBandFaults, modelFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, stoneOutOfBox, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, otherHead, otherHeadRecord, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -80,6 +80,7 @@ const limitsOf = (record: OtherRecord): ModelLimits => {
     noseBetween: [heightOf('noseBaseZ'), heightOf('browEdgeZ')],
     noAreaM: numberOf('meshNoAreaM'),
     discOver: discOverOf(record),
+    stoneAlone: record.variant?.bare === true, // a head the data leaves bare: its file holds the stone alone
   };
 };
 
@@ -162,6 +163,49 @@ describe('the other heads of the causeway: their files', () => {
       expect(has(faults(c), /names no height sheet for the stone/), name).toBe(true);
       expect(has(faults(table(), () => null), /does not lie at/), name).toBe(true);
     }
+  });
+});
+
+describe('the other heads of the causeway: the head left bare', () => {
+  it('leaves bare the head the data leaves bare: its record says so, has every root of the data taken out and names the stone alone, and its file holds no other mesh; told from a record that does not say it, from one with a root left, from a rooted head that says it, from a bare head with a rooted head\'s meshes, and from the files of a bare and a rooted head handed in for each other', () => {
+    // the lists that end in Each hold one number for each upright other head, in the order the layout has them
+    const sample = sampleHeadSolid(sources);
+    const order = area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    const each = numberOf<number[]>('variantBareEach');
+    expect(each.length).toBe(order.length);
+    const bareOf = (name: string): boolean => each[order.indexOf(name)] > 0;
+    const counts = { roots: numberOf<unknown[]>('roots').filter((row) => row !== null).length, rootsNotHeldOff: numberOf<unknown[]>('rootsNotHeldOff').filter((row) => row !== null).length };
+    const faultsOf = (table = others): string[] => bareFaults(table, bareOf, data.materials.stone, counts);
+    const bare = names.filter(bareOf);
+    const rooted = names.filter((name) => !bareOf(name));
+    expect(bare.length).toBeGreaterThan(0);
+    expect(rooted.length).toBeGreaterThan(0);
+    expect(counts.roots).toBeGreaterThan(0);
+    expect(faultsOf()).toEqual([]);
+    let c = fresh();
+    delete c[bare[0]].tiers[TIERS[0]].variant!.bare;
+    expect(has(faultsOf(c), /its record does not say so/)).toBe(true);
+    c = fresh();
+    c[bare[0]].tiers[TIERS[0]].variant!.roots!.takenOut.pop();
+    expect(has(faultsOf(c), /has every root taken out/)).toBe(true);
+    c = fresh();
+    c[rooted[0]].tiers[TIERS[0]].variant!.bare = true;
+    expect(has(faultsOf(c), /the record says the head is bare/)).toBe(true);
+    c = fresh();
+    c[bare[0]].tiers[TIERS[0]].meshes = c[rooted[0]].tiers[TIERS[0]].meshes;
+    expect(has(faultsOf(c), /its record names a mesh of/)).toBe(true);
+    c = fresh();
+    c[rooted[0]].tiers[TIERS[0]].meshes = c[bare[0]].tiers[TIERS[0]].meshes;
+    expect(has(faultsOf(c), /the record names the stone alone/)).toBe(true);
+    // the files themselves: a rooted head's file under a bare head's limits, and a bare head's under a rooted head's
+    const fileOf = (name: string): { name: string; record: OtherRecord; bytes: Uint8Array } => {
+      const m = made.find((x) => x.name === name)!;
+      return { ...m, bytes: new Uint8Array(readFileSync(join(ROOT, m.record.file))) };
+    };
+    const b = fileOf(bare[0]);
+    const r = fileOf(rooted[0]);
+    expect(has(modelFaults(r.bytes, sha(r.bytes), r.record, solidOf(area, r.name), { ...limitsOf(r.record), stoneAlone: true }), /it holds the stone alone/)).toBe(true);
+    expect(has(modelFaults(b.bytes, sha(b.bytes), b.record, solidOf(area, b.name), { ...limitsOf(b.record), stoneAlone: false }), /has no mesh of the material/)).toBe(true);
   });
 });
 
