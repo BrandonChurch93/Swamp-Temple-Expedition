@@ -53,7 +53,7 @@
     "tailTipWidth01": 0.012,
     "scuteRoom01": 0.09,
     "noseRound01": 0.085,
-    "noseSmall01": 0.45,
+    "noseSmall01": 0.12,
     "tailTipTop01": 0.022,
     "tailEase": 1.1,
     "thinnest01": 0.02,
@@ -195,7 +195,7 @@
     "noseBlunt": 3.0,
     "noseWide": {
       "round01": 0.06,
-      "small01": 0.45,
+      "small01": 0.15,
       "blunt": 2.4
     },
     "noseRings": 7,
@@ -210,8 +210,9 @@
     "nostrilWide01": 0.5,
     "nostrilTall01": 0.06,
     "nostrilNote": "Take 30 (Dec 6, 2026, by the pair beside T-F at the sheet's full size): nostrilTall01 0.06 (was 0.04): the sheet has a round raised pad on the snout's tip that carries the nostrils; the built one was a low smooth lump. The builder's number, by eye.",
-    "bumpRings": 5,
-    "bumpAround": 10,
+    "roundNote": "Take 31 (Dec 6, 2026, by the pair beside T-F at the sheet's full size: the head read as made, hard planes with sharp edges at the snout's tip and along its top, and a pale bare disc at the tip at lip height). The numbers that round it: snoutRound 2.3 (was 1.8: the snout's section is fuller than an ellipse across, where it was a little pointed); bumpRings 8 and bumpAround 16 (were 5 and 10: the nostrils' pads and the brows of more points); body.noseSmall01 0.12 (was 0.45) and head.noseWide.small01 0.15 (was 0.45): the nose closes as a dome in its height and in its breadth, where a disc of 45% of the section closed it; jaw.from01 0.0 (was 0.02) and jaw.narrow01 0.975 (was 0.94): the lower jaw begins at the tip with no cap of its own and lies nearer the skull's edge, so that less of a dark slit stands under the upper lip. The builder's numbers, by eye beside T-F.",
+    "bumpRings": 8,
+    "bumpAround": 16,
     "bumpSink01": 0.3,
     "bumpRise01": 1.0,
     "browAhead01": 0.0,
@@ -245,7 +246,7 @@
       0.165,
       0.31
     ],
-    "snoutRound": 1.8,
+    "snoutRound": 2.3,
     "snoutRoundNote": "How square the snout's top is across, before the table of the skull eases in (tableFrom01): rounder than the table, so that the snout's tip closes round and is no box. STATED: by eye beside the sheet.",
     "lidEdgeIn": 0.97,
     "lidEdgeTurn": 0.5,
@@ -580,8 +581,8 @@
     "hingeOfHead01": 0.97,
     "mouth01": 0.45,
     "gap01": 0.004,
-    "narrow01": 0.94,
-    "from01": 0.02,
+    "narrow01": 0.975,
+    "from01": 0.0,
     "rings": 18,
     "teeth": 13,
     "teethFrom01": 0.05,
@@ -602,7 +603,12 @@
     "wallNote": "The lead's note of Dec 3, 2026, 9:32 PM MT, head (c): the dark flap at the corner of the mouth. Before the hinge the skin under the line of the mouth is the skull's floor, from the hinge on the whole throat; the wall between the two leaned across one ring of the neck and showed from the side. Now a ring of the skin stands wallBefore01 of the length before the hinge and one on the hinge, so the wall is upright, behind the jaw's end. The builder's number.",
     "narrowEase": 3.0,
     "narrowEaseNote": "The jaw's narrowing (narrow01) holds at the nose and eases out to none at the hinge, by this power of the share of the way: no step where the jaw ends against the neck. The builder's starting number.",
-    "toothGaps01": 0.38,
+    "toothGaps01": 0.25,
+    "toothPeg": {
+      "sides": 6,
+      "rows": [[0.0, 1.0], [0.55, 0.85], [0.88, 0.5]]
+    },
+    "toothPegNote": "Take 31 (Dec 6, 2026, by the pair beside T-F: the sheet's teeth are blunt pegs, the built ones were sharp pyramids of four sides). toothPeg: a tooth is a peg of `sides` points round; each row is a ring at a share of the tooth's height with a share of its breadth, and the tip closes it. Where the key is absent a tooth is the pyramid it was. toothGaps01 0.25 (was 0.38): fewer places stand empty, as the sheet shows a tooth at most places along the lip.",
     "toothDiffer01": 0.75,
     "toothMix": [
       5,

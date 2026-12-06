@@ -795,7 +795,19 @@ def leg(sh, bones, name, at01, side, long01, row, toes, stance):
     for bone, head, tail, parent in zip(names, joints, joints[1:], [rides] + names): bones.append((bone, head, tail, parent))
 
 def tooth(sh, base, tall_m, wide_m, uv):
-    """One tooth: a small cone that stands on the line of the mouth; down from the skull, up from the lower jaw."""
+    """One tooth: a small cone that stands on the line of the mouth; down from the skull, up from the lower jaw.
+    Where the data gives jaw.toothPeg it is a blunt peg: rings of `sides` points at shares of its height, each a share of its breadth, closed by its tip."""
+    PG = JW.get('toothPeg')
+    if PG:
+        n = PG['sides']
+        rows = [[sh.point(base + Vector((math.cos(TWO_PI * j / n) * wide_m / 2 * wide01, tall_m * up01, math.sin(TWO_PI * j / n) * wide_m / 2 * wide01)), uv) for j in range(n)]
+                for up01, wide01 in PG['rows']]
+        tip = sh.point(base + Vector((0, tall_m, 0)), uv)
+        inside = base + Vector((0, tall_m * JW['toothInside01'], 0))
+        for ra, rb in zip(rows, rows[1:]):
+            for j in range(n): sh.face([ra[j], ra[(j + 1) % n], rb[(j + 1) % n], rb[j]], inside)
+        for j in range(n): sh.face([rows[-1][j], rows[-1][(j + 1) % n], tip], inside)
+        return
     ring = [sh.point(base + Vector((dx * wide_m / 2, 0, dz * wide_m / 2)), uv) for dx, dz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     tip = sh.point(base + Vector((0, tall_m, 0)), uv)
     inside = base + Vector((0, tall_m * JW['toothInside01'], 0))
