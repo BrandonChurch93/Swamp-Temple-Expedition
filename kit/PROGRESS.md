@@ -243,7 +243,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
   - `Swamp Temple Expedition - Gate beside S05, Take 30 of the Growth, Roots Pale Smooth Tubes over Near-Black Tiers, Thin Orange Strands, the Door a Flat Dim Disc, Pale Stand-In Slabs in Front, No Warm Light, Builder's Report of 7.53 AM, Dec 6, Working Frame - 1600x450`: `p1.jpg` of the far scenes' report line, opened by the lead; a scratch tree, film tier, not on `main`.
   - `Swamp Temple Expedition - Log Run, S06 beside the Page, Take 15 of the Stone, Light as Broad Flat Cream Stripes, Walls Even Grey-Green Blocks with Faint Rings, Flat Tan Chips on the Walls, Builder's Report of 7.34 AM, Dec 6, Working Frame - 2008x560`: `p1.jpg` of the near scenes' report line, opened by the lead; its branch's head, not on `main`.
   - `Swamp Temple Expedition - Preview 04 - Blockout Walk - 1280x720`: the newest finished preview, attached again, unchanged.
-- Dec 6, 2026, 10:59 AM MT, the status: three working frames from builders' reports, attached as copies from `out/work/share/s1045/`, opened by the lead first: the hall of roots at `roots.test`, the roots' take 47 beside S07 (report of 10:44 AM MT, 1600x450, film tier, a scratch tree); the heart at `heart.test`, the look's takes 9 and 10 beside S12 (report of 10:42 AM MT, 1599x300, film tier); both hands with the lantern and the carried tool from the walker's eyes at the boardwalk (report of 10:36 AM MT, 1280x720, film tier, a scratch pose). Seen by the lead: the hall's light is one flat pale slab, its far end a grey haze, roots thin and even, the floor clean; the heart is washed pale by broad rays, its paving smooth bars, the left slab pitted like a print; the arms are smooth as wax, the lianas striped like rope, the far end grey stand-in blocks. Preview 04 attached again, unchanged since Dec 5.
+- Dec 6, 2026, 11:14 AM MT, the status (its line was written 10:59 AM MT; it went out only now): three working frames from builders' reports, attached as copies from `out/work/share/s1045/`, opened by the lead first: the hall of roots at `roots.test`, the roots' take 47 beside S07 (report of 10:44 AM MT, 1600x450, film tier, a scratch tree); the heart at `heart.test`, the look's takes 9 and 10 beside S12 (report of 10:42 AM MT, 1599x300, film tier); both hands with the lantern and the carried tool from the walker's eyes at the boardwalk (report of 10:36 AM MT, 1280x720, film tier, a scratch pose). Seen by the lead: the hall's light is one flat pale slab, its far end a grey haze, roots thin and even, the floor clean; the heart is washed pale by broad rays, its paving smooth bars, the left slab pitted like a print; the arms are smooth as wax, the lianas striped like rope, the far end grey stand-in blocks. Preview 04 attached again, unchanged since Dec 5.
 
 ## Clock
 
@@ -937,7 +937,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1809 MB free (MEASURED Dec 6, 10:41 AM MT), under `work.freeDiskGb`; the check's tree takes more until it ends.
+- Disk: 1805 MB free (MEASURED Dec 6, 11:14 AM MT), under `work.freeDiskGb`; the check's tree takes more until it ends.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2492,6 +2492,8 @@ none
 - Dec 6, 2026, 10:47 AM MT: compaction, the three-hundred-and-seventy-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a log cell before the reading, a context block, the reading; side UNKNOWN.
 - Dec 6, 2026, 10:48 AM MT: compaction, the three-hundred-and-seventy-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the cell of the cut before, a context block, the reading; side UNKNOWN.
 - Dec 6, 2026, 10:59 AM MT: Status made, this turn's last message: clock ticked 10:47 AM; first line asks of the planning folders; three frames of 10:36 to 10:44 AM attached, opened by the lead first.
+- Dec 6, 2026, 11:12 AM MT: compaction, the three-hundred-and-seventy-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: five checks, a context block, the reading; at least three cuts unlogged; side UNKNOWN.
+- Dec 6, 2026, 11:14 AM MT: Status made, this turn's last message: the 10:59 AM line's status never went out, its answers lost; clock ticked 11:14 AM; same first line; same three frames attached.
 
 ## From planning (Dec 1, 2026)
 
