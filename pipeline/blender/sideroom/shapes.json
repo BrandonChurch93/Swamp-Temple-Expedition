@@ -491,7 +491,7 @@
     "sides": 8,
     "material": "Candle wax"
    },
-   "take23Note": "Take 23 (Dec 5, 2026; S11's cans beside the still of take 21: `the cans are plain pipes, where S11's have rings pressed into their walls`): `ribs` rings, each `ribM` deep, between the two rims of each can and of the fallen one (`things.dressing.can`); the smaller set keeps the plain wall. One optional key of the bake's code. NOT YET BAKED when written."
+   "take23Note": "Take 23 (Dec 5, 2026; S11's cans beside the still of take 21: `the cans are plain pipes, where S11's have rings pressed into their walls`): `ribs` rings, each `ribM` deep, between the two rims of each can and of the fallen one (`things.dressing.can`); the smaller set keeps the plain wall. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked."
   },
   "journal": {
    "thing": "Journal on the raised slab",
@@ -1255,7 +1255,7 @@
      "brimCurlM": 0.02,
      "phase": 0.6
     },
-    "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the hat is a turned bowl with a round brim, where S11's is a slouch hat with a creased crown and a bent brim`): `slouch`: the crown is pinched across (`pinch01`, from `pinchFromM` up) and creased along its top (`creaseM` deep, `creaseWideM` wide); the whole is narrower across than along (`oval01`); the brim, outside `brimFromM`, is lifted in two waves (`brimWaveM`, `phase`) and curled up at its sides (`brimCurlM`). It only draws in and up: it stays inside its turned outline. One optional key of the bake's code. NOT YET BAKED when written."
+    "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the hat is a turned bowl with a round brim, where S11's is a slouch hat with a creased crown and a bent brim`): `slouch`: the crown is pinched across (`pinch01`, from `pinchFromM` up) and creased along its top (`creaseM` deep, `creaseWideM` wide); the whole is narrower across than along (`oval01`); the brim, outside `brimFromM`, is lifted in two waves (`brimWaveM`, `phase`) and curled up at its sides (`brimCurlM`). It only draws in and up: it stays inside its turned outline. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked."
    },
    "can": {
     "on": "Raised slab",
@@ -1332,7 +1332,7 @@
      "note": "The stack of bracket fungi on the back wall right of the middle, over the tins (S11): five shelves, each (along the wall and up it as shares of the wall's box, radius, thickness in metres).",
      "take11Note": "Take 11 (gap 3 of the still of take 9: `small brown shelves, the stack thinner and higher than S11's`): broader shelves, the stack on the back wall closer together and lower. Each stands out of its wall by its radius times `out01`, under `proudM`.",
      "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): each shelf thicker (1.6 times) and a little broader (1.15 times), so that a stack reads as S11's heavy brackets. By eye.",
-     "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the fungi on the back wall are five plates one over another like a ladder, where S11's are a cluster of shelves set left and right of one another`): seven shelves, each set to one side of the one under it, of unlike breadth, the stack lower. Numbers only; none broader than before. NOT YET BAKED when written."
+     "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the fungi on the back wall are five plates one over another like a ladder, where S11's are a cluster of shelves set left and right of one another`): seven shelves, each set to one side of the one under it, of unlike breadth, the stack lower. Numbers only; none broader than before. By eye in a working look in the modelling program beside S11, unmarked."
     },
     {
      "on": "Cell wall, left of the camera",
@@ -1419,7 +1419,7 @@
       ],
       "driftM": 0.012
      },
-     "take23Note": "Take 23 (Dec 5, 2026; gap 2 of the still of take 21 beside S11: `the two webs by him read as stiff nets of straight thread, where S11's are torn soft sheets`), for all three webs: each ring hangs in a curve between its spokes (`ringCuts` spans of thread, drawn toward the hub by `scallop01` at its middle and `ringSagM` down), at a share of each spoke unlike by `wobble01`; `torn01` of the spans are torn away; `drips.count` loose threads hang down from the spokes, each `drips.longM` long and `driftM` off the plumb. `seed` draws them the same each time. The smaller set keeps the plain net. One optional set of keys of the bake's code. NOT YET BAKED when written."
+     "take23Note": "Take 23 (Dec 5, 2026; gap 2 of the still of take 21 beside S11: `the two webs by him read as stiff nets of straight thread, where S11's are torn soft sheets`), for all three webs: each ring hangs in a curve between its spokes (`ringCuts` spans of thread, drawn toward the hub by `scallop01` at its middle and `ringSagM` down), at a share of each spoke unlike by `wobble01`; `torn01` of the spans are torn away; `drips.count` loose threads hang down from the spokes, each `drips.longM` long and `driftM` off the plumb. `seed` draws them the same each time. The smaller set keeps the plain net. One optional set of keys of the bake's code. By eye in a working look in the modelling program beside S11, unmarked."
     },
     {
      "of": "Skeleton sitting against the back wall",

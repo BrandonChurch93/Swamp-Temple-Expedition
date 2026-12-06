@@ -574,24 +574,7 @@
      "M": 0.02,
      "dark01": 0.85
     },
-    "take19Note": "Take 19 (Dec 5, 2026; gap 3 of the still of take 17 beside S09: `the right wall's two heads stand as dark masses with no neck, crack or moss to be seen`): `cracks`, on both heads of the right wall: `count` wandering lines over the face (each of `segs` steps of `stepM`, turning by up to `turn` at each; `seed` draws them the same each time), cut `M` deep at the line and falling to nothing over `wideM` beside it, their bottom dark by `dark01` (the look's blue mask). The near head's cells finer (`cellM` 0.02 to 0.016), so that a crack has points enough. One optional key of the bake's code. NOT YET BAKED when written. `tufts`: a cushion of moss on the near head's crown, on its side toward the wall's far end, as S09 has one: `count` low lumps about `at` (the face's own measure), each `rM` in radius, standing up and `out01` out, wholly moss by the look's mask.",
-    "tufts": [
-     {
-      "seed": 3,
-      "count": 7,
-      "roughCount": 3,
-      "at": [
-       0.35,
-       0.78
-      ],
-      "spread": 0.2,
-      "rM": [
-       0.03,
-       0.055
-      ],
-      "out01": 0.5
-     }
-    ]
+    "take19Note": "Take 19 (Dec 5, 2026; gap 3 of the still of take 17 beside S09: `the right wall's two heads stand as dark masses with no neck, crack or moss to be seen`): `cracks`, on both heads of the right wall: `count` wandering lines over the face (each of `segs` steps of `stepM`, turning by up to `turn` at each; `seed` draws them the same each time), cut `M` deep at the line and falling to nothing over `wideM` beside it, their bottom dark by `dark01` (the look's blue mask). The near head's cells finer (`cellM` 0.02 to 0.016), so that a crack has points enough. One optional key of the bake's code. By eye in a working look in the modelling program beside S09, unmarked: the cracks read as faint creases on the brow, no more. A second optional key, `tufts` (a cushion of moss on the near head's crown: low lumps, wholly moss by the look's mask), was baked once and taken out of this file again: in the working look it read as a row of beads on the crown, worse than none. The code for it stays and draws nothing while no head names it."
    },
    {
     "thing": "Carved head on the right wall, far (ring half in the water)",
@@ -763,7 +746,7 @@
       ],
       "note": "Take 15 (Dec 5, 2026; gap 3 of take 13's line beside S10: `the roots are smooth pale hoses`; the lead's look of 4:01 PM MT at the gate names the same fault there): a root swells into knots along its way: `knotsPerStrand` knots, each thicker by up to `knot01` of the strand's own girth, and a slower swell of `swell01`. Drawn from its own seed, so that no other strand moves; nowhere thicker than the room it has inside the head's box. By eye beside S10, unmarked."
      },
-     "take19Note": "Take 19 (Dec 5, 2026; the working look of take 18 beside S10: `the roots lie as one sheaf of strands all the same way, where S10's cross one another as a net over crown, cheek and neck`): three strands across the head again (`count`), now steeply slanted and waved (`slant01`, `wave01`), so that they cross the runs and no even cage of hoops stands as in take 6. NOT YET BAKED when written."
+     "take19Note": "Take 19 (Dec 5, 2026; the working look of take 18 beside S10: `the roots lie as one sheaf of strands all the same way, where S10's cross one another as a net over crown, cheek and neck`): three strands across the head again (`count`), now steeply slanted and waved (`slant01`, `wave01`), so that they cross the runs and no even cage of hoops stands as in take 6. By eye in a working look in the modelling program beside S10, unmarked."
     },
     "faceSign": 1.0,
     "deep01": 0.92,
@@ -1032,7 +1015,7 @@
     "note": "Take 16 (Dec 5, 2026; the lead's note n3044; gap 2 of take 15's line beside S09: `no roots hang down its walls`): thin roots that hang down the right wall from its top and lie on its face, as S09 has them: `count` strands at shares of the wall's length (`along01`), each `thickM` thick at its top and thinning to `tipM`, `long01` of the way from the wall's top down to `units.flooded.build.leavesOverEyeM` over the walker's eye (none hangs lower, so that no way is made narrower), swaying by `swingM`; none hangs over a head (`clearOf`, `clearM`). Dressing built into the wall's own file: no thing is added to the layout and no solid moves. By eye beside S09, unmarked: the first bake (9 and 5 strands) read as too few.",
     "clumps": 6,
     "clumpM": 0.14,
-    "take19Note": "Take 19 (Dec 5, 2026; gap 2 of the still of take 17 beside S09: `they are few, pale and straight, where S09's are many, dark and tangled`), for all three: more strands (`count`), drawn together in `clumps` bunches (each strand within about `clumpM` of its bunch's place along the wall), swaying wider and more often (`swingM`, `bendsPerM`). Their colour is the look's. NOT YET BAKED when written."
+    "take19Note": "Take 19 (Dec 5, 2026; gap 2 of the still of take 17 beside S09: `they are few, pale and straight, where S09's are many, dark and tangled`), for all three: more strands (`count`), drawn together in `clumps` bunches (each strand within about `clumpM` of its bunch's place along the wall), swaying wider and more often (`swingM`, `bendsPerM`). Their colour is the look's. By eye in a working look in the modelling program beside S09, unmarked: they read as bunches now."
    },
    {
     "on": "Left wall, near part",
