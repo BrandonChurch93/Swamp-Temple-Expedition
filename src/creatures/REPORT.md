@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:23 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:28 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:28 AM MT, Dec 6: heartbeat: slip 162; the alligator's lips and brow, trial 29 in scratch (the four have not run on this commit)
+
+- Slip 162, said plainly: after my memory was cut at about 5:22 AM MT I went on before the reread. I viewed my own unmarked pair of trial 29 (the sheet beside the bake's render), read the bake tree's numbers and the trial's file by code, wrote the body of entry 142, committed it, merged main's kit text and pushed it (text alone; the ancestors checked; nothing that touches the take). No edit of code, no bake, no test run, no mail. The reread was done at 5:24 AM MT: the brief's sum holds, and no note is newer than n3045.
+- In scratch on the bake tree, nothing laid: a pale tan band along both lips, written into the hide's tone and tint (the bake's script gains one small function for it, its numbers in the bake's own file); the upper jaw's side darker above it; the bony brow over the eye lower and broader. Each is drawing alone by its kind (a tone, a tint, a shape of the head over the eye); the check of the whole take on both trees decides before any lay.
+- This entry lies under a merge of main (`c5c752e8`: the kit's text alone, `kit/PROGRESS.md` and `kit/CLOCK.json`).
 ## 5:23 AM MT, Dec 6: heartbeat: the alligator's head at full size beside T-F, trial 29 in scratch (the four have not run on this commit)
 
 - In scratch on the bake tree, nothing laid, nothing pushed: I drew the bake's plain render at the sheet's full size (it was half) and laid the head, snout to eye, beside T-F. STATED from that pair, the largest gaps of take 28's head: (1) its hide is the trunk's scales, each a large brick, where the sheet's head has dark plates with a fine pebbling and a pale stippled band along both lips; (2) the snout's tip is a faceted corner with a step at the nostril where the sheet's is a round bulb, and a sharp dark crest stands over the eye where the sheet has a low round brow; (3) the teeth are small white points where the sheet's are larger, uneven and ivory, hanging over the lower lip.
