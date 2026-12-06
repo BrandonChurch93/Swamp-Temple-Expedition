@@ -597,12 +597,19 @@
      "at01": 0.55,
      "side": 1,
      "rise01": 0.2
+    },
+    {
+     "along": "x",
+     "at01": 0.75,
+     "side": 1,
+     "rise01": 0.18
     }
    ],
-   "wrinkle01": 0.2,
-   "wrinkleM": 0.09,
+   "wrinkle01": 0.4,
+   "wrinkleM": 0.07,
    "wrinkleLong": 4,
-   "note": "The bedroll as it lies folded on the floor: a sheet over the layout's box whose height (a share of the box's) is a base layer, a rise where a fold lays one layer over another (each fold: along which way, at which share, on which side, how much), and long wrinkles; it falls to edgeM at the rim over rimM. Not handed in: the look holds no surface for canvas."
+   "note": "The bedroll as it lies folded on the floor: a sheet over the layout's box whose height (a share of the box's) is a base layer, a rise where a fold lays one layer over another (each fold: along which way, at which share, on which side, how much), and long wrinkles; it falls to edgeM at the rim over rimM. Not handed in: the look holds no surface for canvas.",
+   "take22Note": "Take 22 (Dec 5, 2026; the still of take 19 beside S11: `he sits on a flat pale pad where S11 has a rumpled dark blanket`): deeper and shorter wrinkles (`wrinkle01`, `wrinkleM`) and a third fold. Numbers only. NOT YET BAKED when written; by eye beside S11 once baked."
   },
   "skeleton": {
    "thing": "Skeleton sitting against the back wall",

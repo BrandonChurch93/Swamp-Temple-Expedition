@@ -232,7 +232,15 @@ def things():
             end = -crown if B['at'] == 'chin' else crown; edge = cv + end * H2; held = lambda x: min(hi[av], max(lo[av], x))
             if B.get('round'):   # the neck: a round stump with flat sides, from inside the head out to a flat end, about the middle of the face's own plane
                 xs = [edge - end * B['overM'], edge, edge + end * (B['longM'] - B['bevelM']), edge + end * B['longM'], edge + end * (B['longM'] + 0.001)]; c = [0.0, 0.0, 0.0]; c[au] = s['centre'][au]; c[ax] = base + sgn * B['deepM']
-                taper(sh, [tuple(held(x) if a == av else c[a] for a in range(3)) for x in xs], [B['rM'] * f for f in (B['in01'], 1.0, 1.0, B['end01'], 0.004)], B['roughSides'] if rough else B['sides'], mask=(clamp(K['moss01'] * 0.6), K['wet01'], 1.0)); continue
+                ns_ = B['roughSides'] if rough else B['sides']; base_v = len(sh.v)
+                taper(sh, [tuple(held(x) if a == av else c[a] for a in range(3)) for x in xs], [B['rM'] * f for f in (B['in01'], 1.0, 1.0, B['end01'], 0.004)], ns_, mask=(clamp(K['moss01'] * 0.6), K['wet01'], 1.0))
+                if B.get('jagM'):   # take 18 (S10): the neck ends in no sawn face: it is broken off, its rim standing back by unlike lengths round it and its middle sunk
+                    jr = __import__('random').Random(B.get('jagSeed', 1))
+                    for k in range(ns_):
+                        d_ = jr.uniform(0.15, 1.0) * B['jagM']
+                        for ring, share in ((2, 0.6), (3, 1.0), (4, None)):
+                            i_ = base_v + ring * ns_ + k; p_ = list(sh.v[i_]); p_[av] -= end * (B['jagM'] * B.get('sunk01', 0.8) if share is None else d_ * share); sh.v[i_] = tuple(p_)
+                continue
             blo, bhi = list(lo), list(hi)
             if end > 0: blo[av] = edge - B['overM']; bhi[av] = min(hi[av], edge + B['longM'])
             else: bhi[av] = edge + B['overM']; blo[av] = max(lo[av], edge - B['longM'])

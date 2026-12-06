@@ -756,7 +756,10 @@
       "end01": 0.86,
       "deepM": 0.02,
       "sides": 12,
-      "roughSides": 8
+      "roughSides": 8,
+      "jagM": 0.07,
+      "jagSeed": 5,
+      "sunk01": 0.8
      }
     ],
     "endsNote": "Take 12 (the working look of take 11 beside S10: `a low round lump where S10's is a long head with a neck`): beyond the chin, along the head's long way and inside its box, the neck: a round stump with flat sides (`rM` its radius, `longM` beyond the head's end, `overM` into it, `bevelM` drawn in at its flat end, `deepM` before the face's own plane). Three tries with a worn block over the crown, as S10 has a squared band there, stood as a box on the head and were not handed in; the bake's code still builds an end without `round` as such a block. By eye beside S10, unmarked.",
@@ -769,7 +772,8 @@
      "cuts": 7,
      "cut01": 0.06
     },
-    "take13Note": "Take 13 (Dec 5, 2026, the lead's note n3043: the toppled head's face cut deeper; gaps 1 and 2 of take 12 beside S10): the brow, the eyes' hollows, the nose, the lips, the mouth and the chin each stand or sink by a larger share of the depth, over a lower dome, so that none is cut off flat; `band`: a flat band over the brow as part of the head's own stone (`at`, `tall`, `wide` in the face's own measure; `edge` the width of its wall; `top01` how far it stands, a share of the depth; `cuts` upright cuts across it, each `cut01` deep). The build's own starting numbers, by eye beside S10, unmarked."
+    "take13Note": "Take 13 (Dec 5, 2026, the lead's note n3043: the toppled head's face cut deeper; gaps 1 and 2 of take 12 beside S10): the brow, the eyes' hollows, the nose, the lips, the mouth and the chin each stand or sink by a larger share of the depth, over a lower dome, so that none is cut off flat; `band`: a flat band over the brow as part of the head's own stone (`at`, `tall`, `wide` in the face's own measure; `edge` the width of its wall; `top01` how far it stands, a share of the depth; `cuts` upright cuts across it, each `cut01` deep). The build's own starting numbers, by eye beside S10, unmarked.",
+    "take18Note": "Take 18 (Dec 5, 2026; the working look of take 17 beside S10: `the neck is a sawn pipe`): the neck is broken off: round its end the rim stands back by unlike lengths, up to `ends[0].jagM`, and its middle is sunk by `sunk01` of that. It only grows shorter, so it stays inside the head's box. One optional key of the bake's code. NOT YET BAKED when written; by eye beside S10 once baked."
    },
    {
     "material": "Causeway head stone pitted with lichen",
