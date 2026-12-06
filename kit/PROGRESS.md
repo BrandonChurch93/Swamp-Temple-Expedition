@@ -971,7 +971,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:55 PM MT, Dec 5, rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads | `54294623` for batch 48; `7c6461d0` |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5, rolling | `agent/tools` | Batch 50 on batch 49 | batch 49 `54318f81` green 5:57 PM MT, holds batch 48 (STATED) |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 7:25 PM MT, Dec 5 | `agent/scenes-near` | Note n3046: ten small tries at its machine; then n3045 | BLOCKED: machine silent since 6:27 PM MT (STATED); bake `c163ff55`, log run `1369cc91` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 8:55 PM MT, Dec 5, rolling | `agent/scenes-near` | Note n3045; n3046 met: its machine answers | answers again: log run `6c60a46c` reached git between 7:03 and 7:12 PM MT (MEASURED); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; tip `5aac379d`; pushes nothing that moves the take |
@@ -2418,6 +2418,8 @@ none
 - Dec 5, 2026, 7:09 PM MT: Faults of order: the 6:30 PM status went with Part A and the reading unread; in cycle 330 line and note n3046 preceded Part A. Nothing paid or published.
 - Dec 5, 2026, 7:09 PM MT: `scenes_near_builder`, 6:49 PM MT: BLOCKED, its machine silent since 6:27 PM (STATED); on git `ececbd23`, log run `1369cc91`, bake `c163ff55` (MEASURED). Note n3046, 7:05 PM: ten tries, limit 7:25 PM.
 - Dec 5, 2026, 7:12 PM MT: compaction, the three-hundred-and-thirty-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one cell, the bookkeeping of 7:09 PM, then a bare context block; side UNKNOWN.
+- Dec 5, 2026, 7:16 PM MT: compaction, the three-hundred-and-thirty-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the cell of 7:12 PM, then a bare context block; side UNKNOWN.
+- Dec 5, 2026, 7:16 PM MT: - Dec 5, 2026, 7:16 PM MT: `scenes_near_builder` answers again: log run `6c60a46c` reached git between 7:03 and 7:12 PM MT (MEASURED); row level, limit 8:55 PM; no second builder started.
 
 ## From planning (Dec 1, 2026)
 
