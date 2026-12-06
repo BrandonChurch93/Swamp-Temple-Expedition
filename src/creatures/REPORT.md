@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:47 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:01 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:01 AM MT, Dec 6: the alligator's head, take 27, laid (`289971df`, a drawing alone) (the four have not run on this commit)
+
+- Take 27 of the alligator's body (bake `a90634f1`, pushed 3:50 AM MT on the bake branch, never merged), by the pair beside its design sheet T-F, where take 26's worst reading was an even white saw of teeth in a dark slit and moss in large lime bars: the teeth fewer, smaller and less even (13 places a row where 20 stood, more of them empty), the brow's ridge shorter along the snout, the moss in fewer and fainter flecks (0.0057 of the hide's points where 0.0138 stood, its red at most 0.55). A change of the bake's numbers and of one line of its script (the flecks' strongest red, which may be absent).
+- Laid here as `289971df` (on my own recommendation, n3045, point 2; one revert takes it back): `public/models/alligator/alligator.glb` (1,340,296 bytes, sha256 30c2b48572a9b3f1b731de0b6f3ec284f3c227943ae0749b31a3ebbf54561bd0), its record, its row and its recipe. Of the record only the file's bytes and sum and the hide's moss share move; the legs and the rest span stand as they did. No number of the config and no test changed.
+- MEASURED on the bake, and said in the recipe: of four bakes at these numbers two gave this file and two a file that differs from it in two bytes of one tangent. The cause is not found yet (UNKNOWN whether earlier takes wobble so too; I bake each of them once more when I look for it).
+- MEASURED on the lay before its push, alone: tsc exit 0; the alligator's seven near files "Test Files  7 passed (7)", "Tests  47 passed (47)"; build exit 0. The performer's whole take is the same with it and without it: on my tree 38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4; on the batch's tree (batch 53 with my files) 39,238 ticks, sum 1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005; the performer's whole test there 90 passed. It is a drawing alone. No bound of a test changed.
+- SEEN in the bake's plain render beside T-F and beside take 26 (STATED; not the page, no water, no look): the moss is a few dull specks, the teeth are a few small points along the mouth, the brow ends sooner. Nearer the sheet than take 26. Its three largest gaps beside T-F: (1) the head is a wedge with an angular block at the nose and a mouth line that droops, where the sheet's snout is long, low and broad with a round tip and a pale lip; (2) the head wears small even scales all over where the sheet's head has smooth plates and its neck round bosses, and the flank is brown where the sheet's is grey black; (3) the eye is small and pale without the sheet's heavy lid. Next: the nose's block and the mouth's line.
+- Pushed 4:00 AM MT as `45cd8d3c`, the lay under a merge of main's kit text (`e5475008`, kit/PROGRESS.md alone). The four run on that tip next, alone.
+- Slip 158 (about 4:00 AM MT): after a cut of my memory I made one poll of the wait on the take's check before the reread; it handed back the check's printed lines (the ones quoted above), and nothing was edited, run, committed, pushed, mailed or viewed. The reread was done at 4:00 AM MT, before the lay's commit.
 ## 3:47 AM MT, Dec 6: my four green alone on the tip with the spider's ninth take (`89ea59da`) (the four have not run on this commit)
 
 - GREEN by my four, run alone on `89ea59da171afaafe3f22ce8c5b805a69b0e16af`, 3:20:51 to 3:46:54 AM MT (MEASURED; logs kept aside):
