@@ -985,3 +985,23 @@ The look: `looks/near-right-standing-head-preview-file-with-its-stump-beside-bak
 SEEN. Better: the tall cone on the disc is gone. Still wrong: a low knot is left on the disc's top where the roots begin (the trunk's foot, which the number does not take off), and one root still runs down the disc's right edge; `S04` has the disc bare. From the camera of `S04` the frame cuts this head above the disc's lower ribs, so the judged view does not show the change; the walker sees it when he looks up from the deck.
 
 Not run by the four yet; the sample's tests (27 files, 298 tests), `tsc` and the build are green on it.
+
+## n3044, "no water round them": what a change of the layout would show, by code, in memory alone (written 5:39 PM MT, Dec 5; by hero_second_builder; text alone, written while the four ran on `f6d99b11`)
+
+A what-if for the lead's addendum (n3042: a size or place that must change is named to the lead). The scratch script of the measure above read `world/layout.json`, changed two things in its own memory and wrote nothing: the height of the water's top beside the causeway, and how deep the head platform's two wings are (taken off their far side). MEASURED, from the camera of `S04`, the share of the water 1.0 to 2.2 m round each fallen head where it lies now that the camera has a free line to (left, right), and of the water before each head, nearer the camera (left, right):
+
+| the water's top | the wings | round the heads | before the heads | what hides the rest first |
+|---|---|---|---|---|
+| as the layout has it, 1.2 m under the deck | as the layout has them, 3.0 m deep | 0.138, 0.147 | 0.000, 0.000 | the wings (0.591, 0.711) |
+| 0.5 m higher, 0.7 m under the deck | as the layout has them | 0.488, 0.518 | 0.449, 0.420 | the near plinths (0.448, 0.413) |
+| 0.9 m higher, 0.3 m under the deck | as the layout has them | 0.488, 0.576 | 0.449, 0.478 | the near plinths |
+| as the layout has it | 1.5 m deep | 0.288, 0.276 | 0.288, 0.229 | the near plinths (0.423, 0.373) |
+| 0.5 m higher | 1.5 m deep | 0.488, 0.518 | 0.449, 0.420 | the near plinths |
+
+Of all the water beside the causeway the camera sees 0.152 and 0.154 today, 0.232 and 0.228 with the top 0.5 m higher, 0.323 and 0.321 with it 0.9 m higher.
+
+What it says (STATED from the table): the water's height does it, not the wings. With the top 0.5 m higher about half of the water round each head is seen, and nearly half of the water before it; more height adds little round the heads, since the near plinths then hide the rest. In `S04` the water lies a little under the deck's edge. My recommendation to the lead: the water's top beside the causeway 0.5 m higher (0.7 m under the deck). What it costs: the layout's two water solids there, the two fallen heads' boxes and my numbers of how deep they lie (`fallenUnderM`, `fallenRiseM`: one bake of both, about 6 minutes, and my tests of the heads on the bed), the wet band on the standing things' feet, and whatever of the walk, the look's water and the units on either side reads that height; who else reads it is UNKNOWN to me. I change nothing in `world/`.
+
+## n3044: the two far standing heads each bear a pointed stump that `S04` does not show (written 5:57 PM MT, Dec 5; by hero_second_builder; text and one look alone, written while the four ran on `f6d99b11`)
+
+SEEN in the working frame of 5:28 PM MT (film tier, from the camera of `S04`) beside `S04`, unmarked: each far head ends in a point over its crown. In `S04` the far left head is round under its net of roots and the far right head ends flat at its brow band. SEEN in the files by code: `looks/far-left-and-far-right-standing-heads-preview-files-as-they-stand-each-with-a-pointed-stump-grey-from-the-front-by-code-no-light-of-the-page.jpg` (a working look at shapes, grey, no light of the page): the point is the stump of the sample head's trunk (the second and third numbers of `variantTrunkEach`, 0.3 and 0.12). Unlike the near right head's, these two stand in the judged view. Next, once the four on `f6d99b11` has ended: both numbers to 0.0, both heads baked at their two tiers, their rows, a still beside `S04`. Not done yet; nothing of it is on the branch but this text and the look.
