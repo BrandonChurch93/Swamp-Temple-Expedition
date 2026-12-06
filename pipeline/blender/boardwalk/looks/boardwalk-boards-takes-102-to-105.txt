@@ -1,0 +1,19 @@
+Boardwalk, the boards: takes 102 to 105, dead leaves on the decks (deck.litter in shapes.json; deck_litter in build.py). Dec 5, 2026, run 7:51 PM to 8:11 PM MT (clock). NONE IS LAID on agent/scenes-near-logrun; the switch deck.litter.on is false since commit a5df5125.
+
+Why: the lead's note n3044 ("Boardwalk look: planks too clean"); the look builder's line of 6:28 PM MT (what the deck lacks beside LOOK is litter on the planks).
+
+What each take was, at boardwalk.look, film tier, beside take 101 and beside LOOK, unmarked:
+- 102: 60 tries a square metre, 0.05 to 0.12 m long, points moss 0.45 wet 0.9. MEASURED: 473 leaves on the three decks, 1,892 triangles more. Seen: hardly anything; small pale flecks.
+- 103: 80 a square metre, 0.07 to 0.16 m, wet 0.15, higher over the board. MEASURED: 580 leaves. Seen: small pale flecks in clusters, paler than the wood.
+- 104: as 103, the points open, dry and bare (as the hall of roots' leaves). Seen: as 103. MEASURED on the frames (take 104 against take 101, the pixels a leaf changed by more than 40 of 765): 12,880 pixels; 4,790 of them much brighter (mean 182, 158, 119), 2,857 much darker (mean 77, 63, 39).
+- 105: as 104, each leaf curled 0.006 to 0.02 m and leaning up to 14 degrees. MEASURED: 575 leaves. Seen: the leaves larger to the eye, some dark brown, more of them pale with a speckle across them; they read as scraps of paper.
+
+Differs from LOOK: LOOK's deck is strewn with orange brown chips and leaves, matte, and with lengths of vine; its boards are dark, wet and green. Our deck has the orange chips and the vines already; the leaves in the surface `leaf-litter` (the look's row for the hall of roots' floor: dark, wet) glint pale toward who looks into the sun and bring the deck no nearer LOOK.
+
+What stays: the code and the numbers, switched off. What it would need: a surface of its own for dry leaves in the sun (matte, warmer), the look's to give; then one take with the switch on.
+
+A fault of the bake found by the way: with any change of the decks, vine-curtain-across-the-boardwalk.cut.glb comes out with the place of one node moved by 3e-7 m (float noise; MEASURED: node 126, -2.797e-06 against -3.085e-06). The cut file is never laid from such a take (n2690).
+
+The crops (take 101 left, take N right) lie in a folder git ignores: out/work/near/canopy/k10N-deck-101-and-10N.jpg.
+
+Take 106 (8:12 PM MT), the switch off: MEASURED: the three deck files and the cut curtain come out byte for byte as the files the head 6c60a46c holds.
