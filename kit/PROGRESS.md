@@ -930,7 +930,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 244 MB free (MEASURED Dec 6, 4:21 AM MT), under `work.freeDiskGb`.
+- Disk: 180 MB free (MEASURED Dec 6, 5:23 AM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2451,6 +2451,7 @@ none
 - Dec 6, 2026, 4:31 AM MT: compaction, the three-hundred-and-fifty-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the last line, a status tick pushed, a context block; side UNKNOWN.
 - Dec 6, 2026, 4:34 AM MT: compaction, the three-hundred-and-fifty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line of the cut before, pushed, and a context block; side UNKNOWN.
 - Dec 6, 2026, 5:22 AM MT: compaction, the three-hundred-and-fifty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line of the cut before, pushed, a status sent, a wake-up; side UNKNOWN.
+- Dec 6, 2026, 5:23 AM MT: Room on the disk (addendum 004, rule 10): the package caches of npm, pip, uv, yarn and node-gyp removed, 2 MB freed; 180 MB free now; the planning folders untouched.
 
 ## From planning (Dec 1, 2026)
 
