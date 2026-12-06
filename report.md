@@ -2,6 +2,12 @@
 
 Written Dec 6, 2026, 10:30 AM MT (clock read 10:30:50), whole, ahead of the limit of 10:55 AM MT. The whole report before it: 8:40 AM MT, Dec 6, added to twice (9:16 and 9:40 AM MT). The next whole report: 12:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 11:38 AM MT, Dec 6 (clock read 11:38:37): `66a8434b` is green; it is the head offered
+
+- `66a8434bb9883386beb2d2433b5ecb060db89dfb`: GREEN. The four alone on it, 11:01:34 to 11:38:14 AM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (233 files of 233 passed; 2,518 tests passed, 1 expected fail, 2 skipped; 2,136 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as on every head before it). Beside it I used the edit and write tools on files outside that tree, read, opened three pictures of my own, and used git (two pushes to this branch with their fetches, one fetch of `origin`), nothing else.
+- It holds all that `683b5761` holds, with take 115 (the crossing's pale roots) on it. The line `FOR THE BATCH:` below is changed to it.
+- Next: frames of my five units on this head, each beside its approved picture, to name the worst fault of mine over all five; then that one mended.
+
 ## Added 11:05 AM MT, Dec 6 (clock read 11:05:16): slip 81 on read-first
 
 - Slip 81, from 11:02:31 to 11:04:32 AM MT by the clock: after a cut of my memory I went on from the summary before reading my saved brief. In that time I made one edit of this file (the line that stands under the section of 11:02 AM MT), ran reading commands (git logs, lists of my working folders, lines of `config/showcase.json`, of the landing's `draw.ts` and of this file), pushed the addition of 11:02 AM MT to this branch (`68952dc8`), wrote one bullet of my state file, and looked at one pair I already held (the landing's frame of batch 58 beside its approved picture). Only then did I read my memory file, the notes n3046 to n3043 and my state file, whole (11:04:32 to 11:04:56 AM MT). Nothing ran in the tree under the four and the four was not touched. 81 slips in all; the sentence of the section below that said "No slip on read-first since 10:30 AM MT (80 in all)" was wrong when it was pushed and is mended here.
@@ -19,7 +25,7 @@ Written Dec 6, 2026, 10:30 AM MT (clock read 10:30:50), whole, ahead of the limi
 - Slips since 10:30 AM MT: twice more I wrote a time ahead of the clock, both in a note of the bake's `shapes.json`, both mended before their commits: "10:44 AM MT" when the clock read 10:40, "10:50 AM MT" when it read 10:49. Beside the running four I typed one reading command whose pattern held backticks, so that the shell tried to run a word of it as a command and answered "command not found"; nothing ran. On read-first: slip 81, named in the section above (this sentence first said there was none since 10:30 AM MT; that was wrong).
 - Next: the four's lines on `66a8434b` (about 11:40 AM MT), then the offer; then Next, 2 and 3 of the report below.
 
-The line `FOR THE BATCH:` below (`683b5761`) stands until the four on `66a8434b` has ended.
+The line `FOR THE BATCH:` below named `683b5761` until the four on `66a8434b` had ended (11:38 AM MT); it names `66a8434b` now.
 
 ## Heads
 
@@ -41,9 +47,9 @@ The line `FOR THE BATCH:` below (`683b5761`) stands until the four on `66a8434b`
 - Earlier, as the reports before this one give them: `cc9176bf`, `6fc16559`, `b641f58a`, `aead008b`, `15eaccbb`, `0ce499a6`, `dae46040`, `8755220f`, `da652fd6`, `c9820948` green; `74b70121` and `6c60a46c` green by n3043 e.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: 683b57613276f548829335cf02a398f3d5d65246
+FOR THE BATCH: 66a8434bb9883386beb2d2433b5ecb060db89dfb
 
-(It is green by its four and holds all that `76171e91` holds, with take 114 on it; `76171e91`, offered before it, is green too and stands under it. `c3a06555` is in the tools' batch 64 already (STATED, the tools builder's word of 8:14 AM MT). `9f2188d8` and `f8ba37c7` hold take 112 and are not offered; the tools builder holds `9f2188d8` out of its batch 65 for addendum 012, rule 4.)
+(It is green by its four, 11:01:34 to 11:38:14 AM MT, and holds all that `683b5761` holds, with take 115 on it; `683b5761` and `76171e91`, offered before it, are green too and stand under it. `c3a06555` is in the tools' batch 64 already (STATED, the tools builder's word of 8:14 AM MT). `9f2188d8` and `f8ba37c7` hold take 112 and are not offered; the tools builder holds `9f2188d8` out of its batch 65 for addendum 012, rule 4.)
 
 ## Done since the last whole report (8:40 AM MT, Dec 6)
 
