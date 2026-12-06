@@ -167,6 +167,8 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                     if TN: T.append(own * (1.0 + TN['M'] * noise.noise(Vector((w[0] / TN['scaleM'], w[1] / TN['scaleM'], w[2] / TN['scaleM'] + 5.7))) + TN['fine'] * noise.noise(Vector((w[0] / TN['fineScaleM'] + 9.1, w[1] / TN['fineScaleM'], w[2] / TN['fineScaleM'])))))
                     if TN and of.get('streak'):   # `streak` in a row's `of` (take 32 of the flooded room, S09): dark runs down the wall, as where water has run over it for years: bands `wideM` wide and `longM` long, from the hall's place alone, that run on over the joints from stone to stone, darker by up to `by01`
                         SK = of['streak']; T[-1] *= 1.0 - SK['by01'] * max(0.0, min(1.0, (noise.noise(Vector((w[0] / SK['wideM'] + 3.3, w[1] / SK['longM'], w[2] / SK['wideM'] - 7.9))) - SK['from01']) / SK['edge01']))
+                    if TN and close and NR.get('tone01'):   # `tone01` in a row's `of.near` (take 36 of the side room, S11): the hollows of the hewn, pitted skin are darker by the maker's tone too, by up to this share at the deepest, so that the skin is read in the page's flat light, where the look's blue mask alone darkens it by less than half
+                        T[-1] *= 1.0 - NR['tone01'] * max(0.0, min(1.0, PIT.get(tuple(q), 0.0) * NR['pitShut01']))
             nb, nd = len(tb), len(td)
             for i in range(nb - 1):
                 for j in range(nd - 1):

@@ -226,7 +226,8 @@
       "pitFrom01": 0.2,
       "pitShut01": 0.75,
       "hewnShut01": 0.6,
-      "take28Note": "Take 28 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 27 beside S11: `the hewn, pitted skin hardly shows in the page: a few shallow dents on plain brown faces`): the page lights these stones flat, so a skin 0.009 deep gives no shade of its own. The hollows of the skin now darken the look's blue mask as the pits do (`hewnShut01` of it at the deepest), the cells are finer (`cell01` 0.3 to 0.22 of the set's cell: 0.031 m in the full set), the swells a little broader so that three cells carry one (`hewnScaleM` 0.07 to 0.09), and the pits nearer together and more of them (`pitScaleM` 0.1 to 0.07, `pitFrom01` 0.3 to 0.2). Still always inward. The full tier grows from 108,262 to 128,162 triangles by the finer cells (MEASURED). A grey working look shows the skin little changed; the darker hollows are the page's still to show."
+      "take28Note": "Take 28 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 27 beside S11: `the hewn, pitted skin hardly shows in the page: a few shallow dents on plain brown faces`): the page lights these stones flat, so a skin 0.009 deep gives no shade of its own. The hollows of the skin now darken the look's blue mask as the pits do (`hewnShut01` of it at the deepest), the cells are finer (`cell01` 0.3 to 0.22 of the set's cell: 0.031 m in the full set), the swells a little broader so that three cells carry one (`hewnScaleM` 0.07 to 0.09), and the pits nearer together and more of them (`pitScaleM` 0.1 to 0.07, `pitFrom01` 0.3 to 0.2). Still always inward. The full tier grows from 108,262 to 128,162 triangles by the finer cells (MEASURED). A grey working look shows the skin little changed; the darker hollows are the page's still to show.",
+      "tone01": 0.55
      },
      "wearM": 0.007,
      "take29Note": "Take 29 (Dec 6, 2026; gap 1 of the page's still of take 28 beside S11: `the passage's wall and jamb at the left fill near half of the frame as huge smooth bulging brown shapes`): the faces' broad swell (`wearM`, 0.018 over 0.55 m) is what bulges half a metre from the eye; on the passage's two walls and the jambs it is now 0.007, so that the faces are flat as S11's hewn blocks are and the hewn, pitted skin is what is left on them. The one knocked-off corner that stood in S11's view at the left read as a round soap corner 0.24 m long (seen in a grey working look of this take): a chip on these stones is now 0.02 m deep at most (`chipM`), a nick.",
@@ -264,7 +265,8 @@
       "pitScaleM": 0.08,
       "pitFrom01": 0.2,
       "pitShut01": 0.75,
-      "hewnShut01": 0.6
+      "hewnShut01": 0.6,
+      "tone01": 0.55
      },
      "wearM": 0.007,
      "chipM": 0.02,
@@ -356,7 +358,8 @@
       "pitScaleM": 0.08,
       "pitFrom01": 0.2,
       "pitShut01": 0.75,
-      "hewnShut01": 0.6
+      "hewnShut01": 0.6,
+      "tone01": 0.55
      },
      "wearM": 0.007,
      "chipM": 0.02,
@@ -432,8 +435,8 @@
   "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; the page's still of take 26 beside S11, held near at the frame's two sides: `the passage's walls and the jambs fill near half of the frame from half a metre off, and mine are smooth as soap, where S11's are hewn, pitted stone`): a stone of the passage's two walls and of the two jambs that lies within `near.withinM` of the eye of a camera of the area in world/layout.json (S11's) is cut in finer cells (`cell01` of the set's cell) and takes a hewn skin (`hewnM` deep at most, in swells of `hewnScaleM`) with pits in it (`pitM` deep, `pitScaleM` apart, where the field stands over `pitFrom01`; a pit is darker by `pitShut01` of the look's blue mask). Always inward: no stone leaves its box and no way is narrower. The first working look showed nothing of a skin 0.004 deep, so `hewnM` 0.009 and `pitM` 0.013 hold. By eye in a working look in the modelling program beside S11, unmarked. Still wrong there: broad dents and a few pits on stones that still shade smooth, where S11's are rough over their whole face; the set's full tier grows from 83,052 to 108,262 triangles by it (MEASURED).",
   "tone": {
    "block": [
-    0.7,
-    1.3
+    0.6,
+    1.45
    ],
    "M": 0.22,
    "scaleM": 0.3,
@@ -444,7 +447,8 @@
   },
   "faceNormals": 50,
   "faceNormalsNote": "Take 29 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 28 beside S11: `the cell's back wall is rows of pale rounded pillows with wide dark joints, where S11's blocks are flat-faced and tight in their joints`): every stone is shaded round, and a corner where a flat face meets its worn edge took a way between the two, so a face of two cells was shaded as a swell from edge to edge. The corners now take the way their largest faces look (the modelling program's weighted normals by face area, this weight of 1 to 100: 50 weighs a corner's faces by their areas alone, so that the thin faces of a worn edge count little and the cells of a hewn skin keep their own shading; a first try at 90 shaded the hewn skin flat as well, seen in a grey working look); the worn edge alone turns. No point moves and no triangle is added.",
-  "take32Note": "Take 32 (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 31 beside S11, and the cell's back wall in the same still: flat pale grey stones under a hard white ray where S11's are dark, stained and green with moss low down): the cell's three walls take cells of half the tier's (`faces[6].of.cell01` 0.5, a key of the stone script's `block` since take 29 of the flooded room; 0.07 m at the film tier, the rough set keeps its own by `tiers.rough.fineCells` false), so that the hewn skin (`fineM`), the masks and the maker's tone, which stand at the cells' corners, draw finer than a stone; more moss by the mask low on a wall's face and in its joints (`masks.faceLow01` 0.55 to 0.8, `jointHigh01` 0.55 to 0.7). No stone moves: no draw of a stone's numbers is added or dropped. To take it back: remove `cell01` from that row and set the two numbers to what they were."
+  "take32Note": "Take 32 (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 31 beside S11, and the cell's back wall in the same still: flat pale grey stones under a hard white ray where S11's are dark, stained and green with moss low down): the cell's three walls take cells of half the tier's (`faces[6].of.cell01` 0.5, a key of the stone script's `block` since take 29 of the flooded room; 0.07 m at the film tier, the rough set keeps its own by `tiers.rough.fineCells` false), so that the hewn skin (`fineM`), the masks and the maker's tone, which stand at the cells' corners, draw finer than a stone; more moss by the mask low on a wall's face and in its joints (`masks.faceLow01` 0.55 to 0.8, `jointHigh01` 0.55 to 0.7). No stone moves: no draw of a stone's numbers is added or dropped. To take it back: remove `cell01` from that row and set the two numbers to what they were.",
+  "take36Note": "Take 36 (Dec 6, 2026, text before a look; gap 2 of the page's still of take 34 beside S11: `the passage's walls and jambs are large smooth faces with dark gaps, their hewn skin hardly seen`, where S11's stones are `rough, pitted and mossed, each of its own tone`): `tone01` 0.55 in the `of.near` of the passage's two walls and the jambs, a new optional key read by the shared stone script: the hollows of the hewn, pitted skin are darker by the maker's tone too, by up to that share at the deepest; a stone's own tone runs wider (`stone.tone.block` 0.7 to 1.3 before, 0.6 to 1.45 now), which makes every laid-stone file of the room new. No point moves. A step of walk_builder's own on n3045, point 2; it is taken back by removing the key and setting the range back."
  },
  "things": {
   "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
