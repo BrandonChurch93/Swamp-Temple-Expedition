@@ -183,7 +183,7 @@
    ],
    "triangles": 10186,
    "bytes": 420416,
-   "sha256": "d3c08657a90850a78ae9cb8cd6b2ed88a5df8109cde8e66fbb71869b7fce52c4"
+   "sha256": "38226635de722e88e847906fee9f60d3b2a6652229979a9945f7258ba86cafc0"
   },
   {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
@@ -213,7 +213,7 @@
    ],
    "triangles": 9744,
    "bytes": 1697068,
-   "sha256": "4e67a284d60b0e0bf37de9ba644843ab073047f99934f72fc94d6c655735ed5a"
+   "sha256": "844ff1ff72ea44c8b0ca7525027f618a2af2cb535f10ae07c9edbd22a992dd6b"
   },
   {
    "part": "heart.fluted-pier-near-left",
@@ -326,7 +326,7 @@
    ],
    "triangles": 7638,
    "bytes": 339660,
-   "sha256": "9accbfb7cb35d76e788f7b6c42f558b08a8b1d85286b71644642aa8a9a58d9b8"
+   "sha256": "3954ee5ad5e4a34e115a1120cef3642ef21e5ba96d99571389f545c9ba5d1bc9"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1366,12 +1366,12 @@
     "Roots round the idol"
    ],
    "min": [
-    -1.4958,
+    -1.2558,
     -1.02,
-    -44.2304
+    -44.238
    ],
    "max": [
-    -0.4712,
+    -0.2312,
     -0.2651,
     -43.1627
    ]
@@ -1385,14 +1385,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.5677,
+    -2.5226,
     -1.029,
-    -50.0037
+    -49.9874
    ],
    "max": [
-    2.5774,
+    2.5294,
     3.3803,
-    -45.8965
+    -45.9312
    ]
   },
   {
@@ -1550,7 +1550,7 @@
      -43.481
     ],
     [
-     -1.042,
+     -0.802,
      -42.8
     ]
    ]
@@ -1613,12 +1613,12 @@
    "rings": 5,
    "points": 5099,
    "min": [
-    -1.496,
+    -1.256,
     -1.02,
-    -44.23
+    -44.238
    ],
    "max": [
-    -0.471,
+    -0.231,
     -0.265,
     -43.163
    ]
