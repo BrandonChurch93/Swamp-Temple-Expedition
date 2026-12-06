@@ -32,8 +32,8 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage wall, south | `side-passage-wall-south.glb` | 24,649 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
 | Cell floor | `cell-floor.glb` | 6,792 |
-| Cell back wall | `cell-back-wall.glb` | 28,575 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 31,621 |
+| Cell back wall | `cell-back-wall.glb` | 30,543 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 36,841 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,842 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 10,602 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 40,320 |
@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 1,532 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 47,892 |
-| Bedroll | `bedroll.glb` | 1,860 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 91,560 |
+| Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 37's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 38's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -511,3 +511,14 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - No solid moves; nothing stands nearer than 0.3 m to the walker's way.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 5 files new, 20 the same bytes (MEASURED). Of the 5, three are changed (the skeleton and the two cell walls); `jamb-right-of-the-camera.glb` and `side-passage-wall-north.glb` differ from take 36's in the exporter's tangents alone, 1 and 5 numbers by 0.0002 at most (MEASURED by reading both files' numbers); no point of them moves. 25 files. The full set 239,156 triangles and 11,764,360 bytes, the smaller set 36,671 triangles and 2,245,620 bytes.
+
+## Take 38 (Dec 6, 2026, 1:32 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `a71a4a01`; the same command as take 1.
+- On the lead's note n3047 of Dec 6, 2026 (his own look at the page's still of take 37 beside S11), lines 1 to 3, worst first, and by toned working looks in the modelling program from S11's eye, whole, narrowed to the skeleton, to his skull and to his legs, beside the same cut of S11, unmarked.
+- Line 1, `Skeleton, the cloth: sleeves and legs are stuffed felt tubes. S11's cloth hangs empty over the bones, with folds, a collar, pockets, torn hems.` New optional keys read by the bake's code: `folds.limp.drape01`, `pinch01`, `flatAll01`, `clearM` (the cloth lies on the bone and hangs under it; it is flatter than wide, an upright part too; its upper and under side keep clear of the bone and of a joint's knob) and `folds.creases.ridges` (the cloth is drawn in nearly everywhere and stands at its girth only along narrow ridges with sharp tops that wind round the limb; a ridge is cut along the cloth's own outward line at its whole depth). `creases.M` 0.024, `pitchM` 0.055 and 0.1, `sharp` 2, `stepM` 0.005, `sides` 40; `limp.flat01` 0.7. `body.front.seam01` 0.7, new: a dark rim round each sewn piece (collar, facings, pockets). In the working look the sleeves and legs are crumpled cloth; the jacket's body is still a smooth shell, and its collar and pockets are still hard to read at the judged eye's distance.
+- Line 2, `Skeleton, the bones: the ribs are a flat ladder, the skull smooth as a toy. S11's cage is round and deep; its skull has deep sockets, a nose hole, single teeth, stains.` The ribs slope down from the breastbone (`body.cage.ribs.droopM` 0.07) on a deeper chest (`body.rings`). The skull: two eye hollows with a bridge of bone between them (`eyeAt`, `eyeWide` 0.24 by 0.25; before, the two ran into one dark band), harder walled (`sharp` 4), a stronger brow (`brow01` 0.09), the cheek hollows and temples deeper; `skull.rough` (new: the bone rises and falls a little all over) and `skull.sutures` (new: seams over the brain case; not to be seen from the judged eye in the working look); `boneStain` darker with harder edges; `turnDeg` 50 to 64, so that both hollows face the judged eye, as S11's do.
+- Line 3, `Skeleton, the hat and the wall: the hat is a flat disc, the wall blocks smooth pillows. S11's hat has a crown and a curled brim; its wall is hewn, mossed, with shelf fungus and web veils.` The hat: a taller crown on a profile of 13 points, pinched and creased, a band round its foot (`hat.band`, new), a curled and waved brim, darker (`tone` 0.42). The cell's back wall and the wall he sits against (`stone.faces[6]`): sharper edges (`of.edgeM` 0.005 to 0.012), a deeper hewn skin (`near.hewnM` 0.03). The webs' rings finer (100 to a web). Passed over, not mine: `mossed`: the look's moss colour is near black (ask 7), so moss by the mask would draw as a dark stain.
+- To take any of it back: remove the new key; the code then draws as take 37 did.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 5 files new, 20 the same bytes (MEASURED). Of the 5, `side-passage-wall-north.glb` differs from take 37's only in its tangents, by 0.0001 at most (MEASURED, point by point); `bedroll.glb` holds the hat. 25 files. The full set 290,652 triangles and 14,917,608 bytes, the smaller set 37,229 triangles and 2,271,772 bytes.

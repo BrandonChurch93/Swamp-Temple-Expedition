@@ -10,9 +10,9 @@
    "materials": [
     "khaki-cloth"
    ],
-   "triangles": 1860,
-   "bytes": 74620,
-   "sha256": "98b56dc9cd03a97b756f5e79f2654ee2f89d050eba90a556a0a7caa759a66d50"
+   "triangles": 2500,
+   "bytes": 99344,
+   "sha256": "00d398ffa7b1b074710df87fe6b1a275932b3d97ece756409af0877136cd6faf"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -33,9 +33,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 28575,
-   "bytes": 1317300,
-   "sha256": "2e173d47bee6bba49fb2bdb3d686bf8c906cfbbb080317217fd8ad8ff9e542b4"
+   "triangles": 30543,
+   "bytes": 1397868,
+   "sha256": "1b3c789caea8d1ee08c131d7a1896cf8851784a9358ca645b259f6c6e05b3a74"
   },
   {
    "part": "sideroom.cell-floor",
@@ -75,9 +75,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 31621,
-   "bytes": 1942836,
-   "sha256": "e79e7f655d1ef0f96f7d1b2237ee1e1a64cab63d72d889dacc12344fa87ff4b6"
+   "triangles": 36841,
+   "bytes": 2434236,
+   "sha256": "4f7915551fd634af0db0a2aff1fac2c2e0b56d983de4d6c5060e663f2b7fad58"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -240,7 +240,7 @@
    ],
    "triangles": 23765,
    "bytes": 1051192,
-   "sha256": "f1edf0d4b5435cac3a277a5a8a8b3a5dbe1bcae6247f2e27e1b49a31fd70914b"
+   "sha256": "64ba0680c989569895b2f0706e4d123f70a380bd891c70566ef82ec3767e483b"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 47892,
-   "bytes": 2724472,
-   "sha256": "0d5ee255886bd9f35d53493badd93f4d5ac1f4a471c2bbe82581b1da62395391"
+   "triangles": 91560,
+   "bytes": 5281028,
+   "sha256": "a22747160b6771d664805aa0448788786c99fbad936626fe97cb94c1d01693e0"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 239156,
+ "triangles": 290652,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -328,10 +328,10 @@
     "ribs": 8
    },
    "folds": {
-    "sleeveL": 66,
-    "trouserL": 91,
-    "sleeveR": 96,
-    "trouserR": 98
+    "sleeveL": 106,
+    "trouserL": 145,
+    "sleeveR": 153,
+    "trouserR": 157
    },
    "rags": {
     "sleeveL": 6,

@@ -10,9 +10,9 @@
    "materials": [
     "khaki-cloth"
    ],
-   "triangles": 412,
-   "bytes": 19836,
-   "sha256": "4e2e1f5a1b7558da0684cc6eb2d5e28e25ee0c594efb5c311e3a6e9ede263af6"
+   "triangles": 492,
+   "bytes": 23200,
+   "sha256": "0b9f91dae2196719515362198a2347177fe6ec28b01c973bb6c47bb352a16e6f"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -33,9 +33,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 4987,
-   "bytes": 296984,
-   "sha256": "ffc155042c33b329d7c04e2cfac218ec85ce18e352eb398abe7024e7d648bec9"
+   "triangles": 5261,
+   "bytes": 309728,
+   "sha256": "56862af90c0f7a8eb4b1d39cccb71242f809aca1f94b2705d0cba397e15cc135"
   },
   {
    "part": "sideroom.cell-floor",
@@ -75,9 +75,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 4481,
-   "bytes": 282904,
-   "sha256": "8c8f4434d3668da86cbae251ccd1a2a899f7fb9595151b6f211afc9143da24e5"
+   "triangles": 4685,
+   "bytes": 292588,
+   "sha256": "329c1b8a878b50a00de3a835b1bdd4b5728207cb6f2270f129de86e208be32c1"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -261,13 +261,13 @@
     "spider-web"
    ],
    "triangles": 5260,
-   "bytes": 344896,
-   "sha256": "9b4d80cf3ef677517cda5ab98d87dac3b4d06d434fa9f173b62dc2786249cb15"
+   "bytes": 345256,
+   "sha256": "1e0dc117ea4bcbc2dca7ef1e30bff96205faa44933f8aa6d56c44841c9a38abe"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 36671,
+ "triangles": 37229,
  "dressing": [],
  "stone": {
   "solids": 19,
