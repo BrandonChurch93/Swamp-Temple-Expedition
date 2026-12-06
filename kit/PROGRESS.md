@@ -234,6 +234,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 5, 2026, 1:58 PM MT, the status of that minute: 38 working looks of the builders' mails of 12:03 to 1:16 PM MT, given to Brandon unopened as copies (under `out/work/share/`: `s1310/`, `s1315/`, `s1322/`; names in their manifests); no preview newer than Preview 04.
 - Dec 5, 2026, 4:01 PM MT, the status of that minute: four working looks of the builders' mails of 3:08 to 3:17 PM MT, opened by the lead, given to Brandon as copies (under `out/work/share/s1540/`); 31 further looks lie unopened; no preview newer than Preview 04.
 - Dec 5, 2026, 5:10 PM MT: working frames of the limit mails of 4:44, 4:47, 4:51 and 5:09 PM MT, copies under `out/work/share/s1705/`, for the status of this hour; unreviewed.
+- Dec 5, 2026, 5:20 PM MT: working frames of the limit mail of 5:11 PM MT (causeway and boardwalk take 95, crossing take 96), copies under `out/work/share/s1705/`; unreviewed.
 
 ## Clock
 
@@ -2404,6 +2405,8 @@ none
 - Dec 5, 2026, 5:10 PM MT: compaction, the three-hundred-and-twenty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, a log line, commit, push, a note written; side UNKNOWN.
 - Dec 5, 2026, 5:10 PM MT: `hands_builder`, 5:09 PM MT, limit mail: head `ae547c30`, idol ninth pass; NO FOUR, red by hands-on-desk alone (STATED); three asks owed.
 - Dec 5, 2026, 5:11 PM MT: Note n3044, 5:11 PM MT, to the ten builders, limit 6:55 PM MT: perform's asks answered, four builders' asks to follow; the lead's four looks passed on; n3042 stands.
+- Dec 5, 2026, 5:20 PM MT: compaction, the three-hundred-and-twenty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, note sent to builders, commits pushed, stills attached; side UNKNOWN.
+- Dec 5, 2026, 5:20 PM MT: `scenes_near_builder`, 5:11 PM MT, limit mail: head `d172cda2` green but one red, green alone; head now `47c9e8ba`; three asks owed (STATED).
 
 ## From planning (Dec 1, 2026)
 
