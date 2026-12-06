@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:35 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:46 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:46 AM MT, Dec 6: heartbeat: my four still run on the tip with take 30 (the four have not run on this commit)
+
+- My four run alone on `d7dc22a5060f32fbf01bbf9340430f27217630e5` since 6:31:21 AM MT; tsc and the build ended with exit 0, the tests run and should end near 6:57 AM MT. The next entry names their printed ends. Beside them: text and small reads alone.
+- MEASURED by reading the bake's script (no run): where the nose closes, the first ring behind the tip's disc lies 0.0013 of the length behind it, and the lower jaw begins 0.02 of the head's length behind its own tip, where the section has closed only to 0.72 of itself. So the lower jaw ends in a facet nearly three quarters of its section: that is the pale bare patch under the snout's tip in take 30's pair. The trial after the four begins both ends from a disc of about a tenth and lets them close as a dome.
+- Main moved to `34096154f68be0956e810d4627c7fc369d3bda49` by the kit's text alone (`kit/PROGRESS.md`, `kit/CLOCK.json`: MEASURED by the diff's list); it is merged under this entry. The four that run are on `d7dc22a5`, which holds main `51311284`.
 ## 6:35 AM MT, Dec 6: heartbeat: my four run on the tip with take 30; the report for 6:55 AM is on the report branch (the four have not run on this commit)
 
 - My four run alone on `d7dc22a5060f32fbf01bbf9340430f27217630e5` (the alligator's take 30 `541252cf` with entry 149) since 6:31:21 AM MT; tsc and the build have ended with exit 0, the tests run. Beside them: text and small reads alone.
