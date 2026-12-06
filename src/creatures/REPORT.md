@@ -1,8 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:03 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:21 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 6:21 PM MT, Dec 5: in scratch, the longer legs move no tick of the performer's whole take; the pose alone moves it (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit. Nothing of what follows is on this branch; it lies in scratch (the lead's note n3044). The bake branch holds trial 11's shares of the body as a working take (cf11126a, the script's numbers alone, no config).
+
+MEASURED in the scratch tree, one run at a time, nothing beside it:
+- Trial 11's numbers on the stepped-down pose (`legSpanM` 2.8, bones of 1.1 and 1.15, pitch 55, lift 0.34): the rig's test all 31 green; `tests/creatures/whole-take.test.ts` green (23 passed, 358.66 s): the take has 38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4. That is the count and the sum the stepped-down pose gives with the config's legs. The performer's own test `src/perform/whole.test.ts` is green with it (48 passed, 345.00 s): at each of the four strikes the spider's body and its eyes stand in his frame at 30 of 30 ticks.
+- The same legs alone on the rig's own pose (pitch 35, lift 0.3 and the raised feet as the config has them): the rig's test all 31 green; the whole-take test green (23 passed, 355.80 s): 38,788 ticks, sum ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696, the count and sum of this branch's heads. So the longer legs by themselves move no tick of the take; the move is the pose's alone.
+- SEEN, trial 11 on the lift of 0.34 beside S08 (the fight, tick 512, film tier; not mailed yet): the jaws and pale fangs are read, but the body sits near the floor again and the raised pair stands in a lower V; less near to S08 than at a lift of 0.7.
+- Running now: the stills of trial 11's body and legs on the rig's own pose, then the performer's test with them. UNKNOWN until they end.
+
+The leg numbers are keys of the config and the lead's to take (note n2900, point 6); none is changed on this branch.
 
 ## 6:03 PM MT, Dec 5: in scratch, a face and thin long legs (trial 11), at two lifts; slip 124 (the four have not run on this commit)
 
