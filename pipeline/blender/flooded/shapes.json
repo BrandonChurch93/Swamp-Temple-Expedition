@@ -718,7 +718,12 @@
      "scaleM": 0.045,
      "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. MEASURED from the baked set, the near head: 0.864 to 1.923, 1.181 on the mean (the pale patches lift the mean). A grey working look does not show it; the page's still does.",
      "take26Note": "Take 26 (Dec 6, 2026; gap 2 of the page's still of take 25 beside S09: `the near head is near black with a few pale flecks, where S09's is pale grey, pitted and streaked`): `base` 1.0 to 2.4, `blotch` 0.7 to 0.5. The look's sheet for this stone is very dark on the page (its colour is the look's line; the fallen heads of the causeway, which it was made for, were called too pale by the lead on Dec 5, 4:01 PM MT, and S09's wall heads are pale); the maker's tone lifts this room's two wall heads toward S09 without a word of the look's changed. A step of walk_builder's own on n3045, point 2, named in the report; it is taken back by setting `base` to 1.",
-     "take31Note": "Take 31 (Dec 6, 2026; gap 1 of the page's still of take 30 beside S09: `the stone is one grey-green with a few white dots`, where S09's is `mottled with pale lichen`): the pale patches stronger and sharper at their edge (`blotch` 0.15 to 0.4, `blotchEdge01` 0.25 to 0.1)."
+     "take31Note": "Take 31 (Dec 6, 2026; gap 1 of the page's still of take 30 beside S09: `the stone is one grey-green with a few white dots`, where S09's is `mottled with pale lichen`): the pale patches stronger and sharper at their edge (`blotch` 0.15 to 0.4, `blotchEdge01` 0.25 to 0.1).",
+     "crust": {
+      "from01": 0.1,
+      "over01": 0.5,
+      "by01": 0.2
+     }
     },
     "browTall01": 0.1,
     "cheek01": 0.1,
