@@ -214,7 +214,7 @@
     "bumpSink01": 0.3,
     "bumpRise01": 1.0,
     "browAhead01": 0.0,
-    "browLong01": 0.14,
+    "browLong01": 0.10,
     "browWide01": 0.22,
     "browTall01": 0.1,
     "tableRound": 2.6,
@@ -582,13 +582,13 @@
     "narrow01": 0.94,
     "from01": 0.02,
     "rings": 18,
-    "teeth": 20,
+    "teeth": 13,
     "teethFrom01": 0.05,
     "teethTo01": 0.8,
     "teethOut01": 1.0,
-    "toothTall01": 0.05,
+    "toothTall01": 0.042,
     "toothBackTall01": 0.4,
-    "toothWide01": 0.028,
+    "toothWide01": 0.022,
     "toothInside01": 0.2,
     "lowerToothTall01": 0.7,
     "mouthBack01": 0.62,
@@ -601,13 +601,13 @@
     "wallNote": "The lead's note of Dec 3, 2026, 9:32 PM MT, head (c): the dark flap at the corner of the mouth. Before the hinge the skin under the line of the mouth is the skull's floor, from the hinge on the whole throat; the wall between the two leaned across one ring of the neck and showed from the side. Now a ring of the skin stands wallBefore01 of the length before the hinge and one on the hinge, so the wall is upright, behind the jaw's end. The builder's number.",
     "narrowEase": 3.0,
     "narrowEaseNote": "The jaw's narrowing (narrow01) holds at the nose and eases out to none at the hinge, by this power of the share of the way: no step where the jaw ends against the neck. The builder's starting number.",
-    "toothGaps01": 0.15,
-    "toothDiffer01": 0.55,
+    "toothGaps01": 0.38,
+    "toothDiffer01": 0.75,
     "toothMix": [
       5,
       9
     ],
-    "toothNote": "The lead's note of Dec 3, 2026, 3:50 PM MT: the sheet shows few and uneven teeth, not an even row. toothGaps01 of the places of a row stand empty and each tooth is up to toothDiffer01 shorter than its place gives; which, by the share of scutes.mix with the two numbers of toothMix (the same at every run; no dice are thrown). The builder's starting numbers, by eye beside the sheet.",
+    "toothNote": "The lead's note of Dec 3, 2026, 3:50 PM MT: the sheet shows few and uneven teeth, not an even row. toothGaps01 of the places of a row stand empty and each tooth is up to toothDiffer01 shorter than its place gives; which, by the share of scutes.mix with the two numbers of toothMix (the same at every run; no dice are thrown). The builder's starting numbers, by eye beside the sheet. Take 27 (Dec 6, 2026, 3:48 AM MT, by the pair beside T-F): teeth 13 (was 20), toothGaps01 0.38 (was 0.15), toothDiffer01 0.75 (was 0.55), toothTall01 0.042 (was 0.05) and toothWide01 0.022 (was 0.028): the row read as an even white saw in a dark slit, where the sheet shows a few small teeth along a pale lip. With it head.browLong01 0.10 (was 0.14): the ridge ran too far forward along the snout.",
     "mouthWave": {
       "tall01": 0.13,
       "waves": 1.5,
@@ -769,8 +769,9 @@
     ],
     "flecks": {
       "from01": 0.45,
-      "share01": 0.03,
-      "least01": 0.4,
+      "share01": 0.012,
+      "least01": 0.15,
+      "most01": 0.55,
       "driftShift": 1.3,
       "mix": [
         127.1,
@@ -787,7 +788,7 @@
         "claw"
       ]
     },
-    "flecksNote": "The green flecks of T-F (the lead, Dec 3, 2026, 9:48 PM MT, point 2: by red of COLOR_0, 0 on the hide, up to 1 in the flecks; look_builder, 9:41 PM MT: red adds moss). A point is a fleck where a share that is its own (mix, no dice) falls under share01 times twice the drift at its place (the wet's waves, begun driftShift on), so the flecks lie in drifts; its red is from least01 to 1. Only on points that lie higher than from01 of the body's height at their place: the back, the head's top, the upper flank. None on a tooth or an eye. The builder's starting numbers, by eye beside T-F.",
+    "flecksNote": "The green flecks of T-F (the lead, Dec 3, 2026, 9:48 PM MT, point 2: by red of COLOR_0, 0 on the hide, up to 1 in the flecks; look_builder, 9:41 PM MT: red adds moss). A point is a fleck where a share that is its own (mix, no dice) falls under share01 times twice the drift at its place (the wet's waves, begun driftShift on), so the flecks lie in drifts; its red is from least01 to 1. Only on points that lie higher than from01 of the body's height at their place: the back, the head's top, the upper flank. None on a tooth or an eye. The builder's starting numbers, by eye beside T-F. Take 27 (Dec 6, 2026, 3:48 AM MT, by the pair beside T-F): share01 0.012 (was 0.03), least01 0.15 (was 0.4) and most01 0.55 (new; absent it is 1, as before): a point's red is from least01 to most01. The flecks stood as large lime bars on the plates and the flank, each as large as its faces; the sheet has a few small dull specks.",
     "back": {
       "scale": 2.6,
       "shift": 2.1,

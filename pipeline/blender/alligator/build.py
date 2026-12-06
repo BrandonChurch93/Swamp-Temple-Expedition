@@ -240,7 +240,7 @@ def fleck_of(p, tag):
     h = math.sin(p[0] * F['mix'][0] + p[1] * F['mix'][1] + p[2] * F['mix'][2]) * F['mix'][3]
     h -= math.floor(h)
     share = F['share01'] * 2 * drift
-    return 0.0 if h >= share else lerp(F['least01'], 1.0, h / share)
+    return 0.0 if h >= share else lerp(F['least01'], F.get('most01', 1.0), h / share)
 
 def wet_of(p):
     """How wet the hide is at a point, for the green of the look's masks: patches, the same at every run."""
