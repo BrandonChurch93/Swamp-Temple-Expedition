@@ -248,7 +248,9 @@
    "steps": 10,
    "sides": 5
   },
-  "foam": {"count": 60, "radiusM": [0.3, 0.9], "heightM": [0.18, 0.6], "alongM": 1.2, "rings": 7, "around": 18, "rough01": 0.3, "roughScale": 1.6, "masks": [0.0, 0.0, 1.0]},
+  "foam": {"count": 46, "radiusM": [0.3, 0.8], "heightM": [0.08, 0.26], "alongM": 1.2, "rings": 5, "around": 14, "rough01": 0.3, "roughScale": 1.6, "masks": [0.0, 0.0, 1.0]},
+  "splash": {"count": 120, "upMps": [1.5, 4.2], "outMps": [0.3, 1.8], "radiusM": [0.015, 0.045], "ofRise01": [0.9, 1.6], "tip01": 0.3, "tipPower": 1.0, "alongM": 1.0, "steps": 10, "sides": 5},
+  "take16Note": "Take 16 of the torrents (written 10:55 PM MT, Dec 5, 2026, before its bake; why: seen by the builder beside S13, take 14's mounds of foam were peaked like heaps of sand and take 15's rounder ones read as smooth dunes a metre high; neither was handed in. A mound as one solid is the wrong shape for S13's torn water, which is thrown up in tongues where it lands). foam: low froth again, lower than take 13's (46 pads, 0.08 to 0.26 m high, 5 rings of 14, rough01 0.3, roughScale 1.6). splash, new (pipeline/blender/roots/build.py, build_torrents): `count` tongues a fall, thrown up from where it lands at upMps and outward at outMps in any direction, each a gout radiusM thick at its foot that thins to tip01 of that (by tipPower) and is drawn over ofRise01 of its rise; alongM as the foam's; steps along and sides around; from its own seed, so that no other number of the torrents moves. The build's own starting numbers; metres and metres a second; nothing here is judged. Seen at 11:39 PM MT in a scratch look beside S13 with 46 tongues 0.05 to 0.13 m thick: they stood as broad pale blades, like shards of paper, nothing like thrown water. Now 120 thin strands (0.015 to 0.045 m), drawn past the top of their rise so that they arch over and fall (ofRise01 0.9 to 1.6), blunt at the tip (tip01 0.3).",
   "rag": {
    "edgeM": 0.55,
    "along": 5.0,
@@ -256,7 +258,7 @@
    "lumps": 9.0,
    "lumpsAlong": 6.0
   },
-  "spray": {"offTheSheet": 1100, "fromS": 0.2, "offM": 0.3, "beside": 0.95, "atTheFoot": 1800, "upMps": [1.2, 4.2], "outMps": 1.1, "radiusM": [0.002, 0.005], "longer": 14},
+  "spray": {"offTheSheet": 1100, "fromS": 0.2, "offM": 0.3, "beside": 0.95, "atTheFoot": 2600, "upMps": [1.2, 4.2], "outMps": 1.1, "radiusM": [0.002, 0.005], "longer": 14},
   "frothNotHandedIn": {
    "onTheSheet": 44,
    "fromS": 0.4,

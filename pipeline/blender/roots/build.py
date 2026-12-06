@@ -46,6 +46,7 @@ class Shape:
 OPEN = (0.0, 0.0, 1.0)  # the look's masks of a corner where no moss and no wet gather and the skin lies open (src/core/draw.ts: red moss, green wet, blue open)
 PAVING = []  # each stone of the paving as laid, (lo, hi): what lies on the floor lies on its stone
 PARTS = {}  # part id -> material name -> Shape
+RUINED = {}  # the heart's take 21: of each wall whose top is broken away (stone.wall.ruin), the stones left out, as (least along the wall, most along it, the top that is left there), in the wall's own square frame: what grows on the wall's top lies on what is left (build_wall_growth)
 RIM_STONES = []  # the stones of a rim laid round, as (lo, hi) of each as it is laid: the roots through that hole hang clear of them (build_hole_roots)
 NODES = {}  # a node of a file in pieces, by its key "<part>#<piece>@<node>": its name in the file, where it rests (p; q as a turn), the point its shapes are built about (pivot), how it moves
 STOUT_STARTS = []  # where each stout root of the wall growth begins, and how thick: the roof tree's roots over the top come down to these (build_top_roots)
@@ -320,6 +321,21 @@ def build():
                 if (b_lo[a] + b_hi[a]) / 2 >= s['centre'][a]: n_hi[a] = min(b_hi[a], s['centre'][a] + reach)
                 else: n_lo[a] = max(b_lo[a], s['centre'][a] - reach)
                 if n_hi[a] - n_lo[a] > 0: boxes.append((n_lo, n_hi))
+        # The heart's take 21: a wall's top broken away (stone.wall.ruin; S12's wall ends in a broken line, no ruled one). A stone of the uppermost `courses` courses is left out
+        # where a noise over the ground (scaleM, seed), read at the stone's middle as it stands turned, passes the course's mark (`from`, one mark for each course from the top), and
+        # every stone that lies on it is left out too: no stone hangs. The runs `oneCourse` names lose stones of the top course alone. A stone left out is still drawn from the
+        # wall's seed, and not kept, so that every other stone stays the stone it was. The solid of the layout keeps its box (n2690): only what is drawn of it ends lower.
+        RU = K.get('ruin') if kind == 'wall' and K.get('ruin') and re.search(K['ruin']['match'], s['name']) else None; gone = set(); ruin_y = None
+        if RU:
+            tops = sorted({b[1][1] for b in boxes}, reverse=True)[:1 if re.search(RU['oneCourse'], s['name']) else RU['courses']]
+            def depth_at(b):
+                m = turned([(b[0][a] + b[1][a]) / 2 for a in range(3)], s['centre'], s.get('turn_y_deg', 0)); n = noise.noise(Vector((m[0] / RU['scaleM'], RU['seed'], m[2] / RU['scaleM'])))
+                return sum(1 for t in RU['from'] if n > t)
+            for d, top in enumerate(tops):
+                for b in boxes:
+                    if abs(b[1][1] - top) > 1e-6 or depth_at(b) <= d: continue
+                    if all(tuple(o[0]) in gone for o in boxes if abs(o[0][1] - top) < 1e-6 and o[0][run] < b[1][run] - 1e-6 and o[1][run] > b[0][run] + 1e-6): gone.add(tuple(b[0])); RUINED.setdefault(s['name'], []).append((b[0][run] - s['centre'][run], b[1][run] - s['centre'][run], b[0][1]))
+            ruin_y = min(b[0][1] for b in boxes if abs(b[1][1] - tops[-1]) < 1e-6)   # the core ends under the lowest course that may be broken away; each stone kept above it has its own back
         for b_lo, b_hi in boxes:
             if min(b_hi[a] - b_lo[a] for a in range(3)) < K.get('sliverM', ST['sliverM']): continue
             j = rng.uniform(*K.get('jointM', ST['jointM'])) / 2; proud = rng.uniform(*K.get('proudM', ST['proudM']))
@@ -350,7 +366,15 @@ def build():
                 faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'axis': 0, 'sgn': inner, 'centre': [0.0, AREA['floor_y'] + RG['centreUpM'], s['centre'][2]]}
             if K.get('flutes'): faces['flute'] = {**K['flutes'], 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # the heart's fluted pier: grooves down its four faces, counted from the solid's own middle
             if K.get('brokenTop') and b_hi[1] >= hi[1] - 1e-6: faces['broke'] = {**K['brokenTop'], 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # and its uppermost stone broken off on a slant
+            if tuple(b_lo) in gone: block(Shape(), l2, h2, rng, of=K, **faces); facts['blocks'] += 1; facts['ruinGone'] = facts.get('ruinGone', 0) + 1; continue   # left out: drawn from the seed as before and not kept
             block(sh, l2, h2, rng, of=K, **faces); facts['blocks'] += 1
+            if RU and b_lo[1] >= ruin_y - 1e-6:   # a stone kept in a course that may be broken away: its own back, the same stone deep in the joints, shut toward a stone that is kept and short of one that is left out
+                bl, bh = list(b_lo), list(b_hi); bl[thin] += ST['backM']; bh[thin] -= ST['backM']; bh[1] -= RU['backInM']
+                for at_end, end in ((b_lo[run] - 1e-3, 0), (b_hi[run] + 1e-3, 1)):
+                    nb = [o for o in boxes if abs(o[0][1] - b_lo[1]) < 1e-6 and o[0][run] <= at_end <= o[1][run]]; inset = ST['backM'] if not nb else RU['backInM'] if tuple(nb[0][0]) in gone else 0.0
+                    if end: bh[run] -= inset
+                    else: bl[run] += inset
+                if all(bh[a] > bl[a] for a in range(3)): plain(sh, bl, bh, ST['behind']['masks'])
             if kind == 'floor': PAVING.append((l2, h2)); facts['paving'] = facts.get('paving', 0) + 1
             grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks'] + shift}"))
         if kind == 'floor' and 'seedStones' in ST['floor']: shift += ST['floor']['seedStones'] - (facts['blocks'] - before)
@@ -360,6 +384,7 @@ def build():
         for c_lo, c_hi in core:
             l2 = [c_lo[a] + ST['backM'] for a in range(3)]; h2 = [c_hi[a] - ST['backM'] for a in range(3)]
             if K.get('brokenTop'): h2[1] -= K['brokenTop']['deepM'] + K['brokenTop']['keepM']   # under a broken top the core ends below the break, so that it does not stand through it
+            if RU: h2[1] = min(h2[1], ruin_y - RU['backInM'])   # under a wall's broken top the core ends under the lowest course that may be left out
             if round_r is not None:   # under a round floor's stones: a round of the same stone, its top where a box's core would have it
                 n = ST.get('roundSides', 32); r = round_r - ST['backM']; top = h2[1]; ring = [(s['centre'][0] + r * math.cos(2 * math.pi * k / n), top, s['centre'][2] - r * math.sin(2 * math.pi * k / n)) for k in range(n)]
                 if top > l2[1]: sh.add(ring + [(s['centre'][0], top, s['centre'][2])], [[k, (k + 1) % n, n] for k in range(n)], [(v[0], v[2]) for v in ring] + [(s['centre'][0], s['centre'][2])], [tuple(ST['behind']['masks'])] * (n + 1))
@@ -1612,12 +1637,14 @@ def build_wall_growth():
         if cr[1] < 0: al = (-al[0], 0.0, -al[2])                                                                         # along x toward = up: the pads' faces turn outward
         top = c[1] + half[1]; up = (0.0, 1.0, 0.0)
         def at(u, y, out): return [c[0] + al[0] * u + th[0] * (half[2] + out), y, c[2] + al[2] * u + th[2] * (half[2] + out)]
+        # The heart's take 21: where the wall's top is broken away (RUINED, written by build), a pad and a root's start lie on the top that is left there, not in the air over it. A wall whose top is whole: as before.
+        def top_of(u, top0=top, ru=RUINED.get(name, ()), sx=-1 if cr[1] < 0 else 1): return min([t for a_lo, a_hi, t in ru if a_lo <= sx * u <= a_hi], default=top0)
         for _ in range(int(M['topPerM'] * s['size'][0] + rng.random())):                                                # on the top, at its inner edge
-            r = rng.uniform(*M['radiusM']); pad(at(rng.uniform(-half[0] + r, half[0] - r), top - r * 0.1, -rng.uniform(0.0, M['backM'])), up, th, al, r)
+            r = rng.uniform(*M['radiusM']); u_p = rng.uniform(-half[0] + r, half[0] - r); pad(at(u_p, top_of(u_p) - r * 0.1, -rng.uniform(0.0, M['backM'])), up, th, al, r)
         for _ in range(int(M['facePerM'] * s['size'][0] + rng.random())):                                               # on the face below the edge, fewer further down
-            r = rng.uniform(*M['radiusM']) * M['face01']; d = M['downM'] * rng.random() ** M['downPower']; pad(at(rng.uniform(-half[0] + r, half[0] - r), top - d, -r * 0.1), th, al, up, r)
+            r = rng.uniform(*M['radiusM']) * M['face01']; d = M['downM'] * rng.random() ** M['downPower']; u_p = rng.uniform(-half[0] + r, half[0] - r); pad(at(u_p, top_of(u_p) - d, -r * 0.1), th, al, up, r)
         for _ in range(rng.randint(*R['count'])):
-            r0 = rng.uniform(*R['radiusM']); u0 = rng.uniform(-half[0] + R['insideM'], half[0] - R['insideM']); sv = rng.uniform(0, 1000); back = rng.uniform(*R['fromBackM']); drift = rng.uniform(-R['driftM'], R['driftM'])
+            r0 = rng.uniform(*R['radiusM']); u0 = rng.uniform(-half[0] + R['insideM'], half[0] - R['insideM']); sv = rng.uniform(0, 1000); back = rng.uniform(*R['fromBackM']); drift = rng.uniform(-R['driftM'], R['driftM']); top = top_of(u0)
             base = c[1] - half[1] if K.get('footOf') == 'wall' else foot                                               # a stepped front: a root ends on the step its own tier stands on, not at the floor
             end = base if rng.random() < R['toFloor01'] else base + rng.uniform(*R['endsUpM']); lift = r0 * R['proud01']; pts, radii, face = [], [], []
             on = None; tip = R['tip01']
@@ -1748,7 +1775,7 @@ def build_wall_growth():
                     e_lo, e_hi = (e_lo - E['overM'], e_hi) if sgn < 0 else (e_lo, e_hi + E['overM'])
                 ne = max(3, round(length / G['stepM'])); ep, er = [], []; w0 = noise.noise(Vector((sve, 0.0, 1.3)))
                 for i in range(ne + 1):
-                    t = i / ne; r = re * lerp(1.0, E['tip01'], t); a = a1 + side * t + (noise.noise(Vector((sve, length * t / G['windScaleM'], 1.3))) - w0) * G['windM']
+                    t = i / ne; r = re * lerp(1.0, E['tip01'], t); a = a1 + side * t ** E.get('power', 1) + (noise.noise(Vector((sve, length * t / E.get('windScaleM', G['windScaleM']), 1.3))) - w0) * E.get('windM', G['windM'])   # the gate's take 23: an end may sweep to its side by a power of its way (ends.power) and wind by its own numbers (ends.windM, ends.windScaleM); without the keys as before
                     if over is not None: a = max(e_lo, min(e_hi, a))
                     out = min(o1 + length * t * E['out01'], far - r); ep.append([O[0] + Lw[0] * a + Tw[0] * out, rows[-1][3] + r * G['proud01'], O[2] + Lw[2] * a + Tw[2] * out]); er.append(r)
                 if every > 1: keep = sorted(set(range(0, len(ep), every)) | {len(ep) - 1}); ep = [ep[i] for i in keep]; er = [er[i] for i in keep]
@@ -2599,6 +2626,23 @@ def build_torrents():
                 r, h = fr.uniform(*FR['floorRadiusM']), fr.uniform(*FR['floorHeightM']); x = foot_x + d * fr.uniform(-0.3, FR['reachM']); z = z0 + fr.uniform(-1, 1) * foot_half * FR['wider']
                 x = mid - d * max(K['wayClearM'] + r * (1 + FR['rough01']), (mid - x) * d)
                 lump(Vector((x, floor, z)), r, h, Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))
+        SL = K.get('splash')
+        if SL:                                                                                                            # splashes: tongues of water thrown up and out where the fall lands, each a tapering gout on its own arc, drawn from its own seed (an absent key: none, and every other number of the torrents stays)
+            sr = rng_for('torrents-splash:' + E['wall']); S = max(3, SL['sides'] // coarse); steps = max(3, SL['steps'] // coarse)
+            for j in range(SL['count']):
+                vy, a, vo, r0, share = sr.uniform(*SL['upMps']), sr.uniform(0, 2 * math.pi), sr.uniform(*SL['outMps']), sr.uniform(*SL['radiusM']), sr.uniform(*SL['ofRise01'])
+                p0 = Vector((foot_x + d * sr.uniform(-SL['alongM'], SL['alongM']), floor, z0 + sr.uniform(-1, 1) * foot_half)); vel = Vector((vo * math.cos(a), vy, vo * math.sin(a))); tj = vy / g * share; rings, tot = [], 0.0
+                for i in range(steps + 1):
+                    tau = tj * i / steps; c = p0 + vel * tau + Vector((0, -0.5 * g * tau * tau, 0)); t = (vel + Vector((0, -g * tau, 0))).normalized(); r = r0 * lerp(1.0, SL['tip01'], (i / steps) ** SL['tipPower'])
+                    if (c.x - face) * d <= r0: c.x = face + d * r0                                                        # never into the wall it came through
+                    c.x = mid - d * max(K['wayClearM'] + r0, (mid - c.x) * d)                                             # and never nearer the walker's way than the torrents may come
+                    e1 = t.cross(Vector((0, 0, 1))); e1 = e1.normalized() if e1.length > 1e-6 else Vector((1, 0, 0)); e2 = t.cross(e1)
+                    if rings: tot += (c - rings[-1][0]).length
+                    rings.append((c, [c + (e1 * math.cos(2 * math.pi * q / S) + e2 * math.sin(2 * math.pi * q / S)) * r for q in range(S)], tot))
+                P = [tuple(q) for _, ring, _ in rings for q in ring]; UV = [(q / S, tot / K['tileM']) for _, ring, tot in rings for q in range(len(ring))]
+                for q in P: nearest = min(nearest, off_way(q[0], q[2]))
+                F = [faced(P, [i * S + q, i * S + (q + 1) % S, (i + 1) * S + (q + 1) % S, (i + 1) * S + q], Vector(P[i * S + q]) + Vector(P[i * S + (q + 1) % S]) - 2 * rings[i][0]) for i in range(steps) for q in range(S)]
+                lay(foam, P, F, UV, [fm] * len(P), 1.0); facts['splashes'] = facts.get('splashes', 0) + 1
         facts['each'].append({'wall': E['wall'], 'through': E.get('through'), 'into': d, 'atZ': round(z0, 3), 'fromY': [round(y_lo, 3), round(y_hi, 3)], 'widthM': round(w0, 3), 'outMps': round(v, 3), 'fallS': round(T, 3), 'footX': round(foot_x, 3), 'footHalfM': round(foot_half, 3)})
     facts['nearestToTheWayM'] = round(nearest, 3); facts['clearOfTheBodyM'] = round(nearest - body, 3)
     DRESSING.append({'part': part, 'name': K['name'], 'at': K['each'][0]['wall'], 'area': str(K['area']), 'clearOf': K['clearOf']})
