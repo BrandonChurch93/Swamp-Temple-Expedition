@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:37 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:47 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:47 AM MT, Dec 6: my four green alone on the tip with the spider's ninth take (`89ea59da`) (the four have not run on this commit)
+
+- GREEN by my four, run alone on `89ea59da171afaafe3f22ce8c5b805a69b0e16af`, 3:20:51 to 3:46:54 AM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.67s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1504.42s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top and main's kit text (`a3d64f92`, and `85dade2f` merged under this entry); the four have not run on it. `89ea59da` holds the spider's ninth take (`d8ffb492`: the guard hairs stand off the legs and the body), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), and the alligator's take 26. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head.
+- The work disk stood at 659 MB free after the four; I cleared the test builds under `out/work/` of my tree (a test run makes them again): 2,024 MB after.
+- Slip 157 (about 3:43 AM MT): after a cut of my memory I made one poll of the wait on the four's status before the reread; nothing was read from it, nothing was edited, run, committed, pushed, mailed or viewed. The reread was done at 3:46 AM MT.
+- Now, in scratch on the bake tree (nothing pushed): trial 27 of the alligator's head beside T-F: fewer and less even teeth, a shorter brow ridge, the moss in fewer and fainter flecks.
 ## 3:37 AM MT, Dec 6: my four run alone on `89ea59da` (the spider's ninth take); next the alligator's teeth, brow and moss (the four have not run on this commit)
 
 - My four run alone on `89ea59da171afaafe3f22ce8c5b805a69b0e16af` since 3:20:51 AM MT (tsc exit 0 and build exit 0 so far, MEASURED; the tests run). Nothing runs beside them; their ends follow in the next entry.
