@@ -1066,8 +1066,8 @@
     "upM": 0.105,
     "turnDeg": 50,
     "cuts": [
-     56,
-     72
+     72,
+     96
     ],
     "roughCuts": [
      18,
@@ -1156,7 +1156,8 @@
       0.24,
       0.09
      ]
-    ]
+    ],
+    "dark01": 0.85
    },
    "take11Note": "Take 11 (the lead's note n2940, point 5, the side room toward S11; gap 3 of the still of take 9: `stiff with one knee raised`): his left knee lower (0.3 to 0.17 over the floor) and that leg stretched a little farther, so that both legs lie nearly flat toward the slab, as S11 has them.",
    "take13Note": "Take 13 (the lead's note n3030, A; the still of take 12 beside S11: `a smooth stiff doll, bolt upright`): he slumps, as S11 has him: the chest lower and out from the wall, a little toward his left; the shoulders lower and rolled forward; the head sunk forward on its neck and tipped down. Joints and `skullLean` only. By eye.",
@@ -1420,7 +1421,7 @@
     "seed": 11
    },
    "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's still of take 30 beside S11, by eye: `the bones are one clean cream as if of plastic, where S11's are a yellowed ivory stained brown; the jacket and trousers are a pale cream sack in the beam, where S11's are a dull olive khaki with dark stains at the knee and the breast`): `boneStain` and `clothStain`, the maker's tone (`_TONE`, which the look reads: `src/world/surfaces.ts`, `toneOf`) by a rule of the place: `base` all over, down to `base` times `dark` inside stains `scaleM` wide (they begin where a noise passes `from01` and are full `edge01` further). Two optional keys of the bake's code (`stained`). A step of my own that can be taken back: remove the two keys and bake again. No line of the look is changed; the bedroll, a file of its own, keeps the sheet's own colour.",
-   "take33Note": "Take 33 (Dec 6, 2026; the lead's note n3045, point 1; gap 1 of the page's still of take 32 beside S11, held near: `a bare pale figure of bone and tan cloth with no jacket to be told`; the skull `a smooth pale egg high on a ball of a neck`): the cloth darker by its tone (`clothStain.base` 0.74 to 0.5), the bottoms of the jacket's folds and of the limbs' creases darker by the look's blue mask (`body.folds.dark01`, `folds.creases.dark01`, two new optional keys); the skull lower on its neck and more upright (`skull.upM`, `skullLean`), its eyes' hollows larger and rounder, its nose's hollow larger. The bedroll and the hat, one file: the bedroll stained as the cloth is (`things.bedroll.stain`, a new optional key), the hat a little darker than it. Each is taken back by setting it to what it was."
+   "take33Note": "Take 33 (Dec 6, 2026, by toned working looks in the modelling program from S11's eye, whole and narrowed to the skull; rounds a to d; for the gap lines of take 32's still: `his skull is a smooth pale egg with slanted sockets and a wide grin, high on a ball neck`, `the jacket is a pale khaki sack`, `the bedroll is pale cream where S11's is dark olive`, `the hat is a low pale disc`): the skull lower on its neck and leaning less forward (`upM` 0.14 to 0.105, `skullLean` z 0.6 to 0.25), its eyes' hollows rounder, larger and deeper (`eyeAt`, `eyeWide` 0.27, `eye01` 0.5), the nose's hollow wider (`noseWide`, `nose01` 0.34), finer cuts (72 by 96), and `dark01` 0.85: the maker's tone falls with the skin's openness, so that the hollows are dark holes; the bones darker (`boneStain.base` 0.72 to 0.6); the cloth darker (`clothStain.base` 0.74 to 0.5) with its folds' and creases' dark by the mask (`dark01` 0.6); the bedroll a dark stained cloth (`bedroll.stain`); the hat darker again (`tone` 0.8 to 0.5). Still wrong in the last look beside S11: the skull is a tall smooth egg without cheekbones or a jaw of its own, its teeth one even row of pegs; the jacket has no collar, lapels or pocket; the webs are hard lines."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {

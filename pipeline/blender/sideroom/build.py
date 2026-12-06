@@ -345,7 +345,9 @@ def things():
                 else: F_.append([ring(i) + j, ring(i + 1) + j, ring(i + 1) + j1, ring(i) + j1])
         a_, b_, c_ = (V[k] for k in F_[nm][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3)))
         if sum(nrm[k] * (a_[k] - c[k]) for k in range(3)) < 0: F_ = [q[::-1] for q in F_]   # wound so that it looks outward
-        bone.add(V, F_, UV, M); facts['skull'] = {'cuts': [nl, nm], 'radiusM': R}
+        if 'dark01' in SK: bone.add(V, F_, UV, M, [(bone.tone_at(v) if bone.tone_at else 1.0) * (1.0 - SK['dark01'] * (1.0 - m[2])) for v, m in zip(V, M)])   # take 33 (S11): the hollows of the eyes and the nose are dark holes: the maker's tone falls with the skin's openness, point by point
+        else: bone.add(V, F_, UV, M)
+        facts['skull'] = {'cuts': [nl, nm], 'radiusM': R}
         TE = SK.get('teeth')
         if TE:   # take 17: the teeth, each a peg of its own on the bone, an upper row and a lower one with the dark line of the bite between them
             def on(y, ph, proud):
