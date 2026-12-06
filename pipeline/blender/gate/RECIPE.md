@@ -279,3 +279,11 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The roof tree's stout roots over the temple top, remade (Dec 6, 2026, 2:07 PM MT)
 
 - Take 15 (the lead's note n3047 of Dec 6, 2026, line 1): the roots over the temple top carry the same bark in the shape as the stout roots of the front, in longer steps and wider plates (topRoots.barkOver), without the pointed end. On `agent/scenes-far-bake` at `9c389b32`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The gate's growth, take 40 (Dec 6, 2026, 4:20 PM MT)
+
+- The great root of each jamb is made as thick as a trunk against its limbs (the lead's note n3047 of Dec 6, 2026, line 1, again; seen beside S05 after take 38: the roots stood as many tubes of nearly one width side by side, where S05 has one great root down each jamb, about three times as wide as the limbs it parts into): the right jamb's root 0.2 to 0.25 m in radius (0.13 to 0.17 before), its limbs 0.34 to 0.62 of it (0.6 to 0.95) and its ends 0.55 (0.8); of the left jamb's two roots one may be 0.2 m (0.07 to 0.12 before). No count changes and no draw is added: the roots keep their places. On `agent/scenes-far-bake` at `9787b610`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 6, 2026, 4:20 PM MT)
+
+- Take 16: the roots over the top begin where the stout roots of the front begin, and those are wider since the growth's take 40; nothing of their own shapes changed. On `agent/scenes-far-bake` at `9787b610`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
