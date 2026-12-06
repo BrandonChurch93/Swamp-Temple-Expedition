@@ -2,6 +2,11 @@
 
 Written Dec 6, 2026, 12:23 PM MT (clock read 12:23:46), whole, ahead of the limit of 12:55 PM MT. The whole report before it: 10:30 AM MT, Dec 6, added to four times (11:02, 11:05 and 11:38 AM, 12:00 PM MT). The next whole report: 2:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 1:03 PM MT (clock read 13:03:06)
+
+- A new slip on read-first, the 85th (the line under "Slips, mine" below says 83; the addition of 12:27 PM MT says 84: it is 85 now). From after 1:00:25 PM MT, my last clock read before a cut of my memory, to 1:02:30 PM MT, the clock when I read my saved brief: I went on from the summary first. In that time I compared the report's commit with my draft (one reading command), pushed the addition of 1:00 PM MT to this branch (1:01 PM MT), wrote this branch's head into my own working file, added one bullet to my state file, read lines of `src/core/standins.ts` and `src/core/view-camera.ts` (how a look counts a part's own pixels), and started one wait on the file that runs alone. Only then did I read my saved brief, the notes n3046 to n3043 and my state file, whole (1:02:30 to 1:02:54 PM MT). Nothing was written in a work tree in between, and the run alone was not touched. My memory file says 85 in both copies.
+- The file `tests/core/page.test.mjs` still runs alone on `8e62eb5b` (since 1:00:18 PM MT). `FOR THE BATCH:` stays `66a8434b`.
+
 ## Added 1:00 PM MT (clock read 13:00:25)
 
 - `8e62eb5b` (take 116) is NOT GREEN. Its four alone, 12:22:55 to 12:59:29 PM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 1 (232 files of 233 passed; 2,517 tests passed, 1 failed, 1 expected fail, 2 skipped; 2,134 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; the same take hash `03a35478...dd81`).
