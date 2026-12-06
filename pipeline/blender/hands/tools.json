@@ -2252,7 +2252,7 @@
      0.12
     ],
     [
-     0.34,
+     0.36,
      -0.52,
      0.2
     ]
@@ -2272,28 +2272,23 @@
   "hand": {
    "path": [
     [
-     0.34,
+     0.36,
      -0.5,
      0.2
     ],
     [
-     0.32,
-     -0.72,
-     0.2
+     0.35,
+     -0.7,
+     0.19
     ],
     [
-     0.31,
-     -0.86,
-     0.06
-    ],
-    [
-     0.3,
-     -0.87,
-     -0.16
+     0.34,
+     -0.85,
+     0.1
     ]
    ],
    "wide01": 0.075,
-   "deep01": 0.15,
+   "deep01": 0.17,
    "sides": 14,
    "square": 2.6,
    "smooth": 2,
@@ -2301,28 +2296,28 @@
     1.0,
     0.75
    ],
-   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut). After its first view: the block shorter, lower and bent down over the knee's round, so that it lies on the knee and does not stand out before it as a stub. After the second view of the twelfth form beside T-D (the built hands stood as broad flat blocks, wider than the forearms; the picture's forearm and hand run as one bar onto the knee): the hand's section nearer the forearm's end, narrower and thicker. After the third view of the one stone beside T-D (the built hand ended as a blunt stub before the knee, the picture's is folded down over it): the hand runs on and down over the knee's front, thinner at its end. After the view at T-D's angle (n3043): the hand folded over the knee's front, inside the figure's depth. After the view of the stone's clusters beside T-D (Dec 5, 2026: the built arm a thin limb from the shoulder to the knee, the picture's a broad flat one, as broad as the thigh, laid along the figure's side): the hand broader with the arm. After the view that followed (the hand's end stood up as a fin where its path bent sharply down): a plain mitten that runs on from the forearm and droops a little over the knee. Then: the hand goes on from the forearm's new end, flat over the knee and down its front. Then: out with the forearm, over the knee's new place. Then: in with the forearm. Then (k119: the hand stood as a stub on the knee's top): a flat hand, broad across and thin, laid over the knee and down the shin's front, as the picture's fingers lie. Then (k119b): the hand's front a little back, and thinner, so that it stays inside the box of the solid."
+   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut). After its first view: the block shorter, lower and bent down over the knee's round, so that it lies on the knee and does not stand out before it as a stub. After the second view of the twelfth form beside T-D (the built hands stood as broad flat blocks, wider than the forearms; the picture's forearm and hand run as one bar onto the knee): the hand's section nearer the forearm's end, narrower and thicker. After the third view of the one stone beside T-D (the built hand ended as a blunt stub before the knee, the picture's is folded down over it): the hand runs on and down over the knee's front, thinner at its end. After the view at T-D's angle (n3043): the hand folded over the knee's front, inside the figure's depth. After the view of the stone's clusters beside T-D (Dec 5, 2026: the built arm a thin limb from the shoulder to the knee, the picture's a broad flat one, as broad as the thigh, laid along the figure's side): the hand broader with the arm. After the view that followed (the hand's end stood up as a fin where its path bent sharply down): a plain mitten that runs on from the forearm and droops a little over the knee. Then: the hand goes on from the forearm's new end, flat over the knee and down its front. Then: out with the forearm, over the knee's new place. Then: in with the forearm. Then (k119: the hand stood as a stub on the knee's top): a flat hand, broad across and thin, laid over the knee and down the shin's front, as the picture's fingers lie. Then (k119b): the hand's front a little back, and thinner, so that it stays inside the box of the solid. Then (k120): the hand ends on the knee's front corner and no longer hangs down before the shin, where it read as a hook."
   },
   "thigh": {
    "path": [
     [
-     0.24,
+     0.3,
      0.26,
      -0.44
     ],
     [
-     0.27,
+     0.33,
      -0.2,
      -0.14
     ],
     [
-     0.27,
+     0.33,
      -0.66,
      0.0
     ]
    ],
    "wide01": 0.26,
-   "deep01": 0.215,
+   "deep01": 0.24,
    "sides": 16,
    "square": 3.5,
    "smooth": 0,
@@ -2330,28 +2325,29 @@
    "taper": [
     1.15,
     0.8
-   ]
+   ],
+   "legNote": "k120: the legs stand a little out of the body's side again (their outer face past the body's breadth), so that the thigh's and the shin's planes read from the side; narrower than k118's, which stood as broad posts from the front."
   },
   "shin": {
    "path": [
     [
-     0.27,
+     0.33,
      -0.64,
      0.02
     ],
     [
-     0.27,
+     0.33,
      -0.44,
      -0.42
     ],
     [
-     0.27,
+     0.33,
      -0.16,
      -0.78
     ]
    ],
    "wide01": 0.26,
-   "deep01": 0.2,
+   "deep01": 0.23,
    "sides": 16,
    "square": 3.0,
    "smooth": 0,
@@ -2364,17 +2360,17 @@
   "foot": {
    "path": [
     [
-     0.27,
+     0.33,
      -0.12,
      -0.84
     ],
     [
-     0.27,
+     0.33,
      -0.64,
      -0.9
     ]
    ],
-   "wide01": 0.25,
+   "wide01": 0.26,
    "deep01": 0.13,
    "sides": 14,
    "square": 2.2,
