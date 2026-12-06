@@ -43,3 +43,7 @@ The scripts themselves import `bpy` and live only on the bake branch (`agent/sce
 ## The torrents, take 7, the drops as fine streaks (Dec 5, 2026, 12:01 PM MT)
 
 - Why: in the still of take 6 at escape.test beside S13 the drops read as large pale diamonds, where the picture has fine streaks of spray. A drop is thinner and far longer down its fall (6 to 14 cm long, 4 to 10 mm wide); the count, the ribbons and the foam as in take 6. On `agent/scenes-far-bake` at `787acdc3`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The torrents, take 8: torn into more ribbons, with twice the spray (Dec 5, 2026, 3:51 PM MT)
+
+- the lead's note n3043 of Dec 5, 2026, 3:31 PM MT (the look builder measures the right torrent at 180.8 against S13's 106.0 and names them smooth pale slopes where S13 has torn water with spray; the shapes are this builder's): each sheet is torn into ten ribbons (six before) that part sooner, lie on arcs farther apart, wander wider and grow narrower and thinner by the foot; the fan is narrower (spreadM 1.1, was 1.5); twice the spray (1,600 drops off each sheet and 1,100 at each foot); more and rougher foam at the foot (34 mounds a torrent, was 22) On `agent/scenes-far-bake` at `5cd4b5ca`; run as above. 1 files of each set change; the others come out the same bytes.
