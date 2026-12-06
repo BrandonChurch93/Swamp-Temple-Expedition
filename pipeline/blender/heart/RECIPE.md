@@ -389,3 +389,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart, take 30: the fallen block, take 6 (10:08 AM MT, Dec 6, 2026)
 
 - Why (SEEN at full size beside S12 at `heart.test`, unmarked, after take 5): the block stands well, but its edges were soft and of one roundness and its lower right corner round, where S12's is a broken slab whose face meets its sides in sharp edges, with a corner broken off on a slant. The face's rim falls away by 0.006 m (0.02 before), the corners are left nearly square, and the lower right corner is struck off straight by 0.3 of the side (`chops.byCorner01`; an absent key gives the bytes as before). On `agent/scenes-far-bake` at `a3f4e79a`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The fallen block, take 7 (the heart's take 31) (11:31 AM MT, Dec 6, 2026)
+
+- The block's carved face is pitted (26 pits, 12 to 45 mm wide, 4 to 16 mm deep) and one winding crack 12 mm wide and 20 mm deep runs across it from the lower edge to the upper; the rings and the outline stay. On `agent/scenes-far-bake` at `945ffa34`; run as above. 1 files of each set change; the others come out the same bytes.
