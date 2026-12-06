@@ -1,6 +1,6 @@
 # report.md of scenes_near_builder
 
-Written Dec 5, 2026, 7:15 PM MT (clock); first written 7:07 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
+Written Dec 5, 2026, 7:15 PM MT (clock); first written 7:07 PM MT; the green line of `6c60a46c`, the `FOR THE BATCH:` line, asks e and f and slip 60 added 7:52 PM MT (clock). The next whole report: 8:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
 ## The machine (n3046)
 
@@ -16,7 +16,7 @@ Written Dec 5, 2026, 7:15 PM MT (clock); first written 7:07 PM MT. Asked by the 
 - `agent/scenes-near-bake`: `9dab1212465cfc295c87856000c4834a455e1d4a` (pushed 7:15 PM MT). The one place for files that import `bpy`.
 - `agent/scenes-near`: `ececbd23` (nothing is laid on it).
 - Nothing uncommitted stood in either worktree at 7:06 PM MT (MEASURED: `git status`).
-- `6c60a46c`: the four have not run on it yet; they start now, the tests with two workers. Run before its commit: the gate's tests and `tests/scenes`, 12 files green; `npm run parts` 0 (MEASURED).
+- `6c60a46c`: the four ran (see below). Run before its commit: the gate's tests and `tests/scenes`, 12 files green; `npm run parts` 0 (MEASURED).
 
 ## Green or red, and by which lines
 
@@ -24,7 +24,9 @@ Written Dec 5, 2026, 7:15 PM MT (clock); first written 7:07 PM MT. Asked by the 
 - `47c9e8ba` (the crossing's plank, take 96): NOT named green: 2 reds of 2,414 at 5:26 PM MT (`tests/core/page.test.mjs`, an assertion; `tests/core/site.test.mjs`, a time-out), not run alone; `1369cc91` holds all of it.
 - Green before, unchanged: `d172cda2`, `4b9118ad` (told to the tools builder 4:49 PM MT).
 
-FOR THE BATCH: none
+- `6c60a46c` (main `d10436e5` merged; the gate's roots, take 8): GREEN by n3043 e (added 7:52 PM MT). The four alone on it from 7:15:38 to 7:41:16 PM MT, the tests with two workers: `npm run build` 0; `npx tsc --noEmit -p .` 0; `npm run determinism` 0; `npm test` 1: 1 file red of 228, 58 tests red of 2,414, in 1,480 s: `tests/core/page.test.mjs`, every one of the 58 with "Target page, context or browser has been closed" (1 at `page.evaluate`, 57 at `browser.newContext`; MEASURED from the log). That file alone, 7:41:50 to 7:51:25 PM MT: 1 file passed, 69 of 69 tests, 574 s (MEASURED). Two lines that read against each other, both named: n2910 (a four whose one red is a closed browser is void) and n3043 e (a head whose red files pass alone is green, each such file named); I took the newer, n3043 e, and name the file.
+
+FOR THE BATCH: 6c60a46cc22c9c807d423f1afe0e856a7512ccef (`agent/scenes-near-logrun`)
 
 ## Done since the last report (my mail of 5:11 PM MT)
 
@@ -59,11 +61,15 @@ FOR THE BATCH: none
 - b. The root bark is grey and has no sheet (`pale-root-bark-of-the-temple-tree`, the look's key), for my roots and the far builder's legs alike. Recommendation: the look builder warms the key toward the picture's golden brown. I change no key; I mend the roots' shape.
 - c. `main` moved (now `d10436e5`). Recommendation: I take it in now, before the next four. Done (`f1867945`).
 - d. `tests/core/page.test.mjs` and `tests/core/site.test.mjs` go red under the full suite's load on my heads and passed alone before: their owner may want to look. I change nothing of them.
+- e. The look builder proposes (7:27 PM MT, STATED) a surface of its own for the log run's two walls, working name `log-run-wall-stone` (they wear `wet-wall-block-stone`, which the hall of roots and the heart wear too, so it cannot be made dark and mossed for the log run alone). A new name the kit lacks: the lead's to rule. Recommendation: yes. I go by it: the two wall files wear it at their next take, once the row stands in the `config/look.json` my branch holds (I add no key).
+- f. Dead leaves on the boards wear `leaf-litter`, a working name whose row the look holds for the hall of roots' floor. My choice, on my branch, where it can be taken back; if the boards' leaves should be tuned apart from the hall's, they need a name of their own.
 
 ## Slips, mine
 
 - Slip 58 on read-first (5:13 to 5:15 PM MT) and slip 59 (about 6:03 to 6:05 PM MT): steps taken before the MEMORY file was read after a cut; nothing was committed in between.
+- Slip 60 on read-first (cut about 7:19 PM MT; MEMORY read 7:24 PM MT): before the MEMORY file was read I wrote the `deck.litter` block into the bake's `pipeline/blender/boardwalk/shapes.json`, committed it with the litter code as bake `fdf0a119` (marked NOT RUN) and pushed it at 7:19:47 PM MT. Then MEMORY, n3046, n3045, n3044, n3043 and the last heading of STATE were read, whole. Nothing in them is against that commit.
 - `python3 -c "print(1)"` beside a four (about 5:12 PM MT); the exec tool beside a four (6:02 PM MT, edits of my MEMORY copies only).
+- `python3 -c "print(1)"` beside the four again, at 7:16 PM MT (a thoughtless word in a reading command; it ran for an instant).
 - The push of 6:23:59 PM MT came about two minutes past twenty minutes after the one of 6:02; no push between 6:24 and this report (the machine).
 - A mail to the lead at 6:49 PM MT (blocked), without the ASCII file n2610 asks for: no file could be written.
 - Old sections of `src/scenes/REPORT-near.md` carry a barred word as an adjective (lines 92, 226, 283): not mended yet.
