@@ -14,6 +14,8 @@ import { PUBLIC_DIR } from './src/core/public-dir.ts';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from './src/build/page-cut.ts';
 import { viewCameras } from './src/build/view-cameras.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule, type EmittedFile } from './src/build/notices.ts';
+import { MeshoptEncoder } from 'meshoptimizer';
+import { packSite } from './src/build/pack-site.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -173,12 +175,36 @@ function mouseOfTheBuild(): Plugin {
   };
 }
 
+/**
+ * The models of the built site, written again with their geometry as compressed buffers (src/build/pack-site.ts;
+ * kit/06-ASSETS.md, Models: "Geometry compressed with meshopt where the three.js build in use reads it"). It runs
+ * when the site is written, after the public folder was copied into it. The encoder is the one of the package
+ * that is installed beside three's types; it runs here, in the build, and ships in nothing: the page only
+ * decodes, with the decoder three carries (src/core/models.ts).
+ */
+function packedModels(): Plugin {
+  let site = resolve(root, 'dist');
+  return {
+    name: 'showcase-packed-models',
+    apply: 'build',
+    configResolved(config) {
+      site = resolve(config.root, config.build.outDir);
+    },
+    async writeBundle() {
+      await MeshoptEncoder.ready;
+      const packed = packSite(site, resolve(root, 'node_modules', '.cache', 'showcase-packed-models'), MeshoptEncoder);
+      if (packed.files > 0) this.info(`models: ${packed.files} in the site, ${packed.smaller} written smaller (${packed.fromStore} out of the store): ${packed.bytesBefore} bytes before, ${packed.bytesAfter} after; the largest is ${packed.largest?.path} with ${packed.largest?.bytes} bytes`);
+    },
+  };
+}
+
 export default defineConfig({
   root,
   base: './',
-  plugins: [showcaseFacts(), showcaseWorld(), thirdPartyNotices(), mouseOfTheBuild()],
+  plugins: [showcaseFacts(), showcaseWorld(), thirdPartyNotices(), mouseOfTheBuild(), packedModels()],
   // What the world loads ships from the public folder (kit/05-ARCHITECTURE.md, Folders): the files of the
-  // build's own pipeline, copied into the site as they lie, each at its path under that folder. They are no
+  // build's own pipeline, copied into the site, each at its path under that folder; a model among them is then
+  // written again smaller, with the same corners and triangles (packedModels(), above). They are no
   // package's files, so the notices, which list the packages of the bundle, name none of them.
   publicDir: resolve(root, PUBLIC_DIR),
   build: {
