@@ -251,7 +251,8 @@ describe('the mist\'s pass', () => {
       for (let k = 0; k < 3; k += 1) expect(u.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * s.tint[k] * n.shaftMistTimes * (n.shaftMistTimesByFire[s.name] ?? 1) / (4 * Math.PI), 12);
       expect(u.uFrom.value[i].toArray()).toEqual(b.from);
       expect(u.uAlong.value[i].toArray()).toEqual([...s.along]);
-      expect(u.uHalf.value[i].toArray()).toEqual(b.face ? b.face.half : [-1, -1]);
+      // A round cone has no face: its first number is under 0, its second is how far ahead of the light's start it passes its place (there a cone's gaps are counted).
+      expect(u.uHalf.value[i].toArray()).toEqual(b.face ? b.face.half : [-1, b.throughM]);
       expect(u.uFaceAt.value[i].toArray()).toEqual(b.face ? b.face.at : [0, 0, 0]);
     });
     // What the room throws back, on the look file's one plain grey: the mean of the soft light above and below.

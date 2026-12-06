@@ -13,7 +13,7 @@ import type { WorldPicture } from '../../src/core/standins.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
 import { LIGHT_VIEW, standInTriangles, wakeSlots, type Wake } from '../../src/world/outside.ts';
 import { readLook } from '../../src/world/look.ts';
-import { RoomWater, poolHue, poolThrough, roomSheetsOf, sheetInPlan, wetRoomOf } from '../../src/world/pool.ts';
+import { RoomWater, poolHue, poolThrough, roomSheetsOf, sheetInPlan, sheetReachesPlan, wetRoomOf } from '../../src/world/pool.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -126,8 +126,30 @@ describe('the sheets of a room\'s water', () => {
       const part = sized('next.water', dryMid[0] + dx, y, dryMid[2] + dz, shallow, long);
       expect(sheetInPlan(standInTriangles(pictureOf([part], dryMid), sides).water, dryRoom.bounds, near), `${dx}, ${dz}`).toBe(false);
       expect(wetRoomOf(pictureOf([part], dryMid), sides, dryRoom, near), `${dx}, ${dz}`).toBeNull();
-      expect(roomSheetsOf(pictureOf([part], dryMid), sides, { bounds: dryRoom.bounds, waterY: y, bedY: floor }, near).parts).toEqual([]);
+      // It makes no room wet; but in a room that holds water at that very height it is one water with the room's (the
+      // water of a passage at the room's doorway) and wears the room's look, whole; at another height it does not.
+      const tris = standInTriangles(pictureOf([part], dryMid), sides).water;
+      expect(sheetReachesPlan(tris, dryRoom.bounds, near), `${dx}, ${dz}`).toBe(true);
+      const reached = roomSheetsOf(pictureOf([part], dryMid), sides, { bounds: dryRoom.bounds, waterY: y, bedY: floor }, near);
+      expect(reached.parts, `${dx}, ${dz}`).toEqual(['next.water']);
+      expect(reached.triangles).toEqual(tris);
+      expect(roomSheetsOf(pictureOf([part], dryMid), sides, { bounds: dryRoom.bounds, waterY: y + 2 * near, bedY: floor }, near).parts, `${dx}, ${dz}`).toEqual([]);
     }
+    // A sheet that lies beside the room and only meets its wall (edge to edge, or within the small length of it) reaches into no plan.
+    for (const gap of [0, -near / 2, near]) {
+      const beside = sized('beside.water', dryRoom.bounds.max[0] + long + gap, y, dryMid[2], shallow, long);
+      const tris = standInTriangles(pictureOf([beside], dryMid), sides).water;
+      expect(sheetReachesPlan(tris, dryRoom.bounds, near), `${gap}`).toBe(false);
+      expect(roomSheetsOf(pictureOf([beside], dryMid), sides, { bounds: dryRoom.bounds, waterY: y, bedY: floor }, near).parts, `${gap}`).toEqual([]);
+    }
+    // A triangle that passes a corner of the plan slantwise: the box round it holds ground of the plan, the triangle none.
+    const [cx, cz] = [dryRoom.bounds.max[0], dryRoom.bounds.max[2]];
+    expect(sheetReachesPlan([cx + wide, y, cz - deep / 4, cx - wide / 4, y, cz + deep, cx + wide, y, cz + deep], dryRoom.bounds, near)).toBe(false);
+    expect(sheetReachesPlan([cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx + wide, y, cz + deep], dryRoom.bounds, near)).toBe(false);
+    expect(sheetReachesPlan([cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx - wide / 4, y, cz - deep / 4], dryRoom.bounds, near)).toBe(true);
+    // A sheet of two triangles whose second alone reaches in: every triangle is tried, not the first alone.
+    expect(sheetReachesPlan([cx + 3 * wide, y, cz + 3 * deep, cx + 4 * wide, y, cz + 3 * deep, cx + 4 * wide, y, cz + 4 * deep, cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx - wide / 4, y, cz - deep / 4], dryRoom.bounds, near)).toBe(true);
+    expect(sheetReachesPlan([], dryRoom.bounds, near)).toBe(false);
     expect(sheetInPlan([], dryRoom.bounds, near)).toBe(false);
     // No sheet, a box alone, a sheet beside the room, one over its roof and one under its floor: no water.
     expect(wetRoomOf(pictureOf([], dryMid), sides, dryRoom, near)).toBeNull();
@@ -147,13 +169,21 @@ describe('what the water lets through', () => {
     expect(poolHue([0, 0, 0])).toEqual([1, 1, 1]);
   });
 
-  it('at the room\'s own depth shows the bed in amber: most of the red, less of the green, little of the blue, and none of it brighter than it lies', () => {
+  it('at the room\'s own depth shows the bed as an amber shade through the silt, no floor: under a third of its red, less of the green, little of the blue', () => {
     const depth = room.waterY - room.bedY;
     const [r, g, b] = poolThrough(w, depth);
-    expect(r).toBeLessThanOrEqual(1);
-    expect(r).toBeGreaterThan(0.5);
+    // Restated on Dec 6, 2026: this line held most of the red through (over a half), and at flooded.test beside S09
+    // the bed then stood through the water as an orange tiled floor. Water under a roof holds silt (roomSightM).
+    expect(r).toBeLessThan(1 / 3);
+    expect(r).toBeGreaterThan(0.05);
+    expect(r).toBeCloseTo(Math.exp(-depth / w.roomSightM) * poolHue(w.deepColour)[0] ** (depth / w.seeIntoM), 12);
     expect(g).toBeLessThan(r);
     expect(b).toBeLessThan(g / 2);
+    // The eye sees down through a room's silt less far than through the swamp's murk, and less far than the room's water is deep here.
+    expect(w.roomSightM).toBeGreaterThan(0);
+    expect(w.roomSightM).toBeLessThan(w.murkSightM);
+    expect(w.roomSightM).toBeLessThan(depth);
+    expect(w.roomSightM).toBeGreaterThan(depth / 3);
     // No water, nothing taken; deeper water, less through.
     expect(poolThrough(w, 0)).toEqual([1, 1, 1]);
     const deeper = poolThrough(w, 2 * depth);
@@ -177,9 +207,9 @@ describe('what the water lets through', () => {
     const u = water.over.uniforms;
     expect((u.uFresnel.value as THREE.Vector2).toArray()).toEqual([w.fresnelFloor01, w.fresnelPower]);
     expect((u.uHue.value as THREE.Vector3).toArray()).toEqual(poolHue(w.deepColour));
-    expect((u.uDeep.value as THREE.Vector3).toArray()).toEqual([...w.deepColour]);
+    expect((u.uDeep.value as THREE.Vector3).toArray()).toEqual([...w.roomSiltColour]);
     expect((u.uSee.value as THREE.Vector4).x).toBeCloseTo(1 / w.seeIntoM, 9);
-    expect((u.uSee.value as THREE.Vector4).y).toBeCloseTo(1 / w.murkSightM, 9);
+    expect((u.uSee.value as THREE.Vector4).y).toBeCloseTo(1 / w.roomSightM, 9);
     expect((u.uSee.value as THREE.Vector4).w).toBeCloseTo(1 - w.underWindowCos ** 2, 9);
     expect((u.uRipple.value as THREE.Vector4).x).toBe(w.rippleSlope);
     // The two sheets read the same numbers: one set of uniforms but for which of the two each is.
@@ -443,9 +473,19 @@ describe('a sample of a room that holds water', () => {
     expect(coneLight[0].toArray()).toEqual([2, 1, 0.5]);
     expect(coneLight[1].toArray()).toEqual([0, 0, 0]);
     expect((u.uSoft.value as THREE.Vector3).toArray()).toEqual([0.125, 0.25, 0.5]);
-    // Of a shaft's light the water gives back the share the look file gives the sun's own light in it.
-    expect(u.uDeepSun.value).toBe(look.water.deepSun01);
-    expect(look.water.deepSun01).toBeLessThan(1);
+    // Of a shaft's light a room's water gives back the share the look file gives it (its silt lights up under a beam),
+    // more than the swamp's black water gives back of the sun, and never the whole of it.
+    expect(u.uDeepSun.value).toBe(look.water.roomSiltSun01);
+    expect(look.water.roomSiltSun01).toBeLessThan(0.6);
+    expect(look.water.roomSiltSun01).toBeGreaterThan(look.water.deepSun01);
+    // The silt's colour: an amber brown (red over green over blue), lighter than the swamp's black water in each
+    // number, and dark still: it gives back under a tenth of the light on it.
+    const silt = look.water.roomSiltColour;
+    expect(silt[0]).toBeGreaterThan(silt[1]);
+    expect(silt[1]).toBeGreaterThan(silt[2]);
+    for (let k = 0; k < 3; k += 1) expect(silt[k]).toBeGreaterThan(look.water.deepColour[k]);
+    expect(Math.max(...silt)).toBeLessThan(0.1);
+    expect(silt[2] / silt[0]).toBeGreaterThan(0.25);
     expect((u.uSee.value as THREE.Vector4).z).toBeCloseTo(room.waterY - room.bedY, 9);
     expect((u.uResolution.value as THREE.Vector2).toArray()).toEqual([64, 36]);
     expect((u.uRipple.value as THREE.Vector4).w).toBe(2.5);

@@ -49,6 +49,23 @@ export function splitShareAt(split: ShaftSplit, acrossM: number): number {
   return t * t * (3 - 2 * t);
 }
 
+/**
+ * The same for the gaps that lie the second way, across the first (`crossEveryM`, `crossPassM` of the row): with
+ * them the light of a room under the open sky comes down as pencils through the holes of a crown, not as sheets;
+ * 1 where the row names none. `crossM` is counted along `crossWayOf`.
+ */
+export function crossShareAt(split: ShaftSplit, crossM: number): number {
+  if (split.crossEveryM === undefined || split.crossPassM === undefined) return 1;
+  return splitShareAt({ ...split, everyM: split.crossEveryM, passM: split.crossPassM }, crossM);
+}
+
+/** The unit way that lies across the light and across the gaps' first way alike. */
+export function crossWayOf(along: Triple, across: Triple): Triple {
+  const c: Triple = [along[1] * across[2] - along[2] * across[1], along[2] * across[0] - along[0] * across[2], along[0] * across[1] - along[1] * across[0]];
+  const l = Math.hypot(c[0], c[1], c[2]);
+  return [c[0] / l, c[1] / l, c[2] / l];
+}
+
 /** The cut of one shaft by the edges of its opening: the cone's angle that holds the whole opening, and a square sheet of shares the cone's light is laid through. */
 export interface ShaftCut {
   /** The cone's half angle: wide enough that its soft rim lies outside the opening. */
@@ -67,7 +84,7 @@ export interface ShaftCut {
  * edge it fades. A shaft whose place lies in no opening has no cut and stays a round cone.
  */
 export function cutOf(shaft: Shaft, softM: number, soft01: number, cells: number): ShaftCut | null {
-  if (!shaft.opening) return null;
+  if (!shaft.opening) return shaft.split ? crownCutOf(shaft, shaft.split, cells) : null;
   if (!(softM > 0)) throw new Error(`The edge of a shaft's cut is ${softM} m soft in the look file: an edge fades over a length over 0.`);
   if (!(Number.isInteger(cells) && cells >= 2)) throw new Error(`The sheet of a shaft's cut has ${cells} cells a side in the look file: it needs a whole number, 2 or more.`);
   const { centre, size, out } = shaft.opening;
@@ -113,8 +130,42 @@ export function cutOf(shaft: Shaft, softM: number, soft01: number, cells: number
   return { angle, cells, share };
 }
 
+/**
+ * The cut of a shaft under the open sky by the gaps of what stands over its room (`inside.shaftSplitByFire`): the
+ * round cone as it is, laid through a sheet whose cells hold the gaps' share. The gaps are counted across the light's
+ * own way, where the light passes its place in the layout (`fromM` ahead of where it starts), as `beamShareAt` in
+ * ./air.ts counts them for the air.
+ */
+function crownCutOf(shaft: Shaft, split: ShaftSplit, cells: number): ShaftCut {
+  if (!(Number.isInteger(cells) && cells >= 2)) throw new Error(`The sheet of a shaft's cut has ${cells} cells a side in the look file: it needs a whole number, 2 or more.`);
+  const angle = Math.atan2(shaft.halfWidthM, shaft.fromM);
+  const from: Triple = [shaft.through[0] - shaft.along[0] * shaft.fromM, shaft.through[1] - shaft.along[1] * shaft.fromM, shaft.through[2] - shaft.along[2] * shaft.fromM];
+  const frame = new THREE.Matrix4().lookAt(new THREE.Vector3(...from), new THREE.Vector3(from[0] + shaft.along[0], from[1] + shaft.along[1], from[2] + shaft.along[2]), new THREE.Vector3(0, 1, 0));
+  const right = new THREE.Vector3().setFromMatrixColumn(frame, 0);
+  const up = new THREE.Vector3().setFromMatrixColumn(frame, 1);
+  const ahead = new THREE.Vector3().setFromMatrixColumn(frame, 2).negate();
+  const spread = Math.tan(angle);
+  const other = crossWayOf(shaft.along, split.across);
+  const share = new Uint8Array(cells * cells);
+  for (let j = 0; j < cells; j += 1) {
+    for (let i = 0; i < cells; i += 1) {
+      const u = ((i + 0.5) / cells * 2 - 1) * spread;
+      const v = ((j + 0.5) / cells * 2 - 1) * spread;
+      const ray: Triple = [ahead.x + right.x * u + up.x * v, ahead.y + right.y * u + up.y * v, ahead.z + right.z * u + up.z * v];
+      const forward = ray[0] * shaft.along[0] + ray[1] * shaft.along[1] + ray[2] * shaft.along[2];
+      if (!(forward > 0)) continue;
+      const acrossM = (ray[0] * split.across[0] + ray[1] * split.across[1] + ray[2] * split.across[2]) * shaft.fromM / forward;
+      const crossM = (ray[0] * other[0] + ray[1] * other[1] + ray[2] * other[2]) * shaft.fromM / forward;
+      share[j * cells + i] = Math.round(splitShareAt(split, acrossM) * crossShareAt(split, crossM) * FULL_SHARE);
+    }
+  }
+  return { angle, cells, share };
+}
+
 /** A cone is narrower than a half turn's half: the widest the drawer's light can be. */
 const WIDEST_CONE = Math.PI / 2 - 1 / 64;
+/** A way across the light that has less than this of its length across it runs along the light itself. */
+const ALONG_ITSELF = 1 / 1024;
 /** A share of 1 in a sheet of bytes. */
 const FULL_SHARE = 255;
 
@@ -174,9 +225,19 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
       const row = inside.shaftSplitByFire[fire.name];
       let split: ShaftSplit | undefined;
       if (row) {
-        if (!opening) throw new Error(`\`inside.shaftSplitByFire\` of the look file names "${fire.name}", whose place lies in no opening of world/layout.json: gaps lie across an opening.`);
-        const across = unit(row.across, `\`inside.shaftSplitByFire.${fire.name}.across\` of the look file`);
-        if (across[opening.out] !== 0) throw new Error(`\`inside.shaftSplitByFire.${fire.name}.across\` of the look file leaves the face of its opening: the gaps follow one another across the opening, not through it.`);
+        const open = inside.openSkyByArea[String(area.id)] !== undefined;
+        if (!opening && !open) throw new Error(`\`inside.shaftSplitByFire\` of the look file names "${fire.name}", whose place lies in no opening of world/layout.json and whose room is not open to the sky: gaps lie across an opening, or across the light of a room under the open sky.`);
+        let across = unit(row.across, `\`inside.shaftSplitByFire.${fire.name}.across\` of the look file`);
+        if (!opening) {
+          // A room under the open sky has no hole for its light: what cuts it is what stands over the room (the crown
+          // of its tree). The gaps then follow one another across the light's own way, so the part of `across` that
+          // runs along the light is left out.
+          const part = across[0] * along[0] + across[1] * along[1] + across[2] * along[2];
+          const lying: Triple = [across[0] - along[0] * part, across[1] - along[1] * part, across[2] - along[2] * part];
+          if (!(Math.hypot(lying[0], lying[1], lying[2]) > ALONG_ITSELF)) throw new Error(`\`inside.shaftSplitByFire.${fire.name}.across\` of the look file runs along the light itself: the gaps follow one another across the light's way.`);
+          across = unit(lying, `The part of \`inside.shaftSplitByFire.${fire.name}.across\` of the look file that lies across the light's way`);
+        } else if (row.crossEveryM !== undefined) throw new Error(`\`inside.shaftSplitByFire.${fire.name}\` of the look file names gaps the second way (crossEveryM) for a light that comes through an opening: pencils are the light of a room under the open sky; what hangs across an opening lets it through in one row of gaps.`);
+        else if (across[opening.out] !== 0) throw new Error(`\`inside.shaftSplitByFire.${fire.name}.across\` of the look file leaves the face of its opening: the gaps follow one another across the opening, not through it.`);
         split = { ...row, across };
       }
       shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, tint: [tint[0], tint[1], tint[2]], ...(opening ? { opening } : {}), ...(split ? { split } : {}) });

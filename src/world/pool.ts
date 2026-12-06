@@ -47,9 +47,41 @@ export function sheetInPlan(sheet: ArrayLike<number>, box: Box, nearM: number): 
 }
 
 /**
- * The sheets of water of a picture that are a room's (sheetInPlan) at the height of its water: their triangles in the world's
+ * True where a sheet of water (its triangles, nine numbers each) reaches into the plan of a room's box: one of its
+ * triangles and the plan have ground in common (no line parts them: the plan's two ways and each edge of the
+ * triangle are tried). A sheet that only comes within `nearM` of the plan from outside does not reach into it.
+ */
+export function sheetReachesPlan(sheet: ArrayLike<number>, box: Box, nearM: number): boolean {
+  const { min, max } = box;
+  const lo = [min[0] + nearM, min[2] + nearM];
+  const hi = [max[0] - nearM, max[2] - nearM];
+  if (!(hi[0] > lo[0]) || !(hi[1] > lo[1])) return false;
+  const corners = [[lo[0], lo[1]], [hi[0], lo[1]], [hi[0], hi[1]], [lo[0], hi[1]]];
+  for (let i = 0; i + 8 < sheet.length; i += 9) {
+    const t = [[sheet[i], sheet[i + 2]], [sheet[i + 3], sheet[i + 5]], [sheet[i + 6], sheet[i + 8]]];
+    let apart = false;
+    for (let k = 0; !apart && k < 2; k += 1) apart = Math.max(t[0][k], t[1][k], t[2][k]) <= lo[k] || Math.min(t[0][k], t[1][k], t[2][k]) >= hi[k];
+    for (let e = 0; !apart && e < 3; e += 1) {
+      const [a, b] = [t[e], t[(e + 1) % 3]];
+      const [nx, nz] = [b[1] - a[1], a[0] - b[0]];
+      if (nx === 0 && nz === 0) continue;
+      const own = t.map(([x, z]) => (x - a[0]) * nx + (z - a[1]) * nz);
+      const plan = corners.map(([x, z]) => (x - a[0]) * nx + (z - a[1]) * nz);
+      apart = Math.max(...own) <= Math.min(...plan) || Math.min(...own) >= Math.max(...plan);
+    }
+    if (!apart) return true;
+  }
+  return false;
+}
+
+/**
+ * The sheets of water of a picture that are a room's at the height of its water: their triangles in the world's
  * frame, and the parts whose every stand-in is such a sheet (the drawer's own sheets of those parts are hidden
- * while the look draws the water). A sheet that lies outside the room's box or at another height is not the room's.
+ * while the look draws the water). A sheet is the room's where it stands at the height of the room's water and
+ * lies in the room's plan (sheetInPlan) or reaches into it (sheetReachesPlan): the water of a passage that stands
+ * at the room's own height at its doorway is one water with the room's, and wears its look. A sheet that lies
+ * outside the room's plan or at another height is not the room's. Which room holds water at all is another
+ * question (wetRoomOf): a sheet that only reaches in makes no room wet.
  */
 export function roomSheetsOf(picture: WorldPicture, roundSides: number, room: WetRoom, nearM: number): { triangles: Float32Array; parts: string[] } {
   const triangles: number[] = [];
@@ -58,7 +90,7 @@ export function roomSheetsOf(picture: WorldPicture, roundSides: number, room: We
   for (const thing of picture.things) {
     if (thing.is !== 'standin') continue;
     const sheet = thing.shape.kind === 'water' ? standInTriangles({ ...picture, things: [thing] }, roundSides).water : null;
-    let inRoom = sheet !== null && sheetInPlan(sheet, room.bounds, nearM);
+    let inRoom = sheet !== null && (sheetInPlan(sheet, room.bounds, nearM) || sheetReachesPlan(sheet, room.bounds, nearM));
     for (let i = 0; sheet !== null && inRoom && i < sheet.length; i += 3) inRoom = Math.abs(sheet[i + 1] - room.waterY) < nearM;
     if (sheet !== null && inRoom) {
       own.add(thing.part);
@@ -196,14 +228,16 @@ void main() {
   vec3 refl = texture(tMirror, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
   // The light on the water: the daylight the room throws back, whole, and of each shaft whose cone the place lies
   // in (the cone as the light itself has it: whole inside its inner angle, none outside its outer one, by how
-  // steeply it falls) the share the look file gives the sun's own light in the water: stained water swallows a beam.
+  // steeply it falls) the share the look file gives a shaft's own light in a room's water (roomSiltSun01).
   vec3 light = uSoft;
   for (int i = 0; i < ${cones}; i++) {
     vec3 d = normalize(vWorld - uConeAt[i].xyz);
     light += uConeLight[i] * (uDeepSun * smoothstep(uConeAt[i].w, uConeTo[i].w, dot(d, uConeTo[i].xyz)) * max(-d.y, 0.0));
   }
-  // What the water gives back of it, as the swamp's water does: its own dark colour as a share of the light on
-  // it, spread as a matte surface spreads it (the share of a half sphere: one over pi), less where the bed shows through.
+  // What the water gives back of it: water that stands under a roof holds silt, and the silt's own colour
+  // (roomSiltColour, apart from the swamp's dark water) is the share of the light on it that comes back, spread as a
+  // matte surface spreads it (the share of a half sphere: one over pi), less where the bed shows through. The eye
+  // sees down through that silt no farther than roomSightM (uSee.y), so a bed a metre down is a shade, not a floor.
   float kept = (through.r + through.g + through.b) / 3.0;
   gl_FragColor = vec4(refl * fres + uDeep * light * (0.3183098862 * (1.0 - fres) * (1.0 - kept)), 1.0);
 }
@@ -217,7 +251,7 @@ export function poolHue(deep: readonly number[]): [number, number, number] {
 /** The share of what lies under the water that comes through to an eye straight over it, red, green and blue: the shader's own sum at a square look. */
 export function poolThrough(water: LookNumbers['water'], depthM: number): [number, number, number] {
   const hue = poolHue(water.deepColour);
-  const fade = Math.exp(-depthM / water.murkSightM);
+  const fade = Math.exp(-depthM / water.roomSightM);
   return [hue[0] ** (depthM / water.seeIntoM) * fade, hue[1] ** (depthM / water.seeIntoM) * fade, hue[2] ** (depthM / water.seeIntoM) * fade];
 }
 
@@ -257,7 +291,7 @@ export class RoomWater {
     const hue = poolHue(w.deepColour);
     const shared = {
       tMirror: { value: null as THREE.Texture | null }, uResolution: { value: new THREE.Vector2(1, 1) },
-      uDeep: { value: new THREE.Vector3(w.deepColour[0], w.deepColour[1], w.deepColour[2]) }, uHue: { value: new THREE.Vector3(hue[0], hue[1], hue[2]) },
+      uDeep: { value: new THREE.Vector3(w.roomSiltColour[0], w.roomSiltColour[1], w.roomSiltColour[2]) }, uHue: { value: new THREE.Vector3(hue[0], hue[1], hue[2]) },
       uFresnel: { value: new THREE.Vector2(w.fresnelFloor01, w.fresnelPower) }, uBend: { value: new THREE.Vector2(w.rippleBend, w.bendFadePerM) },
       // The slope of a swell, its turn for each metre (the longest of the file's ripples), its speed (the slowest), and the time.
       uRipple: { value: new THREE.Vector4(w.rippleSlope, (2 * Math.PI) / w.rippleLengthM[1], w.rippleSpeedMps[0], 0) },
@@ -271,11 +305,11 @@ export class RoomWater {
       uFade: { value: new THREE.Vector2(...w.rippleFade) },
       // Under the surface: the length of water that lays its hue on a thing once, the length of sight in it, the
       // depth of the bed, and the square of the sine of the window's edge.
-      uSee: { value: new THREE.Vector4(1 / w.seeIntoM, 1 / w.murkSightM, 0, 1 - w.underWindowCos * w.underWindowCos) },
+      uSee: { value: new THREE.Vector4(1 / w.seeIntoM, 1 / w.roomSightM, 0, 1 - w.underWindowCos * w.underWindowCos) },
       // The room's light at the sample: each cone's place and the cosine of its outer angle, its way and the cosine
       // of its inner angle, its light; and the daylight the room throws back from above.
       uConeAt: { value: four() }, uConeTo: { value: four() }, uConeLight: { value: Array.from({ length: this.cones }, () => new THREE.Vector3()) },
-      uSoft: { value: new THREE.Vector3() }, uDeepSun: { value: w.deepSun01 },
+      uSoft: { value: new THREE.Vector3() }, uDeepSun: { value: w.roomSiltSun01 },
       // From under the surface: the cosine of the window's edge and its softness, the share of the light above
       // that shows in the window, the share of the murk the surface mirrors; and the murk's own light.
       uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: new THREE.Vector3() },

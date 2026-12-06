@@ -134,7 +134,8 @@ describe('the lights of the inside', () => {
         expect(cone.map).not.toBeNull();
       } else {
         expect(Math.tan(cone.angle) * s.fromM).toBeCloseTo(s.halfWidthM, 6);
-        expect(cone.map).toBeNull();
+        // A light through no opening is a plain round cone, save where a row of gaps cuts it into rays (a room under the open sky).
+        expect(cone.map === null).toBe(!s.split);
       }
       expect(cone.penumbra).toBe(n.shaftSoft01);
       expect(cone.decay).toBe(0);
@@ -193,7 +194,8 @@ describe('the lights of the inside', () => {
       const opening = openingOf(fires[i], s.along);
       const cut = cutOf(s, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
       if (!opening) {
-        expect(cut).toBeNull();
+        // No opening and no row of gaps: a round cone; with a row (a room under the open sky) the gaps' own sheet.
+        expect(cut === null).toBe(!s.split);
         continue;
       }
       cutOnes += 1;
@@ -416,6 +418,53 @@ describe('the lights of the inside', () => {
     }
   });
 
+  it('lets that beam into the flooded room as one soft streaked beam, not a slab and not hard bars, thins the mist in it so that the far wall stands clear behind it, and lifts the room\'s own soft light well over the common share (the lead\'s note n3040, point 3: the flooded room stood near black beside S09)', () => {
+    const area = layout.areas.find((a) => a.unit === views['flooded.test'].unit)!;
+    const beam = shaftsOf(layout, n).find((s) => s.area === String(area.id))!;
+    expect(beam.split, beam.name).toBeDefined();
+    const split = beam.split!;
+    const o = openingOf(fires.find((f) => f.fire.name === beam.name)!, beam.along)!;
+    // The gaps follow one another across the room, in the face of the hole.
+    expect(length(split.across)).toBeCloseTo(1, 12);
+    expect(split.across[o.out]).toBe(0);
+    const axis = split.across.map(Math.abs).indexOf(Math.max(...split.across.map(Math.abs)));
+    expect(axis).toBe(0);
+    const steps = 4000;
+    let passed = 0;
+    let gaps = 0;
+    let open = false;
+    for (let k = 0; k <= steps; k += 1) {
+      const share = splitShareAt(split, (k / steps - 0.5) * o.size[axis]);
+      passed += share / (steps + 1);
+      if (share >= 0.5 && !open) gaps += 1;
+      open = share >= 0.5;
+    }
+    // A beam with streaks in it: three rays at the least, over two fifths of the light let in, and each edge
+    // fades over most of its gap's width (hard-rimmed bars stood here with a narrow gap and a short edge).
+    expect(gaps).toBeGreaterThanOrEqual(3);
+    expect(gaps).toBeLessThanOrEqual(8);
+    expect(passed).toBeGreaterThan(0.4);
+    expect(passed).toBeLessThan(0.75);
+    expect(split.softM).toBeGreaterThan(split.passM * 0.6);
+    expect(split.softM).toBeLessThan(split.passM);
+    expect(split.wanderM).toBeLessThan(split.everyM / 2);
+    // The mist in the beam: more than the room's own, and under half of what a shaft with no row gets, so the
+    // beam is no wall of light before the far wall.
+    const mist = n.shaftMistTimesByFire[beam.name];
+    expect(mist, beam.name).toBeDefined();
+    expect(mist).toBeGreaterThan(1);
+    expect(mist).toBeLessThan(n.shaftMistTimes / 2);
+    // The room's own soft light: over twice the common share and over the hall's, a small wet room whose walls
+    // throw the hole's light about; and its edge eases in.
+    const hall = layout.areas.find((a) => a.unit === views['roots.test'].unit)!;
+    const own = n.bounceTimesByArea[String(area.id)];
+    expect(own, 'the flooded room').toBeDefined();
+    expect(own.times).toBeGreaterThan(2);
+    expect(own.times).toBeGreaterThan(n.bounceTimesByArea[String(hall.id)].times);
+    expect(own.times).toBeLessThan(3.5);
+    expect(own.easeM).toBeGreaterThan(0);
+  });
+
   it('lays the light of the hall\'s gap and of its far hole through in gaps, the beam as rays seen edge on from the door and the far hole as thin rays before the way on, lifts the hall\'s own soft light under the log run\'s, and thins the webs\' sheet (the lead\'s note n3044: "Spider\'s hall at the rear: too bright; no webs", beside S08 and S07)', () => {
     const shafts = shaftsOf(layout, n);
     const hall = layout.areas.find((a) => a.unit === views['roots.test'].unit)!;
@@ -571,10 +620,14 @@ describe('the lights of the inside', () => {
       const b = cutOf(bare[k], n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
       expect(a === null ? null : Array.from(a.share)).toEqual(b === null ? null : Array.from(b.share));
     }
-    // Loud failures: a name the layout lacks, a shaft in no opening, a way through the roof, and rows that are no gaps.
+    // Loud failures: a name the layout lacks, a shaft in no opening of a room that is not open to the sky (a room
+    // under the open sky takes gaps across its light's own way: tests/world/open-sky.test.ts), a way through the roof,
+    // and rows that are no gaps.
     const noOpening = shafts.find((s) => !s.opening);
     expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { 'no such hole': split } })).toThrow(/no such hole/);
-    if (noOpening) expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { [noOpening.name]: split } })).toThrow(/lies in no opening/);
+    if (noOpening) expect(() => shaftsOf(layout, { ...n, openSkyByArea: {}, shaftSplitByFire: { [noOpening.name]: split } })).toThrow(/lies in no opening/);
+    const shut = shafts.find((s) => !s.opening && n.openSkyByArea[s.area] === undefined);
+    if (shut) expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { [shut.name]: split } })).toThrow(/lies in no opening/);
     const through: [number, number, number] = [0, 0, 0];
     through[o.out] = 1;
     expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { [beam.name]: { ...split, across: through } } })).toThrow(/leaves the face/);
