@@ -132,6 +132,10 @@ def variant(data, seed, name, place=None):
         tk[3], tk[4] = round(tk[3] * share, 3), round(tk[4] * share, 4)
         n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * v("variantBandBreakSizeEach")[place], 3)
         said.update({"place": place, "rootKeep": keep, "rootThick": more, "trunkHighM": tk[3], "bandBreakM": n["bandBreak"]["v"][2]})
+        if (v("variantFlatDiscEach")[place] or v("variantFringeEach")[place]) and "variantDiscCarve" in n:  # the head that bears the disc or the fringe has numbers of its own in the place of the sample head's, each by its name in this file (as fallenCarve gives a fallen head its own)
+            for key, value in v("variantDiscCarve").items():
+                n[key]["v"] = copy.deepcopy(value)
+            said["carve"] = sorted(v("variantDiscCarve"))
         n["flatDisc"]["v"][0], n["fringe"]["v"][0] = v("variantFlatDiscEach")[place], v("variantFringeEach")[place]
         if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:  # said of the head that bears them alone, so that the record of a head without reads as its bake wrote it
             said.update({"flatDisc": n["flatDisc"]["v"][0], "fringeRods": n["fringe"]["v"][0]})
