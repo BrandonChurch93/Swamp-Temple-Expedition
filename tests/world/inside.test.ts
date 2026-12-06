@@ -416,6 +416,77 @@ describe('the lights of the inside', () => {
     }
   });
 
+  it('lays the light of the hall\'s gap and of its far hole through in gaps, the beam as rays seen edge on from the door and the far hole as thin rays before the way on, lifts the hall\'s own soft light under the log run\'s, and thins the webs\' sheet (the lead\'s note n3044: "Spider\'s hall at the rear: too bright; no webs", beside S08 and S07)', () => {
+    const shafts = shaftsOf(layout, n);
+    const hall = layout.areas.find((a) => a.unit === views['roots.test'].unit)!;
+    const inHall = shafts.filter((s) => s.area === String(hall.id));
+    const beam = inHall.filter((s) => s.fromM === n.shaftFromM);
+    const holes = inHall.filter((s) => s.fromM < n.shaftFromM);
+    expect(beam).toHaveLength(1);
+    const far = holes.reduce((a, b) => (a.fromM <= b.fromM ? a : b));
+    const openingAt = (s: (typeof shafts)[number]) => openingOf(fires.find((f) => f.fire.name === s.name)!, s.along)!;
+    const walked = (s: (typeof shafts)[number]) => {
+      const split = s.split!;
+      const o = openingAt(s);
+      const axis = split.across.map(Math.abs).indexOf(Math.max(...split.across.map(Math.abs)));
+      const width = o.size[axis];
+      const steps = 4000;
+      let passed = 0;
+      let gaps = 0;
+      let open = false;
+      for (let k = 0; k <= steps; k += 1) {
+        const share = splitShareAt(split, (k / steps - 0.5) * width);
+        passed += share / (steps + 1);
+        if (share >= 0.5 && !open) gaps += 1;
+        open = share >= 0.5;
+      }
+      return { split, o, axis, passed, gaps };
+    };
+    // The beam: gaps one over the other up the gap in the wall, so that each ray is a sheet along the hall and is
+    // seen edge on by an eye that looks down the hall (the cameras of S07 and S08, and the walker at the door).
+    expect(beam[0].split, beam[0].name).toBeDefined();
+    const b = walked(beam[0]);
+    expect(length(b.split.across)).toBeCloseTo(1, 12);
+    expect(b.split.across[b.o.out]).toBe(0);
+    expect(b.axis).toBe(1);
+    const downTheHall = [0, 1, 2].filter((k) => k !== 1 && k !== b.o.out)[0];
+    expect(b.split.across[downTheHall]).toBe(0);
+    expect(b.gaps).toBeGreaterThanOrEqual(3);
+    expect(b.gaps).toBeLessThanOrEqual(6);
+    // A beam with streaks in it, not three hard wires and not the whole slab: between a third and three quarters
+    // of its light comes in, and the edges are soft over most of a gap's width.
+    expect(b.passed).toBeGreaterThan(0.33);
+    expect(b.passed).toBeLessThan(0.75);
+    expect(b.split.softM).toBeGreaterThan(b.split.passM / 2);
+    expect(b.split.softM).toBeLessThan(b.split.passM);
+    expect(b.split.wanderM).toBeLessThan(b.split.everyM / 2);
+    // The far hole, over the webs: thin rays side by side across the hall, under half of its dim light let in, so
+    // that no pale flat column stands at the rear.
+    expect(far.split, far.name).toBeDefined();
+    const f = walked(far);
+    expect(length(f.split.across)).toBeCloseTo(1, 12);
+    expect(f.split.across[f.o.out]).toBe(0);
+    expect(f.axis).toBe(0);
+    expect(f.gaps).toBeGreaterThanOrEqual(4);
+    expect(f.gaps).toBeLessThanOrEqual(8);
+    expect(f.passed).toBeGreaterThan(0.1);
+    expect(f.passed).toBeLessThan(0.5);
+    expect(f.split.softM).toBeLessThan(f.split.passM);
+    for (const t of n.shaftTintByFire[far.name]) expect(t).toBeLessThan(0.5);
+    // The room's own soft light: more than the common share, so that the walls read without the slab, and under
+    // the log run's, the narrower room.
+    const logRun = layout.areas.find((a) => a.unit === views['logrun.test'].unit)!;
+    const own = n.bounceTimesByArea[String(hall.id)];
+    expect(own, 'the hall of roots').toBeDefined();
+    expect(own.times).toBeGreaterThan(1.2);
+    expect(own.times).toBeLessThan(n.bounceTimesByArea[String(logRun.id)].times);
+    expect(own.easeM).toBeGreaterThan(0);
+    // The webs' sheet covers a fifth of its file's own cover at the most, and is not gone.
+    const web = look.surfaces.byName['spider-web'];
+    expect(web.clear01).toBeGreaterThanOrEqual(0.75);
+    expect(web.clear01).toBeLessThan(0.95);
+  });
+
   it('lets the light of the log run\'s hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead\'s note n3043: the log run\'s shaft beside S06)', () => {
     const shafts = shaftsOf(layout, n);
     const table = lookFile.inside.shaftSplitByFire as Record<string, Record<string, unknown> | string>;
@@ -494,7 +565,7 @@ describe('the lights of the inside', () => {
     // An empty table changes nothing: every other shaft's sheet is the same with it, byte for byte.
     const bare = shaftsOf(layout, { ...n, shaftSplitByFire: {} });
     for (const [k, s] of shafts.entries()) {
-      if (s.name === beam.name) continue;
+      if (rows.includes(s.name)) continue;
       expect(bare[k]).toEqual(s);
       const a = cutOf(s, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
       const b = cutOf(bare[k], n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);

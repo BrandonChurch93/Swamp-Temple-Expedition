@@ -532,7 +532,9 @@ describe('the built things the hands hold', () => {
       const box = thingBox(tool.id);
       if (!isRound(w.world, tool)) {
         // A figure (the idol, its first form): it stands inside its solid in the layout, on the solid's floor, its
-        // origin the solid's middle, and it fills most of the solid each way; the bake's record names its box.
+        // origin the solid's middle; the bake's record names its box. It fills most of the solid's height and more than
+        // half of it across and from back to front: the approved picture's figure is a tall crouch with a long back,
+        // not a cube (the fifteenth pass; before it the figure had to fill most of the solid each way, and stood squat).
         const figure = tools.record[tool.id]?.figure;
         if (!figure) throw new Error(`./model.json holds no record of the figure \`${tool.id}\``);
         expect(figure.boxM).toEqual(size);
@@ -541,7 +543,7 @@ describe('the built things the hands hold', () => {
           expect(box.max[axis]).toBeCloseTo(Math.max(...points.map((p) => p[axis])), 5);
           expect(box.max[axis]).toBeLessThanOrEqual(size[axis] / 2 + 1e-6);
           expect(box.min[axis]).toBeGreaterThanOrEqual(-size[axis] / 2 - 1e-6);
-          expect(box.max[axis] - box.min[axis]).toBeGreaterThan(size[axis] * 0.75);
+          expect(box.max[axis] - box.min[axis]).toBeGreaterThan(size[axis] * (axis === 1 ? 0.75 : 0.5));
         }
         expect(box.min[1]).toBeLessThan(-size[1] / 2 + size[1] / 50);
         expect([...tools.record[tool.id].boxM].sort()).toEqual([0, 1, 2].map((axis) => Math.round((box.max[axis] - box.min[axis]) * 1e4) / 1e4).sort());
