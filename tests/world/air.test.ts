@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
-import { InsideAir, airFrag, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, lampGlowOf, mistAt, specksOf } from '../../src/world/air.ts';
+import { InsideAir, airFrag, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, lampGlowOf, mistAt, murkBeamOf, roomMurkOf, specksOf } from '../../src/world/air.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
 import { InsideLook, type Shaft, splitShareAt } from '../../src/world/inside.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
@@ -257,6 +257,43 @@ describe('the mist\'s pass', () => {
     // What the room throws back, on the look file's one plain grey: the mean of the soft light above and below.
     const back = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 / Math.PI * look.standIn.albedo01;
     for (let k = 0; k < 3; k += 1) expect(u.uAmbient.value.toArray()[k]).toBeCloseTo(light.colour[k] * back, 12);
+  });
+
+  it('is murk in place of mist for an eye under a room\'s water: as thick as the water\'s own length of sight, lit from above in the water\'s own hue, and only under the water\'s top', () => {
+    const water = look.water;
+    const air = airOf();
+    // No water handed in, or an eye over it: the mist as it was.
+    const dryPass = air.passOf(room.id, room.bounds, ctx).uniforms;
+    expect(dryPass.uSunk.value.toArray()).toEqual([0, 1 / water.murkSightM, 0, 0]);
+    const eyeY = camera.position.y;
+    expect(air.passOf(room.id, room.bounds, ctx, eyeY - 0.5).uniforms.uSunk.value.toArray()).toEqual([eyeY - 0.5, 1 / water.murkSightM, 0, 0]);
+    // The eye under the water's top: the switch is on, with the top's own height.
+    expect(air.passOf(room.id, room.bounds, ctx, eyeY + 0.5).uniforms.uSunk.value.toArray()).toEqual([eyeY + 0.5, 1 / water.murkSightM, 1, 0]);
+    // And off again at the next sample with no water.
+    expect(air.passOf(room.id, room.bounds, ctx).uniforms.uSunk.value.toArray()).toEqual([0, 1 / water.murkSightM, 0, 0]);
+    // The murk's own light: its colour, by the look file's share, of the daylight the room throws on its water from all round.
+    const on = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 * water.murkLight;
+    const murk = roomMurkOf(look, openings);
+    for (let k = 0; k < 3; k += 1) {
+      expect(murk[k]).toBeCloseTo(water.murkColour[k] * light.colour[k] * on, 12);
+      expect(dryPass.uMurk.value.toArray()[k]).toBeCloseTo(murk[k], 12);
+    }
+    // What it gives back of a shaft: its hue (its largest share whole) by the same share; no brighter than the shaft, and of the murk's colour.
+    const beam = murkBeamOf(look);
+    const most = Math.max(...water.murkColour);
+    for (let k = 0; k < 3; k += 1) {
+      expect(beam[k]).toBeCloseTo(water.murkColour[k] / most * water.murkLight, 12);
+      expect(dryPass.uMurkBeam.value.toArray()[k]).toBeCloseTo(beam[k], 12);
+    }
+    expect(Math.max(...beam)).toBeCloseTo(water.murkLight, 12);
+    expect(murkBeamOf({ ...look, water: { ...water, murkColour: [0, 0, 0] } })).toEqual([0, 0, 0]);
+    // The march: under the top alone, with the drift's grain, the light less the deeper the place lies; over it the mist stays.
+    const text = airFrag(24, 3);
+    expect(text).toContain('if (uSunk.z > 0.5 && p.y < uSunk.x) {');
+    expect(text).toContain('dens = uSunk.y * (uNoise.x + uNoise.y * n);');
+    expect(text).toContain('S = (uMurk + (S - uAmbient) * uMurkBeam) * exp(-(uSunk.x - p.y) * uSunk.y);');
+    expect(text.indexOf('if (uSunk.z > 0.5 && p.y < uSunk.x) {')).toBeGreaterThan(text.indexOf('S += uLight[k] * beamShare('));
+    expect(text.indexOf('if (uSunk.z > 0.5 && p.y < uSunk.x) {')).toBeLessThan(text.indexOf('float a = exp(-dens * stepLen);'));
   });
 
   it('sends a shaft\'s light toward the eyes by the look file\'s gain, and leaves the light the room throws back as it is', () => {

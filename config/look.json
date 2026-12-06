@@ -4246,8 +4246,8 @@
           0.04
         ],
         "darkColourNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
-        "roughness01": 0.55,
-        "roughness01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "roughness01": 0.75,
+        "roughness01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged. LOG 8:48 PM MT, Dec 5, 2026: 0.55 -> 0.75, by hands_builder's measure (STATED by it, not measured by the quality team): on agent/hands 019b5e4a, one frame from the walker's eyes at the heart, film tier, beside the idol's own picture: at 0.55 the stone showed a smooth sheen in long bright stripes down its shins, at 0.85 they were gone and it read as weathered stone; its recommendation 0.75.",
         "grainM": [
           0.04,
           0.04

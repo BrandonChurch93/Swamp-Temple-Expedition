@@ -11,9 +11,9 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import type { WorldPicture } from '../../src/core/standins.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
-import { LIGHT_VIEW, wakeSlots, type Wake } from '../../src/world/outside.ts';
+import { LIGHT_VIEW, standInTriangles, wakeSlots, type Wake } from '../../src/world/outside.ts';
 import { readLook } from '../../src/world/look.ts';
-import { RoomWater, poolHue, poolThrough, roomSheetsOf } from '../../src/world/pool.ts';
+import { RoomWater, poolHue, poolThrough, roomSheetsOf, sheetInPlan, wetRoomOf } from '../../src/world/pool.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -69,6 +69,72 @@ describe('the sheets of a room\'s water', () => {
   it('name no part that holds anything else: a part with a box beside its sheet keeps the drawer\'s own drawing', () => {
     const got = roomSheetsOf(pictureOf([sheetAt('mixed', mid[0], room.waterY, mid[2]), boxAt('mixed'), sheetAt('room.water', mid[0], room.waterY, mid[2])], overWater), sides, room, w.mirrorKeepUnderM);
     expect(got.parts).toEqual(['room.water']);
+  });
+
+  it('takes a room\'s water from the tick\'s picture: the room\'s own line and bed where its sheet stands there; where water rises in a room the highest sheet at its own height, with its bed the sheet\'s own depth under it and never under the room\'s floor; one sheet over many rooms is each room\'s; none where no sheet is the room\'s or the water has not come over its floor', () => {
+    const near = w.mirrorKeepUnderM;
+    const wetArea = areas.find((a) => a.id === String(wet.id))!;
+    const inRoom = sheetAt('room.water', mid[0], room.waterY, mid[2]);
+    expect(wetRoomOf(pictureOf([inRoom], overWater), sides, wetArea, near)).toEqual({ bounds: wetArea.bounds, waterY: room.waterY, bedY: room.bedY });
+    // Water that has risen over the room's own: the higher sheet holds, whichever comes first in the picture.
+    const riseM = 8 * near;
+    const deepM = riseM + (room.waterY - room.bedY);
+    const risen = { ...sheetAt('rising.water', mid[0], room.waterY + riseM, mid[2]), shape: { ...inRoom.shape, depthM: deepM } };
+    for (const things of [[inRoom, risen], [risen, inRoom]]) {
+      const got = wetRoomOf(pictureOf(things, overWater), sides, wetArea, near)!;
+      expect(got.bounds).toEqual(wetArea.bounds);
+      expect(got.waterY).toBeCloseTo(room.waterY + riseM, 6);
+      expect(got.bedY).toBeCloseTo(room.bedY, 6);
+      // The sheets the look draws are then the risen ones alone.
+      expect(roomSheetsOf(pictureOf(things, overWater), sides, got, near).parts).toEqual(['rising.water']);
+    }
+    // A room the layout gives no water: the sheet that stands in it now is its water, its bed the sheet's own depth under it.
+    const dryMid = middle(dryRoom);
+    const span = Math.min(dryRoom.bounds.max[0] - dryRoom.bounds.min[0], dryRoom.bounds.max[2] - dryRoom.bounds.min[2]) / 4;
+    const sized = (part: string, x: number, y: number, z: number, depthM: number | null, half = span) => ({ ...sheetAt(part, x, y, z), shape: { kind: 'water' as const, outline: [[-half, -half], [half, -half], [half, half], [-half, half]] as [number, number][], depthM } });
+    const floor = dryRoom.floorY as number;
+    expect(typeof floor).toBe('number');
+    expect(floor).toBeGreaterThan(dryRoom.bounds.min[1]);
+    const y = floor + (dryRoom.bounds.max[1] - floor) / 4;
+    const shallow = (y - floor) / 2;
+    expect(dryRoom.waterY).toBeNull();
+    const flood = wetRoomOf(pictureOf([sized('rising.water', dryMid[0], y, dryMid[2], shallow)], dryMid), sides, dryRoom, near)!;
+    expect(flood.waterY).toBeCloseTo(y, 6);
+    expect(flood.bedY).toBeCloseTo(y - shallow, 6);
+    // Never under the room's floor: water deeper than the room (it has risen through deeper rooms too), and water whose depth no folder knows, lie on the floor.
+    expect(wetRoomOf(pictureOf([sized('rising.water', dryMid[0], y, dryMid[2], 4 * (y - floor))], dryMid), sides, dryRoom, near)!.bedY).toBe(floor);
+    expect(wetRoomOf(pictureOf([sized('rising.water', dryMid[0], y, dryMid[2], null)], dryMid), sides, dryRoom, near)!.bedY).toBe(floor);
+    expect(wetRoomOf(pictureOf([sized('rising.water', dryMid[0], y, dryMid[2], null)], dryMid), sides, { ...dryRoom, floorY: null }, near)!.bedY).toBeNull();
+    // Water that has not come over the floor yet is no water of the room.
+    const below = (floor + dryRoom.bounds.min[1]) / 2;
+    expect(wetRoomOf(pictureOf([sized('rising.water', dryMid[0], below, dryMid[2], 1)], dryMid), sides, dryRoom, near)).toBeNull();
+    expect(wetRoomOf(pictureOf([sized('rising.water', dryMid[0], floor, dryMid[2], 1)], dryMid), sides, dryRoom, near)).toBeNull();
+    // One sheet over the whole room and more (water that has risen through many rooms): the room's, and the look draws it.
+    const long = Math.max(dryRoom.bounds.max[0] - dryRoom.bounds.min[0], dryRoom.bounds.max[2] - dryRoom.bounds.min[2]);
+    const over = sized('rising.water', dryMid[0] + long / 4, y, dryMid[2] - long / 4, 4 * (y - floor), long);
+    const whole = wetRoomOf(pictureOf([over], dryMid), sides, dryRoom, near)!;
+    expect(whole.waterY).toBeCloseTo(y, 6);
+    expect(whole.bedY).toBe(floor);
+    expect(sheetInPlan(standInTriangles(pictureOf([over], dryMid), sides).water, dryRoom.bounds, near)).toBe(true);
+    const drawn = roomSheetsOf(pictureOf([over], dryMid), sides, whole, near);
+    expect(drawn.parts).toEqual(['rising.water']);
+    expect(drawn.triangles).toEqual(standInTriangles(pictureOf([over], dryMid), sides).water);
+    // A sheet that lies over a part of the room alone (another room's water at a doorway) is not the room's: over one corner of the plan, and over two.
+    const wide = dryRoom.bounds.max[0] - dryRoom.bounds.min[0];
+    const deep = dryRoom.bounds.max[2] - dryRoom.bounds.min[2];
+    for (const [dx, dz] of [[long + wide / 4, long + deep / 4], [long + wide / 4, 0], [0, long + deep / 4]]) {
+      const part = sized('next.water', dryMid[0] + dx, y, dryMid[2] + dz, shallow, long);
+      expect(sheetInPlan(standInTriangles(pictureOf([part], dryMid), sides).water, dryRoom.bounds, near), `${dx}, ${dz}`).toBe(false);
+      expect(wetRoomOf(pictureOf([part], dryMid), sides, dryRoom, near), `${dx}, ${dz}`).toBeNull();
+      expect(roomSheetsOf(pictureOf([part], dryMid), sides, { bounds: dryRoom.bounds, waterY: y, bedY: floor }, near).parts).toEqual([]);
+    }
+    expect(sheetInPlan([], dryRoom.bounds, near)).toBe(false);
+    // No sheet, a box alone, a sheet beside the room, one over its roof and one under its floor: no water.
+    expect(wetRoomOf(pictureOf([], dryMid), sides, dryRoom, near)).toBeNull();
+    expect(wetRoomOf(pictureOf([boxAt('a box')], dryMid), sides, dryRoom, near)).toBeNull();
+    expect(wetRoomOf(pictureOf([sized('away.water', dryRoom.bounds.max[0] + wide, y, dryMid[2], shallow)], dryMid), sides, dryRoom, near)).toBeNull();
+    expect(wetRoomOf(pictureOf([sized('high.water', dryMid[0], dryRoom.bounds.max[1] + 4 * near, dryMid[2], shallow)], dryMid), sides, dryRoom, near)).toBeNull();
+    expect(wetRoomOf(pictureOf([sized('low.water', dryMid[0], dryRoom.bounds.min[1] - 4 * near, dryMid[2], shallow)], dryMid), sides, dryRoom, near)).toBeNull();
   });
 });
 
@@ -185,7 +251,7 @@ describe('a sample of a room that holds water', () => {
     group.add(sheet, box);
     return { group, sheet, box };
   };
-  interface Seen { turned: number; lift: number; planes: number; keeps: number | null; sheet: boolean; box: boolean; water: boolean; target: unknown }
+  interface Seen { turned: number; lift: number; planes: number; keeps: number | null; sheet: boolean; box: boolean; water: boolean; lid: boolean; target: unknown }
   const draw = (eyes: number[], diagnostic: string | null, things: unknown[], fail = false, byHand = false) => {
     const hook = makeLook({ config, layout, inventory: null, lookFile }, null);
     const picture = pictureOf(things, eyes);
@@ -202,9 +268,10 @@ describe('a sample of a room that holds water', () => {
       setRenderTarget: (t: unknown) => { target = t; }, setClearColor: () => undefined, clear: () => undefined,
       render: (s: THREE.Object3D) => {
         let water = false;
-        s.traverse((o) => { if (o.name === 'the water of a room') water = true; });
+        let lid = false;
+        s.traverse((o) => { if (o.name === 'the water of a room') water = true; if (o.name === 'the top of a room\'s water, from under it') lid = true; });
         const planes = renderer.clippingPlanes as THREE.Plane[];
-        seen.push({ turned: s.matrixWorld.elements[5], lift: s.matrixWorld.elements[13], planes: planes.length, keeps: planes.length ? planes[0].constant : null, sheet: sheet.visible, box: box.visible, water, target });
+        seen.push({ turned: s.matrixWorld.elements[5], lift: s.matrixWorld.elements[13], planes: planes.length, keeps: planes.length ? planes[0].constant : null, sheet: sheet.visible, box: box.visible, water, lid, target });
         if (fail) throw new Error('the draw broke');
       },
     };
@@ -237,12 +304,12 @@ describe('a sample of a room that holds water', () => {
     expect(seen[0].lift).toBeCloseTo(2 * room.waterY, 9);
     expect(seen[0].planes).toBe(1);
     expect(seen[0].keeps).toBeCloseTo(room.waterY + w.mirrorKeepUnderM, 9);
-    expect([seen[0].sheet, seen[0].box, seen[0].water]).toEqual([false, true, false]);
+    expect([seen[0].sheet, seen[0].box, seen[0].water, seen[0].lid]).toEqual([false, true, false, false]);
     expect(seen[0].target).not.toBe(sceneTarget);
     const mirror = seen[0].target as THREE.WebGLRenderTarget;
     expect([mirror.width, mirror.height]).toEqual([Math.max(8, Math.round(64 * w.mirrorScale01)), Math.max(8, Math.round(36 * w.mirrorScale01))]);
     // The picture: the room as it stands, uncut, the look's sheets in it and the drawer's sheet out of it.
-    expect(seen[1]).toEqual({ turned: 1, lift: 0, planes: 0, keeps: null, sheet: false, box: true, water: true, target: sceneTarget });
+    expect(seen[1]).toEqual({ turned: 1, lift: 0, planes: 0, keeps: null, sheet: false, box: true, water: true, lid: false, target: sceneTarget });
     expect(after).toEqual(asItStood);
   });
 
@@ -257,13 +324,72 @@ describe('a sample of a room that holds water', () => {
     expect(draw(overWater, null, things, false, true).after).toEqual({ ...asItStood, auto: false });
   });
 
-  it('is drawn once, as before, for an eye under the surface, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room', () => {
-    const plain = [{ turned: 1, lift: 0, planes: 0, keeps: null, sheet: true, box: true, water: false }];
+  it('is drawn once for an eye under the surface, with no mirror: the water\'s top seen from below lies where the drawer\'s sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer\'s sheet stays', () => {
+    const got = draw(underWater, null, things);
+    expect(got.seen.map(({ target: _target, ...rest }) => rest)).toEqual([{ turned: 1, lift: 0, planes: 0, keeps: null, sheet: false, box: true, water: false, lid: true }]);
+    expect(got.seen[0].target).toBe(got.sceneTarget);
+    expect(got.after).toEqual(asItStood);
+    // Water that has risen in a room the layout gives none: an eye under it sees its top from below too.
+    const dry = middle(dryRoom);
+    const y = dryRoom.bounds.min[1] + (dryRoom.bounds.max[1] - dryRoom.bounds.min[1]) / 2;
+    const span = Math.min(dryRoom.bounds.max[0] - dryRoom.bounds.min[0], dryRoom.bounds.max[2] - dryRoom.bounds.min[2]) / 4;
+    const risen = { ...sheetAt(part, dry[0], y, dry[2]), shape: { kind: 'water' as const, outline: [[-span, -span], [span, -span], [span, span], [-span, span]] as [number, number][], depthM: y - dryRoom.bounds.min[1] } };
+    const low = draw([dry[0], (y + dryRoom.bounds.min[1]) / 2, dry[2]], null, [risen]);
+    expect(low.seen.map((s) => [s.sheet, s.water, s.lid, s.planes])).toEqual([[false, false, true, 0]]);
+    expect(low.after).toEqual(asItStood);
+    // And an eye over it sees it as water: the mirror first, then the look's sheets.
+    const high = draw([dry[0], (y + dryRoom.bounds.max[1]) / 2, dry[2]], null, [risen]);
+    expect(high.seen.map((s) => [s.sheet, s.water, s.lid, s.planes])).toEqual([[false, false, false, 1], [false, true, false, 0]]);
+    expect(high.seen[0].keeps).toBeCloseTo(y + w.mirrorKeepUnderM, 6);
+    expect(high.after).toEqual(asItStood);
+    const light = draw(underWater, LIGHT_VIEW, things);
+    expect(light.seen.map((s) => [s.sheet, s.water, s.lid])).toEqual([[true, false, false]]);
+  });
+
+  it('is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room', () => {
+    const plain = [{ turned: 1, lift: 0, planes: 0, keeps: null, sheet: true, box: true, water: false, lid: false }];
     const bare = (s: Seen[]) => s.map(({ target: _target, ...rest }) => rest);
-    for (const got of [draw(underWater, null, things), draw(overWater, LIGHT_VIEW, things), draw(overWater, null, []), draw(overWater, null, [sheetAt(part, mid[0], room.waterY, mid[2]), boxAt(part)]), draw(middle(dryRoom), null, [sheetAt(part, middle(dryRoom)[0], room.waterY, middle(dryRoom)[2])])]) {
+    for (const got of [draw(overWater, LIGHT_VIEW, things), draw(overWater, null, []), draw(overWater, null, [sheetAt(part, mid[0], room.waterY, mid[2]), boxAt(part)]), draw(middle(dryRoom), null, [sheetAt(part, middle(dryRoom)[0], room.waterY, middle(dryRoom)[2])])]) {
       expect(bare(got.seen)).toEqual(plain);
       expect(got.after).toEqual(asItStood);
     }
+  });
+
+  it('shows an eye under the surface the water\'s top by the look file\'s numbers: a window overhead with the light that falls on the water, the murk mirrored round it; a sheet that hides what stands over it', () => {
+    const water = new RoomWater(look, sides, 2);
+    expect(water.set(pictureOf(things, underWater), room)).toBe(true);
+    const m = water.below;
+    expect(m.uniforms.uAdds.value).toBe(2);
+    expect(m.transparent).toBe(false);
+    expect(m.depthWrite).toBe(true);
+    expect(m.side).toBe(THREE.DoubleSide);
+    expect(water.lid.material).toBe(m);
+    expect(water.lid.geometry).toBe((water.sheets.children[0] as THREE.Mesh).geometry);
+    expect((m.uniforms.uUnder.value as THREE.Vector4).toArray()).toEqual([w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01]);
+    expect(m.fragmentShader).toContain('if (uAdds > 1.5) {');
+    expect(m.fragmentShader).toContain('float up = max(-dot(n, V), 0.0);');
+    expect(m.fragmentShader).toContain('float window = smoothstep(uUnder.x - uUnder.y, uUnder.x + uUnder.y, up);');
+    expect(m.fragmentShader).toContain('above += uConeLight[i] * (smoothstep(uConeAt[i].w, uConeTo[i].w, dot(d, uConeTo[i].xyz)) * max(-d.y, 0.0));');
+    expect(m.fragmentShader).toContain('gl_FragColor = vec4(mix(uMurk * uUnder.w, above * uUnder.z, window), 1.0);');
+    // The two sheets of an eye over the water are as they were: neither is the one from below.
+    expect(water.under.uniforms.uAdds.value).toBe(0);
+    expect(water.over.uniforms.uAdds.value).toBe(1);
+    const { group, sheet } = scene(false);
+    const camera = new THREE.PerspectiveCamera();
+    const ctx = { frame: { renderer: {} }, camera, time: 3.5, width: 64, height: 36 } as unknown as SampleContext;
+    const soft = new THREE.HemisphereLight(new THREE.Color().setRGB(0.2, 0.4, 0.6, THREE.LinearSRGBColorSpace), new THREE.Color(0, 0, 0), 0.5);
+    const before = [...group.children];
+    const dry = water.beginUnder(ctx, group, { cones: [], soft }, [0.01, 0.02, 0.03]);
+    expect(group.children).toContain(water.lid);
+    expect(group.children).not.toContain(water.sheets);
+    expect(sheet.visible).toBe(false);
+    expect((m.uniforms.uMurk.value as THREE.Vector3).toArray()).toEqual([0.01, 0.02, 0.03]);
+    expect((m.uniforms.uRipple.value as THREE.Vector4).w).toBe(3.5);
+    const got = (m.uniforms.uSoft.value as THREE.Vector3).toArray();
+    [0.1, 0.2, 0.3].forEach((v, k) => expect(got[k]).toBeCloseTo(v, 6));
+    dry();
+    expect(group.children).toEqual(before);
+    expect(sheet.visible).toBe(true);
   });
 
   it('hands the sheets the depth of the room\'s bed, the size of the picture and the time of the sample', () => {
