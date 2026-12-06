@@ -196,6 +196,7 @@ def things():
     J = {k: local(v) for k, v in K['joints'].items()}
     bone = shape(part(s), slug(K['bone'])); cloth = shape(part(s), slug(K['cloth'])); dist = lambda a, b: math.sqrt(sum((b[i] - a[i]) ** 2 for i in range(3))); way = lambda a, b: unit(tuple(b[i] - a[i] for i in range(3)))
     def knob(c, r): lathe(bone, (c[0], c[1] - r, c[2]), (0.0, 1.0, 0.0), [(r * (1 - math.cos(math.pi * k / 4)), r * math.sin(math.pi * k / 4)) for k in range(5)], n, smooth=True)   # a joint's round end
+    part_way_ = lambda a, b, f: tuple(a[i] + (b[i] - a[i]) * f for i in range(3))
     def limb(a, b, r): tube(bone, [a, b], r, n); knob(a, r * K['knobTimes']); knob(b, r * K['knobTimes'])
     def pair(a, b):   # the two bones of a forearm or a shin, side by side
         d = way(a, b); u, w = frame(d); off = tuple(u[i] * K['twoBoneApartM'] for i in range(3))
@@ -279,6 +280,9 @@ def things():
             tube(cloth, [shell(co['at01'] - co['dip01'] * abs(2 * k / kk - 1), math.pi - rad(co['halfDeg']) * (2 * k / kk - 1), co['M'] * 0.6) for k in range(kk + 1)], co['M'], 4 if rough else 8)
             facts['jacketFront'] = {'pieces': pieces}
     tube(bone, [J['chest'], J['skull']], K['neckM'], n); SK = K.get('skull')
+    NK = K.get('neck')
+    if NK:   # take 20 (S11): the neck is no rod: the bones of the neck stand one on another between the collar and the skull, each a round knob
+        for k in range(NK['count']): knob(part_way_(J['chest'], J['skull'], NK['from01'] + (1.0 - NK['from01']) * (k + 0.5) / NK['count']), NK['M'])
     if not SK: lathe(bone, J['skull'], local(K['skullLean'], origin=False), K['skullProfile'], n if rough else n * 2, smooth=True)
     else:   # take 8: the skull as one shape, a ball drawn out by a field of its ways: the brain case, the face down to the chin, the hollows of the eyes and the nose, the cheekbones, the line of the teeth
         sa = unit(local(K['skullLean'], origin=False)); turn = math.radians(SK['turnDeg']); look = local((math.sin(turn), 0.0, math.cos(turn)), origin=False)

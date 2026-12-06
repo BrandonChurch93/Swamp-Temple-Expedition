@@ -622,8 +622,8 @@
     ],
     "skull": [
      -0.03,
-     0.5,
-     0.25
+     0.555,
+     0.22
     ],
     "shoulderL": [
      -0.13,
@@ -1017,8 +1017,8 @@
       "to01": 0.99,
       "fromDeg": 45,
       "toDeg": 60,
-      "rollM": 0.016,
-      "proudM": 0.005
+      "rollM": 0.03,
+      "proudM": 0.012
      },
      "pockets": [
       {
@@ -1026,28 +1026,28 @@
        "to01": 0.72,
        "fromDeg": 63,
        "toDeg": 86,
-       "proudM": 0.006
+       "proudM": 0.012
       },
       {
        "from01": 0.69,
        "to01": 0.76,
        "fromDeg": 62,
        "toDeg": 87,
-       "proudM": 0.011
+       "proudM": 0.022
       },
       {
        "from01": 0.1,
        "to01": 0.3,
        "fromDeg": 61,
        "toDeg": 88,
-       "proudM": 0.006
+       "proudM": 0.012
       }
      ],
      "collar": {
       "at01": 1.05,
       "dip01": 0.07,
       "halfDeg": 150,
-      "M": 0.009
+      "M": 0.018
      },
      "note": "Take 15 (the working look of take 14 beside S11: `a doll's smooth trunk with a panel of ribs`): the open jacket as S11 has it: on either side of the opening a front turned back (from fromDeg to toDeg to either side of the breast's middle, standing rollM at its rolled edge and proudM at its outer one), a breast pocket with its flap and a lower pocket (each a piece standing proudM), and the collar, a roll round the neck from the back to either side of the opening that dips toward the breast. Shares of the line from pelvis to chest; degrees round the body; metres. By eye beside S11, unmarked."
     },
@@ -1097,11 +1097,11 @@
    "folds": {
     "seed": 15,
     "stepM": 0.022,
-    "amp01": 0.07,
+    "amp01": 0.16,
     "longM": 0.17,
     "shortM": 0.075,
-    "sagM": 0.007,
-    "ridge01": 0.07,
+    "sagM": 0.015,
+    "ridge01": 0.14,
     "note": "Take 15: the sleeves and the trouser legs are no smooth pipes: every stepM along its way a ring whose girth swells and draws in by amp01 (two waves, longM and shortM long), which sags sagM off its line and stands in three soft ridges round (ridge01). By eye beside S11, unmarked."
    },
    "take16Note": "Take 16 (the still of take 15 beside S11: `the legs are two thick straight pipes where S11 has one knee up and the shin bones bare`): the left knee is raised (kneeL, ankleL, toeL), the left hand lies on that thigh, the trouser legs are thinner (trouserM) and end halfway down the shins (trouserLong01), so that more of the shin bones shows. Numbers only; by eye beside S11, unmarked.",
@@ -1154,7 +1154,12 @@
      0.9
     ]
    },
-   "take20Note": "Take 20 (Dec 5, 2026; the lead's note n3044, the worst place of my own area; gap 2 of the still of take 19 beside S11: `no torn rag hangs off him`): `rags`: each sleeve and each trouser leg ends in torn tongues of cloth, no clean cuff: `count` round its end (`roughCount` at the rough tier), each `wide01` of its share of the round wide, `longM` long past the cloth's end, flaring by `flare` of the cloth's radius and drooping by `droopM` at its longest, held `overFloorM` over the floor. Numbers and one optional key; no solid moves. `end01`: how wide a tongue's torn end is, as a share of its root; `short01`: its second corner's length as a share of the first. The first bake drew pointed tongues that read as spikes: each is a four-cornered tongue with a torn end now, shorter. By eye beside S11, unmarked."
+   "take20Note": "Take 20 (Dec 5, 2026; the lead's note n3044, the worst place of my own area; gap 2 of the still of take 19 beside S11: `no torn rag hangs off him`): `rags`: each sleeve and each trouser leg ends in torn tongues of cloth, no clean cuff: `count` round its end (`roughCount` at the rough tier), each `wide01` of its share of the round wide, `longM` long past the cloth's end, flaring by `flare` of the cloth's radius and drooping by `droopM` at its longest, held `overFloorM` over the floor. Numbers and one optional key; no solid moves. `end01`: how wide a tongue's torn end is, as a share of its root; `short01`: its second corner's length as a share of the first. The first bake drew pointed tongues that read as spikes: each is a four-cornered tongue with a torn end now, shorter. By eye beside S11, unmarked. Also in take 20 (the working look of take 19 beside S11: `sausage limbs, a tight vest, the skull sunk on the shoulders with no neck`): the skull stands higher on a neck of `neck.count` round bones (`neck.M` each, from `neck.from01` of the way from chest to skull up); the folds of the sleeves and trouser legs stand deeper (`folds.amp01`, `ridge01`, `sagM`); the turned-back fronts, the pockets and the collar stand prouder (`body.front`). He stays slumped in the chest, as the lead's note n3030 has him.",
+   "neck": {
+    "count": 5,
+    "from01": 0.25,
+    "M": 0.021
+   }
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
