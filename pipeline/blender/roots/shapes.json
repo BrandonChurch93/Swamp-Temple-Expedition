@@ -80,10 +80,11 @@
     1.0
    ],
    "proudM": [
-    -0.05,
+    -0.028,
     0.0
    ],
-   "leanM": 0.024,
+   "leanM": 0.032,
+   "take49Note2": "Take 49, second form (written 4:27 PM MT, Dec 6, 2026, before its bake): the first form (flags sunk by up to 0.05 m) carried two groups of the mushrooms, which stand on the flags as laid, 0.034 and 0.036 m under the floor's height, past the 0.03 m that the hall's own test allows a group's foot (src/scenes/roots/dressing.ts, ON_FLOOR_M). The rule stays; the flags are sunk by up to 0.028 m and lean more (0.032 m) instead.",
    "wearM": 0.012,
    "chipShare01": 0.45,
    "chipM": 0.09,
