@@ -233,11 +233,11 @@
    },
    "disc": {
     "bytes": 2092192,
-    "sha256": "6efb743362c513743d57d3155f2f060ff664fb8de21f6de8c85d0ec28ff2f9a8"
+    "sha256": "6afe0cd90f4c570b6dca356c56e3a22db9bbc11a2a41b0802be16cd4de32268a"
    },
    "idol": {
-    "bytes": 752304,
-    "sha256": "44d7515d7b470b897ab064fb289754504e262bba00858c87bffe668464898bfb"
+    "bytes": 764792,
+    "sha256": "9516d7779f538e5edb1bd985ec5fb862df7f93d1aba1dab296765c6a8da1ca8a"
    }
   },
   "sheets": {
@@ -278,17 +278,17 @@
     "sha256": "a717e3f137cd80665fb4b8b0954579dd27a2854b70baa4f7c01f16a40995b12a"
    },
    "idol-stone-mottled-green.colour.png": {
-    "bytes": 1100099,
-    "sha256": "8e63c071ba4379ccdb29dd763c37429e6550d2e6689a27b270c3ee2b7b63a63f"
+    "bytes": 936756,
+    "sha256": "50256423aba094e9a9dea9bd7fd52e63eb6475f4a7699733c1fefa95b200bae8"
    },
    "idol-stone-mottled-green.height.png": {
-    "bytes": 495304,
-    "sha256": "4aca8eeee2b8b2f672e7f2b37305ef723b56b6db6e4e95de20a8d2ecad6258e5"
+    "bytes": 421819,
+    "sha256": "b02a0ff35f9132d4f2b0f53c5de9369bc0cbb1f01bf490e19a6bfcb97e056bcc"
    }
   },
   "table": {
-   "bytes": 8506,
-   "sha256": "31fea7d796a72ed6db8b299e8d4029056e70b602252d3419dc6ab431322304d0",
+   "bytes": 8504,
+   "sha256": "dfacc7690a4ef31f06d76afdd6d2ac272b5e172e79dcad2ad93d7045c3109853",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -504,8 +504,8 @@
    "idol": {
     "triangles": 15920,
     "boxM": [
-     0.1961,
-     0.225,
+     0.2047,
+     0.2263,
      0.2948
     ],
     "materials": [
@@ -518,25 +518,25 @@
       0.3
      ],
      "leastM": [
-      -0.098071,
+      -0.102339,
       -0.1305,
       -0.147
      ],
      "mostM": [
-      0.098071,
-      0.0945,
+      0.102339,
+      0.09576,
       0.14775
      ],
      "ears": 2,
      "rings": 4,
      "limbs": 10
     },
-    "bytes": 752304
+    "bytes": 764792
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "0eebdb7d",
+   "commit": "b4f0075c",
    "things": [
     "beltHook",
     "postHook",
