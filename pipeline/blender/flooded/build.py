@@ -54,7 +54,7 @@ def relief(u, v, P):
     u: across, -1 to 1; v: up, -1 to 1. A bald head: brow, closed eyes in their hollows, a broad nose, cheeks, lips, the mouth, the chin, the ears."""
     a = abs(u); e = outline(u, v, P); on = clamp(e * 8.0)
     d = P['dome01'] * math.sqrt(e)
-    brow = P['brow01'] * bell(v - 0.24, P.get('browTall01', 0.07)) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - 0.5), 0.12)   # `browTall01` (take 26): how tall the ridge is; a taller, lower one is a brow, a short high one sits on the head like a cap's edge
+    brow = P['brow01'] * bell(v - 0.24, P.get('browTall01', 0.07)) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - P.get('browWide01', 0.5)), 0.12)   # `browWide01` (take 27): where the ridge begins to end toward the temple; `browTall01` (take 26): how tall the ridge is; a taller, lower one is a brow, a short high one sits on the head like a cap's edge
     socket = bell(a - 0.31, 0.16) * bell(v - 0.11, 0.085); lid = P['lid01'] * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10, P.get('lidTall01', 0.04)) - P.get('seam01', 0.0) * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10 + P.get('seamDown01', 0.0), P.get('seamTall01', 0.02))   # a shut eye: the lid's bulge over the ball, and (take 23) the seam where the two lids meet, cut under its middle
     t = clamp((0.22 - v) / 0.44); along_nose = 1.0 if -0.22 <= v <= 0.24 else (bell(v + 0.22, 0.045) if v < -0.22 else bell(v - 0.24, 0.05))
     nose = (0.05 + P['nose01'] * t ** 1.3) * bell(u, 0.055 + P['noseWide01'] * t) * along_nose + 0.07 * bell(a - 0.13, 0.06) * bell(v + 0.2, 0.05)
@@ -221,42 +221,94 @@ def things():
                 for (x0, y0), (x1, y1) in zip(ln_, ln_[1:]):
                     dx, dy = x1 - x0, y1 - y0; t_ = clamp(((x - x0) * dx + (y - y0) * dy) / max(dx * dx + dy * dy, 1e-12)); best = min(best, math.hypot(x - x0 - t_ * dx, y - y0 - t_ * dy))
             return max(0.0, 1.0 - best / CR['wideM']) if crack_lines else 0.0
-        at_uv = lambda i, j: (-1 + 2 * i / nu, -1 + 2 * j / nv); IN = [relief(*at_uv(i, j), K)[2] for j in range(nv + 1) for i in range(nu + 1)]
-        F = [q for q in ([j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i] for j in range(nv) for i in range(nu)) if any(IN[k] for k in q)]   # beside the head the wall shows
-        rim = {k for q in F for k in q if not IN[k]}
-        for j in range(nv + 1):
-            for i in range(nu + 1):
-                k = j * (nu + 1) + i; u, v = at_uv(i, j)
-                if k in rim:   # a point just outside the head is drawn in to its outline, toward its middle, and lies on the wall: the head's edge is its own line, not the cells' steps
-                    t0, t1 = 0.0, 1.0
-                    for _ in range(14):
-                        tm = (t0 + t1) / 2
-                        if relief(u * tm, v * tm, K)[2]: t0 = tm
-                        else: t1 = tm
-                    u, v = u * t1, v * t1
-                d, open01, inside = relief(u, v, K)
-                p = [0.0, 0.0, 0.0]; p[au] = s['centre'][au] + u * W2; p[av] = cv + crown * v * H2
-                field = lambda scale, z: noise.noise(Vector((p[au] / scale, p[av] / scale, off + z)))
-                worn = K['wornM'] * field(K['wornScaleM'], 3.0) - K['pitM'] * max(0.0, abs(field(K['pitScaleM'], 0.0)) - K['pitFrom01']) / (1.0 - K['pitFrom01'])   # the stone worn in and out, and pitted where the field runs high
-                crk = crack_at(u * W2, v * H2); worn -= CR['M'] * crk if CR else 0.0; open01 = open01 * (1.0 - (CR['dark01'] * crk if CR else 0.0))
-                lean = out_at(p[av]) * math.sqrt(clamp(outline(u, v, K) * O['full01'])) * (1.0 - math.copysign(O.get('faceTurn01', 0.0), K.get('turn01', 1.0)) * u) if O else 0.0   # the whole face comes forward, its sides fall back to the wall as the sides of a head do
-                stand = 0.0 if k in rim or not inside else min(D * 0.99, max(K['standM'], d * D + worn)) + lean
-                p[ax] = base + sgn * stand
-                if K.get('turn01'): p[au] += K['turn01'] * stand - K.get('turnBackM', 0.0)   # take 14 (S09): the face is turned along its wall toward the judged view: a point goes along the wall by this share of how far it stands out, and the whole head a little back the other way, so that it keeps to its box
-                run = max(0.0, noise.noise(Vector((p[au] / K['streakM'], p[av] / (K['streakM'] * K['streakLong']), off + 7.0))))   # green runs down the face, as S09 shows them
-                V.append(tuple(p)); UV.append((p[au], p[av])); AT.append((u, v, k in rim))
-                M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - open01)), K['wet01'], open01))
-        if F:   # wound so that it looks out of the wall
-            a, b, c = (V[k] for k in F[0][:3]); nrm = cross(tuple(b[i] - a[i] for i in range(3)), tuple(c[i] - a[i] for i in range(3)))
-            if nrm[ax] * sgn < 0: F = [q[::-1] for q in F]
-        if F and back > 0:   # the back of the head: the same cells, drawn back from the face's plane as a dome, wound the other way; the two meet along the outline
-            n0 = len(V)
-            for k in range(n0):
-                u, v, on_rim = AT[k]; p = list(V[k]); e = outline(u, v, K)
-                worn = K['wornM'] * noise.noise(Vector((p[au] / K['wornScaleM'], p[av] / K['wornScaleM'], off + 11.0)))
-                p[ax] = base - sgn * (0.0 if on_rim or e <= 0 else min(back * 0.99, max(0.0, back * e ** K.get('backRound', 0.4) + worn)))
-                V.append(tuple(p)); UV.append((p[au] + 2 * W2, p[av])); M.append((clamp(K['moss01'] * 0.6), K['wet01'], 1.0))
-            F = F + [[k + n0 for k in q[::-1]] for q in F]
+        WH = K.get('whole') if av == 1 and not K.get('lies') and O else None   # take 27 (S09): a wall head in the round, no relief: a whole head stands in the wall, its back and its far ear inside the stone, its face out over the walker; the face's features are the relief's own, laid on the round
+        if WH:
+            nm_, nl_ = (WH['roughAround'], WH['roughDown']) if rough else (WH['around'], WH['down']); nu, nv = nm_, nl_; yaw = math.radians(WH['yawDeg'])
+            o_ = [0.0, 0.0, 0.0]; o_[ax] = sgn; t_ = [0.0, 0.0, 0.0]; t_[au] = 1.0
+            fw_ = [o_[i] * math.cos(yaw) + t_[i] * math.sin(yaw) for i in range(3)]; rt_ = [t_[i] * math.cos(yaw) - o_[i] * math.sin(yaw) for i in range(3)]
+            c0 = [0.0, 0.0, 0.0]; c0[ax] = base + sgn * WH['centreOutM']; c0[au] = s['centre'][au] + WH.get('alongM', 0.0); c0[av] = cv
+            a_, b_ = WH['wideM'] / 2, H2; KE = {**K, 'ear01': 0.0, **WH.get('face', {})}; EA = WH['ear']; WS = {**K, **WH.get('stone', {})}; n_, m_ = WH['square'], WH['squareAround']
+            def may(y): f = clamp((y - over_y) / WH['riseM']); return D * 0.99 + WH['outM'] * f * f * (3.0 - 2.0 * f)   # how far from the wall's face a point may stand at this height: its box's depth, and over the walker alone its allowance
+            def held(q):   # no point behind the wall's face, none farther out than it may, none past its box along the wall or over it
+                q = list(q); q[ax] = base + sgn * clamp(sgn * (q[ax] - base), 0.0, may(q[1])); q[au] = clamp(q[au], lo[au], hi[au]); q[1] = min(q[1], hi[1]); return q
+            for i in range(nl_ + 1):
+                sy = math.cos(math.pi * i / nl_); h = (1.0 - abs(sy) ** n_) ** (1.0 / n_) if abs(sy) < 1.0 else 0.0
+                jw = 1.0 - (K['jaw01'] / K['wide01']) * clamp((-sy - 0.1) / 0.85) ** 1.3; jd = 1.0 - WH['jawDeep01'] * (1.0 - jw)
+                for j in range(nm_):
+                    tt = 2 * math.pi * j / nm_; ph = tt - WH['front01'] * math.sin(tt); cs, sn = math.cos(ph), math.sin(ph)   # more of the cells lie on the face
+                    ex = math.copysign(abs(sn) ** (2.0 / m_), sn); ez = math.copysign(abs(cs) ** (2.0 / m_), cs); cz = WH['frontM'] if cs > 0 else WH['backM']
+                    x, y, z = a_ * h * ex, b_ * sy, cz * h * ez; u, v = WH['faceAt01'] * x / a_, sy; front = clamp(cs * 4.0)
+                    d, open01, _in = relief(u, v, KE); e = outline(u, v, K)
+                    feat = (d - K['dome01'] * math.sqrt(e)) * front if e > 0 else 0.0   # the features alone: the relief's own dome is this head's round
+                    o1 = 1.0 - front * (1.0 - clamp(open01 / clamp(0.35 + e * 5.0, 0.35, 1.0)))
+                    deg = abs(math.degrees(math.atan2(sn, cs))); er = math.hypot((deg - EA['atDeg']) / EA['wideDeg'], (sy - EA['mid01']) / EA['tall01'])   # the ear: an oval plate on the head's side with a raised rim round it and a lobe of its own inside, no plain lump
+                    ear = clamp((1.25 - er) / 0.25) * EA['plate01'] + bell(er - EA['rimAt01'], EA['rimWide01']) + EA['inner01'] * bell(er, 0.4)
+                    hole = bell(er - 0.4, 0.18) * clamp((1.25 - er) / 0.25)
+                    nr = unit((x / (a_ * a_), y / (b_ * b_), z / (cz * cz))) if (x or y or z) else (0.0, 1.0, 0.0)
+                    q0 = [c0[k] + rt_[k] * x * jw + fw_[k] * z * jd for k in range(3)]; q0[1] += y
+                    field = lambda scale, z_: noise.noise(Vector((q0[0] / scale, q0[1] / scale, q0[2] / scale + off + z_)))
+                    worn = WS['wornM'] * field(WS['wornScaleM'], 3.0) - WS['pitM'] * max(0.0, abs(field(WS['pitScaleM'], 0.0)) - WS['pitFrom01']) / (1.0 - WS['pitFrom01'])   # the round's own wear (`whole.stone`): S09's crown is a smooth dome with few pits, where the relief's wear on a round reads as lumps
+                    crk = crack_at(u * W2, v * H2) * front if CR else 0.0
+                    disp = feat * WH['reliefM'] + EA['M'] * ear - EA['holeM'] * hole + worn - (WH.get('crackM', CR['M']) * crk if CR else 0.0)
+                    nw = [rt_[k] * nr[0] + fw_[k] * nr[2] for k in range(3)]; nw[1] += nr[1]
+                    q = held([q0[k] + nw[k] * disp for k in range(3)])
+                    run = max(0.0, noise.noise(Vector((q[au] / K['streakM'], q[av] / (K['streakM'] * K['streakLong']), off + 7.0))))
+                    o1 = clamp(o1 - 0.5 * hole) * (1.0 - (CR['dark01'] * crk if CR else 0.0))
+                    V.append(tuple(q)); UV.append((a_ * ph, q[1])); AT.append((u if front > 0 else 9.0, v, False))
+                    M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - o1)), K['wet01'], o1))
+            F = []
+            for i in range(nl_):
+                for j in range(nm_):
+                    j1 = (j + 1) % nm_
+                    if i == 0: F.append([j, nm_ + j1, nm_ + j])   # at the crown and under the chin the cells are three-cornered: no face without a side
+                    elif i == nl_ - 1: F.append([i * nm_ + j, i * nm_ + j1, (i + 1) * nm_ + j])
+                    else: F.append([i * nm_ + j, i * nm_ + j1, (i + 1) * nm_ + j1, (i + 1) * nm_ + j])
+            a, b, c = (V[k] for k in F[(nl_ // 2) * nm_][:3]); nrm = cross(tuple(b[i] - a[i] for i in range(3)), tuple(c[i] - a[i] for i in range(3)))
+            if sum(nrm[i] * fw_[i] for i in range(3)) < 0: F = [q[::-1] for q in F]   # wound so that it looks outward (the face of the middle row, at the nose, looks the way the head does)
+            F = [q for q in F if any(sgn * (V[k][ax] - base) > 1e-6 for k in q)]   # what lies wholly in the wall is not drawn
+            NK = WH.get('neck')
+            if NK:   # the neck: from inside the head, under its middle, down and back into the wall, as S09's necks go; no stump under the chin
+                base_v = len(sh.v); top = [c0[k] + fw_[k] * NK['frontM'] for k in range(3)]; top[1] = cv - b_ * NK['from01']
+                end_ = list(c0); end_[ax] = base - sgn * NK['intoM']; end_[1] = cv - b_ - NK['longM']; mid_ = [(top[k] + end_[k]) / 2 for k in range(3)]
+                taper(sh, [tuple(top), tuple(mid_), tuple(end_)], [NK['rM'] * NK['in01'], NK['rM'], NK['rM'] * NK['end01']], NK['roughSides'] if rough else NK['sides'], mask=(clamp(K['moss01'] * 0.6), K['wet01'], 1.0))
+                for i_ in range(base_v, len(sh.v)): q = held(sh.v[i_]); q[1] = max(q[1], lo[1]); sh.v[i_] = tuple(q)
+        else:
+            at_uv = lambda i, j: (-1 + 2 * i / nu, -1 + 2 * j / nv); IN = [relief(*at_uv(i, j), K)[2] for j in range(nv + 1) for i in range(nu + 1)]
+            F = [q for q in ([j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i] for j in range(nv) for i in range(nu)) if any(IN[k] for k in q)]   # beside the head the wall shows
+            rim = {k for q in F for k in q if not IN[k]}
+            for j in range(nv + 1):
+                for i in range(nu + 1):
+                    k = j * (nu + 1) + i; u, v = at_uv(i, j)
+                    if k in rim:   # a point just outside the head is drawn in to its outline, toward its middle, and lies on the wall: the head's edge is its own line, not the cells' steps
+                        t0, t1 = 0.0, 1.0
+                        for _ in range(14):
+                            tm = (t0 + t1) / 2
+                            if relief(u * tm, v * tm, K)[2]: t0 = tm
+                            else: t1 = tm
+                        u, v = u * t1, v * t1
+                    d, open01, inside = relief(u, v, K)
+                    p = [0.0, 0.0, 0.0]; p[au] = s['centre'][au] + u * W2; p[av] = cv + crown * v * H2
+                    field = lambda scale, z: noise.noise(Vector((p[au] / scale, p[av] / scale, off + z)))
+                    worn = K['wornM'] * field(K['wornScaleM'], 3.0) - K['pitM'] * max(0.0, abs(field(K['pitScaleM'], 0.0)) - K['pitFrom01']) / (1.0 - K['pitFrom01'])   # the stone worn in and out, and pitted where the field runs high
+                    crk = crack_at(u * W2, v * H2); worn -= CR['M'] * crk if CR else 0.0; open01 = open01 * (1.0 - (CR['dark01'] * crk if CR else 0.0))
+                    lean = out_at(p[av]) * math.sqrt(clamp(outline(u, v, K) * O['full01'])) * (1.0 - math.copysign(O.get('faceTurn01', 0.0), K.get('turn01', 1.0)) * u) if O else 0.0   # the whole face comes forward, its sides fall back to the wall as the sides of a head do
+                    stand = 0.0 if k in rim or not inside else min(D * 0.99, max(K['standM'], d * D + worn)) + lean
+                    p[ax] = base + sgn * stand
+                    if K.get('turn01'): p[au] += K['turn01'] * stand - K.get('turnBackM', 0.0)   # take 14 (S09): the face is turned along its wall toward the judged view: a point goes along the wall by this share of how far it stands out, and the whole head a little back the other way, so that it keeps to its box
+                    run = max(0.0, noise.noise(Vector((p[au] / K['streakM'], p[av] / (K['streakM'] * K['streakLong']), off + 7.0))))   # green runs down the face, as S09 shows them
+                    V.append(tuple(p)); UV.append((p[au], p[av])); AT.append((u, v, k in rim))
+                    M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - open01)), K['wet01'], open01))
+            if F:   # wound so that it looks out of the wall
+                a, b, c = (V[k] for k in F[0][:3]); nrm = cross(tuple(b[i] - a[i] for i in range(3)), tuple(c[i] - a[i] for i in range(3)))
+                if nrm[ax] * sgn < 0: F = [q[::-1] for q in F]
+            if F and back > 0:   # the back of the head: the same cells, drawn back from the face's plane as a dome, wound the other way; the two meet along the outline
+                n0 = len(V)
+                for k in range(n0):
+                    u, v, on_rim = AT[k]; p = list(V[k]); e = outline(u, v, K)
+                    worn = K['wornM'] * noise.noise(Vector((p[au] / K['wornScaleM'], p[av] / K['wornScaleM'], off + 11.0)))
+                    p[ax] = base - sgn * (0.0 if on_rim or e <= 0 else min(back * 0.99, max(0.0, back * e ** K.get('backRound', 0.4) + worn)))
+                    V.append(tuple(p)); UV.append((p[au] + 2 * W2, p[av])); M.append((clamp(K['moss01'] * 0.6), K['wet01'], 1.0))
+                F = F + [[k + n0 for k in q[::-1]] for q in F]
         B = K.get('plinth')
         if B and av == 1:   # what a standing head stands on: one worn block from the floor up to under its chin, drawn in from the box's sides
             blo, bhi = list(lo), list(hi); bhi[1] = cv - H2 + B['overM']
