@@ -26,12 +26,11 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: `ASSETS.md` rows for `@fontsource/literata` 5.3.0, `opentype.js` 2.0.0, `iwer` 2.9.2 and the audiomap packages, asked of the idle `terms_reader`; the literals in two tests of the tools.
 - Open step: stills of four more set-back places go to Brandon, drawn fresh on `main`.
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
-- Open step: the looks given to Brandon unopened: the lead opens each and names its faults, newest first.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
 - Open step: batch 55 (`129f7d09`), green by the tools (STATED): after the lead's check (Running jobs), one merge onto `main` with addendum 016's config edits.
-- Open step: the builders' reports since 6:27 AM MT, Dec 6, wait for the lead's look; their next note is owed with it.
+- Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -937,7 +936,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 4559 MB free (MEASURED Dec 6, 10:32 AM MT), under `work.freeDiskGb`; the check's tree takes more until it ends.
+- Disk: 1809 MB free (MEASURED Dec 6, 10:41 AM MT), under `work.freeDiskGb`; the check's tree takes more until it ends.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2488,6 +2487,7 @@ none
 - Dec 6, 2026, 10:20 AM MT: compaction, the three-hundred-and-seventy-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: Part A read, then a context block; two earlier cuts unlogged; side UNKNOWN.
 - Dec 6, 2026, 10:25 AM MT: compaction, the three-hundred-and-seventy-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: two cells edited and pushed before the reading, then a context block; side UNKNOWN.
 - Dec 6, 2026, 10:37 AM MT: compaction, the three-hundred-and-seventy-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one line logged, the check of a batch started, a context block; side UNKNOWN.
+- Dec 6, 2026, 10:41 AM MT: compaction, the three-hundred-and-seventy-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one cell that logged and pushed, then a context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
