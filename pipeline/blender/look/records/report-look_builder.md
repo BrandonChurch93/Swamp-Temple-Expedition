@@ -4,6 +4,16 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 9:00:13 AM MT, Dec 6, 2026 (the clock): the round of the note n3045, nineteenth part: the same pits in the flooded room and the hall, film looks beside S09 and S08
+
+- What changed: nothing new; the row of `surfaces.pitsByName` for `wet-wall-block-stone` (the eighteenth part) is also worn by the flooded room's and the hall's walls, floors and roofs.
+- MEASURED, film, `flooded.test`, 1280 by 720, mean grey of 255 (take 5; take 6; S09): frame 52.3; 51.2; 57.5. Far wall 80.5; 79.7; 70.4. Left wall 43.1; 40.0; 39.6. Right wall 40.9; 39.7; 57.0. Water 37.8; 37.3; 51.7. Top third 61.5; 60.2; 64.4. The fine number: the left wall 4.56; 6.07; 9.86. The right wall 4.52; 5.19; 10.11. The far wall 3.96; 4.22; 6.52.
+- MEASURED, film, `spider.test` (take 4; take 5; S08): frame 62.4; 61.9; 76.2. Rear middle 60.7; 60.7; 90.5. Top third 52.9; 52.7; 79.1. Floor 78.5; 77.1; 72.6. Right half 77.8; 77.3; 84.5. The fine number: the rear middle 4.91; 4.91; 9.59. The left third 5.14; 5.41; 10.64. The floor 6.84; 7.66 (S08's floor not measured for it).
+- SEEN, take 6 of the flooded room beside S09, unmarked: the walls and the roof are mottled, pitted grey blocks in courses and read as old stone. DIFFERS: S09's walls have green moss in streaks, roots and cracks, and its right wall is lighter than ours (said as it is: ours went a little darker again, 39.7 against 57.0); our beam is a broad slab in five hard stripes where S09's is one narrow soft cone from a small bright hole; our water is one flat orange brown sheet where S09's is dark amber with a bright pool under the beam, roots under the surface and the heads mirrored. WORST FAULT NOW: the beam, striped as a blind; then the water, flat and orange.
+- SEEN, take 5 of the hall beside S08, unmarked: next to nothing moved; the walls there stand mostly behind the root curtains. DIFFERS as before: the floor is pale matte slabs with a large lit patch before the camera where S08's is dark and wet with one small gold pool; the beam is a thick slab; no spider and no webs stand in my still (shapes, not mine). WORST FAULT NOW: the floor, pale and dry.
+- Looks (unmarked, film; before, now, the picture): `looks/flooded-walls-take6-pits-in-the-stone-flooded.test-film-before-left-film-now-middle-beside-S09-right.jpg`, `looks/hall-walls-take5-pits-in-the-stone-spider.test-film-before-left-film-now-middle-beside-S08-right.jpg`.
+- Nothing here is called approved or finished: the lead's eye judges.
+
 ## Written at 8:45:34 AM MT, Dec 6, 2026 (the clock): the round of the note n3045, eighteenth part: pits in a stone's face, the table `surfaces.pitsByName`, the log run's walls beside S06
 
 - FOUND by reading `src/world/surfaces.ts`: the made grain halves its strength with every finer step, and its small relief lets go a little way from the eye, so a block's face holds next to nothing at the width of a few px. That is the low fine number of the sixteenth part (the log run's right wall 2.43 against S06's 10.93, the lowest of my windows).
