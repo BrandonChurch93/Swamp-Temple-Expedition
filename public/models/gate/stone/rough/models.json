@@ -2123,9 +2123,9 @@
     "leafy-door-vines",
     "vine-leaf"
    ],
-   "triangles": 34339,
-   "bytes": 1924984,
-   "sha256": "1a5d82740d06a57211e8b2f7b760730ea300a3d90dd7eb586f3cd3b4c9c7e6af"
+   "triangles": 37235,
+   "bytes": 2266720,
+   "sha256": "6579b4d2abda0fff7eac128167c8bfbaeb3e76ef3f64e1c05c8c7aa0eaa4fb31"
   },
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
@@ -2135,9 +2135,9 @@
     "hanging-root-curtain",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 21536,
-   "bytes": 1121400,
-   "sha256": "a1e8911bd70965cd038e7b474f80df3a6334f5fd876c4c42b2a40860efb6d270"
+   "triangles": 19322,
+   "bytes": 1017452,
+   "sha256": "f95988ab951cf4c98d980883fa3587c0ae849c5a391006454ae3ae23fdfc3561"
   },
   {
    "part": "gate.round-stone-door",
@@ -2283,7 +2283,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 141782,
+ "triangles": 142464,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2319,7 +2319,7 @@
    ],
    "max": [
     3.3534,
-    5.575,
+    5.7065,
     0.8921
    ]
   },
@@ -2473,7 +2473,10 @@
    "strands": 135,
    "leaves": 1115,
    "notMade": 0,
-   "longestM": 4.304
+   "longestM": 4.304,
+   "crownTufts": 98,
+   "crownLeaves": 724,
+   "crownLeftOut": 47
   },
   "trees": [
    {
@@ -2492,10 +2495,10 @@
    "longestM": 4.48,
    "forks": 29,
    "runOn": 13,
-   "stout": 15,
+   "stout": 12,
    "stoutLongestM": 7.05,
-   "stoutForks": 15,
-   "stoutEnds": 34
+   "stoutForks": 12,
+   "stoutEnds": 27
   },
   "cutVines": {
    "strands": 27,

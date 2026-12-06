@@ -49,8 +49,8 @@
    "materials": [
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 25344,
-   "bytes": 972932
+   "triangles": 20448,
+   "bytes": 786644
   },
   {
    "part": "gate.thin-bare-limbs",
