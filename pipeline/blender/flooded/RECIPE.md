@@ -12,12 +12,12 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 18, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 19, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
 | Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 5,066 |
-| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 3,520 |
+| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 5,380 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
 | Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
@@ -26,10 +26,10 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Kerb along the widened left end, front | `kerb-along-the-widened-left-end-front.glb` | 654 |
 | Kerb along the widened left end, side | `kerb-along-the-widened-left-end-side.glb` | 600 |
 | Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 1,036 |
-| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 4,368 |
-| Left wall, near part | `left-wall-near-part.glb` | 8,906 |
+| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 4,908 |
+| Left wall, near part | `left-wall-near-part.glb` | 9,986 |
 | Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 2,520 |
-| Right wall | `right-wall.glb` | 9,178 |
+| Right wall | `right-wall.glb` | 10,978 |
 | Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 9,690 |
 | Ring under the surface | `ring-under-the-surface.glb` | 560 |
 | Ring, back wall left head | `ring-back-wall-left-head.glb` | 560 |
@@ -38,7 +38,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
 | Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
 | Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 1,712 |
-| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 10,904 |
+| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 12,200 |
 | Sunken plank | `sunken-plank.glb` | 162 |
 | Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
 | Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
@@ -303,5 +303,15 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - On the lead's note n3045 of Dec 5, 2026, for the working look of take 17 beside S10 (`the neck is a sawn pipe`).
 - The toppled head's neck (`things.heads[2].ends[0]`: `jagM`, `jagSeed`, `sunk01`; see `take18Note`): it is broken off: round its end the rim stands back by unlike lengths and its middle is sunk. It only grows shorter, so it stays inside the head's box. One optional key of the bake's code. By eye in a working look in the modelling program: the end reads as a broken stump, still with flat sides.
 - 50 files. The full set 89,650 triangles and 4,305,864 bytes, the smaller set 38,200 triangles and 2,265,380 bytes. 1 files new or changed, 49 the same bytes as take 17 (MEASURED). The walls' files stand 0.138 m out of their boxes at most, the near head of the right wall 0.1894 m, the latter within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 19 of `walk_builder` (Dec 5, 2026, 8:36 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `a491d160`; the same command as above, in that branch's tree.
+- On the lead's note n3045 of Dec 5, 2026, for gaps 2 and 3 of the still of take 17 beside S09 (`the hanging roots are few, pale and straight`; `the right wall's two heads stand as dark masses with no neck, crack or moss to be seen`) and the working look of take 18 beside S10 (`the roots lie as one sheaf`).
+- The hanging roots: more of them (26, 15 and 7 on the three walls) and drawn together in bunches (`clumps`, `clumpM`), swaying wider. None hangs lower than `units.flooded.build.leavesOverEyeM` over the walker's eye, as before.
+- The right wall's two heads: `cracks`, wandering lines cut into the face; the near head's cells finer. In the working look they read as faint creases on the brow, no more. A cushion of moss on the near head's crown (`tufts`) was baked once and taken out again: it read as a row of beads.
+- The toppled head: three roots across it again, steeply slanted and waved, crossing the runs.
+- 50 files. The full set 96,226 triangles and 4,590,328 bytes, the smaller set 39,448 triangles and 2,335,880 bytes. 6 files new or changed, 44 the same bytes as take 18 (MEASURED). The walls' files stand 0.138 m out of their boxes at most, the near head of the right wall 0.1894 m, the latter within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 

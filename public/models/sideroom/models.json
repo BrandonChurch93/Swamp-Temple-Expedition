@@ -13,7 +13,7 @@
    ],
    "triangles": 1860,
    "bytes": 71708,
-   "sha256": "12bb620cb8e87938dccf129ae1fcd12e851b03e295f720c42a853ff5668cc1d1"
+   "sha256": "01c90ce9ac5278715f184f4180e8a438a6d93370886e3366b1508b0b0a2ecf6c"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -23,9 +23,9 @@
     "lantern-tin",
     "rusted-tin"
    ],
-   "triangles": 744,
-   "bytes": 53292,
-   "sha256": "2576d469b0bdbff35672c8360144f6b5d0df3f8f8f336a67d066b6c73781f04e"
+   "triangles": 2472,
+   "bytes": 172556,
+   "sha256": "9ba78c618e7e74756b90a4bcbf2aab01ca08342ee618581aa2572b9c1ea0da53"
   },
   {
    "part": "sideroom.cell-back-wall",
@@ -34,9 +34,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 4268,
-   "bytes": 247640,
-   "sha256": "1679c3bb048a5396ffbfe41cd684ca859ac0c7fde3455a210f4ff39e8f7d30f3"
+   "triangles": 4588,
+   "bytes": 263900,
+   "sha256": "a00904b95f6010144bf977203586cde068668d36f1d835ffc21ad16c820d82de"
   },
   {
    "part": "sideroom.cell-floor",
@@ -76,9 +76,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 4390,
-   "bytes": 316648,
-   "sha256": "b3582da2d8ea16595fe4b7e18e7cd3cd530a29e96dd4badf7157c066bd8b34cc"
+   "triangles": 5010,
+   "bytes": 389808,
+   "sha256": "10f88ab5069cd538f5986796ac8113202d16a114dd99fa7a24dcf9a9da4dd825"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -128,9 +128,9 @@
     "rusted-tin",
     "wet-wall-block-stone"
    ],
-   "triangles": 422,
-   "bytes": 27280,
-   "sha256": "9e3d5d69e0b5b6da2f438818bf9e4f7e2c416ac05648353ee05edb8ddf6a061e"
+   "triangles": 1286,
+   "bytes": 86904,
+   "sha256": "01eafb1ddaca4004b040e6dcd4bc8ee022b80448f341883237f396f1f1297c74"
   },
   {
    "part": "sideroom.rusted-lantern-on-its-side",
@@ -261,14 +261,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 21848,
-   "bytes": 1063516,
-   "sha256": "725c18c8a51476c3e0e967ffd087e362949085a59843632864efd869ec20186b"
+   "triangles": 22812,
+   "bytes": 1177272,
+   "sha256": "e744d68a8294e92a845c5ba4f6cbf68fe7a2ef0748c08ba2414e773b323a1f7a"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 52845,
+ "triangles": 57341,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -348,7 +348,7 @@
     "joints": 17,
     "sides": 12
    },
-   "fungi": 7,
+   "fungi": 9,
    "webs": 3
   }
  }
