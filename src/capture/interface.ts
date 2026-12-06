@@ -409,10 +409,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const models = (scene.describe().modelsDrawn ?? null) as { lookWithout?: { file: string; why: string }[] } | null;
     return models?.lookWithout ? [...models.lookWithout] : [];
   };
-  const drawAt = (seconds: number, what: Record<string, unknown>): Record<string, unknown> => {
+  /**
+   * `gathers` is true for the frames the page draws by itself, one after the other, in the flat view of a
+   * visitor's page, and for no frame that is asked for through the interface: those frames gather over time what
+   * a frame of the film tier gathers at once (the frame renderer's `gather`, over `tiers.film.samples` frames).
+   */
+  const drawAt = (seconds: number, what: Record<string, unknown>, gathers = false): Record<string, unknown> => {
     // The world is drawn from the state at the tick the run stands at, and from nothing else.
     if (drawsWorld) showWorld();
-    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup });
+    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup, gather: gathers ? { over: config.tiers.film.samples } : null });
     lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
     // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
     if (mode !== 'capture' && buffersNew) renderer!.checkGraphics();
@@ -425,6 +430,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       format: format.name,
       tier,
       samples: diagnostic ? 1 : tierSamples(),
+      // Where the frame was laid into what the frames before it gathered: over how many frames the mean runs.
+      ...(gathers && !diagnostic ? { gathersOver: config.tiers.film.samples } : {}),
       diagnostic,
       seed: scene.seed,
       preset,
@@ -468,12 +475,16 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // It asks a policy object only: no headset session is started or asked for.
   const host = () => readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, config.host.xrCheck);
 
-  /** The frames the display loop of live and autopilot has drawn and handed to the display, and the size of the last one. */
-  const shown = { frames: 0, width: 0, height: 0 };
+  /**
+   * The frames the display loop of live and autopilot has drawn and handed to the display, the size of the last
+   * one, and how many frames stand gathered in it (the frame renderer's `gather`; none where it does not gather).
+   */
+  const shown = { frames: 0, width: 0, height: 0, gathered: 0 };
   const countShown = (): void => {
     shown.frames += 1;
     shown.width = renderer!.width;
     shown.height = renderer!.height;
+    shown.gathered = renderer!.gatheredFrames;
   };
 
   // The desktop's mouse and keys, where the walker walks the world himself: in live, or where the address asks
@@ -1201,7 +1212,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const ran = clock.follow(elapsed);
     if (ran > 0 || clock.followsRealTime) {
       try {
-        drawAt(secondsNow(), { kind: mode });
+        drawAt(secondsNow(), { kind: mode }, visitorMode);
       } catch (e) {
         // A frame the graphics side refused is never shown as if it were whole: the drawing stops and says why.
         // What was drawn last stays on the canvas under the notice; state() names the fault from here on.

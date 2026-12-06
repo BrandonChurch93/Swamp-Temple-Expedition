@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
-import { accumulateLinear, halton, samplesOf, shutterSeconds } from './sampler.ts';
+import { accumulateLinear, gatherSample, gatherShare, halton, samplesOf, shutterSeconds } from './sampler.ts';
 import { readRawConfig } from './config-facts.ts';
 
 describe('the sampler', () => {
@@ -45,5 +45,40 @@ describe('the sampler', () => {
     expect(halton(2, 2)).toBe(0.25);
     expect(halton(3, 2)).toBe(0.75);
     expect(shutterSeconds(30, 180)).toBeCloseTo(1 / 60, 12);
+  });
+  it('gives a frame that gathers over time the places and the noise of a frame of that many samples, going round, and nothing of its lens or shutter', () => {
+    const over = raw.tiers.film.samples;
+    const whole = samplesOf(over);
+    const turns = Array.from({ length: over }, (_, turn) => gatherSample(turn, over));
+    turns.forEach((sample, turn) => {
+      // Its place in the pixel and its own noise are the sample's of that place; the cut of a sheet goes by its index and count.
+      expect(sample.pixel).toEqual(whole[turn].pixel);
+      expect(sample.dither).toBe(whole[turn].dither);
+      expect([sample.index, sample.count]).toEqual([turn, over]);
+      // One sample is the whole of its frame, with the lens shut to a point and the shutter not opened.
+      expect(sample.weight).toBe(1);
+      expect(sample.lens).toEqual([0, 0]);
+      expect(sample.shutter).toBe(0);
+    });
+    // Over the frames the noise covers a march's step evenly, as the samples of one frame do: every slice once.
+    expect(turns.map((sample) => Math.floor(sample.dither * over)).sort((a, b) => a - b)).toEqual(Array.from({ length: over }, (_, i) => i));
+    // It goes round, and the list it reads is not handed out to be changed.
+    expect(gatherSample(over, over)).toEqual(gatherSample(0, over));
+    expect(gatherSample(over + 1, over)).toEqual(gatherSample(1, over));
+    gatherSample(0, over).pixel[0] = 99;
+    expect(gatherSample(0, over).pixel).toEqual(whole[0].pixel);
+    for (const turn of [-1, 0.5, Number.NaN]) expect(() => gatherSample(turn, over), String(turn)).toThrow(/whole number/);
+  });
+  it('lays a new frame into what was gathered at the share of a mean over that many frames', () => {
+    const over = raw.tiers.film.samples;
+    const share = gatherShare(over);
+    expect(share).toBe(2 / (over + 1));
+    expect(gatherShare(1)).toBe(1);
+    // As even as the plain mean of that many frames: of frames of noise with a spread of one, both leave one part in `over`.
+    // (A running mean at a share s leaves s / (2 - s) of the spread's square; a plain mean of n frames leaves 1 / n.)
+    expect(share / (2 - share)).toBeCloseTo(1 / over, 12);
+    // What a frame put in is all but gone after a few times that many frames: nothing is held for long.
+    expect((1 - share) ** (4 * over)).toBeLessThan(0.001);
+    for (const over of [0, -2, 1.5, Number.NaN]) expect(() => gatherShare(over), String(over)).toThrow(/whole number/);
   });
 });

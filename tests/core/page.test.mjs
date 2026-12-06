@@ -493,6 +493,56 @@ describe('the page in a window', () => {
     expect(small.box).toEqual([240, 210, 320, 180]);
   });
 
+  test('a page that draws by itself gathers its frames in the flat view: each frame is laid into the frames before it, over the samples of the film tier; the gathered picture is smoother than a frame alone; a still asked through the interface is drawn alone and what was gathered is forgotten; a capture gathers nothing', async () => {
+    const over = CONFIG.tiers.film.samples;
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, undefined, SIZE, 'light');
+    await holdFrames(page);
+    // How rough the picture on the canvas is: the mean step of the light from a pixel to the two beside it, each way.
+    const rough = () => page.evaluate(() => {
+      const view = document.getElementById('view');
+      const flat = document.createElement('canvas');
+      [flat.width, flat.height] = [view.width, view.height];
+      const pen = flat.getContext('2d');
+      pen.drawImage(view, 0, 0);
+      const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+      const light = (x, y) => { const i = 4 * (y * flat.width + x); return px[i] + px[i + 1] + px[i + 2]; };
+      let sum = 0;
+      let count = 0;
+      for (let y = 1; y < flat.height - 1; y += 1) {
+        for (let x = 1; x < flat.width - 1; x += 1) {
+          sum += Math.abs(light(x - 1, y) - 2 * light(x, y) + light(x + 1, y)) + Math.abs(light(x, y - 1) - 2 * light(x, y) + light(x, y + 1));
+          count += 2;
+        }
+      }
+      return sum / count;
+    });
+    const gathered = () => page.evaluate(() => window.showcase.info().shown.gathered);
+    const frame = async () => expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    // The frame the page draws as it opens is drawn alone; each frame of the display after it is one more gathered.
+    const from = await gathered();
+    await frame();
+    expect(await gathered()).toBe(from + 1);
+    // A still asked through the interface is a frame of its own tick alone: the next frame of the display begins anew.
+    const still = await page.evaluate((view) => window.showcase.still(view), Object.keys(CONFIG.views)[0]);
+    expect(still.gathersOver).toBeUndefined();
+    await frame();
+    expect(await gathered()).toBe(1);
+    const alone = await rough();
+    // Once round the samples of a film frame, the picture stands smoother than the frame that began it.
+    await framesUntil(page, (n) => window.showcase.info().shown.gathered >= n, over);
+    expect(await gathered()).toBe(over);
+    const evened = await rough();
+    expect(alone).toBeGreaterThan(0);
+    expect(evened).toBeLessThan(alone);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await done(page);
+    // A capture draws each frame from its own tick alone: its record names no gathering.
+    const capture = await openAt({ mode: 'capture', tier: 'rough', scene: 'world' }, undefined, SIZE, 'light');
+    const record = await capture.page.evaluate((view) => window.showcase.still(view), Object.keys(CONFIG.views)[0]);
+    expect(record.gathersOver).toBeUndefined();
+    expect((await capture.page.evaluate(() => window.showcase.info())).shown).toMatchObject({ frames: 0, gathered: 0 });
+  });
+
   test('the light scene of these tests is in their own build only: the site as it ships does not hold it', () => {
     const holds = (dir) => readdirSync(join(dir, 'assets')).some((name) => readFileSync(join(dir, 'assets', name), 'utf8').includes('lightscene'));
     expect(holds(dirs.light)).toBe(true);
