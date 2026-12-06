@@ -1,0 +1,58 @@
+The gate's hanging moss, narrowed: each tress drawn in and ended in a point, a twin hung from its top
+====================================================================================================
+
+RUN, LAID, SEEN, KEPT. Written Dec 6, 2026, 2:29 PM MT, by the clock, after the run and the frames. Nothing here is called finished: his eye judges.
+
+Asked by: the lead's note n3045 (take the worst fault you can see in your part beside its approved picture, mend it, and go on to the next).
+Named mine by: the lead's note n2260, point 3 (gate.hanging-moss among the parts named there: "All these parts are yours").
+Judged where: the gate's dressing is judged in `boardwalk.look` beside LOOK, its far end (the lead's note n1652, point 2). The gate's own frame is
+`gate.test` beside S05. The moss has no count of takes of its own in the recipe (it was handed in with the roof tree's takes); this is its
+narrowing, one run.
+
+What was seen before (a frame of the head `fc6ef49d` of `agent/scenes-near-logrun`, the film tier, 1360x765, unmarked, beside S05):
+- `gate.test`: at the upper left the moss hangs as a few broad strips, bright yellow and green, each cut square at its lower end; at the top of
+  the frame the lower ends of higher tresses show as yellow blocks. The picture's moss is fine, grey and ragged, in thin wisps from above.
+
+What they are, MEASURED by code before the step was written (every tress of the laid `public/models/gate/hanging-moss.glb` through the layout's
+camera of each view; no picture opened or marked):
+- The file: one list of triangles that wears `hanging-moss`; 6,820 points, 5,456 triangles; 682 tresses, each a card of 5 rows of 2 points.
+- `gate.test` sees 188 tresses with a point in its frame, 131 with their top inside it. The strips at the upper left hang from the thin bare
+  limbs (their tops 0.02 to 0.31 m from a point of `thin-bare-limbs.glb`), 13.9 to 21.4 m from the camera, 1.05 to 2.83 m long and 0.14 to
+  0.76 m wide in plan. So no limb is missing: the cards are broad, flat and square at the foot.
+- `boardwalk.look` sees all 682 tresses, 583 with their top inside its frame, 40 to 70 m from its camera.
+- READ in the bake's numbers: the gate's `moss` has `tressWide` 0.45 to 0.75 of the card's picture and no narrowing to the foot. The
+  boardwalk's own moss was mended in its take 47 (the lead's note n2260, point 1: "narrower, thinner strands, hung where a limb is seen. The
+  look picture's fine pale strands decide."): `tressWide` 0.16 to 0.3, `tressTip01` 0.2, and more tresses at a place. The gate's file was
+  baked with the numbers from before that take.
+
+What the step does (`pipeline/blender/gate/narrow_moss.py`; no Blender, no `bpy`; its numbers are `narrowMoss` in `shapes.json`):
+- It takes the gate's moss file as it lies. Each tress is drawn in about its own middle line to 0.4 of its width (`narrowTo`) and narrows on
+  to 0.2 of that at its lower end (`tip01`; the boardwalk bake's own line for it). The card's picture is not changed, so its strands are
+  drawn thinner.
+- One more tress (`twins` 1) hangs from the same top as each: the tress again, turned about the upright line through the middle of its top
+  by 50 to 130 degrees to either side and 0.55 to 0.9 of its length. A twin's top is its tress's top; it ends higher than its tress.
+- No tress moves. Nothing of `world/layout.json` is read or changed. The draws come from a generator seeded with the config's seed.
+
+The run (Dec 6, 2026, 2:20 PM MT), on the file as `agent/scenes-near-logrun` held it at `fc6ef49d` (5,456 triangles, 416,256 bytes):
+  python3 pipeline/blender/gate/narrow_moss.py <public/models/gate/hanging-moss.glb of that head> <out> <that work tree>
+
+MEASURED by the step itself (its line `NARROW`):
+- Tresses 682 -> 1,364; triangles 5,456 -> 10,912; points 13,640. The file: 830,924 bytes, sha256
+  325dc12c2259c27e3ad149d5489a1c7c1e6cfc1d737a1307e38e7b26d8d09686. Two runs wrote the same bytes.
+- A tress's width at its top (the least, the middle one, the most): before 0.048, 0.23, 0.867 m; now 0.019, 0.092, 0.347 m; at its foot now
+  0.004, 0.018, 0.069 m. Its length: 0.411, 2.054, 3.0 m, unchanged.
+- The lowest point of the file: 2.6 m before and now; the highest 9.426 m before and now.
+
+Laid: the file in the place of `public/models/gate/hanging-moss.glb` on `agent/scenes-near-logrun`, with the triangles and bytes of its row of
+`public/models/gate/models.json`; `npm run parts` after it. The gate's bake is not run again and nothing else of it is laid.
+
+SEEN (frames at the film tier, 1360x765, unmarked: the frame before beside the frame after, and each new frame beside its approved picture):
+- `gate.test`: the broad strips at the upper left are thin pale strands now that end in points; the yellow blocks at the top of the frame are
+  thin strands too. They read as wisps of moss on the limb, nearer the picture's.
+- `boardwalk.look`: no change that I can see at its far end.
+- Still differs from S05: the strands are pale yellow where the picture's moss is grey and dark against the fog (the colour is the look's row
+  `hanging-moss`); they are few, straight and even where the picture's hang in ragged curtains from a great dark trunk at the left edge that
+  ours does not have; the fog behind is pale and cold where the picture's is warm.
+
+UNKNOWN: what a walker sees of the moss from places other than the two cameras. No solid of `world/layout.json` moves and none is added. No
+sheet is made. Nothing generated by a service, nothing paid for, nothing downloaded.
