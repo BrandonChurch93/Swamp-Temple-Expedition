@@ -679,7 +679,7 @@
     "pitFrom01": 0.25,
     "wraps": {
      "material": "Pale root bark of the temple tree",
-     "count": 0,
+     "count": 3,
      "sides": 6,
      "roughSides": 4,
      "cuts": 36,
@@ -689,8 +689,8 @@
       0.04
      ],
      "tipM": 0.01,
-     "slant01": 0.5,
-     "wave01": 0.08,
+     "slant01": 0.9,
+     "wave01": 0.12,
      "lift01": 0.5,
      "note": "Take 4: the roots that wrap the toppled head (the layout's name; S10 shows them over it): strands that come up from the pool's floor at one side of its box, ride over the face and go down at the other, each thinner toward its end. By eye.",
      "take6Note": "Take 6 (the working look of take 5 showed seven thick bands that stood off the head; S10 has many thin roots that lie on the face): twelve thinner strands that lie closer on the stone, with more slant and wave.",
@@ -745,7 +745,8 @@
        6
       ],
       "note": "Take 15 (Dec 5, 2026; gap 3 of take 13's line beside S10: `the roots are smooth pale hoses`; the lead's look of 4:01 PM MT at the gate names the same fault there): a root swells into knots along its way: `knotsPerStrand` knots, each thicker by up to `knot01` of the strand's own girth, and a slower swell of `swell01`. Drawn from its own seed, so that no other strand moves; nowhere thicker than the room it has inside the head's box. By eye beside S10, unmarked."
-     }
+     },
+     "take19Note": "Take 19 (Dec 5, 2026; the working look of take 18 beside S10: `the roots lie as one sheaf of strands all the same way, where S10's cross one another as a net over crown, cheek and neck`): three strands across the head again (`count`), now steeply slanted and waved (`slant01`, `wave01`), so that they cross the runs and no even cage of hoops stands as in take 6. NOT YET BAKED when written."
     },
     "faceSign": 1.0,
     "deep01": 0.92,

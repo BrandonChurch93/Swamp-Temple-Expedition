@@ -429,7 +429,17 @@ def things():
     D = T.get('dressing')
     if not D: return facts
     at_of = lambda s, at: tuple(box_of(s)[0][i] + at[i] * s['size'][i] for i in range(3))
-    K = D['hat']; s = solids[K['on']]; lathe(shape(part(s), slug(K['material'])), at_of(s, K['at01']), tuple(K['up']), [tuple(q) for q in K['profile']], K['roughSides'] if rough else K['sides'], smooth=True)
+    K = D['hat']; s = solids[K['on']]; hat_sh = shape(part(s), slug(K['material'])); hat_base = len(hat_sh.v); hat_at = at_of(s, K['at01'])
+    lathe(hat_sh, hat_at, tuple(K['up']), [tuple(q) for q in K['profile']], K['roughSides'] if rough else K['sides'], smooth=True)
+    SL = K.get('slouch')
+    if SL:   # take 23 (S11): no turned bowl: a slouch hat, its crown pinched and creased along its top, its brim narrower across than along and curled up in waves. It only draws in and up, so it stays inside its turned outline and over the bedroll
+        hd = unit(tuple(K['up'])); hu, hw = frame(hd); top = max(q[0] for q in K['profile']); rmax = max(q[1] for q in K['profile'])
+        for i_ in range(hat_base, len(hat_sh.v)):
+            rel = tuple(hat_sh.v[i_][k] - hat_at[k] for k in range(3)); t = sum(rel[k] * hd[k] for k in range(3)); ru = sum(rel[k] * hu[k] for k in range(3)); rw = sum(rel[k] * hw[k] for k in range(3)); r = math.hypot(ru, rw); ang = math.atan2(rw, ru)
+            rw *= 1.0 - SL['oval01']; tt = max(0.0, min(1.0, (t - SL['pinchFromM']) / max(1e-9, top - SL['pinchFromM'])))
+            rw *= 1.0 - SL['pinch01'] * tt; t -= SL['creaseM'] * tt * math.exp(-(rw / SL['creaseWideM']) ** 2)
+            if r > SL['brimFromM']: k_ = (r - SL['brimFromM']) / max(1e-9, rmax - SL['brimFromM']); t += SL['brimWaveM'] * k_ * (0.5 + 0.5 * math.sin(2.0 * ang + SL['phase'])) + SL['brimCurlM'] * k_ * k_ * abs(math.sin(ang))
+            hat_sh.v[i_] = tuple(hat_at[k] + t * hd[k] + ru * hu[k] + rw * hw[k] for k in range(3))
     K = D['can']; s = solids[K['on']]; c = at_of(s, K['at01']); r = K['r']
     lathe(shape(part(s), slug(K['material'])), (c[0], c[1] + r, c[2]), tuple(K['along']), [(0.0, r), (0.004, r + 0.0015), (0.008, r), (K['h'] - 0.004, r), (K['h'], r + 0.0015), (K['h'], r - 0.003), (0.012, r - 0.003), (0.012, 0.0)], K['roughSides'] if rough else K['sides'], closed=False)
     made = 0
