@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:33 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:42 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:42 AM MT, Dec 6: the spider's fangs stood under the floor in trial 32 d, found before the lay; trial 32 e (the four have not run on this commit)
+
+- Found before the lay, MEASURED from the record of the bake of trial 32 d (bake branch, `d4610955`): the lowest point of the body at the build's own rest lay at -0.561 m, where the laid body has -0.462 m and the floor lies at -0.456 m. The longer fangs under the taller jaws reached about 0.10 m under the floor at the stand. Trial 32 d was not laid; `d4610955` stays on the bake branch as a working take.
+- Trial 32 e (bake branch, `940d6479`): the lobes are carried a little higher and each fang drops as far as it did before the trial and is longer by sweeping further back. MEASURED from its record: the lowest point of the rest -0.462 m, as the laid body; 28,384 hairs in the skin (27,936 in the laid one) and 7,928 in the thinner file (7,822); `spider.glb` 9,285,508 bytes, the thinner 2,778,068.
+- STATED, by my eye on my own frame from the walker's eyes at tick 520 of the fight beside S08 and beside trial 32 d: the face reads as in trial 32 d, two dark lobes side by side with a fang from each; the fang is a little thinner at its root and hooks at its tip.
+- Trial 32 e is laid in my working tree, not committed. Its check runs now: tsc, the near tests, and the performer's whole take on my tree and on the batch's tree. It is committed and pushed only if the take is unmoved on both trees and the near tests are green; if not, nothing is laid and I say so.
+- Slip 169, said here: after a cut of my memory at about 7:37 AM MT I went on before the reread. I read the record of trial 32 e, wrote a scratch script for the lay (text under `out/work`), waited on the trial with one poll, and made two unmarked cuts of my own frame. No picture was viewed, nothing was edited in the tree, committed, pushed or mailed, and no four ran. The reread was done at 7:40 AM MT; no note of the lead is newer than n3045.
+- This entry lies under a merge of main `8665085a6fcfb85d2884e345002654deec0ce47f` (the kit's text alone: PROGRESS and CLOCK).
 ## 7:33 AM MT, Dec 6: the spider's face, four scratch trials seen beside S08 (the four have not run on this commit)
 
 - Scratch alone, on the bake tree and a scratch tree of the page; nothing of it is laid or pushed yet. Four trials of the spider's face (trial 32, a to d), each baked, laid in the scratch tree and drawn at the film tier at tick 520 of the fight, from the walker's eyes and from my scratch camera set back, beside S08.
