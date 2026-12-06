@@ -1310,14 +1310,14 @@
     },
     "twistDeg": 50,
     "folds": {
-     "M": 0.014,
+     "M": 0.02,
      "longM": 0.1,
      "shortM": 0.06,
      "slant": 1.6,
      "waistTo01": 0.45,
      "chest01": 0.6,
      "note": "Take 19 (Dec 5, 2026; gap 2 of take 18's line beside S11: `his clothes are a smooth tight sack with no fold`): folds run round the jacket: two waves (`longM` and `shortM` long along the trunk, the first slanted round it by `slant`), standing and sinking by `M`; whole up to `waistTo01` of the line from pelvis to chest, where the cloth is bunched over the hips, and from there fading to `chest01` of that at the chest. The lapels, pockets and collar ride on the folded cloth. `cuts` 14 to 40 so that the folds have rings to stand on; the belly a little flatter (rings 2 and 3), since no flesh fills it. By eye beside S11, unmarked.",
-     "dark01": 0.6
+     "dark01": 0.9
     }
    },
    "folds": {
@@ -1329,10 +1329,10 @@
     "sagM": 0.015,
     "ridge01": 0.14,
     "creases": {
-     "M": 0.012,
+     "M": 0.02,
      "pitchM": [
-      0.035,
-      0.06
+      0.05,
+      0.085
      ],
      "winds": [
       2,
@@ -1348,7 +1348,7 @@
      "bunchM": 0.06,
      "stepM": 0.008,
      "sides": 18,
-     "dark01": 0.6
+     "dark01": 0.9
     },
     "limp": {
      "roundM": 0.05,
@@ -1460,7 +1460,7 @@
     "heelM": 0.024
    },
    "take35Note": "Take 35 (Dec 6, 2026, text before a look; for gap 1 of the page's still of take 34 beside S11 as it stands in the RECIPE): the jacket stands open in a V (`body.cage.waist01` 0.4, a new optional key: the opening at the waist is that share of its width at the collar; `body.sides` 24 to 48 so that its edge runs in fine steps), where a square window of even ribs stood; the bones darker (`boneStain.base` 0.6 to 0.48; the skull's `tone01` 0.8 to 0.85 of that), toward S11's brown bones. The bones' colour is the look's; the maker's tone only darkens it.",
-   "take37Note": "Take 37 (Dec 6, 2026, text before a look; gap 1 of the page's still of take 35 beside S11: `its two edges are ragged steps, no lapel, collar or pocket is to be read`): `body.cage.straight`, a new optional key: on every ring of the jacket the same column of points lies on the opening's edge, so that its two edges are straight lines from collar to waist and no steps; the dark inside follows the same V. `body.front.lapel.alongEdge` (with `foot01` 0.15 and `taper` 0.7), new: each turned-back front runs along that edge, broad at the collar and to a point at its foot, where it lay at one angle of the round before and left the edge. The breast pocket and its flap nearer the front (60 to 88 degrees of the round, 78 to 100 before), where the judged eye sees them."
+   "take37Note": "Take 37 (Dec 6, 2026, text before a look; gap 1 of the page's still of take 35 beside S11: `its two edges are ragged steps, no lapel, collar or pocket is to be read`): `body.cage.straight`, a new optional key: on every ring of the jacket the same column of points lies on the opening's edge, so that its two edges are straight lines from collar to waist and no steps; the dark inside follows the same V. `body.front.lapel.alongEdge` (with `foot01` 0.15 and `taper` 0.7), new: each turned-back front runs along that edge, broad at the collar and to a point at its foot, where it lay at one angle of the round before and left the edge. The breast pocket and its flap nearer the front (60 to 88 degrees of the round, 78 to 100 before), where the judged eye sees them. For `his cloth is stuffed tubes of a mottled olive that reads as moss or felt`, where S11's `hangs in creases`: the creases round his sleeves and trouser legs fewer, deeper and darker at their bottom (`folds.creases.M` 0.012 to 0.02, `pitchM` 0.035 and 0.06 to 0.05 and 0.085, `dark01` 0.6 to 0.9), the jacket's folds the same way (`body.folds.M` 0.014 to 0.02, `dark01` 0.6 to 0.9). The mottle is the look's (ask 7)."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
