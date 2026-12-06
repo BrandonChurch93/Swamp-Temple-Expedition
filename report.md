@@ -1,6 +1,6 @@
 # report.md of scenes_near_builder
 
-Written Dec 5, 2026, 10:12 PM MT (clock read 22:11:05), whole, ahead of the limit of 10:55 PM MT; it is added to when the four on `8755220f` ends and again at the limit. The report before it: 8:51 PM MT, added to at 8:57 and 9:32 PM MT. The next whole report: 12:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
+Written Dec 5, 2026, 10:12 PM MT (clock read 22:11:05), whole, ahead of the limit of 10:55 PM MT; added to at 10:36 PM MT (`8755220f` green and offered; take 10 ran) and again at the limit. The report before it: 8:51 PM MT, added to at 8:57 and 9:32 PM MT. The next whole report: 12:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
 ## Heads
 
@@ -11,12 +11,12 @@ Written Dec 5, 2026, 10:12 PM MT (clock read 22:11:05), whole, ahead of the limi
 
 ## Green or red, and by which lines
 
-- `8755220f`: NOT YET KNOWN. Its four runs alone since 10:00:27 PM MT (`npm run build` 0 so far; MEASURED); it ends about 10:35 PM MT. Run before its commit: `npm run parts` 0; the log run's tests with `tests/scenes`, 19 files, 88 of 88; `npx tsc --noEmit -p .` 0 (MEASURED).
+- `8755220f`: GREEN. The four alone on it, 10:00:27 to 10:34:39 PM MT, each exit 0: `npm run build` 0; `npm test` 0 (233 files of 233, 2,497 tests passed, 1 expected fail, 2 skipped); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (MEASURED). It holds the tools' batch 53 (`db5ce3ac`) and main `df66cb62`. Run before its commit: `npm run parts` 0; the log run's tests with `tests/scenes`, 19 files, 88 of 88; `npx tsc --noEmit -p .` 0 (MEASURED).
 - `da652fd6`: GREEN. The four alone on it, 8:57:01 to 9:32:05 PM MT, each exit 0: `npm run build` 0; `npm test` 0 (233 files of 233, 2,495 tests passed, 1 expected fail, 2 skipped); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (MEASURED). The tools' batch 54 holds it (STATED by the tools' report of 9:40 PM MT).
 - `c9820948`: GREEN by its four, 8:21:35 to 8:53:33 PM MT (228 files, 2,411 passed; MEASURED). `6c60a46c`: green by n3043 e, as the report before this one has it.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: da652fd6185f4e58308e88b81a9675f246021d76 (`agent/scenes-near-logrun`; green by its four, 9:32 PM MT; already in batch 54. `8755220f` is offered here in its place once its four is green; until this line names it, it is not offered)
+FOR THE BATCH: 8755220f7828f7e352e928709ed0f059e052c08b (`agent/scenes-near-logrun`; green by its four, 10:34 PM MT; it holds `da652fd6`, which batch 54 has, the tools' batch 53 merged unedited, the log run's stone takes 8 and 9, and main `df66cb62`)
 
 ## Done since the last report (8:51 PM MT)
 
@@ -42,7 +42,7 @@ FOR THE BATCH: da652fd6185f4e58308e88b81a9675f246021d76 (`agent/scenes-near-logr
 
 ## Next
 
-1. The four on `8755220f`: reds, if any, alone; then the `FOR THE BATCH:` line.
+1. Done 10:34 PM MT: the four on `8755220f`, green; the `FOR THE BATCH:` line names it.
 2. Take 10: bake, lay, beside the approved picture; laid only if the frame is nearer the picture.
 3. The fungi: larger, darker on top, scattered and lower where no log comes (the far half of the corridor).
 4. The boardwalk's boards.
@@ -60,6 +60,7 @@ FOR THE BATCH: da652fd6185f4e58308e88b81a9675f246021d76 (`agent/scenes-near-logr
 ## Slips, mine
 
 - An empty `python3 -` beside the four at about 10:08 PM MT (a thoughtless word in a reading command; it ran for an instant and did nothing). The fourth of its kind: about 5:12, 7:16 and 8:23 PM MT before.
+- A shell `cat >>` beside the four at 10:30 PM MT, to add lines to a words file on the bake branch: my own rule beside a four is the edit tool, reading and git alone. It ran for an instant.
 - Slips on read-first: 62 in all, the last at about 8:49 PM MT, as the report before this one names them. None since.
 - The exec tool beside a four (6:02 PM MT), the late push of 6:23:59 PM MT and the BLOCKED mail without its ASCII file: as the reports before this one name them.
 
