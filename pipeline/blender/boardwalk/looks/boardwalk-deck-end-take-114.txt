@@ -1,7 +1,7 @@
 Take 114 of the boardwalk's bake: more boards on the deck's end
 ================================================================
 
-WRITTEN, NOT RUN (Dec 6, 2026, 8:06 AM MT, by the clock; written beside a four, by the edit tool alone; the JSON is not validated yet).
+RUN TWICE, LAID, SEEN (the end of this file). First WRITTEN, NOT RUN (Dec 6, 2026, 8:06 AM MT, by the clock; written beside a four, by the edit tool alone; the JSON is not validated yet).
 
 Asked by: the lead's note n3045 (take the worst fault you can see in your part beside its approved picture, mend it, and go on to the next).
 
@@ -34,4 +34,32 @@ To be measured on the baked file before anything is laid (never beside a four):
 - `out/work/near/scratch/lying_clear.py`: the least distance in plan between the lying boards and the single bent lengths of the cut curtain
   as they are laid (the cut curtain's file is not laid again: no cut file is laid).
 
-Run, laid, seen: not yet.
+Run, laid, seen (written Dec 6, 2026, 9:37 AM MT, by the clock)
+-----------------------------------------------------------------
+
+First run (the script and `shapes.json` at `edab1d37`, both rows): baked 9:17:12 to 9:17:38 AM MT, exit 0; against the files laid on
+`agent/scenes-near-logrun` only `torn-planks-at-the-break.glb` differed, besides the files that always differ and are never laid (the canopy's,
+the crossing's trunks, the tables, the cut curtain's). The file: 2,532 points, 3,108 triangles, 15 pieces, 163,468 bytes. MEASURED on it by code
+(`all_pieces.py`, `line_clear.py`, `line_covered.py`, `lying_clear.py`; nothing drawn on a picture):
+- the propped board: x -0.262 to 0.580, z 39.940 to 40.455, 0.090 to 0.231 m over the deck (under `walk.build.stepRiseM`, 0.25); 1.529 m in plan
+  from the middle of the alligator's line, clear of half the animal's width by 1.079 m; from the camera of `LOOK` it stands before 76 of the 9,096
+  sampled points of the animal's box that are in the frame and not behind the deck (54 of them at or over the water; the line's x 0.43 to 1.17).
+  Take 110's two stand before 66 and 169, as before.
+- the board across: x -0.549 to 0.472, z 40.558 to 40.886, its top 0.063 m over the deck; 1.926 m from the line; before none of the points.
+Laid and seen in the frame of `boardwalk.look` beside `LOOK`, unmarked: the deck's end read as a jumble, nearer `LOOK`. But `world/layout.json`
+puts the walker at [0, -0.7, 40.6] for the 8 s of his stop at the broken end, so he would have stood with his feet in the board across, which is
+no solid. That row is taken out (`lyingTake114SecondNote`).
+
+Second run (three rows: take 110's two and the propped board): the bake ended 9:28:57 AM MT, exit 0; again only `torn-planks-at-the-break.glb`
+differs. The file: 2,848 triangles, 150,704 bytes, sha256 `60ea08be5cfb62d87aca3e3d3eafe885cd4d0ccdca374e2047f006427c96b228` (take 110's:
+2,588 triangles, 137,944 bytes). MEASURED: the propped board as in the first run, figure for figure; the nearest single bent length of the cut
+curtain, as laid, is 0.587 m in plan from a lying board. Laid on `agent/scenes-near-logrun` at 9:29 AM MT with its row; `npm run parts` 0.
+
+Seen (the frame of `boardwalk.look` at the view's tick beside `LOOK`, whole and the deck's end near, unmarked, 9:37 AM MT): a third board lies
+propped aslant over the two of take 110, from the middle of the deck's end toward the plank on end, its top lit, its near edge thick and dark;
+the end of the deck reads as boards thrown over one another. The alligator's lit back shows right of the plank on end as before.
+Still differs from `LOOK`: `LOOK`'s boards are four or five, wet, dark and mossed green; ours are three, pale and dry (the look's row); `LOOK`
+has the broken log's butt on the deck before them; ours has the fallen branch there (the layout's).
+
+The propped board is dressing in the walker's way as take 110's two are: he passes through it as he climbs down off the end. No solid of
+`world/layout.json` moves and none is added.
