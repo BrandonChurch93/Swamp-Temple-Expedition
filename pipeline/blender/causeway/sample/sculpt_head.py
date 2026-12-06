@@ -408,26 +408,29 @@ def main():
             print("ROOTS %d lines, triangles %d in %.1fs (a fallen head: the roots end at its foot, the break)" % (nroots, len(rt.data.polygons), time.time() - t))
             parts = [lo, rt]
         if not a.lying and not a.plinth and not a.stone:
-            gc = g if not a.fine else build_at(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
+            bare = bool(N.j.get("standingBare"))  # a standing head the data leaves plain (variants.py, variantBareEach): the stone alone with its lean; no root is laid on it and no fern set
             foot = footing(a.repo, solid, body_width(a.repo))
-            t = time.time()
-            rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
-            print("ROOTS %d lines, triangles %d in %.1fs; on the walker's side, in front and behind: %.3f of them" % (nroots, len(rt.data.polygons), time.time() - t, bake.share_near(N, rt, g.y0)))
-            import fern
-            t = time.time()
-            fn, fern_feet = fern.build(N, [lo, rt], (W, H, D), g.y0, seed, N.j["tierTriangles"])
-            print("FERNS %d clumps, triangles %d (counted before: %d) in %.1fs, feet %s" % (len(fern_feet), len(fn.data.polygons), fern.count(N, N.j["tierTriangles"]), time.time() - t, fern_feet))
-            unseen_facts = None
-            if a.floors and "unseenThin" in N.n and N.j["tierTriangles"] is None:  # the heaviest tier alone: the lighter ones keep what they have
-                import unseen
-                said, unseen_facts = unseen.thin(N, a.repo, solid, lo, [rt], a.floors)
-                print("UNSEEN " + said)
+            if not bare:
+                gc = g if not a.fine else build_at(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
+                t = time.time()
+                rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
+                print("ROOTS %d lines, triangles %d in %.1fs; on the walker's side, in front and behind: %.3f of them" % (nroots, len(rt.data.polygons), time.time() - t, bake.share_near(N, rt, g.y0)))
+                import fern
+                t = time.time()
+                fn, fern_feet = fern.build(N, [lo, rt], (W, H, D), g.y0, seed, N.j["tierTriangles"])
+                print("FERNS %d clumps, triangles %d (counted before: %d) in %.1fs, feet %s" % (len(fern_feet), len(fn.data.polygons), fern.count(N, N.j["tierTriangles"]), time.time() - t, fern_feet))
+                unseen_facts = None
+                if a.floors and "unseenThin" in N.n and N.j["tierTriangles"] is None:  # the heaviest tier alone: the lighter ones keep what they have
+                    import unseen
+                    said, unseen_facts = unseen.thin(N, a.repo, solid, lo, [rt], a.floors)
+                    print("UNSEEN " + said)
+                parts = [lo, rt, fn]
             lean = N.j.get("lean")  # a variant's lean (variants.py): [degrees, toward which direction about the head's axis in degrees]
             if lean:
                 import math
                 k = math.tan(math.radians(lean[0]))
                 kx, ky = k * math.cos(math.radians(lean[1])), k * math.sin(math.radians(lean[1]))
-                for part in (lo, rt, fn):  # every point above the foot moves sideways by its height: the head leans, its foot and what lies on the plinth and under it stay
+                for part in parts:  # every point above the foot moves sideways by its height: the head leans, its foot and what lies on the plinth and under it stay
                     pts = np.empty(len(part.data.vertices) * 3, np.float32)
                     part.data.vertices.foreach_get("co", pts)
                     pts = pts.reshape(-1, 3)
@@ -437,7 +440,6 @@ def main():
                     part.data.vertices.foreach_set("co", pts.ravel())
                     part.data.update()
                 print("LEAN %.2f degrees toward %.0f: the top moves %.3f m" % (lean[0], lean[1], k * H))
-            parts = [lo, rt, fn]
         glb = os.path.join(a.out, a.name + ".glb")
         bake.export_glb(parts, glb, N("fileMapQuality"))
         print("GLB %s %d bytes" % (glb, os.path.getsize(glb)))
