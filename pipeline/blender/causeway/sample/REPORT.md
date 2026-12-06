@@ -1045,3 +1045,13 @@ The lead's note n3045 (6:26 PM MT; saved word for word beside the brief) has eac
 ## The knot's mend, written and not baked (written 6:47 PM MT, Dec 5; by hero_second_builder; text alone, written while the four ran on `5fbfe421`)
 
 The smaller mend is taken, not the one named above: the trunk's field stays in the ground the roots are laid on and in the roots' mesh, so that the roots still start from one plate on the crown; where the data gives the trunk a height of 0.0 the break's slant and splinters are left out, so the plate ends flush with the crown. One line of `roots.py` in my tree of `agent/hero-bake`, not committed there: it is committed and pushed once a scratch bake at the tier `rough` has shown it, after the four. The sample head (a trunk of 2.2 m) and the fallen heads (`fallenTrunkShare` 0.08) keep their break, STATED from the condition.
+
+## The four on `5fbfe421`: green; the first report on `agent/hero-report` (written 6:55 PM MT, Dec 5; by hero_second_builder; text alone, a push between runs of the four)
+
+MEASURED, on `5fbfe421904bd8cdda4fcc0b353cd7653e659741` (the far heads without their stumps; it holds `f6d99b11`), alone on my machine with nothing beside it, 6:22:17 to 6:54:43 PM MT: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,263 passed, 1 expected fail, 2 skipped); `npm run determinism` 0. No red, so no time limit to name.
+
+As n3045 has it, the head is offered in the line `FOR THE BATCH:` of `report.md` on `agent/hero-report` (its first commit `07f2c179`, pushed 6:55 PM MT) and not by a mail. Whether `hero_builder` told the tools that the head holds `3a640ac2` stays UNKNOWN, and the line says so. n3040, point 2 ("name each newest green head to tools_builder in one line") reads against n3045, point 1 ("when you lay a batch, read the nine `report.md` files and take the heads their `FOR THE BATCH:` lines offer"): I take the later note, so no line went to the tools for this head.
+
+A slip, named: after my memory was cut at about 6:50 PM MT two waits on the running four came before the saved brief was read. It is the fourth time. The brief and the twelve notes were read whole at 6:52 PM MT, before anything else.
+
+Next, as the paragraph above has it: the knot's mend, one scratch bake at the tier `rough` first (started 6:55 PM MT, the one heavy job).
