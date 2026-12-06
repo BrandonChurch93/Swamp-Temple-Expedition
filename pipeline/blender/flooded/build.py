@@ -264,6 +264,12 @@ def things():
             else: bhi[av] = edge + B['overM']; blo[av] = max(lo[av], edge - B['longM'])
             for a, share in ((au, B['inset01'][0]), (ax, B['inset01'][1])): blo[a] += share * s['size'][a]; bhi[a] -= share * s['size'][a]
             block(sh, blo, bhi, rng, seen=tuple((a, g) for a in (0, 1, 2) for g in (-1, 1) if (a, g) != (av, -int(end))), unseen=((av, -int(end)),), of={**ST['floor'], **B['of']})
+        for TF in (K.get('tufts', ()) if F else ()):   # take 19 (S09): a cushion of moss sits on a wall head: a few low lumps on its stone, wholly moss by the look's mask
+            tr = __import__('random').Random(TF['seed'])
+            for _ in range(TF['roughCount'] if rough else TF['count']):
+                tu, tv = TF['at'][0] + tr.uniform(-1, 1) * TF['spread'], TF['at'][1] + tr.uniform(-1, 1) * TF['spread']; r = tr.uniform(*TF['rM'])
+                k = min(range(len(AT)), key=lambda k_: (AT[k_][0] - tu) ** 2 + (AT[k_][1] - tv) ** 2); p = V[k]; d_ = [0.0, 0.0, 0.0]; d_[ax] = sgn * TF['out01']; d_[1] += 1.0; d_ = unit(tuple(d_))
+                taper(sh, [tuple(p[a] + d_[a] * r * f for a in range(3)) for f in (-0.5, 0.0, 0.55, 0.9, 1.0)], [r * f for f in (0.6, 1.0, 0.85, 0.4, 0.003)], 4 if rough else 7, mask=(1.0, K['wet01'], 1.0))
         R = K.get('wraps')
         if R and F:   # roots that wrap the head: strands that come up from the floor at one side of its box, cross over the face and go down at the other
             rs = shape(part(s), slug(R['material'])); n = R['roughSides'] if rough else R['sides']; m = R['roughCuts'] if rough else R['cuts']; made = 0

@@ -574,7 +574,24 @@
      "M": 0.02,
      "dark01": 0.85
     },
-    "take19Note": "Take 19 (Dec 5, 2026; gap 3 of the still of take 17 beside S09: `the right wall's two heads stand as dark masses with no neck, crack or moss to be seen`): `cracks`, on both heads of the right wall: `count` wandering lines over the face (each of `segs` steps of `stepM`, turning by up to `turn` at each; `seed` draws them the same each time), cut `M` deep at the line and falling to nothing over `wideM` beside it, their bottom dark by `dark01` (the look's blue mask). The near head's cells finer (`cellM` 0.02 to 0.016), so that a crack has points enough. One optional key of the bake's code. NOT YET BAKED when written."
+    "take19Note": "Take 19 (Dec 5, 2026; gap 3 of the still of take 17 beside S09: `the right wall's two heads stand as dark masses with no neck, crack or moss to be seen`): `cracks`, on both heads of the right wall: `count` wandering lines over the face (each of `segs` steps of `stepM`, turning by up to `turn` at each; `seed` draws them the same each time), cut `M` deep at the line and falling to nothing over `wideM` beside it, their bottom dark by `dark01` (the look's blue mask). The near head's cells finer (`cellM` 0.02 to 0.016), so that a crack has points enough. One optional key of the bake's code. NOT YET BAKED when written. `tufts`: a cushion of moss on the near head's crown, on its side toward the wall's far end, as S09 has one: `count` low lumps about `at` (the face's own measure), each `rM` in radius, standing up and `out01` out, wholly moss by the look's mask.",
+    "tufts": [
+     {
+      "seed": 3,
+      "count": 7,
+      "roughCount": 3,
+      "at": [
+       0.35,
+       0.78
+      ],
+      "spread": 0.2,
+      "rM": [
+       0.03,
+       0.055
+      ],
+      "out01": 0.5
+     }
+    ]
    },
    {
     "thing": "Carved head on the right wall, far (ring half in the water)",
