@@ -41,6 +41,13 @@ export interface LookNumbers {
      */
     shaftMistTimesByFire: Record<string, number>;
     /**
+     * `airTint` of a row of `shaftMistTimesByFire`, where the row names one: what the group's light is multiplied by
+     * in that shaft's AIR alone (the mist it stands in), red, green and blue, in place of the shaft's tint
+     * (`shaftTintByFire`), which goes on holding for its light on the stone. A shaft whose row names none has its
+     * tint in the air as on the stone.
+     */
+    shaftAirTintByFire: Record<string, Triple>;
+    /**
      * `shaftSplitByFire`: what hangs across one opening (roots, the broken edge of a slab) and lets its light through
      * in gaps, by the name of its entry of `fires` in world/layout.json: the light comes in as rays side by side, not
      * as one slab. A shaft with no row comes in whole, as before this key stood.
@@ -285,6 +292,14 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   for (const name of mistByFire.names()) {
     if (!(mistByFire.child(name).number('times') >= 0)) throw new Error(`\`inside.shaftMistTimesByFire\` of the look file gives the shaft "${name}" a number under 0: the mist sends 0 times or more of a shaft's light toward the eyes.`);
   }
+  const airTintByFire: Record<string, Triple> = {};
+  for (const name of mistByFire.names()) {
+    const row = mistByFire.child(name);
+    if (!row.has('airTint')) continue;
+    const t = row.triple('airTint');
+    if (!t.every((c) => c >= 0) || !t.some((c) => c > 0)) throw new Error(`\`inside.shaftMistTimesByFire\` of the look file gives the shaft "${name}" the air tint ${t.join(', ')}: a light's share is 0 or more, and one of the three is over 0.`);
+    airTintByFire[name] = t;
+  }
   const splitByFire = inside.child('shaftSplitByFire');
   const splits: Record<string, ShaftSplit> = {};
   for (const name of splitByFire.names()) {
@@ -485,6 +500,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftFromMByFire: Object.fromEntries(fromByFire.names().map((name) => [name, fromByFire.child(name).number('fromM')])),
       shaftTintByFire: Object.fromEntries(tintByFire.names().map((name) => [name, tintByFire.child(name).triple('tint')])),
       shaftMistTimesByFire: Object.fromEntries(mistByFire.names().map((name) => [name, mistByFire.child(name).number('times')])),
+      shaftAirTintByFire: airTintByFire,
       shaftSplitByFire: splits,
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),

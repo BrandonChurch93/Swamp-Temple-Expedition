@@ -359,11 +359,14 @@ describe('the lights of the inside', () => {
     expect(Math.max(...gold)).toBeLessThan(8);
     expect(n.shaftMistTimesByFire[beam[0].name]).toBeGreaterThan(1);
     // A shaft's light in the air: its tint times its own share of `shaftMistTimes`, where it has a row.
-    const inAir = (name: string) => sum(name) * (n.shaftMistTimesByFire[name] ?? 1);
+    // (In the shaft's air tint where its row names one: `airTint`, the newest key, which the air's own cases hold.)
+    const add = (t: readonly number[]) => t[0] + t[1] + t[2];
+    const inAir = (name: string) => add(n.shaftAirTintByFire[name] ?? n.shaftTintByFire[name] ?? [1, 1, 1]) * (n.shaftMistTimesByFire[name] ?? 1);
     // The hole whose light starts nearest behind it stands over the webs at the far end. The lead's note n3047 of
     // Dec 6, 2026, point 2 (the newest; beside S07: dark near roots against a lit far end, where ours was a grey
-    // haze): that hole lights the far end by its air alone, under half of the beam's; on the stone it stays the
-    // dimmest, as n2720 has it (below).
+    // haze): that hole lights the far end by its air alone, in a warm white of the air's own, over half of the
+    // beam's and under the beam's own, so that the beam stays the hall's strongest light; on the stone it stays cool
+    // and the dimmest, as n2720 has it (below). Restated at the row's change of Dec 6 (it read: under half).
     const overWebs = holes.reduce((a, b) => (a.fromM <= b.fromM ? a : b));
     for (const hole of holes) {
       const tint = n.shaftTintByFire[hole.name];
@@ -371,7 +374,14 @@ describe('the lights of the inside', () => {
       // Cool: more blue than red. Dim: in the air under an eighth of the beam's light (their mist stood as a pale
       // flat column), and on the stone under a third of it.
       expect(tint[2]).toBeGreaterThan(tint[0]);
-      expect(inAir(hole.name)).toBeLessThan(inAir(beam[0].name) / (hole === overWebs ? 2 : 8));
+      expect(inAir(hole.name)).toBeLessThan(inAir(beam[0].name) / (hole === overWebs ? 1 : 8));
+      if (hole === overWebs) {
+        const air = n.shaftAirTintByFire[hole.name];
+        expect(air, hole.name).toBeDefined();
+        expect(air[0]).toBeGreaterThan(air[1]);
+        expect(air[1]).toBeGreaterThan(air[2]);
+        expect(inAir(hole.name)).toBeGreaterThan(inAir(beam[0].name) / 2);
+      }
       expect(sum(hole.name)).toBeLessThan(sum(beam[0].name) / 3);
     }
     // The hole whose light starts nearest behind it spreads widest, over the webs: a soft glow, under the group's own light.

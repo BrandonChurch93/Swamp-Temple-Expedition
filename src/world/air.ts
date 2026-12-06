@@ -177,7 +177,8 @@ export function glowBeamsOf(look: LookNumbers, shafts: readonly Shaft[], opening
     const s = b.split;
     const second = s && !f && s.crossEveryM !== undefined && s.crossPassM !== undefined ? s.crossPassM / s.crossEveryM : 1;
     const gain = beamGainOf(look, shaft.name) * ((s ? (s.passM / s.everyM) * second : 1) + hazeOf(b)) * grain * light.strength * spreadMeanOf(b, startM, endM);
-    beams.push({ from: b.from, along: b.along, widenPerM, startM, endM, light: [light.colour[0] * shaft.tint[0] * gain, light.colour[1] * shaft.tint[1] * gain, light.colour[2] * shaft.tint[2] * gain] });
+    const t = airTintOf(shaft);
+    beams.push({ from: b.from, along: b.along, widenPerM, startM, endM, light: [light.colour[0] * t[0] * gain, light.colour[1] * t[1] * gain, light.colour[2] * t[2] * gain] });
   }
   return beams;
 }
@@ -238,6 +239,15 @@ float beamShare(vec3 p, vec3 from, vec3 along, vec3 faceAt, vec3 faceOut, vec3 s
 export function mistAt(look: LookNumbers, overFloorM: number, noise01: number): number {
   const n = look.inside;
   return (n.mistPerM + n.lowMistPerM * Math.exp(-Math.max(overFloorM, 0) / n.lowMistHeightM)) * (look.fog.noiseFloor01 + look.fog.noiseGain * noise01);
+}
+
+/**
+ * What the group's light is multiplied by in a shaft's air, red, green and blue: the shaft's own air tint where the
+ * look file's row names one (`airTint` of `inside.shaftMistTimesByFire`), and its tint, as on the stone, where it
+ * names none. So a hole can stand cool and dim on the stone under it and still light the mist of its end of a room.
+ */
+export function airTintOf(shaft: Shaft): Triple {
+  return shaft.airTint ?? shaft.tint;
 }
 
 /**
@@ -560,6 +570,8 @@ export class InsideAir {
     const none: Triple = [0, 0, 0];
     // What a shaft's light is where it falls: the group's colour and strength, times the shaft's own tint.
     const lightOf = (s: Shaft): Triple => [light.colour[0] * light.strength * s.tint[0], light.colour[1] * light.strength * s.tint[1], light.colour[2] * light.strength * s.tint[2]];
+    // The same in the shaft's air: its air tint where the look file names one, in place of its tint.
+    const airLightOf = (s: Shaft): Triple => { const t = airTintOf(s); return [light.colour[0] * light.strength * t[0], light.colour[1] * light.strength * t[1], light.colour[2] * light.strength * t[2]]; };
     const list = <T>(of: (b: Beam, i: number) => T, empty: T): T[] => (beams.length > 0 ? beams.map(of) : [empty]);
     // The light the room throws back, as the air meets it from all round: the soft light's mean of above and below,
     // on the look file's one plain grey (the room's own grey has no number of its own).
@@ -585,7 +597,7 @@ export class InsideAir {
       // its drops send most of the light on along its way and to the sides near it, so a beam seen across the room
       // stands bright against the haze beside it. `inside.shaftMistTimes` is that gain, for the shafts alone; the
       // light the room throws back (uAmbient) meets the mist from all round and keeps its plain share.
-      uLight: { value: list((_b, i) => vec(lightOf(shafts[i]), beamGainOf(look, shafts[i].name)), vec(none)) },
+      uLight: { value: list((_b, i) => vec(airLightOf(shafts[i]), beamGainOf(look, shafts[i].name)), vec(none)) },
       // For an eye under a room's water (`passOf`): the height of the water's top, one over the length of sight in
       // it, and whether the eye is under it now; the murk's own light; the hue and share the murk gives a shaft's light.
       uSunk: { value: new THREE.Vector4(0, 1 / look.water.murkSightM, 0, 0) }, uMurk: { value: vec(roomMurkOf(look, openings)) }, uMurkBeam: { value: vec(murkBeamOf(look)) },

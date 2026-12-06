@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
-import { beamGainOf, beamOf, floorsOf, glowBeamsOf, hazeOf, spreadMeanOf } from '../../src/world/air.ts';
+import { airTintOf, beamGainOf, beamOf, floorsOf, glowBeamsOf, hazeOf, spreadMeanOf } from '../../src/world/air.ts';
 import { shaftsOf } from '../../src/world/inside.ts';
 import { readLook, type Triple } from '../../src/world/look.ts';
 import { GLOW_BEAMS, glowAt, glowLines, glowParsLines, glowUniforms, setGlow, surfaceMaterial, surfaceNames, thrownUniforms, wetMirrorAt, wetStandAt, type GlowBeam, type GlowMist } from '../../src/world/surfaces.ts';
@@ -215,7 +215,7 @@ describe('the glow of a shaft in the mist, mirrored by a wet surface', () => {
         expect((s ? (s.passM / s.everyM) * second : 1) + hazeOf(b)).toBeCloseTo(through, 12);
         // What its spread leaves of the glow on the mean along the lit way (tests/world/spread.test.ts): 1 where the row names none.
         const left = spreadMeanOf(b, beam.startM, beam.endM);
-        for (let k = 0; k < 3; k += 1) expect(beam.light[k]).toBeCloseTo(light.colour[k] * light.strength * shaft.tint[k] * beamGainOf(look, shaft.name) * through * grain * left, 12);
+        for (let k = 0; k < 3; k += 1) expect(beam.light[k]).toBeCloseTo(light.colour[k] * light.strength * airTintOf(shaft)[k] * beamGainOf(look, shaft.name) * through * grain * left, 12);
         expect(beam.light[0] + beam.light[1] + beam.light[2]).toBeGreaterThan(0);
       });
       // At most as many as asked for, in the shafts' own order; none where none is asked for.
