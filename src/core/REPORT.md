@@ -1050,3 +1050,11 @@ Written 1:29 PM MT, Dec 5, from the clock.
 - UNKNOWN: how it looks and what it costs on a graphics card and at 60 frames a second (one more pass over the picture with eighteen reads, and one copy where words float); how a fast creature close to the eyes looks (it is held by the nine pixels round it, not followed).
 - Not done: the eyes of a session are one sample each and do not gather; the window and the eye buffers ask the graphics side for no smoothing of edges (`antialias: false`, `samples: 0`), where kit/03-METHOD.md says "The toolkit always asks for multiview and antialiasing". That is an ask in report.md.
 - This is one commit of its own and can be taken back alone. The four have not run on it; tsc 0, src/core 112 of 112, and the new test of the page alone were run.
+
+### The five on e2fe37c8, with the gathering (written 1:24 AM MT, Dec 6, from the clock)
+
+- Alone in the main tree, nothing beside it on the machine, between 12:40 AM and 1:24 AM MT, Dec 6 (the run's own first and last lines), MEASURED: tsc 0; build 0; tests "Test Files  2 failed | 208 passed (210)", "Tests  2 failed | 2278 passed | 1 expected fail | 2 skipped (2283)", 1913.15 s; determinism PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81, unmoved; perform 0; walk 0 (38788 inputs, 19395 frames); world determinism PASS in 478 s, drawn frames 2fe85d5f27461d50299fb9f1c534142f287dbae70d847e5cced080182e09088c, unmoved: the gathering touches no frame of a capture.
+- Red 1: tests/hands/emulator.test.mjs:245 "the kept still's line 0, toColumn: expected 5 to be less than or equal to 4". Red 2: tests/hands/reading.test.mjs:596 "dropped-dropped, looking at machete.dropped.shutWay: the lines stand in 3 runs of rows: expected 3 to be 2". Both are the hands' own, the same two lines with the same words as on f2f117a3 before the gathering.
+- Inside that run, MEASURED: tests/core/page.test.mjs 70 of 70 in 602.8 s (the new test of the gathering among them); tests/core/site.test.mjs 15 of 15 in 50.3 s; src/core/models.test.ts 7 of 7.
+- Disk, MEASURED: 2.2 GB free at the end; the tests' build folders and dist of the main tree were removed after it (a test run and a build make them again).
+- The four have not run on this commit of words.
