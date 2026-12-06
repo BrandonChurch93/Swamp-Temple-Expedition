@@ -1,11 +1,14 @@
-Boardwalk, the knees between the near left trunk and the deck's end: take 111. WRITTEN, NOT RUN (5:12 AM MT, Dec 6, 2026, by the clock;
-written beside a four, with the edit tool alone).
+Boardwalk, the knees between the near left trunk and the deck's end: take 111. Written 5:12 AM MT, Dec 6, 2026 (beside a four, with the edit
+tool alone); RUN 5:44 AM MT, laid in my worktree and seen beside LOOK at 5:49 AM MT (by the clock).
 
 Seen before the take (the frame of `boardwalk.look` with take 110 beside LOOK, unmarked, film tier, whole and the deck's end near): left of
 the two torn boards on end stands a row of round knees out of the water, which read as posts. LOOK shows open water with weed there, between
 the foot of its left trunk and the deck's end.
 
-Whose they are: STATED, not measured yet. By the frame (about 0.22 to 0.31 of its width, 0.6 to 0.72 of its height, through the layout's camera
+Whose they are: MEASURED at 5:44 AM MT, before the run (`out/work/near/scratch/in_box.py`, every triangle's middle through the layout's
+camera of LOOK): in the box 0.21 to 0.32 of the frame's width, 0.58 to 0.74 of its height, the nearest shapes are 1,162 triangles of
+`near-trunk-left-of-the-break.glb` (7.2 to 8.6 m from the camera), then the lianas and, far behind, the crossing's left trunk and old posts.
+What I had reckoned by hand before that: By the frame (about 0.22 to 0.31 of its width, 0.6 to 0.72 of its height, through the layout's camera
 of LOOK, reckoned by hand) they stand at about x -2.5 to -1.7, z 37: beside the layout's "Near trunk left of the break" (centre x -4.6, z 37.6,
 2.8 m across at the water), 1.5 to 2.1 of its radius out, where the script sets a trunk's knees (`kneeOutOfRadius` 1.2 to 2.3). To be named by
 code (`out/work/near/scratch/in_box.py`) before the take runs.
@@ -18,4 +21,15 @@ the key names: its place, how far it stands over the water, and whether it stand
 
 No solid of the layout moves and none is added: a trunk's knees are dressing of the bake; the trunk's solid is the layout's.
 
-UNKNOWN until it has run: everything of its result.
+The run (MEASURED, the script's lines `KNEE`): of that trunk's 11 knees, 7 stood in the box and are left out (x -1.52 to -3.18, z 36.22 to
+39.04, 0.22 to 0.57 m over the water); 4 stand, all beyond the trunk or behind it (x -4.21 to -7.59). One file differs from the laid ones
+besides those that always differ (the canopy's, the crossing's trunks, the tables, the cut curtain's): `near-trunk-left-of-the-break.glb`,
+34,736 triangles (before: 36,976), 2,181,704 bytes (before: 2,333,128), sha256
+cfdd1c0ad138730e2a9b8922f7b4d67d3a272163726722e3df5c8b6253f2a403. Laid: that one file and its row, nothing else.
+
+Seen (5:49 AM MT, the frame of `boardwalk.look` beside LOOK, unmarked, film tier, 1360 x 765, whole and the water left of the deck's end near):
+the row of knees is gone; between the foot of the left trunk and the two boards on end lies open water with weed, as in LOOK.
+Still differs there: LOOK's left trunk is wider in the frame, warm orange and lit, with pale lichen; ours is darker and narrower (its girth
+is the layout's); LOOK has a long board lying in the water from the deck's left edge toward the trunk; ours has none there; our weed lies in
+flat yellow green patches where LOOK's is small orange leaves and specks on dark water (the weed's surface is the look builder's; the lead's
+n3044: weed too yellow).
