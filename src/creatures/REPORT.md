@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:20 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:34 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:34 PM MT, Dec 6: my four green alone on the tip with the spider's fifteenth take (`6d03acf6`) (the four have not run on this commit)
+
+- Green by my four #18, run alone on `6d03acf607f41130d97df60ec92f055e8f8bd5ad`, 1:08:18 to 1:34:01 PM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 2.15s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1483.74s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entries 191 and 192); the four have not run on it. `6d03acf6` holds the spider's fifteenth take (`1b9ef373`: a shorter, closer coat on the legs, a denser fur on the jaws), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the fourteenth take of `c85f004f`. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 2406 MB free after the four; I cleared the six page builds the tests wrote (1,374 MB, made again by any test run): 3,778 MB free after.
+- Slip 185 (the rule: after a cut of my memory the saved brief is read first): at about 1:22 PM MT, after a cut, I asked once whether the running four had ended before I read the brief again. Nothing else came before the reread: no edit, no commit, no push, no mail, no picture. The reread was whole at 1:25 PM MT (MEASURED by the clock).
+- Next (STATED): the look's new table for a lit fringe on the hair (`agent/look` `221b4509`) measured under this file in a scratch tree, the numbers to look_builder; then, in scratch on the bake tree, a smaller file for the same hairs (fewer bytes a point), so that the skin can carry more and finer hairs under the cap; then the fore body (a carapace seen from the front, paler fangs); then the alligator's head beside T-F. The legs' straight V and the low body are the pose, which waits for the lead's word.
 ## 1:20 PM MT, Dec 6: heartbeat: my four #18 still run (the four have not run on this commit)
 
 - My four #18 run alone since 1:08:18 PM MT on `6d03acf607f41130d97df60ec92f055e8f8bd5ad` (the spider's fifteenth take); tsc and the build ended with exit 0, the tests had not ended as I write. Beside them I write text and use git alone: the plan of a smaller file for the same hairs.
