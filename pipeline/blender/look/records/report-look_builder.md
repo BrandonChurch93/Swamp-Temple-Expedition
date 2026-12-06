@@ -4,6 +4,16 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 8:37:07 PM MT, Dec 5, 2026 (the clock): the torrents' streaks run down the fall (the lead's note n3043; the far builder's take 10)
+
+- MEASURED by two scratch stills that painted the flow's numbers and the grain's height (scratch tree only, put back): the far builder's `_FLOW` reaches the pixel; its second number (the way down from the lip) runs well; its first (across, the file's z) is one number on the torrents' sides, the faces the camera of S13 sees, and the grain lay there in bands across the fall.
+- Taken (`72200dcd`): `src/world/surfaces.ts`, the way `flow`: the grain's length by the flow's way down, its width by the world's x and z; `flowGrainPlace`; one case in `tests/world/index.test.ts`. Row `torrent-water`: `grainM` [0.5, 3.0] to [1.5, 0.05], `reliefM` 0.004 to 0.008. One line of my own case in `tests/world/surfaces.test.ts` restated: it held the pair the wrong way round.
+- MEASURED: own tests 226 pass, tsc 0; 15 broken copies fail as they must (`run30`: W1 to W12 on the code, T1 to T3 on the row). The four have NOT run on `72200dcd`.
+- MEASURED at `escape.test` on a scratch tree with take 10 (`agent/scenes-far-take9` `f3d417a0`), film tier, 288.45 s: frame 113.4; the left torrent 116.3 fine 23.6; the right 141.6 fine 28.3 (S13: 102.1 fine 18.1 and 106.0 fine 16.6).
+- SEEN (the look `looks/escape-torrents-take3-streaks-down-the-fall-by-the-flow-escape.test-rough-before-left-film-with-take-10-middle-beside-S13-right.jpg`, unmarked): tall cream folds with dark and light streaks down them, white drops, a bright beam on the right. DIFFERS: S13 has torn brown water with white foam and spray on a dark wet floor; ours reads as pale draped cloth over a bare tan floor.
+- MEASURED with the far builder's take 8 (no flow numbers) and the new pair, rough tier: the left torrent 94.8 fine 30.9, the right 148.1 fine 30.1; SEEN as slopes of coarse sand. So this head wants take 10 beside it in a batch. CORRECTED: the commit message of `72200dcd` says take 8 is main's file; MEASURED by code, `origin/main` `5f08191d` holds no file under `public/models/escape/`.
+- UNKNOWN: how the streaks read from the walker's eyes as he runs; whether the far builder's foam and spray shapes will take the white of S13.
+
 ## Written at 7:45:22 PM MT, Dec 5, 2026 (the clock): the torrents: the far builder's take 10 with flow coordinates; the drawer's change in hand
 
 - The far builder answered at 7:38 PM MT: take 10 of the torrents (`agent/scenes-far-take9` `f3d417a0`, for no batch) carries on every point of `torrent-water` the attribute `_FLOW`: two numbers in metres, across the fall and down the fall from the lip along its own arc (STATED by it: all 46,951 points; the second number 0 to 3.79).
