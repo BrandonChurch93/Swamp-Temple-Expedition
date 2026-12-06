@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:35 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:42 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:42 PM MT, Dec 5: the pushed tip seen beside picture 08; trial 27 in scratch: a darker tone, a thinner shin and foot (the four have not run on this commit)
+
+- The pushed tip (`b4d6c431`, green by its four, entry 112) drawn in the fight at tick 512, film tier, from the walker's eyes and from my scratch camera set back (not a judged view), each beside picture 08, unmarked; they go to the report branch as `p1.jpg` and `p2.jpg` with my report of 12:55 AM MT.
+- Its three largest gaps, STATED by my own eye: (1) the body's carriage: the fore body low and small beside its legs, the hind body lying behind it on the floor, where picture 08's fore body stands high and broad toward the camera with the hind body hung under it; the hang that brings it under is in scratch (it moves the take) and waits for the lead's word; (2) tone and light: an even mid brown in a pale hall, where picture 08's animal is dark with lit hair at its edges (the hall's light and webs are the look's and the scenes'; the coat's tone is mine); (3) the legs read as of one thickness, where picture 08's thin fast from a stout thigh to a small foot; from the eyes the still stands too near.
+- Trial 27, on the bake tree alone, not committed: the tone of the skin, the legs, the jaws and the hairs darker (the skin 0.12 for 0.22, a hair's tip 0.36 for 0.5), the shin and the foot's part thinner, the thigh as it was. A body's file alone: it cannot move the take (the take reads the rig, not the file); I measure the near tests before any lay. Its pair beside picture 08 is drawn now.
 ## 11:35 PM MT, Dec 5: the four GREEN on the tip of the sixth take, `b4d6c431` (the four have not run on this commit, which adds this text alone)
 
 - MEASURED, alone on the machine, 11:10:01 to 11:35:19 PM MT, on `b4d6c431402c2caa2fec68c22b5fcbca32bcc351` (the sixth take of the spider's body laid, `e811be47`, under main `5c790972`):
