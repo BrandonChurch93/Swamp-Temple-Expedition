@@ -955,7 +955,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -990,11 +990,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/boardwalk-bend-1.glb",
-              "sha256": "a55b4d2f89202457a247b1ca7d9a92460801101c8ce24c5c8c07da66bc477a17"
+              "sha256": "34b9927f9aea5dd5fac2f1e7ad672df380a79adef9e7e75450351187406f8790"
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1033,7 +1033,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1072,7 +1072,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1115,7 +1115,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1154,7 +1154,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1189,11 +1189,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/loose-plank-standing-on-end-at-the-break.glb",
-              "sha256": "6fe66dcbddbe4d07801240b8908ed46c8cb2852d14a260b3523484bc8d676e8a"
+              "sha256": "51fe64ca641a38e5e0fe3712a81bed787441490046dd7bb773856319b359bc67"
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1228,11 +1228,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/snapped-posts-at-the-break.glb",
-              "sha256": "412450dd4ee0a73e37d20421ebd7c8bf59a581a77c28b255f4d2d90778532604"
+              "sha256": "c055e17779f5afcba70b1c0841dfd9dc2c3a9d7af6875c0bb5831d72bd033d82"
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1271,7 +1271,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1310,7 +1310,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1349,7 +1349,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1388,7 +1388,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1427,7 +1427,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1463,7 +1463,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1499,7 +1499,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1535,7 +1535,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1571,7 +1571,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1603,11 +1603,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/torn-planks-at-the-break.glb",
-              "sha256": "217642725acc42b8a338e1f959707028970513f35b067dd0de96c821be6cb19a"
+              "sha256": "392af527d64c3092470560814b0baa7549b0b4ea67eae067d52fea2d642a7a8f"
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "18d04d5ef59463621e722d33dc059b482187cd94fda621f8475d638ab4c9ee75"
+              "sha256": "89b5ca59674a269d5e8910d369cf97ad5214004283ef12cccd71a97ea6d3a635"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1692,7 +1692,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "a4b1b78a",
+              "commit": "9c88db11",
               "path": "pipeline/blender/boardwalk/build.py"
             },
             "planned": null,
@@ -1701,11 +1701,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-old-post-left-1.glb",
-              "sha256": "e97539b6e28859550097667528201563ee6813240d9946e1e3923cb019cd947e"
+              "sha256": "b45e78d20ef9e4dd2addc53c6e8700b7998dfc97a809633cc30e930c1049dd05"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1731,7 +1731,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "a4b1b78a",
+              "commit": "9c88db11",
               "path": "pipeline/blender/boardwalk/build.py"
             },
             "planned": null,
@@ -1740,11 +1740,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-old-post-left-2.glb",
-              "sha256": "b8e63ef4f63f54dde801f69984550c343c53667a7c7a085383f2701219f49d0a"
+              "sha256": "4799fc64ad836770a5700f8b90ab5e19026467a509b9f786c2c33badb14c8c9e"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1770,7 +1770,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "a4b1b78a",
+              "commit": "9c88db11",
               "path": "pipeline/blender/boardwalk/build.py"
             },
             "planned": null,
@@ -1779,11 +1779,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-old-post-left-3.glb",
-              "sha256": "a99f607071d8b5b864b8c7c3c6ecb5f6f573269167556125df5adcbe0de033db"
+              "sha256": "0d2f824b11e1157bd06ebc948649812e4021456d16536d2b5f9e4104f0767dcf"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1809,7 +1809,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "a4b1b78a",
+              "commit": "9c88db11",
               "path": "pipeline/blender/boardwalk/build.py"
             },
             "planned": null,
@@ -1818,11 +1818,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-old-post-right-1.glb",
-              "sha256": "5074e4b4d43b535093d4872e24884059e7ed4c45f03630d3a9d54fde4d857638"
+              "sha256": "ebb40d4d25e86d48a9270532cbff2d97a83516f5762dd599c5d735a9d26276ae"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1848,7 +1848,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "a4b1b78a",
+              "commit": "9c88db11",
               "path": "pipeline/blender/boardwalk/build.py"
             },
             "planned": null,
@@ -1857,11 +1857,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-old-post-right-2.glb",
-              "sha256": "69c76f13ef804dbbd2e5bd38d4e7aba433292908993717da90e8d841d95919a0"
+              "sha256": "a8af34dde98ccd4e65a0d8dd6315a98f15f4b3c98b77a23abcabe29ebc984964"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1963,7 +1963,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2002,7 +2002,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2041,7 +2041,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2080,7 +2080,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2119,7 +2119,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2158,7 +2158,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2197,7 +2197,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2236,7 +2236,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2275,7 +2275,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+              "sha256": "fad8fe75a4ff0d62336fc8c44de6ee857ce0d296fd91cea59728c23b9c53ef07"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
