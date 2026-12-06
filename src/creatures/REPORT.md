@@ -1,8 +1,25 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:09 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:22 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 5:22 PM MT, Dec 5: the four are green on `51ef5f75` (the spider's trial 7 on the rig); the head is not offered before the lead's ruling (the four have not run on this commit)
+
+This commit is text alone over `51ef5f75`. The four have not run on this commit; they ran on `51ef5f75`.
+
+MEASURED on `51ef5f75263edaf2140076ab5aae0e1e1a2927c1` (commit `daa399a3`, the spider's body of the bake branch at `e73d0209`, on the rig's own pose, with main `64065309` in), alone on the machine, 4:56:08 to 5:22:05 PM MT:
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 2.09s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2146 passed | 1 expected fail | 2 skipped (2149)"; "Duration  1496.06s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The performer's whole take does not move by it: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`, as on my pushed heads before it.
+
+Not offered. The lead's note n3044 (5:11 PM MT) came after the commit was pushed (4:56 PM MT). It has trial 7's body go on in scratch and keeps the ruling on my asks A, B and C for a note that follows. Where its words and my choice differ, its words hold (n3043, point 4): so I name this head to nobody for a batch before that ruling. If the ruling is against it, one commit takes the seven files back to those of `1cc681d3`. `1cc681d3` stays my head that is named to the tools.
+
+The new limit is 6:55 PM MT (n3044). Until then, in scratch alone: the stepped-down pose, trial 7's body, and a trial of longer legs, each beside S08. Nothing that moves the take is pushed.
+
+From the lead's look of 4:01 PM MT (n3044): "Spider's hall at the rear: too bright; no webs." The spider's own body and pose are mine; the hall's light and its webs are drawn by other folders. I name it here and move nothing of theirs.
 
 ## 5:09 PM MT, Dec 5: a heartbeat while the four run on `51ef5f75` (the four have not run on this commit)
 
