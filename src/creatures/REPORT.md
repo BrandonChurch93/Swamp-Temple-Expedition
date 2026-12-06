@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:12 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:21 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:21 PM MT, Dec 6: the fore body beside S08, trials t42c and t42d on the bake tree alone; slip 189 (the four have not run on this commit)
+
+- t42c SEEN (cuts beside t42b, unmarked; STATED): the legs' close fur shorter with fewer, finer long hairs gives a cleaner leg but a harder edge than S08's soft one. NOT kept; its four numbers are back as on the sixteenth take.
+- t42d on t42a and t42b (MEASURED in the bake: `spider.glb` 9,624,852 bytes, the thinner 2,617,952; the lowest point 0.006 m under the floor, as before): the jaws as wide as the fore body's front (half width 0.2 for 0.17, set 0.165 off the middle for 0.14, half length 0.17 for 0.14), their hair's tip tone 1.0 for 0.7, the feelers set 0.05 further out. SEEN (STATED): the two jaws now stand as the largest shape of the front, a pair of velvet domes with a parting, nearer to S08's shield; the feelers sit beside them as small furred limbs. Kept for the next take.
+- Still read as made on the fore body, worst first (STATED): the fangs hang as straight dark spikes where S08 has black hooks that curl in toward each other; the underside of the fore body ends in a straight lower edge, a bib, where S08 has a round mass; the long hairs round the jaws stand as straight needles.
+- Nothing is laid on this branch yet. Next: the seventeenth take (t42a, t42b, t42d) through the bake's commit, a clean bake, the lay check on both trees and the four alone.
+- Slip 189: after a cut of my memory (about 3:16 PM MT) I went on before the reread: I changed the feelers' joints in the bake tree's table, wrote a state line, started trial t42d (a bake and two scratch stills), read the recipe, the records and the assets' row by search, wrote the scratch script of the next lay and polled the trial once. No commit, no push, no mail, no fetch, no picture opened, nothing laid on this branch, nothing that moves the take. The reread came after it, whole (no later note of the lead).
+- This entry is text alone and does not move the performer's whole take.
 ## 3:12 PM MT, Dec 6: the fore body beside S08, trials on the bake tree alone (the four have not run on this commit)
 
 - SEEN beside S08, unmarked, the body cut from the scratch camera set back (STATED): S08's jaws stand as one velvet dome with a parting, set high between the raised legs, mid brown, short hair combed down; mine were small and near black and were lost in the mass, and each feeler beside them read as a round burst of hair. Under them S08 has the large round hind body; mine shows a shallow lens there (the hang of the hind body moves the take and waits for the lead's word).
