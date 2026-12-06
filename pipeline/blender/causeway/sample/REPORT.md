@@ -1097,3 +1097,15 @@ What ran after the laying, alone: the table joined 0; `npx tsc --noEmit -p .` 0;
 The looks: `looks/near-right-standing-head-preview-file-before-beside-its-rods-evened-and-its-nose-whole-grey-from-the-front-by-code-no-light-of-the-page.jpg` (grey, by code) and `looks/near-right-standing-head-before-beside-its-rods-evened-and-its-nose-whole-working-frames-of-the-page-film-the-right-part-from-the-camera-of-S04-beside-S04.jpg` (the right part of the working frame of the page at the film tier from the camera of `S04`: 7:18 PM MT, 7:32 PM MT, then `S04`).
 
 What is still wrong beside `S04`, in plain words: the rods are dark and flat where the picture's are pale bars with a hard shadow under each and under the disc's rim (the light, the look's); the stone has no pale lichen spots (the stone's row, the look's); the nose is whole now but blunt and broad where the picture's is long with a sharp bridge; and the picture shows this head nearly from the side, turned toward the way, where the layout has it face the walker who comes, as `S02` has all four (named in `report.md` as an ask; I change nothing).
+
+## The steps and the paved way beside `S04`: what is wrong, and what is tried next (written 7:37 PM MT, Dec 5; by hero_second_builder)
+
+A slip first: after the cut of my memory at about 7:33 PM MT the saved brief was not read first (n3043, point 6): one commit, one push (`a15a490a`) and the start of the four came before it. All thirteen texts were read whole 7:34 to 7:36 PM MT. It is the fifth time.
+
+The four on `a15a490ab76ace460af0bde9db68165e357560f9` runs alone since 7:33:36 PM MT; nothing heavy runs beside it, and this push is one between its lines.
+
+The look: `looks/steps-and-paved-way-working-frame-of-the-page-film-tier-from-the-camera-of-S04-over-S04-the-lower-middle-of-both.jpg` (the lower middle of the working frame of 7:32 PM MT over the same part of `S04`, unmarked).
+
+In plain words, what is wrong with the steps, which fill the lower half of the judged frame: `S04` has few, heavy, dark, wet blocks with deep gaps between them and rounded, broken edges, water falling over the risers and standing on the treads, and water at the foot of the frame; ours are pale, sandy, speckled risers, flat as boards, whose joints are hair lines, with dry moss on the treads, five steps high, and no water in the frame. Whose it is: the form of the blocks and the masks of moss and wet are mine (`stone.py`, the `stone…` numbers of `head.json`; their recipe says itself that this is their first form, at the tier `rough` alone, 3,222 triangles a step); the stone's colour, the light that falls on the risers and the running water are the look's; how high the water stands and where the camera stands are the layout's (ask 1 of `report.md`).
+
+Tried next, when the four has ended: the joints wider and deeper, the blocks' edges rounder and the slabs more unlike in height, and the risers wet (a new number, since `stoneWetTop` wets the tops alone); one scratch bake of one step first, then all of the area's stone floors and walls at the tier they have.
