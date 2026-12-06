@@ -66,7 +66,7 @@ By my eye beside `S04`, unmarked (STATED), in the newest head. The far end and t
 
 ## The pictures
 
-- `p1.jpg`: the whole frame from the camera of `S04` at the film tier with take 17 (6:14 AM MT, Dec 6; a working frame, the crossing's two lines applied on this machine alone) over `S04`. Worst fault: the far end and the light (not mine); of mine, the two fallen heads: small pale slabs on dry ground, the right one half hidden behind the near right platform.
+- `p1.jpg`: the whole frame from the camera of `S04` at the film tier with take 17 (6:15 AM MT, Dec 6, by the file's own clock; a working frame, the crossing's two lines applied on this machine alone) over `S04`. Worst fault: the far end and the light (not mine); of mine, the two fallen heads: small pale slabs on dry ground, the right one half hidden behind the near right platform.
 - `p2.jpg`: the right fallen head cut out of the frame: take 16, take 17, and the same part of `S04`. Worst fault: ours shows no water, a flat face whose eye does not read, and its band and disc end stand behind the platform; the picture's is a whole round head half in water, lit from behind.
 - `p3.jpg`: the left part of the frame: run v95, run v96 (no fork of a root on the plinth), and `S04`. Worst fault: the head's roots are many thin near-straight threads by the ear where the picture has few winding ropes; the plinth's ring reads faintly; the face stands in dull shade.
 
