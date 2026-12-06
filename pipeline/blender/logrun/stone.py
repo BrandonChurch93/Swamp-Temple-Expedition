@@ -360,7 +360,65 @@ def build_wall_roots():
         G['DRESSING'].append({'part': bpart, 'name': B['name'], 'at': B['on']})
     return facts
 
-if 'wallFungi' in G['SH'] or 'roofRootlets' in G['SH'] or 'wallRoots' in G['SH']:
+def build_floor_wood():
+    """Broken wood on the floor (world/inventory.json, the log run: "Broken wood and fallen leaves on the floor", about 10 pieces of wood, 0.3 to 1.0 long):
+    flat splintered lengths of board with slanted broken ends, no two of one length, each lying on the paving as it is laid. The leaves and the thin twigs
+    are the hall's own litter in the floor's file; these are a part of their own. None lies in a wall or a pier, none higher than a step the walker takes,
+    none on the line of the path (`clearOfPathM`). They stop nobody and are no solid of the layout."""
+    SH = G['SH']; K = SH['floorWood']; AREA = G['AREA']; box_of = G['box_of']; Vector = G['Vector']; noise = G['noise']; lerp = G['lerp']; slug = G['slug']
+    on = [s for s in AREA['solids'] if s['name'] == K['on']]
+    if len(on) != 1: raise SystemExit(f'"{K["on"]}": {len(on)} solids of the layout bear that name; the broken wood lies on one')
+    lo, hi = box_of(on[0]); step = G['CFG']['walk']['build']['stepRiseM']; start = AREA['path'][0]['p']; faces = []
+    for wall in K['walls']:
+        found = [s for s in AREA['solids'] if s['name'] == wall]
+        if len(found) != 1: raise SystemExit(f'"{wall}": {len(found)} solids of the layout bear that name; the broken wood lies between two walls')
+        wl, wh = box_of(found[0]); faces.append(wh[0] if found[0]['centre'][0] < G['MID'][0] else wl[0])
+    xl, xr = min(faces), max(faces); piers = [box_of(s) for s in AREA['solids'] if s['kind'] in ('pillar', 'plinth', 'statue')]; path = [(q['p'][0], q['p'][2]) for q in AREA['path']]
+    def off_path(x, z):
+        """How far a point of the floor lies from the line of the path, seen from above."""
+        best = float('inf')
+        for (ax, az), (bx, bz) in zip(path, path[1:]):
+            dx, dz = bx - ax, bz - az; l2 = dx * dx + dz * dz; t = 0.0 if l2 == 0 else max(0.0, min(1.0, ((x - ax) * dx + (z - az) * dz) / l2)); best = min(best, math.hypot(x - ax - dx * t, z - az - dz * t))
+        return best
+    n = K['count']; rng = G['rng_for']('floorWood:' + K['on']); name = K['name'] + ': ' + K['on']; part = f"{G['UNIT']}.{slug(name)}"; sh = G['shape'](part, slug(K['material']))
+    L0, L1 = K['lengthM']; lengths = [L0 + (i + rng.uniform(0.15, 0.85)) * (L1 - L0) / n for i in range(n)]; rng.shuffle(lengths); mine = []
+    near, far = (hi[2], lo[2]) if abs(hi[2] - start[2]) < abs(lo[2] - start[2]) else (lo[2], hi[2])        # the floor's end at the path's first point, and its other end
+    facts = {'pieces': 0, 'longM': [None, None], 'highestOverFloorM': 0.0, 'at': []}
+    for L in lengths:
+        w = rng.uniform(*K['widthM']); tk = rng.uniform(*K['thickM']); m = max(2, round(L / K['stepM'])); seedv = rng.uniform(0, 1000); reach = w / 2 * (1 + K['wave01'])
+        for _try in range(K['tries']):
+            th = rng.uniform(0, math.pi); a = (math.cos(th), math.sin(th)); u = (-math.sin(th), math.cos(th)); bend = rng.uniform(-1, 1) * K['bendOfLength'] * L
+            x = rng.uniform(xl + K['fromWallM'], xr - K['fromWallM']); z = lerp(near, far, rng.random() ** K['nearPow'])
+            mid = [(x + a[0] * L * (i / m - 0.5) + u[0] * bend * math.sin(math.pi * i / m), z + a[1] * L * (i / m - 0.5) + u[1] * bend * math.sin(math.pi * i / m)) for i in range(m + 1)]
+            if any(not (xl + K['fromWallM'] + reach < px < xr - K['fromWallM'] - reach and lo[2] + K['fromEndM'] + reach < pz < hi[2] - K['fromEndM'] - reach) for px, pz in mid): continue
+            if any(p[0][0] - reach - K['clearM'] < px < p[1][0] + reach + K['clearM'] and p[0][2] - reach - K['clearM'] < pz < p[1][2] + reach + K['clearM'] for p in piers for px, pz in mid): continue
+            if any(off_path(px, pz) < K['clearOfPathM'] + reach for px, pz in mid): continue
+            if any(math.hypot(x - ox, z - oz) < (L + ol) / 2 * K['nearestOfLengths'] for ox, oz, ol in mine): continue
+            tops = [b[1][1] for px, pz in mid for b in G['PAVING'] if b[0][0] <= px <= b[1][0] and b[0][2] <= pz <= b[1][2]]
+            if tops: break
+        else: raise SystemExit(f'no place for a piece of broken wood on "{K["on"]}"')
+        mine.append((x, z, L)); ground = max(tops); y0 = ground - K['intoFloorM']; lift = rng.uniform(0, K['liftM'])
+        if ground + tk + lift - hi[1] > step: raise SystemExit(f'{name}: a piece stands {round(ground + tk + lift - hi[1], 3)} m over the floor, higher than a step the walker takes ({step} m, walk.build.stepRiseM)')
+        cut = [[rng.uniform(0, 1) * min(w * K['breakOfWidth'], L / m * 0.8) for _ in range(2)] for _ in range(2)]   # how far each corner of each end stands back: a slanted break
+        def P(i, su, sn):
+            t = i / m; along = L * (t - 0.5) + (cut[0][su > 0] if i == 0 else -cut[1][su > 0] if i == m else 0.0)
+            side = bend * math.sin(math.pi * t) + su * w / 2 * (1 + K['wave01'] * noise.noise(Vector((seedv, i * 1.3, su * 0.7))))
+            return (x + a[0] * along + u[0] * side, y0 if sn < 0 else ground + tk + lift * t, z + a[1] * along + u[1] * side)
+        tile = K['tileM']; wv, tv = w / tile, tk / tile
+        def quad(c, uv): sh.add(c, [[0, 1, 2, 3]], uv)                                                           # a face with corners of its own: its edges stay hard
+        for i in range(m):
+            s0, s1 = L * i / m / tile, L * (i + 1) / m / tile
+            quad([P(i, -1, 1), P(i, 1, 1), P(i + 1, 1, 1), P(i + 1, -1, 1)], [(s0, 0.0), (s0, wv), (s1, wv), (s1, 0.0)])                # the top
+            quad([P(i, 1, -1), P(i + 1, 1, -1), P(i + 1, 1, 1), P(i, 1, 1)], [(s0, wv), (s1, wv), (s1, wv + tv), (s0, wv + tv)])        # one long side
+            quad([P(i, -1, -1), P(i, -1, 1), P(i + 1, -1, 1), P(i + 1, -1, -1)], [(s0, -tv), (s0, 0.0), (s1, 0.0), (s1, -tv)])          # the other; no under side: it lies on the stone
+        quad([P(0, -1, -1), P(0, 1, -1), P(0, 1, 1), P(0, -1, 1)], [(0.0, 0.0), (wv, 0.0), (wv, tv), (0.0, tv)])                        # the two broken ends
+        quad([P(m, -1, -1), P(m, -1, 1), P(m, 1, 1), P(m, 1, -1)], [(0.0, 0.0), (0.0, tv), (wv, tv), (wv, 0.0)])
+        facts['pieces'] += 1; facts['at'].append([round(x, 2), round(z, 2)]); facts['highestOverFloorM'] = max(facts['highestOverFloorM'], round(ground + tk + lift - hi[1], 3))
+        facts['longM'] = [round(L, 3) if facts['longM'][0] is None else min(facts['longM'][0], round(L, 3)), round(L, 3) if facts['longM'][1] is None else max(facts['longM'][1], round(L, 3))]
+    G['DRESSING'].append({'part': part, 'name': name, 'at': K['on']})
+    return facts
+
+if 'wallFungi' in G['SH'] or 'roofRootlets' in G['SH'] or 'wallRoots' in G['SH'] or 'floorWood' in G['SH']:
     if 'holeRoots' not in G['SH']: raise SystemExit('the fungi, the rootlets and the climbing roots are made after the roots through the hole, and the shapes hold no `holeRoots`')
     roots_alone = G['build_hole_roots']
     def roots_and_growth():
@@ -369,6 +427,7 @@ if 'wallFungi' in G['SH'] or 'roofRootlets' in G['SH'] or 'wallRoots' in G['SH']
         if 'low' in G['SH'].get('wallFungi', {}): facts = {**facts, 'lowFungi': build_low_fungi()}
         if 'roofRootlets' in G['SH']: facts = {**facts, 'roofRootlets': build_roof_rootlets()}
         if 'wallRoots' in G['SH']: facts = {**facts, 'wallRoots': build_wall_roots()}
+        if 'floorWood' in G['SH']: facts = {**facts, 'floorWood': build_floor_wood()}
         return facts
     G['build_hole_roots'] = roots_and_growth
 exec(compile('\n' * FUNCTIONS.count('\n') + SETS + BUILDS, HALL, 'exec'), G)

@@ -137,3 +137,19 @@ nearly bare but for the one branch: the litter is mine (the inventory's row is r
 the wet the look's. (5) The first log fills the frame's left third, far larger than in the picture: its place and
 its swing are the layout's and the take's, not mine, and nothing of it is touched. (6) The shafts of light are
 broad and hard: the look's.
+
+A line of the paragraph above is wrong and is mended here, 11:57 PM MT: under (4) it says the floor is nearly bare
+and that the inventory's row is yet to be read. Read since: the floor's file has carried the hall's litter from
+take 1 on, 1,280 leaves and 139 twigs by take 11's log (MEASURED). They do not read: the leaves are the look's
+leaf-litter, dark brown on a dark floor, and the twigs are 0.006 to 0.018 m thick. What the row names and nothing
+had: its about 10 pieces of broken wood, 0.3 to 1.0 m long.
+
+Take 12, third part, written Dec 5, 2026, 11:57 PM MT beside the same four, NOT RUN when written. A new function,
+build_floor_wood, and a block of numbers, floorWood: ten flat splintered lengths of board, 0.3 to 1.0 m long,
+0.045 to 0.11 m wide, 0.01 to 0.022 m thick, no two of one length, each with slanted broken ends, lying on the
+paving as it is laid; one part of their own, logrun.broken-wood-on-floor-slabs, in the look's
+dock-and-boardwalk-wood (the palest wood the look holds; the picture's splinters are pale). The script stops
+where a piece would lie in a wall or a pier or stand higher than a step the walker takes (walk.build.stepRiseM),
+and keeps every piece off the line of the layout's path by 0.2 m. Dressing: no solid of the layout moves and none
+is added, nothing carries a state, nothing is cut, they stop nobody. The page's rule of the dressing lets a part
+lie on a floor no higher than a step (take 10); no page code changes. STATED until the run.

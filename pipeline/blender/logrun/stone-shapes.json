@@ -241,6 +241,31 @@
    "sizePower": 2.0
   }
  },
+ "floorWood": {
+  "note": "Take 12, third part (the lead's note n3045: the worst fault of the part beside its approved picture; written beside a four, NOT RUN when written): the inventory's row \"Broken wood and fallen leaves on the floor\" (about 10 pieces of wood, ESTIMATED 0.3 to 1.0 long, splintered wood) had its leaves and thin twigs (`litter`, in the floor's file: 1,280 leaves and 139 twigs by take 11's log) but no piece of wood an eye can find: the twigs are 0.006 to 0.018 m thick. S06 has flat pale splinters of board across its floor. Ten flat lengths, no two of one length, each with slanted broken ends, lying on the paving as laid; a part of their own (dressing: no solid, no state, nothing cut, they stop nobody). pipeline/blender/logrun/stone.py makes them (build_floor_wood): none in a wall or a pier, none higher than a step the walker takes (walk.build.stepRiseM, the config's), none nearer the line of the layout's path than `clearOfPathM`. `intoFloorM`: how far a piece's sides reach down into the floor's box, so that no light shows under it where the stone beside is lower, and the part meets the floor it lies on. `breakOfWidth`: how far a corner of an end may stand back, in widths. `nearPow`: 1 strews them evenly along the floor; more gathers them at the end where the path starts. `nearestOfLengths`: no two middles nearer than that share of their mean length. They wear the look's `dock-and-boardwalk-wood`, the palest wood the look holds: S06's splinters are pale; the colour is the look's.",
+  "name": "Broken wood on",
+  "on": "Floor slabs",
+  "walls": ["Left wall", "Right wall"],
+  "material": "Dock and boardwalk wood",
+  "count": 10,
+  "lengthM": [0.3, 1.0],
+  "widthM": [0.045, 0.11],
+  "thickM": [0.01, 0.022],
+  "stepM": 0.25,
+  "bendOfLength": 0.03,
+  "wave01": 0.18,
+  "breakOfWidth": 1.2,
+  "liftM": 0.02,
+  "intoFloorM": 0.05,
+  "fromWallM": 0.06,
+  "fromEndM": 0.4,
+  "clearM": 0.05,
+  "clearOfPathM": 0.2,
+  "nearPow": 1.0,
+  "nearestOfLengths": 0.35,
+  "tileM": 0.6,
+  "tries": 400
+ },
  "holeRoots": {
   "note": "Roots that hang down through the hole in the roof, as S06 shows them in the light there. They are dressing and no thing of the layout: no solid, no state, no cut, no stop of the body. The hall of roots' own function makes them (build_hole_roots); pipeline/blender/logrun/stone.py then folds them into the made file of the solid `into` names, for the page draws the log run's made files only in the place of a thing of the layout (src/scenes/logrun/stone.ts) and has no row of dressing for this unit yet. That is a first pass, named so to the lead; a row and a file of their own are the next step. Against the hall: they end higher over the floor in shares of the room (2.1 m over a floor whose roof stands at 3.2 m; the hall 2.6 m under 6.5 m), over the walker's head, and they are shorter (thick 0.9 to 1.6 m, thin 0.5 to 1.6 m; the hall 1.6 to 3.9 and 0.8 to 3.6).",
   "name": "Roots through",
