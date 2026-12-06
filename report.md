@@ -2,6 +2,11 @@
 
 Written Dec 6, 2026, 2:36 AM MT (clock read 02:36:37), whole, ahead of the limit of 2:55 AM MT. The whole report before it: 12:31 AM MT, Dec 6, added to eight times up to 1:59 AM MT. The next whole report: 4:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 3:49 AM MT (clock read 03:49:14), between two whole reports
+
+- GREEN: `b641f58aeef1a2a25b2d7ec905766810a5510ba0` of `agent/scenes-near-logrun`, by its four, alone on the machine, 3:11:32 to 3:48:25 AM MT (MEASURED): `npm run build` 0; `npm test` 0 (233 files of 233 passed; 2,518 tests passed, 1 expected fail, 2 skipped; 2,151 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`). The `FOR THE BATCH:` line below names it now.
+- The bake branch `agent/scenes-near-bake` is at `5b813387` (pushed 3:19 AM MT): the next take of the boardwalk's break (take 107: the loose plank on end and the two snapped posts lean, as the picture's broken timbers do; drawn only, no solid moves). It ran at 3:48 AM MT, after the four; not laid and not seen yet.
+
 ## Added 3:17 AM MT (clock read 03:17:49), between two whole reports
 
 - SLIP 70 on read-first, mine (MEASURED by the clock's reads 03:16:27 and 03:17:34): after a cut of my memory at about 3:15 AM MT my first step was not my memory file. I read the bake branch's log, the layout and the boardwalk's bake script, and wrote the next take of the boardwalk's break (take 107: the standing plank and the risen posts lean) into `pipeline/blender/boardwalk/build.py` in the bake's worktree, four edits, not committed, not run. I read the memory file, the lead's notes n3046 to n3043 and my state, whole, at 3:17 AM MT. Nothing was committed or pushed in between.
@@ -40,7 +45,7 @@ Written Dec 6, 2026, 2:36 AM MT (clock read 02:36:37), whole, ahead of the limit
 - Earlier, as the reports before this one give them: `74b70121` green by n3043 e (the one file `tests/core/page.test.mjs`, red under the suite's load, 69 of 69 alone); `dae46040`, `8755220f`, `da652fd6`, `c9820948` green; `6c60a46c` green by n3043 e.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: aead008b7c2ae6104a9717c2c53e82c18b7cf719 (`agent/scenes-near-logrun`; green by its four alone, 2:35 AM MT, every line 0; it is `15eaccbb`, which the tools' batch 59 holds already, and on it the log run's stone, take 14, and main `b4389880`)
+FOR THE BATCH: b641f58aeef1a2a25b2d7ec905766810a5510ba0 (`agent/scenes-near-logrun`; green by its four alone, 3:11:32 to 3:48:25 AM MT, every line 0; it holds the tools' green batch 58 `41629f6f` and main `ce91ad78`, and on them the log run's stone, take 14, and the boardwalk's cut wood toned; the last head without batch 58 is `aead008b7c2ae6104a9717c2c53e82c18b7cf719`, green too)
 
 ## Done since the last whole report (12:31 AM MT, Dec 6)
 
