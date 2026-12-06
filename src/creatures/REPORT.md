@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:39 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:45 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:45 PM MT, Dec 5: slip 131; the four run on the reared pose's head; what comes next (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit; they run alone on `96089cfd` since 7:38:36 PM MT (tsc exit 0 and build exit 0 so far; the tests and the determinism line run on).
+
+- Slip 131, said here and owed in the next `report.md`: after a cut of my memory, about 7:42 PM MT, I went on before the reread with four small reads: lines of `src/creatures/spider/rig.ts`, the moving solids of `world/layout.json` by a script, my own pair of trial 14 from the walker's eyes beside the fight's picture, and the bake's script by a search. No edit, no run, no commit, no push, no mail, nothing beside the four. The reread was done whole at 7:44 PM MT, before every step since.
+- SEEN again, trial 14 from the walker's eyes beside the fight's picture (tick 512, film tier, unmarked): ours fills the lower half of the frame as a wide brown mound, the first pair raised only to the frame's middle and thick as brushes to the tip, the fangs two pale cones in its middle; the picture's stands tall and narrow with thin tapering legs high over the body and the round hind body hanging under it in dark tones. Worst first, as before: the stance.
+- Next, in scratch, when the four have ended (nothing runs beside them):
+  1. The stance by the pose's own numbers: the first pair higher and wider, the second pair bent with its knees up beside the face; the rig's test, a still beside the picture, then the two whole takes. It moves the take once more; said with its head.
+  2. The hind body in the rear turned at the waist so that it hangs toward the ground's lie and no longer lies as a bar on the floor (the rig's own carry; its test first).
+  3. Trial 15 of the body: the hind body narrower and rounder, the fore body narrower, the legs tapering toward the foot, the bristle lying softer; clay beside the design sheet, the pair beside the fight's picture.
+- The head I offer for a batch stays `1ee88a9b486a35a5e8732b19403b0b39d7ccd845` (green by its four alone, 6:56 to 7:21 PM MT; the take unmoved) until the lead's word on the pose.
 ## 7:39 PM MT, Dec 5: slip 130; trial 14's body and the steeper reared pose on the branch (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit; they run alone on `96089cfd` since 7:38:36 PM MT.
