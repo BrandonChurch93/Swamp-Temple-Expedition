@@ -1,9 +1,13 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:08 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:20 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:20 PM MT, Dec 6: heartbeat: my four #18 still run (the four have not run on this commit)
+
+- My four #18 run alone since 1:08:18 PM MT on `6d03acf607f41130d97df60ec92f055e8f8bd5ad` (the spider's fifteenth take); tsc and the build ended with exit 0, the tests had not ended as I write. Beside them I write text and use git alone: the plan of a smaller file for the same hairs.
+- Nothing else changed since entry 190.
 ## 1:08 PM MT, Dec 6: the spider's fifteenth take laid: a shorter, closer coat on the legs, a denser fur on the jaws (the four have not run on the head that holds it)
 
 - Laid as `1b9ef373` (pushed 1:07 PM MT with the merge of main `738bb2d4`, kit text alone, as `64e26cef`), a commit of its own that one revert takes back, on the lead's note n3045, point 2, by my own recommendation. The body of the bake branch at `b3436a45` (never merged; the numbers of the bake's table alone, its script as it was): `public/models/spider/spider.glb` 9,696,604 bytes (under the 10,000,000), 124,803 points, 99,953 triangles, 29,683 hairs; the thinner file 2,977,880 bytes, 8,583 hairs; the lowest point 0.006 m under the floor at the stand, as before. The bones are those of the fourteenth take. The build was run again on the clean tree of that commit before the lay; both files came out with the bytes of trial 39e's.
