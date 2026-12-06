@@ -199,6 +199,7 @@ uniform vec4 uConeTo[${cones}];
 uniform vec3 uConeLight[${cones}];
 uniform vec3 uSoft;
 uniform float uDeepSun;
+uniform float uDeepSoft;
 uniform vec2 uSpread;
 uniform vec3 uBeamFrom[${cones}];
 uniform vec3 uBeamAlong[${cones}];
@@ -278,12 +279,13 @@ void main() {
   }
   vec2 uv = gl_FragCoord.xy / uResolution + n.xz * (uBend.x / (1.0 + dist * uBend.y));
   vec3 refl = texture(tMirror, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
-  // The light on the water: the daylight the room throws back, whole, and of each shaft the share that stands at
+  // The light on the water: of the daylight the room throws back the share the look file gives it in a room's water
+  // (roomSiltSoft01: the silt lights up under a beam far more than under a room's dim, even light), and of each shaft the share that stands at
   // the place, by how steeply it falls, times the share the look file gives a shaft's own light in a room's water
   // (roomSiltSun01). A shaft's share is the one the air and the walls have of it (beamShare of ./air.ts: the cut by
   // its opening's own edges with their soft rim, and the gaps of what hangs across it), so the lit pool has the
   // light's own outline and streaks; a lamp handed in with no shaft keeps its plain round cone.
-  vec3 light = uSoft;
+  vec3 light = uSoft * uDeepSoft;
   for (int i = 0; i < ${cones}; i++) {
     vec3 d = normalize(vWorld - uConeAt[i].xyz);
     float plain = smoothstep(uConeAt[i].w, uConeTo[i].w, dot(d, uConeTo[i].xyz));
@@ -417,7 +419,7 @@ export class RoomWater {
       // The room's light at the sample: each cone's place and the cosine of its outer angle, its way and the cosine
       // of its inner angle, its light; and the daylight the room throws back from above.
       uConeAt: { value: four() }, uConeTo: { value: four() }, uConeLight: { value: Array.from({ length: this.cones }, () => new THREE.Vector3()) },
-      uSoft: { value: new THREE.Vector3() }, uDeepSun: { value: w.roomSiltSun01 }, uSpread: { value: new THREE.Vector2(w.roomSiltSpread01, 1 / w.roomSiltSpreadM) },
+      uSoft: { value: new THREE.Vector3() }, uDeepSun: { value: w.roomSiltSun01 }, uDeepSoft: { value: w.roomSiltSoft01 }, uSpread: { value: new THREE.Vector2(w.roomSiltSpread01, 1 / w.roomSiltSpreadM) },
       // Each shaft as the air's card takes it (./air.ts, the pass's own lists): where its light starts and its way,
       // the face of its opening, its cone, its gaps; whether the cone has a shaft at all; the soft rim of an opening's edge.
       uBeamFrom: { value: each((b) => three(b.from), none) }, uBeamAlong: { value: each((b) => three(b.along), none) },
