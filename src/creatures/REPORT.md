@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:34 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:45 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:45 PM MT, Dec 6: a smaller file for the same hairs, measured; a trial with more, finer hairs (the four have not run on this commit)
+
+- The smaller file (the lead's note n3010, point 4b: "a smaller file for the same hairs"). MEASURED on the fifteenth take's file: the page asks the spider's tangents for one thing alone, the way the grain runs, and reads that way from a row named `_ALONG` where a mesh has one (`src/world/surfaces.ts`, `grainFrom`). The bake's `pack.py` now writes the tangent's first three numbers as `_ALONG`, three signed bytes a point, and leaves the tangents out: `spider.glb` 9,696,604 bytes before, 8,199,000 after, with every hair, point and triangle kept and every other row byte for byte; the angle between the old way and the new 0.007 degrees in the mean, 0.337 at the most. Drawn at tick 520 at the film tier in a scratch tree: from the walker's eyes 0.024 percent of the picture's points differ, by 1 of 255 at the most; from the scratch camera set back none. Core glTF 2.0, no extension named. On the bake branch at `194dc163` (never merged); not laid on this branch yet.
+- A trial on top of it (scratch, not laid): the room goes to more, finer and shorter hairs: 34,528 hairs in the skin where the fifteenth take has 29,683, in 9,458,704 bytes (under the cap of 10,000,000). SEEN beside the fifteenth take, unmarked: a small step: the coat a little denser and finer from the walker's eyes, nearly the same set back. What still reads as made in the coat (STATED): long straight needles that cross, and pale chips on the upper parts of the raised legs, where the hairs' pale tips are seen end on.
+- Running as I write, in a scratch tree: the look's new table for a lit fringe on the hair (`agent/look` `221b4509`, `surfaces.rimConeByName`) drawn under the spider's file at three numbers; the numbers go to look_builder as data, and I move no tone of mine.
+- Next (STATED): the trial laid as the sixteenth take if its near tests hold and the take stays unmoved on both trees; then my four alone.
 ## 1:34 PM MT, Dec 6: my four green alone on the tip with the spider's fifteenth take (`6d03acf6`) (the four have not run on this commit)
 
 - Green by my four #18, run alone on `6d03acf607f41130d97df60ec92f055e8f8bd5ad`, 1:08:18 to 1:34:01 PM MT (MEASURED; logs kept aside):
