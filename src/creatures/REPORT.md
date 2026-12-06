@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:24 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:31 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:31 AM MT, Dec 6: the alligator's head, take 30, laid as a drawing alone (the four have not run on this commit)
+
+- Laid and pushed: `541252cfbc6cce0fc176b619f8b97f47efc41965` (6:30:38 AM MT), the alligator's body of bake `abcb9266` (the bake branch, never merged): the file (1,340,296 bytes, sum `8a1cfb2bb1f091add2a5e22a119c1cd03d311ecd0aee9a946943bc62a5839558`; two bakes gave it), its record, its row and its recipe. On my own recommendation (the lead's note n3045, point 2); one revert takes it back. No number of the config and no test changed; no bound of a test changed.
+- What it is, beside T-F: the snout lower in front and rising from the nostrils to the brow, as the sheet's top edge does by its measure (entry 148 has the numbers); the tip a blunt round bulb; the nostrils on a raised pad; the teeth larger.
+- THE TAKE DOES NOT MOVE (MEASURED before the push, alone on the machine). On my tree: 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4`, the whole take's test "Tests 23 passed (23)" (6:30:09 AM MT). On the batch's tree (the tools' batch 53 with my files): 39,238 ticks, sum `1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005`, "Tests 23 passed (23)" (6:28:09 AM MT), the performer's whole test "Tests 90 passed (90)" (6:28:57 AM MT). Each as without the lay. Of the record move the heights of the spine's joints afloat (the nose 0.2661 to 0.264 m) and the hide's share of moss: a drawing's numbers, and the sums say so.
+- Before it, on the lay: tsc exit 0; the alligator's seven near files "Test Files  7 passed (7)", "Tests  47 passed (47)"; build exit 0 (6:20:55 to 6:22:58 AM MT).
+- Its three largest gaps beside T-F, by my eye (STATED), nothing called finished: the mouth stands a little open along the snout, a dark slit with a pale bare facet at the lower jaw's tip, where the sheet's lips close in one wavy line; the head's hide is one even grain in rows, like cloth, without the sheet's plates, bosses and tan stippling; the teeth are sharp white triangles of nearly one size, where the sheet's are blunt ivory pegs, a few of them large.
+- Next: my four, alone, on this tip; then the report for the limit of 6:55 AM MT on the report branch.
 ## 6:24 AM MT, Dec 6: heartbeat: the alligator's take 30 on the bake branch, its lay under check (the four have not run on this commit)
 
 - In scratch on the bake tree since the four ended, by the pair beside T-F with the working render at the sheet's full size: three trials of the snout. MEASURED by code on the sheet (its top edge as a share of the highest, no mark drawn): 0.345 at 0.03 of the length, 0.387 at 0.064, 0.44 at 0.096, 0.673 at 0.136; the built snout stood 0.42 at 0.03 and 0.46 at 0.063 and at 0.095 alike: about a fifth too tall in front and even, then a steeper rise to the brow.
