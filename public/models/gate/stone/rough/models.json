@@ -2123,9 +2123,9 @@
     "leafy-door-vines",
     "vine-leaf"
    ],
-   "triangles": 35111,
-   "bytes": 1999848,
-   "sha256": "897b4bee45f0f4e1212d5895a98a66ee9841ec5e5117546a354a409a792ca55f"
+   "triangles": 33975,
+   "bytes": 2014752,
+   "sha256": "9480b618880b75b20344c564ba4b44c377f5d904bd9dc3b55adffa7224201f14"
   },
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
@@ -2136,8 +2136,8 @@
     "pale-root-bark-of-the-temple-tree"
    ],
    "triangles": 21536,
-   "bytes": 1121396,
-   "sha256": "afa9f34a799ea6e8bce511ec915eea7f51dec7f25197e6bbe3bb72a9523b131d"
+   "bytes": 1121400,
+   "sha256": "a1e8911bd70965cd038e7b474f80df3a6334f5fd876c4c42b2a40860efb6d270"
   },
   {
    "part": "gate.round-stone-door",
@@ -2283,7 +2283,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 142554,
+ "triangles": 141418,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2313,14 +2313,14 @@
     "Leafy vines and hanging roots over the door"
    ],
    "min": [
-    -4.9776,
-    0.0097,
-    -2.673
+    -4.9906,
+    0.0192,
+    -2.6621
    ],
    "max": [
-    3.0842,
-    5.5794,
-    0.963
+    3.0147,
+    5.5728,
+    0.9908
    ]
   },
   {
@@ -2334,10 +2334,10 @@
    "min": [
     -5.4845,
     -0.0148,
-    -2.6931
+    -2.6926
    ],
    "max": [
-    5.4987,
+    5.4996,
     5.6603,
     2.855
    ]
@@ -2470,10 +2470,10 @@
    ]
   },
   "hungVines": {
-   "strands": 136,
-   "leaves": 1250,
+   "strands": 132,
+   "leaves": 1474,
    "notMade": 0,
-   "longestM": 4.127
+   "longestM": 4.066
   },
   "trees": [
    {
@@ -2489,7 +2489,7 @@
    "walls": 9,
    "roots": 53,
    "pads": 398,
-   "longestM": 4.63,
+   "longestM": 4.48,
    "forks": 29,
    "runOn": 13,
    "stout": 15,
