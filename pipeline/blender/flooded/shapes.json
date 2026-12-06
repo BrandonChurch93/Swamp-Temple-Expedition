@@ -998,7 +998,7 @@
     "take6Note": "Take 6 (the lead's note n2940, point 5, the flooded room toward S09; gap 3 of the still of take 5: `two bands, without S09's deep moulded steps`): three bands now, 0.30, 0.19 and 0.09 wide and 0.05, 0.09 and 0.13 proud of the wall's face, each step under `proudM`; beside the opening and over it, never in it."
    }
   ],
-  "hangs": [
+  "drops": [{"from": "Roof slabs, back left edge", "through": "Hole in the roof, back left", "seed": 17, "count": 16, "material": "Hanging root curtain", "across01": [0.04, 0.8], "along01": [0.1, 0.9], "thickM": [0.008, 0.022], "tipM": 0.003, "long01": [0.3, 0.92], "bendsPerM": [0.5, 1.6], "swingM": 0.14, "overM": 0.05, "sides": 5, "roughSides": 3, "cuts": 22, "roughCuts": 8, "note": "Take 22 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 21 beside S09: S09 has roots that hang through the hole in the roof into its ray; the room had none): dressing, no thing of the layout: `count` thin roots that start in the hole at the roof's upper face (`across01`, `along01`: shares of the hole's own box, toward the slab they are built into), hang free down into the room by `long01` of the way from there to the lowest height a thing may leave its box at (`units.flooded.build.leavesOverEyeM` over the walker's eye, and `overM` more), sway by up to `swingM` and thin out to `tipM`. In the look's `hanging-root-curtain` (its own words: paler and gold where a shaft catches them). They are built into the file of the roof slab beside the hole and leave its box: `units.flooded.build.leavesM` names that slab with what the room's own test measures. One optional key of the bake's code. NOT YET BAKED when written."}], "hangs": [
    {
     "on": "Right wall",
     "seed": 31,

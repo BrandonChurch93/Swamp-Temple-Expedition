@@ -135,6 +135,20 @@ def things():
             taper(sh, pts, radii, n); made += 1
         facts.setdefault('hangs', []).append({'on': K['on'], 'strands': made})
 
+    for K in T.get('drops', ()):   # take 22 (S09): roots hang through the hole in the roof, free in the room. Dressing built into the file of the roof slab beside the hole; none hangs lower than a wall head may stand out (over the walker)
+        s = solids[K['from']]; vlo, vhi = box_of(solids[K['through']]); dr = __import__('random').Random(K['seed']); sh = shape(part(s), slug(K['material'])); n = K['roughSides'] if rough else K['sides']; m = K['roughCuts'] if rough else K['cuts']; made = 0
+        low = AREA['floor_y'] + G['LAY']['eye_height_m'] + G['CFG']['units'][UNIT]['build']['leavesOverEyeM'] + K['overM']
+        for c in range(K['count']):
+            x0 = vlo[0] + (vhi[0] - vlo[0]) * dr.uniform(*K['across01']); z0 = vlo[2] + (vhi[2] - vlo[2]) * dr.uniform(*K['along01'])
+            r0 = dr.uniform(*K['thickM']); ln = (vhi[1] - low) * dr.uniform(*K['long01']); p1, p2 = dr.uniform(0, 2 * math.pi), dr.uniform(0, 2 * math.pi); k1, k2 = (dr.uniform(*K['bendsPerM']) * 2 * math.pi for _ in range(2)); sw = dr.uniform(0.3, 1.0) * K['swingM']
+            pts, radii = [], []
+            for i in range(m + 1):
+                f = i / m; r = r0 + (K['tipM'] - r0) * f; y = vhi[1] - ln * f; x = x0 + sw * f * math.sin(p1 + k1 * ln * f); z = z0 + sw * f * math.sin(p2 + k2 * ln * f)
+                if y > vlo[1]: x = clamp(x, vlo[0] + r, vhi[0] - r); z = clamp(z, vlo[2] + r, vhi[2] - r)   # in the roof's thickness it keeps inside the hole
+                pts.append((x, max(low, y), z)); radii.append(r)
+            taper(sh, pts, radii, n); made += 1
+        facts.setdefault('drops', []).append({'from': K['from'], 'strands': made})
+
     for K in T.get('rings', ()):   # the pull rings: each a round ring of the layout's width and thickness, hanging upright, its flat toward the way it is pulled
         for name in K['things']:
             s = solids[name]; c = s['centre']; ax = max(range(3), key=lambda a: abs(s['travel'][a])); e1, e2 = [a for a in range(3) if a != ax]
