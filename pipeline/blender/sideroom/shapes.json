@@ -113,8 +113,8 @@
    "wornLine01": 0,
    "lowOverM": 2.4,
    "patchM": 0.45,
-   "jointHigh01": 0.55,
-   "faceLow01": 0.55,
+   "jointHigh01": 0.7,
+   "faceLow01": 0.8,
    "faceUp01": 0.08,
    "poolM": 1.3,
    "poolTimes": 1.2,
@@ -388,7 +388,8 @@
      "wearM": 0.008,
      "take29Note": "Take 29 (same gap): the cell's three walls stand 3 to 5 m from S11's eye, and a joint of up to 0.02 m between two worn edges of up to 0.014 m, with stones set up to 0.03 m back, drew as a dark band 0.03 to 0.05 m wide round every stone. Joints, edges and the set-back are now near the passage walls' (S11: thin dark joints between flat faces), and the faces' swell is under half of what it was (`wearM` 0.018 to 0.008), so that a face stays flat. A knocked-off corner reaches four times its depth along the stone: at the set's 0.06 m that is 0.24 m, a third of a stone that is 0.27 m high and 0.5 m long, so a chipped stone read as one bent pillow end (seen in a grey working look of this take). The cell walls' chips are now 0.025 m deep at most, on a fifth of the corners (`chipM`, `chipShare01`).",
      "chipM": 0.025,
-     "chipShare01": 0.2
+     "chipShare01": 0.2,
+     "cell01": 0.5
     }
    },
    {
@@ -438,7 +439,8 @@
    "note": "Take 28 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 27 beside S11: `the passage's walls and jambs are smooth plain brown faces, all of one tone, where no two of S11's stones are of one tone and each is mottled and pitted`): every laid stone carries the maker's tone, one number a point beside the look's masks (`_TONE`; src/world/surfaces.ts, `toneOf`: 1 leaves the surface's colour as it is, less darkens it, more makes it paler; the look multiplies it onto its sheet, as for the alligator's hide by the lead's ruling of Dec 3, 2026, 4:52 PM MT). A stone's own tone lies between the two numbers of `block`, by its place alone; over its faces it is mottled by `M` in patches of `scaleM` and by `fine` in specks of `fineScaleM`. It evens out to 1: the look's colour stays the look's. No shape changes by it. A grey working look does not show it; the page's still does."
   },
   "faceNormals": 50,
-  "faceNormalsNote": "Take 29 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 28 beside S11: `the cell's back wall is rows of pale rounded pillows with wide dark joints, where S11's blocks are flat-faced and tight in their joints`): every stone is shaded round, and a corner where a flat face meets its worn edge took a way between the two, so a face of two cells was shaded as a swell from edge to edge. The corners now take the way their largest faces look (the modelling program's weighted normals by face area, this weight of 1 to 100: 50 weighs a corner's faces by their areas alone, so that the thin faces of a worn edge count little and the cells of a hewn skin keep their own shading; a first try at 90 shaded the hewn skin flat as well, seen in a grey working look); the worn edge alone turns. No point moves and no triangle is added."
+  "faceNormalsNote": "Take 29 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 28 beside S11: `the cell's back wall is rows of pale rounded pillows with wide dark joints, where S11's blocks are flat-faced and tight in their joints`): every stone is shaded round, and a corner where a flat face meets its worn edge took a way between the two, so a face of two cells was shaded as a swell from edge to edge. The corners now take the way their largest faces look (the modelling program's weighted normals by face area, this weight of 1 to 100: 50 weighs a corner's faces by their areas alone, so that the thin faces of a worn edge count little and the cells of a hewn skin keep their own shading; a first try at 90 shaded the hewn skin flat as well, seen in a grey working look); the worn edge alone turns. No point moves and no triangle is added.",
+  "take32Note": "Take 32 (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 31 beside S11, and the cell's back wall in the same still: flat pale grey stones under a hard white ray where S11's are dark, stained and green with moss low down): the cell's three walls take cells of half the tier's (`faces[6].of.cell01` 0.5, a key of the stone script's `block` since take 29 of the flooded room; 0.07 m at the film tier, the rough set keeps its own by `tiers.rough.fineCells` false), so that the hewn skin (`fineM`), the masks and the maker's tone, which stand at the cells' corners, draw finer than a stone; more moss by the mask low on a wall's face and in its joints (`masks.faceLow01` 0.55 to 0.8, `jointHigh01` 0.55 to 0.7). No stone moves: no draw of a stone's numbers is added or dropped. To take it back: remove `cell01` from that row and set the two numbers to what they were."
  },
  "things": {
   "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
@@ -1804,7 +1806,8 @@
  "tiers": {
   "rough": {
    "folder": "rough",
-   "cellM": 0.8
+   "cellM": 0.8,
+   "fineCells": false
   },
   "film": {
    "cellM": 0.14
