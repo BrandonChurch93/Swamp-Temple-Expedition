@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:28 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:37 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:37 AM MT, Dec 6: heartbeat: slip 163; the alligator's take 29 on the bake branch, its lay under check (the four have not run on this commit)
+
+- Slip 163, said plainly: after my memory was cut at about 5:34 AM MT I went on before the reread. On the bake tree I set the working picture's size back, added the notes of take 29 to the bake's file, baked the record twice, committed and pushed the bake branch (`1e4df573`, never merged); in my work tree I laid take 29 without a commit and began its near checks. No push to `agent/creatures`, no mail, no picture viewed. The reread was done at 5:36 AM MT: the brief's sum holds, and no note is newer than n3045.
+- Take 29 of the alligator's head, on the bake branch at `1e4df573`, by the pair beside its sheet `T-F` with the working render at the sheet's full size: the head wears its hide 6.5 times finer than the trunk (2.6 before), so that it reads as dark, finely grained hide and no longer as scales the size of bricks; a pale tan band along both lips, between a near black upper jaw and a tan lower jaw (the bake's script gains one small function for it; it lies in the points' tone and tint alone); the eye's opening a taller almond in a wider rim of lid; the lower jaw ends nearer the snout's tip. MEASURED: two bakes gave the same file, 1,340,296 bytes, sha256 `4b72fb0609ac8251fad87d055151073e743a9c329c7c8548d144d8d8f4c89bd6`; of its record the rest span's low edge alone moves beside the sum (0.48683 to 0.48503 m under the spine).
+- Its lay stands in my work tree, not committed. MEASURED there, alone: `npx tsc --noEmit -p .` exit 0; the alligator's seven near files "Test Files  7 passed (7)", "Tests  47 passed (47)"; `npm run build` exit 0. The check of the performer's whole take on both trees runs next; the lay is pushed only if the take does not move on either.
+- Its three largest gaps beside `T-F`, STATED by my eye: the snout's tip still closes as a faceted corner over the lower jaw, where the sheet's is a blunt round bulb with the nostril's pad on top; the teeth are small white points where the sheet's are larger, uneven and ivory; the head's hide is one even grain, without the sheet's larger plates on the skull and its bosses on the neck.
+- This entry lies under a merge of main (`51311284`: the kit's text alone, `kit/PROGRESS.md` and `kit/CLOCK.json`).
 ## 5:28 AM MT, Dec 6: heartbeat: slip 162; the alligator's lips and brow, trial 29 in scratch (the four have not run on this commit)
 
 - Slip 162, said plainly: after my memory was cut at about 5:22 AM MT I went on before the reread. I viewed my own unmarked pair of trial 29 (the sheet beside the bake's render), read the bake tree's numbers and the trial's file by code, wrote the body of entry 142, committed it, merged main's kit text and pushed it (text alone; the ancestors checked; nothing that touches the take). No edit of code, no bake, no test run, no mail. The reread was done at 5:24 AM MT: the brief's sum holds, and no note is newer than n3045.
