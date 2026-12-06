@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:11 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:17 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:17 AM MT, Dec 6: my four green alone on the tip with the spider's thirteenth take (`31a51f3a`) (the four have not run on this commit)
+
+- Green by my four #16, run alone on `31a51f3a3e8b60b49584c944fcd7934d526fe361`, 10:51:49 to 11:17:02 AM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.64s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1454.61s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entries 176 to 179 and main's kit text); the four have not run on it. `31a51f3a` holds the spider's thirteenth take (`9a51b9b8`: the body's hair follows the skin, closer guard hairs, the feelers beside the jaws), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the twelfth take of `2f4ab843`. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 2503 MB free after the four; the test builds cleared (1,371 MB): 3,869 MB free.
+- Next, worst first beside S08 (STATED): the fore body's front (two large furred jaws with a deep parting in S08; two small smooth domes in mine) and the bare cap at each feeler's knee, in scratch on the bake tree; then the coat near the walker, which reads as stiff needles from his eyes. The legs' straight V and the low body are the pose, which waits for the lead's word.
+- Data from `look_builder` at 11:16 AM MT (STATED by it, not seen by me yet): on `agent/look` `a701f84b` a new table of the look takes the mirrored light off the surface `spider-hair-and-fangs` where my file's coat stands whole (its answer to the pale bars I named). Whether the bars go I measure in a scratch tree with that head laid under my files; a bare stretch of the legs' skin that my file marks as no coat would keep its shine, and then the mark of the coat on the legs' skin is mine to set.
 ## 11:11 AM MT, Dec 6: heartbeat: my four still run on `31a51f3a` (the four have not run on this commit)
 
 - My four #16 run alone on `31a51f3a3e8b60b49584c944fcd7934d526fe361` since 10:51:49 AM; tsc exit 0 and build exit 0; the tests had not ended as I write. Their ends stand in the next entry. Beside them only reading and text: read in the bake's script why each feeler shows a bare cap at its knee from the walker's eyes (a feeler is held by one bone, so its skin has no round band at a joint and kinks there, and its hairs lie along it as a leg's do, so the outer side of the kink carries none that cover it). Next in scratch after the four: the feelers' hairs stood further off the skin there, and the jaws larger and furred.
