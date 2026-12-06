@@ -1513,3 +1513,20 @@ Held beside `S04`, unmarked (the two looks of this take): the slope and the row 
 Open: no test yet holds that the record's `carveOwn` names what `fallenCarveEach` gives; it is the next small thing, with its broken copy.
 
 A slip, the nineteenth of its kind for sure (written 6:21 AM MT, Dec 6; text alone, pushed while the four runs on `26c1d24e8a10634e1e62324e41f07582696002fb`): after a cut of my memory near 6:19 AM MT I ran eight commands before the saved brief and the twelve notes were read whole at 6:20 to 6:21 AM MT: a read of what changed in the models' table with a count of the three words; the commit of take 17 and its push (`26c1d24e`, 6:19:30 AM MT); the start of the four on that head (6:19:37 AM MT); four reads of my tests' code; and the first writing of the test named open above (two files, `tsc` 0, not run and not committed). Nothing was mailed. Read against the texts afterwards, MEASURED: the commit carries its trailer once and was made as Brandon; its word check ran in the brief's form before it; the push fetched and merged first; the four runs alone. One thing reads against my own rule: the first of the eight piped the search for the three words into a cut of its lines, which hides a find; the commit's own check, one command later, did not. The cause is the same as before: the summary of the cut said the read comes first, and I took its list of next steps instead.
+
+## "Pale": the fallen heads by numbers beside `S04` (written 6:25 AM MT, Dec 6; text alone, read from the look of take 17 while the four runs on `26c1d24e`)
+
+Why: the lead's look of 4:01 PM MT, Dec 5, names the causeway's fallen heads pale (n3044), and to my eye too the right one reads as a cream slab beside the picture's grey head. Before another change of its stone I read the pair by code.
+
+MEASURED on the look `looks/fallen-head-in-the-water-right-take-16-then-take-17-…-then-S04-…jpg` (the film tier's frame of take 17 and `S04`, the same part of each; windows set by me from a table of means of the look's own pixels, no mark drawn; the mean of red, green and blue of 255; darkest tenth, median, lightest tenth):
+
+| window | ours, take 17 | `S04` |
+| --- | --- | --- |
+| the right fallen head | 27, 45, 61 (mean colour 49 48 37) | 52, 75, 154 (100 91 76) |
+| the far right head behind it | 21, 35, 68 | 82, 94, 114 |
+| the air behind, over the heads | 62, 65, 74 | 153, 164, 176 |
+| before the head (our ground, the picture's water) | 30, 40, 80 | 58, 74, 106 |
+
+What it says. Our fallen head is not paler than the picture's: it is darker (median 45 against 75) and flatter (its lightest tenth 61 where the picture's crown and band, lit from behind, reach 154). It reads pale because everything round it is darker still: the far head behind it stands at 35 where the picture's stands at 94, the air at 65 where the picture's haze stands at 164. Head to far head: ours 1.29, the picture's 0.80; head to air: ours 0.69, the picture's 0.46. STATED: the windows are mine and rough (each holds some of what lies beside the head), so the second digit of a ratio is not to be leaned on; the order of the numbers is plain.
+
+What I take from it (n3045, point 2; it adds to ask 2 and ask 3 of my reports): the stone of the fallen heads stays as it is, row and wet. A darker stone would make them the "small dark lumps" of n2610, point 5, again, and they would stand further under the picture's 75. What is missing is not mine: the lit haze behind them, the light on the far heads, the bright water before them (asks 1, 3 and 6). What is mine and still short: the form's own light and dark (a crown and band that catch light, eyes and mouth that hold shade), which the next takes go on with.
