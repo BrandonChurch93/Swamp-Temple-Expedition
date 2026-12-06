@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:22 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:28 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:28 PM MT, Dec 5: the stance in scratch (two trials); the four runs on `af116525` (the four have not run on this commit)
+
+A heartbeat: text alone. The four run now, alone, on `af1165256c7ad716f2311065bd2c886cd6876e3f` (begun 9:28:00 PM MT; it holds the face's lay `95a2c4c3`); their printed ends go into the next entry and into the 10:55 PM MT report.
+
+- The stance (scratch alone: it moves the performer's take, so nothing of it is pushed before the lead's word). MEASURED by a scratch probe at the rear's hold on the pushed pose: the body's middle 0.941 m over the floor; the first raised pair bent like an L (knee 1.27 m aside and 1.47 m up, tip 0.96 m aside and 2.56 m up; 0.70 of its reach); the second pair held low ahead (tip 1.36 m up).
+- Trial 1 (the rear's foot places alone, two numbers of my own object; no bound of a test loosened): the first pair's tip 1.51 m aside and 2.79 m up at 0.92 of its reach, so it stands up and out nearly straight, as the fight's picture has its outer pair; the second pair then ran beside it, which the picture has not.
+- Trial 2: the second pair's tip nearer and lower (0.35 m aside, 1.55 m up, 1.15 m ahead; 0.53 of its reach), its knee high (1.84 m): an arch beside the head, nearer the picture's inner pair. The spider's own test: 32 green on each trial. The heavy tests on it (the performer's whole test, my whole-take test) run after the four.
+- STATED beside the fight's picture (set-back scratch camera, tick 512, film tier, trial 20's body with the scratch hang): the raised legs now read as the picture's; what stays off is the body's height (0.94 m where the picture's stands about 1.3 m; the lift is held at 0.34 m by the performer's glance at the fourth strike) and the standing legs, which splay low and wide.
+- A knee nearer the middle line than this would need the rig's code (the side a raised knee bends to is fixed there): scratch too, if at all.
+- Next after the four: the heavy tests on trial 2; then a trial of the fur's tone (the tips darker, so that the coat reads less as spikes), as a drawing alone.
 ## 9:22 PM MT, Dec 5: slip 138; the face laid (trial 20, a drawing alone); the batch's tree measured three ways (the four have not run on this commit)
 
 Text alone over `95a2c4c3fed19cdd69c7e5762337ae58160381a6`. The four have not run on that commit nor on this one; they ran on `96089cfd05161892d467c642a745fa03bf5134d8` (green, 7:38:36 to 8:03:43 PM MT).
