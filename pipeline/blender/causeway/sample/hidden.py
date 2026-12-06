@@ -118,7 +118,8 @@ def sheet(lo, N, hidden, unwrap):
     bmesh.ops.dissolve_degenerate(bm, dist=N("meshNoAreaM"), edges=bm.edges[:])
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     # a cut through plain, flat stone can leave a sliver with long sides and no area, which the dissolving above does not take (seen Dec 5, 2026: two on one step, one each on two more): such a triangle is taken out, and leaves a slit of no width
-    slivers = [f for f in bm.faces if f.calc_area() < (2 * N("meshNoAreaM")) ** 2]
+    # told by its height over its longest side, not by its area alone: with sides of centimetres the area of such a sliver is rounding and falls on either side of any bound of area
+    slivers = [f for f in bm.faces if f.calc_area() < (2 * N("meshNoAreaM")) ** 2 or 2 * f.calc_area() < N("meshNoAreaM") * max(e.calc_length() for e in f.edges)]
     if slivers:
         bmesh.ops.delete(bm, geom=slivers, context="FACES_ONLY")
     bm.verts.index_update()
