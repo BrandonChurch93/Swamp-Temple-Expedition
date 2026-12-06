@@ -56,14 +56,15 @@
    ],
    "tipOfRadius": 0.3,
    "fall": [
-    0.9,
-    2.2
+    3.0,
+    6.0
    ],
+   "fallNote": "Take 8 (n3044; take 7 beside the gate's approved picture: the roots cross the air straight from the trunk to the tier like rafters, where the picture's come down the trunk's flare, lie on the stone and go down its faces): fall 0.9, 2.2 to 3.0, 6.0 metres a metre: a root comes down by the trunk, lies on the block it meets and drops down each edge it crosses; hangShare 0.6 to 0.85. Working numbers. Not run when this was written.",
    "hangM": [
     0.4,
     1.2
    ],
-   "hangShare": 0.6,
+   "hangShare": 0.85,
    "forkShare": 0.8,
    "forkTurnRad": [
     0.35,
