@@ -266,9 +266,10 @@ export function wetSunMirror(wetGloss01: number, share01: number): number {
 
 /**
  * Where the grain of a surface runs: along an attribute of the mesh in the world's space (`aLookGrain`), along the
- * maker's own direction a point in the mesh's space (`along`, the attribute ALONG_ATTRIBUTE), along its tangents, or up.
+ * maker's own direction a point in the mesh's space (`along`, the attribute ALONG_ATTRIBUTE), along its tangents, or up;
+ * or, for running water, by the maker's own two flow coordinates of each point (`flow`, the attribute FLOW_ATTRIBUTE).
  */
-export type GrainFrom = 'attribute' | 'along' | 'tangent' | 'up';
+export type GrainFrom = 'attribute' | 'along' | 'tangent' | 'up' | 'flow';
 
 const SURFACE_PARS = /* glsl */ `
 varying vec3 vLookWorld;
@@ -285,6 +286,9 @@ varying vec3 vLookWorld;
   varying vec3 vLookOwn;
 #endif
 varying vec3 vLookGrain;
+#ifdef LOOK_FLOW
+  varying vec2 vLookFlow;
+#endif
 uniform float uLookWaterY;
 uniform float uLookSee;
 uniform float uLookOn;
@@ -409,6 +413,12 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     sfSeam = 1.0 - smoothstep(0.0, uSfTone.z, min(f, 1.0 - f));
   }
   vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
+  #ifdef LOOK_FLOW
+    // Running water: the grain is laid by the maker's own flow coordinates of the point, in metres (across the fall,
+    // down the fall along its own arc), and not by the place in the world: the streaks run down the fall over every
+    // fold of it and never lie across it (see flowGrainPlace).
+    sfGp = vec3(vLookFlow.x / uSfGrain.y, vLookFlow.y / uSfGrain.x, 0.0) + uSfSeed;
+  #endif
   // Where a pixel is wider than the grain, the grain goes to its mean: no single bright or dark pixels far off.
   float sfWide = length(fwidth(vLookWorld));
   float sfFar = smoothstep(0.25, 1.5, sfWide / uSfGrain.y);
@@ -886,9 +896,30 @@ NO_SHEET.needsUpdate = true;
  */
 export const ALONG_ATTRIBUTE = '_along';
 
-/** Where the grain of a built mesh runs: along the maker's own direction where the file has one, else along its tangents, else up. */
-export function grainFrom(has: (attribute: string) => boolean): 'along' | 'tangent' | 'up' {
-  return has(ALONG_ATTRIBUTE) ? 'along' : has('tangent') ? 'tangent' : 'up';
+/**
+ * The attribute a maker of running water writes on each point of its body: two numbers in metres, the first across
+ * the fall and the second down the fall along its own arc, each running on without a break over one body (agreed
+ * with the far builder by mail, Dec 5, 2026, 7:17 and 7:38 PM MT). The loader hands a file's `_FLOW` over under
+ * this name.
+ */
+export const FLOW_ATTRIBUTE = '_flow';
+
+/**
+ * Where the grain of a built mesh runs: by the maker's flow coordinates where the file has them, else along the
+ * maker's own direction where the file has one, else along its tangents, else up.
+ */
+export function grainFrom(has: (attribute: string) => boolean): 'flow' | 'along' | 'tangent' | 'up' {
+  return has(FLOW_ATTRIBUTE) ? 'flow' : has(ALONG_ATTRIBUTE) ? 'along' : has('tangent') ? 'tangent' : 'up';
+}
+
+/**
+ * The place the made grain is read at for a point of running water (the shader's own line under LOOK_FLOW): the
+ * flow's across over the grain's width, its way down over the grain's length, and nothing third, moved by the seed.
+ * Two points one under the other on the fall differ in the second number alone, so with a long grain and a narrow
+ * one the grain changes slowly down the fall and fast across it: streaks down the fall.
+ */
+export function flowGrainPlace(flow: readonly [number, number], grainM: readonly [number, number], seed: readonly [number, number, number]): [number, number, number] {
+  return [flow[0] / grainM[1] + seed[0], flow[1] / grainM[0] + seed[1], seed[2]];
 }
 
 /**
@@ -1018,10 +1049,10 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     Object.assign(shader.uniforms, uniforms);
     const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'along' ? (ownSpace ? `vLookGrain = normalize(${ALONG_ATTRIBUTE});` : `vLookGrain = normalize(mat3(modelMatrix) * ${ALONG_ATTRIBUTE});`) : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grainLine}`);
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'flow' ? `\nattribute vec2 ${FLOW_ATTRIBUTE};\nvarying vec2 vLookFlow;` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grain === 'flow' ? `vLookFlow = ${FLOW_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${sidePars(side.length)}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${sidePars(side.length)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}\n${COAT_SOFT}`)
       .replace('#include <lights_fragment_begin>', wetSun ? sunMirrorChunk() : '#include <lights_fragment_begin>')
       .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)

@@ -14,7 +14,7 @@ import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, ringMarksOf,
 import { headingOf } from '../../src/walk/geometry.ts';
 import { lampGlowOf } from '../../src/world/air.ts';
 import { lanternTimesAt, readLook } from '../../src/world/look.ts';
-import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, FLOW_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, flowGrainPlace, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -476,6 +476,71 @@ describe('the tone of a built shape', () => {
     expect(grainFrom((n) => n === 'tangent')).toBe('tangent');
     expect(grainFrom(() => false)).toBe('up');
     expect(ALONG_ATTRIBUTE).toBe('_ALONG'.toLowerCase());
+  });
+
+  // The torrents beside S13 (the lead's note n3043: "the water's row stays yours"; the far builder's take 10 of
+  // 7:38 PM MT, Dec 5, 2026: every point of the water carries `_FLOW`, metres across the fall and down it).
+  it('lays the grain of running water by the maker\'s own flow coordinates of each point, before any direction: long down the fall and narrow across it, with no place of the world in it', () => {
+    const hook = makeLook(facts);
+    const name = surfaceNames(look)[0];
+    const own = new THREE.MeshStandardMaterial({ name });
+    const box = (flow: boolean) => {
+      const shape = new THREE.BoxGeometry(1, 1, 1);
+      const count = shape.getAttribute('position').count;
+      shape.setAttribute('tangent', new THREE.BufferAttribute(new Float32Array(count * 4).fill(1), 4));
+      shape.setAttribute(ALONG_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(count * 3).fill(1), 3));
+      if (flow) shape.setAttribute(FLOW_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(count * 2).fill(1), 2));
+      return shape;
+    };
+    const withFlow = new THREE.Mesh(box(true), own);
+    const without = new THREE.Mesh(box(false), own);
+    hook.dressModel(null, new THREE.Group().add(withFlow, without));
+    const a = withFlow.material as THREE.MeshStandardMaterial;
+    const b = without.material as THREE.MeshStandardMaterial;
+    expect(a).not.toBe(b);
+    expect(a.customProgramCacheKey()).not.toBe(b.customProgramCacheKey());
+    const [sa, sb] = [compiled(a), compiled(b)];
+    // The two numbers of the point reach the pixel as they are: no matrix turns them, they are no direction.
+    expect(sa.vertexShader).toContain(`attribute vec2 ${FLOW_ATTRIBUTE};`);
+    expect(sa.vertexShader.match(new RegExp(`vLookFlow = ${FLOW_ATTRIBUTE};`, 'g'))).toHaveLength(1);
+    expect(sa.vertexShader.match(/varying vec2 vLookFlow;/g)).toHaveLength(1);
+    expect(sa.vertexShader).not.toContain(`attribute vec3 ${ALONG_ATTRIBUTE};`);
+    expect(sa.vertexShader).not.toContain('tangent.xyz');
+    // The mesh without them: the maker's direction, as before, and no word of the flow on either side.
+    expect(sb.vertexShader).not.toContain('vLookFlow');
+    expect(sb.vertexShader).not.toContain(FLOW_ATTRIBUTE);
+    expect(sb.fragmentShader).not.toContain('#define LOOK_FLOW');
+    expect(sb.vertexShader).toBe(compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'along', own)).vertexShader);
+    // The pixel's side differs by the one switch alone; under it the grain's place is the flow's, written once,
+    // after the world's line and before the grain is first read.
+    expect(sa.fragmentShader.split('#define LOOK_FLOW\n').length).toBe(2);
+    expect(sa.fragmentShader.replace('#define LOOK_FLOW\n', '')).toBe(sb.fragmentShader);
+    const flowLine = 'sfGp = vec3(vLookFlow.x / uSfGrain.y, vLookFlow.y / uSfGrain.x, 0.0) + uSfSeed;';
+    expect(sa.fragmentShader.split(flowLine).length).toBe(2);
+    const at = (text: string) => sa.fragmentShader.indexOf(text);
+    expect(at('vec3 sfGp = ')).toBeGreaterThan(0);
+    expect(at('#ifdef LOOK_FLOW\n    //')).toBeGreaterThan(at('vec3 sfGp = '));
+    expect(at(flowLine)).toBeGreaterThan(at('#ifdef LOOK_FLOW\n    //'));
+    expect(at('sfFbm(sfGp)')).toBeGreaterThan(at(flowLine));
+    expect(flowLine).not.toMatch(/sfP|vLookWorld|sfG\b/);
+    // The order: the flow's coordinates, then the maker's direction, then the tangents, then up; the name is the
+    // file's `_FLOW` in small letters.
+    expect(grainFrom((n) => n === FLOW_ATTRIBUTE || n === ALONG_ATTRIBUTE || n === 'tangent')).toBe('flow');
+    expect(grainFrom((n) => n === ALONG_ATTRIBUTE || n === 'tangent')).toBe('along');
+    expect(FLOW_ATTRIBUTE).toBe('_FLOW'.toLowerCase());
+    // The same line in numbers: the first number over the grain's width, the second over its length, the seed
+    // added, nothing third.
+    const seed: [number, number, number] = [7, 11, 13];
+    const grainM: [number, number] = [3, 0.25];
+    expect(flowGrainPlace([0.5, 1.5], grainM, seed)).toEqual([0.5 / 0.25 + 7, 1.5 / 3 + 11, 13]);
+    // One metre down the fall moves the grain's place by far less than one metre across it: streaks down the fall.
+    const here = flowGrainPlace([0, 0], grainM, seed);
+    const down = flowGrainPlace([0, 1], grainM, seed);
+    const beside = flowGrainPlace([1, 0], grainM, seed);
+    const moved = (p: number[]) => Math.hypot(p[0] - here[0], p[1] - here[1], p[2] - here[2]);
+    expect(down[0]).toBe(here[0]);
+    expect(beside[1]).toBe(here[1]);
+    expect(moved(beside)).toBeGreaterThan(moved(down) * 8);
   });
 });
 
