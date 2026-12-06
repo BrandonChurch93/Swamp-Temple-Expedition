@@ -1377,7 +1377,7 @@
    "smooth": 6
   },
   "guard": {
-   "wire01": 0.02,
+   "wire01": 0.012,
    "sides": 6,
    "rings": [
     [
@@ -1393,18 +1393,20 @@
     0.6,
     0.76
    ],
-   "cross": 4,
+   "cross": 3,
    "crossFrom01": 0.31,
    "crossTo01": 0.47,
-   "crossSweepDeg": 140,
+   "crossSweepDeg": 120,
    "steps": 18,
    "twist": {
-    "note": "Each crossed wire ends in a twist wound round itself below the upper ring.",
+    "note": "Each crossed wire ends in a twist wound round itself below the upper ring. kind: the twist's own metal (T-B's twist is a copper wire wound round the guard's).",
     "share01": 0.14,
     "turns": 5,
     "radiusOfWire01": 2.1,
-    "points": 40
-   }
+    "points": 40,
+    "kind": "copper"
+   },
+   "note": " After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045: the worst fault of my part beside its picture; the built guard stood as a close cage of thick wires, the picture's is a few thin wires that cross once before the glass): the wire about half as thick, three crossed pairs in the place of four, each wire a third of the way round, so that each pair crosses once at the middle and the ends meet at the upper ring."
   },
   "cap": {
    "at": [
@@ -1478,32 +1480,32 @@
     0.318
    ],
    [
-    0.07,
+    0.05,
     0.324
    ],
    [
-    0.105,
+    0.076,
     0.34
    ],
    [
-    0.1,
+    0.072,
     0.356
    ],
    [
-    0.07,
-    0.378
+    0.05,
+    0.38
    ],
    [
-    0.035,
-    0.398
+    0.025,
+    0.404
    ],
    [
-    0.012,
-    0.412
+    0.009,
+    0.42
    ],
    [
     0.0,
-    0.42
+    0.43
    ]
   ],
   "wick": [
@@ -1608,7 +1610,8 @@
    "pin01": 1.6,
    "note": "The wire bail (the lead's notes n2610 of Dec 4, 2026, point 6, n3010 of Dec 5, 2026, point 6, and n3030 of Dec 5, 2026, point 2; the landing's picture hangs the lantern by a tall wire bail from its two tubes): one leg from each tube's shoulder up and in over the cap, [across as a share of the lantern's radius, how high as a share of its height], its last point the foot of the ring's upper half, which stands as the bail's eye: the hook and the forefinger take it there, and the top of the file's box is its top. rise01: how far the eye stands over where the ring stood on the cap, as a share of the lantern's height; in the landing's picture the hook's crook stands about a third of the lantern's height over the cap (STATED: read by eye from a cut of the picture, no mark drawn on it: the cap's top to the crook about 105 rows where the lantern is about 320 rows high). The lantern's body keeps its place in the hand and at the belt; the hand and the belt's hook stand higher by the rise, and on the post the body hangs lower by it (n3030, point 2). pin01: the round head of the pin at each leg's foot, in radii of the wire.",
    "rise01": 0.28
-  }
+  },
+  "flameNote": "After the view of the lantern held near beside T-B (Dec 5, 2026): the flame slimmer by about a quarter and a little taller, a pointed tongue as the picture's, not a broad drop."
  },
  "render": {
   "samples": 48,
