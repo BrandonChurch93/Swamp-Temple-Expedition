@@ -414,7 +414,8 @@ export function asideSpanFaults(world: World, watch: { looks: readonly WayLook[]
   const n = buildOf(world);
   const out: string[] = [];
   for (const one of log) {
-    if (one.kind === 'footing' || one.kind === 'held') continue;
+    // No look aside: his footing, the thing in his hands, and the look along the line of sight of a picture (`picture`), which goes ahead.
+    if (one.kind === 'footing' || one.kind === 'held' || one.kind === 'picture') continue;
     const until = one.until < 0 ? Infinity : one.until;
     for (const look of watch.looks) {
       if (look.tick > until || look.tick + look.ticks <= one.tick) continue;

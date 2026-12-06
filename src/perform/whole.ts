@@ -54,7 +54,7 @@ export function routeActs(p: Performer): Input[] {
  * hang dead on the axis and the round door stands at its last gap: there the way goes along the wall on the gap's
  * side, the logged line of the way in turned round, and through the middle of the gap.
  */
-function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; views: (View | null)[] } {
+function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; views: (View | null)[] } {
   const sources = p.world.sources;
   const out: Vec3[] = [];
   // Beside each point of the way, the seconds the layout has the walker stop at it (`stop_s`), 0 where it has none.
@@ -66,6 +66,8 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
   const firstEyes: (number | null)[] = [];
   // And where the picture of the next area looks, at the stop of this area it was taken nearest to (`aheadSightOf`), null else.
   const aheads: (Vec3 | null)[] = [];
+  // And the place that picture was taken from (`aheadFromOf`), null where `aheads` is.
+  const aheadFroms: (Vec3 | null)[] = [];
   // And where the picture of its area looks from it, null where the picture was not taken from it (`viewFrom`).
   const views: (View | null)[] = [];
   const through: Vec3[] = [];
@@ -73,7 +75,7 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
   areas.forEach((area, k) => {
     const found = sources.layout.areas.find((a) => a.unit === area.unit);
     const path: Vec3[] = (found?.path ?? []).map((point) => [point.p[0], point.p[1], point.p[2]]);
-    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); firsts.push(...(found?.path ?? []).map((point) => firstSightOf(found, point))); firstEyes.push(...(found?.path ?? []).map((point) => firstEyeOf(found, point))); { const after = areas[k + 1] === undefined ? undefined : sources.layout.areas.find((a) => a.unit === areas[k + 1].unit); aheads.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point))); } views.push(...(found?.path ?? []).map((point) => viewFrom(found, point, area.unit, p.n.passWithinM))); return; }
+    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); firsts.push(...(found?.path ?? []).map((point) => firstSightOf(found, point))); firstEyes.push(...(found?.path ?? []).map((point) => firstEyeOf(found, point))); { const after = areas[k + 1] === undefined ? undefined : sources.layout.areas.find((a) => a.unit === areas[k + 1].unit); aheads.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point))); aheadFroms.push(...(found?.path ?? []).map((point) => aheadFromOf(found, after, point))); } views.push(...(found?.path ?? []).map((point) => viewFrom(found, point, area.unit, p.n.passWithinM))); return; }
     const run = logRunOf(sources);
     const gap = gapPoint(sources, 0);
     const side = Math.sign(gap[0]) || 1;
@@ -97,8 +99,9 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
   while (firsts.length < out.length) firsts.push(null);
   while (firstEyes.length < out.length) firstEyes.push(null);
   while (aheads.length < out.length) aheads.push(null);
+  while (aheadFroms.length < out.length) aheadFroms.push(null);
   while (views.length < out.length) views.push(null);
-  return { points: out, gap: through, stops, sights, firsts, firstEyes, aheads, views };
+  return { points: out, gap: through, stops, sights, firsts, firstEyes, aheads, aheadFroms, views };
 }
 
 /**
@@ -167,6 +170,14 @@ function aheadSightOf(area: unknown, next: unknown, point: unknown): Vec3 | null
   const far = (other: { p: number[] }): number => Math.hypot(other.p[0] - from[0], other.p[2] - from[2]);
   const nearest = stops.reduce((a, b) => (far(b) < far(a) ? b : a));
   return nearest === point ? [to[0], to[1], to[2]] : null;
+}
+
+/** The place the picture of the next area was taken from, at the stop that has its look (`aheadSightOf`): the first camera of the next area (world/layout.json, `cameras`). Null where the stop has no such look. */
+function aheadFromOf(area: unknown, next: unknown, point: unknown): Vec3 | null {
+  if (aheadSightOf(area, next, point) === null) return null;
+  const camera = ((next as { cameras?: { p?: number[]; look_at?: number[] }[] } | undefined)?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
+  const from = camera?.p;
+  return from === undefined ? null : [from[0], from[1], from[2]];
 }
 
 /** A look from the place a picture was taken from: what he looks at there, and the unit of the area it stands in. */
@@ -253,7 +264,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -600,9 +611,12 @@ function lookAhead(p: Performer, r: Route, i: number): void {
   // Once for a stop, made or not: a stop he comes to with both hands full has no such look later either.
   const due = aheadDue(p, r, i);
   r.aheadSeen[i] = true;
-  if (!due || !clearTo(p, to)) { if (due && (r.firsts[i] === null || r.framed[i]) && r.low !== null && r.low.until === null) r.low.until = p.state.tick; return; }
+  const open = due && clearTo(p, to);
+  if (!open) { if (due && (r.firsts[i] === null || r.framed[i]) && r.low !== null && r.low.until === null) r.low.until = p.state.tick; return; }
   const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
   if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+  // Made standing, it is owed no longer on the walk past the place the picture was taken from (`looksOnTheWay`, the look of the kind `picture`).
+  p.owedViews = p.owedViews.filter((view) => view.at !== to);
   p.gaze = to;
   p.wait(lowLeft(p, r) + p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
   p.gaze = null;
@@ -1350,6 +1364,51 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
       kept.turn = kind + 1;
     }
   };
+  /**
+   * The look where the picture of the next place looks, where he has not made it standing at the stop it was taken
+   * beside (`lookAhead`: he does not stand for it with one thing in both hands; the lead's note n3030, point 1:
+   * "Nobody stands still holding a heavy stone"): he makes it walking, as he passes the place that picture was taken from, the thing carried low
+   * (performer.build.carryLowerM; the same note, point 3: "hands and what they carry rest low"). Quality first (the
+   * lead's notes n3040, point 3, and n3044: "take the worst place of your own area beside its approved picture and
+   * mend that"): the picture of the gate was taken from the causeway's deck, and from there he had no look at the
+   * temple's front at all, his eyes on the deck before his feet. His eyes go along the picture's own line of sight:
+   * to what its camera looks at until he is by the camera's place, then to the point of that line as far before
+   * him as that lay before the camera. As long as a longest look of a stop (performer.build.lookSeconds), slower
+   * as at any look aside; it begins so that his head has come to it as he is by the place (aimEaseSeconds and
+   * headSettleSeconds before it), and as the look at a carved head he passes it waits for no turn and no gap: it
+   * has its place. Not where the leg he walks is too short for the whole of it, nor through a solid; and it is
+   * owed no longer once he is past the place by more than he walks in such a look.
+   */
+  const picture = (h: [number, number], tick: number): boolean => {
+    if (p.carried() === null) return false;
+    const seconds = n.lookSeconds[1];
+    const reach = walk.walkSpeedMps * seconds;
+    for (let k = 0; k < p.owedViews.length; k += 1) {
+      const { from, at: on } = p.owedViews[k];
+      const d: [number, number] = [from[0] - p.feet[0], from[2] - p.feet[2]];
+      const along = d[0] * h[0] + d[1] * h[1];
+      if (Math.hypot(d[0], d[1]) > reach) { if (along < 0) { p.owedViews.splice(k, 1); k -= 1; } continue; }
+      if (along > walk.walkSpeedMps * (n.aimEaseSeconds + n.headSettleSeconds)) continue;
+      const far = apart(from, on);
+      if (!(far > 0)) continue;
+      const u: Vec3 = [(on[0] - from[0]) / far, (on[1] - from[1]) / far, (on[2] - from[2]) / far];
+      const at = (): Vec3 => {
+        const eyes = p.state.walker.head.p;
+        const t = Math.max(0, (eyes[0] - from[0]) * u[0] + (eyes[1] - from[1]) * u[1] + (eyes[2] - from[2]) * u[2]) + far;
+        return [from[0] + u[0] * t, from[1] + u[1] * t, from[2] + u[2] * t];
+      };
+      if (farTo(to) - standM < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0]) || !clearTo(p, at())) continue;
+      p.owedViews.splice(k, 1);
+      mine = at;
+      p.gaze = at;
+      aside = null;
+      p.paceNow = between(n.wayLookAsidePaceTimes);
+      until = tick + ticksOf(seconds);
+      kept.log.push({ tick, until: -1, kind: 'picture' });
+      return true;
+    }
+    return false;
+  };
   const look = (): void => {
     const feet = p.feet;
     const moved = Math.hypot(feet[0] - was[0], feet[2] - was[2]);
@@ -1376,6 +1435,8 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
       return;
     }
     if (p.gaze !== null || heading === null || !p.walking) return;
+    // First the look he owes to the picture of the next place, as he passes where it was taken (`picture`).
+    if (picture(heading, tick)) return;
     const head = carved(heading);
     if (head !== null && head.untilM <= 0) {
       // As he passes a carved head he looks at it, once in its unit: no shorter than the longest look beside the way, no longer than the longest look of a stop.
@@ -2520,6 +2581,8 @@ export function wholeRoute(p: Performer): Told {
   // The table's walker, stepped along the outline beside the real one: after each act the two must stand alike.
   const way = wayPoints(p);
   const c: Ctx = { p, r: { ...way, framed: way.stops.map(() => false), aheadSeen: way.stops.map(() => false), looked: way.stops.map(() => false), held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null, up: null, upAt: [], light: null, low: null, roof: 0, roofBase: 0, roofSet: 0, roofFeet: null, roofAlong: null }, want: startWalk(table, p.state.seed).walker };
+  // The looks where the picture of a next place looks, each owed until he has made it standing at its stop (`lookAhead`).
+  p.owedViews = way.aheads.flatMap((at, k) => { const from = way.aheadFroms[k]; return at === null || from === null ? [] : [{ from, at }]; });
   // The lantern taken from where it rides for a look, and put back: acts of the hands the outline does not name.
   const lightThing = handsBuild(p.world).lightThing;
   c.r.light = {

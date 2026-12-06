@@ -100,7 +100,15 @@ export class Performer {
   /** 0 while his feet wait for his head: under a roof lower than it he does not walk on before it is down (src/perform/whole.ts, `roofTick`); 1 otherwise. */
   holdBack = 1;
   /** What his looks beside the way keep from one leg of a walk to the next: which thing comes next, the side of the water he looks to next, the trunks he has looked at. */
-  wayLooks: { turn: number; side: number; seen: Set<Shape>; heads: Set<string>; held: Set<string>; log: { tick: number; until: number; kind: 'trunk' | 'water' | 'footing' | 'head' | 'held' }[] } | null = null;
+  wayLooks: { turn: number; side: number; seen: Set<Shape>; heads: Set<string>; held: Set<string>; log: { tick: number; until: number; kind: 'trunk' | 'water' | 'footing' | 'head' | 'held' | 'picture' }[] } | null = null;
+  /**
+   * The looks where the picture of a next place looks that he owes: each until he has made it standing at the stop
+   * that picture was taken beside (src/perform/whole.ts, `lookAhead`; with one thing in both hands he does not stand
+   * for it). With each: the place the picture was taken from and what its camera looks at (world/layout.json,
+   * `cameras`). He makes such a look walking, as he passes that place with one thing in both hands, carried low
+   * (`looksOnTheWay`).
+   */
+  owedViews: { from: Vec3; at: Vec3 }[] = [];
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
   private way: [number, number][] = [];
