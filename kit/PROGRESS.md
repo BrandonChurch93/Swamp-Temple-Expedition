@@ -29,7 +29,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: batch 55 (`129f7d09`): check ended 1:05 PM MT, Dec 6: build, tsc pass; 4 tests fail in two page files; next: those tests on `main`, then the merge with addendum 016's edits, or a note.
+- Open step: batch 55 (`129f7d09`): build, tsc pass; 4 tests fail in two page files; both run alone on the trial since 3:01 PM MT, Dec 6; then the merge with addendum 016's edits, or a note.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -938,7 +938,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1492 MB free (MEASURED Dec 6, 1:05 PM MT), under `work.freeDiskGb`; the check's tree takes more until it ends.
+- Disk: 1459 MB free (MEASURED Dec 6, 3:11 PM MT), under `work.freeDiskGb`; the check's tree stays until batch 55 is settled.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2509,6 +2509,10 @@ none
 - Dec 6, 2026, 2:22 PM MT: Status prepared, to go out as this turn's last message: the 2:03 PM line's status never went out; clock ticked 2:22 PM, 24.0 of 36.0; same first line; same four frames.
 - Dec 6, 2026, 2:55 PM MT: compaction, the three-hundred-and-eighty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one check of batch 55 scripts and tree, then context blocks; side UNKNOWN.
 - Dec 6, 2026, 2:57 PM MT: The 2:22 PM line's status went out about 2:26 PM MT, its turn's last message, five files with it (STATED by the compaction's summary).
+- Dec 6, 2026, 3:07 PM MT: compaction, the three-hundred-and-eighty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands my fault: half the reading, then checks, a test run begun, a fetch; side UNKNOWN.
+- Dec 6, 2026, 3:11 PM MT: Said late (STATED by the summary): the 385th reading was cut in two, its first half read before that cut; one more cut has no line, so the count runs behind.
+- Dec 6, 2026, 3:11 PM MT: Batch 55's two failing page files run again since 3:01 PM on the trial tree, each alone; whether the four failures came of load is UNKNOWN until they end.
+- Dec 6, 2026, 3:11 PM MT: Status prepared, to go out as this turn's last message: clock ticked 3:11 PM, 24.8 of 36.0; same first line; four frames of 2:40 to 3:00 PM attached, opened first.
 
 ## From planning (Dec 1, 2026)
 
