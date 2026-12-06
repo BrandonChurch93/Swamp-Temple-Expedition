@@ -1218,3 +1218,7 @@ Beside `S04` the worst of my own stone is now the paved way's flags (large, swol
 - The thinning is asked again where it ends under its count (`stoneThinAgain`): the seen stone is owed the triangles that plain hidden stone gave back.
 - The kerbs get files at the tiers `preview` and `film` as the paved way has, if the scratch take shows the gain beside `S04`.
 - A test for `stoneOwnEach` beside the scene's code, with its broken copies. Not yet run: n2870 point 3 allows `tsc` in a second tree beside the four, n3030 point C says nothing beside it; the later holds, so it waits.
+
+## The four on `d43fdeba` is green (written 10:33 PM MT, Dec 5; a scratch bake runs, no test beside it)
+
+MEASURED, alone, 10:00:19 to 10:33:32 PM MT, on `d43fdebaafd821d42b0718066650b69b4c5f47f3` (hidden stone plain, all seventeen baked anew, the paved way at three tiers; it holds `main` at `df66cb62`): `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,264 passed, 1 expected fail, 2 skipped); `npm run determinism` 0 (9 draws in 4 fresh browser processes, every frame the same bytes). The scratch take of the flags and the kerbs' blocks bakes now, at the film tier first.
