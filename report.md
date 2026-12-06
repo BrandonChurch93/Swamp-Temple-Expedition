@@ -1,21 +1,23 @@
 # hands_builder: report
 
-Written 8:19 AM MT, Dec 6, 2026 (from the clock), for the limit of 8:55 AM MT, Dec 6. Rewritten at each limit (n3045). MEASURED, STATED or UNKNOWN is said at each line.
+Written 8:47 AM MT, Dec 6, 2026 (from the clock), for the limit of 8:55 AM MT, Dec 6. Rewritten at each limit (n3045). MEASURED, STATED or UNKNOWN is said at each line.
 
 ## Head
 
-Branch `agent/hands`, head `101cf0fcd132b0e6ac3cf46356914c8e7a8703dd`.
-The newest head, `101cf0fcd132b0e6ac3cf46356914c8e7a8703dd`, was pushed at 8:16 AM MT: pass k116 of the idol (`979c92efc7ae9c3135ae918c31f8aed9bc916f1d`) with main `0cb73be5` merged (the progress file and the clock alone, by git), over pass k115 of the idol and the disc (`491535fb7e51e9ba339949794af876842bd0f4b4`). A four runs on it, alone on the machine, since 8:16:15 AM MT; it has not ended at this report's time, and this file is written again when it has.
+Branch `agent/hands`, head `3fd1de12e7c19c89f540ee817a3899e8441a17c7`.
+The newest head, `3fd1de12e7c19c89f540ee817a3899e8441a17c7`, was pushed at 8:46 AM MT: the row of the four in `src/hands/REPORT.md` alone, over `101cf0fcd132b0e6ac3cf46356914c8e7a8703dd` (pass k116 of the idol, `979c92ef`, with main `0cb73be5` merged: the progress file and the clock alone, by git; under it pass k115 of the idol and the disc, `491535fb`). The four ran on `101cf0fc`, alone on the machine, and ended at 8:45 AM MT: red by the desk test alone, as every head since the reach. This file was first pushed for this limit at 8:20 AM MT, while that four ran, and is written again now that it has ended.
 
 ## Green or red, and by which lines
 
-- The four on `101cf0fcd132b0e6ac3cf46356914c8e7a8703dd`: running since 8:16:15 AM MT, Dec 6; its lines are UNKNOWN until it ends.
-- On that head, before the four (MEASURED): this folder's 13 test files, 74 tests, green in 93.87 s; `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0.
-- The four before it, on `1ab5981684006618296e0e01501a245796889ebd`, alone on the machine, 6:31:17 to 7:01:17 AM MT, Dec 6 (MEASURED): RED by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since the reach (n2770: that test is not changed). `npm test`: 203 files, 202 passed; 2,223 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,740.57 s. `npm run build`: exit 0. `npm run determinism`: PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `npx tsc --noEmit -p .`: exit 0. That one test alone with the engine's value 0.9 in the place of 0.75 (the config put back after, checked by git): green, 1 of 1, 8.20 s.
+- The four on `101cf0fcd132b0e6ac3cf46356914c8e7a8703dd`, alone on the machine, 8:16:15 to 8:45:46 AM MT, Dec 6 (MEASURED): RED by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since the reach (n2770: that test is not changed).
+- `npm test`: 203 files, 202 passed; 2,223 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,713.08 s.
+- `npm run build`: exit 0. `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `npx tsc --noEmit -p .`: exit 0.
+- That one test alone with the engine's value 0.9 in the place of 0.75 (the config put back after, checked by git): green, 1 of 1, 8.25 s (MEASURED).
+- The four before it, on `1ab5981684006618296e0e01501a245796889ebd`, 6:31:17 to 7:01:17 AM MT, Dec 6 (MEASURED): RED by that desk test alone; 203 files, 202 passed; 2,223 passed, 1 failed; 1,740.57 s; green alone with the engine's 0.9.
 - The whole take does not move by any head since `ae547c30`: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9` (MEASURED after each bake; last 8:14 AM MT, on k116).
-- Free disk: 1,937 MB at this report's time, while the four runs (MEASURED). Before the four the built page of a scratch tree (300 MB; a build makes it again) was cleared.
+- Free disk: 2,468 MB at this report's time (MEASURED). After the four it stood at 1,099 MB: six folders of test builds under `out/work/` were cleared (a test run makes them again).
 
-FOR THE BATCH: f41fc7dd035b688c2f46babb2ae0d0aa1c3ddaa0 (branch agent/hands), laid as a pair with the engine's fd3d85b3; red by tests/scenes/hands-on-desk.test.ts without it. Its four ran on 1ab59816; above that it holds one text file alone, src/hands/REPORT.md (by git). Above it lie k115 (491535fb), k116 (979c92ef) and main 0cb73be5 as the head 101cf0fc, whose four runs now: offered in this line once that four has ended red by the desk test alone. The whole take does not move by any of them.
+FOR THE BATCH: 3fd1de12e7c19c89f540ee817a3899e8441a17c7 (branch agent/hands), laid as a pair with the engine's fd3d85b3; red by tests/scenes/hands-on-desk.test.ts without it. Its four ran on 101cf0fc; above that it holds one text file alone, src/hands/REPORT.md (by git). It holds the idol's arm in two parts and its broad upper arm, the disc's smaller boss and finer cracks, and main 0cb73be5, over what the tools' batch 62 holds of the hands (cf459aed, by the tools' report of 6:05 AM MT); the whole take does not move by it.
 
 ## Since the last report (7:03 AM MT, Dec 6)
 
@@ -24,7 +26,8 @@ FOR THE BATCH: f41fc7dd035b688c2f46babb2ae0d0aa1c3ddaa0 (branch agent/hands), la
 - Pass k116 (`979c92ef`, bake `38224db7`), handed in 8:15 AM MT: the shoulder inside the back's outline and lower, the upper arm a broad plane, nearly twice as broad at the shoulder as at the wrist. The idol: 0.2310 m wide, 0.2963 m high, 0.2425 m deep, 15,920 triangles, 743,064 bytes (MEASURED by the file's own bytes), inside its cube of the layout (0.3 m). The disc's file: its tangents alone differ.
 - The whole take after each pass: 38,788 ticks, the same sha256 (MEASURED, last 8:14 AM MT); the folder's 74 tests green (99.70 s, 93.87 s), tsc 0, build 0.
 - Main `0cb73be5` taken in (`101cf0fc`): its progress file and the clock alone.
-- The four on `101cf0fc` runs alone on the machine since 8:16:15 AM MT and has not ended at this report's time; this file is written again when it has.
+- The four on `101cf0fc`, alone on the machine, 8:16:15 to 8:45:46 AM MT: red by the desk test alone; its row handed in as `3fd1de12` at 8:46 AM MT.
+- A line of data from the engine builder at 8:39 AM MT, saved: the view `hands.test` shows no hand and no lantern in the tools' batch 64. Taken as the first point of what comes next.
 
 ## My worst place, by name
 
@@ -46,7 +49,7 @@ My three largest gaps on the lantern, as in the last reports (nothing of it chan
 
 ## What comes next
 
-1. The four on the newest head to its end; its row; this file's `FOR THE BATCH:` line written again by it.
+1. The engine builder's line of 8:39 AM MT (data): the film still of the view `hands.test` on the tools' batch 64 shows no hand and no lantern, only the blade's tip, where the row's own words say both hands held up with the machete and the lantern. I read how that view takes its state and what this folder can give for it (a held-up stand, inside `src/hands/`, with no new key), and say here what I found before I hand anything in. The ruling on a preset or a slot is the lead's (the engine's ask K).
 2. The idol, on: the leg read from the side (the thigh's plane, a cut crease under the forearm, the shin a hard-edged slab slanting back, a broad foot); the shoulder's top round; then the stone: the green in soft zones and thin veins, less of it, on a greyer base.
 3. The disc beside T-C: the bands narrower, a chisel's grain in the height sheet, the square patches on the rim gone; then the lugs out past the rim inside the same 0.40 m (the round a little smaller), weighed first against his palms' grips and the gate's seat, and named here before it is handed in.
 4. The lantern's glass smoked at its top, a wire loop on the cap, the tubes' seam.
