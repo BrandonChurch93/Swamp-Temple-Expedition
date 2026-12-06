@@ -4,6 +4,14 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 12:17:25 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, twenty-seventh part: the spider's hair as the creatures builder measured it, and the heart read again beside S12
+
+- STATED by the creatures builder (its mail of 12:14 PM MT, Dec 6; measured on its side in a scratch tree, film tier, the fight from the walker's eyes, the animal's 112,478 pixels): with `surfaces.coatMirrorByName` of `a701f84b` the pale bars on the spider's legs are gone: mean 17.64 to 8.12 of 255, pixels over 60 from 900 to 12. The table's own share is about 2.5 of 255; the darker hall does most. What it leaves by its eye beside S08: the animal is a dark mass with no lit fringe, where S08's is warm brown with hair lit along each leg. Its ask of a rim on the hair from an inside cone behind the shape stands.
+- FOUND by reading `src/world/surfaces.ts` (text): the rim of a row takes the sun's light alone (the first directional light); under a roof no cone feeds it. So the ask wants new lines of the drawer and a number: on my list, not begun.
+- SEEN in a larger pair of the heart, take 11 beside S12, unmarked (`heart.test`, film tier): the rays slant from the upper right down to the left, as S12's do (a note of mine of 10:47 AM MT had their way wrong; by the layout's camera, read by code, the screen's right is +x and the light travels toward -x). WHERE IT DIFFERS: our tree is pale yellow green with pale smooth roots where S12's bark is brown with moss; the near left wall's pocks stand as dents; the paving lies in bars; the sky at the top is a cold pale grey where S12 has trees in gold haze; the right pier is one even pale brown block.
+- READ, by code, `config/look.json`: the row `bark-of-the-heart-tree` has `lichen01` 0.35 and `moss01` 0.7 on a colour of [0.27,0.245,0.21]: the pale yellow green. WHAT I MEND NEXT (rough trials after the four that run now on `5346158e`): the bark browner with less lichen, the side light on the trunk stronger and more gold, the sky over the wall warmer, the shared stone's pits smaller.
+- Nothing here is called approved or finished: his eye judges.
+
 ## Written at 12:12:12 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, twenty-sixth part: the heart's rays and the flooded room's water, taken and drawn in film
 
 - IN, at `1356bd3de04f1bcd42383fb8a88413f5c6a8439f` (pushed 11:46 AM MT) and `c4da35f307e73860fa0889646d6215455086b04d` (pushed 11:58 AM MT); my own 281 cases in 21 files and tsc pass; the four have NOT run on either.
