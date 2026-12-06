@@ -442,8 +442,18 @@ def build():
         fang_thick, fang_long, _ = BUILD['fangM']
         fang_long *= JW['fangLong01']
         n = JW['fangRings']
-        rows = [(root + Vector((-side * JW.get('fangCurlIn01', 0) * WIDE * (k / n) ** 2, -fang_long * k / n, JW['fangCurlLong01'] * LONG * (k / n) ** 2)), fang_thick * JW['fangThick01'] * (1 - k / n) + fang_thick * JW['tip01'] * (k / n), k / n, {fang_name(side): 1.0}) for k in range(n + 1)]
-        tube(sh, rows, LG['around'], row, Vector((1, 0, 0))); row += 1
+        hook = math.radians(JW.get('fangHookDeg', 0))
+        if hook:
+            # A hook (S08: the fangs are black crescents that curl in toward each other): the fang's middle line is an arc of fangHookDeg, as long as the
+            # fang, that leaves the jaw downward and turns the way the old curl led (in toward the middle line and back); the rings stand square to the arc.
+            down, lead = Vector((0, -1, 0)), Vector((-side * JW.get('fangCurlIn01', 0) * WIDE, 0, JW['fangCurlLong01'] * LONG)).normalized()
+            bow, across_fang = fang_long / hook, down.cross(lead).normalized()
+            places = [root + down * (bow * math.sin(hook * k / n)) + lead * (bow * (1 - math.cos(hook * k / n))) for k in range(n + 1)]
+        else:
+            across_fang = Vector((1, 0, 0))
+            places = [root + Vector((-side * JW.get('fangCurlIn01', 0) * WIDE * (k / n) ** 2, -fang_long * k / n, JW['fangCurlLong01'] * LONG * (k / n) ** 2)) for k in range(n + 1)]
+        rows = [(places[k], fang_thick * JW['fangThick01'] * (1 - k / n) + fang_thick * JW['tip01'] * (k / n), k / n, {fang_name(side): 1.0}) for k in range(n + 1)]
+        tube(sh, rows, LG['around'], row, across_fang); row += 1
         bones.append((fang_name(side), root, rows[-1][0], BODY))
     sh.tag = 'eye'
     for across, along in EY['rows']:
