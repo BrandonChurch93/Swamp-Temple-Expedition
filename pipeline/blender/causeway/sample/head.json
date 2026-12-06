@@ -2113,6 +2113,30 @@
    "v": 0.7,
    "note": "Starting number. The stone floors and walls. How wet an upright face is, added to the wet every upright face has: water runs down the risers and the walls of S04, which are its darkest stone. New with the take of Dec 5, 2026, about 8:10 PM MT; until then stoneWetTop wetted the tops alone."
   },
+  "stoneMossHigh": {
+   "v": [0.2, 0.8],
+   "note": "Starting number. The stone floors and walls. The share of the patches of moss high on a thing (mossHigh) that a stone floor or wall keeps: first where the walker treads (a step, the paved way, a wing of the platform), then on a wall or a kerb. S04 has dark bare treads with moss in their joints and at their edges, and green tops on the kerbs and side walls. New with the take of Dec 5, 2026, 9:01 PM MT; until then every stone thing kept all of them, and the treads stood green."
+  },
+  "stoneUprightShade": {
+   "v": 0.45,
+   "note": "Starting number. The stone floors and walls. How much darker the blue of the point colour (the measure of how open a point lies) stands on an upright face than on a top: an upright face sees half the sky, and the risers of S04 are its darkest stone. New with the take of Dec 5, 2026, 9:01 PM MT; until then a riser's blue stood as high as its tread's."
+  },
+  "stonePits": {
+   "v": [[60, 0.25, 0.2, 0.004], [38, 0.3, 0.3, 0.007], [22, 0.3, 0.2, 0.01]],
+   "note": "Starting number. The stone floors and walls. Their own pits, as the head's `pits`: each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]. Dressed blocks, pitted finer and shallower than a carved head: with the head's pits (the largest near 0.07 m across and 0.03 m deep) the risers stood spotted with dark round dots beside S04, whose risers are plain dark wet stone. New with the take of Dec 5, 2026, 9:01 PM MT."
+  },
+  "stoneHidden": {
+   "v": [0.03, 0.005, 100.0, 0.25],
+   "note": "Starting number. The stone floors and walls. What of a thing is never seen (hidden.py on the bake branch): the faces that lie against another floor, wall or plinth of the layout, and its foot. [how far inside the other thing's edges a face must lie to count as hidden, in metres, so that a strip beside a worn edge stays seen; how far out of the thing's own box a point is brought before it is asked, in metres; how hard the hidden stone is thinned before the seen, as the factor of the thinning for its weights; the size the hidden stone is given on the sheet, as a part of its own (1 its own size)]. MEASURED before it, Dec 5, 2026: a step of the flight is a box from the bed up, 4 m wide and up to 2 m tall, and about a ninth of its skin is seen (its tread and the top 0.2 m of its riser); the rest took eight ninths of its triangles and of its sheet, and the seen stone stood coarse beside S04. The hidden faces stay, so the stone still fills its box. The mesh is cut along the line between seen and hidden, so that no triangle lies across it. MEASURED on scratch bakes of the first step at the tier rough, Dec 5, 2026 (triangles on its tread, on the top strip of its riser, the sheet's texels a metre there): without it 121, 74, 135; factor 5: 297, 164, about 250; 50: 773, 322, about 260; 100 with the cut: 1,155, 555, about 335. New with the take of Dec 5, 2026, 9:01 PM MT."
+  },
+  "stoneFacesHeld": {
+   "v": [30, 0.5],
+   "note": "Starting number. The stone floors and walls. What the test beside the scene's code holds of their point colour: [within how many degrees of straight up a triangle counts as a top, and of upright as an upright face; the most moss, by area, the top of a thing the walker treads on carries]. MEASURED on the take of Dec 5, 2026, 9:08 PM MT (means by area of the files' point colours): the tops of the steps 0.21 to 0.42 (the highest under the water), of the wings 0.39 and 0.49, of the kerbs 0.58, of the side walls 0.32 and 0.34; the upright faces lie open 0.45 to 0.58, where they stood 0.67 to 0.84 before the bake shaded them."
+  },
+  "stoneFirstForm": {
+   "v": ["Causeway deck (paved way)"],
+   "note": "Starting number, here a list of names and no number of the shape. The stone floors and walls, by their names in the layout, whose files are still those of the first form (Dec 4, 2026) because a bake from this data file fails this folder's own test of the file (RECIPE.md says by how much). The test of the point colour (stoneFacesHeld) says of each of them that it fails it, and does not hold it; the list is empty once each is baked anew."
+  },
   "stoneWear": {
    "v": [[0.5, 0.02], [0.16, 0.012], [0.05, 0.005]],
    "note": "Starting number. The stone floors and walls. Their own wear, as the head's `wear`: pairs of a size in metres and how far the skin moves at that size, in metres; rough hewn blocks, where the head's skin is dressed smoother. New with the take of Dec 5, 2026, about 8:10 PM MT; until then the head's `wear` held here."
