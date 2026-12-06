@@ -1,9 +1,24 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:59 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:12 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:12 PM MT, Dec 5: the four green on the reared pose's head `96089cfd`; trial 15 and the hanging hind body seen in scratch (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit; they ran on the commit under my report's text, `96089cfd05161892d467c642a745fa03bf5134d8`.
+
+- GREEN by my four, alone on the machine, 7:38:36 to 8:03:43 PM MT, on `96089cfd` (MEASURED):
+  - `npx tsc --noEmit -p .`: exit 0, no output.
+  - `npm run build`: exit 0; "built in 1.65s".
+  - `npm test`: exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1445.38s".
+  - `npm run determinism`: exit 0; PASS; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  - THE PERFORMER'S WHOLE TAKE MOVES ON IT, by the pose's commit alone: 38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4 (before it 38,788 ticks, sum ce21cbc7...), as my scratch measure of 6:09 PM MT had it.
+- Trial 15 of the body, baked in scratch at 8:04 PM MT (not on the rig): 111,415 points and 89,825 triangles in the file, 26,371 hairs, 8,664,308 bytes packed; the thinner file 35,651 points, 7,430 hairs, 2,632,456 bytes. SEEN in clay beside the design sheet: the legs' fur lies along the limb and reads soft where trial 14's stood off like a brush; some long hairs still stand out. SEEN in the fight at tick 512, film tier, from my scratch camera set back, beside the fight's picture: the legs read slimmer and furred, the hind body no longer a wide bar; but with the fangs dark the face is gone: the fore body is one even brown. Trial 16 (the jaws' hair dark at its tips) is baked and its still runs.
+- The hind body hanging in the rear, in scratch (one line of the rig: reared, the hind body is turned at the waist until it lies plumb under the fore body). SEEN beside the fight's picture: the hind body hangs round under the fore body, set off from it by a shadow, as the picture has it; nearer than the bar. MEASURED: my own test of the rig is red with it in one check (tick 489 and tick 1075: the hind body has not come back in line by the rear's end); the other 30 green. It is not laid: the test's meaning changes with it, so the change gets a commit of its own with a broken copy, and it may move the take.
+- Its three largest gaps beside the fight's picture now (STATED by my own eye): the stance (ours broad and low, the standing legs go out sideways and then down; the picture's legs rise in arches over a body carried high); the face and the hind body (above); tone and light (ours even mid brown in a pale hall; the picture dark with lit edges, shafts and webs; the hall is the look's and the scenes').
+- Next: the newest body onto the rig as a drawing alone; the hang with its test; the first two pairs higher in the rear; `report.md` by 8:55 PM MT.
+- The head I offer for a batch stays `1ee88a9b486a35a5e8732b19403b0b39d7ccd845` (take unmoved); `96089cfd` is named beside it in `report.md` with the take's move.
 ## 7:59 PM MT, Dec 5: slip 132; the four still run on the reared pose's head; trial 15 written, not baked (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit; they run alone on `96089cfd` since 7:38:36 PM MT (tsc exit 0 and build exit 0; the tests and the determinism line run on, due to end near 8:05 PM MT).
