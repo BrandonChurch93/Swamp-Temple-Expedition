@@ -399,7 +399,10 @@ def field(N, L, lines, size, vox, seed):
     cells = max(1, int(round(br[2] / vox)))
     nx, ny = X.shape[0] // cells + 2, Y.shape[1] // cells + 2
     spl = np.repeat(np.repeat(rng.uniform(-1, 1, (nx, ny)), cells, 0), cells, 1)[:X.shape[0], :Y.shape[1]]
-    top = (Hc + tk[3] + br[0] * (X[:, :, 0] / tk[0]) + br[1] * spl).astype(np.float32)[:, :, None]
+    # a head whose data gives the trunk no height bears no stump: the break's slant and splinters would else stand over the crown by themselves;
+    # what is left is the roots' plate, flush with the crown, from which the roots run
+    broken = 1.0 if tk[3] > 0 else 0.0
+    top = (Hc + tk[3] + broken * (br[0] * (X[:, :, 0] / tk[0]) + br[1] * spl)).astype(np.float32)[:, :, None]
     T = trunk_field(N, X, Y, Z, Hc, L.y0, top=top)
     R.F[sl] = smin(R.F[sl], T, N("trunkFuseM"))
     return R
