@@ -162,12 +162,16 @@
         1.2
       ],
       [
+        0.185,
+        1.05
+      ],
+      [
         0.2,
-        1.12
+        1.0
       ],
       [
         0.26,
-        1.02
+        0.96
       ],
       [
         0.33,
@@ -182,7 +186,7 @@
         1.0
       ]
     ],
-    "tallerNote": "The head's top line (the lead's eye of Dec 3, 2026, 4:21 PM MT: a straight wedge beside T-F): the builder's shares on the sheet's top edge, so that the snout runs long, low and even from the nostril mound, which stands a little over it at the tip, to the brow, and rises there in a short step to the table of the skull. The builder's starting numbers, by eye beside the sheet. Take 24 (Dec 6, 2026, by the pair beside T-F): behind the eye the shares rise (at 0.17 of the length 1.2, at 0.2 1.12, at 0.26 1.02; they were 1.1, 1.0 and 0.96), so that the brow runs on into the table of the skull at one height and the skull does not dip behind the eye, as the sheet has it.",
+    "tallerNote": "The head's top line (the lead's eye of Dec 3, 2026, 4:21 PM MT: a straight wedge beside T-F): the builder's shares on the sheet's top edge, so that the snout runs long, low and even from the nostril mound, which stands a little over it at the tip, to the brow, and rises there in a short step to the table of the skull. The builder's starting numbers, by eye beside the sheet. Take 24 (Dec 6, 2026, by the pair beside T-F): at 0.17 of the length, behind the eye, the share rises to 1.2 (it was 1.1), so that the brow runs on into the table of the skull at one height, as the sheet has it; at 0.185, where the neck's even rise begins (neckEven01), the share is 1.05, the number the line before had there, so that the neck, the shoulders and the legs stand as they did: the table of the skull ends in a short step down to the neck.",
     "neckEven01": [
       0.185,
       0.33
