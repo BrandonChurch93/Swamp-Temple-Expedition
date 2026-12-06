@@ -136,6 +136,10 @@ def wear(kind):
             hm = nt.nodes.new('ShaderNodeMath'); hm.operation = 'MULTIPLY'; link(inv.outputs[0], hm.inputs[0]); hm.inputs[1].default_value = w['hollow'][1]
             src = mr.inputs['Value'].links[0].from_socket
             ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; link(src, ad.inputs[0]); link(hm.outputs[0], ad.inputs[1]); link(ad.outputs[0], mr.inputs['Value'])
+        if 'edge' in w:       # more of the layer on the ridges of the thing's own shape (the edge between two planes, a knuckle): [from, to, how much] of how pointed the skin is there (0.5 is flat, more is a ridge), added to what the mask reads, so a worn pale skin gathers on the edges and not in the planes
+            ge = nt.nodes.new('ShaderNodeNewGeometry'); g = nt.nodes.new('ShaderNodeMapRange'); g.inputs['From Min'].default_value = w['edge'][0]; g.inputs['From Max'].default_value = w['edge'][1]; g.inputs['To Min'].default_value = 0.0; g.inputs['To Max'].default_value = w['edge'][2]; link(ge.outputs['Pointiness'], g.inputs['Value'])
+            src = mr.inputs['Value'].links[0].from_socket
+            ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; link(src, ad.inputs[0]); link(g.outputs[0], ad.inputs[1]); link(ad.outputs[0], mr.inputs['Value'])
         if 'by' in w:       # drawn in by a number the shape wrote on its points (the blade's edge), not by noise
             an = nt.nodes.new('ShaderNodeAttribute'); an.attribute_name = w['by']; link(an.outputs['Fac'], mr.inputs['Value'])
             if 'scuff' in w:       # the number is moved up and down by the layer's own noise, so the band's rim is ragged and the band patchy
@@ -502,18 +506,27 @@ def idol():
     forms set into one another, one material. +Z up, facing -Y (the file's +z), its origin the middle of the box
     of its solid in the layout, which it stands inside."""
     N = T['idol']; sx, sy, sz = solid_size(at(T['config']['idolName'])); hx, hy, hz = sx / 2, sz / 2, sy / 2; sh = Shape(); A = N['around']
+    def tilt_of(part):
+        """A part's `tilt`, where it has one: its rings, built upright one over the other, are turned about the axis
+        across the figure by `deg` (a crown goes forward and down) round the point `at`, and that point is set at `to`
+        (both as depth and height, shares of half the box). Gives the turn of a point and the turn alone."""
+        t = part.get('tilt')
+        if not t: return (lambda v: v), None
+        m = Matrix.Rotation(rad(t['deg']), 3, 'X'); a = Vector((0, t['at'][0] * hy, t['at'][1] * hz)); b = Vector((0, t['to'][0] * hy, t['to'][1] * hz))
+        return (lambda v: m @ (v - a) + b), m
     def rings_of(part):
-        e = 2.0 / part['square']; bend = lambda v: math.copysign(abs(v) ** e, v)
-        return [[Vector((hx * rx * bend(math.cos(a)), hy * (cy + ry * bend(math.sin(a))), hz * z)) for a in [k / A * 2 * math.pi for k in range(A)]] for z, rx, ry, cy in part['rings']]
+        e = 2.0 / part['square']; bend = lambda v: math.copysign(abs(v) ** e, v); turn, _ = tilt_of(part)
+        return [[turn(Vector((hx * rx * bend(math.cos(a)), hy * (cy + ry * bend(math.sin(a))), hz * z))) for a in [k / A * 2 * math.pi for k in range(A)]] for z, rx, ry, cy in part['rings']]
+    head_turn, head_axis = tilt_of(N['head'])                           # what rides on the head (the knobs on its crown, the rings on its sides) turns with it
     sh.loft(rings_of(N['body']), 'jade'); sh.loft(rings_of(N['head']), 'jade')
     C = N['cap']; r = C['radius01'] * hx; h = C['high01'] * hz
     for side in ((1, -1) if C.get('side01') else (0,)):                    # one knob in the middle, or an ear on each side of the crown
         lump = [(0, 0)] + [(r * math.cos(k / C['round'] * math.pi / 2), h * math.sin(k / C['round'] * math.pi / 2)) for k in range(C['round'])] + [(0, h)] if C.get('round') else [(0, 0), (r, 0), (r, h * 0.8), (r * 0.8, h), (0, h)]       # round: a lump, a dome of that many steps, in the place of a flat plate
-        sh.lathe(lump, 'jade', A, Vector((side * C.get('side01', 0) * hx, C['at'][0] * hy, C['at'][1] * hz)))
+        sh.lathe(lump, 'jade', A, head_turn(Vector((side * C.get('side01', 0) * hx, C['at'][0] * hy, C['at'][1] * hz))), head_axis)
     E = N['ear']; wire = E['wire01'] * hx; side_x = max(rx for z, rx, ry, cy in N['head']['rings']) * hx
     skin = sh; sh = Shape() if N.get('oneStone') else sh                # one stone: the rings on the head's sides are no part of the melted skin; they are laid onto it after
     for side in (1, -1):
-        mid = Vector((side * (side_x - E.get('sink01', 0.0) * hx), E['at'][0] * hy, E['at'][1] * hz))       # sink01: the rings sunk that far into the head's side, so that they read as cut into it and not laid on it
+        mid = head_turn(Vector((side * (side_x - E.get('sink01', 0.0) * hx), E['at'][0] * hy, E['at'][1] * hz)))       # sink01: the rings sunk that far into the head's side, so that they read as cut into it and not laid on it
         for r01 in E['radii01']:
             ring = [mid + Vector((0, r01 * hy * math.cos(a), r01 * hz * math.sin(a))) for a in [k / E['around'] * 2 * math.pi for k in range(E['around'])]]
             sh.tube(ring, 'jade', wire, wire, E['sides'], up=X, closed_path=True)

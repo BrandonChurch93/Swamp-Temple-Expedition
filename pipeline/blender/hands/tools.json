@@ -2147,65 +2147,77 @@
      0.24,
      0.12,
      0.091,
-     -0.4
+     -0.47
     ],
     [
      0.3,
      0.24,
      0.26,
-     -0.41
+     -0.47
     ],
     [
      0.38,
      0.3,
      0.38,
-     -0.43
+     -0.47
     ],
     [
      0.5,
      0.322,
      0.44,
-     -0.46
+     -0.47
     ],
     [
      0.658,
      0.33,
      0.4745,
-     -0.5
+     -0.47
     ],
     [
      0.7844,
      0.325,
      0.42,
-     -0.55
+     -0.47
     ],
     [
      0.8817,
      0.285,
      0.36,
-     -0.6
+     -0.47
     ],
     [
      0.94,
      0.2,
      0.27,
-     -0.63
+     -0.47
     ],
     [
      0.965,
      0.1,
      0.14,
-     -0.64
+     -0.47
     ]
    ],
    "note": "as the body's, from the jaw up: the head is bowed forward over the knees. After the fourth view of the one stone beside T-D: the whole head lower by 0.22, so that it hangs before the hunch with its jaw down between the knees; the ears on the crown and the rings on its sides go down with it. After the fifth view: lower by 0.05 in all, not by 0.22. After the same view: the head a rounded block before the shoulder, a little further forward, its top as high as the shoulder's. After the view of the tenth pass beside T-D (the head stood as a broad block, high and upright; the picture's is a rounded mass bowed onto the knees): rounder in its rings, a little larger, lower and further forward; the ears and the side rings go with it. After the view of the seventeenth pass beside T-D (the built head stood as a ball; the picture's is a blunt block with round corners): squarer. After the view from its own side in his hand beside T-D (Dec 6, 2026: the built head hung from the crown to the lap, its jaw far under the forearm; the picture's is a short deep block whose jaw rests on the forearm): the head shorter, from the forearm's top to the crown, a little higher and farther forward, its rear full to the top so that it lies against the shoulder. After the next view from its own side (the head stood lower than the back's dome; the picture's crown stands a little over the shoulder): the whole head higher, the back's top a little lower. After the view that followed (the head stood nearer a ball): its low and high rings wider, so that its side stands as a block with rounded corners. After the view where it waits (the head's top stood flat with a hard edge, and the head stood off the back): a ring more for a low dome, the block less square, the whole head nearer the back. After the same view (the built head a cube higher than deep; the picture's a rounded block deeper from front to back than it is high, its knob toward the back of the crown): each ring deeper by three tenths, the knob moved back. Then (the head's lower front edge stood as a point): its lower rings grow more slowly, a rounded chin. Then (the crown still flat): the ring under the dome smaller and the block rounder.",
    "squareNote": "After the view of the idol beside T-D (Dec 6, 2026): the head stood as a rounded block; the picture's is a cube with rounded corners, its sides flat where the ring is cut, bowed so that its crown overhangs the knees. The rings are wider low and high, squarer, and stand farther forward the higher they lie.",
-   "bowNote": "k119 (Dec 6, 2026): the head leans forward more as it rises, its crown the foremost part over the knees, where it stood nearly upright; the picture's head is bowed far forward. Then (k119b): the two rings under the crown a little less deep, so that the brow stays inside the box."
+   "bowNote": "k119 (Dec 6, 2026): the head leans forward more as it rises, its crown the foremost part over the knees, where it stood nearly upright; the picture's head is bowed far forward. Then (k119b): the two rings under the crown a little less deep, so that the brow stays inside the box.",
+   "tilt": {
+    "deg": 34,
+    "at": [
+     -0.47,
+     0.6
+    ],
+    "to": [
+     -0.475,
+     0.51
+    ]
+   },
+   "tiltNote": "k121: beside the picture the head stood upright as a block with a lid on it; the picture's is bowed far forward and down onto the arm, its crown toward the knees. The rings stand one over the other again (one depth for all) and the whole head is turned forward by `deg` about the point `at` (depth, height; shares of half the box), which is set at `to`: a little lower, so that the chin lies on the thighs between the hands and the crown's rear stays under the box's top."
   },
   "cap": {
    "at": [
-    -0.42,
-    0.935
+    -0.33,
+    0.93
    ],
    "radius01": 0.135,
    "high01": 0.06,
@@ -2215,7 +2227,7 @@
   },
   "ear": {
    "at": [
-    -0.5,
+    -0.47,
     0.6
    ],
    "radii01": [
