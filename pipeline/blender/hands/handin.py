@@ -344,10 +344,11 @@ def more_in(tools, root, under, served, config, branch, commit, was):
     files = dict(was['files']); record = dict(was['record']); by_file = dict(table.get('mapsByFile', {}))
     made = rec.get('maps', {}); sheets = dict(was.get('sheets', {})); folder = os.path.dirname(table_path)
     for material in [m for m, row in table['maps'].items() if row.get('of') in MORE_FILES]:       # the sheets these things had before go: each take brings its own
-        sheets.pop(table['maps'][material].get('colour'), None); del table['maps'][material]
+        for k in ('colour', 'height'): sheets.pop(table['maps'][material].get(k), None)
+        del table['maps'][material]
     rows = [row for row in table['parts'] if row['thing'] not in MORE_FILES]
     for key in MORE_FILES:
-        for row in by_file.get(os.path.basename(models.get(key, MORE_FILES[key] + '.glb')), {}).values(): sheets.pop(row.get('colour'), None)       # a sheet a file had of its own goes with its row
+        for row in by_file.get(os.path.basename(models.get(key, MORE_FILES[key] + '.glb')), {}).values(): sheets.pop(row.get('colour'), None); sheets.pop(row.get('height'), None)       # a sheet a file had of its own goes with its row
         things['things'].pop(key, None); files.pop(key, None); record.pop(MORE_FILES[key], None); by_file.pop(os.path.basename(models.get(key, MORE_FILES[key] + '.glb')), None)
     for key, name in given.items():
         dst = os.path.join(under, models[key])
@@ -361,8 +362,9 @@ def more_in(tools, root, under, served, config, branch, commit, was):
         for m in seen['materials']:
             if m in made:
                 row = made[m]; sheets[row['colour']] = put_sheet(os.path.join(tools, row['colour']), os.path.join(folder, row['colour']))
-                if m not in table['maps']: table['maps'][m] = dict(row, bytes=dict(row.get('bytes', {}), colour=sheets[row['colour']]['bytes']), of=key)       # a name another thing's sheet stands under keeps that sheet: this one stands under the file's own name alone
-                own[m] = {'colour': row['colour'], 'sizePx': row['sizePx'], 'bytes': {'colour': sheets[row['colour']]['bytes']}, 'of': key}
+                if row.get('height'): sheets[row['height']] = put_sheet(os.path.join(tools, row['height']), os.path.join(folder, row['height']), grey=True)       # the height sheet, where the bake made one: beside the colour, under the same row
+                if m not in table['maps']: table['maps'][m] = dict(row, bytes=dict(row.get('bytes', {}), **{k: sheets[row[k]]['bytes'] for k in ('colour', 'height') if row.get(k)}), of=key)       # a name another thing's sheet stands under keeps that sheet: this one stands under the file's own name alone
+                own[m] = dict({k: row[k] for k in ('colour', 'height') if row.get(k)}, sizePx=row['sizePx'], bytes={k: sheets[row[k]]['bytes'] for k in ('colour', 'height') if row.get(k)}, of=key)
             else: own[m] = {'of': key}
         by_file[os.path.basename(models[key])] = own
     table['parts'] = rows; table['mapsByFile'] = by_file

@@ -102,6 +102,8 @@ def material(kind):
     if s.get('glow'): b.inputs['Emission Color'].default_value = (*s['colour'], 1); b.inputs['Emission Strength'].default_value = s['glow']
     MATS[kind] = mat; return mat
 
+HIGH = {}       # by swatch: where the layers' height comes out of the material's nodes, where a layer names one
+
 def wear(kind):
     """Lays the wear of tools.json over a material, for the working renders: layers of noise in the thing's own space, each a colour,
     a roughness and a share of metal, some held to a band of the lantern's height. Called after the files are written: a model file
@@ -153,7 +155,8 @@ def wear(kind):
             off = nt.nodes.new('ShaderNodeMath'); off.operation = 'SUBTRACT'; off.inputs[0].default_value = 1.0; link(an.outputs['Fac'], off.inputs[1])
             mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; link(mask, mu.inputs[0]); link(off.outputs[0], mu.inputs[1]); mask = mu.outputs[0]
         masks.append((w, mask))
-    for name, kind_of, key in (('Base Color', 'RGBA', 'colour'), ('Roughness', 'FLOAT', 'rough'), ('Metallic', 'FLOAT', 'metal')):
+    cur['Height'] = s.get('high', 0.5)       # how high the bare swatch stands, 0 the deepest to 1 the highest: a layer that names `high` cuts into it or stands over it
+    for name, kind_of, key in (('Base Color', 'RGBA', 'colour'), ('Roughness', 'FLOAT', 'rough'), ('Metallic', 'FLOAT', 'metal'), ('Height', 'FLOAT', 'high')):
         last = None
         for w, mask in masks:
             if key not in w: continue
@@ -164,7 +167,10 @@ def wear(kind):
             else: link(last, a)
             bb.default_value = (*w[key], 1) if kind_of == 'RGBA' else w[key]
             last = next(o for o in mx.outputs if o.enabled)
-        if last is not None: out[name] = last; link(last, b.inputs[name])
+        if last is not None:
+            out[name] = last
+            if name == 'Height': HIGH[kind] = last       # the surface holds no such input: the height is kept for its own sheet (sheets below)
+            else: link(last, b.inputs[name])
     if s.get('glass'):       # the globe as a thin wall for the render: it bends no ray, and its shine is broad, so no bright spot of the sun stands in it like a second flame; soot where the layers say
         tr = nt.nodes.new('ShaderNodeBsdfTransparent'); gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = s.get('shineRough', s.get('rough', 0.05))
         if 'Base Color' in out: link(out['Base Color'], tr.inputs['Color'])
@@ -624,6 +630,26 @@ def sheets(objs, folder, worn_only=False):
         img.filepath_raw = os.path.join(os.path.abspath(folder), file); img.file_format = 'PNG'; img.save()
         made[name] = {'colour': file, 'sizePx': img.size[0], 'bytes': {'colour': os.path.getsize(img.filepath_raw)}, 'wornBy': [o.name for o in objs if MATS[kind] in [k.material for k in o.material_slots]],
                       'reads': S['reads']}
+    high = [kind for kind, (img, flat) in images.items() if not flat and kind in HIGH]
+    if high:       # the height sheet of a material whose layers name a height (`high`): baked as the colour is, on the same places, linear grey, 0 the deepest; the page bends the light by it (src/world/maps.ts, height)
+        mine = [o for o in objs if o.material_slots and all(any(MATS[k] == sl.material for k in high) for sl in o.material_slots)]; undo = []
+        for kind in high:
+            nt = MATS[kind].node_tree; outn = nt.nodes['Material Output']; px = S['px'].get(kind, S['px']['default'])
+            img = bpy.data.images.new(T['materials'][kind] + '.height', px, px, alpha=False); img.colorspace_settings.name = 'Non-Color'
+            e = nt.nodes.new('ShaderNodeEmission'); nt.links.new(HIGH[kind], e.inputs['Color'])
+            was = outn.inputs['Surface'].links[0].from_socket; nt.links.new(e.outputs[0], outn.inputs['Surface'])
+            t = nt.nodes.new('ShaderNodeTexImage'); t.image = img; nt.nodes.active = t; undo.append((kind, nt, e, t, was, outn, img))
+        if mine:
+            bpy.ops.object.select_all(action='DESELECT')
+            for o in mine: o.select_set(True)
+            bpy.context.view_layer.objects.active = mine[0]
+            bpy.ops.object.bake(type='EMIT')
+        for kind, nt, e, t, was, outn, img in undo:
+            nt.links.new(was, outn.inputs['Surface']); nt.nodes.remove(e); nt.nodes.remove(t)
+            if not mine: continue
+            name = T['materials'][kind]; file = S.get('fileOf', {}).get(kind, name) + '.height.png'
+            img.filepath_raw = os.path.join(os.path.abspath(folder), file); img.file_format = 'PNG'; img.save()
+            made[name]['height'] = file; made[name]['bytes']['height'] = os.path.getsize(img.filepath_raw)
     return made
 
 def write(objs, file):

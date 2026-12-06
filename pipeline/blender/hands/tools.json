@@ -795,8 +795,51 @@
      "detail": 2.0,
      "from": 0.7,
      "to": 0.76
+    },
+    {
+     "note": "height alone: the grain of the weathered skin, soft bumps a few millimetres across over all of it",
+     "perMetre": 260.0,
+     "detail": 3.0,
+     "from": 0.4,
+     "to": 0.62,
+     "high": 0.8
+    },
+    {
+     "note": "height alone: the thin dark veins are cut a little into the skin (the same field as the thin veins' colour above)",
+     "perMetre": 22.0,
+     "detail": 4.0,
+     "vein": 0.018,
+     "from": 0.5,
+     "to": 1.0,
+     "high": 0.3
+    },
+    {
+     "note": "height alone: the lichen patches stand over the skin as a crust (the same field as their colour above)",
+     "perMetre": 42.0,
+     "detail": 5.0,
+     "from": 0.67,
+     "to": 0.69,
+     "high": 1.0
+    },
+    {
+     "note": "height alone: fine pits, many, a few millimetres across",
+     "perMetre": 380.0,
+     "detail": 2.0,
+     "from": 0.64,
+     "to": 0.69,
+     "high": 0.0
+    },
+    {
+     "note": "height alone: a few larger pocks, near a centimetre across",
+     "perMetre": 120.0,
+     "detail": 2.0,
+     "from": 0.7,
+     "to": 0.74,
+     "high": 0.0
     }
-   ]
+   ],
+   "high": 0.6,
+   "highNote": "How high the bare crust stands in the stone's height sheet, 0 the deepest to 1 the highest (the layers below that name `high` cut into it or stand over it). After the view of the nineteenth pass beside T-D (Dec 5, 2026: the built stone smooth, with a sheen in long stripes; the picture's matt, grained and pitted): the stone gets a height sheet, baked by rule from these layers as its colour is, and the page bends the light by it."
   },
   "hookIron": {
    "note": "The mooring post's hook (the hands' ask B (b) of Dec 5, 2026, carried on by the lead's note n3030, point B: beside the landing's picture the built hook read pale in the lantern's own light, the picture's is dark forged iron, rust-brown). It wears the look's surface of the lantern's tin by that name and a colour sheet of its own under its file's name, far darker than the lantern's: black forge scale, dull brown rust in patches, a few paler specks. The builder's starting numbers.",
