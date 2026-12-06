@@ -1443,7 +1443,15 @@
    {
     "name": "gripping roots",
     "count": 5,
-    "material": "hanging-root-curtain",
+    "leanM": [
+     -0.32,
+     0.32
+    ],
+    "bowM": [
+     -0.16,
+     0.16
+    ],
+    "material": "Cracked grey root bark",
     "radiusM": [
      0.036,
      0.05
@@ -1470,6 +1478,14 @@
    {
     "name": "hair roots",
     "count": 10,
+    "leanM": [
+     -0.14,
+     0.14
+    ],
+    "bowM": [
+     -0.03,
+     0.03
+    ],
     "material": "hanging-root-curtain",
     "radiusM": [
      0.01,
@@ -1525,6 +1541,7 @@
     0.55
    ]
   },
+  "take3Note": "Take 3 of these roots, the heart's take 25 (written 3:54 AM MT, Dec 6, 2026, before its bake; why: seen by the builder at full size in the still of take 24 beside S12: the roots round the idol hang plumb, side by side, of one length, as a row of upright strips like a small fence, where S12's roots grip the idol slantwise and cross). leanM: a root's foot stands so far to one side of its top; bowM: it bows so far on its way; both inside the thing's box, from a seed of their own, so that every other number of these roots stays. Taken back by removing the two keys from both kinds. Second form (4:28 AM MT, after the first form's look beside S12: the gripping roots lean and cross, but stand as straight orange laths before the trunk, where S12's are bent and of the tree's own bark): the gripping roots bow more (bowM 0.16) and wear `Cracked grey root bark`, the surface that `world/inventory.json` names for the root that grips the idol (`cracked grey bark with moss on its upper side`; a row `main`'s look holds and no file wore; `hanging-root-curtain` before, the build's own first choice); the hair roots stay as they were.",
   "take2Note": "Take 2 (Dec 4, 2026, after the pair of take 6 beside S12, seen by the builder): the gripping roots read as thin strings at the view's distance. Five of them, 0.07 to 0.10 m thick (an arm's thickness, the lead's note n2620, point 3), and the hair roots half again as thick. The build's own starting numbers."
  },
  "wallGrowth": {

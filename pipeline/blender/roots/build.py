@@ -1726,10 +1726,13 @@ def build_wall_growth():
                     r = r0 * (lerp(G['top01'], 1.0, tt) if j == 0 else lerp(1.0, G['foot01'], min(1.0, sn / total)) * lerp(1.0, G['tip01'], tg))
                     if G.get('swell'): r *= 1 + G['swell']['amp01'] * noise.noise(Vector((sv + 31.7, sn / G['swell']['scaleM'], 4.4)))   # the gate's take 24: a stout root is no even ribbon: it swells and thins along its way, by its own place in the noise (no number is drawn for it; shapes without the key are made as before)
                     lift = r * G['proud01']
-                    a = a0 + drift * min(1.0, sn / total) + noise.noise(Vector((sv, sn / G['windScaleM'], 1.3))) * G['windM'] * min(1.0, sn * 2) + turn * tg * tg
+                    a = a0 + drift * min(1.0, sn / total) + noise.noise(Vector((sv, sn / G['windScaleM'], 1.3))) * G['windM'] * min(1.0, sn * 2) + turn * tg * tg; araw = a
                     if TT and not onfloor: i0 = min(max(j - 1, 0), len(rows) - 1); i1 = min(j, len(rows) - 1); a = max(lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt) + r, min(lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt) - r, a))   # between two edges it keeps within the two walls' lengths
                     elif not onfloor: a = max(lo + r, min(hi - r, a))
                     elif over is not None: a = max(lof - over, min(hif + over, a))
+                    if TT and G.get('sideBow'):                                                                    # the gate's take 26: a root down a narrow wall (a door's jamb) need not stand as a pillar: on its way down it bows to the side away from the door (outM at its foot, by a power of its way) and may wind about that bowed line by room01 of the bow; never nearer the door than before; no number is drawn for it; shapes without the key are made as before
+                        SBk = G['sideBow']; sb = sgn * SBk['outM'] * min(1.0, sn / total) ** SBk['power']; wr = SBk['room01'] * abs(sb)
+                        a = (max(lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt) + r - wr, min(lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt) - r + wr, araw)) if not onfloor else max(lof - (over or 0.0) - wr, min(hif + (over or 0.0) + wr, araw))) + sb
                     kink = abs(noise.noise(Vector((sv, sn / G['kinkScaleM'], 8.8)))) * G['kinkM']
                     if slant: out, y = lerp(p0[0] + lift, p1[0], tt), lerp(p0[1], p1[1], tt) + lift              # slanting down over the inner corner, from the face onto the step
                     elif flat and i == n and not last: out, y = p1[0] + lift * 0.7, p1[1] + lift * 0.7            # round the edge
@@ -1737,6 +1740,7 @@ def build_wall_growth():
                     else: out, y = p0[0] + lift + kink, max(lerp(p0[1], p1[1], tt), p1[1] + lift)
                     if slant and sag: bow = math.sin(math.pi * tt) * sag; out, y = out + (p0[0] + lift - out) * bow, y + (p1[1] + lift - y) * bow   # take 6: bowed (after the choice above, so that a slant without a sag stays as it was: mended in take 8), toward the corner of the face above and the step below, never into either
                     span = ((lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt), lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt)) if TT and not onfloor else (lo, hi) if not onfloor else (lof - over, hif + over) if over is not None else (-1e9, 1e9)) if G.get('forks') else None   # the gate's take 19: how far along the front the stone reaches under this point (a limb that forks off keeps within it)
+                    if span and TT and G.get('sideBow'): span = (span[0] + sb - (wr if sgn < 0 else 0.0), span[1] + sb + (wr if sgn > 0 else 0.0))   # take 26: the limbs of a root that bows follow its bowed line, not the wall it left
                     pts.append([O[0] + Lw[0] * a + Tw[0] * out, y, O[2] + Lw[2] * a + Tw[2] * out]); radii.append(r); way.append((a, out, y, onfloor, span))
                     if onfloor: lies.append((a, out, r))
                 s += seg
@@ -1927,6 +1931,7 @@ def build_cut_vines():
     over = [box_of(s) for s in AREA['solids'] if s is not thing and s['kind'] in K['hangsFromKinds']]; floors = [box_of(s) for s in AREA['solids'] if s['kind'] in K.get('restOnKinds', ('floor',))]   # what a fallen length comes to lie on: the floors, and the kinds the shapes name beside them (an altar)
     inside = lambda b, x, z: b[0][0] <= x <= b[1][0] and b[0][2] <= z <= b[1][2]
     floor_at = lambda x, z: max(b[1][1] for b in floors if inside(b, x, z))
+    rgl = rng_for('cutVines:lean') if any(kd.get('leanM') for kd in K['kinds']) else None                          # the heart's take 25: strands that lean and bow draw from a seed of their own; shapes without the key are made as before
     rng = rng_for('cutVines'); F, S = K['fall'], K['swing']; rest_lo = (lo[0] + F['restInM'], lo[2] + F['restInM']); rest_hi = (hi[0] + F['restBesideM'], hi[2] + F['restOutM'])
     facts = {'strands': 0, 'leaves': 0, 'nodes': 0, 'longestLengthM': 0.0, 'cutOverFloorM': [None, None], 'floorM': None}
     def disc(sh, at, r, sides, up):
@@ -1944,6 +1949,8 @@ def build_cut_vines():
             for i in range(m + 1):
                 t = i / m; y = top - (top - foot) * t; free = min(1.0, (top - y) / K['swayAfterM']); n = lambda a, scale: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / scale, a)))))
                 pts.append((x + free * K['swayM'] * n(1.3, K['swayScaleM']), y, z + free * K['swayDeepM'] * n(6.1, K['swayScaleM']))); radii.append(r0 * lerp(1.0, kind['tip01'], t))
+            if kind.get('leanM'):                                                                          # the heart's take 25: a root that grips a thing does not hang plumb: its foot stands to one side of its top (leanM) and it bows on its way (bowM), inside the thing's box; drawn from a seed of its own, so that every other number stays
+                ln = rgl.uniform(*kind['leanM']); bw = rgl.uniform(*kind['bowM']); pts = [(max(lo[0] + r0, min(hi[0] - r0, p[0] + ln * (i / m - 0.5) + bw * math.sin(math.pi * i / m))), p[1], p[2]) for i, p in enumerate(pts)]
             masks = (rng.uniform(*kind['moss01']), rng.uniform(*kind['wet01']), OPEN[2]); lies = lambda p, out, masks=masks: masks
             leaves = []                                                                                    # each leaf by the point of the strand it grows from: the same leaf in both files
             if L:
