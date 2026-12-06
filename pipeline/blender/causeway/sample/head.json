@@ -664,8 +664,8 @@
    "note": "Starting number."
   },
   "rootBridgeM": {
-   "v": 0.07,
-   "note": "Starting number. Hollows of the stone narrower than twice this are bridged by the roots."
+   "v": 0.12,
+   "note": "Starting number. Hollows of the stone narrower than twice this are bridged by the roots. Since v99 0.12 for the sample head (take 24, Dec 6, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; before: 0.07): a root that came down over the brow band stepped in under the band's lower edge and out again over the brow, and the main root beside the face split there into two that met again beside the eye; `S04` has the near left head's roots hanging from the band to the cheek in one line, clear of the stone where it steps back. Bridging hollows of up to 0.24 m the roots pass the band's lower edge and the brow's corner without a step."
   },
   "rootStepM": {
    "v": 0.035,
@@ -1045,6 +1045,39 @@
    "v": 3.2,
    "note": "Starting number. How hard a root turns back toward its own line round the head."
   },
+  "rootLay": {
+   "v": {
+    "swayShare": [
+     0.4,
+     1.0
+    ],
+    "swayThickShare": 0.4,
+    "swayTurnsShare": [
+     0.6,
+     1.4
+    ],
+    "forkAfter": [
+     0.08,
+     0.12
+    ],
+    "runShare": [
+     0.35,
+     1.0
+    ],
+    "openOver": 0.05,
+    "steerMost": 1.2,
+    "driftKeep": 0.9,
+    "driftAdd": 0.1,
+    "driftWide": 3.0,
+    "driftMost": 1.0,
+    "forkWander": 1.4,
+    "forkThin": 0.9,
+    "forkEndShare": 0.5,
+    "edgeTurn": 0.8,
+    "easeShare": 0.25
+   },
+   "note": "Starting number. How `roots.py` lays a root's line, the values that stood as literals in the script until run `head.v99` (the same values; shown to bake the same bytes). swayShare: a root keeps between these shares of the slow swing (`rootSway`), by its own chance. swayThickShare: a root as thick at the trunk as the third number of `rootSway` or thicker keeps this share of it. swayTurnsShare: between these shares of the swing's turns down the head. forkAfter: a fork by chance comes no sooner than these two shares of the way after its root's own start. runShare: a root runs on over the platform between these shares of the first number of `rootFoot`. openOver: a place the roots leave open holds this share of the head's height above its own top as well. steerMost: the most a root turns back toward its line at one step. driftKeep, driftAdd, driftWide, driftMost: the wander of a root is a slow drift, which keeps this share of itself at each step, takes this share of a new chance of this width, and counts to this much at most. forkWander: a fork wanders this many times as much as its root. forkThin: a root that lets a fork by chance go keeps this share of its thickness. forkEndShare: such a fork ends at this share of its own thickness at the least. edgeTurn: at the edge of what the layout leaves the roots a root loses this share of its way outward. easeShare: at each easing a point of the line takes this share of each neighbour."
+  },
   "rootEase": {
    "v": [24, 6, 0.08],
    "note": "Starting number. How a root's line is eased once it is laid: how often its line is eased (each time a point takes a quarter of each neighbour), how often its thickness, and how far at most, in metres, a point of the eased line that has sunk under its own seat is lifted back onto the stone's skin (0: not lifted). Until Dec 6, 2026 the first two stood in roots.py as literals. Take 22 (Dec 6, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault beside the approved picture): 24 times and 0.08 m, so that a root runs in long curves and bridges the band's lower edge and the brow's corner, where it bent sharply; S04 has the near left head's roots in long curves (before: [2, 6, 0.0])."
@@ -1068,6 +1101,10 @@
   "variantRootOpenLead": {
    "v": 0.0,
    "note": "Starting number. What every other head has in the place of `rootOpenLead`: none, as it was baked, so that its files stay as they are until its roots are held beside the picture with the sample head's."
+  },
+  "variantRootBridgeM": {
+   "v": 0.07,
+   "note": "Starting number. Take 24 (Dec 6, 2026). What every other head (upright or fallen) has in the place of `rootBridgeM`: the bridging its roots were baked with, so that its files stay byte for byte as they are until its roots are held beside the picture with the sample head's value, head by head."
   },
   "variantRootLists": {
    "v": {

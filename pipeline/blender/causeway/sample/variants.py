@@ -160,6 +160,8 @@ def variant(data, seed, name, place=None, roots=None):
         n["rootEase"]["v"] = list(v("variantRootEase"))
         n["rootThickFrom"]["v"] = list(v("variantRootThickFrom"))
         n["rootOpenLead"]["v"] = v("variantRootOpenLead")
+    if "variantRootBridgeM" in n:  # and the width of the hollows they bridge
+        n["rootBridgeM"]["v"] = v("variantRootBridgeM")
     if place is not None:
         share = v("variantTrunkEach")[place]
         tk = n["trunk"]["v"]  # its fourth number is how high it stands over the crown, its fifth its lean at the top: both by the same share, so its slope stays
