@@ -234,10 +234,35 @@ def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=
     box(sh, f, nu=nu, nv=nv, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), moss=moss, dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin, end_sh=ends_of(sh),
         inside=tuple((Vector(f(0.5, 0.5, 1)) + Vector(f(0.5, 0.5, 0))) / 2) if whole else None)
 
+def deck_litter(s, part, boards, K):
+    """Dead leaves on the boards of this unit's decks (LOOK: the deck is strewn; the lead's note n3044 of Dec 5, 2026: "planks too clean"; the look builder,
+    6:28 PM MT that day: what the deck still lacks beside LOOK is litter). Each leaf lies whole on the top of one board as that board is laid (its lift, its
+    sag, its tilt), and they gather in drifts. From a stream of their own: no board changes by them. They stop nobody and are no solid of the layout."""
+    lsh = shape(part, slug(K['material'])); rl = rng_for(s['name'] + ':litter'); up = Vector((0, 1, 0)); col = tuple(K['mask']); n = 0
+    for at, pax, paz, L, pw, sag, tilt, ends, jag in boards:
+        for _ in range(round(K['perSquareM'] * L * pw)):
+            ln = rl.uniform(*K['pieceM']); wd = ln * rl.uniform(*K['widthOfLength']); t = rl.uniform(0, 2 * math.pi); curl = rl.uniform(0, K['curlM']); over = rl.uniform(*K['overBoardM'])
+            x = rl.random(); z = rl.random() - 0.5; keep = rl.random()
+            lo = -L / 2 + K['fromEndM'] + 1.75 * jag[0] - ends[0] + ln / 2; hi = L / 2 - K['fromEndM'] - 1.75 * jag[1] + ends[1] - ln / 2
+            if hi <= lo or pw <= ln: continue
+            x = lo + (hi - lo) * x; z = z * (pw - ln); p = at + pax * x + paz * z
+            d = clamp(0.5 + 0.9 * fbm(p.x / K['driftM'], 0.0, p.z / K['driftM']))
+            if keep > K['thin01'] + (1 - K['thin01']) * d ** K['driftPower']: continue
+            du = (math.cos(t) * ln / 2, math.sin(t) * ln / 2); dv = (-math.sin(t) * wd / 2, math.cos(t) * wd / 2)
+            def on(ku, kv, c):
+                xx = x + ku * du[0] + kv * dv[0]; zz = z + ku * du[1] + kv * dv[1]; u = xx / L + 0.5
+                return at + pax * xx + paz * zz + up * (-sag * (1 - (2 * u - 1) ** 2) + tilt[0] * xx + tilt[1] * zz + over + curl * c)
+            # a leaf: pointed at both ends, widest before its middle, its rim curled up a little; a fan of four triangles round its stalk end (as the hall of roots' leaves)
+            V = [on(ku, kv, c) for ku, kv, c in ((-1, 0, 0), (-0.25, 1, 1), (0.45, 0.7, 1), (1, 0, 0.5), (0.45, -0.7, 1), (-0.25, -1, 1))]
+            F = [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]]
+            if (V[1] - V[0]).cross(V[2] - V[0]).y < 0: F = [f[::-1] for f in F]
+            lsh.tris([tuple(v) for v in V], F, [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)], [col] * 6); n += 1
+    print('DECK LITTER', part, 'leaves', n, 'boards', len(boards))
+
 def deck(s, part, rng, break_at=None):
     D = SH['deck']; sh = planks(part)
     c, ax, az = frame_of(s); w, _, length = s['size']
-    top = Vector((c.x, DECK_Y, c.z)); rb = rng_for(s['name'] + ':ends')
+    top = Vector((c.x, DECK_Y, c.z)); rb = rng_for(s['name'] + ':ends'); boards = []
     z = -length / 2
     while z < length / 2 - 0.05:
         pw = min(rng.uniform(*D['plankWidthM']), length / 2 - z)
@@ -259,9 +284,13 @@ def deck(s, part, rng, break_at=None):
         jag = [rb.uniform(*D['brokenEndM']) if rb.random() < D['brokenEndShare'] else 0.0 for _ in (0, 1)]
         if keep:
             L = w + ends[0] + ends[1]
-            plank(sh, mid + pax * ((ends[1] - ends[0]) / 2) + Vector((0, lift, 0)), pax, paz, L, pw, D['plankThickM'] * rng.uniform(0.85, 1.2), rng,
-                  sag=D['sagM'] * rng.random(), tilt=tilt, ends=(min(ends[0], 0), min(ends[1], 0)), jag=jag, top_skin=D['topSkin'], nu=D['topCuts'][0], nv=D['topCuts'][1])
+            # The same draws in the same order as before the litter came (thickness, then sag), so that no board changes.
+            thick_ = D['plankThickM'] * rng.uniform(0.85, 1.2); sag_ = D['sagM'] * rng.random(); at_ = mid + pax * ((ends[1] - ends[0]) / 2) + Vector((0, lift, 0)); ends_ = (min(ends[0], 0), min(ends[1], 0))
+            plank(sh, at_, pax, paz, L, pw, thick_, rng,
+                  sag=sag_, tilt=tilt, ends=ends_, jag=jag, top_skin=D['topSkin'], nu=D['topCuts'][0], nv=D['topCuts'][1])
+            boards.append((at_, pax, paz, L, pw, sag_, tilt, ends_, jag))
         z += pw + rng.uniform(*D['gapM'])
+    if D.get('litter') and part.startswith(UNIT + '.'): deck_litter(s, part, boards, D['litter'])
     # What carries the boards: two long beams, and at every pair of posts a beam across.
     under = top - Vector((0, D['plankThickM'], 0))
     sw, sd = D['stringer']; cw, cd = D['crossBeam']
