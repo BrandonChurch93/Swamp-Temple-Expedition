@@ -554,9 +554,9 @@
     "wornScaleM": 0.14,
     "pitFrom01": 0.25,
     "out": {
-     "faceTurn01": 0.6,
-     "faceTurnNote": "Take 23 (Dec 6, 2026; the page's still of take 22 beside S09, held near: `mine shows its profile, the nose at its far edge, where S09's face is turned three quarters to the viewer`): the face's own plane is turned, not only pushed along the wall: the side of the face away from the judged view stands farther out by this share at the head's edge, the near side less (`turn01` gives the way); `M` 0.31 to 0.232, so that the far side, which now stands out the farthest, keeps under `leavesM`. NOT YET BAKED when written.",
-     "M": 0.232,
+     "faceTurn01": 0.8,
+     "faceTurnNote": "Take 23 (Dec 6, 2026; the page's still of take 22 beside S09, held near: `mine shows its profile, the nose at its far edge, where S09's face is turned three quarters to the viewer`): the face's own plane is turned, not only pushed along the wall: the side of the face away from the judged view stands farther out by this share at the head's edge, the near side less (`turn01` gives the way). `M` stays 0.31: the nose, at the face's middle, is what stands out the farthest, and the turn does not move the middle. NOT YET BAKED when written.",
+     "M": 0.31,
      "riseM": 0.12,
      "note": "Take 5 (the lead's note n2930, point 3): the near head stands out of its 0.35 m box toward the room, as S09's heads stand out of the wall as whole heads: its face comes forward by `M` at its brow and crown, by eye beside S09, and its sides fall back to the wall (`full01`: how soon inside the outline the whole of `M` is reached). It leaves its box only over the walker: nothing of it below `units.flooded.build.leavesOverEyeM` over his eye (world/layout.json: `eye_height_m` over the area's `floor_y`) stands out of the box, so the ledge keeps its clear width (`ledge.clear_past_right_wall_heads_m`) at every height a walker has. From there up it leans out over `riseM`.",
      "full01": 2.2
