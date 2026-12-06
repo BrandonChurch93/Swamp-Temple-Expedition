@@ -1,0 +1,57 @@
+Take 115 of the boardwalk's bake: the crossing's pale roots
+===========================================================
+
+RUN TWICE, LAID, SEEN. Written Dec 6, 2026, 10:58 AM MT, by the clock. Nothing here is called finished: his eye judges.
+
+Asked by: the lead's note n3045 (take the worst fault you can see in your part beside its approved picture, mend it, and go on to the next).
+Held by: the lead's notes n2610 point 4 (what is drawn is raised to within a hand's depth of the surface; no solid of `world/layout.json`
+moves), n2620 point 1 (the crowns of the pale roots break the water by 0.03 to 0.06 m, their sides under it, dark and wet at the waterline),
+n2660 point 2 and n2940 point 3 (the plank and the pale roots are judged in the walker's view at the crossing, the page at the film tier from
+his eyes, beside S03, not in `crossing.test`, which stays as it is).
+
+What was seen (the head `683b5761` of `agent/scenes-near-logrun`, the film tier, 1360x765, unmarked):
+- The walker's first frame at the preset `crossing` beside S03: the roots a thin band of long straight pale lines side by side (by the layout the solid's middle lies 6.4 m before him).
+- A working still from nearer (never a judged one): the walker at the preset `crossing` waded straight on for 310 ticks of the walk, his head
+  12 degrees down (STATED: at `walk.wadeSpeedMps` 0.7 that is 3.6 m; the page's record gives no place of his feet). There the roots read as
+  seven long straight grey slats side by side with thin white twigs on them, a raft. S03 has a few thick pale roots that bow in long
+  curves, fork, and go down into the water.
+
+What changes (`build.py`, `pale_roots`; `shapes.json`, `paleRoots.byUnit.crossing` and `byUnitNote`):
+- `byUnit`: a unit's own numbers over the common ones. The landing's roots keep the common numbers; their file comes out of both runs the
+  same, byte for byte, as the one laid (the bake's own compare: `laid:SAME landing-pale-roots-under-the-surface-beside-the-dock.glb`).
+- For the crossing: 4 long roots (before 7), half thickness 0.05 to 0.085 m where they start (before 0.035 to 0.06), tips 0.18 of that
+  (before 0.3), lengths 0.5 to 0.9 of the solid's (before 0.7 to 0.98), more aslant (skew 0.3, before 0.18), 2 or 3 forks each, longer
+  (0.2 to 0.45 of the solid's length) and thinner (0.55 of the root where they leave it); 40 cuts along, 10 sides.
+- `softHold`: across the solid and in its height a point nears the solid's side and never lies along it (before, a root that met the side
+  was cut off straight there and lay flat). Along the solid it is held as before.
+- `sway`: each root bows aside (0.18 to 0.32 m, 0.8 to 1.4 turns along its length) and dips and rises (0.04 to 0.09 m, 1 to 2 turns), each by
+  its own draw; a short root bows less.
+- Second run, `start`: a long root begins thinner (0.35 of its girth) and lower (0.25 m, as far as the solid lets it) and comes up to its
+  girth and height within 0.18 of its length. The first run's thick roots began with a blunt cut end on the water.
+Every point still lies inside the layout's solid before the thing is lifted into sight. No solid moves and none is added. The sunken plank is
+not changed: from nearer it reads as a mossed board of the deck's wood.
+
+Runs: first, the script at `4f81f22d`, baked 10:40:12 to 10:40:36 AM MT, exit 0; second, the script at `81eb64ec`, baked 10:49:36 to
+10:50:00 AM MT, exit 0. In both, against the files laid on `agent/scenes-near-logrun`, only
+`crossing-pale-roots-under-the-surface-on-the-path.glb` differs, besides the files that always differ and are never laid (the canopy's, the
+crossing's trunks, the tables, the cut curtain's).
+
+The file of the second run, MEASURED by code (`out/work/near/scratch/roots_measure.py`; nothing drawn on a picture): 8,200 triangles,
+555,996 bytes, sha256 `9f1700b338808da7d3653c2cf23d8fd7815440b59514707b8e051f42ef0adbd1` (before: 6,224 triangles, 431,128 bytes). Its
+highest point 0.0302 m over the water (before 0.0302), its lowest 0.2193 m under it (before 0.2062); no point lies off the solid in plan
+(the farthest 0.0 m; before 0.0); along the solid -1.988 to 1.987 m of its 4.0, across it -0.587 to 0.529 m of its 1.2; 0.034 of its
+points lie over the water (before 0.009). Laid on `agent/scenes-near-logrun` with its row; `npm run parts` 0; the tests of
+`src/scenes/crossing` pass (2 files, 12 tests), with the two that hold a sunk thing (the middle of its foot on its solid; its top over the
+water by 0.03 to 0.06 m, its sides under, dark at the waterline and not to its foot).
+
+Seen (10:57 AM MT, unmarked, the head's frames before and the second run's after, one over the other):
+- From nearer: the raft is gone. One thick root comes up out of the water at the left, bows and runs on in a long curve, thinner roots leave
+  it and cross it, pale twigs curl at the right; between them open water. It reads as roots at the surface.
+- The walker's first frame: in the place of the band of straight lines, a few thin bowed lines that cross one another, quieter.
+- Faults that stay: where the thick root comes up it shows a kink; under the water
+  the roots read glassy and grey, where S03's are cream and clear to the eye (what the water takes is the look's); S03 is drawn from 2.37 m
+  over the water and the walker's eyes stand 0.65 m over it, so he never sees them as steeply as the picture does; S03's roots lie
+  spread in the near water under the eye, ours stay inside the layout's solid, 1.2 m deep.
+
+Pairs (copies under `out/work/near/mail/`, never committed): `crossing-walker-nearer-S03-and-take-115-film.jpg`,
+`crossing-walkers-first-frame-S03-and-take-115-film.jpg`, `crossing-walker-nearer-before-and-take-115-film.jpg`.
