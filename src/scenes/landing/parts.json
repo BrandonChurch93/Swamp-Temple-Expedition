@@ -278,7 +278,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "6b46168b",
+          "commit": "5f54258e12e18f5b462819c1670df57077192f5e",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -297,7 +297,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "6b46168b",
+          "commit": "5f54258e12e18f5b462819c1670df57077192f5e",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -316,7 +316,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "6b46168b",
+          "commit": "5f54258e12e18f5b462819c1670df57077192f5e",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -335,7 +335,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "6b46168b",
+          "commit": "5f54258e12e18f5b462819c1670df57077192f5e",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -354,7 +354,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "6b46168b",
+          "commit": "5f54258e12e18f5b462819c1670df57077192f5e",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -373,7 +373,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "6b46168b",
+          "commit": "5f54258e12e18f5b462819c1670df57077192f5e",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -392,7 +392,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "6b46168b",
+          "commit": "5f54258e12e18f5b462819c1670df57077192f5e",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
