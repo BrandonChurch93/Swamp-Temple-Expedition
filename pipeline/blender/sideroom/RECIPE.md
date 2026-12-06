@@ -20,33 +20,33 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
-| Side passage step up 1 | `side-passage-step-up-1.glb` | 130 |
-| Side passage step up 2 | `side-passage-step-up-2.glb` | 206 |
-| Side passage step up 3 | `side-passage-step-up-3.glb` | 152 |
-| Side passage step up 4 | `side-passage-step-up-4.glb` | 282 |
-| Side passage step up 5 | `side-passage-step-up-5.glb` | 174 |
-| Side passage step up 6 | `side-passage-step-up-6.glb` | 320 |
-| Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 236 |
-| Side passage landing | `side-passage-landing.glb` | 124 |
-| Side passage wall, north | `side-passage-wall-north.glb` | 4,863 |
-| Side passage wall, south | `side-passage-wall-south.glb` | 4,173 |
-| Side passage roof | `side-passage-roof.glb` | 774 |
-| Cell floor | `cell-floor.glb` | 1,170 |
-| Cell back wall | `cell-back-wall.glb` | 4,588 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 5,010 |
-| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 3,023 |
-| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 444 |
-| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 820 |
-| Cell roof, main | `cell-roof-main.glb` | 796 |
-| Cell roof, edge | `cell-roof-edge.glb` | 220 |
-| Raised slab | `raised-slab.glb` | 1,286 |
-| Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
+| Side passage step up 1 | `side-passage-step-up-1.glb` | 254 |
+| Side passage step up 2 | `side-passage-step-up-2.glb` | 456 |
+| Side passage step up 3 | `side-passage-step-up-3.glb` | 356 |
+| Side passage step up 4 | `side-passage-step-up-4.glb` | 640 |
+| Side passage step up 5 | `side-passage-step-up-5.glb` | 458 |
+| Side passage step up 6 | `side-passage-step-up-6.glb` | 716 |
+| Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 428 |
+| Side passage landing | `side-passage-landing.glb` | 214 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 6,747 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 5,935 |
+| Side passage roof | `side-passage-roof.glb` | 1,496 |
+| Cell floor | `cell-floor.glb` | 2,402 |
+| Cell back wall | `cell-back-wall.glb` | 6,638 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 6,821 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 4,737 |
+| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 752 |
+| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 2,116 |
+| Cell roof, main | `cell-roof-main.glb` | 1,668 |
+| Cell roof, edge | `cell-roof-edge.glb` | 476 |
+| Raised slab | `raised-slab.glb` | 1,532 |
+| Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
 | Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 32,280 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 24's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 25's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -343,3 +343,15 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The skeleton's sleeves and trouser legs (`folds.creases`): rows of sharp valleys that wind round each limb, each running only part of the way round, deeper near the elbow and the knee; a ring every `stepM` and `sides` points round, so that a valley has points to stand on. The cloth is only drawn in: nothing stands farther out than in take 23. The smaller set keeps the soft folds alone. In the working look the limbs read as crumpled cloth; the first numbers read as a row of soft rings and were changed.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 66,809 triangles and 3,618,448 bytes, the smaller set 28,200 triangles and 1,734,072 bytes.
+
+## Take 25 (Dec 5, 2026, 10:00 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `32ce0e26`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026 (the worst fault of my part beside its picture), for the gaps of the still of take 23 and of the working look of take 24 beside S11: `the walls are pale pillows with wide dark joints where S11's are flat close-set blocks`; `the lantern is a small pale can where S11's is a storm lantern with a frame`; `the hat is dark where S11's is the cloth of his jacket`; `his limbs are stuffed sausages with sharp corners at the elbow and the knee, where S11's cloth hangs empty on the bone`.
+- The stone of the walls, the floor and the roof: the joints between blocks narrower and the blocks' edges sharper (`jointM` 0.007 to 0.02, `edgeM` 0.005 to 0.014), and in the full set a fine grain on the faces (`fineM` 0.006 at `fineScaleM` 0.2, on cells of `cellM` 0.14). Nothing stands farther out than `units.sideroom.build.proudM`.
+- The lantern (`frame`): two side tubes from its foot to its cap and a wire handle fallen to one side, in the look's rusted tin, within its thing's box. It reads as a storm lantern in the working look; it is small in the judged view.
+- The hat wears the look's `khaki-cloth` in the place of the dark leather. Two lines read against each other and both are named: this recipe's take 11 (`the hat in the look's dark leather`, the builder's own choice then) and the look's own note on `khaki-cloth` (`the explorer's jacket and trousers, the hat and the bedroll`). The look's line holds (the look is the surfaces' owner; S11's hat is of his jacket's cloth).
+- His sleeves and trouser legs (`folds.limp`): the cloth's line is eased round each bend over `roundM` 0.05 to either side; where a limb lies level its cloth is `flat01` 0.6 as deep as its radius and `wide01` 1.2 as wide, and hangs `hangM` 0.006 under its line; a limb that stands upright stays round. The soft swell is calmer (`amp01` 0.16 to 0.07) and the sharp folds finer and fewer at the joints (`creases.sharp` 4 to 6, `creases.bunch` 1.2 to 0.9; `creases.M` stays 0.012).
+- What the working look still shows beside S11, in plain words: his limbs are still smooth tubes, only flatter; his jacket is a closed padded suit with a window on the ribs where S11's is an open jacket with lapels, pockets and buttons hanging off the shoulders; the skull is smooth.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 23 files new, 2 the same bytes (MEASURED). 25 files. The full set 83,052 triangles and 4,317,028 bytes, the smaller set 28,349 triangles and 1,740,844 bytes.
