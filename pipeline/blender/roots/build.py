@@ -147,7 +147,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         return (max(0.0, min(1.0, moss)), max(0.0, min(1.0, wet)), max(0.0, 1.0 - M['shut01'] * edge - (NR['pitShut01'] * PIT.get(tuple(q), 0.0) if close else 0.0)))
     def along(axis, a):
         if deep is not None and axis == deep[0] and a != deep[0]: return sorted([deep[1] * h[axis], deep[1] * (h[axis] - r), -deep[1] * h[axis]])
-        t = ticks(h[axis], r, TIER.get('cellM', ST['cellM']) * (NR['cell01'] if close else of.get('cell01', 1.0)))   # `cell01` in a row's `of` (take 29 of the flooded room): finer cells on that kind of stone, so that the masks' runs and stains and the maker's tone, which stand at the cells' corners, draw finer than a stone
+        t = ticks(h[axis], r, TIER.get('cellM', ST['cellM']) * (NR['cell01'] if close else of.get('cell01', 1.0) if TIER.get('fineCells', True) else 1.0))   # `cell01` in a row's `of` (take 29 of the flooded room): finer cells on that kind of stone, so that the masks' runs and stains and the maker's tone, which stand at the cells' corners, draw finer than a stone; a tier that sets `fineCells` false (a smaller set) keeps its own cells
         if carve and axis != carve['axis']:   # finer where the rings lie, and the same on every face that shares the edge
             reach = carve['rings'] * carve['pitchM']; a0 = max(-(h[axis] - r), carve['centre'][axis] - reach - c[axis]); a1 = min(h[axis] - r, carve['centre'][axis] + reach - c[axis])
             if a1 > a0:

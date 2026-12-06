@@ -474,13 +474,14 @@
   },
   "faceNormals": 50,
   "faceNormalsNote": "Take 25 (Dec 6, 2026): as the side room's take 29 (pipeline/blender/sideroom/shapes.json, `stone.faceNormalsNote`): a laid stone's corners take the way their largest faces look, so that a flat face is shaded flat up to its worn edge. No point moves and no triangle is added.",
-  "facesTake29Note": "Take 29 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 28 beside S09: `the side walls' stones are clean and smooth as cut clay where S09's are rough hewn, stained and mossed in their joints`): the masks (moss, wet, the runs and stains down a wall) and the maker's tone stand at the corners of a face's cells and run evenly between them; with cells of 0.3 m a run of 0.35 m across could not draw. The left wall's three parts and the right wall take cells of 0.4 of the tier's (`of.cell01`, a new optional key of the stone script's `block`; 0.12 m at the film tier), and the tone's mottle is stronger (`tone.M` 0.2 to 0.3). No stone moves: no draw of a stone's numbers is added or dropped. To take it back: remove `cell01` from the four rows."
+  "facesTake29Note": "Take 29 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 28 beside S09: `the side walls' stones are clean and smooth as cut clay where S09's are rough hewn, stained and mossed in their joints`): the masks (moss, wet, the runs and stains down a wall) and the maker's tone stand at the corners of a face's cells and run evenly between them; with cells of 0.3 m a run of 0.35 m across could not draw. The left wall's three parts and the right wall take cells of 0.4 of the tier's (`of.cell01`, a new optional key of the stone script's `block`; 0.12 m at the film tier; the rough set keeps its own cells, `tiers.rough.fineCells` false, so that it grows no heavier), and the tone's mottle is stronger (`tone.M` 0.2 to 0.3). No stone moves: no draw of a stone's numbers is added or dropped. To take it back: remove `cell01` from the four rows."
  },
  "fullTier": "film",
  "tiers": {
   "rough": {
    "folder": "rough",
-   "cellM": 0.8
+   "cellM": 0.8,
+   "fineCells": false
   },
   "film": {
    "cellM": 0.3
