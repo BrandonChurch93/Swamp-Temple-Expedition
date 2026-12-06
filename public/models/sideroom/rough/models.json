@@ -33,9 +33,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 3538,
-   "bytes": 216260,
-   "sha256": "e6de1fc838b220ffc0c13b7dc1e062becdf0b9881c406676ad0fc79eae805ff8"
+   "triangles": 3559,
+   "bytes": 217228,
+   "sha256": "2307801a01402f919e526a19868c9a829c9a8554a7de2501f6776bd898e10342"
   },
   {
    "part": "sideroom.cell-floor",
@@ -43,9 +43,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 686,
-   "bytes": 43472,
-   "sha256": "703fb518c5d73c33d920d0be047516b49b264a81a4fc1caead40531bca615107"
+   "triangles": 1052,
+   "bytes": 62812,
+   "sha256": "ea6d13a5a8d53c738588578002566f03cf808384ec1cadc7ab355f58d9795166"
   },
   {
    "part": "sideroom.cell-roof-edge",
@@ -77,7 +77,7 @@
    ],
    "triangles": 3227,
    "bytes": 211472,
-   "sha256": "63f7a9ab3db9ba0e87cf49ed3cf0e4e48717f39d6c90f950730333ffa79269ff"
+   "sha256": "80f1f3a18cd9a897e76efbd055b8518958e3d248eb3a56bb2802a34955165570"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -85,9 +85,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2799,
-   "bytes": 169048,
-   "sha256": "da2bb9b05171eb84aa0d76fc80b07d5f33572a72ddb235d338c6e8487d9740ac"
+   "triangles": 2820,
+   "bytes": 170012,
+   "sha256": "f6b1b4cc89c929edbc2712cbb01b2001fba3fc0b648010a992e305210c78c8bc"
   },
   {
    "part": "sideroom.jamb-left-of-the-camera",
@@ -95,9 +95,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 372,
-   "bytes": 23136,
-   "sha256": "8c4e2f4fcbb14744044954e308aa0cf3329795048568e7018b1d4a14fc3d4288"
+   "triangles": 468,
+   "bytes": 27296,
+   "sha256": "32cc733d6bb0bc983155b2f089cf5f4ed885aa4d43959852da582399aaa756fe"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -105,9 +105,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 444,
-   "bytes": 26256,
-   "sha256": "f19a28ff09bb68c85d9170b957cc3551fc01d334df22b2e4083f086e32d38b5d"
+   "triangles": 906,
+   "bytes": 45384,
+   "sha256": "fa9404e73e8c1547164e9c7c0f1e6d0ee35315df1054652536b9ab0b6a1dc33a"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -158,9 +158,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 78,
-   "bytes": 7016,
-   "sha256": "25ece6877d719c285bb9260bbdc3e8ef7f235b5eab14bae99d66f1b28ef83011"
+   "triangles": 140,
+   "bytes": 9804,
+   "sha256": "7ab46c71f3352a3d8292d32342ed4f29a8e2101433310bec0929193cc7d4dfdc"
   },
   {
    "part": "sideroom.side-passage-roof",
@@ -238,9 +238,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 4443,
-   "bytes": 233668,
-   "sha256": "554a4cbb0c835ffbc07617c50fcf20e177b323b484effdd8ba682a1d30826192"
+   "triangles": 4797,
+   "bytes": 249736,
+   "sha256": "5e8b2e824073ccef8734faede5cd0a782d6ec43f4d06c5cec11d8e3d76d37f31"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -248,9 +248,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 3729,
-   "bytes": 194552,
-   "sha256": "b8cb2f0124aed0d44f23eb7bf3b66b1e51bc0b57744eeac54715732b40782954"
+   "triangles": 4105,
+   "bytes": 211540,
+   "sha256": "87756ae53fd4d19aabe71f4578944e1b380581cabb655da71db576ce462e672c"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -260,22 +260,22 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 4934,
-   "bytes": 303148,
-   "sha256": "1f1e934441aad1efeb9ea86777a2cd2d5d4138cc3bd8a57afbaeb749e66fe2f6"
+   "triangles": 4960,
+   "bytes": 304704,
+   "sha256": "10ae198ddeaacb2c2019cd51f10736f4c16ad949276bd09bd6c4b73e5e59831c"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 28349,
+ "triangles": 30133,
  "dressing": [],
  "stone": {
   "solids": 19,
-  "blocks": 221,
+  "blocks": 224,
   "leftOpen": [
    "Opening in the cell roof"
   ],
-  "paving": 37,
+  "paving": 40,
   "things": {
    "slab": 1,
    "lantern": {
@@ -308,9 +308,9 @@
     "cuts": 12
    },
    "cage": {
-    "hole": 14,
+    "hole": 16,
     "ribs": 20,
-    "backBones": 8
+    "backBones": 9
    },
    "jacketFront": {
     "pieces": 10

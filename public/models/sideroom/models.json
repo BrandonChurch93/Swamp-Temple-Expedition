@@ -33,9 +33,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 6638,
-   "bytes": 355776,
-   "sha256": "c9e2525e5b02809158532e4815cb86ec176f32d4897098183d962d8abc65fbba"
+   "triangles": 6659,
+   "bytes": 356744,
+   "sha256": "83fd66cd5e0995fb32020dff560ceb09754668929765b51cd375a54adff0f769"
   },
   {
    "part": "sideroom.cell-floor",
@@ -43,9 +43,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2402,
-   "bytes": 117288,
-   "sha256": "abf8efeea1d7410986f8a5e3f9a4f5c703ac9a95212662140ed701af1376aca2"
+   "triangles": 4892,
+   "bytes": 218084,
+   "sha256": "bee63c38c35868fdb4ad1d49f88025ea006d59d4e2e7c0a8886956660bc9c857"
   },
   {
    "part": "sideroom.cell-roof-edge",
@@ -76,8 +76,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 6821,
-   "bytes": 470960,
-   "sha256": "3a6f16af05dd6254ebe0f666c4aedef8affc3c4db8df32619957f23b70f4866d"
+   "bytes": 470956,
+   "sha256": "e23e2fe2c3be174d06c891db71c4f99dc49bf76b56c84340f081a7688ecbf0fa"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -85,9 +85,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 4737,
-   "bytes": 256280,
-   "sha256": "99ade296d677383834f1d06ab697de0448e610c8ce690a0ccc18fb1fbe8e06c9"
+   "triangles": 4758,
+   "bytes": 257244,
+   "sha256": "f10cfb82364f6427e6976e5188123cd6be9dafb3354c405fc7d166de8a281c66"
   },
   {
    "part": "sideroom.jamb-left-of-the-camera",
@@ -95,9 +95,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 752,
-   "bytes": 39196,
-   "sha256": "f068f709665dac4a22b91a3f78de9f815e04efa75e02457aedfcbca6a9557ac2"
+   "triangles": 3320,
+   "bytes": 137048,
+   "sha256": "34f0917542cc12c5c285ad2cab6de107b06ff12b908419a64cb941ef034d3646"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -105,9 +105,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2116,
-   "bytes": 92980,
-   "sha256": "20cc1b7200bfc478f4c33b99d5990ecc8f5ad1c333102519cb854dbf3febd452"
+   "triangles": 11596,
+   "bytes": 437760,
+   "sha256": "38a160a4c001b3cb409334fdffb4b9cd3e8b93ef876a2bef65712c47b6f17d09"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -158,9 +158,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 214,
-   "bytes": 12996,
-   "sha256": "8fb3d961013656738a8cf2d21e704535b3ec8b97adef2cbad76e8b38e2ff072b"
+   "triangles": 966,
+   "bytes": 42604,
+   "sha256": "e2a7e10536d7849b51403325f9c39f350e7d7fb925904bc6369766966283d5db"
   },
   {
    "part": "sideroom.side-passage-roof",
@@ -238,9 +238,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6747,
-   "bytes": 335864,
-   "sha256": "a8d6315441862b347e475f3b11f98efbc827adc0f4795fa8f308df2f1b26e85d"
+   "triangles": 11473,
+   "bytes": 526956,
+   "sha256": "7e308a7b8d03aced27c13a10a0215c6fd2fbeba6234797367b86fe8156ac3d5b"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -248,9 +248,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 5935,
-   "bytes": 291568,
-   "sha256": "45ab253b05bc456d4b8db4d443a6663ce5d24b73ba04441097ca0849d8428e47"
+   "triangles": 11195,
+   "bytes": 500148,
+   "sha256": "ee912d90265d988c2ceefd5bf830506ca8748ed99d3a8815d88a1d689657d6cf"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -260,22 +260,22 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 32280,
-   "bytes": 1525284,
-   "sha256": "502260b503ef47b4af8d932149f4f1438584f08de60bd0555d597e9dbae75af2"
+   "triangles": 32172,
+   "bytes": 1522676,
+   "sha256": "57803371cbf0baeb490f55f8c949ec362f33ddd4a1fe60f8ab38b9c900ed76fe"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 83052,
+ "triangles": 108262,
  "dressing": [],
  "stone": {
   "solids": 19,
-  "blocks": 221,
+  "blocks": 224,
   "leftOpen": [
    "Opening in the cell roof"
   ],
-  "paving": 37,
+  "paving": 40,
   "things": {
    "slab": 1,
    "lantern": {
@@ -308,9 +308,9 @@
     "cuts": 40
    },
    "cage": {
-    "hole": 138,
+    "hole": 216,
     "ribs": 20,
-    "backBones": 8
+    "backBones": 9
    },
    "jacketFront": {
     "pieces": 10

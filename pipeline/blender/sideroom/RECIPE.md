@@ -27,26 +27,26 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage step up 5 | `side-passage-step-up-5.glb` | 458 |
 | Side passage step up 6 | `side-passage-step-up-6.glb` | 716 |
 | Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 428 |
-| Side passage landing | `side-passage-landing.glb` | 214 |
-| Side passage wall, north | `side-passage-wall-north.glb` | 6,747 |
-| Side passage wall, south | `side-passage-wall-south.glb` | 5,935 |
+| Side passage landing | `side-passage-landing.glb` | 966 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 11,473 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 11,195 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
-| Cell floor | `cell-floor.glb` | 2,402 |
-| Cell back wall | `cell-back-wall.glb` | 6,638 |
+| Cell floor | `cell-floor.glb` | 4,892 |
+| Cell back wall | `cell-back-wall.glb` | 6,659 |
 | Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 6,821 |
-| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 4,737 |
-| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 752 |
-| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 2,116 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 4,758 |
+| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 3,320 |
+| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 11,596 |
 | Cell roof, main | `cell-roof-main.glb` | 1,668 |
 | Cell roof, edge | `cell-roof-edge.glb` | 476 |
 | Raised slab | `raised-slab.glb` | 1,532 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 32,280 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 32,172 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 26's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 27's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -368,3 +368,14 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - What the working look still shows beside S11, in plain words: the cloth lies broad and limp now but is smooth, with few folds, where S11's is wrinkled; the jacket does not hang open off his shoulders; the skull is smooth.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 83,052 triangles and 4,317,032 bytes, the smaller set 28,349 triangles and 1,740,844 bytes.
+
+## Take 27 (Dec 5, 2026, 12:49 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `c06b9108`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for the gaps of the page's still of take 26 beside S11 (`the passage's walls and jambs fill near half of the frame from half a metre off, and mine are smooth as soap, where S11's are hewn, pitted stone`; `the cell's floor is of whole flat slabs where S11's is of broken flags`; `his cloth is closed over him, where S11's jacket hangs open`).
+- Near stones (`near`, a new optional key in `of` of a row of `stone.faces`, read in `pipeline/blender/roots/build.py`): a stone that lies within `withinM` of the eye of a camera of the area in world/layout.json is cut in finer cells (`cell01`) and takes a hewn skin (`hewnM` 0.009) with pits (`pitM` 0.013; a pit darkens the look's blue mask). Always inward: no stone leaves its box and no way is narrower. On the passage's two walls and the two jambs within 1.1 m, on the landing and the cell's floor within 1.9 m. The first numbers (0.004 and 0.009) showed nothing in the working look. Still wrong beside S11: broad dents and a few pits on stones that still shade smooth, where S11's are rough over their whole face.
+- The cell's floor (a new row `^Cell floor`): two in five of its flags lie cracked in two, off their middle, across their longer way (`crackShare01` 0.4, `crackAt01` [0.3, 0.7]).
+- His jacket (`body.cage.halfDeg` 45 to 60, `from01` 0.34 to 0.24): it stands open wider and lower, the bones of his back show under the ribs; its turned-back fronts, pockets and skirts moved out with the opening's edge.
+- The full tier grows from 83,052 to 108,262 triangles (MEASURED), nearly all of it in the near stones.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 10 files new, 15 the same bytes (MEASURED). 25 files. The full set 108,262 triangles and 5,289,060 bytes, the smaller set 30,133 triangles and 1,822,804 bytes.
