@@ -250,7 +250,7 @@ def things():
         for i in range(cuts):
             for k in range(m_):
                 k1 = (k + 1) % m_
-                if CG and abs(wrap(math.pi + 2 * math.pi * (k + 0.5) / m_)) < math.radians(CG['halfDeg']) and CG['from01'] < t_of(i + 0.5) < CG['to01']: hole.append((i, k)); continue
+                if CG and abs(wrap(math.pi + 2 * math.pi * (k + 0.5) / m_)) < math.radians(CG['halfDeg']) * (CG.get('waist01', 1.0) + (1.0 - CG.get('waist01', 1.0)) * (t_of(i + 0.5) - CG['from01']) / (CG['to01'] - CG['from01'])) and CG['from01'] < t_of(i + 0.5) < CG['to01']: hole.append((i, k)); continue   # `waist01` (take 35, S11): the jacket stands open in a V: at the waist the opening is this share of its width at the collar
                 F_.append([i * m_ + k, i * m_ + k1, (i + 1) * m_ + k1, (i + 1) * m_ + k])
         a_, b_, c_ = (V[k] for k in F_[0][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3))); mid = along(J['pelvis'], ta_, t0_ * L)
         if sum(nrm[k] * (a_[k] - mid[k]) for k in range(3)) < 0: F_ = [q[::-1] for q in F_]   # wound so that it looks outward

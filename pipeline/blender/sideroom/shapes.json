@@ -1162,12 +1162,12 @@
      ]
     ],
     "dark01": 0.85,
-    "tone01": 0.8
+    "tone01": 0.85
    },
    "take11Note": "Take 11 (the lead's note n2940, point 5, the side room toward S11; gap 3 of the still of take 9: `stiff with one knee raised`): his left knee lower (0.3 to 0.17 over the floor) and that leg stretched a little farther, so that both legs lie nearly flat toward the slab, as S11 has them.",
    "take13Note": "Take 13 (the lead's note n3030, A; the still of take 12 beside S11: `a smooth stiff doll, bolt upright`): he slumps, as S11 has him: the chest lower and out from the wall, a little toward his left; the shoulders lower and rolled forward; the head sunk forward on its neck and tipped down. Joints and `skullLean` only. By eye.",
    "body": {
-    "sides": 24,
+    "sides": 48,
     "roughSides": 8,
     "cuts": 40,
     "roughCuts": 12,
@@ -1297,7 +1297,8 @@
       "droopM": 0.05,
       "inM": 0.012,
       "M": 0.0055
-     }
+     },
+     "waist01": 0.4
     },
     "twistDeg": 50,
     "folds": {
@@ -1410,7 +1411,7 @@
    },
    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S11: `the skeleton's jacket and trousers are a lumpy pale sack with thick soft limbs, where S11's is a jacket over thin limbs`): the jacket narrower across the shoulders and the chest (`body.rings`: half its width at the shoulders 0.19 to 0.162 on a trunk 0.36 m long), the sleeves and the trouser legs thinner (`sleeveM` 0.05 to 0.042, `trouserM` 0.058 to 0.05). The joints stay where they were; nothing comes nearer to the walker's way.",
    "boneStain": {
-    "base": 0.6,
+    "base": 0.48,
     "dark": 0.5,
     "scaleM": 0.045,
     "from01": 0.42,
@@ -1449,7 +1450,8 @@
     "M": 0.0065,
     "knobM": 0.0095,
     "heelM": 0.024
-   }
+   },
+   "take35Note": "Take 35 (Dec 6, 2026, text before a look; for gap 1 of the page's still of take 34 beside S11 as it stands in the RECIPE): the jacket stands open in a V (`body.cage.waist01` 0.4, a new optional key: the opening at the waist is that share of its width at the collar; `body.sides` 24 to 48 so that its edge runs in fine steps), where a square window of even ribs stood; the bones darker (`boneStain.base` 0.6 to 0.48; the skull's `tone01` 0.8 to 0.85 of that), toward S11's brown bones. The bones' colour is the look's; the maker's tone only darkens it."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
