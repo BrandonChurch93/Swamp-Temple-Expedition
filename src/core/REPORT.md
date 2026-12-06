@@ -1083,3 +1083,10 @@ Written 1:29 PM MT, Dec 5, from the clock.
 - Inside that run: tests/core/page.test.mjs 71 of 71 in 587.9 s (the new test of the turn among them); tests/core/site.test.mjs 15 of 15 in 43.7 s.
 - After it the tests' build folders and the build of the main tree were removed (a run makes them again): the disk stood at 2.0 GB free before that and at 3.2 GB after it.
 - The four have not run on this commit of words.
+
+### Stills on batch 59 (written 3:31 AM MT, Dec 6, from the clock)
+
+- Batch 59 (09ae2124, the tools' report commit over 239620d7; it holds my 99e3e94a with the gathering and lacks cdf41ff2) as laid, 3:17 to 3:30 AM MT, 1280 x 720, MEASURED: boardwalk.look preview sha256 54bf20068625f992e19efc356a1c128609c27a3710ee0c712e0766dd3a644e40, film b788842134731b0eb7995b76eef43e57a53ddf8845c3e2c45162eab023961de0 (n2940: the pair); spider.test film 263efa0dce966fe644cec14be04f7fc98dbca626483a304d264a5e8b728093dd; crossing.walker film 06cac453b9512955418d7f15dfafdf0c7ff5082b8726f1cc08fe6a251fd9e286; flooded.under film d1b4d33e67ff7e12375a7098e874e4b893751422046b98fa6eee5e894bd50701 (the bytes of batch 58).
+- Against batch 58 (72f24da3), pixels that differ by more than 8 of 255, MEASURED: boardwalk.look 0.3 in 100 at both tiers (0.8 in the upper third); spider.test 2.3 in 100; crossing.walker none; flooded.under none. Mean light 0.288, 0.289, 0.238, 0.268, 0.333, as on batch 58. The gathering does not touch a still: a still is drawn through the interface, sample by sample.
+- Seen, the film stills of boardwalk.look and spider.test, STATED: the pictures of batch 58. boardwalk.look: the cut ends and the chips still glow orange; spider.test: the shafts still stand as broad pale bars over the right half.
+- The four have not run on this commit of words.
