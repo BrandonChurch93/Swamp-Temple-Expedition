@@ -17,7 +17,7 @@
     "sheath-leather"
    ],
    "triangles": 16464,
-   "bytes": 1063272
+   "bytes": 1063608
   },
   {
    "thing": "sheath",
@@ -47,8 +47,8 @@
     "tool-copper",
     "lantern-flame"
    ],
-   "triangles": 49336,
-   "bytes": 2536380
+   "triangles": 49496,
+   "bytes": 2528612
   },
   {
    "thing": "beltHook",
@@ -119,7 +119,7 @@
    "colour": "machete-steel.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 300705
+    "colour": 300726
    },
    "wornBy": [
     "machete"
@@ -130,7 +130,7 @@
    "colour": "tool-grip-wood.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 371385
+    "colour": 370788
    },
    "wornBy": [
     "machete"
@@ -141,7 +141,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 67243
+    "colour": 67273
    },
    "wornBy": [
     "machete",
@@ -154,7 +154,7 @@
    "colour": "tool-copper.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 206881
+    "colour": 212768
    },
    "wornBy": [
     "machete",
@@ -178,7 +178,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 730956
+    "colour": 743511
    },
    "wornBy": [
     "lantern"
@@ -189,7 +189,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 17827
+    "colour": 17201
    },
    "wornBy": [
     "lantern"
