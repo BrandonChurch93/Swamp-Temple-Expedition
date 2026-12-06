@@ -959,3 +959,10 @@ Written 1:29 PM MT, Dec 5, from the clock.
 - MEASURED, 8:38 to 8:46 PM MT: the file alone on the mended tree: "Test Files 1 passed (1)", "Tests 69 passed (69)", 520.58 s, no test run twice.
 - By the build's rule a red by an ended browser is no red and no green; this mend does not change that rule: it keeps one such end from standing as 58 reds. UNKNOWN: whether the browser ends under the same load on the mended file; the near builder's machine is not mine.
 - The four have not run on this commit.
+
+### The site's test reads each built file once for the config's words (written 8:57 PM MT, Dec 5, from the clock)
+- Read in the near builder's report.md (data): on its head 47c9e8ba tests/core/site.test.mjs stood red by a time-out in a whole run. STATED there; which test of the file is not said.
+- MEASURED alone on this tree, 8:49 to 8:51 PM MT: the file took 120.27 s, and its test of the config's notes 36.8 s of them, beside a bound of 120 s a test: it laid every long word of the config, twice, against every built file, and the site holds the built models now (469 files, 139 million letters). Three times slower in a whole run and that test is over its bound.
+- The mend, in tests/core/site.test.mjs alone: each file is read through once for all the words together (a table of the words' first two letters says where one can begin), and word by word only where that read finds any. The words asked for are the same; the test proves on each word's two starts that the one read finds it in the middle of other text, and that it does not find a start cut by a letter.
+- MEASURED alone after it, 8:55 to 8:57 PM MT: 15 of 15 passed; the file 63.8 s; that test 3.8 s; the longest tests now the decoder's own build (16.0 s) and the copy of the public folder with every packed model unpacked (14.9 s). A build of the site alone took 18.5 s.
+- The four have not run on this commit.
