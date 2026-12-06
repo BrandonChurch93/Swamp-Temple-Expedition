@@ -17,9 +17,25 @@ def away_from_the_walker(N, co, y0):
     return np.clip((c0 - np.cos(a)) / (c0 - c1), 0.0, 1.0)
 
 
-def lighter_copy(hi, target_tris, name, tiny, away=None, N=None, which=0, factor=None):
-    """The lighter mesh of the file. away: for each point of hi, 0 to 1; where it is high the mesh is thinned first (the far side of the head)."""
+def lighter_copy(hi, target_tris, name, tiny, away=None, N=None, which=0, factor=None, again=None):
+    """The lighter mesh of the file. away: for each point of hi, 0 to 1; where it is high the mesh is thinned first (the far side of the head).
+    again: (share, times) of the data file: where the mesh ends under that share of its count it is thinned once more from the fine mesh, asked for more by as much as it fell short."""
     tris = sum(len(p.vertices) - 2 for p in hi.data.polygons)
+    ask = float(target_tris)
+    for _ in range(1 + (int(again[1]) if again else 0)):
+        lo = lighter_once(hi, ask, tris, name, tiny, away, N, which, factor)
+        got = len(lo.data.polygons)
+        print("LIGHTER asked %d, got %d of %d" % (round(ask), got, target_tris))
+        if not again or got >= again[0] * target_tris or ask >= tris:
+            break
+        me = lo.data
+        bpy.data.objects.remove(lo)
+        bpy.data.meshes.remove(me)
+        ask = min(float(tris), ask * target_tris / max(got, 1))
+    return lo
+
+
+def lighter_once(hi, target_tris, tris, name, tiny, away, N, which, factor):
     mod = hi.modifiers.new("lighter", "DECIMATE")
     mod.ratio = min(1.0, target_tris / tris)
     vg = None

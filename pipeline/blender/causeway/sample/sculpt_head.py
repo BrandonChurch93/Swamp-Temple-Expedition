@@ -377,7 +377,7 @@ def main():
         if a.stone and "stoneHidden" in N.n:  # what lies against another floor, wall or plinth is never seen: thinned first, and small on the sheet
             import hidden
             hidden_of = hidden.rule(a.repo, os.path.basename(os.path.dirname(HERE)), N, solid, (W, H, D))
-            lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=hidden_of(co).astype(np.float64), N=N, factor=N("stoneHidden")[2])
+            lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=hidden_of(co).astype(np.float64), N=N, factor=N("stoneHidden")[2], again=N("stoneThinAgain") if "stoneThinAgain" in N.n else None)
         else:
             lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=None if a.plinth or a.stone else bake.away_from_the_walker(N, co, g.y0), N=N)
         if a.stone:  # the lighter mesh never passes the layout's box either: the thinning moves a point a little, most where the field's cell is coarse
