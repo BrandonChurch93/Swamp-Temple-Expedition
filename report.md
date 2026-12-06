@@ -4,7 +4,7 @@ Written 6:32 PM MT, Dec 5, 2026 (clock), for the limit of 6:55 PM MT (the lead's
 
 ## Head
 
-- `agent/creatures`, pushed tip `bb2ee37472e5f0c876d256aabf5e843d34199325` (main `d10436e5` in). It is my report's text and main's kit text on top of `51ef5f75263edaf2140076ab5aae0e1e1a2927c1`; the four have not run on the tip.
+- `agent/creatures`, pushed tip `aa31551a1086cf2f68b270d6ad262c125af3d06e` (main `d10436e5` in). It is my report's text and main's kit text on top of `51ef5f75263edaf2140076ab5aae0e1e1a2927c1`; the four have not run on the tip.
 - `agent/creatures-bake` `cf11126af32e54f10b9b3b3fae46c442de4ada67` (never merged; the only place of `bpy`): trial 11's shares of the spider's body as a working take.
 
 ## Green or red, and by which lines
@@ -67,6 +67,6 @@ By note n3045, point 2, my asks go by my own recommendation, on my branch, each 
 
 ## Machine
 
-- Free on the work disk: 3,928 MB (I cleared the builds that a test run writes under `out/work/`; a test run makes them again).
-- `/tmp/sound-test-*` folders: 0. `/tmp`: 25G in all, 21G used, 3.9G free (85%).
+- Free on the work disk: 3,873 MB (I cleared the builds that a test run writes under `out/work/`; a test run makes them again).
+- `/tmp/sound-test-*` folders: 0. `/tmp`: 25G in all, 21G used, 3.8G free (85%).
 - The long report: `src/creatures/REPORT.md` on `agent/creatures`, entries 22 to 81.
