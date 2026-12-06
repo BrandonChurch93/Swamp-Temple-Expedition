@@ -522,7 +522,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -769,6 +769,32 @@ function hangTo(p: Performer, hand: HandName): Vec3 {
 }
 
 /**
+ * With his head under the water (world/layout.json, the stop at the kerb of the flooded hall: "Head under: look
+ * into the pool, find the ring on the sunken head among fish and sunken statues") the hand at his right rests low
+ * and what it carries hangs (`lowTick`, `hangTo`): from the tick his head is asked under the surface of the water
+ * he stands in until his eyes are over it again. His look there stands where the picture of the pool looks, and
+ * with his head lowered his hands stand a forearm under his eyes: the blade stood upright through his frame, up to
+ * its middle, for as long as he was under (quality first, the lead's notes n3040 of Dec 5, 2026, point 3, and
+ * n3045, point 1; n3030, point 3: at a look that stands for an approved picture's view hands and what they carry
+ * rest low). Another step's word that the hand may come up does not raise it while his head is under.
+ */
+function underTick(p: Performer, r: Route): void {
+  const surface = p.surfaceAt(p.feet[0], p.feet[2]);
+  const eye = (p.world.sources.config as unknown as { walk: { eyeHeightM: number } }).walk.eyeHeightM;
+  const under = surface !== null && (p.feet[1] + eye - p.duckM < surface || p.state.walker.head.p[1] < surface);
+  if (!under) {
+    if (r.low !== null && r.low.wet === true) { r.low.wet = false; if (r.low.until === null) r.low.until = p.state.tick; }
+    return;
+  }
+  const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+  if (r.low === null) { if (right !== undefined) r.low = { hand: right, from: p.state.tick, until: null, wet: true }; return; }
+  // A hand on its way up from another look comes up first and is asked down anew (no leap of the hand).
+  if (r.low.wet !== true && r.low.until !== null) return;
+  r.low.wet = true;
+  r.low.until = null;
+}
+
+/**
  * The hand at his right goes lower while he reads (the lead's note n2650, point 2: "While he reads, the right hand
  * lower, out of the slab's way"): its rest is lowered by performer.build.readCarryLowerM, a key of its own by the
  * lead's ruling (note n2750, c), set to what stood here before it: twice performer.build.glanceCarryLowerM (once
@@ -777,12 +803,16 @@ function hangTo(p: Performer, hand: HandName): Vec3 {
  * The blade in it hangs down for as long (`hangTo`), turned as fast as a hand settles, so that it keeps pace with the hand's way down.
  */
 function lowTick(p: Performer, r: Route): void {
+  underTick(p, r);
   const low = r.low;
   if (low === null) return;
   const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
   const tick = p.state.tick;
   const share = low.until === null ? glide(Math.min(1, (tick - low.from) / ease)) : Math.min(glide(Math.min(1, (low.until - low.from) / ease)), glide(Math.max(0, 1 - (tick - low.until) / ease)));
-  p.lowered[low.hand] = p.n.readCarryLowerM * share;
+  // With his head under the water his hands hang near the floor already: the rest goes no lower than the blade's
+  // width over his feet (`hangTo` lays the blade there), never under the ground he stands on.
+  const room = low.wet === true ? Math.max(0, p.state.walker.hands[low.hand].p[1] + p.lowered[low.hand] - p.feet[1] - handsBuild(p.world).macheteBladeM[0]) : Infinity;
+  p.lowered[low.hand] = Math.min(p.n.readCarryLowerM * share, room);
   // What the hand carries hangs with it (`hangTo`) for as long as the hand is asked down, so that the blade does
   // not reach up into the frame of a head bent over the slab (the weakest look of this folder beside S11, the
   // lead's note n2810, point 1), and turns as the arm does again as the hand comes up.
