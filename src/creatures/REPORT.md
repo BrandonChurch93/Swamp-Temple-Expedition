@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:56 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:00 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:00 PM MT, Dec 6: my four green alone on the tip with the spider's seventeenth take (`18f0c7be`) (the four have not run on this commit)
+
+- Green by my four #20, run alone on `18f0c7befd75c5f97af28d609a0dc07fcc164040`, 3:35:20 to 4:00:40 PM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.64s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1461.19s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entries 203 to 205); the four have not run on it. `18f0c7be` holds the spider's seventeenth take (`18f0c7be`: the jaws as a pair of velvet domes, thicker fangs curled in, the feelers' hair close), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the sixteenth take of `4c4b263e`. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 2278 MB free after the four; I cleared the six page builds that the tests wrote (1,373 MB, made again by a run): 3,646 MB free.
+- Next (STATED): my report for the limit of 4:55 PM MT on `agent/creatures-report`; then, worst first beside S08: the fangs as hooks and the round underside of the fore body (the build's script, on the bake branch), the legs' joints as a drawing alone, one fixed way for `_ALONG` at a pole in the bake; the alligator's head beside T-F. The legs' straight V and the low body are the pose, which waits for the lead's word.
 ## 3:56 PM MT, Dec 6: my four still run on `18f0c7be`; the next step written beside them (the four have not run on this commit)
 
 - My four #20 run alone on `18f0c7be` (the spider's seventeenth take) since 3:35 PM MT; tsc and the build have ended with exit 0 (MEASURED from their status file), the tests and the determinism line run. Their ends come in the next entry.
