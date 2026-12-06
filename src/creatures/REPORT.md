@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:57 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:08 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:08 AM MT, Dec 6: heartbeat: two scratch trials on the legs' pale bars: it is not the skin's tone, it is light that does not depend on the tone (the four have not run on this commit)
+
+- Trial 35a (scratch, nothing laid): the tone of the skin of the legs, the feelers and the body at 0.07 for 0.17 / 0.18. MEASURED in the frame from the walker's eyes (tick 520, film tier) against the twelfth take: the animal's mean goes from 38, 24, 14 to 32, 20, 13 of 255, but the pale bars stay (their pixels 110, 94, 78 before and 109, 94, 77 after). My reading in entry 168, that the bars are the skin's own tone, was wrong.
+- Trial 35z (a diagnostic alone, never to be laid): every tone of the file at 0 (skin, legs, feelers, hair root and tip, guard tips), so that only light which does not depend on the tone is left. MEASURED at the 15,816 pixels that are pale in the twelfth take's frame: they stay at 84, 78, 67 of 255, while the animal's mean falls from 50, 34, 22 to 22, 18, 14. So about three quarters of the pale of those bars is a shine laid over the surface whatever its tone. SEEN in unmarked cuts side by side: with the tones at 0 the coat is near black, yet the bare facets of the legs' skin, the faceted outer side of each raised knee and the hairs seen as ribbons still shine pale grey, each facet in one shade of its own.
+- What follows. The shine is drawn by the surface's row and its drawer (`surfaces.byName.spider-hair-and-fangs` and `src/world/surfaces.ts`), which are the look's and not mine to change (n2780). On my side: the shape that catches it. Next, in scratch: read which term of the drawer gives the shine and what of my file feeds it (the skin's normals by facet, the two sides, a number at each point), then a trial of the legs' skin with rounded normals and of the coat covering the skin where a leg comes toward his eyes. I name the shine to the look in `report.md` of 10:55 AM with these numbers.
+- Slip 176 (said here, and owed to `report.md` of 10:55 AM with 173, 174 and 175): after a cut of my memory at about 10:05 AM I polled the running trial once (it had ended) before the reread of my saved brief. Nothing else came before it. The reread was done at 10:07 AM (the brief's sum as it must be; no note of the lead after n3045).
 ## 9:57 AM MT, Dec 6: my four green alone on the tip with the spider's twelfth take (`2f4ab843`) (the four have not run on this commit)
 
 - Green by my four #15, run alone on `2f4ab8434b809415b29862e480657d8e81f2a957`, 9:30:05 to 9:57:28 AM MT (MEASURED; logs kept aside):
