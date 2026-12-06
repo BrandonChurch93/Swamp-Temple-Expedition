@@ -96,7 +96,7 @@
     "idol-stone-mottled-green"
    ],
    "triangles": 15920,
-   "bytes": 739132
+   "bytes": 735492
   }
  ],
  "maps": {
@@ -210,8 +210,8 @@
    "colour": "idol-stone-mottled-green.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 1163358,
-    "height": 536059
+    "colour": 1192149,
+    "height": 552522
    },
    "wornBy": [
     "idol"
@@ -280,8 +280,8 @@
     "height": "idol-stone-mottled-green.height.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1163358,
-     "height": 536059
+     "colour": 1192149,
+     "height": 552522
     },
     "of": "idol"
    }
