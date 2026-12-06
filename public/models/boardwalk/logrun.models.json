@@ -16,6 +16,24 @@
    "bytes": 13528
   },
   {
+   "part": "logrun.bracket-fungi-on-left-wall",
+   "file": "logrun-bracket-fungi-on-left-wall.glb",
+   "materials": [
+    "bracket-fungus"
+   ],
+   "triangles": 840,
+   "bytes": 36908
+  },
+  {
+   "part": "logrun.bracket-fungi-on-right-wall",
+   "file": "logrun-bracket-fungi-on-right-wall.glb",
+   "materials": [
+    "bracket-fungus"
+   ],
+   "triangles": 840,
+   "bytes": 36908
+  },
+  {
    "part": "logrun.floor-slabs",
    "file": "logrun-floor-slabs.glb",
    "materials": [
@@ -29,19 +47,19 @@
    "part": "logrun.left-wall",
    "file": "logrun-left-wall.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "log-run-wall-stone"
    ],
-   "triangles": 31766,
-   "bytes": 1342316
+   "triangles": 35100,
+   "bytes": 1468772
   },
   {
    "part": "logrun.right-wall",
    "file": "logrun-right-wall.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "log-run-wall-stone"
    ],
-   "triangles": 31304,
-   "bytes": 1331200
+   "triangles": 35105,
+   "bytes": 1476588
   },
   {
    "part": "logrun.roof-slabs-far",
@@ -60,6 +78,24 @@
    ],
    "triangles": 3120,
    "bytes": 145072
+  },
+  {
+   "part": "logrun.rootlets-under-roof-slabs-far",
+   "file": "logrun-rootlets-under-roof-slabs-far.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 342,
+   "bytes": 23304
+  },
+  {
+   "part": "logrun.rootlets-under-roof-slabs-near",
+   "file": "logrun-rootlets-under-roof-slabs-near.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 726,
+   "bytes": 47164
   },
   {
    "part": "logrun.roots-through-hole-in-the-roof",
@@ -188,6 +224,66 @@
     1.2404,
     3.9836,
     -7.7878
+   ]
+  },
+  {
+   "part": "logrun.bracket-fungi-on-left-wall",
+   "name": "Bracket fungi on: Left wall",
+   "at": "Left wall",
+   "min": [
+    -1.35,
+    2.2012,
+    -12.5816
+   ],
+   "max": [
+    -1.0197,
+    2.8656,
+    -2.7549
+   ]
+  },
+  {
+   "part": "logrun.bracket-fungi-on-right-wall",
+   "name": "Bracket fungi on: Right wall",
+   "at": "Right wall",
+   "min": [
+    1.0471,
+    2.0236,
+    -6.4246
+   ],
+   "max": [
+    1.35,
+    2.7965,
+    -2.3392
+   ]
+  },
+  {
+   "part": "logrun.rootlets-under-roof-slabs-near",
+   "name": "Rootlets under: Roof slabs, near",
+   "at": "Roof slabs, near",
+   "min": [
+    -1.1961,
+    2.2292,
+    -7.0801
+   ],
+   "max": [
+    1.228,
+    3.2801,
+    -1.1044
+   ]
+  },
+  {
+   "part": "logrun.rootlets-under-roof-slabs-far",
+   "name": "Rootlets under: Roof slabs, far",
+   "at": "Roof slabs, far",
+   "min": [
+    -1.1419,
+    2.2014,
+    -12.3364
+   ],
+   "max": [
+    1.2088,
+    3.2801,
+    -10.2341
    ]
   }
  ],
