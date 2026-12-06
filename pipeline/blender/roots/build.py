@@ -968,6 +968,31 @@ def build_hung_vines():
                     facts['strands'] += 1; facts['longestM'] = max(facts['longestM'], round(sum((Vector(pts[i + 1]) - Vector(pts[i])).length for i in range(len(pts) - 1)), 3))
                     break
                 else: facts['notMade'] += 1
+    # The gate's take 11: leaves heaped on top of a solid along its front edge (S05 has them on the lintel's left half and on the edges of the left tiers, where
+    # the strands begin; without them a strand's bare top lies on bare stone). crown: the kind whose leaves they are, how far behind the edge a tuft may stand
+    # (backM; under nothing is before the edge), its spread, how high over the top its leaves start, how many leaves, their length, how steeply they rise and
+    # how far they droop, and overM, how far before the front face a leaf may reach. crowns: the places, each a solid, the share of its width and its count of
+    # tufts. All drawn from a seed of their own, after the strands: no strand and no leaf of a strand moves. A leaf with a point in a box of clearOf, in another
+    # solid, out of the area's bounds or nearer the walker's way than the strands keep is left out. Without the keys as before.
+    if 'crown' in K and K.get('crowns'):
+        C = K['crown']; rng_c = rng_for('hungVines:crown'); L = kinds[C['kind']]['leaves']; sh_l = shape(part, slug(L['material'])); facts['crownTufts'] = 0; facts['crownLeaves'] = 0; facts['crownLeftOut'] = 0
+        for place in K['crowns']:
+            s = solids[place['on']]; lo, hi = box_of(s); zf = hi[2]; top = hi[1]
+            for _ in range(place['tufts']):
+                cx = lerp(lo[0], hi[0], rng_c.uniform(*place['x01'])); cz = zf - rng_c.uniform(*C['backM']); made = 0
+                for _l in range(rng_c.randint(*C['leaves'])):
+                    a = rng_c.uniform(0, 2 * math.pi); rise = rng_c.uniform(*C['rise01']); ln = rng_c.uniform(*C['lengthM']); w = ln * rng_c.uniform(*L['width01']); dr = rng_c.uniform(*C['droop01'])
+                    b = Vector((cx + rng_c.uniform(-1, 1) * C['spreadM'], top + rng_c.uniform(*C['overTopM']), min(zf + C['overM'] * 0.5, cz + rng_c.uniform(-1, 1) * C['spreadM']))); roll = rng_c.uniform(-C['rollRad'], C['rollRad'])
+                    flatv = Vector((math.cos(a), 0, math.sin(a))); out = (flatv * (1 - rise) + Vector((0, rise, 0))).normalized(); side = Vector((-flatv.z, 0, flatv.x)); side = side * math.cos(roll) + Vector((0, 1, 0)) * math.sin(roll)
+                    tip = b + out * ln * (1 - dr) + Vector((0, -ln * dr, 0)); mid = b.lerp(tip, L['widestAt01']) + Vector((0, ln * L['cup01'], 0))
+                    nrm = (tip - b).cross(side).normalized(); V = [b, mid - side * w / 2, tip, mid + side * w / 2]; V = V + [v - nrm * L['backBelowM'] for v in V]
+                    V = [(v.x, max(top + L['backBelowM'], v.y) if lo[2] < v.z < zf and lo[0] < v.x < hi[0] else v.y, min(zf + C['overM'], v.z)) for v in V]   # no leaf goes into the top it lies on, nor far before the face
+                    bad = any(not (B['min'][0] <= q[0] <= B['max'][0] and B['min'][2] <= q[2] <= B['max'][2]) or off_way(q[0], q[2]) < body + K['offWayM']
+                              or any(all(b0[k] < q[k] < b1[k] for k in range(3)) for b0, b1 in keep)
+                              or any(all(b0[k] < q[k] < b1[k] for k in range(3)) for o, (b0, b1) in boxes) for q in V)
+                    if bad: facts['crownLeftOut'] += 1; continue
+                    sh_l.add(V, [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]], [(0.5, 0.0), (0.0, L['widestAt01']), (0.5, 1.0), (1.0, L['widestAt01'])] * 2); facts['crownLeaves'] += 1; made += 1
+                facts['crownTufts'] += 1 if made else 0
     if facts['strands']: DRESSING.append({'part': part, 'name': K['name'], 'at': K['places'][0]['on'], 'clearOf': K['clearOf']})
     return facts
 
