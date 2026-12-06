@@ -65,6 +65,8 @@ export interface StartOptions {
   page: PageData;
   build: BuildFacts;
   fail(text: string): never;
+  /** Words for the visitor that name no fault, shown on the page until `null` takes them away. Where the page gives none, they go to the console. */
+  tell?(text: string | null): void;
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
   loadStandIn(seed: number): Promise<{ scene: StandInScene; diagnostics: readonly string[] }>;
   /** The seam to the one state (./world.ts), or null where the page has none to hand over yet. */
@@ -335,6 +337,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const windowCaps = { maxPixelRatio: config.formats.window.maxPixelRatio, maxPixels: config.formats.window.maxPixels };
   const stage = canvas!.parentElement ?? document.body;
   let buffersNew = true;
+  /** True from the moment a lost graphics context was given back until the first frame in it is drawn. */
+  let backNow = false;
   /** capture and probe: centred by the page's style, fitted inside the window, never larger than its own pixels. */
   const fitToWindow = (): void => {
     const shown = fittedSize(renderer!.width, renderer!.height, stage.clientWidth, stage.clientHeight, window.devicePixelRatio);
@@ -420,8 +424,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup, gather: gathers ? { over: config.tiers.film.samples } : null });
     lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
     // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
-    if (mode !== 'capture' && buffersNew) renderer!.checkGraphics();
+    // Once a graphics context was lost and given back, the first frame in it is checked and none after it: what
+    // three.js made before the loss it deletes by the old context's handles when it is dropped later (a stand-in
+    // whose model came in, a line of words that ended, buffers of an old size), the graphics side refuses each
+    // such call, and a refusal of that kind says nothing about a frame.
+    if (mode !== 'capture' && buffersNew && (shown.lost === 0 || backNow)) renderer!.checkGraphics();
     buffersNew = false;
+    backNow = false;
     lastRecord = {
       ...what,
       seconds,
@@ -477,9 +486,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
 
   /**
    * The frames the display loop of live and autopilot has drawn and handed to the display, the size of the last
-   * one, and how many frames stand gathered in it (the frame renderer's `gather`; none where it does not gather).
+   * one, how many frames stand gathered in it (the frame renderer's `gather`; none where it does not gather),
+   * and how many times the graphics context was taken from the page while it drew by itself (`lost`).
    */
-  const shown = { frames: 0, width: 0, height: 0, gathered: 0 };
+  const shown = { frames: 0, width: 0, height: 0, gathered: 0, lost: 0 };
   const countShown = (): void => {
     shown.frames += 1;
     shown.width = renderer!.width;
@@ -1205,9 +1215,32 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   window.addEventListener('resize', afterRest(() => void fillWindow(), config.engine.windowResizeRestMs));
   // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
   const shownTimer = shownFrameTimer();
+  // The graphics context can be taken from a page for a while (a driver that starts anew, a tab laid aside on a
+  // phone or a headset). Until it is given back no call draws anything and none says so. The world then waits
+  // at its tick, so that nothing happens to a walker who sees nothing, and the page tells him. When the context
+  // is back, three.js makes its buffers anew by itself; what was gathered is forgotten, the first frame is checked
+  // as in new buffers, and the ticks go on from where they stood (`info().shown.lost` counts the times).
+  let pictureLost = false;
   const stop = followDisplay((elapsed) => {
     // While a session runs its own frames beat the ticks and draw: the flat view rests.
     if (session) return;
+    if (renderer!.lost) {
+      if (!pictureLost) {
+        pictureLost = true;
+        shown.lost += 1;
+        const words = 'The picture is lost for a moment, and the world waits for it. If it does not come back, load the page again.';
+        if (o.tell) o.tell(words);
+        else note(words);
+      }
+      return;
+    }
+    if (pictureLost) {
+      pictureLost = false;
+      renderer!.givenBack();
+      buffersNew = true;
+      backNow = true;
+      o.tell?.(null);
+    }
     shownTimer.passed(elapsed);
     const ran = clock.follow(elapsed);
     if (ran > 0 || clock.followsRealTime) {
