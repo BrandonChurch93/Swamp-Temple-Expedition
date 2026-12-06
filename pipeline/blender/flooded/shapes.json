@@ -942,6 +942,79 @@
     "note": "Take 5 (the lead's note n2930, point 5; S09 shows a moulded frame about the doorway at the left): dressing, no thing of the layout. Two bands of worn blocks on each jamb and over the head of the doorway in the left wall: an outer band 0.24 wide and 0.06 proud of the wall's face, an inner one 0.1 wide and 0.11 proud. Each block is built into the file of the wall it lies on (the near part, the part beyond the doorway, the part above it), beside the opening and over it and never in it: the doorway keeps its width and height. Proud of the wall's box by less than `proudM`.",
     "take6Note": "Take 6 (the lead's note n2940, point 5, the flooded room toward S09; gap 3 of the still of take 5: `two bands, without S09's deep moulded steps`): three bands now, 0.30, 0.19 and 0.09 wide and 0.05, 0.09 and 0.13 proud of the wall's face, each step under `proudM`; beside the opening and over it, never in it."
    }
+  ],
+  "hangs": [
+   {
+    "on": "Right wall",
+    "seed": 31,
+    "count": 9,
+    "along01": [
+     0.05,
+     0.95
+    ],
+    "clearOf": [
+     "Carved head on the right wall, near (no ring)",
+     "Carved head on the right wall, far (ring half in the water)"
+    ],
+    "material": "Pale root bark of the temple tree",
+    "thickM": [
+     0.008,
+     0.018
+    ],
+    "tipM": 0.003,
+    "long01": [
+     0.35,
+     0.95
+    ],
+    "bendsPerM": [
+     0.5,
+     1.2
+    ],
+    "swingM": 0.12,
+    "standM": 0.012,
+    "lift01": 0.8,
+    "topM": 0.02,
+    "clearM": 0.08,
+    "sides": 5,
+    "roughSides": 3,
+    "cuts": 18,
+    "roughCuts": 8,
+    "note": "Take 16 (Dec 5, 2026; the lead's note n3044; gap 2 of take 15's line beside S09: `no roots hang down its walls`): thin roots that hang down the right wall from its top and lie on its face, as S09 has them: `count` strands at shares of the wall's length (`along01`), each `thickM` thick at its top and thinning to `tipM`, `long01` of the way from the wall's top down to `units.flooded.build.leavesOverEyeM` over the walker's eye (none hangs lower, so that no way is made narrower), swaying by `swingM`; none hangs over a head (`clearOf`, `clearM`). Dressing built into the wall's own file: no thing is added to the layout and no solid moves. NOT YET BAKED when written; by eye beside S09 once baked."
+   },
+   {
+    "on": "Left wall, near part",
+    "seed": 47,
+    "count": 5,
+    "along01": [
+     0.1,
+     0.9
+    ],
+    "clearOf": [],
+    "material": "Pale root bark of the temple tree",
+    "thickM": [
+     0.008,
+     0.018
+    ],
+    "tipM": 0.003,
+    "long01": [
+     0.35,
+     0.95
+    ],
+    "bendsPerM": [
+     0.5,
+     1.2
+    ],
+    "swingM": 0.12,
+    "standM": 0.012,
+    "lift01": 0.8,
+    "topM": 0.02,
+    "clearM": 0.08,
+    "sides": 5,
+    "roughSides": 3,
+    "cuts": 18,
+    "roughCuts": 8,
+    "note": "Take 16: the same on the near part of the left wall, fewer."
+   }
   ]
  }
 }

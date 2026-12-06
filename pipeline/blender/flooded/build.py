@@ -114,6 +114,23 @@ def things():
             strand(start, way, s['size'][long] * rng.uniform(*K['long01']), rng.uniform(*K['thickM']), K['tipM'], K['swingM'], 1)
         facts['roots'] = {'strands': made, 'sides': n}
 
+    for K in T.get('hangs', ()):   # take 16 (S09): thin roots that hang down a wall from its top, lying on its face. Dressing built into the wall's own file; none hangs lower than a wall head may stand out (over the walker), none over a head
+        s = solids[K['on']]; lo, hi = box_of(s); ax = 0 if s['size'][0] < s['size'][2] else 2; al = 2 - ax; sgn = 1.0 if MID[ax] > s['centre'][ax] else -1.0; face = hi[ax] if sgn > 0 else lo[ax]
+        hr = __import__('random').Random(K['seed']); sh = shape(part(s), slug(K['material'])); n = K['roughSides'] if rough else K['sides']; m = K['roughCuts'] if rough else K['cuts']; made = 0
+        low = AREA['floor_y'] + G['LAY']['eye_height_m'] + G['CFG']['units'][UNIT]['build']['leavesOverEyeM']; keep = [box_of(solids[nm]) for nm in K.get('clearOf', ())]
+        for c in range(K['count']):
+            a0 = lo[al] + (hi[al] - lo[al]) * hr.uniform(*K['along01']); r0 = hr.uniform(*K['thickM']); ln = (hi[1] - low) * hr.uniform(*K['long01']); ph = hr.uniform(0, 2 * math.pi); kk = hr.uniform(*K['bendsPerM']) * 2 * math.pi; sw = hr.uniform(0.3, 1.0) * K['swingM']
+            near = [b1[1] for b0, b1 in keep if b0[al] - K['clearM'] - K['swingM'] < a0 < b1[al] + K['clearM'] + K['swingM']]
+            if near: ln = min(ln, hi[1] - max(near) - K['clearM'])
+            if ln < 0.1: continue
+            pts, radii = [], []
+            for i in range(m + 1):
+                f = i / m; r = r0 + (K['tipM'] - r0) * f; q = [0.0, 0.0, 0.0]
+                q[1] = hi[1] - K['topM'] - ln * f; q[al] = clamp(a0 + sw * f * math.sin(ph + kk * ln * f), lo[al] + r, hi[al] - r); q[ax] = face + sgn * (r * K['lift01'] + K['standM'] * 0.5 * (1.0 + math.sin(ph * 1.3 + 7.0 * f)))
+                pts.append(tuple(q)); radii.append(r)
+            taper(sh, pts, radii, n); made += 1
+        facts.setdefault('hangs', []).append({'on': K['on'], 'strands': made})
+
     for K in T.get('rings', ()):   # the pull rings: each a round ring of the layout's width and thickness, hanging upright, its flat toward the way it is pulled
         for name in K['things']:
             s = solids[name]; c = s['centre']; ax = max(range(3), key=lambda a: abs(s['travel'][a])); e1, e2 = [a for a in range(3) if a != ax]

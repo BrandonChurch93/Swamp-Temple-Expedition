@@ -387,6 +387,15 @@ def things():
         for i in range(len(rings) - 1):
             for k in range(n): k1 = (k + 1) % n; cloth.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
         facts.setdefault('folds', {})[key] = len(rings)
+        RG = K.get('rags')
+        if RG and len(Q) > 1:   # take 20 (S11): the cloth ends in no clean cuff: torn tongues of it hang on past its end, each of its own length, drooping toward the floor
+            q = Q[-1][0]; d = unit(tuple(Q[-1][0][a_] - Q[-2][0][a_] for a_ in range(3))); u, w = frame(d); cnt = RG['roughCount'] if rough else RG['count']
+            for k in range(cnt):
+                ang = 2 * math.pi * (k + rnd.uniform(-0.3, 0.3)) / cnt; half = math.pi / cnt * rnd.uniform(*RG['wide01']); ln = rnd.uniform(*RG['longM'])
+                rim = lambda aa: tuple(q[a_] + r * RG['rim01'] * (math.cos(aa) * u[a_] + math.sin(aa) * w[a_]) - d[a_] * RG['underM'] for a_ in range(3))
+                tip = tuple(q[a_] + r * RG['flare'] * (math.cos(ang) * u[a_] + math.sin(ang) * w[a_]) + d[a_] * ln for a_ in range(3)); tip = (tip[0], max(tip[1] - RG['droopM'] * ln / RG['longM'][1], AREA['floor_y'] + RG['overFloorM']), tip[2])
+                flat(cloth, [rim(ang - half), rim(ang + half), tip], q)
+            facts.setdefault('rags', {})[key] = cnt
     part_way = lambda a, b, f: tuple(a[i] + (b[i] - a[i]) * f for i in range(3))   # take 5: the cloth runs on past the elbow and the knee
     for side in 'LR':
         sh, el, ha, hip, kn, an, toe = (J[k + side] for k in ('shoulder', 'elbow', 'hand', 'hip', 'knee', 'ankle', 'toe'))
