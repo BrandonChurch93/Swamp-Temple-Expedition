@@ -481,7 +481,7 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
         for a_, b_ in zip(pts, pts[1:]): cum.append(cum[-1] + math.dist(a_, b_))
         if bark.get('tipM') and cum[-1] > 0: radii = [r * max(bark['tipLeast01'], min(1.0, (cum[-1] - c) / min(bark['tipM'], cum[-1]))) ** bark['tipPower'] for r, c in zip(radii, cum)]
         if max(radii) >= bark['fromM'] and cum[-1] > 0:
-            BK = bark; small = TIER.get('treeRootEveryPoint', 1) > 1; step = BK['stepM'] * (BK['roughStep'] if small else 1); P = [Vector(q) for q in pts]; np_, nr_ = [], []; k_ = max(2, round(cum[-1] / step)); seg = 0
+            BK = bark; small = TIER.get('treeRootEveryPoint', 1) > 1 or bool(TIER.get('barkSmall')); step = BK['stepM'] * (BK['roughStep'] if small else 1); P = [Vector(q) for q in pts]; np_, nr_ = [], []; k_ = max(2, round(cum[-1] / step)); seg = 0
             for j_ in range(k_ + 1):                                                                   # the root's way laid again, evenly, through its points
                 s_ = cum[-1] * j_ / k_
                 while seg < len(P) - 2 and cum[seg + 1] < s_: seg += 1
@@ -611,7 +611,7 @@ def trunks_of(s, T, sh, placed):
     """Trunks grown together inside a thick hanging curtain (take 39; the lead's note n2550, point 4): they start apart under the roof, are bound into one mass at the
     solid the shapes name, lower down, and their feet run out over the floor. Every point of them keeps inside the root solid's box; they are drawn from seeds of
     their own, so that every root of the curtain stays where it was."""
-    R = SH['roots']; lo, hi = box_of(s); rt = rng_for(s['name'] + ':trunks'); rk = rng_for(s['name'] + ':trunks:knots'); P = {o['name']: o for o in AREA['solids']}[T['at']]; zc = P['centre'][2]
+    R = SH['roots']; lo, hi = box_of(s); rt = rng_for(s['name'] + ':trunks'); rk = rng_for(s['name'] + ':trunks:knots'); P = {o['name']: o for o in AREA['solids']}[T['at']]; zc = P['centre'][2] + T.get('alongM', 0.0)   # take 48: the trunks may stand alongM along the hall from the solid they are named by
     inward = 1 if P['centre'][0] < MID[0] else -1; side = lo[0] if inward > 0 else hi[0]; made = 0; H = hi[1] - lo[1]
     def kept(q, r): return [max(lo[a] + r, min(hi[a] - r, q[a])) for a in range(3)]
     for _ in range(rt.randint(*T['count'])):
@@ -626,7 +626,7 @@ def trunks_of(s, T, sh, placed):
         run = rt.uniform(*T['footRunM']); a = math.radians(rt.uniform(-1, 1) * T['footFanDeg']); x, y, z = pts[-1]; k = max(2, round(run / T['stepM']))   # its foot runs out over the floor
         for i in range(1, k + 1):
             t = i / k; r = radii[m] * lerp(1.0, T['footTip01'], t); pts.append(kept([x + inward * math.cos(a) * run * t, lo[1], z + math.sin(a) * run * t], r * T['keepTimes'])); radii.append(r)
-        tube(sh, [placed(q) for q in pts], radii, max(T['sides'], sides_for(max(radii))), R['tileM'], knot=knot_for(rk)); made += 1
+        tube(sh, [placed(q) for q in pts], radii, max(T['sides'], sides_for(max(radii))), R['tileM'], knot=knot_for(rk), bark=R.get('heavyBark') if T.get('bark') else None); made += 1
         for _c in range(rt.randint(*T['companions'])):                                                             # thinner stems wind round it and go down its foot with it
             share = rt.uniform(*T['companionRadius01']); a0 = rt.uniform(0, 2 * math.pi); turns = rt.uniform(*T['companionTurns']) * rt.choice((-1, 1)); cp, cr = [], []
             for i, q in enumerate(pts):
@@ -641,7 +641,7 @@ def build_wall_strands():
     W = SH['wallStrands']; solids = {s['name']: s for s in AREA['solids']}; facts = {'groups': 0, 'strands': 0}; floor = AREA['floor_y']
     for G in W['groups']:
         s = solids[G['at']]; lo, hi = box_of(s); rng = rng_for('strands:' + G['name']); rng_k = rng_for('strands:' + G['name'] + ':knots'); part = f'{UNIT}.{slug(G["name"])}'; sh = shape(part, slug(W['material'])); facts['groups'] += 1
-        DRESSING.append({'part': part, 'name': G['name'], 'at': G['at']})
+        DRESSING.append({'part': part, 'name': G['name'], 'at': G['at']}); seen0 = THIN['seen']
         inward = 1 if s['centre'][0] < MID[0] else -1; face = hi[0] if inward > 0 else lo[0]                       # the face toward the hall's middle
         z0 = G.get('zFrom', box_of(solids[G['runsOnFrom']])[0][2] if 'runsOnFrom' in G else hi[2]); z1 = G.get('zTo', lo[2]); top = floor + G['topM']
         P = G.get('grip'); rng_g = rng_for('strands:' + G['name'] + ':grip')                                       # a group whose thick roots grip the wall's stones (take 43)
@@ -670,7 +670,7 @@ def build_wall_strands():
                 run = rng.uniform(*G.get('flareRunM', W['flareRunM'])); bend = rng.uniform(-0.6, 0.6); x, y, z = pts[-1]; k = max(2, round(run / W['stepM']))
                 for i in range(1, k + 1):
                     t = i / k; r = r0 * lerp(1.0, 0.3, t); pts.append([x + inward * run * t, foot + r, z + bend * run * t]); radii.append(r)
-            tube(sh, pts, radii, max(sides, sides_for(max(radii))) if flare else sides, SH['roots']['tileM'], knot=knot_for(rng_k) if flare else None); facts['strands'] += 1
+            tube(sh, pts, radii, max(sides, sides_for(max(radii))) if flare else sides, SH['roots']['tileM'], knot=knot_for(rng_k) if flare else None, bark=SH['roots'].get('heavyBark') if flare and G.get('bark') else None); facts['strands'] += 1   # the hall's take 48: a thick strand of a group that says `bark` has its bark in its shape and ends in a point
             if flare and P: fingers(pts, radii, m, foot)
             if flare:                                                                                              # a thick trunk is a few stems grown together: thinner ones wind round it
                 for _c in range(rng.randint(*W['companions'])):
@@ -702,6 +702,8 @@ def build_wall_strands():
         for _ in range(rng.randint(*G['thin'])):
             foot = floor + (rng.uniform(*G['endsUpM']) if 'endsUpM' in G else 0.0)
             strand(rng.uniform(*G.get('clingRadiusM', W['thinRadiusM'])), W['thinSides'] if 'clingRadiusM' not in G else 5, rng.uniform(min(z0, z1), max(z0, z1)), foot, 0.0, rng.uniform(0.05, 0.3) if 'endsUpM' in G else None)
+        if os.environ.get('THIN_OF'): print('THIN', TIER.get('folder', 'film'), G['name'], THIN['seen'] - seen0)   # a count for a group's thinCountsOn rule, on the builder's word
+        if TIER.get('mergeThin') and 'thinCountsOn' in G: THIN['seen'] = seen0 + G['thinCountsOn']   # the hall's take 48: a group whose strands were drawn anew counts its thin ones on as it did before (the shapes name the count), so that every file after it keeps its bytes in the smaller set
     return facts
 
 def feet_boxes():

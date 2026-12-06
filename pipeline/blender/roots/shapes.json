@@ -463,7 +463,8 @@
       0.5,
       1.4
      ]
-    }
+    },
+    "Hanging roots, thick, right (over the murals)": {"at": "Square pier, right 1", "alongM": -2.35, "count": [2, 3], "radiusM": [0.045, 0.07], "top01": 0.7, "offM": [0.0, 0.15], "spreadTopM": 0.25, "spreadM": 0.12, "boundBy01": 0.5, "bendM": 0.3, "bendScaleM": 1.1, "gnarl01": 0.25, "gnarlScaleM": 0.4, "flareM": [0.03, 0.1], "flareOverM": 1.0, "footRunM": [0.05, 0.2], "footFanDeg": 50, "footTip01": 0.3, "stepM": 0.2, "sides": 8, "keepTimes": 1.6, "companions": [1, 1], "companionRadius01": [0.3, 0.5], "companionTurns": [0.5, 1.4], "bark": true}
    }
   },
   "thin": {
@@ -639,6 +640,8 @@
    "mossScaleM": 0.5
   },
   "toneNote": "Take 22 (the lead's note n2100, point 3: the roots thin and of one colour; its note n2040, point 1 (iii): S07's are barked, dark in the shade and orange only where the shaft meets them). Every root, strand and lying root carries the look's masks in its corners (red moss, green wet, blue open, as the stone does): a root is damp or dry as a whole, by noise at the place it starts (rootScaleM, spread, between wet01's two ends), damper or drier along its length (alongWet01, alongScaleM), and green gathers on it in patches (mossFrom01, mossTimes, mossScaleM). The same root has the same masks in the full set and in the smaller one. The web's threads carry none. The build's own starting numbers, by eye beside S07.",
+  "heavyBark": {"fromM": 0.035, "stepM": 0.1, "roughStep": 3, "ridgeM": 0.08, "roughRidge": 2, "ridges": [4, 14], "furrow01": 0.3, "deep01": 0.22, "furrowFade": 1.2, "fadeScaleM": 0.5, "wander01": 0.45, "wanderScaleM": 0.6, "plate01": 0.2, "plateM": 0.22, "plateSteps": 3, "plateGain": 1.8, "burl01": 0.35, "burlM": 0.16, "burlFrom": 0.35, "cord01Times": 0.5, "tipM": 0.4, "tipLeast01": 0.1, "tipPower": 0.8},
+  "heavyBarkNote": "Take 48 (written 3:07 PM MT, Dec 6, 2026, before its bake; why: the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 6: the roots are thin and even as wires; S07 has dark heavy near roots). The bark of a heavy root in its own shape, as the gate's roots have it since their take 38 (the same keys, read by the same lines of the script): plates between furrows that wander, burls, a pointed end. Taken by a group of strands down a wall that says `bark`, and by trunks that say it; a root thinner than fromM stays a plain ring. The smaller set lays longer steps and two points to a plate (tiers.rough.barkSmall). The build's own starting numbers, by eye beside S07; metres.",
   "thickerTake22Note": "Take 22, the same point of the note (the roots thin): the hanging roots, the strands down the walls and the roots through the roof's holes are thicker, and more of the wall's trunks are of middle thickness. The numbers before: {\"roots.thick.radiusM\": [0.01, 0.034], \"roots.thin.radiusM\": [0.005, 0.012], \"wallStrands.thickRadiusM\": [0.012, 0.036], \"wallStrands.thinRadiusM\": [0.006, 0.018], \"wallStrands.thickRadiusPower\": 2.2, \"holeRoots.thickRadiusM\": [0.012, 0.03], \"holeRoots.thinRadiusM\": [0.004, 0.01]}. Whether the left wall's strands still clear the fight's ground and the spider's legs is not measured in the bake: the page's test of the dressing measures it before a hand-in."
  },
  "litter": {
@@ -1172,18 +1175,14 @@
     "runsOnFrom": "Hanging roots, thick, near left",
     "zTo": -19.0,
     "topM": 5.5,
-    "thick": [
-     15,
-     18
-    ],
-    "thin": [
-     38,
-     48
-    ],
-    "flareM": [
-     0.12,
-     0.35
-    ]
+    "thick": [14, 17],
+    "thin": [16, 20],
+    "flareM": [0.15, 0.4],
+    "thickRadiusM": [0.04, 0.085],
+    "thickRadiusPower": 1.3,
+    "offWallM": [0.0, 0.25],
+    "bark": true,
+    "thinCountsOn": 13
    },
    {
     "name": "Strands down the right wall",
@@ -1522,6 +1521,8 @@
   "take9Note": "Take 9, by the lead's eye on take 8 beside S07 (note n1920, Dec 3, 2026, 7:16 PM MT: smooth putty tubes of one thickness; the left wall's trunks too few and too fat at the foot): a thick trunk's radius is drawn from thickRadiusM with the draw raised to thickRadiusPower, so that most are slim and a few are stout; every strand swells and narrows along its length by gnarl01 of its radius over gnarlScaleM and kinks sideways by kinkM over kinkScaleM. The counts of the two wall groups are raised over the manager's reader's (ESTIMATED) counts on the same word; the places stay his.",
   "take10Note": "Take 10: take 9 came to 203,125 triangles, over budgets.rough; the thin strands of the two wall groups are fewer again and a thick trunk has thickSides 6, and the stoutest trunk is slimmer (the lead's eye, note n1920: too fat at the foot).",
   "take11Note": "Take 11: a thick trunk has thickSides 8 or more by its radius (roots.sidesByRadiusM) and is corded and lumpy (roots.knots); the lead's bound of note n2000: a six-sided trunk is not handed in.",
+  "take48Note": "Take 48 (written 3:07 PM MT, Dec 6, 2026, before its bake; the lead's note n3047, line 6). Read by code from world/layout.json: the camera of S07 stands at z -15.09 and sees about 45 degrees to each side, so the left wall's face enters its frame only from z -17.66 on, and the trunks of the near left curtain (at the first pier, z -15.0) stand beside it, outside the frame: what the frame's left shows is this file's first group, the strands down the left wall. They were 15 to 18 trunks of 0.014 to 0.044 m (most of them thin, by thickRadiusPower 1.8) among 38 to 48 threads: wires. Now 10 to 12 trunks of 0.06 to 0.13 m, any thickness as likely as another, standing up to 0.2 m off the wall so that they read as one mass in depth, with wider feet, their bark in their shape (roots.heavyBark), and 16 to 20 threads between them. At the frame's right two trunks stand in the far end of the curtain over the murals (roots.thick.trunks, alongM from the first right pier), bending more. The colour is the look's. The build's own starting numbers, by eye beside S07.",
+  "take48Note2": "Take 48, second form (written 3:34 PM MT, Dec 6, 2026, before its bake; the first form SEEN beside S07: the trunks at the left overshot, two or three as fat as legs where the picture has many of 7 to 10 cm, and the two at the right stood as one fat column with their feet pressed flat against their box's side where the picture has one slim twisting root): the left wall's trunks 14 to 17 of 0.04 to 0.085 m, more of them thin (thickRadiusPower 1.3), up to 0.25 m off the wall; the bark from 0.035 m; the right's trunks 2 or 3 of 0.045 to 0.07 m, nearer the wall side, bending more, with short feet. thinCountsOn 13: the count of thin strands that the smaller set met in this group before the take (MEASURED by a bake of the shapes as they were, with THIN_OF=1), so that the files after it keep their bytes there.",
   "take12Note": "Take 12 (the lead's eye, note n1920: the left wall's trunks are too few and too fat at the foot): more trunks down the left wall (thick was [9, 11]), thinner (thickRadiusM was [0.014, 0.046]), flaring less at the foot (flareM was [0.3, 0.6]); more and thicker stems wound round each (companions was [1, 3], companionRadius01 [0.18, 0.34])."
  },
  "mushrooms": {
@@ -1621,6 +1622,7 @@
  "tiers": {
   "rough": {
    "folder": "rough",
+   "barkSmall": true,
    "sidesByRadiusM": [
     [
      0.012,
