@@ -459,7 +459,19 @@ def things():
             facts.setdefault('hands', {})[side] = nf
         for k in range(0 if HN else K['fingers']):
             f = (k - (K['fingers'] - 1) / 2) * 0.3; tip = tuple(ha[i] + (d[i] * math.cos(f) + u[i] * math.sin(f)) * K['fingerLongM'] for i in range(3)); tube(bone, [ha, (tip[0], max(tip[1], AREA['floor_y'] + K['fingerM']), tip[2])], K['fingerM'], 4)
-        clothes([J['pelvis'], hip, kn] + ([part_way(kn, an, K['trouserLong01'])] if K.get('trouserLong01') else []), K['trouserM'], 'trouser' + side); pair(kn, an); limb(an, toe, K['boneM'])
+        clothes([J['pelvis'], hip, kn] + ([part_way(kn, an, K['trouserLong01'])] if K.get('trouserLong01') else []), K['trouserM'], 'trouser' + side); pair(kn, an); FT = K.get('foot')
+        if FT:   # take 34 (S11): a foot of bones: a heel at the ankle, from it the bones of the sole spread toward the toes, and on each a toe of short bones that bends on, away from the shin, a knob at each joint
+            fd = way(an, toe); lg = way(kn, an); dd = sum(lg[i] * fd[i] for i in range(3)); fh = tuple(lg[i] - fd[i] * dd for i in range(3))
+            fh = unit(fh) if sum(c * c for c in fh) > 1e-6 else frame(fd)[1]; fs = cross(fd, fh); nt = len(FT['long01']); low = AREA['floor_y'] + FT['M']; knob(an, FT['heelM'])
+            for k in range(nt):
+                f = math.radians(FT['spreadDeg']) * (k - (nt - 1) / 2) * (1.0 if side == 'L' else -1.0)
+                d0 = tuple(fd[i] * math.cos(f) + fs[i] * math.sin(f) for i in range(3)); q = tuple(an[i] + d0[i] * FT['soleM'] * FT['long01'][k] for i in range(3)); pts = [an, (q[0], max(q[1], low), q[2])]; ang = 0.0
+                for ln, cd in zip(FT['bonesM'], FT['curlDeg']):
+                    ang += math.radians(cd); dk = tuple(d0[i] * math.cos(ang) + fh[i] * math.sin(ang) for i in range(3)); q = tuple(pts[-1][i] + dk[i] * ln * FT['long01'][k] for i in range(3)); q = (q[0], max(q[1], low), q[2])
+                    tube(bone, [tuple(pts[-1][i] - dk[i] * FT['knobM'] * 0.7 for i in range(3)), tuple(pts[-1][i] + dk[i] * FT['knobM'] * 0.7 for i in range(3))], FT['knobM'], 4); pts.append(q)
+                tube(bone, pts, FT['M'], 4)
+            facts.setdefault('feet', {})[side] = nt
+        else: limb(an, toe, K['boneM'])
     facts['skeleton'] = {'joints': len(J), 'sides': n}
 
     # Dressing (the lead's note n2930 of Dec 5, 2026, point 5): what S11 shows and the layout lists no thing for. Each is built into the file of the thing
