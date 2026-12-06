@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:17 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:32 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:32 PM MT, Dec 6: my four green alone on the tip with the spider's sixteenth take (`bd6e6200`) (the four have not run on this commit)
+
+- Green by my four #19, run alone on `bd6e620053b86c318d029d3b5177cb925cdd15e4`, 2:06:19 to 2:32:14 PM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.70s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1496.52s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entries 196 and 197, and main's kit text where it moved); the four have not run on it. `bd6e6200` holds the spider's sixteenth take (`4c4b263e`: more and finer hairs in a smaller file), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the fifteenth take of `1b9ef373`. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 2351 MB free after the four; the six page builds of the tests (1,371 MB, which a test run makes again) are cleared: 3,718 MB free now (n3030, point F: said).
+- Next (STATED): my report for the limit of 2:55 PM MT on `agent/creatures-report`; the look's cone at nought and at 0.6 beside 0.25 under this file in a scratch tree, the numbers to look_builder; then the legs' joints as a drawing alone; the fore body (a round shield seen from the front, paler fangs); one fixed way for `_ALONG` at a pole in the bake; the alligator's head beside T-F. The legs' straight V and the low body are the pose, which waits for the lead's word.
 ## 2:17 PM MT, Dec 6: my four run alone on the head with the spider's sixteenth take (`bd6e6200`) (the four have not run on this commit)
 
 - My four #19 run alone on `bd6e620053b86c318d029d3b5177cb925cdd15e4` since 2:06:19 PM MT (MEASURED by the clock); tsc and the build have ended with exit 0, the tests run. Beside them I write text alone. This entry is text alone and does not move the performer's whole take.
