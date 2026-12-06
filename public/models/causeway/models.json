@@ -128,7 +128,7 @@
     "height": "fallen-head-in-the-water-right.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1373846
+     "height": 1394083
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -138,7 +138,7 @@
     "height": "fallen-head-in-the-water-right.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 472818
+     "height": 475249
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -2156,15 +2156,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
-     "bytes": 771256,
-     "sha256": "00a7f82be4dfd98ea2a896004f2b0f8c8e1b4a583646e8d26ecd967624375de8",
+     "bytes": 777588,
+     "sha256": "dc3e6cebec2598ed43d0974871e36350bc864bbc9bd2b39874212f27ffe3af7f",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 10736,
-       "points": 5341
+       "triangles": 10735,
+       "points": 5339
       }
      ],
      "plantFeet": [],
@@ -2174,7 +2174,7 @@
      "seed": 46198,
      "boxMin": [
       -0.9497,
-      -0.8751,
+      -0.9531,
       0.0
      ],
      "boxMax": [
@@ -2213,9 +2213,9 @@
        1.692
       ],
       "lyingUp": [
-       -0.836516,
-       -0.482963,
-       0.258819
+       -0.71432,
+       -0.518984,
+       0.469472
       ],
       "carve": [
        "browOutM",
@@ -2237,6 +2237,24 @@
        "noseSideSlope",
        "noseTipOutM",
        "socketDepthM"
+      ],
+      "carveOwn": [
+       "blockHalfWidth",
+       "cheekFold",
+       "chipZ",
+       "cornerPowerFront",
+       "fringe",
+       "lipBow",
+       "lipHalfM",
+       "lipLine",
+       "noseBall",
+       "noseBreak",
+       "noseBridgeHalfM",
+       "noseChip",
+       "noseSideSlope",
+       "noseWingHalfM",
+       "noseWingOutM",
+       "noseWingSideSlope"
       ],
       "flatDisc": 1,
       "fringeRods": 13,
@@ -2253,8 +2271,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
-      "bytes": 472818,
-      "sha256": "07515c676b48cb8cec0a5b77576390b1aeaf1419f40ae3ea6c0b93581cdf133f",
+      "bytes": 475249,
+      "sha256": "e49851ae99d73d4cc2cf951b2ed3171277245ea5c9054365e7350e2e76c902cd",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2262,15 +2280,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2217224,
-     "sha256": "e28a15f955b0be6acd6a54fa800c024ab9b1d61311e7bcbe2b86e3ee4d78a20b",
+     "bytes": 2222204,
+     "sha256": "665df06fef2961079c3b31975d8d953a68a7236bf6d938b88b320087710b8f9b",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
        "triangles": 32932,
-       "points": 16438
+       "points": 16436
       }
      ],
      "plantFeet": [],
@@ -2280,7 +2298,7 @@
      "seed": 46198,
      "boxMin": [
       -0.9497,
-      -0.8751,
+      -0.9531,
       0.0
      ],
      "boxMax": [
@@ -2319,9 +2337,9 @@
        1.692
       ],
       "lyingUp": [
-       -0.836516,
-       -0.482963,
-       0.258819
+       -0.71432,
+       -0.518984,
+       0.469472
       ],
       "carve": [
        "browOutM",
@@ -2344,6 +2362,24 @@
        "noseTipOutM",
        "socketDepthM"
       ],
+      "carveOwn": [
+       "blockHalfWidth",
+       "cheekFold",
+       "chipZ",
+       "cornerPowerFront",
+       "fringe",
+       "lipBow",
+       "lipHalfM",
+       "lipLine",
+       "noseBall",
+       "noseBreak",
+       "noseBridgeHalfM",
+       "noseChip",
+       "noseSideSlope",
+       "noseWingHalfM",
+       "noseWingOutM",
+       "noseWingSideSlope"
+      ],
       "flatDisc": 1,
       "fringeRods": 13,
       "bandBreakM": 0.119,
@@ -2359,8 +2395,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1373846,
-      "sha256": "85f59c0503b576c3348c7c530cc0ce0844b37291e68b71d07cd248f0ebc4e550",
+      "bytes": 1394083,
+      "sha256": "8fe55757ed9be47ff2e4b0cfcb770386b5dd85db856a8d6dce9737d396f0fcc6",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2368,15 +2404,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2217224,
-     "sha256": "e28a15f955b0be6acd6a54fa800c024ab9b1d61311e7bcbe2b86e3ee4d78a20b",
+     "bytes": 2222204,
+     "sha256": "665df06fef2961079c3b31975d8d953a68a7236bf6d938b88b320087710b8f9b",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
        "triangles": 32932,
-       "points": 16438
+       "points": 16436
       }
      ],
      "plantFeet": [],
@@ -2386,7 +2422,7 @@
      "seed": 46198,
      "boxMin": [
       -0.9497,
-      -0.8751,
+      -0.9531,
       0.0
      ],
      "boxMax": [
@@ -2425,9 +2461,9 @@
        1.692
       ],
       "lyingUp": [
-       -0.836516,
-       -0.482963,
-       0.258819
+       -0.71432,
+       -0.518984,
+       0.469472
       ],
       "carve": [
        "browOutM",
@@ -2450,6 +2486,24 @@
        "noseTipOutM",
        "socketDepthM"
       ],
+      "carveOwn": [
+       "blockHalfWidth",
+       "cheekFold",
+       "chipZ",
+       "cornerPowerFront",
+       "fringe",
+       "lipBow",
+       "lipHalfM",
+       "lipLine",
+       "noseBall",
+       "noseBreak",
+       "noseBridgeHalfM",
+       "noseChip",
+       "noseSideSlope",
+       "noseWingHalfM",
+       "noseWingOutM",
+       "noseWingSideSlope"
+      ],
       "flatDisc": 1,
       "fringeRods": 13,
       "bandBreakM": 0.119,
@@ -2465,8 +2519,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1373846,
-      "sha256": "85f59c0503b576c3348c7c530cc0ce0844b37291e68b71d07cd248f0ebc4e550",
+      "bytes": 1394083,
+      "sha256": "8fe55757ed9be47ff2e4b0cfcb770386b5dd85db856a8d6dce9737d396f0fcc6",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
