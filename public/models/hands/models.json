@@ -96,7 +96,7 @@
     "idol-stone-mottled-green"
    ],
    "triangles": 15920,
-   "bytes": 748832
+   "bytes": 731964
   }
  ],
  "maps": {
@@ -210,12 +210,14 @@
    "colour": "idol-stone-mottled-green.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 1082117
+    "colour": 1173402,
+    "height": 554181
    },
    "wornBy": [
     "idol"
    ],
    "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json",
+   "height": "idol-stone-mottled-green.height.png",
    "of": "idol"
   }
  },
@@ -275,9 +277,11 @@
   "idol.glb": {
    "idol-stone-mottled-green": {
     "colour": "idol-stone-mottled-green.colour.png",
+    "height": "idol-stone-mottled-green.height.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1082117
+     "colour": 1173402,
+     "height": 554181
     },
     "of": "idol"
    }
