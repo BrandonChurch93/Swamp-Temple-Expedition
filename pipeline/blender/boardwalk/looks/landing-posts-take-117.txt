@@ -1,0 +1,50 @@
+Take 117 of the boardwalk's bake: the landing's dock posts, worn at their long edges and their tops
+Written Dec 6, 2026, 3:32 PM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture.
+
+WHY
+In the frame of landing.test (the layout's camera of S01) on my head 69bb8578, beside the landing's picture S01,
+unmarked: the near mooring post and the six posts behind it read as plain sharp blocks, each with a faceted top.
+The picture's posts are squared timbers that have stood long in the weather: their long edges worn round and
+uneven, their tops worn, mossed, split.
+
+WHAT (build.py, shapes.json; no sheet is made or changed)
+- plank(..., worn=None): with worn, one more column of points near each long edge of each side (edgeOfWidth, the
+  share of the side's width), the edge itself drawn in toward the timber's middle line by a depth between deepM's
+  two numbers that changes along the timber (perM, its noise per metre), and the rim of the far end (a post's top)
+  worn down by topM (its corners 1.6 times).
+- dock_post reads dockPost.worn for the units it names (the landing alone) and takes its one draw from a stream of
+  its own (the part's name with ":worn"), so that no other draw of the post changes. The crossing's old posts are
+  not named: their files come out the same bytes as laid.
+- The middle of every side and the height of the top's middle stay.
+
+RUNS (MEASURED: the bake's logs and tables beside the files laid at 69bb8578)
+- First run, 3:22:17 to 3:22:43 PM MT, bake 0: edgeOfWidth 0.14, deepM 0.006 to 0.03, perM 2.2, topM 0.006 to
+  0.022, cuts 24. Besides the files that always differ (the canopy, the crossing's trunks, the cut curtain, the
+  tables) only the landing's seven post files differ; their rows of the landing's table differ in bytes and
+  triangles alone: 204 to 828 triangles each.
+- Second run, 3:27:49 to 3:28:13 PM MT, bake 0: edgeOfWidth 0.2, deepM 0.012 to 0.05, topM 0.01 to 0.034. The same
+  seven files differ, 828 triangles each.
+- The line the bake prints for the near mooring post's faces (FACES ..., the place of the lantern's hook, read by
+  the hands) is the same, byte for byte, in the logs of take 115, of the first run and of the second run (sha256 of
+  the line e344d4342bd90abe5cbbdfe2e6dd5abb0259158f22fb4ecb72a4001b1fb13411): the face does not move.
+
+LAID (second run; rows of public/models/boardwalk/landing.models.json, the files beside it)
+  landing-boardwalk-post.glb                    38,604 bytes (before 13,792)
+  landing-dock-post-centre-far.glb              38,628 bytes (before 13,812)
+  landing-dock-post-far-left.glb                38,608 bytes (before 13,808)
+  landing-dock-post-far-right.glb               38,616 bytes (before 13,816)
+  landing-dock-post-leaning-left.glb            38,632 bytes (before 13,828)
+  landing-dock-post-right-far.glb               38,616 bytes (before 13,812)
+  landing-near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern.glb
+                                                38,676 bytes (before 13,868)
+
+SEEN (frames of landing.test on my tree, film tier, 1360 by 765, unmarked; the frame before beside the new one,
+then the new one beside S01)
+- First run (3:27 PM MT): the long edges a little soft, the top's rim no longer a sharp line; the post still
+  nearly a block.
+- Second run (3:32 PM MT): the near post and the post at the right read as worn timbers: the corners round, the
+  outline uneven along the edges, the top's rim round. KEPT.
+- Still differs from S01: the picture's post is pale grey wood streaked with green moss, with a dark flat top and
+  deep splits down its sides; ours is one even brown with a fine upright grain (the sheet and its colour: the
+  look's rows; I build nothing for the sheet). The lantern hangs small at the post's left side and the machete
+  stands as a thin upright line over the top (the hands').
