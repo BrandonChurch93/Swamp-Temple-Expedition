@@ -235,6 +235,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 5, 2026, 4:01 PM MT, the status of that minute: four working looks of the builders' mails of 3:08 to 3:17 PM MT, opened by the lead, given to Brandon as copies (under `out/work/share/s1540/`); 31 further looks lie unopened; no preview newer than Preview 04.
 - Dec 5, 2026, 5:10 PM MT: working frames of the limit mails of 4:44, 4:47, 4:51 and 5:09 PM MT, copies under `out/work/share/s1705/`, for the status of this hour; unreviewed.
 - Dec 5, 2026, 5:20 PM MT: working frames of the limit mail of 5:11 PM MT (causeway and boardwalk take 95, crossing take 96), copies under `out/work/share/s1705/`; unreviewed.
+- Dec 5, 2026, 9:54 PM MT: four working frames from the builders' reports of 8:42 to 8:54 PM MT (idol's eighteenth pass, hall of roots look, spider reared, flooded room take 19), copies under `out/work/share/s2153/`; unopened, unreviewed.
 
 ## Clock
 
@@ -927,7 +928,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 653 MB free (MEASURED Dec 5, 7:20 PM MT), under `work.freeDiskGb`.
+- Disk: 550 MB free (MEASURED Dec 5, 9:59 PM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2426,6 +2427,7 @@ none
 - Dec 5, 2026, 8:37 PM MT: compaction, the three-hundred-and-thirty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the answer to Brandon, sent before the reading, then a wake-up; side UNKNOWN.
 - Dec 5, 2026, 8:41 PM MT: compaction, the three-hundred-and-thirty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the cell of the line before this, its commit pushed; side UNKNOWN.
 - Dec 5, 2026, 9:49 PM MT: compaction, the three-hundred-and-thirty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a context block, then a wake-up; side UNKNOWN.
+- Dec 5, 2026, 9:59 PM MT: compaction, the three-hundred-and-thirty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: five steps of mine, then a context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
