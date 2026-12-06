@@ -501,6 +501,8 @@ def sheet(hand, folder, pressed):
     vein = calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(ways.outputs['Distance'], 0.0, V['wide01'])), step(noise(V['breakM'], 1).outputs[0], V['breakFrom'], V['breakTo'])),
                 calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(V['fadeAt'][0]), m(V['fadeAt'][1]))), calc('SUBTRACT', 1.0, calc('MULTIPLY', under, V['lessUnder']))))
     height = calc('MINIMUM', 1.0, calc('MAXIMUM', 0.0, calc('ADD', calc('SUBTRACT', calc('SUBTRACT', height, calc('MULTIPLY', crease, M['crease']['deep'])), calc('MULTIPLY', wrinkle, M['wrinkle']['deep'])), calc('MULTIPLY', vein, V['rise']))))
+    if 'nail' in M and 'nail' in pressed:          # the nail's plate: no pores and no furrows on it, so that it catches the light as one smooth face
+        onNail = calc('MULTIPLY', of('nail'), M['nail']['smooth']); height = calc('ADD', calc('MULTIPLY', height, calc('SUBTRACT', 1.0, onNail)), calc('MULTIPLY', onNail, M['nail']['flat']))
     relief = calc('ADD', 1 - H['depth01'], calc('MULTIPLY', height, H['depth01']))       # the picture's height: the whole relief in the upper part of its range, so the look's bump stays a skin's
     C = K['colour']
     base = mix('MIX', calc('ADD', C['furrow01'], calc('MULTIPLY', height, 1 - C['furrow01'])), own['darkColour'], own['colour'])
@@ -540,6 +542,7 @@ def sheet(hand, folder, pressed):
                 calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(R['fadeAt'][0]), m(R['fadeAt'][1]))), calc('SUBTRACT', 1.0, under)))          # short hairs along the arm, on its back and its sides, none on the palm's side
     colour = mix('MULTIPLY', calc('MULTIPLY', hair, R['share']), colour, R['tint'])
     colour = mix('MULTIPLY', calc('MINIMUM', 1.0, calc('ADD', calc('MULTIPLY', crease, M['crease']['share']), calc('MULTIPLY', wrinkle, M['wrinkle']['share']))), colour, M['crease']['tint'])
+    if 'nail' in M and 'nail' in pressed: colour = mix('MULTIPLY', calc('MULTIPLY', of('nail'), M['nail']['share']), colour, M['nail']['tint'])          # the nail: paler and pinker than the skin round it
     colour = mix('MULTIPLY', 1.0, colour, K['colour']['overAll'])          # the sheet's mean colour held where it was before the marks changed
     glow = node('ShaderNodeEmission'); link(glow.outputs[0], outn.inputs['Surface'])
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
@@ -807,7 +810,7 @@ def main():
     if flag('normal-map', '1' if made else '0') == '1' and flag('out'):       # `--normal-map 1` or `0` on the line overrules the table, for a trial
         fine = bpy.data.objects.new('hand-fine', hand.data.copy()); bpy.context.scene.collection.objects.link(fine)
     laid = unwrap(hand)
-    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow, 'between': between}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
+    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow, 'between': between, 'nail': nail}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
     thin(hand); laid['fill01'] = filled(hand.data)[0]
     made_normal = normal_map(hand, fine, flag('out')) if fine else None
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)

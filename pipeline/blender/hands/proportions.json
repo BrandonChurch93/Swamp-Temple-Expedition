@@ -82,19 +82,19 @@
     "overAllNote": "Hand take 44: one tint over the whole sheet, set so that the sheet's mean colour stands where it stood in take 43 after the marks changed (MEASURED over the sheet's own places; the numbers are in ASSETS.md). The arm's shade in the look is not the sheet's to move."
    },
    "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json",
-   "marks": {"between": {"share": 0.8, "tint": [0.7, 0.6, 0.56]}, 
+   "marks": {"nail": {"share": 1.0, "tint": [1.12, 0.98, 0.95], "smooth": 0.9, "flat": 0.9, "note": "The nail's plate in the sheet (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): its colour times this tint, and the sheet's height brought toward `flat` by `smooth`, so that the plate has no pores. The build's starting numbers."}, "between": {"share": 0.8, "tint": [0.7, 0.6, 0.56]}, 
     "note": "The larger, uneven marks over the fine pattern of the sheet (the lead's note n2040 of Dec 3, 2026, 8:44 PM MT, point 1 (i)). A share is how much of a tint is laid on (0 none, 1 all); a tint multiplies the colour, channel by channel; deep and rise are shares of the height's whole range. The builder's starting numbers, by eye from the page's frames at the walker's eye; no picture of the kit shows the walker's skin to hold them against. Take 25: the crease's tint is laid on thinner and paler (share 0.6 to 0.25): at the walker's eye the creases at the base of the thumb and at the wrist read as dark strokes drawn on, since the points' own tone darkens a crease already. Take 27 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1, the veins): the veins read faint, so they are laid on fuller, cooler, wider and higher, and more of each is drawn (share 0.5 to 0.9, wide01 0.1 to 0.15, rise 0.35 to 0.6, breakFrom and breakTo 0.42 and 0.58 to 0.38 and 0.52).",
     "crease": {
-     "deep": 0.55,
-     "share": 0.25,
+     "deep": 0.8,
+     "share": 0.5,
      "tint": [
-      0.74,
       0.62,
-      0.58
+      0.48,
+      0.44
      ]
     },
     "knuckle": {
-     "share": 0.5,
+     "share": 0.6,
      "tint": [
       0.86,
       0.68,
@@ -104,8 +104,8 @@
     "wrinkle": {
      "stepM": 0.0022,
      "wide01": 0.3,
-     "deep": 0.5,
-     "share": 0.55
+     "deep": 0.75,
+     "share": 0.8
     },
     "hollow": {
      "share": 0.9,
@@ -145,16 +145,16 @@
       0.8,
       0.9
      ],
-     "tone": {"wide01": 0.12, "share": 0.9, "tint": [0.52, 0.72, 0.84], "armFadeAt": [-0.5, -1.5]},
+     "tone": {"wide01": 0.17, "share": 0.6, "tint": [0.68, 0.81, 0.9], "armFadeAt": [-0.5, -1.5]},
      "toneNote": "Hand take 44 (the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 5; the fault named by the builder at 10:32 AM MT: the sheet was an even ground with marks drawn hard upon it). In the colour a vein is a wide, soft, faint shade (tone: how wide of its cell, how much of the tint is laid on, the tint) and thins out up the arm: whole from armFadeAt[0] hands behind the wrist toward the hand, gone at armFadeAt[1] (negative is behind the wrist). With the lantern held up the veins stood as a grey net over the whole forearm. share and tint above are no longer read; the height keeps its veins as they were (wide01, rise)."
     },
     "hair": {
      "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The hairs are wider and longer (a cell 0.0019 m across and 0.02 m along, was 0.0013 and 0.014; wide01 0.26), more of them are drawn (the sets' shares 0.7, 0.55, 0.4, were 0.55, 0.45, 0.3), none is fainter than 0.7 of the strongest (least, was 0.5; thinnest 0.7, was 0.55), and they are darker (share 0.9, tint 0.34, 0.25, 0.2; were 0.62 and 0.5, 0.37, 0.29).",
      "acrossM": 0.0019,
-     "alongM": 0.02,
-     "wide01": 0.26,
+     "alongM": 0.03,
+     "wide01": 0.2,
      "drawn": 0.85,
-     "sets": [{"turnDeg": 13, "long01": 1.0, "drawn": 0.7}, {"turnDeg": -21, "long01": 0.8, "drawn": 0.55}, {"turnDeg": 34, "long01": 0.6, "drawn": 0.4}],
+     "sets": [{"turnDeg": 8, "long01": 1.0, "drawn": 0.7}, {"turnDeg": -13, "long01": 0.8, "drawn": 0.55}, {"turnDeg": 21, "long01": 0.6, "drawn": 0.4}],
      "least": 0.7,
      "thickM": 0.035,
      "thickFrom": 0.3,
@@ -166,8 +166,8 @@
       0.0,
       0.36
      ],
-     "share": 0.9,
-     "tint": [0.34, 0.25, 0.2]
+     "share": 0.8,
+     "tint": [0.43, 0.32, 0.26]
     },
     "hairNote": "Take 41 (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 3: from the walker's eyes the bare forearm read large and smooth beside the built vines): short hairs drawn into the sheet's colour, along the arm, on its back and its sides, none on the palm's side. Each lies in a cell acrossM wide and alongM long; it is wide01 of a cell wide at its foot and soft to half of that; drawn is the share of the cells that hold one; they thin out over the back of the hand between fadeAt[0] and fadeAt[1] of a hand before the wrist; share and tint as for the other marks. The colour alone: the height is not changed by them. The builder's numbers, by eye from the page's frames at the walker's eye.",
     "mottle": {
@@ -791,24 +791,24 @@
    "toOfCap01": 0.6,
    "halfOfWidth01": 0.8,
    "thumbHalfOfWidth01": 0.82,
-   "edge": 0.008,
-   "sink": 0.004,
-   "fold": 0.004,
+   "edge": 0.006,
+   "sink": 0.006,
+   "fold": 0.007,
    "flat01": 0.55,
    "endLift": 0.003,
    "endDrop": 0.007
   },
   "flexCrease": {
-   "depth": 0.0045,
+   "depth": 0.0065,
    "wide": 0.008,
    "second": 0.016,
    "secondDepth01": 0.5
   },
   "knuckleWrinkle": {
-   "depth": 0.0014,
-   "wide": 0.004,
-   "gap": 0.011,
-   "count": 3,
+   "depth": 0.003,
+   "wide": 0.0055,
+   "gap": 0.013,
+   "count": 4,
    "thumb01": 0.3,
    "thumb01Note": "Hand take 30: how much of the wrinkles over a knuckle, and of their tone and their mark in the sheet, the thumb's two knuckles keep. In the shut hand the thumb is bent round the grip and the skin over its knuckles is drawn smooth; whole, the wrinkles read as a dark knot there."
   },
@@ -921,7 +921,7 @@
    "valley": 0.03,
    "valleyWide": 0.018,
    "valleyLong": 0.14, "valleyNote": "Hand take 39: the hollows between the knuckles are deeper (0.017 where 0.009 was) and run further back onto the hand (0.11 where 0.07 was), and the domes over the roots are a little higher (0.019 where 0.016 was), so that from the walker's eyes the shut hand reads as four fingers side by side and not as one mound.",
-   "secondHeight": 0.009,
+   "secondHeight": 0.012,
    "secondWide": 0.026,
    "thumbHeight": 0.02,
    "thumbWide": 0.036,
@@ -978,13 +978,13 @@
   "tone": {"between": 0.2, 
    "note": "The skin's own tone, one number a point of the skin, in the file as the attribute named here (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a); the look multiplies it onto the surface's own colour: 1 leaves it, less is darker, more is paler). Each is a share of that colour, the builder's starting number by eye: how much darker the bottom of a crease, a hollow and the wrinkled skin over a knuckle are, how much paler the nail's plate and the palm's side are; palmFrom and palmTo are how far a point's normal leans to the palm's side where the paler skin starts and where it is whole; least and most bound the number. Take 26 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1): crease 0.38 to 0.14, since at the walker's eye the creases at the base of the thumb, across the thumb's knuckles and at the wrist read as dark strokes drawn on; the relief and the sheet darken a crease already.",
    "attribute": "_TONE",
-   "crease": 0.14,
+   "crease": 0.3,
    "hollow": 0.12,
-   "knuckle": 0.1,
+   "knuckle": 0.16,
    "palm": 0.14,
    "palmFrom": 0.1,
    "palmTo": 0.7,
-   "nail": 0.22,
+   "nail": 0.3,
    "least": 0.4,
    "most": 1.4
   },
