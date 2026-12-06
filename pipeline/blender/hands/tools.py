@@ -503,7 +503,7 @@ def idol():
     E = N['ear']; wire = E['wire01'] * hx; side_x = max(rx for z, rx, ry, cy in N['head']['rings']) * hx
     skin = sh; sh = Shape() if N.get('oneStone') else sh                # one stone: the rings on the head's sides are no part of the melted skin; they are laid onto it after
     for side in (1, -1):
-        mid = Vector((side * side_x, E['at'][0] * hy, E['at'][1] * hz))
+        mid = Vector((side * (side_x - E.get('sink01', 0.0) * hx), E['at'][0] * hy, E['at'][1] * hz))       # sink01: the rings sunk that far into the head's side, so that they read as cut into it and not laid on it
         for r01 in E['radii01']:
             ring = [mid + Vector((0, r01 * hy * math.cos(a), r01 * hz * math.sin(a))) for a in [k / E['around'] * 2 * math.pi for k in range(E['around'])]]
             sh.tube(ring, 'jade', wire, wire, E['sides'], up=X, closed_path=True)
