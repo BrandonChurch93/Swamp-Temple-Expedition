@@ -233,11 +233,11 @@
    },
    "disc": {
     "bytes": 2104680,
-    "sha256": "aa11387bbabb954c05224d4670460f6c3c293bcb09d90222632bf76e8ed0e527"
+    "sha256": "91b65fcb71c58c42d92bceddde944843493ab44e669187c9c28ce0dabceb2c48"
    },
    "idol": {
-    "bytes": 743064,
-    "sha256": "63a5b1b7933d587e76cec1ffda809a7265e2ec6b443f49cdad9f1ea6a6622270"
+    "bytes": 766628,
+    "sha256": "83d8bc483b84b7d04e3db971686a47d257c3a380abf237982e7fa0e160a3bc21"
    }
   },
   "sheets": {
@@ -282,17 +282,17 @@
     "sha256": "ec37e5d8f44f848cb69bcccd0b1480a02119703a799b07e76f6040c4eb8d0914"
    },
    "idol-stone-mottled-green.colour.png": {
-    "bytes": 946499,
-    "sha256": "274e1a3e803e059f15e0f8abe813f711c9bc96b14c7962522f4ef74514d5c4e2"
+    "bytes": 929705,
+    "sha256": "d30e47e9643aa1d920f09e2495c850c9d64d9307e510f95df80dff598ff8d983"
    },
    "idol-stone-mottled-green.height.png": {
-    "bytes": 430695,
-    "sha256": "5d92394bbd4f1fe6c3cf1c7e2442c9c11118768da9a80f37ffea45c2fa03fd96"
+    "bytes": 421704,
+    "sha256": "dc3587259706b8c0e8c3ff8bbcc3c41fe57581f6aca10524af10e6221fe23a42"
    }
   },
   "table": {
    "bytes": 8650,
-   "sha256": "2bc167c2bef171574b8c3b62a8e1d24c8f2d2f7271b2384d650671f83f3fca2c",
+   "sha256": "96bcd7fbde6687ae5fa777351b377bf6fabba4946a4834dee8c7e5f94102e235",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -506,11 +506,11 @@
     "bytes": 2104680
    },
    "idol": {
-    "triangles": 15920,
+    "triangles": 15918,
     "boxM": [
-     0.231,
-     0.2425,
-     0.2963
+     0.2249,
+     0.2354,
+     0.2933
     ],
     "materials": [
      "idol-stone-mottled-green"
@@ -522,25 +522,25 @@
       0.3
      ],
      "leastM": [
-      -0.1155,
-      -0.1467,
+      -0.112443,
+      -0.139647,
       -0.147
      ],
      "mostM": [
-      0.1155,
+      0.112443,
       0.09576,
-      0.14925
+      0.146284
      ],
      "ears": 2,
      "rings": 4,
      "limbs": 10
     },
-    "bytes": 743064
+    "bytes": 766628
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "38224db7",
+   "commit": "4ea9cee6",
    "things": [
     "beltHook",
     "postHook",
