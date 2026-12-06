@@ -1977,6 +1977,7 @@ def build_cut_vines():
                         out = Vector((math.cos(a), 0, math.sin(a))); side = Vector((-out.z, 0, out.x)); b = p + out * radii[i]; tip = b + out * ln * (1 - dr) + Vector((0, -ln * dr, 0)); mid = b.lerp(tip, L['widestAt01']) + Vector((0, ln * L['cup01'], 0))
                         nrm = (tip - b).cross(side).normalized(); V = [b, mid - side * w / 2, tip, mid + side * w / 2]; back = [v - nrm * L['backBelowM'] for v in V]
                         V = [(max(lo[0], min(hi[0], v.x)), v.y, max(lo[2], min(hi[2], v.z))) for v in V + back]   # no leaf leaves the thing's box
+                        if L.get('clump') and (noise.noise(Vector((seedv + 17.3, pts[i][1] / L['clump']['scaleM'], 5.7))) + 1) / 2 >= lerp(L['clump']['top01'], L['clump']['foot01'], i / m): continue   # the gate's cut vines, take 4 (seen beside S05: every strand wore leaves evenly from top to foot, a curtain of beads; S05's vines bear their leaves in bunches, thickest under the lintel, with bare lengths between and below): a leaf is kept where a noise along the strand passes, more toward the top (clump.top01) than toward the foot (clump.foot01); every number is drawn as before, so that no strand, no cut and no other leaf moves; kinds without the key are made as before
                         leaves.append((i, V, [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]], [(0.5, 0.0), (0.0, L['widestAt01']), (0.5, 1.0), (1.0, L['widestAt01'])] * 2))
             # The whole strand.
             tube(shape(whole, mat), pts, radii, kind['sides'], K['tileM'], tone=False, lies=lies)
@@ -2031,6 +2032,8 @@ def build_fallen_block():
             else: cut[kb] = K['brokenCorner01']
         if CH: rgc = rng_for('fallenBlock:chops'); chop = [c if c else rgc.uniform(*CH['others01']) for c in chop]   # the other corners: smaller breaks, drawn from a seed of their own
         if CH and CH.get('byCorner01'): chop = [g if g is not None else c for g, c in zip(CH['byCorner01'], chop)]   # the fallen block's take 6: a corner's break may be given outright (lower left, lower right, upper left, upper right; null: as drawn); without the key as before
+        PT = K.get('pits') if rings else None; CK = K.get('crack') if rings else None; pits = []                # the fallen block's take 7 (seen beside S12: the face was smooth between its rings; S12's is pitted and cracked): small round pits over the face and one crack that wanders across it, drawn from a seed of their own; shapes without the keys are made as before
+        if PT: rgp = rng_for('fallenBlock:pits'); pits = [(rgp.uniform(-hx, hx) * 0.92, rgp.uniform(-hy, hy) * 0.92, rgp.uniform(*PT['radiusM']), rgp.uniform(*PT['deepM'])) for _ in range(PT['count'])]
         cb, sb = math.cos(math.radians(lean)), math.sin(math.radians(lean)); ct, st = math.cos(math.radians(turn)), math.sin(math.radians(turn))
         cr, sr = math.cos(math.radians(roll)), math.sin(math.radians(roll))
         def place(q):   # turned in its own face by `rollDeg` (an absent key: none), laid back about its own x (its top away, its face up), then turned about the upright
@@ -2053,6 +2056,10 @@ def build_fallen_block():
                 wave = 0.5 - 0.5 * math.cos(2 * math.pi * rho / K['pitchM']); lo, hi = K['groove01']; g = max(0.0, min(1.0, (wave - lo) / (hi - lo)))
             wear = K['wearM'] * (0.5 + 0.5 * noise.noise(Vector((x / K['wearScaleM'], y / K['wearScaleM'], seed + 3.3))))
             z = hz - K['edgeM'] * t ** K['edgePower'] - (K['deepM'] * g if rings else 0.0) - wear
+            for px, py, pr, pd in pits: z -= pd * max(0.0, 1.0 - ((x - px) ** 2 + (y - py) ** 2) / (pr * pr)) ** 2   # take 7: a pit, round and shallow
+            if CK:                                                                                              # take 7: the crack runs from one place of the square's rim to another and wanders on its way
+                ax, ay, bx, by = CK['from01'][0] * hx, CK['from01'][1] * hy, CK['to01'][0] * hx, CK['to01'][1] * hy; ln = math.hypot(bx - ax, by - ay); along = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ln; off = ((x - ax) * (by - ay) - (y - ay) * (bx - ax)) / ln - CK['windM'] * noise.noise(Vector((along / CK['windScaleM'], seed + 5.5, 2.2)))
+                z -= CK['deepM'] * math.exp(-(off / CK['widthM']) ** 2)
             return (x, y, z), g, t
         grid = [[front(-1 + 2 * i / nx, -1 + 2 * j / ny) for j in range(ny + 1)] for i in range(nx + 1)]
         ring = [grid[i][0] for i in range(nx + 1)] + [grid[nx][j] for j in range(1, ny + 1)] + [grid[i][ny] for i in range(nx - 1, -1, -1)] + [grid[0][j] for j in range(ny - 1, 0, -1)]
