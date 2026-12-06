@@ -1412,6 +1412,7 @@
   "backBelowM": 0.001
  },
  "cutVines": {
+  "take4Note": "Take 4 of these roots, the heart's take 26 (written 6:14 AM MT, Dec 6, 2026, before its bake; why: seen by the builder in the pair of take 25 beside S12, unmarked: the roots round the idol lean and cross since take 25, yet each is a straight stick of one thickness with a blunt end, where S12's roots wind round the idol and thin to their ends). Each root winds on its way down (curl: ampM to each side, turns over its length, from nothing at its top over fromM; drawn from the seed of take 25's lean, after it), and a gripping root thins to under half its thickness at its foot (tip01 0.45; 0.75 before). All stay inside the layout's box; the count, the surfaces and the cut heights keep their numbers.",
   "note": "The roots round the idol, which the walker cuts away (world/layout.json, the thing named here and its note: one gripping root 0.06 m thick and thin hair roots, a thick root across the knees; kit/03-METHOD.md, The hands and the tools, Using: short lengths that part at the cut, pieces that fall; the lead's notes n2610, point 2, and n2620 of Dec 4, 2026, 7:54 PM MT, point 3: pale arm-thick cords). Two files of the one thing, made as the gate's vines over its door are (pipeline/blender/roots/build.py, build_cut_vines): every root whole as it hangs before the idol inside the thing's box, and the same roots in pieces, each a node: a stub that stays and swings, and the length below the cut, which drops and comes to lie on the altar's top (restOnKinds: what a length may lie on beside the floors). The build's starting numbers. Metres; a pair is least and most; 01 is a share.",
   "thing": "Roots round the idol",
   "pieces": {
@@ -1451,12 +1452,23 @@
      -0.16,
      0.16
     ],
+    "curl": {
+     "ampM": [
+      0.04,
+      0.09
+     ],
+     "turns": [
+      0.9,
+      1.6
+     ],
+     "fromM": 0.12
+    },
     "material": "Cracked grey root bark",
     "radiusM": [
      0.036,
      0.05
     ],
-    "tip01": 0.75,
+    "tip01": 0.45,
     "sides": 8,
     "across01": [
      0,
@@ -1486,6 +1498,17 @@
      -0.03,
      0.03
     ],
+    "curl": {
+     "ampM": [
+      0.015,
+      0.045
+     ],
+     "turns": [
+      1.0,
+      2.4
+     ],
+     "fromM": 0.1
+    },
     "material": "hanging-root-curtain",
     "radiusM": [
      0.01,
