@@ -197,7 +197,9 @@ def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0
                     n1 = clamp(0.5 + 0.9 * fbm(p[0] * top['patchPerM'] + 3, 7, p[2] * top['patchPerM'])); n2 = clamp(0.5 + 0.9 * fbm(p[0] * 5.1 + 40, 2, p[2] * 5.1))
                     lo, hi = top['seamMoss'] if (seam or end) else top['patchMoss'] if n1 > top['patchOver'] else top['bareMoss']
                     hollow = clamp(0.5 + 0.9 * fbm(p[0] * 1.9 + 17, 4, p[2] * 1.9)); wl, wh = top['wet']
-                    row.append((lo + (hi - lo) * n2, 1.0 if end else wl + (wh - wl) * (top['seamWet'] if seam else hollow), top['seamDeep'] if seam else top['endDeep'] if end else 0.0)); continue
+                    # The lead's note n3044 (Dec 5, 2026): "planks too clean". Stains: the face of a board reads dark in broad blotches (rot, dirt, old wet), by the points' blue.
+                    St = top.get('stain'); stain = (St['deep'][0] + (St['deep'][1] - St['deep'][0]) * clamp(0.5 + 0.9 * fbm(p[0] * St['perM'] + 71, 9, p[2] * St['perM']))) if St else 0.0
+                    row.append((lo + (hi - lo) * n2, 1.0 if end else wl + (wh - wl) * (top['seamWet'] if seam else hollow), top['seamDeep'] if seam else top['endDeep'] if end else stain)); continue
                 # The face of a board sheds the wet and holds less moss; both stay in the seams and at the ends (dry: how much of the wet the face sheds; fm: the share of the moss it keeps).
                 row.append((m[0] * fm, m[1] * (1 - dry), m[2]) if 0 < a < na and 0 < b < nb else m)
             C.append(row)
