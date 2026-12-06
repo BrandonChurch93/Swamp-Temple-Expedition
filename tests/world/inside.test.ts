@@ -360,13 +360,18 @@ describe('the lights of the inside', () => {
     expect(n.shaftMistTimesByFire[beam[0].name]).toBeGreaterThan(1);
     // A shaft's light in the air: its tint times its own share of `shaftMistTimes`, where it has a row.
     const inAir = (name: string) => sum(name) * (n.shaftMistTimesByFire[name] ?? 1);
+    // The hole whose light starts nearest behind it stands over the webs at the far end. The lead's note n3047 of
+    // Dec 6, 2026, point 2 (the newest; beside S07: dark near roots against a lit far end, where ours was a grey
+    // haze): that hole lights the far end by its air alone, under half of the beam's; on the stone it stays the
+    // dimmest, as n2720 has it (below).
+    const overWebs = holes.reduce((a, b) => (a.fromM <= b.fromM ? a : b));
     for (const hole of holes) {
       const tint = n.shaftTintByFire[hole.name];
       expect(tint, hole.name).toBeDefined();
       // Cool: more blue than red. Dim: in the air under an eighth of the beam's light (their mist stood as a pale
       // flat column), and on the stone under a third of it.
       expect(tint[2]).toBeGreaterThan(tint[0]);
-      expect(inAir(hole.name)).toBeLessThan(inAir(beam[0].name) / 8);
+      expect(inAir(hole.name)).toBeLessThan(inAir(beam[0].name) / (hole === overWebs ? 2 : 8));
       expect(sum(hole.name)).toBeLessThan(sum(beam[0].name) / 3);
     }
     // The hole whose light starts nearest behind it spreads widest, over the webs: a soft glow, under the group's own light.
