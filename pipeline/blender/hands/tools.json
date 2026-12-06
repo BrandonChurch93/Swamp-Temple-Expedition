@@ -625,31 +625,31 @@
   },
   "jade": {
    "colour": [
-    0.04,
-    0.062,
-    0.062
+    0.07,
+    0.082,
+    0.078
    ],
    "rough": 0.55,
-   "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a dark grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's. After the second view beside T-D: the crust and the greens darker and cooler (the stone stood lighter and more yellow-green than the picture's dark blue-green jade). After the third view: the pale crust lies more on the faces that look up and the brown stains more on those that look down (the layer key up), since the picture's wear follows the form. After the fourth view: the brown a dull earth brown, the crust's rims ragged, black mottling in the green and a fine grey grain over all of it. After the fifth view (the eleventh form beside T-D): the greens duller and greyer (the stone stood a clear emerald where the picture's is a dull grey-green), the veins darker so that they show, the pale crust in fewer, smaller and greyer patches, and the fine grey grain over more of the stone, a thin grainy skin. After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): the crust and every layer cooler, the greens deeper and broader, the pale crust whiter with a harder rim, the brown stains fewer and greyer.",
+   "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a dark grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's. After the second view beside T-D: the crust and the greens darker and cooler (the stone stood lighter and more yellow-green than the picture's dark blue-green jade). After the third view: the pale crust lies more on the faces that look up and the brown stains more on those that look down (the layer key up), since the picture's wear follows the form. After the fourth view: the brown a dull earth brown, the crust's rims ragged, black mottling in the green and a fine grey grain over all of it. After the fifth view (the eleventh form beside T-D): the greens duller and greyer (the stone stood a clear emerald where the picture's is a dull grey-green), the veins darker so that they show, the pale crust in fewer, smaller and greyer patches, and the fine grey grain over more of the stone, a thin grainy skin. After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): the crust and every layer cooler, the greens deeper and broader, the pale crust whiter with a harder rim, the brown stains fewer and greyer. After the view of that cooler stone beside T-D (the built stone stood an even emerald with white caps as of snow on its tops; the picture's crust is a soft grey over broad zones, its green duller): the crust under all of it greyer and lighter, the greens duller and on less of the stone, the pale skin greyer, softer at its rim and on the sides too.",
    "wear": [
     {
-     "note": "the green jade showing through the crust in broad patches; after the view of the twelfth form beside T-D (broad zones of green, not a fine mottle): the patches broader After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): bluer, deeper, broader.",
+     "note": "the green jade showing through the crust in broad patches; after the view of the twelfth form beside T-D (broad zones of green, not a fine mottle): the patches broader After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): bluer, deeper, broader. After the view of that cooler stone beside T-D (the built stone stood an even emerald with white caps as of snow on its tops; the picture's crust is a soft grey over broad zones, its green duller): duller, on less of the stone.",
      "colour": [
-      0.012,
-      0.05,
-      0.04
+      0.014,
+      0.046,
+      0.036
      ],
      "perMetre": 6.0,
      "detail": 5.0,
-     "from": 0.36,
+     "from": 0.4,
      "to": 0.54
     },
     {
      "note": "deeper green in the middles of the patches After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): bluer and deeper.",
      "colour": [
-      0.004,
+      0.005,
       0.024,
-      0.02
+      0.019
      ],
      "perMetre": 9.0,
      "detail": 5.0,
@@ -699,20 +699,20 @@
      ]
     },
     {
-     "note": "the pale grey chalky skin of the weathered crust, on the faces that look up, so that it lies on the crown, the shoulders and the tops of the limbs as the picture has it; after the view of the twelfth form beside T-D (a soft chalky skin over the tops in broad zones, not small patches with hard rims): broader, its rims soft; after the view of the one stone beside T-D (the built stone read as an even green, the picture's crown, shoulders and the tops of its limbs are pale grey over broad faces): paler, and far more of it on the faces that look up After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): whiter and cooler, its rim harder.",
+     "note": "the pale grey chalky skin of the weathered crust, on the faces that look up, so that it lies on the crown, the shoulders and the tops of the limbs as the picture has it; after the view of the twelfth form beside T-D (a soft chalky skin over the tops in broad zones, not small patches with hard rims): broader, its rims soft; after the view of the one stone beside T-D (the built stone read as an even green, the picture's crown, shoulders and the tops of its limbs are pale grey over broad faces): paler, and far more of it on the faces that look up After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): whiter and cooler, its rim harder. After the view of that cooler stone beside T-D (the built stone stood an even emerald with white caps as of snow on its tops; the picture's crust is a soft grey over broad zones, its green duller): greyer, its rim soft again, and some of it on the sides.",
      "colour": [
-      0.3,
-      0.32,
-      0.33
+      0.2,
+      0.215,
+      0.215
      ],
      "perMetre": 13.0,
      "detail": 4.0,
-     "from": 0.66,
-     "to": 0.74,
+     "from": 0.6,
+     "to": 0.78,
      "up": [
-      0.1,
+      -0.2,
       0.85,
-      0.32
+      0.3
      ]
     },
     {
