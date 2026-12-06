@@ -139,6 +139,40 @@ void main() {
 }
 `;
 
+/**
+ * How far a place lies outside a shaft's light, in metres across the light's own way; 0 inside it. For a light through
+ * an opening: how far the line from the light through the place misses the opening's face, brought to the place's own
+ * distance; for a round cone: how far the place lies outside the cone's edge. The glow of a room's silted water round
+ * its lit pool dies away by this length (`water.roomSiltSpreadM`).
+ */
+export function beamOffAt(beam: Beam, p: readonly [number, number, number]): number {
+  const ray: readonly [number, number, number] = [p[0] - beam.from[0], p[1] - beam.from[1], p[2] - beam.from[2]];
+  const dot = (a: readonly number[], b: readonly number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const face = beam.face;
+  if (!face) {
+    const far = Math.hypot(ray[0], ray[1], ray[2]);
+    const c = dot(ray, beam.along) / far;
+    return far * Math.max(Math.sqrt(Math.max(1 - c * c, 0)) - Math.sqrt(Math.max(1 - beam.cone[1] * beam.cone[1], 0)), 0);
+  }
+  const reach = dot([face.at[0] - beam.from[0], face.at[1] - beam.from[1], face.at[2] - beam.from[2]], face.out) / dot(ray, face.out);
+  const hit: readonly [number, number, number] = [beam.from[0] + ray[0] * reach - face.at[0], beam.from[1] + ray[1] * reach - face.at[1], beam.from[2] + ray[2] * reach - face.at[2]];
+  return Math.hypot(Math.max(Math.abs(dot(hit, face.sideA)) - face.half[0], 0), Math.max(Math.abs(dot(hit, face.sideB)) - face.half[1], 0)) / reach;
+}
+
+/** The same in the sheet's own shader, with the lists the cut takes. */
+const BEAM_OFF = `
+float beamOff(vec3 p, vec3 from, vec3 along, vec3 faceAt, vec3 faceOut, vec3 sideA, vec3 sideB, vec2 halfSize, vec2 cone) {
+  vec3 ray = p - from;
+  if (halfSize.x < 0.0) {
+    float far = length(ray);
+    float c = dot(ray, along) / far;
+    return far * max(sqrt(max(1.0 - c * c, 0.0)) - sqrt(max(1.0 - cone.y * cone.y, 0.0)), 0.0);
+  }
+  float reach = dot(faceAt - from, faceOut) / dot(ray, faceOut);
+  vec3 hit = from + ray * reach - faceAt;
+  return length(max(vec2(abs(dot(hit, sideA)), abs(dot(hit, sideB))) - halfSize, 0.0)) / reach;
+}`;
+
 // One source for both sheets: with uAdds at 0 it gives the share of what lies under that comes through (the
 // drawer multiplies what stands there by it); at 1 what the surface adds over that: the mirror, and what the water
 // itself gives back of the light that falls on it (the room's shafts and the daylight the room throws back).
@@ -165,6 +199,7 @@ uniform vec4 uConeTo[${cones}];
 uniform vec3 uConeLight[${cones}];
 uniform vec3 uSoft;
 uniform float uDeepSun;
+uniform vec2 uSpread;
 uniform vec3 uBeamFrom[${cones}];
 uniform vec3 uBeamAlong[${cones}];
 uniform vec3 uBeamFaceAt[${cones}];
@@ -180,6 +215,7 @@ uniform float uBeamOn[${cones}];
 uniform float uBeamSoftM;
 varying vec3 vWorld;
 ${BEAM_SHARE}
+${BEAM_OFF}
 void main() {
   vec3 toEye = cameraPosition - vWorld;
   float dist = length(toEye);
@@ -253,6 +289,10 @@ void main() {
     float plain = smoothstep(uConeAt[i].w, uConeTo[i].w, dot(d, uConeTo[i].xyz));
     float cut = beamShare(vWorld, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i], uBeamSoftM, uBeamSplit[i], uBeamGap[i]) * secondShare(vWorld, uBeamFrom[i], uBeamAlong[i], uBeamHalf[i], uBeamSplit[i], uBeamGap[i], uBeamSecond[i]);
     light += uConeLight[i] * (uDeepSun * mix(plain, cut, uBeamOn[i]) * max(-d.y, 0.0));
+    // Round the lit pool the silt carries the shaft's light on (roomSiltSpread01 of it at the pool's rim, dying away
+    // over roomSiltSpreadM): a glow in the water round where the beam lands, and between its streaks.
+    float off = beamOff(vWorld, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i]);
+    light += uConeLight[i] * (uDeepSun * uBeamOn[i] * uSpread.x * (1.0 - cut) * exp(-off * uSpread.y) * max(-d.y, 0.0));
   }
   // What the water gives back of it: water that stands under a roof holds silt, and the silt's own colour
   // (roomSiltColour, apart from the swamp's dark water) is the share of the light on it that comes back, spread as a
@@ -338,7 +378,7 @@ export class RoomWater {
       // The room's light at the sample: each cone's place and the cosine of its outer angle, its way and the cosine
       // of its inner angle, its light; and the daylight the room throws back from above.
       uConeAt: { value: four() }, uConeTo: { value: four() }, uConeLight: { value: Array.from({ length: this.cones }, () => new THREE.Vector3()) },
-      uSoft: { value: new THREE.Vector3() }, uDeepSun: { value: w.roomSiltSun01 },
+      uSoft: { value: new THREE.Vector3() }, uDeepSun: { value: w.roomSiltSun01 }, uSpread: { value: new THREE.Vector2(w.roomSiltSpread01, 1 / w.roomSiltSpreadM) },
       // Each shaft as the air's card takes it (./air.ts, the pass's own lists): where its light starts and its way,
       // the face of its opening, its cone, its gaps; whether the cone has a shaft at all; the soft rim of an opening's edge.
       uBeamFrom: { value: each((b) => three(b.from), none) }, uBeamAlong: { value: each((b) => three(b.along), none) },

@@ -15,7 +15,7 @@ import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
 import { InsideLook } from '../../src/world/inside.ts';
 import { LIGHT_VIEW, standInTriangles, wakeSlots, type Wake } from '../../src/world/outside.ts';
 import { readLook } from '../../src/world/look.ts';
-import { RoomWater, poolHue, poolThrough, roomSheetsOf, sheetInPlan, sheetReachesPlan, wetRoomOf } from '../../src/world/pool.ts';
+import { RoomWater, beamOffAt, poolHue, poolThrough, roomSheetsOf, sheetInPlan, sheetReachesPlan, wetRoomOf } from '../../src/world/pool.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -515,6 +515,66 @@ describe('a sample of a room that holds water', () => {
     expect(pool).toBeLessThan(0.75 * disc);
     expect(dark).toBeGreaterThan(0);
     expect(half).toBeGreaterThan(0);
+  });
+
+  it('carries a shaft\'s light on through the silt round its lit pool: a glow that stands at the beam\'s rim and between its streaks and dies away from the rim over the look file\'s length', () => {
+    const inside = new InsideLook({ look, layout, openings: config.look.lightGroups[2] });
+    const water = new RoomWater(look, sides, inside.cones.length, inside.shafts);
+    const w = look.water;
+    // The share at the rim and the length are the look file's; each sheet's card works the glow out by the same lines.
+    for (const m of [water.under, water.over]) {
+      expect((m.uniforms.uSpread.value as THREE.Vector2).toArray()).toEqual([w.roomSiltSpread01, 1 / w.roomSiltSpreadM]);
+      expect(m.fragmentShader).toContain('float off = beamOff(vWorld, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i]);');
+      expect(m.fragmentShader).toContain('light += uConeLight[i] * (uDeepSun * uBeamOn[i] * uSpread.x * (1.0 - cut) * exp(-off * uSpread.y) * max(-d.y, 0.0));');
+      expect(m.fragmentShader).toContain('return far * max(sqrt(max(1.0 - c * c, 0.0)) - sqrt(max(1.0 - cone.y * cone.y, 0.0)), 0.0);');
+      expect(m.fragmentShader).toContain('float reach = dot(faceAt - from, faceOut) / dot(ray, faceOut);\n  vec3 hit = from + ray * reach - faceAt;\n  return length(max(vec2(abs(dot(hit, sideA)), abs(dot(hit, sideB))) - halfSize, 0.0)) / reach;');
+    }
+    // The glow is a part of the pool's own light, never the whole of it, and its length is longer than the soft rim
+    // of the opening's edge (else it were that rim) and shorter than the room's half width (else the whole sheet
+    // stood lit: a flat orange floor, as a rough trial at 1.2 m showed).
+    expect(w.roomSiltSpread01).toBeGreaterThan(0.1);
+    expect(w.roomSiltSpread01).toBeLessThan(0.6);
+    expect(w.roomSiltSpreadM).toBeGreaterThan(2 * look.inside.shaftEdgeSoftM);
+    expect(w.roomSiltSpreadM).toBeLessThan((wet.bounds.max[0] - wet.bounds.min[0]) / 4);
+    // In the room that holds water: how far a place lies outside its shaft's light.
+    const beams = inside.shafts.map((shaft) => beamOf(shaft, look.inside.shaftSoft01));
+    const at = inside.shafts.findIndex((s) => [0, 1, 2].every((k) => s.through[k] >= wet.bounds.min[k] && s.through[k] <= wet.bounds.max[k]));
+    const beam = beams[at];
+    const reach = (room.waterY - beam.from[1]) / beam.along[1];
+    const hit: [number, number, number] = [beam.from[0] + beam.along[0] * reach, room.waterY, beam.from[2] + beam.along[2] * reach];
+    // Nothing in the middle of the pool; more the farther out; nearly the same to both sides of the middle (the light
+    // slants a little along the room).
+    expect(beamOffAt(beam, hit)).toBe(0);
+    const out = (m: number) => beamOffAt(beam, [hit[0], room.waterY, hit[2] + m]);
+    expect(out(1.5)).toBeGreaterThan(0.5);
+    expect(out(2.5)).toBeGreaterThan(out(1.5) + 0.8);
+    expect(out(2.5)).toBeLessThan(2.5);
+    expect(Math.abs(out(-2.5) - out(2.5))).toBeLessThan(0.2 * out(2.5));
+    // Where the cut's light stands whole a place lies in the light; a place well outside it has none of the cut.
+    const soft = look.inside.shaftEdgeSoftM;
+    let inLight = 0;
+    let outside = 0;
+    for (let i = 0; i <= 60; i += 1) {
+      for (let j = 0; j <= 60; j += 1) {
+        const p: [number, number, number] = [hit[0] + 2.5 * (i / 30 - 1), room.waterY, hit[2] + 2.5 * (j / 30 - 1)];
+        const cut = beamShareAt(beam, p, soft);
+        const off = beamOffAt(beam, p);
+        if (cut > 0.99) { expect(off).toBe(0); inLight += 1; }
+        if (off > 2 * soft) { expect(cut).toBe(0); outside += 1; }
+      }
+    }
+    expect(inLight).toBeGreaterThan(0);
+    expect(outside).toBeGreaterThan(inLight);
+    // So the glow at the room's side walls is under a third of the glow at the rim, and under a fifth of the pool.
+    const wall = Math.min(beamOffAt(beam, [wet.bounds.min[0], room.waterY, hit[2]]), beamOffAt(beam, [wet.bounds.max[0], room.waterY, hit[2]]));
+    expect(Math.exp(-wall / w.roomSiltSpreadM)).toBeLessThan(1 / 3);
+    expect(w.roomSiltSpread01 * Math.exp(-wall / w.roomSiltSpreadM)).toBeLessThan(0.2);
+    // A round cone (a light through no opening): nothing on its line, more the farther outside its edge.
+    const round = { ...beam, face: null };
+    expect(beamOffAt(round, hit)).toBe(0);
+    const side = (m: number) => beamOffAt(round, [hit[0], room.waterY, hit[2] + m]);
+    expect(side(40)).toBeGreaterThan(side(20));
+    expect(side(20)).toBeGreaterThan(0);
   });
 
   it('hands the sheets the depth of the room\'s bed, the size of the picture and the time of the sample', () => {
