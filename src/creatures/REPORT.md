@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:52 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:59 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:59 AM MT, Dec 6: four #13 run alone on `e1972991`; slip 170 (the four have not run on this commit)
+
+- My four #13 run alone on `e1972991a9f0e5cdf4f80db4b76bd321af9b326d` (the alligator's take 31 and the spider's tenth take) since 7:51:31 AM MT; tsc and the build have ended with exit 0, the tests run. Beside them I write text alone (this entry and the report of 8:55 AM MT); nothing else runs on the machine. Their ends come in the next entry.
+- Slip 170, mine: after a cut of my memory (about 7:53 AM MT) I went on before the reread of my saved brief and the lead's notes. Before it I copied three of my own pictures into the scratch folder of the next report (none viewed), wrote that report's scratch text and its filling script and ran the script once, wrote one line of my state, and read the spider's tone and hair numbers on the bake tree. No edit on my branch's tree, no commit, no push, no mail, no picture viewed, no fetch; the four were not touched. The reread is done (7:55 AM MT): the brief's sum holds, and no note of the lead is newer than n3045.
+- Next, after the four's ends (STATED): the spider's coat beside S08 from the walker's eyes, which stands near black with no lit rim of hair; I measure by code what tone and light its hairs get in that frame before I change a number.
+- Main moved to `69a933893054702de48985cfabb5d7f0583a9857` (the kit's text alone: PROGRESS and CLOCK); it is merged on top of this entry.
 ## 7:52 AM MT, Dec 6: the spider's tenth take laid (the face from the walker's eyes); the disk ran full under a fetch; four #13 started again (the four have not run on this commit)
 
 - Laid and pushed at 7:49 AM MT: `43e8f972`, the spider's tenth take beside the fight's picture (bake branch `940d6479`, trial 32 e), under a merge of main `760f90d9` (the kit's text alone): my tip was `e1972991`. A drawing alone. MEASURED before the push: tsc clean; the near tests 53 green; the performer's whole take on my tree 38,790 ticks, sum `6d846f9f…`, and on the batch's tree (batch 53 with my files) 39,238 ticks, sum `1a2f0e80…`, each as without it; the performer's whole test 90 green there. The take does NOT move. `spider.glb` 9,285,508 bytes (under 10,000,000); the thinner 2,778,068.
