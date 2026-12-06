@@ -124,6 +124,7 @@ uniform vec2 uFade;
 uniform vec4 uSee;
 uniform float uAdds;
 uniform vec4 uUnder;
+uniform vec4 uLid;
 uniform vec3 uMurk;
 uniform vec4 uConeAt[${cones}];
 uniform vec4 uConeTo[${cones}];
@@ -163,7 +164,15 @@ void main() {
     // Seen from under the surface, as the swamp's water shows it (outside.ts, waterFrag): a bright window straight
     // overhead where the room above shows by the light that falls on its water, and round it the surface as a
     // moving mirror of the murk.
-    float up = max(-dot(n, V), 0.0);
+    // The top's own small ripples, which an eye under it sees against the light: two swells that cross and bend
+    // each other, by the look file's slope, length and beat, and wander with the room's long swells so that they
+    // stand in no rows; ripples finer than the picture can hold go out smoothly.
+    vec2 q = vWorld.xz * uLid.y + uLid.w * vec2(sin(uRipple.y * vWorld.z + turn), sin(uRipple.y * vWorld.x - turn));
+    float beat = uRipple.w * uLid.z;
+    float fineLid = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uLid.y;
+    vec2 r = (uLid.x * (1.0 - smoothstep(uFade.x, uFade.y, fineLid))) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));
+    vec3 nu = normalize(vec3(-g.x - r.x, 1.0, -g.y - r.y));
+    float up = max(-dot(nu, V), 0.0);
     float window = smoothstep(uUnder.x - uUnder.y, uUnder.x + uUnder.y, up);
     vec3 above = uSoft;
     for (int i = 0; i < ${cones}; i++) {
@@ -270,6 +279,8 @@ export class RoomWater {
       // From under the surface: the cosine of the window's edge and its softness, the share of the light above
       // that shows in the window, the share of the murk the surface mirrors; and the murk's own light.
       uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: new THREE.Vector3() },
+      // The top's own small ripples for an eye under it: their slope, one turn over their length and over their beat, and how far the long swells push them about.
+      uLid: { value: new THREE.Vector4(w.underRippleSlope, 2 * Math.PI / w.underRippleEveryM, 2 * Math.PI * w.underRippleTurnsPerS, 2 * Math.PI * w.underRippleWanderTurns) },
     };
     const sheet = (adds: boolean): THREE.ShaderMaterial => new THREE.ShaderMaterial({
       vertexShader: POOL_VERT, fragmentShader: poolFrag(this.cones, this.wakes), fog: false, side: THREE.DoubleSide, transparent: true, depthWrite: adds,

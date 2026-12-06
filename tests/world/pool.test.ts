@@ -367,7 +367,22 @@ describe('a sample of a room that holds water', () => {
     expect(water.lid.geometry).toBe((water.sheets.children[0] as THREE.Mesh).geometry);
     expect((m.uniforms.uUnder.value as THREE.Vector4).toArray()).toEqual([w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01]);
     expect(m.fragmentShader).toContain('if (uAdds > 1.5) {');
-    expect(m.fragmentShader).toContain('float up = max(-dot(n, V), 0.0);');
+    // The top's own small ripples by the look file's three numbers (the line once asked the swell's normal alone: restated at 9:40 PM MT, Dec 5, 2026 with the ripples).
+    expect((m.uniforms.uLid.value as THREE.Vector4).toArray()).toEqual([w.underRippleSlope, 2 * Math.PI / w.underRippleEveryM, 2 * Math.PI * w.underRippleTurnsPerS, 2 * Math.PI * w.underRippleWanderTurns]);
+    expect(m.fragmentShader).toContain('vec2 q = vWorld.xz * uLid.y + uLid.w * vec2(sin(uRipple.y * vWorld.z + turn), sin(uRipple.y * vWorld.x - turn));');
+    expect(w.underRippleWanderTurns).toBeGreaterThan(0);
+    expect(w.underRippleWanderTurns).toBeLessThanOrEqual(2);
+    // Steep enough that a ripple opens into the window for an eye that looks along the top: the tilt of the slope and a look of a tenth of a turn's quarter under the top reach the window's edge.
+    expect(Math.sin(Math.atan(w.underRippleSlope * Math.SQRT2) + Math.PI / 20)).toBeGreaterThan(w.underWindowCos);
+    expect(m.fragmentShader).toContain('vec2 r = (uLid.x * (1.0 - smoothstep(uFade.x, uFade.y, fineLid))) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));');
+    expect(m.fragmentShader).toContain('vec3 nu = normalize(vec3(-g.x - r.x, 1.0, -g.y - r.y));');
+    expect(m.fragmentShader).toContain('float up = max(-dot(nu, V), 0.0);');
+    expect(w.underRippleSlope).toBeGreaterThan(0);
+    expect(w.underRippleSlope).toBeLessThanOrEqual(1);
+    expect(w.underRippleEveryM).toBeGreaterThan(0.05);
+    expect(w.underRippleEveryM).toBeLessThanOrEqual(1);
+    expect(w.underRippleTurnsPerS).toBeGreaterThan(0);
+    expect(w.underRippleTurnsPerS).toBeLessThanOrEqual(1);
     expect(m.fragmentShader).toContain('float window = smoothstep(uUnder.x - uUnder.y, uUnder.x + uUnder.y, up);');
     expect(m.fragmentShader).toContain('above += uConeLight[i] * (smoothstep(uConeAt[i].w, uConeTo[i].w, dot(d, uConeTo[i].xyz)) * max(-d.y, 0.0));');
     expect(m.fragmentShader).toContain('gl_FragColor = vec4(mix(uMurk * uUnder.w, above * uUnder.z, window), 1.0);');
