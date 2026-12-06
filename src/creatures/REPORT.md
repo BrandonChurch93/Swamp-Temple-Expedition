@@ -1,8 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:55 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:03 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 6:03 PM MT, Dec 5: in scratch, a face and thin long legs (trial 11), at two lifts; slip 124 (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit. Nothing of what follows is on this branch; it lies in scratch and on the bake tree, uncommitted (the lead's note n3044).
+
+Trial 11, in scratch: trial 10's shares of the bake (thinner legs, narrower fore and hind body) with larger jaws and longer, paler fangs (9,751,080 bytes before packing, 26,946 hairs, 113,591 points, 91,550 triangles), on `legSpanM` 2.8 with bones of 1.1 and 1.15 and a pitch of 55.
+- MEASURED in scratch: the rig's test `tests/creatures/spider.test.ts` alone is green, all 31, with these numbers at a lift of 0.34, of 0.5 and of 0.7; the fight's short take is green at 0.7.
+- SEEN at a lift of 0.7 beside S08 (the fight, tick 512, film tier; not mailed yet): a face is read for the first time (two dark jaws, pale fangs in a V), the body is carried higher, the legs are thin and long. The nearest to S08 so far.
+- SEEN at a lift of 0.34, the same body and legs: the face is read as well, but the body sits near the floor again and the raised pair stands in a lower V. Less near to S08 than at 0.7.
+- The three largest gaps that stay, STATED by my eye: the standing legs go straight out and then down, where S08's fall in arches from a body carried high; the hind body shows as a wide bar under the fore body, where S08's is round and hangs; the coat is an even mid brown with no lit edge, in a pale hall with no shafts of light and no webs (the hall's light and webs are not mine).
+- Running now in scratch, alone: the performer's whole take with trial 11's numbers at the lift of 0.34 (does it move, and by how much), then the performer's own test of his frames. UNKNOWN until they end. The lift of 0.7 is a look of what reads best; by an earlier measure a lift of 0.5 put the spider's eyes over the upper edge of the performer's frame at one tick of a strike, with the old legs.
+
+Slip 124, mine: after a cut of my memory at about 6:00 PM MT I went on before reading my brief and notes again. I read file sizes and old logs once, wrote the first draft of my limit mail's file, wrote one line of state, and started one wait that made the pair of the lift 0.34 when its still was done. No mail, no push, no commit, no picture opened, nothing that moves the take. The reread was done at 6:01 PM MT.
 
 ## 5:55 PM MT, Dec 5: in scratch, thinner legs and a narrower body; which leg numbers keep the rig's test green (the four have not run on this commit)
 
