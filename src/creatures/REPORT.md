@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:39 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:49 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:49 AM MT, Dec 6: my four run alone on the tip with the alligator's take 26 (`b7e073e9`); the report of 2:55 AM MT pushed (the four have not run on this commit)
+
+- The report for the limit of 2:55 AM MT is on `agent/creatures-report` (`47b556298c27810cfc5b2b33c24b283bf9d8906c`, pushed 2:40:20 AM MT; never merged): `report.md` with `p1.jpg` and `p2.jpg` (the spider's eighth take at the rear's hold beside S08, from my scratch camera set back and from the walker's eyes) and `p3.jpg` (the alligator's head, take 26, in the bake's plain render beside its design sheet T-F). Slips 148 to 154 are said in it. Its asks: the pass's timing against picture 02 (it moves the take: left for the lead's word) and, named to the look, the wake's straight bright bars and the glint on the plates under the water.
+- My four run alone on `b7e073e9f6ea6fa88f85ed8b57926954dc2c2f36` since 2:40:33 AM MT (the tip with the lay of the alligator's take 26, `2aec5072`): tsc exit 0 and build exit 0 so far; the tests run. Nothing runs beside them: no bake, no still, no edit in the tree; this entry is text laid from a second tree.
+- Read meanwhile, for the step after the four (STATED, from the bake's own numbers, nothing run): the spider's guard hairs lie along the limb as every other hair does (84 degrees from square to it), so they add no rim; S08's long hairs stand off the legs' edge. Next in scratch: guard hairs that stand off the limb, the rest of the coat lying as it does; the hairs' length, thickness and tone as they are. Then the alligator's teeth and moss beside T-F.
+- Slip 155, said here: after a cut of my memory at about 2:43 AM MT I went on before the reread of my brief: small reads of the bake tree's numbers and script for the spider's hair, this entry's text, one line of my state file, and a wait on the four's status file. No edit in a tree, no commit, no push, no mail, no bake, no test run and no picture; the four ran alone. The reread was done whole after it (the brief's sum holds; no note after n3045).
 ## 2:39 AM MT, Dec 6: the alligator's head, take 26, laid (`2aec5072`, a drawing alone); slip 154 (the four have not run on this commit)
 
 - Slip 154, said here as the rule has it: after a cut of my memory (about 2:31 AM MT) I went on before the reread. Done before it: the check of the whole take started on my two trees (the test files alone, no edit), reads of the ends of my near check, two lines of my state file, reads of my own report's pattern, one scratch script written for the report, a wait. No commit, no push, no mail, no bake, no four, no picture viewed. The reread was done whole at 2:33 AM MT; no note of the lead is newer than n3045.
