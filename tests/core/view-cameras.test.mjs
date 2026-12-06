@@ -119,6 +119,18 @@ describe('the stills that sit beside a picture', () => {
   const names = Object.keys(CONFIG.views);
   const besideOf = (view) => CONFIG.views[view].beside;
 
+  it('hand over the unit of each view that sits beside no picture, by the view, and of no other: a still of such a view shows the things of its unit\'s own folder held up', () => {
+    const { handsLeftOut, ownUnits } = viewCameras(CONFIG, LAYOUT);
+    const none = names.filter((view) => typeof besideOf(view) === 'string' && CONFIG.keys[besideOf(view)] === undefined && typeof CONFIG.views[view].unit === 'string');
+    expect(none.length).toBeGreaterThan(0);
+    expect(Object.keys(ownUnits).sort()).toEqual([...none].sort());
+    for (const view of none) expect(ownUnits[view], view).toBe(CONFIG.views[view].unit);
+    for (const view of handsLeftOut) expect(Object.hasOwn(ownUnits, view), view).toBe(false);
+    // A config without such a view hands over no such field.
+    const beside = Object.fromEntries(handsLeftOut.map((view) => [view, CONFIG.views[view]]));
+    expect('ownUnits' in viewCameras({ ...CONFIG, views: beside }, LAYOUT)).toBe(false);
+  });
+
   it('are the views whose `beside` names a key of the config, and no other: their stills draw no hands, no tools and no messages; a view beside none and the film keep them', () => {
     const { handsLeftOut } = viewCameras(CONFIG, LAYOUT);
     const beside = names.filter((view) => typeof besideOf(view) === 'string' && CONFIG.keys[besideOf(view)] !== undefined);

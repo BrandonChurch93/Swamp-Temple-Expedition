@@ -5,7 +5,7 @@ import type { FolderDrawing } from '../../src/core/draw.ts';
 import { walkSeam } from '../../src/capture/walked.ts';
 import { MODES } from '../../src/capture/interface.ts';
 import { presetList, START_PRESET } from '../../src/capture/presets.ts';
-import { checkWritten, drawAll, drawEach, DrawingRefused, gatherDrawings, gatherRigSlots, partsAtFault, partsOfSlots, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
+import { checkWritten, drawAll, drawEach, DrawingRefused, gatherDrawings, gatherFolders, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
 import type { System, TickInputs, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { partOf } from '../../src/scenes/area.ts';
@@ -266,6 +266,42 @@ describe('the seam over the walk', () => {
     expect(after.things.some((t) => t.is === 'words')).toBe(false);
     // The same state, the same picture.
     expect(JSON.stringify(seam.picture(r.goTo(END)))).toBe(JSON.stringify(after));
+  });
+
+  it('draws a folder\'s part held up in a still of the folder\'s own view, where its drawing knows how, and as the state has it in every other picture', () => {
+    const plain = smallWorld(units[0]) as FolderDrawing<SmallPart>;
+    // The part held up is told here by its words, which go when the box is taken, and by where its light stands.
+    const [atRest, held]: [number, number, number][] = [[0, 1, -0.3], [0, 1.5, -0.4]];
+    const holds: FolderDrawing<SmallPart> = { ...plain, heldUp: (part) => ({ ...part, taken: true }), light: (part) => (part.taken ? held : atRest) };
+    const of = walkSeam(world, [holds as FolderDrawing], { roundSides: 12, folders: { small: units[0] } });
+    const state = of.make(config.seed, START_PRESET);
+    const before = JSON.stringify(state);
+    const asState = of.picture(state);
+    const shown = of.picture(state, { shows: units[0] });
+    expect(asState.heldUp).toBeUndefined();
+    expect(asState.things.some((t) => t.is === 'words')).toBe(true);
+    expect(asState.carriedLight).toEqual(atRest);
+    expect(shown.heldUp).toEqual(['small']);
+    expect(shown.things.some((t) => t.is === 'words')).toBe(false);
+    expect(shown.carriedLight).toEqual(held);
+    // The state is not moved by it, and the picture of the state right after it is the one before it.
+    expect(JSON.stringify(state)).toBe(before);
+    expect(JSON.stringify(of.picture(state))).toBe(JSON.stringify(asState));
+    // A view of another unit, a still that sits beside a picture, a folder whose drawing has no such member and a
+    // seam that was not told where the drawings lie: each draws the part as the state has it, the same picture.
+    expect(JSON.stringify(of.picture(state, { shows: units[1] }))).toBe(JSON.stringify(asState));
+    expect(of.picture(state, { hands: true, shows: units[0] }).heldUp).toBeUndefined();
+    const without = walkSeam(world, [plain as FolderDrawing], { roundSides: 12, folders: { small: units[0] } });
+    expect(JSON.stringify(without.picture(state, { shows: units[0] }))).toBe(JSON.stringify(without.picture(state)));
+    const untold = walkSeam(world, [holds as FolderDrawing], { roundSides: 12 });
+    expect(JSON.stringify(untold.picture(state, { shows: units[0] }))).toBe(JSON.stringify(asState));
+    // Where the drawings lie is told by their place: the folder that holds a `draw.ts`, by the drawing's slot. The
+    // folder of the walker's hands and tools bears the name of a unit of the config, the one its own view names.
+    const draw = () => [];
+    expect(gatherFolders({ '../one/draw.ts': { drawing: { slot: 'a', draw } }, '../some/two/draw.ts': { drawing: { slot: 'b', draw } }, '../three/draw.ts': {} })).toEqual({ a: 'one', b: 'two' });
+    const folders = gatherFolders();
+    expect(gatherHandsSlots().length).toBeGreaterThan(0);
+    for (const slot of gatherHandsSlots()) expect(Object.keys(config.units), slot).toContain(folders[slot]);
   });
 
   it('says a preset is built only where a folder hands in the floor it stands on, and says why where it is not', () => {

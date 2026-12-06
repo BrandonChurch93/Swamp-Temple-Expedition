@@ -62,6 +62,12 @@ export interface ViewCameras {
    * the config. Left out where there is none.
    */
   handsLeftOut?: readonly string[];
+  /**
+   * The unit of each view that sits beside no picture and names one (`views.<view>.unit`): a still of such a view
+   * shows the things of that unit's own folder held up, where the folder's drawing knows how (`heldUp`,
+   * src/core/draw.ts). Left out where there is none.
+   */
+  ownUnits?: Record<string, string>;
   /** The places of the views that name one, and for a view whose `place` cannot be read, why. Left out where there is none. */
   places?: Record<string, ViewPlace>;
   placesWithout?: Record<string, string>;
