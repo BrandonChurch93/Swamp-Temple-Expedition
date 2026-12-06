@@ -1,0 +1,14 @@
+Boardwalk, the boards on end at the deck's end: take 109. WRITTEN, NOT RUN (4:07 AM MT, Dec 6, 2026, by the clock).
+
+Seen before the take (the frame of `boardwalk.look` with take 108 beside the frame before it, unmarked, film tier): of the two torn boards on
+end at the left of the deck's end one has no face toward the walker: a thin pale edge, the pale line of its top, and the water through it. The
+same in the frame before take 107: the fault is older than these takes.
+
+Cause (read in `build.py`, `box`): every side of a board is wound away from a point inside it, and for a board that point lies on its underside,
+so that the underside "winds as chance has it: nobody sees under a deck". A board on end turns that side to the walker.
+
+What the take changes: the boards on end are made `whole` (the point is the board's true middle, as for a post): the two of `torn_planks` and
+the loose plank of `standing_plank`. No draw changes; no shape moves.
+
+UNKNOWN until it has run: which files differ (expected: `torn-planks-at-the-break.glb`, and the loose plank's file if its underside was wound
+the other way); the look in the frame.

@@ -1,4 +1,4 @@
-Boardwalk and crossing, broken timbers: take 108. WRITTEN, NOT RUN (3:55 AM MT, Dec 6, 2026, by the clock).
+Boardwalk and crossing, broken timbers: take 108. Written 3:55 AM MT, Dec 6, 2026; run 3:55 AM MT (below).
 
 Seen before the take, each beside its approved picture, unmarked, film tier:
 - `boardwalk.look` with take 107 beside LOOK: the two boards on end at the left of the deck's end stand plumb; LOOK's stand one near plumb, one
@@ -13,5 +13,14 @@ What the take changes (drawn things only; no solid of the layout moves and none 
   crossing's five old posts: topTornM 0.14 to 0.3 (before 0.05 to 0.12), raggedM 0.02 (before 0.014), across 6 (before 3), topSlantM -0.12 to 0.12;
 - `plank`: a slant below 0 shortens the near edge.
 
-UNKNOWN until it has run: which files differ (expected: `torn-planks-at-the-break.glb` and the five `crossing-old-post-*.glb`, with the crossing's
-table); whether a top now stands over its solid's top by more than a test allows; the look in the frames.
+RUN at 3:55 AM MT, Dec 6, 2026 (MEASURED): bake 0. Against take 107 six files differ and no other: `torn-planks-at-the-break.glb` (1,892
+triangles, 105,540 bytes; its two boards on end lean 3.34 and 17.25 degrees) and the five `crossing-old-post-*.glb` (360 triangles each, before
+204). Laid, those six, in my worktree at 3:56 AM MT.
+
+SEEN at 4:04 to 4:06 AM MT, unmarked, film tier:
+- `boardwalk.look` beside LOOK and beside the frame before: a board leans to the right on either side of the deck's end, as LOOK's do; nearer
+  LOOK. A FAULT shows, older than these takes: of the two boards on end at the left only one is drawn as a board; of the other one sees a thin
+  pale edge and the pale line of its top, and through its face the water. Cause, read in `box`: a board's underside "winds as chance has it"
+  (nobody sees under a deck), and a board on end shows the walker that side. Take 109 mends it.
+- `crossing.test` beside the crossing's picture and beside the frame before: the old posts' tops are notched and aslant, no longer flat; a small
+  step nearer. The picture's posts are thicker, grey and lit, with splits down their length; ours thin and dark.

@@ -1232,7 +1232,7 @@ def torn_planks(part, door, rng):
             lean = Vector((Ln[j][0], 1, Ln[j][1])).normalized(); across = (Vector((1, 0, 0)) - lean * lean.x).normalized(); thick = lean.cross(across).normalized()
             foot = foot - Vector((Ln[j][0], 0, Ln[j][1])) * 0.5
             print('TORN STANDING', j, {'leanDeg': round(math.degrees(math.atan(math.hypot(Ln[j][0], Ln[j][1]))), 2), 'overDeckM': round(hgt * lean.y - 0.5, 3)})
-        plank(sh, foot + lean * (hgt / 2) + thick * 0.02, lean, across, hgt + 0.5, rng.uniform(*D['plankWidthM']), D['plankThickM'] * 1.4, rng, ragged=0.035, ends=(0, -0.03), up=thick, slant=(0, Sl[j] if Sl else 0))
+        plank(sh, foot + lean * (hgt / 2) + thick * 0.02, lean, across, hgt + 0.5, rng.uniform(*D['plankWidthM']), D['plankThickM'] * 1.4, rng, ragged=0.035, ends=(0, -0.03), up=thick, slant=(0, Sl[j] if Sl else 0), whole=True)  # whole (take 109): a board on end is seen from both sides
     for x, z, ln in Tp['floating']:
         yaw = rng.uniform(0, math.pi); ax = Vector((math.cos(yaw), 0, math.sin(yaw))); az = Vector((-ax.z, 0, ax.x))
         if in_the_way(d.x + x, d.z + z, 0.9): continue
@@ -1352,7 +1352,7 @@ def standing_plank(s, part, rng):
     if St:
         lx, lz = St['leanOfHeight']; lean = Vector((lx, 1, lz)).normalized(); across = (ax - lean * ax.dot(lean)).normalized(); thick = lean.cross(across).normalized()
         mid = c + Vector((lx, 0, lz)) * (c.y - DECK_Y)
-        plank(sh, mid + thick * (th / 2), lean, across, hgt, w, th, rng, ragged=0.03, ends=(0, -0.02), up=thick, jag=(0, SH['deck']['standingTornM']), nv=St['across'], slant=(0, St['slantM']))
+        plank(sh, mid + thick * (th / 2), lean, across, hgt, w, th, rng, ragged=0.03, ends=(0, -0.02), up=thick, jag=(0, SH['deck']['standingTornM']), nv=St['across'], slant=(0, St['slantM']), whole=True)
         print('STANDING', part, {'leanDeg': round(math.degrees(math.atan(math.hypot(lx, lz))), 2), 'topAsideM': [round(lx * (c.y + hgt / 2 - DECK_Y), 3), round(lz * (c.y + hgt / 2 - DECK_Y), 3)], 'slantM': St['slantM']})
         return
     lean = Vector((0.07, 1, -0.05)).normalized(); across = ax; thick = lean.cross(across).normalized()
