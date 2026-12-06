@@ -90,10 +90,14 @@ const handOutFrames = (page) => page.evaluate(() => {
   let handle = Number.MAX_SAFE_INTEGER;
   window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
   window.cancelAnimationFrame = (which) => { waiting.delete(which); };
-  window.frame = () => {
+  // The time a frame is handed out with is the display's own; a test that holds the page to its ticks gives the
+  // milliseconds since the frame handed out before, and the page's clock runs the ticks of just that long.
+  let handed = performance.now();
+  window.frame = (after) => {
     const asked = [...waiting.values()];
     waiting.clear();
-    const now = performance.now();
+    const now = after === undefined ? performance.now() : handed + after;
+    handed = now;
     for (const each of asked) each(now);
     return asked.length;
   };
@@ -591,6 +595,108 @@ describe('the page in a window', () => {
     expect(apart(turned, rest)).toBeLessThan(apart(alone, rest));
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
     await done(page);
+  });
+
+  test('what moves by itself leaves no second outline in what a page gathers: where the post of the tests\' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post\'s past held within the nine pixels round the place', async () => {
+    const over = CONFIG.tiers.film.samples;
+    const size = { width: 2 * SIZE.width, height: 2 * SIZE.height };
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
+    await holdFrames(page);
+    // The picture on a page's canvas, three bytes a pixel.
+    const shownOn = (which) => which.evaluate(() => {
+      const view = document.getElementById('view');
+      const flat = document.createElement('canvas');
+      [flat.width, flat.height] = [view.width, view.height];
+      const pen = flat.getContext('2d');
+      pen.drawImage(view, 0, 0);
+      const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+      const rgb = [];
+      for (let i = 0; i < px.length; i += 4) rgb.push(px[i], px[i + 1], px[i + 2]);
+      return { width: flat.width, height: flat.height, rgb };
+    });
+    // The page is held to its ticks: a frame is handed out so long after the one before as so many ticks last.
+    const tickMs = 1000 / CONFIG.clock.tickHz;
+    const most = CONFIG.clock.maxCatchUpTicks;
+    const aFrame = CONFIG.clock.tickHz / CONFIG.clock.captureFps;
+    const step = most - (most % aFrame);
+    expect(step).toBeGreaterThan(0);
+    const frameAfter = async (ticks) => expect(await page.evaluate((ms) => window.frame(ms), ticks * tickMs), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const tick = () => page.evaluate(() => window.showcase.state().tick);
+    // Longer than the clock runs in one frame: it runs its most and carries nothing over. Then half a tick is
+    // carried, so that a frame of whole ticks runs just those whatever the last bit of the sum says.
+    await frameAfter(2 * most);
+    await frameAfter(aFrame + 0.5);
+    // A capture draws its frames at every `aFrame` ticks: the page is brought to such a tick.
+    while ((await tick()) % aFrame !== 0) await frameAfter(1);
+    // Once round the samples of a film frame the gathering stands; then five frames, the tick and the picture of each.
+    for (let i = 0; i < over; i += 1) await frameAfter(step);
+    const run = [];
+    for (let i = 0; i < 5; i += 1) {
+      await frameAfter(step);
+      run.push({ tick: await tick(), ...(await shownOn(page)) });
+    }
+    expect(run.map((r) => r.tick - run[0].tick)).toEqual(run.map((_, i) => i * step));
+    expect(run[0].tick % aFrame).toBe(0);
+    expect(await page.evaluate(() => window.showcase.info().shown.gathered)).toBeGreaterThan(over);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await done(page);
+    // The same ticks drawn alone, and one frame more: a capture draws each frame from its own tick.
+    const capture = await openAt({ mode: 'capture', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
+    await capture.page.evaluate(async ({ format, take }) => {
+      window.showcase.setFormat(format);
+      await window.showcase.loadTake(take);
+    }, { format: size, take: TAKE });
+    const alone = [];
+    for (let i = 0; i <= run.length; i += 1) {
+      await capture.page.evaluate((index) => window.showcase.frame(index), (run[0].tick + i * step) / aFrame);
+      alone.push(await shownOn(capture.page));
+    }
+    const { width, height } = run[0];
+    expect([width, height]).toEqual([size.width, size.height]);
+    for (const picture of [...run, ...alone]) expect(picture.rgb.length).toBe(3 * width * height);
+    // A ground that stands keeps its bytes from one frame drawn alone to the next; what moves by itself does not.
+    const same = (a, b, p) => a.rgb[3 * p] === b.rgb[3 * p] && a.rgb[3 * p + 1] === b.rgb[3 * p + 1] && a.rgb[3 * p + 2] === b.rgb[3 * p + 2];
+    // The page draws each of its frames a part of a pixel aside (the place of its sample): a place counts where
+    // the thing stood a frame before at every pixel up to two away.
+    const round = 2;
+    const sums = { shown: [0, 0, 0], alone: [0, 0, 0], past: [0, 0, 0] };
+    let places = 0;
+    for (let j = 1; j < run.length; j += 1) {
+      const [before, now, after] = [alone[j - 1], alone[j], alone[j + 1]];
+      for (let y = round; y < height - round; y += 1) {
+        for (let x = round; x < width - round; x += 1) {
+          const p = y * width + x;
+          // Its ground stands there now and in the frame after.
+          if (!same(now, after, p)) continue;
+          // A frame before, the thing stood there and all round.
+          let stood = true;
+          for (let dy = -round; dy <= round && stood; dy += 1) {
+            for (let dx = -round; dx <= round && stood; dx += 1) stood = !same(before, now, p + dy * width + dx);
+          }
+          if (!stood) continue;
+          places += 1;
+          for (let c = 0; c < 3; c += 1) {
+            // The thing's past, as the page showed it a frame before, held within the new frame's nine pixels.
+            let lo = now.rgb[3 * p + c];
+            let hi = lo;
+            for (let dy = -1; dy <= 1; dy += 1) {
+              for (let dx = -1; dx <= 1; dx += 1) {
+                const v = now.rgb[3 * (p + dy * width + dx) + c];
+                lo = Math.min(lo, v);
+                hi = Math.max(hi, v);
+              }
+            }
+            sums.shown[c] += run[j].rgb[3 * p + c];
+            sums.alone[c] += now.rgb[3 * p + c];
+            sums.past[c] += Math.min(hi, Math.max(lo, run[j - 1].rgb[3 * p + c]));
+          }
+        }
+      }
+    }
+    expect(places, 'places the post left between two frames').toBeGreaterThan(0);
+    const apart = (a, b) => Math.hypot(...a.map((v, c) => (v - b[c]) / places));
+    console.log(`What moves by itself: ${places} places; the picture stands ${apart(sums.shown, sums.alone).toFixed(2)} from a frame alone and ${apart(sums.shown, sums.past).toFixed(2)} from the past held within nine pixels (mean colour, 0 to 255).`);
+    expect(apart(sums.shown, sums.alone)).toBeLessThan(apart(sums.shown, sums.past));
   });
 
   test('the light scene of these tests is in their own build only: the site as it ships does not hold it', () => {
