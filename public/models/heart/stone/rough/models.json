@@ -41,9 +41,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6809,
-   "bytes": 331348,
-   "sha256": "b619ad7bb0abd518a3cb5da8b322eb3f057ef51300d31271dd5738f6c041918d"
+   "triangles": 8101,
+   "bytes": 384516,
+   "sha256": "fc6598bc66eab74990b215763dae5b7f4761df9d3ab235f59f40255b63d3e10a"
   },
   {
    "part": "heart.chamber-wall-run-11",
@@ -51,9 +51,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6850,
-   "bytes": 331368,
-   "sha256": "b939cbfc203120ad0683fbb6c6009171ece70e71c3a50553407172f0570caac2"
+   "triangles": 7864,
+   "bytes": 373908,
+   "sha256": "7b47808b73d74a6c5fd88622eb81d29ac37583fb8250e17f8f9b389dbb9a6963"
   },
   {
    "part": "heart.chamber-wall-run-12",
@@ -131,9 +131,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 7171,
-   "bytes": 350988,
-   "sha256": "a50cc05ddb3c72299e97938fd9fe3f1db72970329f331e244a4fcd63f65da253"
+   "triangles": 8261,
+   "bytes": 396616,
+   "sha256": "fd4d20e5f3b2edd316c15a1e7462396d0cfb29d7e7fff53cb3e2e566d019743a"
   },
   {
    "part": "heart.chamber-wall-run-6",
@@ -141,9 +141,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6275,
-   "bytes": 301708,
-   "sha256": "dd7573586cb840d04e7758cec1c68db55987a45f2fa95dbd654a1cd3f2cc4efe"
+   "triangles": 7295,
+   "bytes": 343948,
+   "sha256": "3262b988fb013e1893c7560ad395a6875dfbd1d35213ad71fa8005e4b95a5321"
   },
   {
    "part": "heart.chamber-wall-run-7",
@@ -151,9 +151,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 7067,
-   "bytes": 346780,
-   "sha256": "168a1cc41277e17713833dff0b8f13e60a3212daf55bc5b7c762579432273119"
+   "triangles": 8155,
+   "bytes": 392004,
+   "sha256": "2a9ff41b6c1edb4eafd3abb1975174fd5bfce3c41fbd3dfb4015221d7cac2ef9"
   },
   {
    "part": "heart.chamber-wall-run-8",
@@ -161,9 +161,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 7034,
-   "bytes": 339300,
-   "sha256": "d8e2ca7e27bd39b8fc57039a3d04238878de6b9da5f8bd712d8caff74ff7dfee"
+   "triangles": 8158,
+   "bytes": 386252,
+   "sha256": "cbfd1acc518e03c80f8263339ff1e5dd0cab3dcff34ec889a4904c6f6ff5309a"
   },
   {
    "part": "heart.chamber-wall-run-9",
@@ -171,9 +171,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 7000,
-   "bytes": 340944,
-   "sha256": "65cbbac520a16012ff3e398271f2ce3bfe1dfcb83d157539a6d34395f64b5ef6"
+   "triangles": 8208,
+   "bytes": 390920,
+   "sha256": "f5691c2e26d5903d571a13c0fef377491cb8e203a8a64be606c040ed522e0d8c"
   },
   {
    "part": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
@@ -254,7 +254,7 @@
    ],
    "triangles": 12024,
    "bytes": 704696,
-   "sha256": "5914169f1e31bdfdb9dda2107878a72ba0b57fbe81d0bbeadc7547d2955b30e0"
+   "sha256": "48eacf204f369c468668b740d97814076205529474daab805929a25913a25ce2"
   },
   {
    "part": "heart.orchids-at-the-foot-of-the-tree",
@@ -324,9 +324,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 2424,
-   "bytes": 133708,
-   "sha256": "c07483c2040aff99f4df73fe6ab966dc45d52b5fba20e195928780cefa83fe80"
+   "triangles": 1600,
+   "bytes": 88552,
+   "sha256": "4e7b8ea6a8e3f62c89c510ed4db3f206be6ac2e0b81672fa67879b600f9420db"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1317,7 +1317,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 174152,
+ "triangles": 181164,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1385,14 +1385,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.5125,
-    -1.0124,
-    -49.9644
+    -2.5675,
+    -1.0235,
+    -50.0035
    ],
    "max": [
-    2.8006,
-    3.8319,
-    -45.9499
+    2.5774,
+    3.3808,
+    -45.8965
    ]
   },
   {
@@ -1405,7 +1405,7 @@
    ],
    "min": [
     -5.4187,
-    -0.9976,
+    -0.9974,
     -51.9543
    ],
    "max": [
@@ -1624,11 +1624,11 @@
    "trunkRings": 65,
    "lying": 3,
    "roots": {
-    "thick": 7,
-    "thin": 8,
-    "tried": 19,
-    "longestM": 6.17,
-    "forks": 9,
+    "thick": 4,
+    "thin": 5,
+    "tried": 14,
+    "longestM": 5.42,
+    "forks": 5,
     "stout": 4
    }
   },
@@ -1636,7 +1636,7 @@
    "walls": 11,
    "roots": 33,
    "pads": 638,
-   "longestM": 3.88,
+   "longestM": 3.64,
    "forks": 35
   },
   "claspRoots": {
