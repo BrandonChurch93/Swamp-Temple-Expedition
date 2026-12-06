@@ -1489,14 +1489,17 @@ def pale_roots(s, part, rng):
         # where it met the side lay flat and straight there); along the solid it is held as before. Still every point lies inside the solid.
         soft = (lambda v, half: (half - r) * math.tanh(v / (half - r)) if half - r > 1e-6 else 0.0) if R.get('softHold') else lim
         return c + along * lim(q.dot(along), L / 2) + across * soft(q.dot(across), W / 2) + up * soft(q.y, hgt / 2)
-    def root(start, way, length, r0, cuts):
-        k = rng.random() * 40; side = up.cross(way).normalized(); pts, rad = [], []
+    def root(start, way, length, r0, cuts, main=False):
+        k = rng.random() * 40; side = up.cross(way).normalized(); pts, rad = [], []; St = R.get('start') if main else None; ease = lambda v: v * v * (3 - 2 * v)
         # sway (take 115): a root bows aside in long curves and dips and rises along its length, each by its own draw; a short root bows less (fullAtOfSolid).
         sw = (rng.uniform(*Sw['M']) * min(1.0, length / (L * Sw['fullAtOfSolid'])), rng.uniform(*Sw['turns']), rng.uniform(0, 2 * math.pi), rng.uniform(*Sw['riseM']), rng.uniform(*Sw['riseTurns']), rng.uniform(0, 2 * math.pi)) if Sw else None
         for j in range(cuts + 1):
             t = j / cuts; r = r0 * (1 - (1 - R['tipOfBase']) * t)
             p = start + way * (length * t) + side * (R['wanderM'] * nz(k, t * R['bends'], 1.7)) + up * (R['riseM'] * nz(3.3, t * R['bends'], k))
             if sw: p = p + side * (sw[0] * math.sin(2 * math.pi * sw[1] * t + sw[2])) + up * (sw[3] * math.sin(2 * math.pi * sw[4] * t + sw[5]))
+            # start (take 115, second run: the first run's thick roots began with a blunt cut end on the water): a long root begins thinner and lower, down in the
+            # water, and comes up to its girth and its height within a share of its length.
+            if St: e = ease(min(1.0, t / St['share'])); r *= St['thinOf'] + (1 - St['thinOf']) * e; p = p - up * (St['dipM'] * (1 - e))
             pts.append(held(p, r * (1 + R['lump']) + R['skinM'])); rad.append(r)
         tube(sh, pts, rad, segs=R['segs'], tile=R['tileM'], lump=R['lump'], grain_along=True)
         return pts, rad, side
@@ -1505,7 +1508,7 @@ def pale_roots(s, part, rng):
         sgn = 1 if i % 2 == 0 else -1; r0 = rng.uniform(*R['radiusM'])
         start = c - along * (sgn * L / 2) + across * (W * ((i + 0.5 + rng.uniform(-R['strayOfStep'], R['strayOfStep'])) / n - 0.5)) + up * (hgt * rng.uniform(-0.25, 0.25))
         way = (along * sgn + across * rng.uniform(-R['skew'], R['skew'])).normalized()
-        pts, rad, side = root(start, way, L * rng.uniform(*R['lengthOfSolid']), r0, R['cuts'])
+        pts, rad, side = root(start, way, L * rng.uniform(*R['lengthOfSolid']), r0, R['cuts'], main=True)
         for _ in range(rng.randint(*R['forks'])):
             j = rng.randint(1, len(pts) - 3); a = math.radians(rng.uniform(*R['forkDeg'])) * rng.choice((-1, 1))
             root(pts[j], (way * math.cos(a) + side * math.sin(a)).normalized(), L * rng.uniform(*R['forkLengthOfSolid']), rad[j] * R['forkOfRoot'], max(4, R['cuts'] // 2))
