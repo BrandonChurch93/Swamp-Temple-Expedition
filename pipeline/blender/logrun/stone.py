@@ -232,7 +232,7 @@ def build_wall_roots():
         if band0 < y < band1 and any(w['lo'][2] - K['asideM'] - r + 1e-6 < z < w['hi'][2] + K['asideM'] + r - 1e-6 for w in swings): raise SystemExit(f'{what}: a point at {round(y - floor, 3)} m over the floor, z {round(z, 3)}, stands where a log swings')
         if any(p[0][2] - r - K['clearM'] < z < p[1][2] + r + K['clearM'] and p[0][1] < y < p[1][1] for p in piers): raise SystemExit(f'{what}: a point at z {round(z, 3)} stands on a pier')
         if any(math.hypot(z - c[2], y - c[1]) < reach + K['clearM'] for c, reach in carved): raise SystemExit(f'{what}: a point at {round(y - floor, 3)} m over the floor, z {round(z, 3)}, stands on a carved ring')
-    n = K['count']; rng = G['rng_for']('wallRoots:' + K['wall']); name = K['name'] + ': ' + K['wall']; part = f"{G['UNIT']}.{slug(name)}"; sh = G['shape'](part, slug(SH['roots']['material']))
+    n = K['count']; rng = G['rng_for']('wallRoots:' + K['wall']); rng_k = G['rng_for']('wallRoots:knots:' + K['wall']); name = K['name'] + ': ' + K['wall']; part = f"{G['UNIT']}.{slug(name)}"; sh = G['shape'](part, slug(SH['roots']['material']))
     facts = {'roots': 0, 'longestM': 0.0, 'thickM': [None, None], 'gapZ': [round(g0, 3), round(g1, 3)], 'bandOverFloorM': [round(band0 - floor, 3), round(band1 - floor, 3)], 'mostOutOfWallM': 0.0}
     for i in range(n):
         r0 = K['radiusM'][0] + (i + rng.uniform(0.2, 0.8)) / n * (K['radiusM'][1] - K['radiusM'][0])           # no two of one thickness
@@ -250,7 +250,7 @@ def build_wall_roots():
             off = r * K['outOfRadius'] + K['liftM'] * (0.5 + 0.5 * nz(7.7, K['liftScaleM'])) * min(1.0, (y - y0) / K['liftRiseM'])   # how far its middle stands before the wall's face: the roots cross over one another; at its foot a root lies in the face, so the part meets its wall
             if off + r > body: raise SystemExit(f'{name}: a root stands {round(off + r, 3)} m out of the wall, further than half the walker\'s body is wide')
             held(y, z, r, name); pts.append([face + inw * off, y, z]); radii.append(r); facts['mostOutOfWallM'] = max(facts['mostOutOfWallM'], round(off + r, 3))
-        G['tube'](sh, pts, radii, G['sides_for'](r0), SH['roots']['tileM']); facts['roots'] += 1; facts['longestM'] = max(facts['longestM'], round(y1 - y0, 3))
+        G['tube'](sh, pts, radii, G['sides_for'](r0), SH['roots']['tileM'], knot=G['knot_for'](rng_k) if r0 >= K['knotFromM'] else None); facts['roots'] += 1; facts['longestM'] = max(facts['longestM'], round(y1 - y0, 3))
         facts['thickM'] = [round(2 * r0, 4) if facts['thickM'][0] is None else min(facts['thickM'][0], round(2 * r0, 4)), round(2 * r0, 4) if facts['thickM'][1] is None else max(facts['thickM'][1], round(2 * r0, 4))]
     G['DRESSING'].append({'part': part, 'name': name, 'at': K['wall']})
     B = K.get('branch')
