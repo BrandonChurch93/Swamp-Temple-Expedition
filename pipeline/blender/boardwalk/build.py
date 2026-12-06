@@ -215,12 +215,21 @@ def frame_of(s):
     a = math.radians(s.get('turn_y_deg') or 0)
     return Vector(s['centre']), Vector((math.cos(a), 0, -math.sin(a))), Vector((math.sin(a), 0, math.cos(a)))
 
-def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3, whole=False, moss=0.0, slant=(0, 0)):
+def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3, whole=False, moss=0.0, slant=(0, 0), worn=None):
     """One board: c the middle of its top, ax along it, az across it. Never straight, never square at its ends. whole: it is seen from every side (a post), so
-    its sides are wound away from its true middle, the underside too."""
+    its sides are wound away from its true middle, the underside too. worn (take 117): a squared timber that has stood long in the weather: one more column
+    of points near each long edge of each side, the edge itself drawn in by a depth that changes along it, and the rim of its far end (a post's top) worn down;
+    the middle of every side stays where it was."""
     k = rng.random() * 100
     up = up or Vector((0, 1, 0))
+    if worn:
+        e = worn['edgeOfWidth']; VP = [0.0, e] + [j / nv for j in range(1, nv)] + [1.0 - e, 1.0]; WP = [0.0, e, 1.0 - e, 1.0]
+        def knot(t, K):
+            if t <= 0: return K[0]
+            if t >= 1: return K[-1]
+            q = t * (len(K) - 1); i = min(int(q + 1e-9), len(K) - 2); return K[i] + (K[i + 1] - K[i]) * (q - i)
     def f(u, v, w):
+        if worn: v = knot(v, VP); w = knot(w, WP)
         x = (u - 0.5) * length; z = (v - 0.5) * width
         if u == 0: x -= ends[0] + ragged * (1 + nz(k, v * 9, w * 3)) + (ragged * 6 * abs(nz(k + 5, v * 4, 0)) if ends[0] < 0 else 0)
         if u == 1: x += ends[1] + ragged * (1 + nz(k + 9, v * 9, w * 3)) + (-ragged * 6 * abs(nz(k + 7, v * 4, 0)) if ends[1] < 0 else 0)
@@ -230,11 +239,19 @@ def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=
         # slant (take 107): an end snapped off aslant: shorter across the board, by this much at its far edge (take 108: below 0, at its near edge).
         if u == 0 and slant[0]: x += slant[0] * v if slant[0] > 0 else -slant[0] * (1 - v)
         if u == 1 and slant[1]: x -= slant[1] * v if slant[1] > 0 else -slant[1] * (1 - v)
+        if worn and u == 1 and (v in (0.0, 1.0) or w in (0.0, 1.0)):
+            # the rim of the top is worn down, its corners most
+            x -= (worn['topM'][0] + (worn['topM'][1] - worn['topM'][0]) * clamp(0.5 + 0.9 * nz(worn['k'] + 31, v * 2.7, w * 2.7))) * (1.6 if v in (0.0, 1.0) and w in (0.0, 1.0) else 1.0)
         y = -sag * (1 - (2 * u - 1) ** 2) + tilt[0] * x + tilt[1] * z
-        if w == 1: y += 0.003 * (2 * v - 1) ** 2 + 0.0025 * nz(k + x * 2.5, z * 70, 0) + 0.004 * nz(k + x * 0.8, z * 6, 3)
-        else: y -= thick * (1 + 0.15 * nz(k + x, z * 5, 7))
+        yt = y + 0.003 * (2 * v - 1) ** 2 + 0.0025 * nz(k + x * 2.5, z * 70, 0) + 0.004 * nz(k + x * 0.8, z * 6, 3)
+        yb = y - thick * (1 + 0.15 * nz(k + x, z * 5, 7))
+        y = yt if w == 1 else yb if (w == 0 or not worn) else yb + (yt - yb) * w
+        if worn and v in (0.0, 1.0) and w in (0.0, 1.0):
+            # a long edge: drawn in toward the timber's heart, by a depth that changes along it
+            d = worn['deepM'][0] + (worn['deepM'][1] - worn['deepM'][0]) * clamp(0.5 + 0.9 * nz(worn['k'] + (2 if v else 0) * 7.3 + (1 if w else 0) * 3.1, x * worn['perM'], 1.9))
+            z += d if v == 0.0 else -d; y += d if w == 0.0 else -d
         return tuple(c + ax * x + az * (z * (1 + 0.04 * nz(k, x * 1.5, 1)) + 0.006 * nz(k + 3, x * 2, 0)) + up * y)
-    box(sh, f, nu=nu, nv=nv, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), moss=moss, dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin, end_sh=ends_of(sh),
+    box(sh, f, nu=nu, nv=nv + 2 if worn else nv, nw=3 if worn else 1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), moss=moss, dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin, end_sh=ends_of(sh),
         inside=tuple((Vector(f(0.5, 0.5, 1)) + Vector(f(0.5, 0.5, 0))) / 2) if whole else None)
 
 def deck_litter(s, part, boards, K):
@@ -1407,7 +1424,9 @@ def dock_post(s, part, rng, about=None):
     across = (across - along * across.dot(along)).normalized(); thick = along.cross(across).normalized()
     # It leans about the deck's height, so that it stands where the layout has it there.
     mid = Vector((c.x, (y0 + y1) / 2, c.z)) + way * (lean * ((y0 + y1) / 2 - (DECK_Y if about is None else about)))
-    plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), whole=True, moss=P.get('moss', 0.0), nu=P['cuts'], nv=P.get('across', 3), slant=(0, rng_for(s['name'] + ':slant').uniform(*P['topSlantM']) if P.get('topSlantM') else 0))
+    # Take 117 (dockPost.worn, for the units it names): the post's long edges and the rim of its top are worn, from a stream of its own, so that no other draw of the post changes.
+    Wn = P.get('worn'); Wn = dict(Wn, k=rng_for(part + ':worn').random() * 100) if Wn and part.split('.')[0] in Wn['units'] else None
+    plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), whole=True, moss=P.get('moss', 0.0), nu=Wn['cuts'] if Wn else P['cuts'], nv=P.get('across', 3), slant=(0, rng_for(s['name'] + ':slant').uniform(*P['topSlantM']) if P.get('topSlantM') else 0), worn=Wn)
     if P.get('faces'):
         # The post's four drawn faces, for what hangs on one (the lead's note n2610, Dec 4, 2026, 6:51 PM MT, point 5: the lantern's hook): the middle of each face
         # at the height of the solid's top, the way the face looks (out of the wood), and the way the post runs up, so that a place lower on a face is found along it.
