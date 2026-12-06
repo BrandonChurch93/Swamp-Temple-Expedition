@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:54 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:01 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:01 PM MT, Dec 5: slip 140; trial 21 of the fur's tone seen beside S08 (the four have not run on this commit)
+
+- Slip 140 (about 9:55 PM MT): after a cut of my memory I went on before reading my brief and notes again. Before the reread I committed and pushed entry 101 (text alone, staged before the cut) under a merge of `main` (the kit's text alone), wrote two lines of state, read the last line of `main`'s progress file and began one wait on a scratch still. No code read or changed, no bake, no test, no mail, no picture opened, nothing pushed that moves the performer's take. The reread was then done whole (10:00 PM MT): no note later than n3045.
+- Trial 21 (scratch, the bake tree uncommitted: the tone of the hairs' tips 0.8 to 0.5): seen beside trial 20 and beside S08 from the scratch camera set back, tick 512, film tier, unmarked. MEASURED: 78,098 of 921,600 pixels moved; the frame's mean 96.9/85.4/69.2 to 96.2/85.0/68.9. STATED: the coat reads a shade darker and less dusty, nearer S08's dark brown; the gain is small. It is not laid alone: it goes with the next change of the legs' hair, as one lay, a drawing alone, the take measured unmoved before its push.
+- The three largest gaps beside S08 now (STATED): (1) the stance: the body low, the hind body on the floor, the standing legs out and down like a table's where S08's stand in tall slim arches with the knees well over the body; (2) the hall bright, no shafts, few webs (the look's and the scenes'), and my tone an even mid brown where S08 is dark with rim-lit hair; (3) the legs read as thick straight brushes where S08's are slim with clear joints, the raised ones bent at the knee.
+- Running in scratch: the heavy tests on the stance's trial 2 (with the hang). Next in scratch: shorter hair on the legs (trial 22), then a trial of longer bones. Nothing of the stance, the hang or longer bones is pushed before the lead's word.
 ## 9:54 PM MT, Dec 5: the four green on `af116525`, which holds the face (the four have not run on this commit)
 
 The four ran alone on `af1165256c7ad716f2311065bd2c886cd6876e3f` (9:28:00 to 9:53:40 PM MT, MEASURED; it holds the face's lay `95a2c4c3fed19cdd69c7e5762337ae58160381a6`, trial 20's body, a drawing alone):
