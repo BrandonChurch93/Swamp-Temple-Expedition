@@ -4,6 +4,14 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 1:34:58 AM MT, Dec 6, 2026 (the clock): the round of the note n3045, seventh part: the flooded room beside S09: the room lit, the beam through gaps
+
+- The largest gap in value of my frames at 1:18 AM MT: `flooded.test` beside `S09`. MEASURED, rough tier, before (`fl-R`; windows of my own by shares of the frame, of 255; ours | S09): frame 26.6 | 57.5; far wall 49.8 | 70.4; left wall 21.3 | 39.6; right wall 19.3 | 57.0; water 19.1 | 51.7; top third 26.4 | 64.4; lightest tenth above 66 | 111. SEEN: a near-black room, one broad slab of light from the roof's hole.
+- Taken (head `7830bb1e`): `inside.bounceTimesByArea['7']` times 3.2, easeM 0.3; a row of `inside.shaftSplitByFire` for 'Hole in the roof of the flooded room': across [1, 0, 0], 0.26 / 0.14 / 0.11 / 0.08 / 1.3; `shaftMistTimesByFire` 2.4; `shaftTintByFire` [5, 4.2, 3.0] to [7, 5.8, 3.8]. One new case in `tests/world/inside.test.ts`; 16 broken copies fail as they must (`run41`; one of them first passed and was reworded).
+- MEASURED, film tier, with the rows (`fl-film`): frame 45.5; far wall 70.1; left wall 46.6; right wall 40.5; water 28.9 (44/28/13); top third 51.8; lightest tenth above 84.
+- The look (rough before, film with the rows, S09; opened by me, unmarked): `pipeline/blender/look/records/looks/flooded-room-take1-soft-beam-and-lit-walls-flooded.test-rough-before-left-film-with-the-rows-middle-beside-S09-right.jpg`. SEEN: the room reads now: walls of lit grey coursed blocks; the beam at the film tier as four hard-rimmed bars (the rough trial showed it softer); the water a see-through amber over an orange bed that reads as tiles. DIFFERS: S09 has one soft narrow beam, dark wet walls with moss streaks and roots, four carved heads (ours: pale plates, stand-ins in my scratch tree: shapes, not mine), amber water lit with a hot pool under the beam, ripples of light on the roof. WORST FAULT: the water (28.9 against 51.7; the bed shows through; no hot pool under the beam); then the beam's hard bars; then the walls' plain pale faces.
+- STATED, not seen by me before: the walk builder's fault of 12:05 AM MT (a pale quad at the doorway's foot); with the pool's reach (`2d552f05`) no pale quad is SEEN in these stills.
+
 ## Written at 1:14:27 AM MT, Dec 6, 2026 (the clock): the round of the note n3045, sixth part: the heart's court beside S12: the crown's light as thin rays, the tree lit
 
 - The worst fault of `heart.test` beside `S12` after the courses: no warm rays or haze in the court, flat grey-green light. The room is open to the sky (`inside.openSkyByArea`), its light a cone from 'Open sky over the heart' through no opening.
