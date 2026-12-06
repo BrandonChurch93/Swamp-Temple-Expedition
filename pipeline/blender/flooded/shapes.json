@@ -844,8 +844,8 @@
      "blotch": 0.15,
      "blotchScaleM": 0.12,
      "blotchFrom01": 0.56,
-     "blotchEdge01": 0.06,
-     "M": 0.18,
+     "blotchEdge01": 0.2,
+     "M": 0.08,
      "scaleM": 0.045,
      "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. MEASURED from the baked set, the near head: 0.864 to 1.923, 1.181 on the mean (the pale patches lift the mean). A grey working look does not show it; the page's still does.",
      "take26Note": "Take 26 (Dec 6, 2026; gap 2 of the page's still of take 25 beside S09: `the near head is near black with a few pale flecks, where S09's is pale grey, pitted and streaked`): `base` 1.0 to 2.4, `blotch` 0.7 to 0.5. The look's sheet for this stone is very dark on the page (its colour is the look's line; the fallen heads of the causeway, which it was made for, were called too pale by the lead on Dec 5, 4:01 PM MT, and S09's wall heads are pale); the maker's tone lifts this room's two wall heads toward S09 without a word of the look's changed. A step of walk_builder's own on n3045, point 2, named in the report; it is taken back by setting `base` to 1."
@@ -865,8 +865,8 @@
      "reliefM": 0.2,
      "outM": 0.0,
      "riseM": 0.04,
-     "around": 130,
-     "down": 110,
+     "around": 160,
+     "down": 160,
      "roughAround": 32,
      "roughDown": 22,
      "ear": {
@@ -907,11 +907,11 @@
        "open01": 0.095,
        "ball01": 0.18,
        "lid01": 0.0,
-       "ring01": 0.1,
+       "ring01": 0.06,
        "ringAt01": 0.105,
        "ringWide01": 0.05,
        "pupil01": 0.16,
-       "pupilWide01": 0.07,
+       "pupilWide01": 0.035,
        "rim01": 0.08,
        "rimAt": 1.3,
        "rimWide": 0.3,
@@ -919,10 +919,27 @@
        "grooveAt": 0.95,
        "grooveWide": 0.25
       },
-      "browTall01": 0.14
+      "browTall01": 0.14,
+      "edgeOn": 3.0
      },
      "crackM": 0.006,
-     "cracksOver01": 0.3
+     "cracksOver01": 0.3,
+     "carve": {
+      "down01": 0.022,
+      "around01": 0.028,
+      "M": 0.006,
+      "dark01": 0.7,
+      "shade01": 0.55,
+      "pale01": 0.35,
+      "wide": {
+       "down01": 0.07,
+       "around01": 0.06,
+       "M": 0.02,
+       "shade01": 0.4,
+       "pale01": 0.25
+      }
+     },
+     "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 2 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the far head is a small dark mottled mask with two large dark hollows for eyes, like a skull`): the fine mottle of its tone fainter and its patches' edge softer (`tone.M` 0.18 to 0.08, `blotchEdge01` 0.06 to 0.2); the pupil half as wide and the ring round it shallower (`eyes.pupilWide01` 0.07 to 0.035, `ring01` 0.1 to 0.06), so that an eye is a ball with a small dark middle and no hollow; 160 by 160 cuts (130 by 110); the near head's `carve` on it too, and its `edgeOn` 3. It keeps to its box."
     },
     "tall01": 0.75,
     "up01": -1.0,
