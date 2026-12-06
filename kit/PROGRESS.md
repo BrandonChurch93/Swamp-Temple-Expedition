@@ -929,7 +929,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 275 MB free (MEASURED Dec 6, 3:33 AM MT), under `work.freeDiskGb`.
+- Disk: 272 MB free (MEASURED Dec 6, 3:38 AM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2440,6 +2440,7 @@ none
 - Dec 6, 2026, 3:19 AM MT: compaction, the three-hundred-and-forty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a context block, then a helper mail, its machine silent; side UNKNOWN.
 - Dec 6, 2026, 3:27 AM MT: compaction, the three-hundred-and-forty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: look-ups for addendum 016 before the reading, then a context block; side UNKNOWN.
 - Dec 6, 2026, 3:33 AM MT: compaction, the three-hundred-and-forty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this and a look-up cell; side UNKNOWN.
+- Dec 6, 2026, 3:38 AM MT: compaction, the three-hundred-and-forty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, a stopped cell, then a context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
