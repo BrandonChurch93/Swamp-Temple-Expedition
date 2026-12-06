@@ -2,6 +2,12 @@
 
 Written Dec 6, 2026, 2:14 PM MT (clock read 14:14:05), whole, ahead of the limit of 2:55 PM MT. The whole report before it: 12:23 PM MT, Dec 6, added to six times (12:27, 1:00, 1:03, 1:13, 1:37 and 1:50 PM MT); all six are folded in here. The next whole report: 4:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 2:52 PM MT (clock read 14:52:58)
+
+- The four on `69bb8578` still runs (its build 0; the tests under way). Beside it: the edit and write tools on files outside that tree, reading, git; nothing else.
+- Read beside it, for the next mend (the landing): the lead's notes n2570, n2610 and n2620, point 3 (one flat boat, the far builder's made file; the bow, the thwart and the coil of rope are judged in the walker's first view, not in `landing.test`), `src/scenes/landing/draw.ts`, and the frame of `landing.test` I hold from the head `66a8434b` (11:59 AM MT) beside S01, unmarked. Seen there, candidates of mine: the mooring post is a large plain square block where the picture's is a weathered, mossed post with the lantern on its near side; of the boat only a flat mossed board shows at the frame's foot (its place is the layout's); and the water at the lower right carries bright red and yellow patches that the picture does not have (whose they are: UNKNOWN; measured by code after the four, before anything is touched).
+- After the four: the walker's first frame at the landing beside S01, then the mend of the worst fault of mine in it.
+
 ## Added 2:33 PM MT (clock read 14:33:30)
 
 - A new slip on read-first, the 89th (the line under "Slips, mine" below says 87, the section of 2:18 PM MT says 88: it is 89 now). From after 2:31:17 PM MT, my last clock read before a cut of my memory, to 2:32:57 PM MT, the clock when I read my saved brief: I went on from the summary first. In that time (MEASURED: my own record of the commands) I committed the moss's laying on my branch (`0581e143`), fetched, merged main `7ab4ff8f` into it, pushed the head `69bb8578` (2:31 PM MT), removed old working files of my own under `out/work/` for room, started the four on that head (2:32:06 PM MT), wrote lines of my state file and read lines of this report. Only then did I read my saved brief, the notes n3046 to n3043 and my state file, whole (2:32:57 to 2:33:12 PM MT). The figures in that commit's message were in my state file before the cut; I read them again after it and each stands. My memory file says 89 in both copies.
