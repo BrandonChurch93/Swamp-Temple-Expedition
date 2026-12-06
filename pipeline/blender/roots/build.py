@@ -165,6 +165,8 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                     q = [0, 0, 0]; q[a] = sgn * h[a]; q[b] = i; q[d] = j
                     w = place(q); V.append(w); UV.append(((c[b] + i) / tile, (c[d] + j) / tile)); C.append(masks(q, w, a, sgn))
                     if TN: T.append(own * (1.0 + TN['M'] * noise.noise(Vector((w[0] / TN['scaleM'], w[1] / TN['scaleM'], w[2] / TN['scaleM'] + 5.7))) + TN['fine'] * noise.noise(Vector((w[0] / TN['fineScaleM'] + 9.1, w[1] / TN['fineScaleM'], w[2] / TN['fineScaleM'])))))
+                    if TN and of.get('streak'):   # `streak` in a row's `of` (take 32 of the flooded room, S09): dark runs down the wall, as where water has run over it for years: bands `wideM` wide and `longM` long, from the hall's place alone, that run on over the joints from stone to stone, darker by up to `by01`
+                        SK = of['streak']; T[-1] *= 1.0 - SK['by01'] * max(0.0, min(1.0, (noise.noise(Vector((w[0] / SK['wideM'] + 3.3, w[1] / SK['longM'], w[2] / SK['wideM'] - 7.9))) - SK['from01']) / SK['edge01']))
             nb, nd = len(tb), len(td)
             for i in range(nb - 1):
                 for j in range(nd - 1):
