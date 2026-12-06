@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 422 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 19,656 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 20,184 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 19's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 20's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -294,3 +294,13 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The skeleton's jacket (`things.skeleton.body.folds`, see its `note`; `cuts`, `roughCuts`, `rings`): folds run round it in two waves, whole where the cloth is bunched over the hips and fainter over the chest; the lapels, pockets and collar ride on the folded cloth; more rings along the trunk so that the folds have something to stand on; the belly a little flatter.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 50,528 triangles and 2,648,220 bytes, the smaller set 27,621 triangles and 1,683,156 bytes.
+
+## Take 20 (Dec 5, 2026, 7:13 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `ad0c7c91`; the same command as take 1.
+- On the lead's note n3044 (the worst place of my own area beside its picture), for gap 2 of the still of take 19 beside S11 (`his clothes read as a smooth suit; no torn rag hangs off him`) and the working look of take 19 (`sausage limbs, a tight vest, the skull sunk on the shoulders with no neck`).
+- Torn cloth (`things.skeleton.rags`, see `take20Note`): each sleeve and each trouser leg ends in four-cornered tongues of cloth with a torn end, drooping toward the floor and held over it.
+- The neck (`things.skeleton.neck`; `joints.skull`): the skull stands higher, on round bones one on another between the collar and the skull. He stays slumped in the chest (the lead's note n3030).
+- Deeper folds on the sleeves and trouser legs (`folds.amp01`, `ridge01`, `sagM`); the turned-back fronts, the pockets and the collar prouder (`body.front`).
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 51,056 triangles and 2,676,364 bytes, the smaller set 27,853 triangles and 1,698,156 bytes.
