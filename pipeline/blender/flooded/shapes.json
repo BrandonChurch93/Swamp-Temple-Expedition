@@ -318,7 +318,8 @@
      "leanM": 0.012,
      "wearM": 0.014,
      "chipM": 0.085,
-     "chipShare01": 0.45
+     "chipShare01": 0.45,
+     "cell01": 0.4
     },
     "note": "The left wall's face toward the room, and its end at the doorway: the doorway's near side, as S09 shows it.",
     "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25."
@@ -357,7 +358,8 @@
      "leanM": 0.012,
      "wearM": 0.014,
      "chipM": 0.085,
-     "chipShare01": 0.45
+     "chipShare01": 0.45,
+     "cell01": 0.4
     },
     "note": "The doorway's far side.",
     "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25."
@@ -396,7 +398,8 @@
      "leanM": 0.012,
      "wearM": 0.014,
      "chipM": 0.085,
-     "chipShare01": 0.45
+     "chipShare01": 0.45,
+     "cell01": 0.4
     },
     "note": "The stones over the doorway: their face and their underside.",
     "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25."
@@ -419,7 +422,8 @@
      "leanM": 0.012,
      "wearM": 0.014,
      "chipM": 0.085,
-     "chipShare01": 0.45
+     "chipShare01": 0.45,
+     "cell01": 0.4
     },
     "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25."
    },
@@ -462,14 +466,15 @@
     0.72,
     1.28
    ],
-   "M": 0.2,
+   "M": 0.3,
    "scaleM": 0.35,
    "fine": 0.1,
    "fineScaleM": 0.07,
    "note": "Take 24 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 23 beside S09: `the side walls are flat clean blocks, all of one tone, where no two of S09's stones are of one tone and each is mottled`): every laid stone carries the maker's tone, one number a point beside the look's masks (`_TONE`; src/world/surfaces.ts, `toneOf`: 1 leaves the surface's colour as it is, less darkens it, more makes it paler; the look multiplies it onto its sheet, as it does for the alligator's hide by the lead's ruling of Dec 3, 2026, 4:52 PM MT). A stone's own tone lies between the two numbers of `block`, by its place alone; over its faces it is mottled by `M` in patches of `scaleM` and by `fine` in specks of `fineScaleM`. It evens out to 1: the room is neither lighter nor darker by it, and the look's colour stays the look's. No shape changes by it. MEASURED from the baked set: on the left wall's near part the tone runs from 0.609 to 1.443, 0.984 on the mean. A grey working look does not show it; the page's still does."
   },
   "faceNormals": 50,
-  "faceNormalsNote": "Take 25 (Dec 6, 2026): as the side room's take 29 (pipeline/blender/sideroom/shapes.json, `stone.faceNormalsNote`): a laid stone's corners take the way their largest faces look, so that a flat face is shaded flat up to its worn edge. No point moves and no triangle is added."
+  "faceNormalsNote": "Take 25 (Dec 6, 2026): as the side room's take 29 (pipeline/blender/sideroom/shapes.json, `stone.faceNormalsNote`): a laid stone's corners take the way their largest faces look, so that a flat face is shaded flat up to its worn edge. No point moves and no triangle is added.",
+  "facesTake29Note": "Take 29 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 28 beside S09: `the side walls' stones are clean and smooth as cut clay where S09's are rough hewn, stained and mossed in their joints`): the masks (moss, wet, the runs and stains down a wall) and the maker's tone stand at the corners of a face's cells and run evenly between them; with cells of 0.3 m a run of 0.35 m across could not draw. The left wall's three parts and the right wall take cells of 0.4 of the tier's (`of.cell01`, a new optional key of the stone script's `block`; 0.12 m at the film tier), and the tone's mottle is stronger (`tone.M` 0.2 to 0.3). No stone moves: no draw of a stone's numbers is added or dropped. To take it back: remove `cell01` from the four rows."
  },
  "fullTier": "film",
  "tiers": {
