@@ -1263,22 +1263,19 @@
  "climb": {"note": "The way down off the broken end (the lead's note n2260, Dec 4, 2026, 2:11 AM MT, point 2: broken planks slanting into the water, in place of the seven stand-in pieces). Where and how steep is no number of this file: the bake reads the way of steps a unit lays off this unit's opening from config/showcase.json (units.<unit>.build.stairs) as src/scenes/area.ts reads it, and lays boards of the deck's wood on the one line under which no board touches the walk's footing: from one rise under the deck at the upper edge of the first step to the bed at the far edge of the last. CHOSEN, working numbers of the bake: boards (how many lie side by side), gapM (between two), edgeM (kept free at each side of the steps' width), underFootM (how far under that line the highest board's face lies at least), dropM (how much further under it a board may lie), rollDeg (how far a board is rolled about its length, either way; the roll is added to its depth under the line), snappedFrom01 (where a board's snapped upper end is, as a part of the line's length from its top), snappedM (how deep the snapped end is jagged), intoBedM (how far the lower end goes on into the bed), raggedM (its edges), rows (the rows of a board down its length).", "boards": 3, "gapM": 0.03, "edgeM": 0.03, "underFootM": 0.03, "dropM": 0.05, "rollDeg": 5.0, "snappedFrom01": [0.0, 0.12], "snappedM": [0.05, 0.14], "intoBedM": 0.08, "raggedM": 0.012, "rows": 12},
  "tornPlanks": {
   "note": "Places are metres from the door point of the area (the broken end), x to the right seen from the boardwalk, z towards the boardwalk.",
-  "standing": [
-   [
-    -0.52,
-    0.35
-   ],
-   [
-    -0.3,
-    0.12
-   ]
-  ],
+  "standing": [[-0.8, 0.72], [-0.625, -0.22]],
+  "standingTake110Note": "Take 110 (Dec 6, 2026): the two boards on end stand where LOOK has its two timbers at the left of the deck's end, read through the layout's camera of LOOK by code (out/work/near/scratch, the frame's points cast onto the planes z 40.72 and z 39.78): one beside the deck's left edge 0.72 m before the end, 0.70 m over the deck, 0.13 m wide, leaning 0.107 m a metre to the left; one past the end's left corner, 0.64 m over the deck, 0.105 m wide, leaning 0.28 m a metre to the left. Before (takes 55 to 109: -0.52, 0.35 and -0.3, 0.12) they stood on the deck, the second within half the walker's body of the path's middle line, 0.49 and 0.59 m over the deck and 0.23 to 0.3 m wide (MEASURED on the laid file), and take 108 leaned the second to the right, which was read wrong. standingOverDeckM, standingWidthM: as measured in LOOK; standingAcross: the columns across a top; standingRaggedM: how ragged its ends are (0.035 before, which notched a narrow board to its middle). lying: boards torn loose that lie askew on the deck's end, as LOOK's deck ends: x, z, length, degrees out of the deck boards' line, the middle of its top over the deck, its slope along its length. Working numbers of the bake.",
+  "standingOverDeckM": [0.7, 0.64],
+  "standingWidthM": [0.13, 0.105],
+  "standingAcross": 5,
+  "standingRaggedM": 0.012,
+  "lying": [[0.02, 0.3, 1.2, 9, 0.06, 0.0], [0.36, 0.22, 0.85, -24, 0.1, 0.07]],
   "standM": [
    0.8,
    1.15
   ],
-  "standingLean": [[-0.03, 0.05], [0.3, -0.08]],
-  "standingSlantM": [0.05, -0.09],
+  "standingLean": [[-0.107, 0.02], [-0.28, 0.03]],
+  "standingSlantM": [-0.035, 0.03],
   "standingLeanNote": "Take 108 (Dec 6, 2026): the two boards on end at the left of the deck's end, each its own lean (metres aside in the world's x, z per metre up, about the deck's height, so that at the deck each stands where it stood) and how much shorter one edge of its top is snapped off (below 0: the near edge). LOOK: one stands near plumb, the other leans far to the right. Before, each leaned by a draw of at most 7 degrees. Without the keys they are made as before.",
   "floating": [
    [

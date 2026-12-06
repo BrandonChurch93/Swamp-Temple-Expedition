@@ -1,18 +1,53 @@
-Boardwalk, the boards on end at the deck's end: take 110. WRITTEN, NOT RUN (4:39 AM MT, Dec 6, 2026, by the clock).
+Boardwalk, the boards on end at the deck's end: take 110. Written 4:39 AM MT, Dec 6, 2026; run 4:56 AM MT; laid and seen 5:03 AM MT (below).
 
-Seen before the take (the frame of `boardwalk.look` with take 109 beside LOOK, unmarked, film tier): the two torn boards on end at the left of
-the deck's end are wider and shorter than LOOK's two, and their tops share one notch. STATED, by eye; not measured yet.
+Seen before the take (the frame of `boardwalk.look` with take 109 beside LOOK, unmarked, film tier, whole and the deck's end near): the two torn
+boards on end at the left of the deck's end are wider and shorter than LOOK's two, their tops share one notch, and they stand on the deck where
+LOOK's two stand at its left edge. LOOK's deck ends in boards that lie askew across one another; ours ended in a straight row.
 
-What the take changes in the script (`build.py`, `torn_planks`), and nothing else: three keys of `tornPlanks` in `shapes.json` that the script
-reads if they are there: `standingOverDeckM` (how far each of the two stands over the deck before its top is torn), `standingWidthOf` (its
-width as a part of the board's drawn width: a board split down its length), `standingAcross` (the columns across its top; 3 without the
-key, which gives one notch). The draws stay as they were, so that no other board changes. Without the keys the boards are made as in take
-109. No key is set yet: the numbers come after the measure (the laid boards through the layout's camera of LOOK, by code, and LOOK beside
-the frame, unmarked).
+A WRONG READING OF MINE, taken back: take 108 leaned the second of the two to the right, "as LOOK's". In the near pair LOOK's second timber
+leans to the LEFT, as its first does. Take 110 leans both left.
 
-The script's line `TORN STANDING` printed `overDeckM` 0.25 m too low in take 108 (the board runs from 0.25 m under its foot); the line is
-mended. The figure was written into no report.
+MEASURED before the take, by code through the layout's camera of LOOK (p [-0.032, 0.55, 46.0], look_at [-0.031, 0.044, 41.026], vfov 31.07):
+- ours as laid in take 109: tops 0.487 and 0.594 m over the deck; about 0.296 and 0.229 m wide (the figure holds the lean); feet at x -0.44,
+  z 40.19 and x -0.50, z 40.32.
+- LOOK's two, their points in the frame read in the near pair and cast onto planes across the way (the depths z 40.72 and z 39.78 are STATED,
+  by where each meets the deck or the water): one beside the deck's left edge, x -0.80, 0.72 m before the end, its top 0.70 m over the deck,
+  0.13 m wide, leaning left 0.107 m a metre; one past the end's left corner, x -0.625 at the deck's height, 0.22 m past the end, its top 0.64 m
+  over the deck, 0.105 m wide, leaning left 0.28 m a metre.
+
+What the take changes, in `build.py` (`torn_planks`) and `shapes.json` (`tornPlanks`), and nothing else:
+- `standing` [[-0.8, 0.72], [-0.625, -0.22]] (metres from the door: x to the right, z toward the boardwalk); `standingLean` [[-0.107, 0.02],
+  [-0.28, 0.03]]; `standingSlantM` [-0.035, 0.03];
+- new keys the script reads if they are there: `standingOverDeckM` [0.7, 0.64], `standingWidthM` [0.13, 0.105] (in place of `standingWidthOf`,
+  which was written at 4:39 AM MT and never run), `standingAcross` 5 (columns across a top; 3 gave one notch), `standingRaggedM` 0.012;
+- new: `lying`, two boards torn loose that lie askew on the deck's end ([x, z, length, degrees out of the boards' line, over the deck, slope]:
+  [0.02, 0.3, 1.2, 9, 0.06, 0.0] and [0.36, 0.22, 0.85, -24, 0.1, 0.07]), from a stream of their own (`lying planks`), so that no other board
+  changes. They stop nobody and are no solid.
+The script's line `TORN STANDING` printed `overDeckM` 0.25 m too low in take 108; mended. That figure was written into no report.
+
+RUN at 4:56 AM MT (MEASURED): bake 0. `TORN STANDING 0 leanDeg 6.21 overDeckM 0.7 widthM 0.13`; `1: leanDeg 15.73 overDeckM 0.64 widthM
+0.105`. Against the laid files two differ beside those that always do (the canopy, the crossing's trunks, the tables; never laid):
+- `torn-planks-at-the-break.glb`: 2,588 triangles, 137,944 bytes (before 1,892 and 105,540), sha256 df45701670b47830e497c20358be5ca94e08a4
+  357b115dcf9cf36fa469814c30. LAID in my worktree at 4:56 AM MT.
+- `vine-curtain-across-the-boardwalk.cut.glb`: 84 bytes larger, the same triangles and the same binary part; six nodes differ: the single bent
+  lengths `fall-17-single` and `fall-18-single` come to lie elsewhere (0.12 m and 1.7 m away), because the script lays each such length clear
+  of what lies low on the planks, and the torn boards now lie elsewhere. NOT LAID (no cut file is laid; the lead's n2690 and n3043 d). The
+  laid cut file stays as it was; in it every single bent length lies at least 0.59 m in plan from both new lying boards (MEASURED by code,
+  `out/work/near/scratch/lying_clear.py`), so nothing of it runs through them.
+
+MEASURED after the laying, by code on the laid file through LOOK's camera: the two on end: tops 0.680 and 0.607 m over the deck (the torn tops
+end a little under the set height); in the frame x 0.326 to 0.366 and 0.367 to 0.409 of its width, y 0.511 to 0.703 and 0.503 to 0.656 of its
+height. The two lying boards: x -0.59 to 0.63, z 40.07 to 40.53, top 0.067 m over the deck; x -0.09 to 0.77, z 39.93 to 40.51, top 0.136 m
+over the deck. They lie in the walker's way and are no solid: the walk's footing is as it was.
+
+SEEN at 5:03 AM MT, the frame of `boardwalk.look` beside LOOK, unmarked, film tier, whole and the deck's end near: the two at the left stand
+where LOOK's two stand, narrow, tall, both leaning left, their tops unlike; two boards lie askew on the deck's end. Nearer LOOK. Still differs:
+ours are dark grey brown against the light where LOOK's are warm orange brown and catch the light (the surface and the light are the look
+builder's); the timber at the right is the layout's loose plank and stands taller (0.758 m over the deck) than LOOK's (about 0.47 m): it is a
+solid and does not move; left of our two stand three round knees in a row that LOOK does not show there; LOOK's lying boards are more and
+longer, with a broken log across them.
+
+Before the commit in my worktree: `npm run parts` 0; the tests of the boardwalk, the crossing and `tests/scenes` 15 files, 77 tests passed.
+The four have not run on it when this is written.
 
 No solid of the layout moves and none is added: these boards are dressing of the bake.
-
-UNKNOWN until it has run: everything of its result.
