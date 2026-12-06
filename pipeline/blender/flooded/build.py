@@ -236,6 +236,14 @@ def things():
                     q[ax] = base + sgn * min(D - r, h + r * R['lift01'])
                     pts.append(tuple(q)); radii.append(r)
                 taper(rs, pts, radii, n); made += 1
+            GN = R.get('gnarl')
+            def gnarled(P_, rad, seed):   # take 15 (S10): a root is no even hose: it swells into knots along its way. Its own draw, so that no other strand moves; nowhere thicker than the room it has inside the head's box
+                if not GN: return rad
+                gr = __import__('random').Random(GN['seed'] + seed); p1, p2 = gr.uniform(0, 2 * math.pi), gr.uniform(0, 2 * math.pi); kn = gr.uniform(*GN['knotsPerStrand']); res = []
+                for i_, r_ in enumerate(rad):
+                    f_ = i_ / max(1, len(rad) - 1); b_ = 1.0 + GN['knot01'] * max(0.0, math.sin(p1 + 2 * math.pi * kn * f_)) ** 3 + GN['swell01'] * math.sin(p2 + 2 * math.pi * 2.3 * kn * f_)
+                    room = min(min(P_[i_][a_] - lo[a_], hi[a_] - P_[i_][a_]) for a_ in range(3)); res.append(max(r_ * (1.0 - GN['swell01']), min(r_ * b_, max(room, r_))))
+                return res
             N = R.get('runs')   # take 8 (S10): roots that run along the head, from the floor beyond its crown over its upper side to beyond its chin; `cross` of them come down over the face
             for c in range(N['count'] if N else 0):
                 over = c < N['cross']; r0 = rng.uniform(*(N['crossThickM'] if over else R['thickM'])); ph = rng.uniform(0, 2 * math.pi)
@@ -250,7 +258,7 @@ def things():
                     pts.append(q); radii.append(r); hs.append(h)
                 top = [max(hs[max(0, i - 2):i + 3]) for i in range(len(hs))]   # a root spans the hollows between brow, nose and lips: it lies on the highest stone near it, and its line is evened
                 for i, q in enumerate(pts): q[ax] = base + sgn * min(D - radii[i], sum(top[max(0, i - 2):i + 3]) / len(top[max(0, i - 2):i + 3]) + radii[i] * R['lift01'])
-                taper(rs, [tuple(q) for q in pts], radii, n); made += 1
+                taper(rs, [tuple(q) for q in pts], gnarled(pts, radii, c), n); made += 1
                 fr = __import__('random').Random(N['forkSeed'] + c) if N.get('forks') else None   # take 10 (S10): a root forks; the fork leaves it, runs beside it and thins out. Its own draw, so that no other strand moves
                 for k in range(N['forks'] if fr else 0):
                     i0 = int(m * fr.uniform(*N['forkFrom01'])); mf = min(m - i0, int(m * fr.uniform(*N['forkLong01']))); side = fr.choice((-1.0, 1.0)); out = fr.uniform(*N['forkOut01']); fp, frad, fh = [], [], []
@@ -265,7 +273,7 @@ def things():
                     ftop = [max(fh[max(0, i - 2):i + 3]) for i in range(len(fh))]
                     for i, q in enumerate(fp): q[ax] = base + sgn * min(D - frad[i], sum(ftop[max(0, i - 2):i + 3]) / len(ftop[max(0, i - 2):i + 3]) + frad[i] * R['lift01'])
                     fp[0][ax] = pts[i0][ax]   # it starts in the root it leaves
-                    taper(rs, [tuple(q) for q in fp], frad, n); made += 1
+                    taper(rs, [tuple(q) for q in fp], gnarled(fp, frad, 1000 + 10 * c + k), n); made += 1
             facts.setdefault('wraps', []).append({'thing': K['thing'], 'strands': made, 'sides': n})
         used = sorted({k for q in F for k in q}); at = {k: n_ for n_, k in enumerate(used)}
         sh.add([V[k] for k in used], [[at[k] for k in q] for q in F], [UV[k] for k in used], [M[k] for k in used]); heads += 1

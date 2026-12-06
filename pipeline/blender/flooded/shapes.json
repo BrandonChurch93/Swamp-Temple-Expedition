@@ -553,13 +553,14 @@
     "pitFrom01": 0.25,
     "out": {
      "M": 0.4,
-     "riseM": 0.3,
+     "riseM": 0.55,
      "note": "Take 5 (the lead's note n2930, point 3): the near head stands out of its 0.35 m box toward the room, as S09's heads stand out of the wall as whole heads: its face comes forward by `M` at its brow and crown, by eye beside S09, and its sides fall back to the wall (`full01`: how soon inside the outline the whole of `M` is reached). It leaves its box only over the walker: nothing of it below `units.flooded.build.leavesOverEyeM` over his eye (world/layout.json: `eye_height_m` over the area's `floor_y`) stands out of the box, so the ledge keeps its clear width (`ledge.clear_past_right_wall_heads_m`) at every height a walker has. From there up it leans out over `riseM`.",
      "full01": 2.2
     },
     "turn01": 0.25,
     "take14Note": "Take 14 (Dec 5, 2026, the lead's note n3043: the right wall's heads; gap of the still of take 9 beside S09: `dark masses with no face to read`): the brow, the eyes' hollows, the nose, the lips and the mouth each stand or sink by a larger share of the depth, over a lower dome; `turn01`: the face is turned along its wall toward the room's way in, where the judged view stands: a point goes along the wall by this share of how far it stands out (the far head less, since its ring is a solid of the layout and stays where it hangs). `turnBackM`: the whole head stands that far back the other way along the wall, so that it keeps to its box. The build's own starting numbers, by eye beside S09, unmarked. On this head the brow and the eyes' hollows stand as before take 14 (0.14, 0.17): deeper, in the working look from S09's place, they read as a hood over the face.",
-    "turnBackM": 0.01
+    "turnBackM": 0.01,
+    "take15Note": "Take 15 (Dec 5, 2026; gap 1 of take 14's line beside S09: `the near head of the right wall reads as a hood`): `out.riseM` 0.3 to 0.55: it leans out more gently from `leavesOverEyeM` over the walker's eye up, so that the face slants forward as a bowed head's does and the brow no longer hangs over it as a step. Nothing of it stands out of its box lower than before. By eye beside S09, unmarked: in the working look from S09's place the face reads again, brow, eye, nose and lips; it stands out less far at its crown."
    },
    {
     "thing": "Carved head on the right wall, far (ring half in the water)",
@@ -706,6 +707,16 @@
       "forkThick01": 0.6,
       "take10Note": "Take 10 (the working look of take 9 beside S10: `roots even tubes without forks`): nine roots, and each forks twice: a fork leaves its root at a share of its length (`forkFrom01`), runs beside it over a share (`forkLong01`), goes off by a share of the face's half width (`forkOut01`), thinner (`forkThick01`) and thins out. The forks draw from their own seed (`forkSeed`), so that no other strand moves. By eye.",
       "take11Note": "Take 11 (the working look of take 10 beside S10: nine roots with two forks each lay as one bundle and hid the face): six roots, three of them down across the face, one fork each that goes farther off; the others keep nearer the head's upper edge, so that brow, eye, nose and lips stay clear between them, as S10 has them. By eye."
+     },
+     "gnarl": {
+      "seed": 7,
+      "knot01": 0.7,
+      "swell01": 0.18,
+      "knotsPerStrand": [
+       3,
+       6
+      ],
+      "note": "Take 15 (Dec 5, 2026; gap 3 of take 13's line beside S10: `the roots are smooth pale hoses`; the lead's look of 4:01 PM MT at the gate names the same fault there): a root swells into knots along its way: `knotsPerStrand` knots, each thicker by up to `knot01` of the strand's own girth, and a slower swell of `swell01`. Drawn from its own seed, so that no other strand moves; nowhere thicker than the room it has inside the head's box. By eye beside S10, unmarked."
      }
     },
     "faceSign": 1.0,

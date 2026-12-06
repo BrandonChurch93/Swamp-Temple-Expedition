@@ -212,7 +212,12 @@ def things():
             for (t0, w0, d0), (t1, w1, d1) in zip(R_, R_[1:]):
                 if t0 <= t <= t1: f = (t - t0) / max(t1 - t0, 1e-9); return w0 + (w1 - w0) * f, d0 + (d1 - d0) * f
             return (R_[0][1], R_[0][2]) if t < R_[0][0] else (R_[-1][1], R_[-1][2])
-        def shell(t, a, proud=0.0): w_, d_ = oval(t); return tuple(J['pelvis'][i] + ta_[i] * t * L + bf[i] * math.cos(a) * (d_ + proud) + bs[i] * math.sin(a) * (w_ + proud) for i in range(3))
+        FB = BD.get('folds')
+        def crease(t, a):   # take 19 (S11): the jacket is no smooth sack: folds run round it, deepest where it is bunched over the hips, fainter over the chest
+            if not FB: return 0.0
+            w_ = FB['chest01'] + (1.0 - FB['chest01']) * (1.0 - max(0.0, min(1.0, (t - FB['waistTo01']) / max(1e-9, 1.0 - FB['waistTo01']))))
+            return FB['M'] * w_ * (0.6 * math.sin(2 * math.pi * t * L / FB['longM'] + FB['slant'] * math.sin(a) + 0.7) + 0.4 * math.sin(2 * math.pi * t * L / FB['shortM'] - 2.0 * a + 2.1))
+        def shell(t, a, proud=0.0): w_, d_ = oval(t); proud = proud + crease(t, a); return tuple(J['pelvis'][i] + ta_[i] * t * L + bf[i] * math.cos(a) * (d_ + proud) + bs[i] * math.sin(a) * (w_ + proud) for i in range(3))
         m_ = BD['roughSides'] if rough else BD['sides']; cuts = BD['roughCuts'] if rough else BD['cuts']; t0_, t1_ = BD['rings'][0][0], BD['rings'][-1][0]; V, F_, UV = [], [], []
         for i in range(cuts + 1):
             t = t0_ + (t1_ - t0_) * i / cuts

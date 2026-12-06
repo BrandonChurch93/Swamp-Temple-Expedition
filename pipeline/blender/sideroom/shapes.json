@@ -966,8 +966,8 @@
    "body": {
     "sides": 24,
     "roughSides": 8,
-    "cuts": 14,
-    "roughCuts": 7,
+    "cuts": 40,
+    "roughCuts": 12,
     "rings": [
      [
       -0.06,
@@ -976,13 +976,13 @@
      ],
      [
       0.08,
-      0.125,
-      0.095
+      0.12,
+      0.085
      ],
      [
       0.32,
-      0.13,
-      0.095
+      0.122,
+      0.085
      ],
      [
       0.5,
@@ -1083,7 +1083,16 @@
       "M": 0.0055
      }
     },
-    "twistDeg": 50
+    "twistDeg": 50,
+    "folds": {
+     "M": 0.014,
+     "longM": 0.1,
+     "shortM": 0.06,
+     "slant": 1.6,
+     "waistTo01": 0.45,
+     "chest01": 0.6,
+     "note": "Take 19 (Dec 5, 2026; gap 2 of take 18's line beside S11: `his clothes are a smooth tight sack with no fold`): folds run round the jacket: two waves (`longM` and `shortM` long along the trunk, the first slanted round it by `slant`), standing and sinking by `M`; whole up to `waistTo01` of the line from pelvis to chest, where the cloth is bunched over the hips, and from there fading to `chest01` of that at the chest. The lapels, pockets and collar ride on the folded cloth. `cuts` 14 to 40 so that the folds have rings to stand on; the belly a little flatter (rings 2 and 3), since no flesh fills it. By eye beside S11, unmarked."
+    }
    },
    "folds": {
     "seed": 15,
