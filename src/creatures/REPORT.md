@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:50 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:00 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:00 PM MT, Dec 6: heartbeat: slip 181 said; the look's answer under my file, first frames (the four have not run on this commit)
+
+- Slip 181 (mine, logged in STATE): after a cut of my memory at about 11:56 AM MT I went on before the reread of my saved brief. Before it I viewed one pair of my own (the first frame of the measure below, set back, beside S08, unmarked), read my draft of the next `report.md` with a listing, and polled the running measure once. No edit, no commit, no push, no mail, no fetch. The reread was done at 11:59 AM MT, whole; no note of the lead later than n3045 lies there.
+- The look's answer of 11:16 AM MT (`agent/look` `a701f84b`, STATED by `look_builder`: a new table `surfaces.coatMirrorByName`, the row `spider-hair-and-fangs` with `mirror01` 0; its own four not run) is being measured under my file in a scratch tree that is never pushed: my tip's tree with the look's `src/world` and `config/look.json` of that head laid over it uncommitted, the spider's laid file (fourteenth take), tick 520 of the hall's run, film tier. Two cases: the row as the look has it (`mirror01` 0), and a scratch copy of the row with `mirror01` 1, so that the table's own share is told apart from all else that head changes. A frame takes about seven minutes there.
+- Seen so far, the first case alone, beside S08, unmarked (STATED by my eye; no count of pixels yet): from the walker's eyes the spider is a deep dark brown and I see no pale bars on the legs in that frame; the hall round it is darker and mistier than on my tip, with warm shafts. Set back it is one dark furred mass, low, the legs dark needles. What of this the new table does, and what the rest of that head does, is UNKNOWN until the second case is drawn.
+- Nothing of mine changes for it yet: my file's tones stay (n2780). If the count shows the bars gone, my ask to the look is closed in the next `report.md`.
+- Next: the count of the two cases; then my four alone on this branch's tip (it holds the fourteenth take, `c85f004f`); `report.md` for the limit of 12:55 PM MT.
 ## 11:50 AM MT, Dec 6: the spider's fourteenth take laid: the jaws larger and furred, the feelers' joints round and covered (the four have not run on the head that holds it)
 
 - Laid as `c85f004f` (pushed 11:39 AM MT), a commit of its own that one revert takes back, on the lead's note n3045, point 2, by my own recommendation. The body of the bake branch at `ae001e7e` (never merged): `public/models/spider/spider.glb` 9,667,964 bytes (under the 10,000,000), 124,431 points, 99,674 triangles, 29,590 hairs; the thinner file 2,873,764 bytes, 8,224 hairs; the lowest point 0.006 m under the floor at the stand, as before. The bones are those of the thirteenth take. The build was run again on the clean tree of that commit before the lay: the fuller file came out with the very bytes of trial 37b's, whose frames I had seen; the thinner differs from the trial's in a few tangents, as two runs of the build do.
