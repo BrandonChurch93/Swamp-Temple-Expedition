@@ -1,16 +1,16 @@
 # walk_builder: report
 
-Time: 12:29 AM MT, Dec 6, 2026 (clock). Written by the lead's note n3045; this branch is never merged anywhere.
+Time: 12:40 AM MT, Dec 6, 2026 (clock). Written by the lead's note n3045; this branch is never merged anywhere.
 
 Head: `agent/walk-rooms` at `64bb7fa7` (holds `main` `5c790972`; side room take 26, flooded take 22). Bake branch `agent/walk-rooms-bake` at `eed01fe2` (it imports `bpy`; it goes nowhere).
 
 Green or red, by which lines (MEASURED on this machine, one four at a time, nothing beside it):
-- `64bb7fa7` (the head; side room take 26, flooded take 22): its four RUNS as this is written (started 11:55 PM MT, alone; build 0; tests, determinism and tsc not ended). Not offered until it has ended.
+- `64bb7fa7` (the head; side room take 26, flooded take 22): GREEN. Four 11:55 PM to 12:40 AM MT, alone: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0.
 - `cf920d59` (side room take 25, flooded take 21): RED in its run by two lines, both green alone. Four 10:21 to 11:02 PM MT: build 0; tests 206 of 208 files, 2,192 passed, 1 failed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0. The two lines: (a) `tests/core/page.test.mjs`, the test of the site as it ships opened with no parameters: a wait of 182 s on the page ran out (a time limit); (b) the worker of `src/perform/whole.test.ts` exited before its 48 tests ran (`Worker exited unexpectedly`: no time limit by the letter). Run alone, one after the other, 11:03 to 11:20 PM MT: `src/perform/whole.test.ts` 48 of 48, `tests/core/page.test.mjs` 66 of 66. By n3040 (`red by a time limit alone, green alone, is green`) line (a) is green; line (b) I name and do not call green by myself. Neither file is mine.
 - `4c50f69f`: GREEN. Four 9:07 to 9:50 PM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0. Holds `main` `93297527`, side room take 23, flooded take 19.
 - `b9b5b27f`, `513aa4b6` (between `cf920d59` and the head): no four of their own; tsc 0 and the two rooms' tests pass on each hand-in.
 
-FOR THE BATCH: `4c50f69f` (a clean four: 9:07 to 9:50 PM MT, Dec 5)
+FOR THE BATCH: `64bb7fa7`
 
 Done since the report of 10:49 PM MT, worst first beside S09, S10 and S11 (n3044, n3045):
 1. The four of `cf920d59` and the two files run alone after it (above).
@@ -53,6 +53,6 @@ Pictures (unmarked; each my frame at the left, the approved picture at the right
 - `p2.jpg`: the page at the film tier, view `sideroom.test`, on `513aa4b6` (take 26), beside S11. Worst fault: the skeleton is small and far at the left between two dark jambs, his cloth as pale as his bones; the stone behind him is pale and clean under a hard white patch of light.
 - `p3.jpg`: a working look in the modelling program, never a frame of the page: the right wall's two heads of flooded take 22, grey, beside a part of S09. Worst fault: the near head's eyes are two cut slots and its stone is smooth where S09's is lidded, chipped and pitted; the far one is a thin face in profile.
 
-Read as data, no answer sent: perform_builder 10:04 PM and 10:58 PM MT (`agent/perform` `9e956aac`: the whole take 39,808 ticks on its own tree, STATED; my fours' take hash is of the take on `main`); look_builder 10:34 PM MT (`agent/look` `68864b8d`, green by its own four, STATED; where the escape's water has risen over a room's floor the room wears the look's water).
+Read as data, no answer sent: perform_builder 12:30 AM MT (`agent/perform` `8496366a`: the whole take 40,006 ticks on its own tree, STATED); look_builder 12:32 AM MT (`agent/look` `95d1f170` green by its own four, STATED; my line on the side passage's sheet is read and is its own: written there, not pushed yet). Earlier: perform_builder 10:04 PM and 10:58 PM MT (`agent/perform` `9e956aac`: the whole take 39,808 ticks on its own tree, STATED; my fours' take hash is of the take on `main`); look_builder 10:34 PM MT (`agent/look` `68864b8d`, green by its own four, STATED; where the escape's water has risen over a room's floor the room wears the look's water).
 
 Nothing here is called approved or finished; my rows read stand-in.
