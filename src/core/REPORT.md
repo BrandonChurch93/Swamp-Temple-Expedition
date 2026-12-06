@@ -1294,3 +1294,11 @@ Written 1:29 PM MT, Dec 5, from the clock.
 - A wrong word of mine, set right: at 2:07 PM MT I removed out/look in my other tree and named it "pictures the look's tools write". They are 266 files the batch itself tracks; that tree is a scratch tree at a detached head from which nothing is ever committed, and git gave them back at 2:51 PM MT (git checkout -- out/look; the tree is clean again; I first wrote 2:52 here by hand, the clock of that command read 2:51). No commit, no push and no still was touched by it.
 - No push of the work branch between 2:25 PM MT and this commit: the stills ran and nothing was committed.
 - The four have not run on this commit of words.
+
+### Stills on batch 70 (written 3:18 PM MT, Dec 6, from the clock)
+
+- Batch 70 as laid (agent/tools-batch70 6187d4ab; by git it holds my 8c163da5 and the hands' f5ba7f81, it lacks the mend of the cards 65cc3ead), six stills at 1280 by 720 in my other tree, 2:52 to 3:17 PM MT, MEASURED beside batch 69's (a pixel counts where a channel moved by more than 8 of 255):
+- boardwalk.look, preview 8c2e8d78 and film f31cf7de: 5.1% of the pixels moved (upper third 10.0%, middle 5.4%, lower none); mean light 0.297 both. The pair has one state and one tick (n2205, n2940). VIEWED (film): the temple's front in the mist carries more growth over its tiers; the rest is the picture of batch 69. Worst fault beside LOOK, as before: the weed on the water, flat yellow patches with hard edges (the look's and the scenes').
+- spider.test 02c1255b (0.0%), crossing.walker 43866819 (0.3%), flooded.under 9fdbaca1 (0.0%): other bytes, the same pictures by the numbers; not opened.
+- hands.test, film cd567bfb: 0.9% from batch 69's (middle third 2.6%); held up as there; not opened.
+- The four have not run on this commit of words.
