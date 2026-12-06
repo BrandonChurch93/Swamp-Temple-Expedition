@@ -317,7 +317,7 @@ def lantern():
     g = prof('globe'); w = N['globeWall01'] * R
     sh.lathe(g + [(r - w, z) for r, z in reversed(g)] + [g[0]], 'glass', n, base)
     sh.lathe(prof('gallery'), 'tin', n, base); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), 'brass', N.get('wickAround', 12), base)
-    sh.lathe(prof('neck'), 'rust', n, base); sh.lathe(prof('top'), 'tin', n, base)       # the cap stands clear of the chimney: dark between, posts round it
+    sh.lathe(prof('neck'), 'rust', n, base); sh.lathe(prof('top'), N.get('topKind', 'tin'), n, base)       # the cap stands clear of the chimney: dark between, posts round it
     Po = N['posts']
     for k in range(Po['count']):
         a = (k + 0.5) / Po['count'] * 2 * math.pi; d = Vector((math.cos(a), math.sin(a), 0)) * (Po['at01'] * R)
@@ -343,7 +343,7 @@ def lantern():
     Tu = N['tubes']
     for side in (1, -1):                                                  # the two tubes at its sides, from the tank up to the hood
         path = smooth_path([base + Vector((side * r * R, 0, z * H)) for r, z in Tu['path']], Tu['smooth'])
-        sh.tube(path, 'tin', Tu['deep01'] * R, Tu['wide01'] * R, Tu['sides'], up=Y, square=2.6)
+        sh.tube(path, 'tin', Tu['deep01'] * R, Tu['wide01'] * R, Tu['sides'], up=Y, square=Tu.get('square', 2.6))
     Gd = N['guard']; wr = Gd['wire01'] * R
     for (r, z), _ in zip(Gd['rings'], range(2)):
         sh.tube([base + Vector((math.cos(a) * r * R, math.sin(a) * r * R, z * H)) for a in [k / n * 2 * math.pi for k in range(n)]], 'tin', wr, wr, Gd['sides'], up=Z, closed_path=True)
