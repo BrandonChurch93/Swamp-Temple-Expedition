@@ -148,7 +148,7 @@ Take 12, third part, written Dec 5, 2026, 11:57 PM MT beside the same four, NOT 
 build_floor_wood, and a block of numbers, floorWood: ten flat splintered lengths of board, 0.3 to 1.0 m long,
 0.045 to 0.11 m wide, 0.01 to 0.022 m thick, no two of one length, each with slanted broken ends, lying on the
 paving as it is laid; one part of their own, logrun.broken-wood-on-floor-slabs, in the look's
-dock-and-boardwalk-wood (the palest wood the look holds; the picture's splinters are pale). The script stops
+dock-and-boardwalk-wood (the paler of the look's two surfaces of board; the picture's splinters are pale). The script stops
 where a piece would lie in a wall or a pier or stand higher than a step the walker takes (walk.build.stepRiseM),
 and keeps every piece off the line of the layout's path by 0.2 m. Dressing: no solid of the layout moves and none
 is added, nothing carries a state, nothing is cut, they stop nobody. The page's rule of the dressing lets a part
