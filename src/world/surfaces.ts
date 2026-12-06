@@ -24,6 +24,8 @@ export interface SurfaceFacts {
   side?: readonly SidePlace[];
   /** 1 where the group of the sun is drawn, 0 where another group is drawn alone: the side light is the sun's. Left out, 1. */
   sideOn?: { value: number };
+  /** The light that the lit pools of a room's water throw up on what stands over the water (thrownUniforms): the look sets it by sample. Left out, none is thrown. */
+  thrown?: Thrown;
 }
 
 /** A row of `inside.bounceTimesByArea` of the look file: the box of the room's bounds in world/layout.json, its own times and the length it eases over. */
@@ -243,6 +245,96 @@ const SIDE = /* glsl */ `
 `;
 /** The lines of the shader that lay a place's side light, for the tests. */
 export const sideLines: string = SIDE;
+
+// The light a room's water throws up (`water.roomThrow01`, `roomThrowM`, `roomThrowEveryM`): where a shaft of
+// daylight falls on water under a roof, the lit pool gives a share of that light back upward, and the water's small
+// swells bend it: it lies on the roof and on the walls over the water as a net of bright lines that drifts. One more
+// light on what stands over the water's top, come from the pool's own place, weaker with the square of the way from
+// it; it casts no shadow of its own. Nothing glows here by itself: where no shaft's light lands on water, or the
+// shaft's group is not drawn, the pool's light is nothing and so is this. The look hands the pools in by sample.
+/** How many lit pools throw their light up at once. */
+export const THROWN_POOLS = 2;
+/** The least of the net of lines, and what its lines add: together their mean over a wall is about 1. */
+const RIPPLE_FLOOR = 0.25;
+const RIPPLE_LINES = 2.5;
+/** The uniforms of the thrown light, shared by every surface: each pool's middle at the water's top with its reach squared, its light, the net's numbers, and 1 where the world is drawn turned over at the water. */
+export interface Thrown {
+  uSfThrowAt: { value: THREE.Vector4[] };
+  uSfThrowLight: { value: THREE.Vector3[] };
+  /** 2 pi over the length of one mesh of the net, and the net's turn at this sample. */
+  uSfThrowWave: { value: THREE.Vector2 };
+  uSfThrowTurned: { value: number };
+}
+/** The thrown light's uniforms with no pool in them: nothing is thrown until the look hands pools in. */
+export function thrownUniforms(): Thrown {
+  return {
+    uSfThrowAt: { value: Array.from({ length: THROWN_POOLS }, () => new THREE.Vector4(0, 0, 0, 1)) },
+    uSfThrowLight: { value: Array.from({ length: THROWN_POOLS }, () => new THREE.Vector3(0, 0, 0)) },
+    uSfThrowWave: { value: new THREE.Vector2(1, 0) },
+    uSfThrowTurned: { value: 0 },
+  };
+}
+/**
+ * Sets the thrown light for a sample: the lit pools (their middle at the water's top and the light each throws up; at
+ * most THROWN_POOLS, the others are put out), the reach in metres, the length of one mesh of the net and its turn.
+ */
+export function setThrown(thrown: Thrown, pools: readonly { at: Triple; light: Triple }[], reachM: number, everyM: number, turns: number): void {
+  for (let i = 0; i < THROWN_POOLS; i += 1) {
+    const pool = i < pools.length ? pools[i] : null;
+    thrown.uSfThrowAt.value[i].set(pool ? pool.at[0] : 0, pool ? pool.at[1] : 0, pool ? pool.at[2] : 0, reachM * reachM);
+    thrown.uSfThrowLight.value[i].set(pool ? pool.light[0] : 0, pool ? pool.light[1] : 0, pool ? pool.light[2] : 0);
+  }
+  thrown.uSfThrowWave.value.set((2 * Math.PI) / everyM, 2 * Math.PI * (turns - Math.floor(turns)));
+}
+/** One sheet of the net of bright lines at the point (u, v) of a face, both in turns of the net's own mesh, at the turn `t`: 0 between the lines, 1 on them: the shader's own lines (sfNet). */
+export function thrownNetAt(u: number, v: number, t: number): number {
+  const x1 = u + 0.9 * Math.sin(0.83 * v + t);
+  const y1 = v + 0.9 * Math.sin(0.91 * u - 0.8 * t);
+  const x2 = x1 + 0.45 * Math.sin(2.1 * y1 - 1.3 * t);
+  const y2 = y1 + 0.45 * Math.sin(1.9 * x1 + 1.1 * t);
+  return Math.pow(1 - 0.5 * Math.abs(Math.sin(x2) + Math.sin(y2)), 4);
+}
+/** The ripples of light at the point (u, v) of a face: two sheets of the net, the second turned, wider and running the other way, so that no row of meshes stands; its mean over a wall is about 1. */
+export function thrownRippleAt(u: number, v: number, t: number): number {
+  return RIPPLE_FLOOR + RIPPLE_LINES * (0.6 * thrownNetAt(u, v, t) + 0.4 * thrownNetAt(0.51 * u + 0.37 * v, 0.51 * v - 0.37 * u, -t));
+}
+/** How much of a pool's thrown light reaches the point `p` before the ripples and the face's own turn: none at the water's top or under it, else the reach squared over the reach squared and the way squared. */
+export function thrownShareAt(p: Triple, pool: Triple, reachM: number): number {
+  if (p[1] <= pool[1]) return 0;
+  const far2 = (p[0] - pool[0]) ** 2 + (p[1] - pool[1]) ** 2 + (p[2] - pool[2]) ** 2;
+  return reachM * reachM / (reachM * reachM + far2);
+}
+const thrownPars = (on: boolean) => (on ? `#define LOOK_THROWN ${THROWN_POOLS}\nuniform vec4 uSfThrowAt[LOOK_THROWN];\nuniform vec3 uSfThrowLight[LOOK_THROWN];\nuniform vec2 uSfThrowWave;\nuniform float uSfThrowTurned;\nfloat sfNet(vec2 q, float t) {\n  vec2 a = q + 0.9 * sin(vec2(0.83 * q.y + t, 0.91 * q.x - 0.8 * t));\n  vec2 b = a + 0.45 * sin(vec2(2.1 * a.y - 1.3 * t, 1.9 * a.x + 1.1 * t));\n  return pow(1.0 - 0.5 * abs(sin(b.x) + sin(b.y)), 4.0);\n}\nfloat sfRipple(vec2 q, float t) {\n  return ${RIPPLE_FLOOR.toFixed(2)} + ${RIPPLE_LINES.toFixed(2)} * (0.6 * sfNet(q, t) + 0.4 * sfNet(vec2(0.51 * q.x + 0.37 * q.y, 0.51 * q.y - 0.37 * q.x), -t));\n}\n` : '');
+const THROWN = /* glsl */ `
+#if defined( LOOK_THROWN ) && defined( RE_Direct )
+{
+  for (int i = 0; i < LOOK_THROWN; i++) {
+    if (uSfThrowLight[i].r + uSfThrowLight[i].g + uSfThrowLight[i].b > 0.0) {
+      // Where the world is drawn turned over at the water (the room's mirror) the point's own place lies as far over the water as it is drawn under it.
+      vec3 sfAt = vLookWorld;
+      if (uSfThrowTurned > 0.5) sfAt.y = 2.0 * uSfThrowAt[i].y - sfAt.y;
+      vec3 sfTo = uSfThrowAt[i].xyz - sfAt;
+      if (sfTo.y < 0.0) {
+        vec3 sfFace = abs(inverseTransformDirection(geometryNormal, viewMatrix));
+        sfFace = sfFace * sfFace * sfFace * sfFace;
+        sfFace /= sfFace.x + sfFace.y + sfFace.z;
+        vec3 sfQ = sfAt * uSfThrowWave.x;
+        float sfRip = sfFace.x * sfRipple(sfQ.zy, uSfThrowWave.y) + sfFace.y * sfRipple(sfQ.xz, uSfThrowWave.y) + sfFace.z * sfRipple(sfQ.xy, uSfThrowWave.y);
+        IncidentLight sfThrown;
+        sfThrown.color = uSfThrowLight[i] * (sfRip * uSfThrowAt[i].w / (uSfThrowAt[i].w + dot(sfTo, sfTo)));
+        if (uSfThrowTurned > 0.5) sfTo.y = -sfTo.y;
+        sfThrown.direction = normalize((viewMatrix * vec4(sfTo, 0.0)).xyz);
+        sfThrown.visible = true;
+        RE_Direct( sfThrown, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+      }
+    }
+  }
+}
+#endif
+`;
+/** The lines of the shader that lay the light a room's water throws up, and the net's own functions, for the tests. */
+export const thrownLines: string = THROWN;
+export const thrownParsLines: string = thrownPars(true);
 
 // What a wet surface mirrors of the sun (`surfaces.wetSunMirror01`): three.js adds up what every light that falls
 // straight on a surface is mirrored by; here the part the sun (the lights of one direction) adds is kept apart and,
@@ -1135,6 +1227,9 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       uSfSideOn: facts.sideOn ?? { value: 1 },
     });
   }
+  // The light a room's water throws up: the look's own shared uniforms, set by sample.
+  const thrown = facts.thrown ?? null;
+  if (thrown) Object.assign(uniforms, thrown);
   // The sun's mirrored part on a wet surface: its lines are laid only where the look file's share is not 1.
   const wetSun = s.wetSunMirror01 !== 1;
   if (field) {
@@ -1152,10 +1247,10 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'flow' ? `\nattribute vec2 ${FLOW_ATTRIBUTE};\nvarying vec2 vLookFlow;` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grain === 'flow' ? `vLookFlow = ${FLOW_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${sidePars(side.length)}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${sidePars(side.length)}${thrownPars(thrown !== null)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}\n${COAT_SOFT}`)
       .replace('#include <lights_fragment_begin>', wetSun ? sunMirrorChunk() : '#include <lights_fragment_begin>')
-      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)
+      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.

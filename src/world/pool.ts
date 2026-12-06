@@ -17,7 +17,7 @@ import type { SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import { BEAM_SHARE, beamOf, gapOf, secondOf, splitOf, type Beam } from './air.ts';
 import type { Shaft } from './inside.ts';
-import type { LookNumbers } from './look.ts';
+import type { LookNumbers, Triple } from './look.ts';
 import { standInTriangles, wakeSlots, type Wake } from './outside.ts';
 import { waterHue } from './surfaces.ts';
 
@@ -321,6 +321,45 @@ export interface UnderPass { uLookSee: { value: number } }
 
 export interface PoolLights { cones: readonly THREE.SpotLight[]; soft: THREE.HemisphereLight }
 
+/** A shaft's light as the rig has it at a sample: where it starts, its way, and its light (nothing where its group is not drawn). */
+export interface ConeFact { at: Triple; to: Triple; light: Triple }
+/** A lit pool of a room's water: its middle at the water's top, and the light it throws up. */
+export interface ThrownPool { at: Triple; light: Triple }
+
+/** The rig's shafts at this sample, in plain numbers. */
+export function coneFactsOf(lights: PoolLights): ConeFact[] {
+  const at = new THREE.Vector3();
+  const to = new THREE.Vector3();
+  return lights.cones.map((cone) => {
+    cone.getWorldPosition(at);
+    cone.target.getWorldPosition(to).sub(at).normalize();
+    const on = cone.visible ? cone.intensity : 0;
+    return { at: [at.x, at.y, at.z], to: [to.x, to.y, to.z], light: [cone.color.r * on, cone.color.g * on, cone.color.b * on] };
+  });
+}
+
+/**
+ * The lit pools of a room's water (`water.roomThrow01`): each shaft whose middle line comes down on the water's top
+ * within the room's ground plan makes one, at that point, and the pool throws the share of the shaft's light up. A
+ * shaft that starts under the water's top, runs up or along, lands outside the room or has no light makes none.
+ * At most `most` pools, in the shafts' own order.
+ */
+export function thrownPoolsOf(cones: readonly ConeFact[], room: WetRoom, share01: number, most: number): ThrownPool[] {
+  const pools: ThrownPool[] = [];
+  const { min, max } = room.bounds;
+  for (const cone of cones) {
+    if (pools.length >= most) break;
+    if (!(cone.to[1] < 0) || !(cone.at[1] > room.waterY)) continue;
+    if (!(cone.light[0] + cone.light[1] + cone.light[2] > 0)) continue;
+    const way = (cone.at[1] - room.waterY) / -cone.to[1];
+    const x = cone.at[0] + cone.to[0] * way;
+    const z = cone.at[2] + cone.to[2] * way;
+    if (x < min[0] || x > max[0] || z < min[2] || z > max[2]) continue;
+    pools.push({ at: [x, room.waterY, z], light: [cone.light[0] * share01, cone.light[1] * share01, cone.light[2] * share01] });
+  }
+  return pools;
+}
+
 /** The water of a room, drawn for one sample of the inside. */
 export class RoomWater {
   /** The two sheets, in the order they are drawn: what comes through, then what the surface adds. */
@@ -460,7 +499,7 @@ export class RoomWater {
    * For the picture itself the surfaces lose no light of their own under the water's line (`pass`): the first
    * sheet lays the water's hue and its loss on what stands under it, and the loss is not to be taken twice.
    */
-  begin(ctx: SampleContext, group: THREE.Object3D, room: WetRoom, lights: PoolLights, pass: UnderPass): () => void {
+  begin(ctx: SampleContext, group: THREE.Object3D, room: WetRoom, lights: PoolLights, pass: UnderPass, turned: { value: number } = { value: 0 }): () => void {
     const r = ctx.frame.renderer;
     const w = this.look.water;
     const hidden = this.hide(group);
@@ -483,6 +522,8 @@ export class RoomWater {
     group.matrix.premultiply(this.turned);
     group.updateMatrixWorld(true);
     try {
+      // The surfaces are told that the world is drawn turned over at the water (the light the water throws up goes by the point's own place).
+      turned.value = 1;
       r.clippingPlanes = [this.clip];
       r.setRenderTarget(this.mirror);
       r.setClearColor(0x000000, 1);
@@ -493,6 +534,7 @@ export class RoomWater {
       for (const o of hidden) o.visible = true;
       throw e;
     } finally {
+      turned.value = 0;
       r.clippingPlanes = planes;
       group.matrix.copy(was);
       group.matrixAutoUpdate = auto;
