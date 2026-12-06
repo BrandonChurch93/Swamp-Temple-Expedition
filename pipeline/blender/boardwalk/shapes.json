@@ -341,11 +341,14 @@
     1.0
    ],
    "bareMoss": [
-    0.55,
-    1.0
+    0.08,
+    0.4
    ],
    "patchPerM": 1.6,
-   "patchOver": 0.6,
+   "patchOver": 0.82,
+   "stain101Note": "Take 101: take 100 broke the bound's other side (0.086 of the first bend's top under 0.3, the bound 0.15). The moss on the boards' tops is the look builder's reading, kept by that test: bareMoss and patchOver are back at 0.08, 0.4 and 0.82, as before take 97. What this take changes on a board's top is the stain (the points' blue) and the wet alone. Not run when this was written.",
+   "stain100Note": "Take 100: take 99 still broke the bound (0.56 of the first bend's top over 0.6, the bound 0.5): patchOver back to 0.82, bareMoss 0.3, 0.58 to 0.2, 0.5. The stain and the wet stay. Not run when this was written.",
+   "stain99Note": "Take 99: take 98 broke the bound that src/scenes/boardwalk/models.test.ts keeps from the look builder's mail of Dec 3, 2026, 3:10 PM MT (red over 0.6 on about a third of the top, never even: its share of the top between 0.15 and 0.5; take 98 had 0.98 on the first bend). bareMoss 0.55, 1.0 to 0.3, 0.58 (a bare face stays under 0.6), patchOver 0.6 to 0.7; the stain and the wet stay as take 98 has them. Not run when this was written.",
    "stain": {"deep": [0.55, 1.0], "perM": 1.1},
    "stain98Note": "Take 98 (take 97 beside LOOK: the boards still pale in the sun, the moss a dark speckle seen only from near): stain deep 0.15, 0.85 to 0.55, 1.0; bareMoss 0.4, 0.9 to 0.55, 1.0; patchOver 0.7 to 0.6; wet 0.6, 1.0 to 0.85, 1.0. Not run when this was written.",
    "stainNote": "Take 97 (the lead's note n3044 of Dec 5, 2026, 5:11 PM MT: \"Boardwalk look: planks too clean\"; beside LOOK the boards are dark, wet and green with moss over most of their length). stain: the face of a board reads dark in broad blotches, by the points' blue (deep: from, to; perM: how many blotches to the metre). bareMoss 0.08, 0.4 to 0.4, 0.9 and patchOver 0.82 to 0.7: moss on the face between the seams, not in the seams alone. Working numbers, tuned by takes. Not run when this was written.",
