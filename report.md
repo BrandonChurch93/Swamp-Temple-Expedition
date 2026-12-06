@@ -2,6 +2,11 @@
 
 Written Dec 6, 2026, 12:23 PM MT (clock read 12:23:46), whole, ahead of the limit of 12:55 PM MT. The whole report before it: 10:30 AM MT, Dec 6, added to four times (11:02, 11:05 and 11:38 AM, 12:00 PM MT). The next whole report: 2:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 12:27 PM MT (clock read 12:27:14)
+
+- A new slip on read-first, the 84th (the line under "Slips, mine" below says 83: it is 84 now). From after 12:24:13 PM MT, my last clock read before a cut of my memory, to 12:26:34 PM MT, the clock when I read my saved brief: I went on from the summary first. In that time I wrote this branch's head into my own working file, added one bullet to my state file, read lines of the gate's bake on my machine (the far canopy's numbers and code, one of my scratch scripts, the end of an old bake log, the gate's table of models), searched the saved lead notes for the far canopy, opened one picture of my own that I already held (a near crop of the gate's frame, unmarked), and started one wait on the four. Only then did I read my saved brief, the notes n3046 to n3043 and my state file, whole (12:26:34 to 12:26:56 PM MT). Nothing was written in a work tree, committed or pushed in between, and the four was not touched (MEASURED: my own record of the commands).
+- The four on `8e62eb5b` still runs alone (since 12:22:55 PM MT; `npm run build` 0 so far). Nothing else changed since 12:23 PM MT. `FOR THE BATCH:` stays as it stands below until that four ends.
+
 ## Heads
 
 - `agent/scenes-near-logrun`: `8e62eb5b8bd12a5ce7ad445f29ee0336854c4ab3` (pushed 12:22 PM MT): the green `66a8434b`, on it take 116 laid (`0ef23c6a`: the canopy's far wall) and main `8a945818` (the merge brought `kit/CLOCK.json` and `kit/PROGRESS.md` and nothing else). NOT YET GREEN: its four has run alone on it since 12:22:55 PM MT.
