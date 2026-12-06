@@ -355,6 +355,7 @@
   "outOfRadius": 0.6,
   "liftM": 0.03,
   "liftScaleM": 0.4,
+  "liftRiseM": 0.3,
   "branch": {
    "name": "Fallen branch on the floor at the left",
    "on": "Floor slabs",
@@ -365,7 +366,8 @@
    "bendM": 0.06,
    "fromGapM": 0.1,
    "stepM": 0.12,
-   "overFloorM": 0.012,
+   "overFloorM": -0.012,
+   "overFloorNote": "Below zero: the branch lies a little way in the slab's box, so the part meets the floor it lies on (the page's test of the dressing holds each part to the entry of the layout it names) and no light shows under it.",
    "humpM": 0.03,
    "humpScaleM": 0.5,
    "clearOfFallenM": 0.3,

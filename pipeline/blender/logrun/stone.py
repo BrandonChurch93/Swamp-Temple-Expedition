@@ -247,7 +247,7 @@ def build_wall_roots():
             z += K['wanderM'] * nz(3.1, K['wanderScaleM']) * lerp(K['wanderInGap01'], 1.0, out)
             if band0 < y < band1: z = min(max(z, g0 + r), g1 - r)                                               # in the band a root keeps to the gap
             z = min(max(z, lo[2] + K['fromEndM']), hi[2] - K['fromEndM'])
-            off = r * K['outOfRadius'] + K['liftM'] * (0.5 + 0.5 * nz(7.7, K['liftScaleM']))                   # how far its middle stands before the wall's face: the roots cross over one another
+            off = r * K['outOfRadius'] + K['liftM'] * (0.5 + 0.5 * nz(7.7, K['liftScaleM'])) * min(1.0, (y - y0) / K['liftRiseM'])   # how far its middle stands before the wall's face: the roots cross over one another; at its foot a root lies in the face, so the part meets its wall
             if off + r > body: raise SystemExit(f'{name}: a root stands {round(off + r, 3)} m out of the wall, further than half the walker\'s body is wide')
             held(y, z, r, name); pts.append([face + inw * off, y, z]); radii.append(r); facts['mostOutOfWallM'] = max(facts['mostOutOfWallM'], round(off + r, 3))
         G['tube'](sh, pts, radii, G['sides_for'](r0), SH['roots']['tileM']); facts['roots'] += 1; facts['longestM'] = max(facts['longestM'], round(y1 - y0, 3))
