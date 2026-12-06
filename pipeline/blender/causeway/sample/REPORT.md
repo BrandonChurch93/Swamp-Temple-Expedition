@@ -1329,3 +1329,13 @@ Beside `S04`, unmarked (STATED by eye; the look `looks/steps-fourth-form-over-th
 A choice of mine, said (n3045, point 2; it can be taken back by one entry of `stoneRowEach`): a step is one mesh, so its tread wears the row with its riser. The row's own note names "the risers and side walls"; `S04` shows the treads of the flight as dark and wet as the risers, so the whole step wears it.
 
 The four on this head: runs next, alone.
+
+### Dec 6, 1:30 AM MT: the whole frame beside `S04` after the risers' row, in plain words
+
+The four on `95340a18` runs alone since 1:19 AM MT; this is text alone. The frame of 1:18 AM MT held whole beside `S04`, unmarked (STATED by eye), my part first:
+
+- The near left head: its roots are many thin pale strands that hang over the plinth like a curtain; the picture has few roots, each as thick as an arm, and a face that reads through them. Mine; a scratch take with the forks on the plinth one deep comes next (ask 8 in `report.md`).
+- The near right head: dark grey-green, its face next to flat in the shade; the picture's has a heavy nose and brow in side light and bold pale spots of lichen. The shade is the light's (the sun stands behind the far end; both near heads face the camera where the picture's face the way, ask 5); the lichen's spots are the row's.
+- The two fallen heads: pale slabs on dry ground beside the plinths; the picture's are round heads half in water (ask 1).
+- The steps: as said at 1:19 AM MT: darker now, still matt and dry.
+- Not mine: the far end (red-brown stems and grey boxes where the picture has the gate under a tree in lit haze), the two far heads near black (ask 3).
