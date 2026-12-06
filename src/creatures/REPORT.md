@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:19 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:33 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:33 AM MT, Dec 6: the spider's face, four scratch trials seen beside S08 (the four have not run on this commit)
+
+- Scratch alone, on the bake tree and a scratch tree of the page; nothing of it is laid or pushed yet. Four trials of the spider's face (trial 32, a to d), each baked, laid in the scratch tree and drawn at the film tier at tick 520 of the fight, from the walker's eyes and from my scratch camera set back, beside S08.
+- STATED, by my eye on those pairs and on a cut of my own frame around the face: before, the two jaws were small shaggy lumps with short fangs. Now they are two larger dark lobes side by side with a cleft between them, their hair short, and from each hangs a longer, thicker dark fang that curls a little inward. A trial with the lobes set apart showed the body through the gap and read further from S08; the lobes that touch read nearer and are kept.
+- With it, one line of the bake's script: a guard hair of a leg is finer than the coat's hairs (a new number of the bake's own table, 0.45 of the coat's breadth), so that the long hairs over the legs read as wisps and less as thorns from the walker's eyes.
+- The eyes, made larger and darker in the same trials, stand on the fore body's top and are hidden at the rear from both cameras: UNKNOWN from these frames whether they read.
+- What still reads as made in that frame, worst first (STATED): the raised legs are straight poles where S08's bend at each joint (the pose: it moves the take, and waits for the lead's word); the lobes' short hair is a speckle of stubble; the body's underside behind the jaws is one even brown.
+- Next: the lay of trial 32 d as the body's next take, if the performer's whole take is unmoved on my tree and on the batch's tree, the near tests are green and the file stays under 10,000,000 bytes (it is 9,310,760 bytes in scratch, MEASURED). If the take moves, nothing is laid and I say so. Then one four for the alligator's take 31 and this.
 ## 7:19 AM MT, Dec 6: the alligator's head, take 31, laid as a drawing alone; the spider's face in scratch (the four have not run on this commit)
 
 - Laid and pushed at 7:16:39 AM MT: `a065406093a9bf9354d4215f1085f5fb61b67f18`, take 31 of the alligator's body (bake branch `ac7c31de3cf495311ccdbc5bd5f41a10d17cc79e`, never merged), on my own recommendation (the lead's note n3045, point 2); one revert takes it back. The file, its record, its row and its recipe; no number of the config and no test changed; no bound of a test changed.
