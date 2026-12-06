@@ -1641,6 +1641,43 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
     for (const line of makes) expect(line).toContain('side: this.facts.side, sideOn: this.sideOn');
   });
 
+  it('reaches the faces of the causeway\'s two far standing heads from before them and above, pale as the haze and under the crossing\'s gold, so that they read where the sun behind them leaves them in their own shade (the lead\'s note n3045: the worst fault beside S04; the hero builder\'s measure of 6:23 PM MT, Dec 5)', () => {
+    const causeway = layout.areas.find((a) => a.unit === 'causeway')!;
+    const inCauseway = rows.filter((name) => boxed(causeway).some((s) => s.name === name));
+    // Both far heads and nothing else of the causeway: the near heads stand as S04 has them.
+    expect(inCauseway).toHaveLength(2);
+    const solids = inCauseway.map((name) => boxed(causeway).find((s) => s.name === name)!);
+    const nearest = Math.max(...boxed(causeway).filter((s) => /head/i.test(s.name) && s.size[1] > 2).map((s) => s.centre[2]));
+    for (const s of solids) expect(s.centre[2], s.name).toBeLessThan(nearest - 5);
+    expect(solids[0].centre[0] * solids[1].centre[0]).toBeLessThan(0);
+    const sun = layout.sun.on_arrival.direction_to_sun;
+    const gold = places.find((pl) => boxed(crossing).some((s) => s.name === pl.name))!;
+    for (const s of solids) {
+      const row = look.surround.sideLightByPlace[s.name];
+      const place = places.find((pl) => pl.name === s.name)!;
+      expect(row.surface, s.name).toBe((file[inCauseway[0]] as Row).surface);
+      // From before the face (toward the walker, against the sun's side of the sky) and from above; a little from
+      // the causeway's middle, so each head is lit on its inner cheek.
+      expect(place.toLight[2], s.name).toBeGreaterThan(0.5);
+      expect(place.toLight[1], s.name).toBeGreaterThan(0.2);
+      expect(place.toLight[0] * s.centre[0], s.name).toBeLessThan(0);
+      expect(place.toLight[0] * sun[0] + place.toLight[1] * sun[1] + place.toLight[2] * sun[2], s.name).toBeLessThan(0);
+      // The haze's pale light: nearly grey, a little warm, never the gold of the crossing's row; soft enough that
+      // nothing burns: under half the gold's strength; the soft light from all round stays whole.
+      expect(row.colour[0], s.name).toBeGreaterThanOrEqual(row.colour[1]);
+      expect(row.colour[1], s.name).toBeGreaterThanOrEqual(row.colour[2]);
+      expect(row.colour[2] / row.colour[0], s.name).toBeGreaterThan(0.7);
+      expect(row.strength, s.name).toBeGreaterThan(1.5);
+      expect(Math.max(...place.light), s.name).toBeLessThan(Math.max(...gold.light) / 2);
+      expect(row.shade01, s.name).toBe(1);
+      expect(row.easeM, s.name).toBeLessThanOrEqual(0.5);
+    }
+    // The two rows are one light mirrored over the causeway's middle.
+    const [a, b] = solids.map((s) => look.surround.sideLightByPlace[s.name]);
+    expect(a.toLight[0]).toBeCloseTo(-b.toLight[0], 12);
+    expect([a.toLight[1], a.toLight[2], a.strength, ...a.colour]).toEqual([b.toLight[1], b.toLight[2], b.strength, ...b.colour]);
+  });
+
   it('falls on the gate\'s front from the right and before it: the door, the lintel, the wall above it and the right side take it, the left side has no row and stays in shade, as S05 has it (the lead\'s note n3030 of Dec 5, point 4a)', () => {
     const areaOf = (name: string) => layout.areas.find((a) => (a.solids ?? []).some((solid) => solid.name === name))!;
     const door = rows.find((name) => (file[name] as Row).surface === 'round-door-stone')!;
