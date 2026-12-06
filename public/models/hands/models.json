@@ -44,10 +44,11 @@
     "tool-brass",
     "lantern-glass",
     "rusted-tin",
+    "tool-copper",
     "lantern-flame"
    ],
-   "triangles": 49576,
-   "bytes": 2581516
+   "triangles": 48316,
+   "bytes": 2452360
   },
   {
    "thing": "beltHook",
@@ -118,7 +119,7 @@
    "colour": "machete-steel.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 300645
+    "colour": 300636
    },
    "wornBy": [
     "machete"
@@ -129,7 +130,7 @@
    "colour": "tool-grip-wood.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 371339
+    "colour": 372214
    },
    "wornBy": [
     "machete"
@@ -140,7 +141,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 65337
+    "colour": 65429
    },
    "wornBy": [
     "machete",
@@ -153,10 +154,11 @@
    "colour": "tool-copper.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 68045
+    "colour": 64638
    },
    "wornBy": [
-    "machete"
+    "machete",
+    "lantern"
    ],
    "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
   },
@@ -176,7 +178,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 756286
+    "colour": 722682
    },
    "wornBy": [
     "lantern"
@@ -187,7 +189,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 17400
+    "colour": 17361
    },
    "wornBy": [
     "lantern"

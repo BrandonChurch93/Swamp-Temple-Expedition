@@ -57,6 +57,7 @@
     "tool-brass",
     "lantern-glass",
     "rusted-tin",
+    "tool-copper",
     "lantern-flame"
    ],
    "boxM": {
@@ -75,7 +76,7 @@
     "node": "lantern-flame",
     "middleM": [
      0.0,
-     -0.1893,
+     -0.1878,
      0.0
     ]
    },
