@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:44 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:49 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:49 AM MT, Dec 6: slip 150 said; the second raised pair's place tried further in scratch and left as pushed (the four have not run on this commit)
+
+- Slip 150, about 1:44 AM MT, Dec 6: after a cut of my memory I went on before I had read my brief again: a read of my probe's text and a search of the rig's file in the scratch tree, two runs of the probe of the reared legs (fourteen places of the second pair, scratch), the start of one scratch still, one line of my state, one scratch text file, and a wait on that still's status file. No edit in the work tree, no commit, no push, no mail, no picture opened, no bake and no four was in it. The reread followed at 1:46 AM MT (my brief's sum as it must be; the lead's notes to n3045, none later).
+- MEASURED by the probe at the rear's hold (tick 521 of the hall's run; scratch tree at `309eed70`): the second pair's knee can stand 2.0 to 2.07 m over the floor at most (its hip 1.03 m, its thigh 1.25 m); a tip held nearer the body's middle than 0.9 m and higher throws the knee out and low. The place [0.9, -0.8, -0.5] gives the knee 1.15 m aside and 1.96 m over the floor, the tip 0.85 m aside, 0.94 m over the floor and 1.01 m nearer the walker than the body's middle (knee 44 degrees): by the numbers the knee out, the tip in and down before the head. SEEN in a scratch still of it at tick 520 beside picture 08 (not pushed, not kept as a look): the second pair's knees fall in with the first pair's thighs and its shins hang down beside the body, one showing its pale sole: the two small arches over the head that the pushed place gives are lost. It is further from picture 08 than the pushed place, so the pushed place [1.1, -0.35, -0.55] stays and nothing of it is laid.
+- What holds the arches low is the body's carriage (the fore body low, the hips 1.03 m over the floor), not the legs' places: the knee already stands as high as its thigh lets it. The body carried higher and tilted is my scratch of the hang, which moves the take and waits for the lead's word.
+- Next: the alligator's head beside T-F from the scratch camera near it, its brow and creases; `report.md` at 2:55 AM MT.
 ## 1:44 AM MT, Dec 6: my four green alone on the eighth take (`e1a1350b`) (the four have not run on this commit)
 
 - GREEN by my four, run alone on `e1a1350b154bcca00aea64934d8c1a947c207e5f`, 1:18:14 to 1:43:27 AM MT (MEASURED; logs kept aside):
