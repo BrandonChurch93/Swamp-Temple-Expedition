@@ -2,6 +2,11 @@
 
 Written Dec 6, 2026, 12:23 PM MT (clock read 12:23:46), whole, ahead of the limit of 12:55 PM MT. The whole report before it: 10:30 AM MT, Dec 6, added to four times (11:02, 11:05 and 11:38 AM, 12:00 PM MT). The next whole report: 2:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 1:50 PM MT (clock read 13:50:57)
+
+- A new slip on read-first, the 87th (the line under "Slips, mine" below says 83; the additions below say 84, 85 and 86: it is 87 now). From after 1:41:15 PM MT, my last clock read before a cut of my memory, to 1:50:12 PM MT, the clock when I read my saved brief: I went on from the summary first. In that time I did one thing, three times: I waited on the four that runs (three polls of the wait that watches its status file). Only then did I read my saved brief, the notes n3046 to n3043 and my state file, whole (1:50:12 to 1:50:42 PM MT). Nothing was written, run, committed or pushed in between, and the four was not touched (MEASURED: my own record of the commands). My memory file says 87 in both copies.
+- The four on `fc6ef49d` still runs alone (since 1:36:55 PM MT; `npm run build` 0 so far). Nothing else changed since 1:37 PM MT. `FOR THE BATCH:` stays as it stands below until that four ends.
+
 ## Added 1:37 PM MT (clock read 13:37:22)
 
 - A new slip on read-first, the 86th (the line under "Slips, mine" below says 83; the additions below say 84 and 85: it is 86 now). From after 1:33:13 PM MT, my last clock read before a cut of my memory, to 1:34:59 PM MT, the clock when I read my saved brief: I went on from the summary first. In that time I read lines of the gate's recipe on the bake's work tree, wrote and ran one scratch script that completed the words of take 7 there (the note of its number, the words file, one line of the recipe), committed and pushed that to the bake branch (`b970d58d`, 1:34 PM MT), and started a small run of tests and the type check in the page's work tree. Only then did I read my saved brief, the notes n3046 to n3043 and my state file, whole (1:34:59 to 1:35 PM MT). The figures I had written into those words I checked after the push against the two logs of the step and the files' hashes: each stands (MEASURED). My memory file says 86 in both copies.
