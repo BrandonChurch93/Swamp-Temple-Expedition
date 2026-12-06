@@ -1872,71 +1872,71 @@
    "square": 2.4,
    "rings": [
     [
-     0.04,
+     0.02,
      0.1,
-     0.05,
-     -0.55
+     0.06,
+     -0.48
     ],
     [
-     0.1,
+     0.08,
      0.22,
-     0.21,
-     -0.57
+     0.18,
+     -0.5
     ],
     [
-     0.2,
+     0.18,
      0.3,
-     0.33,
-     -0.57
+     0.31,
+     -0.51
     ],
     [
-     0.33,
+     0.31,
      0.34,
-     0.4,
-     -0.55
+     0.39,
+     -0.52
     ],
     [
-     0.47,
+     0.45,
      0.345,
      0.43,
      -0.53
     ],
     [
-     0.6,
+     0.58,
      0.33,
-     0.415,
-     -0.515
+     0.42,
+     -0.55
     ],
     [
-     0.7,
+     0.68,
      0.27,
-     0.34,
-     -0.5
+     0.355,
+     -0.565
     ],
     [
-     0.76,
+     0.74,
      0.17,
-     0.18,
-     -0.48
+     0.22,
+     -0.58
     ]
    ],
    "note": "as the body's, from the jaw up: the head is bowed forward over the knees. After the fourth view of the one stone beside T-D: the whole head lower by 0.22, so that it hangs before the hunch with its jaw down between the knees; the ears on the crown and the rings on its sides go down with it. After the fifth view: lower by 0.05 in all, not by 0.22. After the same view: the head a rounded block before the shoulder, a little further forward, its top as high as the shoulder's. After the view of the tenth pass beside T-D (the head stood as a broad block, high and upright; the picture's is a rounded mass bowed onto the knees): rounder in its rings, a little larger, lower and further forward; the ears and the side rings go with it."
   },
   "cap": {
    "at": [
-    -0.38,
-    0.78
+    -0.5,
+    0.69
    ],
-   "radius01": 0.15,
-   "high01": 0.06,
-   "side01": 0.13,
+   "radius01": 0.16,
+   "high01": 0.1,
+   "side01": 0.11,
    "note": "the two ears that stand on the crown, one on each side (the second and third forms had one knob in the middle, the first a flat cap): where their middles are [back, high], how wide, how high, how far to each side. round: each ear a round lump, a dome of that many steps, sunk a little into the crown (the tenth form; a flat plate without it).",
    "round": 6
   },
   "ear": {
    "at": [
-    -0.52,
-    0.42
+    -0.5,
+    0.4
    ],
    "radii01": [
     0.13,
