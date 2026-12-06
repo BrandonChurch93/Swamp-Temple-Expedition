@@ -50,9 +50,9 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 492,
-   "bytes": 25288,
-   "sha256": "3628a7170380cd8cf89873eb6a89296a972ed4342c1b9924890407ae026c3106"
+   "triangles": 1496,
+   "bytes": 65400,
+   "sha256": "1f6366bd0aaaebe071ca3f2f126ae1969c6912de694478786130f4b25a7708d7"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -514,7 +514,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 40434,
+ "triangles": 41438,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -586,10 +586,10 @@
     {
      "thing": "Carved head on the right wall, near (no ring)",
      "cells": [
-      20,
-      17
+      36,
+      24
      ],
-     "faces": 214
+     "faces": 768
     },
     {
      "thing": "Carved head on the right wall, far (ring half in the water)",

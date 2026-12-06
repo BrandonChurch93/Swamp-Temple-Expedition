@@ -11,8 +11,8 @@
     "khaki-cloth"
    ],
    "triangles": 412,
-   "bytes": 18652,
-   "sha256": "b7e79c7abaad9ced9643c43d7634519ee0ffc135ab1476a89d5afa9875a84f20"
+   "bytes": 19836,
+   "sha256": "c5b4af21f32933eafc724ba7ea537f0c48306b99a9462388c82e7c7af39f2255"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -23,8 +23,8 @@
     "rusted-tin"
    ],
    "triangles": 399,
-   "bytes": 32664,
-   "sha256": "e37c1606e2e380bc783b81bcd0de448f58ac0a4b5efb73010f8c53e4220f4379"
+   "bytes": 33388,
+   "sha256": "cff7bbc530bb1628344189de195cf6e885c569bf39bcb2a5fcdd8901623a7a37"
   },
   {
    "part": "sideroom.cell-back-wall",
@@ -34,8 +34,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 3559,
-   "bytes": 229916,
-   "sha256": "96fd30dbf31275530b0a6a97799f3dae3c45d265fac4529192b748c84c0d5ad2"
+   "bytes": 227932,
+   "sha256": "b6e4f787dffc8f3c5b0298f4b31b0693cb1734aaba3f1f9d6eda298d3f1097a3"
   },
   {
    "part": "sideroom.cell-floor",
@@ -76,8 +76,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 3227,
-   "bytes": 222744,
-   "sha256": "a44d3b36f6de636f84232cd169b3d63dc99b66804edb38020e767ab28f7598a7"
+   "bytes": 222272,
+   "sha256": "4a8f46a0c4dd8ee1ba5ff5179ed5e01b5910e670753a626befc1a713094dc1ea"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -128,8 +128,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 212,
-   "bytes": 16876,
-   "sha256": "4de8662deb5eda20579f21a927e9c72a34a99cf72800c4553f7b7d6b93307c3f"
+   "bytes": 17516,
+   "sha256": "9bfe10b8d9a2c031bd87eadbfa38550843b3320cb925cac9b89bf34dd5ad5e74"
   },
   {
    "part": "sideroom.rusted-lantern-on-its-side",
@@ -139,8 +139,8 @@
     "rusted-tin"
    ],
    "triangles": 512,
-   "bytes": 35852,
-   "sha256": "3208f9acda8c85bda0f742c136b2bc3d8d6c24f93d3637d1c00222fa2fccf0e3"
+   "bytes": 37924,
+   "sha256": "c2013ecba70fce52295bed83152aacfb011973d886e907c23772c64d45ec4775"
   },
   {
    "part": "sideroom.side-passage-floor-wet-end",
@@ -261,8 +261,8 @@
     "spider-web"
    ],
    "triangles": 4960,
-   "bytes": 304480,
-   "sha256": "62b2b8fa2bc6c2cd007305d7b133166421553623ba4fa983ec0dd328a1cb9d31"
+   "bytes": 320232,
+   "sha256": "248ab623e99826a2fe24c12aaaab399a417a3086c4a4419a406c24def2364c76"
   }
  ],
  "held": [],

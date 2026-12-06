@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 30's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 31's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -418,3 +418,14 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - Seen in a grey working look in the modelling program before the hand-in: the walls beside the eye read as rough hewn stone; the jacket is narrower. What the page makes of it is in the still's own line.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 7 files new, 18 the same bytes (MEASURED). 25 files. The full set 172,610 triangles and 7,950,420 bytes, the smaller set 33,535 triangles and 2,055,180 bytes.
+
+## Take 31 (Dec 6, 2026, 4:47 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `ad20abb7`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for the gaps of the page's still of take 30 beside S11, by eye (`the lantern and the cans are bright orange where S11's are dark brown iron`; `the hat is the bedroll's own pale tone`; `the bones are clean cream and the cloth one pale tone, where S11's are stained brown and grey`; `the fungi are thin tan plates`; `the webs are hard white lines`).
+- The maker's tone (`_TONE`, one number a point, which the look multiplies into the surface's colour; helpers `toned` and `stained` in `pipeline/blender/sideroom/build.py`): the lantern 0.5, the `Rusted tin` can and the dressing's can 0.6, the hat's own points 0.55; the bones stained in clouds (`things.skeleton.boneStain`), the cloth likewise (`clothStain`).
+- The fungi (`things.dressing.fungi`): thicker brackets that grow out of the wall from a root (`thick` 1.7, `rootM` 0.03, `from01` 0.18), their tops dark with pale rims and bands (`tone`). The webs: strands thinner (`strandM` 0.0025) and the sheet between them fainter (`thread01`).
+- No solid moves; nothing is nearer to the walker's way than it was. The journal's ink was tried darker and taken back: its writing shows in the still of take 30.
+- Seen in grey working looks alone, which show no tone: the page's still of this take is the first look at these tones. Still wrong by the still of take 30 and not touched here: the jacket is a lumpy sack, the near walls' stones are smooth with dark clouds.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 7 files new, 18 the same bytes (MEASURED). 25 files. The full set 172,610 triangles and 8,034,976 bytes, the smaller set 33,535 triangles and 2,073,096 bytes.
