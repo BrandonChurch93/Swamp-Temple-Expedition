@@ -28,3 +28,88 @@ describe('the least distance of a light from one place', () => {
     expect(() => withLeastDistance('void main() {}')).toThrow(/holds the line of a light from one place 0 times, not once/);
   });
 });
+
+describe('the order in which a visitor\'s page asks for the files of the models', () => {
+  const at = (unit: string, name: string, z: number) => ({
+    is: 'model' as const, part: `${unit}.${name}`, unit, standIn: false as const,
+    file: `${PUBLIC_DIR}/models/${unit}/${name}${MODEL_ENDING}`, pose: { p: [0, 0, z] as [number, number, number], q: [0, 0, 0, 1] as [number, number, number, number] },
+  });
+  // Three units along a line: the walker stands at the first; the list names the farthest first.
+  const list = [at('far', 'a', -30), at('far', 'b', -40), at('first', 'a', -1), at('first', 'b', 2), at('next', 'a', -10), at('first', 'a', -3)];
+  const nameOf = (address: string) => address.slice(address.indexOf('models/') + 'models/'.length, -MODEL_ENDING.length);
+  const reader = () => {
+    const asked: { name: string; come: () => void }[] = [];
+    const read = (address: string) => new Promise<ArrayBuffer>((resolve) => asked.push({ name: nameOf(address), come: () => resolve(new ArrayBuffer(0)) }));
+    return { asked, read, names: () => asked.map((file) => file.name) };
+  };
+  const soon = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+  it('asks for the nearest unit first, and for the next one only once nothing it asked for is still on its way', async () => {
+    const { ModelsDrawer } = await import('./models.ts');
+    const { asked, read, names } = reader();
+    const drawer = new ModelsDrawer('http://site.test/', read, null, null, true);
+    drawer.show(list, undefined, [0, 0, 0]);
+    // The unit the walker stands in, each of its files once, in the list's order; nothing of the others yet.
+    expect(names()).toEqual(['first/a', 'first/b']);
+    expect(drawer.loading).toBe(true);
+    expect(drawer.describe().loading).toBe(5);
+    // Laid again while they are on their way: nothing more is asked for.
+    drawer.show(list, undefined, [0, 0, 0]);
+    asked[0].come();
+    await soon();
+    expect(names()).toEqual(['first/a', 'first/b']);
+    asked[1].come();
+    await expect.poll(names).toEqual(['first/a', 'first/b', 'next/a']);
+    asked[2].come();
+    await expect.poll(names).toEqual(['first/a', 'first/b', 'next/a', 'far/a', 'far/b']);
+    asked[3].come();
+    asked[4].come();
+    await drawer.settled();
+    expect(names()).toHaveLength(5);
+    // The bytes were no model: each file is told as failed, none is still on its way, and none was asked for twice.
+    expect(drawer.loading).toBe(false);
+    expect(drawer.describe().failed.map((file) => file.file).sort()).toEqual([...new Set(list.map((thing) => thing.file))].sort());
+  });
+
+  it('asks by where the walker stands at the time: a unit the walker has come near goes before one that was nearer at the start', async () => {
+    const { ModelsDrawer } = await import('./models.ts');
+    const { asked, read, names } = reader();
+    const drawer = new ModelsDrawer('http://site.test/', read, null, null, true);
+    drawer.show(list, undefined, [0, 0, 0]);
+    // The walker is set down at the far end while the first unit is on its way.
+    drawer.show(list, undefined, [0, 0, -38]);
+    asked[0].come();
+    asked[1].come();
+    await expect.poll(names).toEqual(['first/a', 'first/b', 'far/a', 'far/b']);
+  });
+
+  it('waits, for one who waits for every file, a unit at a time in that order, to the last file', async () => {
+    const { ModelsDrawer } = await import('./models.ts');
+    const { asked, read, names } = reader();
+    const drawer = new ModelsDrawer('http://site.test/', read, null, null, true);
+    drawer.show(list, undefined, [0, 0, 0]);
+    let done = false;
+    const all = drawer.settled().then(() => { done = true; });
+    for (let i = 0; i < 5; i++) {
+      await expect.poll(() => asked.length).toBeGreaterThan(i);
+      expect(done).toBe(false);
+      asked[i].come();
+    }
+    await all;
+    expect(names()).toEqual(['first/a', 'first/b', 'next/a', 'far/a', 'far/b']);
+  });
+
+  it('asks for every file as the list is laid where the page is a helper\'s, or where no place is told', async () => {
+    const { ModelsDrawer } = await import('./models.ts');
+    const helper = reader();
+    new ModelsDrawer('http://site.test/', helper.read).show(list, undefined, [0, 0, 0]);
+    expect(helper.names()).toEqual(['far/a', 'far/b', 'first/a', 'first/b', 'next/a']);
+    const placeless = reader();
+    const drawer = new ModelsDrawer('http://site.test/', placeless.read, null, null, true);
+    drawer.show(list, undefined);
+    expect(placeless.names()).toEqual(['far/a', 'far/b', 'first/a', 'first/b', 'next/a']);
+    for (const file of placeless.asked) file.come();
+    await drawer.settled();
+    expect(drawer.loading).toBe(false);
+  });
+});

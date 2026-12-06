@@ -458,7 +458,7 @@ export class StandInWorld implements DrawableScene {
       this.drop(kept);
       this.kept.delete(key);
     }
-    this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights);
+    this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights, picture.eyes.p);
     StandInWorld.place(this.camera, picture.eyes);
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.

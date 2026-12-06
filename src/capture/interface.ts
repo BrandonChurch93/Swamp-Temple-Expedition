@@ -203,7 +203,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         const answer = await fetch(address);
         if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
         return answer.arrayBuffer();
-      }, seam?.look?.dressModel ? (thing, object) => seam.look!.dressModel!(thing, object) : null, () => tier), seam?.look ?? null)
+      // The drawer's own last word: on a visitor's page the files are asked for a unit at a time, the nearest to the walker first (kit/02-SUBJECT.md, Progressive loading); a helper's page asks for all at once, as it waits for all.
+      }, seam?.look?.dressModel ? (thing, object) => seam.look!.dressModel!(thing, object) : null, () => tier, visitorMode), seam?.look ?? null)
     : null;
   /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
   let run: WorldRun<unknown, unknown> | null = null;
