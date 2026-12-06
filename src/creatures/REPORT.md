@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:26 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:36 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:36 PM MT, Dec 5: slip 135; the hind body's hang as a law of the body's pitch, measured in scratch (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit; they ran on `96089cfd05161892d467c642a745fa03bf5134d8` (green, 7:38:36 to 8:03:43 PM MT).
+
+- SLIP 135 (mine). After a cut of my memory at about 8:32 PM MT I went on before reading my brief and notes again: in a scratch tree I ran the spider's rig test (30 green, 1 red: the hind body's own test, by the hang, as awaited), read the import lines of two of my test files, edited those two files there (uncommitted), ran the type check (0) and read one number of the config by a script. No commit, no push, no mail, no picture, no four, nothing that moves the take. The reread was then done whole, ended 8:36 PM MT (the brief's sum as it must be; no note after n3045).
+- The hang, new design (scratch alone, not laid). The hind body's hang is a law of the body's pitch alone: no clock, no new key, no number but halves. It begins at the pitch where the hind body's far end, held straight, lies as deep as it will hang plumb (MEASURED from the body's numbers: 47.17 degrees), grows evenly with the pitch, and is plumb at the rear's own pitch (55). The follow-through is held back by the floor as before, the hang is laid over it, and the body is carried by what the hung far end needs.
+- MEASURED by probes of my own that are never committed, over a rear that runs its length and over the fight: the drawn turn goes -12.4, 5.4, 20.6, 28.3 degrees over the rise's last six ticks and stands near 36 to 38 through the hold; the body is carried up 27 mm at most in the rise and nought at the hold; in the strike it is back in line in two ticks (largest step of the drawn turn 19.4 degrees, at the strike's second tick), and for the one tick between them the body is carried up 50 mm. No jump while the pitch stands still.
+- Open, said as it is: that one tick of 50 mm in the strike may be seen as a hop, and it may move the performer's take (his eyes follow the spider's). It is measured by the two tests of the whole take before anything is laid; if either is red, the hang's begin is moved toward the rear's pitch until both are green, or it stays in scratch.
+- Its tests (written in scratch, not yet run): the hind body's follow-through counted from the hang; the floor's holding back held on the pose with no hang; and a new test of the hang itself (it hangs down and never up; plumb at the end of a rear that runs its length; it turns no further in a tick than the pitch's step gives; the body is carried only where the far end lies on the floor, and by no more than that end swings deeper than plumb), with six broken copies.
+- Next: those tests green and each broken copy red once; a still beside the fight's picture; the two tests of the whole take; then the face (jaws and fangs set off from the fore body), and a four alone on the newest head before 10:55 PM MT.
+- The head I offer for a batch stays `1ee88a9b486a35a5e8732b19403b0b39d7ccd845` (take unmoved).
 ## 8:26 PM MT, Dec 5: slip 134; the report for the limit of 8:55 PM MT is on the report branch; the hind body's hang measured and held back (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit; they ran on `96089cfd05161892d467c642a745fa03bf5134d8` (green, 7:38:36 to 8:03:43 PM MT, two entries below).
