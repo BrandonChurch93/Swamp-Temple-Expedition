@@ -947,7 +947,7 @@
    {
     "on": "Right wall",
     "seed": 31,
-    "count": 9,
+    "count": 16,
     "along01": [
      0.05,
      0.95
@@ -958,8 +958,8 @@
     ],
     "material": "Pale root bark of the temple tree",
     "thickM": [
-     0.008,
-     0.018
+     0.01,
+     0.022
     ],
     "tipM": 0.003,
     "long01": [
@@ -979,12 +979,12 @@
     "roughSides": 3,
     "cuts": 18,
     "roughCuts": 8,
-    "note": "Take 16 (Dec 5, 2026; the lead's note n3044; gap 2 of take 15's line beside S09: `no roots hang down its walls`): thin roots that hang down the right wall from its top and lie on its face, as S09 has them: `count` strands at shares of the wall's length (`along01`), each `thickM` thick at its top and thinning to `tipM`, `long01` of the way from the wall's top down to `units.flooded.build.leavesOverEyeM` over the walker's eye (none hangs lower, so that no way is made narrower), swaying by `swingM`; none hangs over a head (`clearOf`, `clearM`). Dressing built into the wall's own file: no thing is added to the layout and no solid moves. NOT YET BAKED when written; by eye beside S09 once baked."
+    "note": "Take 16 (Dec 5, 2026; the lead's note n3044; gap 2 of take 15's line beside S09: `no roots hang down its walls`): thin roots that hang down the right wall from its top and lie on its face, as S09 has them: `count` strands at shares of the wall's length (`along01`), each `thickM` thick at its top and thinning to `tipM`, `long01` of the way from the wall's top down to `units.flooded.build.leavesOverEyeM` over the walker's eye (none hangs lower, so that no way is made narrower), swaying by `swingM`; none hangs over a head (`clearOf`, `clearM`). Dressing built into the wall's own file: no thing is added to the layout and no solid moves. By eye beside S09, unmarked: the first bake (9 and 5 strands) read as too few."
    },
    {
     "on": "Left wall, near part",
     "seed": 47,
-    "count": 5,
+    "count": 9,
     "along01": [
      0.1,
      0.9
@@ -992,8 +992,8 @@
     "clearOf": [],
     "material": "Pale root bark of the temple tree",
     "thickM": [
-     0.008,
-     0.018
+     0.01,
+     0.022
     ],
     "tipM": 0.003,
     "long01": [
@@ -1014,6 +1014,40 @@
     "cuts": 18,
     "roughCuts": 8,
     "note": "Take 16: the same on the near part of the left wall, fewer."
+   },
+   {
+    "on": "Left wall, beyond the doorway",
+    "seed": 59,
+    "count": 4,
+    "along01": [
+     0.1,
+     0.9
+    ],
+    "clearOf": [],
+    "material": "Pale root bark of the temple tree",
+    "thickM": [
+     0.01,
+     0.022
+    ],
+    "tipM": 0.003,
+    "long01": [
+     0.35,
+     0.95
+    ],
+    "bendsPerM": [
+     0.5,
+     1.2
+    ],
+    "swingM": 0.12,
+    "standM": 0.012,
+    "lift01": 0.8,
+    "topM": 0.02,
+    "clearM": 0.08,
+    "sides": 5,
+    "roughSides": 3,
+    "cuts": 18,
+    "roughCuts": 8,
+    "note": "Take 16: the same beyond the doorway."
    }
   ]
  }

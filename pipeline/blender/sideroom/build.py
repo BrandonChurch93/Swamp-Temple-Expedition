@@ -393,8 +393,8 @@ def things():
             for k in range(cnt):
                 ang = 2 * math.pi * (k + rnd.uniform(-0.3, 0.3)) / cnt; half = math.pi / cnt * rnd.uniform(*RG['wide01']); ln = rnd.uniform(*RG['longM'])
                 rim = lambda aa: tuple(q[a_] + r * RG['rim01'] * (math.cos(aa) * u[a_] + math.sin(aa) * w[a_]) - d[a_] * RG['underM'] for a_ in range(3))
-                tip = tuple(q[a_] + r * RG['flare'] * (math.cos(ang) * u[a_] + math.sin(ang) * w[a_]) + d[a_] * ln for a_ in range(3)); tip = (tip[0], max(tip[1] - RG['droopM'] * ln / RG['longM'][1], AREA['floor_y'] + RG['overFloorM']), tip[2])
-                flat(cloth, [rim(ang - half), rim(ang + half), tip], q)
+                def end(aa, l_): t_ = tuple(q[a_] + r * RG['flare'] * (math.cos(aa) * u[a_] + math.sin(aa) * w[a_]) + d[a_] * l_ for a_ in range(3)); return (t_[0], max(t_[1] - RG['droopM'] * l_ / RG['longM'][1], AREA['floor_y'] + RG['overFloorM']), t_[2])
+                flat(cloth, [rim(ang - half), rim(ang + half), end(ang + half * RG['end01'], ln * rnd.uniform(*RG['short01'])), end(ang - half * RG['end01'], ln)], q)   # a tongue with a torn end: its two corners of unlike length
             facts.setdefault('rags', {})[key] = cnt
     part_way = lambda a, b, f: tuple(a[i] + (b[i] - a[i]) * f for i in range(3))   # take 5: the cloth runs on past the elbow and the knee
     for side in 'LR':

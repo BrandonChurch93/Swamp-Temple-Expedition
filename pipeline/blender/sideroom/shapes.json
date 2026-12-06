@@ -1133,23 +1133,28 @@
     "knobM": 0.0058
    },
    "rags": {
-    "count": 7,
+    "count": 6,
     "roughCount": 4,
     "wide01": [
-     0.5,
-     0.95
+     0.6,
+     0.98
     ],
     "longM": [
-     0.02,
-     0.07
+     0.015,
+     0.05
     ],
     "rim01": 1.0,
     "underM": 0.004,
     "flare": 1.15,
     "droopM": 0.03,
-    "overFloorM": 0.004
+    "overFloorM": 0.004,
+    "end01": 0.7,
+    "short01": [
+     0.45,
+     0.9
+    ]
    },
-   "take20Note": "Take 20 (Dec 5, 2026; the lead's note n3044, the worst place of my own area; gap 2 of the still of take 19 beside S11: `no torn rag hangs off him`): `rags`: each sleeve and each trouser leg ends in torn tongues of cloth, no clean cuff: `count` round its end (`roughCount` at the rough tier), each `wide01` of its share of the round wide, `longM` long past the cloth's end, flaring by `flare` of the cloth's radius and drooping by `droopM` at its longest, held `overFloorM` over the floor. Numbers and one optional key; no solid moves. NOT YET BAKED when written; by eye beside S11 once baked."
+   "take20Note": "Take 20 (Dec 5, 2026; the lead's note n3044, the worst place of my own area; gap 2 of the still of take 19 beside S11: `no torn rag hangs off him`): `rags`: each sleeve and each trouser leg ends in torn tongues of cloth, no clean cuff: `count` round its end (`roughCount` at the rough tier), each `wide01` of its share of the round wide, `longM` long past the cloth's end, flaring by `flare` of the cloth's radius and drooping by `droopM` at its longest, held `overFloorM` over the floor. Numbers and one optional key; no solid moves. `end01`: how wide a tongue's torn end is, as a share of its root; `short01`: its second corner's length as a share of the first. The first bake drew pointed tongues that read as spikes: each is a four-cornered tongue with a torn end now, shorter. By eye beside S11, unmarked."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
