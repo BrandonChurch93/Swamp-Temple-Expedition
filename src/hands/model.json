@@ -233,11 +233,11 @@
    },
    "disc": {
     "bytes": 2104680,
-    "sha256": "91b65fcb71c58c42d92bceddde944843493ab44e669187c9c28ce0dabceb2c48"
+    "sha256": "84b5ee9571d381320be8ee10b9b21e94c8cb6795be2fa7e249ba13dea565f500"
    },
    "idol": {
-    "bytes": 748328,
-    "sha256": "af813e871879a07e629ed956cd3cc621253bdb992abd1f3c5d04bd7ac44dc510"
+    "bytes": 762268,
+    "sha256": "feafa63c380378ae52ed0f1e3bb2ef590ed8c537614c22b5a272ccfbd9480ce1"
    }
   },
   "sheets": {
@@ -282,17 +282,17 @@
     "sha256": "ec37e5d8f44f848cb69bcccd0b1480a02119703a799b07e76f6040c4eb8d0914"
    },
    "idol-stone-mottled-green.colour.png": {
-    "bytes": 960641,
-    "sha256": "87beee52558a3ddd2c0e2ffb9f249d0be7c0bf76d3f39a737e31c08b2b57f701"
+    "bytes": 945295,
+    "sha256": "6b379823aa4275bd2facccabf9fd72ab38b88f2eef90cf293438d32c301880f6"
    },
    "idol-stone-mottled-green.height.png": {
-    "bytes": 432696,
-    "sha256": "43ed01e9c6726bc030dbfa2c284d0ce614fc82c666330cc30379599864d68d0b"
+    "bytes": 429441,
+    "sha256": "079599a8a066a02b7d6c96e6f5454125fb073fdabe8bd0e830a568ee8b40ace7"
    }
   },
   "table": {
    "bytes": 8650,
-   "sha256": "89ccfbe6b4c007a1d49ff5e4c9b3e38d7a374b8c3d6184a766cb78d740a1ac02",
+   "sha256": "058404d2d3103a44d6fe435242d1da67884ed035d86c2e5bfc4e000b1d1f9ce8",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -508,9 +508,9 @@
    "idol": {
     "triangles": 15920,
     "boxM": [
-     0.2338,
+     0.2339,
      0.2354,
-     0.2906
+     0.2898
     ],
     "materials": [
      "idol-stone-mottled-green"
@@ -522,12 +522,12 @@
       0.3
      ],
      "leastM": [
-      -0.116891,
+      -0.116935,
       -0.139647,
-      -0.147769
+      -0.147
      ],
      "mostM": [
-      0.116891,
+      0.116935,
       0.09576,
       0.142818
      ],
@@ -535,12 +535,12 @@
      "rings": 4,
      "limbs": 10
     },
-    "bytes": 748328
+    "bytes": 762268
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "9e7c9396",
+   "commit": "01768f39",
    "things": [
     "beltHook",
     "postHook",
