@@ -224,13 +224,14 @@
       "pitM": 0.02,
       "pitScaleM": 0.08,
       "pitFrom01": 0.2,
-      "pitShut01": 0.5,
-      "hewnShut01": 0.45,
+      "pitShut01": 0.75,
+      "hewnShut01": 0.6,
       "take28Note": "Take 28 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 27 beside S11: `the hewn, pitted skin hardly shows in the page: a few shallow dents on plain brown faces`): the page lights these stones flat, so a skin 0.009 deep gives no shade of its own. The hollows of the skin now darken the look's blue mask as the pits do (`hewnShut01` of it at the deepest), the cells are finer (`cell01` 0.3 to 0.22 of the set's cell: 0.031 m in the full set), the swells a little broader so that three cells carry one (`hewnScaleM` 0.07 to 0.09), and the pits nearer together and more of them (`pitScaleM` 0.1 to 0.07, `pitFrom01` 0.3 to 0.2). Still always inward. The full tier grows from 108,262 to 128,162 triangles by the finer cells (MEASURED). A grey working look shows the skin little changed; the darker hollows are the page's still to show."
      },
      "wearM": 0.007,
      "take29Note": "Take 29 (Dec 6, 2026; gap 1 of the page's still of take 28 beside S11: `the passage's wall and jamb at the left fill near half of the frame as huge smooth bulging brown shapes`): the faces' broad swell (`wearM`, 0.018 over 0.55 m) is what bulges half a metre from the eye; on the passage's two walls and the jambs it is now 0.007, so that the faces are flat as S11's hewn blocks are and the hewn, pitted skin is what is left on them. The one knocked-off corner that stood in S11's view at the left read as a round soap corner 0.24 m long (seen in a grey working look of this take): a chip on these stones is now 0.02 m deep at most (`chipM`), a nick.",
-     "chipM": 0.02
+     "chipM": 0.02,
+     "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `smooth faceted jambs with thick black gaps`): the hollows of the hewn, pitted skin are darker by the look's blue mask (`pitShut01` 0.5 to 0.75, `hewnShut01` 0.45 to 0.6), so that the skin shows more under the page's flat light. No point moves."
     },
     "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped."
    },
@@ -262,11 +263,12 @@
       "pitM": 0.02,
       "pitScaleM": 0.08,
       "pitFrom01": 0.2,
-      "pitShut01": 0.5,
-      "hewnShut01": 0.45
+      "pitShut01": 0.75,
+      "hewnShut01": 0.6
      },
      "wearM": 0.007,
-     "chipM": 0.02
+     "chipM": 0.02,
+     "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `smooth faceted jambs with thick black gaps`): the hollows of the hewn, pitted skin are darker by the look's blue mask (`pitShut01` 0.5 to 0.75, `hewnShut01` 0.45 to 0.6), so that the skin shows more under the page's flat light. No point moves."
     },
     "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped."
    },
@@ -353,11 +355,12 @@
       "pitM": 0.02,
       "pitScaleM": 0.08,
       "pitFrom01": 0.2,
-      "pitShut01": 0.5,
-      "hewnShut01": 0.45
+      "pitShut01": 0.75,
+      "hewnShut01": 0.6
      },
      "wearM": 0.007,
-     "chipM": 0.02
+     "chipM": 0.02,
+     "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `smooth faceted jambs with thick black gaps`): the hollows of the hewn, pitted skin are darker by the look's blue mask (`pitShut01` 0.5 to 0.75, `hewnShut01` 0.45 to 0.6), so that the skin shows more under the page's flat light. No point moves."
     },
     "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped."
    },
@@ -434,9 +437,10 @@
    ],
    "M": 0.22,
    "scaleM": 0.3,
-   "fine": 0.14,
+   "fine": 0.2,
    "fineScaleM": 0.06,
-   "note": "Take 28 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 27 beside S11: `the passage's walls and jambs are smooth plain brown faces, all of one tone, where no two of S11's stones are of one tone and each is mottled and pitted`): every laid stone carries the maker's tone, one number a point beside the look's masks (`_TONE`; src/world/surfaces.ts, `toneOf`: 1 leaves the surface's colour as it is, less darkens it, more makes it paler; the look multiplies it onto its sheet, as for the alligator's hide by the lead's ruling of Dec 3, 2026, 4:52 PM MT). A stone's own tone lies between the two numbers of `block`, by its place alone; over its faces it is mottled by `M` in patches of `scaleM` and by `fine` in specks of `fineScaleM`. It evens out to 1: the look's colour stays the look's. No shape changes by it. A grey working look does not show it; the page's still does."
+   "note": "Take 28 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 27 beside S11: `the passage's walls and jambs are smooth plain brown faces, all of one tone, where no two of S11's stones are of one tone and each is mottled and pitted`): every laid stone carries the maker's tone, one number a point beside the look's masks (`_TONE`; src/world/surfaces.ts, `toneOf`: 1 leaves the surface's colour as it is, less darkens it, more makes it paler; the look multiplies it onto its sheet, as for the alligator's hide by the lead's ruling of Dec 3, 2026, 4:52 PM MT). A stone's own tone lies between the two numbers of `block`, by its place alone; over its faces it is mottled by `M` in patches of `scaleM` and by `fine` in specks of `fineScaleM`. It evens out to 1: the look's colour stays the look's. No shape changes by it. A grey working look does not show it; the page's still does.",
+   "take34Note": "Take 34 (the same gap line): the fine mottle of a stone's tone stronger (`fine` 0.14 to 0.2)."
   },
   "faceNormals": 50,
   "faceNormalsNote": "Take 29 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 28 beside S11: `the cell's back wall is rows of pale rounded pillows with wide dark joints, where S11's blocks are flat-faced and tight in their joints`): every stone is shaded round, and a corner where a flat face meets its worn edge took a way between the two, so a face of two cells was shaded as a swell from edge to edge. The corners now take the way their largest faces look (the modelling program's weighted normals by face area, this weight of 1 to 100: 50 weighs a corner's faces by their areas alone, so that the thin faces of a worn edge count little and the cells of a hewn skin keep their own shading; a first try at 90 shaded the hewn skin flat as well, seen in a grey working look); the worn edge alone turns. No point moves and no triangle is added.",
