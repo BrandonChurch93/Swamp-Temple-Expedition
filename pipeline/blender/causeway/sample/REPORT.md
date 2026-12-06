@@ -1299,3 +1299,9 @@ Each is laid for one still alone and taken out again; a take is kept only if it 
 ### Dec 6, 12:42 AM MT: the four on `7b257b86`, green
 
 MEASURED, alone on this machine in a second clone, 12:09:03 to 12:42:25 AM MT, Dec 6, on `7b257b862eff7cdf4efc86adaffa3c2b7118bdb7` (the steps' fourth form; it holds `11b06dc3` and `main` at `5c790972`): `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,265 tests passed, 1 expected fail, 2 skipped); `npm run determinism` 0. The page's test that ended with its browser in the four on `11b06dc3` passed here inside the four. The commits after `7b257b86` are text alone and were not run by it.
+
+### Dec 6, 12:48 AM MT: the steps with a flatter wear, a scratch take: not kept
+
+The three nearest steps baked at `film` with the paved way's wear (0.008, 0.006 and 0.004 m at 0.5, 0.16 and 0.05 m; 55, 44 and 42 s), laid for one still from the camera of `S04` (12:47 AM MT, Dec 6) and taken out again. Held beside the frame of 12:06 AM MT and `S04`, unmarked (STATED by eye): next to no difference; the nearest tread lies a little calmer, and the treads still do not read as the flat wet treads of the picture. So the wear of the shape is not what makes them read lumpy: what ripples on them at this size is the fine relief the stone's row draws from its height sheet and the low light across it (the look's), not the mesh. Nothing of the take is kept; the steps stay as `7b257b86` has them.
+
+What I can still give the foot of the frame from my side is small now. What stands between it and the picture is named in `report.md` of `agent/hero-report` (asks 1, 6 and 7): the water's height and the flight's width are the layout's, the stone's colour, the wet shine, the falling water and the light are the look's. The second scratch take (the fallen heads' shade) runs since 12:47 AM MT, alone.
