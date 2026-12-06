@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:12 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:18 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:18 PM MT, Dec 5: slip 133; trial 16 seen and not taken; trial 15 laid on the rig as a drawing alone, `b139a93d` (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit; they ran on `96089cfd05161892d467c642a745fa03bf5134d8` (green, 7:38:36 to 8:03:43 PM MT, the entry below).
+
+- SLIP 133 (mine). After a cut of my memory at about 8:12 PM MT I went on before reading my brief and notes again: I mended one word of the entry below (my word check had printed on its text before the commit; the word is out, the check clean), pushed that entry, wrote a script for the next lay under my work folder (not run), and asked three times for a still's status. No mail, no four, no edit in my tree, nothing that moves the take. The reread was then done whole, 8:14 to 8:15 PM MT (the brief's sum as it must be; no note after n3045).
+- Trial 16 (trial 15 with the jaws' hair dark at its tips), SEEN in the fight at tick 512, film tier, from my scratch camera set back and from the walker's eyes, beside the fight's picture and beside trial 15's pair: no difference that I can see; the face is not given back by it. It is NOT taken: its key and its two lines of the bake's script are out again.
+- Trial 15 is taken as the body's next drawing (the fur lying along the limb, the hind body narrower, the fangs dark, the hairs' tips less pale): beside the fight's picture it stands nearer than trial 14 in the legs' fur and the hind body, and further in the face, which is my next mend. It was baked once more from the mended bake tree (bake branch `515fe61ad043f552791e4cf4ff1178f3dfc60ff9`, pushed) and lies on my branch as a commit of its own that one revert takes back, `b139a93d49cba346d97b3cc6127c4854740f4a7f`: `spider.glb` 8,664,308 bytes, 111,415 points, 89,825 triangles, 26,371 hairs; the thinner file 2,632,456 bytes, 35,651 points, 33,002 triangles, 7,430 hairs (MEASURED). No number of the config moves by it, so the take stays as `96089cfd` has it (STATED from that; the take's own test runs with the next four). On it: tsc 0, my six near test files green (53 tests, 34.48 s). MEASURED by code between the file laid and trial 16's, whose stills I saw: places, normals, UVs, bones' shares and the coat are the same point for point; the tone differs on 652 points (the tips of the jaws' hairs); the tangents differ, so a bake is not the same byte for byte from one run to the next.
+- Next: `report.md` by 8:55 PM MT; then the hind body hanging in the rear with its test, the face, the first two pairs higher in the rear.
+- The head I offer for a batch stays `1ee88a9b486a35a5e8732b19403b0b39d7ccd845` (take unmoved).
 ## 8:12 PM MT, Dec 5: the four green on the reared pose's head `96089cfd`; trial 15 and the hanging hind body seen in scratch (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit; they ran on the commit under my report's text, `96089cfd05161892d467c642a745fa03bf5134d8`.
