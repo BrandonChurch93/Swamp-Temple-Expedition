@@ -1185,3 +1185,13 @@ Written 1:29 PM MT, Dec 5, from the clock.
 - A slip, told in the report: after the cut of memory of about 8:31 AM MT four steps were taken before the saved brief was read again (SLIP 88).
 - The hands' builder answered the line on the hands outside the frame (9:27 AM MT, STATED by it): on agent/hands f5ba7f81 a member `heldUp` gives the same walker's slot with both hands held up into his own view; no key added; no four on it yet. Whether a still calls it is the lead's to rule: the row would need a mark of its own, and a key of the config is not mine to add. Nothing wired.
 - The four have not run on this commit of words.
+
+### Stills on batch 66 (written 9:57 AM MT, Dec 6, from the clock)
+
+- Batch 66 (ed07ca0f, as laid; by git it holds e088f5e3, cdf41ff2, b84917a4, the test 43c67292 and fa4bfefa, and lacks the mend of the lost graphics context a715fbb8), built and drawn 9:33 to 9:54 AM MT, 1280 x 720, MEASURED by sha256 and beside the stills of batch 64 (share of pixels that moved by more than 8 of 255); batch 65 (e47942e1) was not drawn:
+  - boardwalk.look preview 3f23e4f81f22e2c922b076c536d4b47e3ccaab24486334957cdb952e6abfe76c (4.5 in 100 moved; thirds 1.4, 3.6, 8.5; mean light 0.292); film cd41ee2c902d9e6c2ebfa16c2eec9548cc4a78f4815df2fba4a556ede7ebdfcc (4.6; 1.4, 3.6, 8.6; 0.293). Seen beside LOOK: the lower third moved, where the planks are greyer and carry more moss; the weed on the water still stands in flat yellow patches with stepped edges, and the cut ends are orange.
+  - spider.test film 6fc4176a7717e1b39da5ea6423e775476c4d59c15d51c42c71205f2557931ec3 (37.1 in 100 moved; thirds 31.4, 30.6, 49.4; mean 0.242). Seen beside S08: the rear of the hall is now dim behind hanging roots, and leaves and roots lie on the floor; the shaft still lies over the spider in hard yellow bands, and the spider stands as a squat dark body with short legs where the picture has long legs raised.
+  - crossing.walker film 6b7712dfd60ecde7754ed7c02a304e011cc34209d434c076c4dfcba908fea0e2 (no pixel moved by more than 8; mean 0.267).
+  - flooded.under film 7e591371e6c9ac2bc2677b7e6f954eaf85fb9fc3977c6723263bb86583411f1c (9.4 in 100 moved; thirds 1.6, 14.4, 12.3; mean 0.358). Seen: the smooth green ring stands whole and large before the head at the lower right; the ripples on the lid are flat pale spots; the root at the lower left is bare and pale.
+- All four faults named are the scenes', the creatures' and the look's; nothing of the engine's was changed for them. The five stills are kept beside those of batch 64, and the built site was removed after the run (a build makes it again).
+- The four have not run on this commit of words.
