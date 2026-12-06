@@ -36,3 +36,17 @@ wall; the rootlets hardly read; the joints are finer. Worst left: the walls are 
 picture's are dark, wet and green (their masks hold moss 0.58 and wet 0.95 as a mean, MEASURED: the colour is the
 look's), and the carved rings are faint.
 Take 9 (this commit, NOT RUN when written): the two walls wear the look's row log-run-wall-stone; no number moves.
+
+Dec 5, 2026, 9:55 PM MT (clock). Take 9 ran at a630d899, 9:48 PM MT, bake exit 0.
+The hall's script HELD the two walls: this branch holds main, whose config/look.json has no surface
+log-run-wall-stone yet (the row stands in the tools' green batch 53, db5ce3ac), so the script wrote them under
+held/ with their rows under `held` of its table, as it does for every material the look of its own tree does not
+know: left-wall.glb 35,100 triangles, 1,468,772 bytes, sha256 f8547073046986118ce58d76c08528896a54d03d2c96d9c67e33aaaadce7e8ed;
+right-wall.glb 35,105 triangles, 1,476,588 bytes, sha256 04ce1794638de8726d2382c023b796a049dfd62dec5b665137476e99eea8ee04.
+MEASURED (the script's table). A merge of batch 53 into this branch was tried and taken back before any commit:
+985 files and a clash in pipeline/blender/gate/RECIPE.md, far more than one row of the look.
+How they are laid: agent/scenes-near-logrun holds batch 53 at b7982392, so the look file of the tree laid into has
+the row. The laying step (a helper of the machine, not in the repo) lays a held file where the look file of the
+tree it lays into has every surface the file waits for, and checks the bytes against the sha256 of the script's
+table. Whoever runs this script again once main holds the row gets the two walls among the set's files, not held.
+The same blocks as take 8: 4 bytes fewer a file, the material's name being two letters shorter. MEASURED.
