@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import { Random } from '../core/random.ts';
 import { passMaterial, type SampleContext } from '../core/renderer.ts';
 import { airOfTheRun } from './over-air.ts';
-import { splitShareAt, type Shaft } from './inside.ts';
+import { crossShareAt, crossWayOf, splitShareAt, type Shaft } from './inside.ts';
 import { lanternTimesAt, type LookNumbers, type ShaftSplit, type Triple } from './look.ts';
 
 /** A box of the layout: an area's bounds. */
@@ -55,6 +55,8 @@ export function beamOf(shaft: Shaft, soft01: number): Beam {
 /** A beam's gaps as the card takes them: the way across and the spacing (0 where the light comes in whole). */
 const splitOf = (b: Beam): THREE.Vector4 => (b.split ? new THREE.Vector4(b.split.across[0], b.split.across[1], b.split.across[2], b.split.everyM) : new THREE.Vector4(0, 0, 0, 0));
 /** And the gap's width, its soft edge, its wander and the wander's length (lengths over 0 where there are no gaps, so that nothing is divided by 0). */
+/** The gaps the second way, for the card: the step and the width; 0 and 1 where the row names none (`crossShareAt` in ./inside.ts). */
+const secondOf = (b: Beam): THREE.Vector2 => (b.split && !b.face && b.split.crossEveryM !== undefined && b.split.crossPassM !== undefined ? new THREE.Vector2(b.split.crossEveryM, b.split.crossPassM) : new THREE.Vector2(0, 1));
 const gapOf = (b: Beam): THREE.Vector4 => (b.split ? new THREE.Vector4(b.split.passM, b.split.softM, b.split.wanderM, b.split.wanderEveryM) : new THREE.Vector4(0, 1, 0, 1));
 
 const dot = (a: Triple, b: Triple): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -77,7 +79,8 @@ export function beamShareAt(beam: Beam, p: Triple, softM: number): number {
     if (!beam.split || !(rim > 0)) return rim;
     // Under the open sky: the gaps lie across the light's own way, counted where it passes its place in the layout
     // (`crownCutOf` in ./inside.ts, which lights the surfaces).
-    return rim * splitShareAt(beam.split, dot(ray, beam.split.across) * beam.throughM / dot(ray, beam.along));
+    const ahead = dot(ray, beam.along);
+    return rim * splitShareAt(beam.split, dot(ray, beam.split.across) * beam.throughM / ahead) * crossShareAt(beam.split, dot(ray, crossWayOf(beam.along, beam.split.across)) * beam.throughM / ahead);
   }
   const f = beam.face;
   const ahead = dot([p[0] - f.at[0], p[1] - f.at[1], p[2] - f.at[2]], f.out);
@@ -96,6 +99,18 @@ export function beamShareAt(beam: Beam, p: Triple, softM: number): number {
 
 /** The same share on the card, for one beam handed in whole. */
 const BEAM_SHARE = /* glsl */ `
+// Under the open sky the gaps may lie a second way too, across the first: pencils of light, not sheets
+// (crossShareAt in ./inside.ts). second is the step and the width that way; the rim and the wander are the row's.
+float secondShare(vec3 p, vec3 from, vec3 along, vec2 halfSize, vec4 split, vec4 gap, vec2 second) {
+  if (halfSize.x >= 0.0 || split.w <= 0.0 || second.x <= 0.0) return 1.0;
+  vec3 ray = p - from;
+  float ahead = dot(ray, along);
+  if (ahead <= 0.0) return 0.0;
+  float over = dot(ray, normalize(cross(along, split.xyz))) * halfSize.y / ahead;
+  float so = (over + gap.z * sin(6.283185307179586 * over / gap.w)) / second.x;
+  float go = clamp((second.y * 0.5 - abs(fract(so + 0.5) - 0.5) * second.x) / gap.y + 0.5, 0.0, 1.0);
+  return go * go * (3.0 - 2.0 * go);
+}
 float beamShare(vec3 p, vec3 from, vec3 along, vec3 faceAt, vec3 faceOut, vec3 sideA, vec3 sideB, vec2 halfSize, vec2 cone, float softM, vec4 split, vec4 gap) {
   vec3 ray = p - from;
   if (halfSize.x < 0.0) {
@@ -220,6 +235,7 @@ uniform vec2 uHalf[${Math.max(shafts, 1)}];
 uniform vec2 uCone[${Math.max(shafts, 1)}];
 uniform vec4 uSplit[${Math.max(shafts, 1)}];
 uniform vec4 uGap[${Math.max(shafts, 1)}];
+uniform vec2 uSecond[${Math.max(shafts, 1)}];
 uniform vec3 uLight[${Math.max(shafts, 1)}];
 uniform vec4 uSunk;
 uniform vec3 uMurk;
@@ -266,7 +282,7 @@ void main() {
     float n = texture(tNoise, p * uNoiseScale + uDrift * uTime).r;
     float dens = (uMist.x + uMist.y * exp(-max(p.y - uMist.w, 0.0) / uMist.z)) * (uNoise.x + uNoise.y * n);
     vec3 S = uAmbient;
-    for (int k = 0; k < SHAFTS; k++) S += uLight[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, uSplit[k], uGap[k]);
+    for (int k = 0; k < SHAFTS; k++) S += uLight[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, uSplit[k], uGap[k]) * secondShare(p, uFrom[k], uAlong[k], uHalf[k], uSplit[k], uGap[k], uSecond[k]);
     if (uSunk.z > 0.5 && p.y < uSunk.x) {
       // The eye is under a room's water and so is this place: not mist but murk, as thick as the water's own
       // length of sight makes it, drifting as the mist drifts. It is lit from above: by the daylight the room
@@ -322,6 +338,7 @@ uniform vec2 uCone;
 uniform float uSoftM;
 uniform vec4 uSplit;
 uniform vec4 uGap;
+uniform vec2 uSecond;
 varying float vLight;
 ${BEAM_SHARE}
 void main() {
@@ -333,7 +350,7 @@ void main() {
   gl_PointSize = max(px, 1.0);
   // A speck smaller than a pixel is drawn a pixel wide and as much dimmer as it is smaller.
   float cover = min(px, 1.0);
-  vLight = beamShare(p, uFrom, uAlong, uFaceAt, uFaceOut, uSideA, uSideB, uHalf, uCone, uSoftM, uSplit, uGap) * cover * cover;
+  vLight = beamShare(p, uFrom, uAlong, uFaceAt, uFaceOut, uSideA, uSideB, uHalf, uCone, uSoftM, uSplit, uGap) * secondShare(p, uFrom, uAlong, uHalf, uSplit, uGap, uSecond) * cover * cover;
 }
 `;
 
@@ -458,7 +475,7 @@ export class InsideAir {
       uSideA: { value: list((b) => vec(b.face ? b.face.sideA : none), vec(none)) }, uSideB: { value: list((b) => vec(b.face ? b.face.sideB : none), vec(none)) },
       uHalf: { value: list((b) => new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : b.throughM), new THREE.Vector2(-1, -1)) },
       uCone: { value: list((b) => new THREE.Vector2(b.cone[0], b.cone[1]), new THREE.Vector2(0, 1)) },
-      uSplit: { value: list((b) => splitOf(b), new THREE.Vector4(0, 0, 0, 0)) }, uGap: { value: list((b) => gapOf(b), new THREE.Vector4(0, 1, 0, 1)) },
+      uSplit: { value: list((b) => splitOf(b), new THREE.Vector4(0, 0, 0, 0)) }, uGap: { value: list((b) => gapOf(b), new THREE.Vector4(0, 1, 0, 1)) }, uSecond: { value: list((b) => secondOf(b), new THREE.Vector2(0, 1)) },
       // Air that sent a shaft's light to all sides alike would give a share of one in the whole sphere. Mist does not:
       // its drops send most of the light on along its way and to the sides near it, so a beam seen across the room
       // stands bright against the haze beside it. `inside.shaftMistTimes` is that gain, for the shafts alone; the
@@ -491,7 +508,7 @@ export class InsideAir {
           uFrom: { value: vec(b.from) }, uAlong: { value: vec(b.along) }, uFaceAt: { value: vec(b.face ? b.face.at : none) }, uFaceOut: { value: vec(b.face ? b.face.out : none) },
           uSideA: { value: vec(b.face ? b.face.sideA : none) }, uSideB: { value: vec(b.face ? b.face.sideB : none) },
           uHalf: { value: new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : b.throughM) }, uCone: { value: new THREE.Vector2(b.cone[0], b.cone[1]) },
-          uSoftM: { value: n.shaftEdgeSoftM }, uSplit: { value: splitOf(b) }, uGap: { value: gapOf(b) },
+          uSoftM: { value: n.shaftEdgeSoftM }, uSplit: { value: splitOf(b) }, uGap: { value: gapOf(b) }, uSecond: { value: secondOf(b) },
           // A speck gives the light back to all sides as a plain surface does, `dust.brightness` of it.
           uColour: { value: vec(lightOf(shaft), look.dust.brightness / Math.PI) },
         },

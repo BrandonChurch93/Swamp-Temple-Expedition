@@ -49,6 +49,23 @@ export function splitShareAt(split: ShaftSplit, acrossM: number): number {
   return t * t * (3 - 2 * t);
 }
 
+/**
+ * The same for the gaps that lie the second way, across the first (`crossEveryM`, `crossPassM` of the row): with
+ * them the light of a room under the open sky comes down as pencils through the holes of a crown, not as sheets;
+ * 1 where the row names none. `crossM` is counted along `crossWayOf`.
+ */
+export function crossShareAt(split: ShaftSplit, crossM: number): number {
+  if (split.crossEveryM === undefined || split.crossPassM === undefined) return 1;
+  return splitShareAt({ ...split, everyM: split.crossEveryM, passM: split.crossPassM }, crossM);
+}
+
+/** The unit way that lies across the light and across the gaps' first way alike. */
+export function crossWayOf(along: Triple, across: Triple): Triple {
+  const c: Triple = [along[1] * across[2] - along[2] * across[1], along[2] * across[0] - along[0] * across[2], along[0] * across[1] - along[1] * across[0]];
+  const l = Math.hypot(c[0], c[1], c[2]);
+  return [c[0] / l, c[1] / l, c[2] / l];
+}
+
 /** The cut of one shaft by the edges of its opening: the cone's angle that holds the whole opening, and a square sheet of shares the cone's light is laid through. */
 export interface ShaftCut {
   /** The cone's half angle: wide enough that its soft rim lies outside the opening. */
@@ -128,6 +145,7 @@ function crownCutOf(shaft: Shaft, split: ShaftSplit, cells: number): ShaftCut {
   const up = new THREE.Vector3().setFromMatrixColumn(frame, 1);
   const ahead = new THREE.Vector3().setFromMatrixColumn(frame, 2).negate();
   const spread = Math.tan(angle);
+  const other = crossWayOf(shaft.along, split.across);
   const share = new Uint8Array(cells * cells);
   for (let j = 0; j < cells; j += 1) {
     for (let i = 0; i < cells; i += 1) {
@@ -137,7 +155,8 @@ function crownCutOf(shaft: Shaft, split: ShaftSplit, cells: number): ShaftCut {
       const forward = ray[0] * shaft.along[0] + ray[1] * shaft.along[1] + ray[2] * shaft.along[2];
       if (!(forward > 0)) continue;
       const acrossM = (ray[0] * split.across[0] + ray[1] * split.across[1] + ray[2] * split.across[2]) * shaft.fromM / forward;
-      share[j * cells + i] = Math.round(splitShareAt(split, acrossM) * FULL_SHARE);
+      const crossM = (ray[0] * other[0] + ray[1] * other[1] + ray[2] * other[2]) * shaft.fromM / forward;
+      share[j * cells + i] = Math.round(splitShareAt(split, acrossM) * crossShareAt(split, crossM) * FULL_SHARE);
     }
   }
   return { angle, cells, share };
@@ -217,7 +236,8 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
           const lying: Triple = [across[0] - along[0] * part, across[1] - along[1] * part, across[2] - along[2] * part];
           if (!(Math.hypot(lying[0], lying[1], lying[2]) > ALONG_ITSELF)) throw new Error(`\`inside.shaftSplitByFire.${fire.name}.across\` of the look file runs along the light itself: the gaps follow one another across the light's way.`);
           across = unit(lying, `The part of \`inside.shaftSplitByFire.${fire.name}.across\` of the look file that lies across the light's way`);
-        } else if (across[opening.out] !== 0) throw new Error(`\`inside.shaftSplitByFire.${fire.name}.across\` of the look file leaves the face of its opening: the gaps follow one another across the opening, not through it.`);
+        } else if (row.crossEveryM !== undefined) throw new Error(`\`inside.shaftSplitByFire.${fire.name}\` of the look file names gaps the second way (crossEveryM) for a light that comes through an opening: pencils are the light of a room under the open sky; what hangs across an opening lets it through in one row of gaps.`);
+        else if (across[opening.out] !== 0) throw new Error(`\`inside.shaftSplitByFire.${fire.name}.across\` of the look file leaves the face of its opening: the gaps follow one another across the opening, not through it.`);
         split = { ...row, across };
       }
       shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, tint: [tint[0], tint[1], tint[2]], ...(opening ? { opening } : {}), ...(split ? { split } : {}) });
