@@ -113,6 +113,8 @@ export interface LookNumbers {
     lanternThroughByName: Record<string, number>;
     /** `coatByName`: a coat of hair over a surface, by the surface's name: `sheen`, how much more of the light on it a point sends to the eye where the skin turns from the eye, and `soft01`, how far the coat hides the skin's gleam and fine relief; a surface without a row has no coat. */
     coatByName: Record<string, { sheen: number; soft01: number }>;
+    /** `coursesByName`: the courses of a wall of blocks, by the surface's name: `courseM`, the height of a course; `blockM`, the length of a block along it; `jointM`, how far the dark of a joint reaches from its middle; `jointMoss`, what a joint adds to the moss's field. A surface without a row has no courses. The joints are laid by the place in the world alone, never by the turning normal, so that carved stone wears them without a swirl. */
+    coursesByName: Record<string, { courseM: number; blockM: number; jointM: number; jointMoss: number; wearM: number; wearDeepM: number; wearDark01: number; stain01: number; stainM: readonly [number, number] }>;
     /** One entry for each material name the look draws. */
     byName: Record<string, SurfaceNumbers>;
   };
@@ -334,6 +336,30 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (soft01 < 0 || soft01 > 1) throw new Error('`soft01` of the look file (surfaces.coatByName) is not a share from 0 to 1.');
     return { sheen, soft01 };
   };
+  const courses = surfaces.child('coursesByName');
+  for (const name of courses.names()) {
+    if (!byName.names().includes(name)) throw new Error(`\`surfaces.coursesByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
+    if (byName.child(name).number('seamM') > 0) throw new Error(`\`surfaces.coursesByName\` of the look file names "${name}", whose own row has a seam between planks (seamM over 0): a surface wears planks or courses, never both.`);
+  }
+  const courseRow = (r: Reader): { courseM: number; blockM: number; jointM: number; jointMoss: number; wearM: number; wearDeepM: number; wearDark01: number; stain01: number; stainM: readonly [number, number] } => {
+    const courseM = r.number('courseM');
+    const blockM = r.number('blockM');
+    const jointM = r.number('jointM');
+    const jointMoss = r.number('jointMoss');
+    if (!(courseM > 0) || !(blockM > 0)) throw new Error('`courseM` or `blockM` of the look file (surfaces.coursesByName) is not over 0: a course has a height and a block a length.');
+    if (!(jointM > 0) || jointM * 4 > Math.min(courseM, blockM)) throw new Error('`jointM` of the look file (surfaces.coursesByName) is not over 0 and at most a quarter of the course and of the block: a joint is a line between blocks, not the block.');
+    if (jointMoss < 0) throw new Error('`jointMoss` of the look file (surfaces.coursesByName) is under 0: a joint takes no moss away.');
+    const wearM = r.number('wearM');
+    const wearDeepM = r.number('wearDeepM');
+    const wearDark01 = r.number('wearDark01');
+    const stain01 = r.number('stain01');
+    const stainM = r.pair('stainM');
+    if (!(wearM >= jointM) || wearM * 2 > Math.min(courseM, blockM)) throw new Error('`wearM` of the look file (surfaces.coursesByName) is under the joint\'s own reach or over half the course or the block: a block\'s worn edge starts at its joint and leaves it a face.');
+    if (wearDeepM < 0 || wearDeepM > wearM) throw new Error('`wearDeepM` of the look file (surfaces.coursesByName) is under 0 or deeper than the wear is wide: an edge falls away, and no steeper than a chamfer.');
+    if (wearDark01 < 0 || wearDark01 > 1 || stain01 < 0 || stain01 > 1) throw new Error('`wearDark01` or `stain01` of the look file (surfaces.coursesByName) is not a share from 0 to 1.');
+    if (!(stainM[0] > 0) || !(stainM[1] > 0)) throw new Error('`stainM` of the look file (surfaces.coursesByName) has a length that is not over 0: a stain has a width and a run.');
+    return { courseM, blockM, jointM, jointMoss, wearM, wearDeepM, wearDark01, stain01, stainM };
+  };
   for (const name of lampThrough.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.lanternThroughByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
   const shareOf = (r: Reader, key: string): number => {
     const n = r.number(key);
@@ -437,6 +463,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       sheets: { alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
       lanternThroughByName: Object.fromEntries(lampThrough.names().map((name) => [name, shareOf(lampThrough.child(name), 'share01')])),
       coatByName: Object.fromEntries(coats.names().map((name) => [name, coatRow(coats.child(name))])),
+      coursesByName: Object.fromEntries(courses.names().map((name) => [name, courseRow(courses.child(name))])),
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
     },
   };

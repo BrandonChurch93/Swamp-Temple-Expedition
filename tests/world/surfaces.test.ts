@@ -11,7 +11,7 @@ import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { LEAST_DISTANCE_CHUNK } from '../../src/core/models.ts';
 import { readLook } from '../../src/world/look.ts';
 import { OutsideLook, standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, stainUnder, waterHue, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines, roomLines, roomSoftAt, roomSoftOf, sideLines, sidePlacesOf, sideShareAt, sunMirrorChunk, wetSunMirror, SUN_MIRROR_FROM, SUN_MIRROR_TO } from '../../src/world/surfaces.ts';
+import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, courseJointAt, courseWearAt, coursesOf, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, stainUnder, waterHue, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines, roomLines, roomSoftAt, roomSoftOf, sideLines, sidePlacesOf, sideShareAt, sunMirrorChunk, wetSunMirror, SUN_MIRROR_FROM, SUN_MIRROR_TO } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -1222,6 +1222,204 @@ describe('the spider\'s coat of hair', () => {
   });
 });
 
+describe('the courses of a wall of blocks', () => {
+  // The lead's notes n3043 (the log run beside S06: "Without it no stone there reads") and n3045, point 2: a table of
+  // the look file by the quality team's own recommendation, surfaces.coursesByName. The plank's seam is laid across the
+  // surface's normal and swirled into a moire on the carved walls (rough stills of 1:41 PM and 10:40 PM MT, Dec 5,
+  // 2026); these joints are laid by the place in the world alone.
+  type CourseRow = { courseM: number; courseMNote: string; blockM: number; blockMNote: string; jointM: number; jointMNote: string; jointMoss: number; jointMossNote: string; wearM: number; wearMNote: string; wearDeepM: number; wearDeepMNote: string; wearDark01: number; wearDark01Note: string; stain01: number; stain01Note: string; stainM: [number, number]; stainMNote: string };
+  const file = read(config.look.file).surfaces.coursesByName as Record<string, CourseRow | string>;
+  const rows = Object.keys(file).filter((k) => k !== 'note');
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('is a table of the look file, the log run\'s wall stone among its rows: blocks longer than high, a narrow joint with moss in it, each number with its note; a surface with a row has no plank\'s seam', () => {
+    expect(typeof file.note).toBe('string');
+    expect(rows).toContain('log-run-wall-stone');
+    expect(Object.keys(look.surfaces.coursesByName)).toEqual(rows);
+    for (const name of rows) {
+      const row = file[name] as CourseRow;
+      expect(names, name).toContain(name);
+      expect(look.surfaces.byName[name].seamM, name).toBe(0);
+      // A course a man's knee to his hip high (S06, by eye), a block longer than high and under three times as long.
+      expect(row.courseM, name).toBeGreaterThanOrEqual(0.45);
+      expect(row.courseM, name).toBeLessThanOrEqual(1);
+      expect(row.blockM, name).toBeGreaterThan(row.courseM);
+      expect(row.blockM, name).toBeLessThan(3 * row.courseM);
+      // A joint is a line: its dark reaches at most a twelfth of the course from its middle, and at least 1 cm.
+      expect(row.jointM, name).toBeGreaterThanOrEqual(0.01);
+      expect(row.jointM * 12, name).toBeLessThanOrEqual(row.courseM);
+      // Moss in the joint: on an upright face with no mask the joint's middle reaches the moss's edge at the mean of the
+      // field's noise (0.5), and the block's face beside it does not.
+      const own = look.surfaces.byName[name].moss01;
+      expect(0.5 + own - 1 + row.jointMoss, name).toBeGreaterThanOrEqual(look.surfaces.mossEdge);
+      expect(0.5 + own - 1, name).toBeLessThan(look.surfaces.mossEdge);
+      for (const key of ['courseM', 'blockM', 'jointM', 'jointMoss', 'wearM', 'wearDeepM', 'wearDark01', 'stain01', 'stainM'] as const) expect(row[`${key}Note`], `${name} ${key}`).toContain('The build\'s starting number');
+      expect(coursesOf(look, name)).toEqual({ courseM: row.courseM, blockM: row.blockM, jointM: row.jointM, jointMoss: row.jointMoss, wearM: row.wearM, wearDeepM: row.wearDeepM, wearDark01: row.wearDark01, stain01: row.stain01, stainM: row.stainM });
+    }
+    for (const name of names) if (!rows.includes(name)) expect(coursesOf(look, name), name).toBeNull();
+    expect(coursesOf(look, null)).toBeNull();
+  });
+
+  it('lays a joint by the place alone: a bed at each even height, an upright joint along the wall slid course by course; the normal only says which joints a face shows, so a joint over carved stone may fade and never moves', () => {
+    const row = look.surfaces.coursesByName['log-run-wall-stone'];
+    const { courseM, blockM, jointM } = row;
+    const toX: [number, number, number] = [1, 0, 0];
+    const toZ: [number, number, number] = [0, 0, 1];
+    const mid = 0.5 * blockM;
+    // A bed: whole in its middle, gone at the joint's reach, none in the middle of a block's face.
+    expect(courseJointAt([1.55, 3 * courseM, mid], toX, row, 0)).toBe(1);
+    expect(courseJointAt([1.55, 3 * courseM + jointM, mid], toX, row, 0)).toBe(0);
+    expect(courseJointAt([1.55, 3 * courseM + 0.5 * jointM, mid], toX, row, 0)).toBeCloseTo(0.5, 12);
+    expect(courseJointAt([1.55, 3.5 * courseM, mid], toX, row, 0)).toBe(0);
+    // The same bed on a face turned to z, and wherever the place lies along the wall or through it.
+    expect(courseJointAt([mid, 3 * courseM, -8], toZ, row, 0)).toBe(1);
+    for (const x of [1.5, 1.55, 1.61]) for (const z of [-7.3, -5.1, 0.4]) expect(courseJointAt([x, -2 * courseM, z], toX, row, 0.37)).toBe(1);
+    // An upright joint: on a face turned to x it lies at even places of z, on one turned to z at even places of x.
+    expect(courseJointAt([1.55, 3.5 * courseM, 4 * blockM], toX, row, 0)).toBe(1);
+    expect(courseJointAt([4 * blockM, 3.5 * courseM, mid], toZ, row, 0)).toBe(1);
+    // A face turned to x shows none of the joints across x (the wall's own thickness would cut them as rings round the carving).
+    expect(courseJointAt([4 * blockM, 3.5 * courseM, mid], toX, row, 0)).toBe(0);
+    expect(courseJointAt([mid, 3.5 * courseM, 4 * blockM], toZ, row, 0)).toBe(0);
+    // Each course is slid by its own share of a block: the upright joint moves with it, the bed does not.
+    expect(courseJointAt([1.55, 3.5 * courseM, 4 * blockM], toX, row, 0.5)).toBe(0);
+    expect(courseJointAt([1.55, 3.5 * courseM, 3.5 * blockM], toX, row, 0.5)).toBe(1);
+    expect(courseJointAt([1.55, 3 * courseM, mid], toX, row, 0.5)).toBe(1);
+    // Carved stone: the normal turns from pixel to pixel. Turned a little (a ring's flank), every joint stands whole
+    // where it stood; turned far, a joint may fade, but it is never laid anywhere else: where the plain face has no
+    // joint, no turn of the normal makes one, except the joints across the wall's own thickness on a flank turned to them.
+    const turn = (n: [number, number, number]): [number, number, number] => { const l = Math.hypot(...n); return [n[0] / l, n[1] / l, n[2] / l]; };
+    for (const flank of [turn([1, 0.3, 0.2]), turn([1, -0.35, -0.3]), turn([1, 0.1, 0.45])]) {
+      expect(courseJointAt([1.55, 3 * courseM, mid], flank, row, 0)).toBe(1);
+      expect(courseJointAt([1.55, 3.5 * courseM, 4 * blockM], flank, row, 0)).toBe(1);
+      expect(courseJointAt([1.55, 3.5 * courseM, mid], flank, row, 0)).toBe(0);
+    }
+    for (const steep of [turn([1, 1.2, 0]), turn([1, -2, 0.3])]) {
+      expect(courseJointAt([1.55, 3 * courseM, mid], steep, row, 0)).toBeLessThan(1);
+      expect(courseJointAt([1.55, 3.5 * courseM, mid], steep, row, 0)).toBe(0);
+    }
+    // A face that looks up or down (a floor, a roof, the top of a kerb) shows no joint at all.
+    for (const up of [[0, 1, 0], [0, -1, 0], turn([0.3, 1, 0.2])] as [number, number, number][]) for (const y of [3, 3.5]) expect(courseJointAt([1.55, y * courseM, 4 * blockM], up, row, 0)).toBe(0);
+  });
+
+  it('hands the row to its surface\'s shader and no course to another\'s, and the shader lays the joints by the world\'s place before the grain\'s seed, never by the grain\'s direction or across the normal', () => {
+    for (const name of names) {
+      const got = compile(surfaceMaterial(name, look, facts, 'attribute')).uniforms.uSfCourse.value as THREE.Vector4;
+      const row = coursesOf(look, name);
+      if (row) expect([got.x, got.y, got.z, got.w], name).toEqual([row.courseM, row.blockM, row.jointM, row.jointMoss]);
+      else expect([got.x, got.w], name).toEqual([0, 0]);
+    }
+    const source = readFileSync(resolve(root, 'src/world/surfaces.ts'), 'utf8');
+    const once = (line: string) => expect(source.split(line), line).toHaveLength(2);
+    once('  vec3 sfC = sfP;\n  sfP += uSfSeed;\n');
+    once('    float sfCy = sfC.y / uSfCourse.x;\n');
+    once('    vec2 sfCu = sfC.zx / uSfCourse.y + sfHash(vec3(sfRow, 5.0, 2.0));\n');
+    once('    vec2 sfTurned = smoothstep(0.55, 0.8, abs(sfN.xz));\n');
+    once('    float sfUpright = 1.0 - smoothstep(0.5, 0.8, abs(sfN.y));\n');
+    once('    sfJoint = max(1.0 - smoothstep(0.0, uSfCourse.z, sfBed), max(sfUpJoint.x, sfUpJoint.y)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfCourse.z));\n');
+    once('  sfField += uSfCourse.w * sfJoint;\n');
+    const from = source.indexOf('  if (uSfCourse.x > 0.0) {\n');
+    const block = source.slice(from, source.indexOf('\n  }\n', from));
+    expect(from).toBeGreaterThan(0);
+    expect(block).not.toMatch(/cross\(|sfG\b|sfS\b|sfP\b|vLookGrain/);
+  });
+
+  it('fails loudly on a row for a surface the look file does not have, on a surface that has a plank\'s seam, on a course or a block of no size, on a joint as wide as the block and on a joint that takes moss away', () => {
+    const broken = (change: (rows: Record<string, CourseRow>, all: { surfaces: { byName: Record<string, { seamM: number }> } }) => void) => {
+      const o = read(config.look.file);
+      change(o.surfaces.coursesByName, o);
+      return () => readLook(o, config.look.lightGroups, areaIds);
+    };
+    const first = 'log-run-wall-stone';
+    expect(broken((r) => { r['a surface that is not there'] = { ...r[first] }; })).toThrow(/coursesByName.*a surface that is not there.*no surface of that name/);
+    expect(broken((r, o) => { o.surfaces.byName[first].seamM = 0.5; })).toThrow(/coursesByName.*planks or courses, never both/);
+    expect(broken((r) => { r[first].courseM = 0; })).toThrow(/courseM/);
+    expect(broken((r) => { r[first].blockM = -1; })).toThrow(/blockM/);
+    expect(broken((r) => { r[first].jointM = 0; })).toThrow(/jointM/);
+    expect(broken((r) => { r[first].jointM = r[first].courseM / 3; })).toThrow(/jointM/);
+    expect(broken((r) => { r[first].jointMoss = -0.1; })).toThrow(/jointMoss/);
+    expect(broken(() => {})).not.toThrow();
+  });
+
+  it('wears each block round and darker toward the joints it shows and stains its face with what runs down the wall, by the row\'s own numbers: S06, S08 and S12 have rough, dark, stained blocks where a film still of 11:11 PM MT, Dec 5 showed smooth pale faces between the joints', () => {
+    for (const name of rows) {
+      const row = file[name] as CourseRow;
+      // The worn edge starts at the joint and leaves the block a face: at most a quarter of the course from each bed.
+      expect(row.wearM, name).toBeGreaterThanOrEqual(row.jointM);
+      expect(row.wearM * 4, name).toBeLessThanOrEqual(row.courseM);
+      // It falls away, and no steeper than one in two; it is darker, and never black.
+      expect(row.wearDeepM, name).toBeGreaterThan(0);
+      expect(row.wearDeepM * 2, name).toBeLessThanOrEqual(row.wearM);
+      expect(row.wearDark01, name).toBeGreaterThan(0);
+      expect(row.wearDark01, name).toBeLessThanOrEqual(0.7);
+      // Stains: they darken a face by a third at least and never to black; far longer down the wall than across, and narrower than half a block.
+      expect(row.stain01, name).toBeGreaterThanOrEqual(0.3);
+      expect(row.stain01, name).toBeLessThanOrEqual(0.8);
+      expect(row.stainM[1], name).toBeGreaterThanOrEqual(4 * row.stainM[0]);
+      expect(row.stainM[0] * 2, name).toBeLessThanOrEqual(row.blockM);
+    }
+    const row = look.surfaces.coursesByName['log-run-wall-stone'];
+    const { courseM, blockM, wearM } = row;
+    const toX: [number, number, number] = [1, 0, 0];
+    const toZ: [number, number, number] = [0, 0, 1];
+    const mid = 0.5 * blockM;
+    // Whole at a bed's middle, half way at half the wear, gone at the wear's reach and on the face.
+    expect(courseWearAt([1.55, 3 * courseM, mid], toX, row, 0)).toBe(1);
+    expect(courseWearAt([1.55, 3 * courseM + 0.5 * wearM, mid], toX, row, 0)).toBeCloseTo(0.5, 12);
+    expect(courseWearAt([1.55, 3 * courseM + wearM, mid], toX, row, 0)).toBe(0);
+    expect(courseWearAt([1.55, 3.5 * courseM, mid], toX, row, 0)).toBe(0);
+    // Wider than the joint's own dark: where the joint has gone, the wear still stands.
+    expect(courseJointAt([1.55, 3 * courseM + row.jointM, mid], toX, row, 0)).toBe(0);
+    expect(courseWearAt([1.55, 3 * courseM + row.jointM, mid], toX, row, 0)).toBeGreaterThan(0.5);
+    // At the upright joints a face shows, slid with the course, and at none it does not show.
+    expect(courseWearAt([1.55, 3.5 * courseM, 4 * blockM], toX, row, 0)).toBe(1);
+    expect(courseWearAt([4 * blockM, 3.5 * courseM, mid], toZ, row, 0)).toBe(1);
+    expect(courseWearAt([4 * blockM, 3.5 * courseM, mid], toX, row, 0)).toBe(0);
+    expect(courseWearAt([1.55, 3.5 * courseM, 4 * blockM], toX, row, 0.5)).toBe(0);
+    expect(courseWearAt([1.55, 3.5 * courseM, 3.5 * blockM], toX, row, 0.5)).toBe(1);
+    // A face that looks up or down has no worn edge.
+    for (const up of [[0, 1, 0], [0, -1, 0]] as [number, number, number][]) expect(courseWearAt([1.55, 3 * courseM, mid], up, row, 0)).toBe(0);
+    // The shader: the row's numbers, and nothing on a surface with no row.
+    for (const name of names) {
+      const u = compile(surfaceMaterial(name, look, facts, 'attribute')).uniforms;
+      const wear = u.uSfWear.value as THREE.Vector4;
+      const stain = u.uSfStain.value as THREE.Vector2;
+      const own = coursesOf(look, name);
+      if (own) expect([wear.x, wear.y, wear.z, wear.w, stain.x, stain.y], name).toEqual([own.wearM, own.wearDeepM, own.wearDark01, own.stain01, ...own.stainM]);
+      else expect([wear.y, wear.z, wear.w], name).toEqual([0, 0, 0]);
+    }
+    const source = readFileSync(resolve(root, 'src/world/surfaces.ts'), 'utf8');
+    const once = (line: string) => expect(source.split(line), line).toHaveLength(2);
+    once('  float sfWorn = 0.0;\n  float sfStained = 0.0;\n  if (uSfCourse.x > 0.0) {\n');
+    once('    float sfToJoint = min(sfBed, min(mix(uSfCourse.y, sfUp.x, sfTurned.x), mix(uSfCourse.y, sfUp.y, sfTurned.y)));\n');
+    once('    sfWorn = (1.0 - smoothstep(0.0, uSfWear.x, sfToJoint)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfWear.x));\n');
+    once('    sfStained = uSfWear.w * smoothstep(0.42, 0.58, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));\n');
+    once('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n');
+    once('  sfHm -= uSfWear.y * sfWorn * sfWorn;\n');
+    // Under the lichen and the moss, which lie over a stain; and the edge's fall is laid before the normal is bent.
+    expect(source.indexOf('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n')).toBeLessThan(source.indexOf('  float sfLichen = '));
+    expect(source.indexOf('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n')).toBeGreaterThan(source.indexOf('  sfAlbedo = mix(sfAlbedo, uSfDark * 0.5, sfSeam);\n'));
+    expect(source.indexOf('  sfHm -= uSfWear.y * sfWorn * sfWorn;\n')).toBeLessThan(source.indexOf('  normal = sfBump('));
+    // The look file's reader refuses a wear narrower than the joint or wider than half the course, an edge that rises or is deeper than wide, a share out of 0 to 1 and a stain of no size.
+    const broken = (change: (r: CourseRow) => void) => {
+      const o = read(config.look.file);
+      change(o.surfaces.coursesByName['log-run-wall-stone']);
+      return () => readLook(o, config.look.lightGroups, areaIds);
+    };
+    expect(broken((r) => { r.wearM = r.jointM / 2; })).toThrow(/wearM/);
+    expect(broken((r) => { r.wearM = r.courseM; })).toThrow(/wearM/);
+    expect(broken((r) => { r.wearDeepM = -0.01; })).toThrow(/wearDeepM/);
+    expect(broken((r) => { r.wearDeepM = 2 * r.wearM; })).toThrow(/wearDeepM/);
+    expect(broken((r) => { r.wearDark01 = 1.2; })).toThrow(/wearDark01/);
+    expect(broken((r) => { r.stain01 = -0.1; })).toThrow(/stain01/);
+    expect(broken((r) => { r.stainM = [0, 1]; })).toThrow(/stainM/);
+    expect(broken(() => {})).not.toThrow();
+  });
+});
+
 describe('the daylight a room throws back, by the room', () => {
   // The lead's note n3010 of Dec 5, 2026, point 4: a key for one room's soft light (the log run's walls), a key of
   // its own whose default leaves every other place unmoved.
@@ -1687,6 +1885,63 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
     const [a, b] = solids.map((s) => look.surround.sideLightByPlace[s.name]);
     expect(a.toLight[0]).toBeCloseTo(-b.toLight[0], 12);
     expect([a.toLight[1], a.toLight[2], a.strength, ...a.colour]).toEqual([b.toLight[1], b.toLight[2], b.strength, ...b.colour]);
+  });
+
+  it('rakes the log run\'s two walls with the daylight of the hole in its roof, and gives their stone a row of its own that the maker\'s moss leads: darker than the hall\'s stone, mossed where the walls\' own mask says so, with little wet gloss and no made seam (n3043: the log run beside S06; the near builder\'s measure of 10:01 PM MT, Dec 5: the walls read pale grey and dry)', () => {
+    const run = layout.areas.find((a) => a.unit === 'logrun')! as Area & { fires: { name: string; p: number[] }[]; openings: { centre: number[]; leads_to: string }[] };
+    const stone = 'log-run-wall-stone';
+    const worn = rows.filter((name) => (file[name] as Row).surface === stone);
+    // The two walls of the run and nothing else wear the row's light; each name's first solid of the layout is the run's own.
+    expect(worn).toHaveLength(2);
+    const solids = worn.map((name) => boxed(run).find((s) => s.name === name)!);
+    for (const s of solids) {
+      expect(s, 'a wall of the log run').toBeDefined();
+      expect(places.find((pl) => pl.name === s.name)!.at).toEqual(s.centre);
+    }
+    expect(solids[0].centre[0] * solids[1].centre[0]).toBeLessThan(0);
+    const hole = run.fires.find((f) => /hole in the roof/i.test(f.name))!;
+    const door = run.openings.find((o) => Number(o.leads_to) < Number(run.id))!;
+    for (const s of solids) {
+      const row = look.surround.sideLightByPlace[s.name];
+      const place = places.find((pl) => pl.name === s.name)!;
+      // From the hole: along the run from the door the walker comes by, from above, and a little out of the wall;
+      // more along the wall than out of it, so that the light rakes the face and the carving reads.
+      expect(place.toLight[2] * (hole.p[2] - door.centre[2]), s.name).toBeGreaterThan(0);
+      expect(place.toLight[1], s.name).toBeGreaterThan(0.2);
+      expect(place.toLight[0] * s.centre[0], s.name).toBeLessThan(0);
+      expect(Math.abs(place.toLight[0]), s.name).toBeLessThan(Math.abs(place.toLight[2]));
+      // The shaft's warm daylight, and soft: at 2.5 with the stone's whole wet gloss the walls read as beaten tin (10:44 PM MT, Dec 5).
+      expect(row.colour[0], s.name).toBeGreaterThanOrEqual(row.colour[1]);
+      expect(row.colour[1], s.name).toBeGreaterThan(row.colour[2]);
+      expect(row.strength, s.name).toBeGreaterThanOrEqual(0.5);
+      expect(row.strength, s.name).toBeLessThan(2);
+      expect(row.shade01, s.name).toBe(1);
+      expect(row.easeM, s.name).toBeLessThanOrEqual(0.5);
+    }
+    const [a, b] = solids.map((s) => look.surround.sideLightByPlace[s.name]);
+    expect(a.toLight[0]).toBeCloseTo(-b.toLight[0], 12);
+    expect([a.toLight[1], a.toLight[2], a.strength, ...a.colour]).toEqual([b.toLight[1], b.toLight[2], b.strength, ...b.colour]);
+    // The stone: a row of its own beside the hall's, darker in every part.
+    const wall = look.surfaces.byName[stone];
+    const hall = look.surfaces.byName['wet-wall-block-stone'];
+    expect(wall).not.toBe(hall);
+    for (let i = 0; i < 3; i += 1) expect(wall.colour[i]).toBeLessThan(hall.colour[i]);
+    // The maker's mask leads the moss on an upright face (the field of the shader's moss line at the mean of its
+    // noise, 0.5, with nothing from the face's tilt or the water): full where the mask is whole, none where it is empty.
+    const sf = look.surfaces;
+    expect(wall.mossMaskTimes).toBeGreaterThan(1);
+    expect(wall.moss01).toBeGreaterThan(hall.moss01);
+    expect(0.5 + sf.mossMask01 * wall.mossMaskTimes + wall.moss01 - 1).toBeGreaterThanOrEqual(sf.mossEdge + sf.mossSoft);
+    expect(0.5 + wall.moss01 - 1).toBeLessThan(sf.mossEdge);
+    // Wet by the maker's mask, but no mirror: under half the wet's gloss; a fine grain with a small relief.
+    expect(wall.wetGloss01).toBeLessThan(0.5);
+    for (const g of wall.grainM) expect(g).toBeLessThanOrEqual(0.2);
+    expect(wall.reliefM).toBeGreaterThan(0);
+    expect(wall.reliefM).toBeLessThanOrEqual(0.02);
+    // No made seam: the walls are carved, the normal turns over the carving, and the seam's line swirled into a moire (10:40 PM MT, Dec 5).
+    expect(wall.seamM).toBe(0);
+    expect(wall.glow).toBe(0);
+    expect(wall.metal01).toBe(0);
   });
 
   it('falls on the gate\'s front from the right and before it: the door, the lintel, the wall above it and the right side take it, the left side has no row and stays in shade, as S05 has it (the lead\'s note n3030 of Dec 5, point 4a)', () => {
