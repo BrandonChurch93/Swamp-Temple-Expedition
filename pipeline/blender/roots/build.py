@@ -1733,8 +1733,8 @@ def build_wall_growth():
                     elif not onfloor: a = max(lo + r, min(hi - r, a))
                     elif over is not None: a = max(lof - over, min(hif + over, a))
                     if TT and G.get('sideBow'):                                                                    # the gate's take 26: a root down a narrow wall (a door's jamb) need not stand as a pillar: on its way down it bows to the side away from the door (outM at its foot, by a power of its way) and may wind about that bowed line by room01 of the bow; never nearer the door than before; no number is drawn for it; shapes without the key are made as before
-                        SBk = G['sideBow']; sb = sgn * SBk['outM'] * min(1.0, sn / total) ** SBk['power']; wr = SBk['room01'] * abs(sb)
-                        a = (max(lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt) + r - wr, min(lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt) - r + wr, araw)) if not onfloor else max(lof - (over or 0.0) - wr, min(hif + (over or 0.0) + wr, araw))) + sb
+                        SBk = G['sideBow']; sb = sgn * SBk['outM'] * min(1.0, sn / total) ** SBk['power']; wr = SBk['room01'] * abs(sb); wlo = wr + (SBk.get('windRoomM', 0.0) * min(1.0, sn / SBk['windRoomOverM']) if sgn < 0 and SBk.get('windRoomM') else 0.0); whi = wr + (SBk.get('windRoomM', 0.0) * min(1.0, sn / SBk['windRoomOverM']) if sgn > 0 and SBk.get('windRoomM') else 0.0)   # the gate's take 31: on the side away from the door the root has windRoomM more room to wind in, grown in over its first windRoomOverM, so that its winding is not cut flat at the jamb's edges (it stood as a straight band); no number is drawn for it; shapes without the key are made as before
+                        a = (max(lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt) + r - wlo, min(lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt) - r + whi, araw)) if not onfloor else max(lof - (over or 0.0) - wlo, min(hif + (over or 0.0) + whi, araw))) + sb
                     kink = abs(noise.noise(Vector((sv, sn / G['kinkScaleM'], 8.8)))) * G['kinkM']
                     if slant: out, y = lerp(p0[0] + lift, p1[0], tt), lerp(p0[1], p1[1], tt) + lift              # slanting down over the inner corner, from the face onto the step
                     elif flat and i == n and not last: out, y = p1[0] + lift * 0.7, p1[1] + lift * 0.7            # round the edge
@@ -1743,7 +1743,7 @@ def build_wall_growth():
                     if KNE and onfloor: y += KNE['liftM'] * math.sin(math.pi * min(1.0, tg / KNE['arch01']))               # take 30: the knuckle
                     if slant and sag: bow = math.sin(math.pi * tt) * sag; out, y = out + (p0[0] + lift - out) * bow, y + (p1[1] + lift - y) * bow   # take 6: bowed (after the choice above, so that a slant without a sag stays as it was: mended in take 8), toward the corner of the face above and the step below, never into either
                     span = ((lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt), lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt)) if TT and not onfloor else (lo, hi) if not onfloor else (lof - over, hif + over) if over is not None else (-1e9, 1e9)) if G.get('forks') else None   # the gate's take 19: how far along the front the stone reaches under this point (a limb that forks off keeps within it)
-                    if span and TT and G.get('sideBow'): span = (span[0] + sb - (wr if sgn < 0 else 0.0), span[1] + sb + (wr if sgn > 0 else 0.0))   # take 26: the limbs of a root that bows follow its bowed line, not the wall it left
+                    if span and TT and G.get('sideBow'): span = (span[0] + sb - (wlo if sgn < 0 else 0.0), span[1] + sb + (whi if sgn > 0 else 0.0))   # take 26: the limbs of a root that bows follow its bowed line, not the wall it left
                     pts.append([O[0] + Lw[0] * a + Tw[0] * out, y, O[2] + Lw[2] * a + Tw[2] * out]); radii.append(r); way.append((a, out, y, onfloor, span))
                     if onfloor: lies.append((a, out, r))
                 s += seg
@@ -2012,7 +2012,12 @@ def build_fallen_block():
         return best
     def stone(at, half, lean, turn, rings, rng, cell, roll=0.0):
         hx, hy, hz = half; nx, ny = max(2, round(2 * hx / cell)), max(2, round(2 * hy / cell)); seed = rng.uniform(0, 100); cut = [rng.uniform(*K['cornerCut01']) for _ in range(4)]
-        if K.get('brokenCorner01') and rings: cut[rng.randrange(2) + 2] = K['brokenCorner01']   # one upper corner broken off
+        CH = K.get('chops') if rings else None; chop = [0.0] * 4                                                   # the fallen block's take 4: corners struck off straight (a broken slab has straight breaks, no round shoulders); shapes without the key are made as before
+        if K.get('brokenCorner01') and rings:
+            kb = rng.randrange(2) + 2                                                                           # one upper corner broken off
+            if CH: chop[kb] = CH['broken01']
+            else: cut[kb] = K['brokenCorner01']
+        if CH: rgc = rng_for('fallenBlock:chops'); chop = [c if c else rgc.uniform(*CH['others01']) for c in chop]   # the other corners: smaller breaks, drawn from a seed of their own
         cb, sb = math.cos(math.radians(lean)), math.sin(math.radians(lean)); ct, st = math.cos(math.radians(turn)), math.sin(math.radians(turn))
         cr, sr = math.cos(math.radians(roll)), math.sin(math.radians(roll))
         def place(q):   # turned in its own face by `rollDeg` (an absent key: none), laid back about its own x (its top away, its face up), then turned about the upright
@@ -2024,7 +2029,11 @@ def build_fallen_block():
             if t < 1e-9: return 1.0
             k = (u > 0) + 2 * (v > 0); corner = (abs(u * v) / (t * t)) ** K['cornerPower']; ang = math.atan2(v, u)
             chip = K['chip01'] * (0.5 + 0.5 * noise.noise(Vector((math.cos(ang) * K['chipTurns'], math.sin(ang) * K['chipTurns'], seed))))
-            return 1.0 - (cut[k] * corner + chip) * t ** 4
+            s = 1.0 - (cut[k] * corner + chip) * t ** 4
+            if chop[k] > 0:                                                                                     # take 4: past the straight line that strikes this corner off, the stone ends on that line
+                lim = (2.0 - chop[k]) * t / (abs(u) + abs(v))
+                if lim < 1.0: s = min(s, 1.0 - (1.0 - lim) * t ** CH['power'])
+            return s
         def front(u, v):
             s = outline(u, v); x, y = u * hx * s, v * hy * s; t = max(abs(u), abs(v)); rho = math.hypot(x - 0.0, y - K['ringsUpM'] * (1 if rings else 0)); g = 0.0
             if rings and rho < rings * K['pitchM']:
@@ -2051,7 +2060,7 @@ def build_fallen_block():
         sh.add(B, [[0, 1 + (e + 1) % n, 1 + e] for e in range(n)], [(0.0, 0.0)] + [(back(v)[0] / K['tileM'], back(v)[1] / K['tileM']) for v in ring], [side(ring[0])] * (n + 1))
         every = P + B
         for q in every:
-            if off_way(q[0], q[2]) < body + K['offWayM']: raise SystemExit(f'{K["name"]}: a point {q} nearer the walker\'s way than offWayM')
+            if off_way(q[0], q[2]) < body + K['offWayM']: raise SystemExit(f'{K["name"]}: a point {q} nearer the walker\'s way than offWayM (the nearest of this stone at {min(off_way(w[0], w[2]) for w in every):.4f} m, the least allowed {body + K["offWayM"]:.4f} m)')
             if any(all(lo[a] < q[a] < hi[a] for a in range(3)) for lo, hi in keep): raise SystemExit(f'{K["name"]}: a point {q} in a box it keeps clear of')
         facts['stones'] += 1; facts['points'] += len(every); return every
     cell = K['smallerCellM'] if TIER.get('folder') else K['cellM']; rng = rng_for('fallenBlock'); B = K['block']   # the smaller sets: the same block of a coarser net
