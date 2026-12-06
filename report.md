@@ -11,7 +11,7 @@ Time: 2:46 AM MT, Dec 6, 2026 (from the clock). The report of the limit of 2:55 
 
 - `8496366a` (the flooded hall's look from the stair; the last report's head), the four on the tools' batch 57 (`4907b849` then), with this head's `src/perform` and its lines of `performer.build`, in a scratch tree that is never pushed, alone on the machine, 12:30:06 to 1:04:58 AM MT: `npm ci` exit 0; tsc clean; build exit 0; vitest (without `tests/hands/reading.test.mjs`, as ordered; two workers): **232 of 232 files passed; 2,520 tests passed, 1 expected fail, 2 skipped; exit 0**; determinism exit 0; `npm run perform` exit 0 (40,026 ticks, take `c9db3099`, inputs `bca148a8`). GREEN by those lines. The log is kept aside (`out/work/perform/gates/batch8-8496366a.kept.log`, not in git).
 - `d823ead0` (the head's `src/perform`), my own tree: `npx tsc --noEmit` clean; `npx vitest run src/perform`, alone, 2:02:57 to 2:11:17 AM MT: **2 of 2 files, 115 passed**. GREEN by that line. (The run before it, 1:49 to 2:02 AM MT, was RED: 1 failed of 115, by a slip of my new test itself, see the slips; mended, run again.)
-- `d823ead0`, the four on the tools' batch 58 (`72f24da3`, the newest), alone, started 2:12:00 AM MT: running, not ended at 2:46 AM MT: `npm ci` exit 0, tsc clean, build exit 0; the take there before the tests: `97d2b607`; vitest since 2:13:02 AM MT, no failed line in its log so far (MEASURED by reading the log; its end UNKNOWN). No green and no red yet; its end goes into `src/perform/REPORT.md` and the next report.
+- `d823ead0`, the four on the tools' batch 58 (`72f24da3`, the newest), alone, started 2:12:00 AM MT: running, not ended at 2:46 AM MT: `npm ci` exit 0, tsc clean, build exit 0; the take there before the tests: `97d2b607`; vitest since 2:13:02 AM MT. **One failed line stands in its log already, not of my folder: `tests/core/page.test.mjs` (69 tests, 1 failed, 1,591,878 ms): "is stepped by the test: the same tick one at a time or in groups, and a reload starts at the start", 728,018 ms.** A test of the core's in the browser, of the kind named under the open points on batches 50 and 52; I change no test of another folder (n2850, n2630). Why it failed is UNKNOWN until the run has ended and its lines are read; so this four will not end green by its lines. No file of `src/perform` has a failed line so far (MEASURED by reading the log). (A first copy of this report, pushed 2:46 AM MT, said "no failed line in its log so far": wrong, written before the log was read; set right here.)
 
 ## The take (its count of ticks and the first tick that moves)
 
@@ -77,4 +77,4 @@ FOR THE BATCH: none
 
 ## Disk
 
-- Free 4243 MB.
+- Free 4229 MB.
