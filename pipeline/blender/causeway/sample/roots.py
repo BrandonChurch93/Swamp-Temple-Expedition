@@ -141,6 +141,7 @@ def lay(N, L, size, foot, seed):
     lim = (max(px0 - run, rx0 + inn), min(px1 + run, rx1 - inn), max(py0 - run, ry0 + inn), min(py1 + run, ry1 - inn))
     off = N("rootOffWalkedM")  # how far a root's line stays off the ground the walker walks
     walked = [(b[0] - off, b[1] + off, b[2] - off, b[3] + off) for b in foot.get("walked", [])]
+    end_over = foot.get("endOverM")  # a head that lies (sculpt_head.py, lying_footing): its roots go into its own stone this far over its foot, the break; the footing of a standing head names none
     print("ROOTS KEEP inside %s, off the walked ground %s" % (np.round(lim, 3).tolist(), np.round(np.array(walked), 3).tolist()))
 
     def off_walked(q):
@@ -264,6 +265,8 @@ def lay(N, L, size, foot, seed):
                 grun += step
                 if grun >= my_run:
                     dive = 0
+            if end_over is not None and dive < 0 and p[2] < end_over:  # a head that lies: nothing lies under its foot, so the root goes into the stone over the break
+                dive = 0
             dn = down - np.dot(down, n) * n
             o = np.array([p[0], p[1] - y0, 0.0])
             o /= max(np.linalg.norm(o), 1e-9)

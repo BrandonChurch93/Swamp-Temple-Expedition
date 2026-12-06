@@ -149,11 +149,15 @@ def lying_footing(N, size):
     plinth). The roots run down to the head's own foot, the break, and end there: a low sill of the foot's own plan stands
     in for the plinth (its height the data's fallenRootSillM), and their reach is that plan grown on every side by the
     data's fallenRootReachM: the stone stands wider than the plan at cheeks and ears, and a root that lies there is not
-    ended there."""
+    ended there. Where the data has fallenRootEndM, a root goes into the head's own stone that far over the foot: nothing
+    lies under the foot of a head that lies, and a root that ran on over the sill stood off the break in the air."""
     W, H, D = size
     plan = (-W / 2, W / 2, -D / 2, D / 2)
     out = N("fallenRootReachM")
-    return {"plinth": plan + (N("fallenRootSillM"),), "reach": (plan[0] - out, plan[1] + out, plan[2] - out, plan[3] + out), "walked": []}
+    foot = {"plinth": plan + (N("fallenRootSillM"),), "reach": (plan[0] - out, plan[1] + out, plan[2] - out, plan[3] + out), "walked": []}
+    if "fallenRootEndM" in N.j["numbers"]:
+        foot["endOverM"] = N("fallenRootEndM")
+    return foot
 
 
 def stand_ins(N, foot):
