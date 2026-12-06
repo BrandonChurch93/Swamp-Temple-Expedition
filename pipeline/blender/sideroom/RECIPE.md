@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 1,532 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 91,560 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 95,556 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 38's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 39's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -524,3 +524,16 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take any of it back: remove the new key; the code then draws as take 37 did.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 5 files new, 20 the same bytes (MEASURED). Of the 5, `side-passage-wall-north.glb` differs from take 37's only in its tangents, by 0.0001 at most (MEASURED, point by point); `bedroll.glb` holds the hat. 25 files. The full set 290,652 triangles and 14,917,608 bytes, the smaller set 37,229 triangles and 2,271,772 bytes.
+
+## Take 39 (Dec 6, 2026, 3:12 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `77d4678e`; the same command as take 1.
+- On the lead's note n3047 of Dec 6, 2026, lines 1 and 2, after take 38's still beside S11, and by toned working looks in the modelling program from S11's eye, whole, narrowed to the skeleton, to his trunk, to his skull and to his legs, beside the same cut of S11, unmarked (rounds a to h).
+- The trunk. In take 38's still he read as a doll: his trunk was 1.8 skulls long where S11's is near 2.7. `joints.chest` [-0.035, 0.555, 0.2] (take 38: [-0.03, 0.47, 0.2]), `joints.skull` [-0.035, 0.64, 0.225] (take 38: [-0.03, 0.555, 0.22]), `joints.shoulderL` [-0.14, 0.51, 0.32] (take 38: [-0.13, 0.43, 0.31]), `joints.shoulderR` [0.11, 0.52, 0.06] (take 38: [0.1, 0.44, 0.07]), `joints.elbowR` [0.28, 0.22, 0.12] (take 38: [0.27, 0.19, 0.12]).
+- Line 2, `the ribs are a flat ladder`, `S11's cage is round and deep`. New optional keys read by the bake's code: `body.cage.barrel` (the cage is a barrel of its own: widest a third of the way up its ribs, drawn in to `top01` 0.5 of its width at the uppermost rib, its front `proudM` 0.03 before the jacket's round where it is widest) and `body.cage.collarBones` (a thin bone from the breastbone's top to each shoulder). `body.cage`: `halfDeg` 38 (take 38: 66), `waist01` 0.4 (0.45), `halfWideM` 0.118 (0.135), `to01` 1.07 (0.99; the opening runs up to the neck), `ribs.M` 0.0058 (0.005), `ribs.backDeg` 105 (95).
+- Line 1, `S11's cloth hangs empty over the bones, with folds, a collar, pockets, torn hems`. The jacket's body broader than the cage, so that its fronts lie broad beside the ribs: `body.rings` [[-0.06, 0.1, 0.07], [0.08, 0.135, 0.084], [0.32, 0.15, 0.084], [0.5, 0.16, 0.086], [0.72, 0.19, 0.1], [0.87, 0.215, 0.115], [0.95, 0.2, 0.105], [1.01, 0.14, 0.075], [1.06, 0.085, 0.052], [1.1, 0.055, 0.045]] (take 38: [[-0.06, 0.085, 0.07], [0.08, 0.11, 0.082], [0.32, 0.112, 0.082], [0.5, 0.115, 0.085], [0.72, 0.14, 0.102], [0.9, 0.162, 0.104], [1.0, 0.156, 0.088], [1.09, 0.065, 0.048]]). `body.front.collar.flat`, new: the collar is a flat band turned down over the shoulders with a point at each front, in the place of the roll round the neck; `collar.M` 0.009 (0.018). `body.front.lapel`: `toDeg` 78 (86), `proudM` 0.008 (0.014), `rollM` 0.008 (0.022). `body.front.pockets`: four flat patches clear of the turned-back fronts, a breast pocket with its flap and a lower pocket with its flap on each front: shares 0.5 to 0.7, 0.66 to 0.745, 0.08 to 0.26, 0.23 to 0.3 of the trunk's line; 44 to 66, 43 to 67, 40 to 66, 39 to 67 degrees round; `proudM` 0.004, 0.006, 0.004, 0.006 (take 38 had three: 0.52 to 0.72 at 70 to 94 degrees, 0.012; 0.69 to 0.76 at 69 to 95 degrees, 0.02; 0.1 to 0.3 at 76 to 102 degrees, 0.012; at 0.01 m the flap read as a round bar across his breast in the working look). `body.front.skirt`: `fromDeg` 24, `toDeg` 100 (45, 118). `body.folds`: `dark01` 0.55 (0.9), `slant` 2.6 (1.6).
+- Line 1, `sleeves and legs are stuffed felt tubes`. `folds.creases`: `M` 0.025 (take 38: 0.024), `pitchM` 0.07 and 0.13 (0.055 and 0.1), `winds` 1 and -2 (2 and -3), `sharp` 1.4 (2.0), `share` 0.8 and 0.45 (0.8 and 0.7), `bunch` 1.0 (0.6), `bunchM` 0.08 (0.06): fewer, longer, rounder folds, since take 38's many narrow ridges read as lumps with a spiky outline in the page's still. `folds.limp.overKnobM` 0.004, new: the cloth keeps that far clear of a joint's knob and of the bone under it.
+- Still wrong in the working look, by my eye beside S11: the jacket's fronts are stiff boards beside the ribs where S11's hang in soft folds; the collar bones are one straight bar; his skull is clean where S11's is stained; the hat's crown is a smooth dome.
+- To take any of it back: set the key as take 38 had it, or remove the new key; the code then draws as take 38 did.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 4 files new, 21 the same bytes (MEASURED). Of the four, only the skeleton's file is new by a change of shape. `cell-back-wall.glb`, `jamb-right-of-the-camera.glb` and `side-passage-wall-north.glb` have the same triangles and the same size as take 38's and other bytes: three bakes of this one commit gave other bytes for three or four of the stone files each time (MEASURED; cause UNKNOWN, not yet looked for). 25 files. The full set 294,648 triangles and 15,086,064 bytes, the smaller set 37,431 triangles and 2,284,328 bytes.
