@@ -1396,7 +1396,7 @@ describe('the courses of a wall of blocks', () => {
     once('  float sfWorn = 0.0;\n  float sfStained = 0.0;\n  if (uSfCourse.x > 0.0) {\n');
     once('    float sfToJoint = min(sfBed, min(mix(uSfCourse.y, sfUp.x, sfTurned.x), mix(uSfCourse.y, sfUp.y, sfTurned.y)));\n');
     once('    sfWorn = (1.0 - smoothstep(0.0, uSfWear.x, sfToJoint)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfWear.x));\n');
-    once('    sfStained = uSfWear.w * smoothstep(0.4, 0.7, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));\n');
+    once('    sfStained = uSfWear.w * smoothstep(0.42, 0.58, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));\n');
     once('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n');
     once('  sfHm -= uSfWear.y * sfWorn * sfWorn;\n');
     // Under the lichen and the moss, which lie over a stain; and the edge's fall is laid before the normal is bent.
