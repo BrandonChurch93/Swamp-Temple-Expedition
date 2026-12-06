@@ -63,7 +63,8 @@ def relief(u, v, P):
     t = clamp((0.22 - v) / 0.44); along_nose = 1.0 if -0.22 <= v <= 0.24 else (bell(v + 0.22, P.get('noseUnder01', 0.045)) if v < -0.22 else bell(v - 0.24, 0.05))
     nose = (0.05 + P['nose01'] * t ** 1.3) * bell(u, 0.055 + P['noseWide01'] * t) * along_nose + 0.07 * bell(a - 0.13, 0.06) * bell(v + 0.2, 0.05)
     cheek = P.get('cheek01', 0.05) * bell(a - 0.42, 0.2) * bell(v + 0.1, 0.2)
-    lips = P['lips01'] * (bell(u, 0.26) * bell(v + 0.43, 0.045) + bell(u, 0.22) * bell(v + 0.6, 0.05)) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)   # the lips, on a muzzle that carries them forward
+    LW = P.get('lipsWide', 1.0)   # take 29 (S09): how wide the lips are, as a share of what they were: S09's mouth is small and shut, hardly wider than the nose
+    lips = P['lips01'] * (bell(u, 0.26 * LW) * bell(v + 0.43, 0.045) + bell(u, 0.22 * LW) * bell(v + 0.6, 0.05)) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)   # the lips, on a muzzle that carries them forward
     mouth = bell(u, P['mouthWide01']) * bell(v + 0.515, P['mouthTall01']); chin = P['chin01'] * bell(u, 0.2) * bell(v + 0.78, 0.12)
     E = P.get('eyes')   # open eyes (T-I): the ball of the eye between two lids, a ring cut into it and the pupil sunk in its middle, in the place of the shut lid
     if E:
