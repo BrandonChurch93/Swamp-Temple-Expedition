@@ -1371,6 +1371,13 @@ MEASURED, the four alone on a scratch tree, 4:02:48 to 4:40:59 PM MT: built in 9
 - MEASURED: two bakes one after another give the same bytes in all 110 files; against the set before, three files of each set change; the hall's smaller set 194,067 triangles (198,411 before) of the 200,000 that `budgets.rough.triangles` allows. SEEN beside S07 in a scratch tree before the hand-in (`out/look/roots-roots.test-film-1360x765-fewer-thin-roots-before-the-webs-take47.jpg`): the fringe is a little more open and single roots show in it; the two columns stand as before, since they are the thick roots and the masses. A small gain, kept. What is left there: the columns are dark and close where S07's cords stand lit and apart (the light is the look's; the mass was asked for).
 - No file under `world/`, `sound/`, `config/`, `kit/` or `references/` was touched; no key was added to `config/showcase.json`; no row's word changed.
 
+## The gate's roots over the temple top, take 4: a buttress at the trunk, handed in (n3044: the gate's front first; Dec 6, 2026, 2:23 AM MT)
+
+- Why: SEEN by the builder at full size, the gate's top at `gate.test` beside S05, unmarked: the roots over the top left the trunk as thin, smooth, separate arms with the trunk's bare cone between them, where S05's stand together at the trunk as one heavy flared foot, ridged along their length.
+- Take 4: a buttress: each root is 0.22 m thicker where it leaves the trunk, and that is gone within 1.6 m along its way; and the cords along the roots cut deeper (0.32 to 0.46 of the radius; 0.2 to 0.32 before). No number is drawn for the buttress, so every root keeps its way and its end.
+- MEASURED: two bakes one after another give the same bytes in all 50 files; against the set before only `roots-over-the-temple-top.glb` (1,003,640 bytes, 26,112 triangles) and the tables differ. SEEN beside S05 in a scratch tree before the hand-in (`out/look/gate-gate.test-film-1360x765-top-roots-take4-buttress-at-the-trunk.jpg`): at the trunk the roots now stand thick and close, as a flared foot with ridges; the arms thin as before on their way to the tiers. A gain. What is left there, of my shapes: over the lintel's middle the trunk's cone still shows bare between the left roots and the right ones, where S05 has roots coming down the middle onto the lintel; the roots' skin is pale under `main`'s look (the look's row).
+- No file under `world/`, `sound/`, `config/`, `kit/` or `references/` was touched; no key was added to `config/showcase.json`; no row's word changed.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
