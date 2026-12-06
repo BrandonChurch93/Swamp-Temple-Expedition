@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:49 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:04 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:04 AM MT, Dec 6: my four green alone on the tip with the spider's eleventh take (`dd7054e2`) (the four have not run on this commit)
+
+- Green by my four #14, run alone on `dd7054e2bc2ccfc3630da7b369d5767a7191f5fc`, 8:38:28 to 9:04:05 AM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.75s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1478.22s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entry 163 and this one, and main's kit text of `606692d4`); the four have not run on it. `dd7054e2` holds the spider's eleventh take (`a7a7928e`: the coat's tone alone, a warm brown in the hall), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the tenth take and the alligator's take 31 of `e1972991`. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 2591 MB free after the four; I cleared the page builds the tests had written (1,371 MB): 3,958 MB free.
+- Next, worst first beside S08 (STATED): the spider's hair reads as fine straight strokes where S08's is a soft dense fuzz; a trial in scratch lays a shorter, denser, more bent under-hair beneath the long ones, judged beside S08 before anything is laid. The legs' pose waits for the lead's word.
 ## 8:49 AM MT, Dec 6: heartbeat: my four #14 run alone on the tip with the spider's eleventh take; my report for the limit of 8:55 AM is on the report branch (the four have not run on this commit)
 
 - My four #14 run alone on `dd7054e2bc2ccfc3630da7b369d5767a7191f5fc` since 8:38:28 AM MT (tsc exit 0 and build exit 0 so far); beside them I write text alone. Their printed ends come in the next entry.
