@@ -1706,6 +1706,15 @@ def build_wall_growth():
         rge = rng_for('wallGrowth:stout:ends:' + G['chain'][0] + G.get('seed', '')) if G.get('ends') else None                         # the gate's take 4: the thin ends a stout root parts into on the floor draw from a seed of their own
         over = G.get('floorOverM')                                                                                 # how far a root may run along the front past the chain's walls once it lies on the floor
         TT = G.get('taut'); lof, hif = (rows[-1][0] - rows[-1][4], rows[-1][0] + rows[-1][4]) if TT else (lo, hi)  # the gate's take 5: a taut root touches only the outer edge of each step and crosses the steps in one slant, fanning away from the door; on the floor it keeps to the lowest wall's length
+        CLG = G.get('cling')                                                                                       # the gate's take 36 (seen beside S05: the great root and its limbs, having left the jamb's face, hung free in the jamb's plane before the tiers, where S05's lie on the base tier's face): beside the chain, where a solid the shapes name (cling.on) stands further back, a root's points and its limbs' points on their way down move in onto that solid's face: by how far along they stand past its edge (cling.overM), from the top of the chain's last wall down to the solid's top by a power of the way (cling.power), and out again to where they stood over cling.footM above the solid's foot, so that the root keeps its foot on the floor; no number is drawn for it; the points on the floor stay; shapes without the key are made as before
+        if CLG: clg_c, clg_h2, clg_l, clg_t = frame_of(solids[CLG['on']]); clg_a = (clg_c[0] - O[0]) * Lw[0] + (clg_c[2] - O[2]) * Lw[2]; clg_out = (clg_c[0] - O[0]) * Tw[0] + (clg_c[2] - O[2]) * Tw[2] + clg_h2[2]; clg_top = clg_c[1] + clg_h2[1]; clg_bot = clg_c[1] - clg_h2[1]; clg_y0 = rows[-1][2]
+        def clung(q, r):
+            a = (q[0] - O[0]) * Lw[0] + (q[2] - O[2]) * Lw[2]; d = (q[0] - O[0]) * Tw[0] + (q[2] - O[2]) * Tw[2] - (clg_out + r * G['proud01'])
+            if d <= 0: return q
+            g = max(0.0, min(1.0, (a - (clg_a - clg_h2[0])) / CLG['overM'], ((clg_a + clg_h2[0]) - a) / CLG['overM']))
+            h = 1.0 if q[1] <= clg_top or clg_y0 <= clg_top else max(0.0, (clg_y0 - q[1]) / (clg_y0 - clg_top)) ** CLG['power']
+            f = max(0.0, min(1.0, (q[1] - clg_bot - r) / CLG['footM'])); f = f * f * (3 - 2 * f); w = g * h * f
+            return [q[0] - Tw[0] * d * w, q[1], q[2] - Tw[2] * d * w]
         for _ in range(G['count']):
             r0 = rgs.uniform(*G['radiusM']); a0 = rgs.uniform(lo + G['insideM'], hi - G['insideM']); sv = rgs.uniform(0, 1000); drift = rgs.uniform(-G['driftM'], G['driftM']); back = rgs.uniform(*G['fromBackM'])
             ground = min(rgs.uniform(*G['groundM']), far - rows[-1][1] - r0); turn = rgs.uniform(-G['groundTurnM'], G['groundTurnM'])
@@ -1759,6 +1768,8 @@ def build_wall_growth():
                 for _ in range(RD['passes'] // 2): E = sm(E)
                 for i in range(nw):                                                                                 # never lower and never farther in than the way it had: the stone lies down and in of every point of that way
                     out, y = max(S[i][0] + E[i][0], first[i][0]), max(S[i][1] + E[i][1], first[i][1]); pts[i] = [O[0] + Lw[0] * way[i][0] + Tw[0] * out, y, O[2] + Lw[2] * way[i][0] + Tw[2] * out]
+            if CLG:                                                                                                 # take 36: the root's own way down, onto the named solid's face
+                for i in range(next((i for i, w in enumerate(way) if w[3]), len(way))): pts[i] = clung(pts[i], radii[i])
             fp, fr = list(pts), list(radii)                                                                         # the root's whole way, before a smaller set thins its points: a limb that forks off follows it
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
             STOUT_STARTS.append((tuple(pts[0]), radii[0]))
@@ -1780,7 +1791,7 @@ def build_wall_growth():
                     ex = AWk['overM'] * t ** (min(AWk.get('power', 1.0), pwf) if rgb is not None else AWk.get('power', 1.0)) if AWk else 0.0; slo = way[i][4][0] - (ex if AWk and sgn < 0 else 0.0); shi = way[i][4][1] + (ex if AWk and sgn > 0 else 0.0)
                     a = max(slo + r, min(shi - r, way[i][0] + da)) if shi - slo > 2 * r else way[i][0]
                     d = (Vector(fp[min(i + 1, len(fp) - 1)]) - Vector(fp[max(i - 1, 0)])).normalized(); nf = offv - d * offv.dot(d); nf = nf.normalized() if nf.length > 1e-6 else Vector((0, 0, 0))   # off the stone, as the pressed ring has it: the thinner limb lies as close to the stone as the root it left
-                    q = Vector(fp[i]) + Vector((Lw[0], 0.0, Lw[2])) * (a - way[i][0]) - nf * (fr[i] - r) * G['proud01'] * min(1.0, t * 6); cp.append([q.x, q.y, q.z]); cr.append(r)
+                    q = Vector(fp[i]) + Vector((Lw[0], 0.0, Lw[2])) * (a - way[i][0]) - nf * (fr[i] - r) * G['proud01'] * min(1.0, t * 6); cp.append(clung([q.x, q.y, q.z], r) if CLG and not way[i][3] else [q.x, q.y, q.z]); cr.append(r)
                 if every > 1: keep = sorted(set(range(0, len(cp), every)) | {len(cp) - 1}); cp = [cp[i] for i in keep]; cr = [cr[i] for i in keep]
                 tube(sh_s, cp, cr, max(4, sides_for(max(cr)) if FK.get('sidesByRadius') else ss), G['tileM'], both=True, tone=False, knot=knf, flat={'off': offv, 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None); facts['stoutForks'] = facts.get('stoutForks', 0) + 1
             for _ in range(rge.randint(*G['ends']['count']) if rge is not None and len(lies) > 2 else 0):         # take 4: on the floor a stout root parts into thin ends that run on, spreading
