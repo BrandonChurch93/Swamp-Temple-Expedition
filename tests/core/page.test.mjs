@@ -2275,6 +2275,53 @@ describe('the world on the page', () => {
     await expect(page.evaluate((v) => window.showcase.still(v), view)).rejects.toThrow(/No floor lies under the place the still is taken from \(x 30, z 30\)/);
   });
 
+  test('a still beside no picture whose view names a folder\'s own unit shows that folder\'s things held up, where its drawing knows how, and its record says so; every other still and a frame of a take stay as they were', async () => {
+    const { CARRIED_WORD, CARRIED_AT, carriedBy, HOLDS_WORD, HELD_AT, OWN_VIEW } = await import('./small-world/small-world.ts');
+    const [view, other] = Object.keys(CONFIG.views);
+    const [unit] = Object.keys(CONFIG.units);
+    const drawn = async (query, views = [view, other, view]) => {
+      const { page } = await worldPage(query);
+      return page.evaluate(async ({ views, preset }) => {
+        const s = window.showcase;
+        const out = [];
+        for (const view of views) {
+          const record = await s.still(view);
+          out.push({ record, base64: s.pixels().base64 });
+        }
+        await s.loadTake({ preset, frames: 2, inputs: [] });
+        const record = await s.frame(0);
+        out.push({ record, base64: s.pixels().base64 });
+        return out;
+      }, { views, preset: START_PRESET });
+    };
+    // The small rig stands in for the hands' folder: it knows `heldUp`, and hands in the place of a light.
+    const rig = { [RIG_WORD.key]: RIG_WORD.untold, [CARRIED_WORD.key]: CARRIED_WORD.lit, [HOLDS_WORD]: '1' };
+    const [shown, others, again, frame] = await drawn({ ...rig, [OWN_VIEW]: view });
+    const [plain, othersPlain, , framePlain] = await drawn(rig);
+    // A page that is told of no view of the rig's own draws it as the state has it, and its record has no such field.
+    expect('heldUp' in plain.record).toBe(false);
+    expect(plain.record.carriedLight.at).toEqual(CARRIED_AT);
+    // In the still of its own view the rig's part is the one its drawing gives as held up: its box and its light are there, and the record names the slot, the unit and why.
+    expect(shown.record.heldUp).toEqual({ slots: [SMALL_RIG.slot], unit, why: expect.stringMatching(/held up into the walker's own view/) });
+    expect(shown.record.carriedLight).toEqual({ at: carriedBy(HELD_AT), from: expect.stringMatching(/held up into the walker's own view/) });
+    expect(plain.record.carriedLight.from).not.toMatch(/held up/);
+    expect(shown.base64).not.toBe(plain.base64);
+    expect(shown.record.tick).toBe(plain.record.tick);
+    // A rig that knows no `heldUp` is drawn as the state has it in its own view too: the same bytes, no field.
+    const { [HOLDS_WORD]: _, ...knowsNone } = rig;
+    const [unmoved] = await drawn({ ...knowsNone, [OWN_VIEW]: view }, [view]);
+    expect('heldUp' in unmoved.record).toBe(false);
+    expect(unmoved.record.carriedLight.at).toEqual(CARRIED_AT);
+    expect(unmoved.base64).toBe(plain.base64);
+    // The same still twice is the same bytes; every other view and the frames of a take are as they were, right after it too.
+    expect(again.base64).toBe(shown.base64);
+    expect(again.record.heldUp).toEqual(shown.record.heldUp);
+    expect(others.base64).toBe(othersPlain.base64);
+    expect('heldUp' in others.record).toBe(false);
+    expect(frame.base64).toBe(framePlain.base64);
+    expect('heldUp' in frame.record).toBe(false);
+  });
+
   test('the light the walker carries: a seam whose folders hand none in gives a picture without the field and asks its look as before; where a folder hands one in, the look is handed its place, from the state in a frame and in a still that holds the hands, and in a still that sits beside a picture on a walker standing at the camera\'s place in plan', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
