@@ -1295,3 +1295,7 @@ The four on `7b257b86` still runs alone (`tsc` 0 and the build 0, MEASURED; the 
 2. The two fallen heads at `preview` (the file the page draws at `film` too) with the faces' shade taken from the sky over them as they lie (the data's `browShadeAsItLies`), where it is taken from their own crown now: whether sockets, nose and mouth then read darker from the camera of `S04`.
 
 Each is laid for one still alone and taken out again; a take is kept only if it is nearer the picture, and then baked whole with its recipe and rows.
+
+### Dec 6, 12:42 AM MT: the four on `7b257b86`, green
+
+MEASURED, alone on this machine in a second clone, 12:09:03 to 12:42:25 AM MT, Dec 6, on `7b257b862eff7cdf4efc86adaffa3c2b7118bdb7` (the steps' fourth form; it holds `11b06dc3` and `main` at `5c790972`): `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,265 tests passed, 1 expected fail, 2 skipped); `npm run determinism` 0. The page's test that ended with its browser in the four on `11b06dc3` passed here inside the four. The commits after `7b257b86` are text alone and were not run by it.
