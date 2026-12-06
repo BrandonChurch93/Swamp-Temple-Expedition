@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:42 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:46 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:46 PM MT, Dec 5: slip 145; trial 27 seen beside picture 08: darker reads nearer, the thinner shin does not (the four have not run on this commit)
+
+- Slip 145: after a cut of my memory (about 11:43 PM MT) I went on before the reread: I wrote and pushed entry 113 (text alone), wrote one line of my state, and waited on the still of trial 27 that ran from before the cut. No edit in a tree, no mail, no picture opened, no bake, no four, nothing pushed that moves the take. The reread was done at 11:45 PM MT; no note newer than n3045 lies there.
+- Trial 27 (scratch, the bake tree alone, not committed), drawn in the fight at tick 512, film tier, from my scratch camera set back (not a judged view), beside picture 08 and beside the pushed tip's pair, unmarked. STATED by my own eye: the darker tone stands nearer picture 08's dark animal against the lit end of the hall, but it goes too far: the fore body and the thighs lose their hair's drawing and read as one black shape, where picture 08 keeps a warm brown with lit hairs at the edges. The thinner shin and foot read further from picture 08, whose legs are stout and thick with hair down to the foot. So: the shin and the foot go back to trial 26's, and the tone goes to the middle between trial 26's and trial 27's.
+- Its three largest gaps as before: the carriage of the body (the fore body low and seen from above, where picture 08's is raised toward the camera with its jaws in sight), the light and the webs of the hall (the look's and the scenes'), the legs' hair (short and close, where picture 08's legs carry a long loose coat).
+- Next, in scratch: trial 28: the middle tone, trial 26's shin and foot, longer hairs on the legs. A body's file alone; the near tests and the take's sum on both trees are measured before any lay.
 ## 11:42 PM MT, Dec 5: the pushed tip seen beside picture 08; trial 27 in scratch: a darker tone, a thinner shin and foot (the four have not run on this commit)
 
 - The pushed tip (`b4d6c431`, green by its four, entry 112) drawn in the fight at tick 512, film tier, from the walker's eyes and from my scratch camera set back (not a judged view), each beside picture 08, unmarked; they go to the report branch as `p1.jpg` and `p2.jpg` with my report of 12:55 AM MT.
