@@ -1353,3 +1353,9 @@ These read against each other: the lead's two words for more and thinner roots (
 ### Dec 6, 1:53 AM MT: the four on `95340a18` (the risers' row): GREEN
 
 MEASURED alone on this machine, nothing beside it, 1:19:33 to 1:53:09 AM MT, Dec 6, on `95340a188b7d82795a6da56e073db0e15ef802d7` with a clean tree: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,266 passed, 1 expected fail, 2 skipped; 1,957 s); `npm run determinism` 0 (9 draws in 4 fresh browser processes, every frame the same bytes). That head holds `main` at `2b734d85`; since then `main` moved to `52f959d3` in `kit/PROGRESS.md` and `kit/CLOCK.json` alone (MEASURED by git), merged in after it. The commits after `95340a18` are text alone and were not run by the four.
+
+### Dec 6, 2:07 AM MT: the near left head's roots, forks on the plinth one deep, a scratch take: no gain, not kept
+
+The near left head baked at `film` with the fifth number of `rootFoot` at 1 where the data has 3 (649 s on this machine, MEASURED: the first time the sample head was baked here; 103 lines of root), laid for one still from the camera of `S04` (2:06 AM MT, Dec 6) and taken out again. Held beside the frame of 1:18 AM MT and beside `S04`, unmarked (STATED by eye): the pale curtain over the plinth's side stands as before, and the plinth's front has rather more thin strands than fewer, since the draws fall otherwise. The curtain is not the forks of forks: it is the many roots that come down the head's side, each forked once at the plinth's edge. No gain; nothing of it is kept. My recommendation of ask 8 (forks one deep) is withdrawn by this.
+
+A second scratch take runs since 2:07 AM MT, alone: no fork on the plinth at all and each root as thick at its end as on the head (the second and fourth numbers of `rootFoot`). It goes against the letter of n2150, point 4(c), so it is shown as a pair alone and the pushed head keeps the net.
