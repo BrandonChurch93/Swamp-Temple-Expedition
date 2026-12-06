@@ -108,6 +108,8 @@ const bytesOf = (w: Walk, thing: BuiltThing): Buffer => readFileSync(resolve(ROO
 /** The size of a PNG, from its first chunk. */
 const pngSize = (bytes: Buffer): [number, number] => [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
 const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+/** Whether a PNG holds one grey channel and nothing else (the kind of colour its header names: 0). */
+const pngGrey = (bytes: Buffer): boolean => bytes.readUInt8(25) === 0;
 
 /** The eight corners of a file's box, turned and placed by a pose. */
 function cornersAt(thing: BuiltThing, pose: Pose): Vec3[] {
@@ -212,7 +214,9 @@ describe('the built things the hands hold', () => {
     // lantern's sheet in `maps`) is of the record as well. The hands' own files are ./rig.test.ts's.
     const byFile = ((table as unknown as { mapsByFile?: Record<string, Record<string, { colour?: string }>> }).mapsByFile ?? {});
     const ofFiles = Object.values(byFile).flatMap((own) => Object.entries(own)).filter(([name, row]) => name !== skin && row.colour !== undefined && row.colour !== sheetsOf(table, name)?.colour).map(([, row]) => row.colour);
-    expect(Object.keys(tools.sheets).sort()).toEqual([...[...ofThings, ...ofPlain].map((name) => sheetsOf(table, name)?.colour), ...ofFiles].sort());
+    // A plain thing's height sheet, where its row names one, is of the record too.
+    const ofHeights = ofPlain.map((name) => sheetsOf(table, name)?.height ?? null).filter((name): name is string => name !== null);
+    expect(Object.keys(tools.sheets).sort()).toEqual([...[...ofThings, ...ofPlain].map((name) => sheetsOf(table, name)?.colour), ...ofFiles, ...ofHeights].sort());
     // What the look does with a name it does not know: no surface is made, and the name is said. So no file of the hands may wear one.
     const strange = `${[...worn][0]}-of-no-look`;
     expect(known).not.toContain(strange);
@@ -513,8 +517,21 @@ describe('the built things the hands hold', () => {
         const own = sheetsOf(table, material, path);
         if (own === null) continue;
         expect(own.colour, `${tool.id}: ${material}`).not.toBeNull();
-        expect([own.normal, own.height, own.alpha], `${tool.id}: ${material}`).toEqual([null, null, false]);
+        expect([own.normal, own.alpha], `${tool.id}: ${material}`).toEqual([null, false]);
         expect(sheetsOf(table, material)?.colour, `${tool.id}: ${material}`).toBe(own.colour);
+        // A height sheet of its own beside the colour, where the bake made one (a stone's grain and pits, which the
+        // page bends the light by: src/world/maps.ts): the same under the material's name, a square picture of the
+        // row's size with one grey channel, in the record, and no other sheet's file.
+        expect(sheetsOf(table, material)?.height ?? null, `${tool.id}: ${material}`).toBe(own.height);
+        if (own.height !== null) {
+          const high = readFileSync(resolve(folder, own.height));
+          expect([...high.subarray(0, PNG.length)], `${tool.id}: ${material}`).toEqual(PNG);
+          expect(pngSize(high), `${tool.id}: ${material}`).toEqual([(table.maps as Record<string, { sizePx: number }>)[material].sizePx, (table.maps as Record<string, { sizePx: number }>)[material].sizePx]);
+          expect(pngGrey(high), `${tool.id}: ${material}`).toBe(true);
+          expect(Object.keys(tools.sheets), `${tool.id}: ${material}`).toContain(own.height);
+          expect(own.height, `${tool.id}: ${material}`).not.toBe(own.colour);
+          expect(high.length, `${tool.id}: ${material}`).toBe(tools.sheets[own.height].bytes);
+        }
         const row = (table.maps as Record<string, { sizePx: number; of?: string }>)[material];
         expect(row.of, `${tool.id}: ${material}`).toBe(tool.id);
         const picture = readFileSync(resolve(folder, own.colour as string));
