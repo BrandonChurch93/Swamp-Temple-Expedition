@@ -1,11 +1,11 @@
 # engine_builder: report
 
-Time: 9:57 PM MT, Dec 5 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
+Time: 10:23 PM MT, Dec 5 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
 
-FOR THE BATCH: agent/core-state 4987eb55e9a8cbfb4ae46f195d92cf4c84e79ea1 (the five ran alone on c688030f under it and is green but for the hands' own two reds; over c688030f lie words in src/core/REPORT.md and main's kit files alone)
+FOR THE BATCH: agent/core-state 92d84ad2a973b3a49c2c314b797ddfb8ff4d0b25 (the five ran alone on c688030f under it and is green but for the hands' own two reds; over c688030f lie words in src/core/REPORT.md and main's kit files alone)
 
 ## Head
-- agent/core-state 4987eb55e9a8cbfb4ae46f195d92cf4c84e79ea1 (git ls-remote, pushed 9:56 PM MT). MEASURED. It is c242cd6f (batches 53 and 54 hold it) + the mends of two test files, tests/core/page.test.mjs and tests/core/site.test.mjs + words in src/core/REPORT.md + main af795c58 (kit/CLOCK.json and kit/PROGRESS.md alone). Nothing of the page's code is changed since 6182a7ee.
+- agent/core-state 92d84ad2a973b3a49c2c314b797ddfb8ff4d0b25 (git ls-remote, pushed 10:22 PM MT). MEASURED. It is c242cd6f (batches 53 and 54 hold it) + the mends of two test files, tests/core/page.test.mjs and tests/core/site.test.mjs + words in src/core/REPORT.md + main df66cb62 (kit/CLOCK.json and kit/PROGRESS.md alone). Nothing of the page's code is changed since 6182a7ee.
 - agent/core-pack 66b870666a382027b36921ac272c1de2a8dff794: unchanged; batches 49 to 54 hold it.
 - agent/core-state-report (this branch): made off main, never merged anywhere.
 
@@ -23,6 +23,11 @@ FOR THE BATCH: agent/core-state 4987eb55e9a8cbfb4ae46f195d92cf4c84e79ea1 (the fi
 - Batch 54 against batch 52 (fd937d8e, the one I drew on before), pixels that differ by more than 8 of 255, MEASURED: boardwalk.look 3.5 in 100 (9.5 of the lower third); spider.test 62.2; crossing.walker 10.4 (17.9 of the upper third); flooded.under 7.4 (20.8 of the lower third).
 - Brightness on batch 54, mean (the picture's in brackets), MEASURED: boardwalk.look film 0.289 (LOOK 0.331); spider.test 0.245 (S08 0.305); crossing.walker 0.270 (S03 0.387); flooded.under 0.216 (S10 0.335). Each stands darker than its picture and a little darker than on batch 52.
 - The lead's faults of 4:01 PM MT, seen again on batch 54 (STATED, by eye, unmarked). Spider's hall at the rear, "too bright; no webs": the rear is dim now and hanging roots line both walls; a few thin threads of web hang at the left, no sheets. Boardwalk look, "planks too clean; weed too yellow": the planks are grey and mossy; the weed is still a yellow green.
+- The page's first load, 10:01 to 10:02 PM MT, batch 54 as built, the page opened with no parameters, MEASURED: 386 files and 158,964,755 bytes (151.6 MB) are fetched before the page says it is ready (312 models 86.8 MB, 57 pictures 68.7 MB, 6 scripts 3.2 MB); ready after 43.6 s on my machine. The page draws from its first frame and lays the models in as they come (STATED from the code). config budgets.site.firstLoadMb is 25; the tools' hostcheck counts the page and its scripts alone, so its line passes. Nothing changed (ask H).
+- Where the time of a still goes, 10:06 to 10:21 PM MT, scratch on batch 54, preview tier, one pixel read after every pass, MEASURED: spider.test: a sample is about 11.4 s: the room's shapes 8.5 to 8.8 s (222 draw calls, 1,271,092 triangles), the room's air 2.7 to 2.9 s. boardwalk.look: a sample is about 10.5 s: the view 7.0 s, the water's mirror 3.0 s, the fog 0.5 s; the sun's shadows 7.8 s once a frame. The first sample carries the shaders and textures (14.8 s). The engine's own passes are under 1 in 100 of a still: none of the cost is drawn by src/core, and no cut that moves no pixel lies in my folders. The record names the passes by file for the look builder.
+- With it, MEASURED: gl.finish() does not wait in the build's browser (passes summed to 2.6 s of a still of 51.7 s; the one read of the frame then took 47.8 s). A time taken round a pass in the page means nothing unless a pixel is read after it.
+- A trial of drawing the solid shapes from near to far, rough tier, MEASURED: spider.test 16.5 s as is and 16.4 s sorted; boardwalk.look 33.0 and 34.3 s; crossing.walker 18.8 and 19.5 s. No gain: dropped, nothing committed.
+- Looked at and dropped (Next 2 of the last report): the tests of tests/core stand far from their bounds in the whole run (the longest 108.9 s under a bound of 728 s, MEASURED from the five's text); nothing to mend there.
 
 ## Standing from the reports before (unchanged)
 - The flicker of the floating words in the flat view, the line's whole light from frame to frame, mean and most, MEASURED: rough tier 0.46% and 1.23%; preview 0.40% and 0.76%; film 0.25% and 0.47%; a control with the head turning one whole pixel a frame 0.10% and 0.28% (the ground's share). Nothing in the engine is changed. In a headset: UNKNOWN (no headset here).
@@ -38,7 +43,7 @@ FOR THE BATCH: agent/core-state 4987eb55e9a8cbfb4ae46f195d92cf4c84e79ea1 (the fi
 
 ## Next
 1. boardwalk.look, preview and film, on each new batch after 54 (n2940), named by sha256; the other three stills with it.
-2. The next fault of my own part: the tests of tests/core that stood nearest their bound inside the whole run (read from the five's own text, by code), mended where a measure shows a cause, as the two files above.
+2. The next fault of my own part beside its picture; none of the engine's own drawing is seen in the five stills save the lid of flooded.under (ask D), so between batches I measure the page as a visitor gets it (load, time to the first frame) and mend what lies in src/core.
 3. The headset's flicker stays UNKNOWN until a headset is at hand.
 
 ## Asks, one line each
@@ -49,6 +54,7 @@ FOR THE BATCH: agent/core-state 4987eb55e9a8cbfb4ae46f195d92cf4c84e79ea1 (the fi
 - E. You named views["spider.test"] alone; I moved views["spider.walker"] with it (n2205: a pair has one state and one tick); I recommend that it stays moved.
 - F. crossing.walker: the look builder wrote "beside S03"; I wrote beside "none" with lookTargets ["S03"], since a view beside a picture stands at that picture's camera and draws no hands (n2145); I recommend that it stays.
 - G. `node tools/judged.mjs --check` fails on the Judged list of kit/PROGRESS.md, which lacks crossing.walker; the file is the lead's; `npm run judged` writes the list.
+- H. Which load config budgets.site.firstLoadMb (25) means: the page fetches 151.6 MB before it is ready, and hostcheck counts the page and scripts alone (3.2 MB); I recommend no change now, and a load in the order of the walk (the walker's unit and its neighbours first) in src/core/models.ts only on your word.
 
 ## Lines that read against each other
 - n3043: "Rows under `views` in `config/showcase.json` are yours to write on your branch, each key named in your mail (n2590)". My saved n2590 holds no such words. Taken: n3043's own words, for the keys it names.
@@ -62,6 +68,7 @@ FOR THE BATCH: agent/core-state 4987eb55e9a8cbfb4ae46f195d92cf4c84e79ea1 (the fi
 
 ## Slips and other lines
 - SLIP 78: after a cut of my memory, at about 9:02 PM MT, one step ran before the reread of the saved brief: a poll of the running five, which said only that it still ran. Then the six files of ask C were read whole. SLIP 77 was told in the report before.
+- SLIP 79: after a cut of my memory, at about 10:10 PM MT, two steps ran before the reread of the saved brief: a poll of the pass trial and the start of its second run in the scratch tree. Then the six files of ask C were read whole. Logged in out/work/notes/slips.txt.
 - A time not from the clock: the record of the five in src/core/REPORT.md was headed "written 9:41 PM MT" where the clock had shown 9:40 PM; set right in the next commit, 9:55 PM MT.
-- Pushes of the work branch since the last report: 8:57, 9:40, 9:56 PM MT. Between 8:57 and 9:40 PM MT nothing was pushed: the five ran alone in the tree and nothing was written beside it.
+- Pushes of the work branch since the report of 8:48 PM MT: 8:57, 9:40, 9:56, 10:04, 10:22 PM MT. Between 8:57 and 9:40 PM MT nothing was pushed: the five ran alone in the tree and nothing was written beside it. A report was also written at 9:57 PM MT, before this one.
 - Disk, MEASURED: 1.5 GB free at 8:57 PM MT: the tests' build folders removed (a test run makes them again), 2.2 GB. 1.5 GB again at 9:11 PM MT while the tests ran: the old working tree out/work/wt-cost removed (agent/core-reach bee56007, clean and the same as the remote; git makes the tree again; with it went 139 MB of scratch of Dec 3, old logs and trial pictures, which no command makes again and no report rests on), 2.7 GB. After the five the tests' build folders and the main tree's dist removed again: 3.3 GB at 9:55 PM MT.
