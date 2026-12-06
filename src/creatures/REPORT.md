@@ -1,9 +1,13 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:52 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:58 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:58 AM MT, Dec 6: heartbeat: my four still run on `31a51f3a` (the four have not run on this commit); slip 179
+
+- My four #16 run alone on `31a51f3a3e8b60b49584c944fcd7934d526fe361` since 10:51:49 AM; tsc exit 0 and build exit 0; the tests had not ended as I write. Their ends stand in the next entry. Beside them only reading and text.
+- Slip 179 (mine, about 10:53 AM MT): after a cut of my memory I went on before the reread that my brief puts first: one read of the bake's own table of the spider with a search of its script, one read of my last report's text with a listing, and three polls of my running four, which still ran. No edit, no commit, no push, no mail, no fetch, no picture viewed. The reread was done at 10:57 AM (the brief's sum as it must be; no note of the lead after n3045). It stands in my state file and goes into the report of 12:55 PM.
 ## 10:52 AM MT, Dec 6: the spider's thirteenth take laid: the body's hair follows the skin, closer guard hairs, the feelers beside the jaws (the four run on its commit now)
 
 - Laid as a commit of its own that one revert takes back (the lead's note n3045, point 2, by my own recommendation): `9a51b9b8`, with main merged after it as `31a51f3a`. The bake: `a4400c8e` of the bake branch, never merged. It is trials 36a to 36c of the entries before this one, as one take.
