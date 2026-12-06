@@ -11,7 +11,7 @@ import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { LEAST_DISTANCE_CHUNK } from '../../src/core/models.ts';
 import { readLook } from '../../src/world/look.ts';
 import { OutsideLook, standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, courseJointAt, coursesOf, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, stainUnder, waterHue, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines, roomLines, roomSoftAt, roomSoftOf, sideLines, sidePlacesOf, sideShareAt, sunMirrorChunk, wetSunMirror, SUN_MIRROR_FROM, SUN_MIRROR_TO } from '../../src/world/surfaces.ts';
+import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, courseJointAt, courseWearAt, coursesOf, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, stainUnder, waterHue, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines, roomLines, roomSoftAt, roomSoftOf, sideLines, sidePlacesOf, sideShareAt, sunMirrorChunk, wetSunMirror, SUN_MIRROR_FROM, SUN_MIRROR_TO } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -1227,7 +1227,7 @@ describe('the courses of a wall of blocks', () => {
   // the look file by the quality team's own recommendation, surfaces.coursesByName. The plank's seam is laid across the
   // surface's normal and swirled into a moire on the carved walls (rough stills of 1:41 PM and 10:40 PM MT, Dec 5,
   // 2026); these joints are laid by the place in the world alone.
-  type CourseRow = { courseM: number; courseMNote: string; blockM: number; blockMNote: string; jointM: number; jointMNote: string; jointMoss: number; jointMossNote: string };
+  type CourseRow = { courseM: number; courseMNote: string; blockM: number; blockMNote: string; jointM: number; jointMNote: string; jointMoss: number; jointMossNote: string; wearM: number; wearMNote: string; wearDeepM: number; wearDeepMNote: string; wearDark01: number; wearDark01Note: string; stain01: number; stain01Note: string; stainM: [number, number]; stainMNote: string };
   const file = read(config.look.file).surfaces.coursesByName as Record<string, CourseRow | string>;
   const rows = Object.keys(file).filter((k) => k !== 'note');
   const compile = (m: THREE.MeshStandardMaterial) => {
@@ -1257,8 +1257,8 @@ describe('the courses of a wall of blocks', () => {
       const own = look.surfaces.byName[name].moss01;
       expect(0.5 + own - 1 + row.jointMoss, name).toBeGreaterThanOrEqual(look.surfaces.mossEdge);
       expect(0.5 + own - 1, name).toBeLessThan(look.surfaces.mossEdge);
-      for (const key of ['courseM', 'blockM', 'jointM', 'jointMoss'] as const) expect(row[`${key}Note`], `${name} ${key}`).toContain('The build\'s starting number');
-      expect(coursesOf(look, name)).toEqual({ courseM: row.courseM, blockM: row.blockM, jointM: row.jointM, jointMoss: row.jointMoss });
+      for (const key of ['courseM', 'blockM', 'jointM', 'jointMoss', 'wearM', 'wearDeepM', 'wearDark01', 'stain01', 'stainM'] as const) expect(row[`${key}Note`], `${name} ${key}`).toContain('The build\'s starting number');
+      expect(coursesOf(look, name)).toEqual({ courseM: row.courseM, blockM: row.blockM, jointM: row.jointM, jointMoss: row.jointMoss, wearM: row.wearM, wearDeepM: row.wearDeepM, wearDark01: row.wearDark01, stain01: row.stain01, stainM: row.stainM });
     }
     for (const name of names) if (!rows.includes(name)) expect(coursesOf(look, name), name).toBeNull();
     expect(coursesOf(look, null)).toBeNull();
@@ -1341,6 +1341,81 @@ describe('the courses of a wall of blocks', () => {
     expect(broken((r) => { r[first].jointM = 0; })).toThrow(/jointM/);
     expect(broken((r) => { r[first].jointM = r[first].courseM / 3; })).toThrow(/jointM/);
     expect(broken((r) => { r[first].jointMoss = -0.1; })).toThrow(/jointMoss/);
+    expect(broken(() => {})).not.toThrow();
+  });
+
+  it('wears each block round and darker toward the joints it shows and stains its face with what runs down the wall, by the row\'s own numbers: S06, S08 and S12 have rough, dark, stained blocks where a film still of 11:11 PM MT, Dec 5 showed smooth pale faces between the joints', () => {
+    for (const name of rows) {
+      const row = file[name] as CourseRow;
+      // The worn edge starts at the joint and leaves the block a face: at most a quarter of the course from each bed.
+      expect(row.wearM, name).toBeGreaterThanOrEqual(row.jointM);
+      expect(row.wearM * 4, name).toBeLessThanOrEqual(row.courseM);
+      // It falls away, and no steeper than one in two; it is darker, and never black.
+      expect(row.wearDeepM, name).toBeGreaterThan(0);
+      expect(row.wearDeepM * 2, name).toBeLessThanOrEqual(row.wearM);
+      expect(row.wearDark01, name).toBeGreaterThan(0);
+      expect(row.wearDark01, name).toBeLessThanOrEqual(0.7);
+      // Stains: they darken a face by a third at least and never to black; far longer down the wall than across, and narrower than half a block.
+      expect(row.stain01, name).toBeGreaterThanOrEqual(0.3);
+      expect(row.stain01, name).toBeLessThanOrEqual(0.8);
+      expect(row.stainM[1], name).toBeGreaterThanOrEqual(4 * row.stainM[0]);
+      expect(row.stainM[0] * 2, name).toBeLessThanOrEqual(row.blockM);
+    }
+    const row = look.surfaces.coursesByName['log-run-wall-stone'];
+    const { courseM, blockM, wearM } = row;
+    const toX: [number, number, number] = [1, 0, 0];
+    const toZ: [number, number, number] = [0, 0, 1];
+    const mid = 0.5 * blockM;
+    // Whole at a bed's middle, half way at half the wear, gone at the wear's reach and on the face.
+    expect(courseWearAt([1.55, 3 * courseM, mid], toX, row, 0)).toBe(1);
+    expect(courseWearAt([1.55, 3 * courseM + 0.5 * wearM, mid], toX, row, 0)).toBeCloseTo(0.5, 12);
+    expect(courseWearAt([1.55, 3 * courseM + wearM, mid], toX, row, 0)).toBe(0);
+    expect(courseWearAt([1.55, 3.5 * courseM, mid], toX, row, 0)).toBe(0);
+    // Wider than the joint's own dark: where the joint has gone, the wear still stands.
+    expect(courseJointAt([1.55, 3 * courseM + row.jointM, mid], toX, row, 0)).toBe(0);
+    expect(courseWearAt([1.55, 3 * courseM + row.jointM, mid], toX, row, 0)).toBeGreaterThan(0.5);
+    // At the upright joints a face shows, slid with the course, and at none it does not show.
+    expect(courseWearAt([1.55, 3.5 * courseM, 4 * blockM], toX, row, 0)).toBe(1);
+    expect(courseWearAt([4 * blockM, 3.5 * courseM, mid], toZ, row, 0)).toBe(1);
+    expect(courseWearAt([4 * blockM, 3.5 * courseM, mid], toX, row, 0)).toBe(0);
+    expect(courseWearAt([1.55, 3.5 * courseM, 4 * blockM], toX, row, 0.5)).toBe(0);
+    expect(courseWearAt([1.55, 3.5 * courseM, 3.5 * blockM], toX, row, 0.5)).toBe(1);
+    // A face that looks up or down has no worn edge.
+    for (const up of [[0, 1, 0], [0, -1, 0]] as [number, number, number][]) expect(courseWearAt([1.55, 3 * courseM, mid], up, row, 0)).toBe(0);
+    // The shader: the row's numbers, and nothing on a surface with no row.
+    for (const name of names) {
+      const u = compile(surfaceMaterial(name, look, facts, 'attribute')).uniforms;
+      const wear = u.uSfWear.value as THREE.Vector4;
+      const stain = u.uSfStain.value as THREE.Vector2;
+      const own = coursesOf(look, name);
+      if (own) expect([wear.x, wear.y, wear.z, wear.w, stain.x, stain.y], name).toEqual([own.wearM, own.wearDeepM, own.wearDark01, own.stain01, ...own.stainM]);
+      else expect([wear.y, wear.z, wear.w], name).toEqual([0, 0, 0]);
+    }
+    const source = readFileSync(resolve(root, 'src/world/surfaces.ts'), 'utf8');
+    const once = (line: string) => expect(source.split(line), line).toHaveLength(2);
+    once('  float sfWorn = 0.0;\n  float sfStained = 0.0;\n  if (uSfCourse.x > 0.0) {\n');
+    once('    float sfToJoint = min(sfBed, min(mix(uSfCourse.y, sfUp.x, sfTurned.x), mix(uSfCourse.y, sfUp.y, sfTurned.y)));\n');
+    once('    sfWorn = (1.0 - smoothstep(0.0, uSfWear.x, sfToJoint)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfWear.x));\n');
+    once('    sfStained = uSfWear.w * smoothstep(0.4, 0.7, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));\n');
+    once('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n');
+    once('  sfHm -= uSfWear.y * sfWorn * sfWorn;\n');
+    // Under the lichen and the moss, which lie over a stain; and the edge's fall is laid before the normal is bent.
+    expect(source.indexOf('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n')).toBeLessThan(source.indexOf('  float sfLichen = '));
+    expect(source.indexOf('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n')).toBeGreaterThan(source.indexOf('  sfAlbedo = mix(sfAlbedo, uSfDark * 0.5, sfSeam);\n'));
+    expect(source.indexOf('  sfHm -= uSfWear.y * sfWorn * sfWorn;\n')).toBeLessThan(source.indexOf('  normal = sfBump('));
+    // The look file's reader refuses a wear narrower than the joint or wider than half the course, an edge that rises or is deeper than wide, a share out of 0 to 1 and a stain of no size.
+    const broken = (change: (r: CourseRow) => void) => {
+      const o = read(config.look.file);
+      change(o.surfaces.coursesByName['log-run-wall-stone']);
+      return () => readLook(o, config.look.lightGroups, areaIds);
+    };
+    expect(broken((r) => { r.wearM = r.jointM / 2; })).toThrow(/wearM/);
+    expect(broken((r) => { r.wearM = r.courseM; })).toThrow(/wearM/);
+    expect(broken((r) => { r.wearDeepM = -0.01; })).toThrow(/wearDeepM/);
+    expect(broken((r) => { r.wearDeepM = 2 * r.wearM; })).toThrow(/wearDeepM/);
+    expect(broken((r) => { r.wearDark01 = 1.2; })).toThrow(/wearDark01/);
+    expect(broken((r) => { r.stain01 = -0.1; })).toThrow(/stain01/);
+    expect(broken((r) => { r.stainM = [0, 1]; })).toThrow(/stainM/);
     expect(broken(() => {})).not.toThrow();
   });
 });

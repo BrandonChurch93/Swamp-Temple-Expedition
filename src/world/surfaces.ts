@@ -308,6 +308,8 @@ uniform vec3 uSfMossEdge;
 uniform vec4 uSfWet;
 uniform vec4 uSfTone;
 uniform vec4 uSfCourse;
+uniform vec4 uSfWear;
+uniform vec2 uSfStain;
 uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
 uniform float uSfWetOwn;
@@ -423,6 +425,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   // those across z; a face that looks up or down shows none), so over carved stone, where the normal turns from pixel
   // to pixel, a joint may fade but never moves: no swirl (the plank's seam above is laid across the normal and swirled there).
   float sfJoint = 0.0;
+  float sfWorn = 0.0;
+  float sfStained = 0.0;
   if (uSfCourse.x > 0.0) {
     float sfCy = sfC.y / uSfCourse.x;
     float sfRow = floor(sfCy);
@@ -435,6 +439,11 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     sfJoint = max(1.0 - smoothstep(0.0, uSfCourse.z, sfBed), max(sfUpJoint.x, sfUpJoint.y)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfCourse.z));
     sfSeam = sfJoint;
     sfPlank = sfHash(vec3(sfRow, abs(sfN.x) >= abs(sfN.z) ? floor(sfCu.x) : floor(sfCu.y), 7.0));
+    // The block's own face (courseWearAt is the same in numbers): worn round toward the joints it shows, and stained
+    // by what runs down the wall: streaks far longer down than across, laid by the world's place as the joints are.
+    float sfToJoint = min(sfBed, min(mix(uSfCourse.y, sfUp.x, sfTurned.x), mix(uSfCourse.y, sfUp.y, sfTurned.y)));
+    sfWorn = (1.0 - smoothstep(0.0, uSfWear.x, sfToJoint)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfWear.x));
+    sfStained = uSfWear.w * smoothstep(0.4, 0.7, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));
   }
   vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
   #ifdef LOOK_FLOW
@@ -492,6 +501,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     // water's own colour shows again, by the share the furrows have in the grain (tornTintShare).
     sfAlbedo = mix(sfAlbedo, sfBare, clamp(vLookTint, 0.0, 1.0) * (1.0 - sfFurrow) * uSfGrain.z);
   #endif
+  // A block of a wall is darker toward its worn edge and under its stains (surfaces.coursesByName); lichen and moss lie over both.
+  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
   // the share of the surface they cover, so that a stone keeps its pale tone far off.
@@ -520,6 +531,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   sfWetGloss = sfWet * (1.0 - sfMoss) * uSfWetOwn;
   // The small relief: the height, bent into the normal, and let go where a pixel is wider than the grain.
   float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.04, 0.3, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
+  // The block's edge falls away round toward the joint, by the row's depth.
+  sfHm -= uSfWear.y * sfWorn * sfWorn;
   #if defined(USE_NORMALMAP) || defined(USE_BUMPMAP)
     // The maker's sheet has bent the normal already: the look's own made relief stays out, but for the moss that lies over it.
     sfHm *= sfMoss;
@@ -630,7 +643,7 @@ export const coatLines: { readonly soft: string; readonly sheen: string } = { so
 export const coatOf = (look: LookNumbers, name: string | null): { sheen: number; soft01: number } | null => (name !== null && Object.hasOwn(look.surfaces.coatByName, name) ? look.surfaces.coatByName[name] : null);
 
 /** The courses of a wall of blocks for a surface: the look file's row for its name (`surfaces.coursesByName`), and null where it has no row. */
-export const coursesOf = (look: LookNumbers, name: string | null): { courseM: number; blockM: number; jointM: number; jointMoss: number } | null => (name !== null && Object.hasOwn(look.surfaces.coursesByName, name) ? look.surfaces.coursesByName[name] : null);
+export const coursesOf = (look: LookNumbers, name: string | null): { courseM: number; blockM: number; jointM: number; jointMoss: number; wearM: number; wearDeepM: number; wearDark01: number; stain01: number; stainM: readonly [number, number] } | null => (name !== null && Object.hasOwn(look.surfaces.coursesByName, name) ? look.surfaces.coursesByName[name] : null);
 
 /**
  * The joint between blocks at a place of a wall, 0 (the block's face) to 1 (the middle of a joint): the shader's own
@@ -649,6 +662,23 @@ export function courseJointAt(place: readonly [number, number, number], normal: 
   const upright = 1 - step(0.5, 0.8, Math.abs(normal[1]));
   const joint = (d: number): number => 1 - step(0, row.jointM, d);
   return Math.max(joint(bed), joint(up[0]) * turned[0], joint(up[1]) * turned[1]) * upright;
+}
+
+/**
+ * How far a block's face is worn at a place of a wall, 0 (the face, a wear's reach or more from every joint it shows)
+ * to 1 (the middle of a joint): the shader's own lines in numbers, for a pixel far narrower than the wear. The edge is
+ * darker by `wearDark01` times this, and falls away by `wearDeepM` times its square.
+ */
+export function courseWearAt(place: readonly [number, number, number], normal: readonly [number, number, number], row: { courseM: number; blockM: number; wearM: number }, slide01: number): number {
+  const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const fract = (x: number): number => x - Math.floor(x);
+  const near = (x: number): number => Math.min(fract(x), 1 - fract(x));
+  const bed = near(place[1] / row.courseM) * row.courseM;
+  const up = [near(place[2] / row.blockM + slide01) * row.blockM, near(place[0] / row.blockM + slide01) * row.blockM];
+  const turned = [step(0.55, 0.8, Math.abs(normal[0])), step(0.55, 0.8, Math.abs(normal[2]))];
+  const upright = 1 - step(0.5, 0.8, Math.abs(normal[1]));
+  const toJoint = Math.min(bed, row.blockM + (up[0] - row.blockM) * turned[0], row.blockM + (up[1] - row.blockM) * turned[1]);
+  return (1 - step(0, row.wearM, toJoint)) * upright;
 }
 
 /**
@@ -1060,6 +1090,8 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
     uSfCourse: { value: new THREE.Vector4(coursesOf(look, name)?.courseM ?? 0, coursesOf(look, name)?.blockM ?? 1, coursesOf(look, name)?.jointM ?? 1, coursesOf(look, name)?.jointMoss ?? 0) },
+    uSfWear: { value: new THREE.Vector4(coursesOf(look, name)?.wearM ?? 1, coursesOf(look, name)?.wearDeepM ?? 0, coursesOf(look, name)?.wearDark01 ?? 0, coursesOf(look, name)?.stain01 ?? 0) },
+    uSfStain: { value: new THREE.Vector2(...(coursesOf(look, name)?.stainM ?? [1, 1])) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
     uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
     uSfWetOwn: { value: n ? n.wetGloss01 : 1 },
