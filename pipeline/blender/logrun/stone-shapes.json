@@ -372,7 +372,7 @@
    "twigs": 4,
    "twigLengthM": [0.2, 0.4],
    "twigTurnDeg": [25, 50],
-   "twigUpM": [0.02, 0.16],
+   "twigUpM": [0.02, 0.1],
    "twigOfStem": 0.45,
    "twigTip01": 0.3,
    "twigPoints": 4

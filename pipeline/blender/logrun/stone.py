@@ -257,13 +257,14 @@ def build_wall_roots():
     if B:
         on = [s for s in AREA['solids'] if s['name'] == B['on']]
         if len(on) != 1: raise SystemExit(f'"{B["on"]}": {len(on)} solids of the layout bear that name; the fallen branch lies on one')
-        ground = box_of(on[0])[1][1]; brng = G['rng_for']('wallRoots:branch'); bpart = f"{G['UNIT']}.{slug(B['name'])}"; bsh = G['shape'](bpart, slug(B['material']))
+        ground = box_of(on[0])[1][1]; step = G['CFG']['walk']['build']['stepRiseM']; brng = G['rng_for']('wallRoots:branch'); bpart = f"{G['UNIT']}.{slug(B['name'])}"; bsh = G['shape'](bpart, slug(B['material']))
         away = -1.0 if (lo[2] + hi[2]) / 2 < start[2] else 1.0                                                  # along the wall, away from the path's first point
         L = brng.uniform(*B['lengthM']); zs = (g0 if away < 0 else g1) + away * B['fromGapM']; d0 = brng.uniform(*B['fromWallM']); d1 = brng.uniform(*B['fromWallM']); bend = brng.uniform(-1, 1) * B['bendM']; seedb = brng.uniform(0, 1000)
         rb0, rb1 = B['radiusM']; mb = max(4, round(L / B['stepM'])); stem = []
         def lies(p, r, what):
             """Stops the run where a point of the branch stands higher than a log comes, in the wall, or where a log lies once its ropes are cut."""
             if p[1] + r > band0: raise SystemExit(f'{what}: a point stands {round(p[1] + r - floor, 3)} m over the floor, as high as a log comes')
+            if p[1] + r - ground > step: raise SystemExit(f'{what}: a point stands {round(p[1] + r - ground, 3)} m over "{B["on"]}", higher than a step the walker takes ({step} m, walk.build.stepRiseM)')
             if inw * (p[0] - face) < r - 1e-6: raise SystemExit(f'{what}: a point stands in the wall')
             for w in swings:
                 if w['lo'][2] - K['asideM'] < p[2] < w['hi'][2] + K['asideM'] and abs(p[0] - (w['lo'][0] + w['hi'][0]) / 2) < (w['hi'][0] - w['lo'][0]) / 2 + B['clearOfFallenM'] + r: raise SystemExit(f'{what}: a point at x {round(p[0], 3)}, z {round(p[2], 3)} lies where a log falls')
