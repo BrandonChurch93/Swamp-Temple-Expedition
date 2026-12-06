@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 17, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 18, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -295,5 +295,13 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - On the lead's note n3044 of Dec 5, 2026, for the working look of take 16 from S10's own place beside S10 (`the roots lie in one sheaf across the toppled head's face and hide it`).
 - The roots over the toppled head (`things.heads[2].wraps.runs`, see its `take17Note`): they keep to the head's upper side, and two, not three, come down across the face. Numbers only. By eye in a working look in the modelling program: seen from above little is changed; the face's lower half lies freer.
 - 50 files. The full set 89,650 triangles and 4,305,860 bytes, the smaller set 38,200 triangles and 2,265,380 bytes. 1 files new or changed, 49 the same bytes as take 16 (MEASURED). The walls' files stand 0.138 m out of their boxes at most, the near head of the right wall 0.1894 m, the latter within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 18 of `walk_builder` (Dec 5, 2026, 7:47 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `005ffb18`; the same command as above, in that branch's tree.
+- On the lead's note n3045 of Dec 5, 2026, for the working look of take 17 beside S10 (`the neck is a sawn pipe`).
+- The toppled head's neck (`things.heads[2].ends[0]`: `jagM`, `jagSeed`, `sunk01`; see `take18Note`): it is broken off: round its end the rim stands back by unlike lengths and its middle is sunk. It only grows shorter, so it stays inside the head's box. One optional key of the bake's code. By eye in a working look in the modelling program: the end reads as a broken stump, still with flat sides.
+- 50 files. The full set 89,650 triangles and 4,305,864 bytes, the smaller set 38,200 triangles and 2,265,380 bytes. 1 files new or changed, 49 the same bytes as take 17 (MEASURED). The walls' files stand 0.138 m out of their boxes at most, the near head of the right wall 0.1894 m, the latter within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 

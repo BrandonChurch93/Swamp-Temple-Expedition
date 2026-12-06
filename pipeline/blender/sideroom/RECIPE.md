@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 422 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 21,544 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 21,848 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 21's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 22's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -315,3 +315,12 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The stone (`stone`, see `take21Note`): wider open joints, faces farther before and behind their neighbours', rounder worn edges, deeper wear over a shorter length, more and deeper knocked corners and broken edges. Every face stays within `units.sideroom.build.proudM` of its box (the room's own test measures it).
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 21 files new, 4 the same bytes (MEASURED). 25 files. The full set 52,541 triangles and 2,871,432 bytes, the smaller set 28,072 triangles and 1,725,524 bytes.
+
+## Take 22 (Dec 5, 2026, 7:47 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `005ffb18`; the same command as take 1.
+- On the lead's note n3045, for gap 3 of the still of take 21 beside S11 (`his jacket is a pale tight suit that does not hang open over his lap`).
+- The jacket (`things.skeleton.body.front.skirt`, see `take22Note`): below the waist a loose front hangs on either side of the opening, standing off the hips more toward its hem, the hem in waves. One optional key of the bake's code. By eye in a working look in the modelling program: two fronts fall beside his belly; they are smooth and thick still.
+- The bedroll (`things.bedroll`, see `take22Note`): deeper and shorter wrinkles and a third fold. Numbers only.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 2 files new, 23 the same bytes (MEASURED). 25 files. The full set 52,845 triangles and 2,888,376 bytes, the smaller set 28,120 triangles and 1,728,668 bytes.
