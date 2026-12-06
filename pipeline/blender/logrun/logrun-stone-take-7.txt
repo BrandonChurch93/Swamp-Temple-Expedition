@@ -96,3 +96,15 @@ not on a pier, not on a carved ring; and no rim stands further out of the wall t
 wide less 0.05 m (walk.bodyWidthM, the config's), which the script checks on every point it makes and stops at.
 The shelves over his eyes do not move by a byte: the low ones draw from a seed of their own. Dressing: no solid of
 the layout moves and none is added, nothing carries a state, nothing is cut. STATED until the run.
+
+Take 11, the run (written Dec 5, 2026, 11:35 PM MT). It ran once, 11:26:31 PM MT, on 803ea281 (the script and the
+shapes of 683a6051), through at the first try. The script's line: 8 low shelves on 2 walls, 0.152 to 0.242 m
+across, 0.755 to 1.52 m over the floor, the most out of the wall 0.122 m; along the left wall at z -5.41, -5.44,
+-8.29, -10.92, along the right wall at z -3.39, -3.4, -8.93, -9.76. The climbing roots 0.024 to 0.049 m thick, the
+most out of the wall 0.05 m. The files: low fungi on the left wall 560 triangles, 25,156 bytes, sha256
+f3a1a859cf892e393df9d721590981fe1beb62f09d401f495f78f2550f7888a0; on the right wall 560 triangles, 25,156 bytes,
+sha256 7a70682573ff23f20e5a8efb51912a36b857cf98a2cd673b455017c6e6d3e67e; the roots 1,190 triangles, 55,548 bytes,
+sha256 042abb2e2a2ced181466a05b2c11351422badb3337e20980bcc6db977256b7bc. MEASURED. Laid on
+agent/scenes-near-logrun as d2149173 (head 74b70121, pushed 11:33 PM MT). Seen beside the approved picture,
+unmarked: two shelves on the right wall at shoulder and hip height, one on the left beside the first log, a thin
+wavy root at the left edge; worst fault, the shelves read pale tan and flat, and of the four roots one reads.
