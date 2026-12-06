@@ -117,3 +117,11 @@ point stands further in (along01 0.78; 0.85 before, where the camera of S06 saw 
 over the walker's eyes and the low fungi find their places clear of the moved ring by the script, so the right
 wall's shelves may move. The look builder's data of 11:07 PM MT says the same of the rings by its eye. STATED
 until the run.
+
+Take 12, second part, written Dec 5, 2026, 11:37 PM MT beside the same four, NOT RUN when written. The shelves
+read pale tan and flat beside the picture's, which are brown with dark tops and a pale lip. The colour is the
+look's row bracket-fungus and stays the look's. What is the shapes' own is the third mask of every corner (how
+open the place is: the page darkens what is closed): on a shelf's top it rose evenly from the wall to the rim, so
+half of every top was pale. A new number, masks.openPow 2.5, keeps the top low out to the last ring but one and
+leaves the rim alone pale; masks.openAtWall01 0.2 (0.25 before). One row of masks serves the shelves over the
+walker's eyes and the low ones, so both change. No shape moves by this part. STATED until the run.

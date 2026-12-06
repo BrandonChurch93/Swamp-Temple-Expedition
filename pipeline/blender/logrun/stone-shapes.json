@@ -315,7 +315,8 @@
    "triesAGap": 20,
    "nearestUpOfWidths": 0.7
   },
-  "masks": { "mossAtWall01": 0.5, "wet01": 0.3, "openAtWall01": 0.25, "band01": 0.45, "bands": 2.5, "openUnder01": 0.15 }
+  "masksTake12Note": "Take 12 (NOT RUN when written): beside S06 the shelves of takes 7 to 11 read pale tan and flat; the picture's are brown with dark tops and a pale lip. The top's third mask (how open the place is: the page darkens what is closed) rose evenly from the wall to the rim, so half of every top was pale. openPow 2.5 keeps it low out to the last ring but one, and openAtWall01 is 0.2 (was 0.25): by the rings 0.2, 0.22, 0.34, 0.59, then 1 at the rim, before the bands (STATED, by hand). The colour itself is the look's row `bracket-fungus` and is not touched. The shelves over the walker's eyes change with it: one row of masks serves both.",
+  "masks": { "mossAtWall01": 0.5, "wet01": 0.3, "openAtWall01": 0.2, "openPow": 2.5, "band01": 0.45, "bands": 2.5, "openUnder01": 0.15 }
  },
  "roofRootlets": {
   "note": "Take 7 (the same note): the inventory's row \"Hanging rootlets and cobweb strands from the roof\" (about 30, ESTIMATED 0.2 to 1.0 long, thin root) had nothing built but the roots through the hole. Thirty thin roots under the two roofs, shared by the roofs' lengths, more than half of them along the walls' tops. Dressing and no thing of the layout. pipeline/blender/logrun/stone.py makes them (build_roof_rootlets) with the hall's tube and the unit's `roots` block: none ends lower than `clearOverFloorM` over the floor or `overEyesM` over the walker's eyes; over a log none hangs in the sweep of its ropes (read from the layout: the log's travel and the length it hangs on) or lower than the log comes, by `clearOfSwingM`; none starts in the beam or a pier. `intoRoofM`: how far a rootlet starts inside the roof's box. No cobweb is made here: the look holds no surface for one in this unit.",

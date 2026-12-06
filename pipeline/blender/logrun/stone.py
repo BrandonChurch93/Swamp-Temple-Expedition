@@ -149,7 +149,7 @@ def build_wall_fungi():
                 rho = j / nr
                 if not up: return (0.0, M['wet01'], M['openUnder01'])
                 band = 1 - M['band01'] * (0.5 + 0.5 * math.sin(rho * M['bands'] * 2 * math.pi + seedv))
-                return (M['mossAtWall01'] * (1 - rho), M['wet01'], max(0.0, min(1.0, lerp(M['openAtWall01'], 1.0, rho) * band)))
+                return (M['mossAtWall01'] * (1 - rho), M['wet01'], max(0.0, min(1.0, lerp(M['openAtWall01'], 1.0, rho ** M.get('openPow', 1.0)) * band)))   # take 12: openPow keeps the top dark out to its last ring, the rim alone pale
             for up in (True, False):
                 V = [at(0, 0, up)] + [at(i, j, up) for j in range(1, nr + 1) for i in range(na + 1)]; UV = [(0.5, 0.0)] + [(i / na, j / nr) for j in range(1, nr + 1) for i in range(na + 1)]
                 C = [masks(0, up)] + [masks(j, up) for j in range(1, nr + 1) for i in range(na + 1)]; ix = lambda i, j: 1 + (j - 1) * (na + 1) + i
@@ -216,7 +216,7 @@ def build_low_fungi():
                 rho = j / nr
                 if not up: return (0.0, M['wet01'], M['openUnder01'])
                 band = 1 - M['band01'] * (0.5 + 0.5 * math.sin(rho * M['bands'] * 2 * math.pi + seedv))
-                return (M['mossAtWall01'] * (1 - rho), M['wet01'], max(0.0, min(1.0, lerp(M['openAtWall01'], 1.0, rho) * band)))
+                return (M['mossAtWall01'] * (1 - rho), M['wet01'], max(0.0, min(1.0, lerp(M['openAtWall01'], 1.0, rho ** M.get('openPow', 1.0)) * band)))   # take 12: openPow keeps the top dark out to its last ring, the rim alone pale
             for up in (True, False):
                 V = [at(0, 0, up)] + [at(i, j, up) for j in range(1, nr + 1) for i in range(na + 1)]; UV = [(0.5, 0.0)] + [(i / na, j / nr) for j in range(1, nr + 1) for i in range(na + 1)]
                 C = [masks(0, up)] + [masks(j, up) for j in range(1, nr + 1) for i in range(na + 1)]; ix = lambda i, j: 1 + (j - 1) * (na + 1) + i
