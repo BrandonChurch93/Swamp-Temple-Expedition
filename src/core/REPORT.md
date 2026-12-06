@@ -1075,3 +1075,11 @@ Written 1:29 PM MT, Dec 5, from the clock.
 - Test: `tests/core/page.test.mjs`, "a turn of the head leaves no trail in what a page gathers": the picture gathered through a turn there and back stands nearer to the picture gathered at rest than a frame drawn alone does. It holds for the commit before too: the small world of the tests shows no hands, so the test guards the look-up through a turn, and the hands' gain rests on the measure above. Green alone with the gathering's own test (2 passed, 24.88 s); `src/core` 11 files, 112 tests green; tsc 0.
 - Not done: a thing that moves by itself in the world (a creature, a log) is at neither place; it takes the world's way held within the nine pixels, as before.
 - The four have not run on this commit.
+
+### The five alone on 86b70d5e (written 3:15 AM MT, Dec 6, from the clock)
+
+- The head with the mend above (cdf41ff2) and main b4389880, nothing beside it on the machine, 2:32 to 3:15 AM MT, MEASURED: tsc 0; build 0; tests "Test Files  2 failed | 208 passed (210)", "Tests  2 failed | 2279 passed | 1 expected fail | 2 skipped (2284)", 1923.63 s; determinism PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81, unmoved; perform 0; walk 0 (38788 inputs, 19395 frames); world determinism PASS in 447 s, drawn frames 2fe85d5f27461d50299fb9f1c534142f287dbae70d847e5cced080182e09088c, unmoved.
+- The two reds are the hands' own, with the words they had before: tests/hands/emulator.test.mjs:245 "the kept still's line 0, toColumn: expected 5 to be less than or equal to 4"; tests/hands/reading.test.mjs:596 "dropped-dropped, looking at machete.dropped.shutWay: the lines stand in 3 runs of rows: expected 3 to be 2".
+- Inside that run: tests/core/page.test.mjs 71 of 71 in 587.9 s (the new test of the turn among them); tests/core/site.test.mjs 15 of 15 in 43.7 s.
+- After it the tests' build folders and the build of the main tree were removed (a run makes them again): the disk stood at 2.0 GB free before that and at 3.2 GB after it.
+- The four have not run on this commit of words.
