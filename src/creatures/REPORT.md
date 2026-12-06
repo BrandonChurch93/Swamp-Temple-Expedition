@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:54 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:08 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:08 PM MT, Dec 6: the spider's fifteenth take laid: a shorter, closer coat on the legs, a denser fur on the jaws (the four have not run on the head that holds it)
+
+- Laid as `1b9ef373` (pushed 1:07 PM MT with the merge of main `738bb2d4`, kit text alone, as `64e26cef`), a commit of its own that one revert takes back, on the lead's note n3045, point 2, by my own recommendation. The body of the bake branch at `b3436a45` (never merged; the numbers of the bake's table alone, its script as it was): `public/models/spider/spider.glb` 9,696,604 bytes (under the 10,000,000), 124,803 points, 99,953 triangles, 29,683 hairs; the thinner file 2,977,880 bytes, 8,583 hairs; the lowest point 0.006 m under the floor at the stand, as before. The bones are those of the fourteenth take. The build was run again on the clean tree of that commit before the lay; both files came out with the bytes of trial 39e's.
+- What changed: on the legs the hairs are shorter, broader and lie closer, with fewer and shorter long hairs among them; the body has fewer and shorter long hairs; the jaws carry a denser, shorter fur with lighter tips; the hair at a feeler's knee is shorter and lies closer. The numbers stand in the commit's message.
+- A drawing alone, MEASURED on the lay before the commit, alone (1:00:11 to 1:06:53 PM MT): tsc exit 0; the near tests 53 passed; the performer's whole take on my tree 38,790 ticks, sum 6d846f9f...b1b4, and on the batch's tree (batch 53 with my files) 39,238 ticks, sum 1a2f0e80...6005, each as without it; the performer's whole test 90 passed there. It does not move the performer's whole take. No number of the config and no test changed.
+- SEEN beside the fourteenth take and beside S08, unmarked, tick 520, film tier (the frames of trials 39d and 39e; 39e's are of this file): entry 189 holds what is seen. Its three largest gaps beside S08 (STATED, mine to name; nothing here is called finished): (1) the stance: S08 carries the body high between bent knees, with slim legs of clear segments; mine sits low with straight legs in a V (it moves the take; it waits for the lead's word). (2) The coat: S08 has a short velvet pelt with a soft lit fringe; mine is straight spikes of one brown, and on the legs' upper parts the short broad hairs read as pale wedge chips from the walker's eyes. (3) The fore body: S08 shows a round carapace over small jaws; mine shows two large furred jaw lobes and no carapace from the front.
+- SLIP 184, said here: after a cut of my memory (about 1:01 PM MT) I went on before the reread: I started the check of the lay (tests alone, on the lay not yet committed), wrote two text files for the commit's message in my scratch folder, read an older check's result and waited on the check once. No commit, no push, no mail, no fetch and no picture came before the reread, which was done at 1:05 PM MT; the lay was committed after it.
+- From look_builder (12:55 PM MT, data): on `agent/look` `221b4509` a new table lets the hair's edge catch the light of the hall's cone from behind the shape. I measure it under this file in a scratch tree after my four, and send it the numbers; no tone of mine moves.
+- Next: my four alone on this head. Beside it, text alone: the plan of a smaller file for the same hairs (fewer bytes a point), so that the skin can carry more and finer hairs under the cap.
 ## 12:54 PM MT, Dec 6: trial 39d seen beside the fourteenth take and beside S08 (the four have not run on this commit)
 
 - Nothing laid: this entry is text alone. Trial 39d (entry 188; `spider.glb` 9,696,604 bytes, MEASURED, under the cap) is in scratch on the bake tree.
