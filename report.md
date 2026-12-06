@@ -1,10 +1,10 @@
 # hands_builder: report
 
-Written 8:24 PM MT, Dec 5, 2026 (from the clock), for the limit of 8:55 PM MT. Rewritten at each limit (n3045). MEASURED, STATED or UNKNOWN is said at each line.
+Written 8:42 PM MT, Dec 5, 2026 (from the clock), for the limit of 8:55 PM MT. Rewritten at each limit (n3045). MEASURED, STATED or UNKNOWN is said at each line.
 
 ## Head
 
-Branch `agent/hands`, head `befc9f73b8124c9430c5f8a870782943cb63f908` (pushed 8:24 PM MT). It is the idol's seventeenth pass. No four has run on it (STATED); the four ran on `283da495`, three commits under it: above that one lie a line of my report (`2103068a`) and this pass (`befc9f73`: the idol's file, its colour sheet, the records of the bake, the look, two text files).
+Branch `agent/hands`, head `019b5e4aa6c87536261dcd6caa881a0461447cfd` (pushed 8:41 PM MT). It is the idol's eighteenth pass. No four has run on it (STATED); the four ran on `283da495`, three commits under it: above that one lie a line of my report (`2103068a`) and two passes of the idol (`befc9f73`, `019b5e4a`: the idol's file, its colour sheet, the records of the bake, the look, two text files each).
 
 ## Green or red, and by which lines
 
@@ -12,11 +12,11 @@ Branch `agent/hands`, head `befc9f73b8124c9430c5f8a870782943cb63f908` (pushed 8:
 - `npm test`: 203 files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,656.67 s.
 - `npm run build`: exit 0. `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `npx tsc --noEmit -p .`: exit 0.
 - That one test alone with the engine's value 0.9 in the place of 0.75 (the config put back after): green, 1 of 1, 8.01 s (MEASURED). The engine's `fd3d85b3` is not in main `5f08191d` (by git).
-- On the head `befc9f73` (MEASURED 8:23 PM MT): `src/hands` 72 tests green; tsc 0; build 0; the whole take as below. No four.
-- The whole take does not move by any head since `ae547c30`: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9` (MEASURED after each bake: 7:14, 7:26, 7:34 and 7:45 PM MT, and 8:23 PM MT on the head).
-- Free disk: 2335 MB (MEASURED).
+- On the head `019b5e4a` (MEASURED 8:41 PM MT): `src/hands` 72 tests green; tsc 0; build 0; the whole take as below. No four.
+- The whole take does not move by any head since `ae547c30`: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9` (MEASURED after each bake: 7:14, 7:26, 7:34 and 7:45 PM MT, 8:23 PM MT, and 8:41 PM MT on the head).
+- Free disk: 2315 MB (MEASURED).
 
-FOR THE BATCH: 283da49567fd2c23761feb7b11cc7e9ba6bec68a (branch agent/hands), laid as a pair with the engine's fd3d85b3; red by tests/scenes/hands-on-desk.test.ts without it. The newer head befc9f73 has no four yet and is not offered.
+FOR THE BATCH: 283da49567fd2c23761feb7b11cc7e9ba6bec68a (branch agent/hands), laid as a pair with the engine's fd3d85b3; red by tests/scenes/hands-on-desk.test.ts without it. The newer head 019b5e4a has no four yet and is not offered.
 
 ## Since the last report (6:46 PM MT)
 
@@ -28,6 +28,7 @@ FOR THE BATCH: 283da49567fd2c23761feb7b11cc7e9ba6bec68a (branch agent/hands), la
 - Main `5f08191d` taken in (`283da495`): two text files of the lead's log.
 - The four, alone, on `283da495` (lines above); a line of it in `src/hands/REPORT.md` (`2103068a`).
 - The idol, seventeenth pass (`befc9f73`, bake `6b55a82f`): the body's top lower and rounder and the head a little higher, so that the crown is the figure's top and the back falls away behind it (0.194 m across, 0.2832 m high, 0.2184 m deep). The stone a little bluer and less red, its thin veins fainter, its brown greyer: mean 0.331, 0.316, 0.248; middle brightness 0.278; middle saturation 0.261 (T-D 0.310, 0.300, 0.253; 0.276; 0.203; all MEASURED).
+- The idol, eighteenth pass (`019b5e4a`, bake `3fbdf0e5`): the head squarer, its rings smaller, thinner and sunk into its sides; the upper arm broader and flatter, tapering to the wrist; the thigh a broad plane from inside the body to the knee (0.2047 m across, 0.2832 m high, 0.2184 m deep). The stone: a light dull jade inside a grey skin, the dark in veins and flecks; the brown and a dark dirt gathered in the hollows of the shape, by a new term of the wear on the bake's branch (`agent/hands-bake`, never in a batch). Two trials of the stone before it came onto no head. Mean 0.327, 0.307, 0.238; middle brightness 0.276; middle saturation 0.284 (all MEASURED).
 - The post's hook: nothing changed; 0.15 stays in the laying (n3044). The lantern, the disc, the reach: nothing changed.
 
 ## My worst place, by name
@@ -38,15 +39,15 @@ The jade idol where it waits at the heart (`hands.idol`), beside T-D (SR3 12 Ido
 
 Each is T-D, cut to the figure, at the left and the built idol at the right, from the walker's eyes at the film tier, unmarked. The built one is seen from its front left quarter; T-D shows the figure from its side.
 
-- `p1.jpg`: the seventeenth pass (`befc9f73`), the newest. Worst fault: the stone: dark green lies over most of it in large soft zones, where T-D is a pale grey skin with the green as veined zones inside it.
-- `p2.jpg`: the stone as first measured and mended (`48871463`), on the squat figure of the fourteenth pass. Worst fault: the figure: as broad as it is high, the back a slab as high as the head.
-- `p3.jpg`: the fourteenth pass (`65c22915`), before the stone was measured. Worst fault: the stone: too bright and too yellow, as paint (saturation 0.408 against 0.203).
+- `p1.jpg`: the eighteenth pass (`019b5e4a`), the newest. Worst fault: the surface: a smooth sheen in long bright stripes down the shins and no grain, where T-D's stone is matt and pitted, its crown and shoulder nearly white.
+- `p2.jpg`: the seventeenth pass (`befc9f73`). Worst fault: the stone: dark green over most of it in large soft zones, as a hide in two tones.
+- `p3.jpg`: the stone as first measured and mended (`48871463`), on the squat figure of the fourteenth pass. Worst fault: the figure: as broad as it is high, the back a slab as high as the head.
 
-My three largest gaps on the idol now: (1) the stone: dark green over most of it in large soft zones with pale patches on top, where T-D is a pale grey skin with the green as veined zones inside it and fine dark veins; the brown sits on the outer planes of thigh and cheek, not in the hollows; (2) the legs: two blocks side by side from the front, where T-D's thigh is one long plane rising to a pointed knee and its shin a slab with one sharp edge; (3) the arm and the head: the upper arm a square beam where T-D's is a broad soft plane out of the shoulder, and the head a ball with its ring standing proud where T-D's is a blunt block with the ring cut shallow into it. Nothing here is called finished.
+My three largest gaps on the idol now: (1) the surface: a smooth sheen in long bright stripes down the shins and no grain, where T-D's stone is matt and pitted with crisp white lichen in clusters; its crown and shoulder are nearly white, the built ones mid grey; (2) the legs from the front: two upright columns with a dark slot between them, where T-D's shin is a slab with one sharp edge under a pointed knee; (3) the stone's brown: still in broad patches on the outer planes of thigh and shin, warmer than the picture (middle saturation 0.284 against 0.203). Nothing here is called finished.
 
 ## What comes next
 
-1. The idol, on: the stone as a pale grey skin with the green inside it as veined zones, the brown in the hollows; the thigh a long plane rising to a pointed knee; the upper arm a broad soft plane; the ring cut shallow into a blunter head.
+1. The idol, on: the surface matt and grained, its tops paler; the shin a slab with one sharp edge under a pointed knee; less brown on the outer planes.
 2. A frame of the idol from its side, at T-D's own angle, that keeps the figure whole in the frame.
 3. The lantern on the post's hook: tin, cap, flame, the bail, beside the landing's picture. Then the disc's stone (grey, pitted, cracked and wet as T-C has it; the boss low; the lugs small), the reach's three gaps (behind `hands.build.reachTrial`, false), cords, tone.
 4. A four on the newest head before the next limit, alone on the machine.
