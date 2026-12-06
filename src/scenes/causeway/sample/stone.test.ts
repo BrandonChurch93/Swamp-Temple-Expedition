@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { modelFaults, pointCountFaults, readGlb, writeGlb, sheetFaults, standingFaults, stoneFaults, stonesDue, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
+import { FLOAT, USHORT, modelFaults, pointCountFaults, readGlb, writeGlb, sheetFaults, standingFaults, stoneFaceFaults, stoneFaces, stoneFaults, stonesDue, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, stone, stoneKeys, stoneRecord, stoneSolids, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -72,7 +72,7 @@ describe('the stone floors and walls of the causeway: the table', () => {
 
   it('is told from a table with a thing left out, a thing that is no stone floor or wall, a tier missing, a record of another thing, a box of another height, a record that does not say what it is, too many triangles, and two things that are copies', () => {
     const first = names[0];
-    const lightest = TIERS.find((t) => stones[first].tiers[t].tier === t)!;
+    const lightest = TIERS.find((t) => t !== FULL && stones[first].tiers[t].tier === t)!; // a tier that has a file of its own and a count of triangles to keep (the heaviest tier has none)
     let c = fresh();
     delete c[first];
     expect(faultsOfTable(c).filter((f) => NOT_YET.test(f)).length).toBe(faultsOfTable().filter((f) => NOT_YET.test(f)).length + 1);
@@ -153,6 +153,46 @@ describe('the stone floors and walls of the causeway: their files', () => {
       expect(has(faults(c), /names no height sheet for the stone/), name).toBe(true);
       expect(has(faults(table(), () => null), /does not lie at/), name).toBe(true);
     }
+  });
+});
+
+describe('the stone floors and walls of the causeway: their point colour', () => {
+  it('has the upright faces of each less open than a face that sees half the sky may be, and the top of each thing the walker treads on bare of moss but for its joints and edges; told from a copy whose blue is full and from a wall\'s top read as a tread', () => {
+    const [leanDeg, treadMossMost] = numberOf<[number, number]>('stoneFacesHeld');
+    // the least a face within leanDeg of upright is darkened by: the bake darkens by the shade times one less the upward part of the face's own line
+    const uprightOpenMost = 1 - numberOf('stoneUprightShade') * (1 - Math.sin((leanDeg * Math.PI) / 180));
+    const walked = (name: string): boolean => kinds.floors.includes(solidOf(area, name).kind);
+    const faults = (bytes: Uint8Array, name: string, trodden = walked(name)): string[] => stoneFaceFaults(stoneFaces(bytes, stoneOf(name), leanDeg), trodden, uprightOpenMost, treadMossMost);
+    // the things whose files are still of the first form (the data file names them and says why) fail it, and are named here until they are baked anew
+    const firstForm = numberOf<string[]>('stoneFirstForm');
+    for (const name of firstForm) expect(names, name).toContain(name);
+    for (const { name, record } of made) {
+      if (firstForm.includes(name)) expect(faults(bytesOf(record.file), name).length, `${record.file}, still of the first form`).toBeGreaterThan(0);
+      else expect(faults(bytesOf(record.file), name), record.file).toEqual([]);
+    }
+    // a copy whose blue is full on every point: its upright faces lie as open as its top
+    const { name, record } = made.find((m) => !firstForm.includes(m.name))!;
+    const glb = readGlb(bytesOf(record.file));
+    const copy = { json: glb.json, bin: new Uint8Array(glb.bin) };
+    const accessor = copy.json.accessors![copy.json.meshes![0].primitives[0].attributes.COLOR_0];
+    const view = copy.json.bufferViews![accessor.bufferView];
+    const [size, full] = accessor.componentType === FLOAT ? [4, 1] : accessor.componentType === USHORT ? [2, 0xffff] : [1, 0xff];
+    const width = accessor.type === 'VEC4' ? 4 : 3;
+    const stride = view.byteStride ?? width * size;
+    const bin = new DataView(copy.bin.buffer, copy.bin.byteOffset + (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0));
+    for (let i = 0; i < accessor.count; i += 1) {
+      const at = i * stride + 2 * size;
+      if (size === 4) bin.setFloat32(at, full, true);
+      else if (size === 2) bin.setUint16(at, full, true);
+      else bin.setUint8(at, full);
+    }
+    expect(has(faults(writeGlb(copy), name), /upright faces lie open/)).toBe(true);
+    // a wall's or a kerb's top keeps its moss: the mossiest of them, read as a tread, is told
+    const mossOf = (m: (typeof made)[number]): number => stoneFaces(bytesOf(m.record.file), stoneOf(m.name), leanDeg).top.moss;
+    const wall = made.filter((m) => !walked(m.name) && !firstForm.includes(m.name)).sort((a, b) => mossOf(b) - mossOf(a))[0]; // the wall whose top carries the most moss
+    expect(wall, 'a wall among the stone things').toBeDefined();
+    expect(faults(bytesOf(wall!.record.file), wall!.name), wall!.name).toEqual([]);
+    expect(has(faults(bytesOf(wall!.record.file), wall!.name, true), /where the walker treads/), wall!.name).toBe(true);
   });
 });
 

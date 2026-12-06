@@ -243,12 +243,32 @@
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
   },
+  "causeway-deck-paved-way.glb": {
+   "causeway-paving": {
+    "height": "causeway-deck-paved-way.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1635851
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "causeway-deck-paved-way.preview.glb": {
+   "causeway-paving": {
+    "height": "causeway-deck-paved-way.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1865255
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
   "causeway-deck-paved-way.rough.glb": {
    "causeway-paving": {
     "height": "causeway-deck-paved-way.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 677816
+     "height": 360521
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -258,7 +278,7 @@
     "height": "flight-side-wall-left.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 530679
+     "height": 409628
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -268,7 +288,7 @@
     "height": "flight-side-wall-right.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 530175
+     "height": 424444
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -278,7 +298,7 @@
     "height": "flight-step-1.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 574894
+     "height": 221735
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -288,7 +308,7 @@
     "height": "flight-step-10.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 365786
+     "height": 218619
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -298,7 +318,7 @@
     "height": "flight-step-2.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 547493
+     "height": 229140
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -308,7 +328,7 @@
     "height": "flight-step-3.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 565884
+     "height": 363393
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -318,7 +338,7 @@
     "height": "flight-step-4.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 553711
+     "height": 186988
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -328,7 +348,7 @@
     "height": "flight-step-5.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 544303
+     "height": 296068
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -338,7 +358,7 @@
     "height": "flight-step-6.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 513201
+     "height": 214657
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -348,7 +368,7 @@
     "height": "flight-step-7.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 480614
+     "height": 237477
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -358,7 +378,7 @@
     "height": "flight-step-8.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 451731
+     "height": 300070
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -368,7 +388,7 @@
     "height": "flight-step-9.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 390882
+     "height": 152640
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -378,7 +398,7 @@
     "height": "head-platform-left-wing.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 626414
+     "height": 503051
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -388,7 +408,7 @@
     "height": "head-platform-right-wing.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 618448
+     "height": 508667
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -398,7 +418,7 @@
     "height": "kerb-left.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 537068
+     "height": 471174
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -408,7 +428,7 @@
     "height": "kerb-right.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 538710
+     "height": 465031
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -3464,26 +3484,26 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/causeway-deck-paved-way.rough.glb",
-     "bytes": 697552,
-     "sha256": "5b000129cd17b6b67215b38418fa495d49edc7370aa86fba5a48dc665ff75880",
+     "bytes": 491888,
+     "sha256": "cb8f06d6e0f20d85a0eb5819a1b99766df675250b0cffb0912041ee5554c6c36",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3045,
-       "points": 1823
+       "triangles": 4418,
+       "points": 2577
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.025219033239864123,
+     "voxelM": 0.01623247258873689,
      "seed": 84319,
      "boxMin": [
       -1.4,
       -8.0,
-      0.0
+      -0.0
      ],
      "boxMax": [
       1.4,
@@ -3527,35 +3547,35 @@
       "file": "public/models/causeway/causeway-deck-paved-way.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 677816,
-      "sha256": "f2409522e886637fac9f3303e7da28b6d1d1e508140a25fee0756b2deeaeb0aa",
+      "bytes": 360521,
+      "sha256": "62e0c4e5ac7a2edec55d0c4e8a5ae9480dede00fa1c33ebd2ea38595e7f53c8b",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
     },
     "preview": {
-     "tier": "rough",
-     "file": "public/models/causeway/causeway-deck-paved-way.rough.glb",
-     "bytes": 697552,
-     "sha256": "5b000129cd17b6b67215b38418fa495d49edc7370aa86fba5a48dc665ff75880",
+     "tier": "preview",
+     "file": "public/models/causeway/causeway-deck-paved-way.preview.glb",
+     "bytes": 1944236,
+     "sha256": "4c8697d2bcb261b6c4265c370e1b6f5b7b1c1e057bd9d4103940a90e267bbe71",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3045,
-       "points": 1823
+       "triangles": 12713,
+       "points": 7318
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
-     "mapSize": 1024,
-     "voxelM": 0.025219033239864123,
+     "mapSize": 2048,
+     "voxelM": 0.01623247258873689,
      "seed": 84319,
      "boxMin": [
       -1.4,
       -8.0,
-      0.0
+      -0.0
      ],
      "boxMax": [
       1.4,
@@ -3596,38 +3616,38 @@
       "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."
      },
      "heightSheet": {
-      "file": "public/models/causeway/causeway-deck-paved-way.rough.stone-height.png",
+      "file": "public/models/causeway/causeway-deck-paved-way.preview.stone-height.png",
       "material": "causeway-paving",
-      "sizePx": 1024,
-      "bytes": 677816,
-      "sha256": "f2409522e886637fac9f3303e7da28b6d1d1e508140a25fee0756b2deeaeb0aa",
+      "sizePx": 2048,
+      "bytes": 1865255,
+      "sha256": "18cb5adc338782d54251cda3f57f2cf04221273a6d387910534adc5c919c6ad7",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
     },
     "film": {
-     "tier": "rough",
-     "file": "public/models/causeway/causeway-deck-paved-way.rough.glb",
-     "bytes": 697552,
-     "sha256": "5b000129cd17b6b67215b38418fa495d49edc7370aa86fba5a48dc665ff75880",
+     "tier": "film",
+     "file": "public/models/causeway/causeway-deck-paved-way.glb",
+     "bytes": 2616228,
+     "sha256": "e5fcf05f5c32b71f80323befd54f673b1cfe738069f13ff664cc5824f153b3aa",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3045,
-       "points": 1823
+       "triangles": 34578,
+       "points": 18999
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
-     "mapSize": 1024,
-     "voxelM": 0.025219033239864123,
+     "mapSize": 2048,
+     "voxelM": 0.01623247258873689,
      "seed": 84319,
      "boxMin": [
       -1.4,
       -8.0,
-      0.0
+      -0.0
      ],
      "boxMax": [
       1.4,
@@ -3668,11 +3688,11 @@
       "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."
      },
      "heightSheet": {
-      "file": "public/models/causeway/causeway-deck-paved-way.rough.stone-height.png",
+      "file": "public/models/causeway/causeway-deck-paved-way.stone-height.png",
       "material": "causeway-paving",
-      "sizePx": 1024,
-      "bytes": 677816,
-      "sha256": "f2409522e886637fac9f3303e7da28b6d1d1e508140a25fee0756b2deeaeb0aa",
+      "sizePx": 2048,
+      "bytes": 1635851,
+      "sha256": "a59a77d9a059300bbda901b9d4e64165db60aa0db8f137faf6e58290336de1f5",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3684,21 +3704,21 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 554864,
-     "sha256": "031159e7acf7c01609b3f6289d4f59a54e13b577049215eb1cada2184d0423b4",
+     "bytes": 556476,
+     "sha256": "4bfa73f28920bc145d894e5e18a4fbd91c3b4f2d7f82d962758cc6aae180e427",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3219,
-       "points": 1603
+       "triangles": 4878,
+       "points": 3039
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008294426993850051,
+     "voxelM": 0.007,
      "seed": 49171,
      "boxMin": [
       -0.2,
@@ -3744,8 +3764,8 @@
       "file": "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 530679,
-      "sha256": "de5d19bdf2bcd13d3eec5d4a144859b3a7dbcaf75758543aa6e2cb9954d1825a",
+      "bytes": 409628,
+      "sha256": "27ce75ffb8872e8ebe3b94b3751a986fc3cdd8b3e238fe4c0c348242c0d7813d",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3753,21 +3773,21 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 554864,
-     "sha256": "031159e7acf7c01609b3f6289d4f59a54e13b577049215eb1cada2184d0423b4",
+     "bytes": 556476,
+     "sha256": "4bfa73f28920bc145d894e5e18a4fbd91c3b4f2d7f82d962758cc6aae180e427",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3219,
-       "points": 1603
+       "triangles": 4878,
+       "points": 3039
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008294426993850051,
+     "voxelM": 0.007,
      "seed": 49171,
      "boxMin": [
       -0.2,
@@ -3813,8 +3833,8 @@
       "file": "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 530679,
-      "sha256": "de5d19bdf2bcd13d3eec5d4a144859b3a7dbcaf75758543aa6e2cb9954d1825a",
+      "bytes": 409628,
+      "sha256": "27ce75ffb8872e8ebe3b94b3751a986fc3cdd8b3e238fe4c0c348242c0d7813d",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3822,21 +3842,21 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 554864,
-     "sha256": "031159e7acf7c01609b3f6289d4f59a54e13b577049215eb1cada2184d0423b4",
+     "bytes": 556476,
+     "sha256": "4bfa73f28920bc145d894e5e18a4fbd91c3b4f2d7f82d962758cc6aae180e427",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3219,
-       "points": 1603
+       "triangles": 4878,
+       "points": 3039
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008294426993850051,
+     "voxelM": 0.007,
      "seed": 49171,
      "boxMin": [
       -0.2,
@@ -3882,8 +3902,8 @@
       "file": "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 530679,
-      "sha256": "de5d19bdf2bcd13d3eec5d4a144859b3a7dbcaf75758543aa6e2cb9954d1825a",
+      "bytes": 409628,
+      "sha256": "27ce75ffb8872e8ebe3b94b3751a986fc3cdd8b3e238fe4c0c348242c0d7813d",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3895,21 +3915,21 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 545292,
-     "sha256": "62e63282aa800e29d99fc0fc4e83d6627aa356dbbea3c1e05fcfdb4496bc9072",
+     "bytes": 585304,
+     "sha256": "8a29dceb670ce1e401061522ed2a7c3d3bf0f5f1129a61cac4fd0923548eb7ca",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3217,
-       "points": 1593
+       "triangles": 4870,
+       "points": 3028
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008294426993850051,
+     "voxelM": 0.007,
      "seed": 36246,
      "boxMin": [
       -0.2,
@@ -3954,8 +3974,8 @@
       "file": "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 530175,
-      "sha256": "e4eed1e643330f1f9cffbdd7694547db0b798e10ddb8c587968db4674d23dddb",
+      "bytes": 424444,
+      "sha256": "636c5eab9e2395db343f1109e8973ca7d0caabd61eaaca195b8e862f30a0f2a3",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3963,21 +3983,21 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 545292,
-     "sha256": "62e63282aa800e29d99fc0fc4e83d6627aa356dbbea3c1e05fcfdb4496bc9072",
+     "bytes": 585304,
+     "sha256": "8a29dceb670ce1e401061522ed2a7c3d3bf0f5f1129a61cac4fd0923548eb7ca",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3217,
-       "points": 1593
+       "triangles": 4870,
+       "points": 3028
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008294426993850051,
+     "voxelM": 0.007,
      "seed": 36246,
      "boxMin": [
       -0.2,
@@ -4022,8 +4042,8 @@
       "file": "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 530175,
-      "sha256": "e4eed1e643330f1f9cffbdd7694547db0b798e10ddb8c587968db4674d23dddb",
+      "bytes": 424444,
+      "sha256": "636c5eab9e2395db343f1109e8973ca7d0caabd61eaaca195b8e862f30a0f2a3",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4031,21 +4051,21 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 545292,
-     "sha256": "62e63282aa800e29d99fc0fc4e83d6627aa356dbbea3c1e05fcfdb4496bc9072",
+     "bytes": 585304,
+     "sha256": "8a29dceb670ce1e401061522ed2a7c3d3bf0f5f1129a61cac4fd0923548eb7ca",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3217,
-       "points": 1593
+       "triangles": 4870,
+       "points": 3028
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008294426993850051,
+     "voxelM": 0.007,
      "seed": 36246,
      "boxMin": [
       -0.2,
@@ -4090,8 +4110,8 @@
       "file": "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 530175,
-      "sha256": "e4eed1e643330f1f9cffbdd7694547db0b798e10ddb8c587968db4674d23dddb",
+      "bytes": 424444,
+      "sha256": "636c5eab9e2395db343f1109e8973ca7d0caabd61eaaca195b8e862f30a0f2a3",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4103,26 +4123,26 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-1.rough.glb",
-     "bytes": 582512,
-     "sha256": "f0df5264655eac744d4d223db5f629ad1df771a5b3a394baa53f3ceae8dcb371",
+     "bytes": 424488,
+     "sha256": "6843e39dc354b64596d21d184ea59c8388b2c02f686a7648ca5dbea9a56241cf",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3217,
-       "points": 1577
+       "triangles": 5208,
+       "points": 3613
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.00943305100008083,
+     "voxelM": 0.007,
      "seed": 52388,
      "boxMin": [
       -2.0,
       -0.175,
-      0.0
+      -0.0
      ],
      "boxMax": [
       2.0,
@@ -4163,8 +4183,8 @@
       "file": "public/models/causeway/flight-step-1.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 574894,
-      "sha256": "7a9d1bcf02387888057123418263a228e584546187ef9efb8af870952034e94d",
+      "bytes": 221735,
+      "sha256": "4ac7fb171e108499cba13982bbd6199d6a9d2acf31087773f914b50ef1f17f93",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4172,26 +4192,26 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-1.rough.glb",
-     "bytes": 582512,
-     "sha256": "f0df5264655eac744d4d223db5f629ad1df771a5b3a394baa53f3ceae8dcb371",
+     "bytes": 424488,
+     "sha256": "6843e39dc354b64596d21d184ea59c8388b2c02f686a7648ca5dbea9a56241cf",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3217,
-       "points": 1577
+       "triangles": 5208,
+       "points": 3613
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.00943305100008083,
+     "voxelM": 0.007,
      "seed": 52388,
      "boxMin": [
       -2.0,
       -0.175,
-      0.0
+      -0.0
      ],
      "boxMax": [
       2.0,
@@ -4232,8 +4252,8 @@
       "file": "public/models/causeway/flight-step-1.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 574894,
-      "sha256": "7a9d1bcf02387888057123418263a228e584546187ef9efb8af870952034e94d",
+      "bytes": 221735,
+      "sha256": "4ac7fb171e108499cba13982bbd6199d6a9d2acf31087773f914b50ef1f17f93",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4241,26 +4261,26 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-1.rough.glb",
-     "bytes": 582512,
-     "sha256": "f0df5264655eac744d4d223db5f629ad1df771a5b3a394baa53f3ceae8dcb371",
+     "bytes": 424488,
+     "sha256": "6843e39dc354b64596d21d184ea59c8388b2c02f686a7648ca5dbea9a56241cf",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3217,
-       "points": 1577
+       "triangles": 5208,
+       "points": 3613
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.00943305100008083,
+     "voxelM": 0.007,
      "seed": 52388,
      "boxMin": [
       -2.0,
       -0.175,
-      0.0
+      -0.0
      ],
      "boxMax": [
       2.0,
@@ -4301,8 +4321,8 @@
       "file": "public/models/causeway/flight-step-1.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 574894,
-      "sha256": "7a9d1bcf02387888057123418263a228e584546187ef9efb8af870952034e94d",
+      "bytes": 221735,
+      "sha256": "4ac7fb171e108499cba13982bbd6199d6a9d2acf31087773f914b50ef1f17f93",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4314,15 +4334,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
-     "bytes": 489664,
-     "sha256": "484ae0975586ee92c2b01536e49a2c50355054e4ea85087c1bf0f82f1eae1c5f",
+     "bytes": 359632,
+     "sha256": "4881a166d6d84a5677157157fed51a6a95e18ffed1dc2ad88ab8ff6842433c16",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1607
+       "triangles": 3612,
+       "points": 2117
       }
      ],
      "plantFeet": [],
@@ -4379,8 +4399,8 @@
       "file": "public/models/causeway/flight-step-10.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 365786,
-      "sha256": "5738c623923ff8f6591c78c8ea74c1d36831d18b27199d0f6014e11bdf8eb9a9",
+      "bytes": 218619,
+      "sha256": "a742604a627e5e6677e38d715dfec26694f963eabf5b0f3951bcae02eebec144",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4388,15 +4408,15 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
-     "bytes": 489664,
-     "sha256": "484ae0975586ee92c2b01536e49a2c50355054e4ea85087c1bf0f82f1eae1c5f",
+     "bytes": 359632,
+     "sha256": "4881a166d6d84a5677157157fed51a6a95e18ffed1dc2ad88ab8ff6842433c16",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1607
+       "triangles": 3612,
+       "points": 2117
       }
      ],
      "plantFeet": [],
@@ -4453,8 +4473,8 @@
       "file": "public/models/causeway/flight-step-10.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 365786,
-      "sha256": "5738c623923ff8f6591c78c8ea74c1d36831d18b27199d0f6014e11bdf8eb9a9",
+      "bytes": 218619,
+      "sha256": "a742604a627e5e6677e38d715dfec26694f963eabf5b0f3951bcae02eebec144",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4462,15 +4482,15 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
-     "bytes": 489664,
-     "sha256": "484ae0975586ee92c2b01536e49a2c50355054e4ea85087c1bf0f82f1eae1c5f",
+     "bytes": 359632,
+     "sha256": "4881a166d6d84a5677157157fed51a6a95e18ffed1dc2ad88ab8ff6842433c16",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1607
+       "triangles": 3612,
+       "points": 2117
       }
      ],
      "plantFeet": [],
@@ -4527,8 +4547,8 @@
       "file": "public/models/causeway/flight-step-10.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 365786,
-      "sha256": "5738c623923ff8f6591c78c8ea74c1d36831d18b27199d0f6014e11bdf8eb9a9",
+      "bytes": 218619,
+      "sha256": "a742604a627e5e6677e38d715dfec26694f963eabf5b0f3951bcae02eebec144",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4540,21 +4560,21 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-2.rough.glb",
-     "bytes": 582416,
-     "sha256": "a4bafbf4d21cec9a9fc7a24658f6c325d1662e9295b21b2a9dde5b0022f327f8",
+     "bytes": 393936,
+     "sha256": "7ae9660f341e4d635e22987b88af33e077a1f8aee95d2cb6a92755c0ae2db172",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3214,
-       "points": 1575
+       "triangles": 4331,
+       "points": 2950
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.009153801161872659,
+     "voxelM": 0.007,
      "seed": 44933,
      "boxMin": [
       -2.0,
@@ -4602,8 +4622,8 @@
       "file": "public/models/causeway/flight-step-2.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 547493,
-      "sha256": "0b99cc6e1208ac0813a4eab79e63d2c5f138a06841927c4d192748ceb5292784",
+      "bytes": 229140,
+      "sha256": "fc3999314a14a2e55b59551bb0d0daccf5d03c5facf9cc4a0ecbcdf44e83f489",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4611,21 +4631,21 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-2.rough.glb",
-     "bytes": 582416,
-     "sha256": "a4bafbf4d21cec9a9fc7a24658f6c325d1662e9295b21b2a9dde5b0022f327f8",
+     "bytes": 393936,
+     "sha256": "7ae9660f341e4d635e22987b88af33e077a1f8aee95d2cb6a92755c0ae2db172",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3214,
-       "points": 1575
+       "triangles": 4331,
+       "points": 2950
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.009153801161872659,
+     "voxelM": 0.007,
      "seed": 44933,
      "boxMin": [
       -2.0,
@@ -4673,8 +4693,8 @@
       "file": "public/models/causeway/flight-step-2.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 547493,
-      "sha256": "0b99cc6e1208ac0813a4eab79e63d2c5f138a06841927c4d192748ceb5292784",
+      "bytes": 229140,
+      "sha256": "fc3999314a14a2e55b59551bb0d0daccf5d03c5facf9cc4a0ecbcdf44e83f489",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4682,21 +4702,21 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-2.rough.glb",
-     "bytes": 582416,
-     "sha256": "a4bafbf4d21cec9a9fc7a24658f6c325d1662e9295b21b2a9dde5b0022f327f8",
+     "bytes": 393936,
+     "sha256": "7ae9660f341e4d635e22987b88af33e077a1f8aee95d2cb6a92755c0ae2db172",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3214,
-       "points": 1575
+       "triangles": 4331,
+       "points": 2950
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.009153801161872659,
+     "voxelM": 0.007,
      "seed": 44933,
      "boxMin": [
       -2.0,
@@ -4744,8 +4764,8 @@
       "file": "public/models/causeway/flight-step-2.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 547493,
-      "sha256": "0b99cc6e1208ac0813a4eab79e63d2c5f138a06841927c4d192748ceb5292784",
+      "bytes": 229140,
+      "sha256": "fc3999314a14a2e55b59551bb0d0daccf5d03c5facf9cc4a0ecbcdf44e83f489",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4757,21 +4777,21 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-3.rough.glb",
-     "bytes": 574172,
-     "sha256": "8eeca652a11c756b14034eb5caeb722ac5324d3ab2617c10818425ce26adc492",
+     "bytes": 561948,
+     "sha256": "7d013a7e41fc5dfc167eaf3f99cd154b6532af1a182a93ccbb658567a4e0600c",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3219,
-       "points": 1585
+       "triangles": 4366,
+       "points": 2971
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008856387230517728,
+     "voxelM": 0.007,
      "seed": 17975,
      "boxMin": [
       -2.0,
@@ -4821,8 +4841,8 @@
       "file": "public/models/causeway/flight-step-3.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 565884,
-      "sha256": "3e14dbe53d01b9bdf90b8a1732cd12884ba00ac054b4e96d9f6443897254b45e",
+      "bytes": 363393,
+      "sha256": "43bfad19747b681af3e543182d0c4fdf07d13514bc546218ee55a44423b56576",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4830,21 +4850,21 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-3.rough.glb",
-     "bytes": 574172,
-     "sha256": "8eeca652a11c756b14034eb5caeb722ac5324d3ab2617c10818425ce26adc492",
+     "bytes": 561948,
+     "sha256": "7d013a7e41fc5dfc167eaf3f99cd154b6532af1a182a93ccbb658567a4e0600c",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3219,
-       "points": 1585
+       "triangles": 4366,
+       "points": 2971
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008856387230517728,
+     "voxelM": 0.007,
      "seed": 17975,
      "boxMin": [
       -2.0,
@@ -4894,8 +4914,8 @@
       "file": "public/models/causeway/flight-step-3.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 565884,
-      "sha256": "3e14dbe53d01b9bdf90b8a1732cd12884ba00ac054b4e96d9f6443897254b45e",
+      "bytes": 363393,
+      "sha256": "43bfad19747b681af3e543182d0c4fdf07d13514bc546218ee55a44423b56576",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4903,21 +4923,21 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-3.rough.glb",
-     "bytes": 574172,
-     "sha256": "8eeca652a11c756b14034eb5caeb722ac5324d3ab2617c10818425ce26adc492",
+     "bytes": 561948,
+     "sha256": "7d013a7e41fc5dfc167eaf3f99cd154b6532af1a182a93ccbb658567a4e0600c",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3219,
-       "points": 1585
+       "triangles": 4366,
+       "points": 2971
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008856387230517728,
+     "voxelM": 0.007,
      "seed": 17975,
      "boxMin": [
       -2.0,
@@ -4967,8 +4987,8 @@
       "file": "public/models/causeway/flight-step-3.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 565884,
-      "sha256": "3e14dbe53d01b9bdf90b8a1732cd12884ba00ac054b4e96d9f6443897254b45e",
+      "bytes": 363393,
+      "sha256": "43bfad19747b681af3e543182d0c4fdf07d13514bc546218ee55a44423b56576",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4980,21 +5000,21 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-4.rough.glb",
-     "bytes": 567488,
-     "sha256": "3beab82407e93382c65a4f2d86de7fcfca8ab6e40eb3fcdde04522a235fb5fd0",
+     "bytes": 340920,
+     "sha256": "d5551f337db9c3e3e94725ddff53c54cae9de3c5e314aa669dbac6dcd9d735ee",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3213,
-       "points": 1597
+       "triangles": 4205,
+       "points": 2771
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008537531842361269,
+     "voxelM": 0.007,
      "seed": 15424,
      "boxMin": [
       -2.0,
@@ -5040,8 +5060,8 @@
       "file": "public/models/causeway/flight-step-4.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 553711,
-      "sha256": "73a8e5a7a44c8f3c10ef49c3ed87812922f80faf8245bdbca3a4aab9bc8ab23e",
+      "bytes": 186988,
+      "sha256": "b429f29425db80dc64349a00bd4d14197d453ba2c08a55bacc49e176a9d07915",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5049,21 +5069,21 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-4.rough.glb",
-     "bytes": 567488,
-     "sha256": "3beab82407e93382c65a4f2d86de7fcfca8ab6e40eb3fcdde04522a235fb5fd0",
+     "bytes": 340920,
+     "sha256": "d5551f337db9c3e3e94725ddff53c54cae9de3c5e314aa669dbac6dcd9d735ee",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3213,
-       "points": 1597
+       "triangles": 4205,
+       "points": 2771
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008537531842361269,
+     "voxelM": 0.007,
      "seed": 15424,
      "boxMin": [
       -2.0,
@@ -5109,8 +5129,8 @@
       "file": "public/models/causeway/flight-step-4.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 553711,
-      "sha256": "73a8e5a7a44c8f3c10ef49c3ed87812922f80faf8245bdbca3a4aab9bc8ab23e",
+      "bytes": 186988,
+      "sha256": "b429f29425db80dc64349a00bd4d14197d453ba2c08a55bacc49e176a9d07915",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5118,21 +5138,21 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-4.rough.glb",
-     "bytes": 567488,
-     "sha256": "3beab82407e93382c65a4f2d86de7fcfca8ab6e40eb3fcdde04522a235fb5fd0",
+     "bytes": 340920,
+     "sha256": "d5551f337db9c3e3e94725ddff53c54cae9de3c5e314aa669dbac6dcd9d735ee",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3213,
-       "points": 1597
+       "triangles": 4205,
+       "points": 2771
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008537531842361269,
+     "voxelM": 0.007,
      "seed": 15424,
      "boxMin": [
       -2.0,
@@ -5178,8 +5198,8 @@
       "file": "public/models/causeway/flight-step-4.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 553711,
-      "sha256": "73a8e5a7a44c8f3c10ef49c3ed87812922f80faf8245bdbca3a4aab9bc8ab23e",
+      "bytes": 186988,
+      "sha256": "b429f29425db80dc64349a00bd4d14197d453ba2c08a55bacc49e176a9d07915",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5191,21 +5211,21 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-5.rough.glb",
-     "bytes": 567512,
-     "sha256": "ed037c6ce3e6721fdf00257c189e179228056aabde3668330bd2c3d8dd7cbe3b",
+     "bytes": 457028,
+     "sha256": "5697a6aa05ed92e4971fdb3dece3538424d6e34603957a880f74e3557748b2bc",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3218,
-       "points": 1603
+       "triangles": 4205,
+       "points": 2801
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008192894896337654,
+     "voxelM": 0.007,
      "seed": 61575,
      "boxMin": [
       -2.0,
@@ -5249,8 +5269,8 @@
       "file": "public/models/causeway/flight-step-5.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 544303,
-      "sha256": "e59ee86fbede272fa5828dda64db1cd6e671ed61b0ced1d94d503e08749b377d",
+      "bytes": 296068,
+      "sha256": "ca8565cd5a49842fbb2054de28ad6bc54a5fbee51e2d57982cdbe80cb42649b5",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5258,21 +5278,21 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-5.rough.glb",
-     "bytes": 567512,
-     "sha256": "ed037c6ce3e6721fdf00257c189e179228056aabde3668330bd2c3d8dd7cbe3b",
+     "bytes": 457028,
+     "sha256": "5697a6aa05ed92e4971fdb3dece3538424d6e34603957a880f74e3557748b2bc",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3218,
-       "points": 1603
+       "triangles": 4205,
+       "points": 2801
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008192894896337654,
+     "voxelM": 0.007,
      "seed": 61575,
      "boxMin": [
       -2.0,
@@ -5316,8 +5336,8 @@
       "file": "public/models/causeway/flight-step-5.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 544303,
-      "sha256": "e59ee86fbede272fa5828dda64db1cd6e671ed61b0ced1d94d503e08749b377d",
+      "bytes": 296068,
+      "sha256": "ca8565cd5a49842fbb2054de28ad6bc54a5fbee51e2d57982cdbe80cb42649b5",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5325,21 +5345,21 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-5.rough.glb",
-     "bytes": 567512,
-     "sha256": "ed037c6ce3e6721fdf00257c189e179228056aabde3668330bd2c3d8dd7cbe3b",
+     "bytes": 457028,
+     "sha256": "5697a6aa05ed92e4971fdb3dece3538424d6e34603957a880f74e3557748b2bc",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3218,
-       "points": 1603
+       "triangles": 4205,
+       "points": 2801
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008192894896337654,
+     "voxelM": 0.007,
      "seed": 61575,
      "boxMin": [
       -2.0,
@@ -5383,8 +5403,8 @@
       "file": "public/models/causeway/flight-step-5.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 544303,
-      "sha256": "e59ee86fbede272fa5828dda64db1cd6e671ed61b0ced1d94d503e08749b377d",
+      "bytes": 296068,
+      "sha256": "ca8565cd5a49842fbb2054de28ad6bc54a5fbee51e2d57982cdbe80cb42649b5",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5396,21 +5416,21 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-6.rough.glb",
-     "bytes": 547804,
-     "sha256": "f2021c91bb8a2aa251e68267e562aed96f94f27d405e452747067af36d000bdb",
+     "bytes": 374468,
+     "sha256": "186aa7eddb86abaa0ac09a7c848047107e580e632fc702ce00909df0f0bc9d4c",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3220,
-       "points": 1607
+       "triangles": 4369,
+       "points": 2912
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.007816532979065314,
+     "voxelM": 0.007,
      "seed": 52128,
      "boxMin": [
       -2.0,
@@ -5458,8 +5478,8 @@
       "file": "public/models/causeway/flight-step-6.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 513201,
-      "sha256": "af89742ec72f153ad436acace3d814f59ddced985ed0945e89b71044ab24ee54",
+      "bytes": 214657,
+      "sha256": "0fecf4d89802177e990d20077a4cf8e03eb3de893acaef9ceee54a7d75467af3",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5467,21 +5487,21 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-6.rough.glb",
-     "bytes": 547804,
-     "sha256": "f2021c91bb8a2aa251e68267e562aed96f94f27d405e452747067af36d000bdb",
+     "bytes": 374468,
+     "sha256": "186aa7eddb86abaa0ac09a7c848047107e580e632fc702ce00909df0f0bc9d4c",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3220,
-       "points": 1607
+       "triangles": 4369,
+       "points": 2912
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.007816532979065314,
+     "voxelM": 0.007,
      "seed": 52128,
      "boxMin": [
       -2.0,
@@ -5529,8 +5549,8 @@
       "file": "public/models/causeway/flight-step-6.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 513201,
-      "sha256": "af89742ec72f153ad436acace3d814f59ddced985ed0945e89b71044ab24ee54",
+      "bytes": 214657,
+      "sha256": "0fecf4d89802177e990d20077a4cf8e03eb3de893acaef9ceee54a7d75467af3",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5538,21 +5558,21 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-6.rough.glb",
-     "bytes": 547804,
-     "sha256": "f2021c91bb8a2aa251e68267e562aed96f94f27d405e452747067af36d000bdb",
+     "bytes": 374468,
+     "sha256": "186aa7eddb86abaa0ac09a7c848047107e580e632fc702ce00909df0f0bc9d4c",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3220,
-       "points": 1607
+       "triangles": 4369,
+       "points": 2912
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.007816532979065314,
+     "voxelM": 0.007,
      "seed": 52128,
      "boxMin": [
       -2.0,
@@ -5600,8 +5620,8 @@
       "file": "public/models/causeway/flight-step-6.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 513201,
-      "sha256": "af89742ec72f153ad436acace3d814f59ddced985ed0945e89b71044ab24ee54",
+      "bytes": 214657,
+      "sha256": "0fecf4d89802177e990d20077a4cf8e03eb3de893acaef9ceee54a7d75467af3",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5613,26 +5633,26 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
-     "bytes": 544724,
-     "sha256": "9b67a0b3f6765c215b3daa08242cc8fb82177f289491dd711a26088f14320333",
+     "bytes": 381616,
+     "sha256": "b33cc2355e7ba646295f9c9424a9d1eb220ca7ab267b8a9ca73402cd2880de39",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1605
+       "triangles": 4062,
+       "points": 2546
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.00739995130233354,
+     "voxelM": 0.007,
      "seed": 44030,
      "boxMin": [
       -2.0,
       -0.175,
-      0.0
+      -0.0
      ],
      "boxMax": [
       2.0,
@@ -5677,8 +5697,8 @@
       "file": "public/models/causeway/flight-step-7.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 480614,
-      "sha256": "1ed0681528cf4c9af420b0ea75c04f912bb28b02546d26c28328dada9f9ed401",
+      "bytes": 237477,
+      "sha256": "f8e568bb888e14f8810dc6df68c245c1c413d84edcdd5b33bf6383ae4def2fdf",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5686,26 +5706,26 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
-     "bytes": 544724,
-     "sha256": "9b67a0b3f6765c215b3daa08242cc8fb82177f289491dd711a26088f14320333",
+     "bytes": 381616,
+     "sha256": "b33cc2355e7ba646295f9c9424a9d1eb220ca7ab267b8a9ca73402cd2880de39",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1605
+       "triangles": 4062,
+       "points": 2546
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.00739995130233354,
+     "voxelM": 0.007,
      "seed": 44030,
      "boxMin": [
       -2.0,
       -0.175,
-      0.0
+      -0.0
      ],
      "boxMax": [
       2.0,
@@ -5750,8 +5770,8 @@
       "file": "public/models/causeway/flight-step-7.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 480614,
-      "sha256": "1ed0681528cf4c9af420b0ea75c04f912bb28b02546d26c28328dada9f9ed401",
+      "bytes": 237477,
+      "sha256": "f8e568bb888e14f8810dc6df68c245c1c413d84edcdd5b33bf6383ae4def2fdf",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5759,26 +5779,26 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
-     "bytes": 544724,
-     "sha256": "9b67a0b3f6765c215b3daa08242cc8fb82177f289491dd711a26088f14320333",
+     "bytes": 381616,
+     "sha256": "b33cc2355e7ba646295f9c9424a9d1eb220ca7ab267b8a9ca73402cd2880de39",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1605
+       "triangles": 4062,
+       "points": 2546
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.00739995130233354,
+     "voxelM": 0.007,
      "seed": 44030,
      "boxMin": [
       -2.0,
       -0.175,
-      0.0
+      -0.0
      ],
      "boxMax": [
       2.0,
@@ -5823,8 +5843,8 @@
       "file": "public/models/causeway/flight-step-7.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 480614,
-      "sha256": "1ed0681528cf4c9af420b0ea75c04f912bb28b02546d26c28328dada9f9ed401",
+      "bytes": 237477,
+      "sha256": "f8e568bb888e14f8810dc6df68c245c1c413d84edcdd5b33bf6383ae4def2fdf",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5836,15 +5856,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
-     "bytes": 521928,
-     "sha256": "f1e0aa2e453c5adedca55116d1949ab823d1437d0bed404307133ac23fa9a77a",
+     "bytes": 483728,
+     "sha256": "95277efe71475eeb549ad9b7b0e6a3771e8875e260f1724ae0ee21672bc177ee",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1599
+       "triangles": 4082,
+       "points": 2598
       }
      ],
      "plantFeet": [],
@@ -5855,7 +5875,7 @@
      "boxMin": [
       -2.0,
       -0.175,
-      0.0
+      -0.0
      ],
      "boxMax": [
       2.0,
@@ -5894,8 +5914,8 @@
       "file": "public/models/causeway/flight-step-8.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 451731,
-      "sha256": "e03216655637476e4e907207461eb9223dd56365a0a12b7928fedf37f226829d",
+      "bytes": 300070,
+      "sha256": "4b57c3a5abf20e7bed17fd5f953ba08835924b079099f1e9bb7a5f97ddd7eec2",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5903,15 +5923,15 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
-     "bytes": 521928,
-     "sha256": "f1e0aa2e453c5adedca55116d1949ab823d1437d0bed404307133ac23fa9a77a",
+     "bytes": 483728,
+     "sha256": "95277efe71475eeb549ad9b7b0e6a3771e8875e260f1724ae0ee21672bc177ee",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1599
+       "triangles": 4082,
+       "points": 2598
       }
      ],
      "plantFeet": [],
@@ -5922,7 +5942,7 @@
      "boxMin": [
       -2.0,
       -0.175,
-      0.0
+      -0.0
      ],
      "boxMax": [
       2.0,
@@ -5961,8 +5981,8 @@
       "file": "public/models/causeway/flight-step-8.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 451731,
-      "sha256": "e03216655637476e4e907207461eb9223dd56365a0a12b7928fedf37f226829d",
+      "bytes": 300070,
+      "sha256": "4b57c3a5abf20e7bed17fd5f953ba08835924b079099f1e9bb7a5f97ddd7eec2",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5970,15 +5990,15 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
-     "bytes": 521928,
-     "sha256": "f1e0aa2e453c5adedca55116d1949ab823d1437d0bed404307133ac23fa9a77a",
+     "bytes": 483728,
+     "sha256": "95277efe71475eeb549ad9b7b0e6a3771e8875e260f1724ae0ee21672bc177ee",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1599
+       "triangles": 4082,
+       "points": 2598
       }
      ],
      "plantFeet": [],
@@ -5989,7 +6009,7 @@
      "boxMin": [
       -2.0,
       -0.175,
-      0.0
+      -0.0
      ],
      "boxMax": [
       2.0,
@@ -6028,8 +6048,8 @@
       "file": "public/models/causeway/flight-step-8.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 451731,
-      "sha256": "e03216655637476e4e907207461eb9223dd56365a0a12b7928fedf37f226829d",
+      "bytes": 300070,
+      "sha256": "4b57c3a5abf20e7bed17fd5f953ba08835924b079099f1e9bb7a5f97ddd7eec2",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6041,15 +6061,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
-     "bytes": 485852,
-     "sha256": "3a6fe0591d00c8687415ffd1368f00f7aa03610f563f763697748379d6971d2c",
+     "bytes": 291800,
+     "sha256": "b082ea045c69646bd4f7f64cea867c05bbe9e85c065823fc35b73710eec8ea71",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1609
+       "triangles": 3972,
+       "points": 2441
       }
      ],
      "plantFeet": [],
@@ -6102,8 +6122,8 @@
       "file": "public/models/causeway/flight-step-9.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 390882,
-      "sha256": "ec3b41865db846e628ae0cca655bed2f35ad3a1c2390582aa691fb67a102542b",
+      "bytes": 152640,
+      "sha256": "8cbe3d4e632c6a22d85e85b79d3d0b220edfa990dfc32d5c62e5105242ccc305",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6111,15 +6131,15 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
-     "bytes": 485852,
-     "sha256": "3a6fe0591d00c8687415ffd1368f00f7aa03610f563f763697748379d6971d2c",
+     "bytes": 291800,
+     "sha256": "b082ea045c69646bd4f7f64cea867c05bbe9e85c065823fc35b73710eec8ea71",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1609
+       "triangles": 3972,
+       "points": 2441
       }
      ],
      "plantFeet": [],
@@ -6172,8 +6192,8 @@
       "file": "public/models/causeway/flight-step-9.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 390882,
-      "sha256": "ec3b41865db846e628ae0cca655bed2f35ad3a1c2390582aa691fb67a102542b",
+      "bytes": 152640,
+      "sha256": "8cbe3d4e632c6a22d85e85b79d3d0b220edfa990dfc32d5c62e5105242ccc305",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6181,15 +6201,15 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
-     "bytes": 485852,
-     "sha256": "3a6fe0591d00c8687415ffd1368f00f7aa03610f563f763697748379d6971d2c",
+     "bytes": 291800,
+     "sha256": "b082ea045c69646bd4f7f64cea867c05bbe9e85c065823fc35b73710eec8ea71",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3222,
-       "points": 1609
+       "triangles": 3972,
+       "points": 2441
       }
      ],
      "plantFeet": [],
@@ -6242,8 +6262,8 @@
       "file": "public/models/causeway/flight-step-9.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 390882,
-      "sha256": "ec3b41865db846e628ae0cca655bed2f35ad3a1c2390582aa691fb67a102542b",
+      "bytes": 152640,
+      "sha256": "8cbe3d4e632c6a22d85e85b79d3d0b220edfa990dfc32d5c62e5105242ccc305",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6255,21 +6275,21 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/head-platform-left-wing.rough.glb",
-     "bytes": 616732,
-     "sha256": "515d362c22126bb70c727733fc59a35f8d5bdeb4a8a7765baf47e3ecb3f73a74",
+     "bytes": 585944,
+     "sha256": "7c3beab3e91a62cfb221d41d86d02637f5c68bc3c14b5864dbf05e44f68c729b",
      "layoutSolid": "Head platform, left wing",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3195,
-       "points": 1517
+       "triangles": 4255,
+       "points": 2486
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.01600460284240481,
+     "voxelM": 0.010301516099447287,
      "seed": 61330,
      "boxMin": [
       -1.8,
@@ -6319,8 +6339,8 @@
       "file": "public/models/causeway/head-platform-left-wing.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 626414,
-      "sha256": "e65566cef929b23987277d74bd8283fa5235900cd6d4aa2f4a14c29113bec81e",
+      "bytes": 503051,
+      "sha256": "5dae61c807c6cfc3fcea9967f9226fe2e219cd11a775070bdb330b2f14272980",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6328,21 +6348,21 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/head-platform-left-wing.rough.glb",
-     "bytes": 616732,
-     "sha256": "515d362c22126bb70c727733fc59a35f8d5bdeb4a8a7765baf47e3ecb3f73a74",
+     "bytes": 585944,
+     "sha256": "7c3beab3e91a62cfb221d41d86d02637f5c68bc3c14b5864dbf05e44f68c729b",
      "layoutSolid": "Head platform, left wing",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3195,
-       "points": 1517
+       "triangles": 4255,
+       "points": 2486
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.01600460284240481,
+     "voxelM": 0.010301516099447287,
      "seed": 61330,
      "boxMin": [
       -1.8,
@@ -6392,8 +6412,8 @@
       "file": "public/models/causeway/head-platform-left-wing.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 626414,
-      "sha256": "e65566cef929b23987277d74bd8283fa5235900cd6d4aa2f4a14c29113bec81e",
+      "bytes": 503051,
+      "sha256": "5dae61c807c6cfc3fcea9967f9226fe2e219cd11a775070bdb330b2f14272980",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6401,21 +6421,21 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/head-platform-left-wing.rough.glb",
-     "bytes": 616732,
-     "sha256": "515d362c22126bb70c727733fc59a35f8d5bdeb4a8a7765baf47e3ecb3f73a74",
+     "bytes": 585944,
+     "sha256": "7c3beab3e91a62cfb221d41d86d02637f5c68bc3c14b5864dbf05e44f68c729b",
      "layoutSolid": "Head platform, left wing",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3195,
-       "points": 1517
+       "triangles": 4255,
+       "points": 2486
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.01600460284240481,
+     "voxelM": 0.010301516099447287,
      "seed": 61330,
      "boxMin": [
       -1.8,
@@ -6465,8 +6485,8 @@
       "file": "public/models/causeway/head-platform-left-wing.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 626414,
-      "sha256": "e65566cef929b23987277d74bd8283fa5235900cd6d4aa2f4a14c29113bec81e",
+      "bytes": 503051,
+      "sha256": "5dae61c807c6cfc3fcea9967f9226fe2e219cd11a775070bdb330b2f14272980",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6478,21 +6498,21 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/head-platform-right-wing.rough.glb",
-     "bytes": 616384,
-     "sha256": "2ee1f3914cb14a8c0942e17c30378f752791a16cb87361d4a988af6f92539171",
+     "bytes": 602748,
+     "sha256": "172861345c9519951bc4e9a1887f1db47bd510745d4bc7703beb44772da08016",
      "layoutSolid": "Head platform, right wing",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3186,
-       "points": 1535
+       "triangles": 4174,
+       "points": 2397
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.01600460284240481,
+     "voxelM": 0.010301516099447287,
      "seed": 94771,
      "boxMin": [
       -1.8,
@@ -6541,8 +6561,8 @@
       "file": "public/models/causeway/head-platform-right-wing.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 618448,
-      "sha256": "388bb0f5b3c9e902cc9f70c7fa30d949239fc0654f99cfcce309cf650014201d",
+      "bytes": 508667,
+      "sha256": "3377d449a23b0c6346b6fa06efb7ba987986f002383a61d7a1741e2e5d700a56",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6550,21 +6570,21 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/head-platform-right-wing.rough.glb",
-     "bytes": 616384,
-     "sha256": "2ee1f3914cb14a8c0942e17c30378f752791a16cb87361d4a988af6f92539171",
+     "bytes": 602748,
+     "sha256": "172861345c9519951bc4e9a1887f1db47bd510745d4bc7703beb44772da08016",
      "layoutSolid": "Head platform, right wing",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3186,
-       "points": 1535
+       "triangles": 4174,
+       "points": 2397
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.01600460284240481,
+     "voxelM": 0.010301516099447287,
      "seed": 94771,
      "boxMin": [
       -1.8,
@@ -6613,8 +6633,8 @@
       "file": "public/models/causeway/head-platform-right-wing.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 618448,
-      "sha256": "388bb0f5b3c9e902cc9f70c7fa30d949239fc0654f99cfcce309cf650014201d",
+      "bytes": 508667,
+      "sha256": "3377d449a23b0c6346b6fa06efb7ba987986f002383a61d7a1741e2e5d700a56",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6622,21 +6642,21 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/head-platform-right-wing.rough.glb",
-     "bytes": 616384,
-     "sha256": "2ee1f3914cb14a8c0942e17c30378f752791a16cb87361d4a988af6f92539171",
+     "bytes": 602748,
+     "sha256": "172861345c9519951bc4e9a1887f1db47bd510745d4bc7703beb44772da08016",
      "layoutSolid": "Head platform, right wing",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 3186,
-       "points": 1535
+       "triangles": 4174,
+       "points": 2397
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.01600460284240481,
+     "voxelM": 0.010301516099447287,
      "seed": 94771,
      "boxMin": [
       -1.8,
@@ -6685,8 +6705,8 @@
       "file": "public/models/causeway/head-platform-right-wing.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 618448,
-      "sha256": "388bb0f5b3c9e902cc9f70c7fa30d949239fc0654f99cfcce309cf650014201d",
+      "bytes": 508667,
+      "sha256": "3377d449a23b0c6346b6fa06efb7ba987986f002383a61d7a1741e2e5d700a56",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6698,26 +6718,26 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/kerb-left.rough.glb",
-     "bytes": 589004,
-     "sha256": "972562c2b20f6463adc174a75d0a031749495aae39df354ef0faab20855295f4",
+     "bytes": 575500,
+     "sha256": "012a471dffb0cba387c3c13f9f22c4f64b6e3963c68fed1e7c729f7638b40b85",
      "layoutSolid": "Kerb, left",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3221,
-       "points": 1607
+       "triangles": 3496,
+       "points": 1987
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008966691695426025,
+     "voxelM": 0.007,
      "seed": 89562,
      "boxMin": [
       -0.15,
       -8.0,
-      0.0
+      -0.0
      ],
      "boxMax": [
       0.15,
@@ -6759,8 +6779,8 @@
       "file": "public/models/causeway/kerb-left.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 537068,
-      "sha256": "3ba356a7bd073eb4a8c9b42dca3a9e846e341e858b168a7a109ec814b50876c0",
+      "bytes": 471174,
+      "sha256": "f4bb57200bbaaa037b9892feb72f0f63d110d1b814617064573b4eac13d67506",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6768,26 +6788,26 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/kerb-left.rough.glb",
-     "bytes": 589004,
-     "sha256": "972562c2b20f6463adc174a75d0a031749495aae39df354ef0faab20855295f4",
+     "bytes": 575500,
+     "sha256": "012a471dffb0cba387c3c13f9f22c4f64b6e3963c68fed1e7c729f7638b40b85",
      "layoutSolid": "Kerb, left",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3221,
-       "points": 1607
+       "triangles": 3496,
+       "points": 1987
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008966691695426025,
+     "voxelM": 0.007,
      "seed": 89562,
      "boxMin": [
       -0.15,
       -8.0,
-      0.0
+      -0.0
      ],
      "boxMax": [
       0.15,
@@ -6829,8 +6849,8 @@
       "file": "public/models/causeway/kerb-left.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 537068,
-      "sha256": "3ba356a7bd073eb4a8c9b42dca3a9e846e341e858b168a7a109ec814b50876c0",
+      "bytes": 471174,
+      "sha256": "f4bb57200bbaaa037b9892feb72f0f63d110d1b814617064573b4eac13d67506",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6838,26 +6858,26 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/kerb-left.rough.glb",
-     "bytes": 589004,
-     "sha256": "972562c2b20f6463adc174a75d0a031749495aae39df354ef0faab20855295f4",
+     "bytes": 575500,
+     "sha256": "012a471dffb0cba387c3c13f9f22c4f64b6e3963c68fed1e7c729f7638b40b85",
      "layoutSolid": "Kerb, left",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3221,
-       "points": 1607
+       "triangles": 3496,
+       "points": 1987
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008966691695426025,
+     "voxelM": 0.007,
      "seed": 89562,
      "boxMin": [
       -0.15,
       -8.0,
-      0.0
+      -0.0
      ],
      "boxMax": [
       0.15,
@@ -6899,8 +6919,8 @@
       "file": "public/models/causeway/kerb-left.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 537068,
-      "sha256": "3ba356a7bd073eb4a8c9b42dca3a9e846e341e858b168a7a109ec814b50876c0",
+      "bytes": 471174,
+      "sha256": "f4bb57200bbaaa037b9892feb72f0f63d110d1b814617064573b4eac13d67506",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6912,30 +6932,30 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/kerb-right.rough.glb",
-     "bytes": 600236,
-     "sha256": "5436fbbb27dfc9319947c23b61c514c6df834f9d4d402aad852cb9e39e2bd59c",
+     "bytes": 578772,
+     "sha256": "aedaf3f2f62d9898c99f357712026ba56edd06e6f44e443203f79483b9cb1ae4",
      "layoutSolid": "Kerb, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3221,
-       "points": 1605
+       "triangles": 3429,
+       "points": 1955
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008966691695426025,
+     "voxelM": 0.007,
      "seed": 90406,
      "boxMin": [
       -0.15,
       -8.0,
-      0.0
+      -0.0
      ],
      "boxMax": [
       0.15,
-      7.9955,
+      7.9963,
       0.25
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -6971,8 +6991,8 @@
       "file": "public/models/causeway/kerb-right.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 538710,
-      "sha256": "c5f04c8e56dfb60b9a35de8981c5d09ff875456c267d28fc61b32022977c088a",
+      "bytes": 465031,
+      "sha256": "2d48307f14a53b6688dbd2b1354bc61f6aabb622ed6c6b0875743902dc9bcb31",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -6980,30 +7000,30 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/kerb-right.rough.glb",
-     "bytes": 600236,
-     "sha256": "5436fbbb27dfc9319947c23b61c514c6df834f9d4d402aad852cb9e39e2bd59c",
+     "bytes": 578772,
+     "sha256": "aedaf3f2f62d9898c99f357712026ba56edd06e6f44e443203f79483b9cb1ae4",
      "layoutSolid": "Kerb, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3221,
-       "points": 1605
+       "triangles": 3429,
+       "points": 1955
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008966691695426025,
+     "voxelM": 0.007,
      "seed": 90406,
      "boxMin": [
       -0.15,
       -8.0,
-      0.0
+      -0.0
      ],
      "boxMax": [
       0.15,
-      7.9955,
+      7.9963,
       0.25
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -7039,8 +7059,8 @@
       "file": "public/models/causeway/kerb-right.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 538710,
-      "sha256": "c5f04c8e56dfb60b9a35de8981c5d09ff875456c267d28fc61b32022977c088a",
+      "bytes": 465031,
+      "sha256": "2d48307f14a53b6688dbd2b1354bc61f6aabb622ed6c6b0875743902dc9bcb31",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -7048,30 +7068,30 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/kerb-right.rough.glb",
-     "bytes": 600236,
-     "sha256": "5436fbbb27dfc9319947c23b61c514c6df834f9d4d402aad852cb9e39e2bd59c",
+     "bytes": 578772,
+     "sha256": "aedaf3f2f62d9898c99f357712026ba56edd06e6f44e443203f79483b9cb1ae4",
      "layoutSolid": "Kerb, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "mossy-kerb-stone",
-       "triangles": 3221,
-       "points": 1605
+       "triangles": 3429,
+       "points": 1955
       }
      ],
      "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
-     "voxelM": 0.008966691695426025,
+     "voxelM": 0.007,
      "seed": 90406,
      "boxMin": [
       -0.15,
       -8.0,
-      0.0
+      -0.0
      ],
      "boxMax": [
       0.15,
-      7.9955,
+      7.9963,
       0.25
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -7107,8 +7127,8 @@
       "file": "public/models/causeway/kerb-right.rough.stone-height.png",
       "material": "mossy-kerb-stone",
       "sizePx": 1024,
-      "bytes": 538710,
-      "sha256": "c5f04c8e56dfb60b9a35de8981c5d09ff875456c267d28fc61b32022977c088a",
+      "bytes": 465031,
+      "sha256": "2d48307f14a53b6688dbd2b1354bc61f6aabb622ed6c6b0875743902dc9bcb31",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }

@@ -1129,3 +1129,83 @@ What ran after the laying, alone: the table joined 0; `npx tsc --noEmit -p .` 0;
 The look: `looks/steps-first-form-over-second-form-over-S04-working-frames-of-the-page-film-tier-from-the-camera-of-S04-the-lower-middle-of-each.jpg` (the lower middle of the working frame of the page at the film tier from the camera of `S04`: 7:32 PM MT, 8:21 PM MT, then `S04`; unmarked).
 
 Beside `S04`, in plain words: better, and still far. The steps now read as rows of separate blocks with dark gaps and broken edges, and the risers are darker. Still wrong: the risers are brown and blotched where the picture's are near black and wet; the blotches of the moss show as coarse squares on the wings and the lower steps (one map of 1024 px a side over a box 4 m wide: mine, the next mend after the deck); no water falls over the steps or stands on them (the look's water); the stone's colour is sandy where the picture's is grey (the look's row); five dry steps fill the frame where the picture has three with water at their foot (the layout's water, ask 1 of `report.md`).
+
+## While the four runs on `12ca4a58`: what the steps still lack, and the next take (written 8:27 PM MT, Dec 5)
+
+The four on `12ca4a5843fe741984c3930af2344adf7c3f0302` began at 8:22 PM MT in the other clone, alone; nothing is baked, built or drawn beside it. Its result follows here.
+
+Held beside `S04` at the frame's own size (STATED by eye, on the frame of 8:21 PM MT): three faults of the steps are my files' and not the look's. (1) The treads are green all over: the patches of moss that a head wears high on its crown (`mossHigh`) fall on the top third of every stone thing, and a step's top third is its tread. The picture's treads are bare dark stone with moss in the joints. (2) The risers are spotted with dark round dots: the head's largest pits, near 0.07 m across, on a face 0.2 m high. (3) A riser's measure of how open it lies (the blue of the point colour) is as high as its tread's, so the page darkens neither more than the other. The next take gives the floors and walls three numbers of their own for these (`stoneMossHigh`, `stonePits`, `stoneUprightShade`), and with them the first files of the stone things at the film tier for those the camera of `S04` sees: at the tier `rough`, the one they have, a step 4 m wide has about 3,200 triangles, and the moss, which rides on the points, shows as coarse squares. One scratch bake first, for the time and the bytes. Nothing of it is on the branch yet.
+
+## Why the steps stand coarse: most of each file is stone no eye meets (written 8:41 PM MT, Dec 5; the four still runs)
+
+MEASURED by code on the files of `12ca4a58` (the triangles' areas and point colours, read from each `.glb`): `flight-step-1.rough.glb` holds 3.5 m2 of faces that look up and 17.4 m2 of upright faces. From `world/layout.json`: the step is a box from the bed up, 4 m wide, 2.0 m tall, 0.35 m deep; the deck stands against its back, the side walls against its ends, the next step against its front up to 0.2 m under its top. What is ever seen is its tread (1.4 m2) and the top 0.2 m of its riser (0.8 m2): about a ninth of the skin. The other eight ninths took their share of the 3,217 triangles and of the one sheet of 1024 px. That, more than the tier, is why the moss shows in coarse squares and the joints are soft.
+
+The mend, written on the bake branch's worktree and not yet baked (the four runs): a file `hidden.py` that reads from the layout's boxes which faces of a stone thing lie against another floor, wall or plinth; those faces stay, so that the stone still fills its box, but they are thinned first and laid small on the sheet. One scratch bake of step 1 follows the four; if it holds, all seventeen are baked anew with it, and the film tier's files may not be needed at all.
+
+## The four on `12ca4a58` is green; the hidden stone, tried on one step (written 9:00 PM MT, Dec 5; nothing runs beside it)
+
+MEASURED alone, 8:22:19 to 8:55:34 PM MT, on `12ca4a5843fe741984c3930af2344adf7c3f0302` (it holds `main` `5f08191d`): `npx tsc --noEmit -p .` 0, `npm run build` 0, `npm test` 0 with 213 of 213 files (2,263 passed, 1 expected fail, 2 skipped), `npm run determinism` 0.
+
+The hidden stone, MEASURED on scratch bakes of `Flight step 1` at the tier `rough` (none committed; triangles on the tread, on the top strip of the riser, and the sheet's texels a metre on the seen stone, by code from each file):
+
+| what | tread | riser strip | texels a metre, seen |
+|---|---|---|---|
+| the file of `12ca4a58` | 121 | 74 | 135 |
+| hidden faces thinned, weight 5 | 297 | 164 | about 250 |
+| weight 50 | 773 | 322 | 250 to 276 |
+| weight 500 | 1,102 | 440 | 220 |
+| weight 100, and the mesh cut along the line between seen and hidden | 1,336 | 594 | 329 to 338 |
+
+So the seen stone of a step gets about eleven times the triangles and two and a half times the sheet a metre, at the same tier and near the same bytes. With the cut the file has 7,304 points (3,862 without): the cut adds points along its lines, which is to be brought down before all seventeen are baked. Every scratch file holds the layout's box (0 points out of it). Next: the seventeen stone things baked anew with this, the moss lowered on walked tops, the risers shaded, and a film still beside `S04`.
+
+## The steps' third form: the seen stone has the triangles and the sheet (written 9:15 PM MT, Dec 5; its four not yet run)
+
+Baked 9:02 to 9:08 PM MT with the scripts of `agent/hero-bake` at `123f2cf17af2e17fc148697f781fbfedce74798b`: the ten steps, the two side walls, the two wings and the two kerbs (16 of 17; the deck is not, see below). What changed, each by a number of `head.json` with its note: the stone that lies against another floor or wall is thinned first, cut off along the line between seen and hidden, and laid small on the sheet (`stoneHidden`, the new `hidden.py`); a tread keeps a fifth of the moss that lies high on a thing (`stoneMossHigh`); the upright faces stand darker (`stoneUprightShade`); the floors and walls have finer pits of their own (`stonePits`).
+
+MEASURED by code on the files (means by area of the point colour): the tops of the steps carry moss 0.21 to 0.42 where they carried 0.38 and more; their upright faces lie open 0.49 to 0.53 where they lay 0.77. On `Flight step 1`: 1,155 triangles on the tread (121 before), 555 on the top strip of the riser (74 before), about 335 texels of the sheet a metre there (135 before). A new test in `stone.test.ts` holds the upright faces' shade and the treads' moss; it fails on a copy whose blue is full and on a kerb's top read as a tread, both shown in the test.
+
+The look `looks/steps-second-form-over-third-form-with-the-hidden-stone-thinned-over-S04-…` (a working frame of the page at the film tier from the camera of `S04`, the lower middle; the second form of 8:21 PM over the third of 9:14 PM over `S04`). In plain words, what is still wrong beside `S04`:
+- The risers are now plain dark stone without the round dots, nearer the picture. The joints between blocks are sharper. But the steps still read as long low bars with a green rim; the picture's are few, heavy, near black wet blocks with water running over them. The running water and the wet shine are the look's.
+- The paved way is the worst now: a soft grey green sheet with no stone to be told from the next, where the picture has pale irregular flags with dark gaps and puddles. Its files are still the first form's of Dec 4: a bake from today's data fails this folder's test of the file (0.759 of its normals point outward where 0.8 must; its field's cell is 0.023 m because its box is 16 m long, and 6,000 triangles cannot hold its joints). The new test of the point colour says so of the deck by name (`stoneFirstForm` in `head.json`: its top carries moss 0.58) and does not hold it. The deck is the next mend: a finer field and files of a heavier tier, or the way cut in lengths.
+- The kerbs are a low flat strip; the picture's are separate upright blocks with moss on top.
+- No water stands beside the way: the layout's water lies 1.2 m under the deck (ask 1 of the report).
+
+## The paved way, tried in scratch (written 9:22 PM MT, Dec 5; a bake of all seventeen runs, no test beside it)
+
+MEASURED on scratch bakes of `Causeway deck (paved way)`, laid nowhere: with a field of up to 30,000,000 cells (its cell 0.015 m, where 8,000,000 gave 0.023 m) and at the tier `preview` (a sheet of 2048 px), 0.852 of its normals point outward (the test asks 0.8; 0.759 before), it holds the layout's box, its top has 2,712 triangles where the file of Dec 4 has 351, and 96 to 99 texels of the sheet a metre where that file has 60. Two tries to give its top more of the sheet gained nothing and are not kept: parting the sheet's islands every 4 m (95), and laying the islands closer by their outlines (96). The sheet holds about 3,000 islands, and the gaps between them take the room. A bake of 80 s. Being baked now: all seventeen at `rough` with that field and with the treads' share of the high moss at 0.05 (0.2 left whole patches green), and the deck at `preview` and `film` as well.
+
+## The paved way at three tiers, and why its lightest file is not laid yet (written 9:37 PM MT, Dec 5; a scratch bake runs, no test beside it)
+
+All seventeen stone things were baked once more, 9:22 to 9:33 PM MT, with the finer field (`stoneCellsMost` 30,000,000) and barer treads (`stoneMossHigh` first number 0.05), the paved way at the tiers `preview` and `film` as well. Nothing of it is committed yet. MEASURED by code on the baked files, laid nowhere but my work tree:
+
+- The steps' tops carry 0.14 to 0.20 of moss by area (0.21 to 0.42 in the take of 9:08 PM MT), the wings' 0.20 and 0.27 (0.39 and 0.49).
+- The paved way at `preview`: 13,889 triangles, 3,356 of them in its top; at `film`: 36,880, with 12,021 in its top. The file of Dec 4 has 378 in its top.
+- The paved way at `rough` is NOT good, and I say so before I lay it: of its 6,387 triangles about 4,400 lie in its foot, which no eye meets, in 133 m2 of folded skin where the foot is 45 m2, and 325 in its top; 0.747 of its points have a normal that points outward, where my test asks 0.8; its top reads dark in the point colour (open 0.34, where the file of Dec 4 has 0.83). The cause, as I read it (STATED): the hidden stone keeps its joints, sunk slabs and wear in the field, the thinning takes it first and hard, folds it over itself and then stops there.
+- The mend being tried now in scratch: hidden stone is plain in the field (the layout's box itself), so that it thins to a few triangles and the seen stone gets the rest. If it holds, all seventeen are baked once more with it, and every step and wall gains by it, not the paved way alone.
+
+## Hidden stone plain in the field: all seventeen baked anew and laid, the paved way at three tiers (written 9:56 PM MT, Dec 5; its four not yet run, a still follows)
+
+The mend held. With hidden stone plain in the field (`hidden.py`, `plain`), all seventeen were baked once more, 9:39 to 9:49 PM MT, and laid. MEASURED by code on the laid files:
+
+- No point stands out of its box. The share of points whose normal points outward is 0.886 to 0.955 at `rough` (the paved way 0.889, where it was 0.747), 0.943 at `preview`, 0.965 at `film`.
+- The paved way: `rough` 4,418 triangles, 864 of them in its top; `preview` 12,713 with 3,324; `film` 34,578 with 8,570. Its file of Dec 4 had 351 in its top by the same count (the 378 above was another count: every triangle in the top 0.1 m). Its foot at `rough` holds 204 triangles in 44.6 m2, where it held about 4,400 in 133 m2 of folds. Its top reads open 0.89 in the point colour (0.34 before).
+- Moss on the tops by area: steps 0.15 to 0.24, wings 0.24 and 0.25, paved way 0.23 to 0.26, kerbs 0.52 and 0.65, side walls 0.30 and 0.41.
+- A fault found by my own test and mended: three steps (1, 2 and 6) held triangles of no area on a cut line (two, one and one). `hidden.py` now takes such a sliver out, told by its height over its longest side; the three were baked again 9:54 to 9:56 PM MT. All 44 `.glb` files of the folder hold none now.
+- Still short, and said plainly: the thinning stops under its count where hidden stone is plain (the paved way at `rough` has 4,418 of the 6,000 it may have). A second pass that asks for the shortfall would give the seen stone a third more. Not done yet.
+- One change outside `sample/`, in the rows of my own parts alone: `src/scenes/causeway/parts.json` names the paved way's four new files and the bake commits (earlier commits of this branch kept those rows the same way). And one in my test: `stone.test.ts` takes its "too many triangles" broken copy from a tier that has a count to keep (the heaviest has none).
+- Local lines after the lay: join 0, tsc 0, 27 test files with 299 tests green, build 0. The four on this head is not run yet. What the paved way looks like beside `S04` is not judged yet: the still comes next.
+
+## The paved way beside `S04` (written 10:00 PM MT, Dec 5; the four on this head starts next, nothing beside it)
+
+The look `looks/paved-way-first-form-over-its-new-form-at-the-film-tier-with-the-hidden-stone-plain-over-S04-working-frames-of-the-page-film-tier-from-the-camera-of-S04-the-lower-middle-of-each.jpg` (working frames of the page at the film tier from the camera of `S04`, the lower middle of each, unmarked: 9:14 PM MT with the paved way's file of Dec 4, then 9:59 PM MT with its new file, then `S04`).
+
+What changed, by my eye (STATED): the paved way reads as laid flags with dark joints now, where it was one smooth smeared plane; the light of the leaves falls across separate stones.
+
+What is still wrong beside `S04`, in plain words:
+
+- The flags are soft. Their edges waver and their tops swell like cushions; the picture's are flat, pale slabs with sharp, dark, narrow gaps, and puddles lie in the low ones. Ours are also larger: about four across the way where the picture has five to seven.
+- The kerbs are one long low bank with a block on its end. The picture's are a row of separate upright blocks, each a hand higher than the way, green on top.
+- The steps are still brown and dry, and five of them fill the foot of the frame; the picture has three, near black and wet, with water falling over them and standing at their foot. The stone's colour and the falling water are the look's (ask 6); the water's height is the layout's (ask 1).
+- The top edge of each step wavers in its outline, as if melted; a cut stone has a straight edge with chips out of it.
+- The far end is grey boxes behind red-brown stems; the picture is open to the gate in lit haze. Not mine.
+- The fallen heads lie dry and flat; no water round them (ask 1).
