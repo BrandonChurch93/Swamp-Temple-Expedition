@@ -196,8 +196,10 @@ void main() { outColor = vec4(texelFetch(tColor, ivec2(gl_FragCoord.xy), 0).rgb,
  * fourth channel, which nothing after reads). A pixel whose thing was not where the world's way says, as deep as
  * that way says, but was at the pixel's own place as deep as now, takes what was gathered at its own place where
  * that lies within the new frame's nine pixels: a hand keeps its outline and a thin handle stays whole through a
- * turn. A pixel that was at neither takes what the
- * world's way gives, held as above; one the frame before did not see at all takes the new frame alone.
+ * turn. A pixel that was at neither (a creature that moves by itself, a place that came out from behind a thing,
+ * one the frame before did not see at all) takes the new frame alone, and the gathering begins anew there: held
+ * within nine pixels of one sample each, the past of another thing still showed as a second outline behind a leg
+ * that moves.
  * What was gathered is read between its pixels by a curve through four of them each way (the Catmull-Rom spline,
  * in nine reads that each mix two pixels), not by a straight mix of two: read so, frame after frame while the
  * head moves, the picture keeps its edges, where the straight mix softens it a little more with every frame. At
@@ -284,7 +286,10 @@ void main() {
   // through a turn too, but not what is drawn on it).
   vec3 own = stood ? now.rgb : before(uv);
   bool rode = !stood && wasThere(p, deep) && !(any(isnan(own)) || any(isinf(own))) && all(greaterThanEqual(own, lo)) && all(lessThanEqual(own, hi));
-  if (!stood && !rode && !seen) return;
+  // What was at neither place moved by itself in the world (a creature, a log on the water) or came out from
+  // behind a thing: what was gathered where the world's way says is of another thing. The gathering begins anew
+  // there with the new frame alone, so no second outline trails behind what moves.
+  if (!stood && !rode) return;
   vec3 held = rode ? own : before(at);
   if (any(isnan(held)) || any(isinf(held))) return;
   outColor = vec4(mix(clamp(held, lo, hi), now.rgb, uShare), deep);
