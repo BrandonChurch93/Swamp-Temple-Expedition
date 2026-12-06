@@ -93,7 +93,7 @@ def root(sh, rng, S, T, r0, r1, fall, hang, R_, key):
     for _ in range(R_['smooth']):
         pts = [pts[0]] + [(pts[i - 1] + pts[i] * 2 + pts[i + 1]) / 4 for i in range(1, len(pts) - 1)] + [pts[-1]]
     B.tube(sh, pts, [r * (1 + 0.18 * nz(kk, i * 0.21, 3)) for i, r in enumerate(rad)], segs=R_['around'], tile=R_['uvTileM'], lump=R_['lump'], moss=R_['moss'],
-           skin=R_.get('skin'), flutes=({**R_['flutes'], 'phase': kk} if R_.get('flutes') else None))
+           skin=R_.get('skin'), hollow=([R_['darkAll']] * len(pts) if R_.get('darkAll') else None), flutes=({**R_['flutes'], 'phase': kk} if R_.get('flutes') else None))
     return pts
 
 def roots():
