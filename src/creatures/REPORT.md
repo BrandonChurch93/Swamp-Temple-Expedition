@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:24 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:32 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:32 AM MT, Dec 6: slip 147 said; the rear's hold is tick 520, not 512; the raised pairs in scratch (the four have not run on this commit)
+
+- Slip 147 (mine): after a cut of my memory at about 12:30 AM MT, Dec 6, I went on before reading my brief and notes again: two runs of my scratch probe of the rear's pose (six sets of numbers, scratch tree), one scratch still started, one line of state, one scratch script read. No edit in my tree, no commit, no push, no mail, no picture opened, no bake, no four. The reread was then done whole (no note later than n3045).
+- MEASURED by a scratch probe on the pushed tip (the hall's run): the rear lasts 33 ticks (489 to 521 there) and the first pair's tips stand 2.48 m over the floor at its 24th tick and 2.83 m only at its last; the strike follows at once. So the still I have judged by (tick 512 of that run) is about two thirds risen; the fullest tick is 520.
+- MEASURED at that hold: the first pair's knee 98 degrees (hip 1.17 m, knee 1.36 m, tip 2.83 m over the floor: the thigh out sideways, the shin straight up); the second pair's knee 50 degrees, its tip 1.14 m toward the walker of the body, 1.57 m over the floor.
+- STATED by my own eye on the pushed tip at tick 520 beside S08 (scratch camera set back, and from the eyes; unmarked): the first pair stands as two long thin straight posts to the frame's top; the second pair's tips show end on as tufts beside the head; S08's raised legs are stouter and hairier with a slight bend, its second pair arches knee up with the tips down before the head.
+- In scratch now: other numbers of `rearFeetM` (my own object) for both pairs, one still at tick 520 beside S08. Nothing of it is pushed unless the take's ticks and sum stand on my tree and on the batch's tree.
+- Nothing that moves the performer's take is on this commit: text alone.
 ## 12:24 AM MT, Dec 6: the four green, alone, on the seventh take `66298b3d` (the four have not run on this commit)
 
 - MEASURED: the four ran alone on `66298b3d684d25cbf744bf784f4dd2cd4e9963bc` (the seventh take of the spider's body: a darker tone, a drawing alone; main `5c790972` in), 11:58:49 PM MT, Dec 5, to 12:24:28 AM MT, Dec 6, nothing beside them but text and git in a second tree. All four green:
