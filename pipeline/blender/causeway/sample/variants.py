@@ -219,6 +219,10 @@ def main():
             for key, value in n["fallenCarve"]["v"].items():
                 n[key]["v"] = copy.deepcopy(value)
             said["carve"] = sorted(n["fallenCarve"]["v"])
+        if "fallenCarveEach" in n and n["fallenCarveEach"]["v"][side]:  # a fallen head is the same carving as a standing one, lying: each takes what its standing twin has of its own over the common numbers above, each number by its name (the head left of the walker's way, then the head right of it)
+            for key, value in n["fallenCarveEach"]["v"][side].items():
+                n[key]["v"] = copy.deepcopy(value)
+            said["carveOwn"] = sorted(n["fallenCarveEach"]["v"][side])
         if "fallenRootsEach" in n and n["fallenRootsEach"]["v"][side]:  # a fallen head in a net of roots: the trunk broken off to a knot on the crown, the roots as this head's own chance stream drew them
             d["lyingRoots"] = said["lyingRoots"] = True
             tk = n["trunk"]["v"]
