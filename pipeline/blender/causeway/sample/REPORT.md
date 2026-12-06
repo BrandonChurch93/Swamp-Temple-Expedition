@@ -1194,3 +1194,18 @@ The mend held. With hidden stone plain in the field (`hidden.py`, `plain`), all 
 - Still short, and said plainly: the thinning stops under its count where hidden stone is plain (the paved way at `rough` has 4,418 of the 6,000 it may have). A second pass that asks for the shortfall would give the seen stone a third more. Not done yet.
 - One change outside `sample/`, in the rows of my own parts alone: `src/scenes/causeway/parts.json` names the paved way's four new files and the bake commits (earlier commits of this branch kept those rows the same way). And one in my test: `stone.test.ts` takes its "too many triangles" broken copy from a tier that has a count to keep (the heaviest has none).
 - Local lines after the lay: join 0, tsc 0, 27 test files with 299 tests green, build 0. The four on this head is not run yet. What the paved way looks like beside `S04` is not judged yet: the still comes next.
+
+## The paved way beside `S04` (written 10:00 PM MT, Dec 5; the four on this head starts next, nothing beside it)
+
+The look `looks/paved-way-first-form-over-its-new-form-at-the-film-tier-with-the-hidden-stone-plain-over-S04-working-frames-of-the-page-film-tier-from-the-camera-of-S04-the-lower-middle-of-each.jpg` (working frames of the page at the film tier from the camera of `S04`, the lower middle of each, unmarked: 9:14 PM MT with the paved way's file of Dec 4, then 9:59 PM MT with its new file, then `S04`).
+
+What changed, by my eye (STATED): the paved way reads as laid flags with dark joints now, where it was one smooth smeared plane; the light of the leaves falls across separate stones.
+
+What is still wrong beside `S04`, in plain words:
+
+- The flags are soft. Their edges waver and their tops swell like cushions; the picture's are flat, pale slabs with sharp, dark, narrow gaps, and puddles lie in the low ones. Ours are also larger: about four across the way where the picture has five to seven.
+- The kerbs are one long low bank with a block on its end. The picture's are a row of separate upright blocks, each a hand higher than the way, green on top.
+- The steps are still brown and dry, and five of them fill the foot of the frame; the picture has three, near black and wet, with water falling over them and standing at their foot. The stone's colour and the falling water are the look's (ask 6); the water's height is the layout's (ask 1).
+- The top edge of each step wavers in its outline, as if melted; a cut stone has a straight edge with chips out of it.
+- The far end is grey boxes behind red-brown stems; the picture is open to the gate in lit haze. Not mine.
+- The fallen heads lie dry and flat; no water round them (ask 1).
