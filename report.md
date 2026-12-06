@@ -2,6 +2,12 @@
 
 Written Dec 6, 2026, 4:51 AM MT (clock read 04:51:58), whole, ahead of the limit of 4:55 AM MT. The whole report before it: 2:36 AM MT, Dec 6, added to five times up to 4:17 AM MT. The next whole report: 6:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 5:43 AM MT, Dec 6 (clock read 05:43:34)
+
+- `cc9176bf8eaf8e630dda9a8564902314abdce1e7` is GREEN. The four alone on it, 5:07:08 to 5:43:27 AM MT (MEASURED): `npm run build` 0; `npm test` 0 (233 files of 233 passed; 2,518 tests passed, 1 expected fail, 2 skipped; 2,118 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as on `6fc16559`). The `FOR THE BATCH:` line below now offers it.
+- `agent/scenes-near-bake` stands at `4e9f63d386ab85ba2ed28884e495d505455503e2` (pushed 5:12 AM MT): take 111 of the boardwalk's bake, written, NOT run: the round knees that stand in a row left of the boards on end at the boardwalk's end, which the picture does not show there, are left out inside a box named in the shapes file. Next: name those knees' file by code, run it, lay it, see it beside `LOOK`.
+- `main` moved to `51311284` (two files under `kit/`); it is merged before my next push.
+
 ## Added 5:27 AM MT, Dec 6 (clock read 05:27:46)
 
 - SLIP 73, mine, named as my rule asks. After a cut of my memory at about 5:23 AM MT I went on from the summary before I read my memory file: I read lines of two files by a search (the log run's rope numbers in the bake's `logs-shapes.json` and the word "rope" in `config/look.json`) and waited once on the four's status. Nothing was written, laid, committed or pushed in that time. I read the memory file, the lead's notes n3046 to n3043 and my state, whole, at 5:27 AM MT (MEASURED by the clock's reads 05:27:22 and 05:27:31).
@@ -39,7 +45,7 @@ Written Dec 6, 2026, 4:51 AM MT (clock read 04:51:58), whole, ahead of the limit
 - Earlier, as the reports before this one give them: `15eaccbb`, `0ce499a6`, `dae46040`, `8755220f`, `da652fd6`, `c9820948` green; `74b70121` and `6c60a46c` green by n3043 e.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: 6fc165597d55ded4485db973b1c2521436562236 (`agent/scenes-near-logrun`; green by its four alone, 4:15:19 to 4:51:48 AM MT, every line 0; it holds the tools' green batch 58 `41629f6f` and main `485eec6d`, and on them the log run's stone, take 14, the boardwalk's cut wood toned, and the broken timbers of the boardwalk's end and the crossing; the head under it, `b641f58aeef1a2a25b2d7ec905766810a5510ba0`, is green too)
+FOR THE BATCH: cc9176bf8eaf8e630dda9a8564902314abdce1e7 (`agent/scenes-near-logrun`; green by its four alone, 5:07:08 to 5:43:27 AM MT, every line 0; it holds the tools' green batch 58 `41629f6f` and main `68b18504`, and on them the log run's stone, take 14, the boardwalk's cut wood toned, the broken timbers of the boardwalk's end and the crossing, and take 110 of the boardwalk's end; the head under it, `6fc165597d55ded4485db973b1c2521436562236`, is green too)
 
 ## Done since the last whole report (2:36 AM MT, Dec 6)
 
