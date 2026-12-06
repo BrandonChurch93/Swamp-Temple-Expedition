@@ -4,6 +4,17 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 5:49:59 PM MT, Dec 5, 2026 (the clock): the round of the note n3044: the boardwalk's planks and the duckweed beside LOOK
+
+- The lead's fault (n3044, the lead's look of 4:01 PM MT): "Boardwalk look: planks too clean; weed too yellow." View `boardwalk.look`, beside `LOOK`.
+- MEASURED: `2e1da10b` (the torrents' row; main `64065309` in it) is green by my four alone (4:53:52 to 5:28:14 PM MT: tsc 0, build 0, determinism 0, test 0: 201 files, 2225 tests passed, 1 expected fail, 2 skipped; 1958.20 s). Named to the tools at 5:28 PM MT.
+- Taken: `water.weedColour` [0.29, 0.22, 0.06] to [0.16, 0.145, 0.055]; `surfaces.byName["dock-and-boardwalk-wood"]`: `moss01` 0.1 to 0.45 (under the posts' 0.5, which the branch's own test holds), `sheetTint` [0.33, 0.255, 0.275] to [0.2, 0.17, 0.16]. The row is worn by the dock, the boardwalk and the crossing's plank alike.
+- MEASURED at `boardwalk.look` (before, rough / with the rows, film / LOOK): the deck's window (shares of the frame: x 0.34 to 0.64, y 0.80 to 0.97), mean of 255: 103.2 (128/105/75) / 92.4 (115/98/63) / 79.6 (102/78/58); its lightest tenth above 170 / 162 / 129. The lit weed's middle colour: (177, 136, 38) / (140, 105, 41) / LOOK in the sun (178, 108, 44), in the shade (119, 105, 47).
+- Not taken: the planks' `wetGloss01` 1 to 0.3 and a darker tint still ([0.17, 0.135, 0.12]): neither moved the deck's window (88.2 and 88.4 against 88.7, rough).
+- One new case (`tests/world/surfaces.test.ts`: the planks mossed and darker than the posts under their sheets; the weed dull and olive); eight broken copies fail as they must (run27). Own tests 223 pass, tsc 0.
+- SEEN (trio opened, unmarked): before, lemon-yellow weed and pale beige planks; now the weed is olive and the planks a darker green-khaki with moss. DIFFERS: LOOK's planks are darker still, wet and brown, with chips, leaves and vines lying on them; its left trunk stands in warm orange light; its heads are large and clear. Ours: the lit strips of the deck stay pale (162 against 129), the haze is grey, the heads small.
+- Largest gaps of this view: (1) the deck's lit strips, still pale; what holds them is UNKNOWN (not the tint, not the gloss); (2) no litter on the planks (shapes: the near builder's); (3) the warm light on the near trunks.
+
 ## Written at 3:52:13 PM MT, Dec 5, 2026 (the clock): the round of the note n3043: the log run's shaft beside S06
 
 This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The limit is 5:30 PM MT, Dec 5 (n3043).

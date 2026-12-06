@@ -242,6 +242,24 @@ describe('a surface of the look', () => {
     expect(post.through01).toBe(0);
   });
 
+  it('keeps the boardwalk\'s planks old and the duckweed dull: planks mossed and darker than the posts under their sheets, a weed that is olive and no lemon yellow (the lead\'s note n3044 of Dec 5: planks too clean, weed too yellow)', () => {
+    const post = look.surfaces.byName['dock-post-wood'];
+    const plank = look.surfaces.byName['dock-and-boardwalk-wood'];
+    // Moss on the planks: far more than a trace, and still under the posts' (the case above).
+    expect(plank.moss01).toBeGreaterThanOrEqual(0.3);
+    expect(plank.moss01).toBeLessThan(post.moss01);
+    // Under their sheets the planks are darker than the posts in every part, and brown: more red than blue.
+    for (let i = 0; i < 3; i += 1) expect(plank.sheetTint[i]).toBeLessThan(post.sheetTint[i]);
+    expect(plank.sheetTint[0]).toBeGreaterThan(plank.sheetTint[2]);
+    // The duckweed: dull (no part of its colour over a fifth), olive (its red no more than 1.2 times its green),
+    // and a leaf still: more green than blue by far.
+    const weed = look.water.weedColour;
+    expect(Math.max(...weed)).toBeLessThan(0.2);
+    expect(weed[0] / weed[1]).toBeLessThan(1.2);
+    expect(weed[0] / weed[1]).toBeGreaterThan(0.9);
+    expect(weed[1]).toBeGreaterThan(2 * weed[2]);
+  });
+
   it('gives the temple\'s front at the gate a surface of its own, apart from the hall\'s wall and from the round door: weathered stone with lichen and more moss, matte, no light of its own (the lead\'s notes n2590 and n2610 of Dec 4)', () => {
     const front = look.surfaces.byName['gate-front-stone'];
     const hall = look.surfaces.byName['wet-wall-block-stone'];
