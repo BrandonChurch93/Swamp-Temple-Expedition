@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 14, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 15, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -52,6 +52,8 @@ The back wall is plain stone. Its ray and its three carved heads are not made: t
 ### The gaps beside the picture
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take1-frame-of-the-page-film-flooded-test-on-091780c8.webp`, the page's still of `walk_builder`'s take 1 at the film tier, at half its size.
+
+Take 15 of `walk_builder` (Dec 5, 2026, 6:18 PM MT; the lead's note n3044; the still drawn on `8dc50039`, view `flooded.test`, film tier, 642.67 s, sha256 `b9f66d23...`; `looks/take15-frame-of-the-page-film-flooded-test-on-8dc50039.webp`), beside S09, by eye, unmarked, the three largest in one line: (1) the near head of the right wall is a face again, with brow, nose and lips, but it and the far one stand as dark green masses in shade, where S09's are pale lit stone, cracked and mossed (light and material are the look's); the far one is small and shows no face at this distance; (2) the room is far darker than S09, no roots hang down its walls and none lie lit under the water; (3) the three heads of the back wall are flat pale slabs with green rings (stopped by the lead's note n2930; not touched). The toppled head lies under the water and changes no pixel of this view; its roots' knots were seen only in a working look in the modelling program, never a frame of the page. Nothing here is called approved or finished; the rows read stand-in.
 
 Take 14 of `walk_builder` (Dec 5, 2026, 5:08 PM MT; the lead's note n3043; `looks/take14-from-S09s-place-a-working-look-in-the-modelling-program.webp`: a working look in the modelling program from S09's own place, never a frame of the page; no still of `flooded.test` was drawn on this take), beside S09, by eye, unmarked, the three largest in one line: (1) the near head of the right wall reads as a hood: its brow hangs over the face and hides the eye, where S09's is a broad head with a cut eye, a strong nose and a full ear; (2) both heads are smooth, with no crack, chip or moss, and the far one is small beside S09's, which stands as large as its neighbours; (3) neither has the block of a neck behind it by which S09's heads grow out of the wall. Nothing here is called approved or finished; the rows read stand-in.
 
@@ -266,5 +268,14 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The two heads of the right wall (`things.heads`, see their `take14Note`): the brow, the eyes' hollows, the nose, the lips and the mouth each stand or sink by a larger share of the depth, over a lower dome; `turn01`: the face is turned along its wall toward the room's way in, where the judged view stands (the far head less: its ring is a solid of the layout and stays where it hangs); `turnBackM`: the whole head a little back the other way, so that it keeps to its box along the wall.
 - One optional key of the heads' making in the bake's code (`turn01`, with `turnBackM`); a head without the key is made as before.
 - 50 files. The full set 84,430 triangles and 4,054,688 bytes, the smaller set 36,808 triangles and 2,179,992 bytes. 2 files new or changed, 48 the same bytes as take 13 (MEASURED). The frames stand 0.138 m out at most, the near head of the right wall 0.2725 m, the latter within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 15 of `walk_builder` (Dec 5, 2026, 5:59 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `42403321`; the same command as above, in that branch's tree.
+- On the lead's note n3044 of Dec 5, 2026 (the worst place of the room beside its picture), for gap 1 of take 14's line beside S09 (`the near head of the right wall reads as a hood`) and gap 3 of take 13's line beside S10 (`the roots are smooth pale hoses`).
+- The near head of the right wall (`things.heads[0].out.riseM`, see its `take15Note`): it leans out over a longer rise from `units.flooded.build.leavesOverEyeM` over the walker's eye up; nothing of it stands out of its box lower than before.
+- The roots over the toppled head (`things.heads[2].wraps.gnarl`, see its `note`): each swells into knots along its way, drawn from its own seed, nowhere thicker than the room it has inside the head's box. One optional key of the bake's code; roots without the key are made as before.
+- 50 files. The full set 84,430 triangles and 4,054,240 bytes, the smaller set 36,808 triangles and 2,179,660 bytes. 2 files new or changed, 48 the same bytes as take 14 (MEASURED). The frames stand 0.138 m out at most, the near head of the right wall 0.1894 m, the latter within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 
