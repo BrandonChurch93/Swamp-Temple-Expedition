@@ -2507,6 +2507,8 @@ none
 - Dec 6, 2026, 2:10 PM MT: compaction, the three-hundred-and-eighty-third. The check of the approved pictures passed, 26 of 26. After the summary stands my fault: clock tick, progress edit, commit, push before this reading; then context; side UNKNOWN.
 - Dec 6, 2026, 2:21 PM MT: compaction, the three-hundred-and-eighty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: half the reading with the line before, a check, context; side UNKNOWN.
 - Dec 6, 2026, 2:22 PM MT: Status prepared, to go out as this turn's last message: the 2:03 PM line's status never went out; clock ticked 2:22 PM, 24.0 of 36.0; same first line; same four frames.
+- Dec 6, 2026, 2:55 PM MT: compaction, the three-hundred-and-eighty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one check of batch 55 scripts and tree, then context blocks; side UNKNOWN.
+- Dec 6, 2026, 2:57 PM MT: The 2:22 PM line's status went out about 2:26 PM MT, its turn's last message, five files with it (STATED by the compaction's summary).
 
 ## From planning (Dec 1, 2026)
 
