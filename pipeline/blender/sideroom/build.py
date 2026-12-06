@@ -259,8 +259,8 @@ def things():
             facts['cage'] = {'hole': len(hole), 'ribs': 2 * rb['count'], 'backBones': nv}
         FR = BD.get('front')
         if FR:   # take 15 (S11): the open jacket's turned-back fronts, its collar and its breast pockets, each a raised piece on the body's own round
-            def piece(t0, t1, a0, a1, proud, rows, cols, proud_in=None):   # `proud_in`: how far it stands at `a0`, where a front is rolled back
-                P = [[shell(t0 + (t1 - t0) * i / rows, a0 + (a1 - a0) * j / cols, (proud if proud_in is None else proud_in + (proud - proud_in) * j / cols)) for j in range(cols + 1)] for i in range(rows + 1)]
+            def piece(t0, t1, a0, a1, proud, rows, cols, proud_in=None, proud_of=None):   # `proud_in`: how far it stands at `a0`, where a front is rolled back; `proud_of`: how far it stands at a share of its length and of its width
+                P = [[shell(t0 + (t1 - t0) * i / rows, a0 + (a1 - a0) * j / cols, (proud_of(i / rows, j / cols) if proud_of else proud if proud_in is None else proud_in + (proud - proud_in) * j / cols)) for j in range(cols + 1)] for i in range(rows + 1)]
                 B = [[shell(t0 + (t1 - t0) * i / rows, a0 + (a1 - a0) * j / cols, 0.0) for j in range(cols + 1)] for i in range(rows + 1)]
                 V = [q for row in P for q in row] + [q for row in B for q in row]; nc = cols + 1; nb = (rows + 1) * nc; F = []
                 for i in range(rows):
@@ -276,6 +276,9 @@ def things():
             for sg in (1, -1):
                 piece(lp['from01'], lp['to01'], sg * rad(lp['fromDeg']), sg * rad(lp['toDeg']), lp['proudM'], 3 if rough else 8, 1 if rough else 3, proud_in=lp['rollM']); pieces += 1
                 for pk in FR['pockets']: piece(pk['from01'], pk['to01'], sg * rad(pk['fromDeg']), sg * rad(pk['toDeg']), pk['proudM'], 1 if rough else 2, 1 if rough else 3); pieces += 1
+                SKT = FR.get('skirt')
+                if SKT:   # take 22 (S11): below the waist the jacket's fronts hang loose and stand off the hips, their hem in waves
+                    piece(SKT['from01'], SKT['to01'], sg * rad(SKT['fromDeg']), sg * rad(SKT['toDeg']), 0.0, 2 if rough else 6, 2 if rough else 8, proud_of=lambda u, v, sg=sg: SKT['topM'] + (1.0 - u) ** SKT['fall'] * (SKT['flareM'] + SKT['waveM'] * math.sin(2 * math.pi * SKT['waves'] * v + 1.3 * sg))); pieces += 1
             co = FR['collar']; kk = 6 if rough else 14
             tube(cloth, [shell(co['at01'] - co['dip01'] * abs(2 * k / kk - 1), math.pi - rad(co['halfDeg']) * (2 * k / kk - 1), co['M'] * 0.6) for k in range(kk + 1)], co['M'], 4 if rough else 8)
             facts['jacketFront'] = {'pieces': pieces}

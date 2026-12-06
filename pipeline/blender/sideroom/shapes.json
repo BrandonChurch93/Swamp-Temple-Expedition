@@ -609,7 +609,7 @@
    "wrinkleM": 0.07,
    "wrinkleLong": 4,
    "note": "The bedroll as it lies folded on the floor: a sheet over the layout's box whose height (a share of the box's) is a base layer, a rise where a fold lays one layer over another (each fold: along which way, at which share, on which side, how much), and long wrinkles; it falls to edgeM at the rim over rimM. Not handed in: the look holds no surface for canvas.",
-   "take22Note": "Take 22 (Dec 5, 2026; the still of take 19 beside S11: `he sits on a flat pale pad where S11 has a rumpled dark blanket`): deeper and shorter wrinkles (`wrinkle01`, `wrinkleM`) and a third fold. Numbers only. NOT YET BAKED when written; by eye beside S11 once baked."
+   "take22Note": "Take 22 (Dec 5, 2026; the still of take 19 beside S11: `he sits on a flat pale pad where S11 has a rumpled dark blanket`): deeper and shorter wrinkles (`wrinkle01`, `wrinkleM`) and a third fold. Numbers only. By eye in a working look in the modelling program beside S11, unmarked."
   },
   "skeleton": {
    "thing": "Skeleton sitting against the back wall",
@@ -1057,7 +1057,19 @@
       "halfDeg": 150,
       "M": 0.018
      },
-     "note": "Take 15 (the working look of take 14 beside S11: `a doll's smooth trunk with a panel of ribs`): the open jacket as S11 has it: on either side of the opening a front turned back (from fromDeg to toDeg to either side of the breast's middle, standing rollM at its rolled edge and proudM at its outer one), a breast pocket with its flap and a lower pocket (each a piece standing proudM), and the collar, a roll round the neck from the back to either side of the opening that dips toward the breast. Shares of the line from pelvis to chest; degrees round the body; metres. By eye beside S11, unmarked."
+     "note": "Take 15 (the working look of take 14 beside S11: `a doll's smooth trunk with a panel of ribs`): the open jacket as S11 has it: on either side of the opening a front turned back (from fromDeg to toDeg to either side of the breast's middle, standing rollM at its rolled edge and proudM at its outer one), a breast pocket with its flap and a lower pocket (each a piece standing proudM), and the collar, a roll round the neck from the back to either side of the opening that dips toward the breast. Shares of the line from pelvis to chest; degrees round the body; metres. By eye beside S11, unmarked.",
+     "skirt": {
+      "from01": -0.08,
+      "to01": 0.36,
+      "fromDeg": 30,
+      "toDeg": 118,
+      "topM": 0.012,
+      "flareM": 0.065,
+      "waveM": 0.02,
+      "waves": 1.6,
+      "fall": 1.4
+     },
+     "take22Note": "Take 22 (Dec 5, 2026; the working look of take 21 beside S11: `the jacket is a tight body suit drawn in to the hips, where S11's hangs open and loose over his lap`): `skirt`: below the waist a loose front hangs on either side, from `from01` to `to01` of the line from pelvis to chest and from `fromDeg` to `toDeg` round it; it stands `topM` off the body at its upper end and by `flareM` more at its hem (falling off by the power `fall`), the hem in `waves` waves of `waveM`. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked."
     },
     "cage": {
      "note": "Take 17 (S11; gap 2 of take 16: `the ribs are a ladder of bars on a trunk where S11 has an open cage with the spine behind it`): the jacket's faces over the chest are left out, between `from01` and `to01` of the line from pelvis to chest and within `halfDeg` to each side of the front; inside lies a dark bowl `deepM` deep (`bowl`: the power its fall is raised to; the look's blue mask shuts its skin), the bones of the back before it (`spineBackM` behind the jacket's front, each `spineM` in radius, one every `spinePitchM`), the ribs round from the back to the breastbone (`ribs`: `inM` inside the jacket's round, no wider than `halfWideM`; `frontDeg` where a rib meets the breastbone, `freeDeg` where the lowest ends free, `backDeg` where it is lost in the jacket; `droopM` how far it falls on its way round), and the breastbone (`breast`: from and to; `breastM`). The ribs, the breastbone and the dark of `face` are not built while this key stands. The build's own starting numbers, by eye beside S11, unmarked.",
