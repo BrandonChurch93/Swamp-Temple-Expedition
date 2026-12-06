@@ -14,6 +14,7 @@ import type { ToolPlace, ToolRow } from '../walk/types.ts';
 import { handsHolding, type HandsSlot } from './slot.ts';
 import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
+import { heldUpSlot } from './held-up.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
   is: 'standin', part, unit: HANDS, standIn: true, ...(piece === undefined ? {} : { piece }), shape: { kind: 'box', size: [size[0], size[1], size[2]] }, pose: { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] },
@@ -76,6 +77,12 @@ export interface HandsDrawing extends FolderDrawing<HandsSlot> {
    * parts. Each id is the `part` of a thing of `draw`'s list at the same state. Pure.
    */
   waiting(part: HandsSlot, tick: number, world: World): readonly string[];
+  /**
+   * The slot of the same walker with both hands held up into his own view (./held-up.ts; the engine's line of
+   * Dec 6, 2026, 8:41 AM MT, on the still of the hands' own view): `draw` and `light` of it are the things and
+   * the flame as he holds them up. The state is not moved by it. Pure.
+   */
+  heldUp(part: HandsSlot, tick: number, world: World): HandsSlot;
 }
 
 /** The places of the table where a thing is in the world and not on the walker: where it is found (it waits), and down (it lies where it was let go). */
@@ -124,6 +131,9 @@ export const drawing: HandsDrawing = {
   },
   stand(slot, world, standing) {
     return standingSlot(world, slot, standing);
+  },
+  heldUp(slot, _tick, world) {
+    return heldUpSlot(world, slot);
   },
   waiting(slot, _tick, world) {
     const ids = new Set<string>();
