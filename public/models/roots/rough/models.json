@@ -151,9 +151,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 3254,
-   "bytes": 179956,
-   "sha256": "be39d260fd6f74c898a15bf6090be1934607ef7822491aa0729dab53027f0b01"
+   "triangles": 4473,
+   "bytes": 235212,
+   "sha256": "950a211dc6182783b7e64b8398fda54246a1db56e54da7c89532111887d3f0ad"
   },
   {
    "part": "roots.hanging-roots-thin-across-the-hall",
@@ -472,9 +472,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 6702,
-   "bytes": 381792,
-   "sha256": "6e6934d300cb0675cc917ef4171ec59ae3841759c43890982e4d2809f51b977d"
+   "triangles": 9964,
+   "bytes": 482900,
+   "sha256": "728a8076eab0053cb755b4cf0089a8f431f087d844e023db06e4d846fbc593cd"
   },
   {
    "part": "roots.strands-down-the-right-wall",
@@ -550,21 +550,21 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 194067,
+ "triangles": 198548,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
    "name": "Strands down the left wall",
    "at": "Left wall",
    "min": [
-    -2.4909,
-    -0.0008,
-    -19.0952
+    -2.4844,
+    0.0037,
+    -19.092
    ],
    "max": [
-    -1.3681,
-    5.5034,
-    -16.4498
+    -1.2042,
+    5.506,
+    -16.4881
    ]
   },
   {
@@ -937,11 +937,11 @@
   "roots": {
    "solids": 4,
    "roots": 320,
-   "trunks": 35
+   "trunks": 41
   },
   "wallStrands": {
    "groups": 10,
-   "strands": 332,
+   "strands": 299,
    "fingers": 89
   },
   "litter": {
