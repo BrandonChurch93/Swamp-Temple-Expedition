@@ -1,0 +1,38 @@
+Take 116: the crowns of the canopy's far wall, left out where the gate's and the crossing's test views see them
+==============================================================================================================
+
+RUN, LAID AS A TRIAL IN THE WORKING TREE, NOT YET SEEN. Written Dec 6, 2026, 12:08 PM MT, by the clock. Nothing here is called finished: his eye judges.
+
+Asked by: the lead's note n3045 (take the worst fault you can see in your part beside its approved picture, mend it, and go on to the next).
+Named mine by: the lead's notes n2260 point 3, n3010 point 5 and n3030 point 4 (the boardwalk's canopy). The far builder measured the same
+pieces at the gate on Dec 5, 2026, 1:03 AM MT (`src/scenes/gate/REPORT-stone.md`) and changed nothing, the file being this builder's.
+
+What was seen (the head `66a8434b` of `agent/scenes-near-logrun`, the film tier, 1360x765, unmarked, each frame beside its approved picture):
+- `gate.test` beside S05: at the frame's right edge big smooth dark lumps float beside the temple front; the picture has a great lit trunk in
+  the fog there, with hanging moss and thin limbs.
+- `crossing.test` beside S03: pale rounded slabs in rows at the right, behind the pedestal, and behind the left head; the picture has trunks,
+  moss and sun in the fog there.
+
+What they are (MEASURED by code on `public/models/boardwalk/canopy.glb` as laid at `66a8434b`, 79,398 triangles; every triangle's middle
+through the layout's camera of the picture each view is judged beside; no picture opened or marked):
+- The file holds 652 pieces: 643 closed ones (crowns of 20, 80 or 1,280 triangles) and 9 open ones (the sheets and what cuts left).
+- The gate's camera sees four closed crowns of the far wall (1,280 triangles each, z -11.5 to -4.5), 17.5 to 20.2 m off, between 0.836 and
+  1.0 across its frame; their faces toward the camera cover 0.0848 of the frame, overlaps counted.
+- The crossing's camera sees 22 closed crowns of the far wall, 40.9 to 45.3 m off, between 0.0 and 0.213 and between 0.654 and 1.0 across its
+  frame, down to 0.44 of its height; their faces toward the camera cover 0.2127 of the frame, overlaps counted. The gate's four are among them.
+- The wall's sheet behind them (one open piece of 977 triangles, x -23.0 to 29.0, y -0.4 to 16.0, z -8.7 to -7.7) turns no face toward
+  either camera.
+
+The mend: `thin_far_wall.py` beside the bake's script (no Blender, no `bpy`), with `thinFarWall` in `shapes.json`: each closed crown of which
+the camera of `gate.test` sees a triangle in its frame nearer than 30 m, or the camera of `crossing.test` nearer than 50 m, is left out whole.
+The sheets and every other crown stay; no point that stays is changed. Nothing of `world/layout.json` moves; no sheet is made; no line of the
+page's code changes.
+
+The run (12:07 PM MT, on the file as laid at `66a8434b`, with the config and the layout of that tree), the step's own line:
+22 crowns left out (28,160 triangles), from x -25.87, y -1.1, z -11.47 to x 24.7, y 11.26, z -4.45; 79,398 triangles before, 51,238 now;
+49,917 points; 3,104,376 bytes; sha256 e5aff8a4026824f166480ca98a2b2bbeaab01c971e41164e35d5f5811e6a55c2.
+After it, by the same measure: the gate's and the crossing's cameras see no crown of the file; the camera of `boardwalk.look` still sees 13,
+at the two edges of its frame (0.0 to 0.105 and 0.898 to 1.0 across), 49.97 m off and more.
+
+UNKNOWN until the frames are seen: what the missing crowns do to the light. The page draws the canopy into the sun's shadow map; the sheet
+that closes the wall stays, the crowns stood before it.

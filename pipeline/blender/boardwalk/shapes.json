@@ -5,6 +5,13 @@
   "steps": 2,
   "bump": 0.05
  },
+ "thinFarWall": {
+  "note": "thin_far_wall.py beside this file (take 116, written Dec 6, 2026, 12:07 PM MT; the lead's note n3045: the worst fault of the part beside its approved picture). The closed crowns of the canopy's walls of which a named view's camera sees a triangle inside its frame nearer than nearerThanM are left out whole; the sheets and every other crown stay. views: names of views of config/showcase.json, each with its distance. Working numbers of the bake, CHOSEN beside S05 and S03: the gate's test view sees four crowns 17.5 to 20.2 m off as dark lumps beside the temple front, the crossing's test view 22 of them 41 to 45 m off as pale slabs (MEASURED by code on the file laid at 66a8434b).",
+  "views": [
+   {"view": "gate.test", "nearerThanM": 30.0},
+   {"view": "crossing.test", "nearerThanM": 50.0}
+  ]
+ },
  "trunksOfOtherUnits": {
   "note": "The lead's note n2430 (Dec 4, 2026, 7:35 AM MT), point 5: the trunks of another unit that this bake makes with its own trunk's numbers, by the names world/layout.json gives them; their files lie in this folder and their rows in that unit's table beside this one. Beginning with the trunk that stands behind the head's nose in causeway.head.",
   "crossing": ["Trunk behind the platform, left", "Trunk, crossing left", "Trunk, crossing right 1", "Trunk, crossing right 2", "Trunk, crossing left far", "Trunk, crossing right far"],

@@ -42,6 +42,14 @@ python3 pipeline/blender/boardwalk/open_far_end.py <canopy.glb in> <canopy.glb o
 
 It leaves out of a built canopy file every triangle whose middle the layout's camera of a view sees inside a window of its frame, with a ragged rim; no point of the file moves. The view, the window and the rim are `units.boardwalk.build.openFarEnd` of `config/showcase.json`, a key that lives on the trial branch `agent/scenes-near-farend` only, so the step runs against that branch's config (a copy of this file laid at `<that worktree>/out/work/boardwalk/`, where it finds that root). MEASURED (3:20 AM MT), run at `a182485f` on the repo's `canopy.glb` (38,992 triangles, 2,707,388 bytes; it is not the file this script writes today, which reaches further out): 1,163 triangles left out, 37,829 left, 2,700,412 bytes, sha256 `4968c79331bd638793fc1d0fa548a9c5e68635c03ca2bb073f0b3752ebc6a433`; the left-out triangles lie from z -11.36 to -4.8. Two runs on one machine wrote the same bytes (MEASURED, 3:22 AM MT); on another machine: UNKNOWN.
 
+A further step, after `round_far_wall.py` (take 116, Dec 6, 2026, 12:08 PM MT; the lead's note n3045), with no Blender and no `bpy`, run on the canopy file as it lies:
+
+```
+python3 pipeline/blender/boardwalk/thin_far_wall.py <canopy.glb in> <canopy.glb out> [<tree whose config and layout are read>]
+```
+
+It leaves out, whole, each closed crown of the canopy's walls of which the layout's camera of a named view sees a triangle inside its frame nearer than that view's distance; the sheets and every other crown stay, and no point that stays is changed. The views and their distances are `thinFarWall` in `shapes.json` beside the script. Its words: `looks/canopy-far-wall-take-116.txt`.
+
 ## What it writes (all in `public/models/boardwalk/`)
 
 - `models.json`: the table. For each file its `part`, its `piece` where a part has more than one, its material names, its triangles and its bytes; for each kind of surface with maps, the two maps, their size, the metres one tile covers and the metres of relief.
