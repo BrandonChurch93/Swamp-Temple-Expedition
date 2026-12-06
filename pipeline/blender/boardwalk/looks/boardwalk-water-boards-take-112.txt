@@ -1,0 +1,24 @@
+Boardwalk, two boards from the deck's left edge down into the water: take 112. WRITTEN, NOT RUN (5:59 AM MT, Dec 6, 2026, by the clock;
+written beside a four, with the edit tool alone).
+
+Seen before the take (the frame of `boardwalk.look` with take 111 beside LOOK, unmarked, film tier, whole and the water left of the deck's end
+near): LOOK has a long pale board, and a narrower one beside it, that slope from the deck's left edge down into the water, beside the first
+board on end. Ours has open water there since take 111.
+
+Where LOOK's board lies: STATED, worked out by hand through the layout's camera of LOOK, not by code: its two ends stand in the frame at about
+0.31 of the width, 0.74 of the height and at 0.09, 0.90; cast onto the deck's top (y -0.7) and onto the water (y -1.2) those are x -1.04,
+z 40.76 and x -2.23, z 40.72: a board about 1.3 m long that lies across the walk's line, its high end at the deck's edge.
+
+What the take changes, and nothing else: two more rows of `tornPlanks.lying` in `shapes.json`, after the two of take 110 (so that those two
+keep their draws; the rows come from a stream of their own, so no other board changes):
+  [-1.6, 0.76, 1.4, 3, -0.27, 0.41]   1.4 m long; its top from 0.02 m over the deck's top at x -0.9 (0.2 m outside the deck's edge, clear of
+                                      the board on end at x -0.8) down to 0.06 m under the water at x -2.3
+  [-1.75, 1.0, 1.1, -6, -0.44, 0.12]  1.1 m long, beside it, nearer the walker, lower and flatter: from 0.13 m over the water to the water
+No line of `build.py` changes.
+
+No solid of the layout moves and none is added: both boards lie left of the deck (its edge is at x -0.7), outside the walker's way.
+
+To check when it has run: that no other file than `torn-planks-at-the-break.glb` differs besides those that always differ; that the floating
+board of `tornPlanks.floating` at x -2.0, z 41.6 (2.3 m long, turned by a draw) does not run through the new two; the frame beside LOOK.
+
+UNKNOWN until it has run: everything of its result.
