@@ -2000,8 +2000,8 @@
    "at01": 0.54,
    "turnDeg": 0,
    "radius01": 0.02,
-   "deep01": 0.3,
-   "note": "count pits in one ring, as the approved picture has its ring of dots between the second and the third band: each at01 of the radius from the middle, the first turnDeg round from the first lug; radius01: half its width; deep01: how deep, of the height. After the view from near beside T-C (the built dots wide shallow dimples that read as beads; the picture's small drilled holes): each narrower and deeper. Then (at 0.014 of the radius the mesh held no dot at all: the test of the built things counted none of them; from near they drew as small square dents): the breadth back to 0.02, the depth kept."
+   "deep01": 0.2,
+   "note": "count pits in one ring, as the approved picture has its ring of dots between the second and the third band: each at01 of the radius from the middle, the first turnDeg round from the first lug; radius01: half its width; deep01: how deep, of the height. After the view from near beside T-C (the built dots wide shallow dimples that read as beads; the picture's small drilled holes): each narrower and deeper. Then (at 0.014 of the radius the mesh held no dot at all: the test of the built things counted none of them; from near they drew as small square dents): the breadth back to 0.02, the depth kept. Then (MEASURED on the baked file: at 0.3 the dot's floor would lie 6 mm under the disc's middle plane, the mesh's lowest point of the face stands 3.7 mm over it, and the test of the built things, which reads the upper half alone, counts none of the dots): the depth back to 0.2, as before that view."
   },
   "chips": {
    "seed": 11,
@@ -2314,7 +2314,7 @@
      0.0
     ]
    ],
-   "wide01": 0.23,
+   "wide01": 0.26,
    "deep01": 0.24,
    "sides": 16,
    "square": 3.5,
@@ -2328,27 +2328,27 @@
   "shin": {
    "path": [
     [
-     0.4,
+     0.37,
      -0.62,
      0.02
     ],
     [
-     0.4,
-     -0.52,
+     0.37,
+     -0.5,
      -0.4
     ],
     [
-     0.4,
-     -0.36,
+     0.37,
+     -0.3,
      -0.76
     ]
    ],
-   "wide01": 0.19,
-   "deep01": 0.125,
+   "wide01": 0.26,
+   "deep01": 0.15,
    "sides": 16,
    "square": 1.25,
    "smooth": 0,
-   "note": "from inside the thigh above the knee, round the knee, down and back to the ankle: the leg is folded under the figure. As thick as the thigh nearly, so that the thigh's end lies inside it. After the view at T-D's angle (n3043): the shin a broad slab from the knee down and back to an ankle under the figure. After the view of the eighteenth pass beside T-D (the built shins stood from the front as two round-cornered upright columns; the picture's shin is a slab with one sharp edge down its front under a pointed knee): the section a diamond (square under 2), its point to the front, a little longer front to back and a little broader, so that a ridge runs down the front of each shin. After the view from its own side in his hand beside T-D (Dec 6, 2026: the built shin stood upright under the knee; the picture's is folded far back under the thigh to an ankle under the figure's middle): the ankle far back. After the next view from its own side (the knee stood out before the head as a block; the picture's lies under the hand, behind the head's front): the knee farther back, the shin as thick at the ankle nearly as at the knee. After the view of Dec 6, 2026 beside T-D with the thick legs (from the front they stood as two upright pillars): the shin leans back from the knee to the foot, as the picture's folds under the thigh. Then (thigh and shin read as one slab): the shin narrower across and the thigh wider, so that the thigh stands out over the shin as a ledge with its own shadow. Then, from its side (the shin lay inside the body's flank, so that thigh and shin read as one broad plane; the picture's part at a deep crease): the shin out past the flank, both thinner, so that the flank shows dark between them.",
+   "note": "from inside the thigh above the knee, round the knee, down and back to the ankle: the leg is folded under the figure. As thick as the thigh nearly, so that the thigh's end lies inside it. After the view at T-D's angle (n3043): the shin a broad slab from the knee down and back to an ankle under the figure. After the view of the eighteenth pass beside T-D (the built shins stood from the front as two round-cornered upright columns; the picture's shin is a slab with one sharp edge down its front under a pointed knee): the section a diamond (square under 2), its point to the front, a little longer front to back and a little broader, so that a ridge runs down the front of each shin. After the view from its own side in his hand beside T-D (Dec 6, 2026: the built shin stood upright under the knee; the picture's is folded far back under the thigh to an ankle under the figure's middle): the ankle far back. After the next view from its own side (the knee stood out before the head as a block; the picture's lies under the hand, behind the head's front): the knee farther back, the shin as thick at the ankle nearly as at the knee. After the view of Dec 6, 2026 beside T-D with the thick legs (from the front they stood as two upright pillars): the shin leans back from the knee to the foot, as the picture's folds under the thigh. Then (thigh and shin read as one slab): the shin narrower across and the thigh wider, so that the thigh stands out over the shin as a ledge with its own shadow. Then, from its side (the shin lay inside the body's flank, so that thigh and shin read as one broad plane; the picture's part at a deep crease): the shin out past the flank, both thinner, so that the flank shows dark between them. Then (out past the flank and thin, the shins read from the front as the legs of a stool, with the room's light between shin and belly; the picture's lower leg is a thick block folded against the thigh): thicker from its side and across, a little nearer the body, its foot end farther back.",
    "taper": [
     1.0,
     0.8
@@ -2357,13 +2357,13 @@
   "foot": {
    "path": [
     [
-     0.4,
-     -0.32,
+     0.37,
+     -0.26,
      -0.82
     ],
     [
-     0.4,
-     -0.72,
+     0.37,
+     -0.66,
      -0.9
     ]
    ],
