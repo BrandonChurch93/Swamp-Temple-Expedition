@@ -542,6 +542,7 @@ uniform vec4 uSfTone;
 uniform vec4 uSfCourse;
 uniform vec4 uSfWear;
 uniform vec2 uSfStain;
+uniform vec3 uSfPit;
 uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
 uniform float uSfWetOwn;
@@ -681,6 +682,13 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     sfWorn = (1.0 - smoothstep(0.0, uSfWear.x, sfToJoint)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfWear.x));
     sfStained = uSfWear.w * smoothstep(0.42, 0.58, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));
   }
+  // Pits and pocks in a stone's face (surfaces.pitsByName; pitAt is the same in numbers): two noises of the world's
+  // place, the second finer, over an edge; they let go before a pixel is as wide as the finer noise's step (0.37 of
+  // the field), so that no speck flickers far off.
+  float sfPit = 0.0;
+  if (uSfPit.x > 0.0 || uSfPit.z > 0.0) {
+    sfPit = smoothstep(0.6, 0.72, 0.65 * sfNoise(sfC / uSfPit.y + 53.0) + 0.35 * sfNoise(sfC / (uSfPit.y * 0.37) + 19.0)) * (1.0 - sfJoint) * (1.0 - smoothstep(0.12, 0.6, sfWide / uSfPit.y));
+  }
   vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
   #ifdef LOOK_FLOW
     // Running water: the grain's long way is the maker's own way down the fall (the flow's second number, metres from
@@ -739,6 +747,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   #endif
   // A block of a wall is darker toward its worn edge and under its stains (surfaces.coursesByName); lichen and moss lie over both.
   sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);
+  // A pit is darker than the face it lies in: the light does not reach its floor.
+  sfAlbedo *= 1.0 - uSfPit.x * sfPit;
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
   // the share of the surface they cover, so that a stone keeps its pale tone far off.
@@ -773,6 +783,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.04, 0.3, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
   // The block's edge falls away round toward the joint, by the row's depth.
   sfHm -= uSfWear.y * sfWorn * sfWorn;
+  // A pit lies under the face by the row's depth.
+  sfHm -= uSfPit.z * sfPit;
   #if defined(USE_NORMALMAP) || defined(USE_BUMPMAP)
     // The maker's sheet has bent the normal already: the look's own made relief stays out, but for the moss that lies over it.
     sfHm *= sfMoss;
@@ -881,6 +893,20 @@ export const coatLines: { readonly soft: string; readonly sheen: string } = { so
 
 /** The coat's two numbers for a surface: the look file's row for its name (`surfaces.coatByName`), and null where it has no row. */
 export const coatOf = (look: LookNumbers, name: string | null): { sheen: number; soft01: number } | null => (name !== null && Object.hasOwn(look.surfaces.coatByName, name) ? look.surfaces.coatByName[name] : null);
+
+/** The pits in a stone's face for a surface: the look file's row for its name (`surfaces.pitsByName`), and null where it has no row. */
+export const pitsOf = (look: LookNumbers, name: string | null): { pit01: number; pitM: number; pitDeepM: number } | null => (name !== null && Object.hasOwn(look.surfaces.pitsByName, name) ? look.surfaces.pitsByName[name] : null);
+
+/**
+ * How far a place of a stone's face lies in a pit, 0 (the face) to 1 (a pit's middle): the shader's own lines in
+ * numbers, for a pixel far narrower than the pits' field and a place away from a joint. `pitM` is the size of that field.
+ */
+export function pitAt(place: readonly [number, number, number], pitM: number): number {
+  const wide = grainNoise(place[0] / pitM + 53, place[1] / pitM + 53, place[2] / pitM + 53);
+  const fine = grainNoise(place[0] / (pitM * 0.37) + 19, place[1] / (pitM * 0.37) + 19, place[2] / (pitM * 0.37) + 19);
+  const t = clamp01((0.65 * wide + 0.35 * fine - 0.6) / (0.72 - 0.6));
+  return t * t * (3 - 2 * t);
+}
 
 /** The courses of a wall of blocks for a surface: the look file's row for its name (`surfaces.coursesByName`), and null where it has no row. */
 export const coursesOf = (look: LookNumbers, name: string | null): { courseM: number; blockM: number; jointM: number; jointMoss: number; wearM: number; wearDeepM: number; wearDark01: number; stain01: number; stainM: readonly [number, number] } | null => (name !== null && Object.hasOwn(look.surfaces.coursesByName, name) ? look.surfaces.coursesByName[name] : null);
@@ -1332,6 +1358,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfCourse: { value: new THREE.Vector4(coursesOf(look, name)?.courseM ?? 0, coursesOf(look, name)?.blockM ?? 1, coursesOf(look, name)?.jointM ?? 1, coursesOf(look, name)?.jointMoss ?? 0) },
     uSfWear: { value: new THREE.Vector4(coursesOf(look, name)?.wearM ?? 1, coursesOf(look, name)?.wearDeepM ?? 0, coursesOf(look, name)?.wearDark01 ?? 0, coursesOf(look, name)?.stain01 ?? 0) },
     uSfStain: { value: new THREE.Vector2(...(coursesOf(look, name)?.stainM ?? [1, 1])) },
+    uSfPit: { value: new THREE.Vector3(pitsOf(look, name)?.pit01 ?? 0, pitsOf(look, name)?.pitM ?? 1, pitsOf(look, name)?.pitDeepM ?? 0) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
     uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
     uSfWetOwn: { value: n ? n.wetGloss01 : 1 },

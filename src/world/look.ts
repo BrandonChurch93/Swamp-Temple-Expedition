@@ -114,6 +114,8 @@ export interface LookNumbers {
     /** `coatByName`: a coat of hair over a surface, by the surface's name: `sheen`, how much more of the light on it a point sends to the eye where the skin turns from the eye, and `soft01`, how far the coat hides the skin's gleam and fine relief; a surface without a row has no coat. */
     coatByName: Record<string, { sheen: number; soft01: number }>;
     /** `coursesByName`: the courses of a wall of blocks, by the surface's name: `courseM`, the height of a course; `blockM`, the length of a block along it; `jointM`, how far the dark of a joint reaches from its middle; `jointMoss`, what a joint adds to the moss's field. A surface without a row has no courses. The joints are laid by the place in the world alone, never by the turning normal, so that carved stone wears them without a swirl. */
+    /** `pitsByName`: the pits and pocks in a stone's face, by the surface's name: `pit01`, how much of the face's colour a pit's middle takes away; `pitM`, the size of the pits' field in metres; `pitDeepM`, how deep a pit's middle lies. A surface with no row has none. */
+    pitsByName: Record<string, { pit01: number; pitM: number; pitDeepM: number }>;
     coursesByName: Record<string, { courseM: number; blockM: number; jointM: number; jointMoss: number; wearM: number; wearDeepM: number; wearDark01: number; stain01: number; stainM: readonly [number, number] }>;
     /** One entry for each material name the look draws. */
     byName: Record<string, SurfaceNumbers>;
@@ -346,6 +348,17 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (soft01 < 0 || soft01 > 1) throw new Error('`soft01` of the look file (surfaces.coatByName) is not a share from 0 to 1.');
     return { sheen, soft01 };
   };
+  const pits = surfaces.child('pitsByName');
+  for (const name of pits.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.pitsByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
+  const pitRow = (r: Reader): { pit01: number; pitM: number; pitDeepM: number } => {
+    const pit01 = r.number('pit01');
+    const pitM = r.number('pitM');
+    const pitDeepM = r.number('pitDeepM');
+    if (pit01 < 0 || pit01 > 1) throw new Error('`pit01` of the look file (surfaces.pitsByName) is not a share from 0 to 1.');
+    if (!(pitM > 0)) throw new Error('`pitM` of the look file (surfaces.pitsByName) is not over 0: the pits\' field has a size.');
+    if (pitDeepM < 0 || pitDeepM > pitM) throw new Error('`pitDeepM` of the look file (surfaces.pitsByName) is under 0 or deeper than the pits\' field is wide: a pit is a dent, not a shaft.');
+    return { pit01, pitM, pitDeepM };
+  };
   const courses = surfaces.child('coursesByName');
   for (const name of courses.names()) {
     if (!byName.names().includes(name)) throw new Error(`\`surfaces.coursesByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
@@ -485,6 +498,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       lanternThroughByName: Object.fromEntries(lampThrough.names().map((name) => [name, shareOf(lampThrough.child(name), 'share01')])),
       coatByName: Object.fromEntries(coats.names().map((name) => [name, coatRow(coats.child(name))])),
       coursesByName: Object.fromEntries(courses.names().map((name) => [name, courseRow(courses.child(name))])),
+      pitsByName: Object.fromEntries(pits.names().map((name) => [name, pitRow(pits.child(name))])),
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
     },
   };
