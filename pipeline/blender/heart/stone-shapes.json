@@ -574,7 +574,10 @@
    {
     "match": "^Chamber paving",
     "thin": 1,
-    "away": -1
+    "away": -1,
+    "of": {"jointM": [0.015, 0.06], "edgeM": [0.012, 0.04], "proudM": [-0.045, 0.0], "leanM": 0.022, "crackShare01": 0.4, "chipShare01": 0.55, "chipM": 0.09, "brokenShare01": 0.35, "brokenM": 0.28},
+    "seedStones": {"Chamber paving": 168},
+    "take35Note": "Take 35 of the chamber's paving (written 2:41 PM MT, Dec 6, 2026, before its bake; the lead's note n3047, line 5: 'The paving is flat squares; S12 has broken, tilted slabs, leaf litter and a puddle'). The paving's own numbers over the floor's: wider joints, slabs that lie up to 0.045 m under the floor's top and never over it (the walker stands on the layout's box, which stays), tops that lean, two slabs in five cracked in two, more corners and edges broken away. seedStones: how many stones the paving had before (counted by a run of the script on the shapes before this take), so that what grows in the joints of the solids after it keeps its bytes. The puddle is the look's (water). The build's starting numbers; nothing here is judged."
    },
    {
     "match": "^Stepping slabs",
@@ -941,7 +944,9 @@
     "gnarl01": 0.2,
     "gnarlScaleM": 0.3,
     "stepM": 0.06,
-    "sides": 12
+    "sides": 12,
+    "bark": {"fromM": 0.05, "stepM": 0.08, "roughStep": 3, "ridgeM": 0.075, "roughRidge": 2, "ridges": [4, 14], "furrow01": 0.3, "deep01": 0.2, "furrowFade": 1.2, "fadeScaleM": 0.5, "wander01": 0.45, "wanderScaleM": 0.6, "plate01": 0.0, "plateM": 0.22, "plateSteps": 3, "plateGain": 1.8, "burl01": 0.0, "burlM": 0.16, "burlFrom": 0.35, "tipM": 0.0, "tipLeast01": 0.12, "tipPower": 0.8},
+    "take35Note": "Take 35: the thick root across the altar front carries furrows in its shape (bark, as the roots down the trunk; cuts alone: no plate stands out and no burl, so that the root stays in its box of the layout); none in the smaller set."
    }
   },
   "lyingNote": "A root of the tree that lies along a box of the layout, under the box's own name (the thick root across the altar front, a white stand-in till now): strands side by side along the box, each [its radius as a share of half the box's depth, how high of the box's height it climbs]; the first runs straight along the box's middle, the others weave beside it `weaves` times; all rise in one hump between humpFrom01 and humpTo01 of the length, and thin to end01 at the two ends. The build's own starting numbers, by eye beside S12; nothing here is judged.",
@@ -998,7 +1003,7 @@
    "swayScaleM": 0.9,
    "turnRad": 1.5,
    "turnScaleM": 0.45,
-   "tries": 800,
+   "tries": 2400,
    "leastPoints": 6,
    "gnarl01": 0.28,
    "gnarlScaleM": 0.3,
@@ -1048,7 +1053,11 @@
    "take7Note": "Take 7 (Dec 4, 2026, after the pair of take 6 beside S12, seen by the builder): 26 arm-thick roots covered the trunk as one band and no cord read apart. Fewer of them (12 thick, 10 thin), further off the bark (proud01 1.5) and winding more (swayRad 0.45), so that bark shows between two cords. The build's own starting numbers; nothing here is judged.",
    "take8Note": "Take 8 (Dec 4, 2026, after the pair of take 7 beside S12, seen by the builder): the roots ran singly, side by side, top to foot, where S12's fork and cross. fork: of which kinds a root forks, into how many (count), between which shares of its length on the skin (from01), how thick the fork is beside its root there (radius01), how fast it winds the other way round the trunk (driftRadPerM, radians a metre), how far it runs over the ground beside its kind's (ground01). driftRadPerM of the roots themselves 0.3 (0.14). The build's own starting numbers; nothing here is judged.",
    "take9Note": "Take 9 (Dec 4, 2026, after the pair of take 8 beside S12, seen by the builder): the roots kept nearly one thickness from the boughs to the ground, where S12's are thin high on the trunk and thickest at the foot. thick: radiusM 0.075 to 0.15 at the foot (0.06 to 0.12), top01 0.42 (0.8). The build's own starting numbers; nothing here is judged.",
-   "kinds": ["thick", "thin", "stout"],
+   "kinds": ["thick", "thin", "stout", "gripRight", "gripLeft"],
+   "gripRight": {"count": 2, "sector": [0.54, 0.87], "fromM": [1.0, 1.8], "radiusM": [0.15, 0.21], "top01": 0.45, "tip01": 0.3, "groundM": [0.9, 1.6], "sides": 10, "driftRadPerM": 0.08},
+   "gripLeft": {"count": 2, "sector": [2.27, 2.6], "fromM": [1.0, 1.8], "radiusM": [0.15, 0.21], "top01": 0.45, "tip01": 0.3, "groundM": [0.9, 1.6], "sides": 10, "driftRadPerM": 0.08},
+   "bark": {"fromM": 0.05, "stepM": 0.08, "roughStep": 3, "ridgeM": 0.075, "roughRidge": 2, "ridges": [4, 14], "furrow01": 0.3, "deep01": 0.24, "furrowFade": 1.2, "fadeScaleM": 0.5, "wander01": 0.45, "wanderScaleM": 0.6, "plate01": 0.2, "plateM": 0.22, "plateSteps": 3, "plateGain": 1.8, "burl01": 0.3, "burlM": 0.16, "burlFrom": 0.35, "tipM": 0.45, "tipLeast01": 0.12, "tipPower": 0.8},
+   "take35Note": "Take 35 of the tree's roots (written 2:41 PM MT, Dec 6, 2026, before its bake; the lead's note n3047, line 5: thin smooth roots, where S12's are thick, ridged and grip the altar). bark: the roots carry bark in their shape and end in a point, as the gate's roots do since its take 38 (pipeline/blender/roots/build.py, tube, `bark`; the keys mean what they mean there); the smaller set keeps the pointed end alone. Two kinds more, laid after the others so that those keep their places: gripRight and gripLeft, count stout roots each, that start in a part of the round only (sector, radians about the trunk; the side toward the altar, right and left of the idol and of the roots round it, which stay clear) and wind little on their way down (driftRadPerM), run out over the altar and down its front. tries 2400 (800 before): the two kinds find their way among more that fail. No solid, no state, no stop. The build's starting numbers; nothing here is judged.",
    "stout": {"count": 7, "fromM": [0.9, 2.4], "radiusM": [0.13, 0.2], "top01": 0.35, "tip01": 0.3, "groundM": [0.5, 1.5], "sides": 8},
    "take10Note": "Take 10 (Dec 4, 2026, after the pair of take 8 beside S12, seen by the builder): S12's trunk is wide at its foot, where stout roots stand off it like buttresses; ours is a narrow column. kinds: the kinds of root this tree grows, in the order they are made; stout: 7 roots that start low on the trunk (0.9 to 2.4 m over the paving), 0.12 to 0.2 m thick at the foot. The forks stay with the thick ones. The build's own starting numbers; metres; nothing here is judged.",
    "take13Note": "Take 13 (Dec 4, 2026, 10:15 PM MT; the lead's note n2620, point 3: the roots down the trunk as pale cords standing off the bark; after take 12 of the trunk, whose moss is a whole cover up to 2.5 m): the roots carry little moss now (moss01 0.3, was 0.85: the mask's mean falls from 0.42 to 0.15), so that they lie as bare bark over the trunk's green and read apart from it. The colour is the look's. The same shape and triangles. The build's own starting number; nothing here is judged.",
@@ -1076,6 +1085,8 @@
   "barkBreakM": 0.55,
   "barkBreakWideM": 0.12,
   "barkBreak01": 0.8,
+  "fine": {"sides": 320, "ribs": 40, "wander": 5.0, "around": 6.0, "scaleM": 0.45, "power": 2.0, "cut01": 0.085, "fade": 1.1, "fadeScaleM": 0.6, "breakM": 0.4, "breakWideM": 0.1, "break01": 0.7, "plate01": 0.055, "plateM": 0.3, "plateSteps": 3, "plateGain": 1.8, "shut01": 0.9}, "take35Note2": "Take 35, second form (written 2:50 PM MT, Dec 6, 2026, before its bake; seen by the builder beside S12, unmarked: the first form's fine bark showed as faint lines only, where S12's trunk is deeply furrowed): the furrows deeper and wider (cut01 0.05 to 0.085, power 2.5 to 2.0), the plates' steps higher (plate01 0.035 to 0.055), the furrows shut more in the look's mask (shut01 0.6 to 0.9). The build's starting numbers; nothing here is judged.",
+  "take35Note": "Take 35 of the heart (written 2:41 PM MT, Dec 6, 2026, before its bake; the lead's note n3047 of Dec 6, 2026, line 5: 'the trunk is smooth with thin roots; S12's is furrowed and mossed, thick roots gripping the altar'). fine: a second, fine bark in the trunk's own shape, over the nine ribs and the eighteen wide furrows: ribs narrow furrows round the trunk (sides points round it, so that each plate has eight), each wandering by a noise of its place (wander, around, scaleM: two run into one and part again; takes 16 and 18 found even upright lines wrong), cut01 of the radius deep at most and closing in places (fade, fadeScaleM), a crack across each plate about every breakM, each plate standing in or out in plateSteps steps of plate01 of the radius along its length (plateM, plateGain); shut01: how far the look's third mask shuts in a fine furrow. The smaller set has no bark and keeps its bytes. The build's starting numbers; nothing here is judged.",
   "take14Note": "Take 14 (the lead's note n2690 of Dec 4, 2026, 9:38 PM MT, point 7: the trunk's bark; written Dec 4, 2026, 10:20 PM MT, after the pair of take 11 beside S12, seen by the builder: our bark's furrows ran as straight, even, upright lines from the foot to the frame's top, where S12's wander, and its plates are broken across). The trunk's rings lie closer over its lower part, where the eye is: trunkFineStepM 0.1 m up to trunkFineToM 8.0 m over the trunk's foot (trunkStepM 0.3 above, as before), so that a furrow's wander shows (barkWander 4.5, was 3.5) and a crack across a plate can be cut: each plate of bark between two furrows is cracked across about every barkBreakM 0.55 m (half as much more or less, each plate at its own heights), a crack barkBreakWideM 0.12 m from lip to lip and barkBreak01 0.8 of a furrow's depth. A smaller set that leaves the bark's furrows out leaves the cracks out too. More triangles in the trunk's file; the flare takes the cracks with its own rings. The build's own starting numbers; nothing here is judged.",
   "take16Note": "Take 16 (Dec 4, 2026, 10:47 PM MT, after the pair of take 15 beside S12, seen by the builder): with fewer roots over it the trunk showed its furrows as many fine, even, upright lines; S12 has few, wide and deep ones. barkRibs 18 (34 before): how many furrows of the bark go round the trunk; barkCut01 0.17 (0.11): how deep a furrow cuts, as a share of the radius. The build's starting numbers.",
   "take17Note": "Take 17 (Dec 4, 2026, 10:53 PM MT, after the pair of take 15 beside S12, seen by the builder: the foot is too slim where S12's trunk widens strongly into its roots at the altar): flarePower 1.3 (2.4 before) keeps the flare wide up to its top; above01 0.74 (0.8) over thinsOverM 3.2 (2.2) lets the trunk narrow further and more slowly above its foot. Both solids keep their boxes.",
