@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:48 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:01 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:01 AM MT, Dec 6: the second raised pair as arches beside the head (`70cd4602`, a drawing alone); slip 148 (the four have not run on this commit)
+
+- Slip 148: after a cut of my memory at about 12:48 AM MT I went on before the reread: I set my scratch tree to the pushed tip, read lines of my rig, ran one probe of three trial places in scratch, started one scratch still and wrote one line of my state. No edit in the tree of my branch, no commit, no push, no mail, no picture opened, no bake, no four. The reread was done at 12:50 AM MT; no note later than n3045 lies there.
+- Laid and pushed: `70cd4602`: `creatures.spider.build.rearFeetM`, the second pair `[1.1, -0.35, -0.55]` for `[0.45, -0.58, -1.03]`, with its note; the first pair as it was. A number of my own object (n2260), on my own recommendation (n3045, point 2); one revert takes it back. No change of the rig was needed for it: the knee is held up and out as before, and a tip held out and low makes the arch.
+- MEASURED with it before the push: tsc clean; the near tests 53 green; my tree 38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4; the batch's tree (batch 53 with my files) 39,238 ticks, sum 1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005; each as without it; the performer's whole test 90 green there; the four strikes at ticks 20,978 / 21,261 / 21,539 / 21,817, the spider's eyes in his frame at 30 of 30 ticks of each. It does not move the performer's whole take. No bound of a test changed. The four have not run on it.
+- MEASURED at the rear's hold with it: the second pair's hip 1.03 m over the floor, its knee 1.99 m over the floor and 0.64 m aside, its tip 1.27 m over the floor and 1.07 m aside; the knee 38 degrees (50 before, with the tip 1.14 m toward the walker).
+- STATED by my own eye at tick 520 beside S08, unmarked: each of the second pair now reads as a small arch beside the head, the knee up and the tip down, where two tufts stood before: nearer S08. S08's arches are taller, their knees near the height of the first pair's, and their tips come down before the head; mine are low and their tips stand out to the side. All raised legs are still thinner and shorter-haired than S08's.
+- Next: the legs' coat in the bake (longer guard hairs at the rim, stouter raised legs), then the body's shape (the fore body broader and higher at the front, the hind body larger and rounder), then the alligator's brow and creases beside T-F.
 ## 12:48 AM MT, Dec 6: the first raised pair bent at the knee (`a31982f2`, a drawing alone); the report of 12:55 AM MT pushed (the four have not run on this commit)
 
 - Laid and pushed: `a31982f21364b966c4de469dd2218fc3f0716de9`: `creatures.spider.build.rearFeetM`, the first pair `[1.55, 0.8, -2.1]` for `[1.45, 0.65, -1.6]`, with its note; the second pair as it was. A number of my own object (n2260), on my own recommendation (n3045, point 2); one revert takes it back.
