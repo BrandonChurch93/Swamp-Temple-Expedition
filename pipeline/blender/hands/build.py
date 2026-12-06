@@ -27,6 +27,7 @@ SIZE = at(P['config']['handSize']); L = SIZE[2]
 GRIP = at(P['config']['grip'])
 SIDE = flag('side', P['builtSide'])
 TWO_PI = math.pi * 2
+TIP = {}          # the nails' pale free edges, one number a point of the fine skin: detail() makes it, tone() reads it
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 def m(share): return share * L
 def V(a): return Vector((m(a[0]), m(a[1]), m(a[2])))
@@ -206,7 +207,7 @@ def detail(hand, CH):
     D = P['detail']; me = hand.data; n = len(me.vertices)
     co = np.empty(n * 3); me.vertices.foreach_get('co', co); co = co.reshape(n, 3)
     no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
-    move = np.zeros(n); crease = np.zeros(n); nail = np.zeros(n); knuckle = np.zeros(n); between = np.zeros(n)
+    move = np.zeros(n); crease = np.zeros(n); nail = np.zeros(n); knuckle = np.zeros(n); between = np.zeros(n); tip = np.zeros(n)
     for name, c in CH.items():
         rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
         sc = np.clip(s, 0, c.long); hw = c.half_width(sc); ht = c.half_thick(sc)
@@ -226,7 +227,8 @@ def detail(hand, CH):
         # the wrinkles over each knuckle
         K = D['knuckleWrinkle']
         for j in c.joints[1:]:
-            g = sum(bump(s - j - (i - (K['count'] - 1) / 2) * m(K['gap']), m(K['wide'])) for i in range(K['count']))
+            U = K.get('uneven', {}); deep = U.get('deep01', [1.0]); shift = U.get('shift01', [0.0])          # each wrinkle its own depth and place: no even ladder
+            g = sum(deep[i % len(deep)] * bump(s - j - (i - (K['count'] - 1) / 2 + shift[i % len(shift)]) * m(K['gap']), m(K['wide'])) for i in range(K['count']))
             kw = K.get('thumb01', 1.0) if name == 'thumb' else 1.0       # the thumb's knuckles are bent in the shut hand, their skin drawn smooth: less of the wrinkles and of their tone
             k = kw * inside * back * g * (1 - sstep(0.55, 0.95, np.abs(a) / hw)); move -= m(K['depth']) * k; crease = np.maximum(crease, np.clip(k * K.get('crease01', 0.6), 0, 1))
             knuckle = np.maximum(knuckle, kw * inside * back * bump(s - j, m(K['gap']) * K['count'] / 2) * (1 - sstep(0.55, 0.95, np.abs(a) / hw)))
@@ -234,6 +236,7 @@ def detail(hand, CH):
         N = D['nail']; s0 = c.joints[2] + c.bones[2] * N['fromOfLast01']; s1 = c.long - c.cap * (1 - N['toOfCap01'])
         half = hw * (N['thumbHalfOfWidth01'] if name == 'thumb' else N['halfOfWidth01']); e = m(N['edge'])
         onBack = sstep(-0.1, 0.25, u / ht) * inside
+        s1 = s1 - half * N.get('endRound01', 0.0) * (np.abs(a) / np.maximum(half, 1e-9)).clip(0, 1) ** 2          # the free end is round: it lies back at the plate's sides
         root = sstep(s0 - e, s0 + e, s); sides = 1 - sstep(half - e, half + e, np.abs(a)); end = 1 - sstep(s1 - e * 0.5, s1 + e * 0.5, s)
         plate = root * sides * end * onBack; held = root * sides                      # held: the plate as its sides and its root bound it
         fold = 4 * held * (1 - held) * end * onBack
@@ -241,6 +244,7 @@ def detail(hand, CH):
         move += -m(N['sink']) * plate + m(N['fold']) * fold + m(N['endLift']) * plate * sstep(s0, s1, s) ** 2
         move -= m(N['endDrop']) * bump(s - (s1 + e), e) * sides * onBack       # the finger's end falls away under the nail's free edge
         crease = np.maximum(crease, fold * 0.7); nail = np.maximum(nail, plate)
+        if N.get('tipM'): tip = np.maximum(tip, plate * sstep(s1 - m(N['tipM']), s1 - m(N['tipM']) * 0.4, s))          # the pale free edge
     # the tendons on the back of the hand, from the wrist toward each knuckle
     T = D['tendon']; p2 = co[:, :2]; top = sstep(0.0, m(0.03), co[:, 2])
     for name, c in CH.items():
@@ -251,6 +255,13 @@ def detail(hand, CH):
         # a cord of its own: it bows aside on its way, is as high and as wide as its share says, and fades out where its share says
         d = np.where((t > 0) & (t < 1), np.abs((p2 - a0) @ aside - m(E.get('bow', 0.0)) * np.sin(np.pi * t)), d)
         move += m(T['height']) * E.get('height01', 1.0) * bump(d, m(T['wide']) * E.get('wide01', 1.0)) * top * sstep(0.0, 0.25, t) * (1 - sstep(E.get('fadeFrom01', 0.8), 1.0, t))
+    TIP['nail'] = np.clip(tip, 0, 1)
+    # the veins that stand out on the back of the hand, between the cords
+    HV = D.get('handVein')
+    for line in (HV['lines'] if HV else []):
+        pts = [np.array([m(x), m(y)]) for x, y in line]; best = np.full(n, 9.0)
+        for a0, b0 in zip(pts, pts[1:]): best = np.minimum(best, seg_dist(p2, a0, b0)[0])
+        move += m(HV['height']) * bump(best, m(HV['wide'])) * top
     # the knuckles: a dome over each finger's root on the back, a valley between two, a smaller dome on the second joint
     K = D['knuckle']; fingers = [c for k, c in CH.items() if k != 'thumb']
     for c in fingers:
@@ -343,7 +354,7 @@ def tone(hand, crease, nail, knuckle, hollow, between):
     no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
     under = sstep(T['palmFrom'], T['palmTo'], -no[:, 2])
     skin = 1 - T['crease'] * crease - T['hollow'] * hollow - T['knuckle'] * knuckle - T['between'] * between + T['palm'] * under * (1 - crease)
-    value = np.clip(skin * (1 - nail) + (1 + T['nail']) * nail, T['least'], T['most'])
+    value = np.clip(skin * (1 - nail) + (1 + T['nail']) * nail + T.get('nailTip', 0.0) * TIP.get('nail', 0.0), T['least'], T['most'])
     att = me.attributes.new(T['attribute'], 'FLOAT', 'POINT'); att.data.foreach_set('value', value.astype(np.float32))
     return {'attribute': T['attribute'], 'least': float(value.min()), 'most': float(value.max()), 'mean': float(value.mean())}
 
