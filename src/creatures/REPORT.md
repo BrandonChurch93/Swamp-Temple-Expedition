@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:59 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:06 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:06 AM MT, Dec 6: slip 146 said; the four still run on the seventh take (the four have not run on this commit)
+
+- Slip 146. My memory was cut at about 12:01 AM MT, Dec 6, and I went on before the reread: one wait on the four's status file and one read of it. No edit, no commit, no push, no mail, no picture, no bake and no test came before the reread. The reread was done at 12:06 AM MT (the saved brief, its sum as the lead's note n2170 names it; the lead's notes from n2170 to n3045, none later; the peers' lines; the state's newest lines). The reread comes first.
+- The four run alone on `66298b3d684d25cbf744bf784f4dd2cd4e9963bc` since 11:58:49 PM MT, Dec 5: `npx tsc --noEmit -p .` and `npm run build` have ended with exit 0; `npm test` runs. Their printed ends follow in the next entry. Beside them only text and git in a second tree.
+- Next, after the four: `report.md` on `agent/creatures-report` by 12:55 AM MT; then, in scratch first and measured on both trees before any push, the raised pairs of the rear (a bend in the first pair, the second pair carried up as picture 08 has it).
 ## 11:59 PM MT, Dec 5: the seventh take of the spider's body laid and pushed: a darker tone, a drawing alone; the four run on it (the four have not run on this commit)
 
 - Trial 28 (the tone between the sixth take's and trial 27's; the shin and the foot as the sixth take has them), drawn in the fight at tick 512, film tier, from the walker's eyes and from my scratch camera set back (not a judged view), beside picture 08 and beside the sixth take's pair, unmarked. STATED by my own eye: darker than the sixth take and nearer picture 08's dark animal, and the hair's drawing on the fore body and the thighs stays, which trial 27 lost.
