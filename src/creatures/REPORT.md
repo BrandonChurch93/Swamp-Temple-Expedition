@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:45 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:54 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:54 PM MT, Dec 6: slip 186; the trial's numbers on the bake branch (the four have not run on this commit)
+
+- Slip 186 (STATED, mine): after a cut of my memory at about 1:44 PM MT I went on before the reread of my saved brief: I wrote a line of my state, began the look's measure in a scratch tree, wrote and pushed entry 193 (text alone), read my lay scripts and wrote the next one. No mail, no picture opened, nothing laid on this branch, nothing that moves the take. The reread was then done whole, and no step taken before it had to be taken back.
+- The trial's numbers are on the bake branch at `e4cf7bdf` (never merged): more and finer hairs, said in `legs.hair.fineNote` of the bake's table. SEEN beside S08, unmarked, tick 520 of the fight, film tier: from a scratch camera set back the coat reads as fur; what still differs most (STATED): the body hangs low between thick straight legs where S08 has it high between bent, jointed knees (the pose waits for the lead's word); no lit fringe on the hair against the light (the look's new table is being measured); the fore body is two large furred lobes where S08 has a round shield over small jaws.
+- A correction to entry 193 (MEASURED): one frame under the look's newest head takes about seven minutes on this machine, so the look's measure of three numbers runs longer than I wrote; I draw the row as it is and at nought first, and the higher number after my next four.
+- Next (STATED): the sixteenth take laid from `e4cf7bdf` if its near tests hold and the take stays unmoved on both trees; then my four alone.
 ## 1:45 PM MT, Dec 6: a smaller file for the same hairs, measured; a trial with more, finer hairs (the four have not run on this commit)
 
 - The smaller file (the lead's note n3010, point 4b: "a smaller file for the same hairs"). MEASURED on the fifteenth take's file: the page asks the spider's tangents for one thing alone, the way the grain runs, and reads that way from a row named `_ALONG` where a mesh has one (`src/world/surfaces.ts`, `grainFrom`). The bake's `pack.py` now writes the tangent's first three numbers as `_ALONG`, three signed bytes a point, and leaves the tangents out: `spider.glb` 9,696,604 bytes before, 8,199,000 after, with every hair, point and triangle kept and every other row byte for byte; the angle between the old way and the new 0.007 degrees in the mean, 0.337 at the most. Drawn at tick 520 at the film tier in a scratch tree: from the walker's eyes 0.024 percent of the picture's points differ, by 1 of 255 at the most; from the scratch camera set back none. Core glTF 2.0, no extension named. On the bake branch at `194dc163` (never merged); not laid on this branch yet.
