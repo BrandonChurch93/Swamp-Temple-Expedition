@@ -358,7 +358,7 @@ def lantern():
                     t = i / Tw['points']; f = m0 + (len(path) - 1 - m0) * t; i0 = min(int(f), len(path) - 2); p = path[i0].lerp(path[i0 + 1], f - i0)
                     along = (path[i0 + 1] - path[i0]).normalized(); out = Vector((p.x, p.y, 0)).normalized(); side = along.cross(out).normalized(); ph = t * Tw['turns'] * 2 * math.pi
                     coil.append(p + (out * math.cos(ph) + side * math.sin(ph)) * rr)
-                sh.tube(coil, Tw.get('kind', 'tin'), wr * 0.8, wr * 0.8, 5, up=Z)
+                sh.tube(coil, Tw.get('kind', 'tin'), wr * 0.8, wr * 0.8, Tw.get('sides', 5), up=Z)
     Cp = N['cap']; rot = Matrix.Rotation(-rad(Cp['tiltDeg']), 3, 'X'); cr = Cp['radius01'] * R; chh = Cp['high01'] * H
     ring = lambda r, z: [base + Vector((Cp['at'][0] * R, Cp['at'][1] * R, Cp['at'][2] * H)) + rot @ Vector((r * (1 + (Cp['knurl01'] if k % 2 else 0)) * math.cos(k / (Cp['around'] * 2) * 2 * math.pi), r * (1 + (Cp['knurl01'] if k % 2 else 0)) * math.sin(k / (Cp['around'] * 2) * 2 * math.pi), z)) for k in range(Cp['around'] * 2)]
     sh.loft([ring(cr * 0.75, -chh * 0.6), ring(cr * 0.75, 0), ring(cr, 0), ring(cr, chh), ring(cr * 0.8, chh * 1.15)], 'brass')

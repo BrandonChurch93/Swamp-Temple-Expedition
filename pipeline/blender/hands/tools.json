@@ -434,6 +434,43 @@
      ]
     },
     {
+     "note": "rust in the creases; after the view of the lantern held near beside T-B on Dec 5, 2026 (the lead's note n3045: the worst fault of my part beside its picture; the built tin stood clean with small specks, the picture's steel carries orange-brown rust where its parts meet: round the tubes' feet and heads, under the hood, round the plate): gathered in the hollows of the lantern's own shape, not on its open planes",
+     "colour": [
+      0.17,
+      0.078,
+      0.036
+     ],
+     "rough": 0.92,
+     "metal": 0.05,
+     "perMetre": 48.0,
+     "detail": 8.0,
+     "from": 0.62,
+     "to": 0.84,
+     "hollow": [
+      0.012,
+      0.85
+     ]
+    },
+    {
+     "note": "thin streaks of rust that run down the tin; after the same view: the picture's tubes carry rust in runs down their length",
+     "colour": [
+      0.15,
+      0.07,
+      0.035
+     ],
+     "rough": 0.9,
+     "metal": 0.05,
+     "perMetre": 95.0,
+     "detail": 5.0,
+     "stretch": [
+      1.0,
+      1.0,
+      0.05
+     ],
+     "from": 0.66,
+     "to": 0.78
+    },
+    {
      "note": "soot on the hood and the chimney",
      "colour": [
       0.02,
@@ -1225,28 +1262,32 @@
   ],
   "globe": [
    [
-    0.46,
+    0.48,
     0.278
    ],
    [
-    0.57,
+    0.6,
     0.3
    ],
    [
-    0.68,
-    0.36
+    0.67,
+    0.345
    ],
    [
-    0.72,
-    0.43
+    0.695,
+    0.4
    ],
    [
-    0.69,
-    0.5
+    0.695,
+    0.46
    ],
    [
-    0.6,
-    0.565
+    0.665,
+    0.52
+   ],
+   [
+    0.595,
+    0.57
    ],
    [
     0.52,
@@ -1412,7 +1453,9 @@
     "turns": 5,
     "radiusOfWire01": 2.1,
     "points": 40,
-    "kind": "copper"
+    "kind": "copper",
+    "sides": 6,
+    "sidesNote": "Six sides, not five: with five every face of the twist's thin wire was laid on the copper sheet as a place of its own, under a pixel wide, and the bake drew nothing on most of them (tests/hands/sheets.test.mjs went red on the head with the first copper twists, Dec 5, 2026); with six the faces lie together in broader places."
    },
    "note": " After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045: the worst fault of my part beside its picture; the built guard stood as a close cage of thick wires, the picture's is a few thin wires that cross once before the glass): the wire about half as thick, three crossed pairs in the place of four, each wire a third of the way round, so that each pair crosses once at the middle and the ends meet at the upper ring."
   },
@@ -1638,7 +1681,8 @@
   "flameNote": "After the views of the lantern held near beside T-B (Dec 5, 2026): the flame a pointed tongue as the picture's, about 15 mm across and 27 mm high on a lantern 0.30 m high (the picture's flame measures a twelfth of the lantern's height and three fifths as wide as high); the pass before made it too slim and too tall.",
   "hoodNote": "After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045): the hood stood as a flat plate under a narrow can; the picture's is a bell nearly as wide as its own rim, its shoulder rounded in to the chimney's neck.",
   "wickAround": 20,
-  "wickNote": "After the same view: the flame stood on a thin bright stub that read as a candle; the picture's burns at the slot of a low brass dome, the burner's cap, about a third as wide as the globe. This profile is that dome with the slot's lip at its top."
+  "wickNote": "After the same view: the flame stood on a thin bright stub that read as a candle; the picture's burns at the slot of a low brass dome, the burner's cap, about a third as wide as the globe. This profile is that dome with the slot's lip at its top.",
+  "globeNote": "After the view of the lantern held near beside T-B (Dec 5, 2026): the globe stood as a ball; the picture's has straighter sides, widest over the middle third of its height, drawn in to the plate below and to the gallery above."
  },
  "render": {
   "samples": 48,
@@ -1701,12 +1745,12 @@
   "px": {
    "default": 1024,
    "brass": 256,
-   "copper": 256,
+   "copper": 512,
    "rust": 512,
    "leather": 512,
    "hookIron": 256
   },
-  "pxNote": "The side of each sheet in pixels, by the swatch that wears it.",
+  "pxNote": "The side of each sheet in pixels, by the swatch that wears it. The copper sheet is 512 since the lantern's twists share it with the machete's wound wire (Dec 5, 2026): at 256 the twists' faces lay under a pixel.",
   "marginPx": 8,
   "marginPxNote": "How far a face's colour is carried past its edge in the sheet, in pixels, so that no seam shows where the sheet is read small.",
   "angleDeg": 66.0,
