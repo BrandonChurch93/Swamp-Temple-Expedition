@@ -5,9 +5,10 @@
   "body": {
     "note": "One skin from the front of the carapace to the end of the abdomen, narrow at the waist where the abdomen turns. from/waist/to: where it begins, where the waist stands and where it ends, as shares of the solid's length from its middle (ahead is less than nothing). The carapace is low and wide and covers the hips; the abdomen is round and stands higher. round: how square each lump is along its length (2 is an ellipse). The body passes the solid behind by what to01 says over a half.",
     "hangNote": "How much lower than the layout's solid the middle of the body is carried is no number of this file any more: it is creatures.spider.build.standLowerM of config/showcase.json (0.144 m), the one number by which the rig carries the body in the page and this script hangs the skin (the lead's note n2170 of Dec 4, 2026).",
+    "broadNote": "Trial 30 (S08 at the rear: the body is the mass of the animal, the fore body broad and high between the raised legs and the hind body hung under it, round, broader than the fore body; on the longer legs of Dec 5 mine read as a small body among long legs): carapace.halfWide01 0.38 for 0.3 and topTall01 0.42 for 0.36; abdomen.halfWide01 0.42 for 0.33 and bottomTall01 0.44 for 0.38. Both stay inside the solid's width.",
     "fromLong01": -0.365, "waistLong01": 0.225, "toLong01": 0.56,
-    "carapace": { "halfWide01": 0.3, "topTall01": 0.36, "bottomTall01": 0.18, "midTall01": -0.08, "round": 2.6 },
-    "abdomen": { "halfWide01": 0.33, "topTall01": 0.62, "bottomTall01": 0.38, "midTall01": 0.08, "round": 2.0 },
+    "carapace": { "halfWide01": 0.38, "topTall01": 0.42, "bottomTall01": 0.18, "midTall01": -0.08, "round": 2.6 },
+    "abdomen": { "halfWide01": 0.42, "topTall01": 0.62, "bottomTall01": 0.44, "midTall01": 0.08, "round": 2.0 },
     "waistWide01": 0.09, "waistTall01": 0.1, "waistReachLong01": 0.07, "blendLong01": 0.04,
     "rings": 18, "around": 28, "sectionRound": 2.0,
     "hair": {
@@ -31,7 +32,7 @@
   },
   "legs": {
     "note": "A leg is one run of skin over three bones: the upper (the thigh, creatures.spider.build.upperLegM long), the lower (the shin) and the foot's part; the shin and the foot's part together are the config's lowerLegM long. At rest it stands as the rig stands it: the hip on the circle of hipRadiusM, the foot at its home on the circle of legSpanM, the knee up and out. radiusThick: the leg's radius at its thickest as a multiple of the config's legThickM (the stand-in's thickness). upper01 and lower01: the radius along each part as [share of the part, share of the thickest], eased: the thick thigh, the swell of the knee, the shin with its joints, the thin foot. shinBow01: how far the middle of the lower part bows away from the body, as a share of its length; its bone runs straight. bandRadii: each part of a leg is hard, held by its own bone alone, but for a short band at a joint where the skin bends: so many of the leg's radii at that joint long, to each side of it, and never more than bandMost01 of the part (addendum 015 and the lead's note of Dec 3, 2026, 9:32 PM MT; kit/04-LOOK.md: joints that work). The builder's starting numbers, by the bent still beside T-E. The legs' take 1 toward T-E (the lead's note n2930 of Dec 5, 2026, point 6; T-E: slender legs that taper from a heavy thigh to a small foot under a close coat): radiusThick 1.35 for 1.6, the shin and the foot's part thinner toward a blunt small foot, and in hair a shorter bristle (longRadii 0.7 for 0.9, longThick01 0.24 for 0.36), so that the coat lies closer to the leg. Take 2: radiusThick 1.6 again with the shin and the foot's part thinner again, so that the thigh is the heavy part and the leg tapers from it, and shinBow01 0.12 for 0.05, a bowed lower leg.",
-    "radiusThick": 1.8, "shinBow01": 0.2,
+    "radiusThick": 2.2, "shinBow01": 0.2,
     "kneeNote": "A round knee (the lead's note n2680 of Dec 4, 2026, point 5; T-E: the legs bend in arches): kneeRound01 is the share of the band at a joint (bandRadii, bandMost01) over which the skin runs through the joint on a curve instead of two straight lines; 0 is the kink as before. The bones and the joints stand where they stood. bandRadii and bandMost01 set how long the band is. The builder's starting numbers, by the pair beside T-E.",
     "kneeRound01": 1.0,
     "hair": {
@@ -40,7 +41,8 @@
       "lieNote": "Trial 15 (S08 and T-E: the fur lies along the limb and reads soft; trial 14's bristles stood off like a brush): leanDeg is how far a bristle leans from straight out toward the foot (90 lies along the limb); each leans less by up to leanDiffer01 of that (where the key is absent, by differ01 as before). The same key on the body's and the jaws' hair. With it: the hind body narrower (abdomen.halfWide01 0.33 for 0.4: beside S08 it lay as a wide bar), the fangs dark (tone.byKind.fang 0.3 for 0.9: S08's are near black), the hairs' tips less pale (tone.hairTip 0.8 for 0.95).",
       "shortNote": "Trial 22 (S08: the legs are slim under a close coat, their joints seen; with the longer bristles they read as thick straight brushes): longRadii 1.0 for 1.5 and longThick01 0.22 for 0.36.",
       "guardNote": "Hairs of two lengths (the fur trial, take 3; S08: long lit hairs on the animal's rim): guardShare01 of the bristles are guard hairs, guardTimes as long as the rest. The same two numbers in body.hair. The builder's starting numbers, by the pair beside T-E.",
-      "guardShare01": 0.2, "guardTimes": 1.6
+      "stoutNote": "Trial 29 (S08 at the rear: each part of a raised leg is about six times as long as it is thick, with long lit hairs standing off its rim; on the longer legs of Dec 5 mine read as thin dark rods, about ten to one): legs.radiusThick 2.2 for 1.8, the coat's own lengths as they were (they go with the radius), and more and longer guard hairs: guardShare01 0.28 for 0.2, guardTimes 2.0 for 1.6.",
+      "guardShare01": 0.28, "guardTimes": 2.0
     },
     "upper01": [[0, 0.72], [0.08, 1.0], [0.35, 0.9], [0.75, 0.62], [0.9, 0.5], [0.96, 0.62], [1, 0.78]],
     "lower01": [[0, 0.9], [0.1, 0.8], [0.42, 0.74], [0.47, 0.66], [0.53, 0.7], [0.78, 0.6], [0.82, 0.54], [0.86, 0.58], [1, 0.4]],
