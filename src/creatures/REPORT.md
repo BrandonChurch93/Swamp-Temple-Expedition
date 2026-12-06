@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:01 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:14 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:14 AM MT, Dec 6: heartbeat: my four run on the alligator's take 27 (the four have not run on this commit)
+
+- My four run alone on `45c1cea0` (the alligator's take 27 on the spider's ninth take) since 4:01:33 AM MT; tsc and the build have ended with exit 0, the tests run. Their printed ends come in the next entry. Nothing runs beside them: no bake, no still, no edit in the tree.
+- The work disk stood at 1,994 MB before them, under 2 GB: I cleared the built pages of two of my scratch trees (`npm run build` makes them again) and it stood at 2,428 MB.
+- Read meanwhile, from my own pairs (STATED): beside T-F the bake's picture turns the head 14 degrees toward the eye, a pose for the picture alone, and shows the snout's top and both brows, where the sheet's head stands nearly side on with one eye. Part of the wedge I named as take 27's largest gap may be that turn and not the body. After the four I make the picture with a smaller turn first, so that the next take of the nose and the mouth's line is judged on the body.
+- Beside S08 from the walker's eyes the spider's parts that read most as made, after the carriage (the hang, which waits for the lead's word) and the hall's light (the look's): the guard hairs as straight needles at the rim where the picture has soft lit fur, and the jaws as two small furred lumps with short fangs where the picture's hang large and dark under the fore body. The jaws come next there, in scratch, measured as a drawing alone before any lay.
+- Pushed under a merge of main's kit text (`485eec6d`, kit/PROGRESS.md alone).
 ## 4:01 AM MT, Dec 6: the alligator's head, take 27, laid (`289971df`, a drawing alone) (the four have not run on this commit)
 
 - Take 27 of the alligator's body (bake `a90634f1`, pushed 3:50 AM MT on the bake branch, never merged), by the pair beside its design sheet T-F, where take 26's worst reading was an even white saw of teeth in a dark slit and moss in large lime bars: the teeth fewer, smaller and less even (13 places a row where 20 stood, more of them empty), the brow's ridge shorter along the snout, the moss in fewer and fainter flecks (0.0057 of the hide's points where 0.0138 stood, its red at most 0.55). A change of the bake's numbers and of one line of its script (the flecks' strongest red, which may be absent).
