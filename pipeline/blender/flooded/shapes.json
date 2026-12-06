@@ -1456,12 +1456,32 @@
      "leanM": 0.0,
      "wearM": 0.006,
      "chipShare01": 0.06,
-     "brokenShare01": 0.0
+     "brokenShare01": 0.0,
+     "near": {
+      "withinM": 7.5,
+      "cell01": 0.2,
+      "hewnM": 0.035,
+      "hewnScaleM": 0.16,
+      "pitM": 0.045,
+      "pitScaleM": 0.07,
+      "pitFrom01": 0.2,
+      "pitShut01": 0.65,
+      "hewnShut01": 0.7,
+      "tone01": 0.9
+     },
+     "streak": {
+      "by01": 0.85,
+      "wideM": 0.12,
+      "longM": 3.0,
+      "from01": 0.14,
+      "edge01": 0.22
+     }
     },
     "note": "Take 5 (the lead's note n2930, point 5; S09 shows a moulded frame about the doorway at the left): dressing, no thing of the layout. Two bands of worn blocks on each jamb and over the head of the doorway in the left wall: an outer band 0.24 wide and 0.06 proud of the wall's face, an inner one 0.1 wide and 0.11 proud. Each block is built into the file of the wall it lies on (the near part, the part beyond the doorway, the part above it), beside the opening and over it and never in it: the doorway keeps its width and height. Proud of the wall's box by less than `proudM`.",
     "take6Note": "Take 6 (the lead's note n2940, point 5, the flooded room toward S09; gap 3 of the still of take 5: `two bands, without S09's deep moulded steps`): three bands now, 0.30, 0.19 and 0.09 wide and 0.05, 0.09 and 0.13 proud of the wall's face, each step under `proudM`; beside the opening and over it, never in it.",
     "take23Note": "Take 23 (Dec 6, 2026; the lead's note n3045; the page's still of take 22 beside S09, held near at the doorway: `my jambs are three broad boards cut in three, each piece notched at its ends and bitten at its corners, where S09's frame is one moulding of fine steps that runs unbroken up the jamb and over the head`): four bands in place of three, 0.27, 0.20, 0.13 and 0.06 wide and 0.04, 0.07, 0.10 and 0.13 proud of the wall's face (steps of 0.07 across and 0.03 deep; the proudest under `proudM`); each jamb's band in two stones in place of three (`jambCuts01` 0.52); their worn edges finer (`edgeM` 0.005 to 0.009, was 0.012 to 0.02), so that the joint between two stones is a hair line and the steps keep their arrises; less wear (`wearM` 0.006, was 0.012) and few knocked corners (`chipShare01` 0.06, was 0.5: a corner knocked off was as deep as a band is wide). The bands reach 0.04 into the wall (`inM`, was 0.02), behind the faces of its blocks, which now stand back by up to 0.03. Beside the opening and over it, never in it. By eye in a working look in the modelling program beside S09, unmarked. The frame reads there as a fine stepped moulding up the jamb and over the lintel; still wrong: S09's has a heavier head piece over it.",
-    "take35Note": "Take 35 (Dec 6, 2026; the lead's note n3047, line 5: `the frame is plain; S09's is stepped stone`): the four bands broader and their steps a little deeper (`wideM` 0.27, 0.2, 0.13, 0.06 to 0.36, 0.26, 0.16, 0.07; `proudM` 0.04 to 0.13 before, 0.025 to 0.13 now). A step deeper than that would pass `units.flooded.build.proudM`."
+    "take35Note": "Take 35 (Dec 6, 2026; the lead's note n3047, line 5: `the frame is plain; S09's is stepped stone`): the four bands broader and their steps a little deeper (`wideM` 0.27, 0.2, 0.13, 0.06 to 0.36, 0.26, 0.16, 0.07; `proudM` 0.04 to 0.13 before, 0.025 to 0.13 now). A step deeper than that would pass `units.flooded.build.proudM`.",
+    "take37Note": "Take 37 (Dec 6, 2026; S09; the lead's note n3047, line 5; gap 2 of the page's still of take 36 as it stands in the RECIPE: `the door frame is a stack of plain pale bands, paler than the wall it stands in, where S09's is dark worn stepped stone`): the frame's bands carry the hewn, pitted skin and the dark streaks of the left wall they stand in (`of.near`, `of.streak`: the left wall's own numbers, copied). No band moves. Text before a look, then seen in one working look in the modelling program from S09's eye beside S09, unmarked. Taken back by removing the two keys."
    }
   ],
   "drops": [
