@@ -925,7 +925,7 @@ def build_hung_vines():
                     masks = (rng.uniform(*kind['moss01']), rng.uniform(*kind['wet01']), OPEN[2]); lies = lambda p, out, masks=masks: masks
                     tube(shape(part, mat), pts, radii, kind['sides'], K['tileM'], tone=False, lies=lies)
                     if L:
-                        bare = rng.uniform(*L['bareTopM']) if 'bareTopM' in L else 0.0   # the gate's take 6: a strand hangs bare for a length of its own below the edge, so that the green begins at uneven heights; without the key as before
+                        bare = rng.uniform(*L['bareTopM']) if 'bareTopM' in L else 0.0; bare = min(bare, L['bareTopMost01'] * (start - foot)) if 'bareTopMost01' in L else bare   # the gate's take 6: a strand hangs bare for a length of its own below the edge, so that the green begins at uneven heights; without the key as before
                         step = max(1, round(L['everyM'] / ((start - foot) / m))); J = L.get('scatter')                           # the gate's take 4: leaves in no ladder (some places bare, a leaf anywhere between two points, rolled about its own length); without the key as before
                         for i in range(3 + step, len(pts) - 1, step):
                             if bare and start - pts[i][1] < bare: continue
