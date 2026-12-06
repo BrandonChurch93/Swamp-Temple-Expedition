@@ -67,8 +67,8 @@
    "materials": [
     "log-run-wall-stone"
    ],
-   "triangles": 36946,
-   "bytes": 1535736
+   "triangles": 35226,
+   "bytes": 1470196
   },
   {
    "part": "logrun.low-bracket-fungi-on-left-wall",
@@ -76,8 +76,8 @@
    "materials": [
     "bracket-fungus"
    ],
-   "triangles": 1260,
-   "bytes": 54556
+   "triangles": 1540,
+   "bytes": 66320
   },
   {
    "part": "logrun.low-bracket-fungi-on-right-wall",
@@ -85,8 +85,8 @@
    "materials": [
     "bracket-fungus"
    ],
-   "triangles": 980,
-   "bytes": 42796
+   "triangles": 840,
+   "bytes": 36916
   },
   {
    "part": "logrun.right-wall",
@@ -94,8 +94,8 @@
    "materials": [
     "log-run-wall-stone"
    ],
-   "triangles": 36139,
-   "bytes": 1515608
+   "triangles": 35609,
+   "bytes": 1499268
   },
   {
    "part": "logrun.roof-slabs-far",
@@ -307,7 +307,7 @@
    "at": "Left wall",
    "min": [
     -1.35,
-    0.5789,
+    0.6593,
     -11.7726
    ],
    "max": [
@@ -323,12 +323,12 @@
    "min": [
     1.1254,
     0.3764,
-    -8.9345
+    -8.4944
    ],
    "max": [
     1.35,
     1.5765,
-    -3.2778
+    -3.2765
    ]
   },
   {
