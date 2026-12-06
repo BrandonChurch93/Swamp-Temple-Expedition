@@ -933,7 +933,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 141 MB free (MEASURED Dec 6, 7:03 AM MT), under `work.freeDiskGb`.
+- Disk: 616 MB free (MEASURED Dec 6, 7:38 AM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2464,6 +2464,7 @@ none
 - Dec 6, 2026, 7:03 AM MT: compaction, the three-hundred-and-fifty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one call, a script stopped before its line, then a context block; side UNKNOWN.
 - Dec 6, 2026, 7:03 AM MT: Fault of the lead, by its own summary: after the 358th no reading stood in the chat when three frames were opened (6:39 AM) and four files attached (6:50 AM); read since.
 - Dec 6, 2026, 7:03 AM MT: Status made, this turn's last message: clock ticked; first line asks of the planning folders; its frames and preview went 6:50 AM. One cut before this stands in no line: its script stopped.
+- Dec 6, 2026, 7:38 AM MT: Room on the disk (004 r10): `dist`, loose git objects that lie in packs and old copies of attached files removed, 485 MB freed; 616 MB free now; planning folders untouched.
 
 ## From planning (Dec 1, 2026)
 
