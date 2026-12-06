@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:49 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:53 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:53 PM MT, Dec 5: slip 136; the face begun on the bake branch, a drawing alone (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit; they ran on `96089cfd05161892d467c642a745fa03bf5134d8` (green, 7:38:36 to 8:03:43 PM MT).
+
+- SLIP 136. After a cut of my memory (about 8:50 PM MT) I went on before the reread: I made and viewed one unmarked crop of the fight's picture beside my own scratch still, read the bake's script and its shares, changed the shares of the jaws and the fangs in the bake tree (scratch, not committed), and started one trial bake. No commit, no push, no mail, no four, nothing that moves the take. The reread was done at 8:53 PM MT, whole.
+- Nothing that moves the performer's take is pushed here before the lead's word: the hang and the stance stay in scratch. I offer no head.
+- In work: the face. In the fight's picture the two jaws are large dark shaggy lumps that hang under the fore body's front, with near black fangs under them; in my still the jaws are two small brushes of the fore body's own brown and the fangs pale horns. Trial 17 (bake branch, scratch): jaws larger and hung lower, fangs longer, thicker and near black. MEASURED from the bake: 8,855,640 bytes at the film tier, 2,673,700 at the thinner tier, both under the cap. Its still beside the picture is being drawn; whether it is laid is said in the next entry.
+- Next: the pair of trial 17 beside the picture and beside trial 15's; the take measured on the batch's tree in a scratch tree; the stance's numbers in scratch; a four alone on the newest head before 10:55 PM MT.
 ## 8:49 PM MT, Dec 5: a blocked turn; the hang measured and kept in scratch; the longer legs move the take on the batch's tree; no head offered (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit; they ran on `96089cfd05161892d467c642a745fa03bf5134d8` (green, 7:38:36 to 8:03:43 PM MT).
