@@ -84,8 +84,10 @@ def mask(p, normal, extra_moss=0.0, skin=None, hollow=0.0):
         moss *= skin.get('mossGain', 1.0)
     return (moss, wet, hollow)
 
-def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None, core=-0.6, shut=0.02, heart=None, rough=None, start_out=0.3, face=None):
+def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None, core=-0.6, shut=0.02, heart=None, rough=None, start_out=0.3, face=None, flutes=None):
     """A round sweep along points, closed at both ends; a broken end is torn, not cut square.
+    flutes: ribs that run along the stem and turn slowly round it, with grooves between them (a root's fibres): count round the girth, deep as a part of
+    the girth, turnsPerM, sharp (1: a sine; more: narrow ribs), dark (how deep in a hollow the look reads a groove's floor), phase.
     heart: a broken end with a hollow heart (LOOK's cut stubs): a rim of bare wood round a hole that narrows up into the stem, darker the deeper."""
     pts = [Vector(p) for p in pts]
     n = len(pts)
@@ -127,6 +129,10 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
                 r *= 1 + heart['ragged'] * nz(pts[ii].x * 9 + dirn.x * 6.5, pts[ii].y * 9 + dirn.y * 6.5, pts[ii].z * 9 + dirn.z * 6.5)
             if lump: r *= 1 + lump * nz(pts[ii].x * 2.3 + dirn.x * 1.7, pts[ii].y * 2.3 + dirn.y * 1.7, pts[ii].z * 2.3 + dirn.z * 1.7)  # no true round: knots and flats
             if rough: r *= 1 + rough[0] * nz(pts[ii].x * rough[1] + dirn.x * 3.1 + 11, pts[ii].y * rough[1] + dirn.y * 3.1, pts[ii].z * rough[1] + dirn.z * 3.1)  # the bark's relief in the model: (how deep, as a part of the girth; how many to the metre along)
+            groove = 0.0
+            if flutes:
+                rib = (0.5 + 0.5 * math.cos(flutes['count'] * a + 2 * math.pi * flutes['turnsPerM'] * run + flutes.get('phase', 0.0))) ** flutes.get('sharp', 1.0)  # 1 on a rib, 0 on a groove's floor
+                groove = 1 - rib; r *= 1 - flutes['deep'] * groove
             p = pts[ii] + dirn * r
             if len(ring) > 2:
                 # The hollow heart: the rim keeps the torn edge's own line, the hole goes back into the stem from it.
@@ -156,7 +162,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
                 cr.append((0.0, face['wet'], clamp(d0 + (d1 - d0) * (1 - scale) - (face['ringDeep'] if at_ % 2 else 0.0)))); continue
             uv_ = ((j / segs + turn(run)) * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0))
             row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_)
-            cr.append(mask(p, dirn, moss[ii] if isinstance(moss, (list, tuple)) else moss, skin=skin, hollow=hollow[ii] if hollow else 0.0))
+            cr.append(mask(p, dirn, moss[ii] if isinstance(moss, (list, tuple)) else moss, skin=skin, hollow=(hollow[ii] if hollow else 0.0) if not flutes else max(flutes['dark'] * groove, hollow[ii] if hollow else 0.0)))
         P.append(row); UV.append(uvr); C.append(cr)
     for k in range(len(P) - 1):
         # The torn face of an end is its own surface where one is named: the bare wood inside the bark.
