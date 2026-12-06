@@ -307,6 +307,7 @@ uniform vec4 uSfMossWhere;
 uniform vec3 uSfMossEdge;
 uniform vec4 uSfWet;
 uniform vec4 uSfTone;
+uniform vec4 uSfCourse;
 uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
 uniform float uSfWetOwn;
@@ -393,6 +394,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   #else
     vec3 sfMask = vec3(0.0, 0.0, 1.0);
   #endif
+  // The place the courses of a wall are laid by: the world's own, before the surface's seed slides the grain.
+  vec3 sfC = sfP;
   sfP += uSfSeed;
   vec3 sfG = normalize(vLookGrain);
   float sfAlong = dot(sfP, sfG);
@@ -412,6 +415,27 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     float f = fract(s);
     sfSeam = 1.0 - smoothstep(0.0, uSfTone.z, min(f, 1.0 - f));
   }
+  // How wide a pixel is on the surface, in metres.
+  float sfWide = length(fwidth(vLookWorld));
+  // The courses of a wall of blocks (surfaces.coursesByName; courseJointAt is the same in numbers): beds at even heights
+  // of the world, and upright joints at even places along the world's x and z, each course slid by a share of its own.
+  // The joints are laid by the place alone. The normal only says which joints a face can show (a face turned to x shows
+  // those across z; a face that looks up or down shows none), so over carved stone, where the normal turns from pixel
+  // to pixel, a joint may fade but never moves: no swirl (the plank's seam above is laid across the normal and swirled there).
+  float sfJoint = 0.0;
+  if (uSfCourse.x > 0.0) {
+    float sfCy = sfC.y / uSfCourse.x;
+    float sfRow = floor(sfCy);
+    vec2 sfCu = sfC.zx / uSfCourse.y + sfHash(vec3(sfRow, 5.0, 2.0));
+    float sfBed = min(fract(sfCy), 1.0 - fract(sfCy)) * uSfCourse.x;
+    vec2 sfUp = min(fract(sfCu), 1.0 - fract(sfCu)) * uSfCourse.y;
+    vec2 sfTurned = smoothstep(0.55, 0.8, abs(sfN.xz));
+    float sfUpright = 1.0 - smoothstep(0.5, 0.8, abs(sfN.y));
+    vec2 sfUpJoint = (1.0 - smoothstep(0.0, uSfCourse.z, sfUp)) * sfTurned;
+    sfJoint = max(1.0 - smoothstep(0.0, uSfCourse.z, sfBed), max(sfUpJoint.x, sfUpJoint.y)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfCourse.z));
+    sfSeam = sfJoint;
+    sfPlank = sfHash(vec3(sfRow, abs(sfN.x) >= abs(sfN.z) ? floor(sfCu.x) : floor(sfCu.y), 7.0));
+  }
   vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
   #ifdef LOOK_FLOW
     // Running water: the grain's long way is the maker's own way down the fall (the flow's second number, metres from
@@ -421,8 +445,6 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     // on a face turned to it, it is one number, and the grain there lay in bands across the fall.
     sfGp = vec3(sfP.x / uSfGrain.y, vLookFlow.y / uSfGrain.x, sfP.z / uSfGrain.y);
   #endif
-  // Where a pixel is wider than the grain, the grain goes to its mean: no single bright or dark pixels far off.
-  float sfWide = length(fwidth(vLookWorld));
   float sfFar = smoothstep(0.25, 1.5, sfWide / uSfGrain.y);
   float sfN1 = mix(sfFbm(sfGp), 0.5, sfFar);
   float sfFurrow = mix(smoothstep(0.0, uSfTone.x, abs(2.0 * sfFbm(sfGp * 0.5 + 3.7) - 1.0)) * (0.7 + 0.3 * sfN1), 0.7, sfFar);
@@ -484,6 +506,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   float sfLow = 1.0 - smoothstep(0.0, uSfMossWhere.z, sfOverWater);
   // Its edge is soft and broken by the fine grain, and the fine grain thins it, so the skin under it shows through (T-G).
   float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + uSfPatch.y * sfMask.r + uSfMore.y - 1.0 + uSfMossEdge.y * (sfFine - 0.5);
+  // Moss gathers in the joints of a wall of blocks (surfaces.coursesByName, jointMoss).
+  sfField += uSfCourse.w * sfJoint;
   float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + uSfMossEdge.x, sfField) * (1.0 - uSfMossEdge.z * (1.0 - sfFine)) * step(0.001, uSfMore.y + sfMask.r);
   sfAlbedo = mix(sfAlbedo, uSfMoss * (0.45 + 1.1 * sfFine * sfN1), sfMoss);
   sfRough = mix(sfRough, 1.0, sfMoss);
@@ -604,6 +628,28 @@ export const coatLines: { readonly soft: string; readonly sheen: string } = { so
 
 /** The coat's two numbers for a surface: the look file's row for its name (`surfaces.coatByName`), and null where it has no row. */
 export const coatOf = (look: LookNumbers, name: string | null): { sheen: number; soft01: number } | null => (name !== null && Object.hasOwn(look.surfaces.coatByName, name) ? look.surfaces.coatByName[name] : null);
+
+/** The courses of a wall of blocks for a surface: the look file's row for its name (`surfaces.coursesByName`), and null where it has no row. */
+export const coursesOf = (look: LookNumbers, name: string | null): { courseM: number; blockM: number; jointM: number; jointMoss: number } | null => (name !== null && Object.hasOwn(look.surfaces.coursesByName, name) ? look.surfaces.coursesByName[name] : null);
+
+/**
+ * The joint between blocks at a place of a wall, 0 (the block's face) to 1 (the middle of a joint): the shader's own
+ * lines in numbers, for a pixel far narrower than a joint. `slide01` is the share of a block's length by which the
+ * place's course is slid (the shader takes it from its hash of the course's number). The place alone says where a
+ * joint lies; the normal only says which joints the face can show: beds and the upright joints across z on a face
+ * turned to x, those across x on a face turned to z, none on a face that looks up or down.
+ */
+export function courseJointAt(place: readonly [number, number, number], normal: readonly [number, number, number], row: { courseM: number; blockM: number; jointM: number }, slide01: number): number {
+  const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const fract = (x: number): number => x - Math.floor(x);
+  const near = (x: number): number => Math.min(fract(x), 1 - fract(x));
+  const bed = near(place[1] / row.courseM) * row.courseM;
+  const up = [near(place[2] / row.blockM + slide01) * row.blockM, near(place[0] / row.blockM + slide01) * row.blockM];
+  const turned = [step(0.55, 0.8, Math.abs(normal[0])), step(0.55, 0.8, Math.abs(normal[2]))];
+  const upright = 1 - step(0.5, 0.8, Math.abs(normal[1]));
+  const joint = (d: number): number => 1 - step(0, row.jointM, d);
+  return Math.max(joint(bed), joint(up[0]) * turned[0], joint(up[1]) * turned[1]) * upright;
+}
 
 /**
  * By how much a coat multiplies the light on a point: `normalToEye` is the cosine between the surface's normal and
@@ -1013,6 +1059,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfMossEdge: { value: new THREE.Vector3(s.mossSoft, s.mossBreak, s.mossThin01) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
+    uSfCourse: { value: new THREE.Vector4(coursesOf(look, name)?.courseM ?? 0, coursesOf(look, name)?.blockM ?? 1, coursesOf(look, name)?.jointM ?? 1, coursesOf(look, name)?.jointMoss ?? 0) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
     uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
     uSfWetOwn: { value: n ? n.wetGloss01 : 1 },
