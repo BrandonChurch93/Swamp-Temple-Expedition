@@ -1,8 +1,23 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:43 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:55 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 5:55 PM MT, Dec 5: in scratch, thinner legs and a narrower body; which leg numbers keep the rig's test green (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit. Nothing of what follows is on this branch; it lies in scratch and on the bake tree, uncommitted (the lead's note n3044).
+
+Trial 10, in scratch: the bake's own shares changed (the fore body's half width 0.36 to 0.3 of the solid's, the hind body's 0.5 to 0.4, the legs' thickest radius 2.2 to 1.5 times the config's `legThickM`; 9,755,536 bytes before packing, 26,959 hairs), with `legSpanM` 2.6, bones of 1.15 and 1.2, pitch 55 and lift 0.5.
+- SEEN in the pair beside S08 (the fight, tick 512, film tier; not mailed yet): the thinner legs and the narrower body read nearer to S08 than trials 7 to 9. Still far: the standing legs go out level from the body and then down, where S08's fall in one arch; the hind body shows as a wide bar under the fore body; no face is read; the animal is an even mid brown where S08's is dark with lit hair at its edges.
+- The rig's test is red with those leg numbers (215 lines, the fore pair in the webs by 43.4 mm, and some in the drop and the fall). The cause, MEASURED by a second run: not the difference of the two bones, as entry 78 said, but the knee's least angle (`kneeMinDegrees` 20, a key of the config that I do not change): long bones cannot fold to feet that stand near the hip.
+
+Which numbers keep `tests/creatures/spider.test.ts` green, MEASURED in scratch by the test alone, one run a set:
+- all 31 green: `legSpanM` 3.0 with bones 1.1 and 1.15, pitch 55, lift 0.5 and lift 0.7; `legSpanM` 2.8 with 1.1 and 1.15, pitch 55, lift 0.5.
+- 30 of 31, the one red my own test's broken-copy probe alone (no angle from rounding; every foot reached): bones 1.0 and 1.05 at `legSpanM` 3.0, 2.8 and 2.6; bones 1.2 and 1.25 at 3.0.
+- red by the rig's own check: a pitch of 62, 65, 70 or 75 at any lift (four lines in the strike, the hind body's place). So the pitch stays at 55.
+
+Next in scratch, trial 11: `legSpanM` 2.8, bones 1.1 and 1.15, pitch 55, lift 0.7, with trial 10's shares and larger jaws with longer, paler fangs, so that a face is read.
 
 ## 5:43 PM MT, Dec 5: slip 123; in scratch, a narrower stand with longer legs (the four have not run on this commit)
 
