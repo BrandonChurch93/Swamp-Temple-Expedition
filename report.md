@@ -1,13 +1,13 @@
 # walk_builder: report
 
-Time: 6:29 PM MT, Dec 5, 2026 (clock). Written by the lead's note n3045; this branch is never merged anywhere.
+Time: 6:52 PM MT, Dec 5, 2026 (clock). Written by the lead's note n3045; this branch is never merged anywhere.
 
 Head: `agent/walk-rooms` at `01652ea8` (holds `main` `61df0350`; side room take 19, flooded take 15). Bake branch `agent/walk-rooms-bake` at `6ae12055` (it imports `bpy`; it goes nowhere).
 
 Green or red, by which lines (MEASURED on this machine, one four at a time, nothing beside it):
 - `f71eb6a0`: GREEN. Four 5:08 to 5:53 PM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS; tsc 0. Holds `main` `d5881767`, side room take 18, flooded take 14.
 - `dfc8f8b1`: GREEN. Four 4:08 to 4:52 PM MT, the same counts.
-- `01652ea8`: its four runs since 6:18 PM MT and ends about 7:04 PM MT. NOT yet green. Before it: tsc 0; the rooms' tests 5 files, 52 passed.
+- `01652ea8`: its four runs since 6:18 PM MT (build 0 so far) and ends about 7:04 PM MT. NOT yet green. Before it: tsc 0; the rooms' tests 5 files, 52 passed. This line is rewritten when the four ends.
 - `7c6461d0` (older, inside both green heads): build 0, determinism PASS, tsc 0; the test step exit 1 with no test failed (one worker exited; `src/walk/unread.test.ts` never reported; alone 6 passed). I read it as n3030 C reads a red by a time limit; C names a time limit only, so the lead may rule otherwise.
 
 FOR THE BATCH: `f71eb6a0` (green). `01652ea8` is named on this line once its four is green.
@@ -44,6 +44,6 @@ Pictures (unmarked; each my frame at the left, the approved picture at the right
 - `p2.jpg`: the page at the film tier, view `flooded.test`, on `8dc50039`, beside S09. Worst fault: the back wall's three heads are blank pale slabs (stopped, not mine); of mine, the room is far too dark and the right heads are dark masses.
 - `p3.jpg`: a working look in the modelling program, never a frame of the page: the skeleton near, beside S11. Worst fault: no rag and no web on him; the jacket is smooth between its folds.
 
-Read as data: perform_builder 4:21 PM and 6:06 PM MT (`60d9f0c1`); look_builder 4:34, 5:28 and 6:24 PM MT (`daae3cba`).
+Read as data: perform_builder 4:21, 6:06 and 6:42 PM MT (`c8486c75`: the whole take 39,200 ticks on its own tree, in no batch yet); look_builder 4:34, 5:28 and 6:24 PM MT (`daae3cba`).
 
 Nothing here is called approved or finished; my rows read stand-in.
