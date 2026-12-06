@@ -67,8 +67,8 @@
    "materials": [
     "log-run-wall-stone"
    ],
-   "triangles": 34452,
-   "bytes": 1439012
+   "triangles": 36946,
+   "bytes": 1535736
   },
   {
    "part": "logrun.low-bracket-fungi-on-left-wall",
@@ -86,7 +86,7 @@
     "bracket-fungus"
    ],
    "triangles": 560,
-   "bytes": 25156
+   "bytes": 25152
   },
   {
    "part": "logrun.right-wall",
@@ -94,8 +94,8 @@
    "materials": [
     "log-run-wall-stone"
    ],
-   "triangles": 34491,
-   "bytes": 1453528
+   "triangles": 36139,
+   "bytes": 1515608
   },
   {
    "part": "logrun.roof-slabs-far",
@@ -321,14 +321,14 @@
    "name": "Low bracket fungi on: Right wall",
    "at": "Right wall",
    "min": [
-    1.1238,
-    0.9481,
-    -11.5859
+    1.1284,
+    0.3659,
+    -8.6748
    ],
    "max": [
     1.35,
-    1.252,
-    -3.2709
+    1.5496,
+    -3.2778
    ]
   },
   {
