@@ -353,3 +353,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart's chamber wall, its top broken away (take 21) (Dec 5, 2026, 11:53 PM MT)
 
 - The chamber wall's top is broken away: 21 stones of its upper courses are left out by a noise over the ground (the top course on every run, the course under it too on the runs without a ring relief), none left hanging and one stone of every run's top course kept; the moss and the roots on the wall's top lie on what is left. The layout's solids keep their boxes; only what is drawn of them ends lower there (S12: the wall ends in a broken line). On `agent/scenes-far-bake` at `a1d09af6`; run as above. 16 files of each set change; the others come out the same bytes.
+
+## The ferns, take 22 (12:48 AM MT, Dec 6, 2026)
+
+- One more fern, at the near foot of the fallen block before the passage wall, upright, as S12 has one there; every other fern stays where it was. Why: seen at heart.test beside S12, nothing stood before the block. On `agent/scenes-far-bake` at `a52c1d0f`; run as above. 1 files of each set change; the others come out the same bytes.
