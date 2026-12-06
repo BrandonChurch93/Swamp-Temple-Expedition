@@ -53,7 +53,7 @@
     "tailTipWidth01": 0.012,
     "scuteRoom01": 0.09,
     "noseRound01": 0.085,
-    "noseSmall01": 0.3,
+    "noseSmall01": 0.45,
     "tailTipTop01": 0.022,
     "tailEase": 1.1,
     "thinnest01": 0.02,
@@ -131,15 +131,15 @@
     "taller01": [
       [
         0,
-        1.2
+        1.08
       ],
       [
         0.03,
-        1.22
+        1.1
       ],
       [
         0.06,
-        1.2
+        1.12
       ],
       [
         0.095,
@@ -186,20 +186,20 @@
         1.0
       ]
     ],
-    "tallerNote": "The head's top line (the lead's eye of Dec 3, 2026, 4:21 PM MT: a straight wedge beside T-F): the builder's shares on the sheet's top edge, so that the snout runs long, low and even from the nostril mound, which stands a little over it at the tip, to the brow, and rises there in a short step to the table of the skull. The builder's starting numbers, by eye beside the sheet. Take 24 (Dec 6, 2026, by the pair beside T-F): at 0.17 of the length, behind the eye, the share rises to 1.2 (it was 1.1), so that the brow runs on into the table of the skull at one height, as the sheet has it; at 0.185, where the neck's even rise begins (neckEven01), the share is 1.05, the number the line before had there, so that the neck, the shoulders and the legs stand as they did: the table of the skull ends in a short step down to the neck. Take 28 (Dec 6, 2026, by the pair beside T-F with the head turned 9 degrees): at 0.143 the share is 1.1 (it was 1.14) and at 0.17 it is 1.12 (it was 1.2): seen nearer the side, the table of the skull stood as a dome over the eye and fell to the neck in a notch, where the sheet's runs on into the neck at one height; the brow still runs into the table at one height. At 0.185 the share stays 1.05.",
+    "tallerNote": "The head's top line (the lead's eye of Dec 3, 2026, 4:21 PM MT: a straight wedge beside T-F): the builder's shares on the sheet's top edge, so that the snout runs long, low and even from the nostril mound, which stands a little over it at the tip, to the brow, and rises there in a short step to the table of the skull. The builder's starting numbers, by eye beside the sheet. Take 24 (Dec 6, 2026, by the pair beside T-F): at 0.17 of the length, behind the eye, the share rises to 1.2 (it was 1.1), so that the brow runs on into the table of the skull at one height, as the sheet has it; at 0.185, where the neck's even rise begins (neckEven01), the share is 1.05, the number the line before had there, so that the neck, the shoulders and the legs stand as they did: the table of the skull ends in a short step down to the neck. Take 28 (Dec 6, 2026, by the pair beside T-F with the head turned 9 degrees): at 0.143 the share is 1.1 (it was 1.14) and at 0.17 it is 1.12 (it was 1.2): seen nearer the side, the table of the skull stood as a dome over the eye and fell to the neck in a notch, where the sheet's runs on into the neck at one height; the brow still runs into the table at one height. At 0.185 the share stays 1.05. Take 30 (Dec 6, 2026, by the pair beside T-F with the working render at the sheet's full size, and MEASURED by code on the sheet's top edge): before 0.06 of the length the share is 1.08, 1.1 and 1.12 (was 1.2, 1.22 and 1.2). The sheet's top edge stands 0.345 of the highest at 0.03 of the length, 0.387 at 0.064, 0.44 at 0.096 and 0.673 at 0.136; the built snout stood 0.42 at 0.03 and 0.46 at 0.063 and at 0.095 alike: about a fifth too tall in front and even, with a steeper rise to the brow behind it. Now it is lower in front and rises from the nostril to the brow.",
     "neckEven01": [
       0.185,
       0.33
     ],
     "neckEvenNote": "The neck rises evenly behind the skull (the lead's note of Dec 3, 2026, 1:10 PM MT): between these two shares of the length the top edge runs straight from the back of the skull to the shoulder. The builder's starting number, by eye beside the sheet.",
-    "noseBlunt": 2.0,
+    "noseBlunt": 3.0,
     "noseWide": {
       "round01": 0.06,
       "small01": 0.45,
       "blunt": 2.4
     },
     "noseRings": 7,
-    "noseNote": "The snout's tip (the lead's eye of Dec 3, 2026, 4:21 PM MT: cut square beside T-F, where the sheet's is broad, blunt and round with the nostril mound on top). The section closes toward the tip by its height (noseRound01 of the length, to noseSmall01 of itself, by noseBlunt: 2 a circle's arc, more a blunter end) and by its breadth with numbers of its own (noseWide), so that the tip is round from the side and broad and blunt from above; noseRings more rings stand where it closes, closer toward the tip. The builder's starting numbers, by eye beside the sheet. Take 28 (Dec 6, 2026, by the pair beside T-F): the tip closes over a longer way and to a smaller ring, on a circle's arc (noseRound01 0.085, noseSmall01 0.3, noseBlunt 2.0; before 0.07, 0.5, 3.0), and its breadth closes rounder too (noseWide small01 0.45, blunt 2.4; before 0.56, 3.2): the tip stood as an angular block with a corner at the lip, where the sheet's is a round bulb."
+    "noseNote": "The snout's tip (the lead's eye of Dec 3, 2026, 4:21 PM MT: cut square beside T-F, where the sheet's is broad, blunt and round with the nostril mound on top). The section closes toward the tip by its height (noseRound01 of the length, to noseSmall01 of itself, by noseBlunt: 2 a circle's arc, more a blunter end) and by its breadth with numbers of its own (noseWide), so that the tip is round from the side and broad and blunt from above; noseRings more rings stand where it closes, closer toward the tip. The builder's starting numbers, by eye beside the sheet. Take 28 (Dec 6, 2026, by the pair beside T-F): the tip closes over a longer way and to a smaller ring, on a circle's arc (noseRound01 0.085, noseSmall01 0.3, noseBlunt 2.0; before 0.07, 0.5, 3.0), and its breadth closes rounder too (noseWide small01 0.45, blunt 2.4; before 0.56, 3.2): the tip stood as an angular block with a corner at the lip, where the sheet's is a round bulb. Take 30 (Dec 6, 2026, by the pair beside T-F at the sheet's full size): noseBlunt 3.0 (was 2.0) and noseSmall01 0.45 (was 0.3): seen from the side the tip closed as a beak, its top sloping down and forward to a point at the lip; the sheet's stays high and closes late, as a blunt round bulb."
   },
   "head": {
     "note": "The bumps of the head that show over the water: the two eyes and the nostrils. Places as shares of the half width there; sizes as shares of the body's height. brow*: the raised ridge each eye sits on, running forward along the skull. The table of the skull: on the sheet the top edge of the head is the eyes on their ridges, so the skin between them lies tableUnder01 of the body's height under that edge, eased in over tableFrom01 and out over tableTo01 (shares of the length), and the head's top is flat across (tableRound, eased into the trunk's round over tableEase01 behind the skull). STATED: read off the sheet by eye; the sheet shows one side only.",
@@ -208,7 +208,8 @@
     "nostrilOut01": 0.2,
     "nostrilLong01": 0.046,
     "nostrilWide01": 0.5,
-    "nostrilTall01": 0.04,
+    "nostrilTall01": 0.06,
+    "nostrilNote": "Take 30 (Dec 6, 2026, by the pair beside T-F at the sheet's full size): nostrilTall01 0.06 (was 0.04): the sheet has a round raised pad on the snout's tip that carries the nostrils; the built one was a low smooth lump. The builder's number, by eye.",
     "bumpRings": 5,
     "bumpAround": 10,
     "bumpSink01": 0.3,
@@ -586,9 +587,9 @@
     "teethFrom01": 0.05,
     "teethTo01": 0.8,
     "teethOut01": 1.0,
-    "toothTall01": 0.042,
+    "toothTall01": 0.06,
     "toothBackTall01": 0.4,
-    "toothWide01": 0.022,
+    "toothWide01": 0.028,
     "toothInside01": 0.2,
     "lowerToothTall01": 0.7,
     "mouthBack01": 0.66,
@@ -607,7 +608,7 @@
       5,
       9
     ],
-    "toothNote": "The lead's note of Dec 3, 2026, 3:50 PM MT: the sheet shows few and uneven teeth, not an even row. toothGaps01 of the places of a row stand empty and each tooth is up to toothDiffer01 shorter than its place gives; which, by the share of scutes.mix with the two numbers of toothMix (the same at every run; no dice are thrown). The builder's starting numbers, by eye beside the sheet. Take 27 (Dec 6, 2026, 3:48 AM MT, by the pair beside T-F): teeth 13 (was 20), toothGaps01 0.38 (was 0.15), toothDiffer01 0.75 (was 0.55), toothTall01 0.042 (was 0.05) and toothWide01 0.022 (was 0.028): the row read as an even white saw in a dark slit, where the sheet shows a few small teeth along a pale lip. With it head.browLong01 0.10 (was 0.14): the ridge ran too far forward along the snout.",
+    "toothNote": "The lead's note of Dec 3, 2026, 3:50 PM MT: the sheet shows few and uneven teeth, not an even row. toothGaps01 of the places of a row stand empty and each tooth is up to toothDiffer01 shorter than its place gives; which, by the share of scutes.mix with the two numbers of toothMix (the same at every run; no dice are thrown). The builder's starting numbers, by eye beside the sheet. Take 27 (Dec 6, 2026, 3:48 AM MT, by the pair beside T-F): teeth 13 (was 20), toothGaps01 0.38 (was 0.15), toothDiffer01 0.75 (was 0.55), toothTall01 0.042 (was 0.05) and toothWide01 0.022 (was 0.028): the row read as an even white saw in a dark slit, where the sheet shows a few small teeth along a pale lip. With it head.browLong01 0.10 (was 0.14): the ridge ran too far forward along the snout. Take 30 (Dec 6, 2026, by the pair beside T-F at the sheet's full size): toothTall01 0.06 (was 0.042) and toothWide01 0.028 (was 0.022), their count, gaps and unevenness as they were: on the finer, darker hide of take 29 the teeth read as small white points, where the sheet's are larger and hang over the lower lip.",
     "mouthWave": {
       "tall01": 0.1,
       "waves": 1.0,
