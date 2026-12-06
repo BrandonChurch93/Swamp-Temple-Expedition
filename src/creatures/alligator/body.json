@@ -9,7 +9,7 @@
     "alligator-eye"
   ],
   "bytes": 1340296,
-  "sha256": "cba9fc26c810001b09dc56c94788b92cf323aa5b79da3a1ba3b5b400b61276c5",
+  "sha256": "4b72fb0609ac8251fad87d055151073e743a9c329c7c8548d144d8d8f4c89bd6",
   "bones": [
     "head",
     "trunk-1",
@@ -264,7 +264,7 @@
   "restSpanM": {
     "low": [
       -1.22377,
-      -0.48683,
+      -0.48503,
       -1.9
     ],
     "high": [
