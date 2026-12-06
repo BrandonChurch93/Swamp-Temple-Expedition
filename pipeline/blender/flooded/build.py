@@ -55,7 +55,7 @@ def relief(u, v, P):
     a = abs(u); e = outline(u, v, P); on = clamp(e * 8.0)
     d = P['dome01'] * math.sqrt(e)
     brow = P['brow01'] * bell(v - 0.24, 0.07) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - 0.5), 0.12)
-    socket = bell(a - 0.31, 0.16) * bell(v - 0.11, 0.085); lid = P['lid01'] * bell(a - 0.31, 0.11) * bell(v - 0.10, 0.04)
+    socket = bell(a - 0.31, 0.16) * bell(v - 0.11, 0.085); lid = P['lid01'] * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10, P.get('lidTall01', 0.04)) - P.get('seam01', 0.0) * bell(a - 0.31, P.get('lidWide01', 0.11)) * bell(v - 0.10 + P.get('seamDown01', 0.0), P.get('seamTall01', 0.02))   # a shut eye: the lid's bulge over the ball, and (take 23) the seam where the two lids meet, cut under its middle
     t = clamp((0.22 - v) / 0.44); along_nose = 1.0 if -0.22 <= v <= 0.24 else (bell(v + 0.22, 0.045) if v < -0.22 else bell(v - 0.24, 0.05))
     nose = (0.05 + P['nose01'] * t ** 1.3) * bell(u, 0.055 + P['noseWide01'] * t) * along_nose + 0.07 * bell(a - 0.13, 0.06) * bell(v + 0.2, 0.05)
     cheek = 0.05 * bell(a - 0.42, 0.2) * bell(v + 0.1, 0.2)
