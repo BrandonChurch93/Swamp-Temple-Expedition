@@ -38,7 +38,7 @@ def slug(name):
 
 class Shape:
     """The triangles of one material of one part, gathered in the layout's frame."""
-    def __init__(self): self.v, self.f, self.uv, self.col, self.tint = [], [], [], [], []   # tint: where a shape gives it, how far each point wears the surface's second tint (`_TINT`)
+    def __init__(self): self.v, self.f, self.uv, self.col, self.tint, self.along = [], [], [], [], [], []   # along: where a shape gives it, the way the thing runs at each point, in the layout's frame (`_ALONG`: the look lays its grain or its streaks along it); tint: where a shape gives it, how far each point wears the surface's second tint (`_TINT`)
     def add(self, V, F, UV, C=None):
         base = len(self.v); self.v += V; self.uv += UV; self.col += C if C is not None else [OPEN] * len(V)
         self.f += [[base + i for i in f] for f in F]
@@ -2162,6 +2162,10 @@ def to_blender():
                 if len(sh.tint) != len(sh.v): raise SystemExit(f'{part}:{mat}: a tint for {len(sh.tint)} of {len(sh.v)} points')
                 tint = me.attributes.new('_TINT', 'FLOAT', 'POINT')
                 for vi, tv in enumerate(sh.tint): tint.data[vi].value = tv
+            if sh.along:                                                                                      # the way the thing runs at each point, as the file's own attribute `_ALONG`: written in the layout's frame, which is the file's (the exporter turns the points back to it and leaves an attribute of its own as it stands)
+                if len(sh.along) != len(sh.v): raise SystemExit(f'{part}:{mat}: a way along for {len(sh.along)} of {len(sh.v)} points')
+                al = me.attributes.new('_ALONG', 'FLOAT_VECTOR', 'POINT')
+                for vi, av in enumerate(sh.along): al.data[vi].vector = av
             for poly in me.polygons: poly.use_smooth = True
             if mat not in mats: mats[mat] = bpy.data.materials.new(mat)
             me.materials.append(mats[mat]); me.update()
@@ -2392,9 +2396,11 @@ def build_torrents():
         if nrm.length == 0: nrm = (Vector(P[quad[2]]) - a).cross(Vector(P[quad[3]]) - a)
         return quad if nrm.dot(Vector(toward)) >= 0 else quad[::-1]
     FT = K.get('foamTint')   # where the shapes give it, every point says how far it wears the surface's second tint (`_TINT`): the look's torrent water turns to foam there
-    def lay(sh, P, F, UV, C, t):
+    AL = K.get('along')   # where the shapes ask for it (the look builder's mail of Dec 5, 2026, 4:55 PM MT: without it the water's streaks follow each face's tangent and turn from face to face), every point says the way the water runs there (`_ALONG`): down its own arc on a sheet, a ribbon and a jet, straight down on foam and froth
+    def lay(sh, P, F, UV, C, t, A=None):
         sh.add(P, F, UV, C)
         if FT: sh.tint += t if isinstance(t, list) else [t] * len(P)
+        if AL: sh.along += A if A is not None else [(0.0, -1.0, 0.0)] * len(P)
     wm, fm = tuple(K['masks']), tuple(FO['masks']); facts = {'torrents': 0, 'jets': 0, 'foam': 0, 'each': []}; nearest = 1e9
     for E in K['each']:
         wall = solids[E['wall']]; lo, hi = box_of(wall); d = 1 if wall['centre'][0] < mid else -1; face = hi[0] if d > 0 else lo[0]   # d: the way into the hall from this wall
@@ -2418,7 +2424,7 @@ def build_torrents():
                 for row, off in ((ta, up), (ba, -dn)):
                     x, y = cx + nx * off, max(floor, cy + ny * off)
                     if (x - face) * d > 0: x = face + d * max(0.0, (x - face) * d); x = mid - d * max(K['wayClearM'], (mid - x) * d)   # past the wall's face, no point comes nearer the way than wayClearM
-                    row.append(((x, y, z), (z / K['tileM'], along / K['tileM']), tw if row is ta else tw * (FT['under01'] if FT else 0))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
+                    row.append(((x, y, z), (z / K['tileM'], along / K['tileM']), tw if row is ta else tw * (FT['under01'] if FT else 0), (d * v / L, -g * tau / L, 0.0))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
             top.append(ta); bot.append(ba)
         TR = K.get('torn')   # take 6: the sheet torn into ribbons (S13 has torn white water): one body at the lip, apart the farther they fall, each on its own arc, thinner and whiter as it falls
         sheets = [(top, bot, k)]
@@ -2444,7 +2450,7 @@ def build_torrents():
                         for row, off in ((ta, up), (ba, -dn)):
                             x, y = cx + nx * off, max(floor, cy + ny * off)
                             if (x - face) * d > 0: x = face + d * max(0.0, (x - face) * d); x = mid - d * max(K['wayClearM'], (mid - x) * d)
-                            row.append(((x, y, z), (z / K['tileM'], alr / K['tileM']), tw if row is ta else tw * (FT['under01'] if FT else 0))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
+                            row.append(((x, y, z), (z / K['tileM'], alr / K['tileM']), tw if row is ta else tw * (FT['under01'] if FT else 0), (d * vr / L, -g * tau / L, 0.0))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
                     rt.append(ta); rb.append(ba)
                 sheets.append((rt, rb, kr))
             facts['ribbons'] = facts.get('ribbons', 0) + nr
@@ -2452,7 +2458,7 @@ def build_torrents():
             for grid, sign in ((g_top, 1), (g_bot, -1)):
                 P = [q[0] for line in grid for q in line]; idx = lambda i, m: i * (kk + 1) + m
                 F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(kk)]
-                lay(water, P, F, [q[1] for line in grid for q in line], [wm] * len(P), [q[2] for line in grid for q in line])
+                lay(water, P, F, [q[1] for line in grid for q in line], [wm] * len(P), [q[2] for line in grid for q in line], [q[3] for line in grid for q in line])
         facts['torrents'] += 1; foot_x, foot_half = x0 + d * v * T, w0 / 2 + K['spreadM'] / 2
         for j in range(J['count']):                                                                                       # thin jets from the same hole, beside the sheet
             vj, a, vy = rng.uniform(*J['outMps']), math.radians(rng.uniform(-J['fanDeg'], J['fanDeg'])), rng.uniform(0, J['upMps'])
@@ -2468,7 +2474,7 @@ def build_torrents():
             for p in P:
                 if (p[0] - face) * d > 0: nearest = min(nearest, off_way(p[0], p[2]))
             F = [faced(P, [i * S + q, i * S + (q + 1) % S, (i + 1) * S + (q + 1) % S, (i + 1) * S + q], Vector(P[i * S + q]) + Vector(P[i * S + (q + 1) % S]) - 2 * rings[i][0]) for i in range(steps) for q in range(S)]
-            lay(water, P, F, UV, [wm] * len(P), [lerp(FT['jet01'][0], FT['jet01'][1], i / steps) for i in range(steps + 1) for q in range(S)] if FT else 0.0); facts['jets'] += 1
+            lay(water, P, F, UV, [wm] * len(P), [lerp(FT['jet01'][0], FT['jet01'][1], i / steps) for i in range(steps + 1) for q in range(S)] if FT else 0.0, [tuple((rings[min(i + 1, steps)][0] - rings[max(i - 1, 0)][0]).normalized()) for i in range(steps + 1) for q in range(S)]); facts['jets'] += 1
         for j in range(FO['count']):                                                                                      # foam where it lands: low rough domes on the floor
             r, h = rng.uniform(*FO['radiusM']), rng.uniform(*FO['heightM']); z = z0 + rng.uniform(-1, 1) * foot_half; x = foot_x + d * rng.uniform(-FO['alongM'], FO['alongM'])
             x = mid - d * max(K['wayClearM'] + r * (1 + FO['rough01']), (mid - x) * d); x = face + d * max(r * 0.5, (x - face) * d); c = Vector((x, floor, z)); A, B = max(2, FO['rings'] // coarse), max(5, FO['around'] // coarse); sd = rng.uniform(0, 100)
