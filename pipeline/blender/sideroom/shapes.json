@@ -606,7 +606,7 @@
    },
    "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 23 beside S11: `the lantern is a plain drum where S11's is a storm lantern on its side`): `frame`: the two side tubes of a storm lantern, in the flat plane through its middle line: `path` as (share of the length from the tank's end, share of the box's half width out from the middle line), from the tank's shoulder out round the glass and in to the chimney, `r01` their radius as a share of the box's height; `handle`: the wire handle fallen over the glass, half of it as (share of the length, share of the half width, height over the middle line as a share of the box's height), the other half its mirror, `handleR01` its radius. All inside the layout's box. By eye in a working look in the modelling program beside S11, unmarked.",
    "note": "A hurricane lantern lying on its side, its length along the box's longest way: profiles as (share of the length, radius as a share of the box's height); the tank, the glass, the cap and chimney; guard wires from tank to cap.",
-   "tone": 0.5,
+   "tone": 0.38,
    "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's stills of takes 28 and 29 beside S11: `the lantern and the cans are bright orange drums, where S11's lantern is dark iron under brown rust and its cans a dull brown`; ask 7 of walk_builder's report names the surface to the look's owner): the look's `rusted-tin` draws a bright orange on the page; the maker's tone (`tone`, a new optional key; `_TONE`) darkens these things alone toward S11 with no word of the look's changed. A step of walk_builder's own, named in the report; it is taken back by removing the key."
   },
   "tins": {
@@ -637,7 +637,7 @@
      "material": "Rusted tin",
      "ribs": 9,
      "ribM": 0.0022,
-     "tone": 0.6
+     "tone": 0.35
     }
    ],
    "mug": {
@@ -1391,10 +1391,10 @@
    },
    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S11: `the skeleton's jacket and trousers are a lumpy pale sack with thick soft limbs, where S11's is a jacket over thin limbs`): the jacket narrower across the shoulders and the chest (`body.rings`: half its width at the shoulders 0.19 to 0.162 on a trunk 0.36 m long), the sleeves and the trouser legs thinner (`sleeveM` 0.05 to 0.042, `trouserM` 0.058 to 0.05). The joints stay where they were; nothing comes nearer to the walker's way.",
    "boneStain": {
-    "base": 0.82,
-    "dark": 0.5,
+    "base": 0.72,
+    "dark": 0.4,
     "scaleM": 0.045,
-    "from01": 0.5,
+    "from01": 0.42,
     "edge01": 0.3,
     "seed": 3
    },
@@ -1502,7 +1502,7 @@
     "note": "The fallen can (S11 has it at the front right, on the floor before the jamb): a rusted can on its side on the slab beside the standing tins, right of the journal. Bent in from the picture's place: at the front right the layout has the walker's way through the opening, and nothing is set within 0.3 m of it (the lead's note n2700; `no way made narrower`, n2930 point 5).",
     "ribs": 9,
     "ribM": 0.0022,
-    "tone": 0.6,
+    "tone": 0.35,
     "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's stills of takes 28 and 29 beside S11: `the lantern and the cans are bright orange drums, where S11's lantern is dark iron under brown rust and its cans a dull brown`; ask 7 of walk_builder's report names the surface to the look's owner): the look's `rusted-tin` draws a bright orange on the page; the maker's tone (`tone`, a new optional key; `_TONE`) darkens these things alone toward S11 with no word of the look's changed. A step of walk_builder's own, named in the report; it is taken back by removing the key."
    },
    "fungi": [
@@ -1564,14 +1564,16 @@
      "rootM": 0.03,
      "thick": 1.7,
      "tone": {
-      "top": 0.5,
-      "rim": 1.25,
+      "top": 0.28,
+      "rim": 0.8,
       "rimPow": 3.0,
       "band": 0.08,
       "bands": 3.0,
-      "under": 1.15
+      "under": 0.9
      },
-     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the brackets are thin tan plates of one colour with dark three-cornered faults at the wall, where S11's are thick shelves, dark and green-grey above and pale along their rims`): `thick` times each shelf's thickness; `from01` and `rootM`: the shelf begins as a half ring inside the wall (it began at one point, whose faces had no side: the dark faults); `tone`: the maker's tone, `top` at the wall to `rim` along the rim by the power `rimPow`, with `bands` bands of `band`, and `under` below. Optional keys of the bake's code; taken back by removing them."
+     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the brackets are thin tan plates of one colour with dark three-cornered faults at the wall, where S11's are thick shelves, dark and green-grey above and pale along their rims`): `thick` times each shelf's thickness; `from01` and `rootM`: the shelf begins as a half ring inside the wall (it began at one point, whose faces had no side: the dark faults); `tone`: the maker's tone, `top` at the wall to `rim` along the rim by the power `rimPow`, with `bands` bands of `band`, and `under` below. Optional keys of the bake's code; taken back by removing them.",
+     "rimM": 0.006,
+     "take32Note": "Take 32 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 31 beside S11: `the brackets on the walls are thick now but pale tan with a dark three-cornered notch in each rim, where S11's are dark brown above with pale rims; the lantern is browner but still orange, the two cans are still bright orange`; and of gap 1: `the stain on the bones hardly shows`): the brackets' underside waves with their top and their rim has a thickness of its own (`rimM`; the notch was the top's wave dipping under a flat underside), their tops darker (`tone.top` 0.5 to 0.28, `rim` 1.25 to 0.8, `under` 1.15 to 0.9); the lantern's tone 0.5 to 0.38, the cans' 0.6 to 0.35; the bones' stain darker and over more of them (`boneStain`: `base` 0.82 to 0.72, `dark` 0.5 to 0.4, `from01` 0.5 to 0.42). No solid moves."
     },
     {
      "on": "Cell wall, left of the camera",
@@ -1600,14 +1602,15 @@
      "rootM": 0.03,
      "thick": 1.7,
      "tone": {
-      "top": 0.5,
-      "rim": 1.25,
+      "top": 0.28,
+      "rim": 0.8,
       "rimPow": 3.0,
       "band": 0.08,
       "bands": 3.0,
-      "under": 1.15
+      "under": 0.9
      },
-     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the brackets are thin tan plates of one colour with dark three-cornered faults at the wall, where S11's are thick shelves, dark and green-grey above and pale along their rims`): `thick` times each shelf's thickness; `from01` and `rootM`: the shelf begins as a half ring inside the wall (it began at one point, whose faces had no side: the dark faults); `tone`: the maker's tone, `top` at the wall to `rim` along the rim by the power `rimPow`, with `bands` bands of `band`, and `under` below. Optional keys of the bake's code; taken back by removing them."
+     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the brackets are thin tan plates of one colour with dark three-cornered faults at the wall, where S11's are thick shelves, dark and green-grey above and pale along their rims`): `thick` times each shelf's thickness; `from01` and `rootM`: the shelf begins as a half ring inside the wall (it began at one point, whose faces had no side: the dark faults); `tone`: the maker's tone, `top` at the wall to `rim` along the rim by the power `rimPow`, with `bands` bands of `band`, and `under` below. Optional keys of the bake's code; taken back by removing them.",
+     "rimM": 0.006
     }
    ],
    "webs": [

@@ -490,7 +490,7 @@ def things():
                     f = K.get('from01', 0.0) + (1.0 - K.get('from01', 0.0)) * i / nt   # `from01` (take 31): the shelf begins as a half ring inside the wall and not at one point on it
                     for j in range(na + 1):
                         a = math.pi * j / na; q = [0.0, 0.0, 0.0]; q[al] = cl + r * f * math.cos(a); q[ax] = face + sgn * (r * f * math.sin(a) * K['out01'] - (K.get('rootM', 0.01) if i == 0 else 0.0))
-                        q[1] = cy + (th * (1.0 - f * f) * 0.55 + 0.012 * math.sin(7.0 * a + l01 * 40.0) * f if side > 0 else -th * 0.45 * (1.0 - f) ** 0.6)
+                        wave = 0.012 * math.sin(7.0 * a + l01 * 40.0) * f; q[1] = cy + wave + (th * (1.0 - f * f) * 0.55 if side > 0 else -th * 0.45 * (1.0 - f) ** 0.6 - K.get('rimM', 0.0) * f)   # take 32: the underside waves with the top (where the top's wave dipped under a flat underside the rim showed a dark three-cornered notch); `rimM`: the rim's own thickness
                         V.append(tuple(q)); UV.append((r * f * math.cos(a), r * f))
                         if TN: TT.append(TN['under'] if side < 0 else TN['top'] + (TN['rim'] - TN['top']) * f ** TN['rimPow'] + TN['band'] * math.sin(2 * math.pi * f * TN['bands'] + l01 * 30.0))
             row = na + 1; F = []
