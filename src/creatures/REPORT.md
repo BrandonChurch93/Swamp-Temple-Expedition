@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:42 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:56 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:56 PM MT, Dec 6: my four still run on `18f0c7be`; the next step written beside them (the four have not run on this commit)
+
+- My four #20 run alone on `18f0c7be` (the spider's seventeenth take) since 3:35 PM MT; tsc and the build have ended with exit 0 (MEASURED from their status file), the tests and the determinism line run. Their ends come in the next entry.
+- Written beside them, as text under `out/work/` alone, nothing run (STATED): the next step on the worst part of the fore body beside S08, the fangs. In the bake's script a fang's middle line is now a straight drop with a curl that grows with the square of the way down, which reads as a spike. The step: an arc as long as the fang (a new number of the bake's own table, the hook's angle; nought keeps the old shape byte for byte), the rings square to the arc, so that the two fangs read as crescents that curl in toward each other. It is laid on the bake branch and tried in scratch after the four; it goes onto this branch only as a drawing alone, measured on both trees as each take before it.
+- This entry is text alone and does not move the performer's whole take.
 ## 3:42 PM MT, Dec 6: the spider's seventeenth take laid (the jaws as a pair of velvet domes); my four run on it now (the four have not run on this commit)
 
 - Laid as `18f0c7be` on this branch, a commit of its own that one revert takes back (the lead's note n3045, point 2, by my own recommendation): the body of the bake branch at `a883edf2` (never merged). The numbers of the bake's table, by the pair beside S08 at the rear's hold: the jaws as wide as the fore body's front (half width 0.2 for 0.17, set 0.165 off the middle for 0.14, half length 0.17 for 0.14) and lighter (tone 0.13 for 0.07), their hair short, close and pale at the tip (0.045 m for 0.06, lean 84 for 80, tip tone 1.0 for 0.4); the fangs thicker and curled further in (0.9 for 0.75, 0.16 for 0.09); the feelers' hair closer and shorter (lean 80 for 62, 0.6 radii for 0.9) and the feelers 0.05 of the width further out.
