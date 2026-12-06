@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:21 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:42 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:42 PM MT, Dec 6: the spider's seventeenth take laid (the jaws as a pair of velvet domes); my four run on it now (the four have not run on this commit)
+
+- Laid as `18f0c7be` on this branch, a commit of its own that one revert takes back (the lead's note n3045, point 2, by my own recommendation): the body of the bake branch at `a883edf2` (never merged). The numbers of the bake's table, by the pair beside S08 at the rear's hold: the jaws as wide as the fore body's front (half width 0.2 for 0.17, set 0.165 off the middle for 0.14, half length 0.17 for 0.14) and lighter (tone 0.13 for 0.07), their hair short, close and pale at the tip (0.045 m for 0.06, lean 84 for 80, tip tone 1.0 for 0.4); the fangs thicker and curled further in (0.9 for 0.75, 0.16 for 0.09); the feelers' hair closer and shorter (lean 80 for 62, 0.6 radii for 0.9) and the feelers 0.05 of the width further out.
+- MEASURED in the bake: 146,739 points, 116,405 triangles, 35,167 hairs (34,528 before), `spider.glb` 9,624,884 bytes (9,458,704 before; under the cap of 10,000,000); the thinner file 9,099 hairs, 2,617,984 bytes; the lowest point 0.006 m under the floor, as before. Two runs of the bake wrote the same bytes for both files. The two fangs' bones lie where the fangs now hang; every other bone is as in the sixteenth take.
+- A drawing alone, MEASURED on the lay before its commit, alone (3:28:10 to 3:34:43 PM MT): tsc exit 0; the near tests 53 passed; the performer's whole take on my tree 38,790 ticks, sum 6d846f9f, and on the batch's tree (batch 53 with my files) 39,238 ticks, sum 1a2f0e80, each as without it; the performer's whole test 90 passed there. It does not move the performer's whole take. No number of the config and no test changed.
+- SEEN beside the takes before it, unmarked, tick 520 of the hall's run, film tier (STATED): the two jaws are now the largest shape of the front, a pair of velvet domes with a parting; the feelers sit beside them as small furred limbs; the fangs are heavier (trial t42e on t42d: a small step).
+- Its three largest gaps beside S08, named by me (STATED): the stance (the low body between straight legs; the pose waits for the lead's word); the coat (straight hairs, no pale thin fringe against the light; the look's cone is with look_builder, 0.6 named); the fore body's fangs and underside (no hooks yet; a straight lower edge where S08 has a round mass).
+- My four #20 run alone on `18f0c7be` since 3:35 PM MT; their ends come in the next entry.
+- SLIP 190 (mine, about 3:37 PM MT): after a cut of my memory I took three steps before the reread: I mended two words in a scratch script of the report and in the report's template (text under `out/work/` alone), wrote the message's pattern for the report branch and one line of my state, read the clock and the four's status file, and polled the running four once. No commit, no push, no mail, no fetch, no picture viewed, no bake, nothing laid, nothing that moves the take; the four ran on alone. The reread was done whole at 3:42 PM MT (no later note of the lead).
+- This entry is text alone and does not move the performer's whole take.
 ## 3:21 PM MT, Dec 6: the fore body beside S08, trials t42c and t42d on the bake tree alone; slip 189 (the four have not run on this commit)
 
 - t42c SEEN (cuts beside t42b, unmarked; STATED): the legs' close fur shorter with fewer, finer long hairs gives a cleaner leg but a harder edge than S08's soft one. NOT kept; its four numbers are back as on the sixteenth take.
