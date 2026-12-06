@@ -444,7 +444,25 @@
    }
   ],
   "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds. walk_builder's rows, for its 16 solids only; `of` holds tighter joints and flatter faces than the hall's numbers, as S09's large, tight blocks and the side room's take 2 have them. The build's own starting numbers.",
-  "facesTake23Note": "Take 23 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; the page's still of take 22 beside S09: `my side walls are flat clean blocks with hair-line joints, where S09's are rough blocks with dark open joints and worn arrises, the same masonry as its back wall`): the left wall's three parts and the right wall take joints of 0.014 to 0.034 (were 0.008 to 0.02), worn edges of 0.012 to 0.032 (were 0.006 to 0.016), on the left wall faces that stand back by up to 0.03 (was 0.012; none farther forward than before: a block stands back from its solid's face or up to it, never past it, so no way is narrower), on the right wall as before (0.012), so that no slit opens behind the rims of its two heads, lean 0.012 and wear 0.014 (were 0.006 and 0.008): about half way to the numbers the back wall is laid with. The kerbs keep theirs. In the first working look the blocks stood a little pillowed, so joints of 0.012 to 0.028 and edges of 0.01 to 0.022 hold. By eye in a working look in the modelling program beside S09, unmarked."
+  "facesTake23Note": "Take 23 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; the page's still of take 22 beside S09: `my side walls are flat clean blocks with hair-line joints, where S09's are rough blocks with dark open joints and worn arrises, the same masonry as its back wall`): the left wall's three parts and the right wall take joints of 0.014 to 0.034 (were 0.008 to 0.02), worn edges of 0.012 to 0.032 (were 0.006 to 0.016), on the left wall faces that stand back by up to 0.03 (was 0.012; none farther forward than before: a block stands back from its solid's face or up to it, never past it, so no way is narrower), on the right wall as before (0.012), so that no slit opens behind the rims of its two heads, lean 0.012 and wear 0.014 (were 0.006 and 0.008): about half way to the numbers the back wall is laid with. The kerbs keep theirs. In the first working look the blocks stood a little pillowed, so joints of 0.012 to 0.028 and edges of 0.01 to 0.022 hold. By eye in a working look in the modelling program beside S09, unmarked.",
+  "growth": {
+   "only": "^Left wall, (near part|above the doorway)",
+   "fromWater": true,
+   "belowM": 3.0,
+   "perM": 5,
+   "radiusM": [
+    0.04,
+    0.11
+   ],
+   "bulge01": 0.3,
+   "sides": 7,
+   "floorPerM": 0,
+   "floorFromShare01": 0.5,
+   "wet01": 0.7,
+   "open01": 0.45,
+   "tileM": 1,
+   "note": "Take 24 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 23 beside S09: `the side walls are flat clean blocks with no moss, where S09's left wall carries green in its joints from the water up, thickest by the door`): cushions of moss in the bed joints, as the hall's and the side room's (pipeline/blender/roots/build.py, `grown`), on the left wall's near part and over the doorway alone (`only`): that wall stands over the pool, 2.6 m and more from the walker's way along the right wall, and the part over the doorway is over his head; the right wall, along which he walks, and the left wall beyond the doorway, where he turns in, take none, so no way is narrower. Counted from the water's height (`fromWater`: world/layout.json, `water_level_y`, read by code) and none under it; many at the water, fewer up to `belowM` over it. A cushion's crown stands at most `bulge01` of its radius out of the joint, far under `units.flooded.build.proudM`. Dressing in the wall's own file and surface with the moss mask full: no thing added to the layout, no solid changed. NOT YET BAKED when written."
+  }
  },
  "fullTier": "film",
  "tiers": {

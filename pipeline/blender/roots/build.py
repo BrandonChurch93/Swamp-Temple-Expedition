@@ -109,7 +109,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             o_ = d.normalized() if d.length > 1e-9 else Vector((0, 0, 0)); s3, s4 = NR['hewnScaleM'], NR['pitScaleM']
             hewn = 0.5 + 0.5 * noise.noise(Vector((w.x / s3, w.y / s3, w.z / s3 + off + 3.3)))
             pit = max(0.0, abs(noise.noise(Vector((w.x / s4 + 11.9, w.y / s4, w.z / s4 + off)))) - NR['pitFrom01']) / (1.0 - NR['pitFrom01'])
-            PIT[tuple(q)] = pit; w = w - o_ * (NR['hewnM'] * hewn + NR['pitM'] * pit)
+            PIT[tuple(q)] = pit + NR.get('hewnShut01', 0.0) / NR['pitShut01'] * hewn * hewn; w = w - o_ * (NR['hewnM'] * hewn + NR['pitM'] * pit)   # take 28: the hollows of the hewn skin are darker too (`hewnShut01`), so that the skin shows under a flat light
         n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
         if ST.get('fineM'):   # a second, finer unevenness on top of the wear: a hewn face, where the wear alone gives a smooth swell (the side room, take 25)
             s2 = ST['fineScaleM']; n2 = Vector((noise.noise(Vector((w.x / s2 + 5.3, w.y / s2, w.z / s2 + off))), noise.noise(Vector((w.x / s2 + 41.1, w.y / s2, w.z / s2 + off))), noise.noise(Vector((w.x / s2, w.y / s2 + 23.9, w.z / s2 + off)))))
@@ -223,8 +223,8 @@ def grown(sh, kind, l2, h2, j, thin, sgn, lo, hi, rng):
     if not G or kind not in ('wall', 'floor'): return
     other = [a for a in range(3) if a not in (thin, 1)][0] if thin != 1 else 2
     if kind == 'wall':
-        low = 1.0 - (l2[1] - AREA['floor_y']) / G['belowM']
-        if low <= 0: return
+        low = 1.0 - (l2[1] - (AREA['water_level_y'] if G.get('fromWater') else AREA['floor_y'])) / G['belowM']
+        if low <= 0 or low > 1.0 and G.get('fromWater'): return   # `fromWater` (the flooded room, take 24): counted from the water's height in world/layout.json, and none under it
         face = h2[thin] if sgn > 0 else l2[thin]
         for _ in range(int(G['perM'] * (h2[other] - l2[other]) * low * low + rng.random())):
             r = rng.uniform(*G['radiusM']); at = [0.0, 0.0, 0.0]; at[thin] = face - sgn * r * 0.2; at[1] = l2[1] - j * rng.uniform(0.0, 1.0); at[other] = rng.uniform(l2[other], h2[other])
@@ -321,7 +321,7 @@ def build():
                 faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'axis': 0, 'sgn': inner, 'centre': [0.0, AREA['floor_y'] + RG['centreUpM'], s['centre'][2]]}
             block(sh, l2, h2, rng, of=K, **faces); facts['blocks'] += 1
             if kind == 'floor': PAVING.append((l2, h2)); facts['paving'] = facts.get('paving', 0) + 1
-            grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks'] + shift}"))
+            if not (ST.get('growth') or {}).get('only') or re.search(ST['growth']['only'], s['name']): grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks'] + shift}"))
         if kind == 'floor' and 'seedStones' in ST['floor']: shift += ST['floor']['seedStones'] - (facts['blocks'] - before)
         core = [(list(lo), list(hi))]
         for v in VOIDS: core = [piece for b in core for piece in without(b[0], b[1], v[0], v[1])]
