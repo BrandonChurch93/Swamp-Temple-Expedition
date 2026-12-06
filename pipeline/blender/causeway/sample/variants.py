@@ -104,12 +104,14 @@ def stone_row(numbers, floors, kinds, thing, things):
     return each[kinds.index(thing["kind"])]
 
 
-def variant(data, seed, name, place=None):
+def variant(data, seed, name, place=None, roots=None):
     """The data of one other head: a deep copy of the sample head's with its own draws. Returns (data, what was drawn).
     `place` is given for an upright other head alone: its place among them in the layout's order, by which it takes
     its own share of the roots, of their thickness, of the trunk's height and of the band's break, and whether
     it bears the flat disc and the fringe (the lists of
-    head.json that end in `Each`); no draw is added for it, so what the chance stream gave a head before stays."""
+    head.json that end in `Each`); no draw is added for it, so what the chance stream gave a head before stays.
+    `roots` is given for a fallen head that lies in roots, where the data has the two numbers for it
+    (fallenRootKeepThick): the share of the roots it keeps and by how much each is thicker; no draw is added for it either."""
     d = copy.deepcopy(data)
     n = d["numbers"]
     own = int(hashlib.sha256(name.encode("utf-8")).hexdigest()[:8], 16)
@@ -120,6 +122,8 @@ def variant(data, seed, name, place=None):
     more = 1.0
     if place is not None:
         keep, more = v("variantRootKeepEach")[place], v("variantRootThickEach")[place]
+    if roots is not None:
+        keep, more = roots
     for key in ("roots", "rootsNotHeldOff"):
         gone, moved = [], 0
         rows = v(key)
@@ -164,6 +168,8 @@ def variant(data, seed, name, place=None):
             n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * band["breakShare"], 3)
             n["bandChips"]["v"] = list(band["bandChips"])
             said.update({"bandBreakM": n["bandBreak"]["v"][2], "bandBites": n["bandChips"]["v"][0]})
+    if roots is not None:
+        said.update({"rootKeep": keep, "rootThick": more})
     d["seedAdd"] = said["seedAdd"]
     said.update({"lean": d["lean"], "bandBreakAt": n["bandBreak"]["v"][0], "chipCount": n["chipCount"]["v"], "keptTriangles": n["keptTriangles"]["v"]})
     said["note"] = "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
@@ -199,7 +205,10 @@ def main():
             own["numbers"][key]["v"] = [value, value] if isinstance(was, list) and not isinstance(value, list) else copy.deepcopy(value)  # a number a side takes the one number for both sides; a number that is a list itself (fallenMoss) is taken whole
         lying.append((s, own, own_way))
     for s, data_of, way in lying:
-        d, said = variant(data_of, config["seed"], s["name"])
+        numbers = data_of["numbers"]
+        in_roots = "fallenRootsEach" in numbers and numbers["fallenRootsEach"]["v"][0 if s["centre"][0] < way else 1]
+        own_roots = numbers["fallenRootKeepThick"]["v"] if in_roots and "fallenRootKeepThick" in numbers else None  # a fallen head in roots: fewer and thicker, as the unit's approved picture has them
+        d, said = variant(data_of, config["seed"], s["name"], roots=own_roots)
         for of in (d, said):
             of.pop("lean", None)  # a fallen head lies: the scene lays it on its side, nothing leans
         d["lying"] = said["lying"] = True

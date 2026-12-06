@@ -2315,6 +2315,10 @@
    "v": 0.25,
    "note": "Starting number. The fallen heads, take 18 (Dec 6, 2026; the lead's note n3044 of Dec 5, 2026: the worst place of the builder's own area beside its approved picture). How far over its foot, the break, a root of a fallen head goes into the head's own stone, in metres: where a root comes this low it dives (rootDive) and ends in the stone. A fallen head lies broken off its plinth, so nothing lies under its foot; until this take its roots ran on over the sill that stands in for the plinth (fallenRootSillM) and out past the foot, and from the camera of the unit's approved picture they stood off the head's lower edge in the air like fingers. MEASURED on the rough file before it: 994 of 10,040 root points under the foot, the lowest 0.168 m under it. sculpt_head.py (lying_footing) hands it to roots.py as the footing's endOverM; a standing head's footing names none."
   },
+  "fallenRootKeepThick": {
+   "v": [0.4, 2.0],
+   "note": "Starting number. The fallen heads, take 19 (Dec 6, 2026; the lead's note n3044 of Dec 5, 2026: the worst place of the builder's own area beside its approved picture). A fallen head that lies in roots (fallenRootsEach): the share of its roots it keeps, and by how much each kept root is thicker, in the place of variantRootKeep and of a share of 1 (variants.py; the first root of each list stays, and no draw of the head's chance stream is added or moved). STATED by eye from the unit's approved picture, held beside the frame, unmarked, not measured on it by code: there the head left of the way lies in a few thick roots, about seven across what is seen of it, each about a twentieth of the head's length across; ours lay in a net of twenty-five thin ones (most 0.025 to 0.06 m across), which read as scratches on a slab at that distance."
+  },
   "fallenRootFoot": {
    "v": [
     0.0,

@@ -749,10 +749,32 @@ export function discFaults(bytes: Uint8Array, stone: string, solid: LayoutSolid,
   return [];
 }
 
+/**
+ * A fallen head that lies in roots keeps the data's share of them, each thicker by the data's number
+ * (head.json, `fallenRootKeepThick`; take 19): every tier's record of such a head says both as variants.py handed
+ * them to its bake, and has roots taken out; the record of a head without roots says neither. Nothing where it holds.
+ */
+export function fallenRootFaults(table: Record<string, { tiers: Record<string, FallenRecord> }>, inRoots: (name: string) => boolean, keepThick: readonly number[]): string[] {
+  const faults: string[] = [];
+  for (const [name, entry] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(entry.tiers)) {
+      const v = record?.variant;
+      if (!inRoots(name)) {
+        if (v?.rootKeep !== undefined || v?.rootThick !== undefined) faults.push(`${name}, ${tier}: a head without roots says how many roots it keeps`);
+        continue;
+      }
+      if (v?.rootKeep !== keepThick[0]) faults.push(`${name}, ${tier}: keeps ${String(v?.rootKeep)} of its roots, the data has ${keepThick[0]}`);
+      if (v?.rootThick !== keepThick[1]) faults.push(`${name}, ${tier}: its roots are thicker by ${String(v?.rootThick)}, the data has ${keepThick[1]}`);
+      if (!(v?.roots && v.roots.takenOut.length > 0)) faults.push(`${name}, ${tier}: no root is taken out of its net`);
+    }
+  }
+  return faults;
+}
+
 /** One record of a fallen head: the stone alone, upright in its file, with the head's own measures as the bake wrote them. */
 export interface FallenRecord extends TierRecord {
   lying?: { tall: number; wide: number; deep: number };
-  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carveOwn?: string[] };
+  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carveOwn?: string[]; rootKeep?: number; rootThick?: number; roots?: { takenOut: number[]; turned: number } };
 }
 
 /**

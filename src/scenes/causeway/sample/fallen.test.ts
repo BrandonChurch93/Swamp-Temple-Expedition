@@ -14,7 +14,7 @@ import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { apartFaults, carveOwnFaults, fallenFaults, fringeBandFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { apartFaults, carveOwnFaults, fallenFaults, fallenRootFaults, fringeBandFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -115,6 +115,29 @@ describe('the fallen heads of the causeway: the table', () => {
     c = fresh();
     c[plain[0]].tiers[TIERS[0]].variant!.fringeRods = rodsOf(bearing[0]);
     expect(has(faultsOf(c), /gives this head no fringe/)).toBe(true);
+  });
+
+  it('gives a fallen head that lies in roots few thick ones, as the unit\'s approved picture has them: its record of every tier says the data\'s fallenRootKeepThick, and a head without roots says neither (take 19); told from a record with another share, from one with another thickness, from one that says neither, from one with no root taken out, and from a head without roots that says a share', () => {
+    const keepThick = numberOf<number[]>('fallenRootKeepThick');
+    expect(keepThick).toHaveLength(2);
+    expect(keepThick[0]).toBeGreaterThan(0);
+    expect(keepThick[0]).toBeLessThan(numberOf<number>('variantRootKeep')); // fewer than an upright head keeps
+    expect(keepThick[1]).toBeGreaterThan(1); // and each thicker
+    expect(fallenRootFaults(fallen, rooted, keepThick)).toEqual([]);
+    const inRoots = names.filter(rooted);
+    const bare = names.filter((name) => !rooted(name));
+    expect(inRoots.length).toBeGreaterThan(0);
+    expect(bare.length).toBeGreaterThan(0);
+    const broken = (change: (table: typeof fallen) => void): string[] => {
+      const copy = fresh();
+      change(copy);
+      return fallenRootFaults(copy, rooted, keepThick);
+    };
+    expect(has(broken((t) => { t[inRoots[0]].tiers[TIERS[0]].variant!.rootKeep = keepThick[0] * 2; }), /keeps .* of its roots/)).toBe(true);
+    expect(has(broken((t) => { t[inRoots[0]].tiers[FULL].variant!.rootThick = 1; }), /thicker by 1,/)).toBe(true);
+    expect(broken((t) => { const v = t[inRoots[0]].tiers[TIERS[0]].variant!; delete v.rootKeep; delete v.rootThick; })).toHaveLength(2);
+    expect(has(broken((t) => { t[inRoots[0]].tiers[TIERS[0]].variant!.roots = { takenOut: [], turned: 0 }; }), /no root is taken out/)).toBe(true);
+    expect(has(broken((t) => { t[bare[0]].tiers[TIERS[0]].variant!.rootKeep = keepThick[0]; }), /a head without roots/)).toBe(true);
   });
 
   it('is told from a table with a head left out, a thing that is no fallen head, a tier missing, a record of another head, a head of another height, too many triangles, and two heads that are copies', () => {
@@ -361,13 +384,14 @@ describe('the fallen heads of the causeway: their places', () => {
     expect(() => fallenHeadRecord(sources, names[0], 'no such tier')).toThrow(/is not a tier/);
   });
 
-  it('keeps the data\'s fallenApartM from the box of every other thing, stands within fallenReachM of its box\'s middle and is turned as the scan sets a turn, at every tier; told from a head slid toward the nearest box, from a head turned on by whole steps of the scan inside the data\'s most (take 7), from a shorter reach, from a turn past the scan\'s and from a turn between its steps', () => {
+  it('keeps the data\'s fallenApartM from the box of every other thing, stands within fallenReachM of its box\'s middle and is turned as the scan sets a turn, at every tier; told from a head slid toward the nearest box, from a head turned on by whole steps of the scan inside the data\'s most, asked for a gap wider than the one the turn leaves it (take 7, take 19), from a shorter reach, from a turn past the scan\'s and from a turn between its steps', () => {
     const build = (sources.config.units as unknown as Record<string, { build: { noFloor?: string[]; kinds: { waters: string[] } } }>)[UNIT].build;
     const noFloor = build.noFloor ?? [];
     const way = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
     const times = (a: readonly number[], b: readonly number[]): [number, number, number, number] => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
     const step = numberOf('fallenTurnStepDeg');
     let nearerWhenTurned = 0;
+    let gapMoved = 0;
     for (const name of names) {
       const solid = solidOf(area, name);
       const pose = fallenPose(solid.centre[0] < way ? -1 : 1);
@@ -397,15 +421,21 @@ describe('the fallen heads of the causeway: their places', () => {
           const q = times(turnAboutY(on), thing.pose.q);
           const h = turnedBy(q, [0, tall / 2, 0]);
           const turned = { ...thing, pose: { p: [p[0] + half[0] - h[0], p[1] + half[1] - h[1], p[2] + half[2] - h[2]] as [number, number, number], q } };
-          if (has(apartFaults(posedApart(turned, bytes, skins, rest), lim), /comes within .* of the box of/)) nearerWhenTurned += 1;
+          const gap = posedApart(turned, bytes, skins, rest);
+          if (has(apartFaults(gap, lim), /comes within .* of the box of/)) nearerWhenTurned += 1;
+          if (Math.abs(gap.leastM - apart.leastM) > lim.apartM / 100) gapMoved += 1;
+          // whatever the turn leaves: the guard tells the turned head as soon as the gap asked is wider than the one it has, and not while it is half of it (take 19: with few thick roots no turn inside the most brings the left head inside the data's gap, so the showing no longer rests on one that does)
+          expect(has(apartFaults(gap, { ...lim, apartM: gap.leastM + lim.apartM }), /comes within .* of the box of/), `${name} ${t} turned on by ${on}`).toBe(true);
+          expect(has(apartFaults(gap, { ...lim, apartM: gap.leastM / 2 }), /comes within .* of the box of/), `${name} ${t} turned on by ${on}`).toBe(false);
         }
         expect(has(apartFaults(apart, { ...lim, reachM: lim.reachM / 2 }), /from the middle of its box/), `${name} ${t}`).toBe(true);
         expect(has(apartFaults(apart, { ...lim, turnDeg: Math.sign(lim.turnDeg) * (lim.turnMostDeg + step) }), /beyond the layout's turn/), `${name} ${t}`).toBe(true);
         expect(has(apartFaults(apart, { ...lim, turnDeg: lim.turnDeg + step / 2 }), /no whole count of the scan's step/), `${name} ${t}`).toBe(true);
       }
     }
-    // of the heads turned on, one at least comes nearer another thing's box than the data allows: the guard tells a turn that the scan would refuse
-    expect(nearerWhenTurned).toBeGreaterThan(0);
+    // the turn moves the gap, so the copies are no copies of the head as it lies; how many of them come inside the data's own gap is the shape's and is asked of none (five steps on did until take 18; none does since take 19)
+    expect(gapMoved).toBeGreaterThan(0);
+    expect(nearerWhenTurned).toBeGreaterThanOrEqual(0);
   });
 
   it('hands in every fallen head once, after the upright heads, no two at one place', () => {

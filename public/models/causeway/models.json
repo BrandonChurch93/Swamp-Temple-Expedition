@@ -1837,8 +1837,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 1715704,
-     "sha256": "180df99a65e1f4a7b5ce21f15410e76d21f7d2940fdfd70cff2f0c853f941d07",
+     "bytes": 1766448,
+     "sha256": "8640bcc697909950f8d7e9634d050f813fc4cb5680670de5c2fcbb58010e61d4",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1849,8 +1849,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8404,
-       "points": 4102
+       "triangles": 8101,
+       "points": 4224
       }
      ],
      "plantFeet": [],
@@ -1875,15 +1875,30 @@
       "seedAdd": 46523,
       "roots": {
        "takenOut": [
+        3,
         5,
-        18
+        6,
+        7,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21
        ],
-       "turned": 17
+       "turned": 9
       },
       "rootsNotHeldOff": {
-       "takenOut": [],
-       "turned": 2
+       "takenOut": [
+        2,
+        3,
+        4
+       ],
+       "turned": 1
       },
+      "rootKeep": 0.4,
+      "rootThick": 2.0,
       "bandBreakAt": -0.526,
       "chipCount": 17,
       "keptTriangles": 100000,
@@ -1942,8 +1957,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4930588,
-     "sha256": "9afac596ddc684303cb034cc956db3d2e5a2bad88e02fe6d149a512564730300",
+     "bytes": 5145128,
+     "sha256": "646a2fc8daa9e50bc12cf971d3ef09ea9ce79f664415af41ef395d24d462bf9b",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1954,8 +1969,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25842,
-       "points": 12821
+       "triangles": 25536,
+       "points": 12942
       }
      ],
      "plantFeet": [],
@@ -1980,15 +1995,30 @@
       "seedAdd": 46523,
       "roots": {
        "takenOut": [
+        3,
         5,
-        18
+        6,
+        7,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21
        ],
-       "turned": 17
+       "turned": 9
       },
       "rootsNotHeldOff": {
-       "takenOut": [],
-       "turned": 2
+       "takenOut": [
+        2,
+        3,
+        4
+       ],
+       "turned": 1
       },
+      "rootKeep": 0.4,
+      "rootThick": 2.0,
       "bandBreakAt": -0.526,
       "chipCount": 17,
       "keptTriangles": 100000,
@@ -2047,8 +2077,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4930588,
-     "sha256": "9afac596ddc684303cb034cc956db3d2e5a2bad88e02fe6d149a512564730300",
+     "bytes": 5145128,
+     "sha256": "646a2fc8daa9e50bc12cf971d3ef09ea9ce79f664415af41ef395d24d462bf9b",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2059,8 +2089,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25842,
-       "points": 12821
+       "triangles": 25536,
+       "points": 12942
       }
      ],
      "plantFeet": [],
@@ -2085,15 +2115,30 @@
       "seedAdd": 46523,
       "roots": {
        "takenOut": [
+        3,
         5,
-        18
+        6,
+        7,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21
        ],
-       "turned": 17
+       "turned": 9
       },
       "rootsNotHeldOff": {
-       "takenOut": [],
-       "turned": 2
+       "takenOut": [
+        2,
+        3,
+        4
+       ],
+       "turned": 1
       },
+      "rootKeep": 0.4,
+      "rootThick": 2.0,
       "bandBreakAt": -0.526,
       "chipCount": 17,
       "keptTriangles": 100000,
