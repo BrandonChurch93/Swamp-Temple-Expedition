@@ -233,6 +233,8 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 5, 2026, 11:54 AM MT: 50 working looks of the builders' mails of 9:42 to 11:48 AM MT went to Brandon with the status, unopened by the lead: working frames and renders, unreviewed.
 - Dec 5, 2026, 1:58 PM MT, the status of that minute: 38 working looks of the builders' mails of 12:03 to 1:16 PM MT, given to Brandon unopened as copies (under `out/work/share/`: `s1310/`, `s1315/`, `s1322/`; names in their manifests); no preview newer than Preview 04.
 - Dec 5, 2026, 4:01 PM MT, the status of that minute: four working looks of the builders' mails of 3:08 to 3:17 PM MT, opened by the lead, given to Brandon as copies (under `out/work/share/s1540/`); 31 further looks lie unopened; no preview newer than Preview 04.
+- Dec 5, 2026, 5:10 PM MT: working frames of the limit mails of 4:44, 4:47, 4:51 and 5:09 PM MT, copies under `out/work/share/s1705/`, for the status of this hour; unreviewed.
+- Dec 5, 2026, 5:20 PM MT: working frames of the limit mail of 5:11 PM MT (causeway and boardwalk take 95, crossing take 96), copies under `out/work/share/s1705/`; unreviewed.
 
 ## Clock
 
@@ -923,7 +925,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 809 MB free (MEASURED Dec 5, 4:01 PM MT), under `work.freeDiskGb`.
+- Disk: 768 MB free (MEASURED Dec 5, 5:10 PM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -964,17 +966,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 5:30 PM MT, Dec 5 | `agent/core` | Note n3043: packing into the build; preset `roots.rears`; three views rows | `94159423` in the second laying; `agent/core-pack` `0f86de48`; trial `738ac462` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 5:30 PM MT, Dec 5 | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads | `54294623` for batch 48; `7c6461d0` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 5:30 PM MT, Dec 5 | `agent/tools` | Note n3043: batch 48 on `e21f2bac`; hook's value in a commit of its own | second laying `e21f2bac` green 3:23 PM MT (STATED); batch 47 `84f1e99e` |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5 | `agent/core` | Note n3043: packing into the build; preset `roots.rears`; three views rows | `94159423` in the second laying; `agent/core-pack` `0f86de48`; trial `738ac462` |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:55 PM MT, Dec 5 | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads | `54294623` for batch 48; `7c6461d0` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5 | `agent/tools` | Note n3043: batch 48 on `e21f2bac`; hook's value in a commit of its own | batch 48 `061b06d5` green 5:02 PM MT (STATED); batch 49 laid; `e21f2bac` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 5:30 PM MT, Dec 5 | `agent/scenes-near` | Note n3043: sunken plank's measure; dressing row; vines thinned off the two great heads | `4ad73258` in the second laying; `6edd825c`, `4b9118ad` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 5:30 PM MT, Dec 5 | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; bake `d56be9d8` |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 5:30 PM MT, Dec 5 | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 5:30 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; pushes nothing that moves the take |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 5:30 PM MT, Dec 5 | `agent/perform` | Note n3043: at the gate he steps back empty-handed, sees the door whole | `280fa6c7` in the second laying; `ef54130d` for batch 48, last |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 5:30 PM MT, Dec 5 | `agent/look` | Note n3043: place and target of `crossing.walker`; log run's shaft, dust, mist | `87245db1` for batch 48 |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 5:30 PM MT, Dec 5 | `agent/hero` | Note n3043: one scratch bake: disc and rods against the layout's box | `cdbac6cc` in the second laying; `74399ac5` for batch 48; tip `1654cfa9` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/scenes-near` | Note n3043: sunken plank's measure; dressing row; vines thinned off the two great heads | `4ad73258` in the second laying; `6edd825c`, `4b9118ad` |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; tip `5aac379d`; pushes nothing that moves the take |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 6:55 PM MT, Dec 5 | `agent/perform` | Note n3043: at the gate he steps back empty-handed, sees the door whole | `280fa6c7` in the second laying; `ef54130d` for batch 48; `a7dcaba9` green (STATED); tip `464339fb` |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:55 PM MT, Dec 5 | `agent/look` | Note n3043: place and target of `crossing.walker`; log run's shaft, dust, mist | `87245db1` for batch 48 |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 6:55 PM MT, Dec 5 | `agent/hero` | Note n3043: one scratch bake: disc and rods against the layout's box | `cdbac6cc` in the second laying; `74399ac5` for batch 48; tip `1654cfa9` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2392,6 +2394,19 @@ none
 - Dec 5, 2026, 4:01 PM MT: Clock tick of 3:35 PM MT added no time: a gap of 73 minutes since 2:22 PM MT, longer than a working task leaves. Quality clock 17.0 of 36.0 used, 19.0 left.
 - Dec 5, 2026, 4:01 PM MT: Fault, by the cut's summary (STATED): in the window of line 317 four stills were opened before Part A was read, about 3:43 PM MT; nothing sent, shared, committed or paid then.
 - Dec 5, 2026, 4:01 PM MT: The lead's look at four stills: boardwalk planks too clean, weed too yellow; fallen heads pale, no water round them; gate roots pale tubes; spider's hall bright, no webs.
+- Dec 5, 2026, 4:05 PM MT: compaction, the three-hundred-and-twenty-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this and its commit, then a context block; side UNKNOWN.
+- Dec 5, 2026, 4:52 PM MT: compaction, the three-hundred-and-twenty-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a line, its commit, four stills and a status before this reading; side UNKNOWN.
+- Dec 5, 2026, 5:00 PM MT: compaction, the three-hundred-and-twenty-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: heads and disk edited, a commit and push before this reading; side UNKNOWN.
+- Dec 5, 2026, 5:00 PM MT: Possible fault, side UNKNOWN (a cut's summary, STATED): a commit and push, four shared stills and the 4:06 PM MT status may have gone out before a reading.
+- Dec 5, 2026, 5:00 PM MT: `e0bca22f4` holds only the disk figure and three heads; its message names faults and mails as logged, which failed then; logged now. The 4:54 PM MT reading got no line.
+- Dec 5, 2026, 5:00 PM MT: Limit mails, early (STATED): `scenes_far_builder` 4:44 PM MT, `dcea2e10`, bake `ed923a64`; `perform_builder` 4:47 PM MT, `a7dcaba9` green, tip `464339fb`; `creatures_builder` 4:51 PM MT, tip `5aac379d`, bake `e73d0209`.
+- Dec 5, 2026, 5:05 PM MT: compaction, the three-hundred-and-twenty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, three more, their commit and push; side UNKNOWN.
+- Dec 5, 2026, 5:05 PM MT: `tools_builder`, 5:02 PM MT: batch 48 green on the second laying, merge `061b06d5` (STATED); first laying red by a hook value, taken out; batch 49 laid.
+- Dec 5, 2026, 5:10 PM MT: compaction, the three-hundred-and-twenty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, a log line, commit, push, a note written; side UNKNOWN.
+- Dec 5, 2026, 5:10 PM MT: `hands_builder`, 5:09 PM MT, limit mail: head `ae547c30`, idol ninth pass; NO FOUR, red by hands-on-desk alone (STATED); three asks owed.
+- Dec 5, 2026, 5:11 PM MT: Note n3044, 5:11 PM MT, to the ten builders, limit 6:55 PM MT: perform's asks answered, four builders' asks to follow; the lead's four looks passed on; n3042 stands.
+- Dec 5, 2026, 5:20 PM MT: compaction, the three-hundred-and-twenty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, note sent to builders, commits pushed, stills attached; side UNKNOWN.
+- Dec 5, 2026, 5:20 PM MT: `scenes_near_builder`, 5:11 PM MT, limit mail: head `d172cda2` green but one red, green alone; head now `47c9e8ba`; three asks owed (STATED).
 
 ## From planning (Dec 1, 2026)
 
