@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:52 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:00 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:00 PM MT, Dec 5: the red of trial 25 traced to the foot's share; trial 26 baked; slip 143 (the four have not run on this commit)
+
+- Slip 143, mine: after a cut of my memory at about 10:54 PM MT I went on before the reread of my saved brief. Before it I changed the foot's share in the bake's numbers (bake branch's tree, not committed), baked trial 26 in scratch, copied its record and two files over the uncommitted lay in my tree, ran six near test files and read a few lines of my own code. No commit, no push, no mail, no picture, no four. The reread was done at 10:56 PM MT; no note later than n3045 lies there.
+- MEASURED by a scratch probe over the fight of the skeleton's test (bones of 1.25 and 1.55 m): the 0.66 m between the built knee and the rig's knee comes as the spider is hurt alone (every other action 0.14 m at most), and it goes with the foot's share of the lower bone: share 0.3: 0.660 m; 0.25: 0.449 m; 0.2: 0.272 m; 0.15: 0.173 m; 0.1: 0.108 m. A steeper foot makes it worse, a less steep one a little better.
+- Trial 26 = trial 25 with the foot's share 0.18 (the foot's part 0.279 m; 0.345 m on the pushed body): baked, 8,819,884 bytes (the thin one 2,673,688). With it the knee's line of that test is green, at the test's own bound of 0.3 m, not widened.
+- A second red came with it and is traced: on two legs the foot's tip lay 0.0000017 m from the rig's tip, over the test's 0.000001 m. Cause, MEASURED: the record's turns are floats of 32 bits, none of length one to the last place, and my code laid a leg's three bones one on the other without bringing them to length one, so the tip was stretched by what each lacked. Mended in `src/creatures/spider/skin.ts` (each turn of the record brought to length one as it is read); with it the 53 near tests are green on trial 26. Not committed yet.
+- Next: the bake branch's commit, the lay written anew on it, then tsc, the near tests and the performer's whole take on my tree and on the batch's tree before any push. If the take moves by a tick, nothing of it is pushed.
 ## 10:52 PM MT, Dec 5: trial 25 laid in my tree and held back: one near test red (the four have not run on this commit)
 
 - Trial 25 (bones of 1.25 and 1.55 m, `kneeMinDegrees` 10, its body's two files, record, row and recipe) lies in my working tree, not committed and not pushed. Bake branch: `74f35d43`.
