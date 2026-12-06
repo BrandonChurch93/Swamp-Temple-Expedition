@@ -565,6 +565,7 @@ uniform vec3 uSfSecondTint;
 uniform vec4 uSfRim;
 uniform float uSfLampThrough;
 uniform vec2 uSfCoat;
+uniform float uSfCoatMirror;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
   p *= 17.0;
@@ -898,11 +899,40 @@ if (sfCoat > 0.0 && uSfCoat.x > 0.0) {
 }
 `;
 
+// The mirrored light under a coat: the drawer's standard surface mirrors a share of every light toward the eye, and at
+// a grazing eye that share grows toward the whole of the light whatever the surface's colour and however rough it is.
+// A skin does that; a coat of hair over it does not: the hairs break the mirror up. So where the coat stands, the
+// mirrored light the lights have laid, the direct and the soft alike, is multiplied by 1 - coat x (1 - mirror01):
+// `mirror01` is the row's number in `surfaces.coatMirrorByName`. Where the coat is short more is left, and where none
+// stands (a fang, an eye) all of it. It is laid after the sheen and after the rim, which is light the surface scatters
+// and so is left whole by these lines. coatMirror below is the same line.
+const COAT_MIRROR = /* glsl */ `
+if (sfCoat > 0.0 && uSfCoatMirror < 1.0) {
+  float sfMirror = 1.0 - sfCoat * (1.0 - uSfCoatMirror);
+  reflectedLight.directSpecular *= sfMirror;
+  reflectedLight.indirectSpecular *= sfMirror;
+}
+`;
+
+/** The lines of the shader that take the mirrored light away under a coat of hair, after the lights, the sheen and the rim. */
+export const coatMirrorLines: string = COAT_MIRROR;
+
 /** The lines of the shader that draw a coat of hair: the soft part before the lights, the sheen after them. */
 export const coatLines: { readonly soft: string; readonly sheen: string } = { soft: COAT_SOFT, sheen: COAT_SHEEN };
 
 /** The coat's two numbers for a surface: the look file's row for its name (`surfaces.coatByName`), and null where it has no row. */
 export const coatOf = (look: LookNumbers, name: string | null): { sheen: number; soft01: number } | null => (name !== null && Object.hasOwn(look.surfaces.coatByName, name) ? look.surfaces.coatByName[name] : null);
+
+/** What is left of a coated surface's mirrored light: the look file's row for its name (`surfaces.coatMirrorByName`), and null where it has no row. */
+export const coatMirrorOf = (look: LookNumbers, name: string | null): { mirror01: number } | null => (name !== null && Object.hasOwn(look.surfaces.coatMirrorByName, name) ? look.surfaces.coatMirrorByName[name] : null);
+
+/**
+ * What the mirrored light on a point is multiplied by under a coat of hair: the shader's own line in numbers. `coat`
+ * is how long the coat stands there (0 none, 1 its full length), `mirror01` the row's number.
+ */
+export function coatMirror(coat: number, mirror01: number): number {
+  return 1 - Math.min(Math.max(coat, 0), 1) * (1 - mirror01);
+}
 
 /** The pits in a stone's face for a surface: the look file's row for its name (`surfaces.pitsByName`), and null where it has no row. */
 export const pitsOf = (look: LookNumbers, name: string | null): { pit01: number; pitM: number; pitDeepM: number } | null => (name !== null && Object.hasOwn(look.surfaces.pitsByName, name) ? look.surfaces.pitsByName[name] : null);
@@ -1397,6 +1427,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
     uSfLampThrough: { value: lampThroughOf(look, name) },
     uSfCoat: { value: new THREE.Vector2(coatOf(look, name)?.sheen ?? 0, coatOf(look, name)?.soft01 ?? 0) },
+    uSfCoatMirror: { value: coatMirrorOf(look, name)?.mirror01 ?? 1 },
   };
   const soft = facts.soft ?? [];
   if (soft.length > 0) {
@@ -1453,7 +1484,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${sidePars(side.length)}${thrownPars(thrown !== null)}${glowPars(glow !== null)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}\n${COAT_SOFT}`)
       .replace('#include <lights_fragment_begin>', wetSun ? sunMirrorChunk() : '#include <lights_fragment_begin>')
-      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${glow ? GLOW : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)
+      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${glow ? GLOW : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}\n${COAT_MIRROR}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.

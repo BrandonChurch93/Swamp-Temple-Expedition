@@ -416,7 +416,9 @@ describe('the mist\'s pass', () => {
       let inRay = 0;
       let between = 0;
       let beside = 0;
-      for (let d = -3; d <= 3; d += 0.004) {
+      // The walk across reaches past the light's own edge: a light under the open sky is wider than a hole's.
+      const reach = Math.max(3, 2 * s.halfWidthM);
+      for (let d = -reach; d <= reach; d += 0.004) {
         const p: [number, number, number] = [s.through[0] + s.along[0] + across[0] * d, s.through[1] + s.along[1] + across[1] * d, s.through[2] + s.along[2] + across[2] * d];
         const rays = beamShareAt(b, p, n.shaftEdgeSoftM);
         const whole = beamShareAt({ ...b, split: null }, p, n.shaftEdgeSoftM);
