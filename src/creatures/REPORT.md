@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:54 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:13 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:13 AM MT, Dec 6: my four green alone on the tip with the alligator's take 28 (`765a5429`) (the four have not run on this commit)
+
+- Green by my four, run alone on `765a54297fde6606d1a4186f6090156a317b45af`, 4:47:53 to 5:13:31 AM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.91s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1479.03s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entry 140 and this one); the four have not run on it. `765a5429` holds the alligator's take 28 (`658b4185`: the mouth's line low and even at the front and swept up under the eye, a rounder nose, a lower skull), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the spider's ninth take. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head.
+- The work disk stood at 1010 MB free after the four; I cleared the test builds under `out/work/` of my tree (a test run makes them again): 2375 MB after.
+- Next, in scratch on the bake tree (nothing pushed): the alligator's eye beside T-F (heavier lids, a narrower opening); then the spider's jaws beside S08.
 ## 4:54 AM MT, Dec 6: heartbeat: my four run alone on `765a5429` (the alligator's take 28) (the four have not run on this commit)
 
 - My four run alone on `765a54297fde6606d1a4186f6090156a317b45af` since 4:47:53 AM MT; they had not ended as I write (tsc exit 0 and build exit 0 so far). Nothing runs beside them; this entry is text alone.
