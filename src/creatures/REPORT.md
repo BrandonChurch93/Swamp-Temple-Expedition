@@ -1,9 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:51 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:00 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:00 PM MT, Dec 5: the longer legs' body seen beside S08, on the rig's own pose and on the stepped-down pose; its three largest gaps (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit. They run alone on `1ee88a9b` since 6:56:41 PM MT; nothing runs beside them.
+
+- Seen by my own eye, each beside S08, unmarked, the fight at tick 512, film tier, from the walker's eyes and from a scratch camera set back (no view of the experience); the stills were drawn in a scratch tree before the four began. Not sent; the newest go onto the report branch at 8:55 PM MT.
+  - What `1ee88a9b` draws (the longer legs and their body on the rig's own pose): a narrow brown spider with two jaws and two pale fangs, lying low, its first pair held forward and low. It does not read as reared.
+  - The same on the stepped-down pose (pitch 55 degrees, lift 0.34 m; scratch): the fore body tipped up, the first pair raised up and out in a V, the jaws and fangs toward the walker. Nearer to S08 than any take before it.
+- Its three largest gaps beside S08, on the stepped-down pose (STATED):
+  1. The stance: the body hangs near the floor and the standing legs run straight out and then down; S08 carries the body at about half the legs' height on legs that fall in arches.
+  2. The legs and the jaws read bare and thin: thin even sticks and two smooth lumps; S08 has shaggy legs and dark shaggy jaws, their hair lit at the rim.
+  3. Tone and light: an even mid brown in a pale hall; S08 is a dark animal against shafts of light and webs (the hall's light and webs are the look's and the scenes').
+- Next, after the four on `1ee88a9b`: the stepped-down pose as a commit of its own on top (it moves the performer's whole take, 38,788 ticks to 38,790), its four alone; then a bake with hair on the jaws (written on the bake tree, not yet baked), and in scratch the lift stepped up as far as the performer's test stays green.
 ## 6:51 PM MT, Dec 5: the longer legs and their body are laid (`1ee88a9b`); one test of mine changed with them; slips 126 and 127 (the four have not run on this commit)
 
 A heartbeat: text alone over `1ee88a9b`. The four have not run on this commit; they run next, alone, on `1ee88a9b`.
