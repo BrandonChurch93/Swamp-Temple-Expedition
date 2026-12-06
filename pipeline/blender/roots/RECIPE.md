@@ -44,3 +44,7 @@ MEASURED for take 15 (Dec 3, 2026, 9:04 PM MT): two runs on one machine wrote th
 ## What these files are not
 
 Shapes with no surface of their own: the surfaces, the light and the mist are `look_builder`'s. They are not judged. What a hand does to the roots is the unit's system's and is in no file. No point and no solid of the layout moves.
+
+## The hall's thin roots across the hall, take 45 (Dec 5, 2026, 7:36 PM MT)
+
+- The thin roots across the hall are gathered into hanks (six to eight across the hall's width, each a few strands hanging close about a middle line of its own, of uneven reach, with gaps between them) and half of the fine strands stay, so that the way on shows between them where one even sheet hung; the count of the thin strands stays the layout's (about 60), and the solid's box, where the walker cuts, does not move. Seen at logrun.test beside S06: the far end changes little (MEASURED: 17,502 pixels of 1,040,400 differ); what reads as a flat brown sheet there is mostly the haze and light over the whole hall, which are the look's. On `agent/scenes-far-bake` at `6759b4e3`; run as above. 1 files of each set change; the others come out the same bytes.

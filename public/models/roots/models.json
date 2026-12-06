@@ -161,9 +161,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 8517,
-   "bytes": 495736,
-   "sha256": "ebaeaca96585cacf444291d70a8669f06138b9603db05421dd148c2247d227fb"
+   "triangles": 5250,
+   "bytes": 311660,
+   "sha256": "9b502bd0096c80aec2f3fa20e6a046fda71bae353af2ab175b44774baa24661a"
   },
   {
    "part": "roots.left-wall",
@@ -550,7 +550,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 475600,
+ "triangles": 472333,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -936,7 +936,7 @@
   "paving": 182,
   "roots": {
    "solids": 4,
-   "roots": 353,
+   "roots": 320,
    "trunks": 35
   },
   "wallStrands": {
