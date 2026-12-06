@@ -1226,7 +1226,7 @@
      1.0,
      0.06
     ],
-    "material": "Sheath leather",
+    "material": "Khaki cloth",
     "sides": 20,
     "roughSides": 10,
     "profile": [
@@ -1280,6 +1280,7 @@
      "brimCurlM": 0.02,
      "phase": 0.6
     },
+    "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 23 beside S11: `the hat is orange`): the hat wears the look's khaki cloth again in the place of its sheath leather. Two lines read against each other: take 11's line here (`S11's hat is darker than the bedroll: the hat in the look's dark leather`) and the look's own note on `khaki-cloth` (`the explorer's jacket and trousers, the hat and the bedroll`). The look names the hat's surface, so the look's line holds; in the page's still the leather drew the hat orange, further from S11's olive felt than the cloth is. NOT YET BAKED when written.",
     "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the hat is a turned bowl with a round brim, where S11's is a slouch hat with a creased crown and a bent brim`): `slouch`: the crown is pinched across (`pinch01`, from `pinchFromM` up) and creased along its top (`creaseM` deep, `creaseWideM` wide); the whole is narrower across than along (`oval01`); the brim, outside `brimFromM`, is lifted in two waves (`brimWaveM`, `phase`) and curled up at its sides (`brimCurlM`). It only draws in and up: it stays inside its turned outline. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked."
    },
    "can": {
