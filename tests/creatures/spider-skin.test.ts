@@ -29,7 +29,7 @@ const REST_M = 5e-5;
 const TURN_01 = 1e-6;
 /** How far the steepness of a foot that stands may be from the bake's, in degrees: the test's own. */
 const STEEP_DEG = 1e-3;
-/** How far the built knee may stand from the rig's knee over the fight, in metres: the test's own, over what was measured (0.212 m at the most, a leg as the spider is hurt, on the legs of 1.1 m and 1.15 m with a foot's part of 0.345 m; 0.249 m on the legs before them). */
+/** How far the built knee may stand from the rig's knee over the fight, in metres: the test's own, over what was measured (0.222 m at the most, a leg as the spider is hurt, on the legs of 1.25 m and 1.55 m with a foot's part of 0.279 m; 0.212 m on the legs of 1.1 m and 1.15 m with a foot's part of 0.345 m; 0.249 m on the legs before them; with a foot's part of 0.465 m on the legs of 1.25 m and 1.55 m it was 0.66 m, and the foot's part was made shorter for it, the bound left as it is). */
 const KNEE_M = 0.3;
 /** How long the stretched leg of the test is, as a share of its three parts laid out straight: the test's own. */
 const STRETCH_01 = 0.99;
