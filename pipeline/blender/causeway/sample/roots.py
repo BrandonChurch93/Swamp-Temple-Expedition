@@ -7,6 +7,8 @@ import numpy as np
 
 from form import Grid, rbox, smin
 
+OVER = {}  # what the newest call of lay() found lying over an eye, the nose and the mouth: by the data's name of the height each is measured at, every line that crosses there (its name, the list it comes from, where it crosses); sculpt_head.py writes it into the bake's record
+
 
 def sample_field(g, P, F=None):
     """The field's number at points P, between the cells."""
@@ -185,6 +187,7 @@ def lay(N, L, size, foot, seed):
     thick = N("rootThickFrom")  # from which radius at the trunk a root of the lists is laid thicker, and by how much
     lead = N("rootOpenLead")  # over what share of the head's height above an open place a root is already turned toward the side it keeps to (0: only at the place's own height, where it then turns sharply)
     ease = N("rootEase")     # how often a root's line is eased, how often its thickness, and how far at most a point of the eased line is lifted back out of the stone, in metres (0: not lifted)
+    ly = N("rootLay")        # how a line is laid besides: the shares and bounds that stood as literals here until run head.v99, each by its name
     stall = N("rootStall")   # a root stands still where, over this many steps, it has made less than this share of their length; it is then let go straight down for this many steps
     todo = []
     named = []
@@ -227,12 +230,12 @@ def lay(N, L, size, foot, seed):
         born = 0  # how many forks this root has let go: each fork's stream is named by its root's name and this count
         mine = sorted([f for f in sure if int(f[0]) == ir], key=lambda f: f[1])
         pts, rad, lie = [], [], []
-        sway = (np.radians(sw[0]) * swing * rng.uniform(0.4, 1.0) * (1.0 if r_top < sw[2] else 0.4), rng.uniform(0, 2 * np.pi), 2 * np.pi * sw[1] * rng.uniform(0.6, 1.4))
+        sway = (np.radians(sw[0]) * swing * rng.uniform(ly["swayShare"][0], ly["swayShare"][1]) * (1.0 if r_top < sw[2] else ly["swayThickShare"]), rng.uniform(0, 2 * np.pi), 2 * np.pi * sw[1] * rng.uniform(ly["swayTurnsShare"][0], ly["swayTurnsShare"][1]))
         nf = 0 if (depth >= fk[7] or r_top * fk[3] < fk[6]) else int(rng.integers(1, int(fk[0]) + 1))
-        forks = sorted(rng.uniform(max(fk[1], t0 + 0.08), max(fk[2], t0 + 0.12), nf).tolist())
+        forks = sorted(rng.uniform(max(fk[1], t0 + ly["forkAfter"][0]), max(fk[2], t0 + ly["forkAfter"][1]), nf).tolist())
         drift, thin, keep = 0.0, 1.0, {}
         on_ground, a_ground, gdist, grun, dive = False, None, 0.0, 0.0, -1
-        my_run = ft[0] * rng.uniform(0.35, 1.0)
+        my_run = ft[0] * rng.uniform(ly["runShare"][0], ly["runShare"][1])
         free, least = 0, (9e9, 0.0)
         for i in range(int(N("rootMaxM") / step)):
             zf = p[2] / H
@@ -263,7 +266,7 @@ def lay(N, L, size, foot, seed):
                     krng = stream(*kid)  # how the fork parts is the fork's own chance, so that its root's chances do not move with it
                     part = np.radians(krng.uniform(fk[4], fk[5])) * (1.0 if krng.random() < 0.5 else -1.0)
                     rc = r * foot_share / (thin * taper * (swell if len(ft) > 5 else 1.0))  # with a share of its own the fork begins at that share of its root as it lies there; without one, as before (the foot's swell counted twice)
-                    todo.append((p.copy(), az(p), az(p) + part, rc, rc, wander * 1.4, 1.0, depth + 1, -1, kid, krng, 1.0))
+                    todo.append((p.copy(), az(p), az(p) + part, rc, rc, wander * ly["forkWander"], 1.0, depth + 1, -1, kid, krng, 1.0))
             if on_ground:
                 gdist += step
             if dive < 0 and flat_here and p[2] < -ph + 2 * r + e:  # on the platform
@@ -287,17 +290,17 @@ def lay(N, L, size, foot, seed):
                 if io not in keep:  # a root keeps to one side of each open place all its way down
                     aim = a1 if depth == 0 else here
                     keep[io] = -1 if aim < (la + ha) / 2 else 1
-                if lo_z < zf < hi_z + 0.05:
+                if lo_z < zf < hi_z + ly["openOver"]:
                     want = min(want, la) if keep[io] < 0 else max(want, ha)
-                elif lead > 0.0 and hi_z + 0.05 <= zf < hi_z + 0.05 + lead:  # above the place the turn comes in slowly, so that the root comes down beside it in one long curve
-                    w = 1.0 - (zf - hi_z - 0.05) / lead
+                elif lead > 0.0 and hi_z + ly["openOver"] <= zf < hi_z + ly["openOver"] + lead:  # above the place the turn comes in slowly, so that the root comes down beside it in one long curve
+                    w = 1.0 - (zf - hi_z - ly["openOver"]) / lead
                     w = w * w * (3.0 - 2.0 * w)
                     want = want + ((min(want, la) if keep[io] < 0 else max(want, ha)) - want) * w
             err = (want - here + np.pi) % (2 * np.pi) - np.pi
             sgn = 1.0 if ((az(p + side * e) - here + np.pi) % (2 * np.pi) - np.pi) > 0 else -1.0
-            steer = 0.0 if dive >= 0 else float(np.clip(N("rootSteer") * err, -1.2, 1.2)) * sgn
-            drift = 0.9 * drift + 0.1 * rng.normal() * 3.0
-            d = tdir + side * (steer + float(np.clip(drift, -1.0, 1.0)) * wander * (N("rootGroundWander") if on_ground else 1.0))
+            steer = 0.0 if dive >= 0 else float(np.clip(N("rootSteer") * err, -ly["steerMost"], ly["steerMost"])) * sgn
+            drift = ly["driftKeep"] * drift + ly["driftAdd"] * rng.normal() * ly["driftWide"]
+            d = tdir + side * (steer + float(np.clip(drift, -ly["driftMost"], ly["driftMost"])) * wander * (N("rootGroundWander") if on_ground else 1.0))
             d /= np.linalg.norm(d)
             # a root that makes no way (it turns on the spot under a ledge and grows a knuckle there) is let go straight down for a few steps
             if len(pts) > stall[0] and dive < 0 and not on_ground:
@@ -316,8 +319,8 @@ def lay(N, L, size, foot, seed):
                 krng = stream(*kid)
                 part = np.radians(krng.uniform(fk[4], fk[5])) * (1.0 if krng.random() < 0.5 else -1.0)
                 rc = r * fk[3]
-                todo.append((p.copy(), here, want + part, rc, max(rc * 0.5, fk[6]), wander * 1.4, t, depth + 1, -1, kid, krng, 1.0))
-                thin *= 0.9
+                todo.append((p.copy(), here, want + part, rc, max(rc * ly["forkEndShare"], fk[6]), wander * ly["forkWander"], t, depth + 1, -1, kid, krng, 1.0))
+                thin *= ly["forkThin"]
             if mine and t >= mine[0][1] and 0.0 < zf < 1.0:  # a fork that is sure: the root parts in two that both run on
                 _, _, part_deg, child, own = mine.pop(0)
                 rc = r * child
@@ -328,7 +331,7 @@ def lay(N, L, size, foot, seed):
             q = p + d * step
             if dive < 0 and not (lim[0] < q[0] < lim[1] and lim[2] < q[1] < lim[3]):  # never past what the layout leaves the roots
                 dive = 0
-                q = p + (d - np.dot(d, o) * o * 0.8) * step
+                q = p + (d - np.dot(d, o) * o * ly["edgeTurn"]) * step
                 q[0] = min(max(q[0], lim[0]), lim[1])
                 q[1] = min(max(q[1], lim[2]), lim[3])
             q, trod = off_walked(q)  # nor over the ground the walker walks, at any step, the dive's own among them
@@ -339,9 +342,9 @@ def lay(N, L, size, foot, seed):
             pts = np.array(pts)
             rad = np.array(rad)
             for _ in range(int(ease[0])):  # ease the line
-                pts[1:-1] = 0.25 * pts[:-2] + 0.5 * pts[1:-1] + 0.25 * pts[2:]
+                pts[1:-1] = ly["easeShare"] * pts[:-2] + (1.0 - 2.0 * ly["easeShare"]) * pts[1:-1] + ly["easeShare"] * pts[2:]
             for _ in range(int(ease[1])):  # and its thickness: slow swells, no beads
-                rad[1:-1] = 0.25 * rad[:-2] + 0.5 * rad[1:-1] + 0.25 * rad[2:]
+                rad[1:-1] = ly["easeShare"] * rad[:-2] + (1.0 - 2.0 * ly["easeShare"]) * rad[1:-1] + ly["easeShare"] * rad[2:]
             if ease[2]:  # a line eased long cuts the stone's corners: where it has sunk under its own seat it is lifted back onto the skin; where it hangs free over a hollow it stays, as a root bridges one
                 for k in range(1, len(pts) - 1 - int(dv[0])):  # the dive at its end stays in the ground
                     under = rad[k] * sit0 - val(pts[k])
@@ -352,9 +355,13 @@ def lay(N, L, size, foot, seed):
             print("ROOT %2d stream %s fork-depth %d, %.3f m thick, leaves at %4.0f deg, %5.2f m long, from z %.2f to z %.2f, %s; least way made %.2f of its steps at %.2f of the height" % (
                 len(out), named[-1], depth, r_top, np.degrees(a0), step * (len(pts) - 1), pts[0][2], pts[-1][2], "into the ground" if dive >= 0 else "ENDS IN THE AIR", least[0] if least[0] < 9e8 else 1.0, least[1]))
     # which roots lie over the eyes, the nose and the mouth, measured on the lines: where each crosses the height of each
-    marks = (("an eye", N("eyeZ") * H, N("eyeXM"), N("lidOuterM")[0]), ("the nose", N("noseBaseZ") * H, 0.0, N("noseWingHalfM")), ("the mouth", N("mouthZ") * H, 0.0, N("lipHalfM")))
-    for what, z_at, x_mid, half in marks:
+    marks = (("an eye", "eyeZ", N("eyeXM"), N("lidOuterM")[0]), ("the nose", "noseBaseZ", 0.0, N("noseWingHalfM")), ("the mouth", "mouthZ", 0.0, N("lipHalfM")))
+    list_of = {str(place): name for name, place in lists.items()}
+    OVER.clear()
+    for what, height, x_mid, half in marks:
+        z_at = N(height) * H
         over_it = []
+        OVER[height] = []  # by the data's name of the height it is measured at
         for (pts, rad, _), nm in zip(out, named):
             for k in range(len(pts) - 1):
                 (a, b) = (pts[k], pts[k + 1])
@@ -362,6 +369,7 @@ def lay(N, L, size, foot, seed):
                     x = a[0] + (b[0] - a[0]) * (z_at - a[2]) / (b[2] - a[2])
                     if abs(abs(x) - x_mid) < half + rad[k]:
                         over_it.append("%s at %+.2f m" % (nm, x))
+                        OVER[height].append({"line": nm, "list": list_of[nm.split("/")[0]], "at": round(float(x), 3)})
         print("OVER %s (at z %.2f m, within %.2f m of %s%.2f m): %s" % (what, z_at, half, "+-" if x_mid else "", x_mid, "; ".join(over_it) if over_it else "none"))
     return out
 
