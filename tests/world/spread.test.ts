@@ -158,5 +158,12 @@ describe('the spread of a shaft\'s glow in the mist', () => {
     expect(other, 'a room with shafts and no spread').toBeDefined();
     const pass = new InsideAir({ look, seed: config.seed, shafts: all, floors, noise, openings, steps: marchStepsOf(look.fog) }).passOf(other!.id, other!.bounds, ctx);
     for (const v of (pass.uniforms.uSpread.value as THREE.Vector2[])) expect([v.x, v.y]).toEqual([1, 0]);
+    // A room with no shaft at all has one slot that stands for none: it too is handed the whole.
+    const bare = areas.find((a) => !all.some((x) => x.area === a.id));
+    expect(bare, 'a room with no shaft').toBeDefined();
+    const none = new InsideAir({ look, seed: config.seed, shafts: all, floors, noise, openings, steps: marchStepsOf(look.fog) }).passOf(bare!.id, bare!.bounds, ctx);
+    const slots = none.uniforms.uSpread.value as THREE.Vector2[];
+    expect(slots).toHaveLength(1);
+    expect([slots[0].x, slots[0].y]).toEqual([1, 0]);
   });
 });
