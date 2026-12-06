@@ -12,6 +12,13 @@ describe('presets and the repair of a bad address value', () => {
     expect(list.map((p) => p.name)).toEqual(['start', 'landing', 'escape.start', 'back.one', 'back.two']);
     expect(list[3]).toEqual({ name: 'back.one', what: 'one', built: false });
   });
+  it('lists after the set-back points the states that a preset of their own name enters, as the page hands them on: one list, in that order', () => {
+    const backs = [{ name: 'back.one', what: 'one' }];
+    const enters = [{ name: 'hall.fight', what: 'the world started at the fight' }, { name: 'back.one', what: 'a name a set-back has' }];
+    const list = presetList(['landing'], null, [...backs, ...enters]);
+    expect(list.map((p) => p.name)).toEqual(['start', 'landing', 'escape.start', 'back.one', 'hall.fight']);
+    expect(list[4]).toEqual({ name: 'hall.fight', what: 'the world started at the fight', built: false });
+  });
   it('keeps a good value, and repairs a bad one to the nearest good one', () => {
     const good = ['live', 'autopilot', 'capture', 'probe'];
     expect(nearest('capture', good, 'live')).toEqual({ value: 'capture', repaired: false });

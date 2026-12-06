@@ -4,13 +4,13 @@ import { describe, expect, it } from 'vitest';
 import type { FolderDrawing } from '../../src/core/draw.ts';
 import { walkSeam } from '../../src/capture/walked.ts';
 import { MODES } from '../../src/capture/interface.ts';
-import { START_PRESET } from '../../src/capture/presets.ts';
+import { presetList, START_PRESET } from '../../src/capture/presets.ts';
 import { checkWritten, drawAll, drawEach, DrawingRefused, gatherDrawings, gatherRigSlots, partsAtFault, partsOfSlots, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
 import type { System, TickInputs, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { partOf } from '../../src/scenes/area.ts';
 import { inside } from '../../src/walk/geometry.ts';
-import { floorAt, makeState, makeWorld, movingOf, presetPlace, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
+import { enterPresets, floorAt, makeState, makeWorld, movingOf, presetPlace, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
 import { testWorld } from '../../src/walk/testworld.ts';
 import { FAULT_PART, SMALL_RIG, smallRig, smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
@@ -354,6 +354,33 @@ describe('the seam over the walk', () => {
     // As the site stands, with nothing taken off, the same presets are built too.
     const whole = walkSeam(site, [], { roundSides: 12 });
     for (const { unit } of riding) expect(whole.presetLacks(unit), unit).toBe(null);
+  });
+
+  it('hands over, as presets of their own names, the states the walk starts the world in by their names: each is built, makes its state, and every view of the config that names one finds it', () => {
+    // On the site as it stands: the small world of this file has no such state.
+    const real = readWalkSources(ROOT);
+    const config = real.config;
+    const world = makeWorld(real, gatherSystems());
+    const seam = walkSeam(world, [], { roundSides: 12 });
+    const enters = enterPresets(world);
+    expect(enters.length).toBeGreaterThan(0);
+    expect((seam.enters ?? []).map((e) => e.name)).toEqual(enters.map((e) => e.name));
+    const backs = setBackPresets(world).map((b) => b.name);
+    for (const { name, row } of enters) {
+      expect(name).toBe(row.id);
+      expect(backs).not.toContain(name);
+      expect(seam.enters?.find((e) => e.name === name)?.what).toContain(row.id);
+      expect(seam.presetLacks(name), name).toBe(null);
+      const state = seam.make(config.seed, name);
+      expect(state.preset).toBe(name);
+      expect(state.walker.table.at, name).toBe(row.id);
+    }
+    // A view's state names a preset of the page's own list, which holds these last.
+    const [sample] = Object.entries(config.units as Record<string, { lookSample?: boolean }>).find(([, unit]) => unit.lookSample === true) ?? [null];
+    const known = presetList(Object.keys(config.units), sample, [...seam.setBacks, ...(seam.enters ?? [])]).map((p) => p.name);
+    for (const { name } of enters) expect(known).toContain(name);
+    const views = config.views as Record<string, { state?: { preset?: string } }>;
+    for (const [view, described] of Object.entries(views)) if (described.state?.preset !== undefined) expect(known, view).toContain(described.state.preset);
   });
 
   it('hands over the set-back points as presets, by the names the walk gives them, and each makes the state at its point', () => {

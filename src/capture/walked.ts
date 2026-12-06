@@ -8,7 +8,7 @@ import type { ColliderPicture } from '../core/standins.ts';
 import type { PageConfig } from '../core/page-config.ts';
 import type { Pose, Shape, System, TickInputs, World, WorldState } from '../walk/contract.ts';
 import type { WalkSources } from '../walk/sources.ts';
-import { floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
+import { enterPresets, floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { START_PRESET } from './presets.ts';
 import { drawEach, DrawingRefused, gatherDrawings, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, type WorldSeam } from './world.ts';
@@ -75,11 +75,23 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
   const still = stillInputs(world);
   const lacks = new Map<string, string | null>();
   const backs = setBackPresets(world);
+  // The states a preset of their own name starts the world in (enterPresets, src/walk/state.ts): the walk's names.
+  const enters = enterPresets(world);
   /** Where a preset puts the walker, and in which words; or why the state has no place of its own for the name. */
   const placeOf = (preset: string): { p: Vec3; where: string } | { no: string } => {
     const areas = world.sources.layout.areas;
     const back = backs.find((b) => b.name === preset);
     if (back) return { p: [back.row.point[0], back.row.point[1], back.row.point[2]], where: `the set-back point of ${back.row.id}` };
+    const enter = enters.find((e) => e.name === preset);
+    if (enter) {
+      // The walk alone knows where such a state has the walker (a stop of its unit's path): the state is asked.
+      try {
+        const { feet } = makeState(world, config.seed, preset).walker;
+        return { p: [feet[0], feet[1], feet[2]], where: `the place the state ${enter.row.id} of the table starts the world at` };
+      } catch (e) {
+        return { no: `The walk makes no state for it: ${(e as Error).message}` };
+      }
+    }
     const area = preset === START_PRESET ? areas.find((a) => a.path.length > 0) : areas.find((a) => a.unit === preset && a.path.length > 0);
     if (area) return { p: [area.path[0].p[0], area.path[0].p[1], area.path[0].p[2]], where: `the first point of the path of the area "${area.name}"` };
     if (preset === START_PRESET) return { no: 'world/layout.json has no area with a path, so the start has no place.' };
@@ -125,6 +137,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
     },
     // The names are the walk's (setBackPresets, src/walk/state.ts): none is written here.
     setBacks: backs.map(({ name, row }) => ({ name, what: `the set-back point of ${row.id}: the walker as he is put back to ${row.to}` })),
+    // The names are the walk's here too (enterPresets): a state's own id.
+    enters: enters.map(({ name, row }) => ({ name, what: `the world started in the state ${row.id} of the table: ${row.what}` })),
     make: (seed, preset) => makeState(world, seed, preset),
     step: (state, inputs) => stepState(world, state, inputs),
     still: () => stillInputs(world),
