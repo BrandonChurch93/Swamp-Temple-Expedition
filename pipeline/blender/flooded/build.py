@@ -167,7 +167,7 @@ def things():
             if sum(nrm[i] * (a_[i] - mid[i]) for i in range(3)) < 0: F = [q[::-1] for q in F]
             sh.add(V, F, UV, M); facts.setdefault('rings', []).append({'thing': name, 'acrossM': round(2 * (R + r), 4), 'thickM': round(2 * r, 4), 'flatAlong': 'xyz'[ax]})
 
-    for K in T.get('frames', ()):   # a moulded frame about a doorway in a wall (S09): two bands of worn blocks on each jamb and over the head, each in its own wall's file, proud of the wall's face
+    for K in T.get('frames', ()):   # a moulded frame about a doorway in a wall (S09): bands of worn blocks (as many as `wideM` names) on each jamb and over the head, each in its own wall's file, proud of the wall's face
         near, far = (solids[n] for n in K['sides']); top = solids[K['above']]; ax = min((0, 2), key=lambda a: top['size'][a]); al = 2 - ax
         tlo, thi = box_of(top); sgn = 1.0 if MID[ax] > top['centre'][ax] else -1.0; face = thi[ax] if sgn > 0 else tlo[ax]
         def band(s, lo_l, hi_l, lo_y, hi_y, proud, key):

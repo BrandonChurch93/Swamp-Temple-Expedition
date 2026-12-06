@@ -185,9 +185,9 @@
      "near": {
       "withinM": 1.9,
       "cell01": 0.3,
-      "hewnM": 0.004,
+      "hewnM": 0.009,
       "hewnScaleM": 0.07,
-      "pitM": 0.009,
+      "pitM": 0.013,
       "pitScaleM": 0.1,
       "pitFrom01": 0.3,
       "pitShut01": 0.5
@@ -218,9 +218,9 @@
      "near": {
       "withinM": 1.1,
       "cell01": 0.3,
-      "hewnM": 0.004,
+      "hewnM": 0.009,
       "hewnScaleM": 0.07,
-      "pitM": 0.009,
+      "pitM": 0.013,
       "pitScaleM": 0.1,
       "pitFrom01": 0.3,
       "pitShut01": 0.5
@@ -250,9 +250,9 @@
      "near": {
       "withinM": 1.1,
       "cell01": 0.3,
-      "hewnM": 0.004,
+      "hewnM": 0.009,
       "hewnScaleM": 0.07,
-      "pitM": 0.009,
+      "pitM": 0.013,
       "pitScaleM": 0.1,
       "pitFrom01": 0.3,
       "pitShut01": 0.5
@@ -337,9 +337,9 @@
      "near": {
       "withinM": 1.1,
       "cell01": 0.3,
-      "hewnM": 0.004,
+      "hewnM": 0.009,
       "hewnScaleM": 0.07,
-      "pitM": 0.009,
+      "pitM": 0.013,
       "pitScaleM": 0.1,
       "pitFrom01": 0.3,
       "pitShut01": 0.5
@@ -369,15 +369,15 @@
      "near": {
       "withinM": 1.9,
       "cell01": 0.3,
-      "hewnM": 0.004,
+      "hewnM": 0.009,
       "hewnScaleM": 0.07,
-      "pitM": 0.009,
+      "pitM": 0.013,
       "pitScaleM": 0.1,
       "pitFrom01": 0.3,
       "pitShut01": 0.5
      }
     },
-    "note": "Take 27 (S11: `the cell's floor is of broken flags, where mine is of whole flat slabs`): two in five of the cell's flags lie cracked in two, off their middle, across their longer way; and the flags within `near.withinM` of S11's eye take the hewn, pitted skin in finer cells, as the passage's walls do. NOT YET BAKED when written."
+    "note": "Take 27 (S11: `the cell's floor is of broken flags, where mine is of whole flat slabs`): two in five of the cell's flags lie cracked in two, off their middle, across their longer way; and the flags within `near.withinM` of S11's eye take the hewn, pitted skin in finer cells, as the passage's walls do. By eye in a working look in the modelling program beside S11, unmarked."
    }
   ],
   "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds.",
@@ -391,7 +391,7 @@
   "fineNote": "Take 25, the faces: `fineM` and `fineScaleM`: a second, finer unevenness on a block's faces, on top of the wear (so many metres, in lumps so many metres across): S11's blocks are hewn and pitted, and the wear alone gave a smooth swell. The film tier cuts a face finer for it (`tiers.film.cellM` 0.3 becomes 0.14); the smaller set keeps its 0.8. One optional key of the hall's script (`pipeline/blender/roots/build.py`), which lays the stone; without the key nothing changes. By eye in a working look in the modelling program beside S11, unmarked.",
   "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 2 of the still of take 23 beside S11: `the back wall's blocks are pale puffed pillows with broad dark joints, where S11's are flat rough faces, close jointed`): the cell's blocks keep take 21's uneven faces, wear, knocked corners and broken edges, but their joints are close again and their edges sharp (`jointM` 0.015 to 0.04 back to 0.007 to 0.02, `edgeM` 0.012 to 0.035 back to 0.005 to 0.014): it was the broad joint and the round edge together that made a pillow of each block. Numbers only. By eye in a working look in the modelling program beside S11, unmarked.",
   "take21Note": "Take 21 (Dec 5, 2026; the lead's note n3044; gap 3 of the still of take 19 beside S11: `the walls are smooth blocks`): the cell's stone is rougher, toward the flooded room's and the hall's numbers: wider open joints (`jointM`), faces that stand farther before and behind their neighbours' (`proudM`), rounder worn edges (`edgeM`), deeper wear over a shorter length (`wearM`, `wearScaleM`), more and deeper knocked corners and broken edges (`chipM`, `chipShare01`, `brokenShare01`). Numbers only; every face stays within `units.sideroom.build.proudM` of its box. By eye beside S11, unmarked.",
-  "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; the page's still of take 26 beside S11, held near at the frame's two sides: `the passage's walls and the jambs fill near half of the frame from half a metre off, and mine are smooth as soap, where S11's are hewn, pitted stone`): a stone of the passage's two walls and of the two jambs that lies within `near.withinM` of the eye of a camera of the area in world/layout.json (S11's) is cut in finer cells (`cell01` of the set's cell) and takes a hewn skin (`hewnM` deep at most, in swells of `hewnScaleM`) with pits in it (`pitM` deep, `pitScaleM` apart, where the field stands over `pitFrom01`; a pit is darker by `pitShut01` of the look's blue mask). Always inward: no stone leaves its box and no way is narrower. NOT YET BAKED when written."
+  "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; the page's still of take 26 beside S11, held near at the frame's two sides: `the passage's walls and the jambs fill near half of the frame from half a metre off, and mine are smooth as soap, where S11's are hewn, pitted stone`): a stone of the passage's two walls and of the two jambs that lies within `near.withinM` of the eye of a camera of the area in world/layout.json (S11's) is cut in finer cells (`cell01` of the set's cell) and takes a hewn skin (`hewnM` deep at most, in swells of `hewnScaleM`) with pits in it (`pitM` deep, `pitScaleM` apart, where the field stands over `pitFrom01`; a pit is darker by `pitShut01` of the look's blue mask). Always inward: no stone leaves its box and no way is narrower. The first working look showed nothing of a skin 0.004 deep, so `hewnM` 0.009 and `pitM` 0.013 hold. By eye in a working look in the modelling program beside S11, unmarked. Still wrong there: broad dents and a few pits on stones that still shade smooth, where S11's are rough over their whole face; the set's full tier grows from 83,052 to 108,262 triangles by it (MEASURED)."
  },
  "things": {
   "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
@@ -1199,7 +1199,7 @@
      "take22Note": "Take 22 (Dec 5, 2026; the working look of take 21 beside S11: `the jacket is a tight body suit drawn in to the hips, where S11's hangs open and loose over his lap`): `skirt`: below the waist a loose front hangs on either side, from `from01` to `to01` of the line from pelvis to chest and from `fromDeg` to `toDeg` round it; it stands `topM` off the body at its upper end and by `flareM` more at its hem (falling off by the power `fall`), the hem in `waves` waves of `waveM`. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked."
     },
     "cage": {
-     "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; gap 3 of the still of take 26 beside S11: `his cloth is closed over him, where S11's jacket hangs open`): the jacket stands open wider and lower (`halfDeg` 45 to 60, `from01` 0.34 to 0.24: the bones of his back show under the ribs), its turned-back fronts, pockets and skirts moved out with the opening's edge (`front.lapel` 60 to 76 degrees, the pockets 15 degrees farther round, `front.skirt.fromDeg` 45). NOT YET BAKED when written.",
+     "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; gap 3 of the still of take 26 beside S11: `his cloth is closed over him, where S11's jacket hangs open`): the jacket stands open wider and lower (`halfDeg` 45 to 60, `from01` 0.34 to 0.24: the bones of his back show under the ribs), its turned-back fronts, pockets and skirts moved out with the opening's edge (`front.lapel` 60 to 76 degrees, the pockets 15 degrees farther round, `front.skirt.fromDeg` 45). By eye in a working look in the modelling program beside S11, unmarked.",
      "note": "Take 17 (S11; gap 2 of take 16: `the ribs are a ladder of bars on a trunk where S11 has an open cage with the spine behind it`): the jacket's faces over the chest are left out, between `from01` and `to01` of the line from pelvis to chest and within `halfDeg` to each side of the front; inside lies a dark bowl `deepM` deep (`bowl`: the power its fall is raised to; the look's blue mask shuts its skin), the bones of the back before it (`spineBackM` behind the jacket's front, each `spineM` in radius, one every `spinePitchM`), the ribs round from the back to the breastbone (`ribs`: `inM` inside the jacket's round, no wider than `halfWideM`; `frontDeg` where a rib meets the breastbone, `freeDeg` where the lowest ends free, `backDeg` where it is lost in the jacket; `droopM` how far it falls on its way round), and the breastbone (`breast`: from and to; `breastM`). The ribs, the breastbone and the dark of `face` are not built while this key stands. The build's own starting numbers, by eye beside S11, unmarked.",
      "from01": 0.24,
      "to01": 0.99,
