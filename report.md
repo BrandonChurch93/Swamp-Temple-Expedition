@@ -1,19 +1,18 @@
 # walk_builder: report
 
-Time: 6:16 AM MT, Dec 6, 2026 (clock). Written by the lead's note n3045; this branch is never merged anywhere.
+Time: 7:03 AM MT, Dec 6, 2026 (clock). Written by the lead's note n3045; this branch is never merged anywhere.
 
-Head: `agent/walk-rooms` at `a1f55c20` (holds `main` `51311284`; side room take 31, flooded take 27). Bake branch `agent/walk-rooms-bake` at `4018aa32` (it imports `bpy`; it goes nowhere).
+Head: `agent/walk-rooms` at `a1f55c20` (holds `main` `51311284`; side room take 31, flooded take 28). Bake branch `agent/walk-rooms-bake` at `e6a06160` (it imports `bpy`; it goes nowhere).
 
 Green or red, by which lines (MEASURED on this machine, one four at a time, nothing beside it):
 - `6c1a792f` (side room take 31, flooded take 27; holds `main` `68b18504`): GREEN. Four 4:48 to 5:33 AM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0.
-- `20cc67d0` and `a1f55c20` (flooded take 28 on top; `a1f55c20` adds its gap line and small copy): no four yet; tsc 0 and the two rooms' tests pass on each (MEASURED). The four on `a1f55c20` starts after this report.
 - `87f21111` (side room take 30, flooded take 26): GREEN. Four 3:20 to 4:04 AM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0.
 - `c326fb3c` (side room take 27, flooded take 23): GREEN. Four 1:10 to 1:54 AM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0. Holds `main` `2b734d85`.
 - `64bb7fa7` (side room take 26, flooded take 22): GREEN. Four 11:55 PM to 12:40 AM MT, the same counts.
 - `4c50f69f`: GREEN (9:07 to 9:50 PM MT, Dec 5); it stands in the tools' batch 57 (STATED by the tools).
 - `8651aa6d` to `0d84dcf0` (side room takes 28 and 29, flooded takes 24 and 25, their stills and gap lines): no four of their own; tsc 0 and the two rooms' tests pass on each. Take 24 holds a fault of mine that take 25 takes back, so none of them is offered.
 
-FOR THE BATCH: `6c1a792f` if the lead's word on ask 8 is yes (it holds the second entry of `units.flooded.build.leavesM`); without that word: none. `a1f55c20` is not offered before its four.
+FOR THE BATCH: `a1f55c20` if the lead's word on ask 8 is yes (it holds the second entry of `units.flooded.build.leavesM`, as every head of mine since `64bb7fa7`); without that word: none.
 
 Done since the report of 4:30 AM MT, worst first beside S09 and S11 (n3044, n3045):
 1. Flooded take 27 (`6c1a792f`, bake `8ca14edd`): the near head of the right wall is a whole head in the round where a turned relief stood. In the still of take 26 it read from S09's place as a wide melon with dark bands across it and a block under its chin like the foot of a bust; S09's is a whole bald head that stands in the wall, seen from its side, its ear just before the stone and its neck going back into the wall. Now: a round of its own (0.54 m across, 0.72 m tall), the relief's features laid on it, an ear with a raised rim, a smooth crown with few pits, a short neck from under the back of the head into the wall. Held by code to the wall's face, to its box along the wall and over it, and to its allowance over the walker: 0.208 m out of its box, of 0.301 allowed (MEASURED; `src/scenes/flooded/made.test.ts` holds it). Four working looks in the modelling program beside S09. Step (f) of my own; to take it back: remove the key `whole` and bake again.
@@ -21,7 +20,8 @@ Done since the report of 4:30 AM MT, worst first beside S09 and S11 (n3044, n304
 3. The four on `6c1a792f`, alone, and then the page's stills of take 27 and take 31 with one gap line each (`a1f55c20`).
 - The stills (MEASURED): `flooded.test` on `6c1a792f` 656.79 s (sha256 `85cf55ff...`), `sideroom.test` 408.67 s (`15c8920b...`); `flooded.test` on `20cc67d0` 689.01 s (`5e0a61b7...`). Each drawn alone.
 4. Flooded take 28 (`20cc67d0`, bake `4f203d17`; the gap line and the small copy on `a1f55c20`): the far head of the right wall in the round too, turned 45 degrees along the wall toward S09's place, wholly inside its box (n2940), its chin by its ring at the water; the near head's cracks over its crown alone, its nose rounder, its ear longer and flatter, its tone's patches fainter. In plain words, by the still: both are whole heads now and no reliefs, and the dark line across the near face is gone; but the near head reads as kneaded clay under dark blotches, its brow like a cap's edge over a short blunt nose, and the far head is near black with empty hollows for eyes.
-5. In text on the bake branch (`4018aa32`), not baked: side room take 32 (the brackets' rims without their dark notch, darker brackets, lantern, cans and bone stains).
+5. In text on the bake branch (`e6a06160`), not baked and not seen: side room take 32 (the brackets' rims without their dark notch; darker brackets, lantern, cans and bone stains; the hat's crown taller and paler; the journal's writing finer; finer cells and more moss by the mask on the cell's walls) and flooded take 29 (the two wall heads with less moss and fainter patches, the near brow lower and its nose longer, a ball in each of the far head's eyes; cells of 0.12 m on the side walls so that the masks' runs and stains and the maker's tone can draw; the hanging roots in the pale root bark again, each strand a tone of its own).
+6. Two lines of mine that read against each other, named: take 21's gap line called S09's hanging roots `dark and tangled`, take 28's `thin and pale`. Held beside S09 once more, unmarked: they are thin and grey-brown, near white in the ray. Take 29 goes by that.
 - Steps of my own, taken, that can be taken back (n3045 point 2):
   (a) the maker's tone, the attribute `_TONE` the look already reads (`src/world/surfaces.ts`, `toneOf`; the alligator's hide has it by the lead's ruling of Dec 3, 4:52 PM MT), on my rooms' laid stones. To take it back: remove the key `tone` from the two rooms' shapes and bake again. I change no line of the look.
   (b) the moss cushions of take 24: taken, seen in the page, TAKEN BACK in take 25.
@@ -38,10 +38,9 @@ Worst now, by name (beside S09, S10, S11, unmarked):
 4. S10, the fallen heads: no frame of the page (`views["flooded.under"]` is no key of the config in my tree). In working looks the toppled head's face is still hard to read under its roots.
 
 What comes next:
-- The four on `a1f55c20`, alone (started after this report; its result goes into this file when it ends, about 7:05 AM MT).
-- Side room take 32: bake what stands in text, hand it in, the page's still beside S11. Then the skeleton's jacket (a collar that lies flat, fronts, sleeves that hang flat on the bone).
-- Flooded take 29, beside S09: the near head without its dark blotches (less moss by its mask, one tone), its nose longer than its brow stands out, its ear a rim and no hole; the far head's eyes with a ball in them.
-- The toppled head's face beside S10; the journal's writing finer.
+- Bake flooded take 29 and side room take 32 from the bake branch, hand both in, then the four alone and the two stills beside S09 and S11.
+- Then the skeleton's jacket (a collar that lies flat, fronts, sleeves that hang flat on the bone), the toppled head's face beside S10.
+- Next report: 8:55 AM MT.
 - Next report: 8:55 AM MT.
 
 Asks, one line each, with my recommendation:
