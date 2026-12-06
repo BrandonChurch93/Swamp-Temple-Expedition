@@ -1,9 +1,23 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:05 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:22 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:22 PM MT, Dec 5: slip 138; the face laid (trial 20, a drawing alone); the batch's tree measured three ways (the four have not run on this commit)
+
+Text alone over `95a2c4c3fed19cdd69c7e5762337ae58160381a6`. The four have not run on that commit nor on this one; they ran on `96089cfd05161892d467c642a745fa03bf5134d8` (green, 7:38:36 to 8:03:43 PM MT).
+
+- SLIP 138. After a cut of my memory (about 9:19 PM MT) I went on before the reread: I ran a scratch probe of the stance twice, changed the rear's foot places in two scratch trees (uncommitted), ran the spider's own test there (32 green), started one scratch still, wrote one line in my state file and polled a run twice. No commit, no push, no mail, no picture opened, no four, nothing pushed that moves the take. The reread was done at 9:20 PM MT, whole.
+- The face, laid: `95a2c4c3` holds trial 20 of the bake branch (`a68afb6333fd4c6dbce2c12a791278a6befdd93a`). A drawing alone: the body's two files, its record, recipe and row. The performer's whole take does NOT move by it, MEASURED on my tree before the push: `tests/creatures/whole-take.test.ts` 23 green, 38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4, as before it. tsc 0; near tests 53 green. `spider.glb` 8,719,572 bytes; lowest point 0.006 m under the floor, as before. Laid by my own recommendation (n3045, point 2); one revert takes it back.
+- What it shows beside the fight's picture (STATED, by eye, set-back pair): the jaws read as two large dark furred lumps, the fangs short, slim and near black, curled in. Still off: the jaws are greyer than the picture's near-black velvet; the fangs stand out as two hooks; under the jaws a broad furry wall where the picture has shadow.
+- The three largest gaps of the spider beside the fight's picture now (STATED): (1) the stance: the body low and nearly on the floor, legs spread low and wide, where the picture's stands tall with four legs raised high; (2) the hall bright, no shafts, few webs (not my folder's); (3) the fur reads as hard spikes.
+- The batch's tree, MEASURED in a scratch tree, each with my whole-take test (23 green in all three) and the performer's whole test (90 green in all three; the spider's eyes in his frame at 30 of 30 ticks at each of the four strikes in all three):
+  - the tools' batch 53 alone (`1829f5ac`): 39,238 ticks, sum b69d1298e60bab517719546fc41920f7548a86629d63df2bea3bb3e82487e323; strikes at ticks 20,979 / 21,262 / 21,540 / 21,818.
+  - with my branch laid (legs, pose, trial 15's body): 39,238 ticks, sum 1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005: the take MOVES on the batch's tree, its length the same; strikes at 20,978 / 21,261 / 21,539 / 21,817.
+  - with the hang over that (scratch patch, not pushed): 39,238 ticks, sum 9b5fdd30ad7e7117f31ae436e80a0b29a027d4943a08c5ee1b6410f449536a63; the same strike ticks; the spider's own test 32 green.
+- Nothing that moves the performer's take is pushed here before the lead's word: the hang and the stance stay in scratch. I offer no head.
+- Next: the stance in scratch (the two raised pairs of legs higher and wider, no bound of a test loosened), its still beside the picture; a four alone on `95a2c4c3` or the head after it, ended before 10:55 PM MT; the report at 10:55 PM MT.
 ## 9:05 PM MT, Dec 5: slip 137; the face's trials 17 to 19 in scratch; the batch's tree measured (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit; they ran on `96089cfd05161892d467c642a745fa03bf5134d8` (green, 7:38:36 to 8:03:43 PM MT).
