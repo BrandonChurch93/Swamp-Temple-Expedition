@@ -290,7 +290,8 @@ def things():
         FR = BD.get('front')
         if FR:   # take 15 (S11): the open jacket's turned-back fronts, its collar and its breast pockets, each a raised piece on the body's own round
             def piece(t0, t1, a0, a1, proud, rows, cols, proud_in=None, proud_of=None):   # `proud_in`: how far it stands at `a0`, where a front is rolled back; `proud_of`: how far it stands at a share of its length and of its width
-                A0 = a0 if callable(a0) else (lambda u, a0=a0: a0); A1 = a1 if callable(a1) else (lambda u, a1=a1: a1)   # take 37: a piece's two sides may each be a rule of the share along it (a front that runs along the opening's slanted edge)
+                A0 = a0 if callable(a0) else (lambda u, a0=a0: a0); A1 = a1 if callable(a1) else (lambda u, a1=a1: a1)
+                if FR.get('fine') and not rough: rows = max(rows, int(round(abs(t1 - t0) / (t1_ - t0_) * cuts))); cols = max(cols, int(round(abs(A1(0.5) - A0(0.5)) / (2 * math.pi) * m_ * 1.5)))   # `fine` (take 37, S11): a piece is cut as finely as the body under it, so that it follows the body's folds as sewn cloth does; with fewer cuts than the folds have waves its edge ran in a zigzag (a working look in the modelling program)   # take 37: a piece's two sides may each be a rule of the share along it (a front that runs along the opening's slanted edge)
                 P = [[shell(t0 + (t1 - t0) * i / rows, A0(i / rows) + (A1(i / rows) - A0(i / rows)) * j / cols, (proud_of(i / rows, j / cols) if proud_of else proud if proud_in is None else proud_in + (proud - proud_in) * j / cols)) for j in range(cols + 1)] for i in range(rows + 1)]
                 B = [[shell(t0 + (t1 - t0) * i / rows, A0(i / rows) + (A1(i / rows) - A0(i / rows)) * j / cols, 0.0) for j in range(cols + 1)] for i in range(rows + 1)]
                 V = [q for row in P for q in row] + [q for row in B for q in row]; nc = cols + 1; nb = (rows + 1) * nc; F = []

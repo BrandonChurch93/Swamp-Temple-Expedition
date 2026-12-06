@@ -220,7 +220,7 @@ def things():
         if CR:
             cr_ = __import__('random').Random(CR['seed'])
             for _ in range(CR['count']):
-                x_, y_ = cr_.uniform(-0.7, 0.7) * W2, cr_.uniform(-0.8, 0.8) * H2; an = cr_.uniform(0, 2 * math.pi); ln_ = [(x_, y_)]
+                x_, y_ = (cr_.uniform(-1.0, 1.0) * CR['aroundM'] if 'aroundM' in CR else cr_.uniform(-0.7, 0.7) * W2), cr_.uniform(-0.8, 0.8) * H2; an = cr_.uniform(0, 2 * math.pi); ln_ = [(x_, y_)]
                 for _s in range(cr_.randint(*CR['segs'])): an += cr_.uniform(-CR['turn'], CR['turn']); x_ += math.cos(an) * CR['stepM']; y_ += math.sin(an) * CR['stepM']; ln_.append((x_, y_))
                 crack_lines.append(ln_)
         def crack_at(x, y):   # 1 on a crack's line, falling to 0 over `wideM` beside it
@@ -256,7 +256,7 @@ def things():
                     q0 = [c0[k] + rt_[k] * x * jw + fw_[k] * z * jd for k in range(3)]; q0[1] += y
                     field = lambda scale, z_: noise.noise(Vector((q0[0] / scale, q0[1] / scale, q0[2] / scale + off + z_)))
                     worn = WS['wornM'] * field(WS['wornScaleM'], 3.0) - WS['pitM'] * max(0.0, abs(field(WS['pitScaleM'], 0.0)) - WS['pitFrom01']) / (1.0 - WS['pitFrom01'])   # the round's own wear (`whole.stone`): S09's crown is a smooth dome with few pits, where the relief's wear on a round reads as lumps
-                    crk = crack_at(u * W2, v * H2) * front * clamp((v - WH.get('cracksOver01', -2.0)) / 0.15) if CR else 0.0   # `cracksOver01` (take 28): S09's cracks run over the crown, none across the face
+                    crk = (crack_at(math.atan2(sn, cs) * a_, v * H2) if 'aroundM' in CR else crack_at(u * W2, v * H2) * front) * clamp((v - WH.get('cracksOver01', -2.0)) / 0.15) if CR else 0.0   # `cracks.aroundM` (take 34, S09): on a whole head the cracks run round the crown, over its sides too (the judged eye sees the head's side): a crack's place across is the way round the head in metres, its lines begin within this many metres to either side of the face's middle   # `cracksOver01` (take 28): S09's cracks run over the crown, none across the face
                     disp = feat * WH['reliefM'] + EA['M'] * ear - EA['holeM'] * hole + worn - (WH.get('crackM', CR['M']) * crk if CR else 0.0)
                     nw = [rt_[k] * nr[0] + fw_[k] * nr[2] for k in range(3)]; nw[1] += nr[1]
                     q = held([q0[k] + nw[k] * disp for k in range(3)])
