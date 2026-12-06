@@ -65,3 +65,18 @@ point of the branch as high as a log comes, higher over its floor than a step th
 wall's carved ring nearest the sill stands a little further in (along01 0.79 to 0.72), clear of the roots. The
 roots wear the look's hanging-root-curtain, the branch swamp-trunk-bark. Dressing: no solid of the layout moves and
 none is added, nothing carries a state, nothing is cut. STATED until the run; the numbers of the run follow.
+
+Take 10, the runs (written Dec 5, 2026, 10:51 PM MT). It ran twice after the four had ended. First run, 10:34:59 PM
+MT, on 11ac0b3d: it ran through at the first try; in the frame of logrun.test the four roots read as one straight
+post at the frame's left edge. Second run, 10:40:26 PM MT, on a6c8b3d8: the roots wander along the wall (wanderM
+0.11, wanderScaleM 0.3, wanderInGap01 1.0) and carry knots (roots of radius 0.02 m and more). The script's line of
+the second run: 4 roots, the longest 2.691 m, 0.039 to 0.076 m thick, in the gap z -3.55 to -3.25, the band over
+the floor in which they keep to the gap 0.175 to 1.992 m, the most out of the wall 0.076 m; the branch 1.699 m
+long, 0.028 to 0.07 m thick, 4 twigs, its highest point 0.103 m over the floor. The files: roots 1,662 triangles,
+72,440 bytes, sha256 6fa27ae0dbe421b2b788394bbae4a29620dcdafa1fdccc3688b34acbc7e3f90c; branch 453 triangles, 23,864
+bytes, sha256 7adf65fa1c267ddc664cfbecfd0019247b9ad8df307676f26390b4df738df93d; left wall (held, laid from held/)
+34,452 triangles, 1,439,012 bytes, sha256 36ba2ec55a7c5ea170dffdfe6b1d9a762de6f21423b95dfb04035f58bfd4a0a4. The
+box of the roots in the laid table reaches 0.085 m out of the wall's face, knots counted. MEASURED. Laid on
+agent/scenes-near-logrun as dae46040 (pushed 10:49 PM MT). Seen beside the approved picture, unmarked: a band of
+roots at the left edge and a branch at the bottom left, both where the picture has them; worst fault, the roots
+read much as one flat strip.
