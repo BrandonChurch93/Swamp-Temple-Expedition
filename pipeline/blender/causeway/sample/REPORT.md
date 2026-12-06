@@ -1339,3 +1339,13 @@ The four on `95340a18` runs alone since 1:19 AM MT; this is text alone. The fram
 - The two fallen heads: pale slabs on dry ground beside the plinths; the picture's are round heads half in water (ask 1).
 - The steps: as said at 1:19 AM MT: darker now, still matt and dry.
 - Not mine: the far end (red-brown stems and grey boxes where the picture has the gate under a tree in lit haze), the two far heads near black (ask 3).
+
+### Dec 6, 1:44 AM MT: the near left head's roots: what the data's notes hold before the scratch take
+
+Text alone, while the four on `95340a18` runs. Read from the notes of `head.json` before the scratch take of ask 8, so that no earlier word of the lead is undone silently:
+
+- `rootsNotHeldOff` (v75): the thin roots over the face stand by the lead's word on v72 (8:44 PM MT, Dec 3): "the roots on the face are few, where both pictures have many from the crown over brow, cheek and jaw".
+- `rootFoot` (v66, v82): thinner ends and more forks on the plinth by the lead's eye on v63 beside the sheet, then "the plinth's net" by n2150, point 4(c): every root forks where it reaches the plinth, forks of forks three deep.
+- My eye on the frame of 1:18 AM MT beside `S04` (STATED): from that camera the many thin strands read as a pale curtain over the plinth, where the picture has a few roots as thick as an arm.
+
+These read against each other: the lead's two words for more and thinner roots (held beside the sheet `T-G` and a near view), and what the judged view of `S04` shows at its distance. I settle neither. The scratch take changes one number alone (the fifth of `rootFoot`, 3 to 1: forks of forks one deep on the plinth), touches no root on the face, is shown as a pair and is not kept in the pushed head until the lead's word.
