@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:49 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:58 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:58 AM MT, Dec 6: slip 151 said; the alligator at the pass seen on the tip, its head's gaps beside T-F named (the four have not run on this commit)
+
+- Slip 151, about 1:55 AM MT, Dec 6: after a cut of my memory I went on before I had read my brief again: reads of the alligator's sheet numbers and of the script that lays a render beside the sheet (bake tree), searches among my scratch scripts, a small copy of the approved picture 02 written to my scratch folder, one pair laid from it and from a scratch still and opened (unmarked), reads of the water's heights in `world/layout.json`, searches of the alligator's rig file and a read of its body's record. No edit in the work tree or the bake tree, no commit, no push, no mail, no bake, no test and no four was in it. The reread followed at 1:58 AM MT (my brief's sum as it must be; the lead's notes to n3045, none later).
+- SEEN on the tip `631cba90` at tick 480, film tier, from a scratch camera near the animal's head (scratch looks, not pushed), beside T-F: the head lies under the water's surface, grey-olive with a net of scales, the eyes as dark domes and the nostrils as a knob; bright orange litter on the water (the look's) hides half of it; the throat hangs deep under the jaw like a sack.
+- SEEN from the eyes at the same tick beside picture 02: picture 02 has a small dark low shape on the water with rings round it; in my frame no back or head reads over the water. STATED, not yet measured: the animal may lie too deep at the pass to show what picture 02 shows. I measure by code next how much of it stands over the water there, before any trial of the head.
+- The head's three largest gaps beside T-F (STATED): (1) the snout's top line: mine is stepped (a tall rounded block at the tip, a dip, a steep rise to the brow) where T-F's runs long, low and nearly straight from a small nostril mound to the brow; (2) the skin: an even net of scales and large bright green patches where T-F has pitted plates on the snout, round scales on the jaw, bosses on the neck and small yellow-green specks; (3) the eye and brow: a ball in a round socket with no heavy lid and no bony ridge sweeping back; the teeth an even white saw where T-F's are few, uneven and yellowed.
+- Next: the measure at the pass; then a scratch bake of the snout's top line, clay beside T-F; `report.md` at 2:55 AM MT.
 ## 1:49 AM MT, Dec 6: slip 150 said; the second raised pair's place tried further in scratch and left as pushed (the four have not run on this commit)
 
 - Slip 150, about 1:44 AM MT, Dec 6: after a cut of my memory I went on before I had read my brief again: a read of my probe's text and a search of the rig's file in the scratch tree, two runs of the probe of the reared legs (fourteen places of the second pair, scratch), the start of one scratch still, one line of my state, one scratch text file, and a wait on that still's status file. No edit in the work tree, no commit, no push, no mail, no picture opened, no bake and no four was in it. The reread followed at 1:46 AM MT (my brief's sum as it must be; the lead's notes to n3045, none later).
