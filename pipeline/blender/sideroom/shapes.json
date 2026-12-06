@@ -368,6 +368,49 @@
     "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped."
    },
    {
+    "match": "^Cell (back wall|wall, left)",
+    "courseM": [
+     0.24,
+     0.3
+    ],
+    "blockM": [
+     0.35,
+     0.65
+    ],
+    "note": "Take 3: the cell's three walls in S11's courses. ESTIMATED by eye from S11, unmarked: the seated skeleton (0.85 m in the layout) stands a little over three courses high, and a block is one and a half to two courses long. The inventory's ESTIMATED 0.35 to 0.45 high and 0.5 to 0.9 long stays for the passage's walls, which S11 shows in larger blocks at the picture's left edge.",
+    "of": {
+     "jointM": [
+      0.005,
+      0.011
+     ],
+     "proudM": [
+      -0.008,
+      0.004
+     ],
+     "edgeM": [
+      0.004,
+      0.009
+     ],
+     "wearM": 0.008,
+     "chipM": 0.025,
+     "chipShare01": 0.2,
+     "cell01": 0.5,
+     "near": {
+      "withinM": 6.0,
+      "cell01": 0.45,
+      "hewnM": 0.014,
+      "hewnScaleM": 0.13,
+      "pitM": 0.018,
+      "pitScaleM": 0.08,
+      "pitFrom01": 0.25,
+      "pitShut01": 0.75,
+      "hewnShut01": 0.6,
+      "tone01": 0.5
+     }
+    },
+    "take37Note": "Take 37 (Dec 6, 2026, text before a look; gap 2 of the page's still of take 35 beside S11: `the back wall flat pale grey stones under a hard white ray`, where S11's stones are `rough, pitted and mossed, each of its own tone`): a row of its own for the cell's back wall and the wall he sits against, before the row of the cell's walls (the first row that finds a name holds), with that row's numbers and `of.near` on them: a hewn, pitted skin cut inward into the seen faces, its hollows dark by the look's blue mask and by the maker's tone, on cells 0.45 of the set's. The stones are laid as before. The cell's third wall keeps its plain faces."
+   },
+   {
     "match": "^Cell (back wall|wall,)",
     "courseM": [
      0.24,
