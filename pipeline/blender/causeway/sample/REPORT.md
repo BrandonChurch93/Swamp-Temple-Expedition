@@ -1349,3 +1349,7 @@ Text alone, while the four on `95340a18` runs. Read from the notes of `head.json
 - My eye on the frame of 1:18 AM MT beside `S04` (STATED): from that camera the many thin strands read as a pale curtain over the plinth, where the picture has a few roots as thick as an arm.
 
 These read against each other: the lead's two words for more and thinner roots (held beside the sheet `T-G` and a near view), and what the judged view of `S04` shows at its distance. I settle neither. The scratch take changes one number alone (the fifth of `rootFoot`, 3 to 1: forks of forks one deep on the plinth), touches no root on the face, is shown as a pair and is not kept in the pushed head until the lead's word.
+
+### Dec 6, 1:53 AM MT: the four on `95340a18` (the risers' row): GREEN
+
+MEASURED alone on this machine, nothing beside it, 1:19:33 to 1:53:09 AM MT, Dec 6, on `95340a188b7d82795a6da56e073db0e15ef802d7` with a clean tree: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,266 passed, 1 expected fail, 2 skipped; 1,957 s); `npm run determinism` 0 (9 draws in 4 fresh browser processes, every frame the same bytes). That head holds `main` at `2b734d85`; since then `main` moved to `52f959d3` in `kit/PROGRESS.md` and `kit/CLOCK.json` alone (MEASURED by git), merged in after it. The commits after `95340a18` are text alone and were not run by the four.
