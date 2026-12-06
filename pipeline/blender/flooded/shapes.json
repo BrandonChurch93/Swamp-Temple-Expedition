@@ -552,7 +552,9 @@
     "wornM": 0.02,
     "wornScaleM": 0.14,
     "pitFrom01": 0.25,
-    "out": {"faceTurn01": 0.6, "faceTurnNote": "Take 23 (Dec 6, 2026; the page's still of take 22 beside S09, held near: `mine shows its profile, the nose at its far edge, where S09's face is turned three quarters to the viewer`): the face's own plane is turned, not only pushed along the wall: the side of the face away from the judged view stands farther out by this share at the head's edge, the near side less (`turn01` gives the way); `M` 0.31 to 0.232, so that the far side, which now stands out the farthest, keeps under `leavesM`. NOT YET BAKED when written.", 
+    "out": {
+     "faceTurn01": 0.6,
+     "faceTurnNote": "Take 23 (Dec 6, 2026; the page's still of take 22 beside S09, held near: `mine shows its profile, the nose at its far edge, where S09's face is turned three quarters to the viewer`): the face's own plane is turned, not only pushed along the wall: the side of the face away from the judged view stands farther out by this share at the head's edge, the near side less (`turn01` gives the way); `M` 0.31 to 0.232, so that the far side, which now stands out the farthest, keeps under `leavesM`. NOT YET BAKED when written.",
      "M": 0.232,
      "riseM": 0.12,
      "note": "Take 5 (the lead's note n2930, point 3): the near head stands out of its 0.35 m box toward the room, as S09's heads stand out of the wall as whole heads: its face comes forward by `M` at its brow and crown, by eye beside S09, and its sides fall back to the wall (`full01`: how soon inside the outline the whole of `M` is reached). It leaves its box only over the walker: nothing of it below `units.flooded.build.leavesOverEyeM` over his eye (world/layout.json: `eye_height_m` over the area's `floor_y`) stands out of the box, so the ledge keeps its clear width (`ledge.clear_past_right_wall_heads_m`) at every height a walker has. From there up it leans out over `riseM`.",
@@ -580,7 +582,8 @@
       "roughSides": 8
      }
     ],
-    "take22Note": "Take 22 (Dec 5, 2026; the lead's note n3045; the working look of take 21 beside S09: `the near head is long, narrow and flat faced on a long thin neck where S09's is a broad round head on a short thick neck`): broader (`wide01` 0.66 to 0.76, the ears with it at `earAt01` 0.82; `turnBackM` 0.09 keeps its edge in its box along the wall), its skull rounder (`dome01` 0.6), brow, eye hollows and lips cut deeper (`brow01` 0.2, `socket01` 0.24, `lips01` 0.18), `nose01` 0.34, so that the nose's tip is not cut off flat at the box's depth over the higher skull. The first working look of these numbers showed the old fault still: its mouth and chin lay flat in the box and its brow leaned out over them like a visor, because only what is `leavesOverEyeM` over the walker's eye may leave the box, and the neck stood under it as a tall foot. So the head is shorter (`tall01` 0.8 to 0.62: 0.744 m, its chin 0.006 m over that height), the whole of it stands out as one round head (`out.riseM` 0.55 to 0.12, `out.M` 0.4 to 0.31: 0.295 m out of its box, MEASURED from both sets, within the 0.301 m of `units.flooded.build.leavesM`), and its neck is a short thick stump under the chin, inside the box (`ends[0]`: `longM` 0.14, `bevelM` 0.04, `rM` 0.2, `in01` 0.78, `end01` 0.95). By eye in a working look in the modelling program beside S09, unmarked.", "take21Note": "Take 21 (the working look of take 20 beside S09: `the neck stands under the chin as a cup, wider at its rim than the jaw over it`): the neck is narrower where it meets the head and goes farther up into it (`rM` 0.17 to 0.15, `in01` 0.85 to 0.7, `overM` 0.14 to 0.24) and broadens more to its foot (`end01` 1.18 to 1.35, `bevelM` 0.14 to 0.18). `keepIn`: what of the stump would lie behind the wall's face is laid flat on that face, so that nothing of it is out of its thing's box under the walker's eye: take 20's first bake stood 0.2 m into the wall there, and the room's own test caught it (red). By eye in a working look in the modelling program beside S09, unmarked.",
+    "take22Note": "Take 22 (Dec 5, 2026; the lead's note n3045; the working look of take 21 beside S09: `the near head is long, narrow and flat faced on a long thin neck where S09's is a broad round head on a short thick neck`): broader (`wide01` 0.66 to 0.76, the ears with it at `earAt01` 0.82; `turnBackM` 0.09 keeps its edge in its box along the wall), its skull rounder (`dome01` 0.6), brow, eye hollows and lips cut deeper (`brow01` 0.2, `socket01` 0.24, `lips01` 0.18), `nose01` 0.34, so that the nose's tip is not cut off flat at the box's depth over the higher skull. The first working look of these numbers showed the old fault still: its mouth and chin lay flat in the box and its brow leaned out over them like a visor, because only what is `leavesOverEyeM` over the walker's eye may leave the box, and the neck stood under it as a tall foot. So the head is shorter (`tall01` 0.8 to 0.62: 0.744 m, its chin 0.006 m over that height), the whole of it stands out as one round head (`out.riseM` 0.55 to 0.12, `out.M` 0.4 to 0.31: 0.295 m out of its box, MEASURED from both sets, within the 0.301 m of `units.flooded.build.leavesM`), and its neck is a short thick stump under the chin, inside the box (`ends[0]`: `longM` 0.14, `bevelM` 0.04, `rM` 0.2, `in01` 0.78, `end01` 0.95). By eye in a working look in the modelling program beside S09, unmarked.",
+    "take21Note": "Take 21 (the working look of take 20 beside S09: `the neck stands under the chin as a cup, wider at its rim than the jaw over it`): the neck is narrower where it meets the head and goes farther up into it (`rM` 0.17 to 0.15, `in01` 0.85 to 0.7, `overM` 0.14 to 0.24) and broadens more to its foot (`end01` 1.18 to 1.35, `bevelM` 0.14 to 0.18). `keepIn`: what of the stump would lie behind the wall's face is laid flat on that face, so that nothing of it is out of its thing's box under the walker's eye: take 20's first bake stood 0.2 m into the wall there, and the room's own test caught it (red). By eye in a working look in the modelling program beside S09, unmarked.",
     "take20Note": "Take 20 (Dec 5, 2026; the lead's note n3045: the worst fault of my part beside its picture; the page's still of take 17 beside S09: `the near head of the right wall is a broad mask seen side on, where S09's is a whole head turned to the viewer, with a neck`): narrower (`wide01` 0.8 to 0.66, the ears with it), turned farther along its wall toward the judged view (`turn01` 0.25 to 0.6, `turnBackM` 0.01 to 0.12, so that it keeps to its box along the wall), shorter in its box and at its upper end (`tall01`, `up01`), and under its chin a neck: a round stump about the wall's own face, standing `rM` out under the chin and behind it, down to the box's lower end (`ends`, the toppled head's own key; `alongM` sets it under the turned chin). All of it under `units.flooded.build.leavesOverEyeM` over the walker's eye keeps inside the box, as before; no way is made narrower. By eye in a working look in the modelling program beside S09, unmarked.",
     "take15Note": "Take 15 (Dec 5, 2026; gap 1 of take 14's line beside S09: `the near head of the right wall reads as a hood`): `out.riseM` 0.3 to 0.55: it leans out more gently from `leavesOverEyeM` over the walker's eye up, so that the face slants forward as a bowed head's does and the brow no longer hangs over it as a step. Nothing of it stands out of its box lower than before. By eye beside S09, unmarked: in the working look from S09's place the face reads again, brow, eye, nose and lips; it stands out less far at its crown.",
     "cracks": {
@@ -650,7 +653,8 @@
      "grooveWide": 0.18,
      "note": "Take 9 (the lead's note n3010, point 5: `the ring heads' eyes`): the far head of the right wall carries a ring too, so its eyes are open as the pool's ring head has them (T-I): ball, ring, pupil and one raised rim. Shares of its own face; its cells are 0.014 m so that ring and pupil hold their line. The three heads of the back wall stay stopped and are not touched."
     },
-    "take22Note": "Take 22 (Dec 5, 2026; the working look of take 21 beside S09: `the far one is a thin face in profile`): its skull rounder (`dome01` 0.52 to 0.6; `nose01` 0.34, so that the nose's tip is not cut off flat). It keeps to its box. By eye in a working look in the modelling program beside S09, unmarked. It still reads as a thin face in profile from S09's own place: a head 0.35 m deep on a wall seen along that wall.", "turn01": 0.5,
+    "take22Note": "Take 22 (Dec 5, 2026; the working look of take 21 beside S09: `the far one is a thin face in profile`): its skull rounder (`dome01` 0.52 to 0.6; `nose01` 0.34, so that the nose's tip is not cut off flat). It keeps to its box. By eye in a working look in the modelling program beside S09, unmarked. It still reads as a thin face in profile from S09's own place: a head 0.35 m deep on a wall seen along that wall.",
+    "turn01": 0.5,
     "take14Note": "Take 14 (Dec 5, 2026, the lead's note n3043: the right wall's heads; gap of the still of take 9 beside S09: `dark masses with no face to read`): the brow, the eyes' hollows, the nose, the lips and the mouth each stand or sink by a larger share of the depth, over a lower dome; `turn01`: the face is turned along its wall toward the room's way in, where the judged view stands: a point goes along the wall by this share of how far it stands out (the far head less, since its ring is a solid of the layout and stays where it hangs). `turnBackM`: the whole head stands that far back the other way along the wall, so that it keeps to its box. The build's own starting numbers, by eye beside S09, unmarked.",
     "turnBackM": 0.08,
     "take20Note": "Take 20: as the near head: narrower (`wide01` 0.76 to 0.64, the ears with it) and turned farther along its wall toward the judged view (`turn01` 0.2 to 0.5, `turnBackM` 0.01 to 0.08). It keeps to its box (the lead's note n2940: width 0.9 m). By eye in a working look in the modelling program beside S09, unmarked.",
@@ -692,7 +696,32 @@
     "wet01": 1.0,
     "lips01": 0.17,
     "chin01": 0.2,
-    "weeds": {"material": "Fern", "seed": 5, "tufts": 34, "roughTufts": 8, "blades": [7, 12], "cuts": 4, "roughCuts": 2, "wideM": [0.004, 0.008], "longM": [0.12, 0.36], "leanM": 0.09, "spreadM": 0.05, "rimM": 0.2, "front01": 0.7, "note": "Take 22 (Dec 5, 2026; the lead's note n3045; the working look of take 21 from S10's own place beside S10: `the fallen heads lie on bare stone where S10's lie in tufts of water weed`): dressing, no thing of the layout: `tufts` tufts of water weed on the pool's floor round the head, `front01` of them before its face and the others at its crown's end or its neck's, each within `rimM` of the edge of the head's own box and inside it, of `blades` thin blades (`wideM` at the foot, `longM` long) that stand up from the floor and bend over by up to `leanM`; in the look's `fern` (green blades, darker at the foot: the builder's choice among the look's surfaces). One optional key of the bake's code. The first working look had them thin and short beside S10's; more tufts of more and longer blades since. By eye in a working look in the modelling program beside S10, unmarked."}, "thing": "Sunken head, toppled, wrapped in roots",
+    "weeds": {
+     "material": "Fern",
+     "seed": 5,
+     "tufts": 34,
+     "roughTufts": 8,
+     "blades": [
+      7,
+      12
+     ],
+     "cuts": 4,
+     "roughCuts": 2,
+     "wideM": [
+      0.004,
+      0.008
+     ],
+     "longM": [
+      0.12,
+      0.36
+     ],
+     "leanM": 0.09,
+     "spreadM": 0.05,
+     "rimM": 0.2,
+     "front01": 0.7,
+     "note": "Take 22 (Dec 5, 2026; the lead's note n3045; the working look of take 21 from S10's own place beside S10: `the fallen heads lie on bare stone where S10's lie in tufts of water weed`): dressing, no thing of the layout: `tufts` tufts of water weed on the pool's floor round the head, `front01` of them before its face and the others at its crown's end or its neck's, each within `rimM` of the edge of the head's own box and inside it, of `blades` thin blades (`wideM` at the foot, `longM` long) that stand up from the floor and bend over by up to `leanM`; in the look's `fern` (green blades, darker at the foot: the builder's choice among the look's surfaces). One optional key of the bake's code. The first working look had them thin and short beside S10's; more tufts of more and longer blades since. By eye in a working look in the modelling program beside S10, unmarked."
+    },
+    "thing": "Sunken head, toppled, wrapped in roots",
     "lies": "side",
     "tall01": 0.7,
     "note": "A fallen head on the pool's floor (the inventory: green algae-covered stone). Take 5 (the lead's note n2930, point 5): on its side, as S10 has it: its face looks along the pool's floor toward the near end (+z), its crown along the box's long way, a whole head with `back01` of its depth behind the face's plane. The roots that wrap it (`wraps`) come up from the floor, over its face and to its upper side.",
@@ -733,7 +762,10 @@
        -0.6,
        0.05
       ],
-      "crossThickM": [0.008, 0.016],
+      "crossThickM": [
+       0.008,
+       0.016
+      ],
       "take22Note": "Take 22 (Dec 5, 2026; the working look of take 21 from S10's own place beside S10: `under a tangle of thick roots, its face not to be read`): fewer and thinner roots over it (`count` 6 to 4; the wraps' `thickM` [0.016, 0.04] to [0.012, 0.028], `crossThickM` [0.01, 0.022] to [0.008, 0.016]). By eye in a working look in the modelling program beside S10, unmarked; its face is still hard to read under them.",
       "hold01": 0.15,
       "in01": 0.92,
@@ -849,7 +881,33 @@
     "wet01": 1.0,
     "lips01": 0.08,
     "chin01": 0.16,
-    "weeds": {"material": "Fern", "seed": 9, "tufts": 20, "roughTufts": 5, "blades": [5, 9], "cuts": 4, "roughCuts": 2, "wideM": [0.004, 0.008], "longM": [0.1, 0.3], "leanM": 0.09, "spreadM": 0.05, "rimM": 0.2, "front01": 0.7, "note": "Take 22 (Dec 5, 2026; the lead's note n3045; the working look of take 21 from S10's own place beside S10: `the fallen heads lie on bare stone where S10's lie in tufts of water weed`): dressing, no thing of the layout: `tufts` tufts of water weed on the pool's floor round the head, `front01` of them before its face and the others at its crown's end or its neck's, each within `rimM` of the edge of the head's own box and inside it, of `blades` thin blades (`wideM` at the foot, `longM` long) that stand up from the floor and bend over by up to `leanM`; in the look's `fern` (green blades, darker at the foot: the builder's choice among the look's surfaces). One optional key of the bake's code. The first working look had them thin and short beside S10's; more tufts of more and longer blades since. By eye in a working look in the modelling program beside S10, unmarked."}, "take22Note": "Take 22 (Dec 5, 2026; the working look of take 21 from S10's own place beside S10: `the pitted head, the nearest thing in S10, is a smooth lump of 1,712 triangles: its pits are narrower than its cells`): cells of 0.014 m in the full set (0.03 before), and wider pits (`pitScaleM` 0.022 to 0.045, `pitM` 0.03), toward the craters S10 has on it. By eye in a working look in the modelling program beside S10, unmarked; its ear still stands up from it as a round stub, and its face is not to be read in that look. Take 23: the ear lower (`ear01` 0.3 to 0.1). NOT YET BAKED when written.", "thing": "Sunken head, pitted, on its side",
+    "weeds": {
+     "material": "Fern",
+     "seed": 9,
+     "tufts": 20,
+     "roughTufts": 5,
+     "blades": [
+      5,
+      9
+     ],
+     "cuts": 4,
+     "roughCuts": 2,
+     "wideM": [
+      0.004,
+      0.008
+     ],
+     "longM": [
+      0.1,
+      0.3
+     ],
+     "leanM": 0.09,
+     "spreadM": 0.05,
+     "rimM": 0.2,
+     "front01": 0.7,
+     "note": "Take 22 (Dec 5, 2026; the lead's note n3045; the working look of take 21 from S10's own place beside S10: `the fallen heads lie on bare stone where S10's lie in tufts of water weed`): dressing, no thing of the layout: `tufts` tufts of water weed on the pool's floor round the head, `front01` of them before its face and the others at its crown's end or its neck's, each within `rimM` of the edge of the head's own box and inside it, of `blades` thin blades (`wideM` at the foot, `longM` long) that stand up from the floor and bend over by up to `leanM`; in the look's `fern` (green blades, darker at the foot: the builder's choice among the look's surfaces). One optional key of the bake's code. The first working look had them thin and short beside S10's; more tufts of more and longer blades since. By eye in a working look in the modelling program beside S10, unmarked."
+    },
+    "take22Note": "Take 22 (Dec 5, 2026; the working look of take 21 from S10's own place beside S10: `the pitted head, the nearest thing in S10, is a smooth lump of 1,712 triangles: its pits are narrower than its cells`): cells of 0.014 m in the full set (0.03 before), and wider pits (`pitScaleM` 0.022 to 0.045, `pitM` 0.03), toward the craters S10 has on it. By eye in a working look in the modelling program beside S10, unmarked; its ear still stands up from it as a round stub, and its face is not to be read in that look. Take 23: the ear lower (`ear01` 0.3 to 0.1). NOT YET BAKED when written.",
+    "thing": "Sunken head, pitted, on its side",
     "lies": "side",
     "crownSign": -1.0,
     "tall01": 0.66,
@@ -970,35 +1028,74 @@
     ],
     "material": "Wet wall block stone",
     "wideM": [
-     0.3,
-     0.19,
-     0.09
+     0.27,
+     0.2,
+     0.13,
+     0.06
     ],
     "proudM": [
-     0.05,
-     0.09,
+     0.04,
+     0.07,
+     0.1,
      0.13
     ],
     "inM": 0.02,
     "jambCuts01": [
-     0.36,
-     0.7
+     0.52
     ],
     "of": {
      "edgeM": [
-      0.012,
-      0.02
+      0.005,
+      0.009
      ],
      "leanM": 0.0,
-     "wearM": 0.012,
-     "chipShare01": 0.5,
+     "wearM": 0.006,
+     "chipShare01": 0.06,
      "brokenShare01": 0.0
     },
     "note": "Take 5 (the lead's note n2930, point 5; S09 shows a moulded frame about the doorway at the left): dressing, no thing of the layout. Two bands of worn blocks on each jamb and over the head of the doorway in the left wall: an outer band 0.24 wide and 0.06 proud of the wall's face, an inner one 0.1 wide and 0.11 proud. Each block is built into the file of the wall it lies on (the near part, the part beyond the doorway, the part above it), beside the opening and over it and never in it: the doorway keeps its width and height. Proud of the wall's box by less than `proudM`.",
-    "take6Note": "Take 6 (the lead's note n2940, point 5, the flooded room toward S09; gap 3 of the still of take 5: `two bands, without S09's deep moulded steps`): three bands now, 0.30, 0.19 and 0.09 wide and 0.05, 0.09 and 0.13 proud of the wall's face, each step under `proudM`; beside the opening and over it, never in it."
+    "take6Note": "Take 6 (the lead's note n2940, point 5, the flooded room toward S09; gap 3 of the still of take 5: `two bands, without S09's deep moulded steps`): three bands now, 0.30, 0.19 and 0.09 wide and 0.05, 0.09 and 0.13 proud of the wall's face, each step under `proudM`; beside the opening and over it, never in it.",
+    "take23Note": "Take 23 (Dec 6, 2026; the lead's note n3045; the page's still of take 22 beside S09, held near at the doorway: `my jambs are three broad boards cut in three, each piece notched at its ends and bitten at its corners, where S09's frame is one moulding of fine steps that runs unbroken up the jamb and over the head`): four bands in place of three, 0.27, 0.20, 0.13 and 0.06 wide and 0.04, 0.07, 0.10 and 0.13 proud of the wall's face (steps of 0.07 across and 0.03 deep; the proudest under `proudM`); each jamb's band in two stones in place of three (`jambCuts01` 0.52); their worn edges finer (`edgeM` 0.005 to 0.009, was 0.012 to 0.02), so that the joint between two stones is a hair line and the steps keep their arrises; less wear (`wearM` 0.006, was 0.012) and few knocked corners (`chipShare01` 0.06, was 0.5: a corner knocked off was as deep as a band is wide). Beside the opening and over it, never in it. NOT YET BAKED when written."
    }
   ],
-  "drops": [{"from": "Roof slabs, back left edge", "through": "Hole in the roof, back left", "seed": 17, "count": 16, "material": "Hanging root curtain", "across01": [0.04, 0.8], "along01": [0.1, 0.9], "thickM": [0.008, 0.022], "tipM": 0.003, "long01": [0.3, 0.92], "bendsPerM": [0.5, 1.6], "swingM": 0.14, "overM": 0.05, "sides": 5, "roughSides": 3, "cuts": 22, "roughCuts": 8, "note": "Take 22 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 21 beside S09: S09 has roots that hang through the hole in the roof into its ray; the room had none): dressing, no thing of the layout: `count` thin roots that start in the hole at the roof's upper face (`across01`, `along01`: shares of the hole's own box, toward the slab they are built into), hang free down into the room by `long01` of the way from there to the lowest height a thing may leave its box at (`units.flooded.build.leavesOverEyeM` over the walker's eye, and `overM` more), sway by up to `swingM` and thin out to `tipM`. In the look's `hanging-root-curtain` (its own words: paler and gold where a shaft catches them). They are built into the file of the roof slab beside the hole and leave its box: `units.flooded.build.leavesM` names that slab with what is measured from the baked files of both sets (1.417 m at most, the lowest point out of the box 2.284 m over the room's floor, where 2.05 m is asked). One optional key of the bake's code. By eye in a working look in the modelling program beside S09, unmarked."}], "hangs": [
+  "drops": [
+   {
+    "from": "Roof slabs, back left edge",
+    "through": "Hole in the roof, back left",
+    "seed": 17,
+    "count": 16,
+    "material": "Hanging root curtain",
+    "across01": [
+     0.04,
+     0.8
+    ],
+    "along01": [
+     0.1,
+     0.9
+    ],
+    "thickM": [
+     0.008,
+     0.022
+    ],
+    "tipM": 0.003,
+    "long01": [
+     0.3,
+     0.92
+    ],
+    "bendsPerM": [
+     0.5,
+     1.6
+    ],
+    "swingM": 0.14,
+    "overM": 0.05,
+    "sides": 5,
+    "roughSides": 3,
+    "cuts": 22,
+    "roughCuts": 8,
+    "note": "Take 22 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 21 beside S09: S09 has roots that hang through the hole in the roof into its ray; the room had none): dressing, no thing of the layout: `count` thin roots that start in the hole at the roof's upper face (`across01`, `along01`: shares of the hole's own box, toward the slab they are built into), hang free down into the room by `long01` of the way from there to the lowest height a thing may leave its box at (`units.flooded.build.leavesOverEyeM` over the walker's eye, and `overM` more), sway by up to `swingM` and thin out to `tipM`. In the look's `hanging-root-curtain` (its own words: paler and gold where a shaft catches them). They are built into the file of the roof slab beside the hole and leave its box: `units.flooded.build.leavesM` names that slab with what is measured from the baked files of both sets (1.417 m at most, the lowest point out of the box 2.284 m over the room's floor, where 2.05 m is asked). One optional key of the bake's code. By eye in a working look in the modelling program beside S09, unmarked."
+   }
+  ],
+  "hangs": [
    {
     "on": "Right wall",
     "seed": 31,
