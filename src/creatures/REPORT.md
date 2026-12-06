@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:01 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:11 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:11 AM MT, Dec 6: slip 149; trials 29 and 30 of the spider's body in scratch, trial 30 baked (`c3facfc9` on the bake branch) and under its check (the four have not run on this commit)
+
+- Slip 149: after a cut of my memory at about 1:08 AM MT I went on before the reread: a wait on the status file of a scratch still, one poll of it, and a read of three lines of a bake's log. No edit, no commit, no push, no mail, no picture opened, no bake, no test. The reread was done at 1:10 AM MT; no note later than n3045 lies there.
+- Trial 29 (scratch; the bake's working numbers alone): the legs stouter (`legs.radiusThick` 2.2 for 1.8) with more and longer guard hairs (`guardShare01` 0.28 for 0.2, `guardTimes` 2.0 for 1.6). STATED by my own eye at tick 520 beside S08, unmarked: the raised legs read thick and furred from the walker's eyes, nearer S08; the long hairs at the rim are hardly seen as a rim of light; the body still small among its legs.
+- Trial 30 (trial 29 with a broader body): `carapace.halfWide01` 0.38 for 0.3 and `topTall01` 0.42 for 0.36; `abdomen.halfWide01` 0.42 for 0.33 and `bottomTall01` 0.44 for 0.38. MEASURED by the build: the body spans x -0.504 to +0.504 m, inside the solid's 1.2 m; `spider.glb` 9,147,488 bytes packed (under 10,000,000), 117,687 points, 94,520 triangles, 27,936 hairs; the thinner file 2,747,296 bytes, 37,231 points, 34,178 triangles, 7,822 hairs. STATED by my own eye at tick 520 beside S08, unmarked: the body reads heavier among its legs, nearer S08 than trial 29; it still lies low and even with the floor where S08's is carried high and tilted up toward the walker, and S08's hairs stand off lit at the rim.
+- Taken as the eighth take, on my own recommendation (n3045, point 2), as a commit of its own that one revert takes back: the bake branch stands at `c3facfc9`. The files are laid in my tree, not committed: they are pushed only if the check stands on both trees (tsc clean, the near tests green, my tree 38,790 ticks with sum 6d846f9f, the batch's tree 39,238 ticks with sum 1a2f0e80, the performer's whole test green). A body's file alone: the take reads the rig, not the file.
+- Next: that push with its measure; then the four alone on the new tip; then the second pair's arches taller, the rim of long hairs, and the alligator's brow and creases beside T-F.
 ## 1:01 AM MT, Dec 6: the second raised pair as arches beside the head (`70cd4602`, a drawing alone); slip 148 (the four have not run on this commit)
 
 - Slip 148: after a cut of my memory at about 12:48 AM MT I went on before the reread: I set my scratch tree to the pushed tip, read lines of my rig, ran one probe of three trial places in scratch, started one scratch still and wrote one line of my state. No edit in the tree of my branch, no commit, no push, no mail, no picture opened, no bake, no four. The reread was done at 12:50 AM MT; no note later than n3045 lies there.
