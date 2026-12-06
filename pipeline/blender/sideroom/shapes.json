@@ -451,7 +451,9 @@
      "r": 0.04,
      "h": 0.112,
      "lidOpenDeg": 55,
-     "material": "Lantern tin"
+     "material": "Lantern tin",
+     "ribs": 9,
+     "ribM": 0.0022
     },
     {
      "at": [
@@ -461,7 +463,9 @@
      "r": 0.043,
      "h": 0.118,
      "lidOpenDeg": 0,
-     "material": "Rusted tin"
+     "material": "Rusted tin",
+     "ribs": 9,
+     "ribM": 0.0022
     }
    ],
    "mug": {
@@ -486,7 +490,8 @@
     "h": 0.046,
     "sides": 8,
     "material": "Candle wax"
-   }
+   },
+   "take23Note": "Take 23 (Dec 5, 2026; S11's cans beside the still of take 21: `the cans are plain pipes, where S11's have rings pressed into their walls`): `ribs` rings, each `ribM` deep, between the two rims of each can and of the fallen one (`things.dressing.can`); the smaller set keeps the plain wall. One optional key of the bake's code. NOT YET BAKED when written."
   },
   "journal": {
    "thing": "Journal on the raised slab",
@@ -1269,7 +1274,9 @@
     "material": "Rusted tin",
     "sides": 16,
     "roughSides": 8,
-    "note": "The fallen can (S11 has it at the front right, on the floor before the jamb): a rusted can on its side on the slab beside the standing tins, right of the journal. Bent in from the picture's place: at the front right the layout has the walker's way through the opening, and nothing is set within 0.3 m of it (the lead's note n2700; `no way made narrower`, n2930 point 5)."
+    "note": "The fallen can (S11 has it at the front right, on the floor before the jamb): a rusted can on its side on the slab beside the standing tins, right of the journal. Bent in from the picture's place: at the front right the layout has the walker's way through the opening, and nothing is set within 0.3 m of it (the lead's note n2700; `no way made narrower`, n2930 point 5).",
+    "ribs": 9,
+    "ribM": 0.0022
    },
    "fungi": [
     {
@@ -1280,39 +1287,52 @@
      "out01": 0.65,
      "shelves": [
       [
-       0.34,
-       0.1,
-       0.23,
-       0.08
+       0.37,
+       0.085,
+       0.2,
+       0.07
       ],
       [
-       0.315,
-       0.155,
-       0.196,
-       0.072
-      ],
-      [
-       0.35,
-       0.205,
-       0.218,
-       0.072
-      ],
-      [
-       0.33,
-       0.255,
-       0.161,
-       0.064
-      ],
-      [
-       0.352,
        0.3,
        0.115,
-       0.048
+       0.17,
+       0.065
+      ],
+      [
+       0.345,
+       0.15,
+       0.15,
+       0.06
+      ],
+      [
+       0.4,
+       0.175,
+       0.12,
+       0.05
+      ],
+      [
+       0.31,
+       0.205,
+       0.16,
+       0.06
+      ],
+      [
+       0.355,
+       0.245,
+       0.19,
+       0.065
+      ],
+      [
+       0.325,
+       0.275,
+       0.11,
+       0.045
       ]
      ],
      "note": "The stack of bracket fungi on the back wall right of the middle, over the tins (S11): five shelves, each (along the wall and up it as shares of the wall's box, radius, thickness in metres).",
      "take11Note": "Take 11 (gap 3 of the still of take 9: `small brown shelves, the stack thinner and higher than S11's`): broader shelves, the stack on the back wall closer together and lower. Each stands out of its wall by its radius times `out01`, under `proudM`.",
-     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): each shelf thicker (1.6 times) and a little broader (1.15 times), so that a stack reads as S11's heavy brackets. By eye."
+     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): each shelf thicker (1.6 times) and a little broader (1.15 times), so that a stack reads as S11's heavy brackets. By eye.",
+     "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the fungi on the back wall are five plates one over another like a ladder, where S11's are a cluster of shelves set left and right of one another`): seven shelves, each set to one side of the one under it, of unlike breadth, the stack lower. Numbers only; none broader than before. NOT YET BAKED when written."
     },
     {
      "on": "Cell wall, left of the camera",

@@ -101,13 +101,16 @@ def things():
 
     K = T['tins']; s = solids[K['thing']]; lo, hi = box_of(s); n = K['roughSides'] if rough else K['sides']; up = (0.0, 1.0, 0.0)
     foot = lambda at: (lo[0] + at[0] * s['size'][0], lo[1], lo[2] + at[1] * s['size'][2])
+    def ribbed(t0, t1, r, c):   # take 23 (S11): a can's wall is no plain pipe: rings are pressed into it between its two rims
+        nr = 0 if rough else c.get('ribs', 0); st = (t1 - t0) / max(1, nr)
+        return [q for i in range(nr) for q in ((t0 + st * (i + 0.25), r), (t0 + st * (i + 0.5), r - c['ribM']), (t0 + st * (i + 0.75), r))]
     for c in K['cans']:
         sh = shape(part(s), slug(c['material'])); p = foot(c['at']); r, h = c['r'], c['h']
         if c['lidOpenDeg']:   # an opened can: its wall, its rim, the wall inside down to its floor, and the lid bent up on the side away from the passage
-            lathe(sh, p, up, [(0.0, r), (h, r), (h, r - 0.0015), (0.012, r - 0.0015), (0.012, 0.0)], n, closed=False)
+            lathe(sh, p, up, [(0.0, r)] + ribbed(0.01, h - 0.01, r, c) + [(h, r), (h, r - 0.0015), (0.012, r - 0.0015), (0.012, 0.0)], n, closed=False)
             t = math.radians(c['lidOpenDeg']); hinge = (p[0] - r, p[1] + h, p[2]); mid = (hinge[0] + math.cos(t) * (r - 0.002), hinge[1] + math.sin(t) * (r - 0.002), hinge[2])
             disc(sh, mid, (-math.sin(t), math.cos(t), 0.0), (0.0, 0.0, 1.0), r - 0.002, n)
-        else: lathe(sh, p, up, [(0.0, r), (0.004, r + 0.0015), (0.008, r), (h - 0.008, r), (h - 0.004, r + 0.0015), (h, r), (h, r - 0.003), (h - 0.003, r - 0.004), (h - 0.003, 0.0)], n, closed=False)
+        else: lathe(sh, p, up, [(0.0, r), (0.004, r + 0.0015), (0.008, r)] + ribbed(0.014, h - 0.014, r, c) + [(h - 0.008, r), (h - 0.004, r + 0.0015), (h, r), (h, r - 0.003), (h - 0.003, r - 0.004), (h - 0.003, 0.0)], n, closed=False)
     c = K['mug']; sh = shape(part(s), slug(c['material'])); p = foot(c['at']); r, h, wl = c['r'], c['h'], c['wallM']
     lathe(sh, p, up, [(0.0, r - 0.003), (0.004, r), (h - 0.003, r), (h, r + 0.002), (h, r - wl), (0.008, r - wl), (0.008, 0.0)], n, closed=False)
     arc = [(p[0], p[1] + h * 0.5 + math.sin(f) * h * 0.3, p[2] + r - 0.003 + math.cos(f) * c['handleOutM']) for f in [math.radians(-100 + 200 * i / 8) for i in range(9)]]
@@ -441,7 +444,7 @@ def things():
             if r > SL['brimFromM']: k_ = (r - SL['brimFromM']) / max(1e-9, rmax - SL['brimFromM']); t += SL['brimWaveM'] * k_ * (0.5 + 0.5 * math.sin(2.0 * ang + SL['phase'])) + SL['brimCurlM'] * k_ * k_ * abs(math.sin(ang))
             hat_sh.v[i_] = tuple(hat_at[k] + t * hd[k] + ru * hu[k] + rw * hw[k] for k in range(3))
     K = D['can']; s = solids[K['on']]; c = at_of(s, K['at01']); r = K['r']
-    lathe(shape(part(s), slug(K['material'])), (c[0], c[1] + r, c[2]), tuple(K['along']), [(0.0, r), (0.004, r + 0.0015), (0.008, r), (K['h'] - 0.004, r), (K['h'], r + 0.0015), (K['h'], r - 0.003), (0.012, r - 0.003), (0.012, 0.0)], K['roughSides'] if rough else K['sides'], closed=False)
+    lathe(shape(part(s), slug(K['material'])), (c[0], c[1] + r, c[2]), tuple(K['along']), [(0.0, r), (0.004, r + 0.0015), (0.008, r)] + ribbed(0.014, K['h'] - 0.012, r, K) + [(K['h'] - 0.004, r), (K['h'], r + 0.0015), (K['h'], r - 0.003), (0.012, r - 0.003), (0.012, 0.0)], K['roughSides'] if rough else K['sides'], closed=False)
     made = 0
     for K in D['fungi']:   # bracket fungi: shelves that stand out of a wall's face, each a half round, domed above and hollow below, thinner toward its rim
         s = solids[K['on']]; lo, hi = box_of(s); ax = min((0, 2), key=lambda a: s['size'][a]); al = 2 - ax; sgn = 1.0 if G['MID'][ax] > s['centre'][ax] else -1.0; face = hi[ax] if sgn > 0 else lo[ax]
