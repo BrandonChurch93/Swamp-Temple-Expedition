@@ -182,8 +182,8 @@
     "ripple-ring-carved-stone"
    ],
    "triangles": 1670,
-   "bytes": 90884,
-   "sha256": "db14459e056910e3f1062a3ee4a6ea5d55fff8549f99ddd01fadfc4e0e92cd7f"
+   "bytes": 90768,
+   "sha256": "c8f1a97ff18ed51d0ed52ed78465516b4a1f3e919b207db5de1075c0eb1b049c"
   },
   {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
@@ -211,9 +211,9 @@
    "materials": [
     "fern"
    ],
-   "triangles": 9744,
-   "bytes": 1697064,
-   "sha256": "4f3aa84061e97915ece186fda9ba5d5d4fedfef3046336fc301d390bf5bee3e1"
+   "triangles": 10224,
+   "bytes": 1780584,
+   "sha256": "3452ce23765596af995a9d1dd226dc4cc101b81e49665187e0b3a9915fc2af18"
   },
   {
    "part": "heart.fluted-pier-near-left",
@@ -1319,7 +1319,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 178966,
+ "triangles": 179446,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1368,14 +1368,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -1.2551,
+    -1.2801,
     -1.02,
-    -44.238
+    -44.2407
    ],
    "max": [
-    -0.2312,
-    -0.2685,
-    -43.1627
+    -0.2372,
+    -0.2529,
+    -43.1565
    ]
   },
   {
@@ -1451,8 +1451,8 @@
    "feet": []
   },
   "ferns": {
-   "ferns": 25,
-   "fronds": 241,
+   "ferns": 26,
+   "fronds": 253,
    "notMade": 2,
    "feet": [
     [
@@ -1552,8 +1552,12 @@
      -43.481
     ],
     [
-     -0.802,
+     -0.822,
      -42.8
+    ],
+    [
+     -1.264,
+     -42.956
     ]
    ]
   },
@@ -1615,14 +1619,14 @@
    "rings": 5,
    "points": 841,
    "min": [
-    -1.255,
+    -1.28,
     -1.02,
-    -44.238
+    -44.241
    ],
    "max": [
-    -0.231,
-    -0.268,
-    -43.163
+    -0.237,
+    -0.253,
+    -43.157
    ]
   },
   "tree": {
