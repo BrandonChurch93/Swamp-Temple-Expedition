@@ -97,6 +97,11 @@ def things():
     for k in range(K['wires']):
         a = 2 * math.pi * (k + 0.5) / K['wires']; e = tuple(math.cos(a) * u[i] + math.sin(a) * w[i] for i in range(3))
         tube(tin, [along(along(at, d, lerp_t), e, out * rr) for lerp_t, rr in ((t0, 0.86), ((t0 * 2 + t1) / 3, 1.0), ((t0 + t1 * 2) / 3, 1.0), (t1, 0.82))], K['wireR01'] * R, 4 if rough else 6)
+    if 'frame' in K:   # take 25 (S11): a storm lantern's two side tubes from the tank round the glass into the chimney, and its wire handle fallen over the glass
+        Fk = K['frame']; ac = [0.0, 0.0, 0.0]; ac[2 - long] = 1.0; half = s['size'][2 - long] / 2; m = 4 if rough else Fk['sides']
+        P = lambda t, a, h: along(along(along(at, d, t * L), ac, a * half), (0.0, 1.0, 0.0), h * R)
+        for sg in (-1, 1): tube(tin, [P(t, sg * a, 0.0) for t, a in Fk['path']], Fk['r01'] * R, m)
+        tube(tin, [P(t, a, h) for t, a, h in Fk['handle']] + [P(t, -a, h) for t, a, h in reversed(Fk['handle'][:-1])], Fk['handleR01'] * R, m)
     facts['lantern'] = {'lengthM': round(L, 3), 'sides': n}
 
     K = T['tins']; s = solids[K['thing']]; lo, hi = box_of(s); n = K['roughSides'] if rough else K['sides']; up = (0.0, 1.0, 0.0)

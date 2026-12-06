@@ -437,6 +437,8 @@
    "wires": 4,
    "wireR01": 0.035,
    "wireOut01": 0.47,
+   "frame": {"path": [[0.14, 0.6], [0.2, 0.84], [0.62, 0.84], [0.74, 0.78], [0.86, 0.45], [0.9, 0.22]], "r01": 0.05, "sides": 6, "handle": [[0.7, 0.84, 0.0], [0.62, 0.8, 0.22], [0.53, 0.55, 0.4], [0.48, 0.0, 0.45]], "handleR01": 0.022},
+   "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 23 beside S11: `the lantern is a plain drum where S11's is a storm lantern on its side`): `frame`: the two side tubes of a storm lantern, in the level plane through its middle line: `path` as (share of the length from the tank's end, share of the box's half width out from the middle line), from the tank's shoulder out round the glass and in to the chimney, `r01` their radius as a share of the box's height; `handle`: the wire handle fallen over the glass, half of it as (share of the length, share of the half width, height over the middle line as a share of the box's height), the other half its mirror, `handleR01` its radius. All inside the layout's box. NOT YET BAKED when written.",
    "note": "A hurricane lantern lying on its side, its length along the box's longest way: profiles as (share of the length, radius as a share of the box's height); the tank, the glass, the cap and chimney; guard wires from tank to cap."
   },
   "tins": {
