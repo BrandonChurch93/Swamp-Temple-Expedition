@@ -116,6 +116,8 @@ export interface LookNumbers {
     /** `coursesByName`: the courses of a wall of blocks, by the surface's name: `courseM`, the height of a course; `blockM`, the length of a block along it; `jointM`, how far the dark of a joint reaches from its middle; `jointMoss`, what a joint adds to the moss's field. A surface without a row has no courses. The joints are laid by the place in the world alone, never by the turning normal, so that carved stone wears them without a swirl. */
     /** `pitsByName`: the pits and pocks in a stone's face, by the surface's name: `pit01`, how much of the face's colour a pit's middle takes away; `pitM`, the size of the pits' field in metres; `pitDeepM`, how deep a pit's middle lies. A surface with no row has none. */
     pitsByName: Record<string, { pit01: number; pitM: number; pitDeepM: number }>;
+    /** `mossRunsByName`: the moss that runs down a wall where water seeps, by the surface's name: `run01`, how much a run adds to the moss's field (1 lays moss on a bare face); `runAcrossM`, a run's width in metres; `runDownM`, its length down the wall. A surface with no row has none. */
+    mossRunsByName: Record<string, { run01: number; runAcrossM: number; runDownM: number }>;
     coursesByName: Record<string, { courseM: number; blockM: number; jointM: number; jointMoss: number; wearM: number; wearDeepM: number; wearDark01: number; stain01: number; stainM: readonly [number, number] }>;
     /** One entry for each material name the look draws. */
     byName: Record<string, SurfaceNumbers>;
@@ -359,6 +361,17 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (pitDeepM < 0 || pitDeepM > pitM) throw new Error('`pitDeepM` of the look file (surfaces.pitsByName) is under 0 or deeper than the pits\' field is wide: a pit is a dent, not a shaft.');
     return { pit01, pitM, pitDeepM };
   };
+  const runs = surfaces.child('mossRunsByName');
+  for (const name of runs.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.mossRunsByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
+  const runRow = (r: Reader): { run01: number; runAcrossM: number; runDownM: number } => {
+    const run01 = r.number('run01');
+    const runAcrossM = r.number('runAcrossM');
+    const runDownM = r.number('runDownM');
+    if (run01 < 0 || run01 > 1) throw new Error('`run01` of the look file (surfaces.mossRunsByName) is not a share from 0 to 1.');
+    if (!(runAcrossM > 0)) throw new Error('`runAcrossM` of the look file (surfaces.mossRunsByName) is not over 0: a run has a width.');
+    if (runDownM < 2 * runAcrossM) throw new Error('`runDownM` of the look file (surfaces.mossRunsByName) is under twice `runAcrossM`: a run is longer down the wall than across it.');
+    return { run01, runAcrossM, runDownM };
+  };
   const courses = surfaces.child('coursesByName');
   for (const name of courses.names()) {
     if (!byName.names().includes(name)) throw new Error(`\`surfaces.coursesByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
@@ -499,6 +512,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       coatByName: Object.fromEntries(coats.names().map((name) => [name, coatRow(coats.child(name))])),
       coursesByName: Object.fromEntries(courses.names().map((name) => [name, courseRow(courses.child(name))])),
       pitsByName: Object.fromEntries(pits.names().map((name) => [name, pitRow(pits.child(name))])),
+      mossRunsByName: Object.fromEntries(runs.names().map((name) => [name, runRow(runs.child(name))])),
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
     },
   };
