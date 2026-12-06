@@ -456,7 +456,7 @@
    "fineScaleM": 0.07,
    "note": "Take 24 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 23 beside S09: `the side walls are flat clean blocks, all of one tone, where no two of S09's stones are of one tone and each is mottled`): every laid stone carries the maker's tone, one number a point beside the look's masks (`_TONE`; src/world/surfaces.ts, `toneOf`: 1 leaves the surface's colour as it is, less darkens it, more makes it paler; the look multiplies it onto its sheet, as it does for the alligator's hide by the lead's ruling of Dec 3, 2026, 4:52 PM MT). A stone's own tone lies between the two numbers of `block`, by its place alone; over its faces it is mottled by `M` in patches of `scaleM` and by `fine` in specks of `fineScaleM`. It evens out to 1: the room is neither lighter nor darker by it, and the look's colour stays the look's. No shape changes by it. MEASURED from the baked set: on the left wall's near part the tone runs from 0.609 to 1.443, 0.984 on the mean. A grey working look does not show it; the page's still does."
   },
-  "faceNormals": 90,
+  "faceNormals": 50,
   "faceNormalsNote": "Take 25 (Dec 6, 2026): as the side room's take 29 (pipeline/blender/sideroom/shapes.json, `stone.faceNormalsNote`): a laid stone's corners take the way their largest faces look, so that a flat face is shaded flat up to its worn edge. No point moves and no triangle is added."
  },
  "fullTier": "film",

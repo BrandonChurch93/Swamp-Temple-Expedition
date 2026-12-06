@@ -1633,7 +1633,7 @@ def to_blender():
             if mat not in mats: mats[mat] = bpy.data.materials.new(mat)
             me.materials.append(mats[mat]); me.update()
             ob = bpy.data.objects.new(f"{nd['node']}:{mat}" if nd else f'{part}:{mat}', me); ob['part'] = of
-            if ST.get('faceNormals') and mat in {v['material'] for v in ST.values() if isinstance(v, dict) and 'material' in v}:   # take 29 of the side room: a laid stone's corners take the way their largest faces look (weighed by `faceNormals`), so that a flat face is shaded flat up to its worn edge and does not read as a pillow
+            if ST.get('faceNormals') and slug(mat) in {slug(v['material']) for v in ST.values() if isinstance(v, dict) and 'material' in v}:   # take 29 of the side room: a laid stone's corners take the way their largest faces look (weighed by `faceNormals`), so that a flat face is shaded flat up to its worn edge and does not read as a pillow
                 wn = ob.modifiers.new('faces', 'WEIGHTED_NORMAL'); wn.mode = 'FACE_AREA'; wn.weight = ST['faceNormals']; wn.keep_sharp = False
             bpy.context.scene.collection.objects.link(ob); made.append(ob)
             if holder: ob.parent = holder
