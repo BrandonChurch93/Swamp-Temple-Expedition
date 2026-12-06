@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:18 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:30 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:30 PM MT, Dec 5: longer bones measured as a drawing alone; trial 23 seen; trial 25 in work (the four have not run on this commit)
+
+- MEASURED in scratch, nothing pushed of it: bones of 1.5 and 1.55 m with `kneeMinDegrees` 14 (no hang) do not move the performer's whole take. On this branch's tip `28688a12`: 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4`, as without them. On the batch's tree (`agent/tools-batch53` with this branch's earlier tip): 39,238 ticks, sum `1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005`, as without them; the performer's own whole test 90 green there, the four strikes at ticks 20,978 / 21,261 / 21,539 / 21,817 with the spider's eyes in his frame at 30 of 30 ticks each. So the two bones' lengths and the knee's least angle change the drawing alone: the take reads the feet and the body, not the knees.
+- Trial 23 seen beside S08 (scratch): with bones of 1.5 and 1.55 the standing knees stand over the body, but far out, each knee over its own foot, close to the walls; from the walker's eyes the legs fill the frame. Not taken as it is.
+- By the sum of the triangle, S08's arch (the knee up and nearer the body than the foot) wants the lower bone longer than the upper. Trial 25: bones of 1.25 and 1.55 m, `kneeMinDegrees` 10; the rig's test 32 green with them (with the hang, in scratch); by my sum the standing knee then stands 1.03 m out and 1.50 m up, the foot 1.40 m out. Its bake and its still beside S08 run now. A set of 1.2 and 1.5 with a least angle of 11 was red in one test of the rig (a value that is not a number); not taken.
+- If trial 25 reads nearer S08 I lay it as one commit of numbers and the body's file, after measuring the take with exactly those numbers on both trees, as for the stance.
 ## 10:18 PM MT, Dec 5: the reared stance's trial 2 laid (a drawing alone); longer bones in scratch (the four have not run on this commit)
 
 - Laid, as one commit that one revert takes back (`28688a12579d6d17e41aa65f6b755be8d0c06c77`, by note n3045, point 2, on my own recommendation): `creatures.spider.build.rearFeetM` [[1.45, 0.65, -1.6], [0.45, -0.58, -1.03]] (was [[0.95, 0.58, -1.39], [0.5, -0.41, -0.7]]) with its note. The first raised pair stands higher and wider, near straight; the second is arched ahead of the body with its knee up, as S08 has them.
