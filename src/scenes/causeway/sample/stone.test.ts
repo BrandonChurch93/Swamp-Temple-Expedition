@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { FLOAT, USHORT, modelFaults, pointCountFaults, readGlb, writeGlb, sheetFaults, standingFaults, stoneFaceFaults, stoneFaces, stoneFaults, stonesDue, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
+import { FLOAT, USHORT, modelFaults, pointCountFaults, readGlb, writeGlb, sheetFaults, standingFaults, stoneFaceFaults, stoneFaces, stoneFaults, stoneOwnFaults, stonesDue, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, stone, stoneKeys, stoneRecord, stoneSolids, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -227,6 +227,18 @@ describe('the stone floors and walls of the causeway: their places', () => {
     }
     expect(() => stone(sources, 'no such stone')).toThrow();
     expect(() => stoneRecord(sources, names[0], 'no such tier')).toThrow(/is not a tier/);
+  });
+
+  it('gives a kind numbers of its own only by the config\'s kinds and only in the place of numbers the data file has; told from a list one entry short, a name that is no number, and a number where a list stands', () => {
+    const own = numberOf<Record<string, unknown>[]>('stoneOwnEach');
+    expect(own.some((entry) => Object.keys(entry).length > 0)).toBe(true);
+    expect(stoneOwnFaults(data.numbers, kinds.kinds)).toEqual([]);
+    const withOwn = (entries: unknown): typeof data.numbers => ({ ...data.numbers, stoneOwnEach: { ...data.numbers.stoneOwnEach, v: entries } });
+    const at = own.findIndex((entry) => Object.keys(entry).length > 0);
+    const listed = Object.keys(own[at]).find((key) => Array.isArray(own[at][key]))!;
+    expect(has(stoneOwnFaults(withOwn(own.slice(1)), kinds.kinds), /entries; the config counts/)).toBe(true);
+    expect(has(stoneOwnFaults(withOwn(own.map((entry, i) => (i === at ? { ...entry, 'no such number': 1 } : entry))), kinds.kinds), /the data file has no such number/)).toBe(true);
+    expect(has(stoneOwnFaults(withOwn(own.map((entry, i) => (i === at ? { ...entry, [listed]: 1 } : entry))), kinds.kinds), /not of the common number's make/)).toBe(true);
   });
 
   it('hands in every stone floor and wall once, no two things at one place', () => {
