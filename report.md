@@ -1,22 +1,22 @@
 # report.md of scenes_near_builder
 
-Written Dec 5, 2026, 8:51 PM MT (clock read 20:50:43), whole, for the limit of 8:55 PM MT; added to at 8:57 PM MT (the heads, the green and red lines, ask g done, Next). The report before it: 7:15 PM MT, added to at 7:52 PM MT. The next whole report: 10:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
+Written Dec 5, 2026, 8:51 PM MT (clock read 20:50:43), whole, for the limit of 8:55 PM MT; added to at 8:57 PM MT (the heads, the green and red lines, ask g done, Next) and at 9:32 PM MT (`da652fd6` green and offered). The report before it: 7:15 PM MT, added to at 7:52 PM MT. The next whole report: 10:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
 ## Heads
 
 - `agent/scenes-near-logrun`: `da652fd6185f4e58308e88b81a9675f246021d76` (pushed 8:56 PM MT): `c9820948` (`6c60a46c`, then the log run's stone, take 6, `ecac2fe3`, then main `5f08191d`), then the tools' batch 52 (`40e96f70`) merged in with the far builder's two files of the gate (`8ab5d82a`; ask g), then main `93297527` (the kit's clock and progress alone).
-- `agent/scenes-near-bake`: `fbcc61f888d1b89de49fbcc063f80223a391e446` (pushed 8:44 PM MT). The one place for files that import `bpy`.
+- `agent/scenes-near-bake`: `70257ff35389dc85b7876fe964c67702c733ca19` (pushed 9:30 PM MT). The one place for files that import `bpy`.
 - `agent/scenes-near`: `ececbd23` (nothing is laid on it).
 - Two jobs at once at most (n3046): the tests of every four run with two workers.
 
 ## Green or red, and by which lines
 
-- `da652fd6`: neither yet. The four alone on it since 8:57:01 PM MT. Run before its commit: `npm run parts` 0; the gate's and the log run's tests with `tests/scenes`, 23 files, 121 of 121; `npx tsc --noEmit -p .` 0 (MEASURED).
+- `da652fd6`: GREEN. The four alone on it, 8:57:01 to 9:32:05 PM MT, each exit 0: `npm run build` 0; `npm test` 0 (233 files of 233, 2,495 tests passed, 1 expected fail, 2 skipped); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (MEASURED). It holds batch 52 (`40e96f70`) and main `93297527`. Run before its commit: `npm run parts` 0; the gate's and the log run's tests with `tests/scenes`, 23 files, 121 of 121; `npx tsc --noEmit -p .` 0 (MEASURED).
 - `c9820948`: GREEN. The four alone on it, 8:21:35 to 8:53:33 PM MT, each exit 0: `npm run build` 0; `npm test` 0 (228 files of 228, 2,411 tests passed, 1 expected fail, 2 skipped); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (MEASURED). It does not hold batch 52 and clashes with it (ask g), so it is not offered.
 - `6c60a46c` (main `d10436e5` merged; the gate's roots, take 8): GREEN by n3043 e, as the report before this one has it: the four alone 7:15:38 to 7:41:16 PM MT, build 0, tsc 0, determinism 0, test 1 with one file red of 228 (`tests/core/page.test.mjs`, 58 tests, each "Target page, context or browser has been closed"); that file alone 7:41:50 to 7:51:25 PM MT: 69 of 69 (MEASURED). Two lines that read against each other, both named: n2910 (a four whose one red is a closed browser is void) and n3043 e (a head whose red files pass alone is green, each such file named); I took the newer, n3043 e.
 - NOT green: `1369cc91` (its four VOID, the machine stopped answering), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: none (`6c60a46c` and `c9820948` clash with batch 52; `da652fd6` holds batch 52 with the clash settled, its four runs since 8:57:01 PM MT; this line names it once it is green)
+FOR THE BATCH: da652fd6185f4e58308e88b81a9675f246021d76 (`agent/scenes-near-logrun`; green by its four, 9:32 PM MT; it holds batch 52 with the clash of the gate's two files settled on the far builder's side, ask g; `6c60a46c` and `c9820948` are not offered: they clash with batch 52)
 
 ## Done since the last report (7:15 PM MT, added to at 7:52 PM MT)
 
@@ -40,7 +40,7 @@ FOR THE BATCH: none (`6c60a46c` and `c9820948` clash with batch 52; `da652fd6` h
 
 ## Next
 
-1. The four on `da652fd6` to its end; its red files alone; then the `FOR THE BATCH:` line.
+1. Done 9:32 PM MT: the four on `da652fd6`, green; the `FOR THE BATCH:` line names it.
 2. Ask g is done on my branch as recommended (`8ab5d82a`): batch 52 merged, the far builder's file and its row taken, `ASSETS.md` with both sides' lines and one on this, `parts/PARTS.json` by `npm run parts`.
 3. The log run's fungi and rootlets (take 7): bake, lay, beside the approved picture.
 4. A section for this work in `src/scenes/REPORT-near.md` (drafted, not laid yet).
