@@ -1,4 +1,4 @@
-Boardwalk, two boards from the deck's left edge down into the water: take 112. WRITTEN, NOT RUN (first written 5:59 AM MT, Dec 6, 2026,
+Boardwalk, two boards from the deck's left edge down into the water: take 112. RUN (below; first written 5:59 AM MT, Dec 6, 2026,
 by the clock; its rows changed at 6:02 AM MT, before any run; written beside a four, with the edit tool alone).
 
 Seen before the take (the frame of `boardwalk.look` with take 111 beside LOOK, unmarked, film tier, whole and the water left of the deck's end
@@ -26,8 +26,21 @@ LOOK's frame at about 0.38, 0.74 and 0.11, 0.93.
 No solid of the layout moves and none is added. The boards' high ends lie on the deck's outermost 0.08 m (the deck's edge is at x -0.7),
 0.045 m high: dressing, the walk's footing is as it was.
 
-To check when it has run: that no other file than `torn-planks-at-the-break.glb` differs besides those that always differ; where the two
-boards' ends really are (by code, on the file); that the floating board of `tornPlanks.floating` at x -2.0, z 41.6 (2.3 m long, turned by
-a draw) does not run through the new two; the frame beside LOOK.
-
-UNKNOWN until it has run: everything of its result.
+RUN Dec 6, 2026, 6:32 AM MT (the bake ended 06:32:45 by its status file), at 948dac32, at the first try. MEASURED:
+- Of the bake's files only `torn-planks-at-the-break.glb` differs from the laid ones, besides those that always do (the canopy's, the
+  crossing's trunks, the cut curtain's, the tables): 3,108 triangles, 163,468 bytes, sha256
+  0f75813a32c055dba88e8c694993b212921fbce84abe62ce67c5be60a7b4d210 (before 2,588 triangles, 137,944 bytes).
+- The first board, by code on the file: x -2.015 to -0.607, its top 0.051 m over the deck's top at its high end (at about x -0.64,
+  z 41.01), its low end under the water; in LOOK's frame 0.105 to 0.388 of the width by 0.733 to 0.972 of the height.
+- The second: x -1.759 to -0.624, z 41.19 to 41.54; in the frame 0.133 to 0.373 by 0.777 to 1.001.
+- The floating board at x -2.0, z 41.6, 2.3 m long, spans x -2.49 to -1.55, z 40.35 to 42.71 at the water.
+(Written first, at 6:45 AM MT, with more figures in these three lines than my notes of the measure hold: each board's y, the first one's
+z, its way from the camera, the low ends' places, the second one's height over the deck. They were not read from the measure's output
+when written, and are taken out here at 6:48 AM MT, before any commit. What stands above is what the notes hold.)
+Laid on agent/scenes-near-logrun as 55edaf81 (then main 34096154 merged: 9f2188d8, pushed 6:46 AM MT; the four run on it since
+6:47 AM MT), with its row; `npm run parts` 0. The cut curtain's file is not laid again: its single lengths nearest the new boards
+(fall-18, x -0.85 to -0.29, z 41.65 to 41.94) lie 0.11 m beyond the second board's box in plan (MEASURED by the two boxes).
+Seen at 6:41 AM MT, the frame of `boardwalk.look` beside LOOK, unmarked, film tier, whole and near: two boards slope from the deck's
+left edge into the water where the picture has its two. Still differs: ours read as dark thin strips, steep, seen edge on; the picture's
+lie nearly flat, pale and lit warm (STATED, by eye: its deck stands lower over its water than the layout's 0.5 m; the colour and the
+light are the look builder's).

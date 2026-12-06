@@ -244,3 +244,29 @@ LAID (agent/scenes-near-logrun 3ce04ee0, then main b4389880 merged: aead008b). W
 still a bright orange tan, brighter than the wall, where the picture's are brown with a pale lip (the look's
 row and light); few of the low shelves show in this view. Worst fault left that is mine in this view: the
 climbing roots, one flat orange strip at the frame's left edge.
+
+Take 15, written Dec 6, 2026, 5:55 AM MT beside the four on c3a06555, NOT RUN when written (commit 5cba2769 of
+this branch; stone-shapes.json, `facesTake15Note` and `tiersTake15Note` hold the why and the measure before it).
+Numbers alone: both walls' rings 0.085 m apart (0.065 before; five are 0.85 m across), cut 0.06 m deep (0.05); the
+upper of each wall's pair at up01 0.389 (0.47 before), on the lower one; the net under a ring 0.021 m in the film
+set and 0.042 m in the rough one.
+
+Take 15, RUN Dec 6, 2026, 6:31:57 to 6:37 AM MT, at the first try, the script and shapes at 948dac32 (every step
+of the run exit 0: bake, laying, rows, logs, parts, the unit's tests 11 files of 11 and 62 tests, tsc, one frame
+of logrun.test at the film tier). MEASURED by the script's own lines and by code on the laid files:
+- RINGS Left wall: middles at (y, z) 1.92/-11.32, 1.056/-9.16, 1.92/-6.16, 1.245/-4.36, 0.819/-4.36.
+  RINGS Right wall: 1.12/-10.6, 1.92/-8.2, 1.056/-5.44, 1.245/-4.204, 0.819/-4.204.
+- In S06's frame (through the layout's camera, by code) the right wall's pair stands at 0.757 to 0.849 of the
+  width by 0.226 to 0.612 of the height (the upper) and 0.759 to 0.854 by 0.419 to 0.810 (the lower).
+- Walls: left 35,226 triangles, 1,470,196 bytes; right 35,609 triangles, 1,499,268 bytes (take 14: 36,946 and
+  36,139 triangles).
+- The low shelves keep clear of the rings and found other places: 17 shelves, 9 of them layers (16 and 8), 0.085
+  to 0.242 m across, 0.362 to 1.521 m over the floor, none further out of the wall than 0.125 m, at z -5.41,
+  -5.44, -11.69, -11.69, -11.7, -5.41, -5.42, -5.43, -11.13, -11.14, -11.12, -3.39, -5.39, -8.4, -8.41, -3.35,
+  -3.35 (left 1,540 triangles, 66,320 bytes; right 840 and 36,916). The shelves over the eyes as in take 14.
+- The unit's table: 24 files, 141,758 triangles, 7,600,428 bytes. Every other file as in take 14.
+Seen at 6:37 AM MT beside S06, unmarked, whole and the right wall's pair near: the upper figure reads as an arch
+of wide rounded ridges on its block, as the picture's does, and the rings read as rings from the frame's distance;
+take 14's read as thin faint ribs. So it is LAID (agent/scenes-near-logrun 55edaf81, then main 34096154
+merged: 9f2188d8, pushed 6:46 AM MT; the four run on it since 6:47 AM MT). What did not come: the lower figure lies behind the right log's end at the view's tick; the stone is pale and dry with regular green joints where the
+picture's is dark, wet and mossed, and the shelves are bright (both the look's rows).
