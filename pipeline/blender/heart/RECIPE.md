@@ -357,3 +357,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The ferns, take 22 (12:48 AM MT, Dec 6, 2026)
 
 - One more fern, at the near foot of the fallen block before the passage wall, upright, as S12 has one there; every other fern stays where it was. Why: seen at heart.test beside S12, nothing stood before the block. On `agent/scenes-far-bake` at `a52c1d0f`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart, take 23: the tree's roots lie on the bark; the fallen block lies whole before the passage wall (3:04 AM MT, Dec 6, 2026)
+
+- the tree's roots stand their own radius off the trunk's skin (proud01 1.05; 1.5 before), so that they lie on the bark where air stood between root and bark; the fallen block and its two rubble stones lie 0.24 m further to the right (x -0.74), whole before the passage wall's end, which hid the block's left half; the fern beside the block follows it; no solid of the layout moves On `agent/scenes-far-bake` at `73145e0f`; run as above. 3 files of each set change; the others come out the same bytes.
