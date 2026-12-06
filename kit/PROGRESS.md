@@ -901,6 +901,7 @@ Later calls:
 - Dec 4, 2026, 12:49 PM MT, in this chat: "I have fired your manager. Now I will communicate with you directly. Can you please give me an update on where you are in the process, what's left to build, if you're missing anything, and what your ETA is on completion? Are you still in the quality phase? If so, how many more hours do you have approved??" Applied: no mail goes to the manager from that minute; his questions are answered in this chat; what waited for the manager is the lead's call, or asked of him.
 - Dec 4, 2026, 2:17 PM MT, in this chat (whole: Decisions), his words to the Desert build, given here "so you have the same understanding": "I see, maybe there was a hiccup in the plan. You should be improving the graphical quality of everything across the board nonstop. The 36 hours isn't a hard budget. We can extend that at any time what I like to do is just have you run for 36 hours and then review on how good everything looks if something still need work we'll go from there as far as the king statues. They actually look really good. I'm not gonna 100% say they're approved now I'd like you to keep working on them as well as everything else. This is the part of the build where we really dial in the graphics and make everything look beautiful." Applied: look work on every area at once; the quality clock started 2:27 PM MT; at 36 hours his review, and no hour count stops the work.
 - Dec 4, 2026, 10:35 PM MT, in this chat: "I’ll get back with you about the prompt opening. Later in the build. As far as the sound, are you still waiting on my review on the audio?" Applied: answered here.
+- Dec 5, 2026, 7:28 PM MT, in this chat: "Are you blocked? Please keep working until the project is finished". Applied: answered here: not blocked, slowed by the re-readings after memory cuts; the build carries on.
 
 ## Blocked turns
 
@@ -2421,6 +2422,7 @@ none
 - Dec 5, 2026, 7:16 PM MT: compaction, the three-hundred-and-thirty-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the cell of 7:12 PM, then a bare context block; side UNKNOWN.
 - Dec 5, 2026, 7:16 PM MT: `scenes_near_builder` answers again since about 7:05 PM (STATED, its report of 7:15 PM); log run `f1867945` at 7:12, `6c60a46c` at 7:16 PM (MEASURED); row level; no second builder.
 - Dec 5, 2026, 7:20 PM MT: compaction, the three-hundred-and-thirty-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: four cells from 7:16 PM on, then a bare context block; side UNKNOWN.
+- Dec 5, 2026, 7:32 PM MT: Fault of order, cycle 333: the reading, the line and the 7:21 PM status with its three files went before Part A, unread since. Nothing paid, published or opened.
 
 ## From planning (Dec 1, 2026)
 
