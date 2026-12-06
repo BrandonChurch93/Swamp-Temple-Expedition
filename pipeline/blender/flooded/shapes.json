@@ -462,6 +462,17 @@
    "open01": 0.45,
    "tileM": 1,
    "note": "Take 24 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 23 beside S09: `the side walls are flat clean blocks with no moss, where S09's left wall carries green in its joints from the water up, thickest by the door`): cushions of moss in the bed joints, as the hall's and the side room's (pipeline/blender/roots/build.py, `grown`), on the left wall's near part and over the doorway alone (`only`): that wall stands over the pool, 2.6 m and more from the walker's way along the right wall, and the part over the doorway is over his head; the right wall, along which he walks, and the left wall beyond the doorway, where he turns in, take none, so no way is narrower. Counted from the water's height (`fromWater`: world/layout.json, `water_level_y`, read by code) and none under it; many at the water, fewer up to `belowM` over it. A cushion's crown stands at most `bulge01` of its radius out of the joint, far under `units.flooded.build.proudM`. Dressing in the wall's own file and surface with the moss mask full: no thing added to the layout, no solid changed. NOT YET BAKED when written."
+  },
+  "tone": {
+   "block": [
+    0.72,
+    1.28
+   ],
+   "M": 0.2,
+   "scaleM": 0.35,
+   "fine": 0.1,
+   "fineScaleM": 0.07,
+   "note": "Take 24 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 23 beside S09: `the side walls are flat clean blocks, all of one tone, where no two of S09's stones are of one tone and each is mottled`): every laid stone carries the maker's tone, one number a point beside the look's masks (`_TONE`; src/world/surfaces.ts, `toneOf`: 1 leaves the surface's colour as it is, less darkens it, more makes it paler; the look multiplies it onto its sheet, as it does for the alligator's hide by the lead's ruling of Dec 3, 2026, 4:52 PM MT). A stone's own tone lies between the two numbers of `block`, by its place alone; over its faces it is mottled by `M` in patches of `scaleM` and by `fine` in specks of `fineScaleM`. It evens out to 1: the room is neither lighter nor darker by it, and the look's colour stays the look's. No shape changes by it. NOT YET BAKED when written."
   }
  },
  "fullTier": "film",
@@ -623,7 +634,17 @@
     "lidTall01": 0.06,
     "seam01": 0.07,
     "seamDown01": 0.035,
-    "seamTall01": 0.022
+    "seamTall01": 0.022,
+    "tone": {
+     "base": 1.0,
+     "blotch": 0.7,
+     "blotchScaleM": 0.12,
+     "blotchFrom01": 0.56,
+     "blotchEdge01": 0.06,
+     "M": 0.18,
+     "scaleM": 0.045,
+     "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. NOT YET BAKED when written."
+    }
    },
    {
     "take23Note": "Take 23 (Dec 5, 2026; with the near head): pits wider than its cells so that they show (`pitScaleM` 0.022 to 0.05, `pitM` 0.022), the stone worn deeper (`wornM` 0.02), pits from a lower mark (`pitFrom01` 0.12). It keeps to its box (MEASURED: 0.0093 m at the most, the cells' own rounding). By eye in a working look in the modelling program beside S09, unmarked. Still wrong there: from S09's place it is a thin profile.",
@@ -694,6 +715,16 @@
      "wideM": 0.02,
      "M": 0.018,
      "dark01": 0.85
+    },
+    "tone": {
+     "base": 1.0,
+     "blotch": 0.7,
+     "blotchScaleM": 0.12,
+     "blotchFrom01": 0.56,
+     "blotchEdge01": 0.06,
+     "M": 0.18,
+     "scaleM": 0.045,
+     "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. NOT YET BAKED when written."
     }
    },
    {

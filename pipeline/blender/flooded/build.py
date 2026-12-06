@@ -206,6 +206,8 @@ def things():
         cv = s['centre'][av] + K.get('up01', 0.0) * (s['size'][av] / 2 - H2)   # `up01`: 1 lifts the head to its box's upper end, where it takes less than the whole length
         cell = K['roughCellM'] if rough else K['cellM']; nu, nv = max(8, round(2 * W2 / cell)), max(10, round(2 * H2 / cell)); rng = rng_for(s['name']); off = rng.uniform(0, 1000)
         sh = shape(part(s), slug(K['material'])); V, UV, M, AT = [], [], [], []
+        TO = K.get('tone')   # take 24 (S09): a wall head's stone is not of one tone: pale patches of lichen with a hard edge, and a fine mottle, as one number a point (`_TONE`), by a rule of the place for every point of the head
+        if TO: sh.tone_at = lambda p, TO=TO, off=off: TO['base'] * (1.0 + TO['blotch'] * clamp((0.5 + 0.5 * noise.noise(Vector((p[0] / TO['blotchScaleM'], p[1] / TO['blotchScaleM'], p[2] / TO['blotchScaleM'] + off))) - TO['blotchFrom01']) / TO['blotchEdge01'])) * (1.0 + TO['M'] * noise.noise(Vector((p[0] / TO['scaleM'] + 3.1, p[1] / TO['scaleM'], p[2] / TO['scaleM'] + off))))
         CR = K.get('cracks'); crack_lines = []   # take 19 (S09): cracks run over a wall head: wandering lines cut into its stone, dark at their bottom
         if CR:
             cr_ = __import__('random').Random(CR['seed'])

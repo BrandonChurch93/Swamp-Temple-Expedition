@@ -38,10 +38,11 @@ def slug(name):
 
 class Shape:
     """The triangles of one material of one part, gathered in the layout's frame."""
-    def __init__(self): self.v, self.f, self.uv, self.col, self.tint = [], [], [], [], []   # tint: where a shape gives it, how far each point wears the surface's second tint (`_TINT`)
-    def add(self, V, F, UV, C=None):
+    def __init__(self): self.v, self.f, self.uv, self.col, self.tint, self.tone, self.tone_at = [], [], [], [], [], [], None   # tone: where a shape gives it, one number a point laid onto the surface's own colour (`_TONE`: 1 as it is, less darker, more paler), given with the points (`add`) or as a rule for every point of the shape that has none (`tone_at`); tint: where a shape gives it, how far each point wears the surface's second tint (`_TINT`)
+    def add(self, V, F, UV, C=None, T=None):
         base = len(self.v); self.v += V; self.uv += UV; self.col += C if C is not None else [OPEN] * len(V)
         self.f += [[base + i for i in f] for f in F]
+        if T is not None: self.tone += [None] * (base - len(self.tone)) + list(T)
 
 OPEN = (0.0, 0.0, 1.0)  # the look's masks of a corner where no moss and no wet gather and the skin lies open (src/core/draw.ts: red moss, green wet, blue open)
 PAVING = []  # each stone of the paving as laid, (lo, hi): what lies on the floor lies on its stone
@@ -91,6 +92,8 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
     if rng.random() < of.get('brokenShare01', ST['brokenShare01']):   # a broken edge: two corners that share it, knocked off deep
         k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * ST['brokenM']
     lean = [rng.uniform(-1, 1) * lean_m for _ in range(3)]   # a face that is not true: it leans in over its length
+    TN = ST.get('tone'); T = [] if TN else None   # take 24 of the flooded room, take 28 of the side room: each stone has a tone of its own, from its place alone (no draw of the stone's own numbers is used for it), and is mottled over its faces
+    if TN: own = lerp(TN['block'][0], TN['block'][1], int(hashlib.sha256(f'{c[0]:.3f} {c[1]:.3f} {c[2]:.3f}'.encode()).hexdigest()[:8], 16) / 0xffffffff)
     NR = of.get('near'); PIT = {}   # a stone that the judged view's eye stands close to (the side room, take 27: S11's eye is half a metre from the passage's walls): finer cells, and a hewn, pitted skin, always inward
     close = bool(NR) and any(math.sqrt(sum(max(lo[i] - cam['p'][i], 0.0, cam['p'][i] - hi[i]) ** 2 for i in range(3))) <= NR['withinM'] for cam in AREA.get('cameras', ()))
     def place(q):
@@ -161,12 +164,13 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                 for j in td:
                     q = [0, 0, 0]; q[a] = sgn * h[a]; q[b] = i; q[d] = j
                     w = place(q); V.append(w); UV.append(((c[b] + i) / tile, (c[d] + j) / tile)); C.append(masks(q, w, a, sgn))
+                    if TN: T.append(own * (1.0 + TN['M'] * noise.noise(Vector((w[0] / TN['scaleM'], w[1] / TN['scaleM'], w[2] / TN['scaleM'] + 5.7))) + TN['fine'] * noise.noise(Vector((w[0] / TN['fineScaleM'] + 9.1, w[1] / TN['fineScaleM'], w[2] / TN['fineScaleM'])))))
             nb, nd = len(tb), len(td)
             for i in range(nb - 1):
                 for j in range(nd - 1):
                     k0, k1, k2, k3 = base + i * nd + j, base + (i + 1) * nd + j, base + (i + 1) * nd + j + 1, base + i * nd + j + 1
                     F.append([k0, k1, k2, k3] if sgn > 0 else [k0, k3, k2, k1])
-    sh.add(V, F, UV, C)
+    sh.add(V, F, UV, C, T)
 
 def plain(sh, lo, hi, masks=None):
     """A plain box. With `masks` it is what lies behind a solid's blocks: each face has corners of its own, so that it is shaded flat among shapes that are shaded round,
@@ -1616,6 +1620,11 @@ def to_blender():
             uv = me.uv_layers.new(name='UVMap'); col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
             for vi, c in enumerate(sh.col): col.data[vi].color = (c[0], c[1], c[2], c[3] if len(c) > 3 else 1.0)   # the fourth value: a web's cover where the script gives one (web_cover), else 1
             for li, loop in enumerate(me.loops): uv.data[li].uv = sh.uv[loop.vertex_index]
+            if sh.tone or sh.tone_at:   # the maker's tone (src/world/surfaces.ts, toneOf): a point that was given none takes the shape's rule, or 1
+                tone = me.attributes.new('_TONE', 'FLOAT', 'POINT')
+                for vi, pv_ in enumerate(sh.v):
+                    tv = sh.tone[vi] if vi < len(sh.tone) else None
+                    tone.data[vi].value = tv if tv is not None else sh.tone_at(pv_) if sh.tone_at else 1.0
             if sh.tint:
                 if len(sh.tint) != len(sh.v): raise SystemExit(f'{part}:{mat}: a tint for {len(sh.tint)} of {len(sh.v)} points')
                 tint = me.attributes.new('_TINT', 'FLOAT', 'POINT')
