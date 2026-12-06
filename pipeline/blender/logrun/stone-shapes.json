@@ -26,8 +26,8 @@
   "cellM": 0.4,
   "wearM": 0.02,
   "wearScaleM": 0.8,
-  "chipM": 0.07,
-  "chipShare01": 0.3,
+  "chipM": 0.1,
+  "chipShare01": 0.5,
   "backM": 0.06,
   "behind": {
    "masks": [
@@ -89,9 +89,19 @@
     1.5
    ],
    "jointM": [
-    0.01,
+    0.012,
+    0.035
+   ],
+   "wearM": 0.045,
+   "edgeM": [
+    0.03,
+    0.085
+   ],
+   "proudM": [
+    -0.07,
     0.03
    ],
+   "take6Note": "Take 6 (the lead's note n3045: the worst fault of my part beside its approved picture; mine by my own word is the log run's walls beside S06: plain flat slabs with no worn edges that read). S06's blocks are rough hewn: their faces bulge and hollow, their edges are worn round and knocked off, no two stand flush. For the walls alone: wearM (how far a face bulges and hollows; the unit's stone has 0.02), edgeM (how wide an edge is worn round; 0.015 to 0.045), proudM (how far a block stands before or behind its neighbours; -0.04 to 0.02), jointM a little wider (was 0.01 to 0.03). For all the unit's stone: chipM 0.07 to 0.1, chipShare01 0.3 to 0.5 (more corners knocked off, deeper). No solid moves: the wall's box is the layout's. Working numbers, by eye beside S06.",
    "note": "Take 2 (the lead's note n2990, point 4b): S06's walls are laid in about four courses of large blocks to their height, close jointed. Take 1 had the heart's wall: courses 0.3 to 0.5, blocks 0.5 to 1.1, about eight to the height, joints 0.02 to 0.05."
   },
   "floor": {
