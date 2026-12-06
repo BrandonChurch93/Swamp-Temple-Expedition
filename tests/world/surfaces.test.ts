@@ -290,6 +290,11 @@ describe('a surface of the look', () => {
     // Streaked along the flow: the grain far longer one way than the other, most of the relief in furrows.
     expect(torrent.grainM[1] / torrent.grainM[0]).toBeGreaterThanOrEqual(4);
     expect(torrent.furrow01).toBeGreaterThan(0.5);
+    // The streaks follow each face's own direction, not the flow's: a deep relief draws fine lines that turn from
+    // face to face (seen at escape.test, Dec 5). Until the shapes carry the flow's way the relief is nearly flat,
+    // and it is still a relief.
+    expect(torrent.reliefM).toBeGreaterThan(0);
+    expect(torrent.reliefM).toBeLessThan(0.01);
     // Nothing grows on running water.
     expect(torrent.moss01).toBe(0);
     expect(torrent.lichen01).toBe(0);
