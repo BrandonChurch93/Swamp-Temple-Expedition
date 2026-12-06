@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:07 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:19 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:19 PM MT, Dec 6: heartbeat: my four #17 still run (the four have not run on this commit)
+
+- My four #17 run alone since 12:06:55 PM MT on `b6e4b80b51088c27bf5257b83181d082bfba1831` (the spider's fourteenth take); tsc and the build ended with exit 0, the tests had not ended as I write. Beside them I write text and use git alone: the next `report.md` for the limit of 12:55 PM MT.
+- Nothing else changed since entry 184.
+- SLIP 182 (MEASURED from my own steps): after a cut of my memory at about 12:16 PM MT I asked once whether my four #17 still ran before I had read my saved brief, the lead's notes and my state again. No edit, no commit, no push, no mail, no fetch and no picture came before the reread; the reread was done by 12:19 PM MT. The rule stands: the reread comes first.
 ## 12:07 PM MT, Dec 6: heartbeat: the look's answer measured under my file; my four #17 run (the four have not run on this commit)
 
 - The measure named in entry 183 ended at 12:06 PM MT; the scratch tree is restored and nothing of it is pushed. MEASURED by code on the unmarked frames (tick 520 of the hall's run, film tier, the fourteenth take's file; the animal's pixels are those where the two cases of the look's row differ by more than 2 of 255):
