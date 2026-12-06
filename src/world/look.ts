@@ -58,6 +58,8 @@ export interface LookNumbers {
      * the common share. A room with no row is lit by `bounce01` alone, as before the key stood.
      */
     bounceTimesByArea: Record<string, { times: number; easeM: number }>;
+    /** `wetFloorByArea`: how wet the floor of one room stands, 0 to 1, by its area's id in world/layout.json: every face that looks up inside the room's box (the box of its row of `bounceTimesByArea`, which it must have). A room with no row keeps its floor as dry as its shape has it. */
+    wetFloorByArea: Record<string, { wet01: number }>;
     /** The air of the inside (./air.ts): the thin mist all through a room, the low mist on its floor and the height it thins over. */
     mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number; /** The share of a shaft's glow in the mist that a wet surface mirrors: 1 = as still water mirrors it. */ wetGlow01: number; /** How wide the patches are in which water stands on a wet face, in metres, and the share of the glow the damp stone between them mirrors. */ wetGlowPatchM: number; wetGlowDamp01: number;
     /**
@@ -115,6 +117,8 @@ export interface LookNumbers {
     coatByName: Record<string, { sheen: number; soft01: number }>;
     /** `coatMirrorByName`: how much of the mirrored light of a surface is left where its coat of hair stands whole, by the surface's name: `mirror01`, 1 for all of it and 0 for none; a surface without a row keeps all of it, and a row wants a coat of that name (`coatByName`). */
     coatMirrorByName: Record<string, { mirror01: number }>;
+    /** `rimConeByName`: the share of a surface's rim that the light of an inside opening's cone gives where the cone stands behind the shape, by the surface's name: `cone01`, 0 to 1 of what the sun's own light would give; a surface without a row takes its rim from the sun alone, and a row wants a surface with a rim (`rim01` over 0). */
+    rimConeByName: Record<string, { cone01: number }>;
     /** `coursesByName`: the courses of a wall of blocks, by the surface's name: `courseM`, the height of a course; `blockM`, the length of a block along it; `jointM`, how far the dark of a joint reaches from its middle; `jointMoss`, what a joint adds to the moss's field. A surface without a row has no courses. The joints are laid by the place in the world alone, never by the turning normal, so that carved stone wears them without a swirl. */
     /** `pitsByName`: the pits and pocks in a stone's face, by the surface's name: `pit01`, how much of the face's colour a pit's middle takes away; `pitM`, the size of the pits' field in metres; `pitDeepM`, how deep a pit's middle lies. A surface with no row has none. */
     pitsByName: Record<string, { pit01: number; pitM: number; pitDeepM: number }>;
@@ -320,6 +324,13 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!(bounceByArea.child(id).number('times') >= 0)) throw new Error(`\`inside.bounceTimesByArea\` of the look file gives the area "${id}" a number under 0: a room throws back 0 times its daylight or more.`);
     if (!(bounceByArea.child(id).number('easeM') > 0)) throw new Error(`\`inside.bounceTimesByArea\` of the look file gives the area "${id}" an \`easeM\` of 0 or less: the room's own share eases back over a length, however short.`);
   }
+  const wetFloors = inside.child('wetFloorByArea');
+  for (const id of wetFloors.names()) {
+    // That the room has a row of `inside.bounceTimesByArea`, whose box the wet floor lies in, is asked where both tables meet the layout (./surfaces.ts, roomSoftOf).
+    if (!areaIds.includes(id)) throw new Error(`\`inside.wetFloorByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+    const wet01 = wetFloors.child(id).number('wet01');
+    if (!(wet01 >= 0) || !(wet01 <= 1)) throw new Error(`\`inside.wetFloorByArea\` of the look file gives the area "${id}" a \`wet01\` that is not a share from 0 to 1.`);
+  }
   for (const id of openSky.names()) if (!areaIds.includes(id)) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
   const openSkyRow = (r: Reader): OpenSky => {
     const row = { horizonColour: r.triple('horizonColour'), zenithColour: r.triple('zenithColour'), zenithAtUp01: r.number('zenithAtUp01'), strength: r.number('strength'), sunGlow01: r.number('sunGlow01'), mistTimes: r.number('mistTimes'), mistSky01: r.number('mistSky01'), shaftHalfWidthM: r.number('shaftHalfWidthM') };
@@ -358,6 +369,16 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const mirror01 = r.number('mirror01');
     if (!(mirror01 >= 0) || !(mirror01 <= 1)) throw new Error('`mirror01` of the look file (surfaces.coatMirrorByName) is not a share from 0 to 1.');
     return { mirror01 };
+  };
+  const rimCones = surfaces.child('rimConeByName');
+  for (const name of rimCones.names()) {
+    if (!byName.names().includes(name)) throw new Error(`\`surfaces.rimConeByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
+    if (!(byName.child(name).number('rim01') > 0)) throw new Error(`\`surfaces.rimConeByName\` of the look file names "${name}", and that surface has no rim (\`rim01\` 0): a cone can add nothing to it.`);
+  }
+  const rimConeRow = (r: Reader): { cone01: number } => {
+    const cone01 = r.number('cone01');
+    if (!(cone01 >= 0) || !(cone01 <= 1)) throw new Error('`cone01` of the look file (surfaces.rimConeByName) is not a share from 0 to 1.');
+    return { cone01 };
   };
   const pits = surfaces.child('pitsByName');
   for (const name of pits.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.pitsByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
@@ -463,6 +484,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
       lanternTimesByArea: Object.fromEntries(lampByArea.names().map((id) => [id, lampByArea.child(id).number('times')])),
       bounceTimesByArea: Object.fromEntries(bounceByArea.names().map((id) => [id, { times: bounceByArea.child(id).number('times'), easeM: bounceByArea.child(id).number('easeM') }])),
+      wetFloorByArea: Object.fromEntries(wetFloors.names().map((id) => [id, { wet01: wetFloors.child(id).number('wet01') }])),
     },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
     grade: {
@@ -521,6 +543,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       coatByName: Object.fromEntries(coats.names().map((name) => [name, coatRow(coats.child(name))])),
       coatMirrorByName: Object.fromEntries(coatMirrors.names().map((name) => [name, coatMirrorRow(coatMirrors.child(name))])),
       coursesByName: Object.fromEntries(courses.names().map((name) => [name, courseRow(courses.child(name))])),
+      rimConeByName: Object.fromEntries(rimCones.names().map((name) => [name, rimConeRow(rimCones.child(name))])),
       pitsByName: Object.fromEntries(pits.names().map((name) => [name, pitRow(pits.child(name))])),
       mossRunsByName: Object.fromEntries(runs.names().map((name) => [name, runRow(runs.child(name))])),
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
