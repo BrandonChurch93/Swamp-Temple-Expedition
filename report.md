@@ -1,6 +1,6 @@
 # engine_builder: report
 
-Time: 1:42 AM MT, Dec 6 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
+Time: 1:43 AM MT, Dec 6 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
 
 FOR THE BATCH: agent/core-state 99e3e94aba9fe6f9aebc149935d3a6c41a8052a4 (the five ran alone on e2fe37c8 under it and is green but for the hands' own two reds; over e2fe37c8 lie words in src/core/REPORT.md and main's kit files alone). It brings the gathering of a visitor's frames (e088f5e3, one commit that can be taken back alone); should that not be wanted, c86ab9c6 (in batches 57 and 58) is the head without it.
 
@@ -75,6 +75,7 @@ FOR THE BATCH: agent/core-state 99e3e94aba9fe6f9aebc149935d3a6c41a8052a4 (the fi
 - p3.jpg: spider.test, film tier, 1280 x 720, batch 58 as laid, beside S08: the spider reared in the hall, roots down both walls, thin web threads at the left, shafts of light from the upper right. Worst fault: the shafts stand as broad pale bars across the right half; then the far end of the hall, a pale strip.
 
 ## Slips and other lines
+- SLIP 83: after a cut of my memory, logged 1:43 AM MT, Dec 6, seven steps ran before the reread: one kept still opened, the lines of the stills on batch 58 written and pushed, the report of 1:42 AM MT filled and pushed, a state note, a list of the heads of one kit file. The six files of ask C were then read whole; nothing in those steps went against a line of them. That report did not tell this slip; this one does.
 - SLIP 81: after a cut of my memory, logged 12:11 AM MT, six steps ran before the reread: a copy of one kept film frame opened, three reads of code, a scratch script of tone written and run. SLIP 82: after the next cut, logged 12:34 AM MT, two steps: a read of code and a poll of the trial that was running. Each time the six files of ask C were then read whole. Logged in out/work/notes/slips.txt. SLIP 80 was told in the reports of 11:40 and 11:58 PM MT.
 - No push of the work branch between 11:57 PM and 12:40 AM MT: the mend was being written and tried and nothing was committed.
 - A time not from the clock: src/core/REPORT.md gave the load's measure as "10:40 to 10:44 PM MT", written from memory; the clock had read 10:40 PM before it and 10:42 PM after it; set right in the next commit, 10:58 PM MT.
