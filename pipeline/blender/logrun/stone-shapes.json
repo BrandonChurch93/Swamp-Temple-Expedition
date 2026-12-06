@@ -152,7 +152,7 @@
        { "along01": 0.14, "up01": 0.6 },
        { "along01": 0.32, "up01": 0.33 },
        { "along01": 0.57, "up01": 0.6 },
-       { "along01": 0.79, "up01": 0.35 }
+       { "along01": 0.72, "up01": 0.35 }
       ]
      }
     }
@@ -178,6 +178,7 @@
    }
   ],
   "facesNote": "Take 2 (the lead's note n2990, point 4b): S06's walls carry ripple rings cut over their blocks, about a third of the wall's height across, one high and one low by turns, green in the grooves. Each wall of the log run is faced by name for that alone: `of.rings` gives the rings and, in `at`, where each set stands on the wall's face as shares of the wall's own length and height (`along01` from the end of the lesser z, `up01` from its foot). stone.py reads the wall's box from world/layout.json and writes the points (`centres`), the wall's thin way (`axis`) and the side of it that looks into the hall (`sgn`) for the hall of roots' script: no place of the layout is copied here. Take 1 named no face.",
+  "facesTake10Note": "Take 10 (NOT RUN when written): the left wall's ring nearest the path's first point stood at along01 0.79, in the gap between the first two logs, where the climbing roots now stand (`wallRoots`). It stands at 0.72, a little further in, clear of them: S06 has the roots nearer the eye than the first ring of the left wall. The other seven rings stand as they stood.",
   "facesTake9Note": "Take 9 (the lead's note n3045; the look builder's proposal of Dec 5, 2026, 7:27 PM MT, to which the near builder said at 8:13 PM MT it has no objection): the two walls wear the look's own row `log-run-wall-stone` (config/look.json, in the tools' green batch 53) in the place of `wet-wall-block-stone`, which the hall of roots and the heart wear too, so that the look can make the log run's walls dark and mossed beside S06 without moving those rooms. The row starts with the shared row's numbers: nothing moves in the frame by this take. The floor, the roofs and the beam keep `wet-wall-block-stone`; the piers keep the carved stone. Not a number of the shapes is changed.",
   "facesTake3Note": "Take 3 (the same note, written Dec 5, 2026, NOT RUN when written): in the still of take 2 beside S06 the rings were faint. So they are cut deeper (deepM 0.05; take 2: 0.024), a little wider apart (pitchM 0.12; take 2: 0.1) and full green in the grooves (moss01 1.0; take 2: 0.7). Numbers only.",
   "pier": {
@@ -326,6 +327,56 @@
   "kinkM": 0.012,
   "kinkScaleM": 0.15,
   "tries": 80
+ },
+ "wallRoots": {
+  "note": "Take 10 (the lead's note n3045: the worst fault of the part beside its approved picture; written beside a four, NOT RUN when written): the inventory's row \"Roots climbing the near left wall, and a fallen branch on the floor at the left\" (about 4, ESTIMATED 0.03 to 0.08 thick, up to 3 long, brown root and dead branch) had nothing built. Four roots climb the left wall from the floor's joint to under the roof, no two of one thickness, and a dead branch with four twigs lies at the wall's foot. Dressing and no thing of the layout: no solid, no state, no cut, no stop of the body. pipeline/blender/logrun/stone.py makes them (build_wall_roots) and reads from the layout where they may stand. Between `underMoversM` under the lowest and `overMoversM` over the highest a swinging log comes, a root keeps to the gap between two logs (`afterMover`: the gap after the first log from the path's first point; the layout's camera of S06 first sees the left wall about there), `asideM` aside of either; under and over that band the roots spread (`footFanM`, `fanM` over `fanRiseM`). None stands on a pier or a carved ring (`clearM`) or further out of the wall than half the walker's body is wide (the config's), so the eye never stands in one. The branch lies lower than a log comes and `clearOfFallenM` aside of where a log lies once its ropes are cut. A point that breaks one of these stops the run with its name. Working numbers, by eye beside S06.",
+  "name": "Roots climbing",
+  "wall": "Left wall",
+  "count": 4,
+  "radiusM": [0.015, 0.04],
+  "lengthM": [1.9, 3.0],
+  "tip01": 0.3,
+  "taper": 1.5,
+  "stepM": 0.1,
+  "intoFloorM": 0.06,
+  "underRoofM": 0.05,
+  "fromEndM": 0.2,
+  "afterMover": 1,
+  "asideM": 0.05,
+  "underMoversM": 0.4,
+  "overMoversM": 0.4,
+  "clearM": 0.05,
+  "fanM": 0.8,
+  "fanRiseM": 0.9,
+  "footFanM": 0.35,
+  "wanderM": 0.06,
+  "wanderScaleM": 0.5,
+  "wanderInGap01": 0.35,
+  "outOfRadius": 0.6,
+  "liftM": 0.03,
+  "liftScaleM": 0.4,
+  "branch": {
+   "name": "Fallen branch on the floor at the left",
+   "on": "Floor slabs",
+   "material": "Swamp trunk bark",
+   "lengthM": [1.5, 1.9],
+   "radiusM": [0.035, 0.014],
+   "fromWallM": [0.1, 0.28],
+   "bendM": 0.06,
+   "fromGapM": 0.1,
+   "stepM": 0.12,
+   "overFloorM": 0.012,
+   "humpM": 0.03,
+   "humpScaleM": 0.5,
+   "clearOfFallenM": 0.3,
+   "twigs": 4,
+   "twigLengthM": [0.2, 0.4],
+   "twigTurnDeg": [25, 50],
+   "twigUpM": [0.02, 0.16],
+   "twigOfStem": 0.45,
+   "twigTip01": 0.3,
+   "twigPoints": 4
+  }
  },
  "fullTier": "film",
  "tiers": {

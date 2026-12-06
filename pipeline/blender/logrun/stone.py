@@ -202,13 +202,100 @@ def build_roof_rootlets():
         if made: G['DRESSING'].append({'part': part, 'name': name, 'at': s['name']}); facts['roofs'] += 1; facts['rootlets'] += made
     return facts
 
-if 'wallFungi' in G['SH'] or 'roofRootlets' in G['SH']:
-    if 'holeRoots' not in G['SH']: raise SystemExit('the fungi and the rootlets are made after the roots through the hole, and the shapes hold no `holeRoots`')
+# Take 10 (the same note n3045). One more row of the inventory's area had nothing built: "Roots climbing the near
+# left wall, and a fallen branch on the floor at the left" (about 4, ESTIMATED 0.03 to 0.08 thick, up to 3 long,
+# brown root and dead branch). Dressing again: no solid, no state, no cut, no stop of the body. The roots climb a
+# wall from the floor's joint to under the roof. Where a log swings they keep to the gap between two logs, and
+# they fan out only under and over what a log can reach; the branch lies at the wall's foot, lower than a log
+# comes and aside of where a log lies once its ropes are cut. All of that is read from the layout.
+def build_wall_roots():
+    """Roots that climb a wall, and a fallen branch on the floor at its foot (world/inventory.json, the log run). Each root is one tube of the hall's
+    own (`tube`), from inside the floor to its tip. Between `band0` and `band1` over the floor (what a swinging thing can reach, with room) every point
+    of a root lies in the gap between two of the things that swing; under and over that band the roots spread along the wall. A point that would stand
+    where a log comes, on a pier or on a carved ring stops the run with its name: nothing is cut to fit."""
+    SH = G['SH']; K = SH['wallRoots']; AREA = G['AREA']; box_of = G['box_of']; Vector = G['Vector']; noise = G['noise']; lerp = G['lerp']; slug = G['slug']
+    floor = AREA['floor_y']; swings = swings_of(); start = AREA['path'][0]['p']; body = G['CFG']['walk']['bodyWidthM'] / 2
+    found = [s for s in AREA['solids'] if s['name'] == K['wall']]
+    if len(found) != 1: raise SystemExit(f'"{K["wall"]}": {len(found)} solids of the layout bear that name; the climbing roots want one wall')
+    lo, hi = box_of(found[0]); inw = 1 if found[0]['centre'][0] < G['MID'][0] else -1; face = hi[0] if inw > 0 else lo[0]; top = hi[1] - K['underRoofM']
+    order = sorted(swings, key=lambda w: abs((w['lo'][2] + w['hi'][2]) / 2 - start[2]))                     # the things that swing, the nearest to the path's first point first
+    if len(order) <= K['afterMover']: raise SystemExit('the climbing roots stand between two of the things that swing, and the layout has too few of them')
+    a, b = order[K['afterMover'] - 1], order[K['afterMover']]
+    g0, g1 = sorted((a['lo'][2], a['hi'][2], b['lo'][2], b['hi'][2]))[1:3]; g0 += K['asideM']; g1 -= K['asideM']   # the gap between the two, along the wall
+    if g1 - g0 < 2 * K['radiusM'][1]: raise SystemExit(f'the gap between the two things that swing is {round(g1 - g0 + 2 * K["asideM"], 3)} m: too narrow for a root')
+    band0 = min(w['lo'][1] for w in swings) - K['underMoversM']; band1 = max(w['hi'][1] + w['rise'] for w in swings) + K['overMoversM']
+    if not floor < band0 < band1 < top: raise SystemExit('the band a swinging thing can reach does not lie between the floor and the wall\'s top')
+    piers = [box_of(s) for s in AREA['solids'] if s['kind'] in ('pillar', 'plinth', 'statue')]
+    carved = [(c, row['of']['rings']['rings'] * row['of']['rings']['pitchM']) for row in SH['stone'].get('faces', ()) if re.search(row['match'], K['wall']) and 'centres' in row.get('of', {}).get('rings', {}) for c in row['of']['rings']['centres']]
+    def held(y, z, r, what):
+        """Stops the run where a point of a root or of the branch stands where it may not."""
+        if band0 < y < band1 and any(w['lo'][2] - K['asideM'] - r + 1e-6 < z < w['hi'][2] + K['asideM'] + r - 1e-6 for w in swings): raise SystemExit(f'{what}: a point at {round(y - floor, 3)} m over the floor, z {round(z, 3)}, stands where a log swings')
+        if any(p[0][2] - r - K['clearM'] < z < p[1][2] + r + K['clearM'] and p[0][1] < y < p[1][1] for p in piers): raise SystemExit(f'{what}: a point at z {round(z, 3)} stands on a pier')
+        if any(math.hypot(z - c[2], y - c[1]) < reach + K['clearM'] for c, reach in carved): raise SystemExit(f'{what}: a point at {round(y - floor, 3)} m over the floor, z {round(z, 3)}, stands on a carved ring')
+    n = K['count']; rng = G['rng_for']('wallRoots:' + K['wall']); name = K['name'] + ': ' + K['wall']; part = f"{G['UNIT']}.{slug(name)}"; sh = G['shape'](part, slug(SH['roots']['material']))
+    facts = {'roots': 0, 'longestM': 0.0, 'thickM': [None, None], 'gapZ': [round(g0, 3), round(g1, 3)], 'bandOverFloorM': [round(band0 - floor, 3), round(band1 - floor, 3)], 'mostOutOfWallM': 0.0}
+    for i in range(n):
+        r0 = K['radiusM'][0] + (i + rng.uniform(0.2, 0.8)) / n * (K['radiusM'][1] - K['radiusM'][0])           # no two of one thickness
+        zc = g0 + r0 + rng.uniform(0.0, 1.0) * max(0.0, g1 - g0 - 2 * r0); length = rng.uniform(*K['lengthM']); y0 = floor - K['intoFloorM']; y1 = min(top, floor + length)
+        fan = rng.uniform(-1, 1) * K['fanM']; foot = rng.uniform(-1, 1) * K['footFanM']; seedv = rng.uniform(0, 1000); m = max(4, round((y1 - y0) / K['stepM'])); pts, radii = [], []
+        for j in range(m + 1):
+            t = j / m; y = y0 + (y1 - y0) * t; r = r0 * lerp(1.0, K['tip01'], t ** K['taper'])
+            if y >= band1: out = min(1.0, (y - band1) / K['fanRiseM']); z = zc + fan * out * out * (3 - 2 * out)
+            elif y <= band0: out = min(1.0, (band0 - y) / (band0 - floor)); z = zc + foot * out * out
+            else: out = 0.0; z = zc
+            nz = lambda at, scale: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / scale, at)))))
+            z += K['wanderM'] * nz(3.1, K['wanderScaleM']) * lerp(K['wanderInGap01'], 1.0, out)
+            if band0 < y < band1: z = min(max(z, g0 + r), g1 - r)                                               # in the band a root keeps to the gap
+            z = min(max(z, lo[2] + K['fromEndM']), hi[2] - K['fromEndM'])
+            off = r * K['outOfRadius'] + K['liftM'] * (0.5 + 0.5 * nz(7.7, K['liftScaleM']))                   # how far its middle stands before the wall's face: the roots cross over one another
+            if off + r > body: raise SystemExit(f'{name}: a root stands {round(off + r, 3)} m out of the wall, further than half the walker\'s body is wide')
+            held(y, z, r, name); pts.append([face + inw * off, y, z]); radii.append(r); facts['mostOutOfWallM'] = max(facts['mostOutOfWallM'], round(off + r, 3))
+        G['tube'](sh, pts, radii, G['sides_for'](r0), SH['roots']['tileM']); facts['roots'] += 1; facts['longestM'] = max(facts['longestM'], round(y1 - y0, 3))
+        facts['thickM'] = [round(2 * r0, 4) if facts['thickM'][0] is None else min(facts['thickM'][0], round(2 * r0, 4)), round(2 * r0, 4) if facts['thickM'][1] is None else max(facts['thickM'][1], round(2 * r0, 4))]
+    G['DRESSING'].append({'part': part, 'name': name, 'at': K['wall']})
+    B = K.get('branch')
+    if B:
+        on = [s for s in AREA['solids'] if s['name'] == B['on']]
+        if len(on) != 1: raise SystemExit(f'"{B["on"]}": {len(on)} solids of the layout bear that name; the fallen branch lies on one')
+        ground = box_of(on[0])[1][1]; brng = G['rng_for']('wallRoots:branch'); bpart = f"{G['UNIT']}.{slug(B['name'])}"; bsh = G['shape'](bpart, slug(B['material']))
+        away = -1.0 if (lo[2] + hi[2]) / 2 < start[2] else 1.0                                                  # along the wall, away from the path's first point
+        L = brng.uniform(*B['lengthM']); zs = (g0 if away < 0 else g1) + away * B['fromGapM']; d0 = brng.uniform(*B['fromWallM']); d1 = brng.uniform(*B['fromWallM']); bend = brng.uniform(-1, 1) * B['bendM']; seedb = brng.uniform(0, 1000)
+        rb0, rb1 = B['radiusM']; mb = max(4, round(L / B['stepM'])); stem = []
+        def lies(p, r, what):
+            """Stops the run where a point of the branch stands higher than a log comes, in the wall, or where a log lies once its ropes are cut."""
+            if p[1] + r > band0: raise SystemExit(f'{what}: a point stands {round(p[1] + r - floor, 3)} m over the floor, as high as a log comes')
+            if inw * (p[0] - face) < r - 1e-6: raise SystemExit(f'{what}: a point stands in the wall')
+            for w in swings:
+                if w['lo'][2] - K['asideM'] < p[2] < w['hi'][2] + K['asideM'] and abs(p[0] - (w['lo'][0] + w['hi'][0]) / 2) < (w['hi'][0] - w['lo'][0]) / 2 + B['clearOfFallenM'] + r: raise SystemExit(f'{what}: a point at x {round(p[0], 3)}, z {round(p[2], 3)} lies where a log falls')
+            if any(q[0][0] - r < p[0] < q[1][0] + r and q[0][2] - r < p[2] < q[1][2] + r for q in piers): raise SystemExit(f'{what}: a point lies in a pier')
+        for j in range(mb + 1):
+            t = j / mb; r = lerp(rb0, rb1, t); d = lerp(d0, d1, t) + bend * math.sin(math.pi * t)
+            hump = B['humpM'] * max(0.0, noise.noise(Vector((seedb, t * L / B['humpScaleM'], 1.7))))
+            p = [face + inw * max(d, r + 0.005), ground + r + B['overFloorM'] + hump, zs + away * L * t]; lies(p, r, B['name']); stem.append((p, r))
+        G['tube'](bsh, [p for p, _ in stem], [r for _, r in stem], G['sides_for'](rb0), SH['roots']['tileM'], both=True)
+        facts['branch'] = {'longM': round(L, 3), 'thickM': [round(2 * rb1, 4), round(2 * rb0, 4)], 'twigs': 0, 'highestOverFloorM': round(max(p[1] + r for p, r in stem) - floor, 3)}
+        for k in range(B['twigs']):
+            j = min(mb - 1, max(1, round((k + brng.uniform(0.25, 0.75)) / B['twigs'] * mb))); (p, r) = stem[j]; q = stem[j + 1][0]
+            ahead = Vector((q[0] - p[0], 0.0, q[2] - p[2])).normalized(); side = brng.choice((-1, 1)); turn = math.radians(brng.uniform(*B['twigTurnDeg'])) * side
+            way = Vector((ahead.x * math.cos(turn) - ahead.z * math.sin(turn), 0.0, ahead.x * math.sin(turn) + ahead.z * math.cos(turn)))
+            lt = brng.uniform(*B['twigLengthM']); up = brng.uniform(*B['twigUpM']); rt = r * B['twigOfStem']; tp, tr = [], []
+            for i in range(B['twigPoints'] + 1):
+                s = i / B['twigPoints']; rr = rt * lerp(1.0, B['twigTip01'], s)
+                x = p[0] + way.x * lt * s; x = face + inw * max(inw * (x - face), rr + 0.005)                       # a twig that would run into the wall lies along it
+                pt = [x, p[1] + up * s * s, p[2] + way.z * lt * s]; lies(pt, rr, B['name'] + ', a twig'); tp.append(pt); tr.append(rr)
+            G['tube'](bsh, tp, tr, G['sides_for'](rt), SH['roots']['tileM']); facts['branch']['twigs'] += 1
+            facts['branch']['highestOverFloorM'] = max(facts['branch']['highestOverFloorM'], round(max(pt[1] + rr for pt, rr in zip(tp, tr)) - floor, 3))
+        G['DRESSING'].append({'part': bpart, 'name': B['name'], 'at': B['on']})
+    return facts
+
+if 'wallFungi' in G['SH'] or 'roofRootlets' in G['SH'] or 'wallRoots' in G['SH']:
+    if 'holeRoots' not in G['SH']: raise SystemExit('the fungi, the rootlets and the climbing roots are made after the roots through the hole, and the shapes hold no `holeRoots`')
     roots_alone = G['build_hole_roots']
     def roots_and_growth():
         facts = roots_alone()
         if 'wallFungi' in G['SH']: facts = {**facts, 'wallFungi': build_wall_fungi()}
         if 'roofRootlets' in G['SH']: facts = {**facts, 'roofRootlets': build_roof_rootlets()}
+        if 'wallRoots' in G['SH']: facts = {**facts, 'wallRoots': build_wall_roots()}
         return facts
     G['build_hole_roots'] = roots_and_growth
 exec(compile('\n' * FUNCTIONS.count('\n') + SETS + BUILDS, HALL, 'exec'), G)
