@@ -1894,8 +1894,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 1766448,
-     "sha256": "8640bcc697909950f8d7e9634d050f813fc4cb5680670de5c2fcbb58010e61d4",
+     "bytes": 1761568,
+     "sha256": "dc0784d44acf35f63697fe8377391df673bd468ae45adea46039e1deb2b353da",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1906,8 +1906,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8101,
-       "points": 4224
+       "triangles": 8151,
+       "points": 4217
       }
      ],
      "plantFeet": [],
@@ -1993,13 +1993,50 @@
        "socketDepthM"
       ],
       "lyingRoots": true,
-      "trunkHighM": 0.176
+      "trunkHighM": 0.176,
+      "rootsOwn": {
+       "roots": 1,
+       "rootsNotHeldOff": 1
+      }
      },
      "lying": {
       "tall": 2.522,
       "wide": 1.746,
       "deep": 1.746,
       "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."
+     },
+     "roots": {
+      "lines": 31,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [
+        {
+         "line": "0/0",
+         "list": "roots",
+         "at": 0.776
+        },
+        {
+         "line": "0/16",
+         "list": "roots",
+         "at": -0.696
+        }
+       ],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
+      "wet": 1.0
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
@@ -2014,8 +2051,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 5145128,
-     "sha256": "646a2fc8daa9e50bc12cf971d3ef09ea9ce79f664415af41ef395d24d462bf9b",
+     "bytes": 5103616,
+     "sha256": "3af6b815589eacf9e416acfa2b97b7eda24f8885d81a7cbd41a1e2d4cc48516b",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2026,8 +2063,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25536,
-       "points": 12942
+       "triangles": 25590,
+       "points": 12936
       }
      ],
      "plantFeet": [],
@@ -2113,13 +2150,50 @@
        "socketDepthM"
       ],
       "lyingRoots": true,
-      "trunkHighM": 0.176
+      "trunkHighM": 0.176,
+      "rootsOwn": {
+       "roots": 1,
+       "rootsNotHeldOff": 1
+      }
      },
      "lying": {
       "tall": 2.522,
       "wide": 1.746,
       "deep": 1.746,
       "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."
+     },
+     "roots": {
+      "lines": 31,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [
+        {
+         "line": "0/0",
+         "list": "roots",
+         "at": 0.776
+        },
+        {
+         "line": "0/16",
+         "list": "roots",
+         "at": -0.696
+        }
+       ],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
+      "wet": 1.0
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
@@ -2134,8 +2208,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 5145128,
-     "sha256": "646a2fc8daa9e50bc12cf971d3ef09ea9ce79f664415af41ef395d24d462bf9b",
+     "bytes": 5103616,
+     "sha256": "3af6b815589eacf9e416acfa2b97b7eda24f8885d81a7cbd41a1e2d4cc48516b",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2146,8 +2220,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25536,
-       "points": 12942
+       "triangles": 25590,
+       "points": 12936
       }
      ],
      "plantFeet": [],
@@ -2233,13 +2307,50 @@
        "socketDepthM"
       ],
       "lyingRoots": true,
-      "trunkHighM": 0.176
+      "trunkHighM": 0.176,
+      "rootsOwn": {
+       "roots": 1,
+       "rootsNotHeldOff": 1
+      }
      },
      "lying": {
       "tall": 2.522,
       "wide": 1.746,
       "deep": 1.746,
       "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."
+     },
+     "roots": {
+      "lines": 31,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [
+        {
+         "line": "0/0",
+         "list": "roots",
+         "at": 0.776
+        },
+        {
+         "line": "0/16",
+         "list": "roots",
+         "at": -0.696
+        }
+       ],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
+      "wet": 1.0
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",

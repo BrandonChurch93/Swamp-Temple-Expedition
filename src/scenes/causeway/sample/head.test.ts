@@ -522,9 +522,10 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(rootReachFaults(c, bridge, reach, true), /does not say how its roots were laid/)).toBe(true);
     expect(has(rootReachFaults(said(), 0, reach, true), /width of a bridged hollow, 0 m, is not over 0/)).toBe(true);
     expect(has(rootReachFaults(said(), bridge, -0.1, true), /reach of the shade under a root, -0.1 m, is not over 0/)).toBe(true);
-    // the other heads: a record baked before the take may be silent; one that speaks says the others' own
+    // the other heads: a record baked before the take may be silent; one that speaks says the others' own. A fallen head that lies in roots has a reach of its own since take 26 (fallenRootHollowReachM) and says how damp its roots are: its record is held to the data by fallen.test.ts
     const others = Object.fromEntries(Object.entries({ ...(headTable.others ?? {}), ...((headTable as unknown as { fallen?: Record<string, { tiers: Record<string, unknown> }> }).fallen ?? {}) })
-      .flatMap(([name, row]) => Object.entries(row.tiers).map(([t, r]) => [`${name}, ${t}`, r as { roots?: RootsSaid }])));
+      .flatMap(([name, row]) => Object.entries(row.tiers).map(([t, r]) => [`${name}, ${t}`, r as { roots?: RootsSaid }] as const))
+      .filter(([, r]) => r.roots?.wet === undefined));
     expect(Object.keys(others).length).toBeGreaterThan(0);
     expect(rootReachFaults(others, bridgeOfOthers, reachOfOthers, false)).toEqual([]);
     const told = JSON.parse(JSON.stringify(others)) as typeof others;

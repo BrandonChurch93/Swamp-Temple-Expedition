@@ -2447,6 +2447,38 @@
    ],
    "note": "Starting number. The fallen heads, take 4 (the lead's note n2620 of Dec 4, 2026, point 2: the left a face in a net of roots). The feet of the roots of a fallen head, in the place of rootFoot and its six numbers in their order: a fallen head lies broken off its plinth, so a root that comes to the foot, the break, runs on over nothing (0.0 m), does not swing aside (0 degrees) and does not fork there (a chance of 0.0); it goes in at the sill (fallenRootSillM). With rootFoot itself (0.3 m, 50 degrees, a sure fork) the second bake of this take had a fan of root forks standing out past the foot in the air, up to 0.25 m (seen in the judged view, rough tier). variants.py writes it over rootFoot in the data of a fallen head that lies in roots."
   },
+  "fallenRootWet": {
+   "v": 1.0,
+   "note": "Starting number. The fallen heads, take 26 (Dec 6, 2026, 3:49 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2620 of Dec 4, 2026, point 2: of the unit's approved picture's two, the left is a face in a net of roots). How damp the roots of a fallen head that lies in roots are, as a share of its stone's own wet: the green of the roots' point colour is this share times the second number of fallenMoss at the roots' lowest point as the head lies, fading by the third number of fallenMoss up the roots' own height (bake.py, where the data names lyingUp). Before the take the roots of the lying head had no wet at all (green 0.000 by the points of the preview file), drew as pale as the stone they lie on, and the thick one down the temple read as the block's own edge; the picture's are dark cords. The page darkens a wet surface by its own number and the row's colour stays the look's. MEASURED on the preview file: the roots' mean green 0.591. 0 here and one bake of this head take it back."
+  },
+  "fallenRootHollowReachM": {
+   "v": 0.2,
+   "note": "Starting number. The fallen heads, take 26 (Dec 6, 2026, 3:49 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2620 of Dec 4, 2026, point 2: of the unit's approved picture's two, the left is a face in a net of roots). From how far off the stone's skin a root of a fallen head that lies in roots counts as open (rootHollowReachM), which variants.py writes into that head's data in the place of the other heads' variantRootHollowReachM: the sample head's number of take 25, so that its roots are shaded where they lie on the stone as the near left head's are. MEASURED on the preview file: the roots' mean blue 0.261 (0.544 before). The other heads' number here and one bake of this head take it back."
+  },
+  "fallenRootsOwn": {
+   "v": {
+    "roots": [
+     [
+      24,
+      100,
+      0.04,
+      0.03,
+      0.12
+     ]
+    ],
+    "rootsNotHeldOff": [
+     [
+      56,
+      30,
+      0.045,
+      0.035,
+      0.05,
+      0.0
+     ]
+    ]
+   },
+   "note": "Starting number. The fallen heads, take 26 (Dec 6, 2026, 3:49 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2620 of Dec 4, 2026, point 2: of the unit's approved picture's two, the left is a face in a net of roots). Roots a fallen head that lies in roots has of its own, by the name of the list each is laid at the end of (variants.py, after that head's draws, so that no draw of any head is added or moved; not made thicker by fallenRootKeepThick); each as a root of that list. The first leaves the knot 24 degrees from the front toward the head's left, slants over the band and past the temple and comes to the foot behind the ear: it lies outside what the roots leave open over the whole of its way. The second is not held off: it leaves the knot beside the thick root of the temple and runs down the outer cheek to the foot beside the chin, with none of the slow swing, so that it lies by its two angles. Both lie on the side the camera of the unit's approved picture sees. MEASURED by the bake on the lines (its record's `over`): neither lies over an eye, the nose or the mouth; over an eye stand the same two lines as before the take (the thick root down each temple, 0.78 and 0.70 m from the head's middle). Scratch trials that the bake had over the outer end of an eye were dropped (two cords from the knot over the band turned aside along the open place's edge, 0.65 and 0.68 m from the middle; their twins on the far side, 0.66 and 0.68 m). STATED by eye, held beside the picture at the film tier, unmarked: a dark cord down the cheek and one across the band, where the picture has about seven cords across what is seen. An empty list for each name and one bake of this head take them back."
+  },
   "fallenCoverFaceDeg": {
    "v": 60.0,
    "note": "Starting number. The measure of what a fallen head hides (cover_fallen.py; the lead's note n2680 of Dec 4, 2026, point 2). A triangle of a far head's stone counts to its face when its normal lies within this many degrees of the head's front, from the foot up to the lower edge of the headband. STATED: my own reading of 'face'; no line of the kit names one."

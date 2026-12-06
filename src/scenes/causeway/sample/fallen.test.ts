@@ -14,7 +14,7 @@ import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { apartFaults, carveOwnFaults, fallenFaults, fallenRootFaults, fringeBandFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { apartFaults, carveOwnFaults, fallenFaults, fallenRootDampFaults, fallenRootFaults, wetOf, FLOAT, USHORT, fringeBandFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -138,6 +138,36 @@ describe('the fallen heads of the causeway: the table', () => {
     expect(broken((t) => { const v = t[inRoots[0]].tiers[TIERS[0]].variant!; delete v.rootKeep; delete v.rootThick; })).toHaveLength(2);
     expect(has(broken((t) => { t[inRoots[0]].tiers[TIERS[0]].variant!.roots = { takenOut: [], turned: 0 }; }), /no root is taken out/)).toBe(true);
     expect(has(broken((t) => { t[bare[0]].tiers[TIERS[0]].variant!.rootKeep = keepThick[0]; }), /a head without roots/)).toBe(true);
+  });
+
+  it('has the roots of a fallen head that lies in roots damp as its stone is, shaded from as far off the stone as the data names, with the roots of its own the data lays and none of those over an eye, the nose or the mouth: its record of every tier says the data\'s fallenRootWet, fallenRootHollowReachM and fallenRootsOwn, and a head without roots says none (take 26); told from a record with another wet, from one with the other heads\' reach, from one silent on its own roots, from one with a root of its own over an eye, from one silent on a height, and from a head without roots that says a wet', () => {
+    const wet = numberOf('fallenRootWet');
+    const reach = numberOf('fallenRootHollowReachM');
+    const own = numberOf<Record<string, unknown[]>>('fallenRootsOwn');
+    const heights = ['eyeZ', 'noseBaseZ', 'mouthZ'];
+    const lengths = Object.fromEntries(Object.keys(own).map((key) => [key, numberOf<unknown[]>(key).length]));
+    expect(wet).toBeGreaterThan(0);
+    expect(reach).toBeGreaterThan(numberOf('variantRootHollowReachM')); // from further off than the other heads' roots
+    expect(Object.values(own).reduce((sum, rows) => sum + rows.length, 0)).toBeGreaterThan(0);
+    expect(fallenRootDampFaults(fallen, rooted, wet, reach, own, heights, lengths)).toEqual([]);
+    const inRoots = names.filter(rooted);
+    const bare = names.filter((name) => !rooted(name));
+    expect(inRoots.length).toBeGreaterThan(0);
+    expect(bare.length).toBeGreaterThan(0);
+    const broken = (change: (table: typeof fallen) => void): string[] => {
+      const copy = fresh();
+      change(copy);
+      return fallenRootDampFaults(copy, rooted, wet, reach, own, heights, lengths);
+    };
+    const list = Object.keys(own)[0];
+    expect(has(broken((t) => { t[inRoots[0]].tiers[TIERS[0]].roots!.wet = wet / 2; }), /its roots are damp by/)).toBe(true);
+    expect(has(broken((t) => { t[inRoots[0]].tiers[FULL].roots!.hollowReachM = numberOf('variantRootHollowReachM'); }), /count as open from/)).toBe(true);
+    expect(has(broken((t) => { delete t[inRoots[0]].tiers[TIERS[0]].variant!.rootsOwn; }), /roots of its own in the list/)).toBe(true);
+    expect(has(broken((t) => { t[inRoots[0]].tiers[TIERS[0]].roots!.over![heights[0]].push({ line: `0/${lengths[list]}`, list, at: 0.5 }); }), /one of the head's own, lies over the height "eyeZ"/)).toBe(true);
+    expect(has(broken((t) => { delete t[inRoots[0]].tiers[TIERS[0]].roots!.over![heights[2]]; }), /does not say which roots lie over the height "mouthZ"/)).toBe(true);
+    expect(has(broken((t) => { t[bare[0]].tiers[TIERS[0]].roots = { lines: 1, ease: [], thickFrom: [], wet }; }), /a head without roots says how damp/)).toBe(true);
+    expect(has(fallenRootDampFaults(fallen, rooted, 1.5, reach, own, heights, lengths), /is not from 0 to 1/)).toBe(true);
+    expect(has(fallenRootDampFaults(fallen, rooted, wet, 0, own, heights, lengths), /is not over 0/)).toBe(true);
   });
 
   it('is told from a table with a head left out, a thing that is no fallen head, a tier missing, a record of another head, a head of another height, too many triangles, and two heads that are copies', () => {
@@ -297,6 +327,57 @@ describe('the fallen heads of the causeway: their files', () => {
       const hung = writeGlb(copy);
       expect(underFloor(hung, data.materials.roots, 0).under, record.file).toBeGreaterThan(0);
       expect(underFloor(hung, STONE, 0).lowest, record.file).toBeCloseTo(underFloor(bytes, STONE, 0).lowest, 6);
+    }
+    expect(withRoots).toBeGreaterThan(0);
+  });
+
+  it('has the roots of a fallen head that lies in roots wet in every file: the green of each of their points lies between what the data\'s fade leaves at the top of the lying head and the stone\'s wet at the water, each by the data\'s share (fallenRootWet, fallenMoss; take 26); told from a copy whose roots are dry and from one whose roots are wetter than the stone at the water', () => {
+    const wet = numberOf('fallenRootWet');
+    const [, atWater, fade] = numberOf<number[]>('fallenMoss');
+    const most = wet * atWater;
+    const least = most * Math.max(0, 1 - 1 / fade);
+    expect(least).toBeGreaterThan(0);
+    const step = 1 / 255; // a point colour may be held in bytes
+    let withRoots = 0;
+    for (const { name, record } of made) {
+      const bytes = bytesOf(record.file);
+      const roots = wetOf(bytes, data.materials.roots);
+      if (!rooted(name)) {
+        expect(roots.points, record.file).toBe(0);
+        continue;
+      }
+      withRoots += 1;
+      expect(roots.points, record.file).toBeGreaterThan(0);
+      expect(roots.least, record.file).toBeGreaterThanOrEqual(least - step);
+      expect(roots.most, record.file).toBeLessThanOrEqual(most + step);
+      // copies: every point of the roots dry, and every point of the roots wetter than the stone at the water; the stone untouched
+      const turned = (green: number): Uint8Array => {
+        const glb = readGlb(bytes);
+        const copy = { json: glb.json, bin: new Uint8Array(glb.bin) };
+        for (const mesh of copy.json.meshes ?? []) {
+          for (const prim of mesh.primitives) {
+            if (copy.json.materials?.[prim.material ?? -1]?.name !== data.materials.roots) continue;
+            const accessor = copy.json.accessors![prim.attributes.COLOR_0];
+            const view = copy.json.bufferViews![accessor.bufferView];
+            const width = accessor.type === 'VEC4' ? 4 : 3;
+            const size = accessor.componentType === FLOAT ? 4 : accessor.componentType === USHORT ? 2 : 1;
+            const rowStep = view.byteStride ?? width * size;
+            const at = new DataView(copy.bin.buffer, copy.bin.byteOffset + (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0));
+            for (let row = 0; row < accessor.count; row += 1) {
+              if (size === 4) at.setFloat32(row * rowStep + size, green, true);
+              else if (size === 2) at.setUint16(row * rowStep + size, Math.round(green * 65535), true);
+              else at.setUint8(row * rowStep + size, Math.round(green * 255));
+            }
+          }
+        }
+        return writeGlb(copy);
+      };
+      const dry = wetOf(turned(0), data.materials.roots);
+      expect(dry.mean, record.file).toBe(0);
+      expect(dry.least >= least - step, record.file).toBe(false);
+      const soaked = wetOf(turned(1), data.materials.roots);
+      expect(soaked.most <= most + step, record.file).toBe(most >= 1 - step);
+      expect(wetOf(turned(0), STONE).mean, record.file).toBeCloseTo(wetOf(bytes, STONE).mean, 6);
     }
     expect(withRoots).toBeGreaterThan(0);
   });
