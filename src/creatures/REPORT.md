@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:17 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:27 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:27 AM MT, Dec 6: heartbeat: trials 37a and 37b in scratch: the jaws larger and furred, the feelers' knees round and covered (the four have not run on this commit)
+
+- Both trials run in scratch on the bake tree alone; nothing of them is laid yet. Seen each beside the thirteenth take and beside S08, unmarked, in my set-back frame of the fight and from the walker's eyes (tick 520, film tier).
+- Trial 37a, the jaws: each jaw larger and set a little further out, so that the two stand as lobes with a parting between them (`jaws.halfWide01` 0.17 for 0.15, `halfTall01` 0.34 for 0.3, `halfLong01` 0.14 for 0.12, `atWide01` 0.14 for 0.125), and their hair longer, less close, over the crown too and nearer the body's tone (`jaws.hair.longM` 0.07 for 0.045, `leanDeg` 76 for 84, `skipHigh01` 0.05 for 0.2, `tipTone` 0.25 for 0.13). Seen: from my set-back frame the front of the animal is two furred lobes over the fangs where the thirteenth take has two small smooth domes; from the walker's eyes the jaws carry a stubble of short pale bristles on dark skin, still short of S08's fur. MEASURED by the bake: the fangs hung lower with the taller jaws, the lowest point 0.020 m under the floor at the stand: not kept so.
+- Trial 37b, on 37a: the jaws carried higher by the same (`jaws.atTall01` -0.01 for -0.05), so that the lowest point is 0.006 m under the floor again, as in the thirteenth take; and the feelers. A feeler is held by one bone, so its skin had no round band at a joint: it kinked there, and the outer side of the kink showed from the walker's eyes as a bare dark cap. Hairs that stand further off (37a: a table of the feelers' own over the legs' hair, `palps.hair`, `leanDeg` 50, `longRadii` 1.3) did not cover it. Now the feelers' joints are round as the legs' are (`palps.roundJoints`, one new word of the bake's table; each ring still held whole by the body), and the rounds of hair on the band cover the knee: seen, a furred knob where the cap was.
+- MEASURED by the bake (37b): 29,590 hairs for 28,072; the file 9,667,964 bytes for 9,191,184, under the 10,000,000; the thinner file 2,873,764 bytes. The room under the cap falls from 0.81 MB to 0.33 MB.
+- Its three largest gaps beside S08 (STATED, mine to name; nothing here is called finished): the stance (the body squat on the floor, straight legs in a V, where S08 hangs the body between knees that stand over the back: the pose waits for the lead's word); the coat near the walker (stiff needles and a pale shine where S08 has a soft pelt; the look's answer of 11:16 AM is next to be measured); the jaws' fur, a stubble where S08's is deep.
+- Next: 37b through my lay check on both trees as the spider's fourteenth take (a drawing alone or it is not laid); then the look's new head under my files in a scratch tree: do the pale bars go, and what must my file's mark of the coat say on the hairs.
 ## 11:17 AM MT, Dec 6: my four green alone on the tip with the spider's thirteenth take (`31a51f3a`) (the four have not run on this commit)
 
 - Green by my four #16, run alone on `31a51f3a3e8b60b49584c944fcd7934d526fe361`, 10:51:49 to 11:17:02 AM MT (MEASURED; logs kept aside):
