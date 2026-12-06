@@ -664,9 +664,9 @@
   },
   "jade": {
    "colour": [
-    0.07,
-    0.08,
-    0.074
+    0.056,
+    0.066,
+    0.06
    ],
    "rough": 0.55,
    "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a dark grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's. After the second view beside T-D: the crust and the greens darker and cooler (the stone stood lighter and more yellow-green than the picture's dark blue-green jade). After the third view: the pale crust lies more on the faces that look up and the brown stains more on those that look down (the layer key up), since the picture's wear follows the form. After the fourth view: the brown a dull earth brown, the crust's rims ragged, black mottling in the green and a fine grey grain over all of it. After the fifth view (the eleventh form beside T-D): the greens duller and greyer (the stone stood a clear emerald where the picture's is a dull grey-green), the veins darker so that they show, the pale crust in fewer, smaller and greyer patches, and the fine grey grain over more of the stone, a thin grainy skin. After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): the crust and every layer cooler, the greens deeper and broader, the pale crust whiter with a harder rim, the brown stains fewer and greyer. After the view of that cooler stone beside T-D (the built stone stood an even emerald with white caps as of snow on its tops; the picture's crust is a soft grey over broad zones, its green duller): the crust under all of it greyer and lighter, the greens duller and on less of the stone, the pale skin greyer, softer at its rim and on the sides too. After the next view beside T-D (the built stone stood pale cream nearly all over, green in the lap alone): the crust under all of it darker again, between the two; the green on more of the stone; the pale skin in more, softer patches on the tops and some on the sides. After the measure of the fourteenth pass beside T-D by code (the built stone's middle stood at 0.413, 0.392, 0.259 of 1 with a middle brightness of 0.359 and a middle saturation of 0.408; the picture's at 0.310, 0.300, 0.253, 0.276 and 0.203): darker, bluer and less strong in colour. After the next measure (0.350, 0.315, 0.217; still more red and less blue than the picture, its zones soft and broad where the picture's are small and crisp): bluer, in smaller zones with harder rims. After the measure of the sixteenth pass beside T-D (0.342, 0.316, 0.232 against the picture's 0.310, 0.300, 0.253: under the heart's warm light still more red and less blue): a little bluer and less red. After the view of the seventeenth pass beside T-D (dark green lay over most of the stone in large soft zones with pale patches on top, as a hide in two tones; the picture's green is a light dull jade, near the pale skin in brightness, and the dark is in thin veins and small flecks alone): the crust lighter. After the measure of that lighter stone beside T-D (0.374, 0.352, 0.262, middle brightness 0.325, middle saturation 0.313, against the picture's 0.310, 0.300, 0.253, 0.276 and 0.203: too light, too yellow under the heart's warm light, its dark marks gone): darker and bluer.",
@@ -678,7 +678,7 @@
       0.064,
       0.042
      ],
-     "perMetre": 9.0,
+     "perMetre": 20.0,
      "detail": 9.0,
      "from": 0.5,
      "to": 0.6
@@ -690,10 +690,10 @@
       0.028,
       0.02
      ],
-     "perMetre": 13.0,
-     "detail": 5.0,
-     "from": 0.54,
-     "to": 0.7
+     "perMetre": 34.0,
+     "detail": 7.0,
+     "from": 0.52,
+     "to": 0.64
     },
     {
      "note": "black mottling in the green, a centimetre or two across, as the picture's dark jade has it After the view of the seventeenth pass beside T-D (dark green lay over most of the stone in large soft zones with pale patches on top, as a hide in two tones; the picture's green is a light dull jade, near the pale skin in brightness, and the dark is in thin veins and small flecks alone): less of it. After the measure of that lighter stone beside T-D (0.374, 0.352, 0.262, middle brightness 0.325, middle saturation 0.313, against the picture's 0.310, 0.300, 0.253, 0.276 and 0.203: too light, too yellow under the heart's warm light, its dark marks gone): more of it again, as small flecks. After the view of the nineteenth pass beside T-D (the built stone lighter than the picture's in the middle and with no true darks: lum p10/50/90 0.218/0.325/0.518 against 0.144/0.276/0.484; the pale skin lay over the sides too): more of the black mottling.",
@@ -723,9 +723,9 @@
     {
      "note": "brown stains in a few broad patches; more of them under the overhangs; a dull earth brown (the first read orange-red in the heart's warm light); after the view of the one stone beside T-D: more of them on the faces that look down; after the third view (the stains stood orange-red in the heart's warm light): darker and greyer, and a little less of them After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): fewer and greyer. After the view of the sixteenth pass (the stains stood as orange patches): greyer. After the measure of that lighter stone beside T-D (0.374, 0.352, 0.262, middle brightness 0.325, middle saturation 0.313, against the picture's 0.310, 0.300, 0.253, 0.276 and 0.203: too light, too yellow under the heart's warm light, its dark marks gone): gathered in the hollows of the shape (between the limbs, in the lap), less by the face's direction. After the view of the stone with its hollows (the brown stood as an orange band between the shins and under the chin): less of it, greyer. After the view of the eighteenth pass beside T-D (the brown still lay in broad patches on the outer planes of thigh and shin): so little of it by the noise alone that it lies in the hollows and under the overhangs, and hardly on an open plane.",
      "colour": [
-      0.024,
-      0.024,
-      0.024
+      0.036,
+      0.029,
+      0.019
      ],
      "perMetre": 6.0,
      "detail": 7.0,
@@ -879,7 +879,7 @@
    ],
    "high": 0.6,
    "highNote": "How high the bare crust stands in the stone's height sheet, 0 the deepest to 1 the highest (the layers below that name `high` cut into it or stand over it). After the view of the nineteenth pass beside T-D (Dec 5, 2026: the built stone smooth, with a sheen in long stripes; the picture's matt, grained and pitted): the stone gets a height sheet, baked by rule from these layers as its colour is, and the page bends the light by it.",
-   "paleNote": "After the view of the idol beside T-D with the stone's row matt and bare (Dec 6, 2026): the stone stood dark blue-grey with pale patches on it, where the picture's is a pale grey-green stone with darker green mottling, brown earth in its creases and a nearly white crust in small patches. The base is paler and greener, the fine dark mottle covers less, the grain is grey-green and not blue, the dirt in the hollows is brown, the pale skin whiter. Then, after the view of that pass beside T-D: the base stood paler and yellower than the picture's, the fine veins read as a net of dark cracks and the earth in the creases red; the base is a third darker and cooler, the fine veins soft, the broad veins dark green, the earth duller. Then, after the view of the idol in his hand from its own side beside T-D (Dec 6, 2026: the built stone stood a clear green with white blotches and a dimpled skin; the picture's is a pale grey stone veined and patched with dull green, its skin even): the base greyer and lighter, the green on less of the stone and duller, the pale skin on more of it, the lichen patches fewer and greyer, the flecks fewer, the grain's bumps lower and the larger pocks fewer. Then, after the next view (the thin veins stood as a net of cracks over the whole stone, the grain as drops; the picture's stone is clouded, with streaks of a clearer green and brown earth in its hollows): the thin veins on a third of the stone only, the green patches broader and clearer, the broad veins greener, the hollows' earth browner and on more of them, the grain's bumps lower, the flecks fewer. Then, after the next view (the stone stood pale and plain, dotted all over with small pits that caught the light as drops; the picture's is clouded dark under clearer green streaks): the dark clouds smaller and on more of the stone, the green patches and the broad veins a clearer green, the fine speckle on less of it, the grain's bumps lower again, the pits far fewer. Then, after the next view (the green stood as bright as grass, in splashes): the green deeper and duller again, the dark clouds on more of the stone with softer rims, the broad veins between the two."
+   "paleNote": "After the view of the idol beside T-D with the stone's row matt and bare (Dec 6, 2026): the stone stood dark blue-grey with pale patches on it, where the picture's is a pale grey-green stone with darker green mottling, brown earth in its creases and a nearly white crust in small patches. The base is paler and greener, the fine dark mottle covers less, the grain is grey-green and not blue, the dirt in the hollows is brown, the pale skin whiter. Then, after the view of that pass beside T-D: the base stood paler and yellower than the picture's, the fine veins read as a net of dark cracks and the earth in the creases red; the base is a third darker and cooler, the fine veins soft, the broad veins dark green, the earth duller. Then, after the view of the idol in his hand from its own side beside T-D (Dec 6, 2026: the built stone stood a clear green with white blotches and a dimpled skin; the picture's is a pale grey stone veined and patched with dull green, its skin even): the base greyer and lighter, the green on less of the stone and duller, the pale skin on more of it, the lichen patches fewer and greyer, the flecks fewer, the grain's bumps lower and the larger pocks fewer. Then, after the next view (the thin veins stood as a net of cracks over the whole stone, the grain as drops; the picture's stone is clouded, with streaks of a clearer green and brown earth in its hollows): the thin veins on a third of the stone only, the green patches broader and clearer, the broad veins greener, the hollows' earth browner and on more of them, the grain's bumps lower, the flecks fewer. Then, after the next view (the stone stood pale and plain, dotted all over with small pits that caught the light as drops; the picture's is clouded dark under clearer green streaks): the dark clouds smaller and on more of the stone, the green patches and the broad veins a clearer green, the fine speckle on less of it, the grain's bumps lower again, the pits far fewer. Then, after the next view (the green stood as bright as grass, in splashes): the green deeper and duller again, the dark clouds on more of the stone with softer rims, the broad veins between the two. Then, after the next view (the green lay in a few broad splashes on a pale stone; the picture's stone is darker, mottled finely and densely): the base darker, the green patches half as broad, the dark clouds a third as broad and on more of the stone, the earth on the faces that look down browner."
   },
   "hookIron": {
    "note": "The mooring post's hook (the hands' ask B (b) of Dec 5, 2026, carried on by the lead's note n3030, point B: beside the landing's picture the built hook read pale in the lantern's own light, the picture's is dark forged iron, rust-brown). It wears the look's surface of the lantern's tin by that name and a colour sheet of its own under its file's name, far darker than the lantern's: black forge scale, dull brown rust in patches, a few paler specks. The builder's starting numbers.",
@@ -2097,14 +2097,14 @@
     ],
     [
      0.2983,
-     0.235,
-     0.19,
+     0.28,
+     0.25,
      -0.47
     ],
     [
      0.3956,
-     0.3,
-     0.3,
+     0.32,
+     0.335,
      -0.48
     ],
     [
@@ -2127,18 +2127,18 @@
     ],
     [
      0.8817,
-     0.285,
-     0.32,
+     0.315,
+     0.35,
      -0.52
     ],
     [
      0.94,
-     0.185,
-     0.215,
+     0.24,
+     0.27,
      -0.525
     ]
    ],
-   "note": "as the body's, from the jaw up: the head is bowed forward over the knees. After the fourth view of the one stone beside T-D: the whole head lower by 0.22, so that it hangs before the hunch with its jaw down between the knees; the ears on the crown and the rings on its sides go down with it. After the fifth view: lower by 0.05 in all, not by 0.22. After the same view: the head a rounded block before the shoulder, a little further forward, its top as high as the shoulder's. After the view of the tenth pass beside T-D (the head stood as a broad block, high and upright; the picture's is a rounded mass bowed onto the knees): rounder in its rings, a little larger, lower and further forward; the ears and the side rings go with it. After the view of the seventeenth pass beside T-D (the built head stood as a ball; the picture's is a blunt block with round corners): squarer. After the view from its own side in his hand beside T-D (Dec 6, 2026: the built head hung from the crown to the lap, its jaw far under the forearm; the picture's is a short deep block whose jaw rests on the forearm): the head shorter, from the forearm's top to the crown, a little higher and farther forward, its rear full to the top so that it lies against the shoulder. After the next view from its own side (the head stood lower than the back's dome; the picture's crown stands a little over the shoulder): the whole head higher, the back's top a little lower.",
+   "note": "as the body's, from the jaw up: the head is bowed forward over the knees. After the fourth view of the one stone beside T-D: the whole head lower by 0.22, so that it hangs before the hunch with its jaw down between the knees; the ears on the crown and the rings on its sides go down with it. After the fifth view: lower by 0.05 in all, not by 0.22. After the same view: the head a rounded block before the shoulder, a little further forward, its top as high as the shoulder's. After the view of the tenth pass beside T-D (the head stood as a broad block, high and upright; the picture's is a rounded mass bowed onto the knees): rounder in its rings, a little larger, lower and further forward; the ears and the side rings go with it. After the view of the seventeenth pass beside T-D (the built head stood as a ball; the picture's is a blunt block with round corners): squarer. After the view from its own side in his hand beside T-D (Dec 6, 2026: the built head hung from the crown to the lap, its jaw far under the forearm; the picture's is a short deep block whose jaw rests on the forearm): the head shorter, from the forearm's top to the crown, a little higher and farther forward, its rear full to the top so that it lies against the shoulder. After the next view from its own side (the head stood lower than the back's dome; the picture's crown stands a little over the shoulder): the whole head higher, the back's top a little lower. After the view that followed (the head stood nearer a ball): its low and high rings wider, so that its side stands as a block with rounded corners.",
    "squareNote": "After the view of the idol beside T-D (Dec 6, 2026): the head stood as a rounded block; the picture's is a cube with rounded corners, its sides flat where the ring is cut, bowed so that its crown overhangs the knees. The rings are wider low and high, squarer, and stand farther forward the higher they lie."
   },
   "cap": {
@@ -2178,22 +2178,22 @@
     [
      0.5148,
      0.0388,
-     0.1578
+     0.2152
     ],
     [
      0.54,
      0.01,
-     0.03
+     0.1
     ],
     [
      0.522,
      -0.0854,
-     0.03
+     0.1
     ],
     [
      0.44,
      -0.52,
-     0.03
+     0.1
     ]
    ],
    "wide01": 0.15,
@@ -2213,17 +2213,17 @@
     [
      0.44,
      -0.48,
-     0.03
+     0.1
     ],
     [
      0.425,
      -0.62,
-     0.015
+     0.085
     ],
     [
      0.41,
      -0.74,
-     -0.03
+     0.04
     ]
    ],
    "wide01": 0.15,
@@ -2242,70 +2242,70 @@
     [
      0.24,
      0.22,
-     -0.46
+     -0.42
     ],
     [
      0.35,
-     -0.15,
-     -0.31
+     -0.17,
+     -0.25
     ],
     [
      0.336,
      -0.56,
-     -0.19
+     -0.08
     ]
    ],
-   "wide01": 0.27,
+   "wide01": 0.21,
    "deep01": 0.1993,
    "sides": 16,
    "square": 3.5,
    "smooth": 0,
-   "note": "from the hip forward and up to the knee, and on a little way down the shin, so that its end lies inside the shin and no end shows at the knee. After the view at T-D's angle (n3043): the hip far back and low, the thigh long, rising gently to the knee, broad as a slab. After the same view (the hip's end stood out behind the tucked seat as a stub): the hip not so far back. After the view of the seventeenth pass beside T-D (the picture's thigh is a broad plane from the hip, slimmer to the knee): broader at the hip. After its grey view (the thigh still a thin beam, its hip end a stub on the body's side, a gap under it): far broader seen from the side, so that it fills the place between forearm and shin, its hip end inside the body. Its hip end further inside the body, so that no cut end shows on the body's side. After the view from its own side in his hand beside T-D (Dec 6, 2026): the knee lower, so that the forearm, straight across, lies on it. After the view that followed (the knee's corner stood up before the hand as a fin): the knee lower and slimmer, under the hand.",
+   "note": "from the hip forward and up to the knee, and on a little way down the shin, so that its end lies inside the shin and no end shows at the knee. After the view at T-D's angle (n3043): the hip far back and low, the thigh long, rising gently to the knee, broad as a slab. After the same view (the hip's end stood out behind the tucked seat as a stub): the hip not so far back. After the view of the seventeenth pass beside T-D (the picture's thigh is a broad plane from the hip, slimmer to the knee): broader at the hip. After its grey view (the thigh still a thin beam, its hip end a stub on the body's side, a gap under it): far broader seen from the side, so that it fills the place between forearm and shin, its hip end inside the body. Its hip end further inside the body, so that no cut end shows on the body's side. After the view from its own side in his hand beside T-D (Dec 6, 2026): the knee lower, so that the forearm, straight across, lies on it. After the view that followed (the knee's corner stood up before the hand as a fin): the knee lower and slimmer, under the hand. After the view that followed (thigh and shin stood as flat wedges run together): the thigh slimmer and rising to the knee, so that a crease opens between it and the shin.",
    "taper": [
     1.15,
-    0.62
+    0.7
    ]
   },
   "shin": {
    "path": [
     [
      0.336,
-     -0.52,
-     -0.2
+     -0.55,
+     -0.12
     ],
     [
      0.336,
-     -0.57,
+     -0.56,
      -0.3
     ],
     [
      0.336,
-     -0.12,
-     -0.62
+     -0.16,
+     -0.7
     ]
    ],
-   "wide01": 0.27,
-   "deep01": 0.235,
+   "wide01": 0.17,
+   "deep01": 0.2,
    "sides": 16,
    "square": 1.25,
    "smooth": 0,
    "note": "from inside the thigh above the knee, round the knee, down and back to the ankle: the leg is folded under the figure. As thick as the thigh nearly, so that the thigh's end lies inside it. After the view at T-D's angle (n3043): the shin a broad slab from the knee down and back to an ankle under the figure. After the view of the eighteenth pass beside T-D (the built shins stood from the front as two round-cornered upright columns; the picture's shin is a slab with one sharp edge down its front under a pointed knee): the section a diamond (square under 2), its point to the front, a little longer front to back and a little broader, so that a ridge runs down the front of each shin. After the view from its own side in his hand beside T-D (Dec 6, 2026: the built shin stood upright under the knee; the picture's is folded far back under the thigh to an ankle under the figure's middle): the ankle far back. After the next view from its own side (the knee stood out before the head as a block; the picture's lies under the hand, behind the head's front): the knee farther back, the shin as thick at the ankle nearly as at the knee.",
    "taper": [
     1.0,
-    0.9
+    0.85
    ]
   },
   "foot": {
    "path": [
     [
      0.336,
-     -0.12,
-     -0.72
+     -0.14,
+     -0.78
     ],
     [
      0.336,
-     -0.4,
-     -0.88
+     -0.42,
+     -0.9
     ]
    ],
    "wide01": 0.1764,
