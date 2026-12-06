@@ -82,7 +82,7 @@
     "overAllNote": "Hand take 44: one tint over the whole sheet, set so that the sheet's mean colour stands where it stood in take 43 after the marks changed (MEASURED over the sheet's own places; the numbers are in ASSETS.md). The arm's shade in the look is not the sheet's to move."
    },
    "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json",
-   "marks": {"nailTip": {"share": 0.9, "tint": [1.25, 1.45, 1.6], "note": "Hand take 55 (the lead's note n3047 of Dec 6, 2026, line 2): the nail's free edge in the sheet, paler and whiter than its plate. The build's starting number."}, "nailMoon": {"share": 0.7, "tint": [1.1, 1.16, 1.2], "note": "Hand take 55 (the lead's note n3047 of Dec 6, 2026, line 2): the half-moon at the nail's root in the sheet, a little paler than its plate. The build's starting number."}, "nail": {"share": 1.0, "tint": [1.16, 1.2, 1.26], "smooth": 0.9, "flat": 0.9, "note": "The nail's plate in the sheet (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): its colour times this tint, and the sheet's height brought toward `flat` by `smooth`, so that the plate has no pores. The build's starting numbers."}, "between": {"share": 0.55, "tint": [0.7, 0.6, 0.56]}, 
+   "marks": {"nailTip": {"share": 0.9, "tint": [1.25, 1.45, 1.6], "note": "Hand take 55 (the lead's note n3047 of Dec 6, 2026, line 2): the nail's free edge in the sheet, paler and whiter than its plate. The build's starting number."}, "nailMoon": {"share": 0.7, "tint": [1.1, 1.16, 1.2], "note": "Hand take 55 (the lead's note n3047 of Dec 6, 2026, line 2): the half-moon at the nail's root in the sheet, a little paler than its plate. The build's starting number."}, "nail": {"share": 1.0, "tint": [1.16, 1.2, 1.26], "smooth": 0.9, "flat": 0.9, "note": "The nail's plate in the sheet (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): its colour times this tint, and the sheet's height brought toward `flat` by `smooth`, so that the plate has no pores. The build's starting numbers."}, "between": {"share": 0.4, "tint": [0.8, 0.68, 0.64]}, 
     "note": "The larger, uneven marks over the fine pattern of the sheet (the lead's note n2040 of Dec 3, 2026, 8:44 PM MT, point 1 (i)). A share is how much of a tint is laid on (0 none, 1 all); a tint multiplies the colour, channel by channel; deep and rise are shares of the height's whole range. The builder's starting numbers, by eye from the page's frames at the walker's eye; no picture of the kit shows the walker's skin to hold them against. Take 25: the crease's tint is laid on thinner and paler (share 0.6 to 0.25): at the walker's eye the creases at the base of the thumb and at the wrist read as dark strokes drawn on, since the points' own tone darkens a crease already. Take 27 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1, the veins): the veins read faint, so they are laid on fuller, cooler, wider and higher, and more of each is drawn (share 0.5 to 0.9, wide01 0.1 to 0.15, rise 0.35 to 0.6, breakFrom and breakTo 0.42 and 0.58 to 0.38 and 0.52).",
     "crease": {
      "deep": 0.8,
@@ -94,18 +94,18 @@
      ]
     },
     "knuckle": {
-     "share": 0.4,
+     "share": 0.3,
      "tint": [
-      0.95,
-      0.76,
-      0.72
+      1.0,
+      0.85,
+      0.81
      ]
     },
     "wrinkle": {
      "stepM": 0.003,
      "wide01": 0.2,
-     "deep": 0.75,
-     "share": 0.4
+     "deep": 0.45,
+     "share": 0.2
     },
     "hollow": {
      "share": 0.65,
@@ -817,12 +817,13 @@
   },
   "knuckleWrinkle": {
    "uneven": {"deep01": [1.0, 0.5, 0.85, 0.4], "shift01": [0.0, 0.2, -0.14, 0.22], "note": "Hand take 53: the share of the depth each wrinkle over a knuckle keeps, and how far it is moved from its even place, in shares of the gap; before, the wrinkles stood as even strokes, like a ladder."},
-   "crease01": 0.25,
+   "crease01": 0.4,
+   "take56Note": "Hand take 56 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the lines over a finger's knuckle read as a dark band with even stripes: the band and the stripes of the sheet are laid on thinner, and the wrinkles of the shape are five where four were, finer (0.0045 where 0.0055 was), deeper (0.004 where 0.003 was) and take more of a crease's tone (0.4 where 0.25 was). The build's starting numbers.",
    "crease01Note": "Hand take 52 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): how much of a crease's tone and of its mark in the sheet a wrinkle of the shape over a knuckle takes. 0.6 stood in the code; with the darker creases of take 51 the skin over a finger's knuckle read as a dark brown band with stripes, as if painted on.",
-   "depth": 0.003,
-   "wide": 0.0055,
-   "gap": 0.013,
-   "count": 4,
+   "depth": 0.004,
+   "wide": 0.0045,
+   "gap": 0.0105,
+   "count": 5,
    "thumb01": 0.3,
    "thumb01Note": "Hand take 30: how much of the wrinkles over a knuckle, and of their tone and their mark in the sheet, the thumb's two knuckles keep. In the shut hand the thumb is bent round the grip and the skin over its knuckles is drawn smooth; whole, the wrinkles read as a dark knot there."
   },
@@ -941,7 +942,8 @@
    "thumbWide": 0.036,
    "secondAcross01": 0.7,
    "thumbSecondHeight": 0.009,
-   "thumbSecondWide": 0.026
+   "thumbSecondWide": 0.026,
+   "rootWrinkle": {"count": 4, "gap": 0.014, "wide": 0.005, "depth": 0.003, "crease01": 0.35, "across01": 0.9, "deep01": [0.7, 1.0, 0.55, 0.85], "shift01": [0.15, 0.0, -0.2, 0.1], "note": "Hand take 56 (the same line): the knuckles at the fingers' roots were soft mounds with no wrinkle. count creases lie across each, gap apart along the finger, wide wide and depth deep (shares of the hand's length); deep01 and shift01 give each its own depth and place (a share of the depth, a share of the gap); across01 is how far across the dome they reach, in shares of its breadth; crease01 is how much of a crease's tone and mark they take. The build's starting numbers."}
   },
   "palmShape": {
    "hollow": {
@@ -989,7 +991,7 @@
     "wide": 0.015
    }
   },
-  "tone": {"between": 0.12, 
+  "tone": {"between": 0.08, 
    "note": "The skin's own tone, one number a point of the skin, in the file as the attribute named here (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a); the look multiplies it onto the surface's own colour: 1 leaves it, less is darker, more is paler). Each is a share of that colour, the builder's starting number by eye: how much darker the bottom of a crease, a hollow and the wrinkled skin over a knuckle are, how much paler the nail's plate and the palm's side are; palmFrom and palmTo are how far a point's normal leans to the palm's side where the paler skin starts and where it is whole; least and most bound the number. Take 26 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1): crease 0.38 to 0.14, since at the walker's eye the creases at the base of the thumb, across the thumb's knuckles and at the wrist read as dark strokes drawn on; the relief and the sheet darken a crease already.",
    "attribute": "_TONE",
    "crease": 0.3,

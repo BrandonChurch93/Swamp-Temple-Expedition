@@ -269,6 +269,10 @@ def detail(hand, CH):
     for c in fingers:
         d = p2 - np.array(c.base)[:2]; al = d @ np.array(c.dir)[:2]; ac = d @ np.array(c.side)[:2]
         move += m(K['height']) * np.exp(-(ac / m(K['wideAcross'])) ** 2 - (al / m(K['wideAlong'])) ** 2) * top
+        RW = K.get('rootWrinkle')          # fine creases across the knuckle at a finger's root, each of its own depth and place
+        if RW:
+            g = sum(RW['deep01'][i % len(RW['deep01'])] * bump(al - (i - (RW['count'] - 1) / 2 + RW['shift01'][i % len(RW['shift01'])]) * m(RW['gap']), m(RW['wide'])) for i in range(RW['count']))
+            g = g * np.exp(-(ac / (m(K['wideAcross']) * RW['across01'])) ** 2) * top; move -= m(RW['depth']) * g; crease = np.maximum(crease, np.clip(g * RW['crease01'], 0, 1))
         rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
         near = (np.abs(a) < c.half_width(np.clip(s, 0, c.long)) * 1.3) * sstep(0.0, 0.5, u / c.half_thick(np.clip(s, 0, c.long)))
         move += m(K['secondHeight']) * bump(s - c.joints[1], m(K['secondWide'])) * near * np.exp(-(a / (c.half_width(np.clip(s, 0, c.long)) * K['secondAcross01'])) ** 2)       # a dome on the middle of the back, not a ring round the finger
