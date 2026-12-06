@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:21 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:33 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:33 PM MT, Dec 6: the bake writes the same bytes run after run; the hooks kept over the floor (the four have not run on this commit)
+
+- The open point of the bake, mended on the bake branch (`549baa99`, never merged): where the grain has no one way (the top and bottom of an eye's or a jaw's ball, a closed end) `pack.py` now sets `_ALONG` itself, from the places, the UVs, the normals and the triangles alone: a point of three triangles or more whose triangles' own ways add up to under half their count takes the way of its first triangle, square to its normal. 22 points in each file. MEASURED: eight runs of the build wrote two kinds of film file and four of the thinner before the packing; packed, all eight were one film file and one thinner file. Against the packing before, a file differs in `_ALONG` alone, at those 22 points.
+- Found by the build's own print before any lay: trial t43c's longer fangs hung 0.039 m under the floor at the stand, where the seventeenth take has its lowest point 0.006 m under it. Not laid. Trial t43d (the fang nine tenths of the config's length for the whole, the arc 80 degrees for 70; bake `ad1d850f`): the lowest point 0.006 m under the floor again (MEASURED by the build); SEEN beside t43c, unmarked, from the walker's eyes and from my set-back scratch camera at tick 520: the same slim crescents with their tips toward each other, a little shorter. Kept.
+- MEASURED at `ad1d850f`: three runs of the bake wrote the same bytes for both files (`spider.glb` 9,632,836 bytes, the thinner 2,624,784).
+- Next (STATED): that bake as the eighteenth take, laid here only when MEASURED as a drawing alone on both trees; then my four alone on that head.
 ## 4:21 PM MT, Dec 6: slip 191 said; the hooks on the bake branch; the bake's two runs differ at an eye's poles (the four have not run on this commit)
 
 - Slip 191 (said here as my rule has it): after a cut of my memory at about 4:15 PM MT I went on before the reread of my brief. Before it I committed and pushed the report of 4:55 PM on the report branch (`fa5037f3`), wrote a line of my state, read my own lay scripts, added the words `jaws.hookNote` to the bake's table, committed and pushed the bake branch (`0a7bb9a7`: the arc in `build.py`, the numbers of trial t43c) and made the bake twice. No push here, no mail, no fetch, no picture opened, nothing laid on this tree, nothing that moves the performer's whole take. The reread was whole at 4:17 PM MT; no note of the lead later than n3045 lies there.
