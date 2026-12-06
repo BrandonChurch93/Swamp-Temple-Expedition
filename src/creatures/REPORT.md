@@ -1,8 +1,22 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:22 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:33 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 5:33 PM MT, Dec 5: in scratch, a trial of longer legs on the stepped-down pose with trial 7's body (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit. Nothing of what follows is on this branch; it lies in scratch and on the bake tree, uncommitted, as the lead's note n3044 has it.
+
+Trial 8, MEASURED in scratch: `upperLegM` 1.0 and `lowerLegM` 1.05 (the config has 0.9 and 0.85; `legSpanM` 3.0 as it is), on the stepped-down pose (pitch 55, lift 0.34) with trial 7's body baked on those lengths (9,974,196 bytes before packing, 27,596 hairs).
+- The rig's file `tests/creatures/spider.test.ts`: 30 of 31 passed. The one red is in my own test's broken-copy probe (line 118, "expected NaN to be less than 20"): its probe sets a foot exactly the difference of the two bones under the hip, and with 1.0 and 1.05 the rounding gives no angle. The rig's own checks in that test (no knee past its limit, every foot reached) are green. If such numbers were taken, the mend is a clamp in the test's own helper; no bound is loosened by it.
+- The fight's short take is green.
+
+SEEN in the pair beside S08 (the fight, tick 512, film tier, from the scratch camera set back and from the walker's eyes; not mailed yet): the raised legs are longer and the knees stand a little higher than with trial 7. It still reads squat: the hind body hangs nearly on the floor, the standing legs go out wide and then down, and the body is large against its legs. S08's body hangs high between tall legs. By my eye the gain over trial 7 is small.
+
+Next in scratch: a narrower stand with longer legs (`legSpanM` 2.6, the lower bound of the lead's note n2260, with 1.1 and 1.2), to see whether the knees then arch over the back as in S08.
+
+Free on the disk: 2,428 MB after the four; I cleared the builds that the test run writes under `out/work/` (a test run makes them again): 5,159 MB.
 
 ## 5:22 PM MT, Dec 5: the four are green on `51ef5f75` (the spider's trial 7 on the rig); the head is not offered before the lead's ruling (the four have not run on this commit)
 
