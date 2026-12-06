@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:20 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:23 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:23 AM MT, Dec 6: heartbeat: slip 177; the report for the limit of 10:55 AM is on the report branch (the four have not run on this commit)
+
+- Slip 177 (MEASURED from my own steps): after a cut of my memory at about 10:20 AM I went on before the reread: I read four entries of this report and the free space, wrote the text of `report.md` for the limit of 10:55 AM, copied three of my pictures beside it, fetched main and my own three branches by name, and committed and pushed `report.md` with `p1.jpg` to `p3.jpg` to `agent/creatures-report` (`9dd848ac`, 10:22:48 AM). Nothing went to `agent/creatures`, no mail, no picture viewed, no edit in the tree, nothing that moves the take. The reread was done at 10:23 AM (the saved brief's sum as it must be; no note of the lead after n3045). This slip is heavier than the last ones: a commit and a push went out before the reread. That `report.md` did not name slip 177; it is written again with it in this hour.
+- The report on `agent/creatures-report` (never merged) holds: my four #15 green alone on `2f4ab843` (the spider's twelfth take in it) and four #14 on `dd7054e2`; no head offered for a batch; the four scratch trials on the pale bars of the legs and the ask named to the look; the slips 173 to 177.
+- Next: the hind body's end as a round furred ball, in scratch on the bake tree, judged beside S08; laid only when MEASURED as a drawing alone on both trees and under the cap of 10,000,000 bytes.
 ## 10:20 AM MT, Dec 6: heartbeat: two more scratch trials (a coat that covers more; finer hairs): the pale bars stay; named to the look (the four have not run on this commit)
 
 - Trial 35b (scratch, not taken): the legs' coat wider and denser (`legs.hair.wideRadii` 0.13 for 0.085, `around` 20 for 17). MEASURED: the file grows to 10,197,556 bytes, over the cap of 10,000,000 (three more hairs a round cost 1.0 MB), and the pale pixels on the animal from the walker's eyes go from 15,816 to 16,840: the wider hairs shine pale on their own faces. SEEN beside the twelfth take, unmarked: the bars stand as before.
