@@ -78,7 +78,7 @@
     "height": "near-right-head-flat-disc-and-fringe.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1298361
+     "height": 1290303
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -88,7 +88,7 @@
     "height": "near-right-head-flat-disc-and-fringe.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1383575
+     "height": 1385316
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -98,7 +98,7 @@
     "height": "near-right-head-flat-disc-and-fringe.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 470576
+     "height": 455166
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -1224,15 +1224,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
-     "bytes": 1655056,
-     "sha256": "0ede0585dce2cfc4de0b5523cba2a77c19125dd2ab501f6b9a1a8fff4803dc62",
+     "bytes": 1636584,
+     "sha256": "439e6a6000adb5e7642de37daec98fc5803fccdab309c8d8d1d13689b2e3a054",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 10731,
-       "points": 5349
+       "triangles": 10730,
+       "points": 5355
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
@@ -1321,7 +1321,8 @@
        "fringe",
        "gridMarginM",
        "mossHigh",
-       "mossInHollow"
+       "mossInHollow",
+       "noseBreak"
       ],
       "flatDisc": 1,
       "fringeRods": 13,
@@ -1339,8 +1340,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 470576,
-      "sha256": "5bcdb872c6001369bedfb424328b47646fbc7b82de2a17e5155eaa6b6ff8716b",
+      "bytes": 455166,
+      "sha256": "4331e0ea67419ef4368b468c7a5410a02f06b1c0d5a8ea4f61facaeac6fd047f",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1348,15 +1349,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
-     "bytes": 4471860,
-     "sha256": "cc0ec5a3197cfa03ec14fd2394d66337ed7819d879c260abf09729af1b524d8e",
+     "bytes": 4467200,
+     "sha256": "61f666163da03a94a489e7114d87002bb53aa6505833513af896daa28e2487e6",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 32930,
-       "points": 16446
+       "triangles": 32929,
+       "points": 16452
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
@@ -1445,7 +1446,8 @@
        "fringe",
        "gridMarginM",
        "mossHigh",
-       "mossInHollow"
+       "mossInHollow",
+       "noseBreak"
       ],
       "flatDisc": 1,
       "fringeRods": 13,
@@ -1463,8 +1465,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1383575,
-      "sha256": "d99dadf7e7166d2c8146c8a87d61ef4cf6cb85d0e8cc09a3cf84ec642373d783",
+      "bytes": 1385316,
+      "sha256": "740ff26cb6ea4c8155c7e212c77566c1a684c03c7a455c2ef7733f5cddc044ff",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1472,15 +1474,15 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
-     "bytes": 8024176,
-     "sha256": "c9fca0501607fc7291533fa1a7b5998acc7ff0673ad43b3af77c8802ccadc738",
+     "bytes": 8021052,
+     "sha256": "978a6bdcf4f12e26d6c5c9c44d81462f0ce2e94d257a5f4097b9ec9542f5e261",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 94997,
-       "points": 47478
+       "points": 47484
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
@@ -1569,7 +1571,8 @@
        "fringe",
        "gridMarginM",
        "mossHigh",
-       "mossInHollow"
+       "mossInHollow",
+       "noseBreak"
       ],
       "flatDisc": 1,
       "fringeRods": 13,
@@ -1587,8 +1590,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1298361,
-      "sha256": "e998a84ea196af9f4170f4b17d9d820fe9c4f020b4df5e7af2553e187b033bbc",
+      "bytes": 1290303,
+      "sha256": "af330fd4d58ef75fd70de65d8f59f483f7c45f4ea378fd30970a28059e5dcf98",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
