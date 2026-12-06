@@ -144,15 +144,15 @@
      "material": "Log run wall stone",
      "rings": {
       "rings": 5,
-      "pitchM": 0.065,
-      "deepM": 0.05,
-      "cellM": 0.016,
+      "pitchM": 0.085,
+      "deepM": 0.06,
+      "cellM": 0.021,
       "moss01": 1.0,
       "at": [
        { "along01": 0.14, "up01": 0.6 },
        { "along01": 0.32, "up01": 0.33 },
        { "along01": 0.57, "up01": 0.6 },
-       { "along01": 0.72, "up01": 0.47 },
+       { "along01": 0.72, "up01": 0.389 },
        { "along01": 0.72, "up01": 0.256 }
       ]
      }
@@ -164,21 +164,22 @@
      "material": "Log run wall stone",
      "rings": {
       "rings": 5,
-      "pitchM": 0.065,
-      "deepM": 0.05,
-      "cellM": 0.016,
+      "pitchM": 0.085,
+      "deepM": 0.06,
+      "cellM": 0.021,
       "moss01": 1.0,
       "at": [
        { "along01": 0.2, "up01": 0.35 },
        { "along01": 0.4, "up01": 0.6 },
        { "along01": 0.63, "up01": 0.33 },
-       { "along01": 0.733, "up01": 0.47 },
+       { "along01": 0.733, "up01": 0.389 },
        { "along01": 0.733, "up01": 0.256 }
       ]
      }
     }
    }
   ],
+  "facesTake15Note": "Take 15 (the lead's note n3045: the worst fault of the part beside its approved picture; written Dec 6, 2026, 5:55 AM MT, beside a four, NOT RUN when written). Measured first, by code through the layout's camera of S06 (out/work/near/scratch/rings_in_frame.py): take 14's pair on the right wall stands in the frame at 0.764 to 0.833 of its width, 0.156 to 0.451 of its height (the upper) and 0.768 to 0.839, 0.465 to 0.762 (the lower), each 0.65 m across. Seen beside S06 in an unmarked pair of that piece of both: S06's lower figure is a full set of rings at about 0.75 to 0.86 of the width and 0.45 to 0.77 of the height, so as high in the frame as ours and wider; its upper figure is an arch, the upper half of a larger set, that sits on the lower one and ends flat at a joint of the blocks; each has five wide rounded ridges that read from the walk's first point. Ours read as thin faint ribs. So, on both walls: the grooves 0.085 m apart (0.065 before), five rings, so 0.85 m across (the inventory's row says 0.6 to 1.0), cut 0.06 m deep (0.05 before); and the upper of each wall's pair stands lower, at the lower one's upper edge (up01 0.389, 1.245 m over the floor; before 0.47, 1.504 m), as S06's arch sits on its ring. The script carves each block about the nearest of the wall's points, so a block between the two bears one of them alone and the other ends at that block's joint, as S06's arch ends. The other six sets stand where they stood and are as much wider. Numbers only: no line of a script changes.",
   "facesNote": "Take 2 (the lead's note n2990, point 4b): S06's walls carry ripple rings cut over their blocks, about a third of the wall's height across, one high and one low by turns, green in the grooves. Each wall of the log run is faced by name for that alone: `of.rings` gives the rings and, in `at`, where each set stands on the wall's face as shares of the wall's own length and height (`along01` from the end of the lesser z, `up01` from its foot). stone.py reads the wall's box from world/layout.json and writes the points (`centres`), the wall's thin way (`axis`) and the side of it that looks into the hall (`sgn`) for the hall of roots' script: no place of the layout is copied here. Take 1 named no face.",
   "facesTake13Note": "Take 13 (the lead's note n3045: the worst fault of the part beside its approved picture; written beside a four, NOT RUN when written): take 12's frame beside S06: one ring reads on the right wall, but it stands at the frame's upper edge and is 1.2 m across (5 rings of 0.12 m each way), where the inventory's row \"Ripple-ring reliefs\" says 0.6 to 1.0 across and S06 has two on its right wall, one over the other, at the walker's chest and at his knee, a little beyond the first log. Both walls: 5 rings of 0.065 m, so 0.65 m across, cut 0.05 m deep (steeper than 0.08 in 0.12, so that the smaller ring still reads), on a finer net (the tiers' ringCellM, which the script reads before this block's cellM: film 0.016, rough 0.032) so that a groove keeps four cells in the film set. The right wall's nearest ring stands at along01 0.733 (z about -4.2, where the picture's two stand in its frame: about four fifths of the way across, a third and three fifths of the height from the top; worked out by hand from the camera of `logrun.test` in the config and the wall's box in the layout: STATED) at up01 0.47, and a fifth under it at up01 0.256: their middles 0.68 m apart, 0.03 m of plain stone between them. Each block is cut by the ring whose middle is nearest it (the hall's script), so two rings never cross. The left wall's nearest ring (along01 0.72) becomes two the same way, as S06 has them on its left wall behind the first log; its other three keep their places. The fungi, the rootlets and the climbing roots keep off a ring by its new reach.",
   "facesTake12Note": "Take 12 (the lead's note n3045: the worst fault of the part beside its approved picture; written beside a four, NOT RUN when written): in take 11's frame beside S06 the rings hardly read, and the right wall's near stretch, which fills the frame's right third, is bare where the picture carries its rings largest. So the rings are cut deeper on both walls (deepM 0.08; takes 3 to 11: 0.05), and the right wall's ring nearest the path's first point stands further in (along01 0.78; before: 0.85, where the layout's camera of S06 saw less than half of it). The fungi and the low fungi find their places clear of it by the script. The other seven rings stand as they stood. Numbers only.",
@@ -436,7 +437,7 @@
   "rough": {
    "folder": "rough",
    "cellM": 0.8,
-   "ringCellM": 0.032,
+   "ringCellM": 0.042,
    "cushionSides": 3,
    "twigSides": 3,
    "capSides": true,
@@ -444,9 +445,10 @@
   },
   "film": {
    "cellM": 0.3,
-   "ringCellM": 0.016
+   "ringCellM": 0.021
   }
  },
+ "tiersTake15Note": "Take 15: the rings' grooves are 0.085 m apart (0.065 before), so the net under a ring is as much coarser in both sets (film 0.021, was 0.016; rough 0.042, was 0.032): four cells to a groove in the film set, two in the rough one, as before. A ring holds as many cells as it held, so each wall holds about as many triangles as before (STATED until the run).",
  "tiersTake13Note": "Take 13: the rings' grooves are 0.065 m apart (0.12 before), so the net under a ring is finer in both sets (film 0.016, was 0.028; rough 0.032, was 0.05): four cells to a groove in the film set, two in the rough one. A ring is a quarter of the area it was, so each wall holds about as many triangles as before (STATED until the run).",
  "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser."
 }
