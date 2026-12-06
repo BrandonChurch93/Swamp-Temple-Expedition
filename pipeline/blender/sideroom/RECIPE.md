@@ -32,9 +32,9 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage wall, south | `side-passage-wall-south.glb` | 15,059 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
 | Cell floor | `cell-floor.glb` | 6,792 |
-| Cell back wall | `cell-back-wall.glb` | 6,659 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 6,821 |
-| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 4,758 |
+| Cell back wall | `cell-back-wall.glb` | 6,707 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 6,869 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 4,790 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 5,340 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 19,468 |
 | Cell roof, main | `cell-roof-main.glb` | 1,668 |
@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 28's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 29's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -393,3 +393,14 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The full tier grows from 108,262 to 128,162 triangles (MEASURED), all of it in the near stones. A grey working look shows the skin little changed; tone and mask are the page's still to show.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 20 files new, 5 the same bytes (MEASURED). 25 files. The full set 128,162 triangles and 6,254,552 bytes, the smaller set 31,247 triangles and 1,955,500 bytes.
+
+## Take 29 (Dec 6, 2026, 2:42 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `ac027b82`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for gaps 1 and 2 of the page's still of take 28 beside S11 (`the passage's wall and jamb at the left fill near half of the frame as huge smooth bulging brown shapes`; `the cell's back wall is rows of pale rounded pillows with wide dark joints, where S11's blocks are flat-faced and tight in their joints`).
+- A flat face shaded flat (`stone.faceNormals`, a new optional key, read in `pipeline/blender/roots/build.py`, `to_blender`): the corners of a laid stone take the way their largest faces look (the modelling program's weighted normals by face area, weight 50 of 100: a corner's faces weighed by their areas alone, so that the thin faces of a worn edge count little; a first try at 90 shaded the hewn skin of the near stones flat as well and was taken back in the working look), so that a face is not shaded as a swell from edge to edge; the worn edge alone turns. No point moves and no triangle is added by it.
+- The cell's three walls (`faces`, the row `^Cell (back wall|wall,)`, a new `of`): joints 0.005 to 0.011 m (0.007 to 0.02), worn edges 0.004 to 0.009 m (0.005 to 0.014), set back 0.008 m at most (0.03), the faces' swell 0.008 m (0.018), chips 0.025 m deep at most on a fifth of the corners (0.06 m on three in ten; `chipM` is a new optional key of a kind of stone, read in `block`). A knocked-off corner reaches four times its depth along the stone, so on a stone 0.27 m high a chip of 0.06 m bent a third of the stone and read as a pillow's end.
+- The passage's two walls and the jambs: the faces' swell 0.007 m (0.018), a chip 0.02 m deep at most. The one chipped corner in S11's view at the left read as a round soap corner 0.24 m long.
+- By eye in grey working looks in the modelling program beside S11, unmarked: the back wall reads as flat blocks with thin joints; the passage's wall as flat hewn blocks with small nicks along their edges. Whether the page shows it so is the still's to say. The skeleton, the dressing and the floors are not changed.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 20 files new, 5 the same bytes (MEASURED). 25 files. The full set 128,290 triangles and 6,260,600 bytes, the smaller set 31,247 triangles and 1,955,492 bytes.

@@ -12,7 +12,7 @@
    ],
    "triangles": 276,
    "bytes": 20240,
-   "sha256": "bdd3d9a6847b94350cd352fbb4821ca253ac19e2385f6eb3981ac7a7a40cdf0b"
+   "sha256": "201d5ab96dbabc69eff62ae79272b2dc620ffcb7e48d8e91c55bfde31b719e46"
   },
   {
    "part": "flooded.back-wall-left-of-the-far-door",
@@ -22,7 +22,7 @@
    ],
    "triangles": 1030,
    "bytes": 68224,
-   "sha256": "8904eef54ef50b747907fd880d263b89e689b4426694b2cd83b76c3c603217c6"
+   "sha256": "ff490ef19d31cdc4dcba2257ed70cf8dd27be618790e461232dc2a827582ce9f"
   },
   {
    "part": "flooded.back-wall-right-of-the-far-door",
@@ -32,7 +32,7 @@
    ],
    "triangles": 780,
    "bytes": 51956,
-   "sha256": "2c3fe2d79d04a63ade88306bf7a95b1514491c5c5d7318843107be09f31e2609"
+   "sha256": "8fdbbc3b6ced2a94c8d44ae14b9425ca9d92f8411623798d5e8e7fde6db09ea3"
   },
   {
    "part": "flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water",
@@ -62,7 +62,7 @@
    ],
    "triangles": 1002,
    "bytes": 66856,
-   "sha256": "f643bd05aa1359935e454b4a48c2c2b679a4e29611cd11bb767cabe3d920910f"
+   "sha256": "de3d7efd5def57654e39bb65c0715b4b6e3076bd84f631d4a40f1f900f99a370"
   },
   {
    "part": "flooded.entry-wall-of-the-room-above-the-stair-mouth",
@@ -82,7 +82,7 @@
    ],
    "triangles": 936,
    "bytes": 62620,
-   "sha256": "288d3aebf1495ea7269470088c2c47b9fcc1c8774407ab6367ef460b6403dee6"
+   "sha256": "4a924354805c668755d0288aa7e2a94bce8f60db4cd4070ccdbcfb2463fa9507"
   },
   {
    "part": "flooded.far-door-the-block-that-carries-the-middle-head",
@@ -102,7 +102,7 @@
    ],
    "triangles": 276,
    "bytes": 20248,
-   "sha256": "7b7b0843e1ece46258ceda3341d194bf822c72772b4ac54f466fb6568a0d8cb8"
+   "sha256": "b4ecc9ae33881334ae2bcef197aea3e32c36127a01fafa38e393a190b3728e7c"
   },
   {
    "part": "flooded.floor-of-the-deep-pool-main-part",
@@ -112,7 +112,7 @@
    ],
    "triangles": 1002,
    "bytes": 66852,
-   "sha256": "7018caedc9026687ff9bfda5fd4057ed2e1fca88a58cf13d70efd0765c48c2bc"
+   "sha256": "b956d85333262ee7169f3bfb774dbe34bf6630417305db4ed11aa8177a45d54a"
   },
   {
    "part": "flooded.kerb-along-the-back-ledge",
@@ -122,7 +122,7 @@
    ],
    "triangles": 192,
    "bytes": 13968,
-   "sha256": "34df949c2dfc225752d2fe6c0b28a7a6e49f59d08623644a4809e731e279d4b0"
+   "sha256": "a8e2dc840c9b1acc96843581b02352c8bec0a4c6fd972b11d66d246f4b445c40"
   },
   {
    "part": "flooded.kerb-along-the-landing",
@@ -132,7 +132,7 @@
    ],
    "triangles": 642,
    "bytes": 40668,
-   "sha256": "aac8b69a762101a9640c530a234ded1fd344ca3ade27ab53ae0b76b61d4f99c8"
+   "sha256": "3774e79a5d8ab10db9ae256ae634a55d20601538dc1c2a6d0afe17cd8842fff6"
   },
   {
    "part": "flooded.kerb-along-the-right-ledge",
@@ -142,7 +142,7 @@
    ],
    "triangles": 1002,
    "bytes": 62040,
-   "sha256": "c0280b2e44c8d486c1ec8d6e8b020b48f9f22e601b7299c3e8686ba88d63a8a9"
+   "sha256": "4085ee7e9987ee61fa866b2c47cb7adc763dcbff848da8a5d691efe052cf1fc5"
   },
   {
    "part": "flooded.kerb-along-the-widened-left-end-front",
@@ -152,7 +152,7 @@
    ],
    "triangles": 462,
    "bytes": 30016,
-   "sha256": "acb747d7a0141d5b3fd4726524cea5d6fc99544df138307d35d47614af43e933"
+   "sha256": "573ef8be7e75014cd312d49d4b381034b204a87f520c33c1895c3e34de69cc1c"
   },
   {
    "part": "flooded.kerb-along-the-widened-left-end-side",
@@ -162,7 +162,7 @@
    ],
    "triangles": 372,
    "bytes": 24672,
-   "sha256": "85ae7ba8986d1ff57c2a27e6f46ba2d1c4eb645aff92926566ec58e9a252d454"
+   "sha256": "b464f75702bd947b6ee03704036a30a49b60cb833d9070b5ed088dcb100bfa3d"
   },
   {
    "part": "flooded.left-wall-above-the-doorway",
@@ -172,7 +172,7 @@
    ],
    "triangles": 732,
    "bytes": 46020,
-   "sha256": "eb1574269e787441c12aa638d0b8387a0a96d624ee90aa4df765b34fa5a14de0"
+   "sha256": "4334c0c4c2d490b0daa0169b9663ae8feb5d9afc3b1e340418f0b585253325a6"
   },
   {
    "part": "flooded.left-wall-beyond-the-doorway",
@@ -183,7 +183,7 @@
    ],
    "triangles": 2652,
    "bytes": 159172,
-   "sha256": "9331767a58b5707649eb18b5583ef499697e86d582a9f585116bbaf5ca45c09a"
+   "sha256": "c6e1bb21cc32ffae01af5670b66e3d97fe1a443c71b2226669ff8d96f09d2b01"
   },
   {
    "part": "flooded.left-wall-near-part",
@@ -192,9 +192,9 @@
     "hanging-root-curtain",
     "wet-wall-block-stone"
    ],
-   "triangles": 6234,
-   "bytes": 359136,
-   "sha256": "19f32b7c09ba854eb39058a914595468ceab8bd65d766ed9bf3b3f84ccf013aa"
+   "triangles": 5016,
+   "bytes": 299088,
+   "sha256": "28871cfa0f20654632c32f38a412af5eb51605643e9b706475b9528e125d4fc6"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
@@ -215,7 +215,7 @@
    ],
    "triangles": 5484,
    "bytes": 348780,
-   "sha256": "8772c3f068e25b19fe974da4194bd9141e88a9bd365774c0a942c772be89640f"
+   "sha256": "93a9e2867579b751c1d444dee0b592b175a633557f2842b4fe96d83e2d4fe872"
   },
   {
    "part": "flooded.ring-back-wall-left-head",
@@ -276,7 +276,7 @@
    ],
    "triangles": 1176,
    "bytes": 75044,
-   "sha256": "e0129d32e475a3d64a6f27da987b7754de6c5da51854f2786ea5b066cbd91d94"
+   "sha256": "41ea6fa8268a0059488be196aa9912aaeebd313d2aa8367f7c382962b29edded"
   },
   {
    "part": "flooded.roof-slabs-back-strip",
@@ -286,7 +286,7 @@
    ],
    "triangles": 588,
    "bytes": 34576,
-   "sha256": "0a8c1d3a8c9a9ac83ab914850713a3d10edece87e0336a1d7097d8bf9ffa5907"
+   "sha256": "3e429b1e84cbc6956c444521c77f59e8433272064220b2469ca41f1f302acd5f"
   },
   {
    "part": "flooded.roof-slabs-main",
@@ -296,7 +296,7 @@
    ],
    "triangles": 1308,
    "bytes": 71300,
-   "sha256": "85c14c6528fb1e954947b904cdf7c73736becbd8df9f3c39a63e8716039291cb"
+   "sha256": "ec788fd75dedb5e24d88a9cc12b8034c3f6b69b0218d722095322be82ad12caa"
   },
   {
    "part": "flooded.stair-roof",
@@ -306,7 +306,7 @@
    ],
    "triangles": 732,
    "bytes": 42384,
-   "sha256": "b83e6741f6be15c122a37c9f66781a9555511bcffed29591bcbb4945b5480878"
+   "sha256": "1a9f87ced0e16cebbca0857cdd5e93ef1f6707fc958897ca027cce488425145e"
   },
   {
    "part": "flooded.stair-side-wall-left",
@@ -316,7 +316,7 @@
    ],
    "triangles": 2982,
    "bytes": 193924,
-   "sha256": "778cc7507b2fcfe5639af46c134110b0ebc2a828d2e73bd9ffb78b166d997564"
+   "sha256": "8be15edb33f4feeaabcb894e68fa86e0918e9ecf72e1ed48671e199e05f279db"
   },
   {
    "part": "flooded.stair-side-wall-right",
@@ -326,7 +326,7 @@
    ],
    "triangles": 3048,
    "bytes": 198160,
-   "sha256": "9d73a5e95864f764c1a27a3f7a033bd2c1cd44d87ce88a36acd3734d6ccb4857"
+   "sha256": "533290a5165c174812af866805408cdee5242bbf8d041a698e970a0e1a2867f5"
   },
   {
    "part": "flooded.step-down-1",
@@ -436,7 +436,7 @@
    ],
    "triangles": 90,
    "bytes": 7116,
-   "sha256": "f0803c3ce6804b2060802437dbe5e97f6ac5ccb8be7646e02b5b241452987afb"
+   "sha256": "1fb01c282b62677e1b42e9da9b9ca2384cbd401a709a252e44d375d99201a540"
   },
   {
    "part": "flooded.sunken-head-pitted-on-its-side",
@@ -479,7 +479,7 @@
    ],
    "triangles": 804,
    "bytes": 54144,
-   "sha256": "4362e542c14dd65f4f400e5195fed3f3662b05c6b098240ba04f111c8bf46ae0"
+   "sha256": "7808b983897f6655b072b5ed4b5681e270042d9f31c8387eb39f0c5217aa4135"
   },
   {
    "part": "flooded.wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway",
@@ -489,7 +489,7 @@
    ],
    "triangles": 276,
    "bytes": 20256,
-   "sha256": "bcb9fc5bcffacbe28e4f85ebda2219f8e35e4c35a922de4276f2de3a3a594cbc"
+   "sha256": "4dfc886d3b49f5d750f60be81844e85596a9eddf175f6e6b9633c0dabb4e8a35"
   },
   {
    "part": "flooded.wading-ledge-in-front-of-the-back-wall",
@@ -499,7 +499,7 @@
    ],
    "triangles": 1002,
    "bytes": 66856,
-   "sha256": "9172fce8fe831a792852385cce9f30c5b75535c6f77ea3b4542f714b6669118c"
+   "sha256": "753096a341de0d024a2f098f864ead9c9d2e784ef7abc87fd4aa5a767c5d16d6"
   },
   {
    "part": "flooded.wading-ledge-landing-at-the-foot-of-the-stair",
@@ -509,12 +509,12 @@
    ],
    "triangles": 606,
    "bytes": 41436,
-   "sha256": "824004bfe0f7ef98da15aa8384d909dd8e4ba12b58c37da853619263a4ee60a9"
+   "sha256": "b0c5e77e0c3d81775a9a83bbbbf4df076c6194f93c10bbfe31f78c15cc3445ae"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 41612,
+ "triangles": 40394,
  "dressing": [],
  "stone": {
   "solids": 38,
