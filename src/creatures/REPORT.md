@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:23 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:31 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:31 AM MT, Dec 6: heartbeat: trial 36a in scratch: the body's hair follows the round of the skin, shorter underneath (the four have not run on this commit)
+
+- Trial 36a runs in scratch on the bake tree alone; nothing of it is laid. What it changes: a hair of the body leaned toward the hind end along the body's straight line, whatever the skin did under it, so that at the round end of the hind body and under it the hairs stood off and hung as a fringe to the floor. Now a hair may follow the skin's own lie (`body.hair.followSkin01` 1: along the skin toward the hind end, and square to the skin, by the skin's own shape at its root) and the hairs of the underside are shorter (`body.hair.underLong01` 0.6). Both are numbers of the bake's own table; where they are absent the bake is as it was.
+- Seen in my set-back frame of the fight and from the walker's eyes (tick 520, film tier), each beside the twelfth take and beside S08, unmarked: the hind body under the reared fore body reads as a rounder lump of short dense fur with a soft edge, where the twelfth take has a mop with a fringe that hangs to the floor; the underside of the fore body between the legs reads as short close fur. MEASURED by the bake: 28,072 hairs as before; the file 9,191,316 bytes as before; the lowest point 0.006 m under the floor as before.
+- Its three largest gaps beside S08 (STATED): the legs stand as straight parts in a V and the body squats on the floor (the pose is the lead's to rule); the long pale hairs of the legs stand off like straw from the walker's eyes (next: shorter, closer, less pale guard hairs, trial 36b); the hall's even light and the pale sheet behind the animal are the look's and the scenes'.
+- Next: trial 36b; then the taken trial through my lay check on both trees (a drawing alone or it is not laid).
 ## 10:23 AM MT, Dec 6: heartbeat: slip 177; the report for the limit of 10:55 AM is on the report branch (the four have not run on this commit)
 
 - Slip 177 (MEASURED from my own steps): after a cut of my memory at about 10:20 AM I went on before the reread: I read four entries of this report and the free space, wrote the text of `report.md` for the limit of 10:55 AM, copied three of my pictures beside it, fetched main and my own three branches by name, and committed and pushed `report.md` with `p1.jpg` to `p3.jpg` to `agent/creatures-report` (`9dd848ac`, 10:22:48 AM). Nothing went to `agent/creatures`, no mail, no picture viewed, no edit in the tree, nothing that moves the take. The reread was done at 10:23 AM (the saved brief's sum as it must be; no note of the lead after n3045). This slip is heavier than the last ones: a commit and a push went out before the reread. That `report.md` did not name slip 177; it is written again with it in this hour.
