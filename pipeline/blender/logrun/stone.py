@@ -84,4 +84,127 @@ if 'holeRoots' in G['SH']:
             G['DRESSING'].remove(d)
         return {**facts, 'into': H['into']}
     G['build_hole_roots'] = hole_roots_folded
+
+# Take 7 (the lead's note n3045 of Dec 5, 2026, 6:26 PM MT: the worst fault of the part beside its approved
+# picture). Two rows of the inventory's area of the log run had nothing built for them: "Bracket fungi on the
+# walls" and "Hanging rootlets and cobweb strands from the roof". Both are dressing and no thing of the layout:
+# no solid, no state, no cut, no stop of the body. This file's own two functions make them, with the hall's
+# `shape`, `tube` and seeds, after the roots through the hole; not a line of the hall's file is changed. Each
+# wall's fungi and each roof's rootlets are a part of their own with a file of their own, named in the table's
+# `dressing` with the entry of the layout they grow on. Where they may stand is read from the layout: over the
+# walker's eyes (the config's), over the highest a swinging log comes, clear of the ropes' sweep, of the piers
+# and the beam, and off the carved rings.
+import math
+
+def swings_of():
+    """What swings in the area, as the layout has it: each moving solid's box at rest, how far it travels to each side across the hall,
+    the length it hangs on (from the walls' top down to its centre) and how far it rises at the end of its travel."""
+    AREA = G['AREA']; box_of = G['box_of']; top = max(box_of(s)[1][1] for s in AREA['solids'] if s['kind'] == 'wall'); out = []
+    for s in AREA['solids']:
+        if not s.get('moves'): continue
+        lo, hi = box_of(s); travel = abs((s.get('travel') or [0, 0, 0])[0]); hang = top - s['centre'][1]
+        rise = hang - math.sqrt(hang * hang - travel * travel) if hang > travel else travel
+        out.append({'lo': lo, 'hi': hi, 'travel': travel, 'hang': hang, 'rise': rise, 'top': top})
+    return out
+
+def build_wall_fungi():
+    """Bracket fungi on the walls (world/inventory.json, the log run): shelves that stand out of a wall's face, no two of one size on a wall, some in tiers
+    one over another. A shelf is a half round, thick at the wall and thin at its rim, its back inside the wall's box so that it stays rooted where a block
+    stands back. None stands lower than the walker's eyes or than a swinging log comes, none on a pier or a carved ring."""
+    SH = G['SH']; K = SH['wallFungi']; AREA = G['AREA']; box_of = G['box_of']; Vector = G['Vector']; noise = G['noise']; lerp = G['lerp']; slug = G['slug']; M = K['masks']
+    mat = slug(K['material']); floor = AREA['floor_y']; eyes = G['CFG']['walk']['eyeHeightM']
+    low = max([floor + K['leastOverFloorM'], floor + eyes + K['overEyesM']] + [w['hi'][1] + w['rise'] + K['overMoversM'] for w in swings_of()])
+    piers = [box_of(s) for s in AREA['solids'] if s['kind'] in ('pillar', 'plinth', 'statue')]
+    carved = [(row['match'], c, row['of']['rings']['rings'] * row['of']['rings']['pitchM']) for row in SH['stone'].get('faces', ()) if 'centres' in row.get('of', {}).get('rings', {}) for c in row['of']['rings']['centres']]
+    facts = {'walls': 0, 'shelves': 0, 'lowestOverFloorM': None, 'acrossM': [None, None]}; na, nr = K['around'], K['rings']
+    for name in K['walls']:
+        found = [s for s in AREA['solids'] if s['name'] == name]
+        if len(found) != 1: raise SystemExit(f'"{name}": {len(found)} solids of the layout bear that name; the fungi want one wall')
+        lo, hi = box_of(found[0]); inw = 1 if found[0]['centre'][0] < G['MID'][0] else -1; face = hi[0] if inw > 0 else lo[0]; top = hi[1] - K['underRoofM']
+        rng = G['rng_for']('wallFungi:' + name); part = f"{G['UNIT']}.{slug(K['name'] + ': ' + name)}"; sh = G['shape'](part, mat)
+        n = K['perWall']; a0, a1 = K['acrossM']; across = [a0 + (i + rng.uniform(0.15, 0.85)) * (a1 - a0) / n for i in range(n)]; rng.shuffle(across); mine = []
+        for D in across:
+            half = D / 2; dp = D * rng.uniform(*K['outOfAcross']); tk = D * rng.uniform(*K['thickOfAcross']); seedv = rng.uniform(0, 1000)
+            z0, z1 = lo[2] + K['fromEndM'] + half, hi[2] - K['fromEndM'] - half
+            for _try in range(K['tries']):
+                if mine and rng.random() < K['tierShare01']:                                                    # just over or under the one before, a little aside: they grow in tiers
+                    py, pz, ph = mine[-1]; y = py + rng.choice((-1, 1)) * (ph + half) * rng.uniform(*K['tierStepOfAcross']); z = pz + rng.uniform(-1, 1) * (ph + half) * K['tierAsideOfAcross']
+                else: y = rng.uniform(low + tk, top); z = rng.uniform(z0, z1)
+                if not (low + tk <= y <= top and z0 <= z <= z1): continue
+                if any(b[0][2] - half - K['clearM'] < z < b[1][2] + half + K['clearM'] and b[0][1] < y < b[1][1] for b in piers): continue
+                if any(re.search(m, name) and math.hypot(z - c[2], y - c[1]) < reach + K['clearM'] for m, c, reach in carved): continue
+                if any(abs(z - oz) < (half + oh) * K['nearestOfWidths'] and abs(y - oy) < (half + oh) * K['nearestUpOfWidths'] for oy, oz, oh in mine): continue
+                break
+            else: raise SystemExit(f'no place for a bracket fungus on "{name}"')
+            mine.append((y, z, half)); bx = face - inw * K['intoWallM']; reach = dp + K['intoWallM']
+            def at(i, j, up):
+                phi = -math.pi / 2 + math.pi * i / na; rho = j / nr; edge = 1 + K['wave01'] * noise.noise(Vector((seedv, i * 0.9, 0.0)))
+                yv = (tk * K['crownOfThick'] * (1 - rho) * (1 + K['bumpOfThick'] * noise.noise(Vector((seedv, i * 1.0, j * 1.0))))) if up else -tk * (1 - rho) ** 0.7
+                return (bx + inw * rho * math.cos(phi) * reach * edge, y + yv - K['droopOfAcross'] * D * rho, z + inw * rho * math.sin(phi) * half * edge)
+            def masks(j, up):
+                rho = j / nr
+                if not up: return (0.0, M['wet01'], M['openUnder01'])
+                band = 1 - M['band01'] * (0.5 + 0.5 * math.sin(rho * M['bands'] * 2 * math.pi + seedv))
+                return (M['mossAtWall01'] * (1 - rho), M['wet01'], max(0.0, min(1.0, lerp(M['openAtWall01'], 1.0, rho) * band)))
+            for up in (True, False):
+                V = [at(0, 0, up)] + [at(i, j, up) for j in range(1, nr + 1) for i in range(na + 1)]; UV = [(0.5, 0.0)] + [(i / na, j / nr) for j in range(1, nr + 1) for i in range(na + 1)]
+                C = [masks(0, up)] + [masks(j, up) for j in range(1, nr + 1) for i in range(na + 1)]; ix = lambda i, j: 1 + (j - 1) * (na + 1) + i
+                F = [[0, ix(i + 1, 1), ix(i, 1)] for i in range(na)] + [[ix(i, j), ix(i + 1, j), ix(i + 1, j + 1), ix(i, j + 1)] for j in range(1, nr) for i in range(na)]
+                if not up: F = [f[::-1] for f in F]                                                              # the under side looks down
+                sh.add(V, F, UV, C)
+            facts['shelves'] += 1; over = round(y - tk - K['droopOfAcross'] * D - floor, 3); facts['lowestOverFloorM'] = over if facts['lowestOverFloorM'] is None else min(facts['lowestOverFloorM'], over)
+            facts['acrossM'] = [round(D, 4) if facts['acrossM'][0] is None else min(facts['acrossM'][0], round(D, 4)), round(D, 4) if facts['acrossM'][1] is None else max(facts['acrossM'][1], round(D, 4))]
+        G['DRESSING'].append({'part': part, 'name': K['name'] + ': ' + name, 'at': name}); facts['walls'] += 1
+    return facts
+
+def build_roof_rootlets():
+    """Rootlets that hang from the roof (world/inventory.json, the log run): thin roots through the joints of the slabs, most of them along the walls' tops,
+    each ending over the walker's eyes. None hangs in the sweep of a rope or over a log lower than the log comes; none starts in the beam or a pier."""
+    SH = G['SH']; K = SH['roofRootlets']; AREA = G['AREA']; box_of = G['box_of']; Vector = G['Vector']; noise = G['noise']; lerp = G['lerp']; slug = G['slug']
+    mat = slug(SH['roots']['material']); floor = AREA['floor_y']; swings = swings_of(); lowest = floor + max(K['clearOverFloorM'], G['CFG']['walk']['eyeHeightM'] + K['overEyesM'])
+    walls = [box_of(s) for s in AREA['solids'] if s['kind'] == 'wall']; x0 = max(b[1][0] for b in walls if (b[0][0] + b[1][0]) / 2 < G['MID'][0]); x1 = min(b[0][0] for b in walls if (b[0][0] + b[1][0]) / 2 > G['MID'][0])
+    roofs = []
+    for name in K['under']:
+        found = [s for s in AREA['solids'] if s['name'] == name]
+        if len(found) != 1: raise SystemExit(f'"{name}": {len(found)} solids of the layout bear that name; the rootlets want one roof')
+        roofs.append(found[0])
+    spans = [box_of(s)[1][2] - box_of(s)[0][2] for s in roofs]; facts = {'roofs': 0, 'rootlets': 0, 'notMade': 0, 'leastOverFloorM': None, 'longestM': 0.0}
+    for s, span in zip(roofs, spans):
+        lo, hi = box_of(s); under = lo[1]; rng = G['rng_for']('roofRootlets:' + s['name']); name = K['name'] + ': ' + s['name']; part = f"{G['UNIT']}.{slug(name)}"; sh = G['shape'](part, mat); made = 0
+        still = [box_of(o) for o in AREA['solids'] if o is not s and o['kind'] not in ('void', 'floor') and not o.get('moves')]
+        for _ in range(round(K['count'] * span / sum(spans))):
+            for _try in range(K['tries']):
+                length = rng.uniform(*K['lengthM']); r0 = rng.uniform(*K['radiusM']); seedv = rng.uniform(0, 1000); z = rng.uniform(lo[2] + K['fromEndM'], hi[2] - K['fromEndM'])
+                if rng.random() < K['wallShare01']: d = rng.uniform(*K['fromWallM']); x = x0 + d if rng.random() < 0.5 else x1 - d                # along a wall's top
+                else: x = rng.uniform(x0 + K['fromWallM'][0], x1 - K['fromWallM'][0])
+                c = K['keepClearM']
+                if any(b[0][0] - c < x < b[1][0] + c and b[0][2] - c < z < b[1][2] + c and b[0][1] < under - c and b[1][1] > under - length for b in still): continue   # a pier or the beam stands there
+                foot = max(under - length, lowest)
+                for w in swings:                                                                                    # a rope runs from the roof to its log, and the log comes up as it swings
+                    if not (w['lo'][2] - K['clearOfSwingM'] < z < w['hi'][2] + K['clearOfSwingM']): continue
+                    foot = max(foot, w['hi'][1] + w['rise'] + K['clearOfSwingM'])
+                    if w['travel'] > 0: foot = max(foot, under - max(0.0, abs(x - G['MID'][0]) - K['swayM'] - K['kinkM'] - r0 - K['clearOfSwingM']) * w['hang'] / w['travel'])
+                if under - foot < K['leastLengthM']: continue
+                break
+            else: facts['notMade'] += 1; continue
+            top = under + K['intoRoofM']; m = max(3, round((top - foot) / K['stepM'])); pts, radii = [], []
+            for i in range(m + 1):
+                t = i / m; y = top - (top - foot) * t; free = min(1.0, max(0.0, (under - y) / K['swayAfterM']))
+                n = lambda a, scale: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / scale, a))))); r = r0 * lerp(1.0, K['tip01'], t)
+                px = x + free * (n(1.3, K['swayScaleM']) * K['swayM'] + n(8.8, K['kinkScaleM']) * K['kinkM']); pz = z + free * (n(6.1, K['swayScaleM']) * K['swayM'] + n(2.7, K['kinkScaleM']) * K['kinkM'])
+                pts.append([min(max(px, x0 + r), x1 - r), y, pz]); radii.append(r)
+            G['tube'](sh, pts, radii, K['sides'], SH['roots']['tileM']); made += 1
+            over = round(foot - floor, 3); facts['leastOverFloorM'] = over if facts['leastOverFloorM'] is None else min(facts['leastOverFloorM'], over); facts['longestM'] = max(facts['longestM'], round(top - foot, 3))
+        if made: G['DRESSING'].append({'part': part, 'name': name, 'at': s['name']}); facts['roofs'] += 1; facts['rootlets'] += made
+    return facts
+
+if 'wallFungi' in G['SH'] or 'roofRootlets' in G['SH']:
+    if 'holeRoots' not in G['SH']: raise SystemExit('the fungi and the rootlets are made after the roots through the hole, and the shapes hold no `holeRoots`')
+    roots_alone = G['build_hole_roots']
+    def roots_and_growth():
+        facts = roots_alone()
+        if 'wallFungi' in G['SH']: facts = {**facts, 'wallFungi': build_wall_fungi()}
+        if 'roofRootlets' in G['SH']: facts = {**facts, 'roofRootlets': build_roof_rootlets()}
+        return facts
+    G['build_hole_roots'] = roots_and_growth
 exec(compile('\n' * FUNCTIONS.count('\n') + SETS + BUILDS, HALL, 'exec'), G)
