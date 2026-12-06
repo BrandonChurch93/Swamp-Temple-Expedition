@@ -131,3 +131,7 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The roof tree's stout roots over the temple top, remade (Dec 5, 2026, 5:27 PM MT)
 
 - Take 19 with the roots of the tiers: each root over the top leads to one root of the tiers and is at most twice as thick as that root where it leaves the trunk (take 17's shapes, never handed in), with deeper cords and closer lumps; three more end as tips on the tops. On `agent/scenes-far-bake` at `de822ab1`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The gate's hung vines, take 7, and the thin roots of the growth, take 20 (Dec 5, 2026, 6:45 PM MT)
+
+- The hung vines, take 7: a strand hangs bare for at most three tenths of its own hang, so that the short strands on the faces of the left tiers carry leaves too, and six leafy strands for ten start at the lintel's left end: the green column before the left jamb is looser and the leaves reach over the left tiers (S05 has a loose net of leaves from the door's left over the left tiers). The growth, take 20: its thin roots on the tiers' faces finer (0.01 to 0.032 m) and straighter; seen alone it changed nothing to the builder's eye at 1,360 pixels. On `agent/scenes-far-bake` at `b203dd64`; run as above. 2 files of each set change; the others come out the same bytes.
