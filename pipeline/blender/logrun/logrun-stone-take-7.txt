@@ -21,3 +21,18 @@ pillar, three moving props with a travel across the hall). MEASURED by rg on the
 
 When it runs: after the four on da652fd6 (the head that holds the tools' batch 52). Then this file gets the numbers
 and what is seen beside the approved picture, or the word that the take is not laid.
+
+Dec 5, 2026, 9:48 PM MT (clock). What came of it.
+Take 7 ran at 9:32 PM MT, the first time without an error, and is NOT laid: in the frame of logrun.test at the film
+tier its shelves (a knife edge at the rim) read as pale blades, and in the light the tools' batch 52 brought into
+the log run take 6's blocks read as cushions. SEEN, unmarked, beside the approved picture.
+Take 8 (57d51597: a blunt lip, thicker shelves, more of them in tiers; the walls' edges 0.014 to 0.04 m, joints
+0.008 to 0.022 m, faces 0.035 m) ran 9:38 to 9:43 PM MT and is laid on agent/scenes-near-logrun at 41b83158:
+12 shelves, 0.146 to 0.313 m across, the lowest 2.014 m over the floor; 30 rootlets, the longest 1.079 m, the
+lowest foot 2.201 m over the floor, none not made. Fungi 840 triangles a wall; rootlets 726 (near roof) and 342
+(far roof); left wall 35,100 triangles, right wall 35,105; the table 19 files, 134,523 triangles, 7,268,212 bytes.
+MEASURED by code on the laid files. Seen: blunt pale shelves high on the walls, four in one column on the right
+wall; the rootlets hardly read; the joints are finer. Worst left: the walls are pale grey and dry where the
+picture's are dark, wet and green (their masks hold moss 0.58 and wet 0.95 as a mean, MEASURED: the colour is the
+look's), and the carved rings are faint.
+Take 9 (this commit, NOT RUN when written): the two walls wear the look's row log-run-wall-stone; no number moves.

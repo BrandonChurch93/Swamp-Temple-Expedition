@@ -141,6 +141,7 @@
    {
     "match": "^Left wall$",
     "of": {
+     "material": "Log run wall stone",
      "rings": {
       "rings": 5,
       "pitchM": 0.12,
@@ -159,6 +160,7 @@
    {
     "match": "^Right wall$",
     "of": {
+     "material": "Log run wall stone",
      "rings": {
       "rings": 5,
       "pitchM": 0.12,
@@ -176,6 +178,7 @@
    }
   ],
   "facesNote": "Take 2 (the lead's note n2990, point 4b): S06's walls carry ripple rings cut over their blocks, about a third of the wall's height across, one high and one low by turns, green in the grooves. Each wall of the log run is faced by name for that alone: `of.rings` gives the rings and, in `at`, where each set stands on the wall's face as shares of the wall's own length and height (`along01` from the end of the lesser z, `up01` from its foot). stone.py reads the wall's box from world/layout.json and writes the points (`centres`), the wall's thin way (`axis`) and the side of it that looks into the hall (`sgn`) for the hall of roots' script: no place of the layout is copied here. Take 1 named no face.",
+  "facesTake9Note": "Take 9 (the lead's note n3045; the look builder's proposal of Dec 5, 2026, 7:27 PM MT, to which the near builder said at 8:13 PM MT it has no objection): the two walls wear the look's own row `log-run-wall-stone` (config/look.json, in the tools' green batch 53) in the place of `wet-wall-block-stone`, which the hall of roots and the heart wear too, so that the look can make the log run's walls dark and mossed beside S06 without moving those rooms. The row starts with the shared row's numbers: nothing moves in the frame by this take. The floor, the roofs and the beam keep `wet-wall-block-stone`; the piers keep the carved stone. Not a number of the shapes is changed.",
   "facesTake3Note": "Take 3 (the same note, written Dec 5, 2026, NOT RUN when written): in the still of take 2 beside S06 the rings were faint. So they are cut deeper (deepM 0.05; take 2: 0.024), a little wider apart (pitchM 0.12; take 2: 0.1) and full green in the grooves (moss01 1.0; take 2: 0.7). Numbers only.",
   "pier": {
    "material": "Ripple-ring carved stone",
