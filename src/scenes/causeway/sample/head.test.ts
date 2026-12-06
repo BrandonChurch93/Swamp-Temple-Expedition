@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -433,6 +433,41 @@ describe('the sample causeway head: a file for each tier', () => {
       other.tiers[FULL]!.meshes.find((m) => m.material === split.roots)!.triangles += 1;
       expect(has(tierFaults(other, keys, TIERS, FULL, split), /under their share/), t).toBe(false);
     }
+  });
+
+  it("lays the sample head's roots in long curves, the thick ones thicker, as the data has it (take 22): the record of every tier says the data's rootEase and rootThickFrom and its lines, and an other head that says how its roots were laid says the easing it keeps; told from a record that is silent, from one eased otherwise, from one thickened otherwise, from one without a line, and from data that would lay a thick root thinner", () => {
+    const list = (name: string): number[] => data.numbers[name].v as number[];
+    const [ease, thick] = [list('rootEase'), list('rootThickFrom')];
+    const said = (): Record<string, { roots?: RootsSaid }> => JSON.parse(JSON.stringify(Object.fromEntries(TIERS.map((t) => [t, headTable.tiers[t]])))) as Record<string, { roots?: RootsSaid }>;
+    const faultsOfRoots = (records = said(), e = ease, k = thick): string[] => rootEaseFaults(records, e, k, true);
+    expect(faultsOfRoots()).toEqual([]);
+    // the take's own numbers: a line eased more often than the thickness, lifted back onto the skin, the thick roots thicker
+    expect(ease[0]).toBeGreaterThan(ease[1]);
+    expect(ease[2]).toBeGreaterThan(0);
+    expect(thick[1]).toBeGreaterThan(1);
+    let c = said();
+    delete c[TIERS[0]].roots;
+    expect(has(faultsOfRoots(c), /does not say how its roots were laid/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.ease = list('variantRootEase');
+    expect(has(faultsOfRoots(c), /its roots were eased by/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.thickFrom = list('variantRootThickFrom');
+    expect(has(faultsOfRoots(c), /its thick roots were laid by/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.lines = 0;
+    expect(has(faultsOfRoots(c), /0 lines of roots/)).toBe(true);
+    expect(has(faultsOfRoots(said(), ease, [thick[0], 0.9]), /would lay a thick root thinner/)).toBe(true);
+    expect(has(faultsOfRoots(said(), [ease[0], ease[1], -0.01]), /is not three numbers of 0 or more/)).toBe(true);
+    // the other heads keep the easing they were baked with: none that says how its roots were laid says another, and none is thickened
+    const others = Object.fromEntries(Object.entries({ ...(headTable.others ?? {}), ...((headTable as unknown as { fallen?: Record<string, { tiers: Record<string, unknown> }> }).fallen ?? {}) })
+      .flatMap(([name, row]) => Object.entries(row.tiers).map(([t, r]) => [`${name}, ${t}`, r as { roots?: RootsSaid }])));
+    expect(Object.keys(others).length).toBeGreaterThan(0);
+    expect(rootEaseFaults(others, list('variantRootEase'), list('variantRootThickFrom'), false)).toEqual([]);
+    expect(list('variantRootThickFrom')[1]).toBe(1);
+    const told = JSON.parse(JSON.stringify(others)) as typeof others;
+    told[Object.keys(told)[0]].roots = { lines: 1, ease, thickFrom: thick };
+    expect(has(rootEaseFaults(told, list('variantRootEase'), list('variantRootThickFrom'), false), /its roots were eased by/)).toBe(true);
   });
 
   it('is told from a table with a tier missing, misnamed, too heavy, with other maps, for another thing, or with one file twice', () => {
