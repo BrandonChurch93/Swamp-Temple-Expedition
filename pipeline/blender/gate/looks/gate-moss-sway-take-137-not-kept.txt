@@ -1,0 +1,17 @@
+The gate's hanging moss, take 137: every tress hangs aside toward its foot with a slow wave. TRIED, NOT KEPT.
+Written Dec 7, 2026, 12:51 PM MT (clock read 12:51:52), scenes_near_builder. AFTER the run and the frame.
+
+Why it was tried: my own worst place 1 of the report of 11:54 AM MT, the gate's moss beside S05: "straight stiff pale
+strips". The step: narrow_moss.py with swayM [0.05, 0.3], swayWaves [0.5, 1.5], swayWave01 0.35 in narrowMoss of
+shapes.json. MEASURED: without those numbers the step writes the laid file of take 136 byte for byte; with them
+27,280 triangles as before, 2,074,896 bytes, sha256 fa4ba003402266fc094585c645af509cc946dee7a7e48858b67c9b22556fcece.
+
+Seen at 12:51 PM MT, unmarked (gate-moss-S05-and-take-136-and-take-137-not-kept.jpg: S05's moss, take 136, take 137,
+the upper left of gate.test at the film tier): the strands of a tuft fan out toward their feet, each a little bent.
+They read as loose bundles of straw. S05's moss hangs plumb, in soft dense feathery curtains that narrow downward.
+NOT nearer. Taken back: the laid file is take 136's again (sha256 ca1ab1d1...), shapes.json holds no sway numbers.
+The script keeps the optional swayM; nothing uses it.
+
+What this says about the fault, plainly: the stiffness is not the straightness. Our strands are few, hard-edged,
+flat-lit pale cream strips, lighter than what stands behind them; S05's are many, soft-edged and dark against bright
+fog. Next to try: a darker sheet for the gate alone, and finer, more strands in a tuft, hanging plumb.
