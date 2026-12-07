@@ -10,6 +10,8 @@ import { drawing as handsDrawing, partOf as handsPartOf } from '../hands/draw.ts
 import type { HandsSlot } from '../hands/slot.ts';
 import { add, turned } from '../creatures/math.ts';
 import { SPIDER, bodyBoxes, spiderNumbers, spiderPose, standing, type SpiderAction, type SpiderPose, type SpiderSlot } from '../creatures/spider/rig.ts';
+import { spiderShapes } from '../creatures/reach.ts';
+import { handsRead } from '../creatures/hands.ts';
 import { CUT, cutBuildOf, cutRow } from '../scenes/cut.ts';
 import { grown, shapeOf, thingOf, within } from '../scenes/area.ts';
 import { gapTo, turnedBy } from '../walk/geometry.ts';
@@ -78,9 +80,11 @@ const COMES: SpiderAction = 'come';
 /**
  * A rear begun where the table has the spider rear: its first tick, its length, where its eyes stand in his frame at
  * its last tick, and whether it shrank from the light at its end; and at that last tick: how much of his frame's
- * width it takes as it is drawn (`drawnSpanM`, `spanShare`), and where each of his hands stands in his frame.
+ * width it takes as it is drawn (`drawnSpanM`, `spanShare`), where each of his hands stands in his frame, where the
+ * highest of its legs' joints as they are drawn stands in his frame (`drawnTop`), and how far the lantern he holds up
+ * is from the middle of its body's ball, in metres (infinite where he holds none up).
  */
-export interface Reared { tick: number; ticks: number; eyes: Framed; shrank: boolean; wide: number; hands: Framed[] }
+export interface Reared { tick: number; ticks: number; eyes: Framed; shrank: boolean; wide: number; hands: Framed[]; top: Framed; lightM: number }
 
 /**
  * How far before the spider's place the camera of the picture of the spider would stand if it saw as wide as his
@@ -111,6 +115,11 @@ export function drawnSpanM(pose: SpiderPose): number {
   return at.length === 0 ? 0 : Math.max(...at) - Math.min(...at);
 }
 
+/** The highest of its legs' joints in a pose as it is drawn: a knee or a tip. The body's own place where it has no legs. */
+export function drawnTop(pose: SpiderPose): Vec3 {
+  return pose.legs.flatMap((leg) => [leg.knee, leg.tip]).reduce<Vec3>((top, point) => (point[1] > top[1] ? [point[0], point[1], point[2]] : top), [pose.p[0], pose.p[1], pose.p[2]]);
+}
+
 /** That width at the last tick of a rear at its place, where the table has it rear. */
 export function rearedSpanM(world: World): number {
   const n = spiderNumbers(world);
@@ -137,17 +146,37 @@ export interface Fight { rears: Reared[]; come: { ticks: number; mid: number } }
 const MID = 1 / 6;
 /** How much of the half frame is to be free over its eyes as a rear ends, for his head to have gone up with it: a quarter. */
 const OVER = 1 / 4;
+
+/**
+ * Whether he stands so far from the spider that its whole strike lies in his frame while he looks it in the eyes
+ * as they stand reared: the eyes at the far end of the strike rise from his own no further under the reared ones
+ * than half his frame is high. `riseUp`, `riseFar`: how the reared eyes and the eyes at the strike's far end rise
+ * from his, in radians.
+ */
+export function strikeInFrame(world: Pick<World, 'sources'>, riseUp: number, riseFar: number): boolean {
+  return Math.tan(Math.min(Math.PI / 2 - 1e-6, Math.max(0, riseUp - riseFar))) < viewOf(world).halfHigh;
+}
 /**
  * His look in the fight beside the picture of the spider (the cut list's line of it: "there it rears, and the
  * head goes up with it"): at the last tick of each rear before the lantern (one that ends in its shrinking from the
  * light) its eyes stand in his frame with a quarter of the half frame free about them; and as it comes after him he
  * looks it in the eyes: they stand at the middle of his frame's height at most of those ticks.
+ *
+ * At the first of those rears, which he sees from his far stand (the deputy's notes n3049 and n3055 of Dec 7, 2026:
+ * "make his head follow the spider's eyes as it is drawn reared there, not by a stored height"): its eyes as they
+ * are drawn stand at the middle of his frame's height, and the highest of its raised legs' joints as they are drawn
+ * stands in his frame.
  */
 export function fightLookFaults(watch: Fight): string[] {
   const out: string[] = [];
   const lit = watch.rears.filter((rear) => rear.shrank);
   if (lit.length === 0) out.push('the spider never rears before the lantern and shrinks from it');
   for (const rear of lit) if (!inFrame(rear.eyes, OVER)) out.push(`the rear from tick ${rear.tick}: at its last tick its eyes stand at x ${rear.eyes.x.toFixed(2)}, y ${rear.eyes.y.toFixed(2)} of his frame (1 is the edge): his head has not gone up with it`);
+  if (lit.length > 0 && inFrame(lit[0].eyes, OVER)) {
+    const first = lit[0];
+    if (!(Math.abs(first.eyes.y) <= MID)) out.push(`the first rear before the lantern, from tick ${first.tick}: at its last tick its eyes stand at y ${first.eyes.y.toFixed(2)} of his frame, off the middle of its height: his head does not follow its eyes as it is drawn reared`);
+    if (!inFrame(first.top)) out.push(`the first rear before the lantern, from tick ${first.tick}: at its last tick the highest of its raised legs stands at x ${first.top.x.toFixed(2)}, y ${first.top.y.toFixed(2)} of his frame (1 is the edge): it does not stand whole in his frame`);
+  }
   if (!(watch.come.ticks > 0)) out.push('the spider never comes after him');
   else if (!(watch.come.mid * 2 > watch.come.ticks)) out.push(`as it comes after him its eyes stand at the middle of his frame's height at ${watch.come.mid} of ${watch.come.ticks} ticks: he does not look it in the eyes`);
   return out;
@@ -160,7 +189,9 @@ export function fightLookFaults(watch: Fight): string[] {
  * his frame's width than it does reared from where its strike just reaches (`creatures.spider.build.strikeReachM`),
  * and neither of his hands stands in his frame (the lantern hangs under the hand that holds it). And at the first
  * of them it is as wide as the picture has it (`picturedStandM`), within what a body's width (`walk.bodyWidthM`)
- * nearer makes it.
+ * nearer makes it; or, where the lantern's light does not reach its body from so far
+ * (`creatures.spider.build.lightReachM` and the body's ball), he holds the lantern at the far end of its reach,
+ * within two bodies' widths (the one he keeps in hand for the light to count, and one more).
  */
 export function fightStandFaults(world: World, watch: Fight): string[] {
   const out: string[] = [];
@@ -178,7 +209,10 @@ export function fightStandFaults(world: World, watch: Fight): string[] {
   else {
     const body = (world.sources.config as unknown as { walk: { bodyWidthM: number } }).walk.bodyWidthM;
     const pictured = spanShare(world, far - body, reared);
-    if (!(lit[0].wide <= pictured)) out.push(`the first rear before the lantern, from tick ${lit[0].tick}: it takes ${lit[0].wide.toFixed(2)} of his frame's width, over the picture's ${pictured.toFixed(2)}: he has not stood back`);
+    const n = spiderNumbers(world);
+    const ball = spiderShapes(standing(world, REARS, 0, { p: n.fight, yawDeg: n.upHallDeg }, n.travelM), n.rearTicks - 1, world).find((b) => b.verb === n.light.verb && b.thing === n.light.thing);
+    const reachM = n.lightReachM + (ball?.radiusM ?? 0);
+    if (!(lit[0].wide <= pictured) && !(lit[0].lightM >= reachM - 2 * body)) out.push(`the first rear before the lantern, from tick ${lit[0].tick}: it takes ${lit[0].wide.toFixed(2)} of his frame's width, over the picture's ${pictured.toFixed(2)}, and the lantern is ${lit[0].lightM.toFixed(2)} m from the middle of its body, where its light reaches ${reachM.toFixed(2)} m: he has not stood back`);
   }
   return out;
 }
@@ -263,13 +297,17 @@ export function viewWatch(world: World): { see: (was: WorldState, inputs: unknow
     }
     // The fight as he sees it: its rears where the table has it rear, and its coming after him.
     if (spider && spider.action === REARS && (spiderWas?.action === REARS ? fight.rears.length > 0 && fight.rears[fight.rears.length - 1].tick + fight.rears[fight.rears.length - 1].ticks === state.tick : state.walker.table.at === rearsAt)) {
-      if (spiderWas?.action !== REARS) fight.rears.push({ tick: state.tick, ticks: 0, eyes: { x: Infinity, y: Infinity, ahead: false }, shrank: false, wide: Infinity, hands: [] });
+      if (spiderWas?.action !== REARS) fight.rears.push({ tick: state.tick, ticks: 0, eyes: { x: Infinity, y: Infinity, ahead: false }, shrank: false, wide: Infinity, hands: [], top: { x: Infinity, y: Infinity, ahead: false }, lightM: Infinity });
       const rear = fight.rears[fight.rears.length - 1];
       rear.ticks += 1;
       const pose = spiderPose(spider, state.tick, world);
       rear.eyes = framed(world, state.walker.head, spiderEyes(world, pose));
       rear.wide = spanShare(world, Math.hypot(state.walker.head.p[0] - pose.p[0], state.walker.head.p[2] - pose.p[2]), drawnSpanM(pose));
       rear.hands = HAND_NAMES.map((hand) => framed(world, state.walker.head, state.walker.hands[hand].p));
+      rear.top = framed(world, state.walker.head, drawnTop(pose));
+      const light = handsRead(state, world).light;
+      const lightBall = spiderShapes(spider, state.tick, world, pose).find((b) => b.verb === spiderNumbers(world).light.verb && b.thing === spiderNumbers(world).light.thing);
+      rear.lightM = light && lightBall ? Math.hypot(light[0] - lightBall.centre[0], light[1] - lightBall.centre[1], light[2] - lightBall.centre[2]) : Infinity;
     }
     if (spider && spiderWas?.action === REARS && spider.action === SHRINKS && fight.rears.length > 0 && fight.rears[fight.rears.length - 1].tick + fight.rears[fight.rears.length - 1].ticks === state.tick) fight.rears[fight.rears.length - 1].shrank = true;
     if (spider && spider.action === COMES) {

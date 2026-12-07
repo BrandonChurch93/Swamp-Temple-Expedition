@@ -26,7 +26,7 @@ import type { HandsSlot } from '../hands/slot.ts';
 import { apart, clearOf, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
 import { buildOf } from './numbers.ts';
 import type { PassRow } from './numbers.ts';
-import { STRIKE, carvedHeads, picturedStandM, spiderEyes, viewOf } from './view.ts';
+import { STRIKE, carvedHeads, picturedStandM, spiderEyes, strikeInFrame, viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
 
 /** What became of the whole take: how many acts of the route were played, and, where it ended early, at which act and why. */
@@ -1433,6 +1433,11 @@ const STRIKES: readonly SpiderAction[] = [REAR, STRIKE];
  * the lantern is up (the cut list's line of the picture of the spider: "there it rears, and the head goes up with
  * it"). At every other time he looks it in the eyes as they stand; where a strike from there would end lower
  * than half way from the middle of his frame to its lower edge, as much lower as keeps it there.
+ * Where he stands so far from it that its whole strike lies in his frame while he looks it in the eyes as they
+ * stand reared (`strikeInFrame`: his far stand), he looks it in the eyes as they are drawn, tick by tick, as it
+ * rears and as it strikes: his head goes up with it as it rises, by where the rig draws its eyes at that tick, and
+ * the reared spider stands whole in his frame (the deputy's note n3055 of Dec 7, 2026: "make his head follow the
+ * spider's eyes as it is drawn reared there, not by a stored height").
  * Its eyes are `spiderEyes` of the view. Null where nothing is after him.
  */
 function afterHim(p: Performer, stepsBackM = 0): (() => Vec3) | null {
@@ -1461,6 +1466,8 @@ function afterHim(p: Performer, stepsBackM = 0): (() => Vec3) | null {
       return [over[0], head[1] + Math.tan(aim) * flat(over, head), over[2]];
     };
     if (!STRIKES.includes(slot.action) || !(offM > 0)) return look(Math.min(riseFrom(head)(now), riseFrom(head)(far) + half), now);
+    // From his far stand: its eyes as they are drawn at this tick.
+    if (strikeInFrame(p.world, riseFrom(head)(up), riseFrom(head)(far))) return now;
     // Where his head will be when the strike comes: what is left of his step back, away from it.
     const leftM = Math.max(0, stoodM + stepsBackM - offM);
     const then: Vec3 = [head[0] + ((p.feet[0] - slot.body.p[0]) / offM) * leftM, head[1], head[2] + ((p.feet[2] - slot.body.p[2]) / offM) * leftM];
