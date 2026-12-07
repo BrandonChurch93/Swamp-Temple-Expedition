@@ -1,0 +1,13 @@
+tree d4b7368bcddf2433611250db2892755f0594960a branch agent/tools-gate78 status: 0 changed; kernel-ended processes so far: 3
+exit 0 | start 2026-12-06 23:12:54 MST | end 2026-12-06 23:12:58 MST | kernel-ended 3 | log 1-build.txt | npm run build
+exit 0 | start 2026-12-06 23:12:58 MST | end 2026-12-06 23:13:00 MST | kernel-ended 3 | log 2-tsc.txt | npx tsc --noEmit
+exit 0 | start 2026-12-06 23:13:00 MST | end 2026-12-06 23:45:35 MST | kernel-ended 3 | log 3-test.txt | npm test -- --maxWorkers=2 --exclude tests/core/page.test.mjs
+exit 0 | start 2026-12-06 23:45:35 MST | end 2026-12-06 23:47:51 MST | kernel-ended 3 | log 4-hands-page.txt | npm test -- --maxWorkers=1 tests/hands/page.test.mjs
+exit 0 | start 2026-12-06 23:47:51 MST | end 2026-12-07 00:05:12 MST | kernel-ended 3 | log 5-core-page.txt | npm test -- --maxWorkers=1 tests/core/page.test.mjs
+exit 0 | start 2026-12-07 00:05:12 MST | end 2026-12-07 00:06:11 MST | kernel-ended 3 | log 6-determinism.txt | npm run -s determinism
+after-the-six 2026-12-07 00:06:11 MST d4b7368bcddf2433611250db2892755f0594960a status: 0 changed
+exit 0 | start 2026-12-07 00:06:11 MST | end 2026-12-07 00:07:05 MST | kernel-ended 3 | log 7-perform.txt | npm run -s perform -- --take whole
+exit 0 | start 2026-12-07 00:07:05 MST | end 2026-12-07 00:07:33 MST | kernel-ended 3 | log 8-walk.txt | npm run -s walk -- --inputs out/work/takes/whole.inputs.json
+exit 0 | start 2026-12-07 00:07:33 MST | end 2026-12-07 00:07:34 MST | kernel-ended 3 | log 9-take.txt | npm run -s take -- --file out/work/walk/whole.inputs.take.json
+exit 0 | start 2026-12-07 00:07:34 MST | end 2026-12-07 00:23:49 MST | kernel-ended 3 | log 10-world.txt | npm run -s determinism -- --scene world --take out/work/walk/whole.inputs.take.json --frames 0,45,90 --name gate78
+done 2026-12-07 00:23:50 MST d4b7368bcddf2433611250db2892755f0594960a status: 0 changed

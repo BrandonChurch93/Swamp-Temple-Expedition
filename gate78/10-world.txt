@@ -1,0 +1,20 @@
+kept take: THE SAME: 39238 ticks, sum 34bb0a67f5069e56a3c68b34637af0c6a527af79170c9e8f4d80445934e8cca1, as tools/kept-take.json keeps it
+determinism: frames 0, 45, 90 at 1280x720, tier preview, in the world, the take of out/work/walk/whole.inputs.take.json, each frame alone in 2 fresh processes
+  process 1, in a run:      frame 0  26a127f182e8603115fd85d963f08f50fc5e708cc5551df8418e24d5220c9acb  104.13 s
+  process 1, in a run:      frame 45  544b4635ee5d65a89bdaa438eb6ee67bd35eb65fd5fd583801ac4ef0214634a2  25.97 s
+  process 1, in a run:      frame 90  503684be67d63ce7fb3ec7bca45492e6f879e587187cecaec002522bc215a70e  56.98 s
+  process 1, out of order:  frame 90  503684be67d63ce7fb3ec7bca45492e6f879e587187cecaec002522bc215a70e  53.52 s
+  process 1, out of order:  frame 45  544b4635ee5d65a89bdaa438eb6ee67bd35eb65fd5fd583801ac4ef0214634a2  24.97 s
+  process 1, out of order:  frame 0  26a127f182e8603115fd85d963f08f50fc5e708cc5551df8418e24d5220c9acb  48.57 s
+  process 2, alone:         frame 0  26a127f182e8603115fd85d963f08f50fc5e708cc5551df8418e24d5220c9acb  100.42 s
+  process 3, alone:         frame 45  544b4635ee5d65a89bdaa438eb6ee67bd35eb65fd5fd583801ac4ef0214634a2  48.02 s
+  process 4, alone:         frame 90  503684be67d63ce7fb3ec7bca45492e6f879e587187cecaec002522bc215a70e  105.18 s
+  process 5, alone:         frame 0  26a127f182e8603115fd85d963f08f50fc5e708cc5551df8418e24d5220c9acb  100.94 s
+  process 6, alone:         frame 45  544b4635ee5d65a89bdaa438eb6ee67bd35eb65fd5fd583801ac4ef0214634a2  48.84 s
+  process 7, alone:         frame 90  503684be67d63ce7fb3ec7bca45492e6f879e587187cecaec002522bc215a70e  103.10 s
+  frame 0: the same bytes in all 4 draws
+  frame 45: the same bytes in all 4 draws
+  frame 90: the same bytes in all 4 draws
+determinism: PASS: 12 draws in 7 fresh browser processes, every frame the same bytes alone, in a run and out of order
+take hash 5110ea433141b08dd6f50b980a5ab2f919d52252375f6d8ae8ac50b7ee7155ad
+written: out/work/determinism/gate78/determinism.json
