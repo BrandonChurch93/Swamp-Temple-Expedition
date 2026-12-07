@@ -315,7 +315,7 @@ def build():
         kind, course, run, course_r, run_r = how; part = f'{UNIT}.{slug(s["name"])}'; rng = rng_for(s['name']); lo, hi = box_of(s)
         K = {**ST[kind], **ov.get('of', {})} if ov else ST[kind]   # the numbers of the solid's kind, with its own over them where the unit gives some
         if ov: course, run, course_r, run_r = ov.get('course', course), ov.get('run', run), ov.get('courseM', course_r), ov.get('blockM', run_r)
-        sh = shape(part, slug(K['material'])); facts['solids'] += 1; first_point = len(sh.v)
+        sh = shape(part, slug(K['material'])); facts['solids'] += 1; first_point = len(sh.v); toned = []   # toned: the points of each stone kept, as (first, past the last), for the maker's tone below
         EBs = K['endBreak'] if K.get('endBreak') and re.search(K['endBreak']['match'], s['name']) else None   # a wall whose end is broken away (stone.faces[].of.endBreak; an absent key: as before)
         boxes = []
         for s_lo, s_hi in steps_of(s) if kind == 'vault' else [(lo, hi)]:
@@ -413,7 +413,8 @@ def build():
             if FL: faces['flute'] = {**FL, **{k: v for pat, over in K.get('flutesOf', {}).items() if re.search(pat, s['name']) for k, v in over.items()}, 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # the heart's fluted pier: grooves down its four faces, counted from the solid's own middle; `flutesOf`: a solid whose name a pattern meets has its own numbers over the kind's (an absent key: as before)
             if K.get('brokenTop') and b_hi[1] >= hi[1] - 1e-6: faces['broke'] = {**K['brokenTop'], 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # and its uppermost stone broken off on a slant
             if tuple(b_lo) in gone: block(Shape(), l2, h2, rng, of=K, **faces); facts['blocks'] += 1; facts['ruinGone'] = facts.get('ruinGone', 0) + 1; continue   # left out: drawn from the seed as before and not kept
-            block(sh, l2, h2, rng, of={**K, **faces['flute']['stone']} if faces.get('flute') and faces['flute'].get('stone') else K, **faces); facts['blocks'] += 1   # flutes.stone: a fluted stone takes these numbers over its kind's (the heart's take 40, second form; an absent key: as before)
+            tone_v0 = len(sh.v)
+            block(sh, l2, h2, rng, of={**K, **faces['flute']['stone']} if faces.get('flute') and faces['flute'].get('stone') else K, **faces); facts['blocks'] += 1; toned.append((tone_v0, len(sh.v)))   # flutes.stone: a fluted stone takes these numbers over its kind's (the heart's take 40, second form; an absent key: as before)
             if RU and b_lo[1] >= ruin_y - 1e-6:   # a stone kept in a course that may be broken away: its own back, the same stone deep in the joints, shut toward a stone that is kept and short of one that is left out
                 bl, bh = list(b_lo), list(b_hi); bl[thin] += ST['backM']; bh[thin] -= ST['backM']; bh[1] -= RU['backInM']
                 for at_end, end in ((b_lo[run] - 1e-3, 0), (b_hi[run] + 1e-3, 1)):
@@ -449,6 +450,16 @@ def build():
                 n = ST.get('roundSides', 32); r = round_r - ST['backM']; top = h2[1]; ring = [(s['centre'][0] + r * math.cos(2 * math.pi * k / n), top, s['centre'][2] - r * math.sin(2 * math.pi * k / n)) for k in range(n)]
                 if top > l2[1]: sh.add(ring + [(s['centre'][0], top, s['centre'][2])], [[k, (k + 1) % n, n] for k in range(n)], [(v[0], v[2]) for v in ring] + [(s['centre'][0], s['centre'][2])], [tuple(ST['behind']['masks'])] * (n + 1))
             elif all(h2[a] > l2[a] for a in range(3)): plain(sh, l2, h2, ST['behind']['masks'])       # what is seen between the blocks is the same stone, deep in its joints: shut, wet and bare
+        tone_of = K.get('tone')   # the gate, take 57: a solid's laid stones carry the maker's tone (`_TONE`, one number a point; the look lays it onto the surface's own colour): each stone a number of its own (stone01, from a seed of the solid's own, so that no stone's shape moves), darker in broad patches by a noise of the place (patch01 over patchM) and darker low on the wall (low01, gone at lowOverM over the floor); what lies behind the stones, deep in the joints, has behind01. An absent key: no tone, as before
+        if tone_of:
+            tone_r = rng_for(s['name'] + ':tone'); tone_n = [tone_of['behind01']] * (len(sh.v) - first_point)
+            for ta, tb in toned:
+                t0_ = tone_r.uniform(*tone_of['stone01'])
+                for iv in range(ta, tb):
+                    tp = sh.v[iv]; tq = t0_ * (1.0 - tone_of['patch01'] * max(0.0, min(1.0, 0.5 + 0.8 * noise.noise(Vector((tp[0] / tone_of['patchM'] + 17.3, tp[1] / tone_of['patchM'], tp[2] / tone_of['patchM'] + 5.1))))))
+                    if tone_of.get('low01'): tq *= 1.0 - tone_of['low01'] * max(0.0, min(1.0, 1.0 - (tp[1] - AREA['floor_y']) / tone_of['lowOverM']))
+                    tone_n[iv - first_point] = tq
+            sh.tone = (getattr(sh, 'tone', None) or [1.0] * first_point) + tone_n
         if s.get('turn_y_deg'):   # a solid the layout turns about its own upright is laid up square and then turned with all that lies in its joints
             sh.v[first_point:] = [turned(v, s['centre'], s['turn_y_deg']) for v in sh.v[first_point:]]
     return facts
@@ -2587,6 +2598,13 @@ def build_round_door():
     fan(r_seat, d2, True)
     for p, q in zip(rings, rings[1:]): band(p, q)
     fan(const(R - ch), t, False)
+    TD = K.get('tone')   # the gate, take 57: the door carries the maker's tone: its face between face01's two numbers by a noise of the place (patchM), darker the deeper a point lies behind the front (dark01 at overM and deeper: the hole, the grooves and the sunk field lie in their own shade under any light; not on the door's round side), darker low (low01, gone at lowOverM over its foot). An absent key: no tone, as before
+    if TD:
+        def door_tone(p):
+            deep = 0.0 if math.hypot(p[0] - c[0], p[1] - c[1]) >= R - 1e-6 else max(0.0, min(1.0, (zf - p[2]) / TD['overM']))
+            nn = max(0.0, min(1.0, 0.5 + 0.8 * noise.noise(Vector((p[0] / TD['patchM'] + 3.3, p[1] / TD['patchM'], 9.1)))))
+            return lerp(TD['face01'][0], TD['face01'][1], nn) * (1.0 - TD['dark01'] * deep) * (1.0 - TD['low01'] * max(0.0, min(1.0, 1.0 - (p[1] - (c[1] - R)) / TD['lowOverM'])))
+        sh.tone = [door_tone(p) for p in sh.v]
     vol = sum(Vector(sh.v[f[0]]).dot(Vector(sh.v[f[k]]).cross(Vector(sh.v[f[k + 1]]))) for f in sh.f for k in range(1, len(f) - 1)) / 6
     return {'part': part, 'acrossM': round(2 * R, 4), 'thickM': round(t, 4), 'surroundAcrossM': round(2 * hole, 4), 'seatAcrossM': round(2 * seat, 4), 'seatDeepM': S['deepM'], 'keyways': len(Y['atDeg']),
             'notches': len(N['atDeg']), 'sides': n, 'triangles': sum(len(f) - 2 for f in sh.f), 'volumeM3': round(vol, 4), 'fullCylinderM3': round(math.pi * R * R * t, 4)}
