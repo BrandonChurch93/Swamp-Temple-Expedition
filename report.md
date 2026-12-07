@@ -4,6 +4,28 @@ Written Dec 7, 2026, 7:28 AM MT (clock read 07:27:56), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19, 5:29, 6:59 and 7:06 AM MT, Dec 7, the last with its correction of 7:09: `S07` reads `S06`) were read again after each cut of my memory. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 8:08 AM MT, Dec 7 (clock read 08:08:19): `0265ea87` is green; `boardwalk.test` beside `S02` measured by code (n3057); a new note n3059
+
+**The head.** `0265ea87de29d7b21200fa1bcfa2c021f3cd44d4` (`agent/scenes-near-logrun`; on the remote, MEASURED 8:08) is GREEN by its four, run alone, 7:21:03 to 8:06:52 AM MT, MEASURED from its logs: build 0, test 0, tsc 0, determinism 0; 248 of 248 test files passed; 2,654 tests passed, 1 expected fail, 2 skipped; 2,680.99 s; determinism PASS ("9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81` (the same as before: the floor's wood of take 17 does not move the take). The line `FOR THE BATCH:` below names it now.
+
+**n3057: what stands in the frame of `boardwalk.test`, by code** (`out/work/near/scratch/s02_frame.py`: the eight corners of each layout solid's box and every point of my files, through the layout's camera of `S02`, as shares of the frame, x from the left, y from the top; nothing drawn on any picture). MEASURED unless said. Where `S02` has a thing is by my eye on the unmarked pair, STATED.
+
+- The camera: at 0.508, 0.55, 42.6, pitched down 13.1 degrees, heading straight up the way (x per z -0.006), 0.5 m right of the way's middle line.
+- The steps: `Flight step 1` to `Flight step 10` stand at x 0.40 to 0.55, y 0.25 to 0.39, 19 to 23 m off. `S02` has them at about x 0.31 to 0.71, y 0.48 to 0.62. So ours are 0.15 of the frame wide where `S02`'s are 0.40 (2.7 times; the layout's own words say 2.8) and stand higher. They ARE in the middle: their middle is x 0.478. LAYOUT's.
+- The heads: all four stand in the frame. Near left x 0.337 to 0.406, near right x 0.555 to 0.620, both y 0.044 to 0.200, 22 to 24 m off. Far left x 0.378 to 0.420, far right x 0.551 to 0.592, both y 0.171 to 0.263, 35 to 37 m off. The far pair stands BEHIND the near pair and its plinths (near left plinth x 0.338 to 0.410, y 0.200 to 0.235): two thirds of each far head's width is covered, the rest is a sliver 35 m off in the fog. So "four heads" in `S02`, two in ours: LAYOUT's (the four stand in two rows up the way, 13 m apart; `S02` draws them side by side at about x 0.28, 0.37, 0.64, 0.74). "Far left of the middle": by the layout the pair's middle is x 0.478, 0.022 of the frame left of the middle, because the camera stands 0.5 m right of the line. In my frame of take 128 (film tier) the two heads stand at about x 0.37 and 0.58 (STATED), as measured. If the frame on `main` at preview tier shows them further left than that, I cannot say why from here: UNKNOWN.
+- The temple: its front tiers stand at x 0.39 to 0.58, y 0.10 to 0.22, 41 to 44 m off; the round door x 0.464 to 0.509, y 0.132 to 0.215. Small: LAYOUT's. Dark: the BUILD's (the far builder's stone, the look's light and fog).
+- The heads dark: the BUILD's (the hero second builder's heads, the look's light).
+- The deck's end: the frame's foot meets the deck's top at z 40.78; the deck ends at z 40.00: 0.78 m of deck stand in the frame, and the deck's end edge lies at y 0.785 to 0.828, x 0.19 to 0.55. `S02` has its deck end from about y 0.76 down. So HOW MUCH deck stands in the frame agrees with `S02`: nothing of the layout's to change there.
+- The root over the deck: the layout's `Fallen branch across the planks` (1.13 m, turned 33.4 degrees; its note: "laid where picture 02 has it") stands at x 0.10 to 0.45, y 0.74 to 0.98; my file for it at x -0.24 to 0.43, y 0.71 and down (1,800 of its 2,284 points in the frame). It IS there, where `S02` has its root. In my frame it reads as a thin mossy branch at the foot; `S02`'s is thicker, pale and peeled. The BUILD's, mine: its thickness is the layout's box (0.12 m), its skin is mine.
+- The tall plank in the middle: the layout's `Loose plank standing on end at the break` (0.25 by 1.2 by 0.1 m, at 0.625, -0.5, 40.05) stands at x 0.494 to 0.564, y 0.427 to 0.974, 2.5 to 2.9 m off: a board 1.2 m high across the middle of the frame. `S02` has at that same x (about 0.51 to 0.565) a single plank LYING, past a gap, y 0.75 and down. LAYOUT's: it holds the plank on end where the picture has it lying.
+- The tilted broken planks: my file `torn-planks-at-the-break.glb` (no solid of the layout; built beside `LOOK`, which has the last planks broken and tilted there) and my `snapped-posts-at-the-break.glb` (the layout's solid x 0.22 to 0.28, y 0.76 and down; "Outline asks for snapped posts; not pictured"). They stand ON the deck's last 0.8 m and cover the whole boards that `S02` shows. The BUILD's, mine. Here `S02` and `LOOK` read against each other (ask G below).
+- The shelf fungi on the post: my `bracket-fungus.glb` has 19 of its 3,489 points in this frame (x beyond the frame's sides, 4 to 6 m off, on the trunks): none stands on a post at the deck's end, where `S02` has four or five. The BUILD's, mine; no solid of the layout names fungi there.
+- The white bars on the water: the look's (the deputy has told it).
+
+**Ask G (new).** `S02` (whole flat deck end, a root over it, one plank lying past a gap, fungi on the post) reads against `LOOK` and the layout (last planks broken and tilted, a plank standing on end, snapped posts), and both views stand at the same place 2 m apart. The deputy's n3053 calls the broken deck beside `LOOK` good ("the broken deck read"). My recommendation, which I go by: the torn planks stay as `LOOK` has them; what I mend toward `S02` is what does not cost `LOOK`: fungi on the snapped post at the deck's end and a paler, peeled skin on the branch. That comes after n3059's trial and the walls.
+
+**n3059** (the deputy, 8:00 AM MT; saved word for word, read again): a scratch trial of my ask E, the camera of `S01` and, second, the boat, with numbers, the camera's fit and one unmarked pair named as a trial; nothing of it committed. It comes next, inside this limit; the walls' take 18 after it. Two lines that read against each other, named: n3059 "The trial is made in a scratch copy, off every branch" beside the brief's "Nobody in the build moves a point or a solid of `world/layout.json`". My reading: the file of every branch stays as it is; a scratch copy that is removed afterwards is not the build's layout.
+
 ## Added 7:55 AM MT, Dec 7 (clock read 07:55:17)
 
 - The four of `0265ea87` still runs (started 7:21:03 AM; `build 0` stands in its status; its tests were alive at 7:55:17, MEASURED by the list of running jobs). Nothing is green by it yet; the line `FOR THE BATCH:` below stays as it is.
@@ -34,13 +56,13 @@ The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:5
 
 ## Green or red, and by which lines
 
-- `0265ea87`: not yet known. Before its four, on the same tree (MEASURED 7:17 to 7:19 AM MT): `npm run parts` 0 with nothing changed; `npx tsc --noEmit -p .` 0; the small run (`src/scenes/gate src/scenes/boardwalk src/scenes/landing src/scenes/logrun tests/scenes tests/parts tests/tools/gate.test.mjs`) 32 files, 199 tests, all passed.
+- `0265ea87`: GREEN since 8:06:52 AM MT (the addition of 8:08 AM above holds the four's lines). Before its four, on the same tree (MEASURED 7:17 to 7:19 AM MT): `npm run parts` 0 with nothing changed; `npx tsc --noEmit -p .` 0; the small run (`src/scenes/gate src/scenes/boardwalk src/scenes/landing src/scenes/logrun tests/scenes tests/parts tests/tools/gate.test.mjs`) 32 files, 199 tests, all passed.
 - `a2769ad8`: GREEN. The four alone on it, 6:09:11 to 6:54:38 AM MT, Dec 7 (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (247 files of 247; 2,646 tests passed, 1 expected fail, 2 skipped; 2,660.88 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as before). `tests/core/page.test.mjs` passed inside it (ask r).
 - The heads under it: as the reports of 6:17, 4:27 and 2:01 AM MT, Dec 7, and 8:40 PM MT, Dec 6, give them, line by line.
 
-FOR THE BATCH: a2769ad837bc23c7c75d5e54e7258e6fb2e0e301
+FOR THE BATCH: 0265ea87de29d7b21200fa1bcfa2c021f3cd44d4
 
-(It stays `a2769ad8` until the four on `0265ea87` has ended green; then this line is changed in place and an addition says so.)
+(Changed in place at 8:08 AM MT, Dec 7: the four on `0265ea87` ended green, every line 0; the addition of 8:08 AM above holds its lines. Before it the line named `a2769ad8`.)
 
 ## Done since the last whole report (6:17 AM MT, Dec 7)
 
