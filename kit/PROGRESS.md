@@ -2611,6 +2611,9 @@ none
 - Dec 7, 2026, 1:23 AM MT: compaction, the four-hundred-and-thirty-ninth; picture check pass, 26 of 26 (1:23 AM). Read 1:20 AM. Cut before or after 1:18's steps (notes edit, tick, record 438): UNKNOWN; if before, a fault. No new notice.
 - Dec 7, 2026, 1:30 AM MT: compaction, the four-hundred-and-fortieth; picture check pass, 26 of 26 (1:30 AM). Read 1:27 AM. Cut before or after 1:23's steps: UNKNOWN; if before, a fault. No new notice.
 - Dec 7, 2026, 1:39 AM MT: compaction, the four-hundred-and-forty-first; picture check pass, 26 of 26 (1:39 AM). Read 1:33 AM, first; 440's record, running at the cut, ended 1:32 AM. No new notice, no blocked-turn notice.
+- Dec 7, 2026, 4:53 AM MT: faults (STATED by the lead): after the cut that followed 1:33 AM's reading, record 441, three attached files, a notes edit and the 1:45 AM status went before a new reading.
+- Dec 7, 2026, 4:53 AM MT: faults: no reading followed the later cuts while the lead held (wake-ups 2:33, 3:48, 4:48 AM); its deputy's brief went 4:51 AM before one. The deputy: the lead's call, not approved by Brandon.
+- Dec 7, 2026, 4:53 AM MT: compaction, the four-hundred-and-forty-second; picture check pass, 26 of 26 (4:53 AM). Read 4:52 AM by `lead_deputy` for the lead: a fault; the others stand in the two lines above. No new notice told.
 
 ## From planning (Dec 1, 2026)
 
