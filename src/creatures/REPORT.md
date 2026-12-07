@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:43 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:47 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:47 PM MT, Dec 7: the report of 2:55 PM MT is on the report branch; the four run alone on the tip with batch 88 (the four have not run on this commit)
+
+- The report for the limit of 2:55 PM MT went onto `agent/creatures-report` at 2:44 PM MT (`5190668ae855a25923daf8e1b37393e4ad704469`), with the pair of the bend's lay beside `S08`, unmarked, and what still reads wrong in it. Its line for the batch offers `2e331fa7316908603a2cc353c38a2a6f1091af6e`: not green whole in one run; three page tests of other folders red inside the four under the machine's load, each green alone, both times given there.
+- My four run alone since 2:45:09 PM MT on `1a54c2186abb4c187f8f3e2e39be01d2bb473395`, the tip that holds main with batch 88 and the report text up to entry 317; free before them 7,193 MB of memory available and 2,304 MB of disk (MEASURED). Nothing runs beside them but text and this push.
+- Next, when they have ended: any red of a page test alone; then the rig's commit in scratch (the hind body's hang with the two values of the held feet), which stays unpushed until the lead's word on the two values stands in the record on main.
+- Slip 240 (mine): after a cut of my memory at about 2:43 PM MT I went on before the reread of my saved brief: two of the report's texts mended and the report filled again; the report and its two pictures copied (unopened), committed and pushed to the report branch; two lines of my state; my work tree brought to the tip by a named fetch; the four started; this entry's text written and the wait begun. No picture opened, no mail, nothing pushed to this branch, nothing that moves the performer's take pushed. The reread is done whole since, beside the four (text reads alone). The report of 2:55 PM MT does not name this slip; the report of 4:55 PM MT will.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 2:43 PM MT, Dec 7: the third page test green alone on `2e331fa7`; each of the three reds of the four is green alone (the four have not run on this commit)
 
 - MEASURED, alone on `2e331fa7316908603a2cc353c38a2a6f1091af6e`, nothing beside it but text and a push: `tests/core/page.test.mjs`, its second run alone, exit 0 after 1,162 s (2:23:34 to 2:42:56 PM MT), "Test Files  1 passed (1)", "Tests  79 passed (79)", "Duration  1161.92s". Inside the four it was red by one test of 79, the autopilot's take, by its bound of time (the file 2,039 s there); its first run alone was ended by a signal after 1,121 s (exit 143), no red and no green; UNKNOWN what sent it.
