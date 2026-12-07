@@ -4,6 +4,10 @@ Written Dec 7, 2026, 2:33 PM MT (clock read 14:33:37), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 1:58 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. The deputy's low note of 2:24 PM MT (the house rule on Perplexity's name and logo; "nothing in your work changes"; no reply asked) is saved word for word; nothing of mine shows that name or logo.
 
+## Added 3:00 PM MT, Dec 7 (clock read 15:00:10)
+
+- The four of `2b3598fb` still runs (MEASURED at 15:00:10: its status file holds `build 0` and nothing after it). The tests are under way (STATED: they follow the build). Nothing ran beside it since 2:42 PM MT but the wait, reading and git. The line `FOR THE BATCH` stays `cc78ba36`.
+
 ## Added 2:42 PM MT, Dec 7 (clock read 14:42:28)
 
 - The four of `2b3598fbbf00646a1c2064f0929d659620d68302` runs since 2:33:18 PM MT (MEASURED: its status file holds `build 0` and nothing after it yet). It ends at about 3:23 PM MT (STATED: the last one took 49 minutes). Until it is green the line `FOR THE BATCH` stays `cc78ba36`.
