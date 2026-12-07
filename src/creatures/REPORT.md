@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:52 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:06 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:06 PM MT, Dec 6: the jaws' hair in long strands and thinner fangs kept on the bake branch; slip 203 (the four have not run on this commit)
+
+- Two trials of the jaws on the bake tree, each seen as an unmarked pair beside the twenty-first take and beside my closer cut of S08's front, from the walker's eyes and from my set-back scratch camera at the same tick (STATED, my own eye):
+- First: the jaws' hair twice as long, standing to the jaws' lower end, the fangs thinner at the root. Nearer: the jaws read as furred, their hair running down to the fangs; the bare dark band is gone; the fangs are thin crescents. But the jaws stood as a pale bib under a darker body.
+- Second, kept: the same with the hair's tips darker. The jaws stand as dark as the body.
+- It is on the bake branch at `439aae42cc0d118466c616f3b3d7c5f0e1b8e2d9` (never merged; the bake's table alone). MEASURED: three runs of both lines there wrote the same bytes; `spider.glb` 9,752,508 bytes (under the cap of 10,000,000), 148,681 points, 35,632 hairs; the thin file 2,637,832 bytes, 42,785 points, 9,158 hairs; the lowest point 0.006 m under the floor, as before.
+- It is laid on my tree, not committed yet, as the twenty-second take; its check runs alone now (tsc, the near tests, the performer's whole take on my tree and on the batch's tree). It is committed only if both takes stand unmoved.
+- Still read as made on the face: the parting between the jaws is faint where S08's is deep and dark, and the jaws are wider than they are tall.
+- Slip 203: after a cut of my memory at about 8:59 PM MT I went on before the reread: I wrote the lay's script, laid the take on my tree (uncommitted), wrote a line of my state, started the check and wrote the commit's text. No commit, no push, no mail, no picture viewed, nothing that moves the take. The reread is done, whole; no note of the lead later than n3045 lies saved.
+- This commit adds report text alone and does not move the performer's whole take.
 ## 8:52 PM MT, Dec 6: two trials of the legs' shape dropped; the jaws and fangs beside S08 are my next mend (the four have not run on this commit)
 
 - Two trials on the bake tree, in scratch, each seen as an unmarked pair beside the twenty-first take and beside S08 from my set-back scratch camera at the same tick (STATED, my own eye), neither kept:
