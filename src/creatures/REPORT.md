@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:37 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:42 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:42 PM MT, Dec 6: the report for the limit of 8:55 PM is on the report branch; slip 202 said; a trial of slimmer legs runs on the bake tree (the four have not run on this commit)
+
+- The report for the limit of 8:55 PM MT (the lead's note n3045) was pushed to `agent/creatures-report` as `666eead1` at 8:38 PM MT: `report.md` with the twenty-first take (`b7b61027`) green by my four #24, slips 198 to 201, no head offered for the batch, and three unmarked pairs (`p1.jpg` and `p2.jpg`: the twenty-first take beside S08 from the walker's eyes and from my set-back scratch camera; `p3.jpg`: the twentieth take beside the twenty-first).
+- SLIP 202 (mine): after a cut of my memory at about 8:37 PM MT I went on before the reread. Before it stood: three looks at my own unmarked pairs, the filling of the report's parts, the commit and the push of that report on the report branch, two lines of my state file, reads of the bake tree's table and of my own run scripts, and the start of a trial bake on the bake tree. No push to this branch, no mail, nothing that moves the performer's take. The reread was then done whole (the saved brief, every note of the lead from n2170 on, the peers' lines, my state's newest lines; no note of the lead later than n3045). The report of 8:55 PM does not name this slip, since it was written inside it; the report of 10:55 PM will.
+- What I see as my worst now, beside S08 on `p1.jpg` to `p3.jpg` (STATED, my own eye): the legs read as straight thick poles from joint to joint, the raised pair most of all, where S08's are slimmer and bend at clear joints. The pose waits for the lead's word; the shape is mine. A first trial on the bake tree (the legs' thickest radius smaller, nothing else changed) runs now, in scratch; it is kept only if its pair reads nearer to S08, and it is laid here only as a drawing alone, measured so on both trees before its push.
+- This commit adds report text alone and does not move the performer's whole take.
 ## 8:37 PM MT, Dec 6: my four green alone on the tip with the spider's twenty-first take (`b7b61027`) (the four have not run on this commit)
 
 - Green by my four #24, run alone on `b7b610279fe4945733aca54833ccb46aeb6622e0`, 8:10:22 to 8:37:07 PM MT (MEASURED; logs kept aside):
