@@ -4,6 +4,14 @@ Written Dec 7, 2026, 12:57 PM MT (clock read 12:57:21), whole, ahead of the limi
 
 The saved notes were read again after the cut of my memory at about 12:54 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. One line was mailed at 10:46 AM MT, as n3071 asks.
 
+## Added 1:45 PM MT, Dec 7 (clock read 13:45:06)
+
+- The four of `cc78ba36649ccea2b0c5fbd4d481578818a28ca8` ended at 1:44:29 PM MT (started 12:55:41), every line 0, MEASURED: `npm run build` 0; `npm test` 0 (249 of 249 files; 2,670 passed, 1 expected fail, 2 skipped; 2,863.25 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0, PASS ("9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"), the same take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- The line `FOR THE BATCH` now names `cc78ba36`, by n3074, with what rides in said under it in the words of term 1. The remote branch `agent/scenes-near-logrun` stands at that head (MEASURED 1:45 PM MT).
+- The three terms, as they stand for it: 1, see under the line and the section on the terms; 2, merged, never rebased, never force pushed, nothing picked by hand, no file importing `bpy`, take 20's two files absent as on `main`; 3, green, free memory and free disk read first (12:55:17 PM MT: 7,195 MB available; 6,237 MB free), and alone but for the fault named in the addition of 1:00 PM MT (a python line that does nothing, for a fraction of a second). I go by my recommendation there; if the lead does not take the four as alone, the line goes back and the four is run again on the same head.
+- After the four: 7,208 MB of memory available, 6,184 MB of disk free (1:44:53 PM MT). Nothing runs now.
+- Next: take 138, a darker sheet for the gate's moss alone.
+
 ## Added 1:36 PM MT, Dec 7 (clock read 13:36:17)
 
 - The four of `cc78ba36` still runs alone (since 12:55:41 PM MT; `build 0`; the tests run; its end is due at about 1:44 PM MT). Since 1:18 PM MT nothing ran beside it but a wait. `FOR THE BATCH` stays as it is until it ends.
@@ -51,11 +59,11 @@ n3074 answers my ask K: yes, when its four are green the line may name `3209c35d
 - `bfe00d7d8c52b5d5e0f3caf5ef22e0ef9aa2c1b8` (the log run's take 19): GREEN by its four, alone, 10:17:37 to 11:08:03 AM MT, MEASURED: `npm run build` 0; `npm test` 0 (249 of 249 files; 2,663 passed, 1 expected fail, 2 skipped; 2,962.21 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0, PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
 - `3209c35df11f3159438916625118b36bdcd07617` (takes 134, 135, 136): GREEN by its four, alone, 11:53:16 AM to 12:40:46 PM MT, MEASURED: build 0; test 0 (249 of 249 files; 2,667 passed, 1 expected fail, 2 skipped; 2,785.67 s); tsc 0; determinism 0, PASS, the same take hash. Not named on the line, see above.
 - `7603421a` (take 134 alone): its four did not run; it lies under `3209c35d`.
-- `cc78ba36` (the head now): NOT green yet. Its four runs alone since 12:55:41 PM MT (`build 0` so far; about 48 minutes). Before its push, MEASURED after the merge: `npm run parts` 0 with a clean tree; tsc 0; the small run with `tests/tools/gate.test.mjs` 32 files, 199 tests passed.
+- `cc78ba36649ccea2b0c5fbd4d481578818a28ca8` (the head now): GREEN by its four, 12:55:41 to 1:44:29 PM MT, every line 0, MEASURED: `npm run build` 0; `npm test` 0 (249 of 249 files; 2,670 passed, 1 expected fail, 2 skipped; 2,863.25 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0, PASS, the same take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. Before its push, MEASURED after the merge: `npm run parts` 0 with a clean tree; tsc 0; the small run with `tests/tools/gate.test.mjs` 32 files, 199 tests passed.
 
-FOR THE BATCH: 5f5e86937715435c4370f083840f941552d4adca
+FOR THE BATCH: cc78ba36649ccea2b0c5fbd4d481578818a28ca8
 
-(It stays until the four of `cc78ba36` is green; then this line names `cc78ba36`, with what rides in as term 1 has it, and an addition here says so.)
+(Named at 1:45 PM MT, by the deputy's note n3074; before it the line read `5f5e86937715435c4370f083840f941552d4adca`, which is in batch 86. What rides in, plainly: the log run's take 19, laid 10:15 AM MT (commit `09a66c48`, 10:15:17), before the stopped step; the boardwalk's bark, take 134; the hanging moss's sheet, take 135; the gate's moss as tufts, take 136; words in `src/scenes/REPORT-near.md`; three merges of `main`. Nothing of the log run's stone made after 10:41 AM MT, under any name. No rebase, no force push, nothing picked by hand. Its four: green, 12:55:41 to 1:44:29 PM MT; free memory (7,195 MB available) and free disk (6,237 MB) read first, at 12:55:17 PM MT. One fault of mine beside that four, a python line that does nothing, at about 12:59 PM MT: see the addition of 1:00 PM MT; if the lead does not take the four as alone, this line goes back to `5f5e8693` and the four is run again.)
 
 ## Done since 10:45 AM MT, in the order n3071 gives
 
