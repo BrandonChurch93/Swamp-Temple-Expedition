@@ -94,6 +94,39 @@ def sheet(sh, rows, mask=OPEN):
     F = [[i * nc + j, i * nc + j + 1, (i + 1) * nc + j + 1, (i + 1) * nc + j] if up else [i * nc + j, (i + 1) * nc + j, (i + 1) * nc + j + 1, i * nc + j + 1] for i in range(nr - 1) for j in range(nc - 1)]
     sh.add(V, F, [(p[0], p[2]) for p in V], [mask] * len(V))
 
+def drape(sh, v0, f0, n_, pin, on, DP, low):
+    """`folds.drape` (take 42, S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones, with folds`): the points of `sh` from `v0` on (rings of `n_`, faces from `f0` on)
+    are let fall as cloth in the modelling program's own cloth solver: held at the points `pin`, under their weight, onto the faces of `on` (the limb's bones, the seat, the wall) and onto
+    themselves, for `frames` frames. What comes to rest is the shape; the bottom of a fold is made darker by the look's blue mask (`dark01` at a hollow `darkM` deep). No point ends under `low`.
+    Returns how far the farthest point went, in metres."""
+    sc = bpy.context.scene; g0 = tuple(sc.gravity); fr0 = sc.frame_current; sc.gravity = (0.0, -9.81, 0.0); made = []
+    def thing(name, V, F):
+        me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in V], [], F); me.update(); ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob); made.append(ob); return ob
+    start = sh.v[v0:]; ob = thing('drape', start, [[j - v0 for j in f] for f in sh.f[f0:]]); rows = len(start) // n_
+    def hollow(P, N):   # how far each point lies under the middle of its four neighbours two steps off, along its own outward way
+        out = []
+        for j, p in enumerate(P):
+            i, k = divmod(j, n_); nb = [P[i2 * n_ + k2 % n_] for i2, k2 in ((i - 2, k), (i + 2, k), (i, k - 2), (i, k + 2)) if 0 <= i2 < rows]
+            out.append(sum((sum(q[a] for q in nb) / len(nb) - p[a]) * N[j][a] for a in range(3)))
+        return out
+    h0 = hollow(start, [tuple(v.normal) for v in ob.data.vertices]); sgn = -1.0 if sum(h0) > 0 else 1.0   # a round tube is nowhere hollow: that tells which way its points look
+    ob.vertex_groups.new(name='pin').add([int(j) for j in pin], 1.0, 'REPLACE')
+    md = ob.modifiers.new('cloth', 'CLOTH'); st = md.settings; st.quality = DP['steps']; st.mass = DP['massKg']; st.tension_stiffness = DP['tension']; st.compression_stiffness = DP['tension']
+    st.shear_stiffness = DP['shear']; st.bending_stiffness = DP['bending']; st.vertex_group_mass = 'pin'; st.shrink_min = -DP.get('slack01', 0.0); st.air_damping = DP.get('air', 1.0)
+    cs = md.collision_settings; cs.use_collision = True; cs.distance_min = DP['clearM']; cs.collision_quality = DP.get('collideSteps', 4); cs.use_self_collision = True; cs.self_distance_min = DP['selfM']
+    co = thing('drape-on', on.v, on.f); co.modifiers.new('collision', 'COLLISION'); co.collision.thickness_outer = DP['clearM']; co.collision.cloth_friction = DP['friction']
+    md.point_cache.frame_start = 1; md.point_cache.frame_end = DP['frames']
+    for f in range(1, DP['frames'] + 1): sc.frame_set(f)
+    ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); P = [tuple(v.co) for v in ev.data.vertices]; N = [tuple(v.normal) for v in ev.data.vertices]
+    if len(P) != len(start) or any(c != c for p in P for c in p): raise SystemExit('the draped cloth came back broken')
+    far = max(math.sqrt(sum((p[a] - q[a]) ** 2 for a in range(3))) for p, q in zip(P, start))
+    if far > DP['farM']: raise SystemExit('the draped cloth flew %.3f m, farther than folds.drape.farM' % far)
+    h = hollow(P, N)
+    for j, p in enumerate(P):
+        sh.v[v0 + j] = (p[0], max(p[1], low), p[2]); sh.col[v0 + j] = (0.0, 0.0, 1.0 - DP['dark01'] * max(0.0, min(1.0, sgn * h[j] / DP['darkM'])))
+    for o in made: me = o.data; bpy.data.objects.remove(o, do_unlink=True); bpy.data.meshes.remove(me)
+    sc.gravity = g0; sc.frame_set(fr0); return far
+
 def things():
     """The cell's things that are no laid stone, each from its own box of the layout."""
     SH, AREA, UNIT, TIER, ST = G['SH'], G['AREA'], G['UNIT'], G['TIER'], G['ST']; shape, slug, box_of, rng_for, block = G['shape'], G['slug'], G['box_of'], G['rng_for'], G['block']
@@ -464,11 +497,13 @@ def things():
         if not caged: tube(bone, [(shell(t - rb['droopM'] / L, 0.0, rb['proudM'] + rb['M']) if BD else tuple(J['pelvis'][i] + ta[i] * (t * L - rb['droopM']) + fw[i] * (girth(t) + rb['proudM'] + rb['M']) for i in range(3))) for t in (rb['from01'] + 0.12, (rb['from01'] + rb['to01']) / 2 + 0.06, rb['to01'])], rb['breastM'], 4)
         facts['skeletonFace'] = {'arcs': len(F['arcs']), 'ribs': rb['count']}
     FO = K.get('folds')
-    def clothes(pts, r, key):   # take 15: a sleeve or a trouser leg is no smooth pipe: its girth swells and draws in along its way, and it sags a little off its line
+    def clothes(pts, r, key, bones=None):   # take 15: a sleeve or a trouser leg is no smooth pipe: its girth swells and draws in along its way, and it sags a little off its line
         if not FO: tube(cloth, pts, r, n); return
         rnd = random.Random(FO['seed'] + sum(ord(c) for c in key)); ph = [rnd.uniform(0, 2 * math.pi) for _ in range(4)]; step = FO['stepM'] * (2.5 if rough else 1.0); Q = []; run = 0.0
-        CR = None if rough else FO.get('creases')   # take 24 (S11): sharp creases round a sleeve and a trouser leg, drawn in only, gathered at the elbow and the knee; the smaller set keeps the soft folds alone
-        n_ = CR.get('sides', n) if CR else n
+        DP = None if rough or not bones else FO.get('drape')   # `folds.drape` (take 42): the cloth is let fall onto the limb's bones (`drape`, above); the smaller set keeps the soft folds alone, as before
+        CR = None if rough or DP else FO.get('creases')   # take 24 (S11): sharp creases round a sleeve and a trouser leg, drawn in only, gathered at the elbow and the knee; the smaller set keeps the soft folds alone
+        n_ = DP['sides'] if DP else CR.get('sides', n) if CR else n
+        if DP: step = min(step, DP['stepM'])
         if CR: step = min(step, CR['stepM']); cph = [(rnd.uniform(0, math.pi), rnd.uniform(0, 2 * math.pi)) for _ in CR['pitchM']]; bends = []
         for a, b in zip(pts, pts[1:]):
             m = max(1, int(round(dist(a, b) / step)))
@@ -489,7 +524,7 @@ def things():
         for i, (q, s_) in enumerate(Q):
             d = unit(tuple(Q[min(i + 1, len(Q) - 1)][0][a] - Q[max(i - 1, 0)][0][a] for a in range(3))); u, w = frame(d); base = len(cloth.v)
             g = r * (1 + FO['amp01'] * (0.6 * math.sin(2 * math.pi * s_ / FO['longM'] + ph[0]) + 0.4 * math.sin(2 * math.pi * s_ / FO['shortM'] + ph[1]))); sag = FO['sagM'] * math.sin(2 * math.pi * s_ / (FO['longM'] * 1.7) + ph[2])
-            lev = (1.0 - d[1] * d[1]) if LP else 0.0; wd = 1.0 + ((LP['wide01'] - 1.0) * lev if LP else 0.0); fl = 1.0 - ((1.0 - LP['flat01']) * max(lev, LP.get('flatAll01', 0.0)) if LP else 0.0); hang = LP['hangM'] * lev if LP else 0.0
+            lev = (1.0 - d[1] * d[1]) if LP and not DP else 0.0; wd = 1.0 + ((LP['wide01'] - 1.0) * lev if LP else 0.0); fl = 1.0 - ((1.0 - LP['flat01']) * max(lev, LP.get('flatAll01', 0.0)) if LP and not DP else 0.0); hang = LP['hangM'] * lev if LP else 0.0
             DR = LP.get('drape01', 0.0) if LP else 0.0; PN = LP.get('pinch01', 0.0) * lev if LP else 0.0   # `drape01`, `pinch01`, `flatAll01` (take 38, S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones`): the cloth lies on the bone and hangs under it (its upper side that share of the way down to the bone's own), narrower over the bone than below it; and a part that stands upright is flattened too, as an empty sleeve is
             hang += DR * lev * max(0.0, fl * r - K['boneM'] * K.get('knobTimes', 1.0) - LP.get('clearM', 0.006))   # the cloth clears the knob of a joint too
             RDG = bool(CR and CR.get('ridges')); BM = K['boneM']; KN = BM * (K.get('knobTimes', 1.0) - 1.0)
@@ -503,6 +538,7 @@ def things():
                     else: y_ = min(y_, min(0.0, 2.0 * hang - top_) * -sn)   # and the under side keeps clear of the bone and the knob as well (a limb that stands upright has its bone in its middle)
                 else: rr_ = max(0.55 * r, g_ - c_); x_ = rr_ * cs * wd * (1.0 - PN * max(0.0, sn)); y_ = rr_ * sn * fl
                 P_ = tuple(q[a] + u[a] * sag - w[a] * hang + x_ * u[a] + y_ * w[a] for a in range(3))
+                if DP: P_ = tuple(q[a] + x_ * u[a] + y_ * w[a] for a in range(3)); P_ = (P_[0], max(P_[1], seat + 2.5 * DP['clearM']), P_[2]); P_ = tuple(max(P_[a], face + 2.5 * DP['clearM']) if a == ax and sgn > 0 else min(P_[a], face - 2.5 * DP['clearM']) if a == ax else P_[a] for a in range(3))   # it starts as a round tube on the bone's own line, over the seat and before the wall
                 if LP and LP.get('overKnobM') is not None:   # `limp.overKnobM` (take 39): no knob of a joint stands through the cloth: a point of the cloth nearer a joint on its way than the knob's radius and this much is moved straight out from the joint to that distance (the cloth's rounded way cuts a bend's corner, so the knob stood through it at a bent knee and elbow, as two pale spots in the working look)
                     RJ = K['boneM'] * K.get('knobTimes', 1.0) + LP['overKnobM']
                     RS = max(K['boneM'], K.get('twoBoneApartM', 0.0) / 2 + K.get('thinBoneM', 0.0)) + LP['overKnobM']   # and no bone between two joints stands through it either (a forearm and a shin are two thin bones side by side)
@@ -515,10 +551,31 @@ def things():
                 return P_
             cloth.add([at_ring(k) for k in range(n_)], [],
                       [(2 * math.pi * r * k / n_, s_) for k in range(n_)], [(0.0, 0.0, 1.0 - CR['dark01'] * min(1.0, crease(s_, k) / CR['M'])) for k in range(n_)] if CR and CR.get('dark01') else [OPEN] * n_); rings.append(base)   # take 33: a crease's bottom darker by the blue mask (`creases.dark01`)
+        f0 = len(cloth.f)
         for i in range(len(rings) - 1):
             for k in range(n_): k1 = (k + 1) % n_; cloth.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
         facts.setdefault('folds', {})[key] = len(rings)
-        RG = K.get('rags')
+        if DP:
+            on = G['Shape'](); RB = max(K['boneM'], K.get('twoBoneApartM', 0.0) + K.get('thinBoneM', 0.0))
+            for c_a, c_b in zip(bones, bones[1:]): tube(on, [c_a, c_b], RB if c_a is not bones[0] else K['boneM'], 10)   # the limb's bones: the upper one a round, the lower two side by side as one round as wide
+            for c_j in bones[:-1]: lathe(on, (c_j[0], c_j[1] - K['boneM'] * K.get('knobTimes', 1.0), c_j[2]), (0.0, 1.0, 0.0), [(K['boneM'] * K.get('knobTimes', 1.0) * (1 - math.cos(math.pi * j / 6)), K['boneM'] * K.get('knobTimes', 1.0) * math.sin(math.pi * j / 6)) for j in range(7)], 10, smooth=True)   # and the knob of each joint
+            wd_ = DP['seatWideM']; mid = bones[1]; flat(on, [(mid[0] - wd_, seat, mid[2] - wd_), (mid[0] + wd_, seat, mid[2] - wd_), (mid[0] + wd_, seat, mid[2] + wd_), (mid[0] - wd_, seat, mid[2] + wd_)], (mid[0], seat - 1.0, mid[2]))   # the seat he sits on
+            wall = [[mid[0] - wd_, seat - wd_, mid[2] - wd_], [mid[0] + wd_, seat - wd_, mid[2] + wd_], [mid[0] + wd_, seat + wd_, mid[2] + wd_], [mid[0] - wd_, seat + wd_, mid[2] - wd_]]
+            for c_w in wall: c_w[ax] = face
+            flat(on, [tuple(c_w) for c_w in wall], tuple(face - sgn if a == ax else (seat if a == 1 else mid[a]) for a in range(3)))   # and the wall at his back
+            held = dist(pts[0], pts[1]) + DP['heldPastM']; pin = [i * n_ + k for i, (q_, s_) in enumerate(Q) if s_ <= held for k in range(n_)]
+            far_ = drape(cloth, rings[0], f0, n_, pin, on, DP, AREA['floor_y'] + DP['clearM'])
+            TR = DP.get('torn')   # `drape.torn`: the cloth's end is no clean ring: past a ragged line, `M` at most from its end and of `waves` waves round it, the cloth is gone
+            if TR:
+                tph = [rnd.uniform(0, 2 * math.pi) for _ in range(3)]; gone = lambda k: TR['M'] * max(0.0, min(1.0, 0.5 + 0.35 * math.sin(TR['waves'] * 2 * math.pi * k / n_ + tph[0]) + 0.25 * math.sin((2 * TR['waves'] + 1) * 2 * math.pi * k / n_ + tph[1]) + 0.2 * math.sin(7 * 2 * math.pi * k / n_ + tph[2])))
+                past = lambda j: Q[(j - rings[0]) // n_][1] > run - gone((j - rings[0]) % n_); keep = []
+                for f_ in cloth.f[f0:]:   # a face with one far corner past the line is cut down to a three-cornered one, so that the torn line runs slantwise too and in no square steps
+                    if past(f_[0]) or past(f_[1]) or (past(f_[2]) and past(f_[3])): continue
+                    keep.append(f_[:2] + [f_[3]] if past(f_[2]) else f_[:3] if past(f_[3]) else f_)
+                used = sorted({j for f_ in keep for j in f_}); to = {j: rings[0] + m for m, j in enumerate(used)}
+                cloth.v[rings[0]:] = [cloth.v[j] for j in used]; cloth.uv[rings[0]:] = [cloth.uv[j] for j in used]; cloth.col[rings[0]:] = [cloth.col[j] for j in used]; cloth.f[f0:] = [[to[j] for j in f_] for f_ in keep]
+            facts.setdefault('drape', {})[key] = {'points': len(cloth.v) - rings[0], 'held': len(pin), 'farthestM': round(far_, 4)}
+        RG = None if DP else K.get('rags')
         if RG and len(Q) > 1:   # take 20 (S11): the cloth ends in no clean cuff: torn tongues of it hang on past its end, each of its own length, drooping toward the floor
             q = Q[-1][0]; d = unit(tuple(Q[-1][0][a_] - Q[-2][0][a_] for a_ in range(3))); u, w = frame(d); cnt = RG['roughCount'] if rough else RG['count']
             for k in range(cnt):
@@ -530,7 +587,7 @@ def things():
     part_way = lambda a, b, f: tuple(a[i] + (b[i] - a[i]) * f for i in range(3))   # take 5: the cloth runs on past the elbow and the knee
     for side in 'LR':
         sh, el, ha, hip, kn, an, toe = (J[k + side] for k in ('shoulder', 'elbow', 'hand', 'hip', 'knee', 'ankle', 'toe'))
-        clothes([J['chest'], sh, el] + ([part_way(el, ha, K['sleeveLong01'])] if K.get('sleeveLong01') else []), K['sleeveM'], 'sleeve' + side); pair(el, ha)
+        clothes([J['chest'], sh, el] + ([part_way(el, ha, K['sleeveLong01'])] if K.get('sleeveLong01') else []), K['sleeveM'], 'sleeve' + side, bones=[sh, el, ha]); pair(el, ha)
         d = way(el, ha); u, w = frame(d)
         HN = K.get('hand')
         if HN:   # take 18 (S11): a hand of bones: from the wrist the bones of the palm spread, and on each a finger of three bones that curls toward the floor, a knob at each joint; the first is the thumb, shorter and wider off
@@ -547,7 +604,7 @@ def things():
             facts.setdefault('hands', {})[side] = nf
         for k in range(0 if HN else K['fingers']):
             f = (k - (K['fingers'] - 1) / 2) * 0.3; tip = tuple(ha[i] + (d[i] * math.cos(f) + u[i] * math.sin(f)) * K['fingerLongM'] for i in range(3)); tube(bone, [ha, (tip[0], max(tip[1], AREA['floor_y'] + K['fingerM']), tip[2])], K['fingerM'], 4)
-        clothes([J['pelvis'], hip, kn] + ([part_way(kn, an, K['trouserLong01'])] if K.get('trouserLong01') else []), K['trouserM'], 'trouser' + side); pair(kn, an); FT = K.get('foot')
+        clothes([J['pelvis'], hip, kn] + ([part_way(kn, an, K['trouserLong01'])] if K.get('trouserLong01') else []), K['trouserM'], 'trouser' + side, bones=[hip, kn, an]); pair(kn, an); FT = K.get('foot')
         if FT:   # take 34 (S11): a foot of bones: a heel at the ankle, from it the bones of the sole spread toward the toes, and on each a toe of short bones that bends on, away from the shin, a knob at each joint
             fd = way(an, toe); lg = way(kn, an); dd = sum(lg[i] * fd[i] for i in range(3)); fh = tuple(lg[i] - fd[i] * dd for i in range(3))
             fh = unit(fh) if sum(c * c for c in fh) > 1e-6 else frame(fd)[1]; fs = cross(fd, fh); nt = len(FT['long01']); low = AREA['floor_y'] + FT['M']; knob(an, FT['heelM'])
