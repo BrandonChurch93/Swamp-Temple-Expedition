@@ -474,15 +474,15 @@
     {
      "note": "soot on the chimney: a band of the lantern's height with both its ends, the chimney's wall between the globe's collar and the hood's rim; drawn in by the mark the chimney's points carry (lantern.galleryMarked), ragged by the layer's own noise, and not by the height alone",
      "colour": [
-      0.03,
-      0.027,
-      0.025
+      0.11,
+      0.1,
+      0.095
      ],
-     "rough": 0.96,
-     "metal": 0.0,
-     "perMetre": 18.0,
-     "from": 0.7,
-     "to": 0.95,
+     "rough": 0.85,
+     "metal": 0.3,
+     "perMetre": 55.0,
+     "from": 0.78,
+     "to": 1.02,
      "band01": [
       0.615,
       0.63,
@@ -490,7 +490,8 @@
       0.75
      ],
      "by": "worn",
-     "scuff": 0.6
+     "scuff": 1.6,
+     "note2": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:52 PM MT): the chimney read as one flat even black (13, 9, 5 of 255 in the frame; the picture's 42, 36, 37, a mottled dark grey with the tin showing through), and its holes hardly read against it. The soot is greyer and a thin film over the metal now, its noise finer than the chimney is tall, and the mark's number is moved further by that noise, so that about a fifth of the wall shows the tin through it."
     },
     {
      "note": "soot under the cap: on the posts, the cap and what stands over the hood's top",
