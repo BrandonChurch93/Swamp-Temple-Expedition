@@ -68,6 +68,8 @@ Take 125 (Dec 6, 2026, 11:28 PM MT; the lead's note n3045): the landing's dock p
 
 Take 126 (Dec 7, 2026, 12:18 AM MT; the lead's note n3045): the folds of the feet of the landing's seven trunks. No code changes. `shapes.json`, `trunksOfOtherUnitsBuild.byName`: each of the seven also holds `valley` 0.1, `fluteWidthRad` 0.26 to 0.36 and `fluteSharp` 3.0 (a few broad round lobes with deep creases, where the foot was a cone with sharp fins). The bake is run as above; of its files the landing's seven trunk files alone are taken; take 121's step (`thicken_moss.py`) is run on each; each is laid in the place of the file of the same name. Its words: `looks/landing-trunk-folds-take-126.txt`.
 
+Take 127 (Dec 7, 2026, 1:09 AM MT; the lead's note n3045): the landing's seven trunks wear no liana. `build.py`, `def trunk`: three lines after the lianas' shape is made: where the trunk's liana keys hold `notLaid`, every draw of its lianas is made into a shape that is laid nowhere. `shapes.json`, `trunksOfOtherUnitsBuild.byName`: each of the seven also holds `"liana": {"notLaid": true}`. The bake is run as above; of its files the landing's seven trunk files alone are taken; take 121's step (`thicken_moss.py`) is run on each; each is laid in the place of the file of the same name, and its row of `landing.models.json` loses the material `leafy-door-vines`. Its words: `looks/landing-no-liana-take-127.txt`.
+
 ## What it writes (all in `public/models/boardwalk/`)
 
 - `models.json`: the table. For each file its `part`, its `piece` where a part has more than one, its material names, its triangles and its bytes; for each kind of surface with maps, the two maps, their size, the metres one tile covers and the metres of relief.

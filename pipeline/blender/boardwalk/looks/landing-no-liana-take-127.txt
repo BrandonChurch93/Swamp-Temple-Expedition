@@ -1,0 +1,62 @@
+Take 127 of the boardwalk's bake: the landing's seven trunks wear no liana
+Written Dec 7, 2026, 1:08 AM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture;
+the lead's mail of 10:07 PM MT, Dec 6: the part furthest from its picture first (the landing).
+Nothing here is called finished: his eye judges.
+
+WHY
+In the frame of landing.test (the layout's camera of the landing's picture S01) on my head 964fe05f (take 126 laid),
+beside S01, unmarked, at the film tier (1360x765): a liana winds up the right flank of our great trunk as a yellow band
+and ends low on its foot as a pale flat piece. S01's trunks wear hanging moss and no liana. world/inventory.json names
+vines for the boardwalk, the causeway and the gate, and none for the landing (READ).
+
+MEASURED (by code; no picture opened or marked)
+- Through the layout's camera of S01, in the box 0.36 to 0.50 across and 0.12 to 0.45 down the frame, the great trunk's
+  laid file held 125 triangles of the material leafy-door-vines, 9.37 to 9.49 m from the camera (12:21 AM MT).
+- The triangles of that material in the seven laid files (take 126): the great trunk 1,152; trunk far left 1,632; far
+  right 1,632; left far 672; left 1,632; right near 2,112; right of the boardwalk 1,632 (10,464 in all).
+
+WHAT
+build.py, def trunk, three lines after the line that makes the lianas' shape: where the liana keys of the trunk being
+made hold notLaid, the lianas are drawn into a shape that is laid nowhere. Every draw of the lianas is made all the same,
+so the knees and the fungi after them are drawn from the same numbers as before. shapes.json,
+trunksOfOtherUnitsBuild.byName: each of the landing's seven trunks, by the name world/layout.json gives it, with
+"liana": {"notLaid": true} beside its keys of takes 123, 124 and 126. The boardwalk's and the crossing's trunks have no
+such key and keep their lianas. Nothing of world/layout.json moves.
+
+RUN (between 12:59 and 1:00 AM MT, Dec 7, with the config and the layout of my tree at 964fe05f)
+- The bake: 0. Of its files, those of the boardwalk itself (its two trunks, the two near trunks at the break, its
+  lianas, moss, reeds, boards and posts) and the landing's other files are, byte for byte, the laid ones (the run's
+  own list); the seven trunk files differ. The crossing's six trunk files of the run keep their lianas and their
+  bracket fungi, the same bytes as in the laid files (the points of those shapes hashed); their bark and moss differ
+  from the laid files' and were not compared with the run of take 126, whose folder is removed (STATED from the code:
+  a key by name is read only while the trunk of that name is made). None of them is laid.
+- Then take 121's step on the seven (thicken_moss.py, its code and numbers unchanged).
+- The seven files now beside the laid ones of take 126, by material (the points of every shape hashed): the bark, the
+  hanging moss and the bracket fungi of each are the same bytes as before; the shape of leafy-door-vines is gone from
+  each, and that material's name with it.
+
+LAID
+The seven files on agent/scenes-near-logrun, each in the place of the file of the same name. Their rows of
+public/models/boardwalk/landing.models.json lose the material leafy-door-vines; triangles and bytes, before -> now:
+the great trunk 15,390 -> 14,238 and 1,005,948 -> 925,040; far left 19,118 -> 17,486 and 1,304,152 -> 1,190,168;
+far right 21,032 -> 19,400 and 1,434,860 -> 1,320,880; left far 18,498 -> 17,826 and 1,234,904 -> 1,187,172;
+left 21,452 -> 19,820 and 1,446,148 -> 1,332,172; right near 22,486 -> 20,374 and 1,520,264 -> 1,373,156;
+right of the boardwalk 16,280 -> 14,648 and 1,055,036 -> 941,032.
+
+SEEN (the frame with the files laid, the film tier, 1360x765, unmarked; 1:08 AM MT, Dec 7)
+- landing.test, the frame before beside the new one: the yellow band on the great trunk's right flank and the pale flat
+  piece at its foot are gone; the flank is bark and moss alone. All else is as before. MEASURED on the two frames:
+  0.0062 of the frame differs by more than 8 of 255. A small step.
+- landing.test beside S01: nearer the picture in that one thing. Kept. Still differs, plainly: the thin slack hoops
+  between the great trunk and the trunk behind it stand as before: they are not these trunks' lianas. MEASURED: in the
+  box 0.30 to 0.55 across and 0.05 to 0.45 down, what is left of leafy-door-vines is the boardwalk's own lianas.glb
+  (19.7 to 28.6 m from the camera) and the vine curtain (21.8 to 25.3 m); the inventory names vines for the boardwalk.
+  And as take 126's words say: our trunk is a saturated orange-red-brown with hard grey-white patches (the look's)
+  where S01's is grey-brown and soft; S01 is warm gold with the low sun behind many thin trunks, ours cold and grey;
+  S01 has the boat's bow, its rope and the lit lantern at the frame's foot, ours none of them in the frame.
+- boardwalk.look, drawn with the files laid: the same bytes as its frame of take 123 (MEASURED: the two files compared).
+
+UNKNOWN
+- crossing.test and the other views were not drawn again with this take.
+- Whether a walker on the landing misses the lianas from another place: the frame judges one camera.
+Out again by one commit on each branch.

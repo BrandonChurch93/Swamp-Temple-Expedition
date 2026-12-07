@@ -556,6 +556,9 @@ def trunk(s, part, rng):
     if LL and s['name'] in LOOK_TRUNKS.values(): look_limb(s, part, sh, msh, mcards, centre, Rt * 0.7)
     # Lianas: one or two wind up the trunk, others hang from the limbs to the water.
     Lz = SH['liana']; vsh = shape(part.rsplit('.', 1)[0] + '.lianas', 'leafy-door-vines')
+    # Take 127 (the lead's note n3045): a trunk whose liana keys hold notLaid wears no liana. Every draw of its lianas is made all the same, into a shape that is
+    # laid nowhere, so that the knees and the fungi after them are drawn from the same numbers as before.
+    if Lz.get('notLaid'): vsh = Shape()
     for vi in range(rng.randint(*Lz['wraps'])):
         a = rng.uniform(0, 2 * math.pi); topy = WATER_Y + rng.uniform(*Lz['topM']); r0 = rng.uniform(*Lz['radiusM']); turns = rng.uniform(*Lz['turns']) * rng.choice((-1, 1)); n = Lz.get('wrapRings', 70); kk = rng.random() * 77
         pts = []
