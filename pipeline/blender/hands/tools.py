@@ -61,10 +61,12 @@ class Shape:
         rot = Matrix.Identity(3) if axis is None else axis
         rings = [[centre + rot @ Vector((r * math.cos(a), r * math.sin(a), z)) for a in [k / around * 2 * math.pi for k in range(around)]] for r, z in profile]
         self.loft(rings, kind, True, (profile[0][0] > 0 and False, profile[-1][0] > 0 and False), worn=[worn] * around if worn else None)       # worn marks every point of it for the layers of wear, as a tube's does
-    def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0, worn=None, taper=None, plain=False):
+    def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0, worn=None, taper=None, plain=False, groove=None):
         """A tube along a path; its section is wide across and deep along `up` (a wire where both are one radius).
         `worn` marks every point of it for the layers of wear (0 to 1), as a loft's does. `taper`, where given, is
-        the share of its section at its first point and at its last, even between them along the path's points."""
+        the share of its section at its first point and at its last, even between them along the path's points.
+        `groove`, where given, is (how deep in metres, the share of the half width it rises back over): a pressed
+        line down the middle of the two faces that stand across `up`."""
         rings = []; n = len(path)
         for i, p in enumerate(path):
             a = path[(i - 1) % n] if (closed_path or i > 0) else p; b = path[(i + 1) % n] if (closed_path or i < n - 1) else p
@@ -73,7 +75,9 @@ class Shape:
             for k in range(sides):
                 an = k / sides * 2 * math.pi; c, sn = math.cos(an), math.sin(an)
                 e = 2.0 / square; f = (taper[0] + (taper[1] - taper[0]) * i / max(1, n - 1)) if taper else 1.0
-                ring.append(p + s * (f * wide * math.copysign(abs(c) ** e, c)) + u * (f * deep * math.copysign(abs(sn) ** e, sn)))
+                at = p + s * (f * wide * math.copysign(abs(c) ** e, c)) + u * (f * deep * math.copysign(abs(sn) ** e, sn))
+                if groove and abs(sn) ** e > 0.9: at = at - u * (f * math.copysign(groove[0] * max(0.0, 1.0 - abs(c) ** e / groove[1]), sn))
+                ring.append(at)
             rings.append(ring)
         if closed_path: rings.append(rings[0])
         self.loft(rings, kind, True, (not closed_path, not closed_path), worn=[worn] * sides if worn else None, plain=plain)
@@ -347,7 +351,7 @@ def lantern():
     Tu = N['tubes']
     for side in (1, -1):                                                  # the two tubes at its sides, from the tank up to the hood
         path = smooth_path([base + Vector((side * r * R, 0, z * H)) for r, z in Tu['path']], Tu['smooth'])
-        sh.tube(path, 'tin', Tu['deep01'] * R, Tu['wide01'] * R, Tu['sides'], up=Y, square=Tu.get('square', 2.6))
+        sh.tube(path, 'tin', Tu['deep01'] * R, Tu['wide01'] * R, Tu['sides'], up=Y, square=Tu.get('square', 2.6), groove=(Tu['groove']['deep01'] * R, Tu['groove']['wide01']) if Tu.get('groove') else None)
     Gd = N['guard']; wr = Gd['wire01'] * R
     for (r, z), _ in zip(Gd['rings'], range(2)):
         sh.tube([base + Vector((math.cos(a) * r * R, math.sin(a) * r * R, z * H)) for a in [k / n * 2 * math.pi for k in range(n)]], 'tin', wr, wr, Gd['sides'], up=Z, closed_path=True, worn=Gd.get('bare'))       # bare: the wire holds no rust of the patches, the specks or the creases
