@@ -1401,3 +1401,15 @@ Every picture's look is judged; what a watcher sees between them was not. Plain 
   - the looks about him between them (108 to 141 degrees: behind him to the right) land on the plain mossed wall beside him, a metre or two off, which fills more than half of his frame (ticks 17,100 and 17,350);
   - the layout has him "Hold the lantern up to the murals (5 s)" at 0.8, 0, -16.0, square before them and 1.65 m from the wall's face. He comes to that place only after the stay, for 5 s (ticks 18,750 to 19,125).
   - So for 40 s the film shows plain walls where the story's clue (the order of the rings) is painted three metres further on. This is mine (where he stands for an act and its stay), and the worst fault I can see in my part today that needs no ruling. I mend it next: the act and its stay from the layout's stop, his looks at the painted panels themselves.
+
+### Why he stays at the hall's mouth: two faults of mine, read from the code and measured (11:42 AM MT, Dec 7)
+
+On `c5c2a022` (`main` with batch 86 merged; `ab610890` is on `main`): tsc clean, the take as before (40,602 ticks, sha `39af3fd5`, 77/77 acts), this folder's tests 121 of 121 (11:33 to 11:39 AM MT, alone). The whole four has not run on this merge.
+
+MEASURED (the scene's shapes and his feet at each turn of the table, by code):
+- The table turns to `roots.curtains` at tick 15,673 with his feet at 0, 0, -13.00, the first point of the way inside the hall. The layout's stop for the cut is 1.6 m further: 0, 0, -14.6, "Cut the hanging roots on the right (6 s)".
+- **Fault 1: he cuts the wrong roots.** The scene hands in two shapes for `cut roots`: the thick roots at the near left and the thick roots at the right over the murals. He goes to the nearest, the left ones, and cuts there (feet -0.43, 0, -13.46, tick 15,885). The table takes the one act for both, so the roots over the murals fall with no blade near them.
+- **Fault 2: he never goes to the murals to light them.** `light murals` leaves the table where it stands (`roots.murals` to `roots.murals`), so my test "does the table have the act" is true before he has done anything; the coming to the thing ends at once on it. He raises the lantern where he stands, 2.8 m from the painted wall and at a flat angle to it, and the twelve looks of the stay follow in the same place.
+- After the stay the way takes him to both stops (the 6 s at -14.6, the 5 s at 0.8, -16.0), so the stops' seconds are stood, but the act and the long stay are over by then.
+
+The mend I make now, on my branch: before an act with a tool at a thing of the scene he comes to the next stop of the way where it lies in the place the table stands in; of two shapes for one act he takes the one that hangs over the thing the next act is at; and the coming to a thing does not end on a table that has not changed. Then the take, this folder's tests, the stills beside picture 07 and the config's view `roots.murals`, and the whole four.
