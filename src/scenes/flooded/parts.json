@@ -679,7 +679,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/carved-head-on-the-back-wall-left-ring.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -691,7 +694,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/carved-head-on-the-back-wall-middle-no-ring.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -703,7 +709,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/carved-head-on-the-back-wall-right-ring.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },

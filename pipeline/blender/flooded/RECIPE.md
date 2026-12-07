@@ -12,31 +12,34 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 40, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 53 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 31 of `walk_builder`'s takes 1 to 41, which read `stand-in`: a row's word changes on the lead's word only. 4 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
+| Carved head on the back wall, left (ring) | `carved-head-on-the-back-wall-left-ring.glb` | 59,144 |
+| Carved head on the back wall, middle (no ring) | `carved-head-on-the-back-wall-middle-no-ring.glb` | 58,870 |
+| Carved head on the back wall, right (ring) | `carved-head-on-the-back-wall-right-ring.glb` | 59,282 |
 | Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 40,072 |
 | Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 138,732 |
-| Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
-| Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
-| Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
-| Kerb along the landing | `kerb-along-the-landing.glb` | 1,008 |
-| Kerb along the right ledge | `kerb-along-the-right-ledge.glb` | 1,618 |
-| Kerb along the widened left end, front | `kerb-along-the-widened-left-end-front.glb` | 654 |
-| Kerb along the widened left end, side | `kerb-along-the-widened-left-end-side.glb` | 600 |
+| Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 9,834 |
+| Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 30,810 |
+| Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 3,336 |
+| Kerb along the landing | `kerb-along-the-landing.glb` | 6,828 |
+| Kerb along the right ledge | `kerb-along-the-right-ledge.glb` | 13,720 |
+| Kerb along the widened left end, front | `kerb-along-the-widened-left-end-front.glb` | 6,142 |
+| Kerb along the widened left end, side | `kerb-along-the-widened-left-end-side.glb` | 5,064 |
 | Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 7,432 |
 | Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 28,538 |
 | Left wall, near part | `left-wall-near-part.glb` | 61,982 |
 | Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 2,520 |
 | Right wall | `right-wall.glb` | 51,730 |
-| Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 9,690 |
+| Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 60,974 |
 | Ring under the surface | `ring-under-the-surface.glb` | 560 |
 | Ring, back wall left head | `ring-back-wall-left-head.glb` | 560 |
 | Ring, back wall right head | `ring-back-wall-right-head.glb` | 560 |
 | Ring, right wall far head (half in the water) | `ring-right-wall-far-head-half-in-the-water.glb` | 560 |
 | Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 4,104 |
-| Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
+| Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 8,120 |
 | Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 10,440 |
 | Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 18,524 |
 | Sunken plank | `sunken-plank.glb` | 162 |
@@ -45,9 +48,9 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Wading ledge: in front of the back wall | `wading-ledge-in-front-of-the-back-wall.glb` | 1,342 |
 | Wading ledge: landing at the foot of the stair | `wading-ledge-landing-at-the-foot-of-the-stair.glb` | 910 |
 
-Drawn grey: Water of the flooded room; Carved head on the back wall, left (ring); Carved head on the back wall, middle (no ring); Carved head on the back wall, right (ring); Floor joined where the layout lists none, 1; Floor joined where the layout lists none, 2; Floor joined where the layout lists none, 3.
+Drawn grey: Water of the flooded room; Floor joined where the layout lists none, 1; Floor joined where the layout lists none, 2; Floor joined where the layout lists none, 3.
 
-The back wall is plain stone. Its ray and its three carved heads are not made: that step is stopped until the lead's word (n2650, n2700 point 4, n2880 point 4). The two heads on the right wall are built from take 2 (n2880, point 4).
+The back wall's three carved heads are built from take 41 (the lead's own mail of 7:05 AM MT, Dec 7, 2026, corrected 7:08 AM MT: the three heads only, each inside its box). The back wall's ray is not made: that step stays stopped until the lead's word (n2650, n2700 point 4, n2880 point 4). The two heads on the right wall are built from take 2 (n2880, point 4).
 
 ### The gaps beside the picture
 
@@ -583,5 +586,21 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - To take it back: remove the new keys and set the numbers above to take 39's (they stand in `take40Note`); without the keys the script bakes take 39's heads.
 - 50 files. The full set 405,930 triangles and 18,054,064 bytes, the smaller set 67,446 triangles and 3,748,776 bytes. 2 files new or changed, 48 the same bytes as take 39 (MEASURED); two walls' files came out of this bake with the same mesh but for 1 and 2 tangents within 0.0002 and keep take 39's bytes. The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1801 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - The room's own test (`src/scenes/flooded/made.test.ts`, `lets a thing leave its box only over the walker`): with the neck cut off flat the near head's lowest point lies 2.06 m over the room's floor, over the height at which a thing may leave its box (2.05 m; before, its neck hung to 1.93 m; MEASURED from both files). What the test holds is unchanged and passes. Its second broken copy (the file built as far toward the room as it may stand out of its box) narrowed the ledge only through points under that height and found none any more; it is measured from just over the files' lowest point now, so that it is still a copy that fails. A change of walk_builder's own test, named in the report.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 41 of `walk_builder` (Dec 7, 2026, 8:48 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `eea254fa`; the same command as above, in that branch's tree.
+- The back wall's three heads (the lead's own mails of 7:05 and 7:08 AM MT, Dec 7, 2026: `Carve the three heads only; the ray stays stopped as it stood`): three whole heads in the round (`whole`, as the right wall's heads), one file each (`carved-head-on-the-back-wall-left-ring.glb`, `-middle-no-ring.glb`, `-right-ring.glb`), each inside its box of the layout (0.7 by 0.9 by 0.35 m; MEASURED from the baked files: no point leaves a box by more than 0.0001 m), about 59,000 triangles each. The left and the right one have open eyes (n3010 point 5) and stand over the layout's rings; the middle one has shut lids. The ray is not touched, and the rings are not touched (n3043). The back wall's own stones are the same bytes.
+- The pool, on the deputy's note n3057 of 7:33 AM MT, Dec 7 (routine work by the lead's own mail of 7:53 AM MT): from S10's eye (`views["flooded.under"]`) the page's still of take 40 showed a pale room of plain blocks, the jade ring before a smooth yellow-brown dome, and a dark lump under pale roots. What is this builder's of it:
+- the two pool floors (`things.silts`, a new section of this room's script): silt in drifts and fine ripples, darker in its troughs, green in patches by the look's red mask, with water weed in tufts (surface `fern`), all within `proudM` over the floor's top. Dressing in the floors' own files: no thing added to the layout, no way made narrower; no walker goes on the pool's floor. S10's weeds stand higher than `proudM` allows.
+- the sunken boulder (`things.lumps`, a new section): a dented round rock with moss and weed tufts, inside its box, in the place of a plain block.
+- the ring head under the surface: a whole pitted head (`whole`, a copy of the back wall's left head without a neck) leaning back 28 degrees (`whole.leanBackDeg`, a new optional key; without it the other heads bake as before), so that brow, sockets and nose are seen from S10's eye under the layout's ring, which lies flat at its brow and is not touched. Its box and the ring's place are the layout's: from S10's eye only its upper part can show.
+- the kerbs (the two rows `^Kerb along` of `stone.faces`): what S10's eye sees as the pool's walls. They take the side walls' worn, chipped skin with the hewn skin near a judged eye and darker stones, by keys the stone script holds already; thin pale roots hang down the faces of four of them on the pool's side (`things.hangs` with `overFootM`, a new optional key of this room's script). No solid is wider or higher.
+- Not built: green patches on the kerbs under the water. A key for them in the hall's stone script is not this builder's to add (the lead's own mail of 8:23 AM MT, Dec 7: that script is read-only to this builder; `If the pool wants algae later, ask me first; do not build it another way now`). Not built yet: coins; the toppled head's face.
+- Not this builder's, named: the ring's place and the ring head's size, the pitted fallen head's place (it lies under the lower edge of S10's frame), the kerbs and ledges that make a stepped box where S10's floor runs flat to the walls (the layout's and the camera's); the surface from below, the beam, the water's colour, fish and rays (the look's).
+- Seen so far in working looks in the modelling program alone (lamp at the eye; never a frame of the page), beside S09 and S10, in plain words: the back heads read as heads with brow, nose, lips, chin and ears, but their mouths are thin wide slits where S09's are full lips round a ring, the rings hang under their chins, and they are smaller in the frame than S09's tall ovals; the pool's floor is brown with small grey tufts where S10's weeds are lush and high; the ring head lies as a pale pitted face under the ring where S10's fills the right edge upright. The page's stills decide.
+- To take it back: remove `things.silts`, `things.lumps`, the three back-wall entries of `things.heads`, the kerbs' four entries of `things.hangs` and `whole` from the ring head, and set the two kerb rows' `of` to take 40's (it stands in the bake branch's history at `4cbbd52b`).
+- 53 files. The full set 712,036 triangles and 30,516,476 bytes, the smaller set 79,452 triangles and 4,369,712 bytes. 12 files new or changed, 41 the same bytes as take 40 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1801 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`. The back wall's three heads stand 0.0001 m out of their boxes at most: inside them. The silt and its weed stand 0.149 m over the pool's floors' boxes at most (`proudM` 0.15); the boulder 0.0000 m and the pool's ring head 0.0000 m out of theirs.
 - Every row of these takes stays `stand-in` and names its made files.
 
