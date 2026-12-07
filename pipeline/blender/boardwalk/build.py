@@ -1436,6 +1436,8 @@ def dock_post(s, part, rng, about=None):
     P = {**SH['dockPost'], **(SH['dockPost'].get('byName') or {}).get(s['name'], {})}; sh = planks(part, P.get('material') or 'dock-and-boardwalk-wood'); c = Vector(s['centre']); w, hgt, d = s['size']; g = rng.uniform(*P['girth']); thin = P['thinOfWide']
     y0, y1 = BED_Y - P['belowBedM'], c.y + hgt / 2 + rng.uniform(*P['topM'])
     a = rng.uniform(0, 2 * math.pi); lean = math.tan(math.radians(rng.uniform(*(P['leaningDeg'] if 'leaning' in s['name'].lower() else P['leanDeg']))))
+    # Take 125 (leanWayDeg, by a post's name): the way a post leans, in plan (0: toward +x, 90: toward +z), where the picture shows it; the draw above is made all the same.
+    if P.get('leanWayDeg') is not None: a = math.radians(P['leanWayDeg'])
     way = Vector((math.cos(a), 0, math.sin(a))); along = (Vector((0, 1, 0)) + way * lean).normalized()
     yaw = math.radians((s.get('turn_y_deg') or 0) + rng.uniform(*P['yawDeg'])); across = Vector((math.cos(yaw), 0, -math.sin(yaw)))
     across = (across - along * across.dot(along)).normalized(); thick = along.cross(across).normalized()

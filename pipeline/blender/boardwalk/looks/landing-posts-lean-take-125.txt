@@ -1,0 +1,57 @@
+Take 125 of the boardwalk's bake: the landing's dock posts lean, the leaning one as the landing's picture has it
+Written Dec 6, 2026, 11:28 PM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture;
+the lead's mail of 10:07 PM MT, Dec 6: the part furthest from its picture first (the landing).
+Nothing here is called finished: his eye judges.
+
+WHY
+In the frame of landing.test (the layout's camera of the landing's picture S01) after take 124, beside S01, unmarked, at
+the film tier (1360x765): S01's posts beyond the near mooring post stand out of plumb, and the one at the deck's left
+edge leans plainly to the left (about 8 to 10 degrees by eye, STATED); ours stood nearly plumb, one beside the other.
+The posts' width against the deck's is not the fault (the lead's note n2550, point 5, asked for thicker posts; take
+68), nor their split tops (n2610, point 3; take 73): both stay as they are.
+
+MEASURED (by code; no picture opened or marked; scratch/post_lean.py of my machine: the middle of a post's points in plan
+near its top against the middle near its foot, over the height between)
+Before the take, out of plumb and the way in plan (0: toward +x, 90: toward +z):
+- landing-boardwalk-post.glb 1.0 deg, 105; landing-dock-post-centre-far.glb 2.0 deg, 197; landing-dock-post-far-left.glb
+  0.7 deg, 105; landing-dock-post-far-right.glb 1.7 deg, 181; landing-dock-post-leaning-left.glb 3.2 deg, 128;
+  landing-dock-post-right-far.glb 2.0 deg, 114.
+The bake's numbers: dockPost.leanDeg 0.4 to 2.2, leaningDeg 3.0 to 4.5 (a post whose name says it leans), the way drawn
+anywhere round. The leaning post leaned toward 128 degrees: mostly toward S01's camera, where a lean hardly shows.
+
+WHAT
+- build.py, dock_post: a key leanWayDeg (by a post's name): the way that post leans in plan. The draw of the way is made
+  all the same, so every other number of the post is as before.
+- shapes.json, dockPost.byName: "Dock post, leaning, left": leaningDeg 8.0 to 9.0, leanWayDeg 165 (toward -x and a
+  little toward +z: to the left in S01's frame and a little toward its camera); the five others of the landing ("Dock
+  post, far right", "Dock post, far left", "Dock post, centre far", "Dock post, right far", "Boardwalk post"): leanDeg
+  1.5 to 4.5. The near mooring post keeps its own numbers (n2570: fitted to the picture by measure; the hands' hook and
+  machete rest on its faces). The crossing's old posts keep theirs. A post leans about the deck's height, as before, so
+  it stands where the layout has it there. No solid of world/layout.json moves.
+
+RUN (11:24 PM MT, with the config and the layout of my tree at 8bcd1c2f)
+- The bake: 0. Of its files only the six post files differ from the laid ones, beyond those that later steps changed on
+  the laid files (the canopy, the crossing's trunks' moss, three landing trunks' moss, the curtain's cut file, the
+  tables).
+- After the take, by the same measure: boardwalk post 2.5 deg, 109; centre far 4.2 deg, 196; far left 1.8 deg, 115; far
+  right 3.7 deg, 184; leaning left 8.2 deg, 165; right far 3.9 deg, 117.
+
+LAID
+The six files on agent/scenes-near-logrun, each in the place of the file of the same name, 828 triangles each as before.
+Bytes before -> now: landing-boardwalk-post.glb 38,604 -> 38,600; landing-dock-post-centre-far.glb 38,628 -> 38,624;
+landing-dock-post-far-left.glb 38,608 -> 38,616; landing-dock-post-far-right.glb 38,616 -> 38,620;
+landing-dock-post-leaning-left.glb 38,632 -> 38,632; landing-dock-post-right-far.glb 38,616 -> 38,616.
+
+SEEN (frames with the files laid, the film tier, 1360x765, unmarked; 11:28 PM MT)
+- landing.test, the frame of take 124 beside the new one: the post at the deck's left edge leans to the left, as S01's
+  does; the other posts stand a little more out of plumb, hardly seen. Nothing else changes. MEASURED on the two frames:
+  0.0111 of the frame differs by more than 8 of 255. Kept.
+- Still differs from S01, plainly: our posts are dark, nearly black-brown, with a little green; S01's are grey-green
+  with moss, warm where the sun meets them (the wood's colour and the light: the look's). S01's far posts stand at
+  other heights than ours and one leans more than any of ours but the left one. The trunks, the light, the boat and the
+  lantern: as the words of takes 123 and 124 say.
+
+UNKNOWN
+How the leaning post reads to the walker who passes it on the platform (it leans away from the deck's middle by about
+0.14 m at its top; his way is clear of it by the layout's solid, which stands plumb: he stops at the solid, not at the
+drawn wood). Out again by one commit on each branch.
