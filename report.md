@@ -2,6 +2,8 @@
 
 Time: 4:43 AM MT, Dec 7, 2026 (from the clock; night). The report of the limit of 4:55 AM MT (note n3045, point 1; the lead's notes of 10:07 and 10:12 PM MT, Dec 6). The next limit, 6:55 AM MT, stands. MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
 
+**Added 5:37 AM MT, Dec 7 (between limits; all else below is the report of 4:43 AM MT, unchanged):** the four on `b034e0b5` ended GREEN (the line `FOR THE BATCH:` below is rewritten; the head is now `f4eb0960`, pushed 5:37 AM MT). The deputy's notes n3048 and n3049 reached me and are saved word for word; I mail `/root/lead_deputy` from now. My line of n3049 (the fight frame: the lantern fills the lower left, the spider too near; stand back so its span reads as in `S08`) is what I build now: ask J below (the lantern at the rear) is thereby answered against my recommendation, and I go by the deputy's words. Two lines that read against each other, named: `world/layout.json` (area 6, stop 4, and the spider's row) and `config/showcase.json` (`creatures.spider.ifItGetsTheWalker`) put the walker at z -16.0, 2.5 m before the spider, "picture 08"; the deputy's line says to stand back so that the span reads as in `S08`, whose camera stands 3.4 m before it with a wider lens. I take the deputy's words (n3043); no file of the world or the config is changed. Notes n3046 and n3047 never reached me.
+
 ## Head
 
 - Branch `agent/perform`, head `9987e70b`, pushed 4:43 AM MT, Dec 7. Since the last report (`de776e41`), newest last:
@@ -63,7 +65,7 @@ Time: 4:43 AM MT, Dec 7, 2026 (from the clock; night). The report of the limit o
 - I. The look back in the escape, as picture 13 looks, going on backward without slowing: (a) build it; (b) leave his eyes on the door. I recommended (a) and built it (`ab661eb2`, `7d19d51a`; green in the four above), by n3045, point 2 ("the choice nearest the approved picture of your part"). To take it back: those two commits.
 - J. The lantern at the spider's rear (p1): n2620, point 2, has the hand at his left "up to the place of his looks, his eyes on the spider" (the spider counts the light from 1.2 m); n3030, point 3, has "hands and what they carry rest low; at most a tip shows at the frame's lower edge" at a look that stands for a picture's view. The rear is picture 08's view. (a) the lantern stays up as built: the fight plays by it; (b) the hand lower at the rear, so that only the lantern's top shows: the fight's count of light would have to be read again by the hands' and the creatures' builders. I recommend (a) and go by it; the hand at his right and the blade are low there since `afde27e2`.
 
-FOR THE BATCH: 829ef0c1 (green in the four on the tools' batch 79, one worker, alone; NOT the head: the three changes of code since (`9e592473`, `afde27e2`, `897686ea`) are green only in my folder's own tests; their four runs now, and its head is offered in the next report if it ends green)
+FOR THE BATCH: f4eb0960 (its code is `b034e0b5`'s: green in the four on the tools' batch 82, one worker, alone, 4:33 to 5:36 AM MT, Dec 7: 246 of 246 files, 2,647 tests passed, 1 expected fail, 2 skipped, none failed; determinism 0; take `812cac7c`, 40,090 ticks. The commits over it are text and two merges of `main` that change no file of `src/perform`, the config or the packages; the merged tree itself has not run.)
 
 ## Open points, carried
 
