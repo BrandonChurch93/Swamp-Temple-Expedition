@@ -4,6 +4,18 @@ Written Dec 7, 2026, 11:54 AM MT (clock read 11:54:12), whole, ahead of the limi
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of Dec 7 up to n3071 of 10:45 AM MT) were read again after the cut of my memory at about 11:23 AM MT; n3071 first among the notes. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. One line was mailed at 10:46 AM MT, as n3071 asks: what I took up, with the clock.
 
+## Added 12:56 PM MT, Dec 7 (clock read 12:56:09)
+
+- Take 137, the gate's moss with a sway along each tress: TRIED, NOT KEPT. Drawn at 12:50 PM MT in `gate.test` and seen beside `S05` and beside take 136, unmarked: the strands fan out aside like straw, where `S05`'s hang plumb, fine and dark. Not nearer. It is taken back: the laid file is take 136's again (MEASURED: the same sha256, `ca1ab1d1...`). Its words and the unmarked cut lie on the bake branch (`pipeline/blender/gate/looks/`), named as not kept.
+- What still reads wrong at the gate's moss, plainly: pale cream strips, broad and stiff, lighter than the fog trunks behind them; `S05`'s moss is thin dark grey-brown threads, many, hanging plumb from limbs that the picture shows.
+- `agent/scenes-near-logrun`: `cc78ba36649ccea2b0c5fbd4d481578818a28ca8`, pushed 12:55 PM MT (clock 12:55:12). It is the merge of `main` `92d40682` on `b4c0be9e` on `3209c35d`. `b4c0be9e` changes one file, `src/scenes/REPORT-near.md` (fault (c) of this report put right there; the four of `3209c35d`; take 137 not kept).
+- What `main`'s merge brought, MEASURED by git at 12:54 PM MT: 115 files, none of them mine (the causeway's sample, `public/models/gate/stone/`, the hands, the creatures, the heart, the spider, two files under `src/core`, six under `out/look`, `config/showcase.json`, `ASSETS.md`, `parts/PARTS.json`, `kit/`). No file with `logrun`, `log-run` or `log_run` in its name differs between `3209c35d` and this head, nor between `bfe00d7d` and this head. `pipeline/blender/logrun/stone.py` and `stone-shapes.json` (take 20's two files) are absent on this head, on `main` and on `3209c35d` alike. No file on this head imports `bpy`. `main` and `3209c35d` are both ancestors of it: merged, not rebased, not force pushed, nothing picked by hand.
+- After the merge, before the push, MEASURED: `npm run parts` 0 with a clean tree; tsc 0; the small run with `tests/tools/gate.test.mjs` 32 files, 199 tests passed.
+- n3074's term 3, read FIRST this time, at 12:55:17 PM MT, before the four of `cc78ba36` and with no other job running: `free -m`: 7,957 MB in all, 761 used, 4,039 free, 3,457 buffers and cache, 7,195 MB available, no swap. `df -m`: 6,237 MB free of 25,189 MB.
+- The four of `cc78ba36` runs alone since 12:55:41 PM MT (`build 0` so far; about 48 minutes). When it is green the line `FOR THE BATCH` names this head, in the words of term 1. Until then it stays as it is.
+- `agent/scenes-near-bake`: `ebb5059d22a544b4b15be7f8a6083e3c3d58b9c9`, pushed 12:51 PM MT.
+- My memory was cut at about 12:54 PM MT (last clock read before it 12:53:58; with the saved notes 12:54:08). The saved files were read first, in order, the memory file alone first. No slip; 132.
+
 ## Added 12:41 PM MT, Dec 7 (clock read 12:40:54)
 
 - `3209c35df11f3159438916625118b36bdcd07617` (takes 134, 135, 136 on the log run's take 19): its four ran alone, 11:53:16 AM to 12:40:46 PM MT, every line 0, MEASURED: `npm run build` 0; `npm test` 0 (249 of 249 files; 2,667 passed, 1 expected fail, 2 skipped; 2,785.67 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0, PASS, the same take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
