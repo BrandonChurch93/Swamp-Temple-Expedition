@@ -30,7 +30,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
+import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, fightLookFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
 import { backShotsOf, middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -2150,6 +2150,26 @@ describe('the first whole take', () => {
     for (const s of view.strikes) console.info(`the whole take: the spider strikes at tick ${s.tick} for ${s.ticks} ticks: its body in the frame at ${s.body}, its eyes at ${s.eyes} of them.`);
     expect(view.strikes.length).toBeGreaterThan(0);
     expect(view.strikes.filter((s) => s.body < s.ticks || s.eyes < s.ticks).map((s) => `tick ${s.tick}: body ${s.body}, eyes ${s.eyes} of ${s.ticks}`)).toEqual([]);
+  });
+
+  it('looks the spider in the eyes as it comes after him, and his head goes up with it as it rears before the lantern (the cut list\'s line of the picture of the spider: "there it rears, and the head goes up with it"): at the last tick of each rear that ends in its shrinking from the light its eyes stand in his frame with a quarter of the half frame free about them; at most of the ticks of its coming they stand at the middle of his frame\'s height', () => {
+    for (const rear of view.fight.rears.filter((r) => r.shrank)) console.info(`the whole take: the spider rears before the lantern from tick ${rear.tick} for ${rear.ticks} ticks: at the last its eyes stand at x ${rear.eyes.x.toFixed(2)}, y ${rear.eyes.y.toFixed(2)} of his frame (1 is the edge).`);
+    console.info(`the whole take: as the spider comes after him its eyes stand at the middle of his frame's height at ${view.fight.come.mid} of ${view.fight.come.ticks} ticks.`);
+    expect(fightLookFaults(view.fight)).toEqual([]);
+  });
+
+  it('a broken copy fails, twice (copies of the take\'s record, not a second performance): a rear at whose end its eyes stand at his frame\'s upper edge, as the look held for a strike had them, is named; and a coming at half of whose ticks its eyes stand off the middle is named', () => {
+    const lit = view.fight.rears.findIndex((r) => r.shrank);
+    expect(lit).toBeGreaterThanOrEqual(0);
+    const high = { ...view.fight, rears: view.fight.rears.map((r, k) => (k === lit ? { ...r, eyes: { ...r.eyes, y: 1 } } : r)) };
+    const off = { ...view.fight, come: { ticks: view.fight.come.ticks, mid: Math.floor(view.fight.come.ticks / 2) } };
+    const faults = [fightLookFaults(high), fightLookFaults(off)];
+    console.info(`the whole take, broken: ${faults.map((list) => list.join('; ')).join(' | ')}.`);
+    expect(faults[0]).toHaveLength(1);
+    expect(faults[0][0]).toContain(`the rear from tick ${view.fight.rears[lit].tick}`);
+    expect(faults[0][0]).toContain('his head has not gone up with it');
+    expect(faults[1]).toHaveLength(1);
+    expect(faults[1][0]).toContain('he does not look it in the eyes');
   });
 
   it('stands back from the vines he cuts and has the tool in view (the lead\'s note n2180 of Dec 4, 2026, 12:51 AM MT, point 3a): each unit whose vines are cut has the passes its build asks; as each pass begins his feet stand performer.build.curtainStandBackM from the vines\' face, within performer.build.arriveWithinM; and at every tick of every pass the hand\'s own point and the grip of the blade, from end to end, stand inside the frame drawn from his head', () => {
