@@ -267,17 +267,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 7, 2026, 12:19 PM MT, for the status the lead delivers next (files in `out/work/share/s1335/`): `landing.test` and `flooded.under` drawn on `main` `0c786f03` (batch 86's world) by the lead's deputy, preview tier, 1280x720 (sha256 `3b5c585d662aab3bc1d6ea51d0ba9e45c9dda6ffdf8c62cf8cd93b9af75c67ee` and `41dcc5e26fde9a2775e530e842bfe2892f9d316cb00f786267e19a143906a4b2`), opened, unmarked; each goes beside its picture (01, 10) as a plain pair, 1874x525. Stand-ins in part. The landing: warmer than on batch 85, a pale sun haze with shafts; still no boat's bow, a post mid-frame, flat dark water. Under the water: the dashes are gone, the top rippled in soft bands; a ring on a plain stub where the picture has a great carved head; no fallen heads, silt, weeds or fish.
 - Dec 7, 2026, 12:50 PM MT, for the status the lead delivers next (files in `out/work/share/s1420/`): `causeway.test` and `heart.test` drawn on `main` `1808e63d` (batch 87's world) by the lead's deputy, preview tier, 1280x720 (sha256 `30ec30c1d9067669e78b6e1e371a771dfdf72522e047d688fd8255a4700dc7e5` and `ffc19e5e87ee7ac845b9ad9c675f2a62e224f66f7dfe73cc7c32859b6252dc93`), opened, unmarked; each goes beside its picture (04, 12) as a plain pair, 1874x525. Stand-ins in part. The causeway: the near heads read as carved faces under roots; the frame is turned, no water runs over the steps, the temple is small and pale, hanging roots are thin dark wires. The heart: carved rings on the walls and a ringed fallen block; hard light stripes cross the whole frame, the right pier is a pale block, no figure on the seat.
 - Dec 7, 2026, 1:25 PM MT, for the status the lead delivers next (files in `out/work/share/s1520/`): `gate.test` and `spider.test` drawn on `main` (batch 87's world, built at `92d40682` and `89e20630`) by the lead's deputy, preview tier, 1280x720 (sha256 `f648243eb0a81c1285a57dd80fb78d554743bd46b40de6f16c8c6e705f36e1a3` and `e9fd5dbd74b75a29022ea65bf743e5a0461dfef6cbbe3be561eec74d05653a4c`), opened, unmarked; each goes beside its picture (05, 08) as a plain pair, 1874x525. Stand-ins in part. The gate: tiers, door disc and vines read; the disc is a flat pale plate, the roots bright ribbed ropes, a blank pale wall behind. The spider: a wide flat dark slab with stout fur columns, no raised forelegs, no lit hair edge; the nearer pose is a trial off `main`.
+- Dec 7, 2026, 2:14 PM MT, for the status the lead delivers next (files in `out/work/share/s1620/`): `heart.test` and `flooded.test` drawn on `main` `12c4194b` (batch 88's world) by the lead's deputy, preview tier, 1280x720 (sha256 `180f6af083aaa9f35da02884be5b283067bc5357d79102be90092574dc27d849` and `8ac06d6cb9f64078d5b9209654214fdaa725bf77cceaf07c94485865247fa966`), opened, unmarked; each goes beside its picture (12, 09) as a plain pair, 1874x525. Stand-ins in part. The heart: the hard light stripes are gone, broad soft veils, the wall's rings read; the veils wash the left wall and the right pier pale, no figure on the seat. The flooded room: heads, shaft and amber water stand as in the picture; the roof is a bright net of thrown light, the heads smooth and glassy, the walls flat grey.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 7, 2026, 1:25 PM MT. 26 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 39.5 of 72.0 hours used, 32.5 left (running).
+- Clock tick, Dec 7, 2026, 2:14 PM MT. 49 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 40.3 of 72.0 hours used, 31.7 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 73.4 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 67.7).
+- Build time so far, measured only (build work has no hour cap): 74.2 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 68.6).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -968,7 +969,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 2418 MB free (MEASURED Dec 7, 1:25 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 2278 MB free (MEASURED Dec 7, 2:14 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2689,6 +2690,7 @@ none
 - Dec 7, 2026, 1:25 PM MT: the deputy drew `gate.test` and `spider.test` on batch 87, opened each beside its picture, unmarked; hero's last water trial read, its pairs opened; 017 is draft 4. Clock ticked 1:25 PM. Package: `out/work/share/s1520/`.
 - Dec 7, 2026, 2:03 PM MT: batch 88 `fb5cbadd` merged: tsc 0, build 0 here; five lines green (STATED by tools, none run twice); the look's soft shafts, hero's take 38, walk's flooded take 41, hands' takes; engine's note string alone in `config/showcase.json`.
 - Dec 7, 2026, 2:03 PM MT: `look_builder`'s turn failed 1:39 PM at the heart's lit air; the lead: that step is ended, its two commits enter no batch; n3075: the flooded roof alone, on `agent/look-roof`. Water parked; Brandon is asked.
+- Dec 7, 2026, 2:14 PM MT: the deputy drew `heart.test` and `flooded.test` on batch 88, opened each beside its picture, unmarked: the heart's stripes are gone; near's head measured for batch 89. Clock ticked 2:14 PM. Package: `out/work/share/s1620/`.
 
 ## From planning (Dec 1, 2026)
 
