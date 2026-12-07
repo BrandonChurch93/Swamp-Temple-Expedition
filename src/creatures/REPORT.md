@@ -1,9 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:09 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:28 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:28 PM MT, Dec 6: my four on the tip with the spider's twenty-third take: one file ended with its browser, green when run again alone (`0fda28f8`) (the four have not run on this commit)
+
+- Neither green nor red by my four #26, run alone on `0fda28f8fe120112fdce4e233775cc2d1bdb8d6e`, 9:57:39 to 10:19:29 PM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.84s".
+- npm test : exit 1; "Test Files  1 failed | 197 passed (198)"; "Tests  39 failed | 2108 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1249.79s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The one file not green in the run: `tests/core/page.test.mjs`, 39 of its 66 tests, each by "Target page, context or browser has been closed" (its browser ended at about 9:59:51 PM MT by the log's own line; the cause UNKNOWN; the disk had 1,908 MB free at the run's end). Run again alone on the same head, nothing beside it, 10:19:49 to 10:27:59 PM MT (MEASURED): "Test Files  1 passed (1)", "Tests  66 passed (66)", "Duration  489.25s". By the lead's note n2780 a red by an ended browser is no red and no green; I name both results and call the head neither until a whole run stands.
+- The head of this entry is that head with my report's text alone on top (entry 232, main's kit text and this one); the four have not run on it. `0fda28f8` holds the spider's twenty-third take (commit `0fda28f8`: each hair faces as the skin at its root, so that the coat takes the light as one pelt; no point moved, no hair added), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the twenty-second take of `57f771de`. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 1908 MB free after the four; I cleared the page builds that the tests write under `out/work/` (1,373 MB in 6 folders, made again by a test run): 3,277 MB free after.
+- The lead's correction of 10:12 PM MT, Dec 6, is read and saved beside my brief: the sentence of its 10:07 PM mail on mailing each finished take is withdrawn and note n3045 stands unchanged. So what entry 232 said of one mail a take does not hold: no mail goes for a take or a limit; each take stands on my branch and on the report branch with its frame beside its picture and what still looks wrong.
+- Next (STATED): my report for the limit of 10:55 PM MT on `agent/creatures-report`; then worst first beside S08: on the face the parting between the jaws, faint where S08's is deep and dark, and the fangs standing wide apart; the hairs at the outline as spikes and the thighs' as long hard needles; the hind thigh's straight underside under the body's right side (the build's script, on the bake branch); the alligator's head beside T-F. The legs standing as straight poles is the pose, which waits for the lead's word.
 ## 10:09 PM MT, Dec 6: the spider's twenty-third take laid (each hair faces as the skin at its root, so that the coat takes the light as one pelt); its four run now (the four have not run on this commit); slip 205
 
 - Laid as a commit of its own that one revert takes back: `0fda28f8fe120112fdce4e233775cc2d1bdb8d6e` (the lead's note n3045, point 2, by my own recommendation), pushed at 9:57 PM MT; it is my branch's tip before this entry. Bake `aac57fab76e718f141d45161dc5137e899d5946c` of the bake branch, never merged.
