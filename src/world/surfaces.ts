@@ -641,6 +641,7 @@ uniform vec4 uSfRim;
 uniform float uSfLampThrough;
 uniform vec2 uSfCoat;
 uniform float uSfCoatMirror;
+uniform vec2 uSfHollow;
 uniform float uSfRimCone;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
@@ -681,6 +682,8 @@ vec3 sfBump(vec3 surfPos, vec3 surfNorm, vec2 dHdxy) {
 const SURFACE_BODY = /* glsl */ `
 // How far the surface is wet and glossy here, 0 to 1: 0 where the surface is not drawn.
 float sfWetGloss = 0.0;
+// How open the skin is here, 1 open, 0 deep in a hollow (the blue of the model's own mask): 1 where the surface is not drawn.
+float sfOpen = 1.0;
 #if defined( LOOK_GLOW )
 // How far water stands on the wet face here, as the mirror of the glow takes it: whole in a patch, the damp share between.
 float sfWetStand = 1.0;
@@ -860,6 +863,7 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   float sfWet = clamp(1.0 - smoothstep(0.0, uSfWet.x, sfOverWater) + sfMask.g, 0.0, 1.0);
 //@FLOOR_WET@
   sfAlbedo *= (1.0 - uSfWet.y * sfWet) * mix(uSfWet.w, 1.0, sfMask.b);
+  sfOpen = clamp(sfMask.b, 0.0, 1.0);
   // The wet's gloss, as far as this surface takes it: a pitted stone stays matte under a run of water, a plank shines (wetRoughness below is the same line).
   sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss) * uSfWetOwn);
   sfWetGloss = sfWet * (1.0 - sfMoss) * uSfWetOwn;
@@ -1108,6 +1112,32 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0) {
 // the shape, the surface's own colour. The cone's own fall and its own edge hold (the drawer's lines read them); a
 // cone throws no shadow in this build, so none is asked. rimShare below is the same line, with the way to the cone
 // for the way to the sun; rimConeGain is the number before it.
+// Deep in a hollow (an eye socket, a mouth, the gap under a root) no light glances off the face toward the eye and
+// little of the room's soft light finds its way in: the mask's blue darkens the colour (hollowDarken01, above), and
+// by these lines the mirrored light the lights have laid, the direct and the soft alike, keeps only `hollowMirror01`
+// of itself there, and the soft light on the colour `hollowSoft01`. An open face (blue 1, or no mask) keeps all of
+// both. hollowKeep below is the same line.
+const HOLLOW = /* glsl */ `
+if (sfOpen < 1.0) {
+  float sfHollowMirror = mix(uSfHollow.x, 1.0, sfOpen);
+  reflectedLight.directSpecular *= sfHollowMirror;
+  reflectedLight.indirectSpecular *= sfHollowMirror;
+  reflectedLight.indirectDiffuse *= mix(uSfHollow.y, 1.0, sfOpen);
+}
+`;
+/** The lines of the shader that shut the glance and the soft light out of a hollow. */
+export const hollowLines: string = HOLLOW;
+
+/**
+ * What a light on a point is multiplied by in a hollow: the shader's own line in numbers. `open` is the mask's blue
+ * there (1 open, 0 deep in a hollow), `keep01` the look file's share (`surfaces.hollowMirror01` for the mirrored
+ * light, `surfaces.hollowSoft01` for the soft light).
+ */
+export function hollowKeep(open: number, keep01: number): number {
+  const o = Math.min(Math.max(open, 0), 1);
+  return keep01 + (1 - keep01) * o;
+}
+
 const RIM_CONE = /* glsl */ `
 if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0 && uSfRimCone > 0.0) {
   #if NUM_SPOT_LIGHTS > 0
@@ -1533,6 +1563,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfLampThrough: { value: lampThroughOf(look, name) },
     uSfCoat: { value: new THREE.Vector2(coatOf(look, name)?.sheen ?? 0, coatOf(look, name)?.soft01 ?? 0) },
     uSfCoatMirror: { value: coatMirrorOf(look, name)?.mirror01 ?? 1 },
+    uSfHollow: { value: new THREE.Vector2(s.hollowMirror01, s.hollowSoft01) },
     uSfRimCone: { value: rimConeOf(look, name)?.cone01 ?? 0 },
   };
   const soft = facts.soft ?? [];
@@ -1596,7 +1627,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${roomWetPars(wetFloor ? rooms.length : 0)}${roomTintPars(roomTint ? rooms.length : 0)}${sidePars(side.length)}${thrownPars(thrown !== null)}${glowPars(glow !== null)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY.replace(FLOOR_WET_PLACE, wetFloor ? FLOOR_WET : '')}\n${COAT_SOFT}`)
       .replace('#include <lights_fragment_begin>', wetSun ? sunMirrorChunk() : '#include <lights_fragment_begin>')
-      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${glow ? GLOW : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}${roomTint ? ROOM_TINT : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}\n${COAT_MIRROR}\n${RIM_CONE}`)
+      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${glow ? GLOW : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}${roomTint ? ROOM_TINT : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}\n${COAT_MIRROR}\n${RIM_CONE}\n${HOLLOW}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
