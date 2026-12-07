@@ -11,8 +11,8 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
-import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { filesFaults, fullTier, headRecord, headTable, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
 
@@ -716,6 +716,10 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(eyeFaults(fallen, lying)).toEqual([]);
     // the take's own: a line is cut round the standing heads' lids, and the ball stands over half as tall as its lids: an open eye, no slit
     expect(standing.lidLine[0]).toBeGreaterThan(0);
+    // take 36: the line stands over the upper lid alone (its third number, the share kept under the eye's middle, is under 1): in take 35's frames the far heads' eyes read as outlined rings
+    expect(standing.lidLine.length).toBe(3);
+    expect(standing.lidLine[2]).toBeLessThan(1);
+    expect(lying.lidLine.length).toBe(2);
     expect(standing.lidInnerM[1]).toBeGreaterThan(standing.lidOuterM[1] / 2);
     // a fallen head's eye is its own: a standing head's numbers are told on it
     expect(has(eyeFaults(fallen, standing), /its eye's hollow is/)).toBe(true);
@@ -735,6 +739,32 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(eyeFaults(said(), { ...standing, lidInnerM: standing.lidOuterM }), /is not smaller than its lids/)).toBe(true);
     expect(has(eyeFaults(said(), { ...standing, socketDepthM: 0 }), /is not over 0/)).toBe(true);
     expect(has(eyeFaults(said(), { ...standing, lidLine: standing.lidLine.slice(0, 1) }), /is not two numbers each/)).toBe(true);
+    expect(has(eyeFaults(said(), { ...standing, lidLine: [...standing.lidLine.slice(0, 2), 2] }), /is not two numbers each/)).toBe(true);
+    expect(has(eyeFaults(said(), { ...standing, lidLine: [...standing.lidLine, 0] }), /is not two numbers each/)).toBe(true);
+  });
+
+  it("keeps the face of every standing head clear of moss (take 36; S04 and the sheet T-G have bare carved faces, their moss on the crown, the band and the sides, where the far heads of take 35 bore green patches at the root of the nose, under the nose and on the lips): in every tier's file of the sample head and of every other standing head the moss inside the face's window, by area, is no more than the data's kept share of the moss on the rest of the stone; told from a face with the rest's moss, from a head with no moss at all, from a window that holds no triangle and from a share that is none", () => {
+    const [keep, halfM, fromShare, insetM] = data.numbers.faceMoss.v as number[];
+    expect(keep).toBeGreaterThanOrEqual(0);
+    expect(keep).toBeLessThan(1);
+    const windowOf = (tall: number): FaceWindow => ({ halfM, fromM: fromShare * tall, toM: heightOf('bandBottomZ') * tall, insetM });
+    const tallOf = (s: { name: string; size?: number[] }): number => s.size?.[1] ?? Number.NaN;
+    const files: { file: string; tall: number }[] = [
+      ...TIERS.map((t) => ({ file: headRecord(sources, t).file, tall: tallOf(solid) })),
+      ...otherHeadSolids(sources).flatMap((s) => TIERS.map((t) => ({ file: headTable.others![s.name].tiers[t].file, tall: tallOf(s) }))),
+    ];
+    const seen = [...new Map(files.map((f) => [f.file, f])).values()];
+    expect(seen.length).toBeGreaterThan(TIERS.length);
+    for (const { file, tall } of seen) {
+      expect(tall, file).toBeGreaterThan(0);
+      const moss = windowMossOf(new Uint8Array(readFileSync(join(ROOT, file))), data.materials.stone, windowOf(tall));
+      expect(clearFaceFaults(moss, keep), file).toEqual([]);
+      // broken copies of the measure: a face that bears what the rest bears; a head with no moss anywhere; a window that holds nothing
+      expect(has(clearFaceFaults({ ...moss, inside: moss.outside }, keep), /keeps the face of a standing head to/), file).toBe(true);
+      expect(has(clearFaceFaults({ ...moss, inside: 0, outside: 0 }, keep), /bears no moss outside the face's window/), file).toBe(true);
+      expect(has(clearFaceFaults(windowMossOf(new Uint8Array(readFileSync(join(ROOT, file))), data.materials.stone, { ...windowOf(tall), halfM: 0 }), keep), /no triangle inside its face's window/), file).toBe(true);
+    }
+    expect(has(clearFaceFaults({ inside: 0, outside: 1, insideTriangles: 1 }, 1), /is not a share under 1/)).toBe(true);
   });
 
   it("leaves the sample head's eyes, nose and mouth free of every root save those the data lays across the face on purpose (take 24; the lead's word on run v75): the record of every tier says which lines lie over each of the three, and each comes from rootsNotHeldOff; told from a record that is silent, from one silent on one height, and from one with a root of the list roots over an eye", () => {
