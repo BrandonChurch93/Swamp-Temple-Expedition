@@ -343,6 +343,8 @@ export interface Thrown {
   /** 2 pi over the length of one mesh of the net, and the net's turn at this sample. */
   uSfThrowWave: { value: THREE.Vector2 };
   uSfThrowTurned: { value: number };
+  /** The share of the thrown light a face takes that does not look down at the water (`water.roomThrowWall01`): a wall; a roof takes it whole. */
+  uSfThrowWall: { value: number };
 }
 /** The thrown light's uniforms with no pool in them: nothing is thrown until the look hands pools in. */
 export function thrownUniforms(): Thrown {
@@ -351,13 +353,16 @@ export function thrownUniforms(): Thrown {
     uSfThrowLight: { value: Array.from({ length: THROWN_POOLS }, () => new THREE.Vector3(0, 0, 0)) },
     uSfThrowWave: { value: new THREE.Vector2(1, 0) },
     uSfThrowTurned: { value: 0 },
+    uSfThrowWall: { value: 1 },
   };
 }
 /**
  * Sets the thrown light for a sample: the lit pools (their middle at the water's top and the light each throws up; at
- * most THROWN_POOLS, the others are put out), the reach in metres, the length of one mesh of the net and its turn.
+ * most THROWN_POOLS, the others are put out), the reach in metres, the length of one mesh of the net, its turn,
+ * and the share a face takes that does not look down at the water (1 where none is given).
  */
-export function setThrown(thrown: Thrown, pools: readonly { at: Triple; light: Triple }[], reachM: number, everyM: number, turns: number): void {
+export function setThrown(thrown: Thrown, pools: readonly { at: Triple; light: Triple }[], reachM: number, everyM: number, turns: number, wall01 = 1): void {
+  thrown.uSfThrowWall.value = wall01;
   for (let i = 0; i < THROWN_POOLS; i += 1) {
     const pool = i < pools.length ? pools[i] : null;
     thrown.uSfThrowAt.value[i].set(pool ? pool.at[0] : 0, pool ? pool.at[1] : 0, pool ? pool.at[2] : 0, reachM * reachM);
@@ -390,7 +395,16 @@ export function thrownShareAt(p: Triple, pool: Triple, reachM: number): number {
   const up2 = rise * rise / far2;
   return (reachM * reachM / (reachM * reachM + far2)) * up2 * up2;
 }
-const thrownPars = (on: boolean) => (on ? `#define LOOK_THROWN ${THROWN_POOLS}\nuniform vec4 uSfThrowAt[LOOK_THROWN];\nuniform vec3 uSfThrowLight[LOOK_THROWN];\nuniform vec2 uSfThrowWave;\nuniform float uSfThrowTurned;\nfloat sfNet(vec2 q, float t) {\n  vec2 a = q + 0.9 * sin(vec2(0.83 * q.y + t, 0.91 * q.x - 0.8 * t));\n  vec2 b = a + 0.45 * sin(vec2(2.1 * a.y - 1.3 * t, 1.9 * a.x + 1.1 * t));\n  return pow(1.0 - 0.5 * abs(sin(b.x) + sin(b.y)), ${RIPPLE_THIN.toFixed(1)});\n}\nfloat sfRipple(vec2 q, float t) {\n  return ${RIPPLE_FLOOR.toFixed(2)} + ${RIPPLE_LINES.toFixed(2)} * (0.6 * sfNet(q, t) + 0.4 * sfNet(vec2(0.51 * q.x + 0.37 * q.y, 0.51 * q.y - 0.37 * q.x), -t));\n}\n` : '');
+/**
+ * What a face takes of the thrown light by its own turn: a face that looks straight down at the water (a roof:
+ * its normal's height -1) the whole; a face that stands upright or looks up (a wall, a sill) the share `wall01`;
+ * between them by the square of how far it looks down. The shader's own line (sfWall).
+ */
+export function thrownFaceShareAt(normalY: number, wall01: number): number {
+  const down = Math.min(1, Math.max(0, -normalY));
+  return wall01 + (1 - wall01) * down * down;
+}
+const thrownPars = (on: boolean) => (on ? `#define LOOK_THROWN ${THROWN_POOLS}\nuniform vec4 uSfThrowAt[LOOK_THROWN];\nuniform vec3 uSfThrowLight[LOOK_THROWN];\nuniform vec2 uSfThrowWave;\nuniform float uSfThrowTurned;\nuniform float uSfThrowWall;\nfloat sfNet(vec2 q, float t) {\n  vec2 a = q + 0.9 * sin(vec2(0.83 * q.y + t, 0.91 * q.x - 0.8 * t));\n  vec2 b = a + 0.45 * sin(vec2(2.1 * a.y - 1.3 * t, 1.9 * a.x + 1.1 * t));\n  return pow(1.0 - 0.5 * abs(sin(b.x) + sin(b.y)), ${RIPPLE_THIN.toFixed(1)});\n}\nfloat sfRipple(vec2 q, float t) {\n  return ${RIPPLE_FLOOR.toFixed(2)} + ${RIPPLE_LINES.toFixed(2)} * (0.6 * sfNet(q, t) + 0.4 * sfNet(vec2(0.51 * q.x + 0.37 * q.y, 0.51 * q.y - 0.37 * q.x), -t));\n}\n` : '');
 const THROWN = /* glsl */ `
 #if defined( LOOK_THROWN ) && defined( RE_Direct )
 {
@@ -401,7 +415,11 @@ const THROWN = /* glsl */ `
       if (uSfThrowTurned > 0.5) sfAt.y = 2.0 * uSfThrowAt[i].y - sfAt.y;
       vec3 sfTo = uSfThrowAt[i].xyz - sfAt;
       if (sfTo.y < 0.0) {
-        vec3 sfFace = abs(inverseTransformDirection(geometryNormal, viewMatrix));
+        vec3 sfN = inverseTransformDirection(geometryNormal, viewMatrix);
+        // A roof over the water takes the net whole, a wall the look's share of it (thrownFaceShareAt); in the room's mirror the world is drawn turned over, and so is down.
+        float sfDown = clamp(uSfThrowTurned > 0.5 ? sfN.y : -sfN.y, 0.0, 1.0);
+        float sfWall = uSfThrowWall + (1.0 - uSfThrowWall) * sfDown * sfDown;
+        vec3 sfFace = abs(sfN);
         sfFace = sfFace * sfFace * sfFace * sfFace;
         sfFace /= sfFace.x + sfFace.y + sfFace.z;
         vec3 sfQ = sfAt * uSfThrowWave.x;
@@ -409,7 +427,7 @@ const THROWN = /* glsl */ `
         IncidentLight sfThrown;
         float sfFar2 = dot(sfTo, sfTo);
         float sfUp2 = sfTo.y * sfTo.y / sfFar2;
-        sfThrown.color = uSfThrowLight[i] * (sfRip * uSfThrowAt[i].w / (uSfThrowAt[i].w + sfFar2) * sfUp2 * sfUp2);
+        sfThrown.color = uSfThrowLight[i] * (sfWall * sfRip * uSfThrowAt[i].w / (uSfThrowAt[i].w + sfFar2) * sfUp2 * sfUp2);
         if (uSfThrowTurned > 0.5) sfTo.y = -sfTo.y;
         sfThrown.direction = normalize((viewMatrix * vec4(sfTo, 0.0)).xyz);
         sfThrown.visible = true;
