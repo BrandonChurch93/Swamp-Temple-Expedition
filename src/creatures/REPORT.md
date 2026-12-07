@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:47 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:01 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:01 AM MT, Dec 7: the alligator drawn on the tip's tree at the pass and at the landing; trial 53c of the spider begun: legs of nearly even thickness with blunt feet, as S08 has them (the four have not run on this commit)
+
+- The alligator, drawn on my tip from the judged views at the film tier (2:48:38 to 2:57:22 AM MT), each beside its picture, unmarked. At the pass (beside S02) SEEN: its back lies near under the broken end, scaled, with gold glints on the plates' tips; S02 has a small dark low shape far out with a short wake. Where it lies is the pass's place, named before. At the landing (beside S01) SEEN: a dark low shape at the left with a thin wake; from near, its back plates read as black rows with pale seams between them and a smooth grey-green flank, where S01 has one small dark shape. That is the next fault of the alligator I take.
+- The spider beside S08 again, by my own eye on my own cut of S08: S08's legs are of nearly even thickness from the hip to a blunt, rounded foot, with short joints; mine narrow from a thick thigh (0.46 m across) to a thin spike (0.17 m at the ankle, 0.035 m at the tip), so that in the hall's back light each leg reads as a pole that ends in a point. My reading for trial 46 (a slender foot) was wrong.
+- Trial 53c on the bake tree (uncommitted, not laid): the three outlines of a leg alone (`upper01`, `shin01`, `foot01`): the thigh a little thinner (0.43 m), the shin 0.37 to 0.28 m with a swell at the knee, the foot 0.30 to 0.24 m and closed bluntly over its last tenth to the same tip as before. MEASURED on the bake: lowest point -0.006 m as before; 34,559 hairs (35,083 before: those that would stand under the floor at the thicker feet are left out by the rule that stood); 9,476,664 bytes; the animal with its legs spans 3.018 m (2.900 before) by the feet's thickness, no bone moved. Its still is drawn next.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 2:47 AM MT, Dec 7: trial 53 seen: a denser coat on the legs does not cure the orange band at the knee; its cause measured and named to the look (the four have not run on this commit)
 
 - Trial 53 (the legs' coat nearly two and a half times as dense and finer: 63,800 hairs for 35,083; never laid) was drawn on the tip's tree, tick 520, film tier (2:26:18 to 2:43:58 AM MT) and SEEN beside the twenty-sixth take, unmarked, cut at the same boxes. The thighs read a little softer. The hard orange band across the raised leg's knee and the orange stripe along the far edge of its shin stand as they stood. MEASURED by code on the band (the lightest tenth of one box of the still, red, green, blue of 255): 125, 77, 37 on the twenty-sixth take and 123, 76, 37 on the trial; the same leg's skin beside it 13, 7, 4.
