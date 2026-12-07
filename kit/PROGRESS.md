@@ -29,8 +29,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: the lead's machine runs commands again since 5:06 PM MT, Dec 6 (cause of the stop UNKNOWN); it is far slower than a builder's: one heavy run at a time, nothing beside it.
-- Open step: batches: 55 skipped; trial `2a143784` (main, batch 74, hands' head, addendum 016's config) under test by the lead since 7:31 PM MT, Dec 6 (Running jobs); merge when both page tests pass here.
+- Open step: the lead's machine answered no command from about 8:57 to 9:01 PM MT, Dec 6, while the core page test ran (load about 13 on 2 CPUs); cause UNKNOWN; one heavy run at a time.
+- Open step: batches: 55 skipped; trial `2a143784` (main, batch 74, hands' head, addendum 016's config): build and hands' page test green; core page test overran once, runs again in ten parts (Running jobs); merge when all pass.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -251,6 +251,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 6, 2026, 5:54 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
 - Dec 6, 2026, 6:49 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
 - Dec 6, 2026, 7:34 PM MT, with the status that follows the push of the commit with this line (its turn's last message): hands take 60 from the hands' branch head, opened by the lead (no grid; a working frame, the far end grey stand-ins); heart take 35, gate take 38, causeway take 25 and preview 04 unchanged, attached again, not opened this turn.
+- Dec 6, 2026, 8:51 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 7:36 PM, unchanged and attached again (hands take 60, heart take 35, gate take 38, causeway take 25, preview 04); none opened this turn, no newer frame opened.
 
 ## Clock
 
@@ -977,7 +978,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Trial `2a143784` (main, batch 74, hands' head, addendum 016's config) in `/home/user/b55` by `out/work/b74-run.sh`, since 7:31 PM MT, Dec 6: build, hands' page test, core page test, whole test, tsc; state `out/work/b74.state`; due by 11:00 PM MT.
+- Trial `2a143784` (main, batch 74, hands' head, addendum 016's config) in `/home/user/b55`, never pushed: build and hands' page test passed 7:34 PM MT, Dec 6; the core page test was stopped by its 90-minute limit 9:04 PM (first overrun); started once more in ten parts by `out/work/b74-parts.sh` 9:11 PM MT, core parts expected within about two hours, then `npm test` and tsc; state in `out/work/b74.state`.
 
 ## Running agents
 
@@ -2563,6 +2564,12 @@ none
 - Dec 6, 2026, 7:25 PM MT: compaction, the four-hundred-and-first; picture check pass, 26 of 26 hashes equal. Read 7:24 PM, in capped parts. Before it, my fault: the 400th's line and facts read by git; no paid call, publish or picture.
 - Dec 6, 2026, 7:29 PM MT: compaction, the four-hundred-and-second; picture check pass, 26 of 26 hashes equal. Read 7:28 PM, in capped parts. Before it, my fault: the 401st's line and facts read by git; no paid call, publish or picture.
 - Dec 6, 2026, 7:33 PM MT: compaction, the four-hundred-and-third; picture check pass, 26 of 26 hashes equal. Read 7:32 PM, in capped parts. Before it, my fault: a trial tree made and its run started 7:31 PM; no paid call, publish or picture.
+- Dec 6, 2026, 8:50 PM MT: compaction, the four-hundred-and-fourth; picture check pass, 26 of 26 hashes equal. Read 8:49 PM, capped. Before it, my fault: the 7:36 PM status, clock mark, push, one picture opened; no paid call.
+- Dec 6, 2026, 9:05 PM MT: compaction, the four-hundred-and-fifth; picture check pass, 26 of 26 hashes equal. Reading begun 8:53 PM, cut by the next compaction. Before it, my fault: a log line, clock mark, push, five files shared.
+- Dec 6, 2026, 9:05 PM MT: compaction, the four-hundred-and-sixth; picture check not run: read about 8:56 PM in capped parts, then the machine stopped answering commands.
+- Dec 6, 2026, 9:05 PM MT: compaction, the four-hundred-and-seventh; picture check pass, 26 of 26 hashes equal. Read 9:04 PM, in capped parts, once the machine answered again (about 9:01 PM; load 13).
+- Dec 6, 2026, 9:11 PM MT: compaction, the four-hundred-and-eighth; picture check pass, 26 of 26 hashes equal. Read 9:10 PM, in capped parts.
+- Dec 6, 2026, 9:11 PM MT: the trial's core page test ran past its 90 minutes and was stopped (EXIT 124, 9:04 PM); started once more in ten parts 9:11 PM (AGENTS.md, Waits, Jobs; read whole 9:06 PM).
 
 ## From planning (Dec 1, 2026)
 
