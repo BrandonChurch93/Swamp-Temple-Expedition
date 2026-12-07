@@ -55,3 +55,7 @@ The scripts themselves import `bpy` and live only on the bake branch (`agent/sce
 ## The torrents, take 17 (Dec 7, 2026, 7:44 AM MT)
 
 - the lips at the heights S13 shows from its camera (1.05 to 1.65 m over the floor, where take 13 had them 2.5 to 3 m up), the right fall beside the gap high in the right wall and not through it, each fall one wide low fan under seven ribbons, five soft streaks where fourteen sharp ones folded it, foam marks at the foot and the torn edges alone, thirty low wide humps at the feet, and fine drops of 1.5 to 4 mm where long dashes stood On `agent/scenes-far-bake` at `c37baf7a`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The torrents, take 18 (Dec 7, 2026, 8:09 AM MT)
+
+- Each fall narrower (spread 1.6 m) and made of ten uneven ribbons over the body, pinched deeper and ending in points, none faster than the body; the face rough at a finer grain; at the feet forty low smooth cushions under a cloud of drops (3,500 off each fall, 6,000 at each foot, 2 to 7 mm) in place of the slabs; each drop of four faces in both sets, the rough set carrying half of them. Why: in the stills of take 17 beside S13 each fall read as one smooth marble shell and the humps at the feet as slabs, where S13 has torn water and clouds of spray. On `agent/scenes-far-bake` at `15251e0a`; run as above. 1 files of each set change; the others come out the same bytes.
