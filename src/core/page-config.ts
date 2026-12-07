@@ -69,6 +69,8 @@ export interface PageConfig {
     headsetStickDeadZone01: number;
     headsetSnapStick01: number;
     headsetGripClosed01: number;
+    /** How many megabytes of whole frames a page at rest keeps (src/core/sampler.ts, keptFrames). */
+    windowKeptFramesMostMb: number;
   };
   /** The units by id, with the one fact of each that the page reads. */
   units: Record<string, { lookSample: boolean }>;
@@ -165,6 +167,7 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.headsetStickDeadZone01': 'number',
   'engine.headsetSnapStick01': 'number',
   'engine.headsetGripClosed01': 'number',
+  'engine.windowKeptFramesMostMb': 'number',
 };
 
 function isRecord(v: unknown): v is Record<string, unknown> {
