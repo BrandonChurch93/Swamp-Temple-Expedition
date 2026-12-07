@@ -309,15 +309,16 @@
     {
      "note": "the dull grey of old zinc",
      "colour": [
-      0.27,
-      0.243,
-      0.292
+      0.235,
+      0.212,
+      0.252
      ],
      "rough": 0.72,
      "metal": 0.55,
      "perMetre": 9.0,
-     "from": 0.38,
-     "to": 0.62
+     "from": 0.3,
+     "to": 0.56,
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: darker and on more of the tin (before: colour [0.27, 0.243, 0.292], from 0.38, to 0.62)"
     },
     {
      "note": "the mottle of zinc",
@@ -336,9 +337,9 @@
     {
      "note": "pale streaks that run down the tin",
      "colour": [
-      0.62,
-      0.558,
-      0.67
+      0.44,
+      0.4,
+      0.475
      ],
      "rough": 0.5,
      "perMetre": 150.0,
@@ -348,22 +349,24 @@
       1.0,
       0.07
      ],
-     "from": 0.52,
-     "to": 0.7
+     "from": 0.58,
+     "to": 0.74,
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: less pale and fewer (before: colour [0.62, 0.558, 0.67], from 0.52, to 0.7)"
     },
     {
      "note": "pale bare patches, broad, where the zinc is rubbed clean; after the pair of T-B and the frame of Dec 7, 2026, 3:28 AM MT, for the spread of tone the picture has",
      "colour": [
-      0.66,
-      0.594,
-      0.713
+      0.47,
+      0.425,
+      0.505
      ],
      "rough": 0.42,
      "perMetre": 30.0,
      "detail": 5.0,
-     "from": 0.58,
-     "to": 0.7,
-     "note143": "Dec 7, 2026, 3:38 AM MT: smaller and fewer (13 a metre from 0.56 before): the tubes stood pale along their whole length"
+     "from": 0.64,
+     "to": 0.76,
+     "note143": "Dec 7, 2026, 3:38 AM MT: smaller and fewer (13 a metre from 0.56 before): the tubes stood pale along their whole length",
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: less pale and fewer (before: colour [0.66, 0.594, 0.713], from 0.58, to 0.7)"
     },
     {
      "note": "dark streaks that run down the tin",
@@ -396,8 +399,9 @@
      "metal": 0.45,
      "perMetre": 22.0,
      "detail": 7.0,
-     "from": 0.52,
-     "to": 0.7
+     "from": 0.46,
+     "to": 0.64,
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the tin (before: from 0.52, to 0.7)"
     },
     {
      "note": "grime on the tank, from its foot to the top of its dome; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tank was the palest part of the lantern where the picture's is its darkest tin",
@@ -442,36 +446,38 @@
     {
      "note": "bright bare metal on the pressed edges and rims, under the rust that lies along them; after the same pair: the picture has hard bright edges, ours had none",
      "colour": [
-      0.7,
-      0.63,
-      0.756
+      0.46,
+      0.415,
+      0.495
      ],
      "rough": 0.35,
      "perMetre": 60.0,
      "detail": 6.0,
-     "from": 0.6,
-     "to": 0.78,
+     "from": 0.68,
+     "to": 0.86,
      "edge": [
       0.53,
       0.6,
       0.3
-     ]
+     ],
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: less bright and on fewer of the edges: T-B has rust there, not bare metal (before: colour [0.7, 0.63, 0.756], from 0.6, to 0.78)"
     },
     {
      "note": "rust in patches; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): fewer patches, a duller and darker brown",
      "colour": [
-      0.11,
-      0.058,
-      0.034
+      0.125,
+      0.06,
+      0.03
      ],
      "rough": 0.92,
      "metal": 0.05,
      "perMetre": 26.0,
      "detail": 9.0,
-     "from": 0.555,
-     "to": 0.7,
+     "from": 0.5,
+     "to": 0.66,
      "notOn": "worn",
-     "note3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the tin stood cleaner than the picture's, which is blotched with rust on every part; the patches are more now (from 0.555 to 0.7, were 0.58 to 0.72)."
+     "note3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the tin stood cleaner than the picture's, which is blotched with rust on every part; the patches are more now (from 0.555 to 0.7, were 0.58 to 0.72).",
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the tin, a little redder (before: colour [0.11, 0.058, 0.034], from 0.555, to 0.7)"
     },
     {
      "note": "specks of rust; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): darker; after the view of the lantern held near beside T-B on Dec 6, 2026 (the built tin stood dotted dark all over, the picture's tin has stains and streaks and few dots): fewer",
@@ -577,14 +583,15 @@
      "metal": 0.05,
      "perMetre": 45.0,
      "detail": 8.0,
-     "from": 0.62,
-     "to": 0.8,
+     "from": 0.52,
+     "to": 0.72,
      "edge": [
       0.51,
       0.58,
       0.22
      ],
-     "notOn": "worn"
+     "notOn": "worn",
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the edges (before: from 0.62, to 0.8)"
     },
     {
      "note": "thin streaks of rust that run down the tin; after the same view: the picture's tubes carry rust in runs down their length",
@@ -602,8 +609,9 @@
       1.0,
       0.05
      ],
-     "from": 0.66,
-     "to": 0.78
+     "from": 0.58,
+     "to": 0.72,
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: more of them (before: from 0.66, to 0.78)"
     },
     {
      "note": "fine specks of rust; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): the tin's wear read soft, in broad smears, where the picture's is crisp, with specks a millimetre or two across",
@@ -2064,11 +2072,16 @@
    "whole": 1,
    "gap01": 0.008,
    "sootFrom01": [
-    0.47,
+    0.455,
+    0.48,
+    0.5,
     0.52,
-    0.555
+    0.538,
+    0.555,
+    0.57
    ],
-   "sootShut01": 1.0
+   "sootShut01": 1.0,
+   "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: seven skins of soot in the place of three (0.47, 0.52, 0.555 before), so that the veil under the hood reads as smoke on the glass and thins out downward"
   }
  },
  "render": {
