@@ -4,6 +4,13 @@ Written Dec 7, 2026, 3:49 PM MT (clock read 15:49:54), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 2:37 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Four low notes of the deputy (2:24, 3:12, 3:18 and 3:45 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 4:16 PM MT, Dec 7 (clock read 16:16:08)
+
+- Take 141, first run, frames `k201` (`boardwalk.look`, `crossing.test`; built first; both 0), VIEWED beside LOOK and beside take 135's frame (a cut of the frames' tops, unmarked): the new tresses are there (pixels changed where the code said: the top, across 0.6 to 0.9 and 0.2 to 0.4), but they read as a few thin pale threads, almost white before the fog on the right. LOOK hangs dark grey beards there, clotted, with ragged ends. NOT kept as drawn.
+- Second run, A TRIAL, uncommitted in ste-set: places nearer together (0.35 m), 5 to 9 tresses at a place, 0.8 to 2.6 m long, 0.2 to 0.5 m wide at the top, and the hung tresses' own masks set (wet 0.5 to 0.9, open 0.3 to 0.5), so that by the surface's lines they are drawn at about 0.34 to 0.54 of the sheet's colour (the look's numbers are read, not changed; the file's other tresses stay as they are). MEASURED: 865 tresses hung on the four files (144, 331, 211, 179), 862 of them in LOOK's frame (down 0 to 0.24), 105 not hung before a stone head's face; in other frames: `crossing.test` 281, `boardwalk.test` 628, at those frames' tops; the walker's way clear; +6,920 triangles, +525,932 B over the four files. Laid; parts 0, tsc 0, 34 files / 211 tests, build 0 (`canopy/k202-*.log`). Frames `k203` (`boardwalk.look`, `crossing.test`) start after this push.
+- A fault of mine, small: I wrote "4:14 PM MT" into the bake's note of the second run before I read the clock (the read after it said 16:14:03; the last read before it was 16:12:14). The time stands right by luck; the rule is the read first.
+- `FOR THE BATCH` is unchanged (`2b3598fb`).
+
 ## Added 3:58 PM MT, Dec 7 (clock read 15:58:30)
 
 - The whole report above was pushed 15:51:41 (report `f77fabb3`). A cut of my memory came right after it, about 3:52 (last clock before 15:51:54; with the notes 15:52:57): read-first in order, MEMORY alone first, no slip; the count stays 132.
