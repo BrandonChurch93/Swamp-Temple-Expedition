@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout asks: addendum 017 is a draft, not in force; scratch trials asked of hero, near and walk (n3059), then a redraft for the lead.
 - Open step: asked of Brandon, unanswered: may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 79 to 83 on `main` (`8bbd9587`); batch 84's second laying awaited from `tools_builder` (eight heads; perform's `f4eb0960` out).
+- Open step: batches: 79 to 84 on `main` (tools' `bfe5173e`); batch 85 awaited from `tools_builder` (engine's `71a1e907`, hands' `e73b42c6`); perform's `f4eb0960` out until green.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (the lead's reading of Brandon, 8:02 AM). It mails the lead before lifting a stop or taking a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -998,17 +998,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3051: the key for ask M | `agent/core-state` `32a06cdd` green by its five, for batch 85 (STATED) |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057, n3059, n3060: its own of `flooded.under`; `S11`'s trial | `3c56943b` in batch 84's laying (STATED) |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 84's second laying | batches 79 to 83 `075a2177` on `main`; logs to `agent/tools-report` |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3051; stills on batch 83 | `agent/core-state` `71a1e907` green by its five, for batch 85 (STATED) |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057, n3059, n3060: its own of `flooded.under`; `S11`'s trial | `3c56943b` on `main` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 85 | batches 79 to 84 `bfe5173e` on `main`; logs to `agent/tools-report` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3057, n3059: `S01`'s trial | `a2769ad8` in batch 84's laying; bake `c163ff55` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053, n3058: the escape, then the murals | `a9fd9a4c` in batch 84's laying; `d7d02b6a` no four yet |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `1dbf7509` on `main`; `cb74a921` in batch 84's laying |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3053, n3058: the alligator at each view | `fa981a99` in batch 84's laying (STATED) |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3057, n3059: `S01`'s trial | `a2769ad8` on `main`; bake `c163ff55` |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053, n3058: the escape, then the murals | `a9fd9a4c` on `main`; `d7d02b6a` no four yet |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `cb74a921` on `main`; `e73b42c6` for batch 85 (STATED) |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3053, n3058: the alligator at each view | `fa981a99` on `main` |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3055: green with the creatures' new rear | `f4eb0960` red with `fa981a99` (STATED) |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3057, n3060: the white bars on the water first | `4f3e1e71` in batch 84's laying (STATED) |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3059: the causeway's water, a scratch trial | `93cd761d` in batch 84's laying |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3057, n3060: the white bars on the water first | `4f3e1e71` on `main` |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3059: the causeway's water, a scratch trial | `93cd761d` on `main` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2648,6 +2648,8 @@ none
 - Dec 7, 2026, 8:03 AM MT: compaction, the four-hundred-and-forty-fifth; picture check pass, 26 of 26 (8:03 AM). Read 8:03 AM by the deputy, late: n3059 to three builders, a log line, two edits went first. No blocked-turn notice.
 - Dec 7, 2026, 8:06 AM MT: Brandon, 8:02 AM, in the lead's chat: "I’ll go with your recommendation"; the lead reads it as keep the deputy and tells him so; nothing widens. Recorded under Notes from Brandon.
 - Dec 7, 2026, 8:15 AM MT: n3060 to look and walk: faults of `flooded.test` beside `S09` and `roots.test` beside `S07`, the deputy's own pairs of `main`, unmarked. Clock ticked 8:13 AM. A status package: `out/work/share/s0840/`.
+- Dec 7, 2026, 8:24 AM MT: the lead: 8:16 AM `walk_builder`'s commit to its bake branch was blocked by the action safety classifier (it staged the hall's script, not its own); nothing pushed. The lead ruled; the deputy lifts nothing.
+- Dec 7, 2026, 8:26 AM MT: batch 84's second laying `bfe5173e` merged: tsc 0 and build 0 here; five lines green (STATED by tools); eight heads, perform's out; `config/look.json` and `config/showcase.json` change by the look's and the creatures' heads.
 
 ## From planning (Dec 1, 2026)
 
