@@ -316,7 +316,8 @@ void main() {
   // What the water gives back of it: water that stands under a roof holds silt, and the silt's own colour
   // (roomSiltColour, apart from the swamp's dark water) is the share of the light on it that comes back, spread as a
   // matte surface spreads it (the share of a half sphere: one over pi), less where the bed shows through. The eye
-  // sees down through that silt no farther than roomSightM (uSee.y), so a bed a metre down is a shade, not a floor.
+  // sees down through that silt as far as roomSightM (uSee.y) lets it, and the water lays its hue on the bed once
+  // for each roomSeeIntoM of the way (uSee.x): a room's water is clear amber, with its floor seen through it.
   float kept = (through.r + through.g + through.b) / 3.0;
   gl_FragColor = vec4(refl * fres + uDeep * light * (0.3183098862 * (1.0 - fres) * (1.0 - kept)), 1.0);
 }
@@ -331,7 +332,7 @@ export function poolHue(deep: readonly number[]): [number, number, number] {
 export function poolThrough(water: LookNumbers['water'], depthM: number): [number, number, number] {
   const hue = poolHue(water.deepColour);
   const fade = Math.exp(-depthM / water.roomSightM);
-  return [hue[0] ** (depthM / water.seeIntoM) * fade, hue[1] ** (depthM / water.seeIntoM) * fade, hue[2] ** (depthM / water.seeIntoM) * fade];
+  return [hue[0] ** (depthM / water.roomSeeIntoM) * fade, hue[1] ** (depthM / water.roomSeeIntoM) * fade, hue[2] ** (depthM / water.roomSeeIntoM) * fade];
 }
 
 /** The light that falls on a room's water: the shafts' cones and the daylight the room throws back, as the inside's rig has them at the sample. */
@@ -432,7 +433,7 @@ export class RoomWater {
       uFade: { value: new THREE.Vector2(...w.rippleFade) },
       // Under the surface: the length of water that lays its hue on a thing once, the length of sight in it, the
       // depth of the bed, and the square of the sine of the window's edge.
-      uSee: { value: new THREE.Vector4(1 / w.seeIntoM, 1 / w.roomSightM, 0, 1 - w.underWindowCos * w.underWindowCos) },
+      uSee: { value: new THREE.Vector4(1 / w.roomSeeIntoM, 1 / w.roomSightM, 0, 1 - w.underWindowCos * w.underWindowCos) },
       // The room's light at the sample: each cone's place and the cosine of its outer angle, its way and the cosine
       // of its inner angle, its light; and the daylight the room throws back from above.
       uConeAt: { value: four() }, uConeTo: { value: four() }, uConeLight: { value: Array.from({ length: this.cones }, () => new THREE.Vector3()) },

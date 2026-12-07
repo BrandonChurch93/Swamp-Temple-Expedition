@@ -402,8 +402,8 @@ void main() {
     // The haze between the rays: the whole light that came in by the opening, at the row's share (hazeOf).
     for (int k = 0; k < SHAFTS; k++) if (uHaze[k] > 0.0) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * (uHaze[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, vec4(0.0), uGap[k]));
     if (uSunk.z > 0.5 && p.y < uSunk.x) {
-      // The eye is under a room's water and so is this place: not mist but murk, as thick as the water's own
-      // length of sight makes it, drifting as the mist drifts. It is lit from above: by the daylight the room
+      // The eye is under a room's water and so is this place: not mist but murk, as thick as the length of sight
+      // in a room's water (water.roomSightM: the same length by which an eye over it sees its bed) makes it, drifting as the mist drifts. It is lit from above: by the daylight the room
       // throws on its water and by the shafts that fall into it, in the water's own hue, less the deeper it lies.
       dens = uSunk.y * (uNoise.x + uNoise.y * n);
       S = (uMurk + (S - uAmbient) * uMurkBeam) * exp(-(uSunk.x - p.y) * uSunk.y);
@@ -613,7 +613,7 @@ export class InsideAir {
       uLight: { value: list((_b, i) => vec(airLightOf(shafts[i]), beamGainOf(look, shafts[i].name)), vec(none)) },
       // For an eye under a room's water (`passOf`): the height of the water's top, one over the length of sight in
       // it, and whether the eye is under it now; the murk's own light; the hue and share the murk gives a shaft's light.
-      uSunk: { value: new THREE.Vector4(0, 1 / look.water.murkSightM, 0, 0) }, uMurk: { value: vec(roomMurkOf(look, openings)) }, uMurkBeam: { value: vec(murkBeamOf(look)) },
+      uSunk: { value: new THREE.Vector4(0, 1 / look.water.roomSightM, 0, 0) }, uMurk: { value: vec(roomMurkOf(look, openings)) }, uMurkBeam: { value: vec(murkBeamOf(look)) },
     }, true);
     pass.uniforms.uAir = airOfTheRun(pass.uniforms as { tDepth: { value: unknown } });
     // The specks: one cloud for each shaft, in the shaft's own box, riding the mist's drift.

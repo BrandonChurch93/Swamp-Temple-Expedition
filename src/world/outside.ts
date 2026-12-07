@@ -819,7 +819,8 @@ export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bou
     const sky = look.skySeen.byArea[id];
     const w = placeShare(area.bounds, fog.fromEdgeM, p);
     if (w === 0) continue;
-    const mix = (a: number, b: number) => a + (b - a) * w;
+    // Whole inside the place, the row's number stands itself, to the last bit (no sum that could lose one).
+    const mix = (a: number, b: number) => (w === 1 ? b : a + (b - a) * w);
     const mix3 = (a: Triple, b: Triple) => [mix(a[0], b[0]), mix(a[1], b[1]), mix(a[2], b[2])] as unknown as Triple;
     at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), sunScatter: mix(at.sunScatter, fog.sunScatter), sunPale01: mix(at.sunPale01, fog.sunPale01), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength), sunGlow01: mix(at.sunGlow01, sky.sunGlow01) };
   }
