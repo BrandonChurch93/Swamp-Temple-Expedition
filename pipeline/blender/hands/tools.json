@@ -410,9 +410,10 @@
      "metal": 0.05,
      "perMetre": 26.0,
      "detail": 9.0,
-     "from": 0.58,
-     "to": 0.72,
-     "notOn": "worn"
+     "from": 0.555,
+     "to": 0.7,
+     "notOn": "worn",
+     "note3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the tin stood cleaner than the picture's, which is blotched with rust on every part; the patches are more now (from 0.555 to 0.7, were 0.58 to 0.72)."
     },
     {
      "note": "specks of rust; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): darker; after the view of the lantern held near beside T-B on Dec 6, 2026 (the built tin stood dotted dark all over, the picture's tin has stains and streaks and few dots): fewer",
@@ -504,6 +505,26 @@
      "hollow": [
       0.012,
       0.5
+     ],
+     "notOn": "worn"
+    },
+    {
+     "note": "rust along the pressed edges (the tubes' rims, the hood's beads and lip, the tank's beads); After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the picture's tubes carry ragged orange-brown rust along their raised rims and the hood's lip a rusted line, where ours stood clean and pale; the layer is drawn in by how pointed the skin is, broken by its own noise, and held off the wires the hand rubs",
+     "colour": [
+      0.2,
+      0.09,
+      0.04
+     ],
+     "rough": 0.92,
+     "metal": 0.05,
+     "perMetre": 45.0,
+     "detail": 8.0,
+     "from": 0.62,
+     "to": 0.8,
+     "edge": [
+      0.51,
+      0.58,
+      0.22
      ],
      "notOn": "worn"
     },
@@ -1602,9 +1623,10 @@
    "rows": [
     0.69
    ],
-   "count": 16,
-   "radius01": 0.022,
-   "at01": 0.425
+   "count": 12,
+   "radius01": 0.033,
+   "at01": 0.425,
+   "note2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the one row of sixteen holes of 0.022 of the lantern's radius did not read as holes at this size, only as specks at the chimney's sides; the picture's row reads plainly, each hole about a twelfth of the chimney's breadth. Twelve of 0.033 now."
   },
   "ring": {
    "radius01": 0.197,
