@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
-import { accumulateLinear, gatherSample, gatherShare, halton, samplesOf, shutterSeconds } from './sampler.ts';
+import { accumulateLinear, gatherSample, gatherShare, halton, keptFrames, samplesOf, shutterSeconds } from './sampler.ts';
 import { readRawConfig } from './config-facts.ts';
 
 describe('the sampler', () => {
@@ -82,5 +82,42 @@ describe('the sampler', () => {
     // What a frame put in is all but gone after a few times that many frames: nothing is held for long.
     expect((1 - share) ** (4 * over)).toBeLessThan(0.001);
     for (const over of [0, -2, 1.5, Number.NaN]) expect(() => gatherShare(over), String(over)).toThrow(/whole number/);
+  });
+
+  it('keeps as many whole frames at rest as lie within the megabytes it is given: the whole round, else its half, down to the least', () => {
+    const over = raw.tiers.film.samples;
+    const least = raw.tiers.preview.samples;
+    const mostMb = raw.budgets.rough.textureMb;
+    // A frame is four half floats a pixel. A picture so small that `over` of them lie within the bound keeps them all.
+    const bytes = (width: number, height: number, frames: number): number => width * height * 8 * frames;
+    expect(bytes(64, 36, over)).toBeLessThanOrEqual(mostMb * 1024 * 1024);
+    expect(keptFrames(64, 36, over, least, mostMb)).toBe(over);
+    // Exactly at the bound the round is kept; one megabyte less and only its half is.
+    const [width, height] = [1024, 1024];
+    const exact = bytes(width, height, over) / (1024 * 1024);
+    expect(keptFrames(width, height, over, least, exact)).toBe(over);
+    if (over % 2 === 0 && over / 2 >= least) expect(keptFrames(width, height, over, least, exact - 1)).toBe(over / 2);
+    // Whatever is kept lies within the bound and is the round halved a whole number of times, never under the least.
+    for (const [w, h] of [[320, 180], [1280, 720], [1920, 1080], [2560, 1440], [3840, 2160], [7680, 4320]]) {
+      const kept = keptFrames(w, h, over, least, mostMb);
+      if (kept === 0) {
+        expect(bytes(w, h, least), `${w}x${h}`).toBeGreaterThan(mostMb * 1024 * 1024);
+        continue;
+      }
+      expect(bytes(w, h, kept), `${w}x${h}`).toBeLessThanOrEqual(mostMb * 1024 * 1024);
+      expect(kept).toBeGreaterThanOrEqual(least);
+      expect(Number.isInteger(Math.log2(over / kept)), `${w}x${h}: ${kept} of ${over}`).toBe(true);
+      if (kept < over) expect(bytes(w, h, 2 * kept), `${w}x${h}`).toBeGreaterThan(mostMb * 1024 * 1024);
+    }
+    // No megabytes, no frames; a round that halves to no whole number stops there.
+    expect(keptFrames(64, 36, over, least, 0)).toBe(0);
+    expect(keptFrames(1024, 1024, 6, 1, bytes(1024, 1024, 2) / (1024 * 1024))).toBe(0);
+    expect(keptFrames(1024, 1024, 6, 1, bytes(1024, 1024, 3) / (1024 * 1024))).toBe(3);
+    for (const bad of [0, -1, 1.5, Number.NaN]) {
+      expect(() => keptFrames(bad, 36, over, least, mostMb), String(bad)).toThrow(/whole numbers/);
+      expect(() => keptFrames(64, 36, bad, least, mostMb), String(bad)).toThrow(/whole numbers/);
+      expect(() => keptFrames(64, 36, over, bad, mostMb), String(bad)).toThrow(/whole numbers/);
+    }
+    for (const bad of [-1, Number.NaN]) expect(() => keptFrames(64, 36, over, least, bad), String(bad)).toThrow(/megabytes/);
   });
 });

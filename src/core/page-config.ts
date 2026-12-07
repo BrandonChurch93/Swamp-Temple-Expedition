@@ -21,6 +21,8 @@ export interface PageConfig {
     captureFovDegrees: number;
   };
   tiers: { rough: { samples: number }; preview: { samples: number }; film: { samples: number } };
+  /** How many megabytes of pictures the rough tier is given: the frames a page at rest keeps whole lie within it (src/core/sampler.ts, keptFrames). */
+  budgets: { rough: { textureMb: number } };
   film: { fps: number; shutterDegrees: number; finalResolution: string };
   walk: { eyeHeightM: number; bodyWidthM: number; turn: { headset: string; snapDegrees: number; smoothDegreesPerSecond: number } };
   messages: { readDistanceM: number };
@@ -113,6 +115,7 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'tiers.rough.samples': 'number',
   'tiers.preview.samples': 'number',
   'tiers.film.samples': 'number',
+  'budgets.rough.textureMb': 'number',
   'film.fps': 'number',
   'film.shutterDegrees': 'number',
   'film.finalResolution': 'string',

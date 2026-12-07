@@ -428,7 +428,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const drawAt = (seconds: number, what: Record<string, unknown>, gathers = false): Record<string, unknown> => {
     // The world is drawn from the state at the tick the run stands at, and from nothing else.
     if (drawsWorld) showWorld();
-    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup, gather: gathers ? { over: config.tiers.film.samples } : null });
+    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup, gather: gathers ? { over: config.tiers.film.samples, least: config.tiers.preview.samples, mostMb: config.budgets.rough.textureMb } : null });
     lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
     // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
     // That holds after a graphics context was lost and given back too: the first frame in it and the first in
@@ -495,16 +495,19 @@ export async function startShowcase(o: StartOptions): Promise<void> {
    * The frames the display loop of live and autopilot has drawn and handed to the display, the size of the last
    * one, how many frames stand gathered in it (the frame renderer's `gather`; none where it does not gather),
    * how many of them in a row, up to the last, were gathered at rest (`rest`: the eyes stood where they stood the
-   * frame before and the scene told what moved by itself),
+   * frame before and the scene told what moved by itself), how many frames at rest in a row are kept whole
+   * (`whole`: at most one round of a frame's places in the pixel; where a whole round is kept, a pixel at rest in
+   * all of it shows the plain mean of the round and stands still),
    * and how many times the graphics context was taken from the page while it drew by itself (`lost`).
    */
-  const shown = { frames: 0, width: 0, height: 0, gathered: 0, rest: 0, lost: 0 };
+  const shown = { frames: 0, width: 0, height: 0, gathered: 0, rest: 0, whole: 0, lost: 0 };
   const countShown = (): void => {
     shown.frames += 1;
     shown.width = renderer!.width;
     shown.height = renderer!.height;
     shown.gathered = renderer!.gatheredFrames;
     shown.rest = renderer!.gatheredAtRest;
+    shown.whole = renderer!.keptWhole;
   };
 
   // The desktop's mouse and keys, where the walker walks the world himself: in live, or where the address asks
