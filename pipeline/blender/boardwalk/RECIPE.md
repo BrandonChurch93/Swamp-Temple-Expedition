@@ -50,6 +50,8 @@ python3 pipeline/blender/boardwalk/thin_far_wall.py <canopy.glb in> <canopy.glb 
 
 It leaves out, whole, each closed crown of the canopy's walls of which the layout's camera of a named view sees a triangle inside its frame nearer than that view's distance; the sheets and every other crown stay, and no point that stays is changed. The views and their distances are `thinFarWall` in `shapes.json` beside the script. Its words: `looks/canopy-far-wall-take-116.txt`.
 
+Take 122 (Dec 6, 2026, 10:11 PM MT; the lead's note n3045): the same step, its code unchanged, with the view `landing.test` named too (nearer than 50 m), run on the file as take 116 laid it: 24 crowns of the right wall left out (1,920 triangles; 51,238 -> 49,318; 3,020,280 bytes; sha256 `7a9a5504727347dc21e548b5322300a664d8effd058b74bc8c5f60f3438759a6`); the gate's and the crossing's views leave out nothing more. Its words: `looks/canopy-right-wall-take-122.txt`.
+
 A step of its own for the hanging moss of a trunk's file as it lies (take 119, Dec 6, 2026, 6:01 PM MT; the lead's notes n3045 and n2490, point 3), with no Blender and no `bpy`:
 
 ```

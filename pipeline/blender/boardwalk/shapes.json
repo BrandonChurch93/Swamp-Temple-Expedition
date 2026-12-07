@@ -6,10 +6,11 @@
   "bump": 0.05
  },
  "thinFarWall": {
-  "note": "thin_far_wall.py beside this file (take 116, written Dec 6, 2026, 12:07 PM MT; the lead's note n3045: the worst fault of the part beside its approved picture). The closed crowns of the canopy's walls of which a named view's camera sees a triangle inside its frame nearer than nearerThanM are left out whole; the sheets and every other crown stay. views: names of views of config/showcase.json, each with its distance. Working numbers of the bake, CHOSEN beside S05 and S03: the gate's test view sees four crowns 17.5 to 20.2 m off as dark lumps beside the temple front, the crossing's test view 22 of them 41 to 45 m off as pale slabs (MEASURED by code on the file laid at 66a8434b).",
+  "note": "thin_far_wall.py beside this file (take 116, written Dec 6, 2026, 12:07 PM MT; the lead's note n3045: the worst fault of the part beside its approved picture). The closed crowns of the canopy's walls of which a named view's camera sees a triangle inside its frame nearer than nearerThanM are left out whole; the sheets and every other crown stay. views: names of views of config/showcase.json, each with its distance. Working numbers of the bake, CHOSEN beside S05 and S03: the gate's test view sees four crowns 17.5 to 20.2 m off as dark lumps beside the temple front, the crossing's test view 22 of them 41 to 45 m off as pale slabs (MEASURED by code on the file laid at 66a8434b). Take 122 (Dec 6, 2026, 10:11 PM MT; the lead's note n3045): the view landing.test is named too, at the crossing's own number: the landing's test view sees 24 crowns of the right wall 33 to 50 m off as pale slabs in rows between two trunks at its upper right, where the landing's picture has trunks, moss and fog (MEASURED by code on the file laid at ff82008f); farther than 50 m the fog has them.",
   "views": [
    {"view": "gate.test", "nearerThanM": 30.0},
-   {"view": "crossing.test", "nearerThanM": 50.0}
+   {"view": "crossing.test", "nearerThanM": 50.0},
+   {"view": "landing.test", "nearerThanM": 50.0}
   ]
  },
  "thickenMoss": {

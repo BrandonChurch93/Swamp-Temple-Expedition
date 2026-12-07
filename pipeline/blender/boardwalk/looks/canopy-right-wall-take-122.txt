@@ -1,0 +1,59 @@
+Take 122 of the boardwalk's bake: the crowns of the canopy's right wall, left out where the landing's test view sees them
+Written Dec 6, 2026, 10:11 PM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture.
+Nothing here is called finished: his eye judges.
+
+WHY
+In the frame of landing.test (the layout's camera of the landing's picture S01) on my head ff82008f, beside S01, unmarked,
+at the film tier (1360x765): flat pale hard-edged slabs stand in rows in the fog at the frame's upper right, between the
+far right trunk and the near right trunk. The frame before take 121 and the one after it have them alike. S01 has trunks,
+hanging moss and warm fog there, and no leaf mass.
+
+MEASURED (by code, before the take; every triangle's middle of the laid public/models/boardwalk/canopy.glb through that
+camera; no picture opened or marked)
+- The file as laid by take 116 (51,238 triangles, 3,104,376 bytes, sha256 e5aff8a4026824f166480ca98a2b2bbeaab01c971e41164e35d5f5811e6a55c2)
+  holds 630 pieces: 621 closed ones (crowns) and 9 open ones (the sheets and what cuts left).
+- The landing's camera has 151 of them in its frame: 142 crowns and 9 sheets. The crowns of the right wall (x 24.8 to 32.4,
+  80 triangles each) run from 33.2 m off to 68 m off, between 0.72 and 1.0 across the frame and from its top down to 0.30
+  of its height. The 24 nearest of them, 33.2 to 49.8 m off at their nearest triangle, lie between 0.82 and 1.0 across;
+  the slabs seen in the frame are these (the gap between the two trunks lies at about 0.92 to 0.96 across).
+- Farther than 50 m the frame shows no slab: the fog has them (seen at 0.72 to 0.82 across, where crowns stand 52 to 68 m
+  off before the bright fog and none is seen).
+- The right wall's sheet behind them (one open piece of 2,036 triangles, x 28.4 to 29.6, z -8.2 to 77.0) stays.
+- The walker's way of the landing, the boardwalk and the crossing runs at x -0.6 to 3.4 (the path points of
+  world/layout.json): the crowns left out stand 21 m and more to its side.
+
+WHAT
+Take 116's step (thin_far_wall.py beside the bake's script; no Blender, no bpy), its code unchanged, with one more view
+named in thinFarWall.views of shapes.json: landing.test, nearer than 50.0 m (the crossing's own number). Each closed crown
+of which the landing's camera sees a triangle in its frame nearer than 50 m is left out whole. The sheets and every other
+crown stay; no point that stays is changed. Nothing of world/layout.json moves; no sheet is made; no line of the page's
+code changes.
+
+RUN (9:57 PM MT, on the file as laid at ff82008f, with the config and the layout of that tree), the step's own line:
+THIN crownsSeenNearByView gate.test 0, crossing.test 0, landing.test 24; crownsLeftOut 24; theirTriangles 1,920;
+piecesBefore 630; openPiecesLeft 9; trianglesBefore 51,238; trianglesNow 49,318; points 48,621; bytes 3,020,280;
+leftOutFrom 24.76 -0.25 13.66; leftOutTo 32.17 12.63 36.63.
+sha256 of the file written: 7a9a5504727347dc21e548b5322300a664d8effd058b74bc8c5f60f3438759a6.
+The step run again on a file it has thinned leaves out nothing for the gate's and the crossing's views (0 and 0 above).
+After it, by the same measure: the landing's camera has 118 crowns in its frame, the nearest 50.6 m off; the camera of
+boardwalk.look has the same 13 crowns as before (50.0 m off and more, at the two edges of its frame); the cameras of
+crossing.test and gate.test have none.
+
+LAID
+public/models/boardwalk/canopy.glb on agent/scenes-near-logrun with the triangles and bytes of its row of models.json, in
+the place of the file laid before. The bake's whole canopy is not laid.
+
+SEEN (frames with the file laid, the film tier, 1360x765, unmarked; 10:09 PM MT)
+- landing.test, the frame before beside the new one: the slabs are gone; pale fog stands between the two trunks at the
+  upper right. Nothing else of the frame changes: the boards, the posts, the trunks, the moss of take 121 and the patch of
+  sun on the boards are as before. MEASURED on the two frames: 0.0208 of the frame differs by more than 8 of 255.
+- boardwalk.look and crossing.test: MEASURED on the frames before and after: no pixel differs by more than 8 of 255
+  (32 and 44 pixels of 1,040,400 differ at all, by 6 and 8 at most). The light does not change there.
+- landing.test beside S01: Kept. Still differs, plainly: S01 is warm gold with the low sun behind many thin grey trunks in
+  bright fog; ours is cold and grey, with two great red-brown trunks close before the camera and dark water. S01 has the
+  boat's bow, its rope and the lit lantern at the frame's foot; ours has none of them in the frame (the boat lies under the
+  frame's foot: ask s). Where the slabs were ours is now pale empty fog; S01 has trunks and moss there.
+
+UNKNOWN
+How the right wall reads from the walker's other places (he passes the gap 21 m and more to his right, in fog): the rule
+judges the judged cameras. Out again by one commit on each branch.
