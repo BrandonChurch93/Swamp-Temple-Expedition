@@ -2052,9 +2052,9 @@
    "materials": [
     "round-door-stone"
    ],
-   "triangles": 9856,
-   "bytes": 627352,
-   "sha256": "5e6207e5143ad6302ff6161dc2c24cec3b97027779636357e2394044bdb6d2e6"
+   "triangles": 11648,
+   "bytes": 738904,
+   "sha256": "f7d0026971f01e3272833596984eec06be51720979e0797173c23745b871afab"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2190,7 +2190,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 321748,
+ "triangles": 323540,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2476,8 +2476,8 @@
    "keyways": 4,
    "notches": 4,
    "sides": 224,
-   "triangles": 9856,
-   "volumeM3": 1.1925,
+   "triangles": 11648,
+   "volumeM3": 1.3425,
    "fullCylinderM3": 1.5928
   },
   "doorCorners": {
