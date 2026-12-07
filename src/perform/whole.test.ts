@@ -2173,8 +2173,8 @@ describe('the first whole take', () => {
     expect(faults[1][0]).toContain('he does not look it in the eyes');
   });
 
-  it('stands back from the spider for the lantern\'s act, beside the picture of the spider (the deputy\'s note n3049 of Dec 7, 2026): at the last tick of each rear that ends in its shrinking from the light its span takes no more of his frame\'s width than from where its strike just reaches, and neither of his hands stands in his frame; at the first of them its span is as wide as in the picture', () => {
-    for (const rear of view.fight.rears.filter((r) => r.shrank)) console.info(`the whole take: the rear before the lantern from tick ${rear.tick}: at its last tick its span takes ${rear.wide.toFixed(2)} of his frame's width; his hands stand at ${rear.hands.map((hand) => `x ${hand.x.toFixed(2)}, y ${hand.y.toFixed(2)}`).join(' and ')} of his frame (1 is the edge).`);
+  it('stands back from the spider for the lantern\'s act, beside the picture of the spider (the deputy\'s note n3049 of Dec 7, 2026): at the last tick of each rear that ends in its shrinking from the light it takes no more of his frame\'s width than from where its strike just reaches, and neither of his hands stands in his frame; at the first of them it is as wide as the picture has it', () => {
+    for (const rear of view.fight.rears.filter((r) => r.shrank)) console.info(`the whole take: the rear before the lantern from tick ${rear.tick}: at its last tick it takes ${rear.wide.toFixed(2)} of his frame's width as it is drawn; his hands stand at ${rear.hands.map((hand) => `x ${hand.x.toFixed(2)}, y ${hand.y.toFixed(2)}`).join(' and ')} of his frame (1 is the edge).`);
     expect(fightStandFaults(world, view.fight)).toEqual([]);
   });
 

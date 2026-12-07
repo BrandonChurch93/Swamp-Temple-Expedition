@@ -26,7 +26,7 @@ import type { HandsSlot } from '../hands/slot.ts';
 import { apart, clearOf, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
 import { buildOf } from './numbers.ts';
 import type { PassRow } from './numbers.ts';
-import { STRIKE, carvedHeads, picturedFarM, spiderEyes, viewOf } from './view.ts';
+import { STRIKE, carvedHeads, picturedStandM, spiderEyes, viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
 
 /** What became of the whole take: how many acts of the route were played, and, where it ended early, at which act and why. */
@@ -3005,19 +3005,17 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
 }
 
 /**
- * How far before the spider's place he stands as it rears, seen from above, so that its span reads in his frame
- * as it does in the picture of the spider (the deputy's note n3049 of Dec 7, 2026: "the spider is too near to
- * read; stand back so its span reads as in `S08`"): as far as that picture's camera stands before the spider's
- * place (world/layout.json, the camera of the spider's area whose picture is the first of
- * `creatures.spider.pictures`, by `keys`), times what that camera's width of view is of his own
- * (`formats.captureFovDegrees`); and no further than the light of the lantern, held as `fightLight` holds it,
- * reaches the reared body from (`creatures.spider.build.lightReachM` and the body's ball), a body's width
- * (`walk.bodyWidthM`) kept in hand. Null where the layout has no such camera.
+ * How far before the spider's body he stands as it rears, seen from above, so that it is as wide in his frame as
+ * in the picture of the spider (the deputy's note n3049 of Dec 7, 2026: "the spider is too near to read; stand
+ * back so its span reads as in `S08`"): `picturedStandM` (src/perform/view.ts), from that picture's camera in
+ * world/layout.json and from the spider as it is drawn reared; and no further than the light of the lantern, held
+ * as `fightLight` holds it, reaches the reared body from (`creatures.spider.build.lightReachM` and the body's
+ * ball), a body's width (`walk.bodyWidthM`) kept in hand. Null where the layout has no such camera.
  */
 function fightFarM(p: Performer): number | null {
   const n = spiderNumbers(p.world);
   const config = p.world.sources.config as unknown as { walk: { eyeHeightM: number; bodyWidthM: number } };
-  const asPictured = picturedFarM(p.world);
+  const asPictured = picturedStandM(p.world);
   if (asPictured === null) return null;
   // The light: from where the lantern hangs as he holds it, to the middle of the body as it stands reared at its place.
   const reared = standing(p.world, REAR, 0, { p: n.fight, yawDeg: n.upHallDeg }, n.travelM);
