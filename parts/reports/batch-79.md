@@ -207,7 +207,7 @@ run 6,041 MB. `/tmp`: no `sound-test-*` folder older than 30 minutes lay there b
 Kept logs: `out/work/kept-runs/b79-743bb17/run`.
 
 `origin/main` moved under the batch, from `4d81e8ca` to `c85c29e7`: the lead merged batch 78 (`819d1264`)
-at 12:57 AM MT with its own commit of addendum 016, Part B (`9bfae47d`: three texts of
+at 12:59 AM MT with its own commit of addendum 016, Part B (`9bfae47d`: three texts of
 `config/showcase.json`, 3 lines in and 3 out, in `settled`, id `layout`, and `world.stillOpenNote`), and
 `kit/CLOCK.json` and `kit/PROGRESS.md` moved (`git diff --stat`). It was merged after the lines (`4002dc9d`,
 1:36 AM MT); git merged `config/showcase.json` by itself, perform's two keys and the lead's three texts side by
