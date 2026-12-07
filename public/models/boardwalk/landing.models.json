@@ -33,7 +33,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38604
+   "bytes": 38600
   },
   {
    "part": "landing.dock-post-centre-far",
@@ -43,7 +43,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38628
+   "bytes": 38624
   },
   {
    "part": "landing.dock-post-far-left",
@@ -53,7 +53,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38608
+   "bytes": 38616
   },
   {
    "part": "landing.dock-post-far-right",
@@ -63,7 +63,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38616
+   "bytes": 38620
   },
   {
    "part": "landing.dock-post-leaning-left",
