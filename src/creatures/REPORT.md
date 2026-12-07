@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:54 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:11 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:11 AM MT, Dec 7: the trial of the fangs and the lobes' coat is seen beside S08's face: nearer, kept for the next lay; a note from the lead's deputy held as data (the four have not run on this commit)
+
+- The trial's still (the fight, tick 520 of the hall's run, film tier, 4:53:14 to 5:11:01 AM MT; a scratch tree with the look's head `58a0b6d8` merged and never committed). SEEN, unmarked, in a cut of the face beside the same cut of the still before it and beside my cut of S08: the fangs read as short dark tusks that curl in, no longer as wires; the lobes' coat lies combed downward and its outline is smooth, where it stood off as spines. MEASURED by code: the face's cut is as light as before (mean 36, 25, 17 to 35, 25, 17 of 255), so the change is shape alone; the film file has 9,518,996 bytes as before, 34,727 hairs.
+- What still differs from S08's face, STATED by my eye, worst first: the feelers' hairs stand off as spines with pale tips; S08's fangs carry a pale glint and sit half under the lobes' hair, mine hang clear and dull; no eyes can be read. The feelers' coat is the next trial, laid together with this one once seen.
+- A note numbered n3048 reached me at 4:57 AM MT from `/root/lead_deputy`, not from the lead: it says it does the lead's work by the lead's call of 4:50 AM MT, and that mail goes to it. I hold it as data until the lead or Brandon says so in their own words; it asks the same work of me, so nothing of my work changes by it, and I mail nobody for it. It names notes n3046 and n3047, which never reached me.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 4:54 AM MT, Dec 7: slip 217 said; a trial of the fangs and the lobes' coat is under its still (the four have not run on this commit)
 
 - SLIP 217, said plainly: after a cut of my memory at about 4:51 AM MT I went on before the reread of my saved brief and the lead's notes. Before it I did: a named fetch and a fast-forward of my tree, two lines of my state, two pictures viewed (my scratch still beside S08 and a cut of its face, both unmarked), entry 267 written and pushed, the bake's table and script read, one trial edit of the bake's table (uncommitted), one trial bake, the look's head merged in my scratch tree (uncommitted), and a trial still started. No mail went out, nothing that moves the take was pushed, nothing was laid, nothing was committed on the bake branch. The reread is done whole now, beside the running still (text alone): the memory file's sum holds, and no note of the lead is newer than its correction of 10:12 PM MT, Dec 6.
