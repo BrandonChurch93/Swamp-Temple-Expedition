@@ -161,7 +161,9 @@ here, 1,919 s in batch 76. No test went red by a time limit and none was run twi
 and `kit/PROGRESS.md` alone (`git diff --stat`). It was merged after the lines (`5fcbe21c`); the thirteen
 test files that read those two files ran again on the merge, 13 of 13 files and 256 of 256 tests green. The
 four have not run on the merge or on this report's commit; over the lines' commit lie the two kit files and
-this report alone.
+this report alone. Before the push `main` moved once more, to `7b0db094`, in `kit/PROGRESS.md` alone (`git
+diff --stat c6e97491 7b0db094`); it was merged too (`49212608`), and the thirteen files ran again: 13 of 13
+files, 256 of 256 tests.
 
 The page tests in this run on this machine: `tests/hands/page.test.mjs` (the hands' `ac99320e` under
 `1a256890`; among the others, two workers) 3 tests of 3, the file in 158 s; "are taken and put away in the
