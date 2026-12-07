@@ -1,5 +1,5 @@
-// The light deep in a hollow (src/world/surfaces.ts, `surfaces.hollowMirror01` and `surfaces.hollowSoft01` of the look
-// file): where a built model's own mask says a face lies deep in a hollow (blue 0: an eye socket, a mouth, the gap
+// The light deep in a hollow (src/world/surfaces.ts, `surfaces.hollowMirror01`, `surfaces.hollowSoft01` and
+// `surfaces.hollowDeep01` of the look file): where a built model's own mask says a face lies deep in a hollow (blue 0: an eye socket, a mouth, the gap
 // under a root), the face mirrors next to nothing toward the eye and takes less of the room's soft light; an open
 // face (blue 1, or no mask) keeps all of both.
 import { readFileSync } from 'node:fs';
@@ -26,7 +26,11 @@ describe('the light deep in a hollow', () => {
     const s = look.surfaces;
     expect(s.hollowMirror01).toBe(lookFile.surfaces.hollowMirror01);
     expect(s.hollowSoft01).toBe(lookFile.surfaces.hollowSoft01);
-    for (const key of ['hollowMirror01', 'hollowSoft01']) expect(lookFile.surfaces[`${key}Note`], key).toContain('The build\'s starting number');
+    expect(s.hollowDeep01).toBe(lookFile.surfaces.hollowDeep01);
+    for (const key of ['hollowMirror01', 'hollowSoft01', 'hollowDeep01']) expect(lookFile.surfaces[`${key}Note`], key).toContain('The build\'s starting number');
+    // A face half in shade is no hollow: the shares hold on the deep part of the mask alone.
+    expect(s.hollowDeep01).toBeGreaterThan(0);
+    expect(s.hollowDeep01).toBeLessThanOrEqual(0.5);
     // A socket that glints reads as a grey face: next to nothing of the mirrored light is left.
     expect(s.hollowMirror01).toBeLessThan(0.25);
     // The soft light goes down, not out: a hollow is dark, not a hole cut in the picture.
@@ -45,22 +49,36 @@ describe('the light deep in a hollow', () => {
       expect(bent(key, 0), key).not.toThrow();
       expect(bent(key, 1), key).not.toThrow();
     }
+    // The edge of the hollow is a share over 0: at 0 no face would lie in a hollow and the line would divide by nothing.
+    expect(bent('hollowDeep01', undefined)).toThrow(/hollowDeep01/);
+    expect(bent('hollowDeep01', 0)).toThrow(/hollowDeep01/);
+    expect(bent('hollowDeep01', -0.1)).toThrow(/hollowDeep01/);
+    expect(bent('hollowDeep01', 1.1)).toThrow(/hollowDeep01/);
+    expect(bent('hollowDeep01', 1)).not.toThrow();
   });
 
   it('keeps all of the light on an open face and the share alone deep in the hollow, evenly between: the shader\'s line in numbers', () => {
-    for (const keep of [look.surfaces.hollowMirror01, look.surfaces.hollowSoft01, 0, 1]) {
-      expect(hollowKeep(1, keep)).toBe(1);
-      expect(hollowKeep(0, keep)).toBe(keep);
-      let before = hollowKeep(0, keep);
-      for (let i = 1; i <= 10; i++) {
-        const now = hollowKeep(i / 10, keep);
-        expect(now).toBeGreaterThanOrEqual(before);
-        expect(now).toBeCloseTo(keep + (1 - keep) * (i / 10), 12);
-        before = now;
+    for (const deep of [look.surfaces.hollowDeep01, 1]) {
+      for (const keep of [look.surfaces.hollowMirror01, look.surfaces.hollowSoft01, 0, 1]) {
+        expect(hollowKeep(1, keep, deep)).toBe(1);
+        expect(hollowKeep(0, keep, deep)).toBe(keep);
+        let before = hollowKeep(0, keep, deep);
+        for (let i = 1; i <= 20; i++) {
+          const open = i / 20;
+          const now = hollowKeep(open, keep, deep);
+          expect(now).toBeGreaterThanOrEqual(before);
+          const t = Math.min(open / deep, 1);
+          expect(now).toBeCloseTo(keep + (1 - keep) * t * t * (3 - 2 * t), 12);
+          // From the edge of the hollow up the face is open: all of its light.
+          if (open >= deep) expect(now).toBe(1);
+          before = now;
+        }
+        // Halfway into the hollow half of what the share takes is back.
+        expect(hollowKeep(deep / 2, keep, deep)).toBeCloseTo((1 + keep) / 2, 12);
+        // The mask is a share: a number outside counts as the nearer end.
+        expect(hollowKeep(-0.5, keep, deep)).toBe(keep);
+        expect(hollowKeep(1.5, keep, deep)).toBe(1);
       }
-      // The mask is a share: a number outside counts as the nearer end.
-      expect(hollowKeep(-0.5, keep)).toBe(keep);
-      expect(hollowKeep(1.5, keep)).toBe(1);
     }
   });
 
@@ -72,9 +90,9 @@ describe('the light deep in a hollow', () => {
     };
     for (const name of names) {
       const shader = compile(surfaceMaterial(name, look, facts, 'attribute'));
-      expect((shader.uniforms.uSfHollow.value as THREE.Vector2).toArray(), name).toEqual([look.surfaces.hollowMirror01, look.surfaces.hollowSoft01]);
+      expect((shader.uniforms.uSfHollow.value as THREE.Vector3).toArray(), name).toEqual([look.surfaces.hollowMirror01, look.surfaces.hollowSoft01, look.surfaces.hollowDeep01]);
       const f = shader.fragmentShader;
-      expect(f.split('uniform vec2 uSfHollow;'), name).toHaveLength(2);
+      expect(f.split('uniform vec3 uSfHollow;'), name).toHaveLength(2);
       expect(f.split(hollowLines), name).toHaveLength(2);
       expect(f.split('float sfOpen = 1.0;'), name).toHaveLength(2);
       expect(f.split('sfOpen = clamp(sfMask.b, 0.0, 1.0);'), name).toHaveLength(2);
@@ -84,7 +102,7 @@ describe('the light deep in a hollow', () => {
       expect(f.indexOf(hollowLines), name).toBeGreaterThan(f.indexOf(coatMirrorLines));
       expect(f.indexOf(hollowLines), name).toBeLessThan(f.indexOf('#include <opaque_fragment>'));
     }
-    expect(hollowLines).toBe('\nif (sfOpen < 1.0) {\n  float sfHollowMirror = mix(uSfHollow.x, 1.0, sfOpen);\n  reflectedLight.directSpecular *= sfHollowMirror;\n  reflectedLight.indirectSpecular *= sfHollowMirror;\n  reflectedLight.indirectDiffuse *= mix(uSfHollow.y, 1.0, sfOpen);\n}\n');
+    expect(hollowLines).toBe('\nif (sfOpen < uSfHollow.z) {\n  float sfHollowOut = smoothstep(0.0, uSfHollow.z, sfOpen);\n  float sfHollowMirror = mix(uSfHollow.x, 1.0, sfHollowOut);\n  reflectedLight.directSpecular *= sfHollowMirror;\n  reflectedLight.indirectSpecular *= sfHollowMirror;\n  reflectedLight.indirectDiffuse *= mix(uSfHollow.y, 1.0, sfHollowOut);\n}\n');
     // A flame or a shaft that looks straight into a hollow still lights its colour.
     expect(hollowLines).not.toContain('reflectedLight.directDiffuse');
   });

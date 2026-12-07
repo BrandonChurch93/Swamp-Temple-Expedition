@@ -117,7 +117,7 @@ export interface LookNumbers {
   standIn: { albedo01: number; roughness01: number };
   surfaces: {
     rimGain: number; rimPower: number; rimAir01: number; rimWrap: number; mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; lichenUp: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossSoft: number; mossBreak: number; mossThin01: number; mossMask01: number; lichenFarShare01: number; lichenClusterM: number; lichenCluster01: number;
-    wetBandM: number; wetDarken01: number; wetRoughness01: number; /** `wetSunMirror01`: what a wet, glossy surface mirrors of the sun, as a share of what it would mirror dry at that gloss: 1 leaves it whole, as before the key stood. */ wetSunMirror01: number; hollowDarken01: number; /** `hollowMirror01`, `hollowSoft01`: what a surface keeps deep in a hollow (the mask's blue 0) of the light it mirrors toward the eye, and of the soft light on its colour: 1 leaves each whole, as before the keys stood. */ hollowMirror01: number; hollowSoft01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
+    wetBandM: number; wetDarken01: number; wetRoughness01: number; /** `wetSunMirror01`: what a wet, glossy surface mirrors of the sun, as a share of what it would mirror dry at that gloss: 1 leaves it whole, as before the key stood. */ wetSunMirror01: number; hollowDarken01: number; /** `hollowMirror01`, `hollowSoft01`: what a surface keeps deep in a hollow (the mask's blue 0) of the light it mirrors toward the eye, and of the soft light on its colour: 1 leaves each whole, as before the keys stood. */ hollowMirror01: number; hollowSoft01: number; /** `hollowDeep01`: the mask's blue under which a face lies in a hollow for those two shares: at 0 they hold whole, from this number up the face is open and keeps all of its light. Over 0, at most 1. */ hollowDeep01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
     /** The sheets a maker lays beside a unit's models (./maps.ts). */
     sheets: { alphaCut01: number; anisotropy: number };
     /** `lanternThroughByName`: the share of the carried light on the far face of a surface that comes through its thin parts, by the surface's name; a surface without a row lets none through. It stands in for a thinness value at each point until the hands' file carries one. */
@@ -245,6 +245,13 @@ function least0(r: Reader, key: string): number {
 function share01(r: Reader, key: string): number {
   const n = r.number(key);
   if (!(n >= 0 && n <= 1)) throw new Error(`\`${key}\` of the look file is ${n}: a share is 0 to 1.`);
+  return n;
+}
+
+/** A share of the look file that is an edge too: over 0 and at most 1, or a loud failure. */
+function shareOver0(r: Reader, key: string): number {
+  const n = r.number(key);
+  if (!(n > 0 && n <= 1)) throw new Error(`\`${key}\` of the look file is ${n}: this share is over 0 and at most 1.`);
   return n;
 }
 
@@ -562,7 +569,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       mossColour: surfaces.triple('mossColour'), lichenColour: surfaces.triple('lichenColour'), mossPatchM: surfaces.number('mossPatchM'), lichenM: surfaces.number('lichenM'), lichenUp: surfaces.number('lichenUp'),
       rimGain: surfaces.number('rimGain'), rimPower: surfaces.number('rimPower'), rimAir01: surfaces.number('rimAir01'), rimWrap: surfaces.number('rimWrap'),
       fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossSoft: surfaces.number('mossSoft'), mossBreak: surfaces.number('mossBreak'), mossThin01: surfaces.number('mossThin01'), mossMask01: surfaces.number('mossMask01'), lichenFarShare01: surfaces.number('lichenFarShare01'), lichenClusterM: surfaces.number('lichenClusterM'), lichenCluster01: surfaces.number('lichenCluster01'),
-      wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), wetSunMirror01: share01(surfaces, 'wetSunMirror01'), hollowDarken01: surfaces.number('hollowDarken01'), hollowMirror01: share01(surfaces, 'hollowMirror01'), hollowSoft01: share01(surfaces, 'hollowSoft01'),
+      wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), wetSunMirror01: share01(surfaces, 'wetSunMirror01'), hollowDarken01: surfaces.number('hollowDarken01'), hollowMirror01: share01(surfaces, 'hollowMirror01'), hollowSoft01: share01(surfaces, 'hollowSoft01'), hollowDeep01: shareOver0(surfaces, 'hollowDeep01'),
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
       sheets: { alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
       lanternThroughByName: Object.fromEntries(lampThrough.names().map((name) => [name, shareOf(lampThrough.child(name), 'share01')])),

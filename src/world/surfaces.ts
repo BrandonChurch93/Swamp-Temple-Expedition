@@ -641,7 +641,7 @@ uniform vec4 uSfRim;
 uniform float uSfLampThrough;
 uniform vec2 uSfCoat;
 uniform float uSfCoatMirror;
-uniform vec2 uSfHollow;
+uniform vec3 uSfHollow;
 uniform float uSfRimCone;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
@@ -1116,13 +1116,16 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0) {
 // little of the room's soft light finds its way in: the mask's blue darkens the colour (hollowDarken01, above), and
 // by these lines the mirrored light the lights have laid, the direct and the soft alike, keeps only `hollowMirror01`
 // of itself there, and the soft light on the colour `hollowSoft01`. An open face (blue 1, or no mask) keeps all of
-// both. hollowKeep below is the same line.
+// both, and so does every face whose blue stands at `hollowDeep01` or over it: a face half in shade is no hollow (at the
+// gate the two shares, laid on every blue under 1, took the tiers away from the approved picture: MEASURED 7:46 PM MT,
+// Dec 6, 2026). Between 0 and that number the shares ease out. hollowKeep below is the same line.
 const HOLLOW = /* glsl */ `
-if (sfOpen < 1.0) {
-  float sfHollowMirror = mix(uSfHollow.x, 1.0, sfOpen);
+if (sfOpen < uSfHollow.z) {
+  float sfHollowOut = smoothstep(0.0, uSfHollow.z, sfOpen);
+  float sfHollowMirror = mix(uSfHollow.x, 1.0, sfHollowOut);
   reflectedLight.directSpecular *= sfHollowMirror;
   reflectedLight.indirectSpecular *= sfHollowMirror;
-  reflectedLight.indirectDiffuse *= mix(uSfHollow.y, 1.0, sfOpen);
+  reflectedLight.indirectDiffuse *= mix(uSfHollow.y, 1.0, sfHollowOut);
 }
 `;
 /** The lines of the shader that shut the glance and the soft light out of a hollow. */
@@ -1131,11 +1134,12 @@ export const hollowLines: string = HOLLOW;
 /**
  * What a light on a point is multiplied by in a hollow: the shader's own line in numbers. `open` is the mask's blue
  * there (1 open, 0 deep in a hollow), `keep01` the look file's share (`surfaces.hollowMirror01` for the mirrored
- * light, `surfaces.hollowSoft01` for the soft light).
+ * light, `surfaces.hollowSoft01` for the soft light), `deep01` the blue from which the face is open
+ * (`surfaces.hollowDeep01`).
  */
-export function hollowKeep(open: number, keep01: number): number {
-  const o = Math.min(Math.max(open, 0), 1);
-  return keep01 + (1 - keep01) * o;
+export function hollowKeep(open: number, keep01: number, deep01: number): number {
+  const t = Math.min(Math.max(open / deep01, 0), 1);
+  return keep01 + (1 - keep01) * t * t * (3 - 2 * t);
 }
 
 const RIM_CONE = /* glsl */ `
@@ -1563,7 +1567,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfLampThrough: { value: lampThroughOf(look, name) },
     uSfCoat: { value: new THREE.Vector2(coatOf(look, name)?.sheen ?? 0, coatOf(look, name)?.soft01 ?? 0) },
     uSfCoatMirror: { value: coatMirrorOf(look, name)?.mirror01 ?? 1 },
-    uSfHollow: { value: new THREE.Vector2(s.hollowMirror01, s.hollowSoft01) },
+    uSfHollow: { value: new THREE.Vector3(s.hollowMirror01, s.hollowSoft01, s.hollowDeep01) },
     uSfRimCone: { value: rimConeOf(look, name)?.cone01 ?? 0 },
   };
   const soft = facts.soft ?? [];
