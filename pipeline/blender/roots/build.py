@@ -476,7 +476,7 @@ def knot_for(rng):
     K = SH['roots']['knots']
     return {'cords': rng.choice(K['cords']), 'cord01': rng.uniform(*K['cord01']), 'turnsPerM': rng.uniform(*K['turnsPerM']) * rng.choice((-1, 1)), 'phase': rng.uniform(0, 2 * math.pi), 'lump01': K['lump01'], 'lumpM': K['lumpM'], 'fromSides': K['fromSides'], 'least01': K['least01']}
 
-def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None, flat=None, bark=None):
+def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None, flat=None, bark=None, shade=None):
     """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`).
     With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy.
     With `flat` the ring is pressed against what the root lies on: thinner the way `off` looks (off the stone), wider across, its underside where a round root's was.
@@ -488,7 +488,9 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
     bark.ridgeM each, a furrow of bark.furrow01 of a plate's pitch and bark.deep01 of the radius deep, closing in places where two plates run into one; each furrow
     wanders round the root by its own noise; each plate stands off in steps along its length (bark.plate01, bark.plateM, bark.plateSteps, bark.plateGain: it flakes); burls stand
     out where a noise of the place passes bark.burlFrom. No number is drawn for it: a root's bark follows from where it starts. A smaller set lays longer steps and
-    two points to a plate. A call without it is made as before."""
+    two points to a plate. A call without it is made as before.
+    With `shade` (the hall's take 55) each corner's third mask (how open the skin lies) is what shade(p, out, bw, kc) gives for the ring's middle, the corner's way out of it,
+    its bark's share of the radius and its place between two cords (None where the root has no cords); the tip takes its last ring's mean. A call without it is made as before."""
     V, F, UV, C, along = [], [], [], [], 0.0
     T = SH['roots'].get('tone') if tone else None
     if T:
@@ -531,9 +533,10 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
             if i and (pu - d * pu.dot(d)).length > 1e-6: u = (pu - d * pu.dot(d)).normalized(); v = d.cross(u)
             pu = u
         if i: along += (p - Vector(pts[i - 1])).length
-        if not lies: C += [masks_at(p)] * sides
+        if not lies and not shade: C += [masks_at(p)] * sides
+        if shade: mk = masks_at(p)
         for k in range(sides):
-            t = 2 * math.pi * k / sides; bw = 1.0
+            t = 2 * math.pi * k / sides; bw = 1.0; kc = None
             if BK:                                                                                 # take 38: plates between wandering furrows
                 bj, bm = divmod(k, per); pitch = 2 * math.pi / bn
                 w0 = noise.noise(Vector((bph + bj * 7.31, along / BK['wanderScaleM'], 0.0))) * BK['wander01']; w1 = noise.noise(Vector((bph + ((bj + 1) % bn) * 7.31, along / BK['wanderScaleM'], 0.0))) * BK['wander01']
@@ -549,6 +552,7 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
                 kph = knot['cords'] * t + knot['phase'] + 2 * math.pi * knot['turnsPerM'] * along; kc = math.cos(kph)
                 if knot.get('crease01'): kc = lerp(kc, 2 * abs(math.cos(kph / 2)) ** knot['creasePower'] - 1, knot['crease01'])   # take 49: between two cords the ring falls to a sharp crease (a cusp) where a cosine made a round trough: a bundle of cords, not a fluted pipe
                 rr *= max(knot['least01'], 1 + knot['cord01'] * kc + knot['lump01'] * noise.noise(Vector((w.x + knot['phase'], w.y, w.z))))
+            if shade: C.append((mk[0], mk[1], shade(p, out, bw, kc)))                              # the hall's take 55: the root shades itself
             if flat:                                                                               # the gate's take 12: a stout root lies pressed on the stone, broader than it is high
                 nf = flat['off'] - d * flat['off'].dot(d)
                 if nf.length > 1e-6:
@@ -557,9 +561,9 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
     for i in range(len(pts) - 1):
         for k in range(sides):
             a, b = i * sides + k, i * sides + (k + 1) % sides; F.append([a, b, b + sides, a + sides])
-    V.append(tuple(pts[-1])); UV.append((0.5, along / tile)); C.append(masks_at(Vector(pts[-1]))); tip = len(V) - 1; last = (len(pts) - 1) * sides
+    V.append(tuple(pts[-1])); UV.append((0.5, along / tile)); C.append(masks_at(Vector(pts[-1])) if not shade else (*masks_at(Vector(pts[-1]))[:2], sum(c[2] for c in C[-sides:]) / sides)); tip = len(V) - 1; last = (len(pts) - 1) * sides
     F += [[last + (k + 1) % sides, last + k, tip] for k in range(sides)]
-    if both: V.append(tuple(pts[0])); UV.append((0.5, 0.0)); C.append(masks_at(Vector(pts[0]))); F += [[k, (k + 1) % sides, len(V) - 1] for k in range(sides)]
+    if both: V.append(tuple(pts[0])); UV.append((0.5, 0.0)); C.append(masks_at(Vector(pts[0])) if not shade else (*masks_at(Vector(pts[0]))[:2], sum(c[2] for c in C[:sides]) / sides)); F += [[k, (k + 1) % sides, len(V) - 1] for k in range(sides)]
     sh.add(V, F, UV, C)
 
 def hung(s):
@@ -690,8 +694,29 @@ def build_wall_strands():
                     t = j / k; r = rf * lerp(1.0, P['tip01'], t); lie = face + inward * (r + P['clearM'])
                     fp.append([lerp(q[0], lie, min(1.0, t / P['reach01'])), q[1] - drop * t * t + noise.noise(Vector((sv, t * L / P['bendScaleM'], 3.3))) * P['bendM'] * t, q[2] + side * L * t]); fr.append(r)
                 if lo[2] + g < fp[-1][2] < hi[2] - g and not any(b0[0] - g < f[0] < b1[0] + g and b0[1] - g < f[1] < b1[1] + g and b0[2] - g < f[2] < b1[2] + g for f in fp for b0, b1 in keep_off):
-                    tube(sh, fp, fr, max(4, sides_for(max(fr))), SH['roots']['tileM']); facts['fingers'] = facts.get('fingers', 0) + 1
+                    tube(sh, fp, fr, max(4, sides_for(max(fr))), SH['roots']['tileM'], shade=shade_of(foot)); facts['fingers'] = facts.get('fingers', 0) + 1
                 y -= rng_g.uniform(*P['everyM'])
+        SD = W.get('shade'); LP = [Vector(next(f['p'] for f in AREA['fires'] if f['name'] == nm)) for nm in SD['lightFrom']] if SD else None; FD = (SH['roots'].get('heavyBark') or {}).get('deep01')
+        def shade_of(foot, comps=(), own=None):
+            """The hall's take 55 (the deputy's note n3062: the hanging roots at the left are flat brown sheets): how open each corner of a strand lies, for the look's third mask
+            (it darkens a skin that is shut in and takes the glance and the soft light off it). A corner turned away from the hall's light (shade.lightFrom: fires of the layout, read by their
+            names; the way to each counts by one over the square of how far it is) is shut down to shade.least01, round the ring by the half of the cosine to the power shade.power; a furrow of the bark by
+            shade.furrow01; the crease between two cords by shade.crease01; a trunk's flank where a stem winds past it by shade.beside01 (from the cosine shade.besideFrom on);
+            a stem's side toward its trunk by shade.inner01. No number is drawn for it and no point moves. Without the shapes' key `shade`: None, and every file as before."""
+            if not SD: return None
+            def way(c, t_): a = c[0] + 2 * math.pi * c[1] * t_; return Vector((inward * abs(math.cos(a)), 0.0, math.sin(a)))
+            def f(p, out, bw, kc):
+                lw = Vector((0.0, 0.0, 0.0))
+                for lp in LP: lw += (lp - p).normalized() / max(1e-6, (lp - p).length_squared)
+                o = lerp(SD['least01'], 1.0, (0.5 + 0.5 * out.dot(lw.normalized())) ** SD['power']); t_ = max(0.0, min(1.0, (top - p.y) / (top - foot))) if top > foot else 0.0
+                if bw < 1 and FD: o *= 1 - SD['furrow01'] * min(1.0, (1 - bw) / FD)
+                if kc is not None and kc < 0: o *= 1 + SD['crease01'] * kc
+                for c in comps:
+                    s_ = out.dot(way(c, t_))
+                    if s_ > SD['besideFrom']: e_ = (s_ - SD['besideFrom']) / (1 - SD['besideFrom']); o *= 1 - SD['beside01'] * e_ * e_ * (3 - 2 * e_)
+                if own: o *= 1 - SD['inner01'] * max(0.0, -out.dot(way(own, t_)))
+                return max(0.0, min(1.0, o))
+            return f
         def strand(r0, sides, z, foot, flare=0.0, off=None):
             seedv = rng.uniform(0, 1000); off = rng.uniform(*G.get('offWallM', W['offWallM'])) if off is None else off; m = max(3, round((top - foot) / W['stepM'])); pts, radii = [], []
             for i in range(m + 1):
@@ -704,15 +729,16 @@ def build_wall_strands():
                 run = rng.uniform(*G.get('flareRunM', W['flareRunM'])); bend = rng.uniform(-0.6, 0.6); x, y, z = pts[-1]; k = max(2, round(run / W['stepM']))
                 for i in range(1, k + 1):
                     t = i / k; r = r0 * lerp(1.0, 0.3, t); pts.append([x + inward * run * t, foot + r, z + bend * run * t]); radii.append(r)
-            tube(sh, pts, radii, max(sides, sides_for(max(radii))) if flare else sides, SH['roots']['tileM'], knot=knot_for(rng_k) if flare else None, bark=SH['roots'].get('heavyBark') if flare and G.get('bark') else None); facts['strands'] += 1   # the hall's take 48: a thick strand of a group that says `bark` has its bark in its shape and ends in a point
+            comps = [(rng.uniform(*W['companionRadius01']), rng.uniform(0, 2 * math.pi), rng.uniform(*W['companionTurns']) * rng.choice((-1, 1))) for _c in range(rng.randint(*W['companions']))] if flare else []   # take 55: the stems' numbers, drawn before the trunk is made (the same draws in the same order; the trunk and its fingers draw from seeds of their own)
+            tube(sh, pts, radii, max(sides, sides_for(max(radii))) if flare else sides, SH['roots']['tileM'], knot=knot_for(rng_k) if flare else None, bark=SH['roots'].get('heavyBark') if flare and G.get('bark') else None, shade=shade_of(foot, comps=[c[1:] for c in comps])); facts['strands'] += 1   # the hall's take 48: a thick strand of a group that says `bark` has its bark in its shape and ends in a point
             if flare and P: fingers(pts, radii, m, foot)
             if flare:                                                                                              # a thick trunk is a few stems grown together: thinner ones wind round it
-                for _c in range(rng.randint(*W['companions'])):
-                    share = rng.uniform(*W['companionRadius01']); a0 = rng.uniform(0, 2 * math.pi); turns = rng.uniform(*W['companionTurns']) * rng.choice((-1, 1)); cp, cr = [], []
+                for share, a0, turns in comps:
+                    cp, cr = [], []
                     for i, q in enumerate(pts[:m + 1]):
                         a = a0 + 2 * math.pi * turns * i / m; rc = radii[i] * share; out = radii[i] + rc * 0.5
                         cp.append([q[0] + inward * abs(math.cos(a)) * out, max(q[1], foot + rc), q[2] + math.sin(a) * out]); cr.append(rc)
-                    tube(sh, cp, cr, max(4, sides_for(max(cr))), SH['roots']['tileM'], knot=knot_for(rng_k)); facts['strands'] += 1
+                    tube(sh, cp, cr, max(4, sides_for(max(cr))), SH['roots']['tileM'], knot=knot_for(rng_k), shade=shade_of(foot, own=(a0, turns))); facts['strands'] += 1
         if 'twist' in G:                                                                                           # strands that wind into one trunk and go to the floor as one
             n = rng.randint(*G['twist']); zc = s['centre'][2]; m = max(3, round((top - floor) / (W['stepM'] / 2)))
             for j in range(n):
@@ -721,7 +747,7 @@ def build_wall_strands():
                     t = i / m; y = top - (top - floor) * t; b = min(1.0, (top - y) / G['boundByM']); b = b * b * (3 - 2 * b); a = a0 + 2 * math.pi * G['turns'] * t
                     cx = face + inward * (G['boundM'] + r0); x = lerp(face + inward * (r0 + 0.02), cx + math.cos(a) * G['boundM'] * 0.7, b); z = lerp(zs, zc + math.sin(a) * G['boundM'], b)
                     pts.append([x, max(y, floor + r0), z]); radii.append(r0 * lerp(1.0, 1.25, t))
-                tube(sh, pts, radii, 4, SH['roots']['tileM']); facts['strands'] += 1
+                tube(sh, pts, radii, 4, SH['roots']['tileM'], shade=shade_of(floor)); facts['strands'] += 1
             continue
         holes = [v for v in VOIDS if v[0][2] < max(z0, z1) and v[1][2] > min(z0, z1)] if G.get('letThrough') else []
         if P: holes = holes + [b for b in keep_off if min(b[0][0], b[1][0]) < face + inward * P['keepOffDepthM'] and max(b[0][0], b[1][0]) > face - inward * P['keepOffDepthM'] and b[0][2] < max(z0, z1) and b[1][2] > min(z0, z1)]   # no thick root of such a group behind a pier or over a thing at the face
