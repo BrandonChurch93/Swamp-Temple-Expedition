@@ -249,3 +249,19 @@ had 605 MB. Free before the run 6,581 MB, after it 6,564 MB. `/tmp`: no `sound-t
 30 minutes lay there after the run. Kept logs: `out/work/kept-runs/b84-2716d78/run`; the raw logs are also
 on the branch `agent/tools-report`, in `batch84/`, and the red first laying's in `batch84-first/`.
 
+
+`main` moved while the lines ran, from `5c593165` to `d06b3b10`, by nine commits of `kit/CLOCK.json` and
+`kit/PROGRESS.md` alone (`864510f6`, `0a99c5f9`, `61d2572a`, `a1681d16`, `01f71d12`, `c7338efd`, `123c67e4`,
+`df90ffd7`, `d06b3b10`). Merged after the lines (`94cf8613`): against the batch's head it brings
+`kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 31 in, 19 out, and no other file. The thirteen test files
+that read those two files ran again on the merge: 13 of 13 files, 256 of 256 tests. The four have not run on
+the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 85 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid. As they stood at
+7:35 AM MT: the engine's `32a06cdd` (its line names it now; the deputy's note of 7:17 AM MT) and the hands'
+`e73b42c6`; perform's head only once it is green with the creatures' `fa981a99` (the deputy's note of
+7:03 AM MT).
