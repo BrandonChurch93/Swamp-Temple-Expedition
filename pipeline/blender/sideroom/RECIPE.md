@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 16,696 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 72,226 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 72,582 |
 | Bedroll | `bedroll.glb` | 2,500 |
-| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
+| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 3,486 |
 
-The triangles above are take 47's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 48's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -660,3 +660,18 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The skeleton is not touched in this take: the same bytes.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 12 files new, 13 the same bytes (MEASURED). 25 files. The full set 359,628 triangles and 17,660,676 bytes, the smaller set 42,611 triangles and 2,517,588 bytes.
+
+## Take 48 (Dec 7, 2026, 6:21 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `4cbbd52b`; the same command as take 1.
+- The page's still of take 47 held near beside S11, and the gap line of take 47 as it stands above. From the judged eye the man was seen from his side: his back a hump toward the eye, two thighs side on. S11's man shows his open breast to the eye. The same is said of that frame by another reader of the report's pictures (the mail of `lead_deputy` of Dec 7, 5:29 AM MT, read as another agent's words: `yours slumps sideways with one huge raised thigh`, `the journal has no thickness`); it agrees with my own frame.
+- `things.skeleton.turn` {deg 20, atM 0.36}, a new optional key of the bake's code: the whole man is turned by `deg` about the upright line that stands `atM` across from his middle at the wall's face (his right elbow), his front toward the passage. With `body.twistDeg` 50 his breast is turned 70 degrees from the wall's line toward the eye. Without the key he is as before. The lead's note n2700, point 3 (`the skeleton seated against the left wall with his legs toward -z`) still holds: he sits against the left wall, his legs run toward -z and toward the passage.
+- The legs (`joints.kneeR`, `ankleR`, `toeR`, `kneeL`, `ankleL`, `toeL`, `handL`): in the first working look both shins ended behind the raised slab, whose top stands 0.105 m over his seat, and no foot was seen. Both heels rest on the raised slab's corner now, the near leg nearly straight over the slab's edge, the far knee raised. He leaves his box by 0.713 m (take 47: 0.880 m; the allowance `units.sideroom.build.leavesM` 0.881 is not raised) and comes no nearer than 0.406 m to the walker's way, flat (MEASURED from the baked file and `world/layout.json`; the rule is 0.3 m).
+- The lantern (`lantern.lie`, a new optional key: along `z`, `lengthM` 0.31, `girth01` 1.3): it lies across the view on the box's floor, as S11's does, where it lay along the view and showed its end as two small drums. It leaves its box by 0.140 m toward the room, inside `proudM` 0.15 (MEASURED). Two lines read against each other here and are named in the report: the config's `proudNote` gives `proudM` for `a cushion of moss in a joint, a worn face`, and the lead's note n2700, point 3, says `What is drawn may leave its box`; I take the second, within the number of the first, and nearer than 0.534 m to the walker's way it does not come.
+- The hat (`hat.at01`, `hat.size` 1.15, a new optional key): larger, before his hip on the bedroll. Its crown stands 0.147 m over the bedroll's box, inside `proudM` (MEASURED). S11's hat is larger still.
+- The journal (`journal.thickM` 0.08, a rounder `pageProfile`, `journal.age`): two rounded blocks of pages over a cover, 0.048 m out of its box at the most, inside `proudM` (MEASURED); the paper is toned darker at the gutter, along the edges and in stains, the drawn faces a little darker than the paper round them. The drawings on the pages are the same.
+- The cans, the mug and the candle (`at` of each): by rays from S11's eye to the box of the tins, measured by code, the right jamb and the passage's south wall hide all of that box but its corner toward the cell; the opened can, the mug and the candle stand in that corner now. The fallen can lies as before. The jamb and the wall are the layout's; that S11 shows the tins freely is named in the report.
+- What the working looks in the modelling program show (never a frame of the page; lamp at the eye, which hides faults): the man is read front on, with ribs in the open jacket and two shin bones with feet on the slab. Still wrong there: the jacket's fronts stand off as stiff pointed boards, the trousers are one lumpy mass with no knee to be told, his left hand is lost in it, the skull is smaller than S11's and smooth, the lantern's glass is a plain ball and its frame thin.
+- Not touched: the walls, the floor, the webs, the fungi: the same bytes.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 5 files new, 20 the same bytes (MEASURED; the passage's south wall differed by its tangents alone and keeps take 47's bytes). 25 files. The full set 362,630 triangles and 17,788,972 bytes, the smaller set 42,683 triangles and 2,530,424 bytes.
