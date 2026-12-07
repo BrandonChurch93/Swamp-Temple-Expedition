@@ -2588,6 +2588,11 @@ none
 - Dec 6, 2026, 10:46 PM MT: removed from shared memory: 6 scratch folders of the page tests under `/dev/shm/lead-t`, 2966 MB freed; the tests make them again (addendum 004, rule 10).
 - Dec 6, 2026, 10:55 PM MT: compaction, the four-hundred-and-twentieth; picture check pass, 26 of 26 (10:49 PM). Read 10:49 PM in two capped parts; no new notice from Brandon, no blocked-turn notice.
 - Dec 6, 2026, 10:55 PM MT: mails 10:46 PM: `tools_builder` (mend into batch 78, the whole gate on its machine) and `engine_builder` (mend taken; one whole-world page at a time in every page test).
+- Dec 6, 2026, 11:01 PM MT: compaction, the four-hundred-and-twenty-first; picture check pass, 26 of 26 (10:59 PM). Read 10:59 PM in two capped parts; no new notice from Brandon, no blocked-turn notice.
+- Dec 6, 2026, 11:01 PM MT: mail 10:56 PM: `tools_builder` given the blob and sha256 of the trial's `config/showcase.json` (local `62b88874`, never pushed); batch 78 and its gate runs confirmed as it laid them out.
+- Dec 6, 2026, 11:01 PM MT: opened 10:46 PM: the side room's take 43 beside S11 and its skeleton beside S11 (copies under `out/work/share/s2245`); no grid; working frames, far below S11.
+- Dec 6, 2026, 11:08 PM MT: compaction, the four-hundred-and-twenty-second; picture check pass, 26 of 26 (11:05 PM). Read 11:05 PM, after 421's record and push: a fault, nothing taken back. No new notice from Brandon, no blocked-turn notice.
+- Dec 6, 2026, 11:12 PM MT: compaction, the four-hundred-and-twenty-third; picture check pass, 26 of 26 (11:11 PM). Read 11:11 PM in two capped parts, first; 422's record script, started before it, ended meanwhile. No new notice, no blocked-turn notice.
 
 ## From planning (Dec 1, 2026)
 
