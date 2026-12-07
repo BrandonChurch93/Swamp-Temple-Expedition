@@ -29,8 +29,19 @@ import { glideTicks } from './glide.mjs';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands', 'dist');
-/** How long the build, or the one test, may take in all: the file's own bound, no number of the world. */
-const TEST_MS = 240000;
+/**
+ * How long the build, or the one test, may take in all: the file's own bound, no number of the world. It stood at
+ * 240,000 ms and stands at 600,000 ms since Dec 6, 2026 (the lead's note of that day, 5:13 PM MT), as the bound of
+ * tests/hands/emulator.test.mjs beside it does. Why: on the builder's machine, alone, the test in the headset
+ * emulator took about 28 s and the whole file about 52 s; inside a whole run of the tests it took 44 s. Its
+ * seven frames of a session, drawn by the processor alone, are three quarters of that, and a slower machine
+ * stretches them all alike. On the lead's machine in a slow hour the build and the two tests before it took
+ * about 253 s where they take about 22 s here, eleven times as long; at that rate this test needs about 310 s
+ * and fell at 240 s with no assertion failed. A bound is not a measure of the hands: it only says when a run is
+ * taken to hang. In the same change that test's frames are drawn small (`setFormat`), which took it from
+ * about 28 s to about 24 s here.
+ */
+const TEST_MS = 600000;
 /**
  * The page of a test that reads the state alone and never the picture is opened this many times smaller each way
  * than the preview's, and its format is set as small (`setFormat`): a frame under a look is slow where the
@@ -356,6 +367,8 @@ describe('the hands on the built page', () => {
 ;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`);
     await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }).toString()}`, { waitUntil: 'load' });
     await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+    // Every frame of the session is drawn small, as the one frame of the first test is: the state is all that is read.
+    await page.evaluate((format) => window.showcase.setFormat(format), small);
     const state = () => page.evaluate(() => window.showcase.state());
     const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
     const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
