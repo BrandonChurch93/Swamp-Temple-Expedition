@@ -29,8 +29,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: since about 3:20 PM MT, Dec 6, no command starts on the lead's machine, cause UNKNOWN; files read and edit. Each turn: one try, then the desktop's terminal. The edits since then are uncommitted.
-- Open step: batch 55 (`129f7d09`): on the trial, one page test timed out in each of two files (core: a look of a part, 728 s; hands: taken and put away, 240 s); builders asked about 5:13 PM; not merged.
+- Open step: batches: 55 skipped; batch 74's trial ended unmerged (Open items). Asked of `tools_builder`, 10:46 PM MT: mend `6c128a1f` into batch 78, the whole gate on its machine; the lead reads its logs, then merges.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -248,6 +247,11 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 6, 2026, 1:05 PM MT, with the status: four working frames from the builders' reports of 12:16 and 12:17 PM MT, opened by the lead first and sent as copies from `out/work/share/s1240/`: the gate beside S05 (the growth's take 36), the heart beside S12 (take 32), the flooded room beside S09 (take 34), the side room's skeleton beside S11 (take 37). Working frames; stand-ins are named in the files' names. With them Preview 04, the blockout walk, again.
 - Dec 6, 2026, 3:34 PM MT, with the status: four working frames from the builders' reports of 2:40 to 3:00 PM MT, opened by the lead first and sent as copies from `out/work/share/s1526/`: the heart beside S12 (take 35), the gate beside S05 (the growth's take 38), the causeway over S04 (take 25), both hands from the walker's eyes at the boardwalk (hand take 52). Working frames; stand-ins are named in the files' names. With them Preview 04, the blockout walk, again.
 - Dec 6, 2026, 5:13 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
+- Dec 6, 2026, 5:54 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
+- Dec 6, 2026, 6:49 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
+- Dec 6, 2026, 7:34 PM MT, with the status that follows the push of the commit with this line (its turn's last message): hands take 60 from the hands' branch head, opened by the lead (no grid; a working frame, the far end grey stand-ins); heart take 35, gate take 38, causeway take 25 and preview 04 unchanged, attached again, not opened this turn.
+- Dec 6, 2026, 8:51 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 7:36 PM, unchanged and attached again (hands take 60, heart take 35, gate take 38, causeway take 25, preview 04); none opened this turn, no newer frame opened.
+- Dec 6, 2026, 10:55 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the side room's take 43 beside S11, and its skeleton beside S11, from the room's builder's mail of about 10:09 PM MT, opened by the lead 10:46 PM MT (no grid; working frames far below S11: smooth dark block walls, a cold white light patch where S11 has a warm shaft, clothes like stuffed felt, a smooth toy skull); preview 04 unchanged, attached again.
 
 ## Clock
 
@@ -916,6 +920,7 @@ Later calls:
 - Dec 4, 2026, 2:17 PM MT, in this chat (whole: Decisions), his words to the Desert build, given here "so you have the same understanding": "I see, maybe there was a hiccup in the plan. You should be improving the graphical quality of everything across the board nonstop. The 36 hours isn't a hard budget. We can extend that at any time what I like to do is just have you run for 36 hours and then review on how good everything looks if something still need work we'll go from there as far as the king statues. They actually look really good. I'm not gonna 100% say they're approved now I'd like you to keep working on them as well as everything else. This is the part of the build where we really dial in the graphics and make everything look beautiful." Applied: look work on every area at once; the quality clock started 2:27 PM MT; at 36 hours his review, and no hour count stops the work.
 - Dec 4, 2026, 10:35 PM MT, in this chat: "I’ll get back with you about the prompt opening. Later in the build. As far as the sound, are you still waiting on my review on the audio?" Applied: answered here.
 - Dec 5, 2026, 7:28 PM MT, in this chat: "Are you blocked? Please keep working until the project is finished". Applied: answered here: not blocked, slowed by the re-readings after memory cuts; the build carries on.
+- Dec 6, 2026, 10:01 PM MT, in this chat: "Continue working for another 36 hours, updating everything until it matches the quality bar". Applied: 36 hours added to the quality clock (`kit/shared/quality-bar.md`, rule 24), the new limit 72.0 hours; the builders are told; the work goes on by rules 11 to 17.
 
 ## Blocked turns
 
@@ -941,7 +946,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1459 MB free (MEASURED Dec 6, 3:11 PM MT), under `work.freeDiskGb`; the check's tree stays until batch 55 is settled.
+- Disk: 878 MB free (MEASURED Dec 6, 10:43 PM MT), under `work.freeDiskGb`. Memory: `world.ships` overran twice here (10:30 PM MT); whole-world page tests run on builders' machines; batch 74's trial stays unmerged.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -974,7 +979,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- None.
+none
 
 ## Running agents
 
@@ -982,9 +987,9 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3043: packing into the build; preset `roots.rears`; three views rows | `94159423` in the second laying; `agent/core-pack` `0f86de48`; trial `738ac462` |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Page tests: one whole-world page open at a time (asked 10:46 PM MT, Dec 6); then its open note | `agent/core-state` `6e416730`; its mend `6c128a1f` read by the lead |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads; n3047 | `54294623` for batch 48; `7c6461d0` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 67 | batch 66 `44048dff` green (STATED 10:30 AM, Dec 6); batch 55 checked, not merged |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 78 with the page tests' mend; then the whole gate on its machine | batch 77 `b41d283a` in its checks (STATED 10:49 PM MT, Dec 6); logs to `agent/tools-report` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3045 | `683b5761` green and offered (STATED 10:30 AM, Dec 6); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13; n3047 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
@@ -2535,6 +2540,69 @@ none
 - Dec 6, 2026, 5:13 PM MT: Corrected: batch 55's two failures are time-outs on the lead's machine (728 s for the engine's page test, 240 s for the hands'), so the machine may be the cause; UNKNOWN.
 - Dec 6, 2026, 5:13 PM MT: The notes to hands_builder and engine_builder were sent and delivered after the 5:12 PM lines, which named them too early; each is asked to run its test at its head and report.
 - Dec 6, 2026, 5:13 PM MT: Status of this turn: the five files of 3:58 PM attached again; no picture opened this turn; the builders' branches checked by their newest commits; the status follows the push.
+- Dec 6, 2026, 5:41 PM MT: compaction, the three-hundred-and-ninety-first. The check of the approved pictures passed, 26 of 26. Read late, after the 5:13 PM push and the 5:14 PM status: my fault; said to Brandon in the next status.
+- Dec 6, 2026, 5:41 PM MT: The 5:14 PM status went out as its turn's last message. This reading: Part A's rest from the 3:14 PM capture (unchanged since Dec 3); PROGRESS's parts only after that commit, my slip.
+- Dec 6, 2026, 5:41 PM MT: hands_builder, 5:37 PM (STATED): its page test alone passes at its head, 24 s; mend on `agent/hands` `88d0ee95`: bound 600 s, frames drawn small. The lead's own run on the trial comes next.
+- Dec 6, 2026, 5:45 PM MT: The hands' mended test file (`88d0ee95`) fetched alone, its blob hash equal, laid over the trial tree; the lead's run of that file alone started, bound 25 minutes; nothing heavy beside it.
+- Dec 6, 2026, 5:50 PM MT: compaction, the three-hundred-and-ninety-second. The check of the approved pictures passed, 26 of 26. Read by `reading.sh`, lines capped; Part A by nine rule lines, unchanged since Dec 3; a wait on the run's state came first.
+- Dec 6, 2026, 5:53 PM MT: The lead's run of the hands' mended page test on the trial ended 5:48 PM: EXIT 1, 2 of 3, 127 s (MEASURED); the emulator case fails: `TypeError: Cannot read properties of null (reading '0')`; not merged.
+- Dec 6, 2026, 5:53 PM MT: `engine_builder` answered 5:51 PM (STATED, its machine): the core page file passes on `129f7d09`, 69 of 69 in 792.6 s; it splits the file into shorter parts on `agent/core-state`; its report due 6:55 PM MT. Not checked by the lead.
+- Dec 6, 2026, 5:54 PM MT: Note to `hands_builder`, 5:55 PM: the lead's result and the error; asked for a MEASURED run of its mended file on `129f7d09` itself, then a test-only mend or the files the batch must take; rule 18's three sentences carried.
+- Dec 6, 2026, 5:54 PM MT: Status of this turn: goes out after the push of this line as the turn's last message; clock ticked 5:54 PM MT; the five files of 3:58 PM attached again; no newer frame opened; `Decision needed:` the superseded working pictures.
+- Dec 6, 2026, 6:16 PM MT: compaction, the three-hundred-and-ninety-third. The check of the approved pictures passed, 26 of 26. Read late, after the 5:56 PM clock commit and the 5:58 PM status: my fault; told to Brandon at this turn's end. Lines capped.
+- Dec 6, 2026, 6:20 PM MT: compaction, the three-hundred-and-ninety-fourth. The check of the approved pictures passed, 26 of 26. Line 393, its push and the start of the hands' run went before this cut's reading, 6:19 PM, lines capped: my fault.
+- Dec 6, 2026, 6:20 PM MT: The lead's run of the hands' file of `ccc0517c` on the trial ended 6:19 PM: EXIT 1, 2 of 3, 120.4 s (MEASURED); the same `null` TypeError, emulator case; the reading ran beside its end; not merged.
+- Dec 6, 2026, 6:43 PM MT: compaction, the three-hundred-and-ninety-fifth. The check of the approved pictures passed, 26 of 26. Its reading was lost; line 394, its push and the third run's start went before it: my fault.
+- Dec 6, 2026, 6:43 PM MT: compaction, the three-hundred-and-ninety-sixth. The check of the approved pictures passed, 26 of 26. Read first at 6:41 PM, after polls of the lost reading and one small check of the machine; nothing else went before.
+- Dec 6, 2026, 6:43 PM MT: Third run of the hands' file (`ccc0517c`) ended 6:37 PM: EXIT 1, 2 of 3, 997 s (MEASURED); a 600 s time-out at 355:3, not the null; reading beside it; load about 10.
+- Dec 6, 2026, 6:47 PM MT: compaction, the three-hundred-and-ninety-seventh. The check of the approved pictures passed, 26 of 26. Read first, at 6:47 PM, in capped parts; nothing went before it.
+- Dec 6, 2026, 6:49 PM MT: Note to `hands_builder`, 6:49 PM: its point 4 applies (the same null with its file here; a 600 s time-out under load); asked for the one fresh page on a lost context, test only. Delivered.
+- Dec 6, 2026, 7:09 PM MT: compaction, the three-hundred-and-ninety-eighth; picture check pass, 26 of 26 hashes equal. My fault: a clock mark, push c22b612d and the 6:52 PM status went out before its reading (read 7:09 PM).
+- Dec 6, 2026, 7:15 PM MT: compaction, the three-hundred-and-ninety-ninth; picture check pass, 26 of 26 hashes equal. Read 7:15 PM, in capped parts. The hands' run of 7:09 to 7:12 PM: before or after the cut UNKNOWN; no paid call, publish or picture.
+- Dec 6, 2026, 7:15 PM MT: Batch 55's trial tree, the hands' newer test file laid over (blob ba310cd0, head ac99320e): its page test 3 of 3, 130.89 s, exit 0, 7:09 to 7:12 PM; no second page needed. MEASURED.
+- Dec 6, 2026, 7:18 PM MT: By git, 7:17 PM: batch 74 (03dd6b55) holds batch 55 whole (0 behind) and the engine's 681548c3, not the hands' ac99320e (2 commits). Engine's code d4155de2 is not in 55: its part-run test file fits 74, not 55. MEASURED.
+- Dec 6, 2026, 7:20 PM MT: compaction, the four-hundredth; picture check pass, 26 of 26 hashes equal. Read 7:20 PM, in capped parts. Two pushes and a helper's note, 7:16 to 7:18 PM: before or after it UNKNOWN; no paid call, publish or picture.
+- Dec 6, 2026, 7:25 PM MT: compaction, the four-hundred-and-first; picture check pass, 26 of 26 hashes equal. Read 7:24 PM, in capped parts. Before it, my fault: the 400th's line and facts read by git; no paid call, publish or picture.
+- Dec 6, 2026, 7:29 PM MT: compaction, the four-hundred-and-second; picture check pass, 26 of 26 hashes equal. Read 7:28 PM, in capped parts. Before it, my fault: the 401st's line and facts read by git; no paid call, publish or picture.
+- Dec 6, 2026, 7:33 PM MT: compaction, the four-hundred-and-third; picture check pass, 26 of 26 hashes equal. Read 7:32 PM, in capped parts. Before it, my fault: a trial tree made and its run started 7:31 PM; no paid call, publish or picture.
+- Dec 6, 2026, 8:50 PM MT: compaction, the four-hundred-and-fourth; picture check pass, 26 of 26 hashes equal. Read 8:49 PM, capped. Before it, my fault: the 7:36 PM status, clock mark, push, one picture opened; no paid call.
+- Dec 6, 2026, 9:05 PM MT: compaction, the four-hundred-and-fifth; picture check pass, 26 of 26 hashes equal. Reading begun 8:53 PM, cut by the next compaction. Before it, my fault: a log line, clock mark, push, five files shared.
+- Dec 6, 2026, 9:05 PM MT: compaction, the four-hundred-and-sixth; picture check not run: read about 8:56 PM in capped parts, then the machine stopped answering commands.
+- Dec 6, 2026, 9:05 PM MT: compaction, the four-hundred-and-seventh; picture check pass, 26 of 26 hashes equal. Read 9:04 PM, in capped parts, once the machine answered again (about 9:01 PM; load 13).
+- Dec 6, 2026, 9:11 PM MT: compaction, the four-hundred-and-eighth; picture check pass, 26 of 26 hashes equal. Read 9:10 PM, in capped parts.
+- Dec 6, 2026, 9:11 PM MT: the trial's core page test ran past its 90 minutes and was stopped (EXIT 124, 9:04 PM); started once more in ten parts 9:11 PM (AGENTS.md, Waits, Jobs; read whole 9:06 PM).
+- Dec 6, 2026, 9:57 PM MT: compaction, the four-hundred-and-ninth; picture check pass, 26 of 26. Read 9:52 PM, its answer lost to me; before it, my fault: the parts run's start, push efad1841 and the 9:12 PM status.
+- Dec 6, 2026, 9:57 PM MT: compaction, the four-hundred-and-tenth; picture check pass, 26 of 26. Read 9:55 PM in capped parts; the machine gave no answer to commands from about 9:50 to 9:55 PM (load 8 to 9).
+- Dec 6, 2026, 9:57 PM MT: the trial's core part `world.ships` failed once, 9:54 PM: 1 of 3 tests, graphics context lost on the overloaded machine; seven other parts passed; it runs once more alone after the last two.
+- Dec 6, 2026, 10:05 PM MT: Brandon, 10:01 PM MT: "Continue working for another 36 hours, updating everything until it matches the quality bar"; 36 hours added to the quality clock (quality-bar.md, rule 24); new limit 72.0 hours.
+- Dec 6, 2026, 10:07 PM MT: compaction, the four-hundred-and-eleventh; picture check pass, 26 of 26. Read 10:06 PM in capped parts. Fault: before the reading, Brandon's grant was noted, the clock raised and a3b7fdf0 pushed.
+- Dec 6, 2026, 10:09 PM MT: compaction, the four-hundred-and-twelfth; picture check pass, 26 of 26. Read 10:09 PM in capped parts; no new notice from Brandon, no blocked-turn notice.
+- Dec 6, 2026, 10:39 PM MT: compaction, the four-hundred-and-thirteenth; picture check not run: reading started 10:15 PM, its output lost; the machine was out of memory under the third try of `world.ships`.
+- Dec 6, 2026, 10:39 PM MT: compaction, the four-hundred-and-fourteenth; picture check not run: no reading started, the machine gave no answer to commands.
+- Dec 6, 2026, 10:39 PM MT: compaction, the four-hundred-and-fifteenth; picture check: its output lost; the reading's output lost, the machine out of memory (55 MB free).
+- Dec 6, 2026, 10:39 PM MT: compaction, the four-hundred-and-sixteenth; picture check not run: read about 10:30 PM from the repo's public copy as a substitute, the machine not answering; notes and the log's end not read.
+- Dec 6, 2026, 10:39 PM MT: compaction, the four-hundred-and-seventeenth; picture check pass, 26 of 26 (10:34 PM). Reading begun 10:32 PM, cut by the next compaction after its first half.
+- Dec 6, 2026, 10:39 PM MT: compaction, the four-hundred-and-eighteenth; picture check pass, 26 of 26 (10:36 PM). Read 10:36 to 10:38 PM in capped parts; no new notice from Brandon, no blocked-turn notice.
+- Dec 6, 2026, 10:43 PM MT: compaction, the four-hundred-and-nineteenth; picture check pass, 26 of 26 (10:42 PM). Read 10:42 PM in two capped parts; no new notice from Brandon, no blocked-turn notice.
+- Dec 6, 2026, 10:46 PM MT: the trial's third run of `world.ships` ended by its timeout, 10:30 PM, after two reds: second overrun, now an open item. Offered mend `6c128a1f`: one page open at a time.
+- Dec 6, 2026, 10:46 PM MT: removed from shared memory: 6 scratch folders of the page tests under `/dev/shm/lead-t`, 2966 MB freed; the tests make them again (addendum 004, rule 10).
+- Dec 6, 2026, 10:55 PM MT: compaction, the four-hundred-and-twentieth; picture check pass, 26 of 26 (10:49 PM). Read 10:49 PM in two capped parts; no new notice from Brandon, no blocked-turn notice.
+- Dec 6, 2026, 10:55 PM MT: mails 10:46 PM: `tools_builder` (mend into batch 78, the whole gate on its machine) and `engine_builder` (mend taken; one whole-world page at a time in every page test).
+- Dec 6, 2026, 11:01 PM MT: compaction, the four-hundred-and-twenty-first; picture check pass, 26 of 26 (10:59 PM). Read 10:59 PM in two capped parts; no new notice from Brandon, no blocked-turn notice.
+- Dec 6, 2026, 11:01 PM MT: mail 10:56 PM: `tools_builder` given the blob and sha256 of the trial's `config/showcase.json` (local `62b88874`, never pushed); batch 78 and its gate runs confirmed as it laid them out.
+- Dec 6, 2026, 11:01 PM MT: opened 10:46 PM: the side room's take 43 beside S11 and its skeleton beside S11 (copies under `out/work/share/s2245`); no grid; working frames, far below S11.
+- Dec 6, 2026, 11:08 PM MT: compaction, the four-hundred-and-twenty-second; picture check pass, 26 of 26 (11:05 PM). Read 11:05 PM, after 421's record and push: a fault, nothing taken back. No new notice from Brandon, no blocked-turn notice.
+- Dec 6, 2026, 11:12 PM MT: compaction, the four-hundred-and-twenty-third; picture check pass, 26 of 26 (11:11 PM). Read 11:11 PM in two capped parts, first; 422's record script, started before it, ended meanwhile. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:16 PM MT: compaction, the four-hundred-and-twenty-fourth; picture check pass, 26 of 26 (11:15 PM). Read 11:15 PM in two capped parts, first; no new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:21 PM MT: compaction, the four-hundred-and-twenty-fifth; picture check pass, 26 of 26 (11:18 PM). Read 11:18 PM, first; no new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:26 PM MT: compaction, the four-hundred-and-twenty-sixth; picture check pass, 26 of 26 (11:23 PM). Read 11:23 PM, first; 425's record script, started before it, ended 11:22 PM. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:33 PM MT: compaction, the four-hundred-and-twenty-seventh; picture check pass, 26 of 26 (11:28 PM). Read 11:28 PM, this turn's first step; 426's record script, already running, ended 11:27 PM. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:38 PM MT: compaction, the four-hundred-and-twenty-eighth; picture check pass, 26 of 26 (11:37 PM). Read 11:37 PM, first; 427's record ended 11:35 PM. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:43 PM MT: compaction, the four-hundred-and-twenty-ninth; picture check pass, 26 of 26 (11:41 PM). Read 11:41 PM, first; 428's record ended 11:39 PM. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:49 PM MT: compaction, the four-hundred-and-thirtieth; picture check pass, 26 of 26 (11:46 PM). Read 11:46 PM, first. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:53 PM MT: compaction, the four-hundred-and-thirty-first; picture check pass, 26 of 26 (11:53 PM). Read 11:51 PM, first; 430's record ended 11:50 PM. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:59 PM MT: compaction, the four-hundred-and-thirty-second; picture check pass, 26 of 26 (11:59 PM). Read 11:58 PM, first; 431's record ended 11:54 PM. No new notice, no blocked-turn notice.
+- Dec 7, 2026, 12:28 AM MT: compaction, the four-hundred-and-thirty-third; picture check pass, 26 of 26 (12:28 AM). Read 12:20 AM, cut; read 12:24 AM after read-only look-ups. Remembered fault: 12:01 AM's status went before its reading. No new notice of either kind.
 
 ## From planning (Dec 1, 2026)
 
