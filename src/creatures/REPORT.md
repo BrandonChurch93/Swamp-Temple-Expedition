@@ -1,9 +1,13 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:22 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:39 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:39 AM MT, Dec 7: my four still running alone on `859be6ab` (the spider's twenty-sixth take); nothing else changed (the four have not run on this commit)
+
+- My four #29 runs alone on `859be6ab202614f3220d7bdd026c53e22a8e9c6b` since 1:22 AM MT, Dec 7 (MEASURED so far: tsc exit 0, build exit 0; the rest has not ended). Nothing runs beside it. Its ends come in the next entry.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 1:22 AM MT, Dec 7: the spider's twenty-sixth take is laid (`a7c5a1e5`, tip `859be6ab`); my four run alone on it; slip 212 (the four have not run on this commit)
 
 - SLIP 212 (about 1:13 AM MT, Dec 7): after a cut of my memory I went on before the reread of my saved brief: I read the spider's recipe twice, wrote the script of the lay, laid the twenty-sixth take in my tree (uncommitted then), wrote one line of my notes, started the check of the lay, wrote the commit's text and polled the check once. No picture was opened, nothing was committed or pushed, no mail was sent, nothing that moves the performer's whole take was touched. The reread was then done whole, beside the running check (the saved brief, every note of the lead from n2170 on, the peers' lines, my notes); no note of the lead is newer than its correction of 10:12 PM MT, Dec 6.
