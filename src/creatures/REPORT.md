@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:37 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:46 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:46 PM MT, Dec 6: slip 198; the pale chips at the legs' joints are the look's mirrored light; trial t45a (shorter hairs before a joint) not kept (the four have not run on this commit)
+
+- SLIP 198, said plainly: after a cut of my memory (about 6:41 PM MT) I went on before the reread. On the bake tree I ran the clean bake once (a new number absent: the nineteenth take's bytes, MEASURED), added that number to the bake's table, wrote a line of my notes, ran trial t45a and waited for it once. No commit, no push, no mail, no fetch, no picture opened, nothing laid here, nothing that moves the performer's whole take. The reread was done whole at 6:45 PM MT (no note of the lead later than n3045). The count of slips stands at 198.
+- The pale hard-edged chips at the legs' joints (SEEN in a closer cut of the nineteenth take from the walker's eyes, tick 520, film tier, unmarked): they are mirrored light on bare skin between two parts of a leg, the same at the legs' tone 0.18 and 0.32, so no tone of mine cures them and I moved none. MEASURED at 12:06 PM MT under the look's head `a701f84b` (`surfaces.coatMirrorByName`, `mirror01` 0): the pixels over luma 60 on the animal from the walker's eyes fall from 900 to 12. That head is not on `main` yet (MEASURED: `config/look.json` on `main` holds no `coatMirrorByName`). The cure is the look's and stands ready there; nothing of it is mine to mend.
+- Trial t45a, on the bake tree alone, nothing committed: a bristle that stands before a joint is held to its way to that joint (not under 0.35 of its length), so that the thigh's last hairs do not shoot straight past a folded knee like a brush. MEASURED: the same size (9,632,836 bytes), the lowest point 0.006 m under the floor as before; with the number absent the bake writes the nineteenth take's bytes. SEEN beside the nineteenth take, unmarked, two knees cut close and the whole from the walker's eyes: hardly a change in the whole; at the knee the brush is a little shorter and the pale chip stands more open, since fewer hairs cross it. NOT kept under the look that `main` holds; the change is saved as a patch outside the tree and is worth a second look once the look's cure of the chips is on `main`.
+- What still reads as made from the walker's eyes, by my eye beside S08 (STATED), worst first of what is mine: the thighs near the walker are wide smooth skins with long thin quill-like hairs beside a body of short dense fur; a hind thigh's straight underside under the body's right side; the fore body's two lumps over the fangs where S08 has one round dome; the feet as brushy stumps. The stance (the legs' V, the low body) waits for the lead's word, as before.
+- Next (STATED): the thighs' pelt: more and shorter hairs on the upper parts near the body within the file's cap (367,164 bytes of room now, so hairs must come from parts further off or carry fewer points each); a trial first, then a lay only if MEASURED as a drawing alone on both trees.
+- This entry is text alone and does not move the performer's whole take. Newest green head by my four: `c1941e23` (the nineteenth take).
 ## 6:37 PM MT, Dec 6: my four green alone on the tip with the spider's nineteenth take (`c1941e23`) (the four have not run on this commit)
 
 - Green by my four #22, run alone on `c1941e23bb401f68e94656b3f86bea5ddfdac9a4`, 6:11:38 to 6:37:17 PM MT (MEASURED; logs kept aside):
