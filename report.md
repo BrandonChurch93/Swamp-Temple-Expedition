@@ -4,6 +4,10 @@ Written Dec 7, 2026, 2:33 PM MT (clock read 14:33:37), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 1:58 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. The deputy's low note of 2:24 PM MT (the house rule on Perplexity's name and logo; "nothing in your work changes"; no reply asked) is saved word for word; nothing of mine shows that name or logo.
 
+## Added 3:27 PM MT, Dec 7 (clock read 15:27:02)
+
+- Take 140, the crossing's hanging moss as ragged wisps, is laid in my worktree as a trial, not committed. MEASURED: the step first gave the laid file back byte for byte with the old numbers; with the new ones (narrower: 1.6 times a tress's width where 2.8 stood; 10 twins where 8; lengths from a quarter to the whole; lower ends drawn 0.05 to 0.35 m aside) the trunk's file holds 1,857 tresses (1,525 before), 39,292 triangles (36,636), 2,708,428 B (2,506,572); a tress is 0.126 m wide at its top in the middle of the file (0.221 before); the statue's face is left clear as before; no moss point hangs within 0.6 m of the walker's way. `npm run parts` 0, tsc 0, the small run 34 files, 211 tests passed, `npm run build` 0. Its frames (`crossing.test`, `boardwalk.look`) are drawn next, about 15 minutes; kept only if plainly nearer beside `S03` and not worse beside `LOOK`.
+
 ## Added 3:23 PM MT, Dec 7 (clock read 15:23:56)
 
 - `2b3598fbbf00646a1c2064f0929d659620d68302` IS GREEN by its four, alone, 2:33:18 to 3:23:01 PM MT, every line 0 (MEASURED: build 0; test 0: 249 of 249 files, 2,672 passed, 1 expected fail, 2 skipped, 2,918.96 s; tsc 0; determinism 0, PASS, the same take hash). The line `FOR THE BATCH` names it now, in place, with what rides in said plainly in the bracket under it (n3074's term 1): the log run's take 19 laid 10:15 AM MT, takes 134, 135, 136, 138 and 139, words, five merges of `main`; nothing of the log run's stone made after 10:41 AM MT.
