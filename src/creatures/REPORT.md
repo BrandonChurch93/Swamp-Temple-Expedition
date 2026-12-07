@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:25 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:35 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:35 AM MT, Dec 7: slip 214 said; the still of trial 53 (a denser, finer coat on the legs) is being drawn (the four have not run on this commit)
+
+- SLIP 214, mine: after a cut of my memory at about 2:23 AM MT I went on before the reread. Before it I read text of the look's drawer and of three of my scratch scripts, read the bake tree's status, set three numbers of the legs' hair in the bake tree's table (uncommitted, trial 53), baked that trial twice, wrote entry 253 and pushed it. No picture was opened, no mail sent, nothing laid, nothing that moves the take changed, no fetch but the named one. The reread was then done whole (the saved brief with its sum, every note of the lead to the mail of 10:12 PM MT, Dec 6, the peers' lines, my state's newest lines); no newer note of the lead exists.
+- Entry 253's words on trial 53 stand as MEASURED there (63,800 hairs, 17,076,196 bytes in the repo's form: far over the 10,000,000 bytes I hold the repo's file under, so it is a trial to see with and is not laid).
+- Its still (tick 520, film tier, the tip's tree, from the walker's eyes and from my scratch camera set back, each beside S08, unmarked) is being drawn since 2:26 AM MT; nothing runs beside it.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 2:25 AM MT, Dec 7: the report for the limit of 2:55 AM is on the report branch; the twenty-sixth take seen on the tip's tree; a trial of a denser coat on the legs begun (the four have not run on this commit)
 
 - The report for the limit of 2:55 AM MT lies on `agent/creatures-report` at `d3f885165cee371c6c664b981373b81432509596` (pushed 2:21:22 AM MT), with its three pictures, each drawn on my tip's tree. No mail went with it.
