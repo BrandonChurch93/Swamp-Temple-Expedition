@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
 - Open step: since about 3:20 PM MT, Dec 6, no command starts on the lead's machine, cause UNKNOWN; files read and edit. Each turn: one try, then the desktop's terminal. The edits since then are uncommitted.
-- Open step: batch 55 (`129f7d09`): on the trial, one page test timed out in each of two files (core: a look of a part, 728 s; hands: taken and put away, 240 s); builders asked about 5:13 PM; not merged.
+- Open step: batch 55 (`129f7d09`): two page tests timed out on the trial (core, 728 s; hands, 240 s); hands mended at `88d0ee95` (STATED), the lead's own run owed; engine asked 5:13 PM, no answer yet; not merged.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2535,6 +2535,9 @@ none
 - Dec 6, 2026, 5:13 PM MT: Corrected: batch 55's two failures are time-outs on the lead's machine (728 s for the engine's page test, 240 s for the hands'), so the machine may be the cause; UNKNOWN.
 - Dec 6, 2026, 5:13 PM MT: The notes to hands_builder and engine_builder were sent and delivered after the 5:12 PM lines, which named them too early; each is asked to run its test at its head and report.
 - Dec 6, 2026, 5:13 PM MT: Status of this turn: the five files of 3:58 PM attached again; no picture opened this turn; the builders' branches checked by their newest commits; the status follows the push.
+- Dec 6, 2026, 5:41 PM MT: compaction, the three-hundred-and-ninety-first. The check of the approved pictures passed, 26 of 26. Read late, after the 5:13 PM push and the 5:14 PM status: my fault, said to Brandon in that status.
+- Dec 6, 2026, 5:41 PM MT: The status marked 5:14 PM went out as that turn's last message, five files with it; this reading used the 3:14 PM capture and git's changes since, as `reading.sh` would not run.
+- Dec 6, 2026, 5:41 PM MT: hands_builder, 5:37 PM (STATED): its page test alone passes at its head, 24 s; mend on `agent/hands` `88d0ee95`: bound 600 s, frames drawn small. The lead's own run on the trial comes next.
 
 ## From planning (Dec 1, 2026)
 
