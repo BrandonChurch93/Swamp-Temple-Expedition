@@ -98,7 +98,7 @@ blob of each file read on both sides (`git ls-tree -r`, `git rev-parse origin/ma
 | `public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb` | `57aae421957e5a4e39b0ccc6b87ee201a00d0411` | 4,553,052 |
 | `pipeline/blender/escape/RECIPE.md` | `1b4fa3c15a82b8761ec75793f47a0be0ddcece54` | 8,771 |
 
-So far's head stayed in. Measured once more after the lines, on the head that is pushed: at 12:36 PM MT, Dec 7, after
+So far's head stayed in. Measured once more after the lines, on the head that is pushed: at 12:35 PM MT, Dec 7, after
 the five lines, against `main` as it stood then (`29d8a88e`): the same nine files, each blob the same on both
 sides, none on one side alone, and `git diff --name-status origin/main HEAD` over the two folders prints
 nothing. The seven set-back lists played once more at the same time: exit 0, each PASS, the tool's output the
@@ -238,3 +238,20 @@ Disk: the most used by test builds in the run was 635 MB, at 11:55:13 AM MT (224
 had 632 MB. Free before the run 6,369 MB, after it 6,368 MB. `/tmp`: no `sound-test-*` folder lies there after
 the run. Kept logs: `out/work/kept-runs/b87-52989e0/run`; the raw logs are also on the branch
 `agent/tools-report`, in `batch87/`.
+
+`main` moved while the lines ran, from `b0a9137d` to `29d8a88e`: three commits of `kit/CLOCK.json` and
+`kit/PROGRESS.md` alone (`0c786f03`, `49d02946`, `29d8a88e`). Merged after the lines (`803a9408`): against
+the batch's head it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 10 in, 5 out, and no other
+file. The thirteen test files that read those two files ran again on the merge: 13 of 13 files, 256 of 256
+tests. On the merge, at 12:37 PM MT, the nine files of the escape's two folders were held against
+`main` (`29d8a88e`) a third time: each the same. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: by n3066 and n3069, the tools measure whether test files that each open a page of the whole world run
+side by side in one `npm test`, what one `npm test` costs with them one after another, and, if it holds,
+change `vitest.config.ts` on the tools' own branch by the smallest change; it goes in a batch like any head.
+Then batch 88 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid (the look's mail
+of 12:03 PM MT names `34d6f611` for it; it came after this batch's lines began).
