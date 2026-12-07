@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:12 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:21 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:21 AM MT, Dec 7: the darker leg skin seen and measured on the look's head: the pale band at the knees nearly gone; one more still on main's own look before any lay (the four have not run on this commit)
+
+- The still ended at 6:19:22 AM MT (the scratch tree with the look's head `58a0b6d8` merged uncommitted; tick 520 of the hall's run, film tier). MEASURED on my own cuts, red, green, blue of 255, over the three trials in their order (the tusks and combed lobes; then the coat's mask whole on the legs' skin with calmer long hairs; then the leg skin's tone 0.18 for 0.32): the band at the right raised knee, lightest tenth 111, 86, 64, then 88, 71, 55, then 71, 55, 41; its mean 57, 43, 31, then 50, 38, 27, then 36, 27, 19; the face's mean 35, 25, 17, then 34, 24, 16, then 31, 22, 15; the whole frame 70, 61, 49, then 69, 60, 48, then 66, 58, 46.
+- SEEN unmarked (the raised knees cut out and doubled, the last two trials side by side; both pairs beside S08): the band at the knee is now a dim strip, no longer a pale torn wedge, and from the scratch camera set back the pale line across each raised leg is nearly gone. The legs read as dark limbs under fine paler hair, where they were mid brown boards with pale spines. What it costs: the legs are darker than S08's warm lit legs, and the long hairs still read as single spines on the outline.
+- A caution I found in my own table before laying: its note of trial 44h says the leg skin's tone went from 0.18 to 0.32 because thighs seen close read as wide smooth near-black skins. That was under the look's older, darker colour for the surface. Main still has that older colour (MEASURED in my tip's `config/look.json`: colour [0.11, 0.07, 0.05], no `coated01`; the look's head with [0.24, 0.18, 0.15] is not on main). So the same body is drawn once more on main's own look, in the scratch tree without the look's head, before I lay anything: a take goes onto my branch only if it reads nearer to S08 there too.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 6:12 AM MT, Dec 7: why the skin at a raised knee is pale, read from the look's own note; a trial with the legs' skin as dark as the body's under its still (the four have not run on this commit)
 
 - READ (the look's note in `config/look.json`, `surfaces.coatByName`, data): the coat's sheen raises the light on a coated point where the skin turns from the eye, by 1 + coat x 1.5 x (1 - the cosine between normal and eye) to the power of the rim's narrowness. A hair's own points carry no coat and take none of it; bare skin of a leg seen edge-on takes up to 2.2 times the light with my coat's mask at 0.8 and up to 2.5 times at 1.0. And MEASURED in the bake's table: my tone for a leg's skin is 0.32 where the body's skin has 0.17 and the feelers' 0.18, under hairs of 0.2 at the root and 0.6 at the tip. So the skin that shows between the legs' hairs is lighter than the coat's roots to begin with, and edge-on it is raised further: the pale band at the knee.
