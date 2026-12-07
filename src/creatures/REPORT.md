@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:59 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:06 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:06 AM MT, Dec 7: slip 230 said; the spider's bend is begun as a drawing alone, in scratch (the four have not run on this commit)
+
+- SLIP 230, said plainly: after a cut of my memory (about 10:59 AM MT) I went on before the reread of my brief. Before it I read lines of my notes and the state of two scratch trees, wrote and pushed report entry 297, wrote two lines of my notes, read the spider's rig and the spider's numbers of the config in a scratch tree, opened one picture (my own unmarked pair of the fight beside `S08`, the one on the report branch) and read one scratch script. No mail, no four, no still, no bake, and nothing that moves the take was pushed. The reread was then done whole (11:02 AM MT). Entry 297's numbers were written from carried memory; I have since read them again from my notes and the four's log: they stand (in the four, `tests/tools/determinism.test.mjs` printed "page.evaluate: Target crashed": a browser that ended).
+- FOUND by reading `src/creatures/spider/skin.ts` (STATED until measured): the drawing finds each leg's knee and ankle anew from the rig's hip, tip and pole. A raised foot is laid whole onto the rig's straight lower leg, which is why the raised forelegs read as straight rods beside `S08`; a standing knee is held out to the side as far as up, which is why the standing legs read as columns under their knees. Both can be mended in the drawing alone: the foot's tip stays where the rig has it, the state is not touched, and the take should not move. I measure that before I say it.
+- So the order is: the bend in the drawing alone first, in scratch (raised forelegs bent twice with the tip curled in; standing knees carried higher while the body is reared), one unmarked pair beside `S08` on the report branch; the hind body's hang, which moves the take as built in the rig, stays in scratch as before.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 10:59 AM MT, Dec 7: each of the three page tests has passed alone on `58414f92`; the report for 10:55 AM MT is on the report branch (the four have not run on this commit)
 
 - MEASURED: `tests/tools/determinism.test.mjs` alone on `58414f925dc95700024449f78f1a67d7e87a725a`, 10:49:32 to 10:57:08 AM MT, 456 s, exit 0, "Tests  3 passed (3)"; the world's draw took 383 s of it. Its red alone of 10:07 AM MT (WebGL error 0x502 in the world's draw, after 161 s) did not come again; its cause is UNKNOWN, and I say so beside the head wherever I name it.
