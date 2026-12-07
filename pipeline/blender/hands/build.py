@@ -580,6 +580,12 @@ def sheet(hand, folder, pressed):
         some = node('ShaderNodeSeparateColor'); link(hairs.outputs['Color'], some.inputs[0])
         strong = calc('ADD', R['least'], calc('MULTIPLY', some.outputs[1], 1 - R['least']))
         return calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(hairs.outputs['Distance'], G['wide01'] * 0.5, G['wide01'])), calc('GREATER_THAN', some.outputs[0], 1 - way['drawn'])), strong)
+    if 'scratch' in M:          # a few thin lines across the forearm, as vines and thorns leave them: read by the keys of the arm's hairs, drawn under the hairs
+        X = M['scratch']
+        torn = hairs_of(X['sets'][0], X)
+        for way in X['sets'][1:]: torn = calc('MAXIMUM', torn, hairs_of(way, X))
+        torn = calc('MULTIPLY', torn, calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(X['from'][1]), m(X['from'][0]))))
+        colour = mix('MULTIPLY', calc('MULTIPLY', torn, X['share']), colour, X['tint'])
     hair = hairs_of(R['sets'][0])
     for way in R['sets'][1:]: hair = calc('MAXIMUM', hair, hairs_of(way))
     thick = calc('ADD', R['thinnest'], calc('MULTIPLY', step(noise(R['thickM'], 1).outputs[0], R['thickFrom'], R['thickTo']), 1 - R['thinnest']))
