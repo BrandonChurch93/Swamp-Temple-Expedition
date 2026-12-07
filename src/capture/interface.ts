@@ -497,10 +497,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
    * how many of them in a row, up to the last, were gathered at rest (`rest`: the eyes stood where they stood the
    * frame before and the scene told what moved by itself), how many frames at rest in a row are kept whole
    * (`whole`: at most one round of a frame's places in the pixel; where a whole round is kept, a pixel at rest in
-   * all of it shows the plain mean of the round and stands still),
+   * all of it shows the plain mean of the round and stands still), how many times the graphics side refused the
+   * buffer of those frames (`refused`: the page then keeps none at that size and shows what it gathers),
    * and how many times the graphics context was taken from the page while it drew by itself (`lost`).
    */
-  const shown = { frames: 0, width: 0, height: 0, gathered: 0, rest: 0, whole: 0, lost: 0 };
+  const shown = { frames: 0, width: 0, height: 0, gathered: 0, rest: 0, whole: 0, refused: 0, lost: 0 };
   const countShown = (): void => {
     shown.frames += 1;
     shown.width = renderer!.width;
@@ -508,6 +509,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     shown.gathered = renderer!.gatheredFrames;
     shown.rest = renderer!.gatheredAtRest;
     shown.whole = renderer!.keptWhole;
+    shown.refused = renderer!.keptRefused;
   };
 
   // The desktop's mouse and keys, where the walker walks the world himself: in live, or where the address asks
