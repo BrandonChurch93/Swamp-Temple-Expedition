@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:10 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:24 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:24 PM MT, Dec 7: two of the three page tests green alone on `2e331fa7`; the third runs alone a second time (the four have not run on this commit)
+
+- MEASURED, alone on `2e331fa7316908603a2cc353c38a2a6f1091af6e`, nothing beside them but text: `tests/tools/determinism.test.mjs` exit 0 after 465 s (ended 2:17:39 PM MT), "Test Files  1 passed (1)", "Tests  3 passed (3)", "Duration  463.70s"; inside the four its world draw ended by "Test timed out in 600000ms.". `tests/tools/seq.test.mjs` exit 0 after 290 s (ended 2:22:29 PM MT), "Test Files  1 passed (1)", "Tests  32 passed (32)", "Duration  288.90s"; inside the four it ended by "seq: page.evaluate: Target crashed".
+- The cause inside the four, MEASURED from the machine's own log: at 1:12:04 PM MT, eight minutes into the four, the machine ran out of memory and ended one browser process ("Out of memory: Killed process 15436 (chrome)"). That is the ended browser of the lead's note n2780, and the load that the other two reds name by their bounds of time.
+- `tests/core/page.test.mjs`, alone the first time, was ended by a signal after 1,121 s (exit 143, said in the entry above). The machine's log holds no line for that minute: UNKNOWN what sent it. It runs alone a second time since 2:23:34 PM MT.
+- Free disk before that run: 1,525 MB, under 2 GB; I cleared the package tool's download cache (161 MB, which it fills again by itself): 1,685 MB. Free memory before it: 7,183 MB available of 7,957 MB.
+- The head offered to the batch stays `58414f925dc95700024449f78f1a67d7e87a725a` until the third is green alone too.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 2:10 PM MT, Dec 7: slip 239; the first of the three page tests alone was ended by a signal, no red and no green; the second runs (the four have not run on this commit)
 
 - Slip 239, mine (about 2:08 PM MT, Dec 7): after a cut of my memory one poll of the wait on the running tests went before the reread that my brief puts first. Nothing else came before it: no picture, no edit, no push, no mail, no run. The reread was then done whole, beside the running tests, as text reads alone.
