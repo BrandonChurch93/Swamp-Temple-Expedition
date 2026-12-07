@@ -1452,3 +1452,11 @@ Six frames of the take `f5e7fef5`, preview tier, on `main` with batch 86, opened
 - Tick 17,560, a look along: the ring painting left, the pier over the right 40 %. The same fault, milder.
 - Tick 15,950, the cut: a pale slab behind thin strands, the blade low right. Nothing I can name.
 - Tick 17,720, a look about him, back up the corridor to the logs: a near pier over the left fifth. Nothing I can name.
+
+### The looks along the murals, clear of the pier: `ecf02a88` (in head `425de92c`, 12:44 PM MT, Dec 7), on `main` with batch 87
+
+MEASURED alone on my tree with `main`'s batch 87 (`1808e63d`), 12:45 to 12:51 PM MT: build 0, `tsc` clean, the take **40,626 ticks**, sha256 `d38f4c91`, 77 of 77 acts; `npx vitest run src/perform` **123 of 123**. The same code before the merge, 12:37 to 12:43 PM MT: 123 of 123, the same take. The whole four has not run on it (it starts now).
+
+- The fault of 12:33 PM MT (tick 18,100: the pier `right 1` in the middle of his frame): a place of the painted face now counts as free for a look where his eyes see it and a body's width of the face to either side of it, and the line of sight is read up to the place itself. His seven looks now rest at z −16.10, −15.96, −16.56, −15.92, −17.20, −15.90, −16.59 (the test's print).
+- Four frames of the take `d38f4c91`, preview tier, opened unmarked (two kept under `out/look/`): tick 17,300 (the lantern's act), 17,560 and 18,100 (looks toward the near side), 17,850 (a look to the far side). In all four the ring painting stands whole in his frame; the pier takes the right fifth to quarter in the three that look toward the near side, the roots the left quarter in the fourth.
+- **What still looks wrong:** three of his seven looks (z −15.96, −15.92, −15.90) rest within 6 cm of one another, so the same frame comes three times with other looks between (the pier leaves that little of the near side free, and my halving walks every near-side look into it). The lantern, up, still stands over the disc-and-crescent panel at the act. The paintings are flat bright orange on pale slabs (not mine).
