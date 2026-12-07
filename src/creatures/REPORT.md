@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:06 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:12 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:12 AM MT, Dec 7: slip 231 said; the spider's legs at the rear's hold, measured in scratch (the four have not run on this commit)
+
+- SLIP 231, said plainly: after a cut of my memory (about 11:05 AM MT) I went on before the reread of my brief. Before it I wrote and pushed report entry 298 (text alone), read one shared file of my folder, wrote a probe in a scratch tree and ran it six times, laid my kept patch of the hind body's hang into that scratch tree (not committed, not pushed), and wrote two lines of my notes. No picture was opened, no mail sent, no four, no still, no bake, and nothing that moves the take was pushed. The reread was then done whole.
+- MEASURED by that probe (scratch, the fight of the hall's test world, tick 520, the rear's hold, the body pitched 55 degrees): a raised foreleg's hip stands 2.62 m from its tip, and its two bones are 2.8 m together, so the leg is all but straight: that is the rod beside `S08`. Its knee lies 0.98 m out and 0.76 m up from the hip, the tip 1.43 m straight up from the knee. A standing leg's knee stands over its foot (1.37 m out against the foot's 1.33 m, 1.55 m up): the leg rises out and drops plumb, the column beside `S08`. The leg lies in one plane through hip and foot, so no turn of the knee brings it nearer than the foot: an arch as in `S08` needs the foot further out, the body lower, or a longer shin.
+- So entry 298's "the drawing alone" holds for the raised legs' second bend and curled tip, and for where a knee is carried; it does not hold for the standing legs' spread. Next, in scratch: the raised feet held nearer so the legs bend, their knees carried back and up, the tip curled in by the drawing, the standing feet further out as far as each still reaches, the hind body's hang; then one unmarked pair beside `S08` on the report branch. What moves the take stays in scratch.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 11:06 AM MT, Dec 7: slip 230 said; the spider's bend is begun as a drawing alone, in scratch (the four have not run on this commit)
 
 - SLIP 230, said plainly: after a cut of my memory (about 10:59 AM MT) I went on before the reread of my brief. Before it I read lines of my notes and the state of two scratch trees, wrote and pushed report entry 297, wrote two lines of my notes, read the spider's rig and the spider's numbers of the config in a scratch tree, opened one picture (my own unmarked pair of the fight beside `S08`, the one on the report branch) and read one scratch script. No mail, no four, no still, no bake, and nothing that moves the take was pushed. The reread was then done whole (11:02 AM MT). Entry 297's numbers were written from carried memory; I have since read them again from my notes and the four's log: they stand (in the four, `tests/tools/determinism.test.mjs` printed "page.evaluate: Target crashed": a browser that ended).
