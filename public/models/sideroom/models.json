@@ -261,8 +261,8 @@
     "spider-web"
    ],
    "triangles": 70903,
-   "bytes": 4530568,
-   "sha256": "7623fc526316111205a0fe8c7719edaa59398cd14c24b4a70754d4fdd356fc95"
+   "bytes": 4534888,
+   "sha256": "d96d8c4757ff8c16adf207ab44b2643ce17415400d24eaf6c6d62d4451a781f6"
   }
  ],
  "held": [],
@@ -305,7 +305,12 @@
    },
    "body": {
     "sides": 48,
-    "cuts": 40
+    "cuts": 40,
+    "drape": {
+     "points": 1968,
+     "held": 854,
+     "farthestM": 0.0915
+    }
    },
    "cage": {
     "hole": 232,
