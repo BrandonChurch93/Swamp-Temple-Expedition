@@ -205,15 +205,15 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "6dfa9b64",
+  "commit": "74a122a6",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
   ],
   "files": {
    "blade": {
-    "bytes": 1063224,
-    "sha256": "24cabee6868698952b0f9083ecb3e56db01f2dfc34a8a3e33d77e480cd884409"
+    "bytes": 1063220,
+    "sha256": "b3067b41a300f5e4988ffd42805b6756a462e20d70aedc5985b5d429366f25d6"
    },
    "sheath": {
     "bytes": 605784,
@@ -242,8 +242,8 @@
   },
   "sheets": {
    "machete-steel.colour.png": {
-    "bytes": 185234,
-    "sha256": "de37074da83381c04cad815301399a71b16f1c99845da1063bb1320ca8bc9b38"
+    "bytes": 279340,
+    "sha256": "1b6c0746bf2bdd933470105d6edd19b54d3c6e03b0d5ff17e6ed095199f61e57"
    },
    "tool-grip-wood.colour.png": {
     "bytes": 698400,
@@ -254,8 +254,8 @@
     "sha256": "760748347b8dd1fffb399d95c825f2860d49c826d97343367989fb234214e499"
    },
    "tool-copper.colour.png": {
-    "bytes": 248189,
-    "sha256": "90beefa9851cb045dc85ee94f2ffa3f367296ee0543575177ee890781f235066"
+    "bytes": 248198,
+    "sha256": "70b50a8e90801de16e4760b073338bb72fd3b4fa77a55aacedd41743fea183b1"
    },
    "sheath-leather.colour.png": {
     "bytes": 200981,
@@ -292,7 +292,7 @@
   },
   "table": {
    "bytes": 8650,
-   "sha256": "c2e61393b1ac35432d17fb9fd508906741a73d893de8f97ddc9bf8e5f16d9c32",
+   "sha256": "f452062875ed4183ec612c496bc914b5898040c3b1f75631a07892d18c9af758",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -310,7 +310,7 @@
      "tool-copper",
      "sheath-leather"
     ],
-    "bytes": 1063224
+    "bytes": 1063220
    },
    "sheath": {
     "triangles": 8432,
@@ -363,7 +363,7 @@
      "colour": "machete-steel.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 246513
+      "colour": 354655
      },
      "wornBy": [
       "machete"
@@ -398,7 +398,7 @@
      "colour": "tool-copper.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 273508
+      "colour": 273493
      },
      "wornBy": [
       "machete",
