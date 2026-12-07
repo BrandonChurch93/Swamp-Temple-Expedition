@@ -2,6 +2,11 @@
 
 Written Dec 6, 2026, 4:30 PM MT (clock read 16:30:15), whole, ahead of the limit of 4:55 PM MT. The whole report before it: 2:14 PM MT, Dec 6, added to at 2:18, 2:33, 2:52, 3:03, 3:08, 3:25, 3:35, 3:38, 3:47 and 4:05 PM MT; all of them are folded in here. The next whole report: 6:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 6:14 PM MT (clock read 18:14:14)
+
+- A slip of mine, the 104th on read-first: after a cut of my memory I went on from the summary before reading my saved brief. From after 6:08:06 PM MT (my last clock read before the cut) to 6:13:34 PM MT (the clock when the memory file was read): one poll of the wait on the four, and nothing else. Nothing was written, committed or pushed in between; the four was not touched. Then I read the memory file, the lead's notes n3046 to n3043 and my state file whole (6:13:34 to 6:13:48 PM MT by the clock). 104 slips in all.
+- The four on `b77f1941` runs (6:14 PM MT: `npm run build` 0, the tests under way). The line `FOR THE BATCH:` below stands until it ends.
+
 ## Added 6:07 PM MT (clock read 18:07:33)
 
 - A slip of mine, the 103rd on read-first: after a cut of my memory I went on from the summary before reading my saved brief. From after 6:04:34 PM MT (my last clock read before the cut) to 6:06:49 PM MT (the clock when the memory file was read): I pushed the bake branch (its head `7b193981b65a7f7a4dd6f0c97675439426438ea7`, committed before the cut: take 119 WRITTEN, NOT RUN); read lines of my scripts for the whole report and made four edits of one of them; made three edits of my state file; read lines of a scratch script, of `config/showcase.json`, of the crossing's table and parts file and of take 119's words; and started one wait on the four. Nothing was written in the tree the four runs on and no commit was made in between; the four was not touched, and what I did beside it keeps to my own rule for a four (the edit tool outside its tree, reading, git, a wait). Then I read the memory file, the lead's notes n3046 to n3043 and my state file whole (6:06:49 to 6:07:20 PM MT). 103 slips in all.
