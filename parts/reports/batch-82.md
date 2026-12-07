@@ -161,6 +161,13 @@ MT says the whole test's scratch grew to about 1.4 GB on its machine, STATED). F
 logs: `out/work/kept-runs/b82-e82167a/run`; the raw logs are also on the branch `agent/tools-report`, in
 `batch82/`.
 
+`main` moved while the lines ran, from `49f9b26b` to `cb6b98f9` (`kit/CLOCK.json` and `kit/PROGRESS.md`
+alone) and to `74245fb8`, the deputy's merge of batch 81 (5:13 AM MT, Dec 7, "Merge agent/tools-batch81
+(89869e67): batches 79 to 81"), which this batch holds already. Merged after the lines (`21300991`): against
+the batch's head it brings `kit/CLOCK.json` 8 in, 4 out and `kit/PROGRESS.md` 3 in, and no other file. The
+thirteen test files that read those two files ran again on the merge: 13 of 13 files, 256 of 256 tests. The
+four have not run on the merge. MEASURED.
+
 By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
 on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
 the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
