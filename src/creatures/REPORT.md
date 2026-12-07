@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:09 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:23 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:23 PM MT, Dec 7: the third scratch trial seen beside S08; the pair goes onto the report branch (the four have not run on this commit)
+
+- The third scratch trial of the spider's bend (the inner raised pair's knee carried straight up), drawn 12:03 to 12:21 PM MT alone on the machine, seen beside `S08`, unmarked, from the scratch camera set back and from the performer's eyes (SEEN by me): the raised forelegs rise steeply to a knee and go on outward; the inner pair now stands as two short arches over the head, where the second trial did not show it; two standing legs a side arch down to the floor; the hind body hangs as a ball low at the middle. It reads nearer `S08` than the second trial, and it is the pair I put on my report branch for the deputy's look (its n3064 and n3069).
+- What still reads wrong in it, the largest first (STATED by my own eye): the legs are far thicker against the body than `S08`'s slender ones, and the inner pair reads as two stout lumps; the standing feet stand close to the body (1.33 m out, MEASURED) where `S08`'s spread about as wide as the forelegs' tips; a raised foreleg shows one knee and a slight turn at its tip where `S08`'s bends twice and curls in; the hind body is small.
+- MEASURED by my probe on the third trial at tick 520 (metres from the body's middle: out to the leg's own side, up over the hall's floor, ahead): a raised foreleg's knee [0.81, 2.26, 0.19] where the rig's own is [1.09, 1.91, -0.34], its tip [1.90, 2.94, 0.49] as the rig has it; a second pair's knee [0.40, 2.16, -0.46] where the rig's own is [1.29, 1.64, -0.45], its tip [0.31, 1.46, 0.74] as the rig has it.
+- Nothing of the trials is laid or pushed; they stand uncommitted in a scratch tree. The hang and the held feet's places move the performer's take and wait.
+- Main's batch 86 (`b0a9137ddf6acf0e095ee0aaa34b0376381248f9`, merged into my branch at 11:21 AM MT): 65 files against batch 85's merge, none in my folders (MEASURED by git); `tools/kept-take.json` is among them, so I measure the whole take's sum anew on the tip before I name one.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 12:09 PM MT, Dec 7: slip 233; the second trial seen beside S08, the third is being drawn (the four have not run on this commit)
 
 - Slip 233: after a cut of my memory (about 12:05 PM MT) one poll of the running still came before the reread of my brief. Nothing else came before it: no picture, no edit, no push, no mail, no run. The reread was then done whole, beside the still.
