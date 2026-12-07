@@ -2632,6 +2632,8 @@ none
 - Dec 7, 2026, 6:57 AM MT: batch 83 `075a2177` merged 6:31 AM, `8bbd9587`: tsc 0, build 0, `npm run judged` and its check 0. n3051 to `engine_builder`: its key for ask M, yes. `look_builder`'s machine silent 19 minutes, answers again.
 - Dec 7, 2026, 6:57 AM MT: the deputy drew thirteen preview stills of judged views on `main`, one at a time, and opened five beside their pictures, none marked. Clock ticked 6:57 AM. A status package: `out/work/share/s0710/`.
 - Dec 7, 2026, 7:00 AM MT: n3053 to five builders (far, near, hero second, look, creatures): faults from the deputy's own stills of `main`; `escape.test` is the worst frame, the causeway dry, no alligator seen. n3052 drafted, not sent.
+- Dec 7, 2026, 7:01 AM MT: fault (the deputy's): after the cut before this reading, a message to the lead, two unmarked pairs opened (landing, escape), n3053 to five builders, a log line and a commit went first.
+- Dec 7, 2026, 7:01 AM MT: compaction, the four-hundred-and-forty-fourth; picture check pass, 26 of 26 (7:01 AM). Read 7:01 AM by the deputy, late: the line above. No new notice told, no blocked-turn notice.
 
 ## From planning (Dec 1, 2026)
 
