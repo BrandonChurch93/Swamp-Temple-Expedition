@@ -974,7 +974,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- None.
+- Trial tree `/home/user/b55`: `tests/hands/page.test.mjs` alone with the mended file of `88d0ee95`; started 5:45 PM MT, Dec 6; bound 25 minutes; state `out/work/b55-hands.state`.
 
 ## Running agents
 
@@ -2535,9 +2535,10 @@ none
 - Dec 6, 2026, 5:13 PM MT: Corrected: batch 55's two failures are time-outs on the lead's machine (728 s for the engine's page test, 240 s for the hands'), so the machine may be the cause; UNKNOWN.
 - Dec 6, 2026, 5:13 PM MT: The notes to hands_builder and engine_builder were sent and delivered after the 5:12 PM lines, which named them too early; each is asked to run its test at its head and report.
 - Dec 6, 2026, 5:13 PM MT: Status of this turn: the five files of 3:58 PM attached again; no picture opened this turn; the builders' branches checked by their newest commits; the status follows the push.
-- Dec 6, 2026, 5:41 PM MT: compaction, the three-hundred-and-ninety-first. The check of the approved pictures passed, 26 of 26. Read late, after the 5:13 PM push and the 5:14 PM status: my fault, said to Brandon in that status.
-- Dec 6, 2026, 5:41 PM MT: The status marked 5:14 PM went out as that turn's last message, five files with it; this reading used the 3:14 PM capture and git's changes since, as `reading.sh` would not run.
+- Dec 6, 2026, 5:41 PM MT: compaction, the three-hundred-and-ninety-first. The check of the approved pictures passed, 26 of 26. Read late, after the 5:13 PM push and the 5:14 PM status: my fault; said to Brandon in the next status.
+- Dec 6, 2026, 5:41 PM MT: The 5:14 PM status went out as its turn's last message. This reading: Part A's rest from the 3:14 PM capture (unchanged since Dec 3); PROGRESS's parts only after that commit, my slip.
 - Dec 6, 2026, 5:41 PM MT: hands_builder, 5:37 PM (STATED): its page test alone passes at its head, 24 s; mend on `agent/hands` `88d0ee95`: bound 600 s, frames drawn small. The lead's own run on the trial comes next.
+- Dec 6, 2026, 5:45 PM MT: The hands' mended test file (`88d0ee95`) fetched alone, its blob hash equal, laid over the trial tree; the lead's run of that file alone started, bound 25 minutes; nothing heavy beside it.
 
 ## From planning (Dec 1, 2026)
 
