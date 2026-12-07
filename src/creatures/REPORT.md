@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:58 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:14 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:14 AM MT, Dec 7: the four on `58414f92` ended with three reds in page tests of other folders, under the machine's load; each runs again alone; the first is red alone too (the four have not run on this commit)
+
+- MEASURED, the four alone on `58414f925dc95700024449f78f1a67d7e87a725a` (the lay `37bf401b` with main's batch 84), 9:12:15 to 10:06:47 AM MT, the machine's silence inside them: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81"; `npm test` exit 1: "Test Files  3 failed | 246 passed (249)", "Tests  3 failed | 2658 passed | 1 expected fail | 2 skipped (2664)", "Duration  3204.97s".
+- The three reds, each a page drawn in a browser, none in my folders, all my own files among the 246 that passed:
+  - `tests/tools/determinism.test.mjs`, the world's draw: "determinism: page.evaluate: Target crashed", after 1,110 s. A browser that ended: no red and no green (n2780).
+  - `tests/hands/reading.test.mjs`: "Test timed out in 1800000ms."
+  - `tests/core/page.test.mjs`, the autopilot's take handed in as a file: "the page said what was waited for within the 12 frames handed to it", its bound of time, after 225 s.
+- Since 10:07:50 AM MT each of the three files runs again alone on the same head, one after another, nothing beside them but this push and text. I give both times when they have ended (n3030, C). Until then I call the head neither green nor red and offer it to no batch.
+- The first of the three has ended, MEASURED: `tests/tools/determinism.test.mjs` alone, 10:07:50 to 10:10:31 AM MT, 161 s, RED again, by another line than in the four: in the world's draw "The graphics side refused a call while this frame was drawn (WebGL error 0x502): the frame is not trusted." (its two other tests passed). That is no limit of time and no ended browser. Whether it comes from my lay `37bf401b`, from main's batch 84 or from this machine's browser after its silence is UNKNOWN; I measure it next: the same file once more on this head, then on the tree before the lay. Until then `58414f92` is red by this file.
+- Free space: I cleared two builds of the page that the tests write and make again (633 MB and 317 MB under `out/work/`); 2,456 MB free after it (n3030, F).
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 9:58 AM MT, Dec 7: the four still run on `58414f92` (the four have not run on this commit)
 
 - MEASURED at 9:58 AM MT: the four begun at 9:12:15 AM MT on `58414f925dc95700024449f78f1a67d7e87a725a` run on, alone, in their tests (tsc exit 0, build exit 0); the log of the tests was last written at 9:57 AM MT. They run slower than the 39 minutes they took before: the machine stood under a load average of 39 during its silence, and of 6 to 7 now. A red in them by a time limit alone is run again alone, with both times given (n3030, C).
