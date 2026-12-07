@@ -1,0 +1,28 @@
+Take 120 of the boardwalk's bake: the long edges of the deck's boards, worn
+Written Dec 6, 2026, 8:24 PM MT (clock). The lead's note n3044 (Dec 5, 2026, 5:11 PM MT): "Boardwalk look: planks
+too clean"; n2550, point 5, for the landing's dock: "worn uneven planks"; n3045: the worst fault of my part beside
+its approved picture.
+
+WHY
+In the frame of boardwalk.look on my head 35d3da13, beside LOOK, unmarked: the boards of the deck lie in even rows
+with straight long edges; the picture's boards have ragged, uneven edges and ends. The colour and the wet of the
+boards are the look's rows; no sheet is made or changed for the deck (the lead's ruling). The shape is mine.
+
+WHAT (build.py, shapes.json)
+- plank(..., edge=None): with edge, each long edge of the board (top and underside alike, so that the side stays
+  upright) is drawn in toward the board's middle by a depth between deepM's two numbers that changes along the
+  board (perM, its noise per metre). The board's heights and its ends stay as they were. An edge is a seam of the
+  top's masks as before; its points read the masks' noise where they now lie.
+- deck() reads deck.wornEdge and gives each board its own place in the noise from a stream of its own (the solid's
+  name with ":wornEdge"), so that no other draw of the deck changes. Without the key every file comes out as
+  before (STATED from the code; not yet shown by a run).
+- deck.wornEdge: deepM 0.0 to 0.025, perM 2.4. A board is 0.2 to 0.3 m wide, a gap 0.006 to 0.035 m; a board's
+  long edge has 12 cuts along it (deck.topCuts), so the edge wanders in 12 straight pieces.
+- It holds for every deck this script makes: the boardwalk's, and the landing's two (STATED from the script and
+  its table: "Landing platform of the dock", "Boardwalk, first run from the platform").
+
+RUN
+Not yet. The JSON of shapes.json is not yet read by code.
+
+LAID, SEEN
+Not yet.

@@ -287,6 +287,8 @@
   ]
  },
  "deck": {
+  "wornEdge": {"deepM": [0.0, 0.025], "perM": 2.4},
+  "wornEdgeNote": "Take 120 (Dec 6, 2026, 8:21 PM MT; the lead's note n3044 of Dec 5, 2026, 5:11 PM MT: \"Boardwalk look: planks too clean\"; n2550, point 5, for the landing's dock: \"worn uneven planks\"). Beside LOOK the boards of the deck have straight long edges in even rows where the picture's are ragged and uneven. wornEdge: each long edge of each board of a deck (top and underside alike, so the side stays upright) is eaten in toward the board's middle by deepM, least to most, a depth that changes along the board perM times a metre; each board draws its own place in the noise from a stream of its own, so that no other draw of the deck changes. The boards' heights and ends stay as they were; the rule of the masks of their tops stays too (an edge is a seam as before; its points read the masks' noise where they now lie). It holds for every deck this script makes (the boardwalk's and the landing's). Without the key every file comes out as before. The colour and the wet of the boards are the look's.",
   "endMaterial": "broken-plank-wood",
   "endMaterialNote": "The surface of the deck's break faces and cut ends (the lead's note n2100 of Dec 3, 2026, point 3): both end faces of every board and beam, the torn tops of the posts and their fibres. The tops, undersides and long sides keep dock-and-boardwalk-wood. A working name of the build: the kit's list of materials has none for it; the look dresses it by this name. Without the key the ends wear the planks' own surface, as before.",
   "plankWidthM": [

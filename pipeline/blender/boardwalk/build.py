@@ -215,7 +215,7 @@ def frame_of(s):
     a = math.radians(s.get('turn_y_deg') or 0)
     return Vector(s['centre']), Vector((math.cos(a), 0, -math.sin(a))), Vector((math.sin(a), 0, math.cos(a)))
 
-def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3, whole=False, moss=0.0, slant=(0, 0), worn=None):
+def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3, whole=False, moss=0.0, slant=(0, 0), worn=None, edge=None):
     """One board: c the middle of its top, ax along it, az across it. Never straight, never square at its ends. whole: it is seen from every side (a post), so
     its sides are wound away from its true middle, the underside too. worn (take 117): a squared timber that has stood long in the weather: one more column
     of points near each long edge of each side, the edge itself drawn in by a depth that changes along it, and the rim of its far end (a post's top) worn down;
@@ -250,6 +250,11 @@ def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=
             # a long edge: drawn in toward the timber's heart, by a depth that changes along it
             d = worn['deepM'][0] + (worn['deepM'][1] - worn['deepM'][0]) * clamp(0.5 + 0.9 * nz(worn['k'] + (2 if v else 0) * 7.3 + (1 if w else 0) * 3.1, x * worn['perM'], 1.9))
             z += d if v == 0.0 else -d; y += d if w == 0.0 else -d
+        if edge and v in (0.0, 1.0):
+            # take 120, a board of the deck: each long edge is eaten in toward the board's middle by a depth that changes along it (top and underside alike,
+            # so the side stays upright); the board's heights and its ends stay as they were, and an edge is a seam of the top's masks as before.
+            d = edge['deepM'][0] + (edge['deepM'][1] - edge['deepM'][0]) * clamp(0.5 + 0.9 * nz(edge['k'] + (7.3 if v else 0.0), x * edge['perM'], 1.9))
+            z += d if v == 0.0 else -d
         return tuple(c + ax * x + az * (z * (1 + 0.04 * nz(k, x * 1.5, 1)) + 0.006 * nz(k + 3, x * 2, 0)) + up * y)
     box(sh, f, nu=nu, nv=nv + 2 if worn else nv, nw=3 if worn else 1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), moss=moss, dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin, end_sh=ends_of(sh),
         inside=tuple((Vector(f(0.5, 0.5, 1)) + Vector(f(0.5, 0.5, 0))) / 2) if whole else None)
@@ -285,6 +290,8 @@ def deck(s, part, rng, break_at=None):
     D = SH['deck']; sh = planks(part)
     c, ax, az = frame_of(s); w, _, length = s['size']
     top = Vector((c.x, DECK_Y, c.z)); rb = rng_for(s['name'] + ':ends'); boards = []
+    # Take 120 (deck.wornEdge): the long edges of the boards eaten in, from a stream of its own, so that no other draw of the deck changes.
+    We = D.get('wornEdge'); re_ = rng_for(s['name'] + ':wornEdge') if We else None
     z = -length / 2
     while z < length / 2 - 0.05:
         pw = min(rng.uniform(*D['plankWidthM']), length / 2 - z)
@@ -309,7 +316,8 @@ def deck(s, part, rng, break_at=None):
             # The same draws in the same order as before the litter came (thickness, then sag), so that no board changes.
             thick_ = D['plankThickM'] * rng.uniform(0.85, 1.2); sag_ = D['sagM'] * rng.random(); at_ = mid + pax * ((ends[1] - ends[0]) / 2) + Vector((0, lift, 0)); ends_ = (min(ends[0], 0), min(ends[1], 0))
             plank(sh, at_, pax, paz, L, pw, thick_, rng,
-                  sag=sag_, tilt=tilt, ends=ends_, jag=jag, top_skin=D['topSkin'], nu=D['topCuts'][0], nv=D['topCuts'][1])
+                  sag=sag_, tilt=tilt, ends=ends_, jag=jag, top_skin=D['topSkin'], nu=D['topCuts'][0], nv=D['topCuts'][1],
+                  edge=dict(We, k=re_.random() * 100) if We else None)
             boards.append((at_, pax, paz, L, pw, sag_, tilt, ends_, jag))
         z += pw + rng.uniform(*D['gapM'])
     if (D.get('litter') or {}).get('on') and part.startswith(UNIT + '.'): deck_litter(s, part, boards, D['litter'])  # off since take 105: see the note of deck.litter
