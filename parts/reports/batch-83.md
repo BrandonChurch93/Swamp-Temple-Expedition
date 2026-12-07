@@ -176,3 +176,17 @@ before the run 5,633 MB, after it 6,835 MB; what freed the 1,202 MB between is U
 nothing while the lines ran). `/tmp`: no `sound-test-*` folder older than 30 minutes lay there before or
 after the run (0 removed). Kept logs: `out/work/kept-runs/b83-cb2901d/run`; the raw logs are also on the
 branch `agent/tools-report`, in `batch83/`.
+
+`main` moved while the lines ran, from `9c95ea21` to `7a670777`, by four commits of `kit/CLOCK.json` and
+`kit/PROGRESS.md` alone (`cd90ac63`, `be6a3a31`, `6e33856e`, `7a670777`). Merged after the lines
+(`bf0e98cd`): against the batch's head it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 16 in,
+10 out, and no other file. The thirteen test files that read those two files ran again on the merge: 13 of
+13 files, 256 of 256 tests. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 84 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid, and with them,
+by the deputy's note n3049, the creatures' longer legs and reared pose and the walk's newest green head with
+`leavesM`; the kept take is written anew in a commit of the tools' own where a head moves it.
