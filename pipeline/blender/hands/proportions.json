@@ -175,14 +175,15 @@
     "mottle": {
      "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The patches of paler and darker are smaller (0.032 m, was 0.045) and stand further apart (darker 0.8, 0.76, 0.74, was 0.88, 0.86, 0.85; paler 1.12, 1.1, 1.07, was 1.08, 1.07, 1.05); the flush goes from a cooler 0.93, 1.0, 1.03 to a redder 1.13, 0.93, 0.89; the small dark marks are larger and darker (markSize 0.27, markShare 0.16, markTone 0.62); along: a tint of its own that comes in from the wrist to the elbow (at, in hands, where it begins and where it is whole), so that the arm is not of one tone along its length.",
      "take59Note": "Hand take 59 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1). Held up from his eyes in take 58, two broad dull grey bands crossed the forearm at his left: the patches of the ground, a neutral darker tone 0.032 wide under a cooler flush 0.11 wide, read there as smears. The patches are less than half as wide and their darker tone is a brown, not a grey (sizeM was 0.032, darker [0.8, 0.76, 0.74], paler [1.12, 1.1, 1.07]); the flush is about half as wide and weaker (sizeM was 0.11, cooler [0.93, 1.0, 1.03], redder [1.13, 0.93, 0.89]).",
-     "sizeM": 0.014,
-     "from": 0.35,
-     "to": 0.65,
-     "darker": [0.86, 0.77, 0.72],
-     "paler": [1.1, 1.07, 1.04]
+     "take60Note": "Hand take 60 (the same line of n3047). Beside take 58 the patches of take 59 read as blotches, like a rash, on both forearms and on the back of the hand near by: too far apart in tone and too sharp at their edges. They stand nearer to each other now, go over into each other more slowly and are a little wider (darker was [0.86, 0.77, 0.72], paler [1.1, 1.07, 1.04], from and to 0.35 and 0.65, sizeM 0.014).",
+     "sizeM": 0.02,
+     "from": 0.2,
+     "to": 0.8,
+     "darker": [0.93, 0.88, 0.85],
+     "paler": [1.05, 1.035, 1.02]
     },
     "flush": {"sizeM": 0.06, "from": 0.3, "to": 0.7, "cooler": [0.97, 1.0, 1.01], "redder": [1.08, 0.95, 0.92]},
-    "armVein": {"share": 0.6, "tint": [0.78, 0.86, 0.9], "note": "Hand take 59 (the same line of n3047: no veins that read at this size). The veins of the forearm stood out of the skin as low ridges alone and did not read. Along each of them (the forms of detail.arm that carry vein) the skin has a soft cooler shade now, as a vein shows through it: share is how much of the tint is laid on at the vein's middle."},
+    "armVein": {"share": 0.42, "tint": [0.82, 0.89, 0.92], "take60Note": "Hand take 60: in take 59 the vein down the forearm at his right read as a dark drawn stroke; its shade is laid on thinner and paler (share was 0.6, tint [0.78, 0.86, 0.9]).", "note": "Hand take 59 (the same line of n3047: no veins that read at this size). The veins of the forearm stood out of the skin as low ridges alone and did not read. Along each of them (the forms of detail.arm that carry vein) the skin has a soft cooler shade now, as a vein shows through it: share is how much of the tint is laid on at the vein's middle."},
     "along": {"at": [-0.15, -1.35], "share": 1.0, "tint": [0.86, 0.82, 0.8]},
     "sun": {"from": 0.1, "to": 0.8, "share": 1.0, "tint": [0.9, 0.86, 0.81]},
     "groundNote": "Hand take 44 (the same note and fault): wide, soft change in the ground itself, so that the skin is not one even tone where the light washes the marks out. flush: patches sizeM wide go from a cooler to a redder tint. sun: the skin that faces up as the hand lies in its file, palm down (the back of the hand, of the fingers and of the arm), is browner by tint, from where its normal leans up by from to where it leans up by to. The knuckles' share went from 0.4 to 0.5 with them."
