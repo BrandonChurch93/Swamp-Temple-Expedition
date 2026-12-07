@@ -29,8 +29,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: the deputy (below); may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 79 to 82 on `main` (`9c95ea21`); the tools' seven page tests green, run alone (5:25 AM MT, Dec 7); batch 83 awaited from `tools_builder`, with asks 6, 8 and M in it.
-- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Owed: the last five report frames; the reports of 6:55 AM MT.
+- Open step: batches: 79 to 83 on `main` (`8bbd9587`); batch 84's second laying awaited from `tools_builder` (eight heads; perform's `f4eb0960` out: red with the creatures' new rear).
+- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Owed: the rest of 6:55 AM MT's frames.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -254,17 +254,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 6, 2026, 10:55 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the side room's take 43 beside S11, and its skeleton beside S11, from the room's builder's mail of about 10:09 PM MT, opened by the lead 10:46 PM MT (no grid; working frames far below S11: smooth dark block walls, a cold white light patch where S11 has a warm shaft, clothes like stuffed felt, a smooth toy skull); preview 04 unchanged, attached again.
 - Dec 7, 2026, 5:15 AM MT, for the status the lead delivers next (files in `out/work/share/s0530/`): the boardwalk beside `LOOK` (the engine's report, 4:43 AM MT) and the causeway's take 35 beside `S04` (the hero builder's report, 4:02 AM MT), each opened by the lead's deputy about 5:05 AM MT, unmarked. Working frames, far below their pictures: the boardwalk in flat grey haze with dark trunks where `LOOK` has warm low light, the far heads small and dim, no alligator to be seen; the causeway with no water beside the way, flat white air and no low sun through the tree. Preview 04 unchanged, not attached again.
 - Dec 7, 2026, 6:10 AM MT, for the status the lead delivers next (files in `out/work/share/s0615/`): the gate drawn fresh on `main` (`6e33856e`) by the lead's deputy (`gate.test`, film tier, 1600x900, 1,037 s to draw, sha256 `42a606bce280b1dbc929b0d3a6d8e486aebd4144388213044fc95ba4173bd443`), put beside `S05` by `npm run compare` and opened 5:53 AM MT, unmarked. A stand-in in part by its own record, far below `S05`: the roots warm brown now, the door a flat disc, pale strips for far trees, courses like new brick. And the crossing, a trial of the near builder's (its report of 5:21 AM MT; not on `main`), beside its picture, opened 5:27 AM MT, unmarked: nearer than before; the heads black, the temple a pale ghost. Preview 04 unchanged, not attached again.
+- Dec 7, 2026, 6:58 AM MT, for the status the lead delivers next (files in `out/work/share/s0710/`): two stills drawn fresh on `main` (`8bbd9587`, with batch 83) by the lead's deputy, preview tier, 1280x720, each put beside its picture by `npm run compare` and opened about 6:52 AM MT, unmarked: `causeway.test` beside `S04` (sha256 `5fa79c84ec50886862a78321ef928f038a3a4ca70bf74c1e0f62042814cae22a`) and `boardwalk.look` beside `LOOK` (sha256 `f46d7c9e290e3f17cee79950b8e0e605e61bd386f0da8a13787a80e8e070e44d`). Stand-ins in part by their own records, below their pictures: the causeway dry, no water over the steps, white air, no tree and low sun behind the temple; the boardwalk nearer than before (warm-lit trunks, the broken deck), with no alligator, the far heads dark and faceless, the temple lost in grey. Also drawn and opened: the heart beside `S12`, the hall beside `S07`, the flooded room beside `S09` (on `7a670777`). Preview 04 unchanged, not attached again.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 7, 2026, 6:08 AM MT. 43 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 32.2 of 72.0 hours used, 39.8 left (running).
-- Kept for the finished film: 36.0 hours. Free before the build team has finished: 3.8 hours.
+- Clock tick, Dec 7, 2026, 6:57 AM MT. 48 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 33.0 of 72.0 hours used, 39.0 left (running).
+- Kept for the finished film: 36.0 hours. Free before the build team has finished: 3.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 66.2 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 60.5).
+- Build time so far, measured only (build work has no hour cap): 67.0 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 61.3).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -952,7 +953,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 3,108 MB free (MEASURED Dec 7, 6:08 AM MT), under `work.freeDiskGb`. Memory: `world.ships` overran twice here; whole-world page tests run on builders' machines. A film still of one view takes over 17 minutes here.
+- Disk: 2,965 MB free (MEASURED Dec 7, 6:57 AM MT), under `work.freeDiskGb`. Memory: `world.ships` overran twice here; whole-world page tests run on builders' machines. One view's still here: about 3 minutes at preview, 17 at film.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -995,15 +996,15 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Page tests: one whole-world page open at a time (asked 10:46 PM MT, Dec 6); then its open note | `agent/core-state` `6e416730`; its mend `6c128a1f` read by the lead |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads; n3047 | `54294623` for batch 48; `7c6461d0` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 83 by its standing note, n3048 and n3049 | batches 79 to 82 `5b016081` on `main`; logs to `agent/tools-report` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 84 by its standing note, n3048 and n3049 | batches 79 to 83 `075a2177` on `main`; logs to `agent/tools-report` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3045 | `683b5761` green and offered (STATED 10:30 AM, Dec 6); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13; n3047 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load; n3047 | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; tip `5aac379d`; pushes nothing that moves the take |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3049: the fight seen from further back, the lantern out of the lower left | `f4eb0960` green by its four, for the batch (STATED 5:40 AM MT, Dec 7) |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Note n3043: place and target of `crossing.walker`; log run's shaft, dust, mist; n3047 | `87245db1` for batch 48 |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3043: one scratch bake: disc and rods against the layout's box | `cdbac6cc` in the second laying; `74399ac5` for batch 48; tip `1654cfa9` |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3050, n3053: where the alligator lies at each view | `fa981a99` in batch 84's laying (STATED by tools) |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3049: the fight seen from further back, the lantern out of the lower left | `f4eb0960` red with creatures' `fa981a99` (STATED by tools, 7:04 AM MT, Dec 7); n3055 |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3050, n3053: the outside's air and water | `4f3e1e71` in batch 84's laying (STATED by tools) |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Notes n3050, n3053: the causeway's water | `9d8518cc` on `main`; `93cd761d` in batch 84's laying |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2628,6 +2629,13 @@ none
 - Dec 7, 2026, 5:29 AM MT: n3050 to seven builders: a second fault each from thirteen more frames, none marked. The lead's call: `walk_builder` carves the flooded room's back wall's three heads, the second way; asks 8 to 10 yes.
 - Dec 7, 2026, 6:09 AM MT: the deputy drew `gate.test` on `main` `6e33856e`, film tier, 1,037 s, and put it beside `S05`; `heart.test` ran past 1,200 s here, no still. `perform_builder`: `f4eb0960` green, for the batch (STATED).
 - Dec 7, 2026, 6:09 AM MT: clock ticked 6:08 AM. A status package for the lead: `out/work/share/s0615/` (the gate from `main` beside `S05`; the crossing, a trial of near's, beside its picture).
+- Dec 7, 2026, 6:57 AM MT: batch 83 `075a2177` merged 6:31 AM, `8bbd9587`: tsc 0, build 0, `npm run judged` and its check 0. n3051 to `engine_builder`: its key for ask M, yes. `look_builder`'s machine silent 19 minutes, answers again.
+- Dec 7, 2026, 6:57 AM MT: the deputy drew thirteen preview stills of judged views on `main`, one at a time, and opened five beside their pictures, none marked. Clock ticked 6:57 AM. A status package: `out/work/share/s0710/`.
+- Dec 7, 2026, 7:00 AM MT: n3053 to five builders (far, near, hero second, look, creatures): faults from the deputy's own stills of `main`; `escape.test` is the worst frame, the causeway dry, no alligator seen. n3052 drafted, not sent.
+- Dec 7, 2026, 7:01 AM MT: fault (the deputy's): after the cut before this reading, a message to the lead, two unmarked pairs opened (landing, escape), n3053 to five builders, a log line and a commit went first.
+- Dec 7, 2026, 7:01 AM MT: compaction, the four-hundred-and-forty-fourth; picture check pass, 26 of 26 (7:01 AM). Read 7:01 AM by the deputy, late: the line above. No new notice told, no blocked-turn notice.
+- Dec 7, 2026, 7:04 AM MT: batch 84's first laying red by perform's `f4eb0960` with the creatures' new rear (STATED by tools); perform out, n3055; n3054 to tools. Ten more report frames opened, none marked.
+- Dec 7, 2026, 7:04 AM MT: the lead (`/root`, 7:05 AM): before the deputy lifts a stop that waits for the lead's word, or takes a second way after a blocked turn, it mails the lead first and names it in the status.
 
 ## From planning (Dec 1, 2026)
 
