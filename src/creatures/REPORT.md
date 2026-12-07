@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:41 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:58 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:58 AM MT, Dec 7: the four still run on `58414f92` (the four have not run on this commit)
+
+- MEASURED at 9:58 AM MT: the four begun at 9:12:15 AM MT on `58414f925dc95700024449f78f1a67d7e87a725a` run on, alone, in their tests (tsc exit 0, build exit 0); the log of the tests was last written at 9:57 AM MT. They run slower than the 39 minutes they took before: the machine stood under a load average of 39 during its silence, and of 6 to 7 now. A red in them by a time limit alone is run again alone, with both times given (n3030, C).
+- Beside them I do nothing but wait, this push and text.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 9:41 AM MT, Dec 7: the machine answered no command for about 17 minutes; the push due by 9:35 AM MT missed for it; slip 228 said (the four have not run on this commit)
 
 - THE MACHINE, MEASURED. From about 9:22 AM MT nearly every command, poll and file read of mine got no answer (one clock read got through at 9:28:20 AM MT and one line to my state at 9:29:38 AM MT). It answered again at about 9:39 AM MT. At 9:40:01 AM MT: load average 23 over the last minute and 39 over five; 1,489 MB free. The four that began at 9:12:15 AM MT on `58414f925dc95700024449f78f1a67d7e87a725a` were still running then, alone (tsc exit 0, build exit 0, the tests under way). The cause is UNKNOWN; I recorded it once as a fault of the machine and tried no way round it.
