@@ -4,6 +4,28 @@ Written Dec 7, 2026, 7:28 AM MT (clock read 07:27:56), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19, 5:29, 6:59 and 7:06 AM MT, Dec 7, the last with its correction of 7:09: `S07` reads `S06`) were read again after each cut of my memory. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 8:13 AM MT, Dec 7 (clock read 08:13:26): n3059's scratch trial of ask E, the numbers (the frames follow)
+
+By code (`out/work/near/scratch/trial_e.py`; nothing drawn on a picture; no file under `world/` or `config/` of any branch touched). The fit is counted as the layout counted it: the ten landmarks the camera of `S01` was fitted over (pixels of the 2,720 by 1,530 picture against the layout's post tops and feet; read from the planning's fit script, a text file), my count for the camera as it stands gives mean 23.5 px, worst 57.6 px at "leaning post at the deck": the same as the layout's own `fit_numbers` (23.5, 57.6), so the count is right. MEASURED. "The bow" is the top front edge of the layout's box `areas[0].solids[4]` (`Flat boat`, centre 3.1, -1.125, 67.2; size 1.2, 0.45, 4.5; so z 64.95, y -0.9).
+
+- NOW (`areas[0].cameras[0]`: `p` 2.575, 0.488, 67.611; `look_at` 2.951, -0.291, 62.686; `vfov_deg` 39.72; pitch -8.96 degrees): the bow stands 0.958 down the frame, x 0.42 to 0.75. `S01` has the bow's front edge about 0.70 down, x about 0.34 to 0.64 (by eye, STATED). So in our frame only the bow's last edge shows at the foot: that is why the bow and its rope are "not in the foreground" (n3053).
+
+Trial 1, the camera, one value alone each, the bow brought to 0.700 down:
+
+- 1a, pitch alone: `look_at` 2.935, -1.143, 62.898 (10.08 degrees further down). Fit: mean 383.9 px, worst 409.5 px. Does not pass.
+- 1b, the camera's z alone: `p` 2.575, 0.488, 69.411 and `look_at` 2.951, -0.291, 64.487 (1.800 m back; the camera then stands 0.04 m before the boat's stern end, z 69.45). The bow x 0.43 to 0.63. Fit: mean 120.3 px, worst 360.4 px at "near post at the deck". Does not pass.
+- 1c, the camera's height alone: `p` y -0.067 (0.555 m lower: 1.13 m over the water). Fit: mean 191.3 px, worst 372.3 px. Does not pass.
+- 1e, z, pitch and lens free together: `p` z 69.508, pitch -9.04, `vfov_deg` 37.73. Fit: mean 121.4 px, worst 355.7 px: no better than 1b.
+- 1d, all six free, the best fit any camera has with the bow at 0.70 (place within 3 m, 0.6 m, 4 m of now): `p` 1.076, 0.492, 71.611; `look_at` 1.937, -0.02, 66.712; `vfov_deg` 27.11. Fit: mean 59.5 px, worst 223.7 px. It stands 2.2 m behind the boat's stern over open water, at the edge of what I let it move: not a small change.
+- So the smallest change of the camera is 1b (one number pair, z + 1.8 m), and it costs the fit: 23.5 px becomes 120.3 px. No camera holds both the posts and the bow: the picture draws the bow 1.8 m further from the eye than the layout's boat has it.
+
+Trial 2, the boat, the camera left alone:
+
+- 2: `areas[0].solids[4].centre` z 67.2 becomes 65.4 (1.800 m toward the dock); with it `areas[0].solids[4].line_in` (its glide's two points, z 75.2 and 67.2 become 73.4 and 65.4). The bow stands 0.700 down, x 0.43 to 0.63. The camera's fit is untouched (23.5 px, 57.6 px). What it meets: the boat's box then runs z 63.15 to 67.65; the platform (`Landing platform of the dock`, x 2.90 to 5.40, z 60.40 to 64.40, underside y -0.80) lies over the bow's right 0.80 m for 1.25 m (the boat's top is y -0.90: 0.10 m under the deck's underside, so the boxes do not cut each other, the bow slides under the platform's corner); the near mooring post's box (x 3.69 to 3.89) meets the boat's right side (x 3.70) by 0.01 m. The path's first point (`areas[0].path[0].p` 3.1, -1.1, 66.0: "In the boat") still lies inside the boat (z 63.15 to 67.65). The camera (z 67.611) then stands 0.04 m before the stern end.
+- 2b (mine, beside it): the boat also 0.800 m to the left, clear of the platform (centre 2.3, -1.125, 65.4): the bow 0.706 down, x 0.29 to 0.50 (further left than `S01` has it); it meets no other box; the path's first point then lies 0.20 m outside the boat's right side and would have to move with it.
+
+What else moves (the walk, the set-backs, the take's hash, other views): the frames and the determinism line of trials 1b and 2 run now in a scratch copy (a detached checkout of `0265ea87` outside every branch; removed afterwards). Until they have run: UNKNOWN. READ so far: one view of the config names this camera, `landing.test`.
+
 ## Added 8:08 AM MT, Dec 7 (clock read 08:08:19): `0265ea87` is green; `boardwalk.test` beside `S02` measured by code (n3057); a new note n3059
 
 **The head.** `0265ea87de29d7b21200fa1bcfa2c021f3cd44d4` (`agent/scenes-near-logrun`; on the remote, MEASURED 8:08) is GREEN by its four, run alone, 7:21:03 to 8:06:52 AM MT, MEASURED from its logs: build 0, test 0, tsc 0, determinism 0; 248 of 248 test files passed; 2,654 tests passed, 1 expected fail, 2 skipped; 2,680.99 s; determinism PASS ("9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81` (the same as before: the floor's wood of take 17 does not move the take). The line `FOR THE BATCH:` below names it now.
