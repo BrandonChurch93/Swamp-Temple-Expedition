@@ -4,6 +4,14 @@ Written Dec 7, 2026, 4:27 AM MT (clock read 04:27:41), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 6:11 AM MT, Dec 7 (clock read 06:10:44)
+
+- Both takes are COMMITTED AND PUSHED: `agent/scenes-near-logrun` is `a2769ad837bc23c7c75d5e54e7258e6fb2e0e301` (pushed 6:08 AM), the merge of `main` at `6e33856ec7ed2e041797cdcad39a80ebb62c3a36` (fetched 6:06 AM; 216 files) on `c39a21331b30bed260ae18e4fd9a44e789a5880b` (take 130 of the boardwalk's bark and take 15 of the log run's logs; lines in `ASSETS.md`, top section of `src/scenes/REPORT-near.md`). After the merge, MEASURED: `npm run parts` 0 with nothing changed; `npx tsc --noEmit -p .` 0; the small run 31 files, 183 tests, all passed.
+- NOT GREEN YET: its four started 6:09:11 AM and runs (build 0 so far); about 42 minutes. The head offered stays `c3d9e96e` until it ends.
+- A FAULT of mine, put right here: the addition of 5:50 AM below said "in place of 96 thin tin needles" and "the ropes pale and dry". Neither was a reading. READ now from the bake's own diff (`cbd9f815`, `pipeline/blender/logrun/logs-shapes.json`): before take 15 a log carried 54 spikes (6 rings of 9; 0.044 m thick at the foot, 0.005 m at the tip), now 20 (4 rings of 5; 0.085 m and 0.014 m); the ropes' masks are wet 0.6 to 0.9 and not deep (they were wet 1.0 and deep 1.0), under which they draw pale: they are not "dry". The lines in `ASSETS.md` and `REPORT-near.md` hold the read numbers.
+- Room on the disk fell to 4,831 MB after the merge; old pairs of mine under `out/work/near/mail/` (older than 20 hours), old frames and old bake folders were removed (5,004 MB free, read before the four).
+- Next, while the four runs: the words of the two takes on the bake branch; the log run's floor prepared (wider, thicker broken wood; darker, wetter flags), run after the four.
+
 ## Added 6:05 AM MT, Dec 7 (clock read 06:04:36)
 
 - The frames of the two trials are drawn (5:50 to 6:03 AM; build 0, both views 0) and viewed, each beside its picture, unmarked. BOTH ARE KEPT by my eye; they are still uncommitted (the commit, the merge of `main` and the four come next); the head offered stays `c3d9e96e`.
