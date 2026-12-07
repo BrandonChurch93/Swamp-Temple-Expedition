@@ -70,9 +70,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1228,
-   "bytes": 75992,
-   "sha256": "7775060dffac29c2c0651c0697af9ebab956a16943c87ac464735e9a3288cbdf"
+   "triangles": 788,
+   "bytes": 56996,
+   "sha256": "9c5145ef8b3fd4e19999c0510a37be424e7adf08f081192041e6a76b1f5cda9f"
   },
   {
    "part": "roots.entry-wall-left-of-the-way-in",
@@ -80,9 +80,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1461,
-   "bytes": 92968,
-   "sha256": "47cedf68337f991a4abce7afa7d1d490ba80749b6d0873a72f3f91741c4baf0d"
+   "triangles": 957,
+   "bytes": 71132,
+   "sha256": "b2ce79973a0ded289879c56e1600b3cc9b290687479698abc9c15e624aeca967"
   },
   {
    "part": "roots.entry-wall-right-of-the-way-in",
@@ -90,9 +90,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1461,
-   "bytes": 92468,
-   "sha256": "187a2103be442dbf43240fb2144f4eb341fd7679ac7d1c819178a7f026393e20"
+   "triangles": 957,
+   "bytes": 70624,
+   "sha256": "98221cb800729990e7d642cb01ab8582d1367b79b45b3b263819e2833f3739a1"
   },
   {
    "part": "roots.far-wall-above-the-way-on",
@@ -100,9 +100,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1266,
-   "bytes": 78680,
-   "sha256": "bdd1dc8bf1fe4402ad1a842614c9dcda73dd3aee70d984ee40c8fc11284e35eb"
+   "triangles": 810,
+   "bytes": 58916,
+   "sha256": "1ebcc860f8554e0a7a788206d62f76501d3c3acf3d621df2982f37c882461e48"
   },
   {
    "part": "roots.far-wall-left-of-the-way-on",
@@ -110,9 +110,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1673,
-   "bytes": 105552,
-   "sha256": "56aad64cdbd9bc17c9c29b40744f2467051cf5a430dd466194ab630876af0e6d"
+   "triangles": 1093,
+   "bytes": 80456,
+   "sha256": "ee8c293c1f1823ccef4e6b3d9e226112a79d9030ac2e1253bb9612d22064d99b"
   },
   {
    "part": "roots.far-wall-right-of-the-way-on",
@@ -120,9 +120,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1730,
-   "bytes": 108076,
-   "sha256": "beac657f520bd6e6e0d7469e515c6d82f4bce3f70b1c53ba5b3b11d773987679"
+   "triangles": 1126,
+   "bytes": 81936,
+   "sha256": "6a08289015aaa09aba46e020bc911436b10b974ef2dfe4a9b4fc946a8d39ae7e"
   },
   {
    "part": "roots.floor-slabs",
@@ -131,9 +131,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 32785,
-   "bytes": 2453904,
-   "sha256": "387c184f8c13eba3a59678995aad811c228c034e93a1204f3bc0572820526ca8"
+   "triangles": 37301,
+   "bytes": 2859340,
+   "sha256": "0a1829fa4a40408aa034dbcd37723c7b5e91e083ff6e4a7d1c57b362aa54a784"
   },
   {
    "part": "roots.hanging-roots-thick-near-left",
@@ -171,9 +171,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 16578,
-   "bytes": 1029644,
-   "sha256": "0078c162fbc9a88214f1daf21baa759cb45a01e3be22dd78a04b44bf2f66b9c5"
+   "triangles": 10842,
+   "bytes": 781080,
+   "sha256": "d3cf227625a500e24a4d4fed6d4100c2f5b70a3caafd586a529e449f02de5b9f"
   },
   {
    "part": "roots.loose-strands-before-the-pier",
@@ -203,8 +203,8 @@
     "pale-fungus"
    ],
    "triangles": 462,
-   "bytes": 25360,
-   "sha256": "aa7dc3d4b1cdc366692aa5a9240806d2fde235843db3eeca0e2d81c8d5a0665f"
+   "bytes": 25356,
+   "sha256": "7a2c911a23d87cd11a99414dfe611a3b4fb51bfa78e4304a3d96049b471e9bd0"
   },
   {
    "part": "roots.right-wall-lower",
@@ -212,9 +212,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 11705,
-   "bytes": 739736,
-   "sha256": "55781c9e33e139ecb239eb6af8258e7dffe8433724a03d53f3712c925ab0b7bd"
+   "triangles": 7765,
+   "bytes": 569036,
+   "sha256": "8a24a1ca19352aa7ccf448e7a8056008352991834e4eea631ca81ae44807745f"
   },
   {
    "part": "roots.right-wall-upper-far",
@@ -222,9 +222,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2284,
-   "bytes": 139664,
-   "sha256": "c568ec02c11003943162df0b787d1c131438a12641cd74b14b0b758c2b048f5e"
+   "triangles": 1460,
+   "bytes": 104032,
+   "sha256": "fe71ce6e4fa0dc4afd15693d718fb423d04d133c42d6ab19246bd8a385f4da01"
   },
   {
    "part": "roots.right-wall-upper-near",
@@ -232,9 +232,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1068,
-   "bytes": 66732,
-   "sha256": "6b029a7cd5279b5e9cb641f0419a2e4e10b34e24848e36f3813c9ad50d9ca26a"
+   "triangles": 684,
+   "bytes": 50084,
+   "sha256": "4bb325b3a4fad2dfcfe7b849cf73cec717e2c5c9b4b5c17ede06281dc8343069"
   },
   {
    "part": "roots.root-mass-down-the-left-wall-at-the-far-end",
@@ -550,7 +550,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 198070,
+ "triangles": 188614,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -876,64 +876,64 @@
     {
      "where": "the left side, on the clear stone between the feet of the roots that sprawl from the left wall",
      "min": [
-      -1.9183,
-      -0.0204,
-      -18.829
+      -1.9397,
+      -0.0015,
+      -18.7275
      ],
      "max": [
-      -1.6467,
-      0.1726,
+      -1.627,
+      0.1723,
       -18.4513
      ]
     },
     {
      "where": "the right side, on the clear stone before the feet of the strands down the right wall",
      "min": [
-      1.8183,
-      -0.0098,
-      -17.9682
+      1.7841,
+      -0.0143,
+      -17.9999
      ],
      "max": [
-      2.1498,
-      0.1012,
-      -17.5723
+      2.1229,
+      0.1016,
+      -17.6155
      ]
     },
     {
      "where": "the left wall's foot, among the flares of the thick near-left trunks",
      "min": [
       -2.0971,
-      -0.0192,
-      -15.9196
+      -0.0128,
+      -15.9672
      ],
      "max": [
-      -1.479,
-      0.1272,
-      -15.6081
+      -1.5936,
+      0.1364,
+      -15.7669
      ]
     }
    ],
    "min": [
     -2.0971,
-    -0.0204,
-    -18.829
+    -0.0143,
+    -18.7275
    ],
    "max": [
-    2.1498,
-    0.1726,
-    -15.6081
+    2.1229,
+    0.1723,
+    -15.7669
    ]
   }
  ],
  "stone": {
   "solids": 25,
-  "blocks": 1142,
+  "blocks": 1388,
   "leftOpen": [
    "Gap high in the right wall",
    "Near hole in the roof",
    "Hole in the roof above the webs"
   ],
-  "paving": 182,
+  "paving": 428,
   "roots": {
    "solids": 4,
    "roots": 320,
@@ -945,8 +945,8 @@
    "fingers": 89
   },
   "litter": {
-   "pieces": 3853,
-   "leavesAtTheFeet": 938,
+   "pieces": 3446,
+   "leavesAtTheFeet": 713,
    "twigs": 209,
    "heaps": 21,
    "leavesInHeaps": 2142,
@@ -1119,13 +1119,13 @@
     0,
     0,
     0,
-    7
+    0
    ],
    "stand": [
     {
      "at": [
       -1.7441,
-      -0.0204,
+      -0.0015,
       -18.535
      ],
      "acrossM": 0.1962,
@@ -1133,72 +1133,72 @@
     },
     {
      "at": [
-      -1.7474,
-      -0.0012,
-      -18.746
+      -1.7217,
+      -0.0015,
+      -18.6445
      ],
      "acrossM": 0.1647,
      "tallM": 0.1738
     },
     {
      "at": [
-      -1.8297,
-      -0.0012,
-      -18.714
+      -1.8827,
+      -0.0015,
+      -18.5187
      ],
      "acrossM": 0.1535,
      "tallM": 0.1229
     },
     {
      "at": [
-      -1.8828,
-      -0.0204,
-      -18.5077
+      -1.8555,
+      -0.0015,
+      -18.5918
      ],
      "acrossM": 0.0934,
      "tallM": 0.0896
     },
     {
      "at": [
-      -1.8364,
-      -0.0204,
-      -18.569
+      -1.8274,
+      -0.0015,
+      -18.6602
      ],
      "acrossM": 0.1384,
      "tallM": 0.135
     },
     {
      "at": [
-      1.979,
-      -0.0034,
-      -17.8447
+      2.0736,
+      -0.006,
+      -17.6506
      ],
      "acrossM": 0.0878,
      "tallM": 0.0643
     },
     {
      "at": [
-      2.0736,
-      -0.0098,
-      -17.6506
+      2.0231,
+      -0.0042,
+      -17.9161
      ],
      "acrossM": 0.181,
      "tallM": 0.1058
     },
     {
      "at": [
-      1.886,
-      -0.0098,
-      -17.6571
+      1.8709,
+      -0.0143,
+      -17.7765
      ],
      "acrossM": 0.1214,
      "tallM": 0.111
     },
     {
      "at": [
-      2.0231,
-      -0.0034,
-      -17.9161
+      1.8288,
+      -0.0042,
+      -17.9477
      ],
      "acrossM": 0.107,
      "tallM": 0.0906
@@ -1206,7 +1206,7 @@
     {
      "at": [
       -1.9996,
-      -0.0098,
+      -0.0128,
       -15.8566
      ],
      "acrossM": 0.1764,
@@ -1214,9 +1214,9 @@
     },
     {
      "at": [
-      -1.5511,
-      -0.0192,
-      -15.6663
+      -1.6656,
+      -0.0051,
+      -15.9168
      ],
      "acrossM": 0.1279,
      "tallM": 0.1412
