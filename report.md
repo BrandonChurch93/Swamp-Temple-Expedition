@@ -4,6 +4,14 @@ Written Dec 7, 2026, 4:27 AM MT (clock read 04:27:41), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 5:21 AM MT, Dec 7 (clock read 05:20:54)
+
+- A note from `/root/lead_deputy` reached me at 5:19 AM MT by my clock (the system's line: sent 5:18 AM MST; the note calls itself n3049 and names its own time as 5:35 AM MT, which is later than both: named here as it stands, nothing rests on it). Saved word for word as `out/work/LEAD-3050-scenes-near.md` (the number is mine: my file 3049 holds the deputy's note of 4:58 AM) and read again. My line in it: "near: boardwalk: trunks dark and flat where `LOOK` has deep furrowed bark lit warm; the water lacks the sky's reflection." and "Read your own line; mend the worst thing in it first; show it again beside its picture."
+- So the order changes: take 130 is the boardwalk's trunks beside `LOOK`, first. The moss's sheet and the gate's tufts (the addition of 5:15 AM below) come after it.
+- What of "dark and flat" is mine, READ so far (the four still runs, so nothing is measured or run yet): the trunks' colour sheet (`swamp-trunk-bark.colour.png`, and `swamp-trunk-bark-grey.colour.png` on the files that `mapsByFile` of `public/models/boardwalk/models.json` names: made 0.8 times as bright with 0.1 of its colour kept, `pipeline/generated/boardwalk/sheets.params.json`), the normal sheet's depth (`reliefM` 0.03 there), the meshes' own bark ridges (`ridgeM` 0.05 in the bake's `shapes.json`) and the three masks my bake writes on the bark (wet darkens by up to half, a hollow by up to 0.55: the look's `wetDarken01` 0.5 and `hollowDarken01` 0.45). Not mine: the look's `sheetTint` of the row (0.5, 0.42, 0.3), the light ("lit warm") and the lichen (ask v).
+- When the four has ended: MEASURE by code the bark's middle colour in `boardwalk.look` and in `LOOK`, and the masks on the laid trunks; then one trial, the cheapest lever first (the sheets: brighter bark, deeper relief), frames of `boardwalk.look` beside `LOOK`, kept only if plainly nearer.
+- Ask z (new): "the water lacks the sky's reflection". The water is drawn by the page (`src/world`, the look's and the engine's); no file of mine draws it or the sky. My recommendation, and I go by it: the look builder takes the water's reflection; I mend the trunks.
+
 ## Added 5:15 AM MT, Dec 7 (clock read 05:15:19)
 
 - The four of `c3d9e96e` still runs (build 0; tests running). Beside it I read only; nothing below is run or laid yet.
