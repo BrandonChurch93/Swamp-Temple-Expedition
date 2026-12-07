@@ -1244,3 +1244,11 @@ The look (`out/look/perform-fight-first-rear-from-4.65m-tick-21770-batch83-besid
 Slips, said plainly: I pushed `6d40e46b` at 6:40 AM MT though my own check had printed that `main` had moved (the second time today); I merged `main` and pushed `f802dd67` within two minutes. Two takes on the way were broken (a set-back in the fight), in my tree only.
 
 Slip, said plainly (6:53 AM MT, Dec 7): my memory was cut at about 6:51 AM MT and I ran seven commands (the report's push, this file's text and look, the four's start) before I read the saved notes again, whole; the brief's rule 1 asks for that reading first. The seventh time. Nothing in the notes read against what those commands did. The four on `fe83f59b` (this folder's code as in `f802dd67`) with the tools' batch 83, one worker, alone, started at 6:53:19 AM MT; nothing runs beside it.
+
+## The deputy's note n3055 (7:03 AM MT, Dec 7): his head and the reared spider of the creatures' `fa981a99`
+
+The note, in short (whole, word for word, in my saved file): the stand-back stays; the tools' batch 84 is red by my `f4eb0960` on a tree with the creatures' `fa981a99` ("the rear from tick 21454: at its last tick its eyes stand at x 0.00, y 0.97 of his frame (1 is the edge): his head has not gone up with it"); my next step before any other: a scratch tree of my newest head with `fa981a99` merged in, his head made to follow the spider's eyes as it is drawn reared there, the four on that tree, and a `FOR THE BATCH` line naming the head that is green with `fa981a99`.
+
+- 7:07 AM MT: I stopped the four that ran on `fe83f59b` with the tools' batch 83 (started 6:53:19 AM MT; no file of it had ended): it is no red and no green, and its tree had not the creatures' head the note asks for. Its log is kept aside.
+- 7:08 AM MT: the scratch tree (never pushed): my head `d7e548fd` with `fa981a99` merged in (the spider's and the alligator's files, `config/showcase.json`: the spider's span 2.8 m, longer bones, the rear tipped 55 degrees and its feet's places). `tsc` clean there; the take plays whole there (MEASURED 7:09 AM MT). This folder's tests run there now, alone.
+- Two lines that read against each other, named: the note says my pairs were opened "beside `S12`"; they stand beside picture 08 (`S08`), as the note n3049 asked. I take `S08`.
