@@ -72,18 +72,19 @@
    ],
    "take30Note": "Take 30 (the lead's note n2370, point 4; fault 4 of the ranking of 3:35 AM MT, the floor's even slabs: on the page frame of d093116b beside S07 the paving read as a tiled grid, straight rows with wide black joints running to the far end; S07's floor is broken flags of mixed sizes): rowsAcross lays the paving's rows across the hall (a row blockM deep, its stones acrossM wide, each row begun at its own place), so that no joint runs straight down the hall's length; the paving has its own jointM and edgeM, narrower than a wall's (the stone's are [0.02, 0.05] and [0.015, 0.045]); crackShare01 of its stones lie cracked in two across their longer way, at crackAt01 of their length. The build's own starting numbers, by eye beside S07. seedStones is no shape: it is the count of the paving's stones as take 29 laid them (MEASURED: 154), by which what grows in the walls' joints is drawn as before, so that no wall's file changes.",
    "acrossM": [
-    0.45,
-    0.8
+    0.3,
+    0.55
    ],
    "blockM": [
-    0.55,
-    1.0
+    0.36,
+    0.7
    ],
    "proudM": [
     -0.028,
     0.0
    ],
    "leanM": 0.032,
+   "take51Note": "Take 51 (written 5:17 PM MT, Dec 6, 2026, before its bake; the lead's note n3047 of Dec 6, 2026, line 6: S07 has 'a littered wet floor'; SEEN beside S07 after take 49: from the picture's camera, 0.275 m over the floor, the paving stood as six or eight large slabs, where S07's floor is of many small broken stones): the paving's stones are 0.3 to 0.55 m wide in rows 0.36 to 0.7 m deep (0.45 to 0.8 m and 0.55 to 1.0 m before). What the smaller set saved in take 50 pays for the stones. seedStones stays: the walls' files keep their bytes.",
    "take49Note2": "Take 49, second form (written 4:27 PM MT, Dec 6, 2026, before its bake): the first form (flags sunk by up to 0.05 m) carried two groups of the mushrooms, which stand on the flags as laid, 0.034 and 0.036 m under the floor's height, past the 0.03 m that the hall's own test allows a group's foot (src/scenes/roots/dressing.ts, ON_FLOOR_M). The rule stays; the flags are sunk by up to 0.028 m and lean more (0.032 m) instead.",
    "wearM": 0.012,
    "chipShare01": 0.45,
