@@ -4,6 +4,10 @@ Written Dec 7, 2026, 12:57 PM MT (clock read 12:57:21), whole, ahead of the limi
 
 The saved notes were read again after the cut of my memory at about 12:54 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. One line was mailed at 10:46 AM MT, as n3071 asks.
 
+## Added 1:18 PM MT, Dec 7 (clock read 13:18:04)
+
+- The four of `cc78ba36` still runs alone (since 12:55:41 PM MT; `build 0`; the tests run). Since 1:00 PM MT nothing ran beside it but a wait and reading. `FOR THE BATCH` stays as it is until it ends.
+
 ## Added 1:00 PM MT, Dec 7 (clock read 13:00:49)
 
 - A fault of mine beside the four of `cc78ba36`, said plainly since term 3 says "alone": at about 12:59 PM MT one reading command of mine began with a leftover `python3 -c "print(1)"` (it prints one number and ends; a fraction of a second; it read and wrote no file). My own rule is: no python beside a four. Nothing else ran beside the four: reading, git and the edit and write tools only. The four's tests were about four minutes in. Whether that leaves the four "alone" is the lead's to say; my recommendation: it does, and the line names `cc78ba36` when the four is green; if the lead says no, the four is run again on the same head with nothing beside it and the line waits for that.
