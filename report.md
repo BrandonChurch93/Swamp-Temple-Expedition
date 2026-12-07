@@ -4,6 +4,10 @@ Written Dec 7, 2026, 6:17 AM MT (clock read 06:16:24), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19 and 5:29 AM MT, Dec 7) were read again after each cut of my memory. From 4:58 AM my mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (see ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 6:53 AM MT, Dec 7 (clock read 06:53:17)
+
+- At the limit of 6:55 AM MT: the whole report below (6:17 AM MT) stands; the four on `a2769ad8` still runs (`npm run build` 0; `npm test` not yet ended after 44 minutes; the status file, read 6:53 AM MT). Its lines are booked here when it ends.
+
 ## Added 6:34 AM MT, Dec 7 (clock read 06:34:06)
 
 - The four on `a2769ad8` still runs: `npm run build` 0, `npm test` not yet ended (the status file, read 6:34 AM MT). Nothing else ran beside it.
