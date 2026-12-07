@@ -171,21 +171,26 @@ describe('what the water lets through', () => {
     expect(poolHue([0, 0, 0])).toEqual([1, 1, 1]);
   });
 
-  it('at the room\'s own depth shows the bed as an amber shade through the silt, no floor: under a third of its red, less of the green, little of the blue', () => {
+  it('at the room\'s own depth shows the bed through clear amber water: over a third of its red and under four fifths, less of the green, less again of the blue', () => {
     const depth = room.waterY - room.bedY;
     const [r, g, b] = poolThrough(w, depth);
     // Restated on Dec 6, 2026: this line held most of the red through (over a half), and at flooded.test beside S09
-    // the bed then stood through the water as an orange tiled floor. Water under a roof holds silt (roomSightM).
-    expect(r).toBeLessThan(1 / 3);
-    expect(r).toBeGreaterThan(0.05);
-    expect(r).toBeCloseTo(Math.exp(-depth / w.roomSightM) * poolHue(w.deepColour)[0] ** (depth / w.seeIntoM), 12);
+    // the bed then stood through the water as an orange tiled floor; the silt (roomSightM) then hid it whole.
+    // Restated on Dec 7, 2026 (the deputy's note n3053, line 3: the water was an opaque brown sheet where S09's is
+    // clear amber with the floor, roots and a plank seen through it): the bed is seen, in the water's own hue.
+    expect(r).toBeGreaterThan(1 / 3);
+    expect(r).toBeLessThan(0.8);
+    expect(r).toBeCloseTo(Math.exp(-depth / w.roomSightM) * poolHue(w.deepColour)[0] ** (depth / w.roomSeeIntoM), 12);
+    // The red is the hue's whole share, so the green says which length lays the hue: the room's own, not the swamp's.
+    expect(g).toBeCloseTo(Math.exp(-depth / w.roomSightM) * poolHue(w.deepColour)[1] ** (depth / w.roomSeeIntoM), 12);
     expect(g).toBeLessThan(r);
-    expect(b).toBeLessThan(g / 2);
-    // The eye sees down through a room's silt less far than through the swamp's murk, and less far than the room's water is deep here.
-    expect(w.roomSightM).toBeGreaterThan(0);
+    expect(b).toBeLessThan(0.7 * g);
+    // A room's water is clearer than the swamp's: its hue is laid once over a longer way than the swamp's hand's depth,
+    // and the eye sees down through its silt farther than the water is deep here, less far than through the swamp's murk.
+    expect(w.roomSeeIntoM).toBeGreaterThan(2 * w.seeIntoM);
+    expect(w.roomSeeIntoM).toBeLessThan(2 * depth);
+    expect(w.roomSightM).toBeGreaterThan(depth);
     expect(w.roomSightM).toBeLessThan(w.murkSightM);
-    expect(w.roomSightM).toBeLessThan(depth);
-    expect(w.roomSightM).toBeGreaterThan(depth / 3);
     // No water, nothing taken; deeper water, less through.
     expect(poolThrough(w, 0)).toEqual([1, 1, 1]);
     const deeper = poolThrough(w, 2 * depth);
@@ -210,7 +215,7 @@ describe('what the water lets through', () => {
     expect((u.uFresnel.value as THREE.Vector2).toArray()).toEqual([w.fresnelFloor01, w.fresnelPower]);
     expect((u.uHue.value as THREE.Vector3).toArray()).toEqual(poolHue(w.deepColour));
     expect((u.uDeep.value as THREE.Vector3).toArray()).toEqual([...w.roomSiltColour]);
-    expect((u.uSee.value as THREE.Vector4).x).toBeCloseTo(1 / w.seeIntoM, 9);
+    expect((u.uSee.value as THREE.Vector4).x).toBeCloseTo(1 / w.roomSeeIntoM, 9);
     expect((u.uSee.value as THREE.Vector4).y).toBeCloseTo(1 / w.roomSightM, 9);
     expect((u.uSee.value as THREE.Vector4).w).toBeCloseTo(1 - w.underWindowCos ** 2, 9);
     expect((u.uRipple.value as THREE.Vector4).x).toBe(w.rippleSlope);

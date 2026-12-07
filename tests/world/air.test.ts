@@ -265,13 +265,13 @@ describe('the mist\'s pass', () => {
     const air = airOf();
     // No water handed in, or an eye over it: the mist as it was.
     const dryPass = air.passOf(room.id, room.bounds, ctx).uniforms;
-    expect(dryPass.uSunk.value.toArray()).toEqual([0, 1 / water.murkSightM, 0, 0]);
+    expect(dryPass.uSunk.value.toArray()).toEqual([0, 1 / water.roomSightM, 0, 0]);
     const eyeY = camera.position.y;
-    expect(air.passOf(room.id, room.bounds, ctx, eyeY - 0.5).uniforms.uSunk.value.toArray()).toEqual([eyeY - 0.5, 1 / water.murkSightM, 0, 0]);
+    expect(air.passOf(room.id, room.bounds, ctx, eyeY - 0.5).uniforms.uSunk.value.toArray()).toEqual([eyeY - 0.5, 1 / water.roomSightM, 0, 0]);
     // The eye under the water's top: the switch is on, with the top's own height.
-    expect(air.passOf(room.id, room.bounds, ctx, eyeY + 0.5).uniforms.uSunk.value.toArray()).toEqual([eyeY + 0.5, 1 / water.murkSightM, 1, 0]);
+    expect(air.passOf(room.id, room.bounds, ctx, eyeY + 0.5).uniforms.uSunk.value.toArray()).toEqual([eyeY + 0.5, 1 / water.roomSightM, 1, 0]);
     // And off again at the next sample with no water.
-    expect(air.passOf(room.id, room.bounds, ctx).uniforms.uSunk.value.toArray()).toEqual([0, 1 / water.murkSightM, 0, 0]);
+    expect(air.passOf(room.id, room.bounds, ctx).uniforms.uSunk.value.toArray()).toEqual([0, 1 / water.roomSightM, 0, 0]);
     // The murk's own light: its colour, by the look file's share, of the daylight the room throws on its water from all round.
     const on = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 * water.roomMurkLight;
     const murk = roomMurkOf(look, openings);
