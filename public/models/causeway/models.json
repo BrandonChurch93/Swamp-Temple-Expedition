@@ -78,7 +78,7 @@
     "height": "near-right-head-flat-disc-and-fringe.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1317321
+     "height": 1253916
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -88,7 +88,7 @@
     "height": "near-right-head-flat-disc-and-fringe.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1432080
+     "height": 1385370
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -98,7 +98,7 @@
     "height": "near-right-head-flat-disc-and-fringe.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 470765
+     "height": 475449
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -1587,20 +1587,20 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
-     "bytes": 1588096,
-     "sha256": "dda173ac39287b59bd973fa6e0e1309b7ae1f0ad502fe06bfc1d313f0e5a1fed",
+     "bytes": 1598544,
+     "sha256": "499a1f2e94810013487d2191d963936cb3722c4a1cef86418506aa9ea83afdb6",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 10729,
-       "points": 5343
+       "triangles": 10726,
+       "points": 5329
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8432,
-       "points": 4207
+       "triangles": 8433,
+       "points": 4209
       },
       {
        "material": "fern",
@@ -1610,13 +1610,13 @@
      ],
      "plantFeet": [
       [
-       0.6971,
-       -0.5292,
+       0.6977,
+       -0.5298,
        0.923
       ],
       [
-       0.8683,
-       -0.172,
+       0.8917,
+       -0.1806,
        1.378
       ]
      ],
@@ -1625,13 +1625,13 @@
      "voxelM": 0.007,
      "seed": 68459,
      "boxMin": [
-      -1.2352,
+      -1.2339,
       -1.1308,
       -0.0
      ],
      "boxMax": [
-      1.2187,
-      1.3001,
+      1.2216,
+      1.2986,
       3.0227
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -1680,6 +1680,7 @@
       "trunkHighM": 0.0,
       "bandBreakM": 0.119,
       "carve": [
+       "bandOutM",
        "blockHalfWidth",
        "cheekFold",
        "chipZ",
@@ -1705,7 +1706,7 @@
        "noseWingSideSlope"
       ],
       "flatDisc": 1,
-      "fringeRods": 13,
+      "fringeRods": 19,
       "bandBites": 5,
       "lean": [
        2.05,
@@ -1713,15 +1714,36 @@
       ],
       "bandBreakAt": -0.001,
       "chipCount": 15,
-      "keptTriangles": 95000,
+      "keptTriangles": 90000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
+     },
+     "roots": {
+      "lines": 4,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.035,
+      "over": {
+       "eyeZ": [],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 470765,
-      "sha256": "8f138ee261de7ba96e386d59b316ab75d8271c858922778b85adfb09377052d3",
+      "bytes": 475449,
+      "sha256": "d8289f7efd8cf481e583bc2073d761e4fcc2a36e36f83dc38d2e8d804f0f0797",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1729,20 +1751,20 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
-     "bytes": 4450528,
-     "sha256": "be01d45ef3eb7e0dcb64799b1a69c25178b04f7ac4b37667f8efca4c3741a934",
+     "bytes": 4371588,
+     "sha256": "7203303c167c54b7fb8de2178fbec42c8eb84f6b1f1e4d76a7a764d8b0d4a4b4",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 32929,
-       "points": 16440
+       "triangles": 32927,
+       "points": 16426
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25870,
-       "points": 12926
+       "triangles": 25871,
+       "points": 12928
       },
       {
        "material": "fern",
@@ -1752,13 +1774,13 @@
      ],
      "plantFeet": [
       [
-       0.6969,
-       -0.529,
+       0.6971,
+       -0.5292,
        0.923
       ],
       [
-       0.8694,
-       -0.1724,
+       0.8957,
+       -0.182,
        1.378
       ]
      ],
@@ -1767,13 +1789,13 @@
      "voxelM": 0.007,
      "seed": 68459,
      "boxMin": [
-      -1.2352,
+      -1.2339,
       -1.1308,
       -0.0
      ],
      "boxMax": [
-      1.2187,
-      1.3001,
+      1.2216,
+      1.2986,
       3.0227
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -1822,6 +1844,7 @@
       "trunkHighM": 0.0,
       "bandBreakM": 0.119,
       "carve": [
+       "bandOutM",
        "blockHalfWidth",
        "cheekFold",
        "chipZ",
@@ -1847,7 +1870,7 @@
        "noseWingSideSlope"
       ],
       "flatDisc": 1,
-      "fringeRods": 13,
+      "fringeRods": 19,
       "bandBites": 5,
       "lean": [
        2.05,
@@ -1855,15 +1878,36 @@
       ],
       "bandBreakAt": -0.001,
       "chipCount": 15,
-      "keptTriangles": 95000,
+      "keptTriangles": 90000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
+     },
+     "roots": {
+      "lines": 4,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.035,
+      "over": {
+       "eyeZ": [],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1432080,
-      "sha256": "10bc02f23adcdd44074dab3277712b06bad6a3761115998de1113ce587af94db",
+      "bytes": 1385370,
+      "sha256": "2c8093ae8532103a1a5af36754fbffe7dfbb9344db1981f4fa8ffbe844290441",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1871,20 +1915,20 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
-     "bytes": 8013100,
-     "sha256": "f5332b0e3a4e675f4a5b2e7752553405b9679245a78f64b09b92eeb390ff213f",
+     "bytes": 7770384,
+     "sha256": "e3ca118c6e0f9a2cfa52b6b82b40060826f726cc9b72960901cfe38df9ad5f90",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 94996,
-       "points": 47472
+       "triangles": 89993,
+       "points": 44958
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 65992,
-       "points": 32987
+       "triangles": 65993,
+       "points": 32989
       },
       {
        "material": "fern",
@@ -1894,13 +1938,13 @@
      ],
      "plantFeet": [
       [
-       0.6972,
-       -0.5293,
+       0.697,
+       -0.5291,
        0.923
       ],
       [
-       0.8699,
-       -0.1726,
+       0.8958,
+       -0.1821,
        1.378
       ]
      ],
@@ -1909,13 +1953,13 @@
      "voxelM": 0.007,
      "seed": 68459,
      "boxMin": [
-      -1.2352,
+      -1.2339,
       -1.1308,
       -0.0
      ],
      "boxMax": [
-      1.2187,
-      1.3001,
+      1.2216,
+      1.2986,
       3.0227
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -1964,6 +2008,7 @@
       "trunkHighM": 0.0,
       "bandBreakM": 0.119,
       "carve": [
+       "bandOutM",
        "blockHalfWidth",
        "cheekFold",
        "chipZ",
@@ -1989,7 +2034,7 @@
        "noseWingSideSlope"
       ],
       "flatDisc": 1,
-      "fringeRods": 13,
+      "fringeRods": 19,
       "bandBites": 5,
       "lean": [
        2.05,
@@ -1997,15 +2042,36 @@
       ],
       "bandBreakAt": -0.001,
       "chipCount": 15,
-      "keptTriangles": 95000,
+      "keptTriangles": 90000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
+     },
+     "roots": {
+      "lines": 4,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.035,
+      "over": {
+       "eyeZ": [],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1317321,
-      "sha256": "cee176a5b2e6fa10eedb7cde77106e96df0d32edf8b50c5e78a18df170737ac3",
+      "bytes": 1253916,
+      "sha256": "90f175ae64c9de36fa453d053e4d0c3fc2a62df8ce744ab181dc2384e29b6652",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }

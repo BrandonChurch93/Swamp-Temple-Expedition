@@ -1121,6 +1121,24 @@ export function fringeBandFaults(
 /** Where the data's list `fringe` says how far the row of rods reaches (a share of half the head's width) and how thick a rod is (its radius, metres): bake branch, form.py. */
 const FRINGE_REACH = 1;
 const FRINGE_RADIUS = 4;
+/** Where the same list says how far a rod's middle lies inside the skin (metres; under 0: before it) and, where it has one, how far under the band's lower edge the rod's line is taken from the skin (metres; over 0: the rod hangs from under the band). */
+const FRINGE_INSIDE = 5;
+const FRINGE_UNDER_BAND = 15;
+
+/**
+ * What is wrong with the way the rods of an upright head's fringe hang (take 31: the sheet `T-H` and the unit's
+ * approved picture have a plain band between the disc and the rods, and the rods hang from under it): `fringe` is
+ * the data's list for that head, `bandOutM` how far its band stands out of the face under it. Nothing where the
+ * list says the rods hang from under the band's lower edge and the band stands further out of the face than a rod
+ * does (its radius less how far its middle lies inside the skin), so that the band's edge reads over the rods' tops.
+ */
+export function fringeUnderBandFaults(name: string, fringe: readonly number[], bandOutM: number): string[] {
+  const faults: string[] = [];
+  if (!((fringe[FRINGE_UNDER_BAND] ?? 0) > 0)) faults.push(`"${name}": the rods' tops lie on the band's face: no plain band stands over them.`);
+  const proud = fringe[FRINGE_RADIUS] - fringe[FRINGE_INSIDE];
+  if (!(bandOutM > proud)) faults.push(`"${name}": the band stands ${bandOutM.toFixed(3)} m out of the face and a rod ${proud.toFixed(3)} m: the band does not stand before the rods.`);
+  return faults;
+}
 
 /**
  * What is wrong with the row of rods of a head that bears a fringe (take 28: the right fallen head has more and
