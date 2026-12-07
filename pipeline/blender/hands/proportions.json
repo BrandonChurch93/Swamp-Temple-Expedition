@@ -101,7 +101,7 @@
       0.81
      ]
     },
-    "root": {"share": 0.75, "tint": [1.17, 1.1, 1.06], "note": "Hand take 58 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the knuckles at the fingers' roots, and with them the fist's knuckles, were of one tone with the back of the hand. Over the bone's head the skin is drawn thin and is paler: the sheet's colour is multiplied by this tint, by this share, where the knuckle's dome was raised. The build's starting numbers."},
+    "root": {"share": 0.75, "tint": [1.08, 1.13, 1.15], "take67Note": "Hand take 67 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): on the open hand the first and the last root knuckle glowed orange. The tint was [1.17, 1.1, 1.06], which made the skin over the bone redder as well as paler; skin drawn tight over a bone is paler and less red. The build's starting number.", "note": "Hand take 58 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the knuckles at the fingers' roots, and with them the fist's knuckles, were of one tone with the back of the hand. Over the bone's head the skin is drawn thin and is paler: the sheet's colour is multiplied by this tint, by this share, where the knuckle's dome was raised. The build's starting numbers."},
     "wrinkle": {
      "stepM": 0.0024,
      "wide01": 0.2,
@@ -109,7 +109,8 @@
      "share": 0.5,
      "bendOfStep01": 0.3,
      "bendM": 0.006,
-     "uneven01": 0.7,
+     "uneven01": 0.5,
+     "take67Note": "Hand take 67 (the same line): the bent lines of take 65 read faint; uneven01 0.7 to 0.5, so that a line keeps more of its strength where it falls.",
      "breakM": 0.004,
      "breakFrom": 0.42,
      "breakTo": 0.58,
