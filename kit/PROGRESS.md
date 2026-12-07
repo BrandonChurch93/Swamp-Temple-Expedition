@@ -29,7 +29,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: batch 55 (`129f7d09`): build, tsc pass; 4 tests fail in two page files; both run alone on the trial since 3:01 PM MT, Dec 6; then the merge with addendum 016's edits, or a note.
+- Open step: since about 3:20 PM MT, Dec 6, no command starts on the lead's machine, cause UNKNOWN; files read and edit. Each turn: one try, then the desktop's terminal. The edits since then are uncommitted.
+- Open step: batch 55 (`129f7d09`): run alone on the trial, one page test still fails in each of two files (core: a look of a part; hands: taken and put away on the emulator); a note went to hands and engine; not merged.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -245,6 +246,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
   - `Swamp Temple Expedition - Preview 04 - Blockout Walk - 1280x720`: the newest finished preview, attached again, unchanged.
 - Dec 6, 2026, 11:14 AM MT, the status (its line was written 10:59 AM MT; it went out only now): three working frames from builders' reports, attached as copies from `out/work/share/s1045/`, opened by the lead first: the hall of roots at `roots.test`, the roots' take 47 beside S07 (report of 10:44 AM MT, 1600x450, film tier, a scratch tree); the heart at `heart.test`, the look's takes 9 and 10 beside S12 (report of 10:42 AM MT, 1599x300, film tier); both hands with the lantern and the carried tool from the walker's eyes at the boardwalk (report of 10:36 AM MT, 1280x720, film tier, a scratch pose). Seen by the lead: the hall's light is one flat pale slab, its far end a grey haze, roots thin and even, the floor clean; the heart is washed pale by broad rays, its paving smooth bars, the left slab pitted like a print; the arms are smooth as wax, the lianas striped like rope, the far end grey stand-in blocks. Preview 04 attached again, unchanged since Dec 5.
 - Dec 6, 2026, 1:05 PM MT, with the status: four working frames from the builders' reports of 12:16 and 12:17 PM MT, opened by the lead first and sent as copies from `out/work/share/s1240/`: the gate beside S05 (the growth's take 36), the heart beside S12 (take 32), the flooded room beside S09 (take 34), the side room's skeleton beside S11 (take 37). Working frames; stand-ins are named in the files' names. With them Preview 04, the blockout walk, again.
+- Dec 6, 2026, 3:34 PM MT, with the status: four working frames from the builders' reports of 2:40 to 3:00 PM MT, opened by the lead first and sent as copies from `out/work/share/s1526/`: the heart beside S12 (take 35), the gate beside S05 (the growth's take 38), the causeway over S04 (take 25), both hands from the walker's eyes at the boardwalk (hand take 52). Working frames; stand-ins are named in the files' names. With them Preview 04, the blockout walk, again.
 
 ## Clock
 
@@ -2513,6 +2515,21 @@ none
 - Dec 6, 2026, 3:11 PM MT: Said late (STATED by the summary): the 385th reading was cut in two, its first half read before that cut; one more cut has no line, so the count runs behind.
 - Dec 6, 2026, 3:11 PM MT: Batch 55's two failing page files run again since 3:01 PM on the trial tree, each alone; whether the four failures came of load is UNKNOWN until they end.
 - Dec 6, 2026, 3:11 PM MT: Status prepared, to go out as this turn's last message: clock ticked 3:11 PM, 24.8 of 36.0; same first line; four frames of 2:40 to 3:00 PM attached, opened first.
+- Dec 6, 2026, 3:34 PM MT: compaction, the three-hundred-and-eighty-seventh. The check of the approved pictures did not run: no command starts on the machine. After the summary stands a tail: polls, a lost call, context; side UNKNOWN.
+- Dec 6, 2026, 3:34 PM MT: Said late: the cut of about 3:14 PM has no line of its own; half its reading was read, the call for the rest was lost.
+- Dec 6, 2026, 3:34 PM MT: Since about 3:20 PM no command starts on the lead's machine (three tries, no answer); files read and edit. Cause UNKNOWN. No tick, test, commit or push until it answers.
+- Dec 6, 2026, 3:34 PM MT: Status prepared by hand, to go out as this turn's last message: the 3:11 PM one never went out; no tick, no push (no command starts); same first line, same four frames.
+- Dec 6, 2026, 3:44 PM MT: compaction, the three-hundred-and-eighty-eighth. The check of the approved pictures did not run: no command starts. After the summary stands my fault: the 3:34 PM edits made before this reading; side UNKNOWN.
+- Dec 6, 2026, 3:44 PM MT: Status prepared again by hand, to go out as this turn's last message: the 3:34 PM one did not go out, its turn ended in the edit; no tick, no push.
+- Dec 6, 2026, 3:58 PM MT: compaction, the three-hundred-and-eighty-ninth. The check of the approved pictures did not run: no command starts. After the summary stands a tail: the 3:44 PM edits, five attached files; side UNKNOWN.
+- Dec 6, 2026, 3:58 PM MT: The machine's file tools time out on some calls since about 3:41 PM (to 180 s): an edit of the notes, the read of the hand changes' list. Cause UNKNOWN.
+- Dec 6, 2026, 3:58 PM MT: Status prepared by hand, to go out as this turn's last message: the 3:44 PM one did not go out, cut after its files; no tick, no push; files again.
+- Dec 6, 2026, 5:08 PM MT: compaction, the three-hundred-and-ninetieth. The check of the approved pictures passed, 26 of 26. The command line answers again since 5:06 PM MT; the cause of its silence from 3:20 PM is UNKNOWN.
+- Dec 6, 2026, 5:08 PM MT: Said late: the cut read at 4:08 PM MT has no line of its own, so the count runs one more behind.
+- Dec 6, 2026, 5:08 PM MT: The status went out about 4:10 PM MT, its turn's last message, five files attached 3:58 PM; whether the 4:08 PM reading still stood whole before it cannot be shown now.
+- Dec 6, 2026, 5:12 PM MT: Batch 55's two page files ended 3:52 and 4:01 PM on the trial, each alone: one test still fails in each, two of the four came of load; not merged; a note to hands and engine.
+- Dec 6, 2026, 5:12 PM MT: Those two runs (51 and 9 minutes) are the likely cause of the silent command line from 3:20 PM; not proven. No heavy test runs on the lead's machine beside other work again.
+- Dec 6, 2026, 5:12 PM MT: Status prepared, to go out as this turn's last message: clock ticked 5:07 PM, 24.9 of 36.0; same first line; the four frames of 2:40 to 3:00 PM and preview 04 again, no newer one opened.
 
 ## From planning (Dec 1, 2026)
 
