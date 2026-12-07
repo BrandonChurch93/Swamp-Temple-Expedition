@@ -4,6 +4,11 @@ Written Dec 7, 2026, 2:01 AM MT (clock read 02:01:07), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 2:16 AM MT, Dec 7 (clock read 02:16:01)
+
+- Take 128 (a trial; nothing of it is committed): the frames before it are drawn (`boardwalk.look`, the view beside S02, `landing.test`; on `fc0f8947`, so with main's batch 78 in them; ended 2:15 AM MT, each line 0). Three files of the bake are laid in my tree at 2:15 AM MT (MEASURED, the laying's own lines): `lianas.glb` 26,912 -> 22,112 triangles, 1,858,536 -> 1,527,336 bytes; the vine curtain's two files keep their triangles (108,240 and 94,138). The frames with it are being drawn since 2:15:45 AM MT. Not judged yet.
+- SEEN in the two frames before it, each opened alone (STATED, by eye): in both, the lianas near the camera are tan and yellow-olive bands, two side by side, wide and flat; that is the fault this take is aimed at.
+
 ## Heads
 
 - `agent/scenes-near-logrun`: `fc0f89472b92179f785278556eb51ceac7cae195` (pushed 1:13 AM MT, Dec 7): the merge of `main` at `406add70f3a0bc7c0102531e64498e71ca770af2` (the tools' batch 78) on `fb94e0e755038b2fff4578d4ea83628d3dd7cdb4` (take 127 of the landing; out again by one revert). GREEN by its four, every line 0 (below). Into my folders that merge brought four files, all of the far builder's work on the gate (MEASURED, git's log of them): `public/models/gate/models.json`, `public/models/gate/roots-over-the-temple-top.glb`, `src/scenes/gate/parts.json`, `src/scenes/gate/REPORT-stone.md`.
