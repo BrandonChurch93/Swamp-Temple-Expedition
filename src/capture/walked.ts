@@ -11,7 +11,7 @@ import type { WalkSources } from '../walk/sources.ts';
 import { enterPresets, floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { START_PRESET } from './presets.ts';
-import { drawEach, DrawingRefused, gatherDrawings, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, type WorldSeam } from './world.ts';
+import { drawEach, DrawingRefused, gatherDrawings, gatherFolders, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, type WorldSeam } from './world.ts';
 
 /** The keys an input of a list may hold beside its tick: the inputs of a tick, as the contract of src/walk/ has them. */
 const INPUT_KEYS = ['head', 'hands', 'grip', 'move', 'turnDeg'] as const;
@@ -66,6 +66,8 @@ export interface WalkSeamOptions {
   viewCameras?: ViewCameras | null;
   /** The slots of the walker's hands and tools (the hands' drawing): left out of the stills that sit beside a picture. */
   handsSlots?: readonly string[];
+  /** The folder each drawing lies in, by its slot (gatherFolders): a still of a view of that folder's own unit shows its things held up. */
+  folders?: Readonly<Record<string, string>>;
 }
 
 /** The seam over a world of src/walk/ and the drawings of the folders. */
@@ -99,6 +101,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
     return { no: `The walk makes no state of its own for the name "${preset}": it would start it as it starts another.` };
   };
   const handsSlots = options.handsSlots ?? [];
+  const folders = options.folders ?? {};
   // What stands at every tick, made once: the solids and the floors of the ground, and the performer's path.
   const solids = world.ground.solids.map((s) => asCollider(s.shape));
   const floors = world.ground.floors.map((f) => asFloor(f.shape, options.roundSides));
@@ -197,6 +200,18 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
           if (there !== null) slots[d.slot] = there;
         }
       }
+      // A still beside no picture whose view names a unit: the folder of that unit hands in its part held up into
+      // the walker's own view, where its drawing knows how (`heldUp`: the hands'). Its things and its light are
+      // then drawn so held; the state is not moved, and the picture names the slots.
+      let heldUp: string[] | undefined;
+      if (leave?.shows !== undefined && !leave.hands) {
+        for (const d of drawings) {
+          if (typeof d.heldUp !== 'function' || folders[d.slot] !== leave.shows) continue;
+          if (slots === state.slots) slots = { ...state.slots };
+          slots[d.slot] = d.heldUp(slots[d.slot], state.tick, world);
+          heldUp = [...(heldUp ?? []), d.slot];
+        }
+      }
       const all = drawEach(drawings, slots, state.tick, world, units);
       // A still that sits beside a picture: what the hands' folder hands in is not drawn, and the picture names it.
       // What that folder says is not on the walker (`waiting`: on its post, on its hook, lying) stays, and is named too.
@@ -280,6 +295,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
         things: each.flatMap((e) => e.list),
         rigParts: partsOfSlots(each, options.rigSlots ?? []),
         ...(stoodAt === undefined ? {} : { stoodAt }),
+        ...(heldUp === undefined ? {} : { heldUp }),
         // The camera is the walker's eyes: the head of the state, in the world's frame; or of the walker who stands at a place of his own.
         eyes,
         // The rig a session stands its eyes on: the state's, at this tick.
@@ -297,8 +313,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
 }
 
 /** Makes the world of the walk from its sources and the systems, and lays the seam over it. */
-export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig, rigSlots: readonly string[] = [], look: LookHook | null = null, viewCameras: ViewCameras | null = null, handsSlots: readonly string[] = []): WorldSeam {
-  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount, rigSlots, look, viewCameras, handsSlots }) as WorldSeam;
+export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig, rigSlots: readonly string[] = [], look: LookHook | null = null, viewCameras: ViewCameras | null = null, handsSlots: readonly string[] = [], folders: Readonly<Record<string, string>> = {}): WorldSeam {
+  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount, rigSlots, look, viewCameras, handsSlots, folders }) as WorldSeam;
 }
 
 type LookFile = { makeLook?: (facts: LookFacts) => LookHook };
@@ -330,5 +346,5 @@ export function gatherLook(facts: LookFacts, files: Record<string, LookFile> = l
 export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   const { sources, lookFile, viewCameras } = await import('virtual:showcase-world');
   const look = gatherLook({ config: sources.config as unknown as Record<string, unknown>, layout: sources.layout, inventory: sources.inventory, lookFile });
-  return seamFrom(sources, gatherSystems(), gatherDrawings(), config, gatherRigSlots(), look, viewCameras, gatherHandsSlots());
+  return seamFrom(sources, gatherSystems(), gatherDrawings(), config, gatherRigSlots(), look, viewCameras, gatherHandsSlots(), gatherFolders());
 }

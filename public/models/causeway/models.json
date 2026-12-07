@@ -78,7 +78,7 @@
     "height": "near-right-head-flat-disc-and-fringe.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1290303
+     "height": 1317321
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -88,7 +88,7 @@
     "height": "near-right-head-flat-disc-and-fringe.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1385316
+     "height": 1432080
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -98,7 +98,7 @@
     "height": "near-right-head-flat-disc-and-fringe.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 455166
+     "height": 470765
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -108,7 +108,7 @@
     "height": "fallen-head-in-the-water-left.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1440134
+     "height": 1370527
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -118,7 +118,7 @@
     "height": "fallen-head-in-the-water-left.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 497723
+     "height": 486470
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -128,7 +128,7 @@
     "height": "fallen-head-in-the-water-right.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1373846
+     "height": 1431696
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -138,7 +138,7 @@
     "height": "fallen-head-in-the-water-right.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 472818
+     "height": 488420
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -274,7 +274,7 @@
    }
   },
   "flight-side-wall-left.rough.glb": {
-   "mossy-kerb-stone": {
+   "causeway-riser-stone": {
     "height": "flight-side-wall-left.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -284,7 +284,7 @@
    }
   },
   "flight-side-wall-right.rough.glb": {
-   "mossy-kerb-stone": {
+   "causeway-riser-stone": {
     "height": "flight-side-wall-right.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -294,7 +294,7 @@
    }
   },
   "flight-step-1.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-1.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -304,7 +304,7 @@
    }
   },
   "flight-step-1.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-1.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -314,7 +314,7 @@
    }
   },
   "flight-step-1.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-1.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -324,7 +324,7 @@
    }
   },
   "flight-step-10.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-10.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -334,7 +334,7 @@
    }
   },
   "flight-step-2.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-2.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -344,7 +344,7 @@
    }
   },
   "flight-step-2.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-2.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -354,7 +354,7 @@
    }
   },
   "flight-step-2.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-2.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -364,7 +364,7 @@
    }
   },
   "flight-step-3.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-3.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -374,7 +374,7 @@
    }
   },
   "flight-step-3.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-3.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -384,7 +384,7 @@
    }
   },
   "flight-step-3.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-3.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -394,7 +394,7 @@
    }
   },
   "flight-step-4.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-4.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -404,7 +404,7 @@
    }
   },
   "flight-step-4.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-4.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -414,7 +414,7 @@
    }
   },
   "flight-step-4.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-4.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -424,7 +424,7 @@
    }
   },
   "flight-step-5.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-5.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -434,7 +434,7 @@
    }
   },
   "flight-step-5.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-5.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -444,7 +444,7 @@
    }
   },
   "flight-step-5.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-5.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -454,7 +454,7 @@
    }
   },
   "flight-step-6.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-6.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -464,7 +464,7 @@
    }
   },
   "flight-step-6.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-6.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -474,7 +474,7 @@
    }
   },
   "flight-step-6.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-6.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -484,7 +484,7 @@
    }
   },
   "flight-step-7.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-7.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -494,7 +494,7 @@
    }
   },
   "flight-step-8.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-8.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -504,7 +504,7 @@
    }
   },
   "flight-step-9.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-9.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -599,8 +599,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 1948172,
-   "sha256": "ef96b1c4bf791daad8d35c7def6e2f3a94d88dda0e8f2f1ee9df02925e818101",
+   "bytes": 1856344,
+   "sha256": "e9e14adef33fa6a1a46a90d15e2c7b7b026cdebb8cf38fac4af9d370430c3588",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -611,8 +611,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 8325,
-     "points": 3651
+     "triangles": 8252,
+     "points": 3991
     },
     {
      "material": "fern",
@@ -648,6 +648,39 @@
    ],
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
    "blender": "4.5.17 LTS",
+   "roots": {
+    "lines": 35,
+    "ease": [
+     24,
+     6,
+     0.08
+    ],
+    "thickFrom": [
+     0.022,
+     1.4
+    ],
+    "openLead": 0.25,
+    "bridgeM": 0.12,
+    "hollowReachM": 0.2,
+    "over": {
+     "eyeZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.286
+      }
+     ],
+     "noseBaseZ": [],
+     "mouthZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.379
+      }
+     ]
+    },
+    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+   },
    "heightSheet": {
     "file": "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
@@ -661,8 +694,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5335676,
-   "sha256": "cc2b92a7aad77db8a3871bc52d9b1c8cddf1afe738c12ba771a9f91a2cb5786c",
+   "bytes": 5140864,
+   "sha256": "d90cb5bc8822707624f52eb80c3b5557815a74b60b6822d140197dde024d13e9",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -673,8 +706,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 25762,
-     "points": 12370
+     "triangles": 25691,
+     "points": 12710
     },
     {
      "material": "fern",
@@ -710,6 +743,39 @@
    ],
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
    "blender": "4.5.17 LTS",
+   "roots": {
+    "lines": 35,
+    "ease": [
+     24,
+     6,
+     0.08
+    ],
+    "thickFrom": [
+     0.022,
+     1.4
+    ],
+    "openLead": 0.25,
+    "bridgeM": 0.12,
+    "hollowReachM": 0.2,
+    "over": {
+     "eyeZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.286
+      }
+     ],
+     "noseBaseZ": [],
+     "mouthZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.379
+      }
+     ]
+    },
+    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+   },
    "heightSheet": {
     "file": "public/models/causeway/head-wrapped-in-roots.preview.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
@@ -723,20 +789,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9334132,
-   "sha256": "5b7144541e254fc651d2df280f9427087f38ef77e3afb288784dfcf92d98479c",
+   "bytes": 9204364,
+   "sha256": "a010b333b456c9598fc79c2141d40301baa4ba3302ad54e6ccf6795cfd28319b",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 102234,
-     "points": 51117
+     "triangles": 103504,
+     "points": 51752
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 65901,
-     "points": 32431
+     "triangles": 65813,
+     "points": 32771
     },
     {
      "material": "fern",
@@ -772,18 +838,51 @@
    ],
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
    "blender": "4.5.17 LTS",
+   "roots": {
+    "lines": 35,
+    "ease": [
+     24,
+     6,
+     0.08
+    ],
+    "thickFrom": [
+     0.022,
+     1.4
+    ],
+    "openLead": 0.25,
+    "bridgeM": 0.12,
+    "hollowReachM": 0.2,
+    "over": {
+     "eyeZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.286
+      }
+     ],
+     "noseBaseZ": [],
+     "mouthZ": [
+      {
+       "line": "1/4",
+       "list": "rootsNotHeldOff",
+       "at": -0.379
+      }
+     ]
+    },
+    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+   },
    "unseen": {
     "note": "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched. An unseen triangle that shares a point with a seen one (the ring) stays as it is; thinnedFrom counts the triangles inside the ring that hold a point that may move.",
     "floorsSha256": "889e2e082a07e87ca7bda914ab32cf250385991ce817b25e16528ae4667c3cd5",
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 105799,
-    "unseen": 11300,
-    "thinnedFrom": 4752,
-    "gone": 3565,
-    "turns": 1,
-    "ringKept": 6039,
-    "nearestEyePlaceM": 0.441,
+    "unseen": 10067,
+    "thinnedFrom": 3363,
+    "gone": 2295,
+    "turns": 2,
+    "ringKept": 5887,
+    "nearestEyePlaceM": 0.47,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,
     "cameIntoSight": 0
@@ -805,8 +904,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
-     "bytes": 2001276,
-     "sha256": "0e80cdeb5e85e037feba6f6e8d5534d6f5e476de586cbbb6fa597ec6217d0c74",
+     "bytes": 1876312,
+     "sha256": "39db314a5b90de3b78299c26742ecad28cad0909be68b82bc961c0ffd6d164e3",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -817,8 +916,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8122,
-       "points": 3028
+       "triangles": 8396,
+       "points": 3933
       },
       {
        "material": "fern",
@@ -833,8 +932,8 @@
        0.8875
       ],
       [
-       0.8928,
-       -0.1809,
+       0.8859,
+       -0.1784,
        1.325
       ]
      ],
@@ -867,7 +966,7 @@
       },
       "place": 1,
       "rootKeep": 1.0,
-      "rootThick": 1.2,
+      "rootThick": 0.84,
       "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
@@ -878,6 +977,48 @@
       "chipCount": 16,
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
+     },
+     "roots": {
+      "lines": 37,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [
+        {
+         "line": "0/3",
+         "list": "roots",
+         "at": -0.634
+        },
+        {
+         "line": "0/16",
+         "list": "roots",
+         "at": -0.706
+        },
+        {
+         "line": "1/2",
+         "list": "rootsNotHeldOff",
+         "at": -0.67
+        },
+        {
+         "line": "1/4",
+         "list": "rootsNotHeldOff",
+         "at": -0.285
+        }
+       ],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.stone-height.png",
@@ -892,8 +1033,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5517340,
-     "sha256": "30ea6fb4f8d7077960a0baf6e3297f1f7e0668232a9042dfd541ceca99080bf1",
+     "bytes": 5167140,
+     "sha256": "81595a7d5818495c7acc3d9c12d6196ce70ebcbefc4ab3366c13fdb45a1be072",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -904,8 +1045,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25549,
-       "points": 11747
+       "triangles": 25835,
+       "points": 12652
       },
       {
        "material": "fern",
@@ -920,8 +1061,8 @@
        0.8875
       ],
       [
-       0.8926,
-       -0.1809,
+       0.8864,
+       -0.1786,
        1.325
       ]
      ],
@@ -954,7 +1095,7 @@
       },
       "place": 1,
       "rootKeep": 1.0,
-      "rootThick": 1.2,
+      "rootThick": 0.84,
       "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
@@ -965,6 +1106,48 @@
       "chipCount": 16,
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
+     },
+     "roots": {
+      "lines": 37,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [
+        {
+         "line": "0/3",
+         "list": "roots",
+         "at": -0.634
+        },
+        {
+         "line": "0/16",
+         "list": "roots",
+         "at": -0.706
+        },
+        {
+         "line": "1/2",
+         "list": "rootsNotHeldOff",
+         "at": -0.67
+        },
+        {
+         "line": "1/4",
+         "list": "rootsNotHeldOff",
+         "at": -0.285
+        }
+       ],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.stone-height.png",
@@ -979,8 +1162,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5517340,
-     "sha256": "30ea6fb4f8d7077960a0baf6e3297f1f7e0668232a9042dfd541ceca99080bf1",
+     "bytes": 5167140,
+     "sha256": "81595a7d5818495c7acc3d9c12d6196ce70ebcbefc4ab3366c13fdb45a1be072",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -991,8 +1174,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25549,
-       "points": 11747
+       "triangles": 25835,
+       "points": 12652
       },
       {
        "material": "fern",
@@ -1007,8 +1190,8 @@
        0.8875
       ],
       [
-       0.8926,
-       -0.1809,
+       0.8864,
+       -0.1786,
        1.325
       ]
      ],
@@ -1041,7 +1224,7 @@
       },
       "place": 1,
       "rootKeep": 1.0,
-      "rootThick": 1.2,
+      "rootThick": 0.84,
       "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
@@ -1052,6 +1235,48 @@
       "chipCount": 16,
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
+     },
+     "roots": {
+      "lines": 37,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [
+        {
+         "line": "0/3",
+         "list": "roots",
+         "at": -0.634
+        },
+        {
+         "line": "0/16",
+         "list": "roots",
+         "at": -0.706
+        },
+        {
+         "line": "1/2",
+         "list": "rootsNotHeldOff",
+         "at": -0.67
+        },
+        {
+         "line": "1/4",
+         "list": "rootsNotHeldOff",
+         "at": -0.285
+        }
+       ],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.stone-height.png",
@@ -1070,8 +1295,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-right-head-plain-brow-band.rough.glb",
-     "bytes": 1738092,
-     "sha256": "12787c9998bb6d3d4388c876b686c6d69bc6318760046b784b835d310558ea50",
+     "bytes": 760076,
+     "sha256": "a6d77311d01d159a88b96b71359b08c1417b989696bf422fc2f94f6402a93684",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1079,30 +1304,9 @@
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 10742,
        "points": 5371
-      },
-      {
-       "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8383,
-       "points": 4186
-      },
-      {
-       "material": "fern",
-       "triangles": 816,
-       "points": 2448
       }
      ],
-     "plantFeet": [
-      [
-       0.7459,
-       -0.5763,
-       0.8875
-      ],
-      [
-       0.9166,
-       -0.1896,
-       1.325
-      ]
-     ],
+     "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 1024,
      "voxelM": 0.007,
@@ -1124,11 +1328,15 @@
       "seedAdd": 87318,
       "roots": {
        "takenOut": [
+        0,
         1,
         2,
         3,
+        4,
         5,
         6,
+        7,
+        8,
         9,
         10,
         11,
@@ -1144,20 +1352,23 @@
         21,
         22
        ],
-       "turned": 3
+       "turned": 0
       },
       "rootsNotHeldOff": {
        "takenOut": [
+        0,
+        2,
         3,
         4
        ],
-       "turned": 1
+       "turned": 0
       },
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
       "trunkHighM": 0.0,
       "bandBreakM": 0.578,
+      "bare": true,
       "lean": [
        1.15,
        60.9
@@ -1180,8 +1391,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 4868060,
-     "sha256": "e66c3bf3d0a8051bc7ac637b648a8394af5c5fb47ed545b139d4fb8b9ffe1ded",
+     "bytes": 2336088,
+     "sha256": "45a1fa14761ad42ade348ba645ba5cea06f2f4385ebce7ed809d469bf55f3261",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1189,30 +1400,9 @@
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 32936,
        "points": 16468
-      },
-      {
-       "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25833,
-       "points": 12905
-      },
-      {
-       "material": "fern",
-       "triangles": 1184,
-       "points": 3552
       }
      ],
-     "plantFeet": [
-      [
-       0.7457,
-       -0.5761,
-       0.8875
-      ],
-      [
-       0.9162,
-       -0.1895,
-       1.325
-      ]
-     ],
+     "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 2048,
      "voxelM": 0.007,
@@ -1234,11 +1424,15 @@
       "seedAdd": 87318,
       "roots": {
        "takenOut": [
+        0,
         1,
         2,
         3,
+        4,
         5,
         6,
+        7,
+        8,
         9,
         10,
         11,
@@ -1254,20 +1448,23 @@
         21,
         22
        ],
-       "turned": 3
+       "turned": 0
       },
       "rootsNotHeldOff": {
        "takenOut": [
+        0,
+        2,
         3,
         4
        ],
-       "turned": 1
+       "turned": 0
       },
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
       "trunkHighM": 0.0,
       "bandBreakM": 0.578,
+      "bare": true,
       "lean": [
        1.15,
        60.9
@@ -1290,8 +1487,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 4868060,
-     "sha256": "e66c3bf3d0a8051bc7ac637b648a8394af5c5fb47ed545b139d4fb8b9ffe1ded",
+     "bytes": 2336088,
+     "sha256": "45a1fa14761ad42ade348ba645ba5cea06f2f4385ebce7ed809d469bf55f3261",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1299,30 +1496,9 @@
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 32936,
        "points": 16468
-      },
-      {
-       "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25833,
-       "points": 12905
-      },
-      {
-       "material": "fern",
-       "triangles": 1184,
-       "points": 3552
       }
      ],
-     "plantFeet": [
-      [
-       0.7457,
-       -0.5761,
-       0.8875
-      ],
-      [
-       0.9162,
-       -0.1895,
-       1.325
-      ]
-     ],
+     "plantFeet": [],
      "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
      "mapSize": 2048,
      "voxelM": 0.007,
@@ -1344,11 +1520,15 @@
       "seedAdd": 87318,
       "roots": {
        "takenOut": [
+        0,
         1,
         2,
         3,
+        4,
         5,
         6,
+        7,
+        8,
         9,
         10,
         11,
@@ -1364,20 +1544,23 @@
         21,
         22
        ],
-       "turned": 3
+       "turned": 0
       },
       "rootsNotHeldOff": {
        "takenOut": [
+        0,
+        2,
         3,
         4
        ],
-       "turned": 1
+       "turned": 0
       },
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
       "trunkHighM": 0.0,
       "bandBreakM": 0.578,
+      "bare": true,
       "lean": [
        1.15,
        60.9
@@ -1404,20 +1587,20 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
-     "bytes": 1636584,
-     "sha256": "439e6a6000adb5e7642de37daec98fc5803fccdab309c8d8d1d13689b2e3a054",
+     "bytes": 1588096,
+     "sha256": "dda173ac39287b59bd973fa6e0e1309b7ae1f0ad502fe06bfc1d313f0e5a1fed",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 10730,
-       "points": 5355
+       "triangles": 10729,
+       "points": 5343
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8410,
-       "points": 4181
+       "triangles": 8432,
+       "points": 4207
       },
       {
        "material": "fern",
@@ -1427,13 +1610,13 @@
      ],
      "plantFeet": [
       [
-       0.7294,
-       -0.5604,
+       0.6971,
+       -0.5292,
        0.923
       ],
       [
-       0.8797,
-       -0.1762,
+       0.8683,
+       -0.172,
        1.378
       ]
      ],
@@ -1497,12 +1680,29 @@
       "trunkHighM": 0.0,
       "bandBreakM": 0.119,
       "carve": [
+       "blockHalfWidth",
+       "cheekFold",
+       "chipZ",
+       "cornerPowerFront",
        "flatDisc",
        "fringe",
        "gridMarginM",
+       "lipBow",
+       "lipHalfM",
+       "lipLine",
        "mossHigh",
        "mossInHollow",
-       "noseBreak"
+       "mouthCutM",
+       "mouthCutWidthM",
+       "noseBall",
+       "noseBreak",
+       "noseBridgeHalfM",
+       "noseChip",
+       "noseSideSlope",
+       "noseTipOutM",
+       "noseWingHalfM",
+       "noseWingOutM",
+       "noseWingSideSlope"
       ],
       "flatDisc": 1,
       "fringeRods": 13,
@@ -1520,8 +1720,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 455166,
-      "sha256": "4331e0ea67419ef4368b468c7a5410a02f06b1c0d5a8ea4f61facaeac6fd047f",
+      "bytes": 470765,
+      "sha256": "8f138ee261de7ba96e386d59b316ab75d8271c858922778b85adfb09377052d3",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1529,20 +1729,20 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
-     "bytes": 4467200,
-     "sha256": "61f666163da03a94a489e7114d87002bb53aa6505833513af896daa28e2487e6",
+     "bytes": 4450528,
+     "sha256": "be01d45ef3eb7e0dcb64799b1a69c25178b04f7ac4b37667f8efca4c3741a934",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 32929,
-       "points": 16452
+       "points": 16440
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25853,
-       "points": 12900
+       "triangles": 25870,
+       "points": 12926
       },
       {
        "material": "fern",
@@ -1552,13 +1752,13 @@
      ],
      "plantFeet": [
       [
-       0.7283,
-       -0.5594,
+       0.6969,
+       -0.529,
        0.923
       ],
       [
-       0.8791,
-       -0.176,
+       0.8694,
+       -0.1724,
        1.378
       ]
      ],
@@ -1622,12 +1822,29 @@
       "trunkHighM": 0.0,
       "bandBreakM": 0.119,
       "carve": [
+       "blockHalfWidth",
+       "cheekFold",
+       "chipZ",
+       "cornerPowerFront",
        "flatDisc",
        "fringe",
        "gridMarginM",
+       "lipBow",
+       "lipHalfM",
+       "lipLine",
        "mossHigh",
        "mossInHollow",
-       "noseBreak"
+       "mouthCutM",
+       "mouthCutWidthM",
+       "noseBall",
+       "noseBreak",
+       "noseBridgeHalfM",
+       "noseChip",
+       "noseSideSlope",
+       "noseTipOutM",
+       "noseWingHalfM",
+       "noseWingOutM",
+       "noseWingSideSlope"
       ],
       "flatDisc": 1,
       "fringeRods": 13,
@@ -1645,8 +1862,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1385316,
-      "sha256": "740ff26cb6ea4c8155c7e212c77566c1a684c03c7a455c2ef7733f5cddc044ff",
+      "bytes": 1432080,
+      "sha256": "10bc02f23adcdd44074dab3277712b06bad6a3761115998de1113ce587af94db",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1654,20 +1871,20 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
-     "bytes": 8021052,
-     "sha256": "978a6bdcf4f12e26d6c5c9c44d81462f0ce2e94d257a5f4097b9ec9542f5e261",
+     "bytes": 8013100,
+     "sha256": "f5332b0e3a4e675f4a5b2e7752553405b9679245a78f64b09b92eeb390ff213f",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 94997,
-       "points": 47484
+       "triangles": 94996,
+       "points": 47472
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 65976,
-       "points": 32961
+       "triangles": 65992,
+       "points": 32987
       },
       {
        "material": "fern",
@@ -1677,13 +1894,13 @@
      ],
      "plantFeet": [
       [
-       0.728,
-       -0.559,
+       0.6972,
+       -0.5293,
        0.923
       ],
       [
-       0.8789,
-       -0.1759,
+       0.8699,
+       -0.1726,
        1.378
       ]
      ],
@@ -1747,12 +1964,29 @@
       "trunkHighM": 0.0,
       "bandBreakM": 0.119,
       "carve": [
+       "blockHalfWidth",
+       "cheekFold",
+       "chipZ",
+       "cornerPowerFront",
        "flatDisc",
        "fringe",
        "gridMarginM",
+       "lipBow",
+       "lipHalfM",
+       "lipLine",
        "mossHigh",
        "mossInHollow",
-       "noseBreak"
+       "mouthCutM",
+       "mouthCutWidthM",
+       "noseBall",
+       "noseBreak",
+       "noseBridgeHalfM",
+       "noseChip",
+       "noseSideSlope",
+       "noseTipOutM",
+       "noseWingHalfM",
+       "noseWingOutM",
+       "noseWingSideSlope"
       ],
       "flatDisc": 1,
       "fringeRods": 13,
@@ -1770,8 +2004,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1290303,
-      "sha256": "af330fd4d58ef75fd70de65d8f59f483f7c45f4ea378fd30970a28059e5dcf98",
+      "bytes": 1317321,
+      "sha256": "cee176a5b2e6fa10eedb7cde77106e96df0d32edf8b50c5e78a18df170737ac3",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1786,8 +2020,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 1736860,
-     "sha256": "bb1f60418c2fdc8dbc29d2c37feb157c9947b0f701fd0be4487008dc69046d5c",
+     "bytes": 1766340,
+     "sha256": "789d572e4f88f73b5488ae004a185a55c5a3f0da646cadd2b707e79127ee1f15",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1798,8 +2032,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8381,
-       "points": 4046
+       "triangles": 8144,
+       "points": 4268
       }
      ],
      "plantFeet": [],
@@ -1808,14 +2042,14 @@
      "voxelM": 0.007,
      "seed": 48459,
      "boxMin": [
-      -0.9852,
-      -0.8823,
+      -0.9786,
+      -0.8819,
       -0.0
      ],
      "boxMax": [
-      0.9797,
-      0.9476,
-      2.5252
+      0.9729,
+      0.9464,
+      2.5248
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -1824,15 +2058,30 @@
       "seedAdd": 46523,
       "roots": {
        "takenOut": [
+        3,
         5,
-        18
+        6,
+        7,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21
        ],
-       "turned": 17
+       "turned": 9
       },
       "rootsNotHeldOff": {
-       "takenOut": [],
-       "turned": 2
+       "takenOut": [
+        2,
+        3,
+        4
+       ],
+       "turned": 1
       },
+      "rootKeep": 0.4,
+      "rootThick": 2.0,
       "bandBreakAt": -0.526,
       "chipCount": 17,
       "keptTriangles": 100000,
@@ -1869,8 +2118,18 @@
        "noseTipOutM",
        "socketDepthM"
       ],
+      "carveOwn": [
+       "blockHalfWidth",
+       "cornerPowerBack",
+       "cornerPowerFront",
+       "rootsOpen"
+      ],
       "lyingRoots": true,
-      "trunkHighM": 0.176
+      "trunkHighM": 0.176,
+      "rootsOwn": {
+       "roots": 1,
+       "rootsNotHeldOff": 1
+      }
      },
      "lying": {
       "tall": 2.522,
@@ -1878,12 +2137,34 @@
       "deep": 1.746,
       "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."
      },
+     "roots": {
+      "lines": 31,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
+      "wet": 1.0
+     },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
-      "bytes": 497723,
-      "sha256": "1305331ca7cb8343fb198abc4246d2c9c80235c962c95e26efb34121570f1b6b",
+      "bytes": 486470,
+      "sha256": "b1b681412f990be1999dd03079d47c62a0ac35086037ae2db435f7dfa207e897",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1891,8 +2172,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4976516,
-     "sha256": "ecc25160bb61a82ab39b1f80f8b70c4507db374018d212180c695d9c9eb98326",
+     "bytes": 5055380,
+     "sha256": "8dd7c5b184879ed1fa1f01c0418a481cd1618bb2935ff69cad5dee0a9377e7fd",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1903,8 +2184,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25819,
-       "points": 12765
+       "triangles": 25583,
+       "points": 12987
       }
      ],
      "plantFeet": [],
@@ -1913,14 +2194,14 @@
      "voxelM": 0.007,
      "seed": 48459,
      "boxMin": [
-      -0.9852,
-      -0.8823,
+      -0.9786,
+      -0.8819,
       -0.0
      ],
      "boxMax": [
-      0.9797,
-      0.9476,
-      2.5252
+      0.9729,
+      0.9464,
+      2.5248
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -1929,15 +2210,30 @@
       "seedAdd": 46523,
       "roots": {
        "takenOut": [
+        3,
         5,
-        18
+        6,
+        7,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21
        ],
-       "turned": 17
+       "turned": 9
       },
       "rootsNotHeldOff": {
-       "takenOut": [],
-       "turned": 2
+       "takenOut": [
+        2,
+        3,
+        4
+       ],
+       "turned": 1
       },
+      "rootKeep": 0.4,
+      "rootThick": 2.0,
       "bandBreakAt": -0.526,
       "chipCount": 17,
       "keptTriangles": 100000,
@@ -1974,8 +2270,18 @@
        "noseTipOutM",
        "socketDepthM"
       ],
+      "carveOwn": [
+       "blockHalfWidth",
+       "cornerPowerBack",
+       "cornerPowerFront",
+       "rootsOpen"
+      ],
       "lyingRoots": true,
-      "trunkHighM": 0.176
+      "trunkHighM": 0.176,
+      "rootsOwn": {
+       "roots": 1,
+       "rootsNotHeldOff": 1
+      }
      },
      "lying": {
       "tall": 2.522,
@@ -1983,12 +2289,34 @@
       "deep": 1.746,
       "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."
      },
+     "roots": {
+      "lines": 31,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
+      "wet": 1.0
+     },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1440134,
-      "sha256": "f8aace489a74ba05554c2dfaedd669c8a1e794e88ad875ab0104f42e76b1def2",
+      "bytes": 1370527,
+      "sha256": "57a9ef2c42cdaf2bdcb8d64dc53e583cb462a92487aa33c8b679c18e3c107147",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1996,8 +2324,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4976516,
-     "sha256": "ecc25160bb61a82ab39b1f80f8b70c4507db374018d212180c695d9c9eb98326",
+     "bytes": 5055380,
+     "sha256": "8dd7c5b184879ed1fa1f01c0418a481cd1618bb2935ff69cad5dee0a9377e7fd",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2008,8 +2336,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25819,
-       "points": 12765
+       "triangles": 25583,
+       "points": 12987
       }
      ],
      "plantFeet": [],
@@ -2018,14 +2346,14 @@
      "voxelM": 0.007,
      "seed": 48459,
      "boxMin": [
-      -0.9852,
-      -0.8823,
+      -0.9786,
+      -0.8819,
       -0.0
      ],
      "boxMax": [
-      0.9797,
-      0.9476,
-      2.5252
+      0.9729,
+      0.9464,
+      2.5248
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
      "blender": "4.5.17 LTS",
@@ -2034,15 +2362,30 @@
       "seedAdd": 46523,
       "roots": {
        "takenOut": [
+        3,
         5,
-        18
+        6,
+        7,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21
        ],
-       "turned": 17
+       "turned": 9
       },
       "rootsNotHeldOff": {
-       "takenOut": [],
-       "turned": 2
+       "takenOut": [
+        2,
+        3,
+        4
+       ],
+       "turned": 1
       },
+      "rootKeep": 0.4,
+      "rootThick": 2.0,
       "bandBreakAt": -0.526,
       "chipCount": 17,
       "keptTriangles": 100000,
@@ -2079,8 +2422,18 @@
        "noseTipOutM",
        "socketDepthM"
       ],
+      "carveOwn": [
+       "blockHalfWidth",
+       "cornerPowerBack",
+       "cornerPowerFront",
+       "rootsOpen"
+      ],
       "lyingRoots": true,
-      "trunkHighM": 0.176
+      "trunkHighM": 0.176,
+      "rootsOwn": {
+       "roots": 1,
+       "rootsNotHeldOff": 1
+      }
      },
      "lying": {
       "tall": 2.522,
@@ -2088,12 +2441,34 @@
       "deep": 1.746,
       "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."
      },
+     "roots": {
+      "lines": 31,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
+      "wet": 1.0
+     },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1440134,
-      "sha256": "f8aace489a74ba05554c2dfaedd669c8a1e794e88ad875ab0104f42e76b1def2",
+      "bytes": 1370527,
+      "sha256": "57a9ef2c42cdaf2bdcb8d64dc53e583cb462a92487aa33c8b679c18e3c107147",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2105,15 +2480,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
-     "bytes": 771256,
-     "sha256": "00a7f82be4dfd98ea2a896004f2b0f8c8e1b4a583646e8d26ecd967624375de8",
+     "bytes": 804976,
+     "sha256": "25f5758929e445ca7da1c2b7a556dcf2d0b48c073c1ce0ff946306d4b4ef3682",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 10736,
-       "points": 5341
+       "triangles": 10733,
+       "points": 5295
       }
      ],
      "plantFeet": [],
@@ -2123,12 +2498,12 @@
      "seed": 46198,
      "boxMin": [
       -0.9497,
-      -0.8751,
+      -0.953,
       0.0
      ],
      "boxMax": [
       0.9584,
-      0.9056,
+      0.9051,
       2.4948
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -2162,9 +2537,9 @@
        1.692
       ],
       "lyingUp": [
-       -0.836516,
-       -0.482963,
-       0.258819
+       -0.71432,
+       -0.518984,
+       0.469472
       ],
       "carve": [
        "browOutM",
@@ -2187,8 +2562,28 @@
        "noseTipOutM",
        "socketDepthM"
       ],
+      "carveOwn": [
+       "blockHalfWidth",
+       "cheekFold",
+       "chipZ",
+       "cornerPowerBack",
+       "cornerPowerFront",
+       "faceDepth",
+       "fringe",
+       "lipBow",
+       "lipHalfM",
+       "lipLine",
+       "noseBall",
+       "noseBreak",
+       "noseBridgeHalfM",
+       "noseChip",
+       "noseSideSlope",
+       "noseWingHalfM",
+       "noseWingOutM",
+       "noseWingSideSlope"
+      ],
       "flatDisc": 1,
-      "fringeRods": 13,
+      "fringeRods": 19,
       "bandBreakM": 0.119,
       "bandBites": 5
      },
@@ -2202,8 +2597,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
-      "bytes": 472818,
-      "sha256": "07515c676b48cb8cec0a5b77576390b1aeaf1419f40ae3ea6c0b93581cdf133f",
+      "bytes": 488420,
+      "sha256": "1c4d9b0d77874ba77501230d52f8494273df4f768d8d9a1887842f602b1cc182",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2211,15 +2606,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2217224,
-     "sha256": "e28a15f955b0be6acd6a54fa800c024ab9b1d61311e7bcbe2b86e3ee4d78a20b",
+     "bytes": 2293960,
+     "sha256": "d835ee92435a023f0b7e5747a5ae3338fbcf4967e595e856a2e9a3754ccf9e16",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
        "triangles": 32932,
-       "points": 16438
+       "points": 16392
       }
      ],
      "plantFeet": [],
@@ -2229,12 +2624,12 @@
      "seed": 46198,
      "boxMin": [
       -0.9497,
-      -0.8751,
+      -0.953,
       0.0
      ],
      "boxMax": [
       0.9584,
-      0.9056,
+      0.9051,
       2.4948
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -2268,9 +2663,9 @@
        1.692
       ],
       "lyingUp": [
-       -0.836516,
-       -0.482963,
-       0.258819
+       -0.71432,
+       -0.518984,
+       0.469472
       ],
       "carve": [
        "browOutM",
@@ -2293,8 +2688,28 @@
        "noseTipOutM",
        "socketDepthM"
       ],
+      "carveOwn": [
+       "blockHalfWidth",
+       "cheekFold",
+       "chipZ",
+       "cornerPowerBack",
+       "cornerPowerFront",
+       "faceDepth",
+       "fringe",
+       "lipBow",
+       "lipHalfM",
+       "lipLine",
+       "noseBall",
+       "noseBreak",
+       "noseBridgeHalfM",
+       "noseChip",
+       "noseSideSlope",
+       "noseWingHalfM",
+       "noseWingOutM",
+       "noseWingSideSlope"
+      ],
       "flatDisc": 1,
-      "fringeRods": 13,
+      "fringeRods": 19,
       "bandBreakM": 0.119,
       "bandBites": 5
      },
@@ -2308,8 +2723,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1373846,
-      "sha256": "85f59c0503b576c3348c7c530cc0ce0844b37291e68b71d07cd248f0ebc4e550",
+      "bytes": 1431696,
+      "sha256": "40648cfa03bdc7cbf872698f7c60cfe93cddbb35c05a9989a1d2daf8ae6961c1",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2317,15 +2732,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2217224,
-     "sha256": "e28a15f955b0be6acd6a54fa800c024ab9b1d61311e7bcbe2b86e3ee4d78a20b",
+     "bytes": 2293960,
+     "sha256": "d835ee92435a023f0b7e5747a5ae3338fbcf4967e595e856a2e9a3754ccf9e16",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
        "triangles": 32932,
-       "points": 16438
+       "points": 16392
       }
      ],
      "plantFeet": [],
@@ -2335,12 +2750,12 @@
      "seed": 46198,
      "boxMin": [
       -0.9497,
-      -0.8751,
+      -0.953,
       0.0
      ],
      "boxMax": [
       0.9584,
-      0.9056,
+      0.9051,
       2.4948
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -2374,9 +2789,9 @@
        1.692
       ],
       "lyingUp": [
-       -0.836516,
-       -0.482963,
-       0.258819
+       -0.71432,
+       -0.518984,
+       0.469472
       ],
       "carve": [
        "browOutM",
@@ -2399,8 +2814,28 @@
        "noseTipOutM",
        "socketDepthM"
       ],
+      "carveOwn": [
+       "blockHalfWidth",
+       "cheekFold",
+       "chipZ",
+       "cornerPowerBack",
+       "cornerPowerFront",
+       "faceDepth",
+       "fringe",
+       "lipBow",
+       "lipHalfM",
+       "lipLine",
+       "noseBall",
+       "noseBreak",
+       "noseBridgeHalfM",
+       "noseChip",
+       "noseSideSlope",
+       "noseWingHalfM",
+       "noseWingOutM",
+       "noseWingSideSlope"
+      ],
       "flatDisc": 1,
-      "fringeRods": 13,
+      "fringeRods": 19,
       "bandBreakM": 0.119,
       "bandBites": 5
      },
@@ -2414,8 +2849,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1373846,
-      "sha256": "85f59c0503b576c3348c7c530cc0ce0844b37291e68b71d07cd248f0ebc4e550",
+      "bytes": 1431696,
+      "sha256": "40648cfa03bdc7cbf872698f7c60cfe93cddbb35c05a9989a1d2daf8ae6961c1",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3885,13 +4320,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 586916,
-     "sha256": "2e8e64995796c0cf4451c3a8eedc5550316036c0627daf887bad4080ff7ef629",
+     "bytes": 586920,
+     "sha256": "6f46c3d5c81763cc1a8dc1ebd532f1248449b09fc7460e89302b521348440cf2",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4504,
        "points": 2731
       }
@@ -3949,7 +4384,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 444354,
       "sha256": "96daf19aef7b82d13ddae47f4b63c660ae8065527d0775ecbbcd4bb8facf9402",
@@ -3960,13 +4395,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 586916,
-     "sha256": "2e8e64995796c0cf4451c3a8eedc5550316036c0627daf887bad4080ff7ef629",
+     "bytes": 586920,
+     "sha256": "6f46c3d5c81763cc1a8dc1ebd532f1248449b09fc7460e89302b521348440cf2",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4504,
        "points": 2731
       }
@@ -4024,7 +4459,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 444354,
       "sha256": "96daf19aef7b82d13ddae47f4b63c660ae8065527d0775ecbbcd4bb8facf9402",
@@ -4035,13 +4470,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 586916,
-     "sha256": "2e8e64995796c0cf4451c3a8eedc5550316036c0627daf887bad4080ff7ef629",
+     "bytes": 586920,
+     "sha256": "6f46c3d5c81763cc1a8dc1ebd532f1248449b09fc7460e89302b521348440cf2",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4504,
        "points": 2731
       }
@@ -4099,7 +4534,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 444354,
       "sha256": "96daf19aef7b82d13ddae47f4b63c660ae8065527d0775ecbbcd4bb8facf9402",
@@ -4114,13 +4549,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 595120,
-     "sha256": "c18157cf4a1a80243a77bd1c98cd86e3176dfdf6b850cbaf22c8447588c1e768",
+     "bytes": 595124,
+     "sha256": "3ba4ee73f5ff4f7bc61ca43d924b4172632ac694d79d3a583b77b470546ad62c",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4811,
        "points": 3002
       }
@@ -4177,7 +4612,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 436601,
       "sha256": "30c50118321885e1b6b3894774d7bf94d30bd7ba9f9905fe8fba525f574a86a1",
@@ -4188,13 +4623,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 595120,
-     "sha256": "c18157cf4a1a80243a77bd1c98cd86e3176dfdf6b850cbaf22c8447588c1e768",
+     "bytes": 595124,
+     "sha256": "3ba4ee73f5ff4f7bc61ca43d924b4172632ac694d79d3a583b77b470546ad62c",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4811,
        "points": 3002
       }
@@ -4251,7 +4686,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 436601,
       "sha256": "30c50118321885e1b6b3894774d7bf94d30bd7ba9f9905fe8fba525f574a86a1",
@@ -4262,13 +4697,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 595120,
-     "sha256": "c18157cf4a1a80243a77bd1c98cd86e3176dfdf6b850cbaf22c8447588c1e768",
+     "bytes": 595124,
+     "sha256": "3ba4ee73f5ff4f7bc61ca43d924b4172632ac694d79d3a583b77b470546ad62c",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4811,
        "points": 3002
       }
@@ -4325,7 +4760,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 436601,
       "sha256": "30c50118321885e1b6b3894774d7bf94d30bd7ba9f9905fe8fba525f574a86a1",
@@ -4340,13 +4775,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-1.rough.glb",
-     "bytes": 609212,
-     "sha256": "0455f611eb9b077329964ece1532339789bfcfd963ddc8f267bb5dc8a1b3d8a1",
+     "bytes": 609216,
+     "sha256": "aa041da690bde1d5b58f0fe88a0a14b665633f499c2a370924b23789457eb76f",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 5168,
        "points": 3607
       }
@@ -4408,7 +4843,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-1.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 382683,
       "sha256": "68c46a3a6bc0c9caad050b4645114ab3ec3f1466c2c443e46d584e87b325aa7e",
@@ -4419,13 +4854,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-1.preview.glb",
-     "bytes": 1030744,
-     "sha256": "046e7ee7731be4cc74aface34fb7db42e5046d0b6a7d3d7deb5b02cc713f71d4",
+     "bytes": 1030748,
+     "sha256": "47746ba98c3a7698d8e4958461362055bb3e45a3e8b35c32280c862c1c9ffde3",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 12894,
        "points": 8204
       }
@@ -4487,7 +4922,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-1.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 557084,
       "sha256": "771aecc0f9db66a10f37b999cb98470c2c6eae18b7a79aa0203ca9635bcd8de3",
@@ -4498,13 +4933,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-1.glb",
-     "bytes": 1872040,
-     "sha256": "1ca28abbf4c444ed578d3f051bfbb796efc8cca80dd6a6e1755192d4c93e9cfa",
+     "bytes": 1872044,
+     "sha256": "9255454422d92cb9485fc0eecc0e03af2b9150cfa1c4a892b898da9ec0ab3491",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 34632,
        "points": 20313
       }
@@ -4566,7 +5001,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-1.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 704503,
       "sha256": "550e016b3f3c50b618b774718f638d7e6780c674d9928be6d5fc1da07487b244",
@@ -4581,13 +5016,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
-     "bytes": 247108,
-     "sha256": "6b20219a365730cff02bdffea3886ab7de85f102b4bd07a7c35dbbdfd928452e",
+     "bytes": 247112,
+     "sha256": "317bf45bd842135cd5de5a9988a19d58fd4320222b841a79e0717eefd97fefb7",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3534,
        "points": 2048
       }
@@ -4654,7 +5089,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-10.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 142385,
       "sha256": "bbb70488b85138d246b659adb4387db6a2102529fba37389c9730830dabadf1b",
@@ -4665,13 +5100,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
-     "bytes": 247108,
-     "sha256": "6b20219a365730cff02bdffea3886ab7de85f102b4bd07a7c35dbbdfd928452e",
+     "bytes": 247112,
+     "sha256": "317bf45bd842135cd5de5a9988a19d58fd4320222b841a79e0717eefd97fefb7",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3534,
        "points": 2048
       }
@@ -4738,7 +5173,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-10.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 142385,
       "sha256": "bbb70488b85138d246b659adb4387db6a2102529fba37389c9730830dabadf1b",
@@ -4749,13 +5184,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
-     "bytes": 247108,
-     "sha256": "6b20219a365730cff02bdffea3886ab7de85f102b4bd07a7c35dbbdfd928452e",
+     "bytes": 247112,
+     "sha256": "317bf45bd842135cd5de5a9988a19d58fd4320222b841a79e0717eefd97fefb7",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3534,
        "points": 2048
       }
@@ -4822,7 +5257,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-10.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 142385,
       "sha256": "bbb70488b85138d246b659adb4387db6a2102529fba37389c9730830dabadf1b",
@@ -4837,13 +5272,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-2.rough.glb",
-     "bytes": 390644,
-     "sha256": "2b74f3ce6ef6490f4dfeb81ee2ef5bc30f9a0d35f11d8892a582498eeae0de22",
+     "bytes": 390648,
+     "sha256": "fab9b934d350e836b5469889e72114d76682f26d74b386fb5faf3d84fbec99fe",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4188,
        "points": 2826
       }
@@ -4907,7 +5342,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-2.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 231795,
       "sha256": "b5609973c0790ca40c7bbf8d327377c9fd72d41882156c1dea1f9f3f66dc608d",
@@ -4918,13 +5353,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-2.preview.glb",
-     "bytes": 972244,
-     "sha256": "86aaabf3b643ea810b87b412d248681446f2294ee85060dc4e0ed7fd58fe9ecd",
+     "bytes": 972368,
+     "sha256": "e4fac3763f11fed4000025c1c3386a935aadee2f657b0206b406e193fbe98e95",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 11594,
        "points": 7101
       }
@@ -4988,7 +5423,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-2.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 544572,
       "sha256": "1de5b1971f810a1f567f1f70143806d3dd1532d77b1346935336fbfdb9648a17",
@@ -4999,13 +5434,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-2.glb",
-     "bytes": 1620288,
-     "sha256": "260ae25cc840411f5232203936e0924e708f6192073c65a8f1c3eadf387b1b13",
+     "bytes": 1620292,
+     "sha256": "f6484787fcf3ccb1b7854c848e67b1e9929bd7468708009a3bc9aa2c4ad48a3a",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 32819,
        "points": 18660
       }
@@ -5069,7 +5504,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-2.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 555995,
       "sha256": "5dfbf9053da4ab3c94c308ab029b6e1c4bafd4173ffdb5e1f939c133f1df32b6",
@@ -5084,13 +5519,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-3.rough.glb",
-     "bytes": 304712,
-     "sha256": "8e0b1dea50411d99361a9279574790bc0b3db24e56dad083b897c0ad08ed1b16",
+     "bytes": 304720,
+     "sha256": "aa685594dac303db909b81d431290daf03dc541182ad31e3990c2b1b45ff12c2",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4228,
        "points": 2806
       }
@@ -5156,7 +5591,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-3.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 145129,
       "sha256": "dbd75c0d3f0ce884a169b14d4f8059a1419cc6aa2e9c0855f7fcfe7ee3b2c74b",
@@ -5167,13 +5602,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-3.preview.glb",
-     "bytes": 931828,
-     "sha256": "e7b58c49778c288e092c4b80a03d799dfdeedf8def443f3a3f073c685a64d01a",
+     "bytes": 931832,
+     "sha256": "53a439bf03d2c654bc137bf08173563a50b3a51b43056f87b6f8652c2857a4b5",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 11450,
        "points": 6919
       }
@@ -5239,7 +5674,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-3.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 523706,
       "sha256": "8b919026e2407d1c52995fc8fb9fdd01644d22f8fce0d8352b0fa0b32c04a560",
@@ -5250,13 +5685,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-3.glb",
-     "bytes": 1552440,
-     "sha256": "c407583314adb57cca1b2d4cb4d06c46bc71562dc260efd0310cd2a156db76b7",
+     "bytes": 1552448,
+     "sha256": "7cbae05f3433b0f58e9e71a31937c04477b960925cc9193208c515928e9d88bc",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 32722,
        "points": 18540
       }
@@ -5322,7 +5757,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-3.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 510266,
       "sha256": "93b7514a4547d5c61d521577e67f229912ee5fbd07338f1e9528108c67e4501e",
@@ -5337,13 +5772,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-4.rough.glb",
-     "bytes": 343224,
-     "sha256": "24a36a874f8677857c0aebaf972770a72b75522e8c36394d27773e4294fefdfa",
+     "bytes": 343232,
+     "sha256": "0e086e47faa05959beaffa9789a4ffce5f8a274a876cf5e2d7c4b155411d8af3",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4178,
        "points": 2778
       }
@@ -5405,7 +5840,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-4.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 191645,
       "sha256": "09e743983841be58b1267228055352c04c7fc04966c7f14aecf26aa1abdb3baa",
@@ -5416,13 +5851,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-4.preview.glb",
-     "bytes": 972196,
-     "sha256": "d09a122de3ecf5894a477253b0300cd7c5344d83285ff0799f1fe01be09835d3",
+     "bytes": 972200,
+     "sha256": "b6f321800a31d66917a96337b12d5cad094533787e4c7ecc8115b606070fb604",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 11444,
        "points": 6994
       }
@@ -5484,7 +5919,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-4.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 563603,
       "sha256": "5155a4cab722380ba048c62c6923a27c63ac5749ee5cef47a619e1dbcfdfba2d",
@@ -5495,13 +5930,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-4.glb",
-     "bytes": 1612940,
-     "sha256": "d075e7eae9289e1a9a33b3f43640dcf16fd5257a823023b5cd91d22344ee6f61",
+     "bytes": 1612944,
+     "sha256": "c6365a2207aa3b668bcbe0e6982982bddeac290bb61f9fab7b3c3f91d110f7f0",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 32542,
        "points": 18586
       }
@@ -5563,7 +5998,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-4.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 565575,
       "sha256": "c0a83f62717f98d8f616e188a7ba3f15821c0c72fbd006e441dc44d99e1bafc6",
@@ -5578,13 +6013,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-5.rough.glb",
-     "bytes": 577364,
-     "sha256": "4c2ea6690c337e0f40c2f69b16d860065158899ff7802d78977355edc9824267",
+     "bytes": 577368,
+     "sha256": "6830821a6d6347405318337db222da89067125bf0d4cbb544557464f876a781e",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4237,
        "points": 2818
       }
@@ -5644,7 +6079,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-5.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 383918,
       "sha256": "d63ae93e4fcaa3a347d2e8740b95b878b5ab986637091c0d576cc0848120b8f0",
@@ -5655,13 +6090,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-5.preview.glb",
-     "bytes": 1278448,
-     "sha256": "42eb61e91c5051881c6a394920b2a624eb03362d1ee89a458f572df1a168498b",
+     "bytes": 1278456,
+     "sha256": "012ed5454e61945b95a60fe4bc1dbba3ee6217c75a295fc25fd1f367408736a6",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 11506,
        "points": 7050
       }
@@ -5721,7 +6156,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-5.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 826025,
       "sha256": "092a99dd0686b923b7ee883505f0af0ef6a7a10adcd6d36fe078bf8cb6628211",
@@ -5732,13 +6167,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-5.glb",
-     "bytes": 1542808,
-     "sha256": "736c1b61e23470e86354358d446f5cbc0864af2d05e8a91d90972a87d6a4aa34",
+     "bytes": 1542812,
+     "sha256": "fe88d2177824158c5874f5c3577e5b815bf0a9784d215c43b4a4d898cfeefdc7",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 32577,
        "points": 18506
       }
@@ -5798,7 +6233,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-5.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 516816,
       "sha256": "4b97f1263e35c3408d299a392e4843958fd84a1321c0e61f04aa3a36a73cc971",
@@ -5813,13 +6248,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-6.rough.glb",
-     "bytes": 415848,
-     "sha256": "598aca014dbaed553ec39669b58fe025ba349205a8edf11f4d36e72b5ea27541",
+     "bytes": 415852,
+     "sha256": "326d8c23f2f4d79e88ab519511e441e6b469dd5c20c8fd63fc3c6d58b15d6adc",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4467,
        "points": 2960
       }
@@ -5883,7 +6318,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-6.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 245734,
       "sha256": "8ad4822d59e378bb9f4dbd62d13c177dd7f10f8a178b6e434dbc967bcf870d37",
@@ -5894,13 +6329,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-6.preview.glb",
-     "bytes": 907200,
-     "sha256": "b98638e6a016c87b5e0a9b027e23035b553060680159f9311eb032d0ec17f0c8",
+     "bytes": 907204,
+     "sha256": "2657dadd876ef9253c8b9a9d5080383c7e60a5819522cb5d950de06661b8c97f",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 11748,
        "points": 7108
       }
@@ -5964,7 +6399,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-6.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 522723,
       "sha256": "20ac6ec3283ca0a9aa4b4275692d9fb223eb1f8d0fdea65836f61172b2c337c8",
@@ -5975,13 +6410,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-6.glb",
-     "bytes": 1538900,
-     "sha256": "0d1343e7ee2aab92f1e03b81c2bcea0ed9847c9b082ac9d07b5c442f85e59b60",
+     "bytes": 1538908,
+     "sha256": "b9874c940a9583d0537236ca622291d4a78d627f8eff0d7e457b05d662e66197",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 32962,
        "points": 18557
       }
@@ -6045,7 +6480,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-6.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 527888,
       "sha256": "26d7f1b1f496e8ab2be73166974a5b62b20567b1a6abd7c9bae4cb08eeedfe04",
@@ -6060,13 +6495,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
-     "bytes": 314816,
-     "sha256": "5aafdd3444cd0f96d2dc9fb56d92666badbf3e346a50c70820d1d4bea42dc9c2",
+     "bytes": 314820,
+     "sha256": "35ac26a95f02c28b49bdfa3aa481058959cbd72f6a15cca9e5bf74e5fa5c71b1",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4067,
        "points": 2538
       }
@@ -6132,7 +6567,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-7.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 169311,
       "sha256": "bbbc76269d5570fc1a9b940f2d8fd1797cd5e3554dc8727a10142e35954435c8",
@@ -6143,13 +6578,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
-     "bytes": 314816,
-     "sha256": "5aafdd3444cd0f96d2dc9fb56d92666badbf3e346a50c70820d1d4bea42dc9c2",
+     "bytes": 314820,
+     "sha256": "35ac26a95f02c28b49bdfa3aa481058959cbd72f6a15cca9e5bf74e5fa5c71b1",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4067,
        "points": 2538
       }
@@ -6215,7 +6650,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-7.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 169311,
       "sha256": "bbbc76269d5570fc1a9b940f2d8fd1797cd5e3554dc8727a10142e35954435c8",
@@ -6226,13 +6661,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
-     "bytes": 314816,
-     "sha256": "5aafdd3444cd0f96d2dc9fb56d92666badbf3e346a50c70820d1d4bea42dc9c2",
+     "bytes": 314820,
+     "sha256": "35ac26a95f02c28b49bdfa3aa481058959cbd72f6a15cca9e5bf74e5fa5c71b1",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4067,
        "points": 2538
       }
@@ -6298,7 +6733,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-7.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 169311,
       "sha256": "bbbc76269d5570fc1a9b940f2d8fd1797cd5e3554dc8727a10142e35954435c8",
@@ -6313,13 +6748,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
-     "bytes": 482676,
-     "sha256": "e3f1d40edc825c849cfb59b1138f5d8493930014fb90d442f02e9d7d6c7c2143",
+     "bytes": 482680,
+     "sha256": "43110ee53ad6255d927f33b7efcc18dba74b2717c4c40a5a175bea7d0dce5b80",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4060,
        "points": 2569
       }
@@ -6379,7 +6814,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-8.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 307564,
       "sha256": "b46d6dd709e43101f06cd6718f60b1cadf08d4145b8ef186f347adf3b5b50fc9",
@@ -6390,13 +6825,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
-     "bytes": 482676,
-     "sha256": "e3f1d40edc825c849cfb59b1138f5d8493930014fb90d442f02e9d7d6c7c2143",
+     "bytes": 482680,
+     "sha256": "43110ee53ad6255d927f33b7efcc18dba74b2717c4c40a5a175bea7d0dce5b80",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4060,
        "points": 2569
       }
@@ -6456,7 +6891,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-8.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 307564,
       "sha256": "b46d6dd709e43101f06cd6718f60b1cadf08d4145b8ef186f347adf3b5b50fc9",
@@ -6467,13 +6902,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
-     "bytes": 482676,
-     "sha256": "e3f1d40edc825c849cfb59b1138f5d8493930014fb90d442f02e9d7d6c7c2143",
+     "bytes": 482680,
+     "sha256": "43110ee53ad6255d927f33b7efcc18dba74b2717c4c40a5a175bea7d0dce5b80",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4060,
        "points": 2569
       }
@@ -6533,7 +6968,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-8.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 307564,
       "sha256": "b46d6dd709e43101f06cd6718f60b1cadf08d4145b8ef186f347adf3b5b50fc9",
@@ -6548,13 +6983,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
-     "bytes": 289644,
-     "sha256": "3a836f77904828be185310eadcecc1dd4935a8ab5a1529aa7047ccae5d302010",
+     "bytes": 289652,
+     "sha256": "b9b67c6f48eef070257f30fe97fb23a1e0714480b82a106a44a22f15c82409c8",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3898,
        "points": 2416
       }
@@ -6617,7 +7052,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-9.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 155529,
       "sha256": "f7526be924daf44488503e97292aa3e1dfbc2e61e899c9a36cbb12d6e9d5f477",
@@ -6628,13 +7063,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
-     "bytes": 289644,
-     "sha256": "3a836f77904828be185310eadcecc1dd4935a8ab5a1529aa7047ccae5d302010",
+     "bytes": 289652,
+     "sha256": "b9b67c6f48eef070257f30fe97fb23a1e0714480b82a106a44a22f15c82409c8",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3898,
        "points": 2416
       }
@@ -6697,7 +7132,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-9.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 155529,
       "sha256": "f7526be924daf44488503e97292aa3e1dfbc2e61e899c9a36cbb12d6e9d5f477",
@@ -6708,13 +7143,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
-     "bytes": 289644,
-     "sha256": "3a836f77904828be185310eadcecc1dd4935a8ab5a1529aa7047ccae5d302010",
+     "bytes": 289652,
+     "sha256": "b9b67c6f48eef070257f30fe97fb23a1e0714480b82a106a44a22f15c82409c8",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3898,
        "points": 2416
       }
@@ -6777,7 +7212,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-9.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 155529,
       "sha256": "f7526be924daf44488503e97292aa3e1dfbc2e61e899c9a36cbb12d6e9d5f477",

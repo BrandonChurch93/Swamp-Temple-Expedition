@@ -15,7 +15,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "7642179b",
+          "commit": "f403948c",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -490,7 +490,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "c72277fb",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -528,7 +528,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "e6e9a3e9",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -566,7 +566,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "c72277fb",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -659,7 +659,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "e6e9a3e9",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -678,7 +678,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "c72277fb",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -754,7 +754,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "c72277fb",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -773,7 +773,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "c72277fb",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -792,7 +792,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "c72277fb",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -811,7 +811,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "c72277fb",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -830,7 +830,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "c72277fb",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -963,7 +963,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "c72277fb",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -982,7 +982,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "de82432b",
+          "commit": "c72277fb",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -1001,7 +1001,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "5f5e02e4",
+          "commit": "001238dc",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -1020,7 +1020,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "5f5e02e4",
+          "commit": "001238dc",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -1039,7 +1039,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "5f5e02e4",
+          "commit": "001238dc",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -1058,7 +1058,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "7857ea9d",
+          "commit": "d1fa0a50",
           "path": "pipeline/blender/roots/build.py"
         }
       }

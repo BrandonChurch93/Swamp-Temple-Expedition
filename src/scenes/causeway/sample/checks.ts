@@ -176,7 +176,7 @@ export interface ModelLimits {
    * tolerance holds, and the nose is looked for there. The layout's box and its solid stay as they are.
    */
   discOver?: { fromM: number; sideM: [number, number]; overM: number };
-  /** True for a fallen head without roots: its file holds the stone alone, no roots and no ferns. */
+  /** True for a fallen head without roots, for an upright head the data leaves bare, for a plinth and for a stone floor or wall: the file holds the stone alone, no roots and no ferns. */
   stoneAlone?: boolean;
   /** True for a fallen head in a net of roots: its file holds the stone and the roots, and no ferns. */
   noPlant?: boolean;
@@ -369,7 +369,7 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
     }
   }
   for (const want of [limits.materials.stone, ...(limits.stoneAlone ? [] : limits.noPlant ? [limits.materials.roots] : [limits.materials.roots, limits.materials.plant])]) if (!seen.includes(want)) faults.push(`the file has no mesh of the material "${want}".`);
-  if (limits.stoneAlone) for (const name of seen) if (name !== limits.materials.stone) faults.push(`the file of a fallen head has a mesh of the material "${name}": it holds the stone alone.`);
+  if (limits.stoneAlone) for (const name of seen) if (name !== limits.materials.stone) faults.push(`the file has a mesh of the material "${name}": it holds the stone alone.`);
   if (limits.noPlant && !limits.stoneAlone && seen.includes(limits.materials.plant)) faults.push(`the file of a fallen head in roots has a mesh of the material "${limits.materials.plant}": it holds the stone and the roots, no fern.`);
   // a fern grows out of the head: each clump begins at its foot, and its foot lies on the stone or on a root
   const leaves = placed.get(limits.materials.plant);
@@ -666,7 +666,35 @@ export function sheetFaults(
 
 /** A record of another head of the unit, with what variants.py drew for it as the bake wrote it down. */
 export interface OtherRecord extends TierRecord {
-  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carve?: string[] };
+  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carve?: string[]; bare?: boolean; roots?: { takenOut: number[]; turned: number }; rootsNotHeldOff?: { takenOut: number[]; turned: number } };
+}
+
+/**
+ * What is wrong with the upright other heads that the data leaves bare (head.json, `variantBareEach`: a head that
+ * the unit's picture has as plain stone bears no root and no fern). Nothing where every tier's record of a head
+ * that is `bare` says so, says that each of the `rootCounts` roots of the data's two lists was taken out, and names
+ * the one mesh of the `stone`; and the record of every other head does not say it and names more than the stone.
+ */
+export function bareFaults(table: Record<string, { tiers: Record<string, OtherRecord> }>, bare: (head: string) => boolean, stone: string, rootCounts: { roots: number; rootsNotHeldOff: number }): string[] {
+  const faults: string[] = [];
+  for (const [head, row] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const said = record.variant?.bare === true;
+      const others = record.meshes.filter((m) => m.material !== stone).map((m) => m.material);
+      if (bare(head)) {
+        if (!said) faults.push(`"${head}" at ${tier}: the data leaves this head bare, its record does not say so.`);
+        if (others.length > 0) faults.push(`"${head}" at ${tier}: the data leaves this head bare, its record names a mesh of "${others.join('", "')}".`);
+        for (const list of ['roots', 'rootsNotHeldOff'] as const) {
+          const out = record.variant?.[list]?.takenOut.length;
+          if (out !== rootCounts[list]) faults.push(`"${head}" at ${tier}: a bare head has every root taken out, its record has ${String(out)} of the ${rootCounts[list]} of "${list}".`);
+        }
+      } else {
+        if (said) faults.push(`"${head}" at ${tier}: the record says the head is bare, the data gives this head its roots.`);
+        if (others.length === 0) faults.push(`"${head}" at ${tier}: the record names the stone alone, the data gives this head its roots.`);
+      }
+    }
+  }
+  return faults;
 }
 
 /**
@@ -749,10 +777,311 @@ export function discFaults(bytes: Uint8Array, stone: string, solid: LayoutSolid,
   return [];
 }
 
+/**
+ * A fallen head that lies in roots keeps the data's share of them, each thicker by the data's number
+ * (head.json, `fallenRootKeepThick`; take 19): every tier's record of such a head says both as variants.py handed
+ * them to its bake, and has roots taken out; the record of a head without roots says neither. Nothing where it holds.
+ */
+export function fallenRootFaults(table: Record<string, { tiers: Record<string, FallenRecord> }>, inRoots: (name: string) => boolean, keepThick: readonly number[]): string[] {
+  const faults: string[] = [];
+  for (const [name, entry] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(entry.tiers)) {
+      const v = record?.variant;
+      if (!inRoots(name)) {
+        if (v?.rootKeep !== undefined || v?.rootThick !== undefined) faults.push(`${name}, ${tier}: a head without roots says how many roots it keeps`);
+        continue;
+      }
+      if (v?.rootKeep !== keepThick[0]) faults.push(`${name}, ${tier}: keeps ${String(v?.rootKeep)} of its roots, the data has ${keepThick[0]}`);
+      if (v?.rootThick !== keepThick[1]) faults.push(`${name}, ${tier}: its roots are thicker by ${String(v?.rootThick)}, the data has ${keepThick[1]}`);
+      if (!(v?.roots && v.roots.takenOut.length > 0)) faults.push(`${name}, ${tier}: no root is taken out of its net`);
+    }
+  }
+  return faults;
+}
+
+/**
+ * The roots of a fallen head that lies in roots, as the data has them since take 26: damp as its stone is
+ * (`fallenRootWet`, the record's `roots.wet`: the green of the roots' point colour), shaded from as far off
+ * the stone as the data names for it (`fallenRootHollowReachM`, the record's `roots.hollowReachM`), with the
+ * roots of its own that the data lays at the end of each list (`fallenRootsOwn`, the record's
+ * `variant.rootsOwn`: how many a list), and with none of those over an eye, the nose or the mouth: a line
+ * the record has over one of `heights` is no root of its own, which is one laid after the roots the data's
+ * list holds for every head (`lengths`: how many each list holds; a line is named by its list's place, its
+ * root's place in the list, and its forks). A head without roots says none of it. Nothing where it holds.
+ */
+export function fallenRootDampFaults(table: Record<string, { tiers: Record<string, FallenRecord> }>, inRoots: (name: string) => boolean, wet: number, reachM: number, own: Record<string, unknown[]>, heights: readonly string[], lengths: Record<string, number>): string[] {
+  const faults: string[] = [];
+  if (!(wet >= 0 && wet <= 1)) faults.push(`the data's share of wet on a fallen head's roots, ${String(wet)}, is not from 0 to 1`);
+  if (!(reachM > 0)) faults.push(`the data's reach of the shade under a fallen head's root, ${String(reachM)} m, is not over 0`);
+  for (const [name, entry] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(entry.tiers)) {
+      const said = record?.roots;
+      const ownSaid = record?.variant?.rootsOwn;
+      if (!inRoots(name)) {
+        if (said?.wet !== undefined || ownSaid !== undefined) faults.push(`${name}, ${tier}: a head without roots says how damp its roots are or names roots of its own`);
+        continue;
+      }
+      if (said?.wet !== wet) faults.push(`${name}, ${tier}: its roots are damp by ${String(said?.wet)}, the data has ${String(wet)}`);
+      if (said?.hollowReachM !== reachM) faults.push(`${name}, ${tier}: its roots count as open from ${String(said?.hollowReachM)} m off the stone, the data has ${String(reachM)} m`);
+      for (const [key, rows] of Object.entries(own)) {
+        if (ownSaid?.[key] !== rows.length) faults.push(`${name}, ${tier}: ${String(ownSaid?.[key])} roots of its own in the list "${key}", the data has ${rows.length}`);
+      }
+      for (const key of Object.keys(ownSaid ?? {})) {
+        if (!(key in own)) faults.push(`${name}, ${tier}: roots of its own in the list "${key}", which the data does not name`);
+      }
+      for (const height of heights) {
+        const found = said?.over?.[height];
+        if (found === undefined) {
+          faults.push(`${name}, ${tier}: the record does not say which roots lie over the height "${height}"`);
+          continue;
+        }
+        for (const one of found) {
+          const place = Number(one.line.split('/')[1]);
+          if (!(place < lengths[one.list])) faults.push(`${name}, ${tier}: the root ${one.line} of the list "${one.list}", one of the head's own, lies over the height "${height}", ${String(one.at)} m from the middle; the face is left free`);
+        }
+      }
+    }
+  }
+  return faults;
+}
+
+/**
+ * How wet the points of one material of a `.glb` are: the green of their point colour, as the mean over the
+ * points, the least, the most, and how many points there are. Nothing of a material the file does not hold
+ * (0 points).
+ */
+export function wetOf(bytes: Uint8Array, material: string): { mean: number; least: number; most: number; points: number } {
+  const glb = readGlb(bytes);
+  let sum = 0;
+  let least = 1;
+  let most = 0;
+  let points = 0;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      if (prim.attributes.COLOR_0 === undefined) throw new Error(`the material "${material}" of the .glb has no COLOR_0.`);
+      for (const colour of rowsOf(glb, prim.attributes.COLOR_0)) {
+        sum += colour[1];
+        least = Math.min(least, colour[1]);
+        most = Math.max(most, colour[1]);
+        points += 1;
+      }
+    }
+  }
+  return { mean: points > 0 ? sum / points : 0, least: points > 0 ? least : 0, most, points };
+}
+
+/** What a bake says of the roots it laid: how many lines, how each was eased, and which roots were laid thicker. */
+/** One line of roots that a bake found lying over an eye, the nose or the mouth: its name, the data's list it comes from, where it crosses that height (metres from the head's middle). */
+export interface RootOver { line: string; list: string; at: number }
+export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; wet?: number; over?: Record<string, RootOver[]> }
+
+/**
+ * The roots as the data has them (head.json; take 22): a record that says how its roots were laid says the
+ * easing (`rootEase`: how often a line is eased, how often its thickness, how far a sunk point is lifted back
+ * onto the skin) and the thickening (`rootThickFrom`: from which radius at the trunk, by how much) its head
+ * has in the data, and at least one line. With `must`, every record has to say it (the sample head, baked
+ * anew for the take); without, a record baked before the take may be silent (an other head, which keeps the
+ * easing it was baked with). A thickening under 1 or a lift under 0 is a fault of the data. Since take 23 a record
+ * also says over what share of the head's height above a place the roots leave open a root was already turned
+ * aside (`rootOpenLead`, the record's `openLead`): with `must` it has to say the data's; without, a record baked
+ * before the take may be silent on it, and one that speaks says what its head has. A share under 0 or of 1 or
+ * more is a fault of the data. Nothing where it holds.
+ */
+export function rootEaseFaults(records: Record<string, { roots?: RootsSaid }>, ease: readonly number[], thickFrom: readonly number[], must: boolean, openLead: number): string[] {
+  const faults: string[] = [];
+  const same = (a: readonly number[] | undefined, b: readonly number[]): boolean => a !== undefined && a.length === b.length && a.every((v, i) => v === b[i]);
+  if (ease.length !== 3 || ease[0] < 0 || ease[1] < 0 || ease[2] < 0) faults.push(`the data's easing ${JSON.stringify(ease)} is not three numbers of 0 or more`);
+  if (thickFrom.length !== 2 || thickFrom[1] < 1) faults.push(`the data's thickening ${JSON.stringify(thickFrom)} would lay a thick root thinner`);
+  if (!(openLead >= 0 && openLead < 1)) faults.push(`the data's turn above an open place, ${String(openLead)}, is no share of the head's height`);
+  for (const [name, record] of Object.entries(records)) {
+    const said = record.roots;
+    if (said === undefined) {
+      if (must) faults.push(`${name}: the record does not say how its roots were laid`);
+      continue;
+    }
+    if (!(said.lines >= 1)) faults.push(`${name}: the record says ${String(said.lines)} lines of roots`);
+    if (!same(said.ease, ease)) faults.push(`${name}: its roots were eased by ${JSON.stringify(said.ease)}, the data has ${JSON.stringify(ease)}`);
+    if (!same(said.thickFrom, thickFrom)) faults.push(`${name}: its thick roots were laid by ${JSON.stringify(said.thickFrom)}, the data has ${JSON.stringify(thickFrom)}`);
+    if (said.openLead === undefined ? must : said.openLead !== openLead) faults.push(`${name}: its roots were turned aside over ${String(said.openLead)} of the head's height above an open place, the data has ${String(openLead)}`);
+  }
+  return faults;
+}
+
+/**
+ * The face left free (the lead's word on run v75: eyes, nose and mouth left free; take 24). A record of the
+ * sample head says which lines of its roots lie over an eye, the nose and the mouth, measured by the bake on
+ * the lines where each crosses that height (`over`, by the data's name of the height). Every height of
+ * `heights` has to be said, and every line said there comes from a list of `free` (the roots the data lays
+ * across the face on purpose): a root of another list, or a fork of one, over one of the three is a fault.
+ * Nothing where it holds.
+ */
+export function rootsOverFaults(records: Record<string, { roots?: RootsSaid }>, heights: readonly string[], free: readonly string[]): string[] {
+  const faults: string[] = [];
+  for (const [name, record] of Object.entries(records)) {
+    const over = record.roots?.over;
+    if (over === undefined) {
+      faults.push(`${name}: the record does not say which roots lie over the face`);
+      continue;
+    }
+    for (const height of heights) {
+      const found = over[height];
+      if (found === undefined) {
+        faults.push(`${name}: the record does not say which roots lie over the height "${height}"`);
+        continue;
+      }
+      for (const one of found) {
+        if (!free.includes(one.list)) faults.push(`${name}: the root ${one.line} of the list "${one.list}" lies over the height "${height}", ${String(one.at)} m from the middle; the face is left free`);
+      }
+    }
+  }
+  return faults;
+}
+
+/**
+ * How the roots meet the stone, as the data has it (head.json; takes 24 and 25): a record that says how wide a
+ * hollow of the stone the ground under its roots closes (`rootBridgeM`, the record's `bridgeM`, metres) and
+ * from how far off the stone's skin a root's own skin counts as open (`rootHollowReachM`, the record's
+ * `hollowReachM`, metres: the blue of the roots' point colour, which the look's recipe shades by) says the
+ * numbers its head has in the data. With `must`, every record has to say both (the sample head, baked anew
+ * for take 25); without, a record baked before the take may be silent on them (an other head, which keeps what
+ * it was baked with). A width or a reach that is not over 0 is a fault of the data. Nothing where it holds.
+ */
+export function rootReachFaults(records: Record<string, { roots?: RootsSaid }>, bridgeM: number, hollowReachM: number, must: boolean): string[] {
+  const faults: string[] = [];
+  if (!(bridgeM > 0)) faults.push(`the data's width of a bridged hollow, ${String(bridgeM)} m, is not over 0`);
+  if (!(hollowReachM > 0)) faults.push(`the data's reach of the shade under a root, ${String(hollowReachM)} m, is not over 0`);
+  for (const [name, record] of Object.entries(records)) {
+    const said = record.roots;
+    if (said === undefined) {
+      if (must) faults.push(`${name}: the record does not say how its roots were laid`);
+      continue;
+    }
+    if (said.bridgeM === undefined ? must : said.bridgeM !== bridgeM) faults.push(`${name}: its roots bridge hollows of ${String(said.bridgeM)} m, the data has ${String(bridgeM)} m`);
+    if (said.hollowReachM === undefined ? must : said.hollowReachM !== hollowReachM) faults.push(`${name}: its roots count as open from ${String(said.hollowReachM)} m off the stone, the data has ${String(hollowReachM)} m`);
+  }
+  return faults;
+}
+
+/**
+ * The roots of each upright other head, as the data has them a head (head.json, take 27; the lists that end in
+ * `Each` hold one number for each such head in the order the layout has them): by what the thickness drawn for
+ * each of its roots is multiplied (`variantRootThickEach`, the record's `variant.rootThick`) and from how far off
+ * the stone's skin a root's own skin counts as open (`variantRootHollowReachEach`, the record's
+ * `roots.hollowReachM`, metres: the blue of the roots' point colour, which the look's recipe shades by). A
+ * record that says either says its head's own number; and a head whose reach is not the other heads' common one
+ * (`reachOfOthers`: it was baked anew for it) and that keeps roots has to say its reach at every tier. A head the
+ * data has no number for is a fault. Nothing where it holds.
+ */
+export function otherRootsFaults(table: Record<string, { tiers: Record<string, { variant?: { rootKeep?: number; rootThick?: number; bare?: boolean }; roots?: RootsSaid }> }>, thickOf: (head: string) => number | undefined, reachOf: (head: string) => number | undefined, reachOfOthers: number): string[] {
+  const faults: string[] = [];
+  for (const [head, row] of Object.entries(table)) {
+    const [thick, reach] = [thickOf(head), reachOf(head)];
+    if (thick === undefined || !(thick > 0)) faults.push(`"${head}": the data has no thickness over 0 for this head's roots (${String(thick)})`);
+    if (reach === undefined || !(reach > 0)) faults.push(`"${head}": the data has no reach over 0 for the shade under this head's roots (${String(reach)})`);
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const v = record.variant;
+      if (v?.rootThick !== undefined && v.rootThick !== thick) faults.push(`"${head}" at ${tier}: its roots are thicker by ${String(v.rootThick)}, the data has ${String(thick)}`);
+      const rooted = v?.bare !== true && (v?.rootKeep ?? 0) > 0;
+      const said = record.roots?.hollowReachM;
+      if (said === undefined ? rooted && reach !== reachOfOthers : said !== reach) faults.push(`"${head}" at ${tier}: its roots count as open from ${String(said)} m off the stone, the data has ${String(reach)} m for this head`);
+    }
+  }
+  return faults;
+}
+
 /** One record of a fallen head: the stone alone, upright in its file, with the head's own measures as the bake wrote them. */
 export interface FallenRecord extends TierRecord {
   lying?: { tall: number; wide: number; deep: number };
-  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number };
+  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carveOwn?: string[]; rootKeep?: number; rootThick?: number; roots?: { takenOut: number[]; turned: number }; rootsOwn?: Record<string, number> };
+  roots?: RootsSaid;
+}
+
+/**
+ * The points of a file's meshes of `material` that lie under the file's own floor (its y 0: the foot of a head, the
+ * break of one that lies) by more than `underM`, and the lowest of them. A fallen head lies broken off its plinth:
+ * nothing lies under its foot, so a root that runs on past the foot stands off the break in the air once the
+ * head is laid over (head.json, `fallenRootEndM`, take 18).
+ */
+export function underFloor(bytes: Uint8Array, material: string, underM: number): { points: number; under: number; lowest: number } {
+  const glb = readGlb(bytes);
+  let points = 0;
+  let under = 0;
+  let lowest = Infinity;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      for (const row of rowsOf(glb, prim.attributes.POSITION)) {
+        points += 1;
+        if (row[1] < -underM) under += 1;
+        if (row[1] < lowest) lowest = row[1];
+      }
+    }
+  }
+  return { points, under, lowest };
+}
+
+/**
+ * What is wrong with the numbers a fallen head is said to have of its own over the common `fallenCarve` (head.json,
+ * `fallenCarveEach`, take 17: a fallen head is the same carving as its standing twin, lying). `ownOf` gives the
+ * data's names for a head by its name. Nothing where every tier's record of a head with such numbers names
+ * exactly them (`carveOwn`, as variants.py wrote them into the head's data), and no record of a head without any
+ * names one.
+ */
+export function carveOwnFaults(fallen: Record<string, { tiers: Record<string, FallenRecord | undefined> }>, ownOf: (name: string) => readonly string[]): string[] {
+  const faults: string[] = [];
+  for (const [name, head] of Object.entries(fallen)) {
+    const want = [...ownOf(name)].sort().join(', ');
+    for (const [tier, record] of Object.entries(head.tiers)) {
+      const v = record?.variant;
+      if (!v) continue;
+      const said = v.carveOwn === undefined ? undefined : [...v.carveOwn].sort().join(', ');
+      if (want.length > 0) {
+        if (said !== want) faults.push(`"${name}" at ${tier}: the record names ${said === undefined ? 'no numbers' : `"${said}"`} of the head's own, the data "${want}".`);
+      } else if (said !== undefined) {
+        faults.push(`"${name}" at ${tier}: the record names numbers of the head's own, the data gives this head none.`);
+      }
+    }
+  }
+  return faults;
+}
+
+/**
+ * How far the stone of a head's file stands back from the back corners of its own block, seen from above
+ * (take 29: the fallen head left of the walker's way is a rounded head, as the unit's approved picture has it,
+ * where a standing head is a block with corners). Of the stone's points between `slab[0]` and `slab[1]` of the
+ * stone's height (a slab under the ears, where nothing but the block stands): the least way, in plan, from a
+ * back corner of that slab's own box (as wide as its widest point either side of the middle, as far back as
+ * its hindmost) to a point of the stone, in metres. A square block comes close to its corners, a round one
+ * stays off them. Null where the stone has no point in the slab.
+ */
+export function backCornerGap(bytes: Uint8Array, stone: string, slab: readonly number[]): number | null {
+  const glb = readGlb(bytes);
+  const points: number[][] = [];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) points.push(point);
+    }
+  }
+  const high = points.reduce((most, point) => Math.max(most, point[1]), -Infinity);
+  const inSlab = points.filter((point) => point[1] >= slab[0] * high && point[1] <= slab[1] * high);
+  if (inSlab.length === 0) return null;
+  const half = inSlab.reduce((most, point) => Math.max(most, Math.abs(point[0])), 0);
+  const back = inSlab.reduce((least, point) => Math.min(least, point[2]), Infinity);
+  return inSlab.reduce((least, point) => Math.min(least, Math.hypot(half - Math.abs(point[0]), point[2] - back)), Infinity);
+}
+
+/**
+ * What is wrong with how round a fallen head's block is (head.json, `fallenRoundEach`; take 29). `gap` is the
+ * head's `backCornerGap`, `least` what the data asks of it in metres (0: nothing is asked of this head).
+ * Nothing where the stone stays off the back corners of its block by `least` at least.
+ */
+export function roundFaults(gap: number | null, least: number): string[] {
+  if (!(least > 0)) return [];
+  if (gap === null) return ['the stone has no point in the slab where the block\'s back corners are looked for.'];
+  if (gap < least) return [`the stone comes within ${gap.toFixed(3)} m of the back corners of its block, the data asks ${least} m at least: the block is square where a rounded head is asked.`];
+  return [];
 }
 
 /**
@@ -786,6 +1115,27 @@ export function fringeBandFaults(
       }
     }
   }
+  return faults;
+}
+
+/** Where the data's list `fringe` says how far the row of rods reaches (a share of half the head's width) and how thick a rod is (its radius, metres): bake branch, form.py. */
+const FRINGE_REACH = 1;
+const FRINGE_RADIUS = 4;
+
+/**
+ * What is wrong with the row of rods of a head that bears a fringe (take 28: the right fallen head has more and
+ * thinner rods than its standing twin, as the unit's approved picture has them): `fringe` is the data's list for
+ * that head, `rods` its count of rods, `wideM` the head's own width. The rods stand evenly across the list's
+ * reach of the width. Nothing where a rod is no thicker than the step from one rod to the next (they do not run
+ * into one another) and the gap between two is no wider than a rod (the row reads as a row, not as single bars).
+ */
+export function fringeRowFaults(name: string, fringe: number[], rods: number, wideM: number): string[] {
+  const faults: string[] = [];
+  if (rods < 2) return faults;
+  const step = (fringe[FRINGE_REACH] * wideM) / (rods - 1);
+  const thick = 2 * fringe[FRINGE_RADIUS];
+  if (thick > step) faults.push(`"${name}": ${rods} rods ${thick.toFixed(3)} m thick stand ${step.toFixed(3)} m apart: they run into one another.`);
+  if (step - thick > thick) faults.push(`"${name}": ${rods} rods ${thick.toFixed(3)} m thick stand ${step.toFixed(3)} m apart: the gap between two is wider than a rod.`);
   return faults;
 }
 
@@ -1484,6 +1834,33 @@ export function stoneOwnFaults(numbers: Record<string, { v?: unknown }>, kinds: 
     }
   });
   return faults;
+}
+
+/**
+ * Which row of the look a stone floor or wall wears, as the bake's data file has it (head.json, `stoneRowEach`
+ * and `stoneAgainstM`; variants.py, stone_row, reads the same): the key under the data file's `materials` that
+ * the thing's kind has. A thing that is no floor takes the row of the first floor, in the layout's order, whose
+ * box lies within `againstM` of its own (the largest of the three gaps along the axes, unturned), where that
+ * floor's row is another than the first floor kind's: the flight's side walls wear the steps' row.
+ */
+export function stoneRowKey(thing: LayoutSolid, things: readonly LayoutSolid[], floors: readonly string[], kinds: readonly string[], each: readonly string[], againstM: number): string {
+  const gap = (a: LayoutSolid, b: LayoutSolid): number => Math.max(...[0, 1, 2].map((i) => Math.abs(a.centre[i] - b.centre[i]) - ((a.size?.[i] ?? 0) + (b.size?.[i] ?? 0)) / 2));
+  if (!floors.includes(thing.kind)) {
+    for (const other of things) {
+      const row = each[kinds.indexOf(other.kind)];
+      if (floors.includes(other.kind) && row !== each[0] && gap(thing, other) <= againstM) return row;
+    }
+  }
+  return each[kinds.indexOf(thing.kind)];
+}
+
+/**
+ * What is wrong with the list of rows by kind (head.json, `stoneRowEach`): one entry for each kind the config
+ * counts, in the config's order, each a key of the data file's `materials` that names a row.
+ */
+export function stoneRowFaults(each: unknown, kinds: readonly string[], materials: Record<string, unknown>): string[] {
+  if (!Array.isArray(each) || each.length !== kinds.length) return [`stoneRowEach holds ${Array.isArray(each) ? each.length : 'no'} entries; the config counts ${kinds.length} kinds of floors and solids.`];
+  return each.flatMap((key: unknown, i: number) => (typeof key === 'string' && typeof materials[key] === 'string' ? [] : [`stoneRowEach: the entry of the kind "${kinds[i]}" names no row of the data file's materials.`]));
 }
 
 /**

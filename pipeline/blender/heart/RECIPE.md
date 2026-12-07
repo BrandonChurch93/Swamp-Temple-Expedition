@@ -353,3 +353,67 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart's chamber wall, its top broken away (take 21) (Dec 5, 2026, 11:53 PM MT)
 
 - The chamber wall's top is broken away: 21 stones of its upper courses are left out by a noise over the ground (the top course on every run, the course under it too on the runs without a ring relief), none left hanging and one stone of every run's top course kept; the moss and the roots on the wall's top lie on what is left. The layout's solids keep their boxes; only what is drawn of them ends lower there (S12: the wall ends in a broken line). On `agent/scenes-far-bake` at `a1d09af6`; run as above. 16 files of each set change; the others come out the same bytes.
+
+## The ferns, take 22 (12:48 AM MT, Dec 6, 2026)
+
+- One more fern, at the near foot of the fallen block before the passage wall, upright, as S12 has one there; every other fern stays where it was. Why: seen at heart.test beside S12, nothing stood before the block. On `agent/scenes-far-bake` at `a52c1d0f`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart, take 23: the tree's roots lie on the bark; the fallen block lies whole before the passage wall (3:04 AM MT, Dec 6, 2026)
+
+- the tree's roots stand their own radius off the trunk's skin (proud01 1.05; 1.5 before), so that they lie on the bark where air stood between root and bark; the fallen block and its two rubble stones lie 0.24 m further to the right (x -0.74), whole before the passage wall's end, which hid the block's left half; the fern beside the block follows it; no solid of the layout moves On `agent/scenes-far-bake` at `73145e0f`; run as above. 3 files of each set change; the others come out the same bytes.
+
+## The heart, take 24: seven stout roots at the tree's foot (3:46 AM MT, Dec 6, 2026)
+
+- the stout roots at the tree's foot are seven (four before) of 0.13 to 0.2 m radius (0.12 to 0.18), drawn last of the three kinds, so that the trunk stands on a heavier foot that pours over the altar On `agent/scenes-far-bake` at `dbaf6a6c`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roots round the idol, take 25: they lean, bow and cross, the gripping ones in the cracked grey bark (4:40 AM MT, Dec 6, 2026)
+
+- Why: seen by the builder at full size beside S12, the roots round the idol hung plumb, side by side and of one length, as a row of upright orange strips, where S12's roots grip the idol slantwise, cross each other and are of the tree's own grey bark. What: each root's foot stands to one side of its top and it bows on its way (keys `leanM` and `bowM`, inside the thing's own box); the five gripping roots now wear `Cracked grey root bark` (before: `hanging-root-curtain`), the surface that `world/inventory.json` names for the root that grips the idol; the hair roots keep `hanging-root-curtain`. The change of surface is this builder's own choice on its branch, where it can be taken back by one value in the shapes file. On `agent/scenes-far-bake` at `02cc99ed`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The roots round the idol, take 26: they wind on their way down and thin to their ends (6:55 AM MT, Dec 6, 2026)
+
+- Why: seen by the builder in the pair of take 25 beside S12, unmarked: the roots round the idol leaned and crossed, yet each was a straight stick of one thickness with a blunt end, where S12's roots wind round the idol and thin to their ends. What: each root winds on its way down (so far to each side, so many turns, from nothing at its top; drawn from the seed of take 25's lean, after it), and a gripping root thins to under half its thickness at its foot (0.45; 0.75 before). All stay inside the thing's own box of the layout; the count, the surfaces and the heights of the cuts keep their numbers. On `agent/scenes-far-bake` at `1951f888`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The ferns on the paving, take 27: one fern more before the fallen block (7:48 AM MT, Dec 6, 2026)
+
+- One fern more stands at the fallen block's near foot, to its left (0.5 m left of the block's place and 0.65 m nearer the passage; 11 to 14 fronds of 0.5 to 0.7 m). A second place to the right of the block was written with it; the guard that keeps ferns off the walker's way refused it at the bake, and its row was taken out again. 26 ferns, 253 fronds. On `agent/scenes-far-bake` at `b8d251d2`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart, take 28: the fallen block, take 4 (8:34 AM MT, Dec 6, 2026)
+
+- Why (SEEN at full size beside S12 at `heart.test`, unmarked): the block lay as a soft pillow with round shoulders and its rings as round waves, where S12's is a broken slab with straight breaks and flat lands between cut grooves. The corners are now struck off straight (`chops`: one upper corner by half, the others by 0.06 to 0.2 of the side; an absent key gives the bytes as before), the outline is squarer and less chipped, the grooves are narrower (0.3 to 0.7 of the wave, 0.12 to 0.88 before) and 0.06 m deep (0.05 before). The block's place moved 0.02 m away from the walker's way (x -0.74 to -0.76): with its corners square the first bake stood 0.011 m inside the build's own guard and was refused (MEASURED: nearest 0.4387 m, least allowed 0.45 m); the fern that stands beside the block moved with it. On `agent/scenes-far-bake` at `221d1ff1`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The heart, take 29: the fallen block, take 5 (9:21 AM MT, Dec 6, 2026)
+
+- Why (SEEN at full size beside S12 at `heart.test`, unmarked, after take 4): the block lay far back, so that this camera saw its face at a flat angle and its rings as flat ovals, with fine upright streaks in its grooves; S12's block stands steeper and shows its rings nearly round. The block is laid back by 42 degrees from upright (58 before) and the net of its face is 0.011 m (0.014 before). Its place and its rubble are as before. On `agent/scenes-far-bake` at `f0806284`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart, take 30: the fallen block, take 6 (10:08 AM MT, Dec 6, 2026)
+
+- Why (SEEN at full size beside S12 at `heart.test`, unmarked, after take 5): the block stands well, but its edges were soft and of one roundness and its lower right corner round, where S12's is a broken slab whose face meets its sides in sharp edges, with a corner broken off on a slant. The face's rim falls away by 0.006 m (0.02 before), the corners are left nearly square, and the lower right corner is struck off straight by 0.3 of the side (`chops.byCorner01`; an absent key gives the bytes as before). On `agent/scenes-far-bake` at `a3f4e79a`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The fallen block, take 7 (the heart's take 31) (11:31 AM MT, Dec 6, 2026)
+
+- The block's carved face is pitted (26 pits, 12 to 45 mm wide, 4 to 16 mm deep) and one winding crack 12 mm wide and 20 mm deep runs across it from the lower edge to the upper; the rings and the outline stay. On `agent/scenes-far-bake` at `945ffa34`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The fluted passage walls, take 4 (the heart's take 32) (12:13 PM MT, Dec 6, 2026)
+
+- The channels of the two passage walls are wider and deeper (0.1 m; groove01 0.45 to 0.62), more worn in places, and a corner or an edge is knocked off some stones at the walls' ends. On `agent/scenes-far-bake` at `f2de169b`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The heart's passage walls, their flutes' take 5 (the heart's take 33) (Dec 6, 2026, 1:06 PM MT)
+
+- Seen beside S12: the two fluted walls at the passage's mouth, 0.40 m from the camera, stood as ruled boards with straight lips. The ribs now have rows of points up each stone (flutes.rowM), their faces stand in and out by a noise of their place, each stone its own (flutes.rough), and bites are taken out of the ribs' edges (flutes.nicks); no number is drawn for it; the pier, which names none of the keys, keeps its bytes. On `agent/scenes-far-bake` at `ec1be57c`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The heart, take 34: the passage wall at the frame's left broken at its end (Dec 6, 2026, 2:07 PM MT)
+
+- The lead's note n3047 of Dec 6, 2026, line 4 ('takes less of the frame'). The left passage wall's stones above 1.3 m over its foot end short of the wall's end toward the heart: by 0.3 m there up to 0.95 m at its top, each stone a little more or less; the end face of such a stone is made and rough; what grows in the joints lies on the stone as cut; the core ends behind the break. The solid of the layout keeps its box (n2690). On `agent/scenes-far-bake` at `9c389b32`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart, take 35 (2:55 PM MT, Dec 6, 2026)
+
+- The lead's note n3047 of Dec 6, 2026, line 5 (the trunk is smooth with thin roots where S12's is furrowed and mossed, thick roots gripping the altar; the paving is flat squares where S12 has broken, tilted slabs). The trunk and its flare carry a fine bark in their shape: narrow furrows between plates that wander, run together and part, break across and stand in steps. The roots down the trunk carry the bark of the gate's roots in their shape and end in points; two new kinds of thick root come down the trunk on the altar's two sides, over its ends and onto the paving; the thick root across the altar's front carries the same bark. The chamber's paving is laid as slabs with wider joints, each a little sunk and tilted, with cracked and broken corners. The smaller set carries no bark on the trunk and the flare. On `agent/scenes-far-bake` at `04487d39`; run as above. 9 files of the full set and 6 of the smaller set change (the smaller set keeps the bytes of `giant-tree-of-the-heart-root-flare.glb`, `giant-tree-of-the-heart-trunk.glb`, `thick-root-across-the-altar-front.glb`); the others come out the same bytes.
+
+## The heart's fluted stone at the frame's left, takes 39 and 40 (Dec 6, 2026, 7:25 PM MT)
+
+- The lead's note n3047, line 4 (the pier at the frame's left reads as a stack of smooth brown tiles). MEASURED by code with a depth buffer from S12's camera: the end of the chamber wall's run 15 fills 14.1 percent of the frame at its upper left, seen through the break of the left passage wall, and showed plain joint faces; the passage wall itself fills 7.0 percent, low at the left. Take 40: the stones at that end of run 15 are fluted on their end face, four channels across the wall's thickness, with flat broad ribs, rough and nicked, and a sharper worn edge (`flutes.ends` and `flutes.stone`, new keys of the script). Take 39: the left passage wall's flutes are finer, 24 along the passage and 0.06 m deep (`flutesOf`, a new key). In the smaller set a joint face is made without the line where its worn edge begins (`tiers.rough.jointNoEdgeRow`, as in the hall of roots), which changes every wall and paving file of that set alone. On `agent/scenes-far-bake` at `683aeb06`; run as above. 2 files of the full set and 19 of the smaller set change (the 2 in both sets, and 17 wall and paving files in the smaller set alone, by its saving); the others come out the same bytes.
+
+## The heart's fluted stone at the frame's left, take 41, and the trunk's bark and moss, take 42 (Dec 6, 2026, 8:29 PM MT)
+
+- The lead's note n3047, lines 4 and 5. Take 41 (seen beside S12: the fluted end stones of the chamber wall's run 15 parted into courses by wide dark bands, where S12's flutes run through thin joints): a fluted end stone's bed joints keep 0.3 of the joint drawn for it and its chips are smaller (0.04 m), so that the flutes run on from course to course. Take 42 (MEASURED from the trunk's file: the moss mask stood over 0.5 on 89 percent of its points in the first metre over the floor, 69 in the second, 43 in the third: the smooth green column was the mask): the moss lies in patches from the flare's top on, with bark between, and the bark's furrows and plates are cut deeper (0.12 and 0.075 of the radius; 0.085 and 0.055), as S12's grey furrowed trunk has them. On `agent/scenes-far-bake` at `6dda948c`; run as above. 3 files of the full set and 2 of the smaller set change (the smaller set keeps the bytes of `giant-tree-of-the-heart-root-flare.glb`); the others come out the same bytes.

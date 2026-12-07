@@ -59,7 +59,7 @@ export interface WorldSeam<S = unknown, I = unknown> {
    * carried light is where that folder has it on him, so that the still is lit by the lantern that is seen.
    * It throws, in words, where no floor lies under the place.
    */
-  picture(state: S, leave?: { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing }): WorldPicture;
+  picture(state: S, leave?: { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing; shows?: string }): WorldPicture;
   /** The state as plain data, for state(). */
   plain(state: S): Record<string, unknown>;
 }
@@ -105,6 +105,21 @@ const HANDS_FOLDER = /^\.\.\/hands\//;
 /** The slots of the walker's hands and tools: those whose `draw.ts` lies in the hands' folder, told by its place. */
 export function gatherHandsSlots(files: Record<string, { drawing?: FolderDrawing }> = found): string[] {
   return Object.keys(files).sort().filter((path) => HANDS_FOLDER.test(path)).flatMap((path) => (typeof files[path].drawing?.slot === 'string' ? [files[path].drawing!.slot] : []));
+}
+
+/**
+ * The folder each drawing lies in, by its slot: the name of the folder that holds its `draw.ts`, told by its
+ * place. A unit of the config and the folder that builds it bear one name; a still of a view that names the
+ * unit shows that folder's things held up (`heldUp`, src/core/draw.ts).
+ */
+export function gatherFolders(files: Record<string, { drawing?: FolderDrawing }> = found): Record<string, string> {
+  const folders: Record<string, string> = {};
+  for (const path of Object.keys(files).sort()) {
+    const slot = files[path].drawing?.slot;
+    const folder = path.split('/').at(-2);
+    if (typeof slot === 'string' && folder !== undefined && folder !== '..') folders[slot] = folder;
+  }
+  return folders;
 }
 
 /**

@@ -44,7 +44,8 @@ function made(config: WalkConfig): string {
   const from: WalkSources = { ...sources, config };
   const w = new Walk({ sources: from });
   const frames: unknown[] = [];
-  const keep = (): void => { frames.push([drawing.draw(w.hands, w.state.tick, w.world), w.hands, w.table]); };
+  // The hands held up into his own view (./held-up.ts) are made at every kept tick too: their keys are read here.
+  const keep = (): void => { frames.push([drawing.draw(w.hands, w.state.tick, w.world), w.hands, w.table, drawing.heldUp(w.hands, w.state.tick, w.world)]); };
   const tools: ToolRow[] = w.world.table.tools.filter((t) => t.mustCarry);
   const gripOf = (id: string): Vec3 => gripPoint(w.world, tools.find((t) => t.id === id) as ToolRow, w.hands.things[id].pose as Pose);
   keep();
@@ -87,7 +88,7 @@ describe('the keys of the config that the hands read', () => {
     expect(made(cut)).toBe(all);
     // The page holds every thing drawn to the units of the config it carries (src/core/draw.ts): the cut has the hands' unit.
     const units = Object.keys((cut as unknown as { units: object }).units);
-    const lists = (JSON.parse(all) as [DrawList, unknown, unknown][]).map((frame) => frame[0]);
+    const lists = (JSON.parse(all) as [DrawList, unknown, unknown, unknown][]).map((frame) => frame[0]);
     expect(lists.length).toBeGreaterThan(0);
     for (const list of lists) expect(faultsOf(list, units)).toEqual([]);
   });

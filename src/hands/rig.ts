@@ -243,6 +243,20 @@ export function reachOf(world: World, slot: HandsSlot, hand: HandName): Reach | 
   };
 }
 
+/**
+ * The skin of a hand that carries a plain thing of one hand (the idol): the hand lies under the thing, its palm
+ * turned up against the thing's underside and its fingers along the thing's forward, its middle half a hand's
+ * thickness under the middle of that underside. The state has such a thing at the hand's own place (./places.ts,
+ * heldPose), which drew the forearm ending inside the stone with no hand to be seen; the thing stays where the
+ * state has it and the drawn hand alone goes under it: no tick of a take moves by it.
+ */
+export function palmUnder(world: World, tool: World['table']['tools'][number], pose: Pose): Pose {
+  const under = sizeOf(world, tool)[1] / 2 + buildOf(world).handSizeM[1] / 2;
+  // Half a turn about the hand's own length brings the palm up.
+  const q = quatTimes(pose.q as unknown as Quat, [0, 0, 1, 0]);
+  return freePose(world, [pose.p[0], pose.p[1] - under, pose.p[2]], q);
+}
+
 /** Where the skin of a hand stands at this tick: the place and the turn of its file's origin, the wrist. */
 export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
   const n = buildOf(world);
@@ -260,7 +274,9 @@ export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
     const off = turnedBy(of.centre as unknown as Vec3, q);
     return { p: [on[0] - off[0], on[1] - off[1], on[2] - off[2]], q: [q[0], q[1], q[2], q[3]] };
   }
-  // Free, or at a plain thing: the hand lies along its hold, its middle at the hold's place, so its wrist stands half its length behind.
+  // A plain thing of one hand (the idol) stands on the palm: palmUnder.
+  if (held && thing?.pose && kind === 'plain' && held.hands === 1 && !isRound(world, held)) return palmUnder(world, held, thing.pose);
+  // Free, or at a plain thing of two hands: the hand lies along its hold, its middle at the hold's place, so its wrist stands half its length behind.
   // An open, empty hand near a thing that waits is drawn on its way to it (reachOf, a trial behind its key).
   return reachOf(world, slot, hand)?.pose ?? freePose(world, part.pose.p as unknown as Vec3, part.pose.q as unknown as Quat);
 }

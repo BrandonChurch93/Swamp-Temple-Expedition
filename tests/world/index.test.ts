@@ -14,7 +14,7 @@ import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, ringMarksOf,
 import { headingOf } from '../../src/walk/geometry.ts';
 import { lampGlowOf } from '../../src/world/air.ts';
 import { lanternTimesAt, readLook } from '../../src/world/look.ts';
-import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, FLOW_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, flowGrainPlace, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, tornTintShare, wetRoughness } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, FLOW_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, glowUniforms, flowGrainPlace, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, thrownUniforms, tintOf, toneOf, tornTintShare, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -27,7 +27,8 @@ const areas = areasOf(layout);
 // The places where less of the soft light from all round reaches a thing, as the page hands them to every surface.
 const soft = softPlacesOf(layout, look.surround.softLightByPlace);
 // The rooms that throw back their daylight by a number of their own, as the page hands them to every surface.
-const rooms = roomSoftOf(layout, look.inside.bounceTimesByArea);
+// As the world itself makes them (src/world/index.ts): the rooms' daylight with the rooms' wet floors.
+const rooms = roomSoftOf(layout, look.inside.bounceTimesByArea, look.inside.wetFloorByArea, look.inside.bounceTintByArea);
 const middle = (a: { bounds: { min: readonly number[]; max: readonly number[] } }) => [0, 1, 2].map((i) => (a.bounds.min[i] + a.bounds.max[i]) / 2);
 const outsideArea = areas.find((a) => a.outside)!;
 const insideArea = areas.find((a) => !a.outside && areaAt(areas, middle(a))?.id === a.id)!;
@@ -346,7 +347,7 @@ describe('the tone of a built shape', () => {
     // The mesh without it: no define, no attribute, and the same text as a surface made with no word of a tone.
     expect(sb.fragmentShader).not.toContain('#define LOOK_TONE');
     expect(sb.vertexShader).not.toContain(TONE_ATTRIBUTE);
-    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft, rooms }, 'up', own));
+    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft, rooms, thrown: thrownUniforms(), glow: glowUniforms() }, 'up', own));
     expect(sb.fragmentShader).toBe(plain.fragmentShader);
     expect(sb.vertexShader).toBe(plain.vertexShader);
     // Take the define away and the two fragment texts are one: the tone is that one line and nothing else.
@@ -845,7 +846,7 @@ describe('the tint and the field of a built shape', () => {
     // Both at once.
     expect(sb.fragmentShader).toContain('#define LOOK_FIELD\n#define LOOK_TINT\n');
     // The mesh without them: no define, no attribute, and the same text as a surface made with no word of either.
-    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft, rooms }, 'up', own));
+    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft, rooms, thrown: thrownUniforms(), glow: glowUniforms() }, 'up', own));
     expect(sw.fragmentShader).toBe(plain.fragmentShader);
     expect(sw.vertexShader).toBe(plain.vertexShader);
     expect(sw.vertexShader).not.toContain(TINT_ATTRIBUTE);
@@ -985,7 +986,7 @@ describe('the places where the sun\'s light comes round to a thing from the side
     // The other surface: no word of a place, and the text of a surface made with no places at all.
     expect(sb.fragmentShader).not.toContain('LOOK_SIDE_PLACES');
     expect(Object.keys(sb.uniforms).filter((k) => k.startsWith('uSfSide'))).toEqual([]);
-    const plain = compiled(surfaceMaterial(other, look, { seed: config.seed, waterY: 0, pass, soft, rooms }, 'up', ownOther));
+    const plain = compiled(surfaceMaterial(other, look, { seed: config.seed, waterY: 0, pass, soft, rooms, thrown: thrownUniforms(), glow: glowUniforms() }, 'up', ownOther));
     expect(sb.fragmentShader).toBe(plain.fragmentShader);
     expect(sb.vertexShader).toBe(plain.vertexShader);
   });

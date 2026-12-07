@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootsOverFaults, rootReachFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -433,6 +433,137 @@ describe('the sample causeway head: a file for each tier', () => {
       other.tiers[FULL]!.meshes.find((m) => m.material === split.roots)!.triangles += 1;
       expect(has(tierFaults(other, keys, TIERS, FULL, split), /under their share/), t).toBe(false);
     }
+  });
+
+  it("lays the sample head's roots in long curves, the thick ones thicker, as the data has it (take 22): the record of every tier says the data's rootEase and rootThickFrom and its lines, and an other head that says how its roots were laid says the easing it keeps; told from a record that is silent, from one eased otherwise, from one thickened otherwise, from one without a line, from data that would lay a thick root thinner, and (take 23) from a record that is silent on the turn above an open place or says another", () => {
+    const list = (name: string): number[] => data.numbers[name].v as number[];
+    const [ease, thick] = [list('rootEase'), list('rootThickFrom')];
+    const said = (): Record<string, { roots?: RootsSaid }> => JSON.parse(JSON.stringify(Object.fromEntries(TIERS.map((t) => [t, headTable.tiers[t]])))) as Record<string, { roots?: RootsSaid }>;
+    const lead = data.numbers.rootOpenLead.v as number;
+    const leadOfOthers = data.numbers.variantRootOpenLead.v as number;
+    const faultsOfRoots = (records = said(), e = ease, k = thick, l = lead): string[] => rootEaseFaults(records, e, k, true, l);
+    expect(faultsOfRoots()).toEqual([]);
+    // the take's own numbers: a line eased more often than the thickness, lifted back onto the skin, the thick roots thicker
+    expect(ease[0]).toBeGreaterThan(ease[1]);
+    expect(ease[2]).toBeGreaterThan(0);
+    expect(thick[1]).toBeGreaterThan(1);
+    let c = said();
+    delete c[TIERS[0]].roots;
+    expect(has(faultsOfRoots(c), /does not say how its roots were laid/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.ease = list('variantRootEase');
+    expect(has(faultsOfRoots(c), /its roots were eased by/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.thickFrom = list('variantRootThickFrom');
+    expect(has(faultsOfRoots(c), /its thick roots were laid by/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.lines = 0;
+    expect(has(faultsOfRoots(c), /0 lines of roots/)).toBe(true);
+    expect(has(faultsOfRoots(said(), ease, [thick[0], 0.9]), /would lay a thick root thinner/)).toBe(true);
+    expect(has(faultsOfRoots(said(), [ease[0], ease[1], -0.01]), /is not three numbers of 0 or more/)).toBe(true);
+    // take 23: a root is turned aside from above a place the roots leave open; told from a record that is silent on it, from one turned otherwise, and from data that is no share
+    expect(lead).toBeGreaterThan(0);
+    c = said();
+    delete c[TIERS[0]].roots!.openLead;
+    expect(has(faultsOfRoots(c), /were turned aside over undefined/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.openLead = leadOfOthers;
+    expect(has(faultsOfRoots(c), /were turned aside over/)).toBe(true);
+    expect(has(faultsOfRoots(said(), ease, thick, 1), /is no share of the head's height/)).toBe(true);
+    expect(has(faultsOfRoots(said(), ease, thick, -0.1), /is no share of the head's height/)).toBe(true);
+    // the other heads keep the easing they were baked with: none that says how its roots were laid says another, and none is thickened
+    const others = Object.fromEntries(Object.entries({ ...(headTable.others ?? {}), ...((headTable as unknown as { fallen?: Record<string, { tiers: Record<string, unknown> }> }).fallen ?? {}) })
+      .flatMap(([name, row]) => Object.entries(row.tiers).map(([t, r]) => [`${name}, ${t}`, r as { roots?: RootsSaid }])));
+    expect(Object.keys(others).length).toBeGreaterThan(0);
+    expect(rootEaseFaults(others, list('variantRootEase'), list('variantRootThickFrom'), false, leadOfOthers)).toEqual([]);
+    expect(leadOfOthers).toBe(0);
+    // what the other heads keep of the lists as they were baked (variantRootLists): each entry names a place of its list where the sample head has another entry now; one that keeps what the sample head has keeps nothing
+    const kept = data.numbers.variantRootLists.v as unknown as Record<string, Record<string, unknown>>;
+    const keptFaults = (of: Record<string, Record<string, unknown>>): string[] => Object.entries(of).flatMap(([listName, rows]) => Object.entries(rows).flatMap(([at, row]) => {
+      const now = (data.numbers[listName]?.v as unknown as unknown[] | undefined)?.[Number(at)];
+      if (now === undefined) return [`${listName} has no entry ${at}`];
+      return JSON.stringify(now) === JSON.stringify(row) ? [`${listName}, entry ${at}: kept for the other heads as the sample head has it`] : [];
+    }));
+    expect(Object.keys(kept).length).toBeGreaterThan(0);
+    expect(keptFaults(kept)).toEqual([]);
+    expect(has(keptFaults({ roots: { '1': (data.numbers.roots.v as unknown as unknown[])[1] } }), /kept for the other heads as the sample head has it/)).toBe(true);
+    expect(has(keptFaults({ roots: { '999': [0] } }), /has no entry 999/)).toBe(true);
+    expect(list('variantRootThickFrom')[1]).toBe(1);
+    const told = JSON.parse(JSON.stringify(others)) as typeof others;
+    told[Object.keys(told)[0]].roots = { lines: 1, ease, thickFrom: thick };
+    expect(has(rootEaseFaults(told, list('variantRootEase'), list('variantRootThickFrom'), false, leadOfOthers), /its roots were eased by/)).toBe(true);
+    // an other head whose record speaks of the turn says the others' own: told from one that says the sample head's
+    told[Object.keys(told)[0]].roots = { lines: 1, ease: list('variantRootEase'), thickFrom: list('variantRootThickFrom'), openLead: lead };
+    expect(has(rootEaseFaults(told, list('variantRootEase'), list('variantRootThickFrom'), false, leadOfOthers), /were turned aside over/)).toBe(true);
+  });
+
+  it("shades the sample head's roots where they lie on the stone from further off than the other heads' (take 25), and says so: the record of every tier says the data's rootBridgeM and rootHollowReachM, and an other head that says them says what it keeps; told from a record that is silent on either, from one that says the other heads' numbers, and from data that is not over 0", () => {
+    const num = (name: string): number => data.numbers[name].v as number;
+    const [bridge, reach] = [num('rootBridgeM'), num('rootHollowReachM')];
+    const [bridgeOfOthers, reachOfOthers] = [num('variantRootBridgeM'), num('variantRootHollowReachM')];
+    const said = (): Record<string, { roots?: RootsSaid }> => JSON.parse(JSON.stringify(Object.fromEntries(TIERS.map((t) => [t, headTable.tiers[t]])))) as Record<string, { roots?: RootsSaid }>;
+    expect(rootReachFaults(said(), bridge, reach, true)).toEqual([]);
+    // the take's own number: the sample head's roots are shaded from further off the stone than the other heads', which keep what they were baked with
+    expect(reach).toBeGreaterThan(reachOfOthers);
+    let c = said();
+    delete c[TIERS[0]].roots!.hollowReachM;
+    expect(has(rootReachFaults(c, bridge, reach, true), /count as open from undefined m off the stone/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots!.bridgeM;
+    expect(has(rootReachFaults(c, bridge, reach, true), /bridge hollows of undefined m/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.hollowReachM = reachOfOthers;
+    expect(has(rootReachFaults(c, bridge, reach, true), /count as open from/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.bridgeM = bridgeOfOthers;
+    expect(has(rootReachFaults(c, bridge, reach, true), /bridge hollows of/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots;
+    expect(has(rootReachFaults(c, bridge, reach, true), /does not say how its roots were laid/)).toBe(true);
+    expect(has(rootReachFaults(said(), 0, reach, true), /width of a bridged hollow, 0 m, is not over 0/)).toBe(true);
+    expect(has(rootReachFaults(said(), bridge, -0.1, true), /reach of the shade under a root, -0.1 m, is not over 0/)).toBe(true);
+    // the other heads: a record baked before the take may be silent; one that speaks says the others' own. A fallen head that lies in roots has a reach of its own since take 26 (fallenRootHollowReachM) and says how damp its roots are: its record is held to the data by fallen.test.ts
+    const others = Object.fromEntries(Object.entries({ ...(headTable.others ?? {}), ...((headTable as unknown as { fallen?: Record<string, { tiers: Record<string, unknown> }> }).fallen ?? {}) })
+      .flatMap(([name, row]) => Object.entries(row.tiers).map(([t, r]) => [`${name}, ${t}`, r as { roots?: RootsSaid }] as const))
+      .filter(([, r]) => r.roots?.wet === undefined));
+    expect(Object.keys(others).length).toBeGreaterThan(0);
+    // an upright other head is held to its own number of the data's list, in the order the layout has those heads (take 27: the far left head is shaded from as far off as the sample head); every other record to the others' common number
+    const sampleSolid = sampleHeadSolid(sources);
+    const upright = areaOf(sources, UNIT).solids.filter((s) => s.kind === sampleSolid.kind && s.name !== sampleSolid.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    const reachEach = data.numbers['variantRootHollowReachEach'].v as number[];
+    expect(reachEach.length).toBe(upright.length);
+    const reachOf = (key: string): number => { const at = upright.indexOf(key.slice(0, key.lastIndexOf(', '))); return at < 0 ? reachOfOthers : reachEach[at]; };
+    const byReach = new Map<number, typeof others>();
+    for (const [key, record] of Object.entries(others)) byReach.set(reachOf(key), { ...(byReach.get(reachOf(key)) ?? {}), [key]: record });
+    for (const [own, group] of byReach) expect(rootReachFaults(group, bridgeOfOthers, own, false)).toEqual([]);
+    const common = byReach.get(reachOfOthers)!;
+    expect(Object.keys(common).length).toBeGreaterThan(0);
+    const told = JSON.parse(JSON.stringify(common)) as typeof others;
+    told[Object.keys(told)[0]].roots = { lines: 1, ease: [], thickFrom: [], bridgeM: bridgeOfOthers, hollowReachM: reach };
+    expect(has(rootReachFaults(told, bridgeOfOthers, reachOfOthers, false), /count as open from/)).toBe(true);
+  });
+
+  it("leaves the sample head's eyes, nose and mouth free of every root save those the data lays across the face on purpose (take 24; the lead's word on run v75): the record of every tier says which lines lie over each of the three, and each comes from rootsNotHeldOff; told from a record that is silent, from one silent on one height, and from one with a root of the list roots over an eye", () => {
+    const heights = ['eyeZ', 'noseBaseZ', 'mouthZ'];
+    const free = ['rootsNotHeldOff'];
+    // the three heights are the data's own names: a starting number or a height measured on the sheet
+    for (const name of heights) expect(data.numbers[name] ?? data.measured[name], name).toBeDefined();
+    for (const name of [...free, 'roots']) expect(data.numbers[name], name).toBeDefined();
+    const said = (): Record<string, { roots?: RootsSaid }> => JSON.parse(JSON.stringify(Object.fromEntries(TIERS.map((t) => [t, headTable.tiers[t]])))) as Record<string, { roots?: RootsSaid }>;
+    expect(rootsOverFaults(said(), heights, free)).toEqual([]);
+    // the take's own number: the sample head's roots bridge wider hollows than the other heads' do, which keep what they were baked with
+    expect(data.numbers.rootBridgeM.v as number).toBeGreaterThan(data.numbers.variantRootBridgeM.v as number);
+    let c = said();
+    delete c[TIERS[0]].roots!.over;
+    expect(has(rootsOverFaults(c, heights, free), /does not say which roots lie over the face/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots!.over![heights[1]];
+    expect(has(rootsOverFaults(c, heights, free), /does not say which roots lie over the height "noseBaseZ"/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.over![heights[0]].push({ line: '0/3', list: 'roots', at: -0.52 });
+    expect(has(rootsOverFaults(c, heights, free), /lies over the height "eyeZ", -0.52 m from the middle; the face is left free/)).toBe(true);
+    // a root the data lays across the face on purpose may lie there, and is named: none is passed over in silence
+    expect(rootsOverFaults(said(), heights, [])).toEqual(expect.arrayContaining([expect.stringMatching(/of the list "rootsNotHeldOff" lies over/)]));
   });
 
   it('is told from a table with a tier missing, misnamed, too heavy, with other maps, for another thing, or with one file twice', () => {

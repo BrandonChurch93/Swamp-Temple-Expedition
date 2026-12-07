@@ -10,10 +10,12 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import type { WorldPicture } from '../../src/core/standins.ts';
+import { BEAM_SHARE, beamOf, beamShareAt } from '../../src/world/air.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
+import { InsideLook } from '../../src/world/inside.ts';
 import { LIGHT_VIEW, standInTriangles, wakeSlots, type Wake } from '../../src/world/outside.ts';
 import { readLook } from '../../src/world/look.ts';
-import { RoomWater, poolHue, poolThrough, roomSheetsOf, sheetInPlan, wetRoomOf } from '../../src/world/pool.ts';
+import { RoomWater, beamOffAt, poolHue, poolThrough, roomSheetsOf, sheetInPlan, sheetReachesPlan, wetRoomOf } from '../../src/world/pool.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -126,8 +128,30 @@ describe('the sheets of a room\'s water', () => {
       const part = sized('next.water', dryMid[0] + dx, y, dryMid[2] + dz, shallow, long);
       expect(sheetInPlan(standInTriangles(pictureOf([part], dryMid), sides).water, dryRoom.bounds, near), `${dx}, ${dz}`).toBe(false);
       expect(wetRoomOf(pictureOf([part], dryMid), sides, dryRoom, near), `${dx}, ${dz}`).toBeNull();
-      expect(roomSheetsOf(pictureOf([part], dryMid), sides, { bounds: dryRoom.bounds, waterY: y, bedY: floor }, near).parts).toEqual([]);
+      // It makes no room wet; but in a room that holds water at that very height it is one water with the room's (the
+      // water of a passage at the room's doorway) and wears the room's look, whole; at another height it does not.
+      const tris = standInTriangles(pictureOf([part], dryMid), sides).water;
+      expect(sheetReachesPlan(tris, dryRoom.bounds, near), `${dx}, ${dz}`).toBe(true);
+      const reached = roomSheetsOf(pictureOf([part], dryMid), sides, { bounds: dryRoom.bounds, waterY: y, bedY: floor }, near);
+      expect(reached.parts, `${dx}, ${dz}`).toEqual(['next.water']);
+      expect(reached.triangles).toEqual(tris);
+      expect(roomSheetsOf(pictureOf([part], dryMid), sides, { bounds: dryRoom.bounds, waterY: y + 2 * near, bedY: floor }, near).parts, `${dx}, ${dz}`).toEqual([]);
     }
+    // A sheet that lies beside the room and only meets its wall (edge to edge, or within the small length of it) reaches into no plan.
+    for (const gap of [0, -near / 2, near]) {
+      const beside = sized('beside.water', dryRoom.bounds.max[0] + long + gap, y, dryMid[2], shallow, long);
+      const tris = standInTriangles(pictureOf([beside], dryMid), sides).water;
+      expect(sheetReachesPlan(tris, dryRoom.bounds, near), `${gap}`).toBe(false);
+      expect(roomSheetsOf(pictureOf([beside], dryMid), sides, { bounds: dryRoom.bounds, waterY: y, bedY: floor }, near).parts, `${gap}`).toEqual([]);
+    }
+    // A triangle that passes a corner of the plan slantwise: the box round it holds ground of the plan, the triangle none.
+    const [cx, cz] = [dryRoom.bounds.max[0], dryRoom.bounds.max[2]];
+    expect(sheetReachesPlan([cx + wide, y, cz - deep / 4, cx - wide / 4, y, cz + deep, cx + wide, y, cz + deep], dryRoom.bounds, near)).toBe(false);
+    expect(sheetReachesPlan([cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx + wide, y, cz + deep], dryRoom.bounds, near)).toBe(false);
+    expect(sheetReachesPlan([cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx - wide / 4, y, cz - deep / 4], dryRoom.bounds, near)).toBe(true);
+    // A sheet of two triangles whose second alone reaches in: every triangle is tried, not the first alone.
+    expect(sheetReachesPlan([cx + 3 * wide, y, cz + 3 * deep, cx + 4 * wide, y, cz + 3 * deep, cx + 4 * wide, y, cz + 4 * deep, cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx - wide / 4, y, cz - deep / 4], dryRoom.bounds, near)).toBe(true);
+    expect(sheetReachesPlan([], dryRoom.bounds, near)).toBe(false);
     expect(sheetInPlan([], dryRoom.bounds, near)).toBe(false);
     // No sheet, a box alone, a sheet beside the room, one over its roof and one under its floor: no water.
     expect(wetRoomOf(pictureOf([], dryMid), sides, dryRoom, near)).toBeNull();
@@ -147,13 +171,21 @@ describe('what the water lets through', () => {
     expect(poolHue([0, 0, 0])).toEqual([1, 1, 1]);
   });
 
-  it('at the room\'s own depth shows the bed in amber: most of the red, less of the green, little of the blue, and none of it brighter than it lies', () => {
+  it('at the room\'s own depth shows the bed as an amber shade through the silt, no floor: under a third of its red, less of the green, little of the blue', () => {
     const depth = room.waterY - room.bedY;
     const [r, g, b] = poolThrough(w, depth);
-    expect(r).toBeLessThanOrEqual(1);
-    expect(r).toBeGreaterThan(0.5);
+    // Restated on Dec 6, 2026: this line held most of the red through (over a half), and at flooded.test beside S09
+    // the bed then stood through the water as an orange tiled floor. Water under a roof holds silt (roomSightM).
+    expect(r).toBeLessThan(1 / 3);
+    expect(r).toBeGreaterThan(0.05);
+    expect(r).toBeCloseTo(Math.exp(-depth / w.roomSightM) * poolHue(w.deepColour)[0] ** (depth / w.seeIntoM), 12);
     expect(g).toBeLessThan(r);
     expect(b).toBeLessThan(g / 2);
+    // The eye sees down through a room's silt less far than through the swamp's murk, and less far than the room's water is deep here.
+    expect(w.roomSightM).toBeGreaterThan(0);
+    expect(w.roomSightM).toBeLessThan(w.murkSightM);
+    expect(w.roomSightM).toBeLessThan(depth);
+    expect(w.roomSightM).toBeGreaterThan(depth / 3);
     // No water, nothing taken; deeper water, less through.
     expect(poolThrough(w, 0)).toEqual([1, 1, 1]);
     const deeper = poolThrough(w, 2 * depth);
@@ -177,13 +209,75 @@ describe('what the water lets through', () => {
     const u = water.over.uniforms;
     expect((u.uFresnel.value as THREE.Vector2).toArray()).toEqual([w.fresnelFloor01, w.fresnelPower]);
     expect((u.uHue.value as THREE.Vector3).toArray()).toEqual(poolHue(w.deepColour));
-    expect((u.uDeep.value as THREE.Vector3).toArray()).toEqual([...w.deepColour]);
+    expect((u.uDeep.value as THREE.Vector3).toArray()).toEqual([...w.roomSiltColour]);
     expect((u.uSee.value as THREE.Vector4).x).toBeCloseTo(1 / w.seeIntoM, 9);
-    expect((u.uSee.value as THREE.Vector4).y).toBeCloseTo(1 / w.murkSightM, 9);
+    expect((u.uSee.value as THREE.Vector4).y).toBeCloseTo(1 / w.roomSightM, 9);
     expect((u.uSee.value as THREE.Vector4).w).toBeCloseTo(1 - w.underWindowCos ** 2, 9);
     expect((u.uRipple.value as THREE.Vector4).x).toBe(w.rippleSlope);
     // The two sheets read the same numbers: one set of uniforms but for which of the two each is.
     for (const name of Object.keys(u)) if (name !== 'uAdds') expect(water.under.uniforms[name]).toBe(u[name]);
+  });
+
+  it('lets the mirror on a room\'s water waver by the top\'s own small ripples for an eye over it, by the look file\'s slope (`water.roomRippleSlope`; beside S09, whose water mirrors and ripples): the ripples an eye under the water sees, with a slope of their own; 0 leaves the long swells alone', () => {
+    const water = new RoomWater(look, sides, 2);
+    const u = water.over.uniforms;
+    expect((u.uTop.value as THREE.Vector2).toArray()).toEqual([w.roomRippleSlope, w.roomRippleShiftM]);
+    expect(w.roomRippleSlope).toBe(lookFile.water.roomRippleSlope);
+    expect(lookFile.water.roomRippleSlopeNote).toContain('The build\'s starting number');
+    // A slope that is seen and that leaves a mirror: steeper than the long swells, far gentler than what an eye under the water sees against the light.
+    expect(w.roomRippleSlope).toBeGreaterThan(w.rippleSlope);
+    expect(w.roomRippleSlope).toBeLessThan(w.underRippleSlope / 2);
+    // The normal of the sheet is the long swells' and these ripples'; the ripples are the ones of the eye under the water (one length, one beat, one wander), and go out where they are finer than the picture can hold.
+    const frag = water.over.fragmentShader;
+    expect(frag).toContain('vec2 wave = (1.0 - smoothstep(uFade.x, uFade.y, fineLid)) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));');
+    expect(frag).toContain('vec2 top = uTop.x * wave;');
+    expect(frag).toContain('vec3 n = normalize(vec3(-g.x - top.x, 1.0, -g.y - top.y));');
+    expect(frag.indexOf('vec2 top = ')).toBeGreaterThan(frag.indexOf('vec2 q = vWorld.xz * uLid.y'));
+    expect(frag.indexOf('vec2 top = ')).toBeLessThan(frag.indexOf('if (uAdds > 1.5) {'));
+    // The eye under the water keeps its own lines: its normal is made of the swells and its own ripples, not of these.
+    expect(frag).toContain('vec3 nu = normalize(vec3(-g.x - r.x, 1.0, -g.y - r.y));');
+    // The number is a share: a look file without it, or with one out of range, fails loudly; 0 is allowed.
+    const bent = (value: unknown) => {
+      const file = JSON.parse(JSON.stringify(lookFile));
+      if (value === undefined) delete file.water.roomRippleSlope;
+      else file.water.roomRippleSlope = value;
+      return () => readLook(file, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+    };
+    expect(bent(undefined)).toThrow(/roomRippleSlope/);
+    expect(bent(-0.1)).toThrow(/roomRippleSlope/);
+    expect(bent(1.5)).toThrow(/roomRippleSlope/);
+    expect(bent(0)).not.toThrow();
+    expect((new RoomWater(bent(0)(), sides, 2).over.uniforms.uTop.value as THREE.Vector2).x).toBe(0);
+  });
+
+  it('lets the rim of a shaft\'s lit pool on a room\'s water waver with those ripples (`water.roomRippleShiftM`): the shaft\'s share is read at the place the ripples shift, by a length of the look file that stays under half a ripple; 0 leaves the rim as the opening cuts it', () => {
+    const water = new RoomWater(look, sides, 2);
+    expect((water.over.uniforms.uTop.value as THREE.Vector2).y).toBe(w.roomRippleShiftM);
+    expect(w.roomRippleShiftM).toBe(lookFile.water.roomRippleShiftM);
+    expect(lookFile.water.roomRippleShiftMNote).toContain('The build\'s starting number');
+    // A shift that is seen at the pool's rim and that tears no ripple over its neighbour: over a tenth of a ripple's length, under half of it.
+    expect(w.roomRippleShiftM).toBeGreaterThan(w.underRippleEveryM / 10);
+    expect(w.roomRippleShiftM).toBeLessThan(w.underRippleEveryM / 2);
+    const frag = water.over.fragmentShader;
+    expect(frag).toContain('vec3 lit = vWorld + vec3(wave.x, 0.0, wave.y) * uTop.y;');
+    // The shaft's cut, its second cut and the glow round the pool are all read at the shifted place; how steeply the light falls, and the lamp's plain cone, are not.
+    expect(frag).toContain('float cut = beamShare(lit, uBeamFrom[i]');
+    expect(frag).toContain('* secondShare(lit, uBeamFrom[i]');
+    expect(frag).toContain('float off = beamOff(lit, uBeamFrom[i]');
+    expect(frag).not.toContain('beamShare(vWorld');
+    expect(frag).not.toContain('secondShare(vWorld');
+    expect(frag).not.toContain('beamOff(vWorld');
+    expect(frag).toContain('vec3 d = normalize(vWorld - uConeAt[i].xyz);');
+    const bent = (value: unknown) => {
+      const file = JSON.parse(JSON.stringify(lookFile));
+      if (value === undefined) delete file.water.roomRippleShiftM;
+      else file.water.roomRippleShiftM = value;
+      return () => readLook(file, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+    };
+    expect(bent(undefined)).toThrow(/roomRippleShiftM/);
+    expect(bent(-0.1)).toThrow(/roomRippleShiftM/);
+    expect(bent(0)).not.toThrow();
+    expect((new RoomWater(bent(0)(), sides, 2).over.uniforms.uTop.value as THREE.Vector2).y).toBe(0);
   });
 
   it('draws behind what moves through a room\'s water the same V of crests as the swamp\'s water: the tick\'s wakes by the look file\'s numbers, the strongest first, and none of a mark that stands still (the lead\'s note n2940 of Dec 5, 2026, point 6: rings and wakes)', () => {
@@ -407,6 +501,151 @@ describe('a sample of a room that holds water', () => {
     expect(sheet.visible).toBe(true);
   });
 
+  it('lays a shaft\'s light on a room\'s water by the shaft\'s own cut, as the air and the walls have it: the outline of its opening with its soft rim and its gaps, not the lamp\'s round disc', () => {
+    const inside = new InsideLook({ look, layout, openings: config.look.lightGroups[2] });
+    const water = new RoomWater(look, sides, inside.cones.length, inside.shafts);
+    const u = water.over.uniforms;
+    const threes = (name: string) => (u[name].value as THREE.Vector3[]).map((v) => v.toArray());
+    const twos = (name: string) => (u[name].value as THREE.Vector2[]).map((v) => v.toArray());
+    const fours = (name: string) => (u[name].value as THREE.Vector4[]).map((v) => v.toArray());
+    expect(inside.shafts.length).toBeGreaterThan(0);
+    expect(inside.cones).toHaveLength(inside.shafts.length);
+    // Every cone has its shaft, in the lamps' own order; the rim of an opening's edge is the look file's.
+    expect(u.uBeamOn.value).toEqual(inside.shafts.map(() => 1));
+    expect(u.uBeamSoftM.value).toBe(look.inside.shaftEdgeSoftM);
+    const beams = inside.shafts.map((shaft) => beamOf(shaft, look.inside.shaftSoft01));
+    expect(threes('uBeamFrom')).toEqual(beams.map((b) => [...b.from]));
+    expect(threes('uBeamAlong')).toEqual(beams.map((b) => [...b.along]));
+    expect(threes('uBeamFaceAt')).toEqual(beams.map((b) => (b.face ? [...b.face.at] : [0, 0, 0])));
+    expect(threes('uBeamFaceOut')).toEqual(beams.map((b) => (b.face ? [...b.face.out] : [0, 0, 0])));
+    expect(threes('uBeamSideA')).toEqual(beams.map((b) => (b.face ? [...b.face.sideA] : [0, 0, 0])));
+    expect(threes('uBeamSideB')).toEqual(beams.map((b) => (b.face ? [...b.face.sideB] : [0, 0, 0])));
+    expect(twos('uBeamHalf')).toEqual(beams.map((b) => (b.face ? [...b.face.half] : [-1, b.throughM])));
+    expect(twos('uBeamCone')).toEqual(beams.map((b) => [...b.cone]));
+    expect(fours('uBeamSplit')).toEqual(beams.map((b) => (b.split ? [...b.split.across, b.split.everyM] : [0, 0, 0, 0])));
+    expect(fours('uBeamGap')).toEqual(beams.map((b) => (b.split ? [b.split.passM, b.split.softM, b.split.wanderM, b.split.wanderEveryM] : [0, 1, 0, 1])));
+    expect(twos('uBeamSecond')).toEqual(beams.map((b) => (b.split && !b.face && b.split.crossEveryM !== undefined && b.split.crossPassM !== undefined ? [b.split.crossEveryM, b.split.crossPassM] : [0, 1])));
+    // The three sheets share the lists, and the card works the share out by the air's own lines.
+    for (const m of [water.under, water.over]) {
+      expect(m.uniforms.uBeamFrom).toBe(u.uBeamFrom);
+      expect(m.fragmentShader).toContain(BEAM_SHARE);
+      expect(m.fragmentShader).toContain('float plain = smoothstep(uConeAt[i].w, uConeTo[i].w, dot(d, uConeTo[i].xyz));');
+      expect(m.fragmentShader).toContain('float cut = beamShare(lit, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i], uBeamSoftM, uBeamSplit[i], uBeamGap[i]) * secondShare(lit, uBeamFrom[i], uBeamAlong[i], uBeamHalf[i], uBeamSplit[i], uBeamGap[i], uBeamSecond[i]);');
+      expect(m.fragmentShader).toContain('light += uConeLight[i] * (uDeepSun * mix(plain, cut, uBeamOn[i]) * max(-d.y, 0.0));');
+    }
+    // A lamp handed in with no shaft keeps its plain round cone; a list shorter than the lamps leaves the rest round.
+    expect(new RoomWater(look, sides, 2).over.uniforms.uBeamOn.value).toEqual([0, 0]);
+    expect(new RoomWater(look, sides, 3, inside.shafts.slice(0, 1)).over.uniforms.uBeamOn.value).toEqual([1, 0, 0]);
+    // The world's own drawer hands the room's water the room lights' shafts.
+    expect(readFileSync(resolve(root, 'src/world/index.ts'), 'utf8')).toContain('new RoomWater(look, roundSides, inside.cones.length, inside.shafts)');
+    // In the room that holds water: where the middle of its shaft meets the water the light stands whole; the pool
+    // the cut lights is smaller than the lamp's round disc, and there are places the disc lit whole that the cut
+    // leaves dark (the corners outside the opening's outline) and places it only half lights (the gaps).
+    const at = inside.shafts.findIndex((s) => [0, 1, 2].every((k) => s.through[k] >= wet.bounds.min[k] && s.through[k] <= wet.bounds.max[k]));
+    expect(at).toBeGreaterThanOrEqual(0);
+    const beam = beams[at];
+    const lamp = inside.cones[at];
+    expect(beam.face).not.toBeNull();
+    expect(beam.split).not.toBeNull();
+    const reach = (room.waterY - beam.from[1]) / beam.along[1];
+    const hit = [beam.from[0] + beam.along[0] * reach, room.waterY, beam.from[2] + beam.along[2] * reach] as [number, number, number];
+    expect(beamShareAt(beam, hit, look.inside.shaftEdgeSoftM)).toBeGreaterThan(0.9);
+    const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const plainAt = (p: readonly number[]) => {
+      const d = [p[0] - beam.from[0], p[1] - beam.from[1], p[2] - beam.from[2]];
+      const l = Math.hypot(d[0], d[1], d[2]);
+      return smooth(Math.cos(lamp.angle), Math.cos(lamp.angle * (1 - lamp.penumbra)), (d[0] * beam.along[0] + d[1] * beam.along[1] + d[2] * beam.along[2]) / l);
+    };
+    let disc = 0;
+    let pool = 0;
+    let dark = 0;
+    let half = 0;
+    const span = 2.5;
+    const cells = 100;
+    for (let i = 0; i <= cells; i += 1) {
+      for (let j = 0; j <= cells; j += 1) {
+        const p: [number, number, number] = [hit[0] + span * (2 * i / cells - 1), room.waterY, hit[2] + span * (2 * j / cells - 1)];
+        const plain = plainAt(p);
+        const cut = beamShareAt(beam, p, look.inside.shaftEdgeSoftM);
+        if (plain >= 0.5) disc += 1;
+        if (cut >= 0.5) pool += 1;
+        if (plain >= 0.99 && cut <= 0.01) dark += 1;
+        if (plain >= 0.99 && cut > 0.2 && cut < 0.8) half += 1;
+      }
+    }
+    expect(pool).toBeGreaterThan(0);
+    expect(pool).toBeLessThan(0.75 * disc);
+    expect(dark).toBeGreaterThan(0);
+    expect(half).toBeGreaterThan(0);
+  });
+
+  it('carries a shaft\'s light on through the silt round its lit pool: a glow that stands at the beam\'s rim and between its streaks and dies away from the rim over the look file\'s length', () => {
+    const inside = new InsideLook({ look, layout, openings: config.look.lightGroups[2] });
+    const water = new RoomWater(look, sides, inside.cones.length, inside.shafts);
+    const w = look.water;
+    // The share at the rim and the length are the look file's; each sheet's card works the glow out by the same lines.
+    for (const m of [water.under, water.over]) {
+      expect((m.uniforms.uSpread.value as THREE.Vector2).toArray()).toEqual([w.roomSiltSpread01, 1 / w.roomSiltSpreadM]);
+      expect(m.fragmentShader).toContain('float off = beamOff(lit, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i]);');
+      expect(m.fragmentShader).toContain('light += uConeLight[i] * (uDeepSun * uBeamOn[i] * uSpread.x * (1.0 - cut) * exp(-off * uSpread.y) * max(-d.y, 0.0));');
+      expect(m.fragmentShader).toContain('return far * max(sqrt(max(1.0 - c * c, 0.0)) - sqrt(max(1.0 - cone.y * cone.y, 0.0)), 0.0);');
+      expect(m.fragmentShader).toContain('float reach = dot(faceAt - from, faceOut) / dot(ray, faceOut);\n  vec3 hit = from + ray * reach - faceAt;\n  return length(max(vec2(abs(dot(hit, sideA)), abs(dot(hit, sideB))) - halfSize, 0.0)) / reach;');
+    }
+    // The glow is a part of the pool's own light, never the whole of it, and its length is longer than the soft rim
+    // of the opening's edge (else it were that rim) and shorter than the room's half width (else the whole sheet
+    // stood lit: a flat orange floor, as a rough trial at 1.2 m showed).
+    // Each of the two is the look file's own number under its own name.
+    expect(w.roomSiltSpread01).toBe(lookFile.water.roomSiltSpread01);
+    expect(w.roomSiltSpreadM).toBe(lookFile.water.roomSiltSpreadM);
+    expect(lookFile.water.roomSiltSpreadM).not.toBe(lookFile.water.roomSiltSpread01);
+    expect(w.roomSiltSpread01).toBeGreaterThan(0.1);
+    expect(w.roomSiltSpread01).toBeLessThan(0.6);
+    expect(w.roomSiltSpreadM).toBeGreaterThan(2 * look.inside.shaftEdgeSoftM);
+    expect(w.roomSiltSpreadM).toBeLessThan((wet.bounds.max[0] - wet.bounds.min[0]) / 4);
+    // In the room that holds water: how far a place lies outside its shaft's light.
+    const beams = inside.shafts.map((shaft) => beamOf(shaft, look.inside.shaftSoft01));
+    const at = inside.shafts.findIndex((s) => [0, 1, 2].every((k) => s.through[k] >= wet.bounds.min[k] && s.through[k] <= wet.bounds.max[k]));
+    const beam = beams[at];
+    const reach = (room.waterY - beam.from[1]) / beam.along[1];
+    const hit: [number, number, number] = [beam.from[0] + beam.along[0] * reach, room.waterY, beam.from[2] + beam.along[2] * reach];
+    // Nothing in the middle of the pool; more the farther out; nearly the same to both sides of the middle (the light
+    // slants a little along the room).
+    expect(beamOffAt(beam, hit)).toBe(0);
+    const out = (m: number) => beamOffAt(beam, [hit[0], room.waterY, hit[2] + m]);
+    expect(out(1.5)).toBeGreaterThan(0.5);
+    expect(out(2.5)).toBeGreaterThan(out(1.5) + 0.8);
+    expect(out(2.5)).toBeLessThan(2.5);
+    // Measured at the water, not at the opening: a metre farther out across the light is all but a metre more.
+    expect(out(2.5) - out(1.5)).toBeGreaterThan(0.95);
+    expect(out(2.5) - out(1.5)).toBeLessThan(1.05);
+    expect(Math.abs(out(-2.5) - out(2.5))).toBeLessThan(0.2 * out(2.5));
+    // Where the cut's light stands whole a place lies in the light; a place well outside it has none of the cut.
+    const soft = look.inside.shaftEdgeSoftM;
+    let inLight = 0;
+    let outside = 0;
+    for (let i = 0; i <= 60; i += 1) {
+      for (let j = 0; j <= 60; j += 1) {
+        const p: [number, number, number] = [hit[0] + 2.5 * (i / 30 - 1), room.waterY, hit[2] + 2.5 * (j / 30 - 1)];
+        const cut = beamShareAt(beam, p, soft);
+        const off = beamOffAt(beam, p);
+        if (cut > 0.99) { expect(off).toBe(0); inLight += 1; }
+        if (off > 2 * soft) { expect(cut).toBe(0); outside += 1; }
+      }
+    }
+    expect(inLight).toBeGreaterThan(0);
+    expect(outside).toBeGreaterThan(inLight);
+    // So the glow at the room's side walls is under a third of the glow at the rim, and under a fifth of the pool.
+    const wall = Math.min(beamOffAt(beam, [wet.bounds.min[0], room.waterY, hit[2]]), beamOffAt(beam, [wet.bounds.max[0], room.waterY, hit[2]]));
+    expect(Math.exp(-wall / w.roomSiltSpreadM)).toBeLessThan(1 / 3);
+    expect(w.roomSiltSpread01 * Math.exp(-wall / w.roomSiltSpreadM)).toBeLessThan(0.2);
+    // A round cone (a light through no opening): nothing on its line, more the farther outside its edge.
+    const round = { ...beam, face: null };
+    expect(beamOffAt(round, hit)).toBe(0);
+    const side = (m: number) => beamOffAt(round, [hit[0], room.waterY, hit[2] + m]);
+    expect(side(40)).toBeGreaterThan(side(20));
+    expect(side(20)).toBeGreaterThan(0);
+  });
+
   it('hands the sheets the depth of the room\'s bed, the size of the picture and the time of the sample', () => {
     const water = new RoomWater(look, sides, 2);
     const picture = pictureOf(things, overWater);
@@ -443,9 +682,19 @@ describe('a sample of a room that holds water', () => {
     expect(coneLight[0].toArray()).toEqual([2, 1, 0.5]);
     expect(coneLight[1].toArray()).toEqual([0, 0, 0]);
     expect((u.uSoft.value as THREE.Vector3).toArray()).toEqual([0.125, 0.25, 0.5]);
-    // Of a shaft's light the water gives back the share the look file gives the sun's own light in it.
-    expect(u.uDeepSun.value).toBe(look.water.deepSun01);
-    expect(look.water.deepSun01).toBeLessThan(1);
+    // Of a shaft's light a room's water gives back the share the look file gives it (its silt lights up under a beam),
+    // more than the swamp's black water gives back of the sun, and never the whole of it.
+    expect(u.uDeepSun.value).toBe(look.water.roomSiltSun01);
+    expect(look.water.roomSiltSun01).toBeLessThan(0.6);
+    expect(look.water.roomSiltSun01).toBeGreaterThan(look.water.deepSun01);
+    // The silt's colour: an amber brown (red over green over blue), lighter than the swamp's black water in each
+    // number, and dark still: it gives back under a tenth of the light on it.
+    const silt = look.water.roomSiltColour;
+    expect(silt[0]).toBeGreaterThan(silt[1]);
+    expect(silt[1]).toBeGreaterThan(silt[2]);
+    for (let k = 0; k < 3; k += 1) expect(silt[k]).toBeGreaterThan(look.water.deepColour[k]);
+    expect(Math.max(...silt)).toBeLessThan(0.1);
+    expect(silt[2] / silt[0]).toBeGreaterThan(0.25);
     expect((u.uSee.value as THREE.Vector4).z).toBeCloseTo(room.waterY - room.bedY, 9);
     expect((u.uResolution.value as THREE.Vector2).toArray()).toEqual([64, 36]);
     expect((u.uRipple.value as THREE.Vector4).w).toBe(2.5);

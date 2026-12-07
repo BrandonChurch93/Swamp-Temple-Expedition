@@ -21,7 +21,7 @@ import { TONE_ATTRIBUTE } from '../world/surfaces.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { thingBox, thingRing } from './built.ts';
-import { gripPoint, kindOf } from './places.ts';
+import { gripPoint, isRound, kindOf, sizeOf } from './places.ts';
 import { between, bonesOf, curlOf, gripTurn, handFile, handFiles, handModel, hooksRing, ringTurn, sideOfHand, skinPose } from './rig.ts';
 import { ROOT, Walk, sources } from './testing.ts';
 import skin from './skin.json';
@@ -216,6 +216,35 @@ describe('the built hands', () => {
     const backs = SIDES.map((side) => turnedBy([0, 1, 0], gripTurn(side)));
     expect(dot(backs[0], backs[1])).toBeLessThan(0);
     expect(backs[0][0] * (sideOfHand('main') === 'right' ? 1 : -1)).toBeGreaterThan(0);
+  });
+
+  it('carry a plain thing of one hand on the palm: the thing stays at the hand\'s own place as the state has it, and the drawn hand lies under it, its palm up against the underside, its fingers along the thing\'s forward', () => {
+    const w = new Walk({ preset: 'escape' });
+    const n = buildOf(w.world);
+    const ids = Object.keys(w.table.tools).filter((t) => w.table.tools[t] === 'hand' && kindOf(w.world, t) === 'plain' && toolOf(w, t).hands === 1 && !isRound(w.world, toolOf(w, t)));
+    expect(ids.length, 'the escape begins with such a thing in a hand').toBeGreaterThan(0);
+    for (const id of ids) {
+      const hand = HAND_NAMES.find((h) => w.hands.hands[h].holds === id) as HandName;
+      const thing = w.hands.things[id].pose as Pose;
+      const part = w.hands.hands[hand].pose;
+      // The state: the thing at the hand's own place, upright. Nothing of it is moved for the drawing.
+      for (const i of [0, 1, 2]) expect(thing.p[i], `${id} ${i}`).toBe(part.p[i]);
+      const pose = skinPose(w.world, w.hands, hand);
+      // The hand's middle lies half its own thickness under the middle of the thing's underside.
+      const middle = turnedBy([0, 0, -n.handSizeM[2] / 2], pose.q);
+      const under = sizeOf(w.world, toolOf(w, id))[1] / 2 + n.handSizeM[1] / 2;
+      expect(pose.p[0] + middle[0]).toBeCloseTo(thing.p[0], 12);
+      expect(pose.p[1] + middle[1]).toBeCloseTo(thing.p[1] - under, 12);
+      expect(pose.p[2] + middle[2]).toBeCloseTo(thing.p[2], 12);
+      // The back of the hand looks down, so the palm lies against the stone; the fingers run along the thing's forward.
+      expect(turnedBy([0, 1, 0], pose.q)[1]).toBeCloseTo(-1, 12);
+      expect(dot(turnedBy([0, 0, -1], pose.q), turnedBy([0, 0, -1], thing.q))).toBeCloseTo(1, 12);
+      // The whole hand is under the thing: no point of its flat is as high as the underside.
+      expect(pose.p[1] + n.handSizeM[1] / 2).toBeLessThanOrEqual(thing.p[1] - sizeOf(w.world, toolOf(w, id))[1] / 2 + 1e-12);
+    }
+    // A hand that holds nothing lies along its hold as before.
+    const free = HAND_NAMES.find((h) => w.hands.hands[h].holds === null);
+    if (free) expect(skinPose(w.world, w.hands, free).q).toEqual(w.hands.hands[free].pose.q);
   });
 
   it('are handed in as built files that the drawing contract takes, the same at the same tick', () => {

@@ -18,8 +18,8 @@ import { airOfTheRun } from './over-air.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
-import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, surfaceMaterial } from './surfaces.ts';
-import type { RoomSoft, SidePlace, SoftPlace } from './surfaces.ts';
+import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, glowUniforms, surfaceMaterial, thrownUniforms } from './surfaces.ts';
+import type { Glow, RoomSoft, SidePlace, SoftPlace, Thrown } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -791,7 +791,7 @@ const FAR_TRUNK_KNEE: readonly [number, number] = [0.3, 0.38];
 const vec = (t: Triple, by = 1) => new THREE.Vector3(t[0] * by, t[1] * by, t[2] * by);
 
 /** The outside's air and sky at one place: the numbers that a row of `fog.byArea` and `sky.byArea` may move. */
-export interface OutsideAt { densityPerM: number; skyScatter: number; sunScatter: number; ambientTint: Triple; horizonColour: Triple; skyStrength: number }
+export interface OutsideAt { densityPerM: number; skyScatter: number; sunScatter: number; sunPale01: number; ambientTint: Triple; horizonColour: Triple; skyStrength: number }
 
 /**
  * How much of an area's row holds where the eyes stand: nothing outside the area's box and up to the first depth of
@@ -811,7 +811,7 @@ export function placeShare(bounds: { min: readonly number[]; max: readonly numbe
  * numbers come back as they are.
  */
 export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bounds: { min: readonly number[]; max: readonly number[] } }[], p: readonly number[]): OutsideAt {
-  let at: OutsideAt = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
+  let at: OutsideAt = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, sunPale01: look.fog.sunPale01, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
   for (const id of Object.keys(look.fog.byArea)) {
     const area = areas.find((a) => a.id === id);
     if (!area) continue;
@@ -821,7 +821,7 @@ export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bou
     if (w === 0) continue;
     const mix = (a: number, b: number) => a + (b - a) * w;
     const mix3 = (a: Triple, b: Triple) => [mix(a[0], b[0]), mix(a[1], b[1]), mix(a[2], b[2])] as unknown as Triple;
-    at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), sunScatter: mix(at.sunScatter, fog.sunScatter), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength) };
+    at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), sunScatter: mix(at.sunScatter, fog.sunScatter), sunPale01: mix(at.sunPale01, fog.sunPale01), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength) };
   }
   return at;
 }
@@ -847,6 +847,10 @@ export class OutsideLook implements DrawableScene {
   /** What the stand-ins' surface needs to know of the water: its height, how deep the eye sees into it, and whether this pass looks into it. */
   /** 1 where the group of the sun is drawn, 0 where another group is drawn alone: the side light by place is the sun's (./surfaces.ts, SIDE). */
   private readonly sideOn = { value: 1 };
+  /** The light that the lit pools of a room's water throw up on what stands over the water: every surface shares it, and the look sets it by sample (./surfaces.ts, THROWN). */
+  readonly thrown: Thrown = thrownUniforms();
+  /** The glow of a room's shafts in its mist, as a wet surface mirrors it: set by sample. */
+  readonly glow: Glow = glowUniforms();
   private readonly into = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
   private readonly surfaces = new Map<string | null, THREE.MeshStandardMaterial>();
   /** How deep an eye sees into water, as the surfaces have it: the water that stands in a room lays its own loss and sets this aside for its sample. */
@@ -1033,7 +1037,7 @@ export class OutsideLook implements DrawableScene {
   private surface(name: string | null): THREE.MeshStandardMaterial {
     let have = this.surfaces.get(name);
     if (!have) {
-      have = surfaceMaterial(name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn }, 'attribute');
+      have = surfaceMaterial(name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown, glow: this.glow }, 'attribute');
       this.surfaces.set(name, have);
     }
     return have;
@@ -1099,7 +1103,7 @@ export class OutsideLook implements DrawableScene {
       const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint} ${thin} ${coat}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat);
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown, glow: this.glow }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have);
@@ -1215,8 +1219,8 @@ export class OutsideLook implements DrawableScene {
     wu.uSkyColor.value.copy(vec(k.colour, k.strength * on(sky)));
     const fu = this.fogMaterial.uniforms;
     const at = this.at ?? outsideAtOf(look, [], [0, 0, 0]);
-    // The sun's share in the mist is the place's: the file's own number where no row moves it, to the last bit.
-    fu.uSunColor.value.copy(vec(fogSunLight(s, at.sunScatter === look.fog.sunScatter ? look.fog : { ...look.fog, sunScatter: at.sunScatter }), on(sun)));
+    // The sun's share in the mist and its paleness are the place's: the file's own numbers where no row moves them, to the last bit.
+    fu.uSunColor.value.copy(vec(fogSunLight(s, at.sunScatter === look.fog.sunScatter && at.sunPale01 === look.fog.sunPale01 ? look.fog : { ...look.fog, sunScatter: at.sunScatter, sunPale01: at.sunPale01 }), on(sun)));
     fu.uAmbient.value.copy(vec(k.colour, k.strength * at.skyScatter * on(sky))).multiply(vec(at.ambientTint));
     fu.uDensity.value = at.densityPerM;
     const du = this.skyMaterial.uniforms;

@@ -13,7 +13,8 @@ It prints, for each head, the file it wrote and the head's name in the layout, a
 file too, marked `plinth` (the bake makes courses of cut stone inside its box, by --plinth), and `plinth`
 after the third tab. A stone floor or wall of the area (a step, the paved way, a kerb, a side wall, a wing of
 the platform) gets a data file too, marked `stone` (the bake makes slabs and courses inside its box, by
---stone; a floor wears the data file's materials.paving, a wall its materials.kerb), and `stone` after the third tab.
+--stone; it wears the row the data file's stoneRowEach names for its kind, a wall that lies against the steps
+theirs), and `stone` after the third tab.
 Imports nothing of Blender."""
 import math
 import copy
@@ -85,22 +86,51 @@ def stones(config, layout, unit):
     return [s for s in area["solids"] if "size" in s and s["kind"] in kinds and s["kind"] != kind and s["name"] not in bears and s["name"] not in build.get("noFloor", [])]
 
 
-def variant(data, seed, name, place=None):
+def box_gap(a, b):
+    """How far apart two boxes of the layout stand, unturned: the largest of the three gaps along the axes (under 0
+    where the boxes overlap)."""
+    return max(abs(a["centre"][i] - b["centre"][i]) - (a["size"][i] + b["size"][i]) / 2 for i in range(3))
+
+
+def stone_row(numbers, floors, kinds, thing, things):
+    """The key under the data's `materials` of the row a stone floor or wall wears: its kind's entry of stoneRowEach.
+    A thing that is no floor takes the row of the first floor, in the layout's order, whose box lies within
+    stoneAgainstM of its own, where that floor's row is another than the first floor kind's."""
+    each = numbers["stoneRowEach"]["v"]
+    if thing["kind"] not in floors:
+        for other in things:
+            if other["kind"] in floors and each[kinds.index(other["kind"])] != each[0] and box_gap(thing, other) <= numbers["stoneAgainstM"]["v"]:
+                return each[kinds.index(other["kind"])]
+    return each[kinds.index(thing["kind"])]
+
+
+def variant(data, seed, name, place=None, roots=None):
     """The data of one other head: a deep copy of the sample head's with its own draws. Returns (data, what was drawn).
     `place` is given for an upright other head alone: its place among them in the layout's order, by which it takes
     its own share of the roots, of their thickness, of the trunk's height and of the band's break, and whether
     it bears the flat disc and the fringe (the lists of
-    head.json that end in `Each`); no draw is added for it, so what the chance stream gave a head before stays."""
+    head.json that end in `Each`); no draw is added for it, so what the chance stream gave a head before stays.
+    `roots` is given for a fallen head that lies in roots, where the data has the two numbers for it
+    (fallenRootKeepThick): the share of the roots it keeps and by how much each is thicker; no draw is added for it either.
+    An upright other head the data leaves bare (variantBareEach) keeps no root at all and says so (`standingBare` in
+    its data, `bare` in what it says); no draw is added or left out for it."""
     d = copy.deepcopy(data)
     n = d["numbers"]
     own = int(hashlib.sha256(name.encode("utf-8")).hexdigest()[:8], 16)
     rng = np.random.default_rng([seed, own])
     v = lambda key: n[key]["v"]
     said = {"head": name, "seedAdd": int(rng.integers(1, v("variantSeedMost") + 1))}
+    if "variantRootLists" in n:  # an other head's roots are drawn from the lists as they stood when it was baked: an entry the sample head has changed since stands here as it was, by its list and its place in it, until that head is held beside the picture with the sample head's
+        for key, rows in v("variantRootLists").items():
+            for at, row in rows.items():
+                n[key]["v"][int(at)] = copy.deepcopy(row)
+    as_baked = {key: copy.deepcopy(v(key)) for key in ("roots", "rootsNotHeldOff")}
     turn, keep, thick, side, least = v("variantRootTurnDeg"), v("variantRootKeep"), v("variantRootThick"), v("variantRootSideDeg"), v("variantRootLeastM")
     more = 1.0
     if place is not None:
         keep, more = v("variantRootKeepEach")[place], v("variantRootThickEach")[place]
+    if roots is not None:
+        keep, more = roots
     for key in ("roots", "rootsNotHeldOff"):
         gone, moved = [], 0
         rows = v(key)
@@ -126,6 +156,16 @@ def variant(data, seed, name, place=None):
     lo, hi = v("variantChips")
     n["chipCount"]["v"] = int(rng.integers(lo, hi + 1))
     n["keptTriangles"]["v"] = v("variantKeptTriangles")
+    if "variantRootEase" in n:  # an other head's roots keep the easing and the thickness they were baked with, until that head is held beside the picture with the sample head's
+        n["rootEase"]["v"] = list(v("variantRootEase"))
+        n["rootThickFrom"]["v"] = list(v("variantRootThickFrom"))
+        n["rootOpenLead"]["v"] = v("variantRootOpenLead")
+    if "variantRootBridgeM" in n:  # and the width of the hollows they bridge
+        n["rootBridgeM"]["v"] = v("variantRootBridgeM")
+    if "variantRootHollowReachM" in n:  # and the reach of the shade where a root lies on the stone
+        n["rootHollowReachM"]["v"] = v("variantRootHollowReachM")
+    if place is not None and "variantRootHollowReachEach" in n:  # an upright other head may be shaded from as far off the stone as the sample head (take 27: the far left head); no draw is added for it
+        n["rootHollowReachM"]["v"] = v("variantRootHollowReachEach")[place]
     if place is not None:
         share = v("variantTrunkEach")[place]
         tk = n["trunk"]["v"]  # its fourth number is how high it stands over the crown, its fifth its lean at the top: both by the same share, so its slope stays
@@ -145,6 +185,13 @@ def variant(data, seed, name, place=None):
             n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * band["breakShare"], 3)
             n["bandChips"]["v"] = list(band["bandChips"])
             said.update({"bandBreakM": n["bandBreak"]["v"][2], "bandBites": n["bandChips"]["v"][0]})
+    if roots is not None:
+        said.update({"rootKeep": keep, "rootThick": more})
+    if place is not None and "variantBareEach" in n and v("variantBareEach")[place]:  # a head the unit's picture has plain: no root stays on it, the first of a list neither; drawn above all the same, so that its other draws stand where they stood
+        for key in ("roots", "rootsNotHeldOff"):
+            said[key] = {"takenOut": [i for i, row in enumerate(as_baked[key]) if row is not None], "turned": 0}
+            n[key]["v"] = [None for _ in v(key)]
+        d["standingBare"] = said["bare"] = True  # the bake lays no root and sets no fern: the file holds the stone alone
     d["seedAdd"] = said["seedAdd"]
     said.update({"lean": d["lean"], "bandBreakAt": n["bandBreak"]["v"][0], "chipCount": n["chipCount"]["v"], "keptTriangles": n["keptTriangles"]["v"]})
     said["note"] = "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
@@ -180,7 +227,10 @@ def main():
             own["numbers"][key]["v"] = [value, value] if isinstance(was, list) and not isinstance(value, list) else copy.deepcopy(value)  # a number a side takes the one number for both sides; a number that is a list itself (fallenMoss) is taken whole
         lying.append((s, own, own_way))
     for s, data_of, way in lying:
-        d, said = variant(data_of, config["seed"], s["name"])
+        numbers = data_of["numbers"]
+        in_roots = "fallenRootsEach" in numbers and numbers["fallenRootsEach"]["v"][0 if s["centre"][0] < way else 1]
+        own_roots = numbers["fallenRootKeepThick"]["v"] if in_roots and "fallenRootKeepThick" in numbers else None  # a fallen head in roots: fewer and thicker, as the unit's approved picture has them
+        d, said = variant(data_of, config["seed"], s["name"], roots=own_roots)
         for of in (d, said):
             of.pop("lean", None)  # a fallen head lies: the scene lays it on its side, nothing leans
         d["lying"] = said["lying"] = True
@@ -200,6 +250,10 @@ def main():
             for key, value in n["fallenCarve"]["v"].items():
                 n[key]["v"] = copy.deepcopy(value)
             said["carve"] = sorted(n["fallenCarve"]["v"])
+        if "fallenCarveEach" in n and n["fallenCarveEach"]["v"][side]:  # a fallen head is the same carving as a standing one, lying: each takes what its standing twin has of its own over the common numbers above, each number by its name (the head left of the walker's way, then the head right of it)
+            for key, value in n["fallenCarveEach"]["v"][side].items():
+                n[key]["v"] = copy.deepcopy(value)
+            said["carveOwn"] = sorted(n["fallenCarveEach"]["v"][side])
         if "fallenRootsEach" in n and n["fallenRootsEach"]["v"][side]:  # a fallen head in a net of roots: the trunk broken off to a knot on the crown, the roots as this head's own chance stream drew them
             d["lyingRoots"] = said["lyingRoots"] = True
             tk = n["trunk"]["v"]
@@ -207,6 +261,12 @@ def main():
             said["trunkHighM"] = tk[3]
             if "fallenRootFoot" in n:  # at the break there is no plinth to run on over: the roots end at the foot
                 n["rootFoot"]["v"] = list(n["fallenRootFoot"]["v"])
+            if "fallenRootHollowReachM" in n:  # its roots are shaded from as far off the stone as the sample head's (take 26), in the place of the other heads' number
+                n["rootHollowReachM"]["v"] = n["fallenRootHollowReachM"]["v"]
+            if "fallenRootsOwn" in n:  # roots of its own, each laid at the end of the list the data names: after this head's draws, so no draw is added or moved, and not made thicker
+                for key, rows in n["fallenRootsOwn"]["v"].items():
+                    n[key]["v"] = list(n[key]["v"]) + copy.deepcopy(rows)
+                said["rootsOwn"] = {key: len(rows) for key, rows in n["fallenRootsOwn"]["v"].items()}
         if "fallenFlatDiscEach" in n:
             n["flatDisc"]["v"][0], n["fringe"]["v"][0] = n["fallenFlatDiscEach"]["v"][side], n["fallenFringeEach"]["v"][side]
             if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:
@@ -234,8 +294,8 @@ def main():
         for of in (d, said):
             of.pop("lean", None)  # a floor or a wall stands in its box: nothing leans
         d["stone"] = said["stone"] = True
-        floors = config["units"][unit]["build"]["kinds"]["floors"]  # a floor wears the paving's stone, a wall the kerb's
-        d["materials"] = dict(d["materials"], stone=d["materials"]["paving" if s["kind"] in floors else "kerb"])
+        floors = config["units"][unit]["build"]["kinds"]["floors"]  # each kind wears the row the data names for it; a wall against the steps wears theirs
+        d["materials"] = dict(d["materials"], stone=d["materials"][stone_row(d["numbers"], floors, floors + config["units"][unit]["build"]["kinds"]["solids"], s, stones(config, layout, unit))])
         if "stoneOwnEach" in d["numbers"]:  # a kind of stone thing has numbers of its own in the place of the common ones, each by its name: by the place of its kind among the config's kinds, the floors first, then the solids
             kinds = floors + config["units"][unit]["build"]["kinds"]["solids"]
             own = d["numbers"]["stoneOwnEach"]["v"][kinds.index(s["kind"])]

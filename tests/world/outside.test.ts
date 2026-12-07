@@ -243,7 +243,7 @@ describe('the sun\'s light as the fog gives it back', () => {
     // (The air by place carries the number to the pass, `fog.byArea`; the product with the sun's light is made once.)
     expect(source.match(/\* fog\.sunScatter/g)).toHaveLength(1);
     expect(source.match(/uSunColor: \{ value: vec\(fogSunLight\(sun, fog\)\) \}/g)).toHaveLength(1);
-    expect(source.match(/fu\.uSunColor\.value\.copy\(vec\(fogSunLight\(s, at\.sunScatter === look\.fog\.sunScatter \? look\.fog : \{ \.\.\.look\.fog, sunScatter: at\.sunScatter \}\), on\(sun\)\)\);/g)).toHaveLength(1);
+    expect(source.match(/fu\.uSunColor\.value\.copy\(vec\(fogSunLight\(s, at\.sunScatter === look\.fog\.sunScatter && at\.sunPale01 === look\.fog\.sunPale01 \? look\.fog : \{ \.\.\.look\.fog, sunScatter: at\.sunScatter, sunPale01: at\.sunPale01 \}\), on\(sun\)\)\);/g)).toHaveLength(1);
   });
 });
 

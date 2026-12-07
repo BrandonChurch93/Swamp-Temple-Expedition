@@ -132,7 +132,7 @@ function stoodBack(p: Triple, lookAt: Triple, metres: number): Triple {
  * film) is in neither list. And the states of the views that name one, with why for a `state` that cannot be read.
  * And the views whose still sits beside a picture (`views.<view>.beside` names a key of the config): their stills
  * draw no hands, no tools and no messages. A view beside none, and a view with no `beside`, keeps them.
- * And the places of the views that name one (placesOf, above).
+ * And the places of the views that name one (placesOf, above). And the unit of each view beside no picture.
  */
 export function viewCameras(config: unknown, layout: unknown): ViewCameras {
   const cameras: Record<string, ViewCamera> = {};
@@ -151,6 +151,15 @@ export function viewCameras(config: unknown, layout: unknown): ViewCameras {
     const beside = isRecord(described) ? described.beside : undefined;
     if (typeof beside === 'string' && Object.hasOwn(pictures, beside) && isRecord(pictures[beside])) handsLeftOut.push(view);
   }
+  // A still beside no picture shows the things of its view's own unit held up, where that unit's folder knows how
+  // (`heldUp` of its drawing, src/core/draw.ts): the unit each such view names, by the view. No name of a view or
+  // of a unit stands here either.
+  const units: Record<string, string> = {};
+  for (const [view, described] of Object.entries(views)) {
+    if (!isRecord(described) || handsLeftOut.includes(view)) continue;
+    if (typeof described.beside === 'string' && typeof described.unit === 'string' && described.unit !== '') units[view] = described.unit;
+  }
+  const own = Object.keys(units).length ? { ownUnits: units } : {};
   for (const [view, described] of Object.entries(views)) {
     if (!isRecord(described) || described.state === undefined) continue;
     const { state } = described;
@@ -159,11 +168,11 @@ export function viewCameras(config: unknown, layout: unknown): ViewCameras {
     else if (typeof state.tick !== 'number' || !Number.isInteger(state.tick) || state.tick < 0) statesWithout[view] = `the tick of its \`state\` is ${JSON.stringify(state.tick)}, no whole number of 0 or more`;
     else states[view] = { preset: state.preset, tick: state.tick };
   }
-  if (!isRecord(layout)) return { cameras, without, states, statesWithout, handsLeftOut, ...placesOf(views, cameras, handsLeftOut) };
+  if (!isRecord(layout)) return { cameras, without, states, statesWithout, handsLeftOut, ...own, ...placesOf(views, cameras, handsLeftOut) };
   const keys = isRecord(config.keys) ? config.keys : {};
   const world = isRecord(config.world) && isRecord(config.world.layout) ? config.world.layout : {};
   const layoutPath = typeof world.path === 'string' ? world.path : '';
-  if (layoutPath === '') return { cameras, without, states, statesWithout, handsLeftOut, ...placesOf(views, cameras, handsLeftOut, layout) };
+  if (layoutPath === '') return { cameras, without, states, statesWithout, handsLeftOut, ...own, ...placesOf(views, cameras, handsLeftOut, layout) };
   const ofKey = new RegExp(`^${plain(layoutPath)}, the camera of (\\S+)$`);
   const all = (Array.isArray(layout.areas) ? layout.areas : []).flatMap((area) =>
     isRecord(area) && Array.isArray(area.cameras) ? area.cameras.filter(isRecord).map((camera) => ({ area: String(area.id), camera })) : [],
@@ -199,5 +208,5 @@ export function viewCameras(config: unknown, layout: unknown): ViewCameras {
       ? { key: named[1], area, p: [...p], lookAt: [...lookAt], vfovDeg }
       : { key: named[1], area, p: stoodBack(p, lookAt, back), lookAt: [...lookAt], vfovDeg, setBackM: back };
   }
-  return { cameras, without, states, statesWithout, handsLeftOut, ...placesOf(views, cameras, handsLeftOut, layout) };
+  return { cameras, without, states, statesWithout, handsLeftOut, ...own, ...placesOf(views, cameras, handsLeftOut, layout) };
 }

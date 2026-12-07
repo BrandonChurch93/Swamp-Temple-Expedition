@@ -247,7 +247,7 @@
     0.012,
     0.06
    ],
-   "note": "Starting number, STATED from the sheet T-H by eye (opened whole on the lead's word, note n2610 of Dec 4, 2026, point 2), not measured on it by code. The second head's fringe: round rods of unlike length that hang from the band's lower edge over the brow, lying on the skin (form.py). Eleven numbers: how many rods (0 here: the sample head has none; variants.py sets it by variantFringeEach; about thirteen across the face on the sheet); how far across they reach (share of half the width); how far under the band's lower edge the longest and the shortest end (shares of the height; on the sheet they hang over brow and eyes to about the nose, of unlike length); a rod's radius in metres; how far its middle lies inside the skin, in metres; the most it steps back from the band's face where the skin under it falls away (the eye's hollow), in metres; into how many lengths a rod is laid along the skin; what is added to the seed for the chance stream of the rods' lengths (a stream of its own, so that no other draw of the head moves); how softly a rod joins the stone, in metres; and the pad of the box it is laid in, in metres. Two numbers more may follow, and data without them bakes as before: how near the middle a rod is shortened (share of half the width), and the share of its length a rod at the very middle keeps (the nose stays seen). The head that bears the fringe takes its own numbers from variantDiscCarve."
+   "note": "Starting number, STATED from the sheet T-H by eye (opened whole on the lead's word, note n2610 of Dec 4, 2026, point 2), not measured on it by code. The second head's fringe: round rods of unlike length that hang from the band's lower edge over the brow, lying on the skin (form.py). Eleven numbers: how many rods (0 here: the sample head has none; variants.py sets it by variantFringeEach; about thirteen across the face on the sheet); how far across they reach (share of half the width); how far under the band's lower edge the longest and the shortest end (shares of the height; on the sheet they hang over brow and eyes to about the nose, of unlike length); a rod's radius in metres; how far its middle lies inside the skin, in metres; the most it steps back from the band's face where the skin under it falls away (the eye's hollow), in metres; into how many lengths a rod is laid along the skin; what is added to the seed for the chance stream of the rods' lengths (a stream of its own, so that no other draw of the head moves); how softly a rod joins the stone, in metres; and the pad of the box it is laid in, in metres. Two numbers more may follow, and data without them bakes as before: how near the middle a rod is shortened (share of half the width), and the share of its length a rod at the very middle keeps (the nose stays seen). A fourteenth number may follow, and data without it bakes as before: over 0, each rod ends flat, a cut bar, as the sheet has them (without it the end is round). A fifteenth number may follow, and data without it bakes as before: over 0, each rod is a slat, as thick from front to back as this share of its width (without it round). The head that bears the fringe takes its own numbers from variantDiscCarve."
   },
   "bandJointWidthM": {
    "v": 0.032,
@@ -507,7 +507,7 @@
   "roots": {
    "v": [
     [
-     52,
+     20,
      56,
      0.04,
      0.028,
@@ -520,13 +520,7 @@
      0.017,
      0.16
     ],
-    [
-     62,
-     68,
-     0.018,
-     0.013,
-     0.18
-    ],
+    null,
     [
      -32,
      -48,
@@ -626,13 +620,7 @@
      0.012,
      0.25
     ],
-    [
-     74,
-     66,
-     0.013,
-     0.011,
-     0.28
-    ],
+    null,
     [
      116,
      122,
@@ -669,15 +657,15 @@
      0.28
     ]
    ],
-   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v72 every radius is 0.62 of what it was, none under the thinnest there was (0.011 m): from the candidate camera in the page the roots read as thick fingers beside the sheet and `S04`, where they are slender cords; MEASURED on the sheet by code (pale ridges that run on over rows, the stone's 1064 rows taken as the layout's height): middle 0.012 to 0.015 m across, nine in ten under 0.03 m, the widest 0.068 m, and the window sheet.rootWindow on the thick root is 0.08 m wide (before: [[52, 56, 0.065, 0.045, 0.12], [108, 114, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v77 (the lead on v75, 9:48 PM MT, Dec 3: thin roots fork as an even net across eyes and mouth; fewer roots, thick main roots that frame an open face, eyes, nose and mouth left free) the thick root that slanted over the brow to the side of the nose runs down the far temple and frames the face there, and the thin one beside it is gone (before: [[52, 56, 0.04, 0.028, 0.12], [108, 114, 0.031, 0.022, 0.16], [42, 66, 0.026, 0.019, 0.18], [12, -24, 0.037, 0.025, 0.14], [-22, -44, 0.019, 0.012, 0.2], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [92, 104, 0.019, 0.014, 0.18], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v82 for the lead's note n2150, point 4(c), the near side's bundle (few roots of unlike thickness, as T-G has): the first root thicker (before: [52, 56, 0.04, 0.028, 0.12]), the third thinner (before: [42, 66, 0.026, 0.019, 0.18]), the second and the seventh taken out (before: [108, 114, 0.031, 0.022, 0.16] and [92, 104, 0.019, 0.014, 0.18]). A place that reads null is a root taken out: its place stays empty so that every other root keeps its place and with it its chance stream. Since v87 for the lead's note n2290, point 3 (the near side's bundle, few roots of unlike thickness): the two empty places of the list are filled, a root of middle thickness between the thick one down the temple and the ear, and a thinner one behind the ear, so that the side the walker passes carries a thick, a middle and thin roots beside each other as T-G's does; each root has a chance stream of its own, so the others lie as before (before: both null). Since v93 the third root runs down the temple between the first and the second: it left the trunk at 42 degrees and reached the foot at 66, so it crossed the first, thick root at half the head's height, at the eye's outer corner, and the two lay there as a knot (the lead's note n2450, point 4, Dec 4, 2026) (before: [[52, 56, 0.058, 0.04, 0.12], [68, 76, 0.03, 0.02, 0.16], [42, 66, 0.018, 0.013, 0.18], [-32, -48, 0.037, 0.025, 0.14], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v95 for the lead's note n2480, point 3 (thinner and more roots; from the ruled close place the roots read few, thick and smooth beside T-G's many thin ones), STATED by eye from T-G and S04 held beside the page's frame, unmarked. Thinner: eight roots' radii are about 0.75 of what they were and the thickest is 0.04 m at the trunk, 0.08 m across, the width of the window sheet.rootWindow on the sheet's thick root; the thin ones stay. More: eleven thin roots are added at the list's end (radii 0.012 to 0.016 m, inside the widths measured on the sheet), each with a chance stream of its own, so every root before them lies as it lay. MEASURED before the bake, from the roots' lines laid by the bake's own code (no picture): 38 lines on the head (v94: 27), 98 on the ground alone (v94: 77); as many of their points in the open face and the open ear as in v94 (95 and 10); the nearest new root passes the near eye 0.71 m from the middle line, outside its outer corner. A twelfth, from the brow toward the temple, ran over the near eye's outer part and is left out; one aimed from 168 to -176 degrees ran the long way round over the ear and the face and is given as -172 to -178 (before: [[52, 56, 0.058, 0.04, 0.12], [68, 76, 0.03, 0.02, 0.16], [62, 68, 0.018, 0.013, 0.18], [-32, -48, 0.037, 0.025, 0.14], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]])."
+   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v72 every radius is 0.62 of what it was, none under the thinnest there was (0.011 m): from the candidate camera in the page the roots read as thick fingers beside the sheet and `S04`, where they are slender cords; MEASURED on the sheet by code (pale ridges that run on over rows, the stone's 1064 rows taken as the layout's height): middle 0.012 to 0.015 m across, nine in ten under 0.03 m, the widest 0.068 m, and the window sheet.rootWindow on the thick root is 0.08 m wide (before: [[52, 56, 0.065, 0.045, 0.12], [108, 114, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v77 (the lead on v75, 9:48 PM MT, Dec 3: thin roots fork as an even net across eyes and mouth; fewer roots, thick main roots that frame an open face, eyes, nose and mouth left free) the thick root that slanted over the brow to the side of the nose runs down the far temple and frames the face there, and the thin one beside it is gone (before: [[52, 56, 0.04, 0.028, 0.12], [108, 114, 0.031, 0.022, 0.16], [42, 66, 0.026, 0.019, 0.18], [12, -24, 0.037, 0.025, 0.14], [-22, -44, 0.019, 0.012, 0.2], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [92, 104, 0.019, 0.014, 0.18], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v82 for the lead's note n2150, point 4(c), the near side's bundle (few roots of unlike thickness, as T-G has): the first root thicker (before: [52, 56, 0.04, 0.028, 0.12]), the third thinner (before: [42, 66, 0.026, 0.019, 0.18]), the second and the seventh taken out (before: [108, 114, 0.031, 0.022, 0.16] and [92, 104, 0.019, 0.014, 0.18]). A place that reads null is a root taken out: its place stays empty so that every other root keeps its place and with it its chance stream. Since v87 for the lead's note n2290, point 3 (the near side's bundle, few roots of unlike thickness): the two empty places of the list are filled, a root of middle thickness between the thick one down the temple and the ear, and a thinner one behind the ear, so that the side the walker passes carries a thick, a middle and thin roots beside each other as T-G's does; each root has a chance stream of its own, so the others lie as before (before: both null). Since v93 the third root runs down the temple between the first and the second: it left the trunk at 42 degrees and reached the foot at 66, so it crossed the first, thick root at half the head's height, at the eye's outer corner, and the two lay there as a knot (the lead's note n2450, point 4, Dec 4, 2026) (before: [[52, 56, 0.058, 0.04, 0.12], [68, 76, 0.03, 0.02, 0.16], [42, 66, 0.018, 0.013, 0.18], [-32, -48, 0.037, 0.025, 0.14], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v95 for the lead's note n2480, point 3 (thinner and more roots; from the ruled close place the roots read few, thick and smooth beside T-G's many thin ones), STATED by eye from T-G and S04 held beside the page's frame, unmarked. Thinner: eight roots' radii are about 0.75 of what they were and the thickest is 0.04 m at the trunk, 0.08 m across, the width of the window sheet.rootWindow on the sheet's thick root; the thin ones stay. More: eleven thin roots are added at the list's end (radii 0.012 to 0.016 m, inside the widths measured on the sheet), each with a chance stream of its own, so every root before them lies as it lay. MEASURED before the bake, from the roots' lines laid by the bake's own code (no picture): 38 lines on the head (v94: 27), 98 on the ground alone (v94: 77); as many of their points in the open face and the open ear as in v94 (95 and 10); the nearest new root passes the near eye 0.71 m from the middle line, outside its outer corner. A twelfth, from the brow toward the temple, ran over the near eye's outer part and is left out; one aimed from 168 to -176 degrees ran the long way round over the ear and the face and is given as -172 to -178 (before: [[52, 56, 0.058, 0.04, 0.12], [68, 76, 0.03, 0.02, 0.16], [62, 68, 0.018, 0.013, 0.18], [-32, -48, 0.037, 0.025, 0.14], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v98 (take 23, the sample head beside `S04` from that picture's camera) the first root leaves the trunk at 20 degrees in the place of 52: it slants over the brow band, stone above the eyes, to the temple and comes down beside the face, as the picture's main root slants over its head's band; and the third and the eighteenth root are taken out (a `null` keeps every other root's place and stream): seven lines hung side by side between the face and the ear as a curtain, where the picture has two or three (STATED by eye) and shows the stone (before: [[52, 56, 0.04, 0.028, 0.12], [68, 76, 0.024, 0.017, 0.16], [62, 68, 0.018, 0.013, 0.18], [-32, -48, 0.028, 0.02, 0.14], [-72, -84, 0.032, 0.023, 0.15], [-112, -128, 0.022, 0.016, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.034, 0.024, 0.14], [176, 158, 0.025, 0.018, 0.16], [-152, -168, 0.028, 0.02, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25], [30, 64, 0.014, 0.011, 0.25], [-126, -118, 0.013, 0.011, 0.3], [102, 110, 0.015, 0.012, 0.22, 0.3], [134, 150, 0.012, 0.011, 0.3], [-46, -44, 0.015, 0.012, 0.25], [74, 66, 0.013, 0.011, 0.28], [116, 122, 0.014, 0.011, 0.28], [142, 136, 0.016, 0.012, 0.25], [-100, -108, 0.014, 0.011, 0.3], [-146, -150, 0.013, 0.011, 0.3], [-172, -178, 0.014, 0.011, 0.28]]). This reads against the lead's word on run v95 (thinner and more roots) and with the lead's word on run v75 (fewer roots); both stand in `REPORT.md`."
   },
   "rootAngleJitterDeg": {
    "v": 5,
    "note": "Starting number."
   },
   "rootBridgeM": {
-   "v": 0.07,
-   "note": "Starting number. Hollows of the stone narrower than twice this are bridged by the roots."
+   "v": 0.12,
+   "note": "Starting number. Hollows of the stone narrower than twice this are bridged by the roots. Since v99 0.12 for the sample head (take 24, Dec 6, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; before: 0.07): a root that came down over the brow band stepped in under the band's lower edge and out again over the brow, and the main root beside the face split there into two that met again beside the eye; `S04` has the near left head's roots hanging from the band to the cheek in one line, clear of the stone where it steps back. Bridging hollows of up to 0.24 m the roots pass the band's lower edge and the brow's corner without a step."
   },
   "rootStepM": {
    "v": 0.035,
@@ -1057,6 +1045,141 @@
    "v": 3.2,
    "note": "Starting number. How hard a root turns back toward its own line round the head."
   },
+  "rootLay": {
+   "v": {
+    "swayShare": [
+     0.4,
+     1.0
+    ],
+    "swayThickShare": 0.4,
+    "swayTurnsShare": [
+     0.6,
+     1.4
+    ],
+    "forkAfter": [
+     0.08,
+     0.12
+    ],
+    "runShare": [
+     0.35,
+     1.0
+    ],
+    "openOver": 0.05,
+    "steerMost": 1.2,
+    "driftKeep": 0.9,
+    "driftAdd": 0.1,
+    "driftWide": 3.0,
+    "driftMost": 1.0,
+    "forkWander": 1.4,
+    "forkThin": 0.9,
+    "forkEndShare": 0.5,
+    "edgeTurn": 0.8,
+    "easeShare": 0.25
+   },
+   "note": "Starting number. How `roots.py` lays a root's line, the values that stood as literals in the script until run `head.v99` (the same values; shown to bake the same bytes). swayShare: a root keeps between these shares of the slow swing (`rootSway`), by its own chance. swayThickShare: a root as thick at the trunk as the third number of `rootSway` or thicker keeps this share of it. swayTurnsShare: between these shares of the swing's turns down the head. forkAfter: a fork by chance comes no sooner than these two shares of the way after its root's own start. runShare: a root runs on over the platform between these shares of the first number of `rootFoot`. openOver: a place the roots leave open holds this share of the head's height above its own top as well. steerMost: the most a root turns back toward its line at one step. driftKeep, driftAdd, driftWide, driftMost: the wander of a root is a slow drift, which keeps this share of itself at each step, takes this share of a new chance of this width, and counts to this much at most. forkWander: a fork wanders this many times as much as its root. forkThin: a root that lets a fork by chance go keeps this share of its thickness. forkEndShare: such a fork ends at this share of its own thickness at the least. edgeTurn: at the edge of what the layout leaves the roots a root loses this share of its way outward. easeShare: at each easing a point of the line takes this share of each neighbour."
+  },
+  "rootEase": {
+   "v": [24, 6, 0.08],
+   "note": "Starting number. How a root's line is eased once it is laid: how often its line is eased (each time a point takes a quarter of each neighbour), how often its thickness, and how far at most, in metres, a point of the eased line that has sunk under its own seat is lifted back onto the stone's skin (0: not lifted). Until Dec 6, 2026 the first two stood in roots.py as literals. Take 22 (Dec 6, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault beside the approved picture): 24 times and 0.08 m, so that a root runs in long curves and bridges the band's lower edge and the brow's corner, where it bent sharply; S04 has the near left head's roots in long curves (before: [2, 6, 0.0])."
+  },
+  "rootThickFrom": {
+   "v": [0.022, 1.4],
+   "note": "Starting number. Take 22 (Dec 6, 2026). A root of the lists `roots` and `rootsNotHeldOff` that leaves the trunk with at least the first number as its radius, in metres, is laid thicker by the second, at the trunk and at the foot alike; a thinner one stays as its list has it. STATED from S04, held beside it: the near left head's thick roots are about as thick as its brow band is deep, where ours read as cords (before: no such number, which is 1.0)."
+  },
+  "variantRootEase": {
+   "v": [2, 6, 0.0],
+   "note": "Starting number. Take 22 (Dec 6, 2026). What every other head (upright or fallen) has in the place of `rootEase`: the easing its roots were baked with, so that its files stay byte for byte as they are until its roots are held beside the picture with the sample head's values, head by head."
+  },
+  "variantRootThickFrom": {
+   "v": [0.022, 1.0],
+   "note": "Starting number. Take 22 (Dec 6, 2026). What every other head has in the place of `rootThickFrom`: none of its roots is laid thicker than its own lists and shares have it, as it was baked."
+  },
+  "rootOpenLead": {
+   "v": 0.25,
+   "note": "Starting number. Over what share of the head's height above a place the roots leave open (`rootsOpen`) a root is already turned toward the side of the place it keeps to, the turn coming in slowly from nothing at the top of that share to whole at the place's own height. 0: no turn above the place; the root then turns sharply where it reaches the place's height, as every run until `head.v97` laid it. Since v98 0.25 for the sample head (take 23; before: 0.0): the root down the far side of the face and its fork lay over the outer half of the far eye in v97 (0.07 m and 0.06 m from the eye's middle at the eye's height, MEASURED by the bake's own lines) and kinked where they reached the open place's height; turned aside from a quarter of the head's height above it they come down beside the face in one curve."
+  },
+  "variantRootOpenLead": {
+   "v": 0.0,
+   "note": "Starting number. What every other head has in the place of `rootOpenLead`: none, as it was baked, so that its files stay as they are until its roots are held beside the picture with the sample head's."
+  },
+  "variantRootBridgeM": {
+   "v": 0.07,
+   "note": "Starting number. Take 24 (Dec 6, 2026). What every other head (upright or fallen) has in the place of `rootBridgeM`: the bridging its roots were baked with, so that its files stay byte for byte as they are until its roots are held beside the picture with the sample head's value, head by head."
+  },
+  "variantRootHollowReachM": {
+   "v": 0.035,
+   "note": "Starting number. The other heads of the causeway and the crossing (variants.py), Dec 6, 2026, take 25: from how far off the stone's skin a root of another head counts as open (rootHollowReachM), which variants.py writes into that head's data in the place of the sample head's: the value every other head was baked with, so that its file stays as it is until that head is baked anew with the wider shade."
+  },
+  "variantRootHollowReachEach": {
+   "v": [
+    0.035,
+    0.2,
+    0.035
+   ],
+   "note": "Starting number. The other upright heads of the causeway (variants.py), Take 27 (Dec 6, 2026, 4:58 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2480: thinner and more roots). From how far off the stone's skin a root of each upright other head counts as open (rootHollowReachM), one number for each such head in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here), which variants.py writes into that head's data in the place of variantRootHollowReachM; no draw is added for it. The far left head takes the sample head's number of take 25 (0.2), so that its roots are shaded where they lie on the stone as the sample head's are; the two others keep the number they were baked with (the near right head keeps no root, the far right is left bare). STATED from the unit's approved picture, held beside the page's own frame from its camera at the film tier, unmarked: the picture's far left head stands under roots darker than its stone, ours drew them pale. 0.035 for that head and one bake of it take it back."
+  },
+  "variantRootLists": {
+   "v": {
+    "roots": {
+     "0": [
+      52,
+      56,
+      0.04,
+      0.028,
+      0.12
+     ],
+     "2": [
+      62,
+      68,
+      0.018,
+      0.013,
+      0.18
+     ],
+     "17": [
+      74,
+      66,
+      0.013,
+      0.011,
+      0.28
+     ]
+    },
+    "rootsNotHeldOff": {
+     "0": [
+      60,
+      74,
+      0.014,
+      0.011,
+      0.25
+     ]
+    },
+    "rootsOpen": {
+     "0": [
+      -40,
+      46,
+      0.1,
+      0.66,
+      4
+     ]
+    }
+   },
+   "note": "Starting number. What every other head has in the place of entries of the lists `roots`, `rootsNotHeldOff` and `rootsOpen` that the sample head has changed since that head was baked: each list by its name, each entry by its place in the list (counted from 0), as it stood. `variants.py` lays them back before it draws, so that every other head, plinth and stone thing draws what it drew and its files stay as they are, until that head's roots are held beside the picture with the sample head's. New in v98."
+  },
+  "noseBallFall": {
+   "v": 10.0,
+   "note": "Starting number. How steeply the ball at the nose's tip falls away outside its own outline, so that it adds nothing to the face beside it. Until Dec 6, 2026 a literal in form.py; the value is the same."
+  },
+  "lipTaperLeast": {
+   "v": 0.05,
+   "note": "Starting number. The least share to which the lips' height tapers at the mouth's corners (it keeps the division there from running away). Until Dec 6, 2026 a literal in form.py; the value is the same."
+  },
+  "partPadM": {
+   "v": 0.25,
+   "note": "Starting number. How far, in metres, round a part's own box the stone is worked when the part is joined to it or cut from it, where the part names no room of its own. Until Dec 6, 2026 a literal in form.py; the value is the same."
+  },
+  "noseChipRoughMost": {
+   "v": 2.0,
+   "note": "Starting number. The most, either way, that the noise on a broken nose's face may reach before it is scaled to the break's roughness. Until Dec 6, 2026 a literal in form.py; the value is the same."
+  },
   "rootStall": {
    "v": [
     10,
@@ -1215,7 +1338,7 @@
   "rootsOpen": {
    "v": [
     [
-     -40,
+     -48,
      46,
      0.1,
      0.66,
@@ -1229,18 +1352,18 @@
      2
     ]
    ],
-   "note": "Starting number. What the roots leave open (first: one eye, the nose and the mouth; second: the ear on the side the walker passes, with its lobe and its spool): each from and to round the head in degrees (0 the middle of the face, toward the left of the head), from and to up the head (shares), and the air kept beside it in degrees. Since v77 the first open place holds both eyes, the nose and the mouth (before: [[-12, 46, 0.1, 0.66, 4], [79, 103, 0.17, 0.6, 2]])."
+   "note": "Starting number. What the roots leave open (first: one eye, the nose and the mouth; second: the ear on the side the walker passes, with its lobe and its spool): each from and to round the head in degrees (0 the middle of the face, toward the left of the head), from and to up the head (shares), and the air kept beside it in degrees. Since v77 the first open place holds both eyes, the nose and the mouth (before: [[-12, 46, 0.1, 0.66, 4], [79, 103, 0.17, 0.6, 2]]). Since v98 the first open place begins at -48 degrees in the place of -40, so that the far eye is as free as the near one: with -40 a root and its fork still ran within 0.24 m of the far eye's middle (before: [[-40, 46, 0.1, 0.66, 4], [79, 103, 0.17, 0.6, 2]])."
   },
   "rootFoot": {
    "v": [
     0.3,
-    0.7,
-    50,
     1.0,
-    3,
+    50,
+    0.0,
+    1,
     0.85
    ],
-   "note": "Starting number. The feet of the roots: how far a root runs on over the platform in metres before it goes into it, the share of the thickness its end has, how far it swings aside at the foot in degrees, and how likely it forks on the plinth. Since v66 the roots are thinner at their ends and fork more often on the plinth (the lead's eye on v63 beside the sheet, 3:50 PM MT, Dec 3) (before: [0.3, 0.9, 30, 0.35]). Since v82 for the lead's note n2150, point 4(c), the plinth's net: every root forks where it reaches the plinth, the forks swing wider and thin less toward their ends; a fifth number, how deep forks of forks go on the plinth, and a sixth, the share of its root's thickness a fork there keeps (without them the numbers of `rootForks` hold) (before: [0.3, 0.6, 30, 0.6])."
+   "note": "Starting number. The feet of the roots: how far a root runs on over the platform in metres before it goes into it, the share of the thickness its end has, how far it swings aside at the foot in degrees, and how likely it forks on the plinth. Since v66 the roots are thinner at their ends and fork more often on the plinth (the lead's eye on v63 beside the sheet, 3:50 PM MT, Dec 3) (before: [0.3, 0.9, 30, 0.35]). Since v82 for the lead's note n2150, point 4(c), the plinth's net: every root forks where it reaches the plinth, the forks swing wider and thin less toward their ends; a fifth number, how deep forks of forks go on the plinth, and a sixth, the share of its root's thickness a fork there keeps (without them the numbers of `rootForks` hold) (before: [0.3, 0.6, 30, 0.6]). Since v96 (Dec 6, 2026) no root forks on the plinth and a root's end there is as thick as the root is on the head: from the camera of `S04` the net read as a pale curtain over the plinth's face and hid its carved ring, where `S04` and the sheet `T-G` have few thick roots over the plinth with the stone open between them. This undoes the plinth's net of n2150, point 4(c), by my own recommendation (ask 8 of my reports of Dec 5 and 6, unruled; n3045, point 2), on this branch, where it can be taken back: the numbers before bring the net back with a bake (before: [0.3, 0.7, 50, 1.0, 3, 0.85])."
   },
   "rootFlare": {
    "v": [
@@ -1487,8 +1610,8 @@
    "note": "Starting number. Moss on the roots, as red of their point colour: how much more of it lies on what faces up (over rootMoss, from mossUpFrom of the up part of the normal), and the size of a patch in metres."
   },
   "rootHollowReachM": {
-   "v": 0.035,
-   "note": "Starting number. The hollow measure of the roots (blue of their point colour, 1 open): a point of a root this far from the skin of the stone, in metres, or further, is open; at the skin it is 0. Asked by look_builder so that a root reads as lying on the face."
+   "v": 0.2,
+   "note": "Starting number. The hollow measure of the roots (blue of their point colour, 1 open): a point of a root this far from the skin of the stone, in metres, or further, is open; at the skin it is 0. Asked by look_builder so that a root reads as lying on the face. Dec 6, 2026, 2:23 PM MT, take 25 (the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): 0.2 for the sample head (0.035 before). Held beside the unit's approved picture, unmarked, the roots of the near left head drew as smooth pale tubes, thick and thin alike, shaded only on the line where each touches the stone; the picture's thin roots are dark cords and its thick ones are shaded where they lie on the stone. With 0.2 a thin root, which lies wholly near the stone, keeps about half its light by the look's recipe and a thick one is shaded up its sides. STATED by eye on two scratch bakes at the tier rough (0.12 and 0.2), laid nowhere, each drawn once by the page from that picture's camera beside the frame as it stood: 0.2 is the nearer. The row's colour stays the look's. Every other head keeps what it was baked with (variantRootHollowReachM) until its own bake. 0.035 here and one bake of this head take it back."
   },
   "earInnerRidge": {
    "v": [
@@ -1763,13 +1886,7 @@
   },
   "rootsNotHeldOff": {
    "v": [
-    [
-     60,
-     74,
-     0.014,
-     0.011,
-     0.25
-    ],
+    null,
     null,
     [
      -52,
@@ -1794,7 +1911,7 @@
      0.25
     ]
    ],
-   "note": "Starting number, STATED from the sheet and from S04, held beside them (v75; the lead on v72, 8:44 PM MT, Dec 3: the roots on the face are few, where both pictures have many from the crown over brow, cheek and jaw). Thin roots, each as a root of the list `roots`: [where round the head it leaves the trunk in degrees from the front toward the left of the head, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. They are not held off what the others leave open (rootsOpen): the first three cross the face (one from the middle of the brow past the inner corner of the eye and beside the nose to the corner of the mouth, one over the outer part of the eye and down the cheek, one slanting from the temple over the cheek toward the mouth), three run down the side the walker passes, four down the other side of the face. They are laid after every other root and its forks, so that those lie as they lay without these. The count is the length of the list. Since v77 none of them crosses the face or the ear: four are left, two down each side (before: [[6, 16, 0.011, 0.011, 0.2], [26, 32, 0.013, 0.011, 0.25], [40, 24, 0.011, 0.011, 0.3], [60, 74, 0.014, 0.011, 0.25], [84, 70, 0.012, 0.011, 0.3], [100, 118, 0.013, 0.011, 0.25], [-4, -14, 0.011, 0.011, 0.25], [-34, -30, 0.013, 0.011, 0.25], [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3]]). Since v78 the list's last entry is one main root, as thick as the sheet's (its radius within the widths measured on the sheet), that crosses the open face on purpose: T-G and S04 each have a thick root over the front of the band that runs down past the inner corner of an eye, beside the nose and past the corner of the mouth, and v77 had none in front (the lead, 9:48 PM MT, Dec 3: thick main roots that frame an open face). The list's name says thin; it holds every root that is not held off the open places (before: [[60, 74, 0.014, 0.011, 0.25], [100, 118, 0.013, 0.011, 0.25], [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3]]). Since v79 that root leaves the trunk 4 degrees further from the front: on v79's lids, baked with [-8, -20, 0.034, 0.024, 0.1], it ran down the middle over the nose and the mouth (the roots share one chance stream, so a change of the sculpt under them moves them), and a rough probe with [-17, -29, 0.034, 0.024, 0.1] ran over the far eye. Since v80 the list is named `rootsNotHeldOff` (before: `rootsThin`; its last root is thick, and what the list holds is roots that `rootsOpen` does not hold off), and a root of this list or of `roots` may carry a sixth number, the share of its slow swing (`rootSway`) it keeps; without one it keeps the whole. Since v80 every root draws its chances from a stream of its own (the lead's note of 11:53 PM MT, Dec 3, point 4(a); bake `agent/hero-bake`), which laid all roots anew once. The root in front is set anew for it and keeps a quarter of its swing, so that it lies by its two angles: MEASURED by the bake's script on its line, it crosses the eye's height 0.32 m from the middle of the face on the far side (over the inner part of that eye, as in v78), the height of the nose's foot outside the nose's wing and the mouth's height 0.37 m from the middle, at the mouth's corner (before: [-12, -24, 0.034, 0.024, 0.1]). Since v82 for the lead's note n2150, point 4(c), the near side's bundle: the second root taken out, its place left empty (null) (before: [100, 118, 0.013, 0.011, 0.25]). Since v95 the main root over the front is thinner with the others (0.028 and 0.02 m; the lead's note n2480, point 3) (before: [[60, 74, 0.014, 0.011, 0.25], null, [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3], [-13, -42, 0.034, 0.024, 0.1, 0.25]])."
+   "note": "Starting number, STATED from the sheet and from S04, held beside them (v75; the lead on v72, 8:44 PM MT, Dec 3: the roots on the face are few, where both pictures have many from the crown over brow, cheek and jaw). Thin roots, each as a root of the list `roots`: [where round the head it leaves the trunk in degrees from the front toward the left of the head, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. They are not held off what the others leave open (rootsOpen): the first three cross the face (one from the middle of the brow past the inner corner of the eye and beside the nose to the corner of the mouth, one over the outer part of the eye and down the cheek, one slanting from the temple over the cheek toward the mouth), three run down the side the walker passes, four down the other side of the face. They are laid after every other root and its forks, so that those lie as they lay without these. The count is the length of the list. Since v77 none of them crosses the face or the ear: four are left, two down each side (before: [[6, 16, 0.011, 0.011, 0.2], [26, 32, 0.013, 0.011, 0.25], [40, 24, 0.011, 0.011, 0.3], [60, 74, 0.014, 0.011, 0.25], [84, 70, 0.012, 0.011, 0.3], [100, 118, 0.013, 0.011, 0.25], [-4, -14, 0.011, 0.011, 0.25], [-34, -30, 0.013, 0.011, 0.25], [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3]]). Since v78 the list's last entry is one main root, as thick as the sheet's (its radius within the widths measured on the sheet), that crosses the open face on purpose: T-G and S04 each have a thick root over the front of the band that runs down past the inner corner of an eye, beside the nose and past the corner of the mouth, and v77 had none in front (the lead, 9:48 PM MT, Dec 3: thick main roots that frame an open face). The list's name says thin; it holds every root that is not held off the open places (before: [[60, 74, 0.014, 0.011, 0.25], [100, 118, 0.013, 0.011, 0.25], [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3]]). Since v79 that root leaves the trunk 4 degrees further from the front: on v79's lids, baked with [-8, -20, 0.034, 0.024, 0.1], it ran down the middle over the nose and the mouth (the roots share one chance stream, so a change of the sculpt under them moves them), and a rough probe with [-17, -29, 0.034, 0.024, 0.1] ran over the far eye. Since v80 the list is named `rootsNotHeldOff` (before: `rootsThin`; its last root is thick, and what the list holds is roots that `rootsOpen` does not hold off), and a root of this list or of `roots` may carry a sixth number, the share of its slow swing (`rootSway`) it keeps; without one it keeps the whole. Since v80 every root draws its chances from a stream of its own (the lead's note of 11:53 PM MT, Dec 3, point 4(a); bake `agent/hero-bake`), which laid all roots anew once. The root in front is set anew for it and keeps a quarter of its swing, so that it lies by its two angles: MEASURED by the bake's script on its line, it crosses the eye's height 0.32 m from the middle of the face on the far side (over the inner part of that eye, as in v78), the height of the nose's foot outside the nose's wing and the mouth's height 0.37 m from the middle, at the mouth's corner (before: [-12, -24, 0.034, 0.024, 0.1]). Since v82 for the lead's note n2150, point 4(c), the near side's bundle: the second root taken out, its place left empty (null) (before: [100, 118, 0.013, 0.011, 0.25]). Since v95 the main root over the front is thinner with the others (0.028 and 0.02 m; the lead's note n2480, point 3) (before: [[60, 74, 0.014, 0.011, 0.25], null, [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3], [-13, -42, 0.034, 0.024, 0.1, 0.25]]). Since v98 the first entry is taken out with two of the list `roots` (see there; before: [[60, 74, 0.014, 0.011, 0.25], null, [-52, -66, 0.012, 0.011, 0.3], [-90, -76, 0.012, 0.011, 0.3], [-13, -42, 0.028, 0.02, 0.1, 0.25]])."
   },
   "rootOffWalkedM": {
    "v": 0.1,
@@ -1937,13 +2054,21 @@
    ],
    "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. The share of the roots the head keeps, in the place of variantRootKeep (which still holds for every other thing variants.py writes): each root but the first of its list is taken out with the rest of that chance. The near right head: 0.45 until Dec 5, 2026, 3:49 PM MT; 0 since (the first root of each list alone), with the wider disc of variantDiscCarve: the sheet T-H shows one thin vine over that head and the unit's approved picture no tree on it, and under the disc's overhang two of the further roots found no way down in the first scratch bake (one ended in the air, one gave no number)."
   },
+  "variantBareEach": {
+   "v": [
+    0,
+    0,
+    1
+   ],
+   "note": "Starting number. Whether an upright other head of the causeway bears nothing but its stone: 1 for a head with no root on it and no fern, 0 for a head with them. One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right), as variantRootKeepEach. STATED from the unit's approved picture held beside the page's frame of Dec 6, 2026, from that picture's camera: the far right head, which the layout names plain, is bare stone there; with the four thin roots its share of variantRootKeepEach left it (the first root of each list always stayed), the light from behind lit their far edges and the head read as drawn round with a pale line. variants.py takes every root out of such a head's lists after its draws, so that no draw of this head or of another moves, and writes `standingBare` into its data; the bake lays no root on it and sets no fern, and its file holds the stone alone, with its lean. Its numbers of variantRootKeepEach, variantRootThickEach and variantTrunkEach are drawn with and bear on nothing while this stands at 1."
+  },
   "variantRootThickEach": {
    "v": [
     0.9,
-    1.2,
+    0.84,
     0.85
    ],
-   "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. By what the thickness drawn for each of the head's roots (variantRootThick) is multiplied."
+   "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. By what the thickness drawn for each of the head's roots (variantRootThick) is multiplied. Since take 27 (Dec 6, 2026, 4:58 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2480: thinner and more roots) the far left head's number is 0.84 where it was 1.2 (0.7 of it): held beside the unit's approved picture from its camera, the page's own frame at the film tier, unmarked, the thick roots down that head's side read as slabs where the picture has a net of thin roots; with 0.84 they read as cords. STATED by eye. 1.2 and one bake of that head take it back."
   },
   "variantTrunkEach": {
    "v": [
@@ -1975,7 +2100,7 @@
     0,
     0
    ],
-   "note": "Starting number. One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right), as the other lists that end in Each. How many rods the head's fringe has (the first number of fringe): the near right head alone; about thirteen across the face, STATED from the sheet T-H by eye."
+   "note": "Starting number. One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right), as the other lists that end in Each. How many rods the head's fringe has (the first number of fringe): the near right head alone; about thirteen across the face, STATED from the sheet T-H by eye. Dec 6, 2026, 2:52 AM MT: fifteen (13 before), with the rods of variantDiscCarve thinner and wider apart, so that each stands alone as a bar with a gap beside it, as the sheet and the unit's approved picture have them. Dec 6, 2026, take 20: thirteen again, with the rods of variantDiscCarve thicker, so that they touch. This reads against the line before it and I name both: held beside the unit's approved picture and the sheet once more, unmarked, the fringe there is about a dozen thick round rods that touch and stand proud of the brow, no comb of thin bars with gaps (STATED by eye)."
   },
   "variantDiscKeptTriangles": {
    "v": 95000,
@@ -2103,7 +2228,15 @@
   },
   "chipStretch": {
    "v": [[0.8, 1.6], [0.6, 1.2]],
-   "note": "Starting number, here two pairs. The stone floors and walls, and the plinths. A bite's half sizes as parts of its radius, by the seed: least and most along the two flat ways, then least and most upward. It stood as literals in the bake's scripts until Dec 5, 2026; the values are the same."
+   "note": "Starting number, here two pairs. The stone floors and walls, and the plinths. A bite's half sizes as parts of its radius, by the seed: least and most along the two flat ways, then least and most upward. It stood as literals in the bake's scripts until Dec 5, 2026; the values are the same. Since Dec 6, 2026 the heads' spalls and bites read it too (form.py: across, then upward), where the same four values stood as literals; the values are the same."
+  },
+  "chipAcrossMost": {
+   "v": 0.95,
+   "note": "Starting number. The heads. How far from the middle of the face a spall or a bite may sit, to either side, as a share of half the head's width, by the seed. It stood as a literal in form.py until Dec 6, 2026 (the brief of Dec 3: no number of the shape is a literal in the script); the value is the same."
+  },
+  "chipAsideShare": {
+   "v": 0.3,
+   "note": "Starting number. The heads. How far aside of its place on the skin the middle of a spall or a bite may lie, by the seed, as a share of its radius. It stood as a literal in form.py until Dec 6, 2026; the value is the same."
   },
   "stoneOwnEach": {
    "v": [{"stoneSlabM": [0.32, 0.6], "stoneJointWidthM": 0.035, "stoneJointDepthM": 0.06, "stoneJointEdgeM": 0.012, "stoneWear": [[0.5, 0.008], [0.16, 0.006], [0.05, 0.004]]}, {}, {"stoneWetUpright": 1.0, "stoneWetTop": 1.0, "stoneUprightShade": 0.7, "stoneMossTop": 0.05, "stoneJointWidthM": 0.06, "stoneJointDepthM": 0.1, "stoneJointEdgeM": 0.04, "stoneEdgeRoundM": 0.06}, {"stoneSlabM": [0.35, 0.6], "stoneSlabDropM": 0.06, "stoneJointDepthM": 0.12, "stoneJointEdgeM": 0.018}, {}, {}],
@@ -2116,6 +2249,14 @@
   "stoneKeptShare": {
    "v": 0.3,
    "note": "Starting number. The stone floors and walls. The triangles of one thing's stone as a part of a head's stone at the same tier."
+  },
+  "stoneRowEach": {
+   "v": ["paving", "paving", "riser", "kerb", "kerb", "kerb"],
+   "note": "Starting number, here a list of names and no number of the shape. The stone floors and walls. Which row of the look a thing wears, by its kind: one entry for each kind of the config's `units.<unit>.build.kinds`, the floors first, then the solids, in the config's order, each the key under `materials` of this file whose row it is. The third, the steps', is the risers' row since the take of Dec 6, 2026 (the lead's note n2620 of Dec 4, 2026, point 3, and n2680, point 4: the risers of S04 are its darkest stone, and the deck stays pale beside them); until then every floor wore the paving's row and every wall the kerb's."
+  },
+  "stoneAgainstM": {
+   "v": 0.02,
+   "note": "Starting number. The stone floors and walls. A thing that is no floor (a wall) whose box of the layout lies within this of a floor's box wears that floor's row, where that row is another than the first floor kind's: so the flight's side walls, which lie against the steps, wear the risers' row with them, and the kerbs along the paved way keep their own. In metres, between the two boxes as the layout has them, unturned: the largest of the three gaps along the axes."
   },
   "stoneOutM": {
    "v": 0.01,
@@ -2187,9 +2328,9 @@
   "fallenTiltDeg": {
    "v": [
     40,
-    15
+    28
    ],
-   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2). How far a fallen head's crown is lifted from lying flat, in degrees: the head left of the walker's way, then the head right of it. Against the unit's approved picture by measure_fallen.py (Dec 4, 2026, 5:28 PM MT): the right head's long line stands 15.2 degrees off the flat, MEASURED. The left head's reads 49.7 degrees with a limb of the great tree and its hanging roots inside the window (its top row there is the window's own): no clean measure; the layout's note has it tilted, the right one on its side; 40 is the build's choice under that reading."
+   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2). How far a fallen head's crown is lifted from lying flat, in degrees: the head left of the walker's way, then the head right of it. Against the unit's approved picture by measure_fallen.py (Dec 4, 2026, 5:28 PM MT): the right head's long line stands 15.2 degrees off the flat, MEASURED. The left head's reads 49.7 degrees with a limb of the great tree and its hanging roots inside the window (its top row there is the window's own): no clean measure; the layout's note has it tilted, the right one on its side; 40 is the build's choice under that reading. Take 17 (Dec 6, 2026, 5:57 AM MT; the lead's note n3040 of Dec 5, 2026, point 3: first what is furthest from the approved picture): the right head 28 (15 before). Two readings of the unit's approved picture stand against each other and both are named: measure_fallen.py's 15.2 degrees above, read from the dark pixels of its window, and the line from the chin to the crown held by eye beside the picture, unmarked, 30 to 35 degrees; why the two differ is UNKNOWN. With 28 the long line stands 28.3 degrees off the flat in the picture's frame, the crown to the right, by the numbers (MEASURED), and the pair beside the picture is the judge. A tilt changes what faces up: the right head's files are baked anew with it."
   },
   "fallenRestM": {
    "v": 0.05,
@@ -2208,7 +2349,7 @@
     1.287,
     0.957
    ],
-   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2; take 2 after the lead's note n2610, point 5). How far the middle of a fallen head's height stands over the middle of its box of the layout, in metres: the head left of the walker's way, then the head right of it. The rise that measure_fallen.py prints for the bed's top at the tilt of fallenTiltDeg (0.481 and 0.234), and with it what lifts the lowest point of the stone from the bed's top to fallenUnderM under the water (0.65 where the water lies 1.0 m over the bed). Against the unit's approved picture, MEASURED by the same script: there the right head's top stands at 0.80 of the height from the water to the top of the upright head nearest it; with these numbers the left head's top stands at 0.77 of it and the right head's at 0.65 (0.52 and 0.40 in take 1); higher, the right head would leave the water."
+   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2; take 2 after the lead's note n2610, point 5). How far the middle of a fallen head's height stands over the middle of its box of the layout, in metres: the head left of the walker's way, then the head right of it. The rise that measure_fallen.py prints for the bed's top at the tilt of fallenTiltDeg (0.481 and 0.234), and with it what lifts the lowest point of the stone from the bed's top to fallenUnderM under the water (0.65 where the water lies 1.0 m over the bed). Against the unit's approved picture, MEASURED by the same script: there the right head's top stands at 0.80 of the height from the water to the top of the upright head nearest it; with these numbers the left head's top stands at 0.77 of it and the right head's at 0.65 (0.52 and 0.40 in take 1); higher, the right head would leave the water. Take 17 (Dec 6, 2026, 6:12 AM MT): the right head's tilt goes from 15 to 28 and its rise stays 0.957. MEASURED by measure_fallen.py at the rough and the preview tier: at 28 degrees a rise of 0.582 and 0.581 sets the lowest point on the bed's top; with 0.957 the stone stands from y -1.82 to 0.93, its lowest point 0.62 m under the water's top, and its top at 0.81 of the height from the water to the top of the upright head nearest it (the picture: 0.80; 0.65 at the tilt of 15). A trial at 0.6 in the same hour set the top at 0.68 and sank the face behind the stone of the foreground in the frame from the picture's camera: not kept."
   },
   "fallenSizeShare": {
    "v": [
@@ -2227,9 +2368,9 @@
   "fallenFringeEach": {
    "v": [
     0,
-    13
+    19
    ],
-   "note": "Starting number. The fallen heads, take 3 (the lead's note n2620, point 2). The count of the fringe's rods (the first number of fringe) for the fallen head left of the walker's way, then for the one right of it."
+   "note": "Starting number. The fallen heads, take 3 (the lead's note n2620, point 2). The count of the fringe's rods (the first number of fringe) for the fallen head left of the walker's way, then for the one right of it. Since take 28 (Dec 6, 2026, 5:55 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture) the head right of the way has 19 rods where it had 13: the unit's approved picture has a row of some seventeen thin straight rods on the side of that head it shows, ours showed about nine thick ones. STATED by eye from the page's own frame at the film tier from the picture's camera, unmarked. It reads against the lead's note n2620, point 1 (a fallen head is the same carving as a standing one, lying): the standing twin keeps its 13 (variantFringeEach). 13 and one bake of that head take it back."
   },
   "fallenFaceMoss": {
    "v": [
@@ -2295,6 +2436,14 @@
    "v": 0.45,
    "note": "Starting number. The fallen heads, take 4. How far beyond the foot's own plan, in metres on every side, the roots of a fallen head may lie: the stone stands wider than that plan at its cheeks and ears, and a root that lies on them must not be ended there. The bake (lying_footing on the bake branch) grows the reach of the roots by it; rootReachInM is then taken off it as for a standing head. With the plan alone as the reach every root ended at the crown's edge (MEASURED in the first bake of take 4: 91 of 100 root points above 2.0 m of the head's 2.52 m)."
   },
+  "fallenRootEndM": {
+   "v": 0.25,
+   "note": "Starting number. The fallen heads, take 18 (Dec 6, 2026; the lead's note n3044 of Dec 5, 2026: the worst place of the builder's own area beside its approved picture). How far over its foot, the break, a root of a fallen head goes into the head's own stone, in metres: where a root comes this low it dives (rootDive) and ends in the stone. A fallen head lies broken off its plinth, so nothing lies under its foot; until this take its roots ran on over the sill that stands in for the plinth (fallenRootSillM) and out past the foot, and from the camera of the unit's approved picture they stood off the head's lower edge in the air like fingers. MEASURED on the rough file before it: 994 of 10,040 root points under the foot, the lowest 0.168 m under it. sculpt_head.py (lying_footing) hands it to roots.py as the footing's endOverM; a standing head's footing names none."
+  },
+  "fallenRootKeepThick": {
+   "v": [0.4, 2.0],
+   "note": "Starting number. The fallen heads, take 19 (Dec 6, 2026; the lead's note n3044 of Dec 5, 2026: the worst place of the builder's own area beside its approved picture). A fallen head that lies in roots (fallenRootsEach): the share of its roots it keeps, and by how much each kept root is thicker, in the place of variantRootKeep and of a share of 1 (variants.py; the first root of each list stays, and no draw of the head's chance stream is added or moved). STATED by eye from the unit's approved picture, held beside the frame, unmarked, not measured on it by code: there the head left of the way lies in a few thick roots, about seven across what is seen of it, each about a twentieth of the head's length across; ours lay in a net of twenty-five thin ones (most 0.025 to 0.06 m across), which read as scratches on a slab at that distance."
+  },
   "fallenRootFoot": {
    "v": [
     0.0,
@@ -2305,6 +2454,52 @@
     0.85
    ],
    "note": "Starting number. The fallen heads, take 4 (the lead's note n2620 of Dec 4, 2026, point 2: the left a face in a net of roots). The feet of the roots of a fallen head, in the place of rootFoot and its six numbers in their order: a fallen head lies broken off its plinth, so a root that comes to the foot, the break, runs on over nothing (0.0 m), does not swing aside (0 degrees) and does not fork there (a chance of 0.0); it goes in at the sill (fallenRootSillM). With rootFoot itself (0.3 m, 50 degrees, a sure fork) the second bake of this take had a fan of root forks standing out past the foot in the air, up to 0.25 m (seen in the judged view, rough tier). variants.py writes it over rootFoot in the data of a fallen head that lies in roots."
+  },
+  "fallenRootWet": {
+   "v": 1.0,
+   "note": "Starting number. The fallen heads, take 26 (Dec 6, 2026, 3:49 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2620 of Dec 4, 2026, point 2: of the unit's approved picture's two, the left is a face in a net of roots). How damp the roots of a fallen head that lies in roots are, as a share of its stone's own wet: the green of the roots' point colour is this share times the second number of fallenMoss at the roots' lowest point as the head lies, fading by the third number of fallenMoss up the roots' own height (bake.py, where the data names lyingUp). Before the take the roots of the lying head had no wet at all (green 0.000 by the points of the preview file), drew as pale as the stone they lie on, and the thick one down the temple read as the block's own edge; the picture's are dark cords. The page darkens a wet surface by its own number and the row's colour stays the look's. MEASURED on the preview file: the roots' mean green 0.591. 0 here and one bake of this head take it back."
+  },
+  "fallenRootHollowReachM": {
+   "v": 0.2,
+   "note": "Starting number. The fallen heads, take 26 (Dec 6, 2026, 3:49 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2620 of Dec 4, 2026, point 2: of the unit's approved picture's two, the left is a face in a net of roots). From how far off the stone's skin a root of a fallen head that lies in roots counts as open (rootHollowReachM), which variants.py writes into that head's data in the place of the other heads' variantRootHollowReachM: the sample head's number of take 25, so that its roots are shaded where they lie on the stone as the near left head's are. MEASURED on the preview file: the roots' mean blue 0.261 (0.544 before). The other heads' number here and one bake of this head take it back."
+  },
+  "fallenRootsOwn": {
+   "v": {
+    "roots": [
+     [
+      24,
+      100,
+      0.04,
+      0.03,
+      0.12
+     ]
+    ],
+    "rootsNotHeldOff": [
+     [
+      72,
+      46,
+      0.045,
+      0.035,
+      0.05,
+      0.0
+     ]
+    ]
+   },
+   "note": "Starting number. The fallen heads, take 26 (Dec 6, 2026, 3:49 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2620 of Dec 4, 2026, point 2: of the unit's approved picture's two, the left is a face in a net of roots). Roots a fallen head that lies in roots has of its own, by the name of the list each is laid at the end of (variants.py, after that head's draws, so that no draw of any head is added or moved; not made thicker by fallenRootKeepThick); each as a root of that list. The first leaves the knot 24 degrees from the front toward the head's left, slants over the band and past the temple and comes to the foot behind the ear: it lies outside what the roots leave open over the whole of its way. The second is not held off: it leaves the knot beside the thick root of the temple and runs down the outer cheek to the foot beside the chin, with none of the slow swing, so that it lies by its two angles. Both lie on the side the camera of the unit's approved picture sees. MEASURED by the bake on the lines (its record's `over`): neither lies over an eye, the nose or the mouth; over an eye stand the same two lines as before the take (the thick root down each temple, 0.78 and 0.70 m from the head's middle). Scratch trials that the bake had over the outer end of an eye were dropped (two cords from the knot over the band turned aside along the open place's edge, 0.65 and 0.68 m from the middle; their twins on the far side, 0.66 and 0.68 m). STATED by eye, held beside the picture at the film tier, unmarked: a dark cord down the cheek and one across the band, where the picture has about seven cords across what is seen. An empty list for each name and one bake of this head take them back. Since take 29 (Dec 6, 2026, 7:11 PM MT) the second leaves the knot at 72 degrees and comes to the foot at 46 (56 and 30 before): on the rounder block of fallenCarveEach the cord as it was lay 0.055 m inside the outer corner of the upper eye (MEASURED by a scratch bake's own lines); 16 degrees further out it lies over no eye, and the bake has no line at all over an eye, the nose or the mouth, the thick roots down the temples no longer among them. 56 and 30 with the block as before take it back."
+  },
+  "fallenRoundSlab": {
+   "v": [
+    0.06,
+    0.15
+   ],
+   "note": "Starting number. The fallen heads, take 29 (Dec 6, 2026, 7:15 PM MT). Between which shares of the stone's height a fallen head's block is held to fallenRoundEach: a slab over the foot and under the mouth, the ears and the band, where nothing but the block stands (fallen.test.ts, backCornerGap in checks.ts)."
+  },
+  "fallenRoundEach": {
+   "v": [
+    0.2,
+    0.18
+   ],
+   "note": "Starting number. The fallen heads, take 29 (Dec 6, 2026, 7:15 PM MT; the lead's note n3045 of Dec 5, 2026, point 1). How far, in metres at least, the stone of a fallen head stays off the back corners of its own block, seen from above, in the slab of fallenRoundSlab: the head left of the walker's way, then the head right of it; 0 asks nothing. MEASURED on the files by code (the least way in plan from a back corner of the slab's own box to a point of the stone): the left head, round since take 29 (fallenCarveEach), 0.258 m at rough and 0.254 m at preview, where its files of take 28 had 0.101 and 0.099 m; the right head, the standing head's block lying, 0.114 m at both. fallen.test.ts holds the left head to this number at every tier and is red on the right head's files held to it. Since take 30 (Dec 6, 2026, 8:02 PM MT) the right head is held too, to 0.18 m: round since that take (fallenCarveEach), its scratch file at preview 0.226 m. No fallen head is asked nothing now; fallen.test.ts is red on the standing heads' own files held to the least of these numbers (0.094 to 0.121 m, MEASURED on their rough files)."
   },
   "fallenCoverFaceDeg": {
    "v": 60.0,
@@ -2323,12 +2518,252 @@
    "note": "Starting number. The fallen heads, take 6 (the lead's note n2680 of Dec 4, 2026, point 1: each fallen head lies where the unit's approved picture has it, as near as the boxes allow; in that picture each shows its face to the camera). How far the dressed head is turned about the upright beyond the layout's own turn of its thing, in degrees, counted as the layout counts turn_y_deg: the head left of the walker's way, then the head right of it. The layout's box does not turn. Set by cover_fallen.py (turn), rough files, Dec 5, 2026, 12:15 AM MT, the head left where take 5 slid it. Left: at 0 its front looks 37.7 degrees past the picture's camera, away from the way, and the camera sees 18,257 pixels of its face; at 25, 12.7 degrees and 25,058 pixels, 0.236 of the far face covered (0.317 at 0), 0.199 m from the nearest other box; from 35 on it comes within fallenApartM of another box (30: 0.109 m), so 25 is taken, one step inside. Right: at 0 its front looks 43.0 degrees past the camera, away from the way, and the camera sees 18,078 pixels of its face; at -50, 7.0 degrees to the way's side and 29,058 pixels, 0.256 of the far face covered (0.326 at 0), 0.706 m from the nearest other box. A turn about the upright changes no height: fallenRiseM, fallenTiltDeg and the moss laid by lyingUp stand, and no file is baked. Take 8, Dec 5, 2026, 12:50 AM MT: [25, -50] until then. With the face turned up by fallenFaceUpDeg (take 7) the scan was run again (cover_fallen.py, turn, rough files): at 25 the left head came within 0.010 m of the box of the far left head's plinth (0.004 m by the preview file), under fallenApartM, and its front looked 11.5 degrees past the camera on the way's side; at 15 the gap is 0.164 m, the front looks 1.5 degrees past the camera, the camera sees 24,486 pixels of its face and 0.242 of the far face is covered. The right head's front looked 15.5 degrees past the camera at -50; at -35 it looks 0.5 degrees past it, 29,286 pixels, 0.241 of the far face covered, 0.776 m from the nearest other box."
   },
   "fallenFaceUpDeg": {
-   "v": [35, 30],
-   "note": "Starting number. The fallen heads, take 7 (the lead's note n2870 of Dec 5, 2026, point 5a: the head's tilt toward the camera; the approved picture's fallen heads are pale, lit, with eyes, nose and mouth). How far each fallen head is turned about its own long line before it is laid over, in degrees, toward the side that lies up, so that its face looks up to the sky's light and to the picture's camera in place of straight out over the water: the head left of the walker's way, then the head right of it. With fallenTiltDeg [40, 15] the left face then looks 26.1 degrees up and the right 28.9 (the sine of the turn times the cosine of the tilt), and seen from above the left face's line turns 24.2 degrees and the right 8.5 toward the walker's way: the turn about the upright that sets each front toward the picture's camera then is another one, and fallenTurnDeg is set anew by its scan (its note, take 8). The head's long line does not move by it. Take 9 (Dec 5, 2026): lyingUp goes back through this turn too and the files are baked with it, so the moss lies on what faces up as the head lies, the face among it: of the face's area at the rough tier the moss holds 0.235 (left) and 0.190 (right), MEASURED by code from the files' point colours; take 8's files held 0.107 and 0.101."
+   "v": [35, 36],
+   "note": "Starting number. The fallen heads, take 7 (the lead's note n2870 of Dec 5, 2026, point 5a: the head's tilt toward the camera; the approved picture's fallen heads are pale, lit, with eyes, nose and mouth). How far each fallen head is turned about its own long line before it is laid over, in degrees, toward the side that lies up, so that its face looks up to the sky's light and to the picture's camera in place of straight out over the water: the head left of the walker's way, then the head right of it. With fallenTiltDeg [40, 15] the left face then looks 26.1 degrees up and the right 28.9 (the sine of the turn times the cosine of the tilt), and seen from above the left face's line turns 24.2 degrees and the right 8.5 toward the walker's way: the turn about the upright that sets each front toward the picture's camera then is another one, and fallenTurnDeg is set anew by its scan (its note, take 8). The head's long line does not move by it. Take 9 (Dec 5, 2026): lyingUp goes back through this turn too and the files are baked with it, so the moss lies on what faces up as the head lies, the face among it: of the face's area at the rough tier the moss holds 0.235 (left) and 0.190 (right), MEASURED by code from the files' point colours; take 8's files held 0.107 and 0.101. Take 17 (Dec 6, 2026, 6:00 AM MT): the right head 36 (30 before), with its tilt of 28 in place of 15: the face then looks 31.3 degrees up (28.9 before), where 30 would leave 26.2; with 30 the moss on its face fell to 0.069 by area at the preview tier and with 33 to 0.085 at the rough tier, a hair under the least of fallenFaceMoss (MEASURED by fallen.test.ts on two scratch bakes)."
   },
   "fallenCarve": {
    "v": {"socketDepthM": 0.5, "browOutM": 0.12, "mouthCutM": [0.17, 0.19], "mouthCutWidthM": 0.1, "noseTipOutM": 0.38, "noseRootOutM": 0.1, "noseSideSlope": 2.0, "browShade": [0.28, 8, 0.92, 0.02, 50, 68], "mossInHollow": 0.36, "lidOuterM": [0.26, 0.105], "lidInnerM": [0.2, 0.05], "lidRidgeM": [0.13, 0.08], "eyeCornerPit": [0.9, 0.09, 0.0, 0.1], "eyeSinkM": 0.03, "eyeSlit": [0.08, 0.022, 0.03], "lidLine": [0.08, 0.03], "lidBallM": [-0.09, 0.075], "flatDisc": [0, 0.81, 1.09, 0.95, 0.105, 2.6, 3, 0.07, 0.075], "fringe": [0, 0.78, 0.24, 0.1, 0.05, 0.004, 0.1, 6, 71, 0.012, 0.08]},
    "note": "Starting number. The fallen heads, take 9 (the lead's notes n2870 of Dec 5, 2026, point 5c, and n2920, point 6: the carving deep enough that eyes, nose and mouth read at the size the approved picture has the fallen heads, at the rough tier too). The numbers of the carving a fallen head has in place of the standing head's, each by its own name in this file: variants.py writes them into a fallen head's data and says their names in the head's record; a standing head keeps its own. STATED by eye from a working look by code (each fallen file as take 8 lays it, flat grey, from the picture's camera, at the frame's size): under one light from the side the eyes, the nose and the mouth of take 8 read; under an even light, where the page darkens a hollow by the hollow measure alone, the mouth's cut (0.036 m wide, under two pixels of a frame 720 lines high) and the eyes do not. So: the eye's hollow deeper under the brow (0.27 before), the cut between the lips deeper and two and a half times as wide ([0.055, 0.07] and 0.036 before), the nose's tip further out so that its underside stands over the lip (0.275 before), and the brow's shade longer and darker (reach 0.16 and 0.6 before). The standing heads, seen from arm's length, keep the finer carving. Take 12 (the lead's note n3010 of Dec 5, 2026, point 4b: deeper sockets under a harder brow, a nose bridge that casts a shadow of its own, a cut lip line): socketDepthM 0.5 (0.38 before); browOutM 0.07, the brow's ridge set out over the socket (0.0 on a standing head, and here before); mouthCutM [0.17, 0.19] and mouthCutWidthM 0.1 ([0.13, 0.15] and 0.09 before); noseTipOutM 0.38 (0.33 before); noseRootOutM 0.1, the bridge standing out between the eyes (0.03 before); noseSideSlope 2.0, the nose's sides steeper (1.25 before); browShade [0.28, 8, 0.92, 0.02, 50, 68] ([0.22, 8, 0.85, 0.02, 50, 68] before). mossInHollow 0.36 (0.5 on a standing head, and here before): the deeper hollows gathered moss, and the left face came to 0.123 by area, over the most of fallenFaceMoss; with 0.36 the faces lie inside it again (MEASURED on the files; fallen.test.ts holds it). It holds for every hollow of a fallen head, not for the face alone; the first number of fallenMoss stays. Take 13 (the lead's note n3030 of Dec 5, 2026, point 3, and its last lines: reshape the eye): the eye is smaller in its hollow and lies 0.09 m back in it (lidOuterM, lidInnerM, eyeSinkM), so that a broad, deep band of hollow lies between the upper lid and the brow; the lids are heavier (lidRidgeM), meet in a cut line across the ball (eyeSlit) and have a cut line round them (lidLine); the inner corner is deeper and wider (eyeCornerPit); the brow's shelf stands out 0.12 m at its edge (before: 0.07). STATED by eye from S03's head held beside the page's frames from S03's camera and from the walker's eyes 2 m before the face, unmarked: there the eye is a raised almond with a cut line, lying in a broad hollow under a brow that stands over it. These numbers are metres of the standing head: the bake builds a fallen head at the standing head's size and brings it to its own size whole (lyingShare, written by variants.py), so the head before the causeway, 0.69 of a standing head, is the same carving and no longer bears a standing head's eyes, nose and mouth at their full size on a smaller block, as its takes 1 to 3 did. Take 14 (the lead's note n3030, point 3, go on; Dec 5, 2026, 1:07 PM MT): STATED by eye from the walker's eyes 2 m before the face of the head before the causeway, take 13 showed its eyes as a dark notch and a hollow, lids and ball not told apart: the whole eye lay too deep under the brow to catch any light. So the eye comes nearer the light and its lines are cut harder: eyeSinkM 0.03 (0.09 at take 13); lidBallM [-0.09, 0.075], the ball further out and rounder ([-0.125, 0.055] on a standing head, and here before); lidRidgeM [0.13, 0.08], the lids heavier ([0.11, 0.07]); lidLine [0.08, 0.03], the cut round the lids deeper (0.05); eyeSlit [0.08, 0.022, 0.03], the cut between the lids deeper and finer ([0.06, 0.025, 0.025]). The socket's depth, the brow and the inner corner stay. Take 15 (the lead's note n3040, point 3: first what is furthest from the approved picture; Dec 5, 2026, 2:01 PM MT): STATED by eye from the camera of the unit's approved picture, the right fallen head showed no ribbed disc and no fringe, where the picture's shows both plainly: bold ribs round the disc, bars over the brow. So, for the fallen heads alone, flatDisc and fringe stand here whole, each as the standing head's with these numbers changed: the grooves round the disc's rim 0.07 m deep and 0.075 m wide (0.03 and 0.06 on a standing head); a rod of the fringe 0.05 m in radius, its middle 0.004 m inside the skin, the pad of its box 0.08 m (0.042, 0.012 and 0.06). The first number of each is set after this by fallenFlatDiscEach and fallenFringeEach (variants.py), so a fallen head without disc and fringe keeps its form."
+  },
+  "fallenCarveEach": {
+   "v": [
+    {
+     "cornerPowerFront": 2.5,
+     "cornerPowerBack": 2.5,
+     "blockHalfWidth": [
+      [
+       0,
+       0.72
+      ],
+      [
+       0.1,
+       0.84
+      ],
+      [
+       0.3,
+       0.97
+      ],
+      [
+       0.5,
+       1.022
+      ],
+      [
+       0.7,
+       1.0
+      ],
+      [
+       0.85,
+       0.94
+      ],
+      [
+       1,
+       0.84
+      ]
+     ],
+     "rootsOpen": [
+      [
+       -62,
+       62,
+       0.1,
+       0.66,
+       4
+      ],
+      [
+       79,
+       103,
+       0.17,
+       0.6,
+       2
+      ]
+     ]
+    },
+    {
+     "fringe": [
+      0,
+      0.93,
+      0.34,
+      0.3,
+      0.041,
+      -0.04,
+      0.015,
+      1,
+      71,
+      0.003,
+      0.1,
+      0.55,
+      0.8,
+      1
+     ],
+     "noseBreak": [
+      -0.03,
+      0.12,
+      0.0,
+      -0.45,
+      -0.8,
+      -0.35,
+      0.007,
+      0.03,
+      0.2
+     ],
+     "noseBall": [
+      0.26,
+      0.22,
+      0.1,
+      0.38,
+      0.5
+     ],
+     "noseWingOutM": 0.25,
+     "noseSideSlope": 2.6,
+     "noseBridgeHalfM": [
+      0.08,
+      0.15
+     ],
+     "noseWingHalfM": 0.25,
+     "noseWingSideSlope": 3.5,
+     "noseChip": [
+      2.0,
+      0.0,
+      0.0
+     ],
+     "lipBow": [
+      0.12,
+      0.5
+     ],
+     "lipHalfM": 0.35,
+     "lipLine": [
+      [
+       "mouthZ",
+       -0.075,
+       0.0
+      ],
+      [
+       "mouthZ",
+       -0.066,
+       0.06
+      ],
+      [
+       "mouthZ",
+       -0.048,
+       0.125
+      ],
+      [
+       "mouthZ",
+       -0.026,
+       0.155
+      ],
+      [
+       "mouthZ",
+       -0.009,
+       0.13
+      ],
+      [
+       "mouthZ",
+       0,
+       0.08
+      ],
+      [
+       "mouthZ",
+       0.009,
+       0.115
+      ],
+      [
+       "mouthZ",
+       0.024,
+       0.14
+      ],
+      [
+       "mouthZ",
+       0.044,
+       0.115
+      ],
+      [
+       "mouthZ",
+       0.06,
+       0.06
+      ],
+      [
+       "mouthZ",
+       0.07,
+       0.0
+      ]
+     ],
+     "cheekFold": [
+      0.035,
+      0.07,
+      0.05,
+      -0.03,
+      0.04,
+      0.14
+     ],
+     "blockHalfWidth": [
+      [
+       0,
+       0.64
+      ],
+      [
+       0.08,
+       0.76
+      ],
+      [
+       0.2,
+       0.9
+      ],
+      [
+       0.35,
+       0.99
+      ],
+      [
+       0.5,
+       1.022
+      ],
+      [
+       0.7,
+       1.015
+      ],
+      [
+       0.85,
+       0.985
+      ],
+      [
+       1,
+       0.92
+      ]
+     ],
+     "cornerPowerFront": 2.6,
+     "chipZ": [
+      0.36,
+      0.93
+     ],
+     "cornerPowerBack": 3.0,
+     "faceDepth": [
+      [
+       0,
+       0.32
+      ],
+      [
+       0.1,
+       0.37
+      ],
+      [
+       0.3,
+       0.42
+      ],
+      [
+       0.5,
+       0.43
+      ],
+      [
+       0.72,
+       0.43
+      ],
+      [
+       1,
+       0.4
+      ]
+     ]
+    }
+   ],
+   "note": "Starting number. The fallen heads, take 17 (Dec 6, 2026, 5:18 AM MT; the lead's note n3040 of Dec 5, 2026, point 3: first what is furthest from the approved picture; the lead's note n2620 of Dec 4, 2026, point 1: a fallen head is the same carving as a standing one, lying). What each fallen head has of its own over the common numbers of fallenCarve, each by its own name in this file: the head left of the walker's way, then the head right of it; variants.py writes them into the head's data after fallenCarve and says their names in the head's record (carveOwn). The left head has none. The right head bears the flat disc and the fringe, and takes what its standing twin, the near right head, has of its own in variantDiscCarve, the values the same: the fringe's bars cut flat (fringe), the nose a ridge with two wings and a round tip (noseBall, noseWingOutM, noseSideSlope, noseBridgeHalfM, noseWingHalfM, noseWingSideSlope, noseChip, noseBreak), the fuller lips and the fold from wing to mouth (lipBow, lipHalfM, lipLine, cheekFold), the block narrower toward its foot (blockHalfWidth, cornerPowerFront) and no spall by the seed under the nose (chipZ). It keeps from fallenCarve what a head seen from afar needs: the deep sockets, the lids, the brow's shade, the wide deep cut between the lips and the nose's tip further out. The first number of flatDisc and of fringe is set after this by fallenFlatDiscEach and fallenFringeEach, as before. Not the twin's disc (written 6:00 AM MT, Dec 6, 2026): with the twin's flatDisc and gridMarginM a scratch bake's stone came out 2.28 m wide and 2.85 m long against the 1.69 and 2.44 of the fallen head's own measures, and its furthest point to the front was the disc's rim, not the nose: fallen.test.ts was red by it, rightly; the unit's approved picture has the fallen head's ribbed band about as wide as the head. So the disc stays as fallenCarve has it. One value is not the twin's (written 6:04 AM MT, Dec 6, 2026): the fourth number of noseBall, how far the round tip stands out, 0.38 here (the twin: 0.42), as far as fallenCarve's noseTipOutM: with 0.42 the tip of a scratch bake stood 0.990 m before the middle of the stone, 0.024 m past what fitToleranceM allows the fallen head's own depth, and fallen.test.ts was red by it. Since take 28 (Dec 6, 2026, 5:55 PM MT; the lead's note n3045 of Dec 5, 2026, point 1) the right head's fringe is no longer the twin's in six numbers, for the 19 rods fallenFringeEach gives it: the longest and the shortest rod 0.34 and 0.3 of the head's height (the twin: 0.36 and 0.24), so that the row ends nearly even; the radius 0.041 m (the twin: 0.06), which is the twin's by 12 over 18, so that 19 rods stand as near to one another as 13 did; the inset -0.04 m (the twin: -0.02), so that a rod stands out of the skin by nearly its whole thickness and throws a shade between itself and the next; one length to a rod (the twin: 6), so that a rod is one straight bar from the band to its end and no longer bends over the brow; and over the nose a rod keeps 0.8 of its length (the twin: 0.5). The unit's approved picture has that head's rods thin, straight, of nearly one length and side by side; with the twin's numbers ours read as about nine thick bent fingers. STATED by eye from two scratch bakes, each drawn by the page at the film tier from the picture's camera and held beside the picture, unmarked. The twin's six numbers (0.36, 0.24, 0.06, -0.02, 6, 0.5) and one bake of that head take it back. Since take 29 (Dec 6, 2026, 7:11 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture) the sentence above that the left head has none no longer holds: the left head bears four numbers of its own. Seen from above its block is round, not square (cornerPowerFront and cornerPowerBack 2.5 where the standing head has 7.5 and 8.5), and it narrows toward its foot and its crown (blockHalfWidth from 0.72 at the foot over 1.022 at half its height to 0.84 at the crown, where the standing head has 0.92, 1.022 and 0.92): the unit's approved picture has that head as a rounded head lying in a net of roots, ours was a flat-sided block with a box's corner at its chin. STATED by eye from four scratch bakes, each drawn by the page at the film tier from the picture's camera and held beside the picture, unmarked. On the rounder block the roots' ways moved, and two lines came to lie 0.055 m inside the outer corner of the upper eye (MEASURED by the scratch bake's own lines): so what the roots leave open over the face is wider on this head, 62 degrees either side of the face's middle (rootsOpen; the other heads -40 to 46, the sample head -48 to 46); with it and with the cord of fallenRootsOwn moved, the bake has no line over an eye, the nose or the mouth. It reads against the lead's note n2620 of Dec 4, 2026, point 1 (a fallen head is the same carving as a standing one, lying): the face's carving is the standing head's still, the block under it is not; the unit's approved picture is taken for this head alone, and it is named among the asks. An empty entry for the left head, the cord of fallenRootsOwn as before and one bake of that head take it back. Since take 30 (Dec 6, 2026, 8:02 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture) the right head's block is round seen from above too and narrower and shallower toward its chin: cornerPowerFront 2.6 (4.5 before on this head) and cornerPowerBack 3.0, a number of its own for the first time (the standing head's 8.5 before), blockHalfWidth from 0.64 at the foot over 0.76 and 0.9 to 0.99 at 0.35 of the height (0.74, 0.86, 0.96 and 1.01 before; from half the height up as before, since the flat disc stands there), and faceDepth, a number of its own for the first time, 0.32 at the foot and 0.37 at a tenth of the height (the standing head's 0.36 and 0.39): from the camera of the unit's approved picture that head lay with a box's corner at its chin and a flat cheek where the picture's jaw is rounded and comes to a point at the lips. STATED by eye from two scratch bakes, each drawn by the page at the film tier from the picture's camera and held beside the picture, unmarked. The face's carving, the rods and the disc stay as they were. Leaving these four names out of the second entry takes it back."
   },
   "fallenFringeBand": {
    "v": {"breakShare": 0.35, "bandChips": [5, 0.95, -0.004, 0.03, 0.05, 0.11]},
@@ -2339,8 +2774,8 @@
    "note": "Starting number. The upright heads of the causeway, Dec 5, 2026, 2:58 PM MT (the lead's note n3040, point 3: first what is furthest from the approved picture). An upright other head that bears a fringe (variantFringeEach: the near right head) keeps its fringe, as a fallen head does by fallenFringeBand, and by the same two numbers: the band's break and the bites out of the band's lower edge are cut after the fringe is laid (form.py) and scooped that head's forehead bare, stubs of rods left over the eyes (MEASURED by one rough bake laid nowhere, seen grey from the front of its file by code beside the file as it stood; the sheet T-H has about thirteen rods across the brow). breakShare: the share of the break's size, after variantBandBreakSizeEach, that such a head keeps. bandChips: its own six numbers in the place of bandChips. Read by variants.py, which writes the break's size and the count of bites into the head's record (bandBreakM, bandBites). An upright head without a fringe keeps the break and the bites of its own chance stream."
   },
   "variantDiscCarve": {
-   "v": {"gridMarginM": 0.5, "flatDisc": [0, 0.81, 1.333, 1.333, 0.105, 2.2, 3, 0.06, 0.1, 1.15, 0.7], "fringe": [0, 0.78, 0.33, 0.24, 0.052, 0.004, 0.03, 6, 71, 0.012, 0.08, 0.3, 0.6], "noseBreak": [-0.03, 0.12, 0.0, -0.45, -0.8, -0.35, 0.007, 0.03, 0.2], "mossHigh": [1.2, 0.7, 0.65], "mossInHollow": 0.25},
-   "note": "Starting number. The upright head that bears the flat disc and the fringe, Dec 5, 2026, 3:49 PM MT (the lead's note n3043 of Dec 5, 2026, ask 2, way (a): the disc wider and taller than the layout's box, by one scratch bake first, said by code how far the disc and the rods stand out of the box; the box and the solids of world/layout.json stay unchanged). The numbers that head has in the place of the sample head's, each by its own name in this file: variants.py writes them into its data and says their names in its record, as fallenCarve does for a fallen head; every other head keeps its own. STATED by eye from the sheet T-H and from the unit's approved picture, each held beside the frame, unmarked, not measured on them by code: there the disc is a round slab about 1.28 times as wide as the face and about 0.31 of the head's height, of bare dark stone with white lichen, three bold ribs round the lower part of its rim; about thirteen thick rods hang close together from under it over brow and eyes, short over the nose and long at the sides; ours was as wide as the head, its rods faint and its brow heavy with moss. So: flatDisc with a half width and half depth of 1.333 of the box's, an outline nearer a circle (power 2.2), grooves 0.06 m deep and 0.10 m wide, and two numbers more, its top at 1.15 of the height and the grooves kept to the lower 0.7 of the rim; fringe with rods 0.052 m thick that hang 0.36 to 0.15 of the height under the band's lower edge and stand nearly clear of the skin, and two numbers more, by which a rod within 0.3 of the half width of the middle keeps 0.45 of its length (the nose stays seen); gridMarginM 0.5, so that the field holds the wider disc; mossHigh and mossInHollow less, so that the disc and the brow are stone and not moss. MEASURED by code on the scratch bake at the rough tier (out/work, laid nowhere), against the layout's box of this head: the stone stands out of it 0.274 m left, 0.384 m right, 0.172 m in front, 0.471 m behind and 0.423 m above (the head's lean is in the file); the lowest point that passes the box by more than fitToleranceM lies 1.982 m over the head's foot; under the band's lower edge the rods end 0.074 m inside the box's front face. Dec 5, 2026, 7:22 PM MT (the lead's note n3040, point 3, first what is furthest from the approved picture, and n3045, point 1): held beside the unit's approved picture, unmarked, the rods of ours hung ragged, some to the tip of the nose and some stubs, and its nose was a broken lump, where the picture's rods end close to one line over the eyes and its nose is whole and strong. So the rods now end 0.33 to 0.24 of the height under the band's lower edge (0.36 to 0.15 before), a rod at the very middle keeps 0.6 of its length (0.45 before), and this head has a noseBreak of its own whose third number, how deep behind the tip, is 0.0: form.py cuts no break then, the other numbers are the sample head's. STATED by eye on one scratch bake at the tier rough, laid nowhere, seen grey from the front of its file by code beside the file as it stood."
+   "v": {"gridMarginM": 0.5, "flatDisc": [0, 0.81, 1.333, 1.333, 0.105, 2.2, 3, 0.06, 0.1, 1.15, 0.7], "fringe": [0, 0.93, 0.36, 0.24, 0.06, -0.02, 0.015, 6, 71, 0.003, 0.1, 0.55, 0.5, 1], "noseBreak": [-0.03, 0.12, 0.0, -0.45, -0.8, -0.35, 0.007, 0.03, 0.2], "mossHigh": [1.2, 0.7, 0.65], "mossInHollow": 0.25, "noseTipOutM": 0.36, "noseBall": [0.26, 0.22, 0.1, 0.42, 0.5], "noseWingOutM": 0.25, "lipBow": [0.12, 0.5], "mouthCutM": [0.05, 0.1], "mouthCutWidthM": 0.035, "noseSideSlope": 2.6, "noseBridgeHalfM": [0.08, 0.15], "noseWingHalfM": 0.25, "noseWingSideSlope": 3.5, "noseChip": [2.0, 0.0, 0.0], "lipHalfM": 0.35, "lipLine": [["mouthZ", -0.075, 0.0], ["mouthZ", -0.066, 0.06], ["mouthZ", -0.048, 0.125], ["mouthZ", -0.026, 0.155], ["mouthZ", -0.009, 0.13], ["mouthZ", 0, 0.08], ["mouthZ", 0.009, 0.115], ["mouthZ", 0.024, 0.14], ["mouthZ", 0.044, 0.115], ["mouthZ", 0.06, 0.06], ["mouthZ", 0.07, 0.0]], "cheekFold": [0.035, 0.07, 0.05, -0.03, 0.04, 0.14], "blockHalfWidth": [[0, 0.74], [0.08, 0.86], [0.2, 0.96], [0.35, 1.01], [0.5, 1.022], [0.7, 1.015], [0.85, 0.985], [1, 0.92]], "cornerPowerFront": 4.5, "chipZ": [0.36, 0.93]},
+   "note": "Starting number. The upright head that bears the flat disc and the fringe, Dec 5, 2026, 3:49 PM MT (the lead's note n3043 of Dec 5, 2026, ask 2, way (a): the disc wider and taller than the layout's box, by one scratch bake first, said by code how far the disc and the rods stand out of the box; the box and the solids of world/layout.json stay unchanged). The numbers that head has in the place of the sample head's, each by its own name in this file: variants.py writes them into its data and says their names in its record, as fallenCarve does for a fallen head; every other head keeps its own. STATED by eye from the sheet T-H and from the unit's approved picture, each held beside the frame, unmarked, not measured on them by code: there the disc is a round slab about 1.28 times as wide as the face and about 0.31 of the head's height, of bare dark stone with white lichen, three bold ribs round the lower part of its rim; about thirteen thick rods hang close together from under it over brow and eyes, short over the nose and long at the sides; ours was as wide as the head, its rods faint and its brow heavy with moss. So: flatDisc with a half width and half depth of 1.333 of the box's, an outline nearer a circle (power 2.2), grooves 0.06 m deep and 0.10 m wide, and two numbers more, its top at 1.15 of the height and the grooves kept to the lower 0.7 of the rim; fringe with rods 0.052 m thick that hang 0.36 to 0.15 of the height under the band's lower edge and stand nearly clear of the skin, and two numbers more, by which a rod within 0.3 of the half width of the middle keeps 0.45 of its length (the nose stays seen); gridMarginM 0.5, so that the field holds the wider disc; mossHigh and mossInHollow less, so that the disc and the brow are stone and not moss. MEASURED by code on the scratch bake at the rough tier (out/work, laid nowhere), against the layout's box of this head: the stone stands out of it 0.274 m left, 0.384 m right, 0.172 m in front, 0.471 m behind and 0.423 m above (the head's lean is in the file); the lowest point that passes the box by more than fitToleranceM lies 1.982 m over the head's foot; under the band's lower edge the rods end 0.074 m inside the box's front face. Dec 5, 2026, 7:22 PM MT (the lead's note n3040, point 3, first what is furthest from the approved picture, and n3045, point 1): held beside the unit's approved picture, unmarked, the rods of ours hung ragged, some to the tip of the nose and some stubs, and its nose was a broken lump, where the picture's rods end close to one line over the eyes and its nose is whole and strong. So the rods now end 0.33 to 0.24 of the height under the band's lower edge (0.36 to 0.15 before), a rod at the very middle keeps 0.6 of its length (0.45 before), and this head has a noseBreak of its own whose third number, how deep behind the tip, is 0.0: form.py cuts no break then, the other numbers are the sample head's. STATED by eye on one scratch bake at the tier rough, laid nowhere, seen grey from the front of its file by code beside the file as it stood. Dec 6, 2026, 2:52 AM MT (the lead's note n3045, point 1: the worst fault I can see in my part beside its approved picture): held beside the sheet T-H and the unit's approved picture, unmarked, the thirteen rods of 0.052 m lay half in the skin 0.117 m apart and closed to one ragged sheet with round ends, the rods of the middle lay down the bridge of the nose so that no nose read, and the mouth was a thin slit; the pictures have bars cut flat at their ends, each alone with a dark gap beside it, short over a large whole nose, and a mouth whose line reads from afar. So: fifteen rods (variantFringeEach) of 0.046 m across 0.9 of the half width (0.116 m apart, a gap of 0.024 m), their middles on the skin and not in it, stepping back 0.015 m at most where the skin falls away, joined to the stone within 0.004 m, ending 0.30 to 0.26 of the height under the band's lower edge (nearer one line), a rod within 0.55 of the half width of the middle shortened to 0.45 of its length at the very middle, and a fourteenth number, 1: each rod ends flat (form.py). The nose larger: noseTipOutM 0.36 (the sample head's 0.275), noseBall standing 0.42 m out and a little wider and taller, noseWingOutM 0.25. The mouth: lipBow [0.16, 0.25] (a wider, shallower dip in the upper lip), mouthCutM [0.07, 0.085] and mouthCutWidthM 0.05 (a deeper, wider cut between the lips). STATED by eye on three scratch bakes laid nowhere (one at the tier rough, two at film), seen grey from the front and from three quarters beside the sheet, and on one still of the page at the film tier from the camera of the unit's approved picture. MEASURED by code on the scratch file at film against the layout's box: under the band's lower edge the stone's front stands 0.033 m before the box's front face (0.037 m inside it before), within fitToleranceM; the disc and the sides as before; the stone holds 64,612 points, under stonePointsUnder. Dec 6, 2026, 3:47 AM MT (the lead's note n3045, point 1, again the worst fault of my part beside its approved picture): held grey beside the sheet T-H, unmarked, the nose was a broad low pyramid near 0.9 m wide at its foot with a plane cut across one lower corner, the lips two flat bars with a hard slot between them and a spall by the seed in the middle of the upper one, and the block square to its foot; the sheet has a narrow ridge of a nose with a round whole tip and two plain wings, full lips whose upper one dips in the middle, a fold from wing to mouth's corner, and a face that rounds into cheek and jaw and narrows toward the chin. So this head has, in the place of the sample head's: noseSideSlope 2.6 (1.25), noseBridgeHalfM [0.08, 0.15], noseWingHalfM 0.25 (0.31) and noseWingSideSlope 3.5 (3.0): a ridge with wings, no pyramid; noseChip [2.0, 0.0, 0.0]: the plane stands before the whole nose and cuts nothing; lipHalfM 0.35 (0.385) and a lipLine of its own, rounder and fuller (0.155 m before the face at most, from 0.075 of the height under the cut to 0.07 over it); lipBow [0.12, 0.5]; mouthCutM [0.05, 0.1] and mouthCutWidthM 0.035 (a narrower cut, deeper at the corners); cheekFold twice as deep and wider (0.04 and 0.14 m); blockHalfWidth narrower toward the foot (0.74 of the box's half width at the foot, 0.96 at a fifth of the height) and cornerPowerFront 4.5 (7.5): the face rounder before the axis; chipZ [0.36, 0.93]: no spall under the nose's base, so none on the lips or the chin; and the rods' longest 0.36 of the height (0.3), since the sheet's hang lower beside the nose. STATED by eye on three scratch bakes laid nowhere (two at the tier rough, one at film), seen grey from the front and from three quarters beside the sheet, and on one still of the page at the film tier from the camera of the unit's approved picture. MEASURED by code on the scratch file at film against the layout's box: under the band's lower edge the stone's front stands at most 0.083 m before the box's front face (0.033 m before), within fitToleranceM; the disc and the sides as before; the stone holds 64,842 points, under stonePointsUnder. Take 20 (Dec 6, 2026): the rods thicker and proud, so that they touch as on the sheet and in the unit's approved picture: reach 0.93 of half the width (0.9), the shortest 0.24 of the height (0.26), radius 0.06 m (0.046), the middle 0.02 m before the skin (0.0), the join 0.003 m (0.004), a rod at the very middle keeps 0.5 of its length (0.45); STATED by eye on one scratch bake at the tier rough, seen grey from the front and from three quarters beside the sheet. The fallen head right of the way follows its twin (fallenCarveEach)."
   },
   "fallenTurnStepDeg": {
    "v": 5,
@@ -2581,9 +3016,11 @@
   "plant": "fern",
   "plantNote": "kit/02-SUBJECT.md, Materials, Plants and fungus: Fern; look_builder draws it (config/look.json, surfaces.byName.fern).",
   "paving": "causeway-paving",
-  "pavingNote": "kit/02-SUBJECT.md, Materials, Stone: Causeway paving; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone floors of the causeway that have a built form: the steps, the paved way, the wings of the heads' platform (stone.py).",
+  "pavingNote": "kit/02-SUBJECT.md, Materials, Stone: Causeway paving; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone floors of the causeway that have a built form: the paved way and the wings of the heads' platform (stone.py); the steps wore it until the take of Dec 6, 2026, and wear `riser` since.",
   "kerb": "mossy-kerb-stone",
-  "kerbNote": "kit/02-SUBJECT.md, Materials, Stone: Mossy kerb stone; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone walls of the causeway that have a built form: the kerbs and the flight's side walls (stone.py)."
+  "kerbNote": "kit/02-SUBJECT.md, Materials, Stone: Mossy kerb stone; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone walls of the causeway that have a built form: the kerbs (stone.py); the flight's side walls wore it until the take of Dec 6, 2026, and wear `riser` since.",
+  "riser": "causeway-riser-stone",
+  "riserNote": "The build's own name, with a row of its own under config/look.json, surfaces.byName, which look_builder draws: the stone of the risers and side walls of the causeway's flight, dark and wet with water running over it (S04), so that the deck's paving stays pale beside it (the lead's note n2620 of Dec 4, 2026, point 3, as that row's own note has it, and n2680, point 4). Worn since the take of Dec 6, 2026, by the steps and by the flight's side walls: the numbers' stoneRowEach and stoneAgainstM say which things, and variants.py hands the row to a thing's data as its `stone`. A step is one mesh, so its tread wears the row with its riser: the steps of S04 are dark and wet on their treads too."
  },
  "configNote": "Which thing of world/layout.json the head stands for, the model's file, the side of its maps at each tier and the triangles of the lighter tiers are the config's (units.causeway.build.sampleHead, since Dec 3, 2026, 4:00 PM MT, on the lead's word of 3:50 PM MT); the bake reads them there, and this file no longer repeats them. keptTriangles and rootTriangles below are the heaviest tier's.",
  "attributes": {

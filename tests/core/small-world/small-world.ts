@@ -134,8 +134,10 @@ export const WAITS_WORD = 'waits';
  * A rig that moves by itself, as the tests have one: a box on the floor that turns with the tick, handed in by a
  * drawing of its own, as a creature's folder hands in its rig. It has no part in the state: the tick alone moves it.
  */
-export function smallRig(unit: string, carried: string | null = null, waits = false, stands = false): FolderDrawing<Standing | undefined> {
+export function smallRig(unit: string, carried: string | null = null, waits = false, stands = false, holds = false): FolderDrawing<Standing | undefined> {
   return {
+    // With `holds` the rig knows the contract's `heldUp`: its part held up is a place of the tests' own, its box then 2 m in front of that place and its light over it.
+    ...(holds ? { heldUp: () => HELD_AT } : {}),
     // With `stands` the rig knows the contract's `stand`: its part on a walker who stands at a place is that place, and its box is then 2 m in front of him, its light over him.
     ...(stands ? { stand: (_part: Standing | undefined, _world: World, standing: Standing) => standing } : {}),
     // With `waits` the rig says its one part is not on the walker: it waits in the world, as a tool on its post does.
@@ -160,6 +162,15 @@ export const CARRIED_AT: Vec3 = [-0.7, 1.3, -2.5];
 export const carriedOn = (standing: Standing): Vec3 => [standing.x, 1 + Math.abs(standing.yawDeg) / 360, standing.z];
 /** The word of the address by which the small rig knows the contract's `stand`, as the hands' folder does. */
 export const STANDS_WORD = 'stands';
+/** The word of the address by which the small rig knows the contract's `heldUp`, as the hands' folder does: its part held up into the walker's own view. */
+export const HOLDS_WORD = 'holds';
+/** The small rig's part held up: the tests' own numbers, away from where the state and a place have it. */
+export const HELD_AT: Standing = { x: 0.5, z: 0.25, yawDeg: 20 };
+/**
+ * The word of the address by which a test names the view that is the small rig's own, as the build names the unit
+ * of each view beside no picture, and tells the seam that the rig's folder is that unit's: `<view>`.
+ */
+export const OWN_VIEW = 'ownView';
 /** Where the rig's box is on a walker who stands at a place: 2 m in front of him, at the height it has at its own place. */
 export const rigBefore = (standing: Standing): Vec3 => [standing.x - 2 * Math.sin((standing.yawDeg * Math.PI) / 180), SMALL_RIG.at[1], standing.z - 2 * Math.cos((standing.yawDeg * Math.PI) / 180)];
 /** Where the rig's light is by the part of such a walker: over him, a metre higher than `carriedOn` has it, so that the place tells which way it was asked. */
