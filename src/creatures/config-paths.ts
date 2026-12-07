@@ -95,4 +95,6 @@ export const configPaths: readonly string[] = [
   'creatures.alligator.build.giveWayM',
   'creatures.alligator.build.giveWaySinkMps',
   'creatures.alligator.build.giveWayStaySeconds',
+  // The row of the small fish, found by its name in the list of the small creatures (./fish.ts, fishRow).
+  'creatures.small',
 ];
