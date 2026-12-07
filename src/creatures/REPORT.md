@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:19 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:23 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:23 AM MT, Dec 7: my four green alone on the tip with the spider's twenty-fifth take (`ab049209`) (the four have not run on this commit)
+
+- Green by my four #28, run alone on `ab049209b72de058583ac26d9f834ace60cce376`, 11:56:35 PM, Dec 6, to 12:23:06 AM, Dec 7, MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.81s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1529.46s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entries 240 and 241, main's kit text and this one); the four have not run on it. `ab049209` holds the spider's twenty-fifth take (commit `94caafe9`: the fangs as thin crescents under lobes pale above and dark below, the body dark under), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the twenty-fourth take of `4c9ffca1`, green by my four #27.
+- The work disk stood at 1840 MB free after the four; the tests' page builds (1,373 MB in six folders, each made again by a test run) are cleared: 3,209 MB free.
+- Next (STATED): worst first beside S08, on the bake branch: the source of the pale fringe along the lobes' lower edge; the pale band at a raised leg's joint; the hairs at the outline as spikes and the thighs' as long hard needles; then the alligator's head beside T-F. The legs standing as straight poles is the pose, which waits for the lead's word.
+- This commit is report text alone; it does not move the performer's whole take.
 ## 12:19 AM MT, Dec 7: my four still running alone on `ab049209` (the spider's twenty-fifth take); nothing else changed (the four have not run on this commit)
 
 - My four #28 runs alone on `ab049209b72de058583ac26d9f834ace60cce376` since 11:56 PM MT, Dec 6 (MEASURED so far: tsc exit 0, build exit 0; the tests and the determinism line have not ended). Nothing runs beside it. Its ends come in the next entry.
