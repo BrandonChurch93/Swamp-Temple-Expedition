@@ -846,7 +846,8 @@
    "thumb01Note": "Hand take 30: how much of the wrinkles over a knuckle, and of their tone and their mark in the sheet, the thumb's two knuckles keep. In the shut hand the thumb is bent round the grip and the skin over its knuckles is drawn smooth; whole, the wrinkles read as a dark knot there."
   },
   "tendon": {
-   "height": 0.008,
+   "height": 0.011,
+   "take69Note": "Hand take 69 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): from the walker's eyes the back of the fist was one smooth mass between the wrist and the knuckles' ridge. The cords stand higher (height 0.008 to 0.011, a share of the hand's length) and run on nearer to the knuckles before they fade (fadeFrom01: index 0.55 to 0.72, middle 0.7 to 0.82, ring 0.5 to 0.68, little 0.4 to 0.55). In the skin's shape, not in the sheet. The build's starting numbers.",
    "wide": 0.019,
    "from": [
     0.0,
@@ -864,25 +865,25 @@
      "height01": 0.8,
      "wide01": 1.15,
      "bow": 0.006,
-     "fadeFrom01": 0.55
+     "fadeFrom01": 0.72
     },
     "middle": {
      "height01": 1.0,
      "wide01": 1.0,
      "bow": -0.004,
-     "fadeFrom01": 0.7
+     "fadeFrom01": 0.82
     },
     "ring": {
      "height01": 0.6,
      "wide01": 1.35,
      "bow": 0.007,
-     "fadeFrom01": 0.5
+     "fadeFrom01": 0.68
     },
     "little": {
      "height01": 0.35,
      "wide01": 1.6,
      "bow": -0.006,
-     "fadeFrom01": 0.4
+     "fadeFrom01": 0.55
     }
    }
   },
