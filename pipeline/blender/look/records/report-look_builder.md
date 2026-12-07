@@ -4,6 +4,14 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 11:36:55 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, sixty-fourth part: the four alone on the head with the second ripples; a cut of my memory, slip 143
+
+- A summary took the place of my history at about 11:33 PM MT. SLIP 143: four calls came before the reread of the saved brief (the draft of the next report written by a script and run twice, text alone; a note; lines of my own code on the room's soft light read). Nothing of the repo was changed, committed, pushed or sent by them. Then the reread came whole (lines 1 to 62 and the whole tail of the saved brief, with the lead's mails of 10:07 and 10:12 PM MT); lines 63 to 3034 are held by summary alone. The slip is mine: it came as the ones before it, a summary's next step run first.
+- THE FOUR run alone on `8bdebea0` (the head with `water.roomRippleSecond`, the steeper slope, the hall's broad beam, the gate's roots in their bark and their side light) since about 11:33 PM MT: `npx tsc --noEmit -p .` 0, `npm run build` 0, `npm run determinism` 0 at 11:35 PM MT; `npm test` runs. Beside them text and git alone. This part is text alone; the four do not run on it.
+- MEASURED by git at 11:33 PM MT: `main` at `eaba28c2` differs from `738bb2d4` in no file of `config/look.json`, `src/world/` or `tests/world/`; 297 first-parent commits of `agent/look` are not on it.
+- READ (text): the room's own soft light is one light for the whole inside, by place through `inside.bounceTimesByArea` and `inside.bounceTintByArea`. The hall's roof and walls stand near black beside S07 (the top third 42 | 79 of 255, rough): the next step there, after the report.
+- NEXT: the four's end; film of the hall (roots.test, spider.test) and the flooded room; the report of 12:55 AM MT.
+
 ## Written at 11:32:01 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, sixty-third part: the flooded room's water, a second pattern of ripples (note n3047, line 3); the rough of the hall's broad beam; a cut of my memory, slip 142
 
 - A summary took the place of my history at about 11:24 PM MT. SLIP 142: five calls came before the reread of the saved brief (the new case written and my own tests run; the new number set and the scratch tree made ready; the broken copies run; a note written and a chain of four rough stills at flooded.test started; a listing and the headings of my last report read). Nothing was committed, pushed or sent by them. Then the reread, whole tail, 11:26:56 to 11:27:40 PM MT; lines 63 to 3034 of the brief are held by summary alone.
