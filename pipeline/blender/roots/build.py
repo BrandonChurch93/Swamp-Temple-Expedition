@@ -19,6 +19,8 @@ CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json'), encoding='ut
 LAY = json.load(open(os.path.join(ROOT, CFG['world']['layout']['path']), encoding='utf8'))
 INV = json.load(open(os.path.join(ROOT, CFG['world']['inventory']['path']), encoding='utf8'))
 SH = json.load(open(flag('shapes') or os.path.join(HERE, 'shapes.json'), encoding='utf8'))
+if flag('lips') == 'layout' and 'torrents' in SH:   # the escape's take 26 (Dec 7, 2026): the torrents' water as the shapes have it, at the lips the layout names (the keys of torrents.atTheLayoutsLips laid over the torrents' own), and no great stone: the set for the main line until the lead's addendum (the deputy's notes n3063 and n3069); without the flag the bytes as before
+    SH['torrents'] = {**SH['torrents'], **SH['torrents']['atTheLayoutsLips']}; SH.pop('greatStone', None)
 SEED = CFG['seed']
 LOOK_FILE = json.load(open(os.path.join(ROOT, CFG['look']['file']), encoding='utf8'))   # read for the working look alone: the moss colour the look lays on the page
 AREA = [a for a in LAY['areas'] if a.get('unit') == UNIT][0]
