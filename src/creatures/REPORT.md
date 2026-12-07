@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:28 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:46 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:46 AM MT, Dec 7: my four still run alone on `6af9019d`; nothing else runs beside them (the four have not run on this commit)
+
+- The four on `6af9019d7682c234501d97739bb0ad90787238fa` (started 7:21 AM MT): tsc and the build have ended with exit 0; the tests run. Their printed ends come in the next entry.
+- The report for 8:55 AM MT is drafted in scratch beside them (text alone); it names slips 221 and 222.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 7:28 AM MT, Dec 7: slip 222 said; my four run alone on `6af9019d` (the spider's twenty-eighth take with main's batch 83) (the four have not run on this commit)
 
 - Slip 222 (mine; after a cut of my memory, after 7:22 AM MT): before the reread that my brief puts first I read the asks of my report branch's `report.md` and a scratch script by code, wrote the draft of the 8:55 AM report and of this entry in scratch, ran the words' gate on them, started the wait beside the four and polled it once. No picture viewed, no push, no commit, no mail, no lay, no bake, nothing that moves the performer's whole take. The reread was then done whole (ended 7:28 AM MT), beside the running four, as text reads alone. The draft of the report was written from the notes I carried over the cut: each of its numbers is read again from my state file and the lay's own text before it goes out.
