@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: the deputy (below); may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
 - Open step: batches: 79 to 82 on `main` (`9c95ea21`); the tools' seven page tests green, run alone (5:25 AM MT, Dec 7); batch 83 awaited from `tools_builder`, with asks 6, 8 and M in it.
-- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Owed: the other report frames, newest first, their faults to the builders.
+- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Owed: the last five report frames; the reports of 6:55 AM MT.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -937,7 +937,7 @@ A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that
 
 - Closed, each by a second way, cause UNKNOWN (the notice: "This agent's turn failed: Response blocked by safety filter"): `engine_builder`, Dec 2, 2026, 9:03 PM MT (whole at `a7b09b4`); `walk_builder`, Dec 3, about 3:04 AM MT (`dea1e95f`) and 5:32 PM MT (`78de4bd`).
 - Dec 4, 2026, 1:43 AM MT: `walk_builder`. The same notice, seven minutes into note n2250 (the plan for the hull's lift at E15); nothing built; cause UNKNOWN. That step is stopped for it; no second way taken yet.
-- Dec 4, 2026, 2:31 PM MT: `scenes_far_builder`. The same notice, six minutes after its mail that named its next step: the ray and the three carved heads on the flooded room's back wall; cause UNKNOWN. That step is stopped for it; no second way taken yet.
+- Dec 4, 2026, 2:31 PM MT: `scenes_far_builder`. The same notice, six minutes after its mail that named its next step: the ray and the three carved heads on the flooded room's back wall; cause UNKNOWN. Stopped for it; the second way: `walk_builder` carves the heads (n3050).
 
 ## Probe results
 
@@ -2624,6 +2624,7 @@ none
 - Dec 7, 2026, 5:15 AM MT: `npm run judged`: the Judged list written anew. Ten report frames opened by the deputy, none marked. A status package for the lead: `out/work/share/s0530/`.
 - Dec 7, 2026, 5:25 AM MT: compaction, the four-hundred-and-forty-third; picture check pass, 26 of 26 (5:25 AM). Read 5:25 AM by the deputy, after a read-only wait on a test log. No new notice told.
 - Dec 7, 2026, 5:26 AM MT: batch 82 `5b016081` merged 5:18 AM, `9c95ea21`: tsc 0, build 0; the tools' seven page tests green alone by 5:25 AM. n3049 to ten builders: one fault each; asks 6, 8, M yes.
+- Dec 7, 2026, 5:29 AM MT: n3050 to seven builders: a second fault each from thirteen more frames, none marked. The lead's call: `walk_builder` carves the flooded room's back wall's three heads, the second way; asks 8 to 10 yes.
 
 ## From planning (Dec 1, 2026)
 
