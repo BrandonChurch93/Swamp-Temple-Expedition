@@ -92,6 +92,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
     if rng.random() < of.get('brokenShare01', ST['brokenShare01']):   # a broken edge: two corners that share it, knocked off deep
         k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * ST['brokenM']
     lean = [rng.uniform(-1, 1) * lean_m for _ in range(3)]   # a face that is not true: it leans in over its length
+    # `toneFine` in a row's `of` (take 47 of the side room; optional): that kind of stone's own share of the fine mottle in the place of `stone.tone.fine`: on a floor whose cells are wider than the mottle's scale the mottle fell on single corners and stood in the page as flat patches of tone with straight edges
     TN = ST.get('tone'); T = [] if TN else None   # take 24 of the flooded room, take 28 of the side room: each stone has a tone of its own, from its place alone (no draw of the stone's own numbers is used for it), and is mottled over its faces
     if TN: TB = of.get('toneBlock', TN['block']); own = lerp(TB[0], TB[1], int(hashlib.sha256(f'{c[0]:.3f} {c[1]:.3f} {c[2]:.3f}'.encode()).hexdigest()[:8], 16) / 0xffffffff)   # `toneBlock` in a row's `of` (take 44 of the side room, S11): a kind of stone may have its own range of the stones' tones; without it the set's
     seen_faces = {(int(a_), int(g_)) for a_, g_ in seen}; NR = of.get('near'); PIT = {}   # a stone that the judged view's eye stands close to (the side room, take 27: S11's eye is half a metre from the passage's walls): finer cells, and a hewn, pitted skin, always inward
@@ -169,7 +170,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                 for j in td:
                     q = [0, 0, 0]; q[a] = sgn * h[a]; q[b] = i; q[d] = j
                     w = place(q); V.append(w); UV.append(((c[b] + i) / tile, (c[d] + j) / tile)); C.append(masks(q, w, a, sgn))
-                    if TN: T.append(own * (1.0 + TN['M'] * noise.noise(Vector((w[0] / TN['scaleM'], w[1] / TN['scaleM'], w[2] / TN['scaleM'] + 5.7))) + TN['fine'] * noise.noise(Vector((w[0] / TN['fineScaleM'] + 9.1, w[1] / TN['fineScaleM'], w[2] / TN['fineScaleM'])))))
+                    if TN: T.append(own * (1.0 + TN['M'] * noise.noise(Vector((w[0] / TN['scaleM'], w[1] / TN['scaleM'], w[2] / TN['scaleM'] + 5.7))) + of.get('toneFine', TN['fine']) * noise.noise(Vector((w[0] / TN['fineScaleM'] + 9.1, w[1] / TN['fineScaleM'], w[2] / TN['fineScaleM'])))))
                     if TN and of.get('streak'):   # `streak` in a row's `of` (take 32 of the flooded room, S09): dark runs down the wall, as where water has run over it for years: bands `wideM` wide and `longM` long, from the hall's place alone, that run on over the joints from stone to stone, darker by up to `by01`
                         SK = of['streak']; T[-1] *= 1.0 - SK['by01'] * max(0.0, min(1.0, (noise.noise(Vector((w[0] / SK['wideM'] + 3.3, w[1] / SK['longM'], w[2] / SK['wideM'] - 7.9))) - SK['from01']) / SK['edge01']))
                     if TN and close and NR.get('tone01'):   # `tone01` in a row's `of.near` (take 36 of the side room, S11): the hollows of the hewn, pitted skin are darker by the maker's tone too, by up to this share at the deepest, so that the skin is read in the page's flat light, where the look's blue mask alone darkens it by less than half
@@ -345,6 +346,10 @@ def build():
                 n = ST.get('roundSides', 32); r = round_r - ST['backM']; top = h2[1]; ring = [(s['centre'][0] + r * math.cos(2 * math.pi * k / n), top, s['centre'][2] - r * math.sin(2 * math.pi * k / n)) for k in range(n)]
                 if top > l2[1]: sh.add(ring + [(s['centre'][0], top, s['centre'][2])], [[k, (k + 1) % n, n] for k in range(n)], [(v[0], v[2]) for v in ring] + [(s['centre'][0], s['centre'][2])], [tuple(ST['behind']['masks'])] * (n + 1))
             elif all(h2[a] > l2[a] for a in range(3)): plain(sh, l2, h2, ST['behind']['masks'])       # what is seen between the blocks is the same stone, deep in its joints: shut, wet and bare
+            FT = ST.get('foot')   # `foot` (the side room, take 47; optional): under a solid whose name matches, a plain piece of the same stone, as wide and deep as the solid, from `topM` under its foot down to `downM` under it.
+            # Why: a wall's core stands backM inside its box and so does the floor's beside it; where a wall stands beside a floor's edge, not on it, the seam between the wall's lowest stones and the floor's edge was open
+            # to the empty ground behind, and an eye that looks down along the wall saw the page's background through it. It lies under the height of the floor's top and makes no way narrower.
+            if FT and re.search(FT['match'], s['name']) and abs(c_lo[1] - lo[1]) < 1e-9: plain(sh, [c_lo[0], c_lo[1] - FT['downM'], c_lo[2]], [c_hi[0], c_lo[1] - FT['topM'], c_hi[2]], ST['behind']['masks'])
         if s.get('turn_y_deg'):   # a solid the layout turns about its own upright is laid up square and then turned with all that lies in its joints
             sh.v[first_point:] = [turned(v, s['centre'], s['turn_y_deg']) for v in sh.v[first_point:]]
     return facts
