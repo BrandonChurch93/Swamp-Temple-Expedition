@@ -224,6 +224,11 @@ def jaw_hairs(sh, middle, half, row, bind, seed):
             long_m = H['longM'] * (1 - H['differ01'] * chance(seed, i, j, 1))
             guard = chance(seed, i, j, 3) < H.get('guardShare01', 0)
             if guard: long_m *= H['guardTimes']
+            if 'lowReach01' in H:
+                # The jaw's lowest point (S08: the jaws' hair runs down and ends in the dark where the fang hangs; no fringe stands out under a jaw): a
+                # bristle is no longer than lowReach01 of the straight way from its root to the jaw's lowest point, so that the hair grows shorter toward
+                # that point and stands off the jaw's round lower end no more (jaws.hair.lowReachNote).
+                long_m = min(long_m, H['lowReach01'] * (off + Vector((0, half[1], 0))).length)
             lean = math.radians((H.get('guardLeanDeg', H['leanDeg']) if guard else H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(seed, i, j, 2)))
             uv = strip_uv(row, (b / TWO_PI) % 1, i / n)
             sh.out = out
