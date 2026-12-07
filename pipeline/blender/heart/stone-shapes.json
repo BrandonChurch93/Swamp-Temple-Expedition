@@ -584,26 +584,36 @@
     "match": "^Stepping slabs",
     "thin": 1,
     "away": -1,
+    "courseM": [
+     1.2,
+     1.3
+    ],
+    "blockM": [
+     0.7,
+     1.15
+    ],
     "of": {
      "sliverM": 0.01,
      "proudM": [
-      0.0,
+      -0.025,
       0.0
      ],
-     "crackShare01": 0.0,
-     "leanM": 0.0,
+     "crackShare01": 0.34,
+     "leanM": 0.012,
      "edgeM": [
-      0.006,
+      0.008,
       0.014
      ],
-     "acrossM": [
-      0.5,
-      0.7
+     "jointM": [
+      0.05,
+      0.14
      ],
-     "blockM": [
-      0.7,
-      1.0
-     ]
+     "chipShare01": 0.6,
+     "chipM": 0.14,
+     "brokenShare01": 0.7,
+     "brokenM": 0.32,
+     "wearM": 0.012,
+     "take43Note": "The heart's take 43 (written 12:26 AM MT, Dec 7, 2026, before its bake; the lead's note n3047 of Dec 6, 2026, line 5: 'The paving is flat squares; S12 has broken, tilted slabs, leaf litter and a puddle.'). SEEN by the builder in the frame of take 41 beside S12: before the altar the stepping slabs lie as a ruled patch of small flat whole squares; S12 has three or four large slabs there, each tilted its own way, with broken corners and edges and wide dark joints. READ in pipeline/blender/roots/build.py: the ranges that cut a solid into stones are read from the rule itself (courseM, blockM), not from 'of'; the two ranges that stood in 'of' (acrossM, blockM) were read by nothing and are taken out. courseM 1.2 to 1.3: one row over the solid's 1.2 m; blockM 0.7 to 1.15: two to four slabs along its 2.6 m. Of these stones alone: jointM 0.05 to 0.14 (wide joints), proudM -0.025 to 0.0 (a slab may lie lower, never higher: the layout's top holds where he walks), leanM 0.012 (each top tilted), crackShare01 0.34, chipShare01 0.6 with chipM 0.14, brokenShare01 0.7 with brokenM 0.32 (corners and edges broken away), wearM 0.012. The stones stay inside the layout's box. The build's starting numbers; nothing here is judged."
     }
    },
    {
