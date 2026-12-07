@@ -63,6 +63,63 @@ if SOURCE.count(SETS) != 1: raise SystemExit('the hall\'s script does not hold t
 FUNCTIONS, BUILDS = SOURCE.split(SETS)
 G = {'__file__': os.path.join(HERE, 'stone.py'), '__name__': '__main__'}
 exec(compile(FUNCTIONS, HALL, 'exec'), G)
+
+# Take 20 (the deputy's note n3068 of Dec 7, 2026, 10:14 AM MT: "a few big dark blocks, each a different height
+# ... the ring carvings cut deep into single blocks"; written 10:26 AM MT beside a four, NOT RUN when written).
+# The hall's script cuts a wall into courses and each course into blocks by chance, and its rings run on over the
+# joints. Where a row of `stone.faces` holds `ringBlocks`, this file hands the hall's script the wall's joints
+# instead: the courses' joints stand at the shares of the wall's height that the row names (`rowsUp01`), and in
+# the course a ring's middle stands in, the two joints beside it stand at the ring's reach and a margin
+# (`marginM`) to each side, so that one block bears the whole ring; a joint that would fall inside that block is
+# left out, and one that would leave a stone shorter than `leastM` beside it too. A ring whose middle stands on
+# a course's joint belongs to the course over it: its upper half rises from that joint, as S06's arch does.
+# Done by laying a function of this file over the hall's `cuts`; not a line of the hall's file is changed. The
+# ranges the row would have had stay what they are (the hall's `wall`), so the other blocks are cut as before.
+class Joints(list):
+    """A range of the hall's (least, most), which also bears what `ringBlocks` asks of one wall and which way it is cut."""
+    def __init__(self, between, ask, way): super().__init__(between); self.ask = ask; self.way = way
+
+HALL_CUTS = G['cuts']
+
+def cuts_about_rings(a0, a1, between, rng, first=None):
+    """The hall's joints along a length, or, for a wall with `ringBlocks`, those that leave each ring on one block."""
+    if not isinstance(between, Joints): return HALL_CUTS(a0, a1, between, rng, first)
+    A = between.ask
+    if between.way == 'up':
+        A['rows'] = [a0] + [a0 + u * (a1 - a0) for u in A['rowsUp01']] + [a1]; A['row'] = 0
+        if any(A['rows'][i + 1] <= A['rows'][i] for i in range(len(A['rows']) - 1)): raise SystemExit('ringBlocks.rowsUp01: the shares do not rise from 0 to 1')
+        return A['rows']
+    if A.get('rows') is None or A['row'] >= len(A['rows']) - 1: raise SystemExit('ringBlocks: a course\'s blocks were asked for before the wall\'s courses, or for more courses than the wall has')
+    lo, hi = A['rows'][A['row']], A['rows'][A['row'] + 1]; A['row'] += 1
+    at = HALL_CUTS(a0, a1, between, rng, first)
+    half = A['reachM'] + A['marginM']
+    spans = sorted((max(a0, c[1] - half), min(a1, c[1] + half)) for c in A['centres'] if lo - 1e-6 <= c[0] < hi - 1e-6)
+    spans = [s for k, s in enumerate(spans) if k == 0 or s != spans[k - 1]]
+    for k in range(len(spans) - 1):
+        if spans[k + 1][0] < spans[k][1]: raise SystemExit(f'ringBlocks: two rings of one course stand nearer than their blocks are long, at {spans[k]} and {spans[k + 1]}')
+    ends = sorted({v for s in spans for v in s if a0 + 1e-6 < v < a1 - 1e-6})
+    free = [p for p in at[1:-1] if not any(s[0] - 1e-6 <= p <= s[1] + 1e-6 for s in spans)]
+    out = [a0]
+    for p in sorted(free + ends):
+        if p in ends:
+            while len(out) > 1 and p - out[-1] < A['leastM'] and out[-1] not in ends: out.pop()
+            out.append(p)
+        elif p - out[-1] >= A['leastM']: out.append(p)
+    while len(out) > 1 and a1 - out[-1] < A['leastM'] and out[-1] not in ends: out.pop()
+    A['made'] = A.get('made', 0) + len(spans)
+    return out + [a1]
+
+for ROW in G['ST'].get('faces', ()):
+    ASK = ROW.get('ringBlocks'); RINGS = ROW.get('of', {}).get('rings', {})
+    if not ASK: continue
+    if 'centres' not in RINGS: raise SystemExit(f"{ROW['match']}: `ringBlocks` without rings that name their places (`of.rings.at`)")
+    ALONG = 2 - RINGS['axis']
+    ASK = {**ASK, 'reachM': RINGS['rings'] * RINGS['pitchM'], 'centres': [(c[1], c[ALONG]) for c in RINGS['centres']], 'rows': None, 'row': 0}
+    ROW['courseM'] = Joints(ROW.get('courseM', G['ST']['wall']['courseM']), ASK, 'up')
+    ROW['blockM'] = Joints(ROW.get('blockM', G['ST']['wall']['blockM']), ASK, 'along')
+    print('RING BLOCKS', ROW['match'], 'courses at', [round(u, 4) for u in ASK['rowsUp01']], 'of the height; a ring\'s block', round(2 * (ASK['reachM'] + ASK['marginM']), 3), 'm long')
+G['cuts'] = cuts_about_rings
+
 if 'holeRoots' in G['SH']:
     hall_hole_roots = G['build_hole_roots']
     def hole_roots_folded():

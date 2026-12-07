@@ -91,9 +91,10 @@
     2.3
    ],
    "jointM": [
-    0.008,
-    0.022
+    0.015,
+    0.035
    ],
+   "take20Note": "Take 20 (the deputy's note n3068 of Dec 7, 2026, 10:14 AM MT: 'Ours are small, even, pale blue-grey bricks with a gloss; `S06`'s are a few big dark blocks, each a different height, rough, wet, with moss in the joints and down the faces, and the ring carvings cut deep into single blocks'; written 10:27 AM MT beside a four, NOT RUN when written). The small even bricks are the net the look draws over these walls (config/look.json, surfaces.coursesByName, `log-run-wall-stone`: 0.6 m by 1.05 m), named to the look in the report with its numbers. Of this file: the joints between the blocks wider, 0.015 to 0.035 m (take 8 to 19: 0.008 to 0.022), and a block stands back from the wall's face by up to 0.10 m (0.07 before), so that the great blocks read as blocks under that net; the worn edge stays as take 8 set it (rounder, the blocks read as cushions). The courses and the rings' blocks: `faces`, `ringBlocks` (facesTake20Note).",
    "wearM": 0.035,
    "edgeM": [
     0.014,
@@ -101,7 +102,7 @@
    ],
    "take8Note": "Take 8: the tools' batch 52 brought the look's shafts of light into the log run, and in that light take 6's blocks read as cushions: edges round over 0.03 to 0.085 m and joints up to 0.035 m wide. S06's blocks have flat faces, tight joints and broken, not rounded, edges. So: edgeM 0.014 to 0.04 (0.03 to 0.085), jointM 0.008 to 0.022 (0.012 to 0.035), wearM 0.035 (0.045). The blocks still stand back and forward of one another (proudM) and half of their corners are chipped.",
    "proudM": [
-    -0.07,
+    -0.10,
     0.03
    ],
    "take6Note": "Take 6 (the lead's note n3045: the worst fault of my part beside its approved picture; mine by my own word is the log run's walls beside S06: plain flat slabs with no worn edges that read). S06's blocks are rough hewn: their faces bulge and hollow, their edges are worn round and knocked off, no two stand flush. For the walls alone: wearM (how far a face bulges and hollows; the unit's stone has 0.02), edgeM (how wide an edge is worn round; 0.015 to 0.045), proudM (how far a block stands before or behind its neighbours; -0.04 to 0.02), jointM a little wider (was 0.01 to 0.03). For all the unit's stone: chipM 0.07 to 0.1, chipShare01 0.3 to 0.5 (more corners knocked off, deeper). No solid moves: the wall's box is the layout's. Working numbers, by eye beside S06.",
@@ -142,45 +143,48 @@
   "faces": [
    {
     "match": "^Left wall$",
+    "ringBlocks": { "rowsUp01": [0.10, 0.39, 0.70], "marginM": 0.05, "leastM": 0.45 },
     "of": {
      "material": "Log run wall stone",
      "rings": {
       "rings": 5,
       "pitchM": 0.085,
-      "deepM": 0.03,
+      "deepM": 0.045,
       "cellM": 0.021,
       "moss01": 1.0,
       "at": [
-       { "along01": 0.14, "up01": 0.6 },
-       { "along01": 0.32, "up01": 0.33 },
-       { "along01": 0.57, "up01": 0.6 },
-       { "along01": 0.72, "up01": 0.389 },
-       { "along01": 0.72, "up01": 0.256 }
+       { "along01": 0.14, "up01": 0.545 },
+       { "along01": 0.32, "up01": 0.245 },
+       { "along01": 0.57, "up01": 0.545 },
+       { "along01": 0.72, "up01": 0.39 },
+       { "along01": 0.72, "up01": 0.245 }
       ]
      }
     }
    },
    {
     "match": "^Right wall$",
+    "ringBlocks": { "rowsUp01": [0.10, 0.39, 0.70], "marginM": 0.05, "leastM": 0.45 },
     "of": {
      "material": "Log run wall stone",
      "rings": {
       "rings": 5,
       "pitchM": 0.085,
-      "deepM": 0.03,
+      "deepM": 0.045,
       "cellM": 0.021,
       "moss01": 1.0,
       "at": [
-       { "along01": 0.2, "up01": 0.35 },
-       { "along01": 0.4, "up01": 0.6 },
-       { "along01": 0.63, "up01": 0.33 },
-       { "along01": 0.733, "up01": 0.389 },
-       { "along01": 0.733, "up01": 0.256 }
+       { "along01": 0.2, "up01": 0.245 },
+       { "along01": 0.4, "up01": 0.545 },
+       { "along01": 0.63, "up01": 0.245 },
+       { "along01": 0.733, "up01": 0.39 },
+       { "along01": 0.733, "up01": 0.245 }
       ]
      }
     }
    }
   ],
+  "facesTake20Note": "Take 20 (the deputy's note n3068 of Dec 7, 2026, 10:14 AM MT: 'the ring carvings cut deep into single blocks'; written 10:27 AM MT beside a four, NOT RUN when written). `ringBlocks` (read by pipeline/blender/logrun/stone.py, which lays its own function over the hall's `cuts`; the hall's file is not changed): each wall is 3.2 m high (world/layout.json) and is laid in four courses whose joints stand at 0.10, 0.39 and 0.70 of its height, so 0.32, 0.928, 0.992 and 0.96 m high (takes 18 and 19: three or four courses by chance of 0.7 to 1.15 m, the rings running on over their joints). A low ring stands in the middle of the second course (up01 0.245, 0.784 m over the floor; before 0.256, 0.33 and 0.35), a high one in the middle of the third (up01 0.545, 1.744 m; before 0.6), and the upper of each wall's pair stands on the joint between the two (up01 0.39; before 0.389), so that its upper half rises from the joint as S06's arch does. In its course each ring has a block of its own, 0.95 m long (the ring's 0.85 m and 0.05 m to each side); no stone beside it is shorter than 0.45 m. The rings are cut 0.045 m deep (take 18 and 19: 0.03, after the deputy's 'cut shallow into the face' of 7:06 AM MT; the two lines read against each other, the newest holds, both are named in the report; 0.06 read as dark blots in take 15's frame). Places along the walls, count and pitch stay.",
   "facesTake18Note": "Take 18 (the deputy's note of Dec 7, 2026, 7:06 AM MT, with its correction: '`S06` has great uneven blocks, matt, wet and mossy, with the carved rings cut shallow into the face'; written 7:24 AM MT beside a four, NOT RUN when written): the rings are cut 0.03 m deep on both walls (takes 13 to 17: 0.06 and 0.05; take 12: 0.08; take 2: 0.024, which my own notes of takes 3 and 12 called faint: they read against the deputy's line, the newest holds, both are named in the report). Their places, count and pitch stay as measured in take 15. The even rows and the bump that are drawn over the walls are the look's (surfaces.coursesByName of config/look.json), not shapes of this file. Numbers only.",
   "facesTake15Note": "Take 15 (the lead's note n3045: the worst fault of the part beside its approved picture; written Dec 6, 2026, 5:55 AM MT, beside a four, NOT RUN when written). Measured first, by code through the layout's camera of S06 (out/work/near/scratch/rings_in_frame.py): take 14's pair on the right wall stands in the frame at 0.764 to 0.833 of its width, 0.156 to 0.451 of its height (the upper) and 0.768 to 0.839, 0.465 to 0.762 (the lower), each 0.65 m across. Seen beside S06 in an unmarked pair of that piece of both: S06's lower figure is a full set of rings at about 0.75 to 0.86 of the width and 0.45 to 0.77 of the height, so as high in the frame as ours and wider; its upper figure is an arch, the upper half of a larger set, that sits on the lower one and ends flat at a joint of the blocks; each has five wide rounded ridges that read from the walk's first point. Ours read as thin faint ribs. So, on both walls: the grooves 0.085 m apart (0.065 before), five rings, so 0.85 m across (the inventory's row says 0.6 to 1.0), cut 0.06 m deep (0.05 before); and the upper of each wall's pair stands lower, at the lower one's upper edge (up01 0.389, 1.245 m over the floor; before 0.47, 1.504 m), as S06's arch sits on its ring. The script carves each block about the nearest of the wall's points, so a block between the two bears one of them alone and the other ends at that block's joint, as S06's arch ends. The other six sets stand where they stood and are as much wider. Numbers only: no line of a script changes.",
   "facesNote": "Take 2 (the lead's note n2990, point 4b): S06's walls carry ripple rings cut over their blocks, about a third of the wall's height across, one high and one low by turns, green in the grooves. Each wall of the log run is faced by name for that alone: `of.rings` gives the rings and, in `at`, where each set stands on the wall's face as shares of the wall's own length and height (`along01` from the end of the lesser z, `up01` from its foot). stone.py reads the wall's box from world/layout.json and writes the points (`centres`), the wall's thin way (`axis`) and the side of it that looks into the hall (`sgn`) for the hall of roots' script: no place of the layout is copied here. Take 1 named no face.",
