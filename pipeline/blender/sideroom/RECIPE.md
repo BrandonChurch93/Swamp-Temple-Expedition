@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 1,532 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 95,636 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 95,486 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 40's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 41's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -555,3 +555,17 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take any of it back: set the numbers as take 39 had them and remove `hand.bendDeg`; the code then draws as take 39 did.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 5 files new, 20 the same bytes (MEASURED): the skeleton, the passage's two walls and the two jambs. The bake also gave other bytes for `cell-back-wall.glb` with no change of shape (1 tangent of 19,418 differs by 0.0001, no other number; MEASURED); that file stays as take 39 had it. 25 files. The full set 295,480 triangles and 15,213,936 bytes, the smaller set 38,249 triangles and 2,327,276 bytes.
+
+## Take 41 (Dec 6, 2026, 6:39 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `aaabf01b`; the same command as take 1.
+- On the lead's note n3047 of Dec 6, 2026, lines 2 and 3, and on the gap line of take 40's still beside S11 as it stands above; by toned working looks in the modelling program from S11's eye, whole and narrowed to the skeleton, to his trunk, to his skull and to his legs, beside the same cut of S11, unmarked (rounds a to e). From round b on a second look of the skull stood beside the first, with its lamp over the skull and no shadow, as the page lights him.
+- Found by holding the page's still of take 40 near at the skull, beside the same cut of S11, and not named in take 40's gap line above: both sockets and the nose hole held pale blue-white streaked smears in their lower half, where S11's are dark. In the working looks of takes 33 to 40 the hollows stood dark: their lamp stood at the eye. Cause, by the look with its lamp over the skull: whatever in a hollow looks up gives back the lamp's glance, however dark its tone; the hollow was a dent of the skull's one skin, and such a dent cannot undercut its lower rim. Three trials each left the pale slab under the lamp from above and are not in the code: a wider dark over the wall (round b), a steeper wall (round c), a leaning floor (round d).
+- Line 2, `deep sockets, a nose hole`: `skull.pockets`, a new optional key read by the bake's code: `eye` {`inM` 0.03, `downM` 0.055}, `nose` {`inM` 0.025, `downM` 0.03}. The skin is cut open along each hollow's outline, the points next to the cut are set onto the outline so that it runs smooth, and from every stretch of the outline a dark face runs to one point `inM` behind the hole and `downM` under it by the skull's own up. Every face seen through the hole looks down or to the side. `skull.eye01` 0.25 (take 40: 0.5), `skull.nose01` 0.25 (0.4): now only how far the rim turns in at the hole's edge. Without the key the skull is drawn as take 40 drew it. Round e: the three holes stand dark under both lamps, with a sharp rim.
+- Line 2, `the ribs are a flat ladder`: `body.cage.ribs.fall` 1.7, a new optional key (the power of a rib's fall on its way round from the breastbone; without it 1, a straight fall as before), `ribs.droopM` 0.1 (take 40: 0.07): each rib an arch. `ribs.blade` [0.55, 1.25] and `cage.breastBlade` [1.6, 0.45], new optional keys: a rib is `ribs.M` times 0.55 thick from the cage's inside to its outside and times 1.25 tall along the trunk; the breastbone `breastM` times 1.6 wide and times 0.45 thick. Without them round rods as before.
+- Line 3, the hat: `dressing.hat.at01` [0.67, 1.0, 0.611] (take 40: 0.786 along the bedroll): 0.16 m nearer his right hand. Its form (the crown, the curled brim) is not touched in this take.
+- Not touched in this take and still open, the lead's line 1 (the cloth): the fronts read as stiff boards and the sleeves and trouser legs as thick lumps in the working looks of this take as in take 40's still.
+- Passed over, not mine: `mossed` (the look's moss colour, ask 7); his size in the frame (the layout's and the camera's, ask 2).
+- To take any of it back: remove `skull.pockets`, `ribs.fall`, `ribs.blade` and `cage.breastBlade` and set `eye01`, `nose01`, `droopM` and the hat's `at01` as take 40 had them; the code then draws as take 40 did.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 2 files new (the skeleton and the bedroll, which holds the hat), 23 the same bytes (MEASURED; four stone files whose bake differed from take 40's by tangents alone keep take 40's bytes). 25 files. The full set 295,330 triangles and 15,215,436 bytes, the smaller set 38,253 triangles and 2,327,900 bytes.

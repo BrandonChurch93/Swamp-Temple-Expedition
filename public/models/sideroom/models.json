@@ -12,7 +12,7 @@
    ],
    "triangles": 2500,
    "bytes": 99344,
-   "sha256": "00d398ffa7b1b074710df87fe6b1a275932b3d97ece756409af0877136cd6faf"
+   "sha256": "98b38ca792e7369dac7e910b9118bc172216035d80ba7bd208103c849d309993"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 95636,
-   "bytes": 5452184,
-   "sha256": "4ef38a4051f0ae75626a643f4eff33755f9671b13641650e0a4669846e42d2d5"
+   "triangles": 95486,
+   "bytes": 5453684,
+   "sha256": "b4217d2ee35f047172d209131a8ba81e0ac71ecec7a4d952c7f2dae5a9889458"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 295480,
+ "triangles": 295330,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -321,6 +321,7 @@
      96
     ],
     "radiusM": 0.082,
+    "pockets": 3,
     "teeth": 24
    },
    "skeletonFace": {
