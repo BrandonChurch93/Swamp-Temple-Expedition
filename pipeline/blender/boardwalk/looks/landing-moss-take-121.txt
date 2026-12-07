@@ -1,0 +1,66 @@
+Take 121 of the boardwalk's bake: the landing's hanging moss, thickened where the landing's own picture sees it
+Written Dec 6, 2026, 9:12 PM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture.
+
+TWO LINES OF THE LEAD'S NOTES, BOTH NAMED (as in take 119's words)
+- n2260, point 1 (the boardwalk's moss): "narrower, thinner strands, hung where a limb is seen. The look picture's
+  fine pale strands decide."
+- n2490, point 3 (the crossing's limbs): "moss tresses on the limbs, as the crossing's picture hangs them".
+My reading, as before: each picture decides for the trunks of its own unit. No tress is added where no limb is seen:
+a thickened tress and its twins hang from the place the bake hung the tress from.
+
+WHY
+In the frame of landing.test (the layout's camera of the landing's picture S01) on my head b34ff3a9, beside S01,
+unmarked: what moss there is reads as a few thin strands (take 118's words say the same: "the picture has grey wisps
+of moss high on its far trunks at the left; ours has little moss to be seen there").
+
+MEASURED before the take (the step itself, on the seven laid trunk files of b34ff3a9, through the layout's camera of
+S01): 221 tresses have a point in the frame: 129 of the 280 of landing-trunk-far-right.glb (0.023 to 0.291 m wide at
+the top, middle 0.08; 0.86 to 2.80 m long), 91 of the 299 of landing-trunk-left.glb (0.024 to 0.271 m wide, middle
+0.071; 0.74 to 2.86 m long), 1 of the 498 of landing-trunk-right-near.glb. The moss of the other four trunks has no
+point in the frame. None of the 221 stands in the frame of boardwalk.look.
+
+WHAT (thicken_moss.py and thickenMoss in shapes.json; no bpy; no sheet is made or changed, no solid moves, none is
+added; build.py is not changed)
+- thickenMoss.views names landing.test beside crossing.test.
+- thicken_moss.py: a named view thickens the moss of its own unit's files alone: the files that are rows of the
+  table of the view's unit (the config's units.<unit>.build.models, read in the tree named). Before, every named
+  view was read for every file, and the one view named was the crossing's.
+- The numbers are take 119's, unchanged: widenTo 2.2; twins 3; twinTurnDeg 20 to 160; twinLength 0.55 to 0.95;
+  twinWide 0.6 to 1.1; twinSplayM 0.05 to 0.3; leftAsItIsBeforeKinds ["statue"].
+
+RUN (Dec 6, 2026, MT, clock; MEASURED, the step's own lines)
+- A trial first, 9:05 PM, by a scratch wrapper of the step with the one view landing.test and no kinds left as they
+  are: 129, 91 and 1 tresses thickened. Laid as a trial, seen (below).
+- Then the step as it now stands, 9:11 PM, on the bake's seven trunk files of the landing (a bake of this branch
+  without take 120's key, whose files are the laid ones byte for byte): four files come out byte for byte as they
+  lie and are not laid; three change:
+  landing-trunk-far-right.glb: 129 thickened; the file 20,016 -> 23,112 triangles, 1,329,980 -> 1,565,280 bytes.
+  landing-trunk-left.glb: 83 thickened, 8 left as they are before the solid "Near left head (wrapped in roots)" of
+    the layout (the rule of take 119; that head stands far behind the landing and is not seen in this frame: said,
+    not mended: 8 thin tresses); the file 21,540 -> 23,532 triangles, 1,425,176 -> 1,576,568 bytes.
+  landing-trunk-right-near.glb: 1 thickened; the file 24,702 -> 24,726 triangles, 1,658,892 -> 1,660,716 bytes.
+  notRead 0 in each.
+- The crossing's file as before: the step as it now stands, run on crossing-trunk-behind-the-platform-left.glb as it
+  lay before take 119 (read from git, the parent of 6397b85a), writes the laid file byte for byte; on
+  crossing-trunk-crossing-right-1.glb it writes the file as it lies.
+- The walker's way (my scratch measure of the three new files against the way of every area of the layout): no
+  point of their moss lower than 2.2 m over the way lies within 0.6 m of it in plan.
+- Tresses 280 -> 667 (far right), 299 -> 548 (left), 498 -> 501 (right near); wide at the top, middle, 0.08 ->
+  0.175 m and 0.071 -> 0.157 m; none hangs lower than before (0.849, 0.155 and 0.692 m, before and now). sha256
+  c4bf7ecf..., 1fbfb3a9..., 7afae0a0... (whole in ASSETS.md of the branch they are laid on).
+
+LAID, SEEN (Dec 6, 2026, 9:15 PM MT, clock)
+The three files laid on my tree over b34ff3a9 (each with the triangles and bytes of its row of
+public/models/boardwalk/landing.models.json), `npm run parts` 0. Seen in landing.test, frames at the film tier,
+unmarked: the frame before beside the new one, and the new one beside S01.
+- Feathery beards of moss now hang from the high limb at the frame's upper right, in the bright fog, where thin
+  strands hung before: nearer the picture's wisps of grey moss high on its trunks. The trial with all 91 of the left
+  trunk and the step with 83 read alike.
+- Still differs from S01: the picture's moss hangs high at the left, on far trunks; ours has no limb with moss in
+  the frame's left half, and none is added where no limb is seen (n2260, point 1). Ours are straight strips; the
+  picture's are feathery. The picture's light is warm and low; ours is pale and cold (the look's).
+- Also seen, before and after alike: flat pale hard-edged pieces in the fog at the frame's upper right (not this
+  take's; looked into next).
+Kept, to be judged by the lead's eye; nothing here is called finished. Out again by one commit on the branch it is
+laid on (the three files and their rows as they were).
+UNKNOWN: how the beards read from the walker's other places at the landing; the rule judges the one camera.

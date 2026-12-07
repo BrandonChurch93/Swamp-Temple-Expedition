@@ -28,6 +28,11 @@ world/layout.json is changed. The draws come from a generator seeded with the co
 two runs write the same bytes. The numbers stand in shapes.json beside this file (thickenMoss). No bpy: binary glTF
 by hand.
 
+Take 121 (Dec 6, 2026; the landing's moss beside the landing's picture): a named view thickens the moss of its own
+unit's files alone, that is of the files that are rows of the table of the view's unit (the config's
+units.<unit>.build.models, read in the tree named). Before it every named view was read for every file; the one
+view named then was the crossing's, and the crossing's six files come out byte for byte as before.
+
   python3 pipeline/blender/boardwalk/thicken_moss.py <trunk.glb in> <trunk.glb out> [<tree whose config and layout are read>]
 """
 import json, math, os, random, struct, sys
@@ -108,7 +113,13 @@ def main(src, out, root):
         move += np.array(nd.get('translation', [0, 0, 0]), dtype=np.float64); k = parent.get(k)
     I = data[pr['indices']].reshape(-1, 3).astype(np.int64); P = data[pr['attributes']['POSITION']].astype(np.float64); count = len(P)
     of_point = pieces(I, count); of_tri = of_point[I[:, 0]]
-    cams = [(row['view'], camera(cfg, lay, row['view'])) for row in STEP['views']]
+    def of_its_unit(name):
+        """Whether the file is a row of the table of a view's unit: a view thickens the moss of its own unit's files alone (take 121)."""
+        table = json.load(open(os.path.join(root, cfg['units'][cfg['views'][name]['unit']]['build']['models']), encoding='utf8'))
+        return any(r['file'] == os.path.basename(src) for r in table['parts'])
+    rows_of_views = [row for row in STEP['views'] if of_its_unit(row['view'])]
+    assert rows_of_views, os.path.basename(src) + ' is a file of no unit whose view the table names'
+    cams = [(row['view'], camera(cfg, lay, row['view'])) for row in rows_of_views]
     also = [(name, camera(cfg, lay, name)) for name in STEP.get('judgedAlsoIn', [])]
     kinds = STEP.get('leftAsItIsBeforeKinds', []); shields = [(cam, boxes(lay, kinds, cam)) for _, cam in cams] if kinds else []; before = {}
     rng = np.random.default_rng(random.Random(f"{cfg['seed']}:boardwalk:thicken-moss:{os.path.basename(src)}").getrandbits(32))
@@ -189,7 +200,7 @@ def main(src, out, root):
     for name, rows in also_seen.items():
         also_out[name] = {'thickenedInItsFrame': len(rows), 'across': [r3(min(q[0] for q in rows)), r3(max(q[1] for q in rows))] if rows else None,
                           'down': [r3(min(q[2] for q in rows)), r3(max(q[3] for q in rows))] if rows else None, 'nearestM': round(min(q[4] for q in rows), 1) if rows else None}
-    print('THICKEN', json.dumps({'file': os.path.basename(src), 'views': STEP['views'], 'widenTo': widen, 'twins': twins, 'twinTurnDeg': STEP['twinTurnDeg'], 'twinLength': STEP['twinLength'],
+    print('THICKEN', json.dumps({'file': os.path.basename(src), 'views': rows_of_views, 'widenTo': widen, 'twins': twins, 'twinTurnDeg': STEP['twinTurnDeg'], 'twinLength': STEP['twinLength'],
                                  'twinWide': STEP['twinWide'], 'twinSplayM': STEP['twinSplayM'], 'seed': cfg['seed'], 'tressesOfTheFile': all_tresses, 'inFrameByView': by_view,
                                  'thickened': done, 'leftAsItIsBeforeKinds': kinds, 'leftAsItIsBefore': before, 'notRead': not_read, 'tressesNow': all_tresses + done * twins, 'mossTrianglesBefore': int(len(I)), 'mossTrianglesNow': int(len(I2)),
                                  'mossPoints': points, 'trianglesOfTheFile': whole, 'bytes': total, 'wideAtTopBeforeM': three(wide_before),
