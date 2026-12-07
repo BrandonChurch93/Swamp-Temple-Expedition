@@ -395,6 +395,15 @@ export function setBackPresets(world: World): { name: string; row: SetBackRow }[
   return out;
 }
 
+/**
+ * The presets that start the world in a state of the table by that state's own id (types.ts, StateRow.enters): the
+ * name is the id, and the walker stands at the stop the row names. They are no set-backs: nothing puts the walker
+ * back to them, and the list of the set-backs' presets does not hold them.
+ */
+export function enterPresets(world: World): { name: string; row: StateRow }[] {
+  return allStates(world.table).filter((row) => row.enters !== undefined).map((row) => ({ name: row.id, row }));
+}
+
 /** The table's walker who first stands in one of these states: along the outline, or by the shortest row of acts off it. */
 function tableWhere(world: World, seed: number, wanted: (state: StateRow) => boolean): Walker | null {
   const t = world.table;
@@ -424,12 +433,15 @@ function tableWhere(world: World, seed: number, wanted: (state: StateRow) => boo
 }
 
 /**
- * The state of the table at a preset: the start; the walker as he first stands in the preset's unit; or, at the
- * preset of a set-back point, as he first stands in the state that set-back puts him back to.
+ * The state of the table at a preset: the start; the walker as he first stands in the preset's unit; at the
+ * preset of a set-back point, as he first stands in the state that set-back puts him back to; or, at the preset
+ * of a state that a preset enters by its own id (enterPresets), as he first stands in that state.
  */
 export function tableAt(world: World, seed: number, preset: string): Walker {
   const back = setBackPresets(world).find((x) => x.name === preset);
   if (back) return tableWhere(world, seed, (row) => row.id === back.row.to) ?? startWalk(world.table, seed).walker;
+  const own = indexOf(world).states.get(preset);
+  if (own?.enters) return tableWhere(world, seed, (row) => row.id === own.id) ?? startWalk(world.table, seed).walker;
   const unit = preset.split('.')[0];
   if (!Object.hasOwn(world.sources.config.units, unit)) return startWalk(world.table, seed).walker;
   return tableWhere(world, seed, (row) => row.unit === unit) ?? startWalk(world.table, seed).walker;
@@ -627,10 +639,17 @@ function goingOut(world: World, state: WorldState, moving: readonly { moving: Mo
   return null;
 }
 
+/** The stop of the unit's path a preset's walker stands at: the one its own state is entered at, where the preset is such a state's id and made it; else the stop of the state it made. */
+function stopAt(world: World, preset: string, at: string): number | undefined {
+  const states = indexOf(world).states;
+  const own = states.get(preset);
+  return own?.enters && own.id === at ? own.enters.stop : states.get(at)?.stop;
+}
+
 function rigAt(world: World, preset: string, at: string): WalkerPart['rig'] {
   const back = setBackPresets(world).find((x) => x.name === preset);
   // The stop of the state the preset makes; presetPlace holds it to the preset's own unit.
-  const stop = indexOf(world).states.get(at)?.stop;
+  const stop = stopAt(world, preset, at);
   const { p, yawDeg } = back ? { p: back.row.point, yawDeg: facesOf(world, back.row, 0) } : presetPlace(world.sources, preset, stop);
   return { p: [p[0], floorAt(world.ground, p[0], p[2]) ?? p[1], p[2]], yawDeg };
 }
@@ -667,7 +686,7 @@ export function makeState(world: World, seed: number, preset: string): WorldStat
   // The ride (rideIn): where a moving floor lies at the start of the line his place's solid comes in along, the
   // solid is there and not yet at his place, and he is made on it there; it carries him in. Where none lies there
   // (a system that lays the solid at the line's end, or none), he is made at his place as before.
-  const ride = setBackPresets(world).some((x) => x.name === preset) ? null : rideIn(world.sources, preset, indexOf(world).states.get(table.at)?.stop);
+  const ride = setBackPresets(world).some((x) => x.name === preset) ? null : rideIn(world.sources, preset, stopAt(world, preset, table.at));
   const rides = ride ? lifts(ride.from[0], ride.from[2]) : null;
   const top = ride && rides !== null ? rides : lifts(rig.p[0], rig.p[2]);
   const at: Vec3 | null = ride && rides !== null ? [ride.from[0], rides, ride.from[2]] : top !== null && top !== rig.p[1] ? [rig.p[0], top, rig.p[2]] : null;

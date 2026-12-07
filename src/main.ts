@@ -14,6 +14,22 @@ function fail(text: string): never {
   throw new Error(text);
 }
 
+/** Words for the visitor that name no fault: they stand in the notice until `null` takes them away. A fault's words are never taken away. */
+let told: string | null = null;
+function tell(text: string | null): void {
+  const notice = document.getElementById('notice');
+  if (!notice) return;
+  if (text !== null) {
+    told = text;
+    notice.hidden = false;
+    notice.textContent = text;
+  } else if (told !== null && notice.textContent === told) {
+    told = null;
+    notice.hidden = true;
+    notice.textContent = '';
+  }
+}
+
 async function start(): Promise<void> {
   const config = strict(page.config);
   for (const w of page.warnings) console.warn(`config: ${w.code}: ${w.message}`);
@@ -23,6 +39,7 @@ async function start(): Promise<void> {
     page,
     build,
     fail,
+    tell,
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
     loadStandIn: async (seed) => {
       const { createTestScene, TESTSCENE_DIAGNOSTICS } = await import('./testscene/index.ts');

@@ -1,0 +1,53 @@
+# The escape: recipes of what is made by script
+
+The scripts themselves import `bpy` and live only on the bake branch (`agent/scenes-far-bake`), which is never merged into `main`. This file says how each made file of the escape comes to be.
+
+## The stone of the escape (take 1, Dec 4, 2026, 3:22 PM MT)
+
+- Script `pipeline/blender/escape/stone.py` with `pipeline/blender/escape/stone-shapes.json` on the branch `agent/scenes-far-bake` at `987df671`; it runs the hall of roots' script (`pipeline/blender/roots/build.py`) as the unit `escape` with the escape's shapes file. Run: `blender -b --python pipeline/blender/escape/stone.py -- --out <folder>`; it writes one file a thing and a `models.json`, and the same under `rough/`.
+- It reads `world/layout.json` and `config/showcase.json` by code and no picture. 1 solid, 1 block (the script's own count): the block that falls from the roof of the hall of roots, one stone with every face made.
+- The escape has no floor of its own in the layout; the shapes file names the unit whose floor the stone's masks are counted from (`floorOfUnit`), and the hall's script reads that floor from the layout.
+- The files lie under `public/models/escape/made/` and are read by `src/scenes/escape/made.ts` through `units.escape.build.stone`.
+- Not made yet: the wave, the rising water, the swamp over the temple.
+
+## The flat boat (take 1, Dec 4, 2026, 3:35 PM MT)
+
+- The same script and shapes file on the branch `agent/scenes-far-bake` at `dcb90899`: the shapes' `boards` name the flat boat's boards, and the hall's script lays them (`build_boards`): each board one worn box, set in the boat's box of the layout by shares of it; the deck's top is the height the layout's path has the walker stand at inside the boat's plan. 26 boards (the script's own count).
+- The same run writes the falling block and the boat; the block's file is the same bytes as in take 1 of the stone.
+- Not made yet: the rake of the boat's ends, a pole, rope, nails.
+
+## Torrents through the side walls of the hall, a first pass (Dec 5, 2026, 7:33 AM MT)
+
+- The shapes (`torrents` of `pipeline/blender/escape/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_torrents`), on `agent/scenes-far-bake` at `49dcd0b9`. Run as above; the block and the boat come out the same bytes, and the gate's, the heart's and the hall's files too (the function runs only where the shapes hold the key).
+- One file, `torrents-through-the-side-walls-of-the-hall.glb`: 2 torrents, each one sheet round across, wider and thicker the farther it has fallen, with streaks along its flow, 20 thin jets beside them and 28 low rough domes of foam at their feet; 6,800 triangles. Each leaves its wall between the heights `torrents.fromYM` gives over the hall's floor, through the hole the layout has in the wall where `each` names one and at `atZ` where it names none, at `outMps`, and falls by `gravityMps2` to the floor; no point of it comes nearer the middle of the hall than `wayClearM`.
+- Surfaces: `bracket-fungus` (the water, wet mask full) and `pale-fungus` (the foam), which `main` holds; `torrents.material` and `torrents.foamMaterial` are the two lines to change when the look has `torrent-water`. The page draws the file as dressing from the escape's first state on; its row reads stand-in until the lead has looked.
+
+## The torrents, a second pass (Dec 5, 2026, 8:09 AM MT)
+
+- The shapes (`torrents.rag` and `torrents.spray` of `pipeline/blender/escape/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_torrents`), on `agent/scenes-far-bake` at `0cf0b549`. Run as above; the block and the boat come out the same bytes.
+- `rag`: each sheet's two edges are torn in and out by up to `edgeM` at the floor, in tongues along its fall; its face is broken into lumps up to `lumpM` deep at the floor. `spray`: `offTheSheet` drops thrown off each sheet and `atTheFoot` drops thrown up where it lands, each caught somewhere on its flight, each a small solid on the foam's surface; 920 drops in the file; none comes nearer the middle of the hall than `wayClearM`. 14,160 triangles.
+- Surfaces and row as in the first pass.
+
+## The look's rows laid on the made files (Dec 5, 2026, 9:13 AM MT)
+
+- The torrents wear the look's `torrent-water` in every part (sheets, jets, foam and spray; they wore `bracket-fungus` and `pale-fungus`, stand-ins of main's look), and every point says by `_TINT` how far it is foam: 1 on the foam's domes and the drops, a share along a jet, and on a sheet at its lip, toward its foot, along its torn edges and on the crests of its streaks, in patches (`torrents.foamTint`). On `agent/scenes-far-bake` at `a752d402`; run as above. 1 files of each set change, their shapes the same point for point; the others come out the same bytes.
+
+## The torrents, take 5 (Dec 5, 2026, 10:02 AM MT)
+
+- Why: in the still at `escape.test` beside S13 under the look's `torrent-water`, seen by the builder, each sheet read as one smooth mound and the drops as few large pale diamonds, where S13 has streaked sheets and fine spray. The streaks are deeper and closer (`streakM` 0.12 to 0.2, `streaks` 7 to 9) on a finer net that can carry them (`alongSteps` 20 to 28, `acrossSteps` 16 to 36); the drops are thinner, longer along their fall and more (`spray.radiusM` 0.006-0.016 to 0.004-0.011, `longer` 1.8 to 3.5; 1,480 drops, 920 before). The nearest drop to the way stays 0.45 m off it, 0.25 m clear of the body. Data only (`torrents` of the shapes). On `agent/scenes-far-bake` at `53d57785`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The torrents, take 6, torn white water (Dec 5, 2026, 11:51 AM MT)
+
+- By the lead's note n3030 of 11:45 AM MT, point 4 (the torrents as torn white water, S13): each torrent's sheet is made as six ribbons in place of one body, one body at the lip, apart from each other, thinner and whiter the farther they fall, each on an arc of its own; 2,598 drops (1,480 before); the foam at the foot more, lower and wider (44 mounds, 28 before), so that it runs out over the floor. Nearest to the way 0.45 m as before. On `agent/scenes-far-bake` at `a211f80f`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The torrents, take 7, the drops as fine streaks (Dec 5, 2026, 12:01 PM MT)
+
+- Why: in the still of take 6 at escape.test beside S13 the drops read as large pale diamonds, where the picture has fine streaks of spray. A drop is thinner and far longer down its fall (6 to 14 cm long, 4 to 10 mm wide); the count, the ribbons and the foam as in take 6. On `agent/scenes-far-bake` at `787acdc3`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The torrents, take 8: torn into more ribbons, with twice the spray (Dec 5, 2026, 3:51 PM MT)
+
+- the lead's note n3043 of Dec 5, 2026, 3:31 PM MT (the look builder measures the right torrent at 180.8 against S13's 106.0 and names them smooth pale slopes where S13 has torn water with spray; the shapes are this builder's): each sheet is torn into ten ribbons (six before) that part sooner, lie on arcs farther apart, wander wider and grow narrower and thinner by the foot; the fan is narrower (spreadM 1.1, was 1.5); twice the spray (1,600 drops off each sheet and 1,100 at each foot); more and rougher foam at the foot (34 mounds a torrent, was 22) On `agent/scenes-far-bake` at `5cd4b5ca`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The escape's torrents, take 13 (Dec 5, 2026, 9:15 PM MT)
+
+- The torrents, take 13 (it holds takes 10, 11's and 12's changes): each fall is wider (1.5 m at its wall, the right one the gap's 1.0 m), thrown a little farther, made of nine broader ribbons that part later and are pinched and swollen along their fall into gouts (new key `torn.gouts` of `build_torrents`), with more and larger foam where they land, more jets and more spray; the left fall leaves its wall at z -18.3, between the piers, and the right one comes through the gap high in the right wall as before; every point carries `_FLOW` (two numbers in metres: across the fall and down it) for the look's streaks, and `_ALONG` is no longer written. MEASURED: 81,368 triangles, 4,553,052 bytes (the smaller set 34,956 and 2,526,164); `_FLOW` on 59,748 of 59,748 points; two bakes the same bytes. Seen by the builder at `escape.test` beside S13 in a scratch tree before this hand-in: the left fall stands as parted ribbons with the hall's roots showing between them, no longer one tan wall; both falls have a skirt of foam at the flood's line; the middle of the hall is open. On `agent/scenes-far-bake` at `7ce0fb67`; run as above. 1 files of each set change; the others come out the same bytes.

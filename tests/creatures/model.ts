@@ -17,9 +17,9 @@ export interface ModelRecord {
   bones: readonly string[];
   /** The materials of the mesh, by the kit's names. */
   material: readonly string[];
-  /** The first joint of the spine at rest, in the body's frame, and the spine from the nose to the tip of the tail. */
-  nose: readonly number[];
-  spine: readonly SpineRow[];
+  /** The first joint of the spine at rest, in the body's frame, and the spine from the nose to the tip of the tail: where the body has one. */
+  nose?: readonly number[];
+  spine?: readonly SpineRow[];
   /** The lowest and the highest of the mesh's points at rest on each axis, in the body's frame. */
   restSpanM: { low: readonly number[]; high: readonly number[] };
   script: { branch: string; commit: string; path: string };
@@ -170,7 +170,7 @@ export function bent(json: Gltf, bin: Uint8Array, set: Readonly<Record<string, S
   const out: V3[] = [];
   for (const mesh of json.meshes ?? []) for (const prim of mesh.primitives) {
     const points = prim.attributes.POSITION === undefined ? [] : rowsOf(json, bin, prim.attributes.POSITION);
-    const weights = prim.attributes.WEIGHTS_0 === undefined ? [] : rowsOf(json, bin, prim.attributes.WEIGHTS_0);
+    const weights = prim.attributes.WEIGHTS_0 === undefined ? [] : sharesOf(json, bin, prim.attributes.WEIGHTS_0);
     const acc = json.accessors?.[prim.attributes.JOINTS_0 ?? -1];
     const bv = acc ? json.bufferViews?.[acc.bufferView] : undefined;
     const wide = acc ? ({ 5121: 1, 5123: 2 } as Record<number, number>)[acc.componentType] : undefined;
@@ -264,10 +264,12 @@ export function modelFaults(bytes: Uint8Array, record: ModelRecord, bar: ModelBa
       if (uvs.some((uv) => uv.length !== 2 || uv.some((v) => !Number.isFinite(v)))) faults.push('the skin: a UV is no pair of numbers.');
       const us = uvs.map((uv) => uv[0]);
       const vs = uvs.map((uv) => uv[1]);
-      if (!(Math.max(...us) - Math.min(...us) > NEAR_M) || !(Math.max(...vs) - Math.min(...vs) > NEAR_M)) faults.push('the skin: its UVs lie on one point or one line.');
+      // By a fold, not by a spread of the list: a body with fur in its skin has more points than a call takes arguments.
+      const wide = (all: number[]): number => all.reduce((a, b) => Math.max(a, b), -Infinity) - all.reduce((a, b) => Math.min(a, b), Infinity);
+      if (!(wide(us) > NEAR_M) || !(wide(vs) > NEAR_M)) faults.push('the skin: its UVs lie on one point or one line.');
     }
     const hung = json.accessors?.[prim.attributes.JOINTS_0 ?? -1];
-    const weights = prim.attributes.WEIGHTS_0 === undefined ? [] : rowsOf(json, bin, prim.attributes.WEIGHTS_0);
+    const weights = prim.attributes.WEIGHTS_0 === undefined ? [] : sharesOf(json, bin, prim.attributes.WEIGHTS_0);
     if (!hung || hung.count !== points.length || weights.length !== points.length) faults.push('the skin: its points are not each hung on bones with weights.');
     else {
       const off = weights.filter((row) => Math.abs(row.reduce((sum, w) => sum + w, 0) - 1) > NEAR_M).length;
@@ -276,34 +278,38 @@ export function modelFaults(bytes: Uint8Array, record: ModelRecord, bar: ModelBa
   }
   for (const material of record.material) if (!seen.has(material)) faults.push(`the skin: no part of the mesh is of the material ${material}.`);
 
-  // The spine: a chain in the file, from the nose to the tip of the tail, on the middle line of the solid.
-  const at = standing(json);
-  const ends: V3[] = [];
-  let reached = 0;
-  record.spine.forEach((bone, k) => {
-    const here = at.get(bone.name);
-    const index = nodes.findIndex((node) => node.name === bone.name);
-    if (!here || index < 0) { faults.push(`the spine: the file holds no bone named ${bone.name}.`); return; }
-    const want: readonly number[] = ends[ends.length - 1] ?? record.nose;
-    const off = Math.hypot(here.p[0] - want[0], here.p[1] - want[1], here.p[2] - want[2]);
-    if (off > NEAR_M) faults.push(`the spine: the bone "${bone.name}" begins ${(off * 1000).toFixed(1)} mm from ${k === 0 ? 'the nose of its record' : 'the end of the bone before it'}.`);
-    if (k > 0 && !(nodes.find((node) => node.name === record.spine[k - 1].name)?.children ?? []).includes(index)) faults.push(`the spine: the bone "${bone.name}" does not hang on the bone before it.`);
-    const own = nodes[index].rotation ?? [0, 0, 0, 1];
-    if (own.some((v, i) => Math.abs(v - bone.q[i]) > NEAR_TURN)) faults.push(`the spine: the bone "${bone.name}" rests turned ${own.map((v) => v.toFixed(4)).join(', ')} in the file, its record says ${bone.q.join(', ')}.`);
-    if (Math.abs(here.p[0]) > NEAR_M || Math.abs(here.p[1]) > tall / 2 + NEAR_M || Math.abs(here.p[2]) > long / 2 + NEAR_M) faults.push(`the spine: the bone "${bone.name}" begins at ${here.p.map((v) => v.toFixed(3)).join(', ')}, off the middle line of the solid or outside it.`);
-    const along = turn(here.q, [0, bone.lengthM, 0]);
-    ends.push([here.p[0] + along[0], here.p[1] + along[1], here.p[2] + along[2]]);
-    reached += bone.lengthM;
-  });
-  const tip: V3 | undefined = ends[ends.length - 1];
-  if (tip && (Math.abs(tip[0]) > NEAR_M || Math.abs(tip[1]) > tall / 2 + NEAR_M || Math.abs(tip[2] - long / 2) > NEAR_M)) faults.push(`the spine: it ends at ${tip.map((v) => v.toFixed(3)).join(', ')}, not at the tip of the tail of the solid.`);
-  if (Math.abs(record.nose[0]) > NEAR_M || Math.abs(record.nose[2] + long / 2) > NEAR_M) faults.push(`the spine: its record puts the nose at ${record.nose.join(', ')}, not at the front end of the solid.`);
-  if (Math.abs(reached - long) > NEAR_M) faults.push(`the spine: its bones are ${reached.toFixed(3)} m long together, the solid ${long} m.`);
+  // A body with a spine (the alligator's): the checks of the chain. A body whose record names none (the spider's) has none to hold.
+  const { spine, nose } = record;
+  if (spine !== undefined && nose !== undefined) {
+    // The spine: a chain in the file, from the nose to the tip of the tail, on the middle line of the solid.
+    const at = standing(json);
+    const ends: V3[] = [];
+    let reached = 0;
+    spine.forEach((bone, k) => {
+      const here = at.get(bone.name);
+      const index = nodes.findIndex((node) => node.name === bone.name);
+      if (!here || index < 0) { faults.push(`the spine: the file holds no bone named ${bone.name}.`); return; }
+      const want: readonly number[] = ends[ends.length - 1] ?? nose;
+      const off = Math.hypot(here.p[0] - want[0], here.p[1] - want[1], here.p[2] - want[2]);
+      if (off > NEAR_M) faults.push(`the spine: the bone "${bone.name}" begins ${(off * 1000).toFixed(1)} mm from ${k === 0 ? 'the nose of its record' : 'the end of the bone before it'}.`);
+      if (k > 0 && !(nodes.find((node) => node.name === spine[k - 1].name)?.children ?? []).includes(index)) faults.push(`the spine: the bone "${bone.name}" does not hang on the bone before it.`);
+      const own = nodes[index].rotation ?? [0, 0, 0, 1];
+      if (own.some((v, i) => Math.abs(v - bone.q[i]) > NEAR_TURN)) faults.push(`the spine: the bone "${bone.name}" rests turned ${own.map((v) => v.toFixed(4)).join(', ')} in the file, its record says ${bone.q.join(', ')}.`);
+      if (Math.abs(here.p[0]) > NEAR_M || Math.abs(here.p[1]) > tall / 2 + NEAR_M || Math.abs(here.p[2]) > long / 2 + NEAR_M) faults.push(`the spine: the bone "${bone.name}" begins at ${here.p.map((v) => v.toFixed(3)).join(', ')}, off the middle line of the solid or outside it.`);
+      const along = turn(here.q, [0, bone.lengthM, 0]);
+      ends.push([here.p[0] + along[0], here.p[1] + along[1], here.p[2] + along[2]]);
+      reached += bone.lengthM;
+    });
+    const tip: V3 | undefined = ends[ends.length - 1];
+    if (tip && (Math.abs(tip[0]) > NEAR_M || Math.abs(tip[1]) > tall / 2 + NEAR_M || Math.abs(tip[2] - long / 2) > NEAR_M)) faults.push(`the spine: it ends at ${tip.map((v) => v.toFixed(3)).join(', ')}, not at the tip of the tail of the solid.`);
+    if (Math.abs(nose[0]) > NEAR_M || Math.abs(nose[2] + long / 2) > NEAR_M) faults.push(`the spine: its record puts the nose at ${nose.join(', ')}, not at the front end of the solid.`);
+    if (Math.abs(reached - long) > NEAR_M) faults.push(`the spine: its bones are ${reached.toFixed(3)} m long together, the solid ${long} m.`);
+  }
 
   // The mesh at rest: as long as the solid, and what the record says of its span.
   const span = spanOf(json, bin);
   if (span.high[0] !== -Infinity) {
-    if (Math.abs(span.low[2] + long / 2) > NEAR_M || Math.abs(span.high[2] - long / 2) > NEAR_M) faults.push(`the length: the body runs from ${span.low[2].toFixed(3)} to ${span.high[2].toFixed(3)} m, the solid from ${(-long / 2).toFixed(3)} to ${(long / 2).toFixed(3)}.`);
+    if (spine !== undefined && (Math.abs(span.low[2] + long / 2) > NEAR_M || Math.abs(span.high[2] - long / 2) > NEAR_M)) faults.push(`the length: the body runs from ${span.low[2].toFixed(3)} to ${span.high[2].toFixed(3)} m, the solid from ${(-long / 2).toFixed(3)} to ${(long / 2).toFixed(3)}.`);
     for (let i = 0; i < 3; i++) if (Math.abs(span.low[i] - record.restSpanM.low[i]) > NEAR_M || Math.abs(span.high[i] - record.restSpanM.high[i]) > NEAR_M) faults.push(`the span: on axis ${i} the body at rest runs from ${span.low[i].toFixed(3)} to ${span.high[i].toFixed(3)} m, its record says ${record.restSpanM.low[i]} to ${record.restSpanM.high[i]}.`);
   }
   return faults;
@@ -413,7 +419,7 @@ export function hideFaults(bytes: Uint8Array, hide: HideRecord): string[] {
       else {
         const values = rowsOf(json, bin, toneAt).map((row) => row[0]);
         if (!values.every((v) => Number.isFinite(v) && v > 0)) faults.push(`the tone: ${hide.tone} of ${name} holds a number that is not over nought.`);
-        const [least, most] = [Math.min(...values), Math.max(...values)];
+        const [least, most] = [values.reduce((a, b) => Math.min(a, b), Infinity), values.reduce((a, b) => Math.max(a, b), -Infinity)];
         if (said && (Math.abs(least - said.toneFrom) > NEAR_M || Math.abs(most - said.toneTo) > NEAR_M)) faults.push(`the tone: ${hide.tone} of ${name} runs from ${least.toFixed(4)} to ${most.toFixed(4)}, its record says ${said.toneFrom} to ${said.toneTo}.`);
       }
       const masksAt = prim.attributes[hide.masks];
@@ -427,7 +433,7 @@ export function hideFaults(bytes: Uint8Array, hide: HideRecord): string[] {
       if (rows.some((row) => Math.abs(row[2] - 1) > NEAR_MASK)) faults.push(`the masks: ${hide.masks} of ${name} is not open everywhere (its blue is not one).`);
       if (rows.some((row) => row.length > 3 && Math.abs(row[3] - 1) > NEAR_MASK)) faults.push(`the masks: ${hide.masks} of ${name} holds a fourth number that is not one: the page would let the hide show through.`);
       if (rows.some((row) => row[1] < -NEAR_MASK || row[1] > 1 + NEAR_MASK)) faults.push(`the masks: the wet of ${name} leaves nought to one.`);
-      const wettest = Math.max(...rows.map((row) => row[1]));
+      const wettest = rows.reduce((a, row) => Math.max(a, row[1]), -Infinity);
       if (said && Math.abs(wettest - said.wetMost) > NEAR_MASK) faults.push(`the masks: the wet of ${name} reaches ${wettest.toFixed(4)}, its record says ${said.wetMost}.`);
     }
   }

@@ -2,12 +2,52 @@
 
 Written Dec 4, 2026, 12:20 PM MT (clock). The lead reads here what the mail's one line rests on (the lead's note n2450, point 0). Newest landing first. The folders: `src/scenes/` logrun, roots, flooded, sideroom, heart, escape.
 
+## agent/scenes-far: take 37 of the hall of roots, the caps and the stair mouth (n2480 point 4, n2482, n2483)
+
+Written Dec 4, 2026, 1:54 PM MT (clock). The head: `620261b5`, over `e0340fba`.
+
+FOUR GREEN on `620261b5`, alone, 1:53:15 PM to 2:24:22 PM MT (MEASURED): built in 3.73s; tsc 0 bytes; 193 files and 2089 tests passed, 1 expected fail, 2 skipped (2092); duration 1802.24s; determinism PASS, 9 draws in 4 fresh browser processes; take hash `03a35478…dd81`, as on `597ef1d5`. Logs: `out/work/gates/620261b5/` (not in git). This line was added after the run, in a commit that changes this file only; the four ran on `620261b5`, not on that commit. `e0340fba` goes with this head (n2482, point 5).
+
+What the head holds
+- `20db5573`: the caps. `5709554e`: the stair mouth. Merges of main `47ab599a`, `038f71e9`, `37318b7d` (kit files alone).
+- `e1f3d920`: one line in `src/world/config-paths.ts`, the look's file, on the lead's ruling of n2483, point 1: `'units.flooded.build.models',` beside the hall's, and nothing else in that file. Without it the look reads no table for the folder and `tests/world/tables.test.ts` is red ("flooded/: no unit names a table").
+- The bake: `agent/scenes-far-bake` `7fc82198` (the caps' script commit `7857ea9d`, the flooded room's `7fc82198`).
+
+The page frame beside S07 (film tier, unmarked; ours left, S07 right; a copy under `out/work/mail/`, not in git): `hall-of-roots-take37-ca7f532b-left-beside-S07-right.png`
+- What is seen: behind the webs the far end is grey stone now and no white patch; the webs read as a grey veil over it; at the roots' feet stand two close clusters of pale caps, left and right. Three small white blocks stand at the floor line under the webs and a thin white upright at their left foot; over the webs a pale patch stays at the top of the way on.
+- Where it differs from S07: S07's far end is dark behind lit webs, with a shaft of light and dust before it; ours is an even mid grey, with no shaft, no dust and no dark. The three white blocks are the three carved heads on the flooded room's back wall, still stand-ins. S07's caps lie scattered among litter and roots on wet dark paving; ours stand clean on pale stone.
+- What I mend next: the three heads on the back wall as made stone, and the white upright at the webs' left foot once a ray has named it.
+
+MEASURED
+- The rays again (`out/work/roots/far-end37.py`, the same rule and seed as at 1:30 PM MT; result `out/work/take37/far-end-300.txt`, not in git). Pale pixels of the far end (every channel 170 or more, the channels within 25; between 0.38 and 0.66 of the width): 22,932, where take 36 had 43,025. Of 300 of them cast as rays: 25 still have a stand-in box behind them (17 the three carved heads on the flooded room's back wall, 7 the side room, 1 the heart), where take 36 had 158. 139 have no solid of the layout behind (the sky: the look's). 93 end on the hall's floor (its lit patch), 33 on other stone or root of the hall. 10 end on the flooded room's made stone.
+- The caps: 11 (the inventory: about 10, 0.08 to 0.2 m across) in three groups: five on clear stone between the feet of the roots from the left wall, four before the feet of the strands down the right wall, a pair at the near left. From the camera of `roots.test` the nine of the two clusters fall inside the frame, 32 to 75 px wide of 2720, 3.15 to 4.1 m off; the pair lies left of the frame. No low point of another part stands inside a cap in either set. The other 45 files of each set of the hall are the same bytes.
+- The stair mouth: 22 things of the flooded room are drawn as made files, each under its layout's name: Step down 1 to 10; Stair side wall, left and right; Stair roof; Entry wall of the room above the stair mouth; Entry wall, left and right of the stair mouth; Back wall, left of, right of and above the far door; Far door; Roof slabs, main and back strip. The full set 19,498 triangles and 1,089,652 bytes; the smaller set (tier `rough`) 12,826 triangles and 797,020 bytes. All wear `wet-wall-block-stone`.
+- The walls and roofs are laid of blocks by the hall's script with the hall's numbers. The ten steps, the far door and the entry wall above the stair mouth (0.01 m thick in the layout) are each one plain box of the same stone.
+- The far door's made file moves with its thing: down by the layout's travel once the state has it sunk, and every made file down with the temple (`src/scenes/flooded/made.test.ts`, 6 tests; shown red once on a broken copy, a made shape that does not move: 3 tests red in the folder).
+- The hall's own set is the same bytes with the script's two new keys (`only`, `stone.plain`): 94 sums compared.
+- No point and no solid of `world/layout.json` is moved.
+
+The register's parts this changes (`src/scenes/flooded/parts.json`: 22 rows read built by script, 35 stay stand-ins)
+- `flooded.step-down-1` to `flooded.step-down-10`, `flooded.stair-side-wall-left`, `flooded.stair-side-wall-right`, `flooded.stair-roof`, `flooded.entry-wall-of-the-room-above-the-stair-mouth`, `flooded.entry-wall-left-of-the-stair-mouth`, `flooded.entry-wall-right-of-the-stair-mouth`, `flooded.back-wall-left-of-the-far-door`, `flooded.back-wall-right-of-the-far-door`, `flooded.back-wall-above-the-far-door`, `flooded.far-door-the-block-that-carries-the-middle-head`, `flooded.roof-slabs-main`, `flooded.roof-slabs-back-strip`.
+- `roots.pale-mushrooms-at-the-foot-of-the-roots`: the same row, its script's commit now `7857ea9d`.
+
+Keys added to `config/showcase.json`: `units.flooded.build.models` and `units.flooded.build.files`, set as the hall's two were (n2482, point 1: hand in as under `public/models/roots/`).
+
+STATED
+- The frame was drawn on `ca7f532b`. The head `620261b5` differs from it by the one line of `src/world/config-paths.ts` and `kit/PROGRESS.md` (MEASURED by `git diff --stat`).
+- The sky through the roof's holes, the shaft, the dust and the low mist are the look's (n2482, point 3). The spider over the webs is the creatures' stand-in.
+- The rest of the flooded room is not this take's: the heads, the rings, the side walls, the ledges, the pool and what lies in it stay stand-ins.
+
+UNKNOWN
+- What the thin white upright at the webs' left foot is: no ray was cast at it yet.
+- Why the stone behind the webs reads mid grey and not dark: I read no code of the look's light for the flooded room.
+
 ## agent/scenes-far: the floors' ground, the falling blocks' two cues, the pale mushrooms (n2440 points 4 and 5, n2450, n2460)
 
 What the head holds, over `4d544c61` (four green, alone, 11:37:55 AM to 12:12:11 PM MT: built in 35.24s; tsc 0 bytes; 181 files and 1932 tests passed, 1 expected fail, 2 skipped, 1 todo; determinism PASS, take hash `03a35478…dd81`):
 - `7e4ae179`: main merged (batches 23a and 24); `37ceb2ca`: `agent/hero-groundtext` `a2910d61` merged (n2460, point 2). I touched neither of its files.
 - `22f8f3fc`: the ground and the cues. `5a4c7a38`: take 36 of the hall of roots, the mushrooms.
-- The four on the head that holds this file: in the lines at the end of this section, added after the run in a commit that changes this file only.
+- `597ef1d5` (these and main `ac3f4a60`): FOUR GREEN, alone, 12:25:56 PM to 1:01:07 PM MT (MEASURED): built in 6.25s; tsc 0 bytes; 190 files and 2042 tests passed, 1 expected fail, 2 skipped (2045); duration 2044.90s; determinism PASS, 9 draws in 4 fresh browser processes; take hash `03a35478…dd81`, as on `4d544c61`. Logs: `out/work/gates/597ef1d5/` (not in git). This line was added after the run, in a commit that changes this file only; the four ran on `597ef1d5`, not on that commit.
 
 ### The floors' ground (point 4)
 

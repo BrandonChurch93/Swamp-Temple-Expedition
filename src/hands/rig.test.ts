@@ -4,7 +4,9 @@
 // leaving the fist on the thumb's side. The lighter file a tier of the page draws is the same hand: the same
 // bones bound the same way, the same skin with fewer triangles (the lead's ruling of Dec 3, 2026, 5:38 PM MT,
 // note n1740, point 7). Every file carries the skin's own tone, one float a point, under the name the look reads
-// (the same note, point 4 (a)). Each test here fails on a broken copy of what it guards.
+// (the same note, point 4 (a)), and how thin the body is under it (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT,
+// point 1); the tier that draws a lighter file reads a smaller copy of the skin's sheet (the same note, point 2).
+// Each test here fails on a broken copy of what it guards.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -19,7 +21,7 @@ import { TONE_ATTRIBUTE } from '../world/surfaces.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { thingBox, thingRing } from './built.ts';
-import { gripPoint, kindOf } from './places.ts';
+import { gripPoint, isRound, kindOf, sizeOf } from './places.ts';
 import { between, bonesOf, curlOf, gripTurn, handFile, handFiles, handModel, hooksRing, ringTurn, sideOfHand, skinPose } from './rig.ts';
 import { ROOT, Walk, sources } from './testing.ts';
 import skin from './skin.json';
@@ -214,6 +216,35 @@ describe('the built hands', () => {
     const backs = SIDES.map((side) => turnedBy([0, 1, 0], gripTurn(side)));
     expect(dot(backs[0], backs[1])).toBeLessThan(0);
     expect(backs[0][0] * (sideOfHand('main') === 'right' ? 1 : -1)).toBeGreaterThan(0);
+  });
+
+  it('carry a plain thing of one hand on the palm: the thing stays at the hand\'s own place as the state has it, and the drawn hand lies under it, its palm up against the underside, its fingers along the thing\'s forward', () => {
+    const w = new Walk({ preset: 'escape' });
+    const n = buildOf(w.world);
+    const ids = Object.keys(w.table.tools).filter((t) => w.table.tools[t] === 'hand' && kindOf(w.world, t) === 'plain' && toolOf(w, t).hands === 1 && !isRound(w.world, toolOf(w, t)));
+    expect(ids.length, 'the escape begins with such a thing in a hand').toBeGreaterThan(0);
+    for (const id of ids) {
+      const hand = HAND_NAMES.find((h) => w.hands.hands[h].holds === id) as HandName;
+      const thing = w.hands.things[id].pose as Pose;
+      const part = w.hands.hands[hand].pose;
+      // The state: the thing at the hand's own place, upright. Nothing of it is moved for the drawing.
+      for (const i of [0, 1, 2]) expect(thing.p[i], `${id} ${i}`).toBe(part.p[i]);
+      const pose = skinPose(w.world, w.hands, hand);
+      // The hand's middle lies half its own thickness under the middle of the thing's underside.
+      const middle = turnedBy([0, 0, -n.handSizeM[2] / 2], pose.q);
+      const under = sizeOf(w.world, toolOf(w, id))[1] / 2 + n.handSizeM[1] / 2;
+      expect(pose.p[0] + middle[0]).toBeCloseTo(thing.p[0], 12);
+      expect(pose.p[1] + middle[1]).toBeCloseTo(thing.p[1] - under, 12);
+      expect(pose.p[2] + middle[2]).toBeCloseTo(thing.p[2], 12);
+      // The back of the hand looks down, so the palm lies against the stone; the fingers run along the thing's forward.
+      expect(turnedBy([0, 1, 0], pose.q)[1]).toBeCloseTo(-1, 12);
+      expect(dot(turnedBy([0, 0, -1], pose.q), turnedBy([0, 0, -1], thing.q))).toBeCloseTo(1, 12);
+      // The whole hand is under the thing: no point of its flat is as high as the underside.
+      expect(pose.p[1] + n.handSizeM[1] / 2).toBeLessThanOrEqual(thing.p[1] - sizeOf(w.world, toolOf(w, id))[1] / 2 + 1e-12);
+    }
+    // A hand that holds nothing lies along its hold as before.
+    const free = HAND_NAMES.find((h) => w.hands.hands[h].holds === null);
+    if (free) expect(skinPose(w.world, w.hands, free).q).toEqual(w.hands.hands[free].pose.q);
   });
 
   it('are handed in as built files that the drawing contract takes, the same at the same tick', () => {
@@ -577,6 +608,91 @@ describe('the sheet of the skin of the built hands', () => {
           if (apart <= SAME_PLACE) same += 1;
         }
         expect(same / (skinOf.points.length / 3), `${path}: the share of its points that lie on the full skin's places`).toBeGreaterThan(SAME_PLACE_SHARE);
+      }
+    }
+  });
+});
+
+/** The share of a hand's points, counted from the fingers' ends toward the arm, that the thinness is asked of as the fingers' ends: the file's own bound. */
+const THIN_ENDS_SHARE = 0.05;
+
+describe('the thinness of the body under the skin of the built hands', () => {
+  it('is in every file, the full and the lighter alike, as one float a point under the one name its record has, from 0 (thick) to 1 (thin), as the record has it: the fingers\' ends are thin and the hand as a whole is not, and both hands hold the same', () => {
+    const w = new Walk();
+    type Thin = { attribute: string; points: number; least: number; most: number; mean: number };
+    const thin = (record as unknown as { thin: Record<string, Thin> & { lighter: Record<string, Record<string, Thin>> } }).thin;
+    const read: Record<string, number[]> = {};
+    const held = (path: string, of: Thin): number[] => {
+      const hand = handOf(readFileSync(resolve(ROOT, path)));
+      // One name in every file, and a name of the file's own kind: the reader of a file hands it on in small letters.
+      expect(of.attribute, `${path}: the name of the thinness`).toBe(thin[KEY[SIDES[0]]].attribute);
+      expect(of.attribute.startsWith('_'), `${path}: ${of.attribute} is no name of a file's own table`).toBe(true);
+      const table = hand.tableOf(of.attribute);
+      expect(table, `${path}: the table ${of.attribute}`).not.toBeNull();
+      const { rows, wide, kind, values } = table as { rows: number; wide: number; kind: number; values: number[] };
+      expect([wide, kind], `${path}: one float`).toEqual([1, GLB_FLOAT]);
+      expect(rows, `${path}: a number for every point`).toBe(hand.points.length / 3);
+      expect(rows).toBe(of.points);
+      for (const v of values) expect(v >= 0 && v <= 1, `${path}: a thinness of ${v}`).toBe(true);
+      const [least, most] = [values.reduce((a, b) => Math.min(a, b)), values.reduce((a, b) => Math.max(a, b))];
+      expect(Math.abs(least - of.least), `${path}: the thickest`).toBeLessThan(SAME_TONE);
+      expect(Math.abs(most - of.most), `${path}: the thinnest`).toBeLessThan(SAME_TONE);
+      const mean = values.reduce((a, b) => a + b, 0) / rows;
+      expect(Math.abs(mean - of.mean), `${path}: the mean`).toBeLessThan(SAME_TONE);
+      // The fingers point toward -z of the file: the points farthest that way are the fingers' ends, and they are thin.
+      const byZ = values.map((v, i) => [hand.points[i * 3 + 2], v]).sort((a, b) => a[0] - b[0]);
+      const ends = byZ.slice(0, Math.ceil(rows * THIN_ENDS_SHARE));
+      const endsMean = ends.reduce((a, b) => a + b[1], 0) / ends.length;
+      expect(endsMean, `${path}: the thinness of the fingers' ends`).toBeGreaterThan(0.5);
+      // The hand and the arm as a whole are thick: a value that is 1 all over says nothing.
+      expect(mean, `${path}: the thinness of the whole skin`).toBeLessThan(0.5);
+      expect(endsMean, path).toBeGreaterThan(2 * mean);
+      return values;
+    };
+    for (const hand of HAND_NAMES) {
+      const key = KEY[sideOfHand(hand)];
+      read[key] = held(handFile(w.world, hand), thin[key]);
+      for (const [tier, path] of Object.entries(handFiles(w.world, hand))) read[`${tier} ${key}`] = held(path, thin.lighter[tier][key]);
+    }
+    // The other hand is the built one mirrored: the same thinness, point for point.
+    const names = Object.keys(read);
+    expect(names.length).toBeGreaterThan(HAND_NAMES.length);
+    for (const name of names.filter((n) => n.endsWith(KEY[SIDES[0]]))) expect(read[name.replace(KEY[SIDES[0]], KEY[SIDES[1]])], name).toEqual(read[name]);
+  });
+});
+
+describe('the smaller copies of the sheet of the skin of the built hands', () => {
+  it('are named in the table of the hands\' folder for the files of the tier that reads them, as the look finds the sheets of a drawn file; each is the picture its record names, byte for byte, a square smaller than the sheet; and a full file reads the sheet itself', () => {
+    const w = new Walk();
+    type Files = Record<string, { file: string; bytes: number; sha256: string }>;
+    const sheet = (record as unknown as { skinSheet: { material: string; sizePx: number; files: Files; smaller: Record<string, { sizePx: number; files: Files }> } }).skinSheet;
+    const tableFile = resolve(ROOT, (record.tools as unknown as { table: { file: string } }).table.file);
+    const table = JSON.parse(readFileSync(tableFile, 'utf8')) as Record<string, unknown>;
+    const last = (path: string): string => path.slice(path.lastIndexOf('/') + 1);
+    const tiers = Object.keys(sheet.smaller);
+    expect(tiers.length, 'no tier reads a smaller copy').toBeGreaterThan(0);
+    for (const hand of HAND_NAMES) {
+      // The full file: the sheet itself, as the test of the sheet holds it.
+      const own = sheetsOf(table, sheet.material, last(handFile(w.world, hand)));
+      expect([own?.colour, own?.height]).toEqual([sheet.files.colour.file, sheet.files.height.file]);
+      const files = handFiles(w.world, hand);
+      for (const tier of tiers) {
+        expect(Object.keys(files), `no file of the ${hand} hand for the tier ${tier}`).toContain(tier);
+        const entry = sheetsOf(table, sheet.material, last(files[tier]));
+        expect(entry, `${files[tier]}: the table names no sheet`).not.toBeNull();
+        expect(sheet.smaller[tier].sizePx, tier).toBeLessThan(sheet.sizePx);
+        expect(Object.keys(sheet.smaller[tier].files).sort()).toEqual(Object.keys(sheet.files).sort());
+        for (const kind of ['colour', 'height'] as const) {
+          const of = sheet.smaller[tier].files[kind];
+          expect(entry?.[kind], `${files[tier]}: ${kind}`).toBe(of.file);
+          expect(of.file, `${tier}: the copy has the sheet's own name`).not.toBe(sheet.files[kind].file);
+          const bytes = readFileSync(resolve(dirname(tableFile), of.file));
+          expect([...bytes.subarray(0, PNG_HEAD.length)]).toEqual(PNG_HEAD);
+          expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], of.file).toEqual([sheet.smaller[tier].sizePx, sheet.smaller[tier].sizePx]);
+          expect(bytes.length, of.file).toBe(of.bytes);
+          expect(bytes.length, `${of.file}: no smaller than the sheet`).toBeLessThan(sheet.files[kind].bytes);
+          expect(createHash('sha256').update(bytes).digest('hex'), of.file).toBe(of.sha256);
+        }
       }
     }
   });
