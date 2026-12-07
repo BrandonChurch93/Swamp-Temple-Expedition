@@ -75,6 +75,8 @@ export interface LookNumbers {
     wetFloorByArea: Record<string, { wet01: number }>;
     /** `bounceTintByArea`: the colour of the daylight one room throws back, by its area's id in world/layout.json: three shares the room's soft light is taken times, inside the box of its row of `bounceTimesByArea` (which it must have), eased out as that row is. A room with no row throws its daylight back in the light's own colour. */
     bounceTintByArea: Record<string, { tint: Triple }>;
+    /** `bounceRoofByArea`: the share of a room's soft light that a face keeps which looks straight down (the room's roof), by its area's id in world/layout.json, inside the box of its row of `bounceTimesByArea` (which it must have), eased out as that row is; a face that looks along the ground or up keeps it whole. A room with no row lights its roof as its walls. */
+    bounceRoofByArea: Record<string, { roof01: number }>;
     /** The air of the inside (./air.ts): the thin mist all through a room, the low mist on its floor and the height it thins over. */
     mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number; /** The share of a shaft's glow in the mist that a wet surface mirrors: 1 = as still water mirrors it. */ wetGlow01: number; /** How wide the patches are in which water stands on a wet face, in metres, and the share of the glow the damp stone between them mirrors. */ wetGlowPatchM: number; wetGlowDamp01: number;
     /**
@@ -394,6 +396,13 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const tint = bounceTints.child(id).triple('tint');
     if (!tint.every((t) => t >= 0) || !tint.some((t) => t > 0)) throw new Error(`\`inside.bounceTintByArea\` of the look file gives the area "${id}" the tint ${tint.join(', ')}: a light's share is 0 or more, and one of the three is over 0.`);
   }
+  const bounceRoofs = inside.child('bounceRoofByArea');
+  for (const id of bounceRoofs.names()) {
+    // That the room has a row of `inside.bounceTimesByArea`, whose box the roof's share lies in, is asked where both tables meet the layout (./surfaces.ts, roomSoftOf).
+    if (!areaIds.includes(id)) throw new Error(`\`inside.bounceRoofByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+    const roof01 = bounceRoofs.child(id).number('roof01');
+    if (!(roof01 >= 0) || !(roof01 <= 1)) throw new Error(`\`inside.bounceRoofByArea\` of the look file gives the area "${id}" a \`roof01\` that is not a share from 0 to 1.`);
+  }
   for (const id of openSky.names()) if (!areaIds.includes(id)) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
   const openSkyRow = (r: Reader): OpenSky => {
     const row: OpenSky = { horizonColour: r.triple('horizonColour'), zenithColour: r.triple('zenithColour'), zenithAtUp01: r.number('zenithAtUp01'), strength: r.number('strength'), sunGlow01: r.number('sunGlow01'), mistTimes: r.number('mistTimes'), mistSky01: r.number('mistSky01'), shaftHalfWidthM: r.number('shaftHalfWidthM') };
@@ -574,6 +583,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       bounceTimesByArea: Object.fromEntries(bounceByArea.names().map((id) => [id, { times: bounceByArea.child(id).number('times'), easeM: bounceByArea.child(id).number('easeM') }])),
       wetFloorByArea: Object.fromEntries(wetFloors.names().map((id) => [id, { wet01: wetFloors.child(id).number('wet01') }])),
       bounceTintByArea: Object.fromEntries(bounceTints.names().map((id) => [id, { tint: bounceTints.child(id).triple('tint') }])),
+      bounceRoofByArea: Object.fromEntries(bounceRoofs.names().map((id) => [id, { roof01: bounceRoofs.child(id).number('roof01') }])),
     },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
     grade: {
