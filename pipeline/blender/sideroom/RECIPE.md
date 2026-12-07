@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 1,532 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 95,486 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 70,903 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 41's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 42's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -571,3 +571,17 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take any of it back: remove `skull.pockets`, `ribs.fall`, `ribs.blade` and `cage.breastBlade` and set `eye01`, `nose01`, `droopM` and the hat's `at01` as take 40 had them; the code then draws as take 40 did.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 2 files new (the skeleton and the bedroll, which holds the hat), 23 the same bytes (MEASURED; four stone files whose bake differed from take 40's by tangents alone keep take 40's bytes). 25 files. The full set 295,330 triangles and 15,215,436 bytes, the smaller set 38,253 triangles and 2,327,900 bytes.
+
+## Take 42 (Dec 6, 2026, 7:50 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `92d7aea8`; the same command as take 1.
+- On the lead's note n3047 of Dec 6, 2026, line 1 (`sleeves and legs are stuffed felt tubes. S11's cloth hangs empty over the bones, with folds, a collar, pockets, torn hems`), and on the gap line of take 41's still beside S11 as it stands above (`his sleeves and trouser legs thick mottled lumps`); by toned working looks in the modelling program from S11's eye, whole and narrowed to the skeleton, to his trunk, to his skull and to his legs, beside the same cut of S11, unmarked (rounds a to e), each with its lamp at the eye and, of the skeleton and the skull, a second with its lamp over him and no shadow, as the page lights him.
+- Why a new way: takes 15 to 41 drew the folds of a sleeve and a trouser leg by rule (soft swells, sharp creases, ridges, a flattened round), and each still read as a stuffed tube or as lumps. `folds.drape`, a new optional key read by the bake's code: each sleeve and each trouser leg starts as a plain round tube on its bone's line (`sides` 36 round, a ring every `stepM` 0.009) and is let fall as cloth in the modelling program's own cloth solver for `frames` 30 frames: held where it leaves the jacket (its rings up to `heldPastM` 0.03 past the shoulder or the hip), under its own weight, onto the limb's own bones and joint knobs, the seat and the wall at his back, and onto itself. What comes to rest is the shape. No picture and no outside source goes into it; it is made by the bake's code alone.
+- Its numbers: `steps` 10, `massKg` 0.02, `tension` 40, `shear` 10, `bending` 0.4, `air` 1, `friction` 20, `collideSteps` 4 (the solver's own: steps a frame, a point's weight, the stiffness against stretch, shear and bend, the air's drag, the rub on the bones, the collision passes); `slack01` 0.03 (the cloth that share larger than its tube, so that it has cloth to fold); `clearM` 0.003 and `selfM` 0.003 (how far it keeps off the bones and off itself); `seatWideM` 2; `farM` 0.3 (the bake stops if a point went farther); `dark01` 0.5 at `darkM` 0.006 (the bottom of a fold darker by the look's blue mask); `torn` {`M` 0.045, `waves` 2} (past a ragged line the cloth is gone; a face on the line is cut down to three corners). The cloth fuller on the bone: `sleeveM` 0.06 (take 41: 0.05), `trouserM` 0.088 (0.07).
+- The rounds: a (`slack01` 0.04, `bending` 0.05, 40 frames) fell into a fine crumple, as bark; b (0, 2.0, 25 frames) smooth and tight on the bone; c (0.015, 1.0, 30 frames, the fuller cloth) long soft folds, the stretched leg nearly smooth; d (0.03, 0.4) kept; e is d baked again for the whole set of looks. The farthest a point went in round d: 0.138 m (his left sleeve). Two bakes of round d gave the skeleton's file the same bytes (MEASURED, sha256 begins `7623fc52`).
+- What the working looks of round e show: the sleeves and trouser legs lie on the bones in long folds, flat where they lie on the seat, the trouser over his raised knee hanging open at its torn end as S11's does; the sleeve at his right is in many small folds, more than S11's. Drawn folds (`folds.creases`, the flattening of `folds.limp`, `rags`) are not laid on a draped limb; the smaller set is not draped and keeps its soft folds as before.
+- Not touched in this take and still open, of the lead's line 1: the jacket's fronts, which read as stiff boards (`a collar, pockets` stand as take 39 and 40 left them). Of lines 2 and 3: the skull's stains and single teeth, the hat's form and place, the webs' veils.
+- Passed over, not mine: `mossed` (the look's moss colour, ask 7); his size in the frame (the layout's and the camera's, ask 2); the dark in the skull's holes (the look's, ask 14).
+- To take it back: remove `folds.drape` and set `sleeveM` and `trouserM` as take 41 had them; the code then draws as take 41 did.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 file new in the full set (the skeleton), 24 the same bytes (MEASURED; three stone files whose bake differed from take 41's by tangents alone keep take 41's bytes); in the smaller set the skeleton's file is new too (its sleeves and trouser legs fuller; not draped). 25 files. The full set 270,747 triangles and 14,292,320 bytes, the smaller set 38,253 triangles and 2,327,900 bytes.

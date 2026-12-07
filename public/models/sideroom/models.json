@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 95486,
-   "bytes": 5453684,
-   "sha256": "b4217d2ee35f047172d209131a8ba81e0ac71ecec7a4d952c7f2dae5a9889458"
+   "triangles": 70903,
+   "bytes": 4530568,
+   "sha256": "7623fc526316111205a0fe8c7719edaa59398cd14c24b4a70754d4fdd356fc95"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 295330,
+ "triangles": 270747,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -329,16 +329,32 @@
     "ribs": 8
    },
    "folds": {
-    "sleeveL": 123,
-    "trouserL": 145,
-    "sleeveR": 169,
-    "trouserR": 157
+    "sleeveL": 69,
+    "trouserL": 80,
+    "sleeveR": 95,
+    "trouserR": 87
    },
-   "rags": {
-    "sleeveL": 6,
-    "trouserL": 6,
-    "sleeveR": 6,
-    "trouserR": 6
+   "drape": {
+    "sleeveL": {
+     "points": 2374,
+     "held": 792,
+     "farthestM": 0.1379
+    },
+    "trouserL": {
+     "points": 2777,
+     "held": 504,
+     "farthestM": 0.0977
+    },
+    "sleeveR": {
+     "points": 3311,
+     "held": 972,
+     "farthestM": 0.0686
+    },
+    "trouserR": {
+     "points": 3031,
+     "held": 504,
+     "farthestM": 0.0909
+    }
    },
    "hands": {
     "L": 5,
