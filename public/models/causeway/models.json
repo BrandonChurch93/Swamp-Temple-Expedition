@@ -8,7 +8,7 @@
     "height": "head-wrapped-in-roots.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 494294
+     "height": 492730
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -18,7 +18,7 @@
     "height": "head-wrapped-in-roots.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1426760
+     "height": 1424449
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -28,7 +28,7 @@
     "height": "head-wrapped-in-roots.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1374677
+     "height": 1374581
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -599,8 +599,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 1994812,
-   "sha256": "fae498ca95f408b6c7ed64e92db4842480cd13021419db262672bd0fdecfe03e",
+   "bytes": 1960760,
+   "sha256": "6a92a4e4e4d9f4c2973b903ea32c2e965773ba824060b3d25bffe335ce4fc6a4",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -611,8 +611,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 8144,
-     "points": 4056
+     "triangles": 8285,
+     "points": 4101
     },
     {
      "material": "fern",
@@ -622,13 +622,13 @@
    ],
    "plantFeet": [
     [
-     0.7605,
-     -0.5904,
+     0.7612,
+     -0.591,
      0.923
     ],
     [
-     0.9087,
-     -0.1867,
+     0.8971,
+     -0.1825,
      1.378
     ]
    ],
@@ -649,7 +649,7 @@
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
    "blender": "4.5.17 LTS",
    "eye": {
-    "socketDepthM": 0.33,
+    "socketDepthM": 0.4,
     "lidOuterM": [
      0.26,
      0.14
@@ -675,14 +675,14 @@
     "attribute": "_TONE",
     "stone": [
      1.0,
-     1.4270860453751744,
-     5.0
+     1.5511080184195136,
+     9.0
     ],
     "roots": 0.4,
     "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
    },
    "roots": {
-    "lines": 36,
+    "lines": 27,
     "ease": [
      24,
      6,
@@ -739,8 +739,8 @@
     "file": "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
     "sizePx": 1024,
-    "bytes": 494294,
-    "sha256": "5a8cc94ed993490c656dbdead5e8d5b3be3675de6e5d59ded85ef9773ca92ede",
+    "bytes": 492730,
+    "sha256": "5b3b048c7dce366a2ace1429eaee9730a8fa5da9daddd9b214c4654929dc78d4",
     "depthM": 0.03,
     "pitShadeUnder": 0.0
    }
@@ -748,8 +748,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5505796,
-   "sha256": "06adf021a3d18ed454da5e734bf572402c7f898995c8942503ad4b4a61c9f66c",
+   "bytes": 5418056,
+   "sha256": "9fab0d21ff3ab7be9496a4c8f158b6c888bc100d8168ba093c254b5b725d88d0",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -760,8 +760,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 25584,
-     "points": 12775
+     "triangles": 25723,
+     "points": 12820
     },
     {
      "material": "fern",
@@ -771,13 +771,13 @@
    ],
    "plantFeet": [
     [
-     0.7608,
-     -0.5907,
+     0.7622,
+     -0.592,
      0.923
     ],
     [
-     0.9094,
-     -0.187,
+     0.898,
+     -0.1828,
      1.378
     ]
    ],
@@ -798,7 +798,7 @@
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
    "blender": "4.5.17 LTS",
    "eye": {
-    "socketDepthM": 0.33,
+    "socketDepthM": 0.4,
     "lidOuterM": [
      0.26,
      0.14
@@ -824,14 +824,14 @@
     "attribute": "_TONE",
     "stone": [
      1.0,
-     1.3950846221994837,
-     5.0
+     1.5258313628532105,
+     9.0
     ],
     "roots": 0.4,
     "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
    },
    "roots": {
-    "lines": 36,
+    "lines": 27,
     "ease": [
      24,
      6,
@@ -888,8 +888,8 @@
     "file": "public/models/causeway/head-wrapped-in-roots.preview.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
     "sizePx": 2048,
-    "bytes": 1426760,
-    "sha256": "8658fd3cf5d38b830c4b01b4d1ce506f2cfed901afb548ef71aa3604764129a4",
+    "bytes": 1424449,
+    "sha256": "634b472c6bb761a9b6ddcdbe07d097e59700d48399ab61994293a334d3ebd278",
     "depthM": 0.03,
     "pitShadeUnder": 0.0
    }
@@ -897,20 +897,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9865024,
-   "sha256": "31545cfa04853d1e5c71e92aadcc8eeb6f8317e43ab370b5c43d895533f5091e",
+   "bytes": 9559412,
+   "sha256": "2dd8438f582f4855105daeb8ca0743c230dfe167e24bf944c2f77437a583c39e",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 100534,
-     "points": 50267
+     "triangles": 101194,
+     "points": 50597
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 65705,
-     "points": 32836
+     "triangles": 65842,
+     "points": 32881
     },
     {
      "material": "fern",
@@ -920,13 +920,13 @@
    ],
    "plantFeet": [
     [
-     0.7622,
-     -0.592,
+     0.7618,
+     -0.5917,
      0.923
     ],
     [
-     0.9094,
-     -0.187,
+     0.8982,
+     -0.1829,
      1.378
     ]
    ],
@@ -947,7 +947,7 @@
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
    "blender": "4.5.17 LTS",
    "eye": {
-    "socketDepthM": 0.33,
+    "socketDepthM": 0.4,
     "lidOuterM": [
      0.26,
      0.14
@@ -973,14 +973,14 @@
     "attribute": "_TONE",
     "stone": [
      1.0,
-     1.379019866835957,
-     5.0
+     1.5063236733035361,
+     9.0
     ],
     "roots": 0.4,
     "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
    },
    "roots": {
-    "lines": 36,
+    "lines": 27,
     "ease": [
      24,
      6,
@@ -1039,12 +1039,12 @@
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 105799,
-    "unseen": 15120,
-    "thinnedFrom": 7018,
-    "gone": 5265,
+    "unseen": 13103,
+    "thinnedFrom": 6139,
+    "gone": 4605,
     "turns": 2,
-    "ringKept": 7146,
-    "nearestEyePlaceM": 0.376,
+    "ringKept": 6122,
+    "nearestEyePlaceM": 0.462,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,
     "cameIntoSight": 0
@@ -1053,8 +1053,8 @@
     "file": "public/models/causeway/head-wrapped-in-roots.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
     "sizePx": 2048,
-    "bytes": 1374677,
-    "sha256": "cfe41e37f3bb2a4eceffe24cd0befbd95fff851dc443a03612f0fd7d23be0bc7",
+    "bytes": 1374581,
+    "sha256": "a038d9772dcfa3fa964a2b4d91d9e8926b2505afc0702f88a9ab1a1fa02deea9",
     "depthM": 0.03,
     "pitShadeUnder": 0.0
    }
