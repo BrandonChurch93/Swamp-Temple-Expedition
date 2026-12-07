@@ -1,0 +1,2 @@
+take: out/work/walk/whole.inputs.take.json: 40090 ticks, sum 74ae441a4e18d6405d6b270e3ff72126ad17de0b7c804cc2498df2221fe7b51b
+kept take: THE SAME: 40090 ticks, sum 74ae441a4e18d6405d6b270e3ff72126ad17de0b7c804cc2498df2221fe7b51b, as tools/kept-take.json keeps it
