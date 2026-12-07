@@ -1,5 +1,5 @@
 {
- "roundTangents": {"digits": 3, "files": ["floor-slabs", "roots-hanging-from-the-vault-before-the-webs"], "note": "Written 5:10 AM MT, Dec 7, 2026, before its bake (the lead's note n2680 of Dec 4, 2026, 9:28 PM MT, points 1 and 2: the script rounds the tangents of the files named here itself after it has written them, to `digits` places; `round_tangents`). MEASURED on Dec 7, 2026, on four bakes of the hall with one script and one shapes file (out/work/roots/models97, 122, 123, 124): 97 and 123 gave the same bytes for all 110 files; 122 gave `roots-hanging-from-the-vault-before-the-webs.glb` at the same length with other bytes; 124 gave `floor-slabs.glb` two bytes apart from 123, one number of one four-number attribute of one corner, 0.1052 in one bake and 0.1051 in the other: a number at the edge of the fourth place, as in the gate's and the heart's files before; which attribute it was I did not note, and the tangents are the ones Blender's exporter writes to four places. Three places, as the gate and the heart have them. The direction moves by 0.0005 at most in each part. The chance that a bake differs falls; it does not fall to nothing. The build's starting number."},
+ "roundTangents": {"digits": 3, "files": ["floor-slabs", "roots-hanging-from-the-vault-before-the-webs", "murals-on-the-right-wall"], "muralsNote": "Written 1:10 PM MT, Dec 7, 2026, before its bake: the murals' file is rounded too. MEASURED on five bakes of the murals' take 54b (out/work/roots/models129 to 133): in each of its two forms one bake gave the full set's murals file at the same length with other bytes; read by code for the second form: one number of one tangent of the stones, 0.0001 apart.", "note": "Written 5:10 AM MT, Dec 7, 2026, before its bake (the lead's note n2680 of Dec 4, 2026, 9:28 PM MT, points 1 and 2: the script rounds the tangents of the files named here itself after it has written them, to `digits` places; `round_tangents`). MEASURED on Dec 7, 2026, on four bakes of the hall with one script and one shapes file (out/work/roots/models97, 122, 123, 124): 97 and 123 gave the same bytes for all 110 files; 122 gave `roots-hanging-from-the-vault-before-the-webs.glb` at the same length with other bytes; 124 gave `floor-slabs.glb` two bytes apart from 123, one number of one four-number attribute of one corner, 0.1052 in one bake and 0.1051 in the other: a number at the edge of the fourth place, as in the gate's and the heart's files before; which attribute it was I did not note, and the tangents are the ones Blender's exporter writes to four places. Three places, as the gate and the heart have them. The direction moves by 0.0005 at most in each part. The chance that a bake differs falls; it does not fall to nothing. The build's starting number."},
  "note": "Every shape number of pipeline/blender/roots/build.py. Each is the build's own starting number (addendum 005, rule 23), set by scenes_far_builder by eye beside S07, unmarked; none is a size of the world: the hall's sizes and places are read from world/layout.json by the script. Where these should lie in config/showcase.json is asked of the lead; no key was added.",
  "stone": {
   "note": "How a rough solid of the layout is laid up of blocks. Metres. A range is drawn from by the seed.",
@@ -878,12 +878,46 @@
  },
  "murals": {
   "note": "The carved stones on the right wall (world/inventory.json, area 6: three visible, 0.7 to 1.0 across: a ripple-ring relief, a block with a disc above a crescent, a block with patches of paint). Three stones side by side along the wall inside the layout's box (0.05 m thick), each with its carving on the face toward the hall. along01 and up01: where a stone's middle lies along the box and up it. The paint is made since take 33 (`paintOn`). Every number is the build's own starting number, tuned by the still beside S07.",
-  "material": "Ripple-ring carved stone",
+  "material": "Wet wall block stone",
   "paint": "Mural paint, red and white on stone",
   "leanM": 0.002,
-  "wearM": 0.003,
+  "wearM": 0.004,
+  "take54Note": "Take 54 of the hall, the murals (written 8:21 AM MT, Dec 7, 2026, before its bake). Why: the deputy's note n3058 (7:48 AM MT, Dec 7), on the view roots.murals: \"the plaques are smooth floating slabs with clean bright-orange printed rings; the moon and the sun on the left plaque are stepped like coarse pixels. Nothing is carved into the stone, nothing is worn or flaked, no moss sits in the cuts.\" Read by code before this take: the paint was flat pieces 4 mm before the face; the disc and the crescent were laid in square pieces of 12 mm; the stone's carving stood at the tier's cell of 17 mm; each stone was a plain slab 0.05 m thick with edges worn by 3 mm. What changes. Each stone: corners knocked off and one edge broken (chipM, chipShare01, brokenShare01, brokenM of the murals' own), a little more wear, and its margin flared toward the wall (flare: over the last rimM of the face the stone runs out by up to outM at its back, with moss on that slope), so that it reads as a block that runs into the wall. In the full set (film): the carving at a cell of 8 mm (filmCellM); the rings as flat lands with round-edged grooves (groove01), deeper, moss in them; the disc and the crescent cut INTO the face (sunk) with flat floors; the signs of the rings' order cut into the third stone as round grooves (paintOn.film.sunk). The paint in the full set lies in the cuts alone, just over their floors (liftM), flaked away in patches by a noise of its place (flake); the dots and the water's line of the order stay on the face, whole, so that the order reads. The disc and the crescent are laid in upright strips whose ends lie on the true round (strips), in both sets. The smaller set keeps its carving and the paint's places as before (its cell cannot hold the cuts), with the strips and the flaking. The colour of the paint is the look's row. The build's starting numbers; nothing here is judged.",
+  "take54bNote": "Take 54b of the hall, the murals (written 12:59 PM MT, Dec 7, 2026, before its bake). Why: the deputy's lines of Dec 7. 7:48 AM MT (n3058): \"smooth floating slabs with clean bright-orange printed rings\"; 10:27 AM MT, of the state on main: \"Three clean flat tan plaques with new bright orange paint\", \"no wear, no flaked or faded pigment, no cracks, moss or roots across them; the plaques float before the wall instead of being its stones.\" Take 54's own picture, seen: its flare made each stone a cushion with slanted sides before the wall, and the stone of the rings' order stood behind the square pier. MEASURED from world/layout.json by code: the box of the murals is 0.05 m thick, 1.8 m high and 3.0 m long; the solid \"Square pier, right 1\" fills its last 0.8 m, so that 2.2 m of it are seen; take 54's stone of the order (0.8 m across at 0.83 of the length) lay with all but its first 0.11 m inside that pier. What changes. (1) The three stones are stones of the wall: their material is the wall's own (\"Wet wall block stone\"; the inventory names for them \"carved stone with worn red and white paint\" and no row of its own), all 0.7 m across (the inventory: 0.7 to 1.0) and 0.9 m high, in one course, edge to edge with a joint of 7.5 mm, the last one ending at the pier: the order's stone is seen whole. (2) No flare; each stands proudM before the wall's face and no further (the layout's box is kept: nothing leaves it). (3) The ring relief has four rings (five no longer fit the stone); the order's field is 0.26 m to each side. (4) In the full set the carved face is pitted between the cuts (film.pit: hollows of deepM by a noise of scaleM, from from01 up; none in a groove). (5) The paint: the strips of the disc and the crescent half as wide and half as high; more flaked away (keep01); the red faded in patches (fade: a share of the second tint, by a noise of the place: tint01 from, to). The paint's colour and the stone's are the look's rows. No solid moves; the builder's new lines do nothing where a kind names no proudM, pit or fade.",
+  "take54bToneNote": "Take 54b, second form (written 1:06 PM MT, Dec 7, 2026, before its bake). SEEN in the first form's look at roots.murals: straight dark joints with moss ran across the three carved stones, a bed and upright joints, where the stones have none. READ in `src/world/surfaces.ts` (drawnCourseM and the lines above it): the look draws the courses of a wall of blocks on this surface by the place alone, and draws none on a shape whose file carries the maker's tone, the attribute `_TONE`, one number a point, laid onto the surface's own colour (\"its joints are the maker's\"). So each stone of the murals carries a tone of its own, drawn once a stone from tone01: its joints are its own edges, and it stands a little darker than the wall round it. The paint carries a tone too (paintOn.fade.tone01, by a noise of the piece's place): a duller, darker red and a dirtier white in patches; its hue is the look's row. The hall's own walls carry no tone yet (the look's courses lie over their laid stones): that is the hall's line 6, a take of its own.",
+  "tone01": [
+   0.6,
+   0.85
+  ],
+  "proudM": 0.026,
+  "chipM": 0.045,
+  "chipShare01": 0.6,
+  "brokenShare01": 1.0,
+  "brokenM": 0.08,
+  "film": {
+   "rings": {
+    "deepM": 0.02,
+    "groove01": [
+     0.25,
+     0.8
+    ],
+    "moss01": 0.8,
+    "filmCellM": 0.008
+   },
+   "discOverCrescent": {
+    "sunk": true,
+    "deepM": 0.016,
+    "moss01": 0.7,
+    "filmCellM": 0.008
+   },
+   "pit": {
+    "deepM": 0.004,
+    "scaleM": 0.045,
+    "from01": 0.5
+   }
+  },
   "rings": {
-   "rings": 5,
+   "rings": 4,
    "pitchM": 0.075,
    "deepM": 0.014,
    "cellM": 0.022,
@@ -907,24 +941,24 @@
     "stones": [
      {
       "figure": "patches",
-      "along01": 0.83,
-      "up01": 0.45,
-      "acrossM": 0.8,
-      "highM": 0.8
+      "along01": 0.61833,
+      "up01": 0.5,
+      "acrossM": 0.7,
+      "highM": 0.9
      },
      {
       "figure": "rings",
-      "along01": 0.5,
-      "up01": 0.52,
-      "acrossM": 0.9,
+      "along01": 0.3825,
+      "up01": 0.5,
+      "acrossM": 0.7,
       "highM": 0.9
      },
      {
       "figure": "disc over crescent",
-      "along01": 0.17,
-      "up01": 0.55,
-      "acrossM": 0.85,
-      "highM": 0.95
+      "along01": 0.14667,
+      "up01": 0.5,
+      "acrossM": 0.7,
+      "highM": 0.9
      }
     ]
    }
@@ -935,6 +969,45 @@
    "proudM": 0.004,
    "worn01": 0.18,
    "cellM": 0.012,
+   "strips": {
+    "acrossM": 0.003,
+    "upM": 0.006
+   },
+   "flake": {
+    "patchM": 0.07,
+    "keep01": 0.45,
+    "fine01": 0.3
+   },
+   "fade": {
+    "patchM": 0.09,
+    "tint01": [
+     0.0,
+     0.34
+    ],
+    "tone01": [
+     0.45,
+     0.9
+    ]
+   },
+   "film": {
+    "liftM": 0.003,
+    "worn01": 0.04,
+    "grooves": {
+     "liftM": 0.003,
+     "halfWidthOfPitch": 0.14,
+     "segments": 120
+    },
+    "orderSegments": 64,
+    "orderFlake01": 0.5,
+    "sunk": {
+     "deepM": 0.009,
+     "edgeM": 0.005,
+     "moss01": 0.6,
+     "cellM": 0.008,
+     "marginM": 0.02,
+     "paintDepth01": 0.5
+    }
+   },
    "grooves": {
     "depth01": 0.45,
     "halfWidthOfPitch": 0.3,
@@ -942,7 +1015,7 @@
    },
    "order": {
     "fieldHalfM": [
-     0.3,
+     0.26,
      0.18
     ],
     "markM": [
