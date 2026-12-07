@@ -566,7 +566,10 @@ def trunk(s, part, rng):
             q = i / n; y = WATER_Y - 0.6 + (topy - WATER_Y + 0.6) * q; th = a + turns * 2 * math.pi * q + 0.25 * nz(kk, q * 7, 0)
             c = centre(y); rr = radius(y, th) + r0 * 0.6
             pts.append(Vector((c.x + rr * math.cos(th), y, c.z + rr * math.sin(th))))
-        tube(vsh, pts, [r0 * (1.3 - 0.6 * i / n) * (0.85 + 0.3 * abs(nz(kk, i * 0.3, 2))) for i in range(n + 1)], segs=8, tile=0.5)
+        tube(vsh, pts, [r0 * (1.3 - 0.6 * i / n) * (0.85 + 0.3 * abs(nz(kk, i * 0.3, 2))) for i in range(n + 1)], segs=8, tile=0.5, skin=Lz.get('skin'))
+    # Take 128 (the lead's note n3045): a hung liana of this unit's own trunks is one woody stem that thins toward its lower end and wears little moss
+    # (the keys hungShape and skin of the liana), where it was one or two thick strands side by side, mossed like a thing that lies face up. No draw is added or left out.
+    Hs = Lz.get('hungShape') or {}
     for A in LIMB_ENDS:
       for hv in range(rng.randint(*Lz['hung'])):
         A = A + Vector((rng.uniform(-0.5, 0.5), 0, rng.uniform(-0.5, 0.5))); ha = rng.uniform(0, 2 * math.pi); hd = rng.uniform(*Lz['footOutM'])
@@ -577,7 +580,8 @@ def trunk(s, part, rng):
             lo_, hi_ = Lz['hungToTrunkM']; y_ = WATER_Y + lo_ + (hi_ - lo_) * clamp(hd / max(1e-6, Lz['footOutM'][1])); c_ = centre(y_)
             h_b = point(y_, math.atan2(A.z - c_.z, A.x - c_.x) + (ha - math.pi) * Lz['hungAsideOfTurn']); lo_, hi_ = Lz['hungSlackOfLength']
             h_sag = (h_b - A).length * (lo_ + (hi_ - lo_) * h_sag / 0.5); h_n = 1; h_at = (False, True)
-        vine_run(vsh, A, h_b, h_sag, h_r, rng, strands=h_n, n=Lz.get('hungRings', 48), at_trunk=h_at)
+        if Hs: h_n = Hs.get('strands', h_n); h_r *= Hs.get('radiusOf', 1.0)
+        vine_run(vsh, A, h_b, h_sag, h_r, rng, strands=h_n, n=Lz.get('hungRings', 48), at_trunk=h_at, skin=Lz.get('skin'), tip=Hs.get('tipOfBase'))
     del LIMB_ENDS[:]
     # Knees round the foot, out of the walker's way.
     for ki in range(rng.randint(*T['knees'])):
@@ -727,8 +731,8 @@ def in_the_way(x, z, clear=1.3):
             if abs(d.dot(ax)) < s_['size'][0] / 2 + 0.45 and abs(d.dot(az)) < s_['size'][2] / 2 + 0.45: return True
     return False
 
-def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0, at_trunk=(False, False)):
-    """A vine from A to B, sagging; two strands wind round each other."""
+def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0, at_trunk=(False, False), skin=None, tip=None):
+    """A vine from A to B, sagging; two strands wind round each other. skin: the masks of a hanging stem (take 128); tip: its girth at B as a part of its girth at A."""
     kk = rng.random() * 77; d = (B - A); ln = d.length; d = d.normalized()
     e1 = d.cross(Vector((0, 1, 0))); e1 = e1.normalized() if e1.length > 1e-3 else Vector((1, 0, 0)); e2 = d.cross(e1)
     wob = SH['liana']['waveM'] * min(1.0, ln / 4)
@@ -741,7 +745,9 @@ def vine_run(vsh, A, B, sag, r0, rng, strands=2, n=48, broken_end=0.0, at_trunk=
             pts.append(p)
         # Moss gathers on a vine where it meets its trunk.
         Cu = SH['curtain']; near = [min((q_ * ln) if at_trunk[0] else 1e9, ((1 - q_) * ln) if at_trunk[1] else 1e9) for q_ in (i / n for i in range(n + 1))]
-        tube(vsh, pts, [r0 * (0.8 + 0.4 * abs(nz(kk, i * 0.3, sidx))) for i in range(n + 1)], segs=8, tile=0.5, broken_end=broken_end, moss=[Cu['mossAtTrunk'] * clamp(1 - d_ / Cu['mossAtTrunkM']) for d_ in near])
+        girths = [r0 * (0.8 + 0.4 * abs(nz(kk, i * 0.3, sidx))) for i in range(n + 1)]
+        if tip is not None: girths = [g_ * (1 - (1 - tip) * i / n) for i, g_ in enumerate(girths)]
+        tube(vsh, pts, girths, segs=8, tile=0.5, broken_end=broken_end, moss=[Cu['mossAtTrunk'] * clamp(1 - d_ / Cu['mossAtTrunkM']) for d_ in near], skin=skin)
 
 def sweep_line(s, side, trees):
     """The middle line of one heavy liana that sweeps from a trunk beside the walk up across the walker's way to the far top corner of the curtain

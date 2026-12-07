@@ -1,0 +1,60 @@
+Take 128 of the boardwalk's bake: the boardwalk's hung lianas are single stems; its lianas wear less moss
+Written Dec 7, 2026, 2:54 AM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture;
+the lead's mail of 10:07 PM MT, Dec 6. Nothing here is called finished: his eye judges.
+
+WHY
+In the frames of boardwalk.look (beside LOOK) and of boardwalk.test (beside S02, the boardwalk's own picture of the
+break), unmarked, at the film tier (1360x765), on my head fc0f8947: the lianas that hang from the limb ends of the
+boardwalk's own trunks are two wide pale olive-yellow bands side by side, down to the water. LOOK has two heavy rope
+lianas, dark olive and brown, and no such bands; S02 has hung lianas: dark brown woody single stems with bends, a thick
+one at the left that runs down to the water, thin ones at the right. In landing.test the same bands stand as slack
+hoops on the fog between the great trunk and the trunk behind it (take 127's words), where S01 has none.
+
+MEASURED (by code; no picture opened or marked)
+- Through the layout's camera of LOOK, in the box 0.0 to 0.30 across and 0.0 to 0.75 down the frame: lianas.glb holds
+  1,324 triangles of leafy-door-vines 7.32 to 7.93 m from the camera; the vine curtain's shape of that material (the
+  two heavy lianas) 1,022 triangles from 1.62 m (1:59 AM MT).
+
+WHAT
+build.py: (1) def trunk: the wound lianas' tube takes the liana keys' skin; a hung liana reads hungShape: strands (how
+many, in the place of the one or two that a draw gives; the draw is still made), radiusOf (its girth as a part of
+what it was). (2) def vine_run takes a skin and a tip (the girth at the lower end as a part of the girth at the limb)
+and hands them on. No draw is added or left out. shapes.json: liana (this unit's own trunks): hungShape {strands 1,
+radiusOf 1.1, tipOfBase 0.55}; skin {moss [0, 0], upGain 0, northGain 0, wet [0.4, 0.8], mossGain 0.3};
+take128Note. trunksOfOtherUnitsBuild.liana names hungShape and skin as null, so the trunks of the crossing and the
+landing read neither. curtain.sweep.skin.moss (the two heavy lianas) [0.6, 1.0] -> [0.2, 0.55]. Nothing of
+world/layout.json moves.
+
+RUN (2:00 AM and 2:37 AM MT, Dec 7, with the config and the layout of my tree at fc0f8947)
+- First run with radiusOf 0.6: the bake 0. The points of every shape of its files hashed against the laid ones: the
+  lianas and the bracket fungi of the crossing's six trunk files and of the landing's trunk files are the same bytes;
+  what differs by this take is the one shape of lianas.glb and the colours of the heavy lianas' shape in the vine
+  curtain's two files (the same number of points). Seen in frames: the hung stems thin as wire beside S02's.
+- Second run with radiusOf 1.1: the bake 0. It differs from the first in the one shape of lianas.glb alone (the same
+  number of points); the vine curtain's two files are the first run's bytes. These are the laid ones.
+
+LAID
+On agent/scenes-near-logrun, each in the place of the file of the same name; rows of
+public/models/boardwalk/models.json, triangles and bytes, before -> now: lianas.glb 26,912 -> 22,112 and
+1,858,536 -> 1,527,336; vine-curtain-across-the-boardwalk.cut.glb 108,240 -> 108,240 and 8,750,768 -> 8,750,852;
+vine-curtain-across-the-boardwalk.whole.glb 94,138 -> 94,138 and 6,902,068 -> 6,902,068.
+
+SEEN (frames with the files laid, the film tier, 1360x765, unmarked; 2:53 to 2:54 AM MT, Dec 7)
+- MEASURED on the frames before and now, the share that differs by more than 8 of 255: boardwalk.look 0.0293;
+  boardwalk.test 0.0336; landing.test 0.0079.
+- boardwalk.test beside S02: the hung liana at the left is one stem of middling girth in one long curve to the water,
+  no longer two bands. Nearer. Still differs, plainly: S02's is thicker, dark brown, knotted, with sharp bends and a
+  fork; ours is smooth, olive-brown and lighter than S02's.
+- boardwalk.look beside LOOK: the two bands from the stub at the upper left to the water are one thin dark stem. LOOK
+  has no stem there at all; S02 has (the two pictures differ; S02 is the break's own). The heavy rope liana at the
+  left is a little browner and less yellow-olive than before; it is still paler and more tan than LOOK's dark one:
+  with far less moss its colour hardly moved, so the pale tan is the sheet's colour under this light, not the bake's
+  moss (the sheet leafy-door-vines.colour.png is pale grey-tan; READ).
+- landing.test, the frame before beside the new one: the hoops on the fog between the trunks are fewer and thinner.
+  No further from S01.
+Kept.
+
+UNKNOWN
+- crossing.test, gate.test and logrun.test were not drawn again with this take.
+- How the stems read from other places on the walk: the frames judge three cameras.
+Out again by one commit on each branch.
