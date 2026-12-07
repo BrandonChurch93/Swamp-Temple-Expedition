@@ -1054,7 +1054,9 @@ export function rootSkinFaults(records: Record<string, { roots?: RootsSaid }>, r
 export function eyeFaults(records: Record<string, { eye?: EyeSaid }>, eye: EyeSaid): string[] {
   const faults: string[] = [];
   const pair = (v: readonly number[] | undefined): boolean => v !== undefined && v.length === 2 && v.every((x) => Number.isFinite(x) && x >= 0);
-  if (!(pair(eye.lidOuterM) && pair(eye.lidInnerM) && pair(eye.lidLine)) || !(eye.cornerPit?.length === 4)) return [`the data's eye ${JSON.stringify(eye)} is not two numbers each for the lids, the ball and the cut line, and four for the inner corner.`];
+  // the cut line: how deep and how wide, and since take 36 a third number where the data gives one, the share of the line kept under the eye's middle (0 to 1)
+  const line = (v: readonly number[] | undefined): boolean => v !== undefined && (pair(v.slice(0, 2)) && (v.length === 2 || (v.length === 3 && v[2] >= 0 && v[2] <= 1)));
+  if (!(pair(eye.lidOuterM) && pair(eye.lidInnerM) && line(eye.lidLine)) || !(eye.cornerPit?.length === 4)) return [`the data's eye ${JSON.stringify(eye)} is not two numbers each for the lids, the ball and the cut line (the line may bear a third, a share of 0 to 1), and four for the inner corner.`];
   if (!(eye.socketDepthM > 0)) faults.push(`the data's depth of the eye's hollow, ${String(eye.socketDepthM)}, is not over 0`);
   if (!(eye.lidInnerM[0] < eye.lidOuterM[0] && eye.lidInnerM[1] < eye.lidOuterM[1])) faults.push(`the data's ball, [${eye.lidInnerM.join(', ')}], is not smaller than its lids, [${eye.lidOuterM.join(', ')}], both ways`);
   const same = (a: readonly number[] | undefined, b: readonly number[]): boolean => a !== undefined && a.length === b.length && a.every((v, i) => v === b[i]);
@@ -1715,6 +1717,64 @@ export function stoneFaceFaults(faces: StoneFaces, walked: boolean, uprightOpenM
     if (!(faces.top.area > 0) || !Number.isFinite(faces.top.moss)) faults.push('the stone has no triangle that looks up: the moss of its top cannot be measured.');
     else if (faces.top.moss > treadMossMost) faults.push(`the top carries moss ${faces.top.moss.toFixed(3)} by area: where the walker treads it stays at ${treadMossMost} or under.`);
   }
+  return faults;
+}
+
+/** The face's window of a standing head, in the file's own frame (metres; x across the face, y up from the foot, +z the front). */
+export interface FaceWindow { halfM: number; fromM: number; toM: number; insetM: number }
+
+/**
+ * How much moss a standing head's stone carries inside its face's window and on the rest of the stone, read from
+ * its point colour (red is moss), each a mean by area, 0 to 1 (take 36: the data's `faceMoss` keeps the face of
+ * a standing head clear, as the faces of S04 and of the sheet T-G are). A triangle lies inside when its middle
+ * stands before the head's middle by more than `insetM`, no further than `halfM` less `insetM` from the middle
+ * of the face, and between `fromM` and `toM` up the head, each drawn in by `insetM`: the bake fades the window's
+ * edge over that width, and the measure keeps to what lies whole inside it.
+ */
+export function windowMossOf(bytes: Uint8Array, stone: string, window: FaceWindow): { inside: number; outside: number; insideTriangles: number } {
+  const glb = readGlb(bytes);
+  let [insideArea, insideMoss, outsideArea, outsideMoss, insideTriangles] = [0, 0, 0, 0, 0];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      if (prim.attributes.COLOR_0 === undefined) throw new Error(`the stone of the .glb has no COLOR_0.`);
+      const points = rowsOf(glb, prim.attributes.POSITION);
+      const colours = rowsOf(glb, prim.attributes.COLOR_0);
+      const corners = prim.indices === undefined ? points.map((_, i) => i) : cornersOf(glb, prim.indices);
+      for (let i = 0; i + 2 < corners.length; i += 3) {
+        const [a, b, c] = [points[corners[i]], points[corners[i + 1]], points[corners[i + 2]]];
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const twice = Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]);
+        const moss = (colours[corners[i]][0] + colours[corners[i + 1]][0] + colours[corners[i + 2]][0]) / 3;
+        const mid = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3];
+        if (mid[2] > window.insetM && Math.abs(mid[0]) < window.halfM - window.insetM && mid[1] > window.fromM + window.insetM && mid[1] < window.toM - window.insetM) {
+          insideArea += twice;
+          insideMoss += twice * moss;
+          insideTriangles += 1;
+        } else {
+          outsideArea += twice;
+          outsideMoss += twice * moss;
+        }
+      }
+    }
+  }
+  return { inside: insideArea > 0 ? insideMoss / insideArea : NaN, outside: outsideArea > 0 ? outsideMoss / outsideArea : NaN, insideTriangles };
+}
+
+/**
+ * What is wrong with the moss on a standing head's face (take 36; `S04` and the sheet `T-G` have bare carved
+ * faces, their moss on the crown, the band and the sides; in take 35's frames the far heads bore green patches
+ * at the root of the nose, under the nose and on the lips). Nothing where the moss inside the face's window,
+ * by area, is no more than the data's kept share (`faceMoss`, its first number) of the moss on the rest of the
+ * stone, and the rest bears moss at all: a head with no moss anywhere has a clear face and is no head of S04.
+ */
+export function clearFaceFaults(moss: { inside: number; outside: number; insideTriangles: number }, keep: number): string[] {
+  if (!(moss.insideTriangles > 0) || !Number.isFinite(moss.inside)) return ['the head has no triangle inside its face\'s window: the moss on its face cannot be measured.'];
+  if (!(keep >= 0 && keep < 1)) return [`the data's share of the moss kept on the face, ${String(keep)}, is not a share under 1.`];
+  const faults: string[] = [];
+  if (!(moss.outside > 0)) faults.push('the stone bears no moss outside the face\'s window: the moss is gone from the whole head, not from its face.');
+  if (moss.inside > keep * moss.outside) faults.push(`the face bears moss ${moss.inside.toFixed(4)} by area, the rest of the stone ${moss.outside.toFixed(4)}: the data keeps the face of a standing head to ${keep} of the rest at most.`);
   return faults;
 }
 

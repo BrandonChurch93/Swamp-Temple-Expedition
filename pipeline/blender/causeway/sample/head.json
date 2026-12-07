@@ -475,6 +475,10 @@
    "v": 0.5,
    "note": "Starting number."
   },
+  "faceMoss": {
+   "v": [0.2, 0.8, 0.1, 0.12],
+   "note": "Starting number, STATED by eye. Take 36 (Dec 7, 2026; trial f, drawn once by the page from the camera of S04 and held beside that picture, unmarked): the far heads' faces bore green patches of moss at the root of the nose, under the nose and on the lips; the patch between the eyes joined them like the bridge of spectacles. The picture's faces and the sheet's are bare carved stone, their moss on the crown, the band and the sides. The face of a standing head is kept clear: [the share of the moss kept inside the face's window, the window's half width in metres from the middle of the face, the share of the head's height at which it begins (it ends at the band's lower edge), the fade of its edges in metres]. A lying head and a stone of the way do not read it (before: no such number, the whole moss on the face)."
+  },
   "mossPatch": {
    "v": 0.18,
    "note": "Starting number."
@@ -1193,8 +1197,8 @@
    "note": "Starting number. The cut line in which the lids meet across the ball: how deep, how wide, and how far it bows down toward its two ends, in metres (a depth of 0: no line). Since the fallen heads' take 13 (the lead's note n3030 of Dec 5, 2026, point 3: heavier lids, a deeper inner corner and a brow that overhangs, so that form alone throws the socket's shadow; reshape the eye). The standing heads keep the number that changes nothing; a fallen head takes its own from fallenCarve."
   },
   "lidLine": {
-   "v": [0.018, 0.025],
-   "note": "Starting number. The cut line round the lids, where they meet the hollow: how deep and how wide, in metres (a depth of 0: no line). Since the fallen heads' take 13 (the lead's note n3030 of Dec 5, 2026, point 3: heavier lids, a deeper inner corner and a brow that overhangs, so that form alone throws the socket's shadow; reshape the eye). The standing heads keep the number that changes nothing; a fallen head takes its own from fallenCarve. Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): STATED by eye from a scratch bake at the tier preview, laid nowhere, drawn once by the page from the camera of S04 and held beside that picture and beside the sheet T-G, unmarked: from that camera the near left head's eye read as a shallow slit between two thin lines, where the picture's and the sheet's eye is a large open almond, a full ball between heavy lids, deep under the brow. A cut line round the lids on the standing heads too, 0.018 m deep and 0.025 m wide, so that the lids part from the socket by a line of shade (before: [0.0, 0.02], no line). The fallen heads keep their own (`fallenCarve`)."
+   "v": [0.018, 0.025, 0.0],
+   "note": "Starting number. The cut line round the lids, where they meet the hollow: how deep and how wide, in metres (a depth of 0: no line). Since the fallen heads' take 13 (the lead's note n3030 of Dec 5, 2026, point 3: heavier lids, a deeper inner corner and a brow that overhangs, so that form alone throws the socket's shadow; reshape the eye). The standing heads keep the number that changes nothing; a fallen head takes its own from fallenCarve. Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): STATED by eye from a scratch bake at the tier preview, laid nowhere, drawn once by the page from the camera of S04 and held beside that picture and beside the sheet T-G, unmarked: from that camera the near left head's eye read as a shallow slit between two thin lines, where the picture's and the sheet's eye is a large open almond, a full ball between heavy lids, deep under the brow. A cut line round the lids on the standing heads too, 0.018 m deep and 0.025 m wide, so that the lids part from the socket by a line of shade (before: [0.0, 0.02], no line). The fallen heads keep their own (`fallenCarve`). Take 36 (Dec 7, 2026; trial e, each trial drawn once by the page from the camera of S04 and held beside that picture, unmarked): in take 35's frames the far heads' eyes read as two outlined rings, like spectacles, where the picture's are dark under a heavy upper lid. A third number: the share of the line kept under the eye's middle; at 0.0 the line stands over the upper lid alone, as that lid's crease (before: [0.018, 0.025], the line all round). A list of two numbers bakes as before. The fallen heads keep their own (`fallenCarve`)."
   },
   "cheekFold": {
    "v": [0.035, 0.07, 0.05, -0.03, 0.04, 0.14],
@@ -1916,6 +1920,10 @@
     68
    ],
    "note": "Starting number, STATED by eye from the eye of T-G and of S04 held beside the page's frame from the ruled close place, unmarked. Since v93 (the lead's note n2450, point 4, Dec 4, 2026: the eye's shade under the brow): the shade of what stands over a point of the stone, written into the hollow measure (the blue of the point colours) alone: the reach of a way in metres, the steps of a way, how dark a point is whose every way is shut (0.6: the blue falls to 0.4 of its number), the lift off the skin in metres, then the angles of the ways, in degrees up from the skin's own outward lean. A way that meets stone is shut. The moss and the wet do not know it. A first trial at the preview tier with a reach of 0.3 m and ways at 45, 65 and 80 degrees darkened the whole face (the part's median 38, 34, 23 against 55, 50, 35): the reach is short and the ways lean out so that the shade stays under what overhangs. (before: no such number; the eye sunk under the brow read fainter in the page than v92's, with no shade.)"
+  },
+  "browShadeStanding": {
+   "v": [0.2, 8, 0.85, 0.02, 50, 68],
+   "note": "Starting number, STATED by eye. Take 36 (Dec 7, 2026; trials d, e and f, each drawn once by the page from the camera of S04 and held beside that picture, unmarked): a standing head's own numbers for the shade of what stands over a point, in the order of `browShade`: the hollow under the brow darker and the shade a little further down, so that the eye lies in shade under its upper lid (before: no such number; a standing head read `browShade`, [0.16, 8, 0.6, 0.02, 50, 68]). A stone of the way, a plinth and a lying head do not read it: they keep `browShade`, a lying head its own from `fallenCarve`."
   },
   "variantSeedMost": {
    "v": 99999,

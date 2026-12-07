@@ -36,11 +36,13 @@ describe('the pits in a stone\'s face', () => {
         expect(row[`${key}Note`].length, `${name}.${key}Note`).toBeGreaterThan(0);
       }
       expect(pitsOf(look, name), name).toEqual({ pit01: row.pit01, pitM: row.pitM, pitDeepM: row.pitDeepM });
-      // A pit is seen: it takes a fifth of the face's colour at the least; and it is a speck in a block, not a hole
-      // through it: its field is an eighth of a course at the most, and a pit no deeper than half its field.
+      // A pit is seen: it takes a fifth of the face's colour at the least; and it is a fine grain in a block, not a
+      // blot on it: its field is a fiftieth of a course at the most (restated Dec 7, 2026, the deputy's note n3050:
+      // at an eighth of a course the pits stood near the eye as dark hard blots two to three centimetres across),
+      // and a pit no deeper than half its field.
       expect(row.pit01, name).toBeGreaterThanOrEqual(0.2);
       const courses = coursesOf(look, name);
-      if (courses) expect(row.pitM * 8, name).toBeLessThanOrEqual(courses.courseM);
+      if (courses) expect(row.pitM * 50, name).toBeLessThanOrEqual(courses.courseM);
       expect(row.pitDeepM * 2, name).toBeLessThanOrEqual(row.pitM);
     }
     for (const name of names) if (!rows.includes(name)) expect(pitsOf(look, name), name).toBeNull();
