@@ -4,6 +4,24 @@ Written Dec 7, 2026, 6:17 AM MT (clock read 06:16:24), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19 and 5:29 AM MT, Dec 7) were read again after each cut of my memory. From 4:58 AM my mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (see ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 7:20 AM MT, Dec 7 (clock read 07:20:41)
+
+- Two notes of the deputy reached me (6:59 and 7:06 AM MT, the second with its correction of 7:09: `S07` reads `S06`); both are saved word for word and were read again.
+- The frames of the three trials (`logrun.test`, `boardwalk.look`, film tier, 6:58 to 7:12 AM MT: build 0, both views 0), each seen beside its picture and beside the frame before, unmarked:
+  - The broken wood's take 17: the lengths at the lower left read as broken boards where they read as sticks; a little nearer `S06`. KEPT. Still wrong: `S06`'s floor is dark and wet with many boards, splinters and leaves; ours is pale and flat, its wood still little.
+  - The logs' take 16 (stakes dark, a larger coil): NOT laid, taken back. The deputy's note of 7:06 AM MT on take 15's frame: "the logs, spikes and ropes are good and stay." By my own eye the dark stakes stood nearer `S06`'s; his word holds, take 15 stays.
+  - The moss on the bark: NOT laid, taken back. No change could be seen in the frame of `boardwalk.look` (the mean red of the skin rose from about 0.06 to 0.12 only). The step stays on the bake branch; a stronger try waits behind the notes' order.
+- Head: `agent/scenes-near-logrun` `0265ea87de29d7b21200fa1bcfa2c021f3cd44d4` (pushed 7:19 AM MT) = the merge of `main` at `864510f6` on `6013727beb148a83b3518f6ded68f2e7445e5e68` (take 17: one model file, its row and box, the stone rows' bake commit, `parts/PARTS.json`, one line of `ASSETS.md`, the top section of `src/scenes/REPORT-near.md`). MEASURED after the merge: `npm run parts` 0 with nothing changed; `npx tsc --noEmit -p .` 0; the small run with `tests/tools/gate.test.mjs` 32 files, 199 tests, all passed. NOT GREEN YET: its four starts now. `FOR THE BATCH:` stays `a2769ad8` until it has ended green.
+- Bake: `da472c11f8023663e937d4055d42f5ca7034f83a` (pushed 7:16 AM MT): the logs' numbers are take 15's again.
+- `p3.jpg` still shows the logs' take 15 with the floor before take 17; the frame seen with take 17 held take 16's logs and is not shown as a picture of the head. UNKNOWN: a frame of the head as it is laid.
+- The deputy's note of 6:59 AM MT, what is mine and what is another's (as he asks):
+  - `landing.test`, "the boat's bow with its rope is not in the foreground": the boat's place and the view are the layout's (ask s: MEASURED, my dressing's thwart and coil of rope lie under the frame's foot); mine is the boat's dressing file. I read first what can stand in the frame without a solid moving; it is my next work.
+  - "the lantern on the post is tiny and unlit; the tool stuck in the post reads as a thin stick": the hands builder's (ask u).
+  - "a red and yellow patch lies on the water at the lower right": the look's weed (ask t; of mine only the bed and wood stand there, MEASURED Dec 6). "the water is flat, with no ripples and no wake": the look's water.
+  - `boardwalk.look`, "Missing: the temple behind the two heads": the temple is the far builder's, the fog over it the look's; "the heads are dark posts with no faces": the causeway's heads, the hero second builder's.
+- The deputy's note of 7:06 AM MT: the log run's walls' shape is mine (the bake's `stone.py`); they wear the look's row `log-run-wall-stone`, so the gloss and the bump may be the row's: I read which before I change a shape, and name it here. It comes after the landing, as the note orders. The alligator: the creatures'.
+- Room on the disk was 4,832 MB after the merge; my spare worktree `ste-stub` (the trial branch `agent/scenes-near-limbs`, its head `e4741f20` on the remote) is removed from the machine, nothing on git changes; 5,912 MB free (read 7:20 AM MT).
+
 ## Added 6:58 AM MT, Dec 7 (clock read 06:57:35)
 
 - The three written takes ran, 6:55:54 to 6:57:19 AM MT, each exit 0 at the first go (MEASURED, the run's status and logs), and lie in my tree as trials, uncommitted: the logs' take 16 (20 stakes a log, dark by their masks; the coil at the log), the broken wood's take 17 (240 triangles, 29,976 bytes), the moss on the bark (points raised 7,452 / 4,420 / 5,738 / 7,126 on the four near trunks; the mean red of the skin above 0.5 m from 0.058 / 0.067 / 0.057 / 0.074 to 0.124 / 0.116 / 0.123 / 0.138; each file's length as before). Moved, by git's status: the four trunks, the six files of the logs, the broken wood's file, the log run's table, its parts' list and `parts/PARTS.json`; nothing else.
