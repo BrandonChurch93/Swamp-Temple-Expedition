@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:11 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:24 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:24 AM MT, Dec 7: the pale ring at the raised knees traced to its cause; its trial is under a still (the four have not run on this commit)
+
+- SEEN in a closer cut of my scratch still (unmarked): what I called a thin pale ring round each raised knee is a band of bare leg skin on the outer side of the bend, under a crown of spines that stand off the knee. The cause, read in the bake's script: a leg's hair leans toward the foot and is 0.16 to 0.22 m long (STATED from the table's numbers), so the hairs that stand just before a joint run straight on past the bend. The feelers, which are built bent at their joints, carry the same spines for the same reason.
+- The trial under its still (the bake branch's tree, uncommitted): a hair is no longer than 0.7 of the way along the limb to the joint ahead of it, and never under 0.3 of its own length; nothing on a limb's last part changes. MEASURED by the bake: 34,727 hairs and 9,518,996 bytes as before, the lowest point -0.006 m as before; the animal's span along its length 2.312 to 2.228 m (the feelers' hairs no longer stand forward).
+- A second note from `/root/lead_deputy` (numbered n3049, stamped 5:18 AM MT) is saved as data. Its line on my frames (the body a ball with coarse spikes where S08 has slender jointed legs, fine short hair and a rim of light) agrees with my own list, and I work on it. Its yes to the longer legs and the reared pose is acted on by the tools, on a head of mine that has been on this branch since Dec 5; I push nothing that moves the take on that note alone.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 5:11 AM MT, Dec 7: the trial of the fangs and the lobes' coat is seen beside S08's face: nearer, kept for the next lay; a note from the lead's deputy held as data (the four have not run on this commit)
 
 - The trial's still (the fight, tick 520 of the hall's run, film tier, 4:53:14 to 5:11:01 AM MT; a scratch tree with the look's head `58a0b6d8` merged and never committed). SEEN, unmarked, in a cut of the face beside the same cut of the still before it and beside my cut of S08: the fangs read as short dark tusks that curl in, no longer as wires; the lobes' coat lies combed downward and its outline is smooth, where it stood off as spines. MEASURED by code: the face's cut is as light as before (mean 36, 25, 17 to 35, 25, 17 of 255), so the change is shape alone; the film file has 9,518,996 bytes as before, 34,727 hairs.
