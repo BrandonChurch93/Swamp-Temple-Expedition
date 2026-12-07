@@ -2,6 +2,12 @@
 
 Written Dec 6, 2026, 8:40 PM MT (clock read 20:40:31), whole, ahead of the limit of 8:55 PM MT. The whole report before it: 6:36 PM MT, Dec 6, added to at 6:51, 6:58, 7:04, 7:07, 7:13, 7:20, 7:37, 7:43, 7:51, 8:03, 8:07, 8:11, 8:14, 8:19, 8:22, 8:26 and 8:28 PM MT; all of them are folded in here. The next whole report: 10:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 9:54 PM MT (clock read 21:54:43)
+
+- GREEN, MEASURED: `agent/scenes-near-logrun` `ff82008f720c273a58800ca6b3b1d36f7e60bc8d` by its four, every line 0 (build 0, test 0, tsc 0, determinism 0), 9:18:48 to 9:53:56 PM MT, alone on the machine: 233 of 233 test files, 2,518 passed, 1 expected fail, 2 skipped; determinism PASS (9 draws in 4 fresh browser processes, every frame the same bytes). `tests/core/page.test.mjs` passed inside this four (ask r stands: red inside four fours, passed inside five now; cause UNKNOWN).
+- The line `FOR THE BATCH:` below is changed in place to `ff82008f720c273a58800ca6b3b1d36f7e60bc8d`. It holds take 121 (the landing's moss) on all that `b34ff3a9` held, and main `efad1841`.
+- Now: the flat pale pieces at the upper right of the landing's test view, by code first.
+
 ## Added 9:43 PM MT (clock read 21:43:00)
 
 - The four on `ff82008f` still runs (started 9:18:48 PM MT; build 0; its tests run). Nothing else runs beside it. `FOR THE BATCH:` stays `b34ff3a9400c4bba5f61ca77eb1c2ddb2e3e3132` until it ends.
@@ -72,9 +78,9 @@ Written Dec 6, 2026, 8:40 PM MT (clock read 20:40:31), whole, ahead of the limit
 - Earlier, as the reports before this one give them: `cc9176bf`, `6fc16559`, `b641f58a`, `aead008b`, `15eaccbb`, `0ce499a6`, `dae46040`, `8755220f`, `da652fd6`, `c9820948` green; `74b70121` and `6c60a46c` green by n3043 e.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: b34ff3a9400c4bba5f61ca77eb1c2ddb2e3e3132
+FOR THE BATCH: ff82008f720c273a58800ca6b3b1d36f7e60bc8d
 
-(Changed at 8:39 PM MT. It is green by its four, every line 0, nothing against my rule beside that four; it holds all that `35d3da13` holds, with take 16 of the log run's stone (the bracket fungi thin, in layers) on it and main `eaa184dc`. Under it stand `35d3da130a578b4a3ff2b5bea98b4309dcde6ba1` and `b77f1941576f7acbf3125cacdad10440efd3200d`, each green by n3043 e, the one file `tests/core/page.test.mjs` named, red once in its four and green alone, and `6206f61fc674aa6f613d732771ccdc5a84142eb3`, green by its four, every line 0)
+(Changed at 9:54 PM MT, Dec 6. `ff82008f` is green by its four, every line 0, 9:18:48 to 9:53:56 PM MT, nothing against my rule beside that four: 233 of 233 files, 2,518 passed, 1 expected fail, 2 skipped; determinism PASS. It holds all that `b34ff3a9` holds, with take 121 (the landing's moss thickened where the landing's picture sees it; out again by a revert of `8a120688`) and main `efad1841` on it. Under it stands `b34ff3a9400c4bba5f61ca77eb1c2ddb2e3e3132`, offered from 8:39 PM MT until now: it is green by its four, every line 0, nothing against my rule beside that four; it holds all that `35d3da13` holds, with take 16 of the log run's stone (the bracket fungi thin, in layers) on it and main `eaa184dc`. Under it stand `35d3da130a578b4a3ff2b5bea98b4309dcde6ba1` and `b77f1941576f7acbf3125cacdad10440efd3200d`, each green by n3043 e, the one file `tests/core/page.test.mjs` named, red once in its four and green alone, and `6206f61fc674aa6f613d732771ccdc5a84142eb3`, green by its four, every line 0)
 
 ## Done since the last whole report (6:36 PM MT, Dec 6)
 
