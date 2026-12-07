@@ -4,6 +4,12 @@ Written Dec 7, 2026, 7:28 AM MT (clock read 07:27:56), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19, 5:29, 6:59 and 7:06 AM MT, Dec 7, the last with its correction of 7:09: `S07` reads `S06`) were read again after each cut of my memory. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 9:25 AM MT, Dec 7 (clock read 09:25:16): one more take written (not run); a second fault of mine
+
+- The four of `5f5e8693` still runs (its status at 09:25:16: `build 0`, the tests under way). Nothing is green by it yet.
+- Bake `3d733a39315e6ead8762a09e6f7732ae45d7e5eb` (pushed 9:11 AM MT), written, NOT RUN: boardwalk take 133, `pipeline/blender/boardwalk/peel_branch.py` (no `bpy`) and the key `peelBranch`: the fallen length that lies over the planks at the deck's end gets a paler, drier skin where it looks up (moss mask times 0.3, wet mask times 0.3), toward `S02`'s pale peeled root; a half step, since `LOOK` shows the same length mossy (ask G). It runs with takes 19 and 132 after the four; each of the four parts (the walls with their shelves, the logs' stakes, the shelves on the plank, the branch) is kept alone only if its frame is plainly nearer its picture, and the two boardwalk parts only if `boardwalk.look` beside `LOOK` is not worse.
+- A fault of mine, named: the note of the key `postFungi` in the bake's commit `e175bd83` said "written ... 9:02 AM MT" when the clock stood between 08:57:29 and 08:59:05: a time ahead of the clock, in a pushed file. Put right in `3d733a39` (the note now gives the two clock reads and says what the first commit said).
+
 ## Added 9:04 AM MT, Dec 7 (clock read 09:04:28): n3062 saved; the next takes are written (not run); a cut without slip; one fault of mine
 
 - The deputy's note n3062 (8:58 AM MT) is saved word for word (`out/work/LEAD-3062-scenes-near.md`), read again, and named in my memory file. I go by it: ask B (no mail at a limit or for a head), ask G (the torn planks stay as `LOOK` has them; fungi on the post and a paler branch toward `S02`), `S01` (camera and boat stay).
