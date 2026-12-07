@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:03 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:19 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:19 AM MT, Dec 7: trial 53c seen beside S08 and beside the twenty-sixth take: the raised legs end bluntly as S08's do; the standing legs now read too heavy at the foot (the four have not run on this commit)
+
+- The still of trial 53c (tick 520, film tier, my tip's tree, drawn 3:01:28 to 3:18:56 AM MT), from the scratch camera set back, beside S08 and beside the twenty-sixth take, unmarked. SEEN: the two raised legs keep their thickness to a blunt end, as S08's raised legs do, where the twenty-sixth take narrows to a point; the standing legs' lower parts are now heavy posts with stump ends, heavier than S08's, whose standing legs narrow a little toward a paw that rests on the floor. Not kept as it is.
+- The three largest gaps beside S08, by my eye, as before: the stance (low and wide between straight legs, where S08 stands tall on arched legs; the pose waits for the lead's word); the light (a near-black shape against the hall's bright mist; the look's, named to its builder, who answered at 3:13 AM MT with a head of its own that is not on main yet); the legs' outline (this trial).
+- Next: a middle outline (trial 53d: the shin and foot between the two, the blunt end kept), its still; then the measure of the fight on the look's newest head in a scratch tree, which its builder welcomes.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 3:03 AM MT, Dec 7: slip 215 said; three lines of entry 256 taken back until they are checked; the still of trial 53c is being drawn (the four have not run on this commit)
 
 - SLIP 215. After a cut of my memory (about 2:59 AM MT, Dec 7) I went on before the reread of my saved brief: I opened one picture (my own unmarked cut of the approved S08), read the legs' table and parts of the bake's script, changed the three outlines of a leg in the bake tree (uncommitted, trial 53c), baked twice, wrote and pushed entry 256 (3:01:12 AM MT), took my branch's tip into my tree and began the still of trial 53c. No mail went out, nothing that moves the performer's whole take was committed or pushed, nothing was laid, and the bake branch has no new commit. The reread is done whole now, beside the running still (no note of the lead after 10:12 PM MT, Dec 6; no new line of a peer).
