@@ -274,9 +274,9 @@
   },
   "tin": {
    "colour": [
-    0.56,
-    0.57,
-    0.6
+    0.44,
+    0.39,
+    0.455
    ],
    "metal": 1.0,
    "rough": 0.5,
@@ -284,9 +284,9 @@
     {
      "note": "the dull grey of old zinc",
      "colour": [
-      0.3,
-      0.31,
-      0.335
+      0.235,
+      0.21,
+      0.255
      ],
      "rough": 0.72,
      "metal": 0.55,
@@ -297,9 +297,9 @@
     {
      "note": "the mottle of zinc",
      "colour": [
-      0.36,
-      0.37,
-      0.395
+      0.28,
+      0.25,
+      0.3
      ],
      "rough": 0.55,
      "perMetre": 70.0,
@@ -311,9 +311,9 @@
     {
      "note": "pale streaks that run down the tin",
      "colour": [
-      0.68,
-      0.69,
-      0.72
+      0.6,
+      0.53,
+      0.62
      ],
      "rough": 0.5,
      "perMetre": 150.0,
@@ -342,9 +342,43 @@
       1.0,
       0.05
      ],
-     "from": 0.57,
-     "to": 0.71,
+     "from": 0.54,
+     "to": 0.68,
      "note2": "More of them after the same view, for the same reason."
+    },
+    {
+     "note": "dark stains in broad patches, as old handled tin has; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tin read as one clean pale coat where the picture's is blotched dark",
+     "colour": [
+      0.1,
+      0.09,
+      0.09
+     ],
+     "rough": 0.75,
+     "metal": 0.45,
+     "perMetre": 22.0,
+     "detail": 7.0,
+     "from": 0.52,
+     "to": 0.7
+    },
+    {
+     "note": "grime on the tank, from its foot to the top of its dome; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tank was the palest part of the lantern where the picture's is its darkest tin",
+     "colour": [
+      0.13,
+      0.115,
+      0.12
+     ],
+     "rough": 0.7,
+     "metal": 0.5,
+     "perMetre": 16.0,
+     "detail": 6.0,
+     "from": 0.3,
+     "to": 0.62,
+     "band01": [
+      -0.02,
+      -0.01,
+      0.19,
+      0.23
+     ]
     },
     {
      "note": "rust in patches; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): fewer patches, a duller and darker brown",
@@ -548,7 +582,8 @@
    "rustNote": "After the view from the lantern's own height beside T-B (Dec 6, 2026): the rust at the seams and in the creases stood dark red-brown; the picture's is orange-brown. The four layers' colours are lighter and more orange.",
    "colourNote": "After the same view (Dec 6, 2026): in the world's light the tin stood dark green-grey beside the picture's neutral grey steel; the base is a sixth lighter and warmer, against the green the sky lays on it.",
    "colourNote2": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:40 PM MT): MEASURED in the frame, the tubes stood at 54, 48, 36 of 255 where the picture's stand at 79, 76, 71: darker, and yellow where the picture's tin is a neutral silver-grey. The base and the four layers of zinc and streaks are lighter and a little to the blue, against the warm light of the lantern's own flame and the green of the surround.",
-   "sootNote": "After the same view (Dec 6, 2026, 11:40 PM MT): the soot lay from the hood's rim upward, at six tenths or more, so the whole hood stood near black (31, 30, 20 of 255 in the frame) where the picture's hood is its brightest tin (111, 109, 108) and its chimney the dark part (42, 36, 37). The soot lies on the chimney's wall now and, as before, from the hood's top upward; the hood itself carries none."
+   "sootNote": "After the same view (Dec 6, 2026, 11:40 PM MT): the soot lay from the hood's rim upward, at six tenths or more, so the whole hood stood near black (31, 30, 20 of 255 in the frame) where the picture's hood is its brightest tin (111, 109, 108) and its chimney the dark part (42, 36, 37). The soot lies on the chimney's wall now and, as before, from the hood's top upward; the hood itself carries none.",
+   "colourNote3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): MEASURED in the frame, of 255, the picture's first: the tubes 80, 75, 69 against 86, 87, 76; the hood 91, 90, 87 against 99, 105, 88; the tank's wall 69, 65, 60 against 103, 107, 94. The tin stood paler than the picture's and green over red in every part, though its sheet is grey: the green comes from the world's light among the leaves. The bare tin and its three grey layers are about a fifth darker now and hold a third less green than red and blue, against that light; the pale streaks keep more of their light, so that an edge can still shine; the dark streaks are more."
   },
   "rust": {
    "colour": [
@@ -1535,8 +1570,8 @@
    "note": "The ring of wire the lantern hangs by, standing up from the cap, as shares of the lantern's radius: the radius of the wire's middle line and the radius of the wire. On a lantern 0.16 m across that is a ring 35 mm across outside and 28 mm inside, as the lantern's picture has it against its cap (about 0.41 of the cap's width), so that one finger passes through it (the lead's note n2390 of Dec 4, 2026, 5:20 AM MT, point 2a). Before it stood 20.8 mm outside and 14.4 mm inside, and no finger passed it. handled: how far the wire is marked for the layers of wear as a thing the hand rubs (0 to 1; swatches.tin.notOnNote)."
   },
   "tubes": {
-   "wide01": 0.11,
-   "deep01": 0.185,
+   "wide01": 0.07,
+   "deep01": 0.16,
    "sides": 20,
    "path": [
     [
@@ -1581,13 +1616,14 @@
    "squareNote": "After the same view: the tubes read as round hoops; the picture's are broad strips with flat faces. square: how square the tube's section stands (2 an oval; higher, flatter faces and harder edges).",
    "stripNote": "After the view of the lantern held near beside T-B (Dec 7, 2026, 12:10 AM MT): the tubes read as fat round pipes; the picture's are broad flat strips whose face stands to the front, about 0.37 of the lantern's radius wide there (MEASURED in the picture against the tank's width) and thin from the side. Before, the section stood the other way: 0.24 of the radius seen from the front and 0.4 toward the eye. Now 0.37 from the front and 0.22 toward the eye, the faces flatter (square 5, 20 sides), the path a little inward so that the outer edges stand 1.17 radii from the middle line, as the picture's do.",
    "groove": {
-    "deep01": 0.045,
+    "deep01": 0.03,
     "wide01": 0.72
    },
    "grooveNote": "After the view of the lantern held near beside T-B (Dec 7, 2026, 12:23 AM MT): the strips' broad faces were flat and plain; the picture's carry a pressed line down their middle. deep01 is how far the middle of each broad face is pressed in, as a share of the tank's radius; wide01 the share of the face's half breadth over which it rises back to the face. The build's starting numbers.",
    "footNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): each tube came straight down to the tank's shoulder and turned in flat, so its end hung beside the tank's wall as a stub; the picture's tubes sweep in and down onto the tank's dome, their bend standing clear over the foot. The first four points of the path are that sweep: the end inside the dome, the bend's outermost point a third of the lantern's height up.",
    "footNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:57 AM MT): the foot of each tube lay so flat on the dome that the dome cut it to a point; the picture's strip runs into the shoulder as broad as it is. The path starts deeper inside the tank and rises more steeply through the dome, so the whole breadth of the tube stands out of the tin where it leaves it.",
-   "leanNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the two tubes stood upright, the lantern's outline a box; the picture's tubes stand widest beside the tank, outside its wall, and lean in toward the hood. Each tube's middle line stands 1.06 of the lantern's radius out where it has left the tank and 0.94 under the hood's brim now (0.985 and 0.965 before): a lean of about five degrees."
+   "leanNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the two tubes stood upright, the lantern's outline a box; the picture's tubes stand widest beside the tank, outside its wall, and lean in toward the hood. Each tube's middle line stands 1.06 of the lantern's radius out where it has left the tank and 0.94 under the hood's brim now (0.985 and 0.965 before): a lean of about five degrees.",
+   "narrowNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tubes stood broader than the picture's strips and thick toward the eye. MEASURED in the picture against the tank's breadth, a strip's face is about 0.32 of the lantern's radius broad, and its edge is thin. The face is 0.32 of the radius now (0.37 before) and the strip 0.14 thick (0.22 before); the pressed line is shallower with it (0.03 of the radius; 0.045 before), so that the two faces do not meet."
   },
   "guard": {
    "wire01": 0.012,
