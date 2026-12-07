@@ -481,6 +481,9 @@ def main():
             }
             if N.j.get("variant"):
                 rec["variant"] = N.j["variant"]
+            if not a.plinth and not a.stone:  # a head: the eye as this bake carved it (take 35)
+                rec["eye"] = {"socketDepthM": float(N("socketDepthM")), "lidOuterM": list(N("lidOuterM")), "lidInnerM": list(N("lidInnerM")), "lidLine": list(N("lidLine")), "cornerPit": list(N("eyeCornerPit")),
+                              "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."}
             if a.lying:
                 rec["lying"] = {"tall": H, "wide": W, "deep": D, "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."}
             if a.plinth:
