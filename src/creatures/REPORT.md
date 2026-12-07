@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:39 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:51 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:51 PM MT, Dec 6: a trial on the bake tree: the legs' lower parts slimmer toward the foot, the foot's hair shorter (the four have not run on this commit)
+
+- Worst first beside S08 from my set-back frame of the fight (a scratch camera, not the walker's eyes; n3030, point 2): S08's legs taper to slender tips; mine ended as thick brushy stumps. Three trials on the bake tree alone (nothing laid yet, nothing committed there yet), each seen unmarked beside the twentieth take and beside S08:
+- t46a: the shin's outline falls to 0.4 of the thickest radius at the ankle (0.48 before), the foot's part from 0.4 to its tip as it was (0.073); the foot's hair shorter (a part of a leg may now carry numbers of its own over the leg's, `legs.hair.byPart` in the bake's table). MEASURED: 9,945,164 bytes, 36,373 hairs (shorter hairs at the foot stand clear of the floor, so fewer are left out): too near the cap.
+- t46b: a step further (the shin to 0.36 at the ankle, the foot's part 0.36 to 0.073) and fewer hairs to a round on the foot's part, as its skin is thinner: 9,587,928 bytes, 34,999 hairs. But the thinner file grew (10,080 hairs for 9,221), because the foot's count was a number and not a share.
+- t46c: the same with the foot's count as a share of the leg's own (0.74): the film file the same bytes as t46b (9,587,928 bytes, 34,999 hairs), the thinner file 2,597,176 bytes with 8,990 hairs (2,654,312 and 9,221 in the twentieth take). The lowest point 0.006 m under the floor, as before.
+- SEEN (my eye, unmarked pairs): set back, the lower legs now narrow toward the feet and end in slimmer tips, nearer S08; from the walker's eyes the feet lie outside the frame and nothing else changes. Kept as the next take's trial. Still far from S08: the raised legs are thick straight poles where S08's bend at clear joints; the coat is one dark brown with no lit fringe (the look's); the stance (the pose waits for the lead's word).
+- Next (STATED): the trial's notes into the bake's table, the bake branch pushed, the take laid here if its near tests are green and the performer's take stands unmoved on both trees (my tip and the batch's), then my four on it; my report for the limit of 8:55 PM MT.
 ## 7:39 PM MT, Dec 6: my four green alone on the tip with the spider's twentieth take (`6d08c756`) (the four have not run on this commit)
 
 - Green by my four #23, run alone on `6d08c756a6f3ea4faff26d6da469a641fbc50625`, 7:13:36 to 7:38:39 PM MT (MEASURED; logs kept aside):
