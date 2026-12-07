@@ -103,11 +103,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 15390,
-   "bytes": 1005948
+   "triangles": 14238,
+   "bytes": 925040
   },
   {
    "part": "landing.landing-platform-of-the-dock",
@@ -222,11 +221,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 19118,
-   "bytes": 1304152
+   "triangles": 17486,
+   "bytes": 1190168
   },
   {
    "part": "landing.trunk-far-right",
@@ -234,11 +232,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 21032,
-   "bytes": 1434860
+   "triangles": 19400,
+   "bytes": 1320880
   },
   {
    "part": "landing.trunk-left",
@@ -246,11 +243,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 21452,
-   "bytes": 1446148
+   "triangles": 19820,
+   "bytes": 1332172
   },
   {
    "part": "landing.trunk-left-far",
@@ -258,11 +254,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 18498,
-   "bytes": 1234904
+   "triangles": 17826,
+   "bytes": 1187172
   },
   {
    "part": "landing.trunk-right-near",
@@ -270,11 +265,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 22486,
-   "bytes": 1520264
+   "triangles": 20374,
+   "bytes": 1373156
   },
   {
    "part": "landing.trunk-right-of-the-boardwalk",
@@ -282,11 +276,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 16280,
-   "bytes": 1055036
+   "triangles": 14648,
+   "bytes": 941032
   }
  ],
  "maps": {}
