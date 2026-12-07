@@ -175,7 +175,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             wet += max(0.0, stain - M['stainFrom01']) * 2 * M['stainWet01']; moss += (1 - edge) * M['stainMoss01'] * max(0.0, 2 * stain - 1.0) * min(1.0, 2 * n)
         return (max(0.0, min(1.0, moss)), max(0.0, min(1.0, wet)), 1.0 - M['shut01'] * edge)
     def along(axis, a):
-        if deep is not None and axis == deep[0] and a != deep[0]: return sorted([deep[1] * h[axis], deep[1] * (h[axis] - r), -deep[1] * h[axis]])
+        if deep is not None and axis == deep[0] and a != deep[0]: return sorted([deep[1] * h[axis], -deep[1] * h[axis]] if TIER.get('jointNoEdgeRow') else [deep[1] * h[axis], deep[1] * (h[axis] - r), -deep[1] * h[axis]])   # the hall's take 50: a smaller set may leave out, on a joint face, the line where the worn edge begins (tiers.<set>.jointNoEdgeRow): the face runs from its seen edge, which lies on the rounded edge as the seen face's rim does, straight to its far end, and stays shut with the seen face; six triangles less on each joint face; an absent key: as before
         t = ticks(h[axis], r, TIER.get('cellM', ST['cellM']))
         if carve and axis != carve['axis']:   # finer where the rings lie, and the same on every face that shares the edge
             reach = carve['rings'] * carve['pitchM']; a0 = max(-(h[axis] - r), carve['centre'][axis] - reach - c[axis]); a1 = min(h[axis] - r, carve['centre'][axis] + reach - c[axis])

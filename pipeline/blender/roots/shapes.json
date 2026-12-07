@@ -1628,6 +1628,8 @@
  "tiers": {
   "rough": {
    "folder": "rough",
+   "jointNoEdgeRow": true,
+   "jointNoEdgeRowNote": "Take 50 (written 4:42 PM MT, Dec 6, 2026, before its bake): the smaller set stood at 198,070 of its 200,000 triangles, so that no stone could be laid smaller in the hall. A joint face of a stone of a wall or of the paving is made in this set without the line where its worn edge begins: the eye does not see into a joint at this set's size. The full set is made as before.",
    "barkSmall": true,
    "sidesByRadiusM": [
     [
