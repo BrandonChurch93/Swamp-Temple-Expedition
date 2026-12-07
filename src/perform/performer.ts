@@ -233,6 +233,12 @@ export class Performer {
 
   /** How far below its place each hand's rest lies, in metres: the hand that carries is lowered while he glances (src/perform/whole.ts, the look back with the glance). */
   lowered: Record<HandName, number> = { main: 0, other: 0 };
+  /**
+   * How far below its place each hand's rest lies while a creature is after him, in metres (src/perform/whole.ts,
+   * `fightLow`): his frame then stands for the picture of the spider, and hands and what they carry rest low at
+   * such a look (the lead's note n3030, point 3; the deputy's note n3049 of Dec 7, 2026).
+   */
+  wary: Record<HandName, number> = { main: 0, other: 0 };
 
   /**
    * How much of performer.build.carryLowerM lies on both hands now, 0 to 1 (the lead's note n3044 of Dec 5, 2026,
@@ -255,6 +261,13 @@ export class Performer {
   raisedTo: Vec3 = [0, 0, 0];
   /** How near to his eyes, along the line of his look, the raised place may come where his arm does not reach it: no nearer than this, in metres. */
   raisedNearestM = 0;
+  /**
+   * True where that place stands level: to the hand's own side of the way his head is turned, below his eyes, and
+   * ahead that way, whatever the height of his look. So the lantern is held for the fight's act (src/perform/whole.ts,
+   * `fightLight`): at the height the spider's system asks for the light, at the side edge of his view, and not
+   * lifted into his view as his head goes up with the rearing spider (the deputy's note n3049 of Dec 7, 2026).
+   */
+  raisedLevel = false;
 
   /** The hand that hangs at his left. */
   get leftHand(): HandName { return MAIN_HAND_SIDE === 'right' ? 'other' : 'main'; }
@@ -444,7 +457,7 @@ export class Performer {
     // One arm swings with one foot, the other with the other: half a step apart, and each a little off by its drift.
     const swing = this.n.armSwingM * amount * Math.sin(Math.PI * this.stepPhase + (side > 0 ? 0 : Math.PI) + h.drift[3](t));
     const [fx, fz] = turned(0, -1, this.headYaw / 2);
-    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - Math.max(this.lowered[hand], this.n.carryLowerM * glide(this.carryLow)) + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
+    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - Math.max(this.lowered[hand], this.wary[hand], this.n.carryLowerM * glide(this.carryLow)) + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
     const share = this.raised[hand];
     if (share > 0) {
       // Raised: the place stands in the frame of his look, so the thing in the hand stays where it is in his view as he looks about.
@@ -467,7 +480,7 @@ export class Performer {
       // in his view, and it keeps more of its way to the side, so that it stands at the corner of his view and not
       // before the thing he looks up at (the lead's note n2590, point 2).
       const least = ahead > 0 ? clamp(this.raisedNearestM / ahead, 0, 1) : 1;
-      let [tilt, scale, wide] = [this.headPitch, 1, 1];
+      let [tilt, scale, wide] = [this.raisedLevel ? 0 : this.headPitch, 1, 1];
       if (out(placeAt(tilt, scale))) {
         if (!out(placeAt(tilt, least))) {
           let [lo, hi] = [least, 1];

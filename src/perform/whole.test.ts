@@ -30,7 +30,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
+import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, fightLookFaults, fightStandFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
 import { backShotsOf, middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -317,8 +317,9 @@ const pool = poolWatch(world);
  * The watch of his look back on the way out (src/perform/whole.ts, `backLookTick`; references/approved, the
  * picture of the escape inside). At each tick he is in a unit one of whose pictures is owed a look back
  * (`backShotsOf`: taken beside his way, looking against it), for each such picture: how far his feet are from
- * where it was taken, over the ground; whether its line of sight, laid through his eyes, stands within the middle
- * third of his frame; and how far his feet went since the tick before.
+ * where it was taken, over the ground; whether what it looks at (the end of its line of sight in its own area;
+ * where it has none, the line laid through his eyes) stands within the middle third of his frame; and how far his
+ * feet went since the tick before.
  */
 function backWatch(of: typeof world) {
   type Row = { tick: number; unit: string; shot: number; far: number; mid: boolean; went: number };
@@ -332,7 +333,7 @@ function backWatch(of: typeof world) {
       feetWas = [w.feet[0], w.feet[1], w.feet[2]];
       const unit = w.table.at.split('.')[0];
       backShotsOf(of, unit).forEach((shot, k) => {
-        const f = framed(of, w.head, [w.head.p[0] + shot.line[0], w.head.p[1] + shot.line[1], w.head.p[2] + shot.line[2]]);
+        const f = framed(of, w.head, shot.end ?? [w.head.p[0] + shot.line[0], w.head.p[1] + shot.line[1], w.head.p[2] + shot.line[2]]);
         rows.push({ tick: state.tick, unit, shot: k, far: Math.hypot(w.feet[0] - shot.p[0], w.feet[2] - shot.p[2]), mid: f.ahead && Math.abs(f.x) <= 1 / 3 && Math.abs(f.y) <= 1 / 3, went });
       });
     },
@@ -340,7 +341,7 @@ function backWatch(of: typeof world) {
 }
 type BackRow = ReturnType<typeof backWatch>['rows'][number];
 /**
- * For each picture of each unit: the longest run of ticks, one after the other, at which its line stands in the
+ * For each picture of each unit: the longest run of ticks, one after the other, at which what it looks at stands in the
  * middle third of his frame and in which his feet come within a step (walk.stepLengthM) of where it was taken
  * (his look back from the boat, far from that place, is another look and no part of it).
  */
@@ -368,7 +369,7 @@ function backFaults(of: typeof world, rows: readonly BackRow[]): string[] {
   const out: string[] = [];
   for (const run of backRuns(of, rows)) {
     const seconds = run.rows.length * of.tickSeconds;
-    if (seconds < n.lookSeconds[0]) { out.push(`in \`${run.unit}\` the line of sight of the picture taken beside his way, looking back along it, stands in the middle third of his frame, as he goes by where it was taken, for ${seconds.toFixed(2)} s on end at the most: not a shortest look (${n.lookSeconds[0]} s)`); continue; }
+    if (seconds < n.lookSeconds[0]) { out.push(`in \`${run.unit}\` what the picture taken beside his way, looking back along it, looks at stands in the middle third of his frame, as he goes by where it was taken, for ${seconds.toFixed(2)} s on end at the most: not a shortest look (${n.lookSeconds[0]} s)`); continue; }
     const stood = run.rows.filter((row) => row.went <= n.arriveWithinM * of.tickSeconds);
     if (stood.length > 0) out.push(`in \`${run.unit}\` he stands still for his look back at ${stood.length} of its ${run.rows.length} ticks, first at tick ${stood[0].tick}: what catches a walker who stops there is the water`);
   }
@@ -2152,6 +2153,54 @@ describe('the first whole take', () => {
     expect(view.strikes.filter((s) => s.body < s.ticks || s.eyes < s.ticks).map((s) => `tick ${s.tick}: body ${s.body}, eyes ${s.eyes} of ${s.ticks}`)).toEqual([]);
   });
 
+  it('looks the spider in the eyes as it comes after him, and his head goes up with it as it rears before the lantern (the cut list\'s line of the picture of the spider: "there it rears, and the head goes up with it"): at the last tick of each rear that ends in its shrinking from the light its eyes stand in his frame with a quarter of the half frame free about them; at the first of them, seen from his far stand, its eyes as they are drawn stand at the middle of his frame\'s height and the highest of its raised legs stands in his frame (the deputy\'s note n3055 of Dec 7, 2026); at most of the ticks of its coming they stand at the middle of his frame\'s height', () => {
+    for (const rear of view.fight.rears.filter((r) => r.shrank)) console.info(`the whole take: the spider rears before the lantern from tick ${rear.tick} for ${rear.ticks} ticks: at the last its eyes stand at x ${rear.eyes.x.toFixed(2)}, y ${rear.eyes.y.toFixed(2)} of his frame (1 is the edge), the highest of its legs at x ${rear.top.x.toFixed(2)}, y ${rear.top.y.toFixed(2)}; the lantern ${rear.lightM.toFixed(2)} m from the middle of its body.`);
+    console.info(`the whole take: as the spider comes after him its eyes stand at the middle of his frame's height at ${view.fight.come.mid} of ${view.fight.come.ticks} ticks.`);
+    expect(fightLookFaults(view.fight)).toEqual([]);
+  });
+
+  it('a broken copy fails, four times (copies of the take\'s record, not a second performance): a rear at whose end its eyes stand at his frame\'s upper edge, as the look held for a strike had them, is named; a coming at half of whose ticks its eyes stand off the middle is named; a first rear at whose end its eyes stand off the middle of his frame\'s height is named; and one whose raised legs stand over his frame\'s edge is named', () => {
+    const lit = view.fight.rears.findIndex((r) => r.shrank);
+    expect(lit).toBeGreaterThanOrEqual(0);
+    const high = { ...view.fight, rears: view.fight.rears.map((r, k) => (k === lit ? { ...r, eyes: { ...r.eyes, y: 1 } } : r)) };
+    const off = { ...view.fight, come: { ticks: view.fight.come.ticks, mid: Math.floor(view.fight.come.ticks / 2) } };
+    const under = { ...view.fight, rears: view.fight.rears.map((r, k) => (k === lit ? { ...r, eyes: { ...r.eyes, y: 0.3 } } : r)) };
+    const cut = { ...view.fight, rears: view.fight.rears.map((r, k) => (k === lit ? { ...r, top: { ...r.top, y: 1.1 } } : r)) };
+    const faults = [fightLookFaults(high), fightLookFaults(off), fightLookFaults(under), fightLookFaults(cut)];
+    console.info(`the whole take, broken: ${faults.map((list) => list.join('; ')).join(' | ')}.`);
+    expect(faults[0]).toHaveLength(1);
+    expect(faults[0][0]).toContain(`the rear from tick ${view.fight.rears[lit].tick}`);
+    expect(faults[0][0]).toContain('his head has not gone up with it');
+    expect(faults[1]).toHaveLength(1);
+    expect(faults[1][0]).toContain('he does not look it in the eyes');
+    expect(faults[2]).toHaveLength(1);
+    expect(faults[2][0]).toContain('his head does not follow its eyes as it is drawn reared');
+    expect(faults[3]).toHaveLength(1);
+    expect(faults[3][0]).toContain('it does not stand whole in his frame');
+  });
+
+  it('stands back from the spider for the lantern\'s act, beside the picture of the spider (the deputy\'s note n3049 of Dec 7, 2026): at the last tick of each rear that ends in its shrinking from the light it takes no more of his frame\'s width than from where its strike just reaches, and neither of his hands stands in his frame; at the first of them it is as wide as the picture has it', () => {
+    for (const rear of view.fight.rears.filter((r) => r.shrank)) console.info(`the whole take: the rear before the lantern from tick ${rear.tick}: at its last tick it takes ${rear.wide.toFixed(2)} of his frame's width as it is drawn; his hands stand at ${rear.hands.map((hand) => `x ${hand.x.toFixed(2)}, y ${hand.y.toFixed(2)}`).join(' and ')} of his frame (1 is the edge).`);
+    expect(fightStandFaults(world, view.fight)).toEqual([]);
+  });
+
+  it('a broken copy fails, three times (copies of the take\'s record, not a second performance): a rear lit from within its strike is named; a hand that stands in his frame as it is lit is named; and a first rear lit from the stand of the later ones is named', () => {
+    const lit = view.fight.rears.map((r, k) => (r.shrank ? k : -1)).filter((k) => k >= 0);
+    expect(lit.length).toBeGreaterThan(1);
+    const near = { ...view.fight, rears: view.fight.rears.map((r, k) => (k === lit[1] ? { ...r, wide: r.wide * 1.2 } : r)) };
+    const shown = { ...view.fight, rears: view.fight.rears.map((r, k) => (k === lit[1] ? { ...r, hands: r.hands.map((hand, h) => (h === 0 ? { x: hand.x, y: -0.9, ahead: true } : hand)) } : r)) };
+    const same = { ...view.fight, rears: view.fight.rears.map((r, k) => (k === lit[0] ? { ...r, wide: view.fight.rears[lit[1]].wide, lightM: view.fight.rears[lit[1]].lightM } : r)) };
+    const faults = [fightStandFaults(world, near), fightStandFaults(world, shown), fightStandFaults(world, same)];
+    console.info(`the whole take, broken: ${faults.map((list) => list.join('; ')).join(' | ')}.`);
+    expect(faults[0]).toHaveLength(1);
+    expect(faults[0][0]).toContain(`the rear from tick ${view.fight.rears[lit[1]].tick}`);
+    expect(faults[0][0]).toContain('too near to read it');
+    expect(faults[1]).toHaveLength(1);
+    expect(faults[1][0]).toContain('they do not rest low');
+    expect(faults[2]).toHaveLength(1);
+    expect(faults[2][0]).toContain('he has not stood back');
+  });
+
   it('stands back from the vines he cuts and has the tool in view (the lead\'s note n2180 of Dec 4, 2026, 12:51 AM MT, point 3a): each unit whose vines are cut has the passes its build asks; as each pass begins his feet stand performer.build.curtainStandBackM from the vines\' face, within performer.build.arriveWithinM; and at every tick of every pass the hand\'s own point and the grip of the blade, from end to end, stand inside the frame drawn from his head', () => {
     expect(cuts.passes.length).toBeGreaterThan(0);
     expect(passFaults(world, cuts.passes, n.curtainStandBackM, n.arriveWithinM)).toEqual([]);
@@ -2416,8 +2465,8 @@ describe('the first whole take', () => {
     expect(pool.rows[pool.rows.length - 1].tick - pool.rows[0].tick).toBe(pool.rows.length - 1);
   });
 
-  it('looks back into the hall as it comes down, as the picture of the escape inside looks, going on backward and never standing (references/approved, the picture of the escape inside; the lead\'s notes n3040, point 3, and n3045, point 1: the part furthest from its approved picture; n3030, point 1): where a picture of the unit was taken beside his way, looking back along it, its line of sight, laid through his eyes, stands in the middle third of his frame for a shortest look on end as he goes by where it was taken (within a step of it), and his feet go on at every tick of it; a copy of the record in which his head stays on his way fails, and so does one in which he stands for the look', () => {
-    for (const run of backRuns(world, back.rows)) console.info(`the whole take, the look back: in \`${run.unit}\` the picture's line of sight stands in the middle third of his frame at ${run.rows.length} ticks on end (${run.rows[0]?.tick} to ${run.rows[run.rows.length - 1]?.tick}, ${(run.rows.length * world.tickSeconds).toFixed(2)} s); his feet ${Math.min(...run.rows.map((row) => row.far)).toFixed(2)} m from where it was taken at the nearest, and they go ${(Math.min(...run.rows.map((row) => row.went)) / world.tickSeconds).toFixed(2)} m a second at the least.`);
+  it('looks back into the hall as it comes down, as the picture of the escape inside looks, going on backward and never standing (references/approved, the picture of the escape inside; the lead\'s notes n3040, point 3, and n3045, point 1: the part furthest from its approved picture; n3030, point 1): where a picture of the unit was taken beside his way, looking back along it, what it looks at (the end of its line of sight in its own area) stands in the middle third of his frame for a shortest look on end as he goes by where it was taken (within a step of it), and his feet go on at every tick of it; a copy of the record in which his head stays on his way fails, and so does one in which he stands for the look', () => {
+    for (const run of backRuns(world, back.rows)) console.info(`the whole take, the look back: in \`${run.unit}\` what the picture looks at stands in the middle third of his frame at ${run.rows.length} ticks on end (${run.rows[0]?.tick} to ${run.rows[run.rows.length - 1]?.tick}, ${(run.rows.length * world.tickSeconds).toFixed(2)} s); his feet ${Math.min(...run.rows.map((row) => row.far)).toFixed(2)} m from where it was taken at the nearest, and they go ${(Math.min(...run.rows.map((row) => row.went)) / world.tickSeconds).toFixed(2)} m a second at the least.`);
     expect(backFaults(world, back.rows)).toEqual([]);
     expect(backRuns(world, back.rows).length).toBeGreaterThan(0);
     const ahead = backFaults(world, back.rows.map((row) => ({ ...row, mid: false })));
