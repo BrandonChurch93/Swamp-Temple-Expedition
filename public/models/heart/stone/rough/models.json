@@ -181,9 +181,9 @@
    "materials": [
     "ripple-ring-carved-stone"
    ],
-   "triangles": 1670,
-   "bytes": 90772,
-   "sha256": "33f3e850fc996459755952657df7f17e71e29b5893ac0dd432fb996590dbd281"
+   "triangles": 1326,
+   "bytes": 75936,
+   "sha256": "69a50a7c58578dac856a00839c58fef7a9d03fa506d6ef23d7ad33c9e026904f"
   },
   {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
@@ -213,7 +213,7 @@
    ],
    "triangles": 10056,
    "bytes": 1751356,
-   "sha256": "5483165ea10ba237c6a8730633a4660e39735304a9df567c2232906af4cceede"
+   "sha256": "4357d98866d672ca30377189ddf7060ce9667d3fb14124800488f27e1a802705"
   },
   {
    "part": "heart.fluted-pier-near-left",
@@ -324,9 +324,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 2136,
-   "bytes": 118204,
-   "sha256": "38f4efdbbc403ae81049f9bc0ff2c2dfc913f621b4fe20c43bebd386058a8492"
+   "triangles": 2664,
+   "bytes": 146908,
+   "sha256": "91fb1b07d2d0cdd7b3ffe028e273da15978c0ee7ec106e8fd9beef30db4d1a2d"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1319,7 +1319,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 171410,
+ "triangles": 171594,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1368,14 +1368,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -1.2887,
+    -1.3217,
     -1.02,
     -44.253
    ],
    "max": [
-    -0.2231,
-    -0.0397,
-    -43.2053
+    -0.2544,
+    -0.2665,
+    -43.23
    ]
   },
   {
@@ -1387,12 +1387,12 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.4953,
-    -1.0266,
+    -3.5409,
+    -1.05,
     -49.9856
    ],
    "max": [
-    2.5251,
+    3.0542,
     3.3807,
     -45.6499
    ]
@@ -1549,11 +1549,11 @@
      -45.508
     ],
     [
-     -0.81,
+     -0.93,
      -42.845
     ],
     [
-     -1.298,
+     -1.418,
      -42.937
     ]
    ]
@@ -1614,16 +1614,16 @@
   "fallenBlock": {
    "stones": 3,
    "rings": 5,
-   "points": 841,
+   "points": 669,
    "min": [
-    -1.289,
+    -1.322,
     -1.02,
     -44.253
    ],
    "max": [
-    -0.223,
-    -0.04,
-    -43.205
+    -0.254,
+    -0.267,
+    -43.23
    ]
   },
   "tree": {
@@ -1634,12 +1634,14 @@
    "roots": {
     "thick": 4,
     "thin": 5,
-    "tried": 21,
+    "tried": 27,
     "longestM": 5.42,
     "forks": 5,
     "stout": 7,
     "gripRight": 2,
-    "gripLeft": 2
+    "gripLeft": 2,
+    "buttressRight": 3,
+    "buttressLeft": 3
    }
   },
   "wallGrowth": {
