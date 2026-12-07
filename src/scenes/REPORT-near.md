@@ -2,6 +2,19 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the gate's hanging moss as hanks of thin threads (take 139) (the lead's word of Dec 7, 10:44 AM MT, n3071)
+
+Written Dec 7, 2026, 2:30 PM MT (clock). The head before it, `bfe3e879` (take 138 on main `12c4194b`), has not had its four. Before this section's commit, on its tree (MEASURED): `npm run parts` 0; `npx tsc --noEmit -p .` 0; the small run (the gate's, the boardwalk's, the landing's and the log run's tests, `tests/scenes`, `tests/tools/gate.test.mjs`) 32 files, 199 tests passed; `npm run build` 0. The four have not run on the head this section is laid on when it is written.
+
+- What changes: `public/models/gate/hanging-moss.glb` and its row's numbers in `public/models/gate/models.json`, `parts/PARTS.json` by `npm run parts`, one line of `ASSETS.md`. No line of the page's code changes. No file of the log run changes.
+- Why: the lead's word, passed on by the deputy: "the gate's moss as tufts"; and what still read wrong after takes 136 and 138: ours were straight stiff strips, broad for moss, where `S05`'s moss is soft and feathery in many thin threads.
+- What is laid: each tress 0.25 of its width (was 0.4), nine more tresses at each (was four), each 0.02 to 0.12 m aside of it (was 0.03 to 0.2): 3,410 to 6,820 tresses, 27,280 to 54,560 triangles, 2,074,900 to 4,475,540 bytes. The cost, said plainly: twice the triangles and a little over twice the bytes of the file that lay.
+- Two runs. The first, with five more tresses at each (32,736 triangles), drawn at 2:19 PM MT: thin threads, no longer blades, but faint, with less weight than `S05`'s hanks; not kept as drawn. The second, with nine, drawn at 2:29 PM MT, is the one laid.
+- SEEN, unmarked, the frame of `gate.test` at the film tier beside `S05`, and its upper left cut out beside `S05`'s moss and beside the same cut of take 138's frame: where a few broad dark blades hung, each hank is many thin threads of unlike length with the fog seen between them. Nearer `S05`'s soft hanks. KEPT.
+- Still reads wrong, plainly: the hanks are lighter and greyer than `S05`'s, which are dark grey-brown against bright fog, and a few threads still draw pale; the threads are plumb and straight, every one, where `S05`'s sway and curl a little and fray at their ends; they hang with no limb seen above most of them; they are all at the upper left, where `S05`'s hang on the right behind the gate and across the top of the frame.
+- The pairs and the words: `pipeline/blender/gate/looks/gate-moss-threads-take-139.txt` with `gate-test-S05-and-moss-take-139-film.jpg` and `gate-moss-S05-and-take-138-and-take-139.jpg` at `5140068364614f138b84fb701c2e69fb4843a4a3` on `agent/scenes-near-bake`.
+- Nothing of the log run's stone take 20 lies on this branch: that take is ended by the lead's word (n3071); it was never run or laid.
+
 ## agent/scenes-near-logrun: the gate's hanging moss on a darker sheet of its own (take 138) (the lead's word of Dec 7, 10:44 AM MT, n3071)
 
 Written Dec 7, 2026, 2:06 PM MT (clock). The head before it, `cc78ba36`, is green by its four (12:55 to 1:44 PM MT). Before this section's commit, on its tree (MEASURED): `npm run parts` 0; `npx tsc --noEmit -p .` 0; the small run (the gate's, the boardwalk's, the landing's and the log run's tests, `tests/scenes`, `tests/tools/gate.test.mjs`) 32 files, 199 tests passed; `npm run build` 0. The four have not run on the head this section is laid on when it is written.
