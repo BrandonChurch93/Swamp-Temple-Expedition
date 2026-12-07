@@ -5,13 +5,14 @@
 import type { Pose, Quat, Shape, Vec3, World, WorldState } from '../walk/contract.ts';
 import { movingOf, slotOf } from '../walk/state.ts';
 import { HANDS, HAND_NAMES } from '../hands/numbers.ts';
-import { gripPoint, sizeOf } from '../hands/places.ts';
+import { gripPoint, isRound, sizeOf } from '../hands/places.ts';
+import { drawing as handsDrawing, partOf as handsPartOf } from '../hands/draw.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { add, turned } from '../creatures/math.ts';
 import { SPIDER, bodyBoxes, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
 import { CUT, cutBuildOf, cutRow } from '../scenes/cut.ts';
 import { grown, shapeOf, thingOf, within } from '../scenes/area.ts';
-import { gapTo } from '../walk/geometry.ts';
+import { gapTo, turnedBy } from '../walk/geometry.ts';
 import { less } from './motion.ts';
 import { buildOf } from './numbers.ts';
 
@@ -413,7 +414,8 @@ export function asideSpanFaults(world: World, watch: { looks: readonly WayLook[]
   const n = buildOf(world);
   const out: string[] = [];
   for (const one of log) {
-    if (one.kind === 'footing' || one.kind === 'held') continue;
+    // No look aside: his footing, the thing in his hands, and the look along the line of sight of a picture (`picture`), which goes ahead.
+    if (one.kind === 'footing' || one.kind === 'held' || one.kind === 'picture') continue;
     const until = one.until < 0 ? Infinity : one.until;
     for (const look of watch.looks) {
       if (look.tick > until || look.tick + look.ticks <= one.tick) continue;
@@ -441,6 +443,81 @@ export interface Carry {
    * n2930, point 3 (5), on his feet "holds for the cut alone".
    */
   downs: { thing: string; from: number; to: number; feet: Vec3; cut: number; wentM: number; layM: number; takenM: number }[];
+  /**
+   * At each tick both of his hands carry one thing: his head, and the thing as the hands draw it at that tick
+   * (the pose of its part in the hands' own drawing, src/hands/draw.ts: where it is seen, which need not be the
+   * place the state keeps for it). Read by `carriedLowFaults`.
+   */
+  drawn: CarriedRow[];
+}
+
+/** One tick of the thing both hands carry: his head, and the thing as it is drawn. */
+export interface CarriedRow { tick: number; thing: string; head: Pose; pose: Pose }
+
+/** How many points stand for the rim of a round thing's one face. */
+const RIM_POINTS = 32;
+
+/**
+ * The points that stand for a carried thing where it is drawn: of a round thing (the stone disc) the rim of its
+ * upper and of its lower face, of any other the corners of its box; its size is the one the hands read from
+ * world/layout.json.
+ */
+export function carriedPoints(world: World, thing: string, pose: Pose): Vec3[] {
+  const tool = world.table.tools.find((one) => one.id === thing);
+  if (tool === undefined) return [];
+  const size = sizeOf(world, tool);
+  const local: Vec3[] = [];
+  if (isRound(world, tool)) {
+    const r = Math.max(size[0], size[2]) / 2;
+    for (const up of [size[1] / 2, -size[1] / 2]) for (let k = 0; k < RIM_POINTS; k += 1) local.push([Math.cos((k / RIM_POINTS) * 2 * Math.PI) * r, up, Math.sin((k / RIM_POINTS) * 2 * Math.PI) * r]);
+  } else for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) local.push([(x * size[0]) / 2, (y * size[1]) / 2, (z * size[2]) / 2]);
+  return local.map((v) => { const d = turnedBy(v, pose.q); return [pose.p[0] + d[0], pose.p[1] + d[1], pose.p[2] + d[2]]; });
+}
+
+/** How far above the flat his head looks, in degrees (below it: less than 0). */
+export const pitchOf = (head: Pose): number => { const [x, y, z, w] = head.q; return (Math.asin(Math.min(1, Math.max(-1, 2 * (w * x - y * z)))) * 180) / Math.PI; };
+
+/**
+ * What is wrong with how low he carries the thing in both hands (the lead's notes n3030 of Dec 5, 2026, point 3:
+ * "hands and what they carry rest low; at most a tip shows at the frame's lower edge", and n3044, Ask B: "the
+ * disc carried low behind a new key", performer.build.carryLowerM), in words. Judged at every tick he carries it
+ * and his look is no lower than his look on the way: performer.build.walkLookDownDeg below the flat and the idle
+ * drift of his head (performer.build.idleHeadDeg) more. There no point of the thing as it is drawn stands in his
+ * frame. Where he looks lower he looks at the thing or at where he sets it: as he takes it up, sets it down,
+ * fits it, and at his one look at it, for which he lifts it. Nothing where it is so; each span of ticks at which
+ * it stands in his frame is named, and a take that has no such tick at all is named too. `roomM`, where it is
+ * given, is filled with the least the drawn thing could rise before a point of it entered his frame, at the ticks
+ * judged, by steps of `stepM`: the room the key's value has.
+ */
+export function carriedLowFaults(world: World, rows: readonly CarriedRow[], room?: { stepM: number; leastM: number; tick: number }): string[] {
+  const n = buildOf(world);
+  const lowest = -(n.walkLookDownDeg + n.idleHeadDeg);
+  const out: string[] = [];
+  let judged = 0;
+  let span: { thing: string; from: number; to: number; most: number; of: number } | null = null;
+  const close = (): void => { if (span !== null) out.push(`\`${span.thing}\`, carried in both hands, stands in his frame from tick ${span.from} to ${span.to} at a look no lower than his look on the way (${lowest.toFixed(1)} degrees): ${span.most} of the ${span.of} points of it as it is drawn, at the most`); span = null; };
+  if (room !== undefined) { room.leastM = Infinity; room.tick = -1; }
+  for (const row of rows) {
+    if (pitchOf(row.head) < lowest) { close(); continue; }
+    judged += 1;
+    const points = carriedPoints(world, row.thing, row.pose);
+    const seen = (raise: number): number => points.filter((at) => inFrame(framed(world, row.head, [at[0], at[1] + raise, at[2]]))).length;
+    const inside = seen(0);
+    if (inside === 0) {
+      close();
+      if (room !== undefined && room.stepM > 0) {
+        let raise = room.stepM;
+        while (raise < room.leastM && seen(raise) === 0) raise += room.stepM;
+        if (raise < room.leastM) { room.leastM = raise; room.tick = row.tick; }
+      }
+      continue;
+    }
+    if (room !== undefined) { room.leastM = 0; room.tick = row.tick; }
+    if (span !== null && span.thing === row.thing && span.to === row.tick - 1) { span.to = row.tick; span.most = Math.max(span.most, inside); } else { close(); span = { thing: row.thing, from: row.tick, to: row.tick, most: inside, of: points.length }; }
+  }
+  close();
+  if (judged === 0) out.push('at no tick does he carry a thing in both hands at a look no lower than his look on the way');
+  return out;
 }
 
 /**
@@ -455,6 +532,7 @@ export function carryWatch(world: World): Carry & { see: (was: WorldState, input
   const states: Carry['states'] = [];
   const half = new Map(world.table.tools.map((tool) => { const size = sizeOf(world, tool); return [tool.id, Math.min(size[0], size[2]) / 2]; }));
   const downs: Carry['downs'] = [];
+  const drawn: Carry['drawn'] = [];
   const see = (_was: WorldState, _inputs: unknown, state: WorldState): void => {
     const at = state.walker.table.at;
     if (states[states.length - 1]?.at !== at) states.push({ tick: state.tick, at });
@@ -480,6 +558,12 @@ export function carryWatch(world: World): Carry & { see: (was: WorldState, input
     if (last !== undefined && last.thing === id && last.to === state.tick - 1) last.to = state.tick; else spans.push({ thing: id, from: state.tick, to: state.tick });
     const pose = slot.things[id]?.pose;
     if (!pose) return;
+    const part = handsPartOf(id);
+    const seen = handsDrawing.draw(slot, state.tick, world).find((one) => one.is !== 'words' && one.part === part);
+    if (seen !== undefined && seen.is !== 'words') {
+      const head = state.walker.head;
+      drawn.push({ tick: state.tick, thing: id, head: { p: [head.p[0], head.p[1], head.p[2]], q: [head.q[0], head.q[1], head.q[2], head.q[3]] }, pose: { p: [seen.pose.p[0], seen.pose.p[1], seen.pose.p[2]], q: [seen.pose.q[0], seen.pose.q[1], seen.pose.q[2], seen.pose.q[3]] } });
+    }
     const [x, y, z, w] = state.walker.head.q;
     // Where his head's turn carries "ahead" (-z).
     const ahead: Vec3 = [-2 * (x * z + w * y), 2 * (w * x - y * z), 2 * (x * x + y * y) - 1];
@@ -488,7 +572,7 @@ export function carryWatch(world: World): Carry & { see: (was: WorldState, input
     const far = (eye[1] - pose.p[1]) / -ahead[1];
     if (Math.hypot(eye[0] + ahead[0] * far - pose.p[0], eye[2] + ahead[2] * far - pose.p[2]) <= (half.get(id) ?? 0)) onFace.push(state.tick);
   };
-  return { see, spans, onFace, states, downs };
+  return { see, spans, onFace, states, downs, drawn };
 }
 
 /**
