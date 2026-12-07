@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 37, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 38, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -537,5 +537,16 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The back wall's three files are the same bytes: plain stone, no head, no ray.
 - To take it back: remove the two keys; the code then draws as take 36 did.
 - 50 files. The full set 359,614 triangles and 15,519,372 bytes, the smaller set 67,436 triangles and 3,749,608 bytes. 3 files new or changed, 47 the same bytes as take 36 (MEASURED): the three files of the left wall, which hold the frame's bands. The bake also gave other bytes for the near head's file and the right wall's with no change of shape (1 tangent of 48,978 and 2 of 30,432 differ by 0.0001, no other number; MEASURED); those two stay as take 36 had them. The walls' files stand 0.129 m out of their boxes at most, the near head of the right wall 0.1682 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 38 of `walk_builder` (Dec 6, 2026, 5:10 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `3a204adf`; the same command as above, in that branch's tree.
+- On the lead's note n3047 of Dec 6, 2026, line 5, `the frame is plain; S09's is stepped stone`, after the page's still of take 37 beside S09 (drawn on `7ac4abfa`, 689.48 s, sha256 `0babbf0c...`; not kept in `looks/`): take 37 had given the frame's bands the left wall's own skin, 0.035 m of hewing and 0.045 m of pits on bands a few centimetres proud, and the still showed them torn into ragged strips, darker but with their steps lost. Take 37 was never offered to a four.
+- `things.frames[0].of.near`: `hewnM` 0.008, `hewnScaleM` 0.09, `pitM` 0.012, `pitScaleM` 0.04 (take 37: 0.035, 0.16, 0.045, 0.07); `tone01` 0.9, `hewnShut01` 0.7 and `of.streak` as take 37 had them. Seen in one working look in the modelling program from S09's eye narrowed to the door, beside S09, unmarked: the steps stand, worn.
+- Passed over, not mine: the far head's size (its box is the layout's, 0.9 m wide by the lead's note n2940; ask 10); deeper steps of the frame than `units.flooded.build.proudM` allows (ask 12).
+- The back wall's three files are the same bytes: plain stone, no head, no ray.
+- To take it back: remove `of.near` and `of.streak` from the frame; the code then draws as take 36 did.
+- 50 files. The full set 359,614 triangles and 15,519,372 bytes, the smaller set 67,436 triangles and 3,749,612 bytes. 3 files new or changed, 47 the same bytes as take 37 (MEASURED): the three files of the left wall, which hold the frame's bands. The bake again gave other bytes for the near head's file and the right wall's with no change of shape (2 tangents of 48,978 and 1 of 30,432 differ by 0.0001, no other number; MEASURED); those two stay as take 36 had them. The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1682 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 

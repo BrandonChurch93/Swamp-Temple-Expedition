@@ -172,7 +172,7 @@
    ],
    "triangles": 7432,
    "bytes": 322584,
-   "sha256": "354761f4103fee47d934347408564843c743985654f905aed413616c741f9e16"
+   "sha256": "3e383d8750d1204c6fa1123d1c944d84e6dc490fd67d8c677d6615448ca4204d"
   },
   {
    "part": "flooded.left-wall-beyond-the-doorway",
@@ -183,7 +183,7 @@
    ],
    "triangles": 28538,
    "bytes": 1220992,
-   "sha256": "affa364eb9c719a2d91d21d139741d4d925decb20b1446af0856c15fb5a6ddb3"
+   "sha256": "830778dec8e0181e85aeac3fce925be1d000c3c7d8f57dfbaa2244f8f122b886"
   },
   {
    "part": "flooded.left-wall-near-part",
@@ -194,7 +194,7 @@
    ],
    "triangles": 61982,
    "bytes": 2611508,
-   "sha256": "9bd47050c15ba4c2f8d0e6a5826f4f244a63aeec95c14c5b2b613a6e9da203c9"
+   "sha256": "0ca3e03a0951da1ec6404ebcecf0a22efc9348f8ec07c67fda2e52932fe82ad6"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
