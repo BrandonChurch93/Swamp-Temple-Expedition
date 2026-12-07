@@ -172,3 +172,20 @@ there before the run. Kept logs: `out/work/kept-runs/b85-728e45a/run`; the raw l
 `agent/tools-report`, in `batch85/` (the world's line twice: `world.txt`, red by the ended browser, and
 `world-again.txt`).
 
+
+`main` moved while the lines ran, from `d06b3b10` to `6cf7f723`: the deputy's merge of batch 84 (`5920e8e3`,
+8:26 AM MT, Dec 7), which this batch stands on, and seven commits of `kit/CLOCK.json` and `kit/PROGRESS.md`
+alone (`be0cdc4d`, `3c64a189`, `fd955e6e`, `51f886d1`, `d14fd403`, `1560a309`, `6cf7f723`). Merged after the
+lines (`18e53e02`): against the batch's head it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 30
+in, 17 out, and no other file. The thirteen test files that read those two files ran again on the merge: 13
+of 13 files, 256 of 256 tests. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 86 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid; the deputy's
+notes of 9:05 and 9:45 AM MT name perform's `ab610890`, the look's `4c65cf6b` and near's `5f5e8693` for it.
+Far's `80651a9d` goes into no batch (n3063: its torrents' lips stand at heights the layout does not name).
+Then, by n3066, the tools measure whether test files that each open a page of the whole world run side by
+side in one `npm test`.
