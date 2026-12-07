@@ -132,8 +132,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 37301,
-   "bytes": 2859340,
-   "sha256": "0a1829fa4a40408aa034dbcd37723c7b5e91e083ff6e4a7d1c57b362aa54a784"
+   "bytes": 2859336,
+   "sha256": "cff34206431ba802f3f0c6607d4472da393a78263ca9e3ceb6f02e7a43e3449a"
   },
   {
    "part": "roots.hanging-roots-thick-near-left",

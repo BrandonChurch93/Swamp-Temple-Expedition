@@ -131,9 +131,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 51659,
-   "bytes": 3441764,
-   "sha256": "997aab6e6811f22c3131d3f16fec2d1b9e6b340a80bbe6672086c2006585d1e2"
+   "triangles": 51687,
+   "bytes": 3443052,
+   "sha256": "2083201e8d45ebc5b6c23f7e63baecbd9699fe834c777dae1b28c669c73cfcdd"
   },
   {
    "part": "roots.hanging-roots-thick-near-left",
@@ -550,7 +550,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 500304,
+ "triangles": 500332,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
