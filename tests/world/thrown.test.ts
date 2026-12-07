@@ -1,6 +1,7 @@
 // The light that the lit pool of a room's water throws up on the roof and the walls over it (src/world/surfaces.ts,
 // src/world/pool.ts, src/world/index.ts; `water.roomThrow01`, `roomThrowM`, `roomThrowEveryM` of the look file):
-// a net of bright lines that drifts, beside S09's ripples of light on the roof. Nothing glows by itself: with no
+// a net of bright lines that drifts, beside S09's ripples of light on the roof; a wall takes the share
+// `water.roomThrowWall01` of what a roof takes. Nothing glows by itself: with no
 // shaft's light on the water there is none. Nothing here draws.
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -13,7 +14,7 @@ import type { WorldPicture } from '../../src/core/standins.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
 import { RoomWater, coneFactsOf, thrownPoolsOf, type ConeFact } from '../../src/world/pool.ts';
-import { THROWN_POOLS, setThrown, surfaceMaterial, surfaceNames, thrownLines, thrownNetAt, thrownParsLines, thrownRippleAt, thrownShareAt, thrownUniforms } from '../../src/world/surfaces.ts';
+import { THROWN_POOLS, setThrown, surfaceMaterial, surfaceNames, thrownLines, thrownNetAt, thrownParsLines, thrownRippleAt, thrownFaceShareAt, thrownShareAt, thrownUniforms } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -40,10 +41,14 @@ const sum = (v: readonly number[] | THREE.Vector3): number => (v instanceof THRE
 const down: ConeFact = { at: [mid[0], room.waterY + 3, mid[2]], to: [0, -1, 0], light: [4, 2, 1] };
 
 describe('the light a room\'s lit water throws up', () => {
-  it('is three numbers of the look file: a share of 0 to 1, a reach and a mesh in metres over 0, the share under a half and the mesh well under the reach', () => {
+  it('is four numbers of the look file: a share of 0 to 1, a reach and a mesh in metres over 0, the share under a half and the mesh well under the reach, and the share of it that a wall takes, over 0 and under a quarter of the roof\'s', () => {
     expect(w.roomThrow01).toBe(lookFile.water.roomThrow01);
     expect(w.roomThrowM).toBe(lookFile.water.roomThrowM);
     expect(w.roomThrowEveryM).toBe(lookFile.water.roomThrowEveryM);
+    expect(w.roomThrowWall01).toBe(lookFile.water.roomThrowWall01);
+    // S09 has the ripples of light faint and on the roof: a wall takes a small share of what the roof takes, and not nothing (the stone beside the pool is not black).
+    expect(w.roomThrowWall01).toBeGreaterThan(0);
+    expect(w.roomThrowWall01).toBeLessThan(0.25);
     // The pool gives back less than it takes, and by far: nothing in this world glows by itself.
     expect(w.roomThrow01).toBeGreaterThan(0);
     expect(w.roomThrow01).toBeLessThan(0.5);
@@ -61,11 +66,15 @@ describe('the light a room\'s lit water throws up', () => {
     expect(bent('roomThrow01', 1.1)).toThrow(/roomThrow01.*share/);
     expect(bent('roomThrow01', 0)).not.toThrow();
     expect(bent('roomThrow01', 1)).not.toThrow();
+    expect(bent('roomThrowWall01', -0.1)).toThrow(/roomThrowWall01.*share/);
+    expect(bent('roomThrowWall01', 1.1)).toThrow(/roomThrowWall01.*share/);
+    expect(bent('roomThrowWall01', 0)).not.toThrow();
+    expect(bent('roomThrowWall01', 1)).not.toThrow();
     expect(bent('roomThrowM', 0)).toThrow(/roomThrowM.*length/);
     expect(bent('roomThrowM', -1)).toThrow(/roomThrowM.*length/);
     expect(bent('roomThrowEveryM', 0)).toThrow(/roomThrowEveryM.*length/);
     expect(bent('roomThrowEveryM', -0.3)).toThrow(/roomThrowEveryM.*length/);
-    for (const key of ['roomThrow01', 'roomThrowM', 'roomThrowEveryM']) {
+    for (const key of ['roomThrow01', 'roomThrowM', 'roomThrowEveryM', 'roomThrowWall01']) {
       const file = JSON.parse(JSON.stringify(lookFile));
       delete file.water[key];
       expect(() => readLook(file, config.look.lightGroups, ids), key).toThrow(new RegExp(key));
@@ -145,6 +154,8 @@ describe('the light a room\'s lit water throws up', () => {
     expect(thrown.uSfThrowLight.value).toHaveLength(THROWN_POOLS);
     for (const l of thrown.uSfThrowLight.value) expect(sum(l)).toBe(0);
     expect(thrown.uSfThrowTurned.value).toBe(0);
+    // Until the page says otherwise a wall takes the net as the roof does.
+    expect(thrown.uSfThrowWall.value).toBe(1);
     expect(THROWN_POOLS).toBeGreaterThanOrEqual(2);
     setThrown(thrown, [{ at: [1, 2, 3], light: [4, 5, 6] }, { at: [-1, -2, -3], light: [0.5, 0.25, 0.125] }], 3, 0.5, 2.25);
     expect(thrown.uSfThrowAt.value[0].toArray()).toEqual([1, 2, 3, 9]);
@@ -163,6 +174,12 @@ describe('the light a room\'s lit water throws up', () => {
     expect(thrown.uSfThrowWave.value.y).toBeCloseTo(Math.PI, 9);
     setThrown(thrown, [], 2, 0.25, 0);
     for (const l of thrown.uSfThrowLight.value) expect(sum(l)).toBe(0);
+    // The wall's share is handed on as it is given, and stands at the whole where none is given.
+    expect(thrown.uSfThrowWall.value).toBe(1);
+    setThrown(thrown, [], 2, 0.25, 0, 0.2);
+    expect(thrown.uSfThrowWall.value).toBe(0.2);
+    setThrown(thrown, [], 2, 0.25, 0, 0);
+    expect(thrown.uSfThrowWall.value).toBe(0);
     // More pools than the surfaces hold: the first ones stand, nothing breaks.
     const many = Array.from({ length: THROWN_POOLS + 2 }, (_, i) => ({ at: [i, 0, 0] as [number, number, number], light: [i + 1, 0, 0] as [number, number, number] }));
     setThrown(thrown, many, 1, 1, 0);
@@ -248,6 +265,26 @@ describe('the light a room\'s lit water throws up', () => {
     expect(thrownShareAt([pool[0], roofY, pool[2]], pool, 2 * reach)).toBeGreaterThan(roof);
   });
 
+  it('falls whole on a roof that looks down at the water and by the look\'s share on a wall or a face that looks up, with a smooth rise between them', () => {
+    const wall = w.roomThrowWall01;
+    expect(thrownFaceShareAt(-1, wall)).toBe(1);
+    expect(thrownFaceShareAt(0, wall)).toBe(wall);
+    expect(thrownFaceShareAt(1, wall)).toBe(wall);
+    expect(thrownFaceShareAt(0.4, wall)).toBe(wall);
+    // A face half turned down: the square of its turn of the way between the two.
+    expect(thrownFaceShareAt(-0.5, wall)).toBeCloseTo(wall + (1 - wall) * 0.25, 12);
+    expect(thrownFaceShareAt(-0.5, 0)).toBeCloseTo(0.25, 12);
+    // With the share at the whole a wall takes what the roof takes, as before the number stood.
+    for (const y of [-1, -0.5, 0, 0.5, 1]) expect(thrownFaceShareAt(y, 1)).toBe(1);
+    // It only rises as the face turns down.
+    let before = thrownFaceShareAt(1, wall);
+    for (let y = 1; y >= -1; y -= 0.125) {
+      const now = thrownFaceShareAt(y, wall);
+      expect(now).toBeGreaterThanOrEqual(before);
+      before = now;
+    }
+  });
+
   it('is laid by the shader as the numbers have it: only on stone over the water\'s top, by the pool\'s light, the ripples, the reach and the fourth power of the rise, as a light of its own that the surface answers', () => {
     expect(thrownLines).toContain('#if defined( LOOK_THROWN ) && defined( RE_Direct )');
     expect(thrownLines).toContain('for (int i = 0; i < LOOK_THROWN; i++) {');
@@ -258,7 +295,12 @@ describe('the light a room\'s lit water throws up', () => {
     expect(thrownLines).toContain('float sfRip = sfFace.x * sfRipple(sfQ.zy, uSfThrowWave.y) + sfFace.y * sfRipple(sfQ.xz, uSfThrowWave.y) + sfFace.z * sfRipple(sfQ.xy, uSfThrowWave.y);');
     expect(thrownLines).toContain('float sfFar2 = dot(sfTo, sfTo);');
     expect(thrownLines).toContain('float sfUp2 = sfTo.y * sfTo.y / sfFar2;');
-    expect(thrownLines).toContain('sfThrown.color = uSfThrowLight[i] * (sfRip * uSfThrowAt[i].w / (uSfThrowAt[i].w + sfFar2) * sfUp2 * sfUp2);');
+    // A roof takes it whole, a wall the look's share (thrownFaceShareAt); in the room's mirror down is turned over with the world.
+    expect(thrownLines).toContain('vec3 sfN = inverseTransformDirection(geometryNormal, viewMatrix);');
+    expect(thrownLines).toContain('float sfDown = clamp(uSfThrowTurned > 0.5 ? sfN.y : -sfN.y, 0.0, 1.0);');
+    expect(thrownLines).toContain('float sfWall = uSfThrowWall + (1.0 - uSfThrowWall) * sfDown * sfDown;');
+    expect(thrownLines).toContain('sfThrown.color = uSfThrowLight[i] * (sfWall * sfRip * uSfThrowAt[i].w / (uSfThrowAt[i].w + sfFar2) * sfUp2 * sfUp2);');
+    expect(thrownParsLines).toContain('uniform float uSfThrowWall;');
     expect(thrownLines).toContain('sfThrown.direction = normalize((viewMatrix * vec4(sfTo, 0.0)).xyz);');
     expect(thrownLines).toContain('RE_Direct( sfThrown, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );');
     // In the room's mirror the world is drawn turned over at the water: the point's own place is taken back over the water, and the light's way is turned with the world.
@@ -362,6 +404,8 @@ describe('the light a room\'s lit water throws up', () => {
     expect(at[0].z).toBeLessThan(wet.bounds.max[2]);
     expect(at[0].w).toBeCloseTo(w.roomThrowM * w.roomThrowM, 9);
     expect(wave.x).toBeCloseTo((2 * Math.PI) / w.roomThrowEveryM, 9);
+    // The walls' share is the file's own.
+    expect((shader.uniforms.uSfThrowWall as { value: number }).value).toBe(w.roomThrowWall01);
     const turns = w.underRippleTurnsPerS * time;
     expect(wave.y).toBeCloseTo(2 * Math.PI * (turns - Math.floor(turns)), 9);
     // The pool throws the file's share of what falls on it, and by far less than a shaft's own light.
