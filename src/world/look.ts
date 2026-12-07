@@ -16,7 +16,7 @@ export interface GroupNumbers {
 }
 
 /** A row of `inside.openSkyByArea` of the look file: the sky over a room that stands open to it, and its air. */
-export interface OpenSky { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow01: number; mistTimes: number; mistSky01: number; shaftHalfWidthM: number }
+export interface OpenSky { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow01: number; mistTimes: number; mistSky01: number; shaftHalfWidthM: number; /** The crowns of the trees beyond the room's wall, in the sky's haze: the nearer row's highest top as the rise of the eye's way (0 along the ground, 1 straight up), its lowest top as a share of that, the edge's softness, the lumps round one whole turn, the colour, and the farther row's top and how far it pales toward the sky. */ crowns?: { topUp01: number; lowShare01: number; softUp01: number; perTurn: number; colour: Triple; farUp01: number; farPale01: number } }
 
 /**
  * The gaps across one opening (`inside.shaftSplitByFire`): `across` is the way across the opening the gaps follow
@@ -396,7 +396,13 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   }
   for (const id of openSky.names()) if (!areaIds.includes(id)) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
   const openSkyRow = (r: Reader): OpenSky => {
-    const row = { horizonColour: r.triple('horizonColour'), zenithColour: r.triple('zenithColour'), zenithAtUp01: r.number('zenithAtUp01'), strength: r.number('strength'), sunGlow01: r.number('sunGlow01'), mistTimes: r.number('mistTimes'), mistSky01: r.number('mistSky01'), shaftHalfWidthM: r.number('shaftHalfWidthM') };
+    const row: OpenSky = { horizonColour: r.triple('horizonColour'), zenithColour: r.triple('zenithColour'), zenithAtUp01: r.number('zenithAtUp01'), strength: r.number('strength'), sunGlow01: r.number('sunGlow01'), mistTimes: r.number('mistTimes'), mistSky01: r.number('mistSky01'), shaftHalfWidthM: r.number('shaftHalfWidthM') };
+    if (r.has('crowns')) {
+      const c = r.child('crowns');
+      const crowns = { topUp01: c.number('topUp01'), lowShare01: c.number('lowShare01'), softUp01: c.number('softUp01'), perTurn: c.number('perTurn'), colour: c.triple('colour'), farUp01: c.number('farUp01'), farPale01: c.number('farPale01') };
+      if (!(crowns.topUp01 > 0 && crowns.topUp01 < 1) || !(crowns.lowShare01 > 0 && crowns.lowShare01 <= 1) || !(crowns.softUp01 > 0 && crowns.softUp01 < crowns.topUp01) || !(Number.isInteger(crowns.perTurn) && crowns.perTurn >= 1) || !crowns.colour.every((n) => n >= 0) || !(crowns.farUp01 >= crowns.topUp01 && crowns.farUp01 < 1) || !(crowns.farPale01 > 0 && crowns.farPale01 < 1)) throw new Error('The `crowns` of a row of `inside.openSkyByArea` of the look file have a number out of its range: `topUp01` over 0 and under 1, `lowShare01` over 0 to 1, `softUp01` over 0 and under `topUp01`, `perTurn` a whole number of 1 or more, `colour` 0 or more, `farUp01` from `topUp01` to under 1, `farPale01` over 0 and under 1.');
+      row.crowns = crowns;
+    }
     if (!(row.zenithAtUp01 > 0 && row.zenithAtUp01 <= 1) || !(row.strength >= 0) || !(row.mistTimes >= 0) || !(row.mistSky01 >= 0 && row.mistSky01 <= 1) || !(row.shaftHalfWidthM > 0) || !(row.sunGlow01 >= 0 && row.sunGlow01 <= 1)) throw new Error('A row of `inside.openSkyByArea` of the look file has a number out of its range: `zenithAtUp01` over 0 to 1, `strength` and `mistTimes` 0 or more, `mistSky01` and `sunGlow01` 0 to 1, `shaftHalfWidthM` over 0.');
     return row;
   };
