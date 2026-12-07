@@ -270,3 +270,24 @@ of wide rounded ridges on its block, as the picture's does, and the rings read a
 take 14's read as thin faint ribs. So it is LAID (agent/scenes-near-logrun 55edaf81, then main 34096154
 merged: 9f2188d8, pushed 6:46 AM MT; the four run on it since 6:47 AM MT). What did not come: the lower figure lies behind the right log's end at the view's tick; the stone is pale and dry with regular green joints where the
 picture's is dark, wet and mossed, and the shelves are bright (both the look's rows).
+
+Take 16 (the bracket fungi thin and layered), written Dec 6, 2026, 7:06 PM MT beside the four on 35d3da13, NOT RUN
+when written (commit 59c4bf7a of this branch; stone-shapes.json, `shapeTake16Note` holds the why). Numbers of
+`wallFungi` alone: thickOfAcross 0.2 to 0.3 (0.4 to 0.6 before), crownOfThick 0.35 (0.6), outOfAcross 0.6 to 0.9
+(0.5 to 0.75), wave01 0.26 (0.14), layers.stepOfThick 1.3 to 2.0 (1.05 to 1.4); rimOfThick, crownPow, the layers'
+count, ofAcross and aside01 as they were.
+
+Take 16, RUN Dec 6, 2026, 7:51:19 to 7:56 PM MT, at the first try, the script and shapes at 59c4bf7a (every step of
+the run exit 0: bake, laying, rows, logs, parts, the unit's tests 11 files of 11 and 62 tests, tsc, one frame of
+logrun.test at the film tier). MEASURED by the script's own line:
+- Shelves over the eyes: 29 on the two walls, 17 of them layers, the lowest 2.233 m over the floor, 0.068 to 0.313 m
+  across (left 2,380 triangles, 101,600 bytes; right 1,680 and 72,200; before 2,240 / 95,720 and 1,820 / 78,076).
+- Low shelves: 19, 11 of them layers, 0.085 to 0.242 m across, 0.665 to 1.578 m over the floor, none further out of
+  the wall than 0.111 m (take 15: 0.125) (left 1,540 triangles, 66,320 bytes; right 1,120 and 48,676; before 1,540 /
+  66,320 and 840 / 36,916).
+- The walls and every other file of the unit: the same bytes as laid.
+Seen at 7:57 PM MT beside S06, unmarked, whole and the right wall near, and beside the frame before: the shelves are
+thin flat brackets, most in pairs one over the other, nearer the picture's than take 14's loaves. So it is LAID on
+agent/scenes-near-logrun. What did not come: each shelf is a smooth lens in outline where the picture's have lobed,
+ragged rims and a dark wet underside; they are smaller and stand less far out than the picture's nearest; one flat
+tan (the look's row).
