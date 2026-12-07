@@ -10,9 +10,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 192,
-   "bytes": 13080,
-   "sha256": "9f5fb1f2bda4ac6aa58ae34cc01aca5523b867705f3c794642e92876a638b60d"
+   "triangles": 1188,
+   "bytes": 59832,
+   "sha256": "4d5356c95be530e24dd65b64cfc2b60c06cac656d04cf0951b01e93fc472e4f0"
   },
   {
    "part": "heart.chamber-paving",
@@ -314,9 +314,9 @@
    "materials": [
     "ripple-ring-carved-stone"
    ],
-   "triangles": 444,
-   "bytes": 27164,
-   "sha256": "34d25fffe9c23c5107fcb8aa151ae722f36f0ccf163aed490ca5d7ac52d06087"
+   "triangles": 732,
+   "bytes": 43228,
+   "sha256": "724b01491ebb405e8f2ac416a99494f0fe0422ca5a42f1c0f7b00acd1e66657a"
   },
   {
    "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
@@ -1231,9 +1231,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 1680,
-   "bytes": 94628,
-   "sha256": "1da85417b9cc322b7564f2ab22240222a4ed4b0d47bfd94611551070abce09f4"
+   "triangles": 1328,
+   "bytes": 74932,
+   "sha256": "d78ec72399e282cf5c9857b00af6aeda9ff9d4439bd36a097643d55191560093"
   },
   {
    "part": "heart.step-up-to-the-heart-1",
@@ -1302,9 +1302,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 961,
-   "bytes": 78380,
-   "sha256": "d767273d0b9c65e5ddaae40f8d20af7426eb7a1b02883ea00982f31e35b2a966"
+   "triangles": 952,
+   "bytes": 77428,
+   "sha256": "1e067bae48706c520e5e392979f09e0a44c4ea08d7ab8686f5a528c3a2d9d501"
   },
   {
    "part": "heart.thick-root-across-the-altar-front",
@@ -1313,13 +1313,13 @@
     "bark-of-the-heart-tree"
    ],
    "triangles": 1116,
-   "bytes": 52360,
-   "sha256": "b037cd81e26a86eb975737a1daaeeb76566a6001f037e0b71d4ba9d0304c335f"
+   "bytes": 52372,
+   "sha256": "3e1e1134899fa9a4c972ec1b1558a3c13a0311b51a70a99b89762b08f1e0ed83"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 171594,
+ "triangles": 172517,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1425,20 +1425,20 @@
     "Roots round the idol"
    ],
    "min": [
-    2.6988,
-    -1.0023,
-    -49.6701
+    2.6911,
+    -1.0035,
+    -49.9794
    ],
    "max": [
-    4.6959,
-    2.2678,
-    -46.4583
+    4.6961,
+    2.3022,
+    -46.9049
    ]
   }
  ],
  "stone": {
   "solids": 32,
-  "blocks": 601,
+  "blocks": 609,
   "leftOpen": [],
   "paving": 215,
   "endCut": 4,
@@ -1653,10 +1653,10 @@
   },
   "claspRoots": {
    "Pier with roots, near right": {
-    "roots": 5,
-    "longestM": 5.4,
-    "fingers": 13,
-    "strands": 4
+    "roots": 3,
+    "longestM": 5.42,
+    "fingers": 8,
+    "strands": 6
    }
   },
   "cutVines": {
