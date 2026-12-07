@@ -474,6 +474,35 @@
      "to": 0.78
     },
     {
+     "note": "fine specks of rust; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): the tin's wear read soft, in broad smears, where the picture's is crisp, with specks a millimetre or two across",
+     "colour": [
+      0.25,
+      0.105,
+      0.04
+     ],
+     "rough": 0.92,
+     "metal": 0.05,
+     "perMetre": 420.0,
+     "detail": 2.0,
+     "from": 0.66,
+     "to": 0.69,
+     "notOn": "worn"
+    },
+    {
+     "note": "small dark pits; after the same view, for the same reason",
+     "colour": [
+      0.085,
+      0.085,
+      0.09
+     ],
+     "rough": 0.85,
+     "metal": 0.4,
+     "perMetre": 520.0,
+     "detail": 2.0,
+     "from": 0.68,
+     "to": 0.705
+    },
+    {
      "note": "soot on the chimney: a band of the lantern's height with both its ends, the chimney's wall between the globe's collar and the hood's rim; drawn in by the mark the chimney's points carry (lantern.galleryMarked), ragged by the layer's own noise, and not by the height alone",
      "colour": [
       0.11,
@@ -1261,39 +1290,63 @@
     0.0
    ],
    [
-    0.87,
+    0.88,
     0.0
    ],
    [
-    0.93,
-    0.01
+    0.94,
+    0.008
    ],
    [
-    0.93,
-    0.03
+    0.95,
+    0.02
    ],
    [
-    0.885,
+    0.94,
+    0.032
+   ],
+   [
+    0.86,
     0.04
    ],
    [
-    0.88,
-    0.115
+    0.82,
+    0.05
    ],
    [
-    0.85,
-    0.145
+    0.815,
+    0.066
    ],
    [
-    0.77,
-    0.17
+    0.835,
+    0.074
    ],
    [
-    0.64,
+    0.815,
+    0.082
+   ],
+   [
+    0.812,
+    0.13
+   ],
+   [
+    0.832,
+    0.138
+   ],
+   [
+    0.8,
+    0.148
+   ],
+   [
+    0.72,
+    0.172
+   ],
+   [
+    0.6,
     0.19
    ],
    [
-    0.48,
+    0.46,
     0.206
    ],
    [
@@ -1484,20 +1537,20 @@
    "sides": 20,
    "path": [
     [
-     0.7,
-     0.165
+     0.56,
+     0.185
     ],
     [
-     0.88,
-     0.175
+     0.76,
+     0.225
     ],
     [
-     0.96,
-     0.215
+     0.92,
+     0.28
     ],
     [
      0.985,
-     0.3
+     0.36
     ],
     [
      0.985,
@@ -1528,7 +1581,8 @@
     "deep01": 0.045,
     "wide01": 0.72
    },
-   "grooveNote": "After the view of the lantern held near beside T-B (Dec 7, 2026, 12:23 AM MT): the strips' broad faces were flat and plain; the picture's carry a pressed line down their middle. deep01 is how far the middle of each broad face is pressed in, as a share of the tank's radius; wide01 the share of the face's half breadth over which it rises back to the face. The build's starting numbers."
+   "grooveNote": "After the view of the lantern held near beside T-B (Dec 7, 2026, 12:23 AM MT): the strips' broad faces were flat and plain; the picture's carry a pressed line down their middle. deep01 is how far the middle of each broad face is pressed in, as a share of the tank's radius; wide01 the share of the face's half breadth over which it rises back to the face. The build's starting numbers.",
+   "footNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): each tube came straight down to the tank's shoulder and turned in flat, so its end hung beside the tank's wall as a stub; the picture's tubes sweep in and down onto the tank's dome, their bend standing clear over the foot. The first four points of the path are that sweep: the end inside the dome, the bend's outermost point a third of the lantern's height up."
   },
   "guard": {
    "wire01": 0.012,
@@ -1796,7 +1850,7 @@
   "wickAround": 20,
   "wickNote": "After the same view: the flame stood on a thin bright stub that read as a candle; the picture's burns at the slot of a low brass dome, the burner's cap, about a third as wide as the globe. This profile is that dome with the slot's lip at its top.",
   "globeNote": "After the view of the lantern held near beside T-B (Dec 5, 2026): the globe stood as a ball; the picture's has straighter sides, widest over the middle third of its height, drawn in to the plate below and to the gallery above. Then, after the view from the lantern's own height beside T-B (Dec 6, 2026): the globe stood wider than the picture's and widest at its middle; the picture's is widest high, under its shoulder, and draws in to the plate. Then, after the view of the lantern held near beside T-B (Dec 6, 2026): the globe read as milk white where the picture's is clear. MEASURED from the file: the globe was a wall with an outer and an inner skin, each drawn from both sides, so a line of sight through it crossed four see-through faces, and at the look's 0.2 a face 59 in 100 of what lay behind was covered. With `globeWall01` 0 the globe is one skin: two faces, 36 in 100.",
-  "tankNote": "After the view from the lantern's own height beside T-B (Dec 6, 2026): the tank stood as a drum with a nearly flat top; the picture's is a dome on a stepped foot, its wall short, its shoulder rounding in to the burner's collar.",
+  "tankNote": "After the view from the lantern's own height beside T-B (Dec 6, 2026): the tank stood as a drum with a nearly flat top; the picture's is a dome on a stepped foot, its wall short, its shoulder rounding in to the burner's collar. Then: after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): the foot stepped out a twentieth of the tank's radius and the wall ran smooth; the picture's foot steps out about an eighth of it (MEASURED in the picture: the wall 0.81 and the foot 0.94 of the tank's radius as the table counts it), and its wall carries a pressed bead low and one under the shoulder.",
   "topKind": "rust",
   "topNote": "After the same view: the cap stood as a flat pale disc; the picture's is a dark dome, blackened by the heat. topKind: the cap's own metal, the dark burnt tin the chimney's neck and holes have.",
   "wickKind": "tin",
