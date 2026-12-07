@@ -207,7 +207,7 @@ def detail(hand, CH):
     D = P['detail']; me = hand.data; n = len(me.vertices)
     co = np.empty(n * 3); me.vertices.foreach_get('co', co); co = co.reshape(n, 3)
     no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
-    move = np.zeros(n); crease = np.zeros(n); nail = np.zeros(n); knuckle = np.zeros(n); between = np.zeros(n); tip = np.zeros(n); moon = np.zeros(n)
+    move = np.zeros(n); crease = np.zeros(n); nail = np.zeros(n); knuckle = np.zeros(n); between = np.zeros(n); tip = np.zeros(n); moon = np.zeros(n); sheen = np.zeros(n)
     for name, c in CH.items():
         rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
         sc = np.clip(s, 0, c.long); hw = c.half_width(sc); ht = c.half_thick(sc)
@@ -248,6 +248,9 @@ def detail(hand, CH):
         if N.get('tipM'): tip = np.maximum(tip, plate * sstep(s1 - m(N['tipM']), s1 - m(N['tipM']) * 0.4, s))          # the pale free edge
         if N.get('moonM'):          # the half-moon at the nail's root: longest at the plate's middle, gone at its sides
             sm = s0 + e + m(N['moonM']) * (1 - (np.abs(a) / np.maximum(half, 1e-9)).clip(0, 1) ** 2); moon = np.maximum(moon, plate * (1 - sstep(sm - m(N['moonM']) * 0.2, sm + m(N['moonM']) * 0.2, s)))
+        if N.get('sheen'):          # a pale streak down the plate, as a round plate holds the light: between the half-moon and the free edge, a little to one side
+            Q = N['sheen']; long = s1 - s0
+            sheen = np.maximum(sheen, plate * bump(a - half * Q['at01'], half * Q['wide01']) * sstep(s0 + long * Q['from01'] * 0.5, s0 + long * Q['from01'], s) * (1 - sstep(s0 + long * Q['to01'], s0 + long * (Q['to01'] + (1 - Q['to01']) * 0.8), s)))
     # the tendons on the back of the hand, from the wrist toward each knuckle
     T = D['tendon']; p2 = co[:, :2]; top = sstep(0.0, m(0.03), co[:, 2])
     for name, c in CH.items():
@@ -258,7 +261,7 @@ def detail(hand, CH):
         # a cord of its own: it bows aside on its way, is as high and as wide as its share says, and fades out where its share says
         d = np.where((t > 0) & (t < 1), np.abs((p2 - a0) @ aside - m(E.get('bow', 0.0)) * np.sin(np.pi * t)), d)
         move += m(T['height']) * E.get('height01', 1.0) * bump(d, m(T['wide']) * E.get('wide01', 1.0)) * top * sstep(0.0, 0.25, t) * (1 - sstep(E.get('fadeFrom01', 0.8), 1.0, t))
-    TIP['nail'] = np.clip(tip, 0, 1); TIP['moon'] = np.clip(moon, 0, 1)
+    TIP['nail'] = np.clip(tip, 0, 1); TIP['moon'] = np.clip(moon, 0, 1); TIP['sheen'] = np.clip(sheen, 0, 1)
     # the veins that stand out on the back of the hand, between the cords
     HV = D.get('handVein')
     for line in (HV['lines'] if HV else []):
@@ -576,7 +579,7 @@ def sheet(hand, folder, pressed):
         colour = mix('MULTIPLY', calc('MULTIPLY', coarse, A['share']), colour, A['tint'])
     colour = mix('MULTIPLY', calc('MINIMUM', 1.0, calc('ADD', calc('MULTIPLY', crease, M['crease']['share']), calc('MULTIPLY', wrinkle, M['wrinkle']['share']))), colour, M['crease']['tint'])
     if 'nail' in M and 'nail' in pressed: colour = mix('MULTIPLY', calc('MULTIPLY', of('nail'), M['nail']['share']), colour, M['nail']['tint'])          # the nail: paler and pinker than the skin round it
-    for name in ('nailMoon', 'nailTip'):          # the half-moon at the nail's root and its pale free edge
+    for name in ('nailMoon', 'nailSheen', 'nailTip'):          # the half-moon at the nail's root and its pale free edge
         if name in M and name in pressed: colour = mix('MULTIPLY', calc('MULTIPLY', of(name), M[name]['share']), colour, M[name]['tint'])
     colour = mix('MULTIPLY', 1.0, colour, K['colour']['overAll'])          # the sheet's mean colour held where it was before the marks changed
     glow = node('ShaderNodeEmission'); link(glow.outputs[0], outn.inputs['Surface'])
@@ -845,7 +848,7 @@ def main():
     if flag('normal-map', '1' if made else '0') == '1' and flag('out'):       # `--normal-map 1` or `0` on the line overrules the table, for a trial
         fine = bpy.data.objects.new('hand-fine', hand.data.copy()); bpy.context.scene.collection.objects.link(fine)
     laid = unwrap(hand)
-    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow, 'between': between, 'nail': nail, 'nailTip': TIP['nail'], 'nailMoon': TIP['moon'], 'root': TIP['root'], 'armVein': TIP['armVein']}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
+    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow, 'between': between, 'nail': nail, 'nailTip': TIP['nail'], 'nailMoon': TIP['moon'], 'nailSheen': TIP['sheen'], 'root': TIP['root'], 'armVein': TIP['armVein']}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
     thin(hand); laid['fill01'] = filled(hand.data)[0]
     made_normal = normal_map(hand, fine, flag('out')) if fine else None
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)
