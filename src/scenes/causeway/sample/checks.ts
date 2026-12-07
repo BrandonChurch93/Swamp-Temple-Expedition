@@ -963,6 +963,33 @@ export function rootReachFaults(records: Record<string, { roots?: RootsSaid }>, 
   return faults;
 }
 
+/**
+ * The roots of each upright other head, as the data has them a head (head.json, take 27; the lists that end in
+ * `Each` hold one number for each such head in the order the layout has them): by what the thickness drawn for
+ * each of its roots is multiplied (`variantRootThickEach`, the record's `variant.rootThick`) and from how far off
+ * the stone's skin a root's own skin counts as open (`variantRootHollowReachEach`, the record's
+ * `roots.hollowReachM`, metres: the blue of the roots' point colour, which the look's recipe shades by). A
+ * record that says either says its head's own number; and a head whose reach is not the other heads' common one
+ * (`reachOfOthers`: it was baked anew for it) and that keeps roots has to say its reach at every tier. A head the
+ * data has no number for is a fault. Nothing where it holds.
+ */
+export function otherRootsFaults(table: Record<string, { tiers: Record<string, { variant?: { rootKeep?: number; rootThick?: number; bare?: boolean }; roots?: RootsSaid }> }>, thickOf: (head: string) => number | undefined, reachOf: (head: string) => number | undefined, reachOfOthers: number): string[] {
+  const faults: string[] = [];
+  for (const [head, row] of Object.entries(table)) {
+    const [thick, reach] = [thickOf(head), reachOf(head)];
+    if (thick === undefined || !(thick > 0)) faults.push(`"${head}": the data has no thickness over 0 for this head's roots (${String(thick)})`);
+    if (reach === undefined || !(reach > 0)) faults.push(`"${head}": the data has no reach over 0 for the shade under this head's roots (${String(reach)})`);
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const v = record.variant;
+      if (v?.rootThick !== undefined && v.rootThick !== thick) faults.push(`"${head}" at ${tier}: its roots are thicker by ${String(v.rootThick)}, the data has ${String(thick)}`);
+      const rooted = v?.bare !== true && (v?.rootKeep ?? 0) > 0;
+      const said = record.roots?.hollowReachM;
+      if (said === undefined ? rooted && reach !== reachOfOthers : said !== reach) faults.push(`"${head}" at ${tier}: its roots count as open from ${String(said)} m off the stone, the data has ${String(reach)} m for this head`);
+    }
+  }
+  return faults;
+}
+
 /** One record of a fallen head: the stone alone, upright in its file, with the head's own measures as the bake wrote them. */
 export interface FallenRecord extends TierRecord {
   lying?: { tall: number; wide: number; deep: number };
@@ -1050,6 +1077,27 @@ export function fringeBandFaults(
       }
     }
   }
+  return faults;
+}
+
+/** Where the data's list `fringe` says how far the row of rods reaches (a share of half the head's width) and how thick a rod is (its radius, metres): bake branch, form.py. */
+const FRINGE_REACH = 1;
+const FRINGE_RADIUS = 4;
+
+/**
+ * What is wrong with the row of rods of a head that bears a fringe (take 28: the right fallen head has more and
+ * thinner rods than its standing twin, as the unit's approved picture has them): `fringe` is the data's list for
+ * that head, `rods` its count of rods, `wideM` the head's own width. The rods stand evenly across the list's
+ * reach of the width. Nothing where a rod is no thicker than the step from one rod to the next (they do not run
+ * into one another) and the gap between two is no wider than a rod (the row reads as a row, not as single bars).
+ */
+export function fringeRowFaults(name: string, fringe: number[], rods: number, wideM: number): string[] {
+  const faults: string[] = [];
+  if (rods < 2) return faults;
+  const step = (fringe[FRINGE_REACH] * wideM) / (rods - 1);
+  const thick = 2 * fringe[FRINGE_RADIUS];
+  if (thick > step) faults.push(`"${name}": ${rods} rods ${thick.toFixed(3)} m thick stand ${step.toFixed(3)} m apart: they run into one another.`);
+  if (step - thick > thick) faults.push(`"${name}": ${rods} rods ${thick.toFixed(3)} m thick stand ${step.toFixed(3)} m apart: the gap between two is wider than a rod.`);
   return faults;
 }
 

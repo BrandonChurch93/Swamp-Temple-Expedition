@@ -1110,6 +1110,14 @@
    "v": 0.035,
    "note": "Starting number. The other heads of the causeway and the crossing (variants.py), Dec 6, 2026, take 25: from how far off the stone's skin a root of another head counts as open (rootHollowReachM), which variants.py writes into that head's data in the place of the sample head's: the value every other head was baked with, so that its file stays as it is until that head is baked anew with the wider shade."
   },
+  "variantRootHollowReachEach": {
+   "v": [
+    0.035,
+    0.2,
+    0.035
+   ],
+   "note": "Starting number. The other upright heads of the causeway (variants.py), Take 27 (Dec 6, 2026, 4:58 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2480: thinner and more roots). From how far off the stone's skin a root of each upright other head counts as open (rootHollowReachM), one number for each such head in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here), which variants.py writes into that head's data in the place of variantRootHollowReachM; no draw is added for it. The far left head takes the sample head's number of take 25 (0.2), so that its roots are shaded where they lie on the stone as the sample head's are; the two others keep the number they were baked with (the near right head keeps no root, the far right is left bare). STATED from the unit's approved picture, held beside the page's own frame from its camera at the film tier, unmarked: the picture's far left head stands under roots darker than its stone, ours drew them pale. 0.035 for that head and one bake of it take it back."
+  },
   "variantRootLists": {
    "v": {
     "roots": {
@@ -2057,10 +2065,10 @@
   "variantRootThickEach": {
    "v": [
     0.9,
-    1.2,
+    0.84,
     0.85
    ],
-   "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. By what the thickness drawn for each of the head's roots (variantRootThick) is multiplied."
+   "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. By what the thickness drawn for each of the head's roots (variantRootThick) is multiplied. Since take 27 (Dec 6, 2026, 4:58 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2480: thinner and more roots) the far left head's number is 0.84 where it was 1.2 (0.7 of it): held beside the unit's approved picture from its camera, the page's own frame at the film tier, unmarked, the thick roots down that head's side read as slabs where the picture has a net of thin roots; with 0.84 they read as cords. STATED by eye. 1.2 and one bake of that head take it back."
   },
   "variantTrunkEach": {
    "v": [
@@ -2360,9 +2368,9 @@
   "fallenFringeEach": {
    "v": [
     0,
-    13
+    19
    ],
-   "note": "Starting number. The fallen heads, take 3 (the lead's note n2620, point 2). The count of the fringe's rods (the first number of fringe) for the fallen head left of the walker's way, then for the one right of it."
+   "note": "Starting number. The fallen heads, take 3 (the lead's note n2620, point 2). The count of the fringe's rods (the first number of fringe) for the fallen head left of the walker's way, then for the one right of it. Since take 28 (Dec 6, 2026, 5:55 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture) the head right of the way has 19 rods where it had 13: the unit's approved picture has a row of some seventeen thin straight rods on the side of that head it shows, ours showed about nine thick ones. STATED by eye from the page's own frame at the film tier from the picture's camera, unmarked. It reads against the lead's note n2620, point 1 (a fallen head is the same carving as a standing one, lying): the standing twin keeps its 13 (variantFringeEach). 13 and one bake of that head take it back."
   },
   "fallenFaceMoss": {
    "v": [
@@ -2504,8 +2512,168 @@
    "note": "Starting number. The fallen heads, take 9 (the lead's notes n2870 of Dec 5, 2026, point 5c, and n2920, point 6: the carving deep enough that eyes, nose and mouth read at the size the approved picture has the fallen heads, at the rough tier too). The numbers of the carving a fallen head has in place of the standing head's, each by its own name in this file: variants.py writes them into a fallen head's data and says their names in the head's record; a standing head keeps its own. STATED by eye from a working look by code (each fallen file as take 8 lays it, flat grey, from the picture's camera, at the frame's size): under one light from the side the eyes, the nose and the mouth of take 8 read; under an even light, where the page darkens a hollow by the hollow measure alone, the mouth's cut (0.036 m wide, under two pixels of a frame 720 lines high) and the eyes do not. So: the eye's hollow deeper under the brow (0.27 before), the cut between the lips deeper and two and a half times as wide ([0.055, 0.07] and 0.036 before), the nose's tip further out so that its underside stands over the lip (0.275 before), and the brow's shade longer and darker (reach 0.16 and 0.6 before). The standing heads, seen from arm's length, keep the finer carving. Take 12 (the lead's note n3010 of Dec 5, 2026, point 4b: deeper sockets under a harder brow, a nose bridge that casts a shadow of its own, a cut lip line): socketDepthM 0.5 (0.38 before); browOutM 0.07, the brow's ridge set out over the socket (0.0 on a standing head, and here before); mouthCutM [0.17, 0.19] and mouthCutWidthM 0.1 ([0.13, 0.15] and 0.09 before); noseTipOutM 0.38 (0.33 before); noseRootOutM 0.1, the bridge standing out between the eyes (0.03 before); noseSideSlope 2.0, the nose's sides steeper (1.25 before); browShade [0.28, 8, 0.92, 0.02, 50, 68] ([0.22, 8, 0.85, 0.02, 50, 68] before). mossInHollow 0.36 (0.5 on a standing head, and here before): the deeper hollows gathered moss, and the left face came to 0.123 by area, over the most of fallenFaceMoss; with 0.36 the faces lie inside it again (MEASURED on the files; fallen.test.ts holds it). It holds for every hollow of a fallen head, not for the face alone; the first number of fallenMoss stays. Take 13 (the lead's note n3030 of Dec 5, 2026, point 3, and its last lines: reshape the eye): the eye is smaller in its hollow and lies 0.09 m back in it (lidOuterM, lidInnerM, eyeSinkM), so that a broad, deep band of hollow lies between the upper lid and the brow; the lids are heavier (lidRidgeM), meet in a cut line across the ball (eyeSlit) and have a cut line round them (lidLine); the inner corner is deeper and wider (eyeCornerPit); the brow's shelf stands out 0.12 m at its edge (before: 0.07). STATED by eye from S03's head held beside the page's frames from S03's camera and from the walker's eyes 2 m before the face, unmarked: there the eye is a raised almond with a cut line, lying in a broad hollow under a brow that stands over it. These numbers are metres of the standing head: the bake builds a fallen head at the standing head's size and brings it to its own size whole (lyingShare, written by variants.py), so the head before the causeway, 0.69 of a standing head, is the same carving and no longer bears a standing head's eyes, nose and mouth at their full size on a smaller block, as its takes 1 to 3 did. Take 14 (the lead's note n3030, point 3, go on; Dec 5, 2026, 1:07 PM MT): STATED by eye from the walker's eyes 2 m before the face of the head before the causeway, take 13 showed its eyes as a dark notch and a hollow, lids and ball not told apart: the whole eye lay too deep under the brow to catch any light. So the eye comes nearer the light and its lines are cut harder: eyeSinkM 0.03 (0.09 at take 13); lidBallM [-0.09, 0.075], the ball further out and rounder ([-0.125, 0.055] on a standing head, and here before); lidRidgeM [0.13, 0.08], the lids heavier ([0.11, 0.07]); lidLine [0.08, 0.03], the cut round the lids deeper (0.05); eyeSlit [0.08, 0.022, 0.03], the cut between the lids deeper and finer ([0.06, 0.025, 0.025]). The socket's depth, the brow and the inner corner stay. Take 15 (the lead's note n3040, point 3: first what is furthest from the approved picture; Dec 5, 2026, 2:01 PM MT): STATED by eye from the camera of the unit's approved picture, the right fallen head showed no ribbed disc and no fringe, where the picture's shows both plainly: bold ribs round the disc, bars over the brow. So, for the fallen heads alone, flatDisc and fringe stand here whole, each as the standing head's with these numbers changed: the grooves round the disc's rim 0.07 m deep and 0.075 m wide (0.03 and 0.06 on a standing head); a rod of the fringe 0.05 m in radius, its middle 0.004 m inside the skin, the pad of its box 0.08 m (0.042, 0.012 and 0.06). The first number of each is set after this by fallenFlatDiscEach and fallenFringeEach (variants.py), so a fallen head without disc and fringe keeps its form."
   },
   "fallenCarveEach": {
-   "v": [{}, {"fringe": [0, 0.93, 0.36, 0.24, 0.06, -0.02, 0.015, 6, 71, 0.003, 0.1, 0.55, 0.5, 1], "noseBreak": [-0.03, 0.12, 0.0, -0.45, -0.8, -0.35, 0.007, 0.03, 0.2], "noseBall": [0.26, 0.22, 0.1, 0.38, 0.5], "noseWingOutM": 0.25, "noseSideSlope": 2.6, "noseBridgeHalfM": [0.08, 0.15], "noseWingHalfM": 0.25, "noseWingSideSlope": 3.5, "noseChip": [2.0, 0.0, 0.0], "lipBow": [0.12, 0.5], "lipHalfM": 0.35, "lipLine": [["mouthZ", -0.075, 0.0], ["mouthZ", -0.066, 0.06], ["mouthZ", -0.048, 0.125], ["mouthZ", -0.026, 0.155], ["mouthZ", -0.009, 0.13], ["mouthZ", 0, 0.08], ["mouthZ", 0.009, 0.115], ["mouthZ", 0.024, 0.14], ["mouthZ", 0.044, 0.115], ["mouthZ", 0.06, 0.06], ["mouthZ", 0.07, 0.0]], "cheekFold": [0.035, 0.07, 0.05, -0.03, 0.04, 0.14], "blockHalfWidth": [[0, 0.74], [0.08, 0.86], [0.2, 0.96], [0.35, 1.01], [0.5, 1.022], [0.7, 1.015], [0.85, 0.985], [1, 0.92]], "cornerPowerFront": 4.5, "chipZ": [0.36, 0.93]}],
-   "note": "Starting number. The fallen heads, take 17 (Dec 6, 2026, 5:18 AM MT; the lead's note n3040 of Dec 5, 2026, point 3: first what is furthest from the approved picture; the lead's note n2620 of Dec 4, 2026, point 1: a fallen head is the same carving as a standing one, lying). What each fallen head has of its own over the common numbers of fallenCarve, each by its own name in this file: the head left of the walker's way, then the head right of it; variants.py writes them into the head's data after fallenCarve and says their names in the head's record (carveOwn). The left head has none. The right head bears the flat disc and the fringe, and takes what its standing twin, the near right head, has of its own in variantDiscCarve, the values the same: the fringe's bars cut flat (fringe), the nose a ridge with two wings and a round tip (noseBall, noseWingOutM, noseSideSlope, noseBridgeHalfM, noseWingHalfM, noseWingSideSlope, noseChip, noseBreak), the fuller lips and the fold from wing to mouth (lipBow, lipHalfM, lipLine, cheekFold), the block narrower toward its foot (blockHalfWidth, cornerPowerFront) and no spall by the seed under the nose (chipZ). It keeps from fallenCarve what a head seen from afar needs: the deep sockets, the lids, the brow's shade, the wide deep cut between the lips and the nose's tip further out. The first number of flatDisc and of fringe is set after this by fallenFlatDiscEach and fallenFringeEach, as before. Not the twin's disc (written 6:00 AM MT, Dec 6, 2026): with the twin's flatDisc and gridMarginM a scratch bake's stone came out 2.28 m wide and 2.85 m long against the 1.69 and 2.44 of the fallen head's own measures, and its furthest point to the front was the disc's rim, not the nose: fallen.test.ts was red by it, rightly; the unit's approved picture has the fallen head's ribbed band about as wide as the head. So the disc stays as fallenCarve has it. One value is not the twin's (written 6:04 AM MT, Dec 6, 2026): the fourth number of noseBall, how far the round tip stands out, 0.38 here (the twin: 0.42), as far as fallenCarve's noseTipOutM: with 0.42 the tip of a scratch bake stood 0.990 m before the middle of the stone, 0.024 m past what fitToleranceM allows the fallen head's own depth, and fallen.test.ts was red by it."
+   "v": [
+    {},
+    {
+     "fringe": [
+      0,
+      0.93,
+      0.34,
+      0.3,
+      0.041,
+      -0.04,
+      0.015,
+      1,
+      71,
+      0.003,
+      0.1,
+      0.55,
+      0.8,
+      1
+     ],
+     "noseBreak": [
+      -0.03,
+      0.12,
+      0.0,
+      -0.45,
+      -0.8,
+      -0.35,
+      0.007,
+      0.03,
+      0.2
+     ],
+     "noseBall": [
+      0.26,
+      0.22,
+      0.1,
+      0.38,
+      0.5
+     ],
+     "noseWingOutM": 0.25,
+     "noseSideSlope": 2.6,
+     "noseBridgeHalfM": [
+      0.08,
+      0.15
+     ],
+     "noseWingHalfM": 0.25,
+     "noseWingSideSlope": 3.5,
+     "noseChip": [
+      2.0,
+      0.0,
+      0.0
+     ],
+     "lipBow": [
+      0.12,
+      0.5
+     ],
+     "lipHalfM": 0.35,
+     "lipLine": [
+      [
+       "mouthZ",
+       -0.075,
+       0.0
+      ],
+      [
+       "mouthZ",
+       -0.066,
+       0.06
+      ],
+      [
+       "mouthZ",
+       -0.048,
+       0.125
+      ],
+      [
+       "mouthZ",
+       -0.026,
+       0.155
+      ],
+      [
+       "mouthZ",
+       -0.009,
+       0.13
+      ],
+      [
+       "mouthZ",
+       0,
+       0.08
+      ],
+      [
+       "mouthZ",
+       0.009,
+       0.115
+      ],
+      [
+       "mouthZ",
+       0.024,
+       0.14
+      ],
+      [
+       "mouthZ",
+       0.044,
+       0.115
+      ],
+      [
+       "mouthZ",
+       0.06,
+       0.06
+      ],
+      [
+       "mouthZ",
+       0.07,
+       0.0
+      ]
+     ],
+     "cheekFold": [
+      0.035,
+      0.07,
+      0.05,
+      -0.03,
+      0.04,
+      0.14
+     ],
+     "blockHalfWidth": [
+      [
+       0,
+       0.74
+      ],
+      [
+       0.08,
+       0.86
+      ],
+      [
+       0.2,
+       0.96
+      ],
+      [
+       0.35,
+       1.01
+      ],
+      [
+       0.5,
+       1.022
+      ],
+      [
+       0.7,
+       1.015
+      ],
+      [
+       0.85,
+       0.985
+      ],
+      [
+       1,
+       0.92
+      ]
+     ],
+     "cornerPowerFront": 4.5,
+     "chipZ": [
+      0.36,
+      0.93
+     ]
+    }
+   ],
+   "note": "Starting number. The fallen heads, take 17 (Dec 6, 2026, 5:18 AM MT; the lead's note n3040 of Dec 5, 2026, point 3: first what is furthest from the approved picture; the lead's note n2620 of Dec 4, 2026, point 1: a fallen head is the same carving as a standing one, lying). What each fallen head has of its own over the common numbers of fallenCarve, each by its own name in this file: the head left of the walker's way, then the head right of it; variants.py writes them into the head's data after fallenCarve and says their names in the head's record (carveOwn). The left head has none. The right head bears the flat disc and the fringe, and takes what its standing twin, the near right head, has of its own in variantDiscCarve, the values the same: the fringe's bars cut flat (fringe), the nose a ridge with two wings and a round tip (noseBall, noseWingOutM, noseSideSlope, noseBridgeHalfM, noseWingHalfM, noseWingSideSlope, noseChip, noseBreak), the fuller lips and the fold from wing to mouth (lipBow, lipHalfM, lipLine, cheekFold), the block narrower toward its foot (blockHalfWidth, cornerPowerFront) and no spall by the seed under the nose (chipZ). It keeps from fallenCarve what a head seen from afar needs: the deep sockets, the lids, the brow's shade, the wide deep cut between the lips and the nose's tip further out. The first number of flatDisc and of fringe is set after this by fallenFlatDiscEach and fallenFringeEach, as before. Not the twin's disc (written 6:00 AM MT, Dec 6, 2026): with the twin's flatDisc and gridMarginM a scratch bake's stone came out 2.28 m wide and 2.85 m long against the 1.69 and 2.44 of the fallen head's own measures, and its furthest point to the front was the disc's rim, not the nose: fallen.test.ts was red by it, rightly; the unit's approved picture has the fallen head's ribbed band about as wide as the head. So the disc stays as fallenCarve has it. One value is not the twin's (written 6:04 AM MT, Dec 6, 2026): the fourth number of noseBall, how far the round tip stands out, 0.38 here (the twin: 0.42), as far as fallenCarve's noseTipOutM: with 0.42 the tip of a scratch bake stood 0.990 m before the middle of the stone, 0.024 m past what fitToleranceM allows the fallen head's own depth, and fallen.test.ts was red by it. Since take 28 (Dec 6, 2026, 5:55 PM MT; the lead's note n3045 of Dec 5, 2026, point 1) the right head's fringe is no longer the twin's in six numbers, for the 19 rods fallenFringeEach gives it: the longest and the shortest rod 0.34 and 0.3 of the head's height (the twin: 0.36 and 0.24), so that the row ends nearly even; the radius 0.041 m (the twin: 0.06), which is the twin's by 12 over 18, so that 19 rods stand as near to one another as 13 did; the inset -0.04 m (the twin: -0.02), so that a rod stands out of the skin by nearly its whole thickness and throws a shade between itself and the next; one length to a rod (the twin: 6), so that a rod is one straight bar from the band to its end and no longer bends over the brow; and over the nose a rod keeps 0.8 of its length (the twin: 0.5). The unit's approved picture has that head's rods thin, straight, of nearly one length and side by side; with the twin's numbers ours read as about nine thick bent fingers. STATED by eye from two scratch bakes, each drawn by the page at the film tier from the picture's camera and held beside the picture, unmarked. The twin's six numbers (0.36, 0.24, 0.06, -0.02, 6, 0.5) and one bake of that head take it back."
   },
   "fallenFringeBand": {
    "v": {"breakShare": 0.35, "bandChips": [5, 0.95, -0.004, 0.03, 0.05, 0.11]},
