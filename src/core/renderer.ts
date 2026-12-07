@@ -406,6 +406,11 @@ export class FrameRenderer {
    * gathered and are never gathered themselves, so a line of words stands as sharp as in a frame drawn alone.
    */
   private gathered: { into: [THREE.WebGLRenderTarget, THREE.WebGLRenderTarget]; shown: THREE.WebGLRenderTarget | null; newest: 0 | 1; has: boolean; turn: number; worldToBefore: THREE.Matrix4 } | null = null;
+  /** The times a lost graphics context was given back to this canvas, by the canvas's own word (`givenBacks`). */
+  private backs = 0;
+  /** Whether the deletes of this context are hushed (`hushDeletes`), and what was refused before one of them and is still owed to a frame's check. */
+  private hushed = false;
+  private readonly owed: number[] = [];
   /** Counts of the last frame drawn: draw calls and triangles over all its passes and samples. */
   lastFrame = { calls: 0, triangles: 0, samples: 0 };
 
@@ -435,6 +440,11 @@ export class FrameRenderer {
     }) as typeof gl.getExtension;
 
     this.renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: false, alpha: false, preserveDrawingBuffer: true });
+    // After three.js's own listener, which makes its side anew: the times are counted by the canvas's word, since
+    // a context that is lost and given back between two frames is never met lost by a frame (`givenBacks`).
+    canvas.addEventListener('webglcontextrestored', () => {
+      this.backs += 1;
+    });
     this.renderer.setPixelRatio(1);
     // The shapes of a frame are drawn in an order that the list gives, not the moment a file was read (./draw-order.ts).
     this.renderer.setOpaqueSort(solidOrder);
@@ -520,18 +530,56 @@ export class FrameRenderer {
   }
 
   /**
+   * How many times a lost graphics context was given back, counted by the canvas's own event. A frame that asks
+   * `lost` learns of a loss only while it lasts: a tab laid aside draws no frame, and its context can be taken
+   * and given back before the next one. Who draws by itself compares this count with the one it last saw.
+   */
+  get givenBacks(): number {
+    return this.backs;
+  }
+
+  /**
    * After the graphics context was lost and given back: three.js makes every buffer anew at the next draw, and
    * what was gathered went with the old ones, so the gathering starts anew too. The old buffers are forgotten
    * and not deleted: three.js would delete them by the handles of the context that is gone, and the graphics
    * side refuses such a call (MEASURED in tests/core/page.test.mjs: WebGL error 0x502 at the next check). What
    * was refused of that kind since the context came back (a resize before the first frame drops buffers of the
-   * old size) is read away here, so that the check of the first frame speaks of that frame alone.
+   * old size) is read away here, so that the check of the first frame speaks of that frame alone; and from here
+   * on what a delete is refused is laid to no frame (`hushDeletes`).
    */
   givenBack(): void {
     this.gathered = null;
     const gl = this.renderer.getContext();
     const most = 64;
     for (let n = 0; n < most && gl.getError() !== gl.NO_ERROR; n += 1);
+    this.owed.length = 0;
+    this.hushDeletes(gl);
+  }
+
+  /**
+   * From the first time a context was given back, what a delete is refused is laid to no frame. Whatever three.js
+   * made before the loss it deletes by the old context's handles whenever it is dropped later: a stand-in whose
+   * model came in, a line of words that ended, buffers of an old size. The graphics side refuses each such call
+   * (0x502), at any frame from then on, and such a refusal says nothing about what a frame shows. So each delete
+   * first reads what was refused before it, which a frame's check still owes (`checkGraphics`), and then reads
+   * away what the delete itself raised. The names are the context's own, read from it. A page that never lost
+   * its context never comes here: its deletes are the browser's, and none of this is paid.
+   */
+  private hushDeletes(gl: WebGLRenderingContext | WebGL2RenderingContext): void {
+    if (this.hushed) return;
+    this.hushed = true;
+    const most = 8;
+    const all = gl as unknown as Record<string, unknown>;
+    const names: string[] = [];
+    for (const name in gl) if (name.startsWith('delete') && typeof all[name] === 'function') names.push(name);
+    for (const name of names) {
+      const drop = (all[name] as (...given: unknown[]) => void).bind(gl);
+      all[name] = (...given: unknown[]): void => {
+        for (let e = gl.getError(); e !== gl.NO_ERROR && this.owed.length < most; e = gl.getError()) this.owed.push(e);
+        drop(...given);
+        for (let n = 0; n < most && gl.getError() !== gl.NO_ERROR; n += 1);
+      };
+    }
   }
 
   private dropGathered(): void {
@@ -868,7 +916,8 @@ export class FrameRenderer {
   checkGraphics(): void {
     const gl = this.renderer.getContext();
     if (gl.isContextLost()) throw new Error('The graphics context was lost while this frame was drawn: the frame is not trusted. Reload the page and draw it again.');
-    const refused: string[] = [];
+    // What was refused before a hushed delete (`hushDeletes`) is this check's to tell as well.
+    const refused: string[] = this.owed.splice(0).map((e) => `0x${e.toString(16)}`);
     for (let e = gl.getError(); e !== gl.NO_ERROR && refused.length < 8; e = gl.getError()) refused.push(`0x${e.toString(16)}`);
     if (refused.length) throw new Error(`The graphics side refused a call while this frame was drawn (WebGL error ${refused.join(', ')}): the frame is not trusted.`);
   }
