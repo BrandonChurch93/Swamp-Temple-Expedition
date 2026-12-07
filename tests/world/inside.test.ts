@@ -367,6 +367,9 @@ describe('the lights of the inside', () => {
     // haze): that hole lights the far end by its air alone, in a warm white of the air's own, over half of the
     // beam's and under the beam's own, so that the beam stays the hall's strongest light; on the stone it stays cool
     // and the dimmest, as n2720 has it (below). Restated at the row's change of Dec 6 (it read: under half).
+    // Restated again on Dec 7, 2026 (it read: over half): the deputy's note n3049 names 'the white curtain at the
+    // far end': at over half the lit air stood as a blown white wall from the floor up (5,949 blown points of the
+    // rough frame); at over a third, with gaps between its rays, none is blown and the wall behind shows through.
     const overWebs = holes.reduce((a, b) => (a.fromM <= b.fromM ? a : b));
     for (const hole of holes) {
       const tint = n.shaftTintByFire[hole.name];
@@ -380,7 +383,8 @@ describe('the lights of the inside', () => {
         expect(air, hole.name).toBeDefined();
         expect(air[0]).toBeGreaterThan(air[1]);
         expect(air[1]).toBeGreaterThan(air[2]);
-        expect(inAir(hole.name)).toBeGreaterThan(inAir(beam[0].name) / 2);
+        expect(inAir(hole.name)).toBeGreaterThan(inAir(beam[0].name) / 3);
+        expect(inAir(hole.name)).toBeLessThan(inAir(beam[0].name) / 2);
       }
       expect(sum(hole.name)).toBeLessThan(sum(beam[0].name) / 3);
     }
