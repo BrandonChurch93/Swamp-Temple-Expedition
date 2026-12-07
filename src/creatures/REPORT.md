@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:51 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:54 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:54 AM MT, Dec 7: slip 217 said; a trial of the fangs and the lobes' coat is under its still (the four have not run on this commit)
+
+- SLIP 217, said plainly: after a cut of my memory at about 4:51 AM MT I went on before the reread of my saved brief and the lead's notes. Before it I did: a named fetch and a fast-forward of my tree, two lines of my state, two pictures viewed (my scratch still beside S08 and a cut of its face, both unmarked), entry 267 written and pushed, the bake's table and script read, one trial edit of the bake's table (uncommitted), one trial bake, the look's head merged in my scratch tree (uncommitted), and a trial still started. No mail went out, nothing that moves the take was pushed, nothing was laid, nothing was committed on the bake branch. The reread is done whole now, beside the running still (text alone): the memory file's sum holds, and no note of the lead is newer than its correction of 10:12 PM MT, Dec 6.
+- The trial under its still (the bake branch's tree, uncommitted, STATED until seen): the fangs thicker at the root (the table's share 0.22 to 0.5), and the lobes' hairs longer and lying closer down (lean 84 to 87 degrees, less spread of the lean, length 0.09 to 0.12 m). MEASURED by the bake: the film file 9,518,996 bytes as before, 34,727 hairs, lowest point -0.006 m. It is judged on the look's newest head in scratch beside S08's face, and laid only if it reads nearer and my near tests and the whole take's sum stay as they are.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 4:51 AM MT, Dec 7: the fight measured in scratch on the look's newest head: the front reads as brown fur, the fangs can be read; my own next faults named (the four have not run on this commit)
 
 - A scratch alone, never committed, never pushed: my tip `71ae2bd5` with the look's head `58a0b6d8` merged in a scratch tree (it holds `be6f5a21`: the cone's rim cut on coated skin, a lighter brown for the spider's surface; and its later commits on the hall's mist and beam). One still of the fight, tick 520 of the hall's run, film tier, 4:32:18 to 4:50:20 AM MT; the merge was taken back after it.
