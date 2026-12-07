@@ -370,6 +370,11 @@ describe('the lights of the inside', () => {
     // Restated again on Dec 7, 2026 (it read: over half): the deputy's note n3049 names 'the white curtain at the
     // far end': at over half the lit air stood as a blown white wall from the floor up (5,949 blown points of the
     // rough frame); at over a third, with gaps between its rays, none is blown and the wall behind shows through.
+    // Restated a third time on Dec 7, 2026 (it read: over a third and under half): the deputy's note n3060 ('the
+    // white glowing curtain still fills the hall's far end') and the film still at a little over a third (take 9
+    // beside S07): still a white veil from roof to floor that hides the far arch. A thin haze now: over a
+    // twentieth of the beam's light in the air, so that the far end is no black hole, and under a fifth, so that
+    // the arch behind is seen through it; the hall's own soft light carries the far end (its case below).
     const overWebs = holes.reduce((a, b) => (a.fromM <= b.fromM ? a : b));
     for (const hole of holes) {
       const tint = n.shaftTintByFire[hole.name];
@@ -383,8 +388,8 @@ describe('the lights of the inside', () => {
         expect(air, hole.name).toBeDefined();
         expect(air[0]).toBeGreaterThan(air[1]);
         expect(air[1]).toBeGreaterThan(air[2]);
-        expect(inAir(hole.name)).toBeGreaterThan(inAir(beam[0].name) / 3);
-        expect(inAir(hole.name)).toBeLessThan(inAir(beam[0].name) / 2);
+        expect(inAir(hole.name)).toBeGreaterThan(inAir(beam[0].name) / 20);
+        expect(inAir(hole.name)).toBeLessThan(inAir(beam[0].name) / 5);
       }
       expect(sum(hole.name)).toBeLessThan(sum(beam[0].name) / 3);
     }
@@ -480,11 +485,20 @@ describe('the lights of the inside', () => {
     expect(split.softM).toBeGreaterThan(split.passM * 0.6);
     expect(split.softM).toBeLessThan(split.passM);
     expect(split.wanderM).toBeLessThan(split.everyM / 2);
-    // The mist in the beam: more than the room's own, and under half of what a shaft with no row gets, so the
-    // beam is no wall of light before the far wall.
+    // The mist in the beam: over half the room's own and under it, and under half of what a shaft with no row
+    // gets, so the beam is no wall of light before the far wall. Restated on Dec 7, 2026 (it read: more than the
+    // room's own): the deputy's note n3060 beside S09: 'a flat, opaque tan band with hard edges that lies across
+    // the back wall like paint; S09's is a thin soft shaft from the roof hole that lights the water where it
+    // lands': so the shaft is thin in the air and strong on what it lands on: its tint on the surfaces stands
+    // over twice that of every other shaft of the inside.
     const mist = n.shaftMistTimesByFire[beam.name];
     expect(mist, beam.name).toBeDefined();
-    expect(mist).toBeGreaterThan(1);
+    expect(mist).toBeGreaterThan(0.5);
+    expect(mist).toBeLessThan(1);
+    const onStone = n.shaftTintByFire[beam.name];
+    for (const [name, other] of Object.entries(n.shaftTintByFire)) {
+      if (name !== beam.name) expect(onStone[0] + onStone[1] + onStone[2], name).toBeGreaterThan(2 * (other[0] + other[1] + other[2]));
+    }
     expect(mist).toBeLessThan(n.shaftMistTimes / 2);
     // The room's own soft light: over twice the common share and over the hall's, a small wet room whose walls
     // throw the hole's light about; and its edge eases in.

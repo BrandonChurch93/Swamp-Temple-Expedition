@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, toneUnevenFaults, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -767,7 +767,7 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(clearFaceFaults({ inside: 0, outside: 1, insideTriangles: 1 }, 1), /is not a share under 1/)).toBe(true);
   });
 
-  it("darkens the roots of every head and the stone of the unit's two fallen heads and pales the proud stone of the standing heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone at every point, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, the stone of a standing head what its own record says, which the data bounds (proudTone, paleSpots and, for another head, variantProudToneEach: paler where the carving stands proud and in its pale spots, never one tone; the deputy's note n3050: near heads almost black, the face shallow and clean), and no other mesh a tone: not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a record that is silent on the stone, from one of one tone, from one paler than the data allows, from a stone not as its record says, from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none", () => {
+  it("darkens the roots of every head and the stone of the unit's two fallen heads and pales the proud stone of the standing heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone made uneven by its rootToneVary (take 38: bark darker at the stone, in patches along a root and in streaks with the wood, where one tone at every point read as painted tubes), no point outside the data's bounds, some darker and some paler than the whole bark's tone, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, the stone of a standing head what its own record says, which the data bounds (proudTone, paleSpots and, for another head, variantProudToneEach: paler where the carving stands proud and in its pale spots, never one tone; the deputy's note n3050: near heads almost black, the face shallow and clean), and no other mesh a tone: not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a record that is silent on the stone, from one of one tone, from one paler than the data allows, from a stone not as its record says, from a bark of one tone and from one with no point paler than the whole bark, from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none", () => {
     const row = data.attributes.tone;
     const tol = numberOf('toneRowTolerance');
     const rootTone = numberOf('rootTone');
@@ -777,6 +777,16 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(row.length).toBeGreaterThan(1);
     expect(rootTone).toBeGreaterThan(0);
     expect(rootTone).toBeLessThan(1);
+    // the bark's tone is uneven (take 38, the data's rootToneVary): darker at the stone, in patches along a root, in streaks with the wood. The data bounds it: no point under
+    // its least tone, none over the whole bark's tone raised by both shares; some point darker than the whole bark's tone and some paler, as far apart as the greater share at least
+    const vary = data.numbers.rootToneVary.v as number[];
+    expect(vary.length).toBe(8);
+    expect(vary[6]).toBeGreaterThan(0);
+    expect(vary[6]).toBeLessThan(rootTone);
+    const rootRun = [vary[6], Math.min(1, rootTone * (1 + vary[1]) * (1 + vary[3]))];
+    const rootSpread = rootTone * Math.max(vary[1], vary[3]);
+    expect(rootSpread).toBeGreaterThan(tol);
+    const rootFaults = (b: Uint8Array, must = true): string[] => [...toneFaults(b, roots, row, rootRun, tol, must, false), ...toneUnevenFaults(b, roots, row, rootTone, rootSpread, must)];
     expect(fallenTone[0]).toBeLessThan(1);
     expect(beforeTone).toEqual([1, 1]);
     const filesOf = (table: Record<string, { tiers: Record<string, { file: string }> }> | undefined): string[] => [...new Set(Object.values(table ?? {}).flatMap((head) => Object.values(head.tiers).map((r) => r.file)))];
@@ -808,7 +818,7 @@ describe('the sample causeway head: a file for each tier', () => {
     // the sample head: its roots and its stone at every tier; its leaves bear none
     for (const t of TIERS) {
       const record = headRecord(sources, t);
-      expect(toneFaults(read(record.file), roots, row, [rootTone, rootTone], tol), record.file).toEqual([]);
+      expect(rootFaults(read(record.file)), record.file).toEqual([]);
       expect(stoneFaults(record.file, record as ToneSaid, proud[0], proud[1]), record.file).toEqual([]);
       expect(toneFaults(read(record.file), plant, row, null, tol), record.file).toEqual([]);
     }
@@ -825,7 +835,7 @@ describe('the sample causeway head: a file for each tier', () => {
       expect(gain).toBeGreaterThan(0);
       for (const t of TIERS) {
         const record = head.tiers[t];
-        expect(toneFaults(read(record.file), roots, row, [rootTone, rootTone], tol, false), record.file).toEqual([]);
+        expect(rootFaults(read(record.file), false), record.file).toEqual([]);
         expect(stoneFaults(record.file, record as ToneSaid, whole, gain), record.file).toEqual([]);
       }
     }
@@ -834,14 +844,16 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(lying.length).toBeGreaterThan(0);
     for (const file of lying) {
       expect(toneFaults(read(file), fallenStone, row, fallenTone, tol), file).toEqual([]);
-      expect(toneFaults(read(file), roots, row, [rootTone, rootTone], tol, false), file).toEqual([]);
+      expect(rootFaults(read(file), false), file).toEqual([]);
     }
     // the fallen head of the unit before this one keeps its row's colour whole
     const before = filesOf(headTable.fallenBefore);
     expect(before.length).toBeGreaterThan(0);
     for (const file of before) expect(toneFaults(read(file), fallenStone, row, beforeTone, tol), file).toEqual([]);
     // broken copies of the sample head's heaviest file
-    const tone = (b: Uint8Array): string[] => toneFaults(b, roots, row, [rootTone, rootTone], tol);
+    const tone = (b: Uint8Array): string[] => rootFaults(b);
+    expect(has(tone(broken((g) => changeRows(g, primOf(g, roots).attributes[row], () => [rootTone]))), /bark of one tone/)).toBe(true);
+    expect(has(tone(broken((g) => changeRows(g, primOf(g, roots).attributes[row], (r) => r.map((v) => Math.min(v, rootTone * 0.9))))), /none darker, or none paler/)).toBe(true);
     expect(has(tone(broken((g) => { delete primOf(g, roots).attributes[row]; })), new RegExp(`has no ${row}`))).toBe(true);
     expect(has(tone(broken((g) => changeRows(g, primOf(g, roots).attributes[row], (r) => r.map((v) => v * 2)))), /bear a tone outside the data's/)).toBe(true);
     expect(has(tone(broken((g) => { const a = primOf(g, roots).attributes; a[row] = a.COLOR_0; })), /is not one float a point/)).toBe(true);
@@ -859,7 +871,7 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(stoneOf(broken((g) => changeRows(g, primOf(g, stone).attributes[row], () => [fullSaid[0]]))), /run from/)).toBe(true);
     expect(has(stoneOf(broken((g) => changeRows(g, primOf(g, stone).attributes[row], (r) => r.map((v) => v * 2)))), /bear a tone outside the data's/)).toBe(true);
     expect(has(toneFaults(bytes, roots, row, [rootTone, rootTone / 2], tol), /is not two numbers over 0, the lesser first/)).toBe(true);
-    expect(has(toneFaults(bytes, roots, row, [rootTone / 2, rootTone], tol), /run from/)).toBe(true);
+    expect(has(toneFaults(bytes, roots, row, [rootRun[0] / 2, rootRun[1]], tol), /run from/)).toBe(true);
     // and of a fallen head's file: the whole stone at one tone, and the stone without its row
     const fallenBytes = read(lying[0]);
     const brokenFallen = (change: (glb: Glb) => void): Uint8Array => { const g = readGlb(fallenBytes); const copy: Glb = { json: JSON.parse(JSON.stringify(g.json)) as Glb['json'], bin: new Uint8Array(g.bin) }; change(copy); return writeGlb(copy); };
