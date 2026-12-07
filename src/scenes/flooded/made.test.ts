@@ -175,9 +175,10 @@ describe('the made shapes of the flooded room', () => {
     // from the keep-out line of the pool to the face of a wall head (`ledge.clear_past_right_wall_heads_m`).
     const things = thingsOf(sources, UNIT);
     const keepOutX = Math.max(...area.walk_keep_out.map((k) => k.max[0]));
-    const faults = (overEyeM: number, clearM: number, towardTheRoomM = 0): { faults: string[]; lowestOutM: number } => {
+    const faults = (overEyeM: number, clearM: number, towardTheRoomM = 0): { faults: string[]; lowestOutM: number; lowestM: number } => {
       const out: string[] = [];
       let lowestOutM = Infinity;
+      let lowestM = Infinity;
       const walkerY = area.floor_y + layout.eye_height_m + overEyeM;
       for (const path of [tablePath, ...Object.values(build.files ?? {})]) {
         const dir = path.slice(0, path.lastIndexOf('/'));
@@ -187,22 +188,26 @@ describe('the made shapes of the flooded room', () => {
           const glb = readGlb(`${dir}/${row.file}`);
           let narrow = 0;
           for (const p of glb.points) {
+            lowestM = Math.min(lowestM, p[1] - area.floor_y);
             if (outOf({ min: p, max: p }, solid) > 1e-4) lowestOutM = Math.min(lowestOutM, p[1] - area.floor_y);
             if (p[1] < walkerY) narrow = Math.max(narrow, clearM - (p[0] - towardTheRoomM - keepOutX));
           }
           if (narrow > 1e-4) out.push(`${dir}/${row.file}: below ${overEyeM} m over the walker's eye it leaves the ledge ${narrow.toFixed(3)} m less than its clear width`);
         }
       }
-      return { faults: out, lowestOutM };
+      return { faults: out, lowestOutM, lowestM };
     };
     const clearM = area.ledge.clear_past_right_wall_heads_m;
     const held = faults(build.leavesOverEyeM, clearM);
     expect(held.faults).toEqual([]);
     expect(held.lowestOutM).toBeGreaterThanOrEqual(layout.eye_height_m + build.leavesOverEyeM);
     // The broken copies: the height lifted over the head's top, where the file stands out; the file built as far
-    // toward the room at every height as it may stand out of its box.
+    // toward the room at every height as it may stand out of its box. Where every such file lies wholly over the
+    // height at which it may leave its box (the near head since take 40: its neck is cut off flat over it), the second
+    // copy is measured from just over the files' lowest point, so that it is still a copy that narrows the ledge.
     expect(faults(build.leavesOverEyeM + 1, clearM).faults).not.toEqual([]);
-    expect(faults(build.leavesOverEyeM, clearM, Math.max(...Object.values(build.leavesM ?? {}))).faults).not.toEqual([]);
+    const fromM = Math.max(build.leavesOverEyeM, held.lowestM - layout.eye_height_m + 0.01);
+    expect(faults(fromM, clearM, Math.max(...Object.values(build.leavesM ?? {}))).faults).not.toEqual([]);
   });
   it('keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught', () => {
     const builtFaults = (rows: typeof file.parts): string[] => rows.flatMap((row) => {
