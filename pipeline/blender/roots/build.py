@@ -2851,7 +2851,9 @@ def build_torrents():
     AL = K.get('along')   # where the shapes ask for it (the look builder's mail of Dec 5, 2026, 4:55 PM MT: without it the water's streaks follow each face's tangent and turn from face to face), every point says the way the water runs there (`_ALONG`): down its own arc on a sheet, a ribbon and a jet, straight down on foam and froth
     FW = K.get('flow')   # take 10 (the look builder's mail of Dec 5, 2026, 7:17 PM MT: its drawer lays the grain by the place in the world, and a way along that differs from point to point makes the grain swirl into rows): every point says its place in the flow (`_FLOW`), two numbers in metres: across the fall (its place along the wall, the file's z) and down the fall (how far the water has run from the lip along its own arc; for foam and drops how far under the lip's upper edge), running on without a break over each torrent
     flow_top = hall['floor_y'] + K['fromYM'][1]
+    SI = K.get('silt')   # take 20 (the deputy's note n3067 of Dec 7, 2026, 10:03 AM MT: brown, dull, no white veins, no gloss): where the shapes give it, a point without foam is marked as deep water (silt.masks) and the mark rises to the one handed in as its share of foam reaches silt.foamAt; without the key the bytes as before
     def lay(sh, P, F, UV, C, t, A=None, FL=None):
+        if SI: C = [tuple(lerp(SI['masks'][k], c[k], min(1.0, ti / SI['foamAt'])) for k in range(3)) for c, ti in zip(C, t if isinstance(t, list) else [t] * len(P))]
         sh.add(P, F, UV, C)
         if FT: sh.tint += t if isinstance(t, list) else [t] * len(P)
         if AL: sh.along += A if A is not None else [(0.0, -1.0, 0.0)] * len(P)
@@ -2874,7 +2876,7 @@ def build_torrents():
                 streak = K['streakM'] * noise.noise(Vector((u * K['streaks'] + seed, s * K['streakAlong'], seed)))   # streaks run along the flow: fast across it, slow along it
                 if RG: streak += RG['lumpM'] * s * noise.noise(Vector((u * RG['lumps'] + seed, s * RG['lumpsAlong'] + seed, 3.0)))   # and its face broken into lumps, more the farther it has fallen
                 up = max(0.0, up_m * prof + streak * min(1.0, 3 * prof)); dn = dn_m * prof
-                tw = 0.0 if not FT else min(1.0, max(0.0, max(1 - s / FT['lipS'], (s - FT['footS']) / (1 - FT['footS']), (abs(u) - FT['edge01']) / (1 - FT['edge01']), FT['crest'] * s * streak / K['streakM'])
+                tw = 0.0 if not FT else min(1.0, max(0.0, max(1 - s / FT['lipS'], (s - FT['footS']) / (1 - FT['footS']), FT.get('edgeGain', 1.0) * (abs(u) - FT['edge01']) / (1 - FT['edge01']), FT['crest'] * s * streak / K['streakM'])
                                                     * (1 + FT['patch01'] * noise.noise(Vector((u * FT['patches'] + seed, s * FT['patchesAlong'], 11.0))))))   # foam at the lip, at the foot, along the torn edges and on the crests, in patches
                 for row, off in ((ta, up), (ba, -dn)):
                     x, y = cx + nx * off, max(floor, cy + ny * off)
@@ -2902,7 +2904,7 @@ def build_torrents():
                         streak = K['streakM'] * noise.noise(Vector((ug * K['streaks'] + seed, s * K['streakAlong'], seed)))
                         if RG: streak += RG['lumpM'] * s * noise.noise(Vector((ug * RG['lumps'] + seed, s * RG['lumpsAlong'] + seed, 3.0)))
                         up = max(0.0, up_m * prof + streak * min(1.0, 3 * prof)); dn = dn_m * prof
-                        tw = 0.0 if not FT else min(1.0, max(0.0, max(1 - s / FT['lipS'], TR['white01'] * s ** TR['whitePower'], (abs(ul) - FT['edge01']) / (1 - FT['edge01']) * min(1.0, s / TR['partS']), FT['crest'] * s * streak / K['streakM'])
+                        tw = 0.0 if not FT else min(1.0, max(0.0, max(1 - s / FT['lipS'], TR['white01'] * s ** TR['whitePower'], FT.get('edgeGain', 1.0) * (abs(ul) - FT['edge01']) / (1 - FT['edge01']) * min(1.0, s / TR['partS']), FT['crest'] * s * streak / K['streakM'])
                                                             * (1 + FT['patch01'] * noise.noise(Vector((ug * FT['patches'] + seed, s * FT['patchesAlong'], 11.0))))))
                         for row, off in ((ta, up), (ba, -dn)):
                             x, y = cx + nx * off, max(floor, cy + ny * off)
