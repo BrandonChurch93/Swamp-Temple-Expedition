@@ -335,7 +335,7 @@ describe('the lights of the inside', () => {
     expect(() => shaftsOf(layout, { ...n, shaftTintByFire: { [other]: [0, 0, 0] } })).toThrow(/has the tint/);
   });
 
-  it('holds the daylight of the hall\'s roof holes under the sun\'s own beam, cool and dim, the far one the dimmest (the lead\'s note n2720, point 2, beside S07), and gives the cell one cold beam that falls steeply from its roof (the lead\'s note n2700, point 4, beside S11)', () => {
+  it('holds the daylight of the hall\'s roof holes under the sun\'s own beam, cool and dim, the far one the dimmest (the lead\'s note n2720, point 2, beside S07), and gives the cell one warm soft beam that falls steeply from its roof (the deputy\'s note n3050, line 3, beside S11)', () => {
     const shaftsIn = (view: string) => {
       const area = layout.areas.find((a) => a.unit === views[view].unit)!;
       return fires.filter((f) => f.area === String(area.id)).map((f) => f.fire.name);
@@ -396,15 +396,26 @@ describe('the lights of the inside', () => {
     const web = look.surfaces.byName['spider-web'];
     expect(web.clear01).toBeGreaterThanOrEqual(0.5);
     expect(web.clear01).toBeLessThan(1);
-    // The cell: one opening, and its beam is cold (blue over green over red, the blue over the group's own light),
-    // falls steeply, and starts near behind the opening, so it is soft on the back wall.
+    // The cell: one opening, and its beam is warm (red over green over blue, the red over the group's own light),
+    // falls steeply, and starts near behind the opening. Restated Dec 7, 2026: the deputy's note n3050, line 3
+    // ('S11 has a soft warm shaft from the upper left'), which is newer than the lead's note n2700, point 4 (one cold
+    // beam): the case read blue over green over red. And it is soft on the back wall by a row of its own: one part of
+    // light passes, narrower than the opening across the row's way, so that the opening's own hard edge cuts neither
+    // of its sides, and its edge fades over most of its own width.
     const cell = shaftsOf(layout, n).filter((s) => shaftsIn('sideroom.test').includes(s.name));
     expect(cell).toHaveLength(1);
-    const cold = n.shaftTintByFire[cell[0].name];
-    expect(cold, cell[0].name).toBeDefined();
-    expect(cold[2]).toBeGreaterThan(cold[1]);
-    expect(cold[1]).toBeGreaterThan(cold[0]);
-    expect(cold[2]).toBeGreaterThan(1);
+    const warm = n.shaftTintByFire[cell[0].name];
+    expect(warm, cell[0].name).toBeDefined();
+    expect(warm[0]).toBeGreaterThan(warm[1]);
+    expect(warm[1]).toBeGreaterThan(warm[2]);
+    expect(warm[0]).toBeGreaterThan(1);
+    const soft = cell[0].split;
+    expect(soft, cell[0].name).toBeDefined();
+    const wide = Math.abs(soft!.across[0] * cell[0].opening!.size[0]) + Math.abs(soft!.across[1] * cell[0].opening!.size[1]) + Math.abs(soft!.across[2] * cell[0].opening!.size[2]);
+    expect(soft!.everyM).toBeGreaterThan(2 * wide);
+    expect(soft!.passM).toBeLessThan(wide);
+    expect(soft!.softM).toBeGreaterThanOrEqual(0.6 * soft!.passM);
+    expect(n.shaftMistTimesByFire[cell[0].name], cell[0].name).toBeDefined();
     expect(n.shaftAlongByFire[cell[0].name], cell[0].name).toBeDefined();
     expect(cell[0].along[1]).toBeLessThan(-0.8);
     expect(Math.hypot(cell[0].along[0], cell[0].along[2])).toBeGreaterThan(0.1);
