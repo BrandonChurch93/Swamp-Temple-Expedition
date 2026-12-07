@@ -1,6 +1,6 @@
 # perform_builder: report
 
-Time: 8:51 AM MT, Dec 7, 2026 (from the clock). The report of the limit of 8:55 AM MT (note n3045, point 1; the deputy's notes n3048, n3049, n3055). The next limit, 10:55 AM MT, stands. MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
+Time: 8:56 AM MT, Dec 7, 2026 (from the clock). The report of the limit of 8:55 AM MT (note n3045, point 1; the deputy's notes n3048, n3049, n3055). The next limit, 10:55 AM MT, stands. MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
@@ -10,8 +10,8 @@ Time: 8:51 AM MT, Dec 7, 2026 (from the clock). The report of the limit of 8:55 
 
 ## Green or red, and by which lines
 
-- **The four on the scratch tree the note asks for (my code of `16d3c084` with the creatures' `fa981a99` merged in; never pushed), one worker, alone, started 7:41:10 AM MT: NOT ENDED at 8:51 AM MT.** So far: `npm ci` 0, `npx tsc --noEmit` clean, `npm run build` 0, the take whole; `npx vitest run` (without `tests/hands/reading.test.mjs`, as ruled): 245 files passed (2637 tests in them), 0 not passed. It is slower than the last (its first file took 1,290 s against 787 s). No green and no red until it ends; its end goes onto this branch at once.
-- `main` moved under it at 8:26 AM MT (the tools' batch 84, `fa981a99` in it); I merged `main` into my head at 8:33 AM MT (no file of `src/perform` in it). **The merged head has run nothing yet**: its take and this folder's tests run when the four has ended.
+- **GREEN in the four: the code of my head (`16d3c084`; `b27e6228` has the same `src/perform`) with the creatures' `fa981a99`**, on the scratch tree the note n3055 asks for (my head `16d3c084` with `fa981a99` merged in; never pushed), one worker, alone, 7:41:10 to 8:56:09 AM MT: `npm ci` 0, `npx tsc --noEmit` clean, `npm run build` 0, `npx vitest run` 247 of 247 files, 2,658 passed, 1 expected fail, 2 skipped (without `tests/hands/reading.test.mjs`, as ruled), `npm run determinism` 0, the take whole (40,602 ticks, 77 of the 77 acts, 0 set-backs, sha256 `39af3fd5`). The log: `gates/batchc-16d3c084-fa981a99-one.kept.log` (ignored by git). It took 75 minutes (64 the last time).
+- `main` moved under it at 8:26 AM MT (the tools' batch 84, eight heads, `fa981a99` among them); I merged `main` into my head at 8:33 AM MT (`b27e6228`; no file of `src/perform` in the merge). **The four did not run on that merged tree** (the other seven heads of batch 84 are not in the scratch tree): its take and this folder's tests run now, alone, and their end goes into `src/perform/REPORT.md`.
 - This folder's tests, alone each time, `npx vitest run src/perform`, 2 of 2 files, **121 of 121 passed**: on my own tree (the spider of `main`) 7:29:13 to 7:35:09 AM MT; on the scratch tree with `fa981a99` 7:22:30 to 7:28:40 AM MT. `npx tsc --noEmit` clean on both.
 - **The note's question: do the stand-back commits (`643b9b38`, `6d40e46b`) change that test's result? Yes.** The tools found "the rear from tick 21454: ... y 0.97 ... his head has not gone up with it" on `f4eb0960` with `fa981a99` (STATED by `tools_builder`). On my head of 6:55 AM MT (`d7e548fd`, the stand-back in it, before any change for n3055) with `fa981a99` merged in, that test was green (MEASURED 7:09:29 to 7:15:44 AM MT: its eyes at y 0.26, 0.39, 0.43, 0.40 at the four rears' ends; 119 of 121). The two that were red there were the stand-back's own test and its broken copy: "it takes 0.46 of his frame's width, over the picture's 0.44": the creatures' spider is drawn reared 3.10 m wide against a plan's span of 2.8 m, the picture's width would ask for a stand 5.41 m before it, and the lantern's light reaches from 4.80 m at the most. Mended in `16d3c084`.
 - The four that I started at 6:53 AM MT on `fe83f59b` with the tools' batch 83 I stopped at 7:07 AM MT for the note's step ("before any other"); no file of it had ended: no red and no green.
@@ -56,7 +56,7 @@ Time: 8:51 AM MT, Dec 7, 2026 (from the clock). The report of the limit of 8:55 
 - L. The eye's height at the first rear: (a) he stays upright; (b) he lowers his head as it rears (as far as a lowered head goes, `engine.desktopLoweredHeadM`). I recommend (a) and go by it. Smaller since `16d3c084`: he looks level at its eyes now, the reared spider fills his frame's height and the floor is a strip (p1). Say (b) and I build it.
 - M. With the creatures' `fa981a99` the picture's width asks him to stand 5.41 m before the reared spider (it is drawn 3.10 m wide reared); the lantern's light reaches from 4.80 m at the most (`creatures.spider.build.lightReachM` 4 m, a body's width in hand), so he stands there and the tips of its raised legs touch his frame's upper edge (p1). (a) it stays; (b) `lightReachM` goes from 4 to 4.7 m (the creatures' key in `config/showcase.json`; I change nothing there): my stand follows by itself to the picture's distance, and its raised legs stand clear of the edge as in `S08`. I recommend (b); until it is said I go by (a).
 
-FOR THE BATCH: none yet. `16d3c084` (the code of my head) is green in this folder's own tests with the creatures' `fa981a99` (121 of 121, alone) and on my own tree; its four on a tree with `fa981a99` has not ended (245 files passed, 0 not passed at 8:51 AM MT). This line is rewritten when it ends. `f4eb0960` stays out (red with `fa981a99`, STATED by the tools).
+FOR THE BATCH: b27e6228 (its `src/perform` is `16d3c084`'s: green in the four with the creatures' `fa981a99`, one worker, alone, 7:41 to 8:56 AM MT: 247 of 247 files, 2,658 passed; `b27e6228` itself is that code with `main` at the tools' batch 84 merged in, and the four has not run on that merge)
 
 ## Open points, carried
 
@@ -101,4 +101,4 @@ FOR THE BATCH: none yet. `16d3c084` (the code of my head) is green in this folde
 
 ## Disk
 
-- Free 3099 MB.
+- Free 3123 MB.
