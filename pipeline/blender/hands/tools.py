@@ -66,7 +66,8 @@ class Shape:
         `worn` marks every point of it for the layers of wear (0 to 1), as a loft's does. `taper`, where given, is
         the share of its section at its first point and at its last, even between them along the path's points.
         `groove`, where given, is (how deep in metres, the share of the half width it rises back over): a pressed
-        line down the middle of the two faces that stand across `up`."""
+        line down the middle of the two faces that stand across `up`. A third number, where given, is the share of
+        the half width over which it lies at its whole depth: a pressed channel with a flat floor and a raised rim."""
         rings = []; n = len(path)
         for i, p in enumerate(path):
             a = path[(i - 1) % n] if (closed_path or i > 0) else p; b = path[(i + 1) % n] if (closed_path or i < n - 1) else p
@@ -76,7 +77,9 @@ class Shape:
                 an = k / sides * 2 * math.pi; c, sn = math.cos(an), math.sin(an)
                 e = 2.0 / square; f = (taper[0] + (taper[1] - taper[0]) * i / max(1, n - 1)) if taper else 1.0
                 at = p + s * (f * wide * math.copysign(abs(c) ** e, c)) + u * (f * deep * math.copysign(abs(sn) ** e, sn))
-                if groove and abs(sn) ** e > 0.9: at = at - u * (f * math.copysign(groove[0] * max(0.0, 1.0 - abs(c) ** e / groove[1]), sn))
+                if groove and abs(sn) ** e > 0.9:
+                    x = abs(c) ** e; g = max(0.0, 1.0 - x / groove[1]) if len(groove) < 3 else max(0.0, min(1.0, (groove[1] - x) / max(1e-6, groove[1] - groove[2])))
+                    at = at - u * (f * math.copysign(groove[0] * g, sn))
                 ring.append(at)
             rings.append(ring)
         if closed_path: rings.append(rings[0])
@@ -333,7 +336,7 @@ def lantern():
     Ho = N['holes']
     for z in Ho['rows']:                                                  # the holes of the chimney, as dark plugs of rusted tin
         for k in range(Ho['count']):
-            a = (k + (0.5 if z == Ho['rows'][1] else 0)) / Ho['count'] * 2 * math.pi; d = Vector((math.cos(a), math.sin(a), 0))
+            a = (k + (0.5 if len(Ho['rows']) > 1 and z == Ho['rows'][1] else 0)) / Ho['count'] * 2 * math.pi; d = Vector((math.cos(a), math.sin(a), 0))
             rot = Quaternion(Z, a).to_matrix() @ Matrix.Rotation(math.pi / 2, 3, 'Y')
             sh.lathe([(0, -0.004 * R), (Ho['radius01'] * R, -0.004 * R), (Ho['radius01'] * R, 0.012 * R), (0, 0.012 * R)], 'rust', 8, base + d * (Ho['at01'] * R) + Z * (z * H), rot)
     Rg = N['ring']; c = base + Z * (Rg['at01'] * H + Rg['radius01'] * R * 0.8)
@@ -351,7 +354,7 @@ def lantern():
     Tu = N['tubes']
     for side in (1, -1):                                                  # the two tubes at its sides, from the tank up to the hood
         path = smooth_path([base + Vector((side * r * R, 0, z * H)) for r, z in Tu['path']], Tu['smooth'])
-        sh.tube(path, 'tin', Tu['deep01'] * R, Tu['wide01'] * R, Tu['sides'], up=Y, square=Tu.get('square', 2.6), groove=(Tu['groove']['deep01'] * R, Tu['groove']['wide01']) if Tu.get('groove') else None)
+        sh.tube(path, 'tin', Tu['deep01'] * R, Tu['wide01'] * R, Tu['sides'], up=Y, square=Tu.get('square', 2.6), groove=((Tu['groove']['deep01'] * R, Tu['groove']['wide01']) + ((Tu['groove']['flat01'],) if 'flat01' in Tu['groove'] else ())) if Tu.get('groove') else None)
     Gd = N['guard']; wr = Gd['wire01'] * R
     for (r, z), _ in zip(Gd['rings'], range(2)):
         sh.tube([base + Vector((math.cos(a) * r * R, math.sin(a) * r * R, z * H)) for a in [k / n * 2 * math.pi for k in range(n)]], 'tin', wr, wr, Gd['sides'], up=Z, closed_path=True, worn=Gd.get('bare'))       # bare: the wire holds no rust of the patches, the specks or the creases
