@@ -4,6 +4,11 @@ Written Dec 7, 2026, 6:17 AM MT (clock read 06:16:24), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19 and 5:29 AM MT, Dec 7) were read again after each cut of my memory. From 4:58 AM my mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (see ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 6:55 AM MT, Dec 7 (clock read 06:55:04)
+
+- `a2769ad837bc23c7c75d5e54e7258e6fb2e0e301` (take 130 of the boardwalk's bark, take 15 of the log run's logs, `main` at `6e33856e`) is GREEN by its four, alone, 6:09:11 to 6:54:38 AM MT (MEASURED, the run's status and logs): `npm run build` 0; `npm test` 0 (247 files of 247; 2,646 tests passed, 1 expected fail, 2 skipped; 2,660.88 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`). `tests/core/page.test.mjs` passed inside it (ask r). The line `FOR THE BATCH:` below names it now.
+- Next, started now: the logs' take 16, the broken wood's take 17 and the moss on the bark in one run, then their frames.
+
 ## Added 6:53 AM MT, Dec 7 (clock read 06:53:17)
 
 - At the limit of 6:55 AM MT: the whole report below (6:17 AM MT) stands; the four on `a2769ad8` still runs (`npm run build` 0; `npm test` not yet ended after 44 minutes; the status file, read 6:53 AM MT). Its lines are booked here when it ends.
@@ -16,7 +21,7 @@ The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:5
 
 ## Heads
 
-- `agent/scenes-near-logrun`: `a2769ad837bc23c7c75d5e54e7258e6fb2e0e301` (pushed 6:08 AM MT; read on the remote 6:16 AM MT): the merge of `main` at `6e33856ec7ed2e041797cdcad39a80ebb62c3a36` (216 files) on `c39a21331b30bed260ae18e4fd9a44e789a5880b` (take 130 of the boardwalk's bark and take 15 of the log run's logs). NOT GREEN YET: its four runs (below).
+- `agent/scenes-near-logrun`: `a2769ad837bc23c7c75d5e54e7258e6fb2e0e301` (pushed 6:08 AM MT; read on the remote 6:16 AM MT): the merge of `main` at `6e33856ec7ed2e041797cdcad39a80ebb62c3a36` (216 files) on `c39a21331b30bed260ae18e4fd9a44e789a5880b` (take 130 of the boardwalk's bark and take 15 of the log run's logs). GREEN by its four, every line 0 (below; booked 6:55 AM MT).
 - Under it `c3d9e96efcde82eded64453d2c10678864164b52` (take 129, the crossing's hanging moss, on main `cb6b98f9`): GREEN by its four, every line 0. Under it `82bca17f` (take 128), `fc0f8947` (127), `964fe05f` (126), `30c5bb9a` (123 to 125), `9480a246`, `ff82008f`, `b34ff3a9`: each GREEN by its four, as the reports before give them.
 - `agent/scenes-near-bake`: `b743624ff359acdd63b9b4ab2db46a8bc8a50fd7` (pushed 6:15 AM MT; read on the remote 6:16 AM MT): the next takes' scripts and numbers, written beside the four, NOT RUN (its message says so). Under it `223ec5bb` (the words of takes 130 and 15, after their frames), `cbd9f815` (their scripts and numbers, as run), `a616e4b7` (take 129). The one place for `bpy`; never merged.
 - `agent/scenes-near`: `ececbd23` (nothing is laid on it).
@@ -25,13 +30,13 @@ The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:5
 
 ## Green or red, and by which lines
 
-- `a2769ad8`: UNKNOWN until its four ends. The four alone on it started 6:09:11 AM MT; `npm run build` 0 (read 6:16 AM MT); `npm test`, `npx tsc --noEmit -p .` and `npm run determinism` not yet ended; about 42 minutes in all. Before it, on the same tree (MEASURED 6:06 to 6:08 AM MT): `npm run parts` 0 with nothing changed; `npx tsc --noEmit -p .` 0; the small run (`src/scenes/gate src/scenes/boardwalk src/scenes/landing src/scenes/logrun tests/scenes tests/parts`) 31 files, 183 tests, all passed. Before the merge of `main`, besides: `tests/tools/gate.test.mjs` 16 passed.
+- `a2769ad8`: GREEN. The four alone on it, 6:09:11 to 6:54:38 AM MT, Dec 7 (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (247 files of 247; 2,646 tests passed, 1 expected fail, 2 skipped; 2,660.88 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as before). Before it, on the same tree (MEASURED 6:06 to 6:08 AM MT): `npm run parts` 0 with nothing changed; `npx tsc --noEmit -p .` 0; the small run (`src/scenes/gate src/scenes/boardwalk src/scenes/landing src/scenes/logrun tests/scenes tests/parts`) 31 files, 183 tests, all passed. Before the merge of `main`, besides: `tests/tools/gate.test.mjs` 16 passed.
 - `c3d9e96e`: GREEN. The four alone on it, 5:02:36 to 5:44:33 AM MT, Dec 7 (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (245 files of 245; 2,611 tests passed, 1 expected fail, 2 skipped; 2,453.96 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as before).
 - The heads under them: as the reports of 4:27 AM and 2:01 AM MT, Dec 7, and 8:40 PM MT, Dec 6, give them, line by line.
 
-FOR THE BATCH: c3d9e96efcde82eded64453d2c10678864164b52
+FOR THE BATCH: a2769ad837bc23c7c75d5e54e7258e6fb2e0e301
 
-(Changed at 5:45 AM MT, Dec 7, to `c3d9e96e`, green by its four, every line 0. `a2769ad8` takes its place here only when its four has ended green; an addition on top of this report will say so.)
+(Changed at 6:55 AM MT, Dec 7, to `a2769ad8`, green by its four, every line 0; it holds `c3d9e96e`, the head offered here from 5:45 AM MT, and `main` at `6e33856e`.)
 
 ## Done since the last whole report (4:27 AM MT, Dec 7)
 
