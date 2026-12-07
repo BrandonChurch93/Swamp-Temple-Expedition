@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:00 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:18 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:18 PM MT, Dec 7: the four still run alone on the tip with batch 88 (the four have not run on this commit)
+
+- My four run alone since 2:45:09 PM MT on `1a54c2186abb4c187f8f3e2e39be01d2bb473395`; `tsc` and the build have ended with 0, the tests run. Nothing runs beside them but text and this push.
+- The machine answered no command of mine for some minutes before 3:00 PM MT, and again for some minutes before 3:08 PM MT, under the tests' load; it answers again (2,786 MB available at 3:08 PM MT). At 3:00 PM MT: 557 MB of memory available of 7,957, 1,246 MB of disk free (MEASURED). I wait and poll at long gaps, and go no other way round.
+- Next, when they have ended: any red of a page test alone; then the rig's commit in scratch, which stays unpushed until the lead's word on the two values of the held feet stands in the record on main.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 3:00 PM MT, Dec 7: the four still run alone on the tip with batch 88 (the four have not run on this commit)
 
 - My four run alone since 2:45:09 PM MT on `1a54c2186abb4c187f8f3e2e39be01d2bb473395`; `tsc` and the build have ended with 0, the tests run. Nothing runs beside them but text and this push.
