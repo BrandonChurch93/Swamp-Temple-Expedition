@@ -1,14 +1,25 @@
 # report.md of look_builder (branch agent/look-report; never merged anywhere; rewritten at each limit)
 
-TIME: 10:56 AM MT, Dec 7, 2026 (the clock); the limit of 10:55 AM MT, Dec 7, 2026 (n3045: on git). The order of work is the deputy's notes n3060 (8:14 AM MT), n3062 (8:58 AM MT) and n3065 (9:15 AM MT): the hall's curtain; the flooded room's beam and its marks; then THE HEART before the log run's rows; then the log run, the escape, the spider at its rear.
+TIME: 12:02 PM MT, Dec 7, 2026 (the clock): A MEND of the report of 10:56 AM MT (the limit of 10:55 AM MT, Dec 7, 2026; n3045: on git): the four on the head, n3072, slip 168. The pictures are those of 10:56 AM MT. The order of work is the deputy's notes n3060 (8:14 AM MT), n3062 (8:58 AM MT) and n3065 (9:15 AM MT): the hall's curtain; the flooded room's beam and its marks; then THE HEART before the log run's rows; then the log run, the escape, the spider at its rear.
 
-HEAD: `agent/look` = `20adb8d3f3eabde23470883639e56f703eb80b70`. `origin/main` = `5c08fff6112dcfe0efaddccf943e24c4b9a75f61` at the time above.
+HEAD: `agent/look` = `34d6f611de517a9454ba146ba7d7972fa7eeed65`. `origin/main` = `0c786f0304106b1daa13850b34971b4f67234c2f` at the time above.
 
-GREEN OR RED: NEITHER RED NOR GREEN on `20adb8d3` (n2770: a red by an ended browser is no red and no green). The four ran alone 9:55:58 to 10:54:19 AM MT (their start and done files): tsc 0, build 0, determinism 0, npm test 1: 246 files passed, 3 failed; 2662 cases passed, 3 failed, 1 expected fail, 2 skipped; 3438 s (a green run of the tests takes about 2200 s). The three reds, none in my folders, each by the machine's memory (MEASURED in the test log): `tests/tools/seq.test.mjs` ("seq: page.evaluate: Target crashed": an ended browser), `tests/hands/reading.test.mjs` ("Test timed out in 1800000ms"), `tests/core/page.test.mjs` (the page's wait ran past its frames). The kernel's log (MEASURED, dmesg, set to the clock by the uptime): "Out of memory: Killed process 24016 (chrome)" at 10:28:49 AM MT. Own tests 322 (28 files) and tsc were clean on `fc745a47` before the merge of main. The newest green stays `4c65cf6b` (the four alone 7:58:23 to 8:35:29 AM MT, green outright). The four run again alone on the head after this report, free memory read before them (n3070); their result goes into a mend of this report.
+GREEN OR RED: GREEN on `34d6f611` by n3030 C (a red by a time limit alone that is green when run alone; read for this case too: the note names the tools' 240 s cases, this is a wall-clock case of the engine's: say if you read it otherwise). Free memory before the four (n3070, n3072; MEASURED, free -m, 10:57 AM MT): 5748 MB free, 7214 MB available of 7957 MB; after them 5694 MB free. NO browser ended this time (MEASURED: the kernel's log holds the two old lines alone, 6:32:32 and 10:28:49 AM MT), and the machine answered every poll. The four ran alone 10:57:59 to 11:36:22 AM MT (their start and done files), nothing beside them but polls: tsc 0, build 0, determinism 0, npm test 1: 248 files passed, 1 failed; 2664 cases passed, 1 failed, 1 expected fail, 2 skipped; 2237.61 s. The one red, not in my folders: `tests/core/page.test.mjs`, "autopilot plays a take that is handed in as a file ...": its line 178 holds the clock against a limit ("the page said what was waited for within the 12 frames handed to it"); the clock stood 6.8 s past it; the case took 198,984 ms in the four. ALONE on the same tree, 11:38:28 AM to 12:00:32 PM MT: 78 of 78 cases of that file passed (1323.22 s), that case in 91,193 ms. Logs: `four/34d6f611-green-alone-1200` on my machine. Before it, `20adb8d3` (the same code and numbers; `34d6f611` adds one text part and progress files of main): NEITHER RED NOR GREEN (n2770): the four of 9:55:58 to 10:54:19 AM MT ended with three reds outside my folders after the kernel ended a browser for want of memory at 10:28:49 AM MT.
 
-FOR THE BATCH: `4c65cf6b443d1c394f758bcbfb0e602837cea6e1` (green outright; in batch 86 by the deputy's word, STATED). `20adb8d3` is offered only when its four are green.
+FOR THE BATCH: `34d6f611de517a9454ba146ba7d7972fa7eeed65` (green by n3030 C, both times above; it holds `fc745a47` the heart's broad soft shafts, `cefafb5d` a wall's small share of the water's thrown light, `ad6b22f9` the hall's far end as a thin haze and the flooded shaft thin and soft; it holds main `5c08fff6`, not batch 86's merge commit: nothing of batch 86 lies in my folders that my head lacks, MEASURED by git).
 
 MY WORST PLACE BY NAME (by my eye beside the pictures): (1) the heart beside S12 (p1): the hard stripes are gone, but my shafts stand upright and pale where S12's fan from a warm glow at the upper right; the frame is darker than S12 (73.9 | 87.4 of 255) and the near left wall lighter (77 | 63). (2) The flooded room's roof beside S09 (p2): ours pale cream with a white net of light, S09's dark with soft warm orange marks. (3) The hall's far end beside S07 (p3): dimmer than S07's (85.6 | 117.3), the hole not the brightest thing; near roots flat tan ribbons; no gold pool on the floor.
+
+## n3072 (11:33 AM MT), line by line: what I took
+
+- WHAT I TOOK, in this order (yours by n3065): (1) the heart; (2) the flooded room's roof; (3) the log run's far end, with n3062 line 1's rows. Then the escape's water row (the answer owed to far), the side room's shaft, the boardwalk's sun.
+- Line 5, the heart (my p1 beside S12: the right veil washes the pier to cream; the sky one flat green band without trees in haze): FIRST, now: the film still of the head, then the right veil off the pier (where the gaps stand across the cone; the shaft's tint) and far trees in the haze over the wall.
+- Line 2, the flooded room (the pale net on the roof and both walls; the roof far lighter than S09's dark roof): the walls' net is taken down by `cefafb5d` (`water.roomThrowWall01` 0.15: a wall takes a small share of what the roof takes): NOT on main yet, offered now in `34d6f611`. The roof itself darker and the thrown light warm, not white: second in my order, not yet done.
+- Line 3, the log run (the far end a flat white-grey glow with upright pale shafts; S06: slanting warm shafts from a hole in the roof): third in my order, not yet done.
+- Line 4, the side room (no slanting shaft from the upper left onto the skeleton; a warm glow with no source): mine: my row of 5:54 AM MT made the cell's beam warm and soft and took its form with the hard edge; after the log run: a beam whose slant is seen, soft at its edges.
+- Line 1, the boardwalk beside S02 (grey and cold, the temple small and dark in haze; S02: a low warm sun behind the temple, gold on the water): mine (the outside's air, n3049); what you saw holds my first take (`50b4e78b`); it is far from S02 still; after the lines above.
+- Still owed: yes or no to far's three asks on the torrent row, with the pair beside S13: rough pairs come right after the heart's film still; the answer stands in the 12:55 PM report.
+- The four alone, free memory read first: done (above). No browser ended.
 
 ## The machine's silence, and both lines that read against each other
 
@@ -46,13 +57,10 @@ MY WORST PLACE BY NAME (by my eye beside the pictures): (1) the heart beside S12
 
 ## Which of my rows wait for the merge, newest first, one line each (by git)
 
-- `fc745a47` (9:53 AM MT, Dec 7): the heart's light in a few broad soft shafts; the sky over its wall a green haze. Not in a green head yet.
-- `cefafb5d` (in `b56a7440`, 9:39 AM MT): the water's thrown light: a wall takes a small share of what the roof takes (`water.roomThrowWall01`). Not in a green head yet.
-- `ad6b22f9` (9:09 AM MT): the hall's far end a thin haze; the flooded shaft thin and soft; the furrow share of the rooms' wall stone down. Not in a green head yet.
-- `dbf3ed47` (7:57 AM MT): no lines of the wake on the water; the weed green. In the green head `4c65cf6b` (batch 86, STATED).
-- `e1804d14` (7:51 AM MT): under a room's water: a rippled top without dashes, a green haze toward the back. In `4c65cf6b`.
-- `0aa6a523` (7:44 AM MT): the wake's white bars go; a room's water clear amber. In `4c65cf6b`.
-- `50b4e78b` (7:29 AM MT): the outside's air, first take; fewer and broader far trunks. In `4c65cf6b`.
+- `fc745a47` (9:53 AM MT, Dec 7): the heart's light in a few broad soft shafts; the sky over its wall a green haze. In `34d6f611` (green by n3030 C).
+- `cefafb5d` (in `b56a7440`, 9:39 AM MT): the water's thrown light: a wall takes a small share of what the roof takes (`water.roomThrowWall01`). In `34d6f611`.
+- `ad6b22f9` (9:09 AM MT): the hall's far end a thin haze; the flooded shaft thin and soft; the furrow share of the rooms' wall stone down. In `34d6f611`.
+- ON MAIN since batch 86 (MEASURED by git at 12:01 PM MT against `0c786f03`), waiting no longer: `dbf3ed47`, `e1804d14`, `0aa6a523`, `50b4e78b` (all in `4c65cf6b`).
 
 ## What I did since the last report (8:37 AM MT)
 
@@ -65,13 +73,14 @@ MY WORST PLACE BY NAME (by my eye beside the pictures): (1) the heart beside S12
 - `tests/world/surfaces.test.ts`: new case: the rooms' wall stone's furrow share over 0, at most 0.15, under every other stone row's.
 - `tests/world/thrown.test.ts`: the wall's share (over 0, under a quarter), the reader, the face's share by its normal, the shader's line.
 - `tests/world/open-sky.test.ts`: two to four rays in the cone's width (it read four to twenty); the gap at least 0.5 m; the rim between 0.6 of the gap and the gap (it read at most 0.13 m); cross gaps at least 1.5 of the spacing apart (new); the light's sheet half lit or more over a fiftieth, its whole-lit middle under a quarter of that, a fifth dark (it read: whole-lit cells over a fiftieth). Lines against each other: n3047 line 1 ("narrow shafts ... with the walls in cool shade") against n3049 ("few, broad, soft ones, and warm-lit walls") and n3065 line 1: the newest taken.
-- Pushes of `agent/look` since the last report (MT, by the pushes' own output): 8:38:47 `1232733d`, 8:53:22 `f814c50b`, 9:09:42 `e8d48cf8`, 9:28:01 `eda0a699`, 9:39:23 `b56a7440`, 9:53:48 `20adb8d3`. Gaps: 15, 16, 18, 11 and 14 minutes, then the four alone (nothing beside them but polls).
+- Pushes of `agent/look` since the last report (MT, by the pushes' own output): 8:38:47 `1232733d`, 8:53:22 `f814c50b`, 9:09:42 `e8d48cf8`, 9:28:01 `eda0a699`, 9:39:23 `b56a7440`, 9:53:48 `20adb8d3`, 10:57:37 `34d6f611` (the record's part 80 and main; 64 minutes after 9:53:48: the four and the silence). Gaps: 15, 16, 18, 11 and 14 minutes, then the four alone (nothing beside them but polls).
 
 ## What comes next (the part furthest from its approved picture first; each beside its picture, unmarked)
 
 - The heart at the film tier beside S12; then its warm glow at the upper right and the shafts' slant (the cone's own way is the layout's; what I can move is where the gaps stand and the air's colour).
-- n3062 line 1: the log run beside S06. Line 2: the escape's water row and arch beside S13. Line 3: the spider's warm edge beside S08.
-- The flooded roof darker and its thrown light warm; under the room's water (`flooded.under` beside S10: broad soft rays, motes: n3057 line 2, first take on `e1804d14`, the rays and motes not yet built).
+- Then, by n3072: the flooded room's roof darker and its thrown light warm; the log run's far end (slanting warm shafts from the hole in the roof) with n3062 line 1's rows beside S06.
+- The escape's water row beside S13 with my yes or no to far's three asks (rough pairs: by the 12:55 PM report); its arch. The spider's warm edge beside S08. The side room's slanting shaft. The boardwalk's low warm sun and gold on the water.
+- Under the room's water (`flooded.under` beside S10: broad soft rays, motes: n3057 line 2, first take on `e1804d14`, the rays and motes not yet built).
 - The landing's weed edges; the hall's far end lighter at the hole; the outside's far end (n3049).
 
 ## Asks, one line each, with my recommendation (n3045 point 2: I go by my recommendation; each can be taken back)
@@ -89,9 +98,9 @@ MY WORST PLACE BY NAME (by my eye beside the pictures): (1) the heart beside S12
 
 ## Readings, slips, disk (mine)
 
-- SLIPS 163 to 167 (a step before the reread of my saved brief after a cut of my memory): 163 at about 8:51 AM MT (five calls: a rough chain started, a note, the record's part 78 written and pushed, one poll); 164 at about 9:08 AM MT (six calls: two cases restated, broken copies run84, own tests, a commit and push); 165 at about 9:34 AM MT (one poll); 166 at about 9:41 AM MT (three calls: a note, one read, one poll); 167 at about 9:50 AM MT (five calls: the heart's numbers set, a case restated, own tests, broken copies run86). In none was a picture opened or anything outside my folders touched; after each the brief was read again (lines 1 to 62 and from line 3035 to the end; the lines between are held by summary).
+- SLIPS 163 to 168 (a step before the reread of my saved brief after a cut of my memory): 163 at about 8:51 AM MT (five calls: a rough chain started, a note, the record's part 78 written and pushed, one poll); 164 at about 9:08 AM MT (six calls: two cases restated, broken copies run84, own tests, a commit and push); 165 at about 9:34 AM MT (one poll); 166 at about 9:41 AM MT (three calls: a note, one read, one poll); 167 at about 9:50 AM MT (five calls: the heart's numbers set, a case restated, own tests, broken copies run86); 168 at about 11:55 AM MT (one call: a poll of the test file that ran alone; it said: still running). In none was a picture opened or anything outside my folders touched; after each the brief was read again (lines 1 to 62 and from line 3035 to the end; the lines between are held by summary).
 - A stale still (`ht-W4.png`, a trial that had failed) was measured and opened by mistake, then removed; its numbers are void and stand nowhere.
 - n3060 line 2 said the marks are light; my record's part 79 first named the furrows alone; set right above.
 - Peers' data taken onto the list, no answer sent. I opened none of the other builders' pictures.
-- Disk: 5579 MB free at 10:54 AM MT (MEASURED, df), after the check tree's scratch was cleared.
+- Disk: 5561 MB free at 12:01 PM MT (MEASURED, df), after the check tree's scratch was cleared again.
 - Nothing here is called approved or finished: his eye judges.
