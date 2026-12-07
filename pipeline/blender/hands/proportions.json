@@ -103,10 +103,17 @@
     },
     "root": {"share": 0.75, "tint": [1.17, 1.1, 1.06], "note": "Hand take 58 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the knuckles at the fingers' roots, and with them the fist's knuckles, were of one tone with the back of the hand. Over the bone's head the skin is drawn thin and is paler: the sheet's colour is multiplied by this tint, by this share, where the knuckle's dome was raised. The build's starting numbers."},
     "wrinkle": {
-     "stepM": 0.003,
+     "stepM": 0.0024,
      "wide01": 0.2,
      "deep": 0.45,
      "share": 0.5,
+     "bendOfStep01": 0.3,
+     "bendM": 0.006,
+     "uneven01": 0.7,
+     "breakM": 0.004,
+     "breakFrom": 0.42,
+     "breakTo": 0.58,
+     "take65Note": "Hand take 65 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: finger joints, creases that hold shade): the lines of take 64 read, but straight, even and of one strength, like bars. They stand a little closer (stepM was 0.003), each may stray by bendOfStep01 of a step over lengths of bendM, and its strength falls by uneven01 where a noise of breakM lies under breakFrom and is whole from breakTo on. The build's starting numbers.",
      "take64Note": "Hand take 64 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: finger joints, creases that hold shade): the band over a finger's joint read as a dull smudge with no fine line. The lines the sheet draws across a joint are darker and deeper (share was 0.1, deep 0.2) and the smudge under them is weaker (knuckle.share was 0.3). The build's starting numbers."
     },
     "hollow": {

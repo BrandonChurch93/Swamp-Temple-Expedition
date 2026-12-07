@@ -520,8 +520,12 @@ def sheet(hand, folder, pressed):
     M = K['marks']; crease, knuckle, hollow = of('crease'), of('knuckle'), of('hollow')
     faces = node('ShaderNodeSeparateXYZ'); link(lies.outputs['Normal'], faces.inputs[0]); at = node('ShaderNodeSeparateXYZ'); link(place, at.inputs[0])
     under = step(calc('MULTIPLY', faces.outputs['Z'], -1.0), M['under']['from'], M['under']['to'])          # the palm's side of the hand and of the arm
-    bands = node('ShaderNodeTexWave', wave_type='BANDS', bands_direction='Y'); link(moved.outputs[0], bands.inputs['Vector']); bands.inputs['Scale'].default_value = math.pi / 10 / M['wrinkle']['stepM']
-    wrinkle = calc('MULTIPLY', calc('SUBTRACT', 1.0, step(bands.outputs['Fac'], 0.0, M['wrinkle']['wide01'])), knuckle)          # fine lines across a finger, on its knuckles
+    W = M['wrinkle']; bands = node('ShaderNodeTexWave', wave_type='BANDS', bands_direction='Y'); link(moved.outputs[0], bands.inputs['Vector']); bands.inputs['Scale'].default_value = math.pi / 10 / W['stepM']
+    if 'bendOfStep01' in W:          # a joint's creases bend and are no bars: a line may stray by this share of a step, over lengths of bendM
+        bands.inputs['Distortion'].default_value = W['bendOfStep01'] * TWO_PI; bands.inputs['Detail'].default_value = 1.0; bands.inputs['Detail Scale'].default_value = 1 / (W['bendM'] * bands.inputs['Scale'].default_value)
+    wrinkle = calc('MULTIPLY', calc('SUBTRACT', 1.0, step(bands.outputs['Fac'], 0.0, W['wide01'])), knuckle)          # fine lines across a finger, on its knuckles
+    if 'uneven01' in W:              # and a line is not of one strength: whole here, faint there, over lengths of breakM
+        wrinkle = calc('MULTIPLY', wrinkle, calc('SUBTRACT', 1.0, calc('MULTIPLY', calc('SUBTRACT', 1.0, step(noise(W['breakM'], 1).outputs[0], W['breakFrom'], W['breakTo'])), W['uneven01'])))
     V = M['vein']; drawn = node('ShaderNodeVectorMath', operation='MULTIPLY'); link(moved.outputs[0], drawn.inputs[0]); drawn.inputs[1].default_value = (1.0, V['along'], 1.0)
     ways = node('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); link(drawn.outputs[0], ways.inputs['Vector']); ways.inputs['Scale'].default_value = 1 / V['cellM']
     vein = calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(ways.outputs['Distance'], 0.0, V['wide01'])), step(noise(V['breakM'], 1).outputs[0], V['breakFrom'], V['breakTo'])),
