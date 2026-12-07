@@ -275,8 +275,8 @@
   "tin": {
    "colour": [
     0.5,
-    0.485,
-    0.5
+    0.45,
+    0.54
    ],
    "metal": 1.0,
    "rough": 0.5,
@@ -285,8 +285,8 @@
      "note": "the dull grey of old zinc",
      "colour": [
       0.27,
-      0.26,
-      0.275
+      0.243,
+      0.292
      ],
      "rough": 0.72,
      "metal": 0.55,
@@ -298,8 +298,8 @@
      "note": "the mottle of zinc",
      "colour": [
       0.32,
-      0.31,
-      0.325
+      0.288,
+      0.346
      ],
      "rough": 0.55,
      "perMetre": 70.0,
@@ -312,8 +312,8 @@
      "note": "pale streaks that run down the tin",
      "colour": [
       0.62,
-      0.6,
-      0.62
+      0.558,
+      0.67
      ],
      "rough": 0.5,
      "perMetre": 150.0,
@@ -329,15 +329,16 @@
     {
      "note": "pale bare patches, broad, where the zinc is rubbed clean; after the pair of T-B and the frame of Dec 7, 2026, 3:28 AM MT, for the spread of tone the picture has",
      "colour": [
-      0.68,
-      0.67,
-      0.68
+      0.66,
+      0.594,
+      0.713
      ],
      "rough": 0.42,
-     "perMetre": 13.0,
+     "perMetre": 30.0,
      "detail": 5.0,
-     "from": 0.56,
-     "to": 0.7
+     "from": 0.58,
+     "to": 0.7,
+     "note143": "Dec 7, 2026, 3:38 AM MT: smaller and fewer (13 a metre from 0.56 before): the tubes stood pale along their whole length"
     },
     {
      "note": "dark streaks that run down the tin",
@@ -416,8 +417,8 @@
      "note": "bright bare metal on the pressed edges and rims, under the rust that lies along them; after the same pair: the picture has hard bright edges, ours had none",
      "colour": [
       0.7,
-      0.69,
-      0.7
+      0.63,
+      0.756
      ],
      "rough": 0.35,
      "perMetre": 60.0,
@@ -611,9 +612,9 @@
     {
      "note": "soot on the chimney: a band of the lantern's height with both its ends, the chimney's wall between the globe's collar and the hood's rim; drawn in by the mark the chimney's points carry (lantern.galleryMarked), ragged by the layer's own noise, and not by the height alone",
      "colour": [
-      0.06,
-      0.055,
-      0.05
+      0.025,
+      0.022,
+      0.02
      ],
      "rough": 0.85,
      "metal": 0.3,
@@ -628,7 +629,8 @@
      ],
      "by": "worn",
      "scuff": 1.6,
-     "note2": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:52 PM MT): the chimney read as one flat even black (13, 9, 5 of 255 in the frame; the picture's 42, 36, 37, a mottled dark grey with the tin showing through), and its holes hardly read against it. The soot is greyer and a thin film over the metal now, its noise finer than the chimney is tall, and the mark's number is moved further by that noise, so that about a fifth of the wall shows the tin through it."
+     "note2": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:52 PM MT): the chimney read as one flat even black (13, 9, 5 of 255 in the frame; the picture's 42, 36, 37, a mottled dark grey with the tin showing through), and its holes hardly read against it. The soot is greyer and a thin film over the metal now, its noise finer than the chimney is tall, and the mark's number is moved further by that noise, so that about a fifth of the wall shows the tin through it.",
+     "note143": "Dec 7, 2026, 3:38 AM MT: darker (0.06, 0.055, 0.05 before): MEASURED beside T-B the chimney stood at 68, 64, 53 of 255 where the picture's is 31, 28, 29, its darkest tin"
     },
     {
      "note": "soot under the cap: on the posts, the cap and what stands over the hood's top",
@@ -655,7 +657,8 @@
    "colourNote2": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:40 PM MT): MEASURED in the frame, the tubes stood at 54, 48, 36 of 255 where the picture's stand at 79, 76, 71: darker, and yellow where the picture's tin is a neutral silver-grey. The base and the four layers of zinc and streaks are lighter and a little to the blue, against the warm light of the lantern's own flame and the green of the surround.",
    "sootNote": "After the same view (Dec 6, 2026, 11:40 PM MT): the soot lay from the hood's rim upward, at six tenths or more, so the whole hood stood near black (31, 30, 20 of 255 in the frame) where the picture's hood is its brightest tin (111, 109, 108) and its chimney the dark part (42, 36, 37). The soot lies on the chimney's wall now and, as before, from the hood's top upward; the hood itself carries none.",
    "colourNote3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): MEASURED in the frame, of 255, the picture's first: the tubes 80, 75, 69 against 86, 87, 76; the hood 91, 90, 87 against 99, 105, 88; the tank's wall 69, 65, 60 against 103, 107, 94. The tin stood paler than the picture's and green over red in every part, though its sheet is grey: the green comes from the world's light among the leaves. The bare tin and its three grey layers are about a fifth darker now and hold a third less green than red and blue, against that light; the pale streaks keep more of their light, so that an edge can still shine; the dark streaks are more.",
-   "toneNote142": "Dec 7, 2026, 3:28 AM MT: lighter and even grey. MEASURED on the pair of T-B and the frame before, the tin stood darker and browner than the picture's (the tank's wall 50, 44, 37 of 255 where T-B's is 73, 69, 63); the bare swatch was 0.44, 0.39, 0.455, the dull grey 0.235, 0.21, 0.255, the mottle 0.28, 0.25, 0.3, the pale streaks 0.6, 0.53, 0.62. Two layers are new: pale bare patches and bright bare rims, for the picture's spread of tone."
+   "toneNote142": "Dec 7, 2026, 3:28 AM MT: lighter and even grey. MEASURED on the pair of T-B and the frame before, the tin stood darker and browner than the picture's (the tank's wall 50, 44, 37 of 255 where T-B's is 73, 69, 63); the bare swatch was 0.44, 0.39, 0.455, the dull grey 0.235, 0.21, 0.255, the mottle 0.28, 0.25, 0.3, the pale streaks 0.6, 0.53, 0.62. Two layers are new: pale bare patches and bright bare rims, for the picture's spread of tone.",
+   "toneNote143": "Dec 7, 2026, 3:38 AM MT: away from green and toward blue. After the frame of the even grey (0.5, 0.485, 0.5) beside T-B the tin read greenish and pale like old paint: it takes the green of the canopy's light. The dull grey was 0.27, 0.26, 0.275, the mottle 0.32, 0.31, 0.325, the pale streaks 0.62, 0.6, 0.62, the pale patches 0.68, 0.67, 0.68, the bright rims 0.7, 0.69, 0.7."
   },
   "rust": {
    "colour": [
