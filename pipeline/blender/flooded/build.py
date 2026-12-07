@@ -7,8 +7,9 @@
 #   blender -b --python pipeline/blender/flooded/build.py -- --out <folder>
 # Lives only on the bake branch: it imports bpy. What it writes goes onto the unit's branch with this branch and commit named.
 # Every thing is built in the layout's frame (+y up) and stands at its place with no pose, inside its own box of
-# world/layout.json. No box of the layout moves. The back wall's ray and its three carved heads are not built here: that step
-# is stopped until the lead's word.
+# world/layout.json. No box of the layout moves. The back wall's three carved heads are built here since take 41 (the lead's
+# own mail of 7:05 AM MT, Dec 7, 2026: the three heads only), each inside its box. The back wall's ray is not built here: that
+# step stays stopped until the lead's word.
 import bpy, math, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -125,10 +126,56 @@ def things():
             strand(start, way, s['size'][long] * rng.uniform(*K['long01']), rng.uniform(*K['thickM']), K['tipM'], K['swingM'], 1)
         facts['roots'] = {'strands': made, 'sides': n}
 
+    for K in T.get('lumps', ()):   # take 41 (S10): the sunken boulder is no sawn block: a round worn rock, dented and pitted, sunk a little into the floor, moss on its upper side by the look's red mask, and water weed in tufts at its foot and on it, all inside its own box
+        s = solids[K['thing']]; lo, hi = box_of(s); sh = shape(part(s), slug(K['material'])); c = (s['centre'][0], s['centre'][1] - K['sinkM'], s['centre'][2]); h = [v / 2 for v in s['size']]; nr, ns = (K['roughRings'], K['roughAround']) if rough else (K['rings'], K['around']); so = K['seed'] * 7.9
+        def lump_at(d, K=K, so=so, c=c, h=h, lo=lo, hi=hi):   # the rock's point along the way `d` from its middle, and how far a dent draws it in there (0 to 1)
+            dent = 0.5 + 0.5 * noise.noise(Vector((d[0] * K['dents'] + so, d[1] * K['dents'], d[2] * K['dents']))); fine = 0.5 + 0.5 * noise.noise(Vector((d[0] * K['fines'] + so, d[1] * K['fines'] + 1.7, d[2] * K['fines'])))
+            r = 1.0 - K['dent01'] * dent - K['fine01'] * fine; q = [math.copysign(abs(d[a_]) ** K['square'], d[a_]) for a_ in range(3)]
+            return tuple(clamp(c[a_] + h[a_] * r * q[a_], lo[a_], hi[a_]) for a_ in range(3)), dent, fine
+        V, UV, MS, TN_ = [], [], [], []
+        def lump_point(d, u_, v_):
+            p_, dent, fine = lump_at(d); V.append(p_); UV.append((u_, v_))
+            MS.append((clamp(K['moss01'] * clamp((d[1] - K['mossFrom']) / 0.5) * (0.5 + noise.noise(Vector((p_[0] / K['mossM'], so, p_[2] / K['mossM']))))), 1.0, clamp(1.0 - K['shut01'] * clamp((fine - 0.55) / 0.2))))
+            TN_.append(K['tone'] * (1.0 + K['toneM'] * noise.noise(Vector((p_[0] / K['toneScaleM'], p_[1] / K['toneScaleM'] + so, p_[2] / K['toneScaleM']))) - K['pitDark01'] * clamp((fine - 0.55) / 0.2)))
+        lump_point((0.0, 1.0, 0.0), 0.5, 0.0)
+        for i in range(1, nr):
+            for j in range(ns): ph, th = math.pi * i / nr, 2 * math.pi * j / ns; lump_point((math.sin(ph) * math.cos(th), math.cos(ph), math.sin(ph) * math.sin(th)), j / ns, i / nr)
+        lump_point((0.0, -1.0, 0.0), 0.5, 1.0); at_ = lambda i, j: 1 + (i - 1) * ns + j % ns; last = len(V) - 1
+        F = [[0, at_(1, j + 1), at_(1, j)] for j in range(ns)] + [[at_(i, j), at_(i, j + 1), at_(i + 1, j + 1), at_(i + 1, j)] for i in range(1, nr - 1) for j in range(ns)] + [[last, at_(nr - 1, j), at_(nr - 1, j + 1)] for j in range(ns)]
+        sh.add(V, F, UV, MS, TN_)
+        WD = K.get('weeds'); blades = 0
+        if WD:
+            ws = shape(part(s), slug(WD['material'])); wr = __import__('random').Random(WD['seed'])
+            for _ in range(WD['roughTufts'] if rough else WD['tufts']):
+                an0 = wr.uniform(0, 2 * math.pi); up0 = wr.uniform(0.5, 1.0) if wr.random() < WD['top01'] else wr.uniform(-0.15, 0.1); cs = math.sqrt(max(0.0, 1.0 - up0 * up0)); foot = lump_at((cs * math.cos(an0), up0, cs * math.sin(an0)))[0]; nb = wr.randint(*WD['blades']); nb = max(2, nb // 2) if rough else nb; nc = WD['roughCuts'] if rough else WD['cuts']
+                for _b in range(nb):
+                    an = wr.uniform(0, 2 * math.pi); r0 = wr.uniform(*WD['wideM']); ln = wr.uniform(*WD['longM']); lean = wr.uniform(0.2, 1.0) * WD['leanM']; sp = wr.uniform(0, WD['spreadM']); an2 = wr.uniform(0, 2 * math.pi)
+                    taper(ws, [(clamp(foot[0] + math.cos(an2) * sp + math.cos(an) * lean * (i_ / nc) ** 2, lo[0] + r0, hi[0] - r0), min(hi[1] - r0, max(lo[1], foot[1] - 0.02) + ln * (i_ / nc) * (1.0 - 0.25 * i_ / nc)), clamp(foot[2] + math.sin(an2) * sp + math.sin(an) * lean * (i_ / nc) ** 2, lo[2] + r0, hi[2] - r0)) for i_ in range(nc + 1)], [max(0.0008, r0 * (1.0 - i_ / nc) ** 0.7) for i_ in range(nc + 1)], 3); blades += 1
+        facts.setdefault('lumps', []).append({'thing': K['thing'], 'points': len(V), 'blades': blades})
+
+    for K in T.get('silts', ()):   # take 41 (S10): the pool's floor is no swept paving: silt lies on it in low soft drifts, and water weed stands on the silt in tufts, none higher over the floor's top than the config's `proudM` lets a thing leave its box. Dressing in the floor's own file, over its top; the height is a rule of the place in the world, so that the drifts of two floors meet at their shared edge
+        s = solids[K['on']]; lo, hi = box_of(s); sh = shape(part(s), slug(K['material'])); cell = K['roughCellM'] if rough else K['cellM']; nx, nz = max(2, round(s['size'][0] / cell)), max(2, round(s['size'][2] / cell)); so = K['seed'] * 13.7
+        def silt_high(x, z, K=K, so=so): return K['minM'] + K['M'] * clamp(0.5 + 0.6 * noise.noise(Vector((x / K['driftM'], so, z / K['driftM'])))) + K['rippleM'] * (0.5 + 0.5 * math.sin((x * 0.8 + z) / K['ripplePitchM'] * 2 * math.pi + 3.0 * noise.noise(Vector((x / K['driftM'] + 5.2, so, z / K['driftM'])))))
+        V = [(lo[0] + s['size'][0] * j / nx, hi[1] + silt_high(lo[0] + s['size'][0] * j / nx, lo[2] + s['size'][2] * i / nz), lo[2] + s['size'][2] * i / nz) for i in range(nz + 1) for j in range(nx + 1)]
+        F = [[i * (nx + 1) + j, (i + 1) * (nx + 1) + j, (i + 1) * (nx + 1) + j + 1, i * (nx + 1) + j + 1] for i in range(nz) for j in range(nx)]
+        MS = [(K['moss01'] * clamp((0.5 + 0.5 * noise.noise(Vector((v[0] / K['mossM'] + 9.1, so, v[2] / K['mossM']))) - K['mossFrom01']) / 0.15), 1.0, 1.0) for v in V]   # green algae in patches on the silt, by the look's red mask; wet all over
+        TN_ = [K['tone'] * (1.0 + K['toneM'] * noise.noise(Vector((v[0] / K['toneScaleM'], so + 3.3, v[2] / K['toneScaleM']))) - K['lowDark01'] * (1.0 - clamp((v[1] - hi[1] - K['minM']) / K['M']))) for v in V]   # darker in the troughs between the drifts
+        sh.add(V, F, [(v[0], v[2]) for v in V], MS, TN_)
+        WD = K.get('weeds'); blades = 0
+        if WD:
+            ws = shape(part(s), slug(WD['material'])); wr = __import__('random').Random(WD['seed'])
+            for _ in range(WD['roughTufts'] if rough else WD['tufts']):
+                fx, fz = wr.uniform(lo[0] + WD['inM'], hi[0] - WD['inM']), wr.uniform(lo[2] + WD['inM'], hi[2] - WD['inM']); nb = wr.randint(*WD['blades']); nb = max(2, nb // 2) if rough else nb; nc = WD['roughCuts'] if rough else WD['cuts']
+                for _b in range(nb):
+                    an = wr.uniform(0, 2 * math.pi); r0 = wr.uniform(*WD['wideM']); ln = wr.uniform(*WD['longM']); lean = wr.uniform(0.2, 1.0) * WD['leanM']; sp = wr.uniform(0, WD['spreadM']); an2 = wr.uniform(0, 2 * math.pi); bx, bz = fx + math.cos(an2) * sp, fz + math.sin(an2) * sp; by = hi[1] + silt_high(bx, bz) - 0.01
+                    taper(ws, [(bx + math.cos(an) * lean * (i_ / nc) ** 2, min(hi[1] + G['CFG']['units'][UNIT]['build']['proudM'] - 0.005, by + ln * (i_ / nc) * (1.0 - 0.25 * i_ / nc)), bz + math.sin(an) * lean * (i_ / nc) ** 2) for i_ in range(nc + 1)], [max(0.0008, r0 * (1.0 - i_ / nc) ** 0.7) for i_ in range(nc + 1)], 3); blades += 1
+        facts.setdefault('silts', []).append({'on': K['on'], 'cells': [nx, nz], 'blades': blades})
+
     for K in T.get('hangs', ()):   # take 16 (S09): thin roots that hang down a wall from its top, lying on its face. Dressing built into the wall's own file; none hangs lower than a wall head may stand out (over the walker), none over a head
         s = solids[K['on']]; lo, hi = box_of(s); ax = 0 if s['size'][0] < s['size'][2] else 2; al = 2 - ax; sgn = 1.0 if MID[ax] > s['centre'][ax] else -1.0; face = hi[ax] if sgn > 0 else lo[ax]
         hr = __import__('random').Random(K['seed']); sh = shape(part(s), slug(K['material'])); n = K['roughSides'] if rough else K['sides']; m = K['roughCuts'] if rough else K['cuts']; made = 0
         low = AREA['floor_y'] + G['LAY']['eye_height_m'] + G['CFG']['units'][UNIT]['build']['leavesOverEyeM']; keep = [box_of(solids[nm]) for nm in K.get('clearOf', ())]
+        if 'overFootM' in K: low = lo[1] + K['overFootM']   # `overFootM` (take 41, S10; optional): on a kerb in the pool, where no walker goes, the roots hang down its face to this far over its own foot
         for c in range(K['count']):
             a0 = lo[al] + (hi[al] - lo[al]) * hr.uniform(*K['along01'])
             if K.get('clumps'):   # take 19 (S09): they hang in bunches, not evenly along the wall
@@ -239,6 +286,7 @@ def things():
             o_ = [0.0, 0.0, 0.0]; o_[ax] = sgn; t_ = [0.0, 0.0, 0.0]; t_[au] = 1.0
             fw_ = [o_[i] * math.cos(yaw) + t_[i] * math.sin(yaw) for i in range(3)]; rt_ = [t_[i] * math.cos(yaw) - o_[i] * math.sin(yaw) for i in range(3)]
             c0 = [0.0, 0.0, 0.0]; c0[ax] = base + sgn * WH['centreOutM']; c0[au] = s['centre'][au] + WH.get('alongM', 0.0); c0[av] = cv
+            LB = (math.cos(math.radians(WH.get('leanBackDeg', 0.0))), math.sin(math.radians(WH.get('leanBackDeg', 0.0))))
             a_, b_ = WH['wideM'] / 2, H2; KE = {**K, 'ear01': 0.0, **WH.get('face', {})}; EA = WH['ear']; WS = {**K, **WH.get('stone', {})}; n_, m_ = WH['square'], WH['squareAround']
             def may(y): f = clamp((y - over_y) / WH['riseM']) if O else 0.0; return D * 0.99 + (WH['outM'] * f * f * (3.0 - 2.0 * f) if O else 0.0)   # how far from the wall's face a point may stand at this height: its box's depth, and over the walker alone its allowance
             def held(q):   # no point behind the wall's face, none farther out than it may, none past its box along the wall or over it
@@ -257,13 +305,14 @@ def things():
                     ear = clamp((1.25 - er) / 0.25) * EA['plate01'] + bell(er - EA['rimAt01'], EA['rimWide01']) + EA['inner01'] * bell(er, 0.4)
                     hole = bell(er - 0.4, 0.18) * clamp((1.25 - er) / 0.25)
                     nr = unit((x / (a_ * a_), y / (b_ * b_), z / (cz * cz))) if (x or y or z) else (0.0, 1.0, 0.0)
-                    q0 = [c0[k] + rt_[k] * x * jw + fw_[k] * z * jd for k in range(3)]; q0[1] += y
+                    yl, zl = y * LB[0] + z * jd * LB[1], z * jd * LB[0] - y * LB[1]   # `whole.leanBackDeg` (take 41, S10; optional): a head that stands free may lean back, its crown away from the way it looks and its face turned up
+                    q0 = [c0[k] + rt_[k] * x * jw + fw_[k] * zl for k in range(3)]; q0[1] += yl
                     field = lambda scale, z_: noise.noise(Vector((q0[0] / scale, q0[1] / scale, q0[2] / scale + off + z_)))
                     pit_ = max(0.0, abs(field(WS['pitScaleM'], 0.0)) - WS['pitFrom01']) / (1.0 - WS['pitFrom01']); PT.append(pit_)
                     worn = WS['wornM'] * field(WS['wornScaleM'], 3.0) - WS['pitM'] * pit_   # the round's own wear (`whole.stone`): S09's crown is a smooth dome with few pits, where the relief's wear on a round reads as lumps
                     crk = (crack_at(math.atan2(sn, cs) * a_, v * H2) if 'aroundM' in CR else crack_at(u * W2, v * H2) * front) * clamp((v - WH.get('cracksOver01', -2.0)) / 0.15) if CR else 0.0   # `cracks.aroundM` (take 34, S09): on a whole head the cracks run round the crown, over its sides too (the judged eye sees the head's side): a crack's place across is the way round the head in metres, its lines begin within this many metres to either side of the face's middle   # `cracksOver01` (take 28): S09's cracks run over the crown, none across the face
                     disp = feat * WH['reliefM'] + EA['M'] * ear - EA['holeM'] * hole + worn - (WH.get('crackM', CR['M']) * crk if CR else 0.0)
-                    nw = [rt_[k] * nr[0] + fw_[k] * nr[2] for k in range(3)]; nw[1] += nr[1]
+                    nw = [rt_[k] * nr[0] + fw_[k] * (nr[2] * LB[0] - nr[1] * LB[1]) for k in range(3)]; nw[1] += nr[1] * LB[0] + nr[2] * LB[1]
                     q = held([q0[k] + nw[k] * disp for k in range(3)])
                     run = max(0.0, noise.noise(Vector((q[au] / K['streakM'], q[av] / (K['streakM'] * K['streakLong']), off + 7.0))))
                     o1 = clamp(o1 - EA.get('dark01', 0.5) * hole) * (1.0 - (CR['dark01'] * crk if CR else 0.0))

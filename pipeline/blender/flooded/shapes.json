@@ -41,6 +41,7 @@
   "Roof slabs, back left edge"
  ],
  "onlyNote": "The names of world/layout.json's solids that this script builds. The first 22 are scenes_far_builder's take 1 (bake 7fc82198), kept as they were, so that their files keep their bytes. The 16 after them are walk_builder's, as the third scene builder (the lead's note n2650, Dec 4, 2026, 8:52 PM MT, point 3: \"Then the flooded room's stone and water\"; note n2700, 9:46 PM MT, point 4): the wading ledges, the pool's floor, the kerbs, the left wall's three pieces, the right wall and the roof's back left edge. Not built: the carved heads and their rings, the ray on the back wall (stopped by the lead), and what lies in the pool.",
+ "onlyNoteTake41": "Take 41 (Dec 7, 2026): the last sentence of `onlyNote` is older than the room's things: `only` names the laid stone alone; the carved heads, the rings and what lies in the pool are built from `things`, each in its own file. The back wall's three carved heads are built since take 41 (the lead's own mail of 7:05 AM MT, Dec 7, 2026). The ray on the back wall is not built: that step stays stopped.",
  "stone": {
   "note": "How a rough solid of the layout is laid up of blocks: the numbers of the hall of roots (pipeline/blender/roots/shapes.json, `stone`) as they stood on Dec 4, 2026, so that the stone behind the hall's way on is the hall's stone. Metres. A range is drawn from by the seed. Without the hall's `growth`: no cushion of moss is set in a joint here yet (the lowest joints stand under the room's water). Take 24 set cushions in the bed joints of the left wall's near part; the page's still of take 24 showed them as dark faceted knobs standing out of the wall, nothing like S09's flat green moss, and take 25 took them back (Dec 6, 2026; the lead's note n3045, point 2: a step of my own that can be taken back, taken back).",
   "wall": {
@@ -227,21 +228,41 @@
     ],
     "of": {
      "jointM": [
-      0.008,
-      0.02
+      0.005,
+      0.014
      ],
      "proudM": [
-      -0.012,
-      0.008
+      -0.03,
+      0.01
      ],
      "edgeM": [
       0.006,
-      0.016
+      0.014
      ],
-     "leanM": 0.006,
-     "wearM": 0.008
+     "leanM": 0.012,
+     "wearM": 0.014,
+     "chipM": 0.06,
+     "chipShare01": 0.45,
+     "cell01": 0.3,
+     "near": {
+      "withinM": 7.5,
+      "cell01": 0.2,
+      "hewnM": 0.035,
+      "hewnScaleM": 0.16,
+      "pitM": 0.045,
+      "pitScaleM": 0.07,
+      "pitFrom01": 0.2,
+      "pitShut01": 0.65,
+      "hewnShut01": 0.7,
+      "tone01": 0.9
+     },
+     "toneBlock": [
+      0.45,
+      0.95
+     ]
     },
-    "note": "A kerb is a low wall of upright stones between a ledge and the pool: both its faces are seen, the pool's through the water, and its top."
+    "note": "A kerb is a low wall of upright stones between a ledge and the pool: both its faces are seen, the pool's through the water, and its top.",
+    "take41Note": "Take 41 (S10; the deputy's note n3057, routine work by the lead's mail of 7:53 AM MT, Dec 7: from S10's eye the pool is `an empty tiled box`): the kerbs are what S10's eye sees as the pool's walls. They take the side walls' own worn, chipped, hewn skin near a judged eye (`of.near`; the room's second camera is S10's) and darker stones (`toneBlock`): keys the stone script holds already. No green patches on the kerbs under the water: a key for them is not this builder's to add (the lead's mail of 8:23 AM MT, Dec 7), and they are not built another way. The solids are the layout's; no kerb is wider or higher."
    },
    {
     "match": "^Kerb along the (right ledge|widened left end, side)",
@@ -269,20 +290,40 @@
     ],
     "of": {
      "jointM": [
-      0.008,
-      0.02
+      0.005,
+      0.014
      ],
      "proudM": [
-      -0.012,
-      0.008
+      -0.03,
+      0.01
      ],
      "edgeM": [
       0.006,
-      0.016
+      0.014
      ],
-     "leanM": 0.006,
-     "wearM": 0.008
-    }
+     "leanM": 0.012,
+     "wearM": 0.014,
+     "chipM": 0.06,
+     "chipShare01": 0.45,
+     "cell01": 0.3,
+     "near": {
+      "withinM": 7.5,
+      "cell01": 0.2,
+      "hewnM": 0.035,
+      "hewnScaleM": 0.16,
+      "pitM": 0.045,
+      "pitScaleM": 0.07,
+      "pitFrom01": 0.2,
+      "pitShut01": 0.65,
+      "hewnShut01": 0.7,
+      "tone01": 0.9
+     },
+     "toneBlock": [
+      0.45,
+      0.95
+     ]
+    },
+    "take41Note": "Take 41 (S10; the deputy's note n3057, routine work by the lead's mail of 7:53 AM MT, Dec 7: from S10's eye the pool is `an empty tiled box`): the kerbs are what S10's eye sees as the pool's walls. They take the side walls' own worn, chipped, hewn skin near a judged eye (`of.near`; the room's second camera is S10's) and darker stones (`toneBlock`): keys the stone script holds already. No green patches on the kerbs under the water: a key for them is not this builder's to add (the lead's mail of 8:23 AM MT, Dec 7), and they are not built another way. The solids are the layout's; no kerb is wider or higher."
    },
    {
     "match": "^Left wall, near part",
@@ -596,21 +637,6 @@
      "brokenShare01": 0.0
     },
     "note": "One board on the pool's floor, its edges just worn."
-   },
-   {
-    "thing": "Sunken boulder or broken piece",
-    "material": "Wet wall block stone",
-    "of": {
-     "edgeM": [
-      0.06,
-      0.1
-     ],
-     "leanM": 0.02,
-     "wearM": 0.03,
-     "chipShare01": 0.9,
-     "brokenShare01": 1.0
-    },
-    "note": "A broken piece of the wall's stone: worn round, its corners knocked off, one edge broken away."
    }
   ],
   "roots": {
@@ -1072,6 +1098,637 @@
     "take40Note": "Take 40 (Dec 7, 2026; the same still of take 39 on the new look of `main` beside S09: `a pale egg-shaped mask with a tiny face`). The tone, by measure: the head against the dark wall beside it is 8.9 to 1 in my still and 6.3 to 1 in S09, and my frame is about a third as bright as S09 at the right wall's stones; `tone.base` 3.0 to 1.9. `whole.stone.pitTone01` 0.55 and `pitToneFull01` 0.35 (the same new optional keys as on the near head), on few, small, single pits (`pitFrom01` 0.45, `pitScaleM` 0.022, `pitM` 0.012; before 0.32, 0.04, 0.01): its pits are dark by the maker's tone too. By one working look in the modelling program from S09's eye beside the same cut of S09 (round e): S09's far head is a broad round dome with a heavy brow over dark hollows; mine was a narrow egg with a small face low in it. `whole.wideM` 0.56 to 0.68 (it keeps to its box: no point outside it, MEASURED from the baked file; n2940; ask 10), `whole.face.brow01` 0.14 to 0.2, `whole.face.socket01` 0.22 to 0.3. Still wrong in that look: it is a broad flat mask on the wall, its face low under a tall bare forehead, where S09's is a whole round head turned toward the room with an ear at its side, sunk to its lips; its box is 0.35 m deep."
    },
    {
+    "take41Note": "Take 41 (Dec 7, 2026; the lead's own mail of 7:05 AM MT, corrected 7:08 AM MT: `Carve the three heads only; the ray stays stopped as it stood.`; the page's still of take 40 beside S09: the back wall stands as three blank pale slabs where S09 has three tall carved heads): the left head, a ring head: its eyes are open (the lead's note n3010, point 5), its mouth is open over its ring; S09's stands under roots that run down over it from the roof. A whole head, as the right wall's two (`whole`), that looks out of the back wall into the room, its middle on the wall's face (`centreOutM`), so that half a head stands before the wall and nothing of it leaves its box (no `out`, no entry of `units.flooded.build.leavesM`: the box's depth is the most it stands out, by `held`), with a short neck of its own stone that runs down into the wall. The build's own starting numbers, by eye beside S09, unmarked. The ring is the layout's own solid and hangs where the layout hangs it (the lead's note n3043: no change).",
+    "thing": "Carved head on the back wall, left (ring)",
+    "against": "Back wall, left of the far door",
+    "material": "Causeway head stone pitted with lichen",
+    "cellM": 0.014,
+    "roughCellM": 0.045,
+    "standM": 0.004,
+    "wide01": 0.64,
+    "jaw01": 0.24,
+    "dome01": 0.6,
+    "brow01": 0.26,
+    "nose01": 0.34,
+    "noseWide01": 0.085,
+    "mouthWide01": 0.24,
+    "mouthTall01": 0.05,
+    "mouth01": 0.24,
+    "earAt01": 0.72,
+    "ear01": 0.3,
+    "pitM": 0.022,
+    "pitScaleM": 0.05,
+    "streakM": 0.12,
+    "streakLong": 6.0,
+    "moss01": 0.12,
+    "wet01": 0.6,
+    "lips01": 0.14,
+    "chin01": 0.2,
+    "socket01": 0.16,
+    "lid01": 0.085,
+    "wornM": 0.02,
+    "wornScaleM": 0.14,
+    "pitFrom01": 0.12,
+    "eyes": {
+     "tall": 1.25,
+     "wide01": 0.17,
+     "open01": 0.095,
+     "ball01": 0.14,
+     "lid01": 0.0,
+     "ring01": 0.13,
+     "ringAt01": 0.105,
+     "ringWide01": 0.03,
+     "pupil01": 0.2,
+     "pupilWide01": 0.045,
+     "rim01": 0.11,
+     "rimAt": 1.3,
+     "rimWide": 0.24,
+     "groove01": 0.06,
+     "grooveAt": 0.95,
+     "grooveWide": 0.18
+    },
+    "cracks": {
+     "seed": 31,
+     "count": 9,
+     "segs": [
+      4,
+      8
+     ],
+     "stepM": 0.06,
+     "turn": 0.7,
+     "wideM": 0.0035,
+     "M": 0.012,
+     "dark01": 0.85,
+     "aroundM": 0.45
+    },
+    "tone": {
+     "base": 1.6,
+     "blotch": 0.4,
+     "blotchScaleM": 0.06,
+     "blotchFrom01": 0.62,
+     "blotchEdge01": 0.1,
+     "M": 0.1,
+     "scaleM": 0.045,
+     "crust": {
+      "from01": 0.1,
+      "over01": 0.5,
+      "by01": 0.18
+     }
+    },
+    "whole": {
+     "yawDeg": 6,
+     "centreOutM": 0.05,
+     "alongM": 0.0,
+     "wideM": 0.56,
+     "frontM": 0.22,
+     "backM": 0.2,
+     "square": 2.4,
+     "squareAround": 2.2,
+     "jawDeep01": 0.15,
+     "front01": 0.5,
+     "faceAt01": 0.8,
+     "reliefM": 0.2,
+     "outM": 0.0,
+     "riseM": 0.04,
+     "around": 190,
+     "down": 200,
+     "roughAround": 32,
+     "roughDown": 22,
+     "ear": {
+      "atDeg": 78,
+      "wideDeg": 12,
+      "mid01": -0.04,
+      "tall01": 0.3,
+      "M": 0.005,
+      "holeM": 0.001,
+      "plate01": 0.6,
+      "rimAt01": 0.8,
+      "rimWide01": 0.16,
+      "inner01": 0.3,
+      "dark01": 0.05
+     },
+     "neck": {
+      "from01": 0.3,
+      "frontM": 0.0,
+      "intoM": 0.08,
+      "longM": 0.2,
+      "rM": 0.2,
+      "in01": 0.95,
+      "end01": 1.0,
+      "sides": 40,
+      "roughSides": 8,
+      "rings": 16,
+      "roughRings": 3,
+      "tone01": 0.6,
+      "open01": 0.7,
+      "keepM": 0.012,
+      "through": true,
+      "behindM": 5e-05,
+      "stone": {
+       "wornM": 0.012,
+       "wornScaleM": 0.09
+      },
+      "cutUnderM": 0.05
+     },
+     "stone": {
+      "wornM": 0.008,
+      "wornScaleM": 0.2,
+      "pitM": 0.012,
+      "pitScaleM": 0.022,
+      "pitFrom01": 0.42,
+      "pitTone01": 0.55,
+      "pitToneFull01": 0.35
+     },
+     "face": {
+      "mouth01": 0.2,
+      "mouthTall01": 0.05,
+      "mouthWide01": 0.17,
+      "lips01": 0.15,
+      "lipsWide": 0.8,
+      "lipsAt": {
+       "upper": -0.41,
+       "upperTall": 0.045,
+       "lower": -0.62,
+       "lowerTall": 0.05,
+       "lower01": 0.9,
+       "line": -0.515
+      },
+      "chin01": 0.22,
+      "nose01": 0.3,
+      "noseWide01": 0.13,
+      "noseUnder01": 0.08,
+      "bridge01": 0.07,
+      "noseTip": {
+       "by01": 0.1,
+       "wide01": 0.13,
+       "at01": -0.17,
+       "tall01": 0.1
+      },
+      "brow01": 0.17,
+      "browWide01": 0.38,
+      "browTall01": 0.11,
+      "browArch01": 0.05,
+      "socket01": 0.15,
+      "cheek01": 0.09,
+      "eyes": {
+       "tall": 1.2,
+       "wide01": 0.13,
+       "open01": 0.06,
+       "ball01": 0.2,
+       "lid01": 0.12,
+       "ring01": 0.04,
+       "ringAt01": 0.105,
+       "ringWide01": 0.05,
+       "pupil01": 0.12,
+       "pupilWide01": 0.06,
+       "rim01": 0.06,
+       "rimAt": 1.3,
+       "rimWide": 0.3,
+       "groove01": 0.06,
+       "grooveAt": 0.95,
+       "grooveWide": 0.25
+      },
+      "edgeOn": 3.0,
+      "crisp01": 0.6
+     },
+     "crackM": 0.008,
+     "cracksOver01": 0.25,
+     "carve": {
+      "down01": 0.022,
+      "around01": 0.028,
+      "M": 0.006,
+      "dark01": 0.7,
+      "shade01": 0.6,
+      "pale01": 0.35,
+      "wide": {
+       "down01": 0.07,
+       "around01": 0.06,
+       "M": 0.02,
+       "shade01": 0.45,
+       "pale01": 0.25
+      },
+      "cutM": 0.004,
+      "crack01": 0.85
+     }
+    },
+    "tall01": 0.94,
+    "up01": 1.0
+   },
+   {
+    "take41Note": "Take 41 (Dec 7, 2026; the lead's own mail of 7:05 AM MT, corrected 7:08 AM MT: `Carve the three heads only; the ray stays stopped as it stood.`; the page's still of take 40 beside S09: the back wall stands as three blank pale slabs where S09 has three tall carved heads): the middle head, the one with no ring: its lids are shut and its mouth is shut, as the right wall's near head; S09's has a green streak down its cheek. It rides on the far door (world/layout.json: `Rides on the far door.`): its file stands at its place with no pose, and the page moves it by its own stand-in's pose, as it moves the door's file. A whole head, as the right wall's two (`whole`), that looks out of the back wall into the room, its middle on the wall's face (`centreOutM`), so that half a head stands before the wall and nothing of it leaves its box (no `out`, no entry of `units.flooded.build.leavesM`: the box's depth is the most it stands out, by `held`), with a short neck of its own stone that runs down into the wall. The build's own starting numbers, by eye beside S09, unmarked. The ring is the layout's own solid and hangs where the layout hangs it (the lead's note n3043: no change).",
+    "thing": "Carved head on the back wall, middle (no ring)",
+    "against": "Far door (the block that carries the middle head)",
+    "material": "Causeway head stone pitted with lichen",
+    "cellM": 0.014,
+    "roughCellM": 0.045,
+    "standM": 0.004,
+    "wide01": 0.62,
+    "jaw01": 0.26,
+    "dome01": 0.6,
+    "brow01": 0.19,
+    "nose01": 0.34,
+    "noseWide01": 0.085,
+    "mouthWide01": 0.2,
+    "mouthTall01": 0.04,
+    "mouth01": 0.22,
+    "earAt01": 0.68,
+    "ear01": 0.24,
+    "pitM": 0.022,
+    "pitScaleM": 0.05,
+    "streakM": 0.1,
+    "streakLong": 6.0,
+    "moss01": 0.3,
+    "wet01": 0.6,
+    "lips01": 0.18,
+    "chin01": 0.2,
+    "socket01": 0.26,
+    "lid01": 0.2,
+    "wornM": 0.02,
+    "wornScaleM": 0.14,
+    "pitFrom01": 0.12,
+    "cracks": {
+     "seed": 59,
+     "count": 12,
+     "segs": [
+      4,
+      8
+     ],
+     "stepM": 0.06,
+     "turn": 0.7,
+     "wideM": 0.0035,
+     "M": 0.012,
+     "dark01": 0.85,
+     "aroundM": 0.45
+    },
+    "lidWide01": 0.14,
+    "lidTall01": 0.075,
+    "seam01": 0.09,
+    "seamDown01": 0.035,
+    "seamTall01": 0.022,
+    "tone": {
+     "base": 1.65,
+     "blotch": 0.45,
+     "blotchScaleM": 0.06,
+     "blotchFrom01": 0.62,
+     "blotchEdge01": 0.1,
+     "M": 0.1,
+     "scaleM": 0.045,
+     "crust": {
+      "from01": 0.1,
+      "over01": 0.5,
+      "by01": 0.18
+     }
+    },
+    "browTall01": 0.1,
+    "cheek01": 0.1,
+    "earTall01": 0.27,
+    "earMid01": -0.04,
+    "earWide01": 0.1,
+    "whole": {
+     "yawDeg": 0,
+     "centreOutM": 0.05,
+     "alongM": 0.0,
+     "wideM": 0.56,
+     "frontM": 0.22,
+     "backM": 0.2,
+     "square": 2.4,
+     "squareAround": 2.2,
+     "jawDeep01": 0.15,
+     "front01": 0.5,
+     "faceAt01": 0.8,
+     "reliefM": 0.2,
+     "outM": 0.0,
+     "riseM": 0.04,
+     "around": 190,
+     "down": 200,
+     "roughAround": 32,
+     "roughDown": 22,
+     "ear": {
+      "atDeg": 78,
+      "wideDeg": 12,
+      "mid01": -0.04,
+      "tall01": 0.3,
+      "M": 0.005,
+      "holeM": 0.001,
+      "plate01": 0.6,
+      "rimAt01": 0.8,
+      "rimWide01": 0.16,
+      "inner01": 0.3,
+      "dark01": 0.05
+     },
+     "neck": {
+      "from01": 0.3,
+      "frontM": 0.0,
+      "intoM": 0.08,
+      "longM": 0.2,
+      "rM": 0.2,
+      "in01": 0.95,
+      "end01": 1.0,
+      "sides": 40,
+      "roughSides": 8,
+      "rings": 16,
+      "roughRings": 3,
+      "tone01": 0.6,
+      "open01": 0.7,
+      "keepM": 0.012,
+      "through": true,
+      "behindM": 5e-05,
+      "stone": {
+       "wornM": 0.012,
+       "wornScaleM": 0.09
+      },
+      "cutUnderM": 0.05
+     },
+     "stone": {
+      "wornM": 0.008,
+      "wornScaleM": 0.2,
+      "pitM": 0.012,
+      "pitScaleM": 0.022,
+      "pitFrom01": 0.42,
+      "pitTone01": 0.55,
+      "pitToneFull01": 0.35
+     },
+     "face": {
+      "mouth01": 0.09,
+      "mouthTall01": 0.011,
+      "lips01": 0.14,
+      "chin01": 0.24,
+      "nose01": 0.13,
+      "noseWide01": 0.16,
+      "brow01": 0.13,
+      "browWide01": 0.36,
+      "socket01": 0.3,
+      "lid01": 0.2,
+      "cheek01": 0.1,
+      "noseUnder01": 0.1,
+      "seam01": 0.14,
+      "seamTall01": 0.014,
+      "browTall01": 0.09,
+      "lidWide01": 0.09,
+      "lidTall01": 0.05,
+      "seamDown01": 0.03,
+      "lipsWide": 0.65,
+      "mouthWide01": 0.14,
+      "bridge01": 0.08,
+      "edgeOn": 3.0,
+      "noseTip": {
+       "by01": 0.14,
+       "wide01": 0.13,
+       "at01": -0.17,
+       "tall01": 0.1
+      },
+      "browArch01": 0.05,
+      "lipsAt": {
+       "upper": -0.355,
+       "upperTall": 0.04,
+       "lower": -0.47,
+       "lowerTall": 0.05,
+       "lower01": 1.0,
+       "line": -0.4
+      },
+      "crisp01": 0.7
+     },
+     "crackM": 0.008,
+     "cracksOver01": 0.2,
+     "carve": {
+      "down01": 0.022,
+      "around01": 0.028,
+      "M": 0.006,
+      "dark01": 0.7,
+      "shade01": 0.6,
+      "pale01": 0.35,
+      "wide": {
+       "down01": 0.07,
+       "around01": 0.06,
+       "M": 0.02,
+       "shade01": 0.45,
+       "pale01": 0.25
+      },
+      "cutM": 0.004,
+      "crack01": 0.85
+     }
+    },
+    "tall01": 0.94,
+    "up01": 1.0
+   },
+   {
+    "take41Note": "Take 41 (Dec 7, 2026; the lead's own mail of 7:05 AM MT, corrected 7:08 AM MT: `Carve the three heads only; the ray stays stopped as it stood.`; the page's still of take 40 beside S09: the back wall stands as three blank pale slabs where S09 has three tall carved heads): the right head, a ring head: its eyes are open (the lead's note n3010, point 5), its mouth is open over its ring; S09's is turned a little toward the room's middle. A whole head, as the right wall's two (`whole`), that looks out of the back wall into the room, its middle on the wall's face (`centreOutM`), so that half a head stands before the wall and nothing of it leaves its box (no `out`, no entry of `units.flooded.build.leavesM`: the box's depth is the most it stands out, by `held`), with a short neck of its own stone that runs down into the wall. The build's own starting numbers, by eye beside S09, unmarked. The ring is the layout's own solid and hangs where the layout hangs it (the lead's note n3043: no change).",
+    "thing": "Carved head on the back wall, right (ring)",
+    "against": "Back wall, right of the far door",
+    "material": "Causeway head stone pitted with lichen",
+    "cellM": 0.014,
+    "roughCellM": 0.045,
+    "standM": 0.004,
+    "wide01": 0.64,
+    "jaw01": 0.24,
+    "dome01": 0.6,
+    "brow01": 0.26,
+    "nose01": 0.34,
+    "noseWide01": 0.085,
+    "mouthWide01": 0.24,
+    "mouthTall01": 0.05,
+    "mouth01": 0.24,
+    "earAt01": 0.72,
+    "ear01": 0.3,
+    "pitM": 0.022,
+    "pitScaleM": 0.05,
+    "streakM": 0.12,
+    "streakLong": 6.0,
+    "moss01": 0.2,
+    "wet01": 0.6,
+    "lips01": 0.14,
+    "chin01": 0.2,
+    "socket01": 0.16,
+    "lid01": 0.085,
+    "wornM": 0.02,
+    "wornScaleM": 0.14,
+    "pitFrom01": 0.12,
+    "eyes": {
+     "tall": 1.25,
+     "wide01": 0.17,
+     "open01": 0.095,
+     "ball01": 0.14,
+     "lid01": 0.0,
+     "ring01": 0.13,
+     "ringAt01": 0.105,
+     "ringWide01": 0.03,
+     "pupil01": 0.2,
+     "pupilWide01": 0.045,
+     "rim01": 0.11,
+     "rimAt": 1.3,
+     "rimWide": 0.24,
+     "groove01": 0.06,
+     "grooveAt": 0.95,
+     "grooveWide": 0.18
+    },
+    "cracks": {
+     "seed": 47,
+     "count": 9,
+     "segs": [
+      4,
+      8
+     ],
+     "stepM": 0.06,
+     "turn": 0.7,
+     "wideM": 0.0035,
+     "M": 0.012,
+     "dark01": 0.85,
+     "aroundM": 0.45
+    },
+    "tone": {
+     "base": 1.7,
+     "blotch": 0.4,
+     "blotchScaleM": 0.06,
+     "blotchFrom01": 0.62,
+     "blotchEdge01": 0.1,
+     "M": 0.1,
+     "scaleM": 0.045,
+     "crust": {
+      "from01": 0.1,
+      "over01": 0.5,
+      "by01": 0.18
+     }
+    },
+    "whole": {
+     "yawDeg": -10,
+     "centreOutM": 0.05,
+     "alongM": 0.0,
+     "wideM": 0.54,
+     "frontM": 0.22,
+     "backM": 0.2,
+     "square": 2.4,
+     "squareAround": 2.2,
+     "jawDeep01": 0.15,
+     "front01": 0.5,
+     "faceAt01": 0.8,
+     "reliefM": 0.2,
+     "outM": 0.0,
+     "riseM": 0.04,
+     "around": 190,
+     "down": 200,
+     "roughAround": 32,
+     "roughDown": 22,
+     "ear": {
+      "atDeg": 78,
+      "wideDeg": 12,
+      "mid01": -0.04,
+      "tall01": 0.3,
+      "M": 0.005,
+      "holeM": 0.001,
+      "plate01": 0.6,
+      "rimAt01": 0.8,
+      "rimWide01": 0.16,
+      "inner01": 0.3,
+      "dark01": 0.05
+     },
+     "neck": {
+      "from01": 0.3,
+      "frontM": 0.0,
+      "intoM": 0.08,
+      "longM": 0.2,
+      "rM": 0.2,
+      "in01": 0.95,
+      "end01": 1.0,
+      "sides": 40,
+      "roughSides": 8,
+      "rings": 16,
+      "roughRings": 3,
+      "tone01": 0.6,
+      "open01": 0.7,
+      "keepM": 0.012,
+      "through": true,
+      "behindM": 5e-05,
+      "stone": {
+       "wornM": 0.012,
+       "wornScaleM": 0.09
+      },
+      "cutUnderM": 0.05
+     },
+     "stone": {
+      "wornM": 0.008,
+      "wornScaleM": 0.2,
+      "pitM": 0.012,
+      "pitScaleM": 0.022,
+      "pitFrom01": 0.42,
+      "pitTone01": 0.55,
+      "pitToneFull01": 0.35
+     },
+     "face": {
+      "mouth01": 0.2,
+      "mouthTall01": 0.05,
+      "mouthWide01": 0.17,
+      "lips01": 0.13,
+      "lipsWide": 0.8,
+      "lipsAt": {
+       "upper": -0.41,
+       "upperTall": 0.045,
+       "lower": -0.62,
+       "lowerTall": 0.05,
+       "lower01": 0.9,
+       "line": -0.515
+      },
+      "chin01": 0.22,
+      "nose01": 0.34,
+      "noseWide01": 0.11,
+      "noseUnder01": 0.08,
+      "bridge01": 0.07,
+      "noseTip": {
+       "by01": 0.1,
+       "wide01": 0.13,
+       "at01": -0.17,
+       "tall01": 0.1
+      },
+      "brow01": 0.2,
+      "browWide01": 0.38,
+      "browTall01": 0.11,
+      "browArch01": 0.05,
+      "socket01": 0.15,
+      "cheek01": 0.09,
+      "eyes": {
+       "tall": 1.2,
+       "wide01": 0.13,
+       "open01": 0.06,
+       "ball01": 0.2,
+       "lid01": 0.12,
+       "ring01": 0.04,
+       "ringAt01": 0.105,
+       "ringWide01": 0.05,
+       "pupil01": 0.12,
+       "pupilWide01": 0.06,
+       "rim01": 0.06,
+       "rimAt": 1.3,
+       "rimWide": 0.3,
+       "groove01": 0.06,
+       "grooveAt": 0.95,
+       "grooveWide": 0.25
+      },
+      "edgeOn": 3.0,
+      "crisp01": 0.6
+     },
+     "crackM": 0.008,
+     "cracksOver01": 0.25,
+     "carve": {
+      "down01": 0.022,
+      "around01": 0.028,
+      "M": 0.006,
+      "dark01": 0.7,
+      "shade01": 0.6,
+      "pale01": 0.35,
+      "wide": {
+       "down01": 0.07,
+       "around01": 0.06,
+       "M": 0.02,
+       "shade01": 0.45,
+       "pale01": 0.25
+      },
+      "cutM": 0.004,
+      "crack01": 0.85
+     }
+    },
+    "tall01": 0.94,
+    "up01": 1.0
+   },
+   {
     "material": "Causeway head stone pitted with lichen",
     "cellM": 0.02,
     "roughCellM": 0.07,
@@ -1323,41 +1980,199 @@
    {
     "thing": "Ring head under the surface, in the pool",
     "material": "Causeway head stone pitted with lichen",
-    "cellM": 0.01,
+    "cellM": 0.014,
     "roughCellM": 0.045,
     "standM": 0.004,
-    "wide01": 0.86,
-    "jaw01": 0.1,
+    "wide01": 0.64,
+    "jaw01": 0.24,
     "dome01": 0.6,
-    "brow01": 0.22,
-    "nose01": 0.33,
+    "brow01": 0.26,
+    "nose01": 0.34,
     "noseWide01": 0.085,
-    "mouthWide01": 0.26,
-    "mouthTall01": 0.1,
-    "mouth01": 0.38,
-    "earAt01": 0.93,
-    "ear01": 0.09,
-    "pitM": 0.0176,
-    "pitScaleM": 0.022,
+    "mouthWide01": 0.24,
+    "mouthTall01": 0.05,
+    "mouth01": 0.24,
+    "earAt01": 0.72,
+    "ear01": 0.3,
+    "pitM": 0.022,
+    "pitScaleM": 0.05,
     "streakM": 0.12,
     "streakLong": 6.0,
-    "moss01": 0.55,
-    "wet01": 0.6,
-    "note": "Take 4: the ring head that stands in the pool at the edge of the ledge (the layout's ruling: 1.3 tall, its ring at its brow on the near side; S10 and T-I show it): a whole head, its face toward the near end (+z), its mouth open, on one worn block from the pool's floor. It is no head of the back wall. Take 5: its eyes are open (`eyes`), and its ring is built (`rings`).",
-    "lips01": 0.09,
-    "chin01": 0.12,
-    "socket01": 0.17,
+    "moss01": 0.5,
+    "wet01": 1.0,
+    "lips01": 0.14,
+    "chin01": 0.2,
+    "socket01": 0.16,
     "lid01": 0.085,
-    "wornM": 0.012,
+    "wornM": 0.02,
     "wornScaleM": 0.14,
-    "pitFrom01": 0.25,
+    "pitFrom01": 0.12,
+    "eyes": {
+     "tall": 1.25,
+     "wide01": 0.17,
+     "open01": 0.095,
+     "ball01": 0.14,
+     "lid01": 0.0,
+     "ring01": 0.13,
+     "ringAt01": 0.105,
+     "ringWide01": 0.03,
+     "pupil01": 0.2,
+     "pupilWide01": 0.045,
+     "rim01": 0.11,
+     "rimAt": 1.3,
+     "rimWide": 0.24,
+     "groove01": 0.06,
+     "grooveAt": 0.95,
+     "grooveWide": 0.18
+    },
+    "cracks": {
+     "seed": 31,
+     "count": 9,
+     "segs": [
+      4,
+      8
+     ],
+     "stepM": 0.06,
+     "turn": 0.7,
+     "wideM": 0.0035,
+     "M": 0.012,
+     "dark01": 0.85,
+     "aroundM": 0.45
+    },
+    "tone": {
+     "base": 1.15,
+     "blotch": 0.4,
+     "blotchScaleM": 0.06,
+     "blotchFrom01": 0.62,
+     "blotchEdge01": 0.1,
+     "M": 0.1,
+     "scaleM": 0.045,
+     "crust": {
+      "from01": 0.1,
+      "over01": 0.5,
+      "by01": 0.18
+     }
+    },
+    "whole": {
+     "yawDeg": -12,
+     "centreOutM": 0.35,
+     "alongM": 0.0,
+     "wideM": 0.44,
+     "frontM": 0.29,
+     "backM": 0.27,
+     "square": 2.4,
+     "squareAround": 2.2,
+     "jawDeep01": 0.15,
+     "front01": 0.5,
+     "faceAt01": 0.8,
+     "reliefM": 0.2,
+     "outM": 0.0,
+     "riseM": 0.04,
+     "around": 170,
+     "down": 180,
+     "roughAround": 28,
+     "roughDown": 20,
+     "ear": {
+      "atDeg": 78,
+      "wideDeg": 12,
+      "mid01": -0.04,
+      "tall01": 0.3,
+      "M": 0.008,
+      "holeM": 0.001,
+      "plate01": 0.6,
+      "rimAt01": 0.8,
+      "rimWide01": 0.16,
+      "inner01": 0.3,
+      "dark01": 0.05
+     },
+     "stone": {
+      "wornM": 0.008,
+      "wornScaleM": 0.2,
+      "pitM": 0.012,
+      "pitScaleM": 0.022,
+      "pitFrom01": 0.42,
+      "pitTone01": 0.55,
+      "pitToneFull01": 0.35
+     },
+     "face": {
+      "mouth01": 0.2,
+      "mouthTall01": 0.05,
+      "mouthWide01": 0.17,
+      "lips01": 0.15,
+      "lipsWide": 0.8,
+      "lipsAt": {
+       "upper": -0.41,
+       "upperTall": 0.045,
+       "lower": -0.62,
+       "lowerTall": 0.05,
+       "lower01": 0.9,
+       "line": -0.515
+      },
+      "chin01": 0.22,
+      "nose01": 0.3,
+      "noseWide01": 0.13,
+      "noseUnder01": 0.08,
+      "bridge01": 0.07,
+      "noseTip": {
+       "by01": 0.1,
+       "wide01": 0.13,
+       "at01": -0.17,
+       "tall01": 0.1
+      },
+      "brow01": 0.17,
+      "browWide01": 0.38,
+      "browTall01": 0.11,
+      "browArch01": 0.05,
+      "socket01": 0.15,
+      "cheek01": 0.09,
+      "eyes": {
+       "tall": 1.2,
+       "wide01": 0.13,
+       "open01": 0.06,
+       "ball01": 0.2,
+       "lid01": 0.12,
+       "ring01": 0.04,
+       "ringAt01": 0.105,
+       "ringWide01": 0.05,
+       "pupil01": 0.12,
+       "pupilWide01": 0.06,
+       "rim01": 0.06,
+       "rimAt": 1.3,
+       "rimWide": 0.3,
+       "groove01": 0.06,
+       "grooveAt": 0.95,
+       "grooveWide": 0.25
+      },
+      "edgeOn": 3.0,
+      "crisp01": 0.6
+     },
+     "crackM": 0.008,
+     "cracksOver01": 0.25,
+     "carve": {
+      "down01": 0.022,
+      "around01": 0.028,
+      "M": 0.006,
+      "dark01": 0.7,
+      "shade01": 0.6,
+      "pale01": 0.35,
+      "wide": {
+       "down01": 0.07,
+       "around01": 0.06,
+       "M": 0.02,
+       "shade01": 0.45,
+       "pale01": 0.25
+      },
+      "cutM": 0.004,
+      "crack01": 0.85
+     },
+     "leanBackDeg": 28
+    },
+    "tall01": 0.5,
+    "up01": 1.0,
     "faces": [
      2,
      1
     ],
-    "back01": 0.45,
-    "tall01": 0.52,
-    "up01": 1.0,
     "plinth": {
      "overM": 0.06,
      "inset01": [
@@ -1375,28 +2190,7 @@
       "brokenShare01": 0.0
      }
     },
-    "eyes": {
-     "tall": 1.25,
-     "wide01": 0.17,
-     "open01": 0.095,
-     "ball01": 0.14,
-     "lid01": 0.0,
-     "ring01": 0.13,
-     "ringAt01": 0.105,
-     "ringWide01": 0.03,
-     "pupil01": 0.2,
-     "pupilWide01": 0.045,
-     "note": "Take 5 (the lead's note n2930, point 5): the ring head's eyes open, as T-I has them: the ball of the eye between two lids, a ring cut round the pupil and the pupil sunk. Shares of the face's half width and of the box's depth, by eye beside T-I. Its cells are 0.01 m so that the ring and the pupil hold their line.",
-     "take6Note": "Take 6 (the lead's note n2940, point 5, top of the list; the working look of take 5 showed small, lumpy eyes: the ring and the pupil were narrower than a cell): larger eyes, wider open, the ring farther out, wider and cut deeper, the pupil wider and deeper, so that each holds its line at 0.01 m cells, toward T-I's wide ringed eyes.",
-     "rim01": 0.11,
-     "rimAt": 1.3,
-     "rimWide": 0.24,
-     "groove01": 0.06,
-     "grooveAt": 0.95,
-     "grooveWide": 0.18,
-     "take8Note": "Take 8 (the lead's note n3010, point 5; the working look of take 7 beside T-I showed small eyes that lay soft in their hollows): one raised rim right round each eye (`rim01`, at `rimAt` of the eye's own half width and half height, `rimWide` broad) with a cut between it and the ball (`groove01`), the two lid bands lower, the eye a little larger, the brow stronger (the head's `brow01` 0.22). By eye beside T-I."
-    },
-    "take7Note": "Take 7 (the lead's note n2940, point 5; the working look of take 6 beside T-I showed a narrow, pointed oval with large ears where T-I has a broad round head): the head shorter in its box (`tall01` 0.62 to 0.52) and broader (`wide01` 0.76 to 0.86), the jaw broad (`jaw01` 0.24 to 0.1), the chin blunt, the ears smaller and closer, the mouth opener. By eye beside T-I."
+    "take41Note": "Take 41 (S10; the deputy's note n3057 read as another agent's words and weighed: `The jade ring floats before a yellow dome`). The pool's ring head was a relief on a block: from S10's eye and from the walker's at the kerb, both over it, it showed a plain dome. It is a whole head in the round now, as the wall heads are (`whole`), with a ring head's open eyes (the lead's n3010, point 5), turned a little toward S10's eye (`yawDeg`) and leaning back (`whole.leanBackDeg`, a new optional key), so that the eye over it meets its face, its brow under the layout's own ring. It stands on its plinth inside its own box; no solid moves; the ring is the layout's and is not touched (the lead's n3043: `no change to the ring in the mouth now`)."
    }
   ],
   "rings": [
@@ -1646,6 +2440,307 @@
      0.4,
      0.75
     ]
+   },
+   {
+    "on": "Kerb along the back ledge",
+    "seed": 61,
+    "count": 9,
+    "along01": [
+     0.05,
+     0.95
+    ],
+    "clearOf": [],
+    "material": "Pale root bark of the temple tree",
+    "thickM": [
+     0.006,
+     0.016
+    ],
+    "tipM": 0.002,
+    "long01": [
+     0.5,
+     1.0
+    ],
+    "bendsPerM": [
+     0.8,
+     2.2
+    ],
+    "swingM": 0.1,
+    "standM": 0.01,
+    "lift01": 0.8,
+    "topM": 0.02,
+    "clearM": 0.08,
+    "sides": 5,
+    "roughSides": 3,
+    "cuts": 14,
+    "roughCuts": 6,
+    "clumps": 2,
+    "clumpM": 0.1,
+    "tone": [
+     0.3,
+     0.6
+    ],
+    "note": "Take 41 (S10): thin roots hang down the kerbs' faces under the water, as S10's walls have them. Dressing in the kerb's own file, on the pool's side, where the walker does not go.",
+    "overFootM": 0.05
+   },
+   {
+    "on": "Kerb along the right ledge",
+    "seed": 67,
+    "count": 22,
+    "along01": [
+     0.05,
+     0.95
+    ],
+    "clearOf": [],
+    "material": "Pale root bark of the temple tree",
+    "thickM": [
+     0.006,
+     0.016
+    ],
+    "tipM": 0.002,
+    "long01": [
+     0.5,
+     1.0
+    ],
+    "bendsPerM": [
+     0.8,
+     2.2
+    ],
+    "swingM": 0.1,
+    "standM": 0.01,
+    "lift01": 0.8,
+    "topM": 0.02,
+    "clearM": 0.08,
+    "sides": 5,
+    "roughSides": 3,
+    "cuts": 14,
+    "roughCuts": 6,
+    "clumps": 2,
+    "clumpM": 0.1,
+    "tone": [
+     0.3,
+     0.6
+    ],
+    "note": "As the back ledge's kerb.",
+    "overFootM": 0.05
+   },
+   {
+    "on": "Kerb along the widened left end, front",
+    "seed": 71,
+    "count": 12,
+    "along01": [
+     0.05,
+     0.95
+    ],
+    "clearOf": [],
+    "material": "Pale root bark of the temple tree",
+    "thickM": [
+     0.006,
+     0.016
+    ],
+    "tipM": 0.002,
+    "long01": [
+     0.5,
+     1.0
+    ],
+    "bendsPerM": [
+     0.8,
+     2.2
+    ],
+    "swingM": 0.1,
+    "standM": 0.01,
+    "lift01": 0.8,
+    "topM": 0.02,
+    "clearM": 0.08,
+    "sides": 5,
+    "roughSides": 3,
+    "cuts": 14,
+    "roughCuts": 6,
+    "clumps": 2,
+    "clumpM": 0.1,
+    "tone": [
+     0.3,
+     0.6
+    ],
+    "note": "As the back ledge's kerb.",
+    "overFootM": 0.05
+   },
+   {
+    "on": "Kerb along the widened left end, side",
+    "seed": 73,
+    "count": 9,
+    "along01": [
+     0.05,
+     0.95
+    ],
+    "clearOf": [],
+    "material": "Pale root bark of the temple tree",
+    "thickM": [
+     0.006,
+     0.016
+    ],
+    "tipM": 0.002,
+    "long01": [
+     0.5,
+     1.0
+    ],
+    "bendsPerM": [
+     0.8,
+     2.2
+    ],
+    "swingM": 0.1,
+    "standM": 0.01,
+    "lift01": 0.8,
+    "topM": 0.02,
+    "clearM": 0.08,
+    "sides": 5,
+    "roughSides": 3,
+    "cuts": 14,
+    "roughCuts": 6,
+    "clumps": 2,
+    "clumpM": 0.1,
+    "tone": [
+     0.3,
+     0.6
+    ],
+    "note": "As the back ledge's kerb.",
+    "overFootM": 0.05
+   }
+  ],
+  "silts": [
+   {
+    "on": "Floor of the deep pool, main part",
+    "seed": 3,
+    "material": "Silt floor",
+    "cellM": 0.04,
+    "roughCellM": 0.2,
+    "minM": 0.015,
+    "M": 0.075,
+    "driftM": 0.55,
+    "rippleM": 0.012,
+    "ripplePitchM": 0.16,
+    "moss01": 0.8,
+    "mossM": 0.5,
+    "mossFrom01": 0.55,
+    "tone": 1.0,
+    "toneM": 0.25,
+    "toneScaleM": 0.12,
+    "lowDark01": 0.25,
+    "weeds": {
+     "material": "Fern",
+     "roughCuts": 2,
+     "cuts": 5,
+     "blades": [
+      6,
+      12
+     ],
+     "wideM": [
+      0.004,
+      0.008
+     ],
+     "longM": [
+      0.1,
+      0.34
+     ],
+     "leanM": 0.1,
+     "spreadM": 0.05,
+     "inM": 0.12,
+     "seed": 21,
+     "tufts": 70,
+     "roughTufts": 14
+    },
+    "note": "Take 41 (S10; the deputy's note n3057 read as another agent's words and weighed: from S10's eye the pool is `an empty tiled box`, with `no silt, no plants`): silt lies on the pool's floor in low soft drifts (`minM` to `minM` + `M` + `rippleM` over the floor's top, the drifts `driftM` across, fine ripples `ripplePitchM` apart), darker in its troughs, with green algae in patches (the look's red mask), and water weed stands on it in tufts. Dressing in the floor's own file: no thing added to the layout, no solid moved, nothing where the walker goes (he does not walk into the pool: the layout's `walk_keep_out`)."
+   },
+   {
+    "on": "Floor of the deep pool, far part",
+    "seed": 3,
+    "material": "Silt floor",
+    "cellM": 0.04,
+    "roughCellM": 0.2,
+    "minM": 0.015,
+    "M": 0.075,
+    "driftM": 0.55,
+    "rippleM": 0.012,
+    "ripplePitchM": 0.16,
+    "moss01": 0.8,
+    "mossM": 0.5,
+    "mossFrom01": 0.55,
+    "tone": 1.0,
+    "toneM": 0.25,
+    "toneScaleM": 0.12,
+    "lowDark01": 0.25,
+    "weeds": {
+     "material": "Fern",
+     "roughCuts": 2,
+     "cuts": 5,
+     "blades": [
+      6,
+      12
+     ],
+     "wideM": [
+      0.004,
+      0.008
+     ],
+     "longM": [
+      0.1,
+      0.34
+     ],
+     "leanM": 0.1,
+     "spreadM": 0.05,
+     "inM": 0.12,
+     "seed": 23,
+     "tufts": 26,
+     "roughTufts": 6
+    },
+    "note": "As the main part's: the same rule of the place, so that the two floors' drifts meet at their shared edge."
+   }
+  ],
+  "lumps": [
+   {
+    "thing": "Sunken boulder or broken piece",
+    "material": "Wet wall block stone",
+    "seed": 5,
+    "rings": 36,
+    "around": 56,
+    "roughRings": 8,
+    "roughAround": 12,
+    "sinkM": 0.06,
+    "square": 0.8,
+    "dent01": 0.22,
+    "dents": 1.6,
+    "fine01": 0.07,
+    "fines": 9.0,
+    "moss01": 1.0,
+    "mossFrom": -0.1,
+    "mossM": 0.12,
+    "shut01": 0.8,
+    "tone": 0.8,
+    "toneM": 0.25,
+    "toneScaleM": 0.08,
+    "pitDark01": 0.35,
+    "weeds": {
+     "material": "Fern",
+     "seed": 27,
+     "tufts": 16,
+     "roughTufts": 4,
+     "top01": 0.3,
+     "blades": [
+      6,
+      11
+     ],
+     "cuts": 5,
+     "roughCuts": 2,
+     "wideM": [
+      0.004,
+      0.008
+     ],
+     "longM": [
+      0.1,
+      0.3
+     ],
+     "leanM": 0.09,
+     "spreadM": 0.04
+    },
+    "note": "Take 41 (S10; the deputy's note n3057 read as another agent's words and weighed): the sunken boulder was one worn block of 160 triangles (`blocks`); S10's is a round rock, dented, under moss, with weed on it. It is a lump now: a round drawn in by dents (`dent01`, `dents` across it) and fine pits (`fine01`, `fines`), a little squared (`square` under 1), sunk `sinkM` into the floor, moss on its upper side, water weed at its foot and on it. All inside its own box of the layout; the solid is the layout's."
    }
   ]
  }

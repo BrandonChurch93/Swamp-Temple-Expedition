@@ -146,7 +146,8 @@ def things():
         at = [s['centre'][0], lo[1] + most, s['centre'][2]]; d = [0.0, 0.0, 0.0]
         if LI.get('tankFirst', True): at[long] = hi[long] - LI['fromM']; d[long] = -1.0
         else: at[long] = hi[long] - LI['fromM'] - L; d[long] = 1.0
-    tin = shape(part(s), slug(K['tin'])); toned(tin, K); glass = shape(part(s), slug(K['glass'])); scale = lambda pr: [(t * L, r * R) for t, r in pr]
+    tin = shape(part(s), slug(K['tin'])); (stained(tin, K['stain']) if K.get('stain') else toned(tin, K)); glass = shape(part(s), slug(K['glass'])); toned(glass, {'tone': K.get('glassTone')});   # `stain`, `glassTone` (take 49, S11; optional): the tin of one tone with darker stains (as `stained`), in the place of the one `tone`; the glass darker by a maker's tone of its own, as a smoked glass
+    scale = lambda pr: [(t * L, r * R) for t, r in pr]
     lathe(tin, at, d, scale(K['profile']), n); lathe(glass, at, d, scale(K['glassProfile']), n, smooth=True, closed=False); lathe(tin, at, d, scale(K['capProfile']), n)
     t0, t1 = K['profile'][-1][0] * L, K['capProfile'][1][0] * L; u, w = frame(tuple(d)); out = K['wireOut01'] * R
     for k in range(K['wires']):
@@ -165,7 +166,7 @@ def things():
         nr = 0 if rough else c.get('ribs', 0); st = (t1 - t0) / max(1, nr)
         return [q for i in range(nr) for q in ((t0 + st * (i + 0.25), r), (t0 + st * (i + 0.5), r - c['ribM']), (t0 + st * (i + 0.75), r))]
     for c in K['cans']:
-        sh = shape(part(s), slug(c['material'])); toned(sh, c); p = foot(c['at']); r, h = c['r'], c['h']
+        sh = shape(part(s), slug(c['material'])); (stained(sh, c['stain']) if c.get('stain') else toned(sh, c)); p = foot(c['at']); r, h = c['r'], c['h']   # `stain` (take 49, S11; optional): a can's tin of one tone with darker stains (as `stained`), in the place of the one `tone`
         if c['lidOpenDeg']:   # an opened can: its wall, its rim, the wall inside down to its floor, and the lid bent up on the side away from the passage
             lathe(sh, p, up, [(0.0, r)] + ribbed(0.01, h - 0.01, r, c) + [(h, r), (h, r - 0.0015), (0.012, r - 0.0015), (0.012, 0.0)], n, closed=False)
             t = math.radians(c['lidOpenDeg']); hinge = (p[0] - r, p[1] + h, p[2]); mid = (hinge[0] + math.cos(t) * (r - 0.002), hinge[1] + math.sin(t) * (r - 0.002), hinge[2])
