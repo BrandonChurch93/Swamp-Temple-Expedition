@@ -940,7 +940,8 @@
   "mask": {
    "open": 1.0,
    "inCrease": 0.72,
-   "hollow": 0.25,
+   "hollow": 0.38,
+   "take70Note": "Hand take 70 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: creases that hold shade): under the swamp's flat light the hollows between the root knuckles were 16 in 100 darker than the knuckles' domes by the mask and the tone together (read from the file), and on the fist no shade lay between the knuckles. A hollow is closed in more (detail.mask.hollow 0.25 to 0.38) and its tone is darker (detail.tone.hollow 0.12 to 0.2). The build's starting numbers.",
    "hollowAt": 0.004,
    "smoothTimes": 3,
    "nailGloss": 0.7,
@@ -1017,7 +1018,7 @@
    "note": "The skin's own tone, one number a point of the skin, in the file as the attribute named here (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a); the look multiplies it onto the surface's own colour: 1 leaves it, less is darker, more is paler). Each is a share of that colour, the builder's starting number by eye: how much darker the bottom of a crease, a hollow and the wrinkled skin over a knuckle are, how much paler the nail's plate and the palm's side are; palmFrom and palmTo are how far a point's normal leans to the palm's side where the paler skin starts and where it is whole; least and most bound the number. Take 26 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1): crease 0.38 to 0.14, since at the walker's eye the creases at the base of the thumb, across the thumb's knuckles and at the wrist read as dark strokes drawn on; the relief and the sheet darken a crease already.",
    "attribute": "_TONE",
    "crease": 0.3,
-   "hollow": 0.12,
+   "hollow": 0.2,
    "knuckle": 0.05,
    "root": 0.07,
    "palm": 0.14,
