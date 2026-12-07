@@ -4,6 +4,14 @@ Written Dec 7, 2026, 4:27 AM MT (clock read 04:27:41), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 5:15 AM MT, Dec 7 (clock read 05:15:19)
+
+- The four of `c3d9e96e` still runs (build 0; tests running). Beside it I read only; nothing below is run or laid yet.
+- The moss's yellow-green is mine to mend, not the look's. READ: `src/world/surfaces.ts`, lines 811 to 814: where a maker's colour sheet is worn, the surface's colour is the sheet times the look's `sheetTint` of the row, and the row's `colour` plays no part. `config/look.json`, row `hanging-moss` (line 1735 on): `sheetTint` 0.62, 0.66, 0.6 (close to an even grey); `through01` 0.35. My sheet `hanging-moss.colour.png` (seen on plain grey, unmarked) is khaki, where the moss of S01, LOOK, S03 and S05 is grey. The addition of 4:56 AM below says "the colour is the look's row `hanging-moss` in `config/look.json`: an ask follows in the whole report if the sheet is not the cause": the sheet is the cause, so no ask follows and the hue is mine to mend.
+- Take 130, first part (next): the sheet again out of the untouched generated picture by `pipeline/generated/boardwalk/sheets.py`, with a `tone` on the row of `hanging-moss` in `sheets.params.json` (the same two numbers the bark and the cut wood have: how much of its colour a pixel keeps beside its own grey, and a gain). No new generated picture, no take of the generator; a row in `ASSETS.md`. It changes every hanging moss of the landing, the boardwalk, the crossing and the gate at once (one sheet, lying in `public/models/boardwalk/` and, byte for byte, in `public/models/gate/`). Kept only if the frames of the crossing and the gate read plainly nearer S03 and S05.
+- Take 130, second part: the gate's own moss as tufts (S05's hangs in soft tufts close under what bears it; ours as single long threads): the step `pipeline/blender/gate/narrow_moss.py` with more twins a tress, each a little aside of it. Written on the bake branch's tree, not run.
+- After that: the log run's broken wood on the floor, wider pieces (S06's are boards; ours read as sticks).
+
 ## Added 5:07 AM MT, Dec 7 (clock read 05:07:13)
 
 - A cut of my memory fell about 5:07 AM MT (the last clock read before it: 05:06:50; the clock read with the lead's notes: 05:07:02). Read-first was done in order (MEMORY first and alone; the seven saved notes; STATE whole): no slip, the count stays 132.
