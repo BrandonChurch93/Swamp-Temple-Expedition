@@ -189,6 +189,8 @@ def lay(N, L, size, foot, seed):
     ease = N("rootEase")     # how often a root's line is eased, how often its thickness, and how far at most a point of the eased line is lifted back out of the stone, in metres (0: not lifted)
     ly = N("rootLay")        # how a line is laid besides: the shares and bounds that stood as literals here until run head.v99, each by its name
     stall = N("rootStall")   # a root stands still where, over this many steps, it has made less than this share of their length; it is then let go straight down for this many steps
+    te = N("rootTopEnd") if "rootTopEnd" in N.n else None  # thin roots that end on the plinth's top, where the data names it: the share of them that do, the radius under which a root counts as thin there in metres, how far over the top such a root runs before it goes into the stone (least, most, in metres), and the name of that chance's own stream (a count no fork of a root reaches), so that no other chance of any root moves
+    slow = N("rootSlowSwell") if "rootSlowSwell" in N.n else None  # a root's thickness swells and thins slowly along it, where the data names it: by which share of its radius, over which length in metres (least, most, by the root's own chance), and the name of that chance's own stream (a count no fork of a root reaches), so that no other chance of any root moves
     todo = []
     named = []
 
@@ -235,6 +237,11 @@ def lay(N, L, size, foot, seed):
         forks = sorted(rng.uniform(max(fk[1], t0 + ly["forkAfter"][0]), max(fk[2], t0 + ly["forkAfter"][1]), nf).tolist())
         drift, thin, keep = 0.0, 1.0, {}
         on_ground, a_ground, gdist, grun, dive = False, None, 0.0, 0.0, -1
+        top_run = None  # how far over the plinth's top this root runs before it goes in, where it is one that ends there
+        slow_of = None
+        if slow is not None:
+            srng = stream(*(name + (int(slow[3]),)))
+            slow_of = (float(srng.uniform(0, 2 * np.pi)), float(srng.uniform(slow[1], slow[2])))  # where in its swell the root begins, and the swell's length
         my_run = ft[0] * rng.uniform(ly["runShare"][0], ly["runShare"][1])
         free, least = 0, (9e9, 0.0)
         for i in range(int(N("rootMaxM") / step)):
@@ -250,7 +257,10 @@ def lay(N, L, size, foot, seed):
                 p = p - n * float(np.clip(val(p) - r * sit, -step, step))
                 n = grad(p)
             pts.append(p.copy())
-            rad.append(r * (1.0 + N("rootLump") * rng.uniform(-1, 1)))
+            lumped = r * (1.0 + N("rootLump") * rng.uniform(-1, 1))
+            if slow_of is not None:  # the slow swell; a thin root is not thinned under the thinnest root the data allows
+                lumped = max(lumped * (1.0 + slow[0] * float(np.sin(slow_of[0] + 2 * np.pi * len(pts) * step / slow_of[1]))), min(lumped, fk[6]))
+            rad.append(lumped)
             lie.append(n.copy())
             if dive >= 0:
                 dive += 1
@@ -260,6 +270,10 @@ def lay(N, L, size, foot, seed):
             if not on_ground and flat_here and p[2] < 2 * r + e:  # it has reached the plinth
                 on_ground = True
                 a_ground = az(p) + np.radians(rng.uniform(-ft[2], ft[2]))
+                if te is not None and r < te[1]:
+                    erng = stream(*(name + (int(te[4]),)))
+                    if erng.random() < te[0]:
+                        top_run = float(erng.uniform(te[2], te[3]))
                 if rng.random() < ft[3] and r * foot_share >= fk[6] and depth <= foot_depth:
                     kid = name + (born,)
                     born += 1
@@ -269,6 +283,8 @@ def lay(N, L, size, foot, seed):
                     todo.append((p.copy(), az(p), az(p) + part, rc, rc, wander * ly["forkWander"], 1.0, depth + 1, -1, kid, krng, 1.0))
             if on_ground:
                 gdist += step
+                if top_run is not None and dive < 0 and gdist >= top_run:  # a thin root that ends on the plinth's top goes into the stone there
+                    dive = 0
             if dive < 0 and flat_here and p[2] < -ph + 2 * r + e:  # on the platform
                 grun += step
                 if grun >= my_run:

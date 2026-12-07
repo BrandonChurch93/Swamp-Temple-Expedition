@@ -538,6 +538,35 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         proud = proud * proud * (3.0 - 2.0 * proud)
         tone = base + gain * proud * (1.0 - broken * np.clip(patch, 0.0, 1.0))
         said["pointsProud"] = int((proud > 0.5).sum())
+    if not lies and "paleSpots" in N.n and not N.j.get("stone") and not N.j.get("plinth"):
+        # a standing head: a scatter of small pale spots, as the white lichen on the faces of the approved picture. Space is cut into cells in the head's own metres (so every tier
+        # has the same spots in the same places); a cell holds one spot at most, a ball somewhere in it, and the skin is pale where it cuts the ball, the edge broken by the fine noise.
+        ps = N("paleSpots")  # a cell's size in metres, the share of cells that hold a spot, a spot's least and greatest radius in metres, the tone of a spot's middle, the share of the radius over which its edge fades, how far the fine noise moves the edge (a share of the radius), on which share of the skin spots stand at all (where the slow noise of the moss is lowest, so that they gather in places bare of moss; 1: everywhere), and over which share of that noise's spread the edge of such a place fades
+        cell, share, r0, r1, spot_tone, fade, ragged, skin_share, place_fade = (float(v) for v in ps)
+
+        def of_cell(i, salt):  # a number from 0 to 1 for each cell, the same at every tier
+            x = (i[:, 0].astype(np.uint64) * np.uint64(73856093)) ^ (i[:, 1].astype(np.uint64) * np.uint64(19349663)) ^ (i[:, 2].astype(np.uint64) * np.uint64(83492791)) ^ np.uint64((seed * 2654435761 + salt * 40503) % (1 << 32))
+            x = ((x ^ (x >> np.uint64(13))) * np.uint64(1274126177)) & np.uint64(0xFFFFFFFF)
+            x = x ^ (x >> np.uint64(16))
+            return (x & np.uint64(0xFFFFFF)).astype(np.float64) / float(1 << 24)
+
+        home = np.floor(co / cell).astype(np.int64) + (1 << 20)  # every index over 0
+        spot = np.zeros(nv)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    i = home + np.array([dx, dy, dz], dtype=np.int64)[None, :]
+                    middle = (np.stack([i[:, 0] - (1 << 20) + of_cell(i, 1), i[:, 1] - (1 << 20) + of_cell(i, 2), i[:, 2] - (1 << 20) + of_cell(i, 3)], axis=1)) * cell
+                    r = np.where(of_cell(i, 4) < share, r0 + (r1 - r0) * of_cell(i, 5), 0.0)
+                    edge = r * (1.0 + ragged * np.clip(fine, -1.0, 1.0))
+                    here = np.clip((edge - np.linalg.norm(co - middle, axis=1)) / np.maximum(fade * r, 1e-9), 0.0, 1.0)
+                    spot = np.maximum(spot, np.where(r > 0, here, 0.0))
+        if skin_share < 1.0:  # the places where spots stand: the lowest share of the slow noise, their edge broken by the fine noise as a patch of moss is
+            broken_patch = patch + mb[1] * fine
+            spot = spot * np.clip((float(np.quantile(broken_patch, skin_share)) - broken_patch) / max(place_fade * float(broken_patch.std()), 1e-9), 0.0, 1.0)
+        whole = np.ones(nv) if tone is None else tone
+        tone = whole + (spot_tone - whole) * spot
+        said["pointsInASpot"] = int((spot > 0.5).sum())
     if tone is not None:
         ta = me.attributes.new(N.j["attributes"]["tone"], "FLOAT", "POINT")
         ta.data.foreach_set("value", np.asarray(tone, dtype=np.float32))
