@@ -4,6 +4,12 @@ Written Dec 7, 2026, 7:28 AM MT (clock read 07:27:56), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19, 5:29, 6:59 and 7:06 AM MT, Dec 7, the last with its correction of 7:09: `S07` reads `S06`) were read again after each cut of my memory. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 7:55 AM MT, Dec 7 (clock read 07:55:17)
+
+- The four of `0265ea87` still runs (started 7:21:03 AM; `build 0` stands in its status; its tests were alive at 7:55:17, MEASURED by the list of running jobs). Nothing is green by it yet; the line `FOR THE BATCH:` below stays as it is.
+- The measure by code for n3057 (`boardwalk.test` beside `S02`) is written and not run: no script runs beside a four on this machine. It runs right after the four ends; its numbers come as the next addition.
+- My memory was cut at about 7:41 AM (last clock read before it 07:38:17; with the notes 07:42:56). The saved brief was read first, in order (the memory file alone, the notes, the state files); no slip; the count stays 132.
+
 ## Added 7:38 AM MT, Dec 7 (clock read 07:37:33): `boardwalk.test` beside `S02`, first by reading (the measure by code follows the four)
 
 - READ in `world/layout.json` (the boardwalk's camera of `S02`, its own words): the camera stands at 0.508, 0.55, 42.6 and looks at 0.537, -0.583, 37.73, lens 42.72 degrees high; its fit "Does not pass" (14 points: mean 362 px, worst 619 px of 2,720). "RULED (Dec 2, 2026): held on the deck at the broken end", and: "The picture draws them about 2.8 times larger than they stand from the deck, so no camera on the deck sits both the planks and the temple." The layout's list of differences says the same of picture 02: "look target only for how far the stone heads and the temple stand beyond the break, and for the length of the causeway ... the picture draws the temple front, the flight and the heads about 2.8 times larger than they stand from there, and the causeway about 23 m long where the layout has 16 m."
