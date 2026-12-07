@@ -136,7 +136,12 @@ def things():
     part = lambda s: f"{UNIT}.{slug(s['name'])}"
 
     K = T['slab']; s = solids[K['thing']]; lo, hi = box_of(s)
-    block(shape(part(s), slug(K['material'])), lo, hi, rng_for(s['name']), seen=((1, 1),) + SIDES, unseen=((1, -1),), of={**ST['floor'], **K['of']}); facts['slab'] = 1
+    CK = K.get('cracks')   # `cracks` (take 49, S11; the deputy's note n3072: `without the raised slab's worn edge and cracks`; optional): the slab lies broken across its length at the shares `at01`, each piece a stone of its own with its own worn edges and chips, `gapM` apart; all inside the slab's own box. Without the key it is one stone
+    cuts_ = [0.0] + list(CK['at01']) + [1.0] if CK else [0.0, 1.0]; L_ = hi[0] - lo[0]
+    for k_ in range(len(cuts_) - 1):
+        plo = (lo[0] + L_ * cuts_[k_] + (CK['gapM'] / 2 if k_ else 0.0), lo[1], lo[2]); phi = (lo[0] + L_ * cuts_[k_ + 1] - (CK['gapM'] / 2 if k_ < len(cuts_) - 2 else 0.0), hi[1], hi[2])
+        block(shape(part(s), slug(K['material'])), plo, phi, rng_for(s['name'] + (' piece %d' % k_ if k_ else '')), seen=((1, 1),) + SIDES, unseen=((1, -1),), of={**ST['floor'], **K['of']})
+    facts['slab'] = len(cuts_) - 1
 
     K = T['lantern']; s = solids[K['thing']]; lo, hi = box_of(s); n = K['roughSides'] if rough else K['sides']
     long = 0 if s['size'][0] >= s['size'][2] else 2; L = s['size'][long]; R = s['size'][1]; LI = K.get('lie')
@@ -172,10 +177,13 @@ def things():
             t = math.radians(c['lidOpenDeg']); hinge = (p[0] - r, p[1] + h, p[2]); mid = (hinge[0] + math.cos(t) * (r - 0.002), hinge[1] + math.sin(t) * (r - 0.002), hinge[2])
             disc(sh, mid, (-math.sin(t), math.cos(t), 0.0), (0.0, 0.0, 1.0), r - 0.002, n)
         else: lathe(sh, p, up, [(0.0, r), (0.004, r + 0.0015), (0.008, r)] + ribbed(0.014, h - 0.014, r, c) + [(h - 0.008, r), (h - 0.004, r + 0.0015), (h, r), (h, r - 0.003), (h - 0.003, r - 0.004), (h - 0.003, 0.0)], n, closed=False)
-    c = K['mug']; sh = shape(part(s), slug(c['material'])); p = foot(c['at']); r, h, wl = c['r'], c['h'], c['wallM']
+    c = K['mug']; sh = shape(part(s), slug(c['material'])); p = foot(c['at']); r, h, wl = c['r'], c['h'], c['wallM']; mug0 = len(sh.v)
     lathe(sh, p, up, [(0.0, r - 0.003), (0.004, r), (h - 0.003, r), (h, r + 0.002), (h, r - wl), (0.008, r - wl), (0.008, 0.0)], n, closed=False)
     arc = [(p[0], p[1] + h * 0.5 + math.sin(f) * h * 0.3, p[2] + r - 0.003 + math.cos(f) * c['handleOutM']) for f in [math.radians(-100 + 200 * i / 8) for i in range(9)]]
     tube(sh, arc, c['handleR'], 4 if rough else 6, ref=(1.0, 0.0, 0.0))
+    if c.get('stain'):   # `mug.stain` (take 49, S11; the deputy's note n3072: `Cans, mug and candle are barely seen`; optional): the mug's tin takes a tone of its own with stains (as `stained`), point by point, where S11's mug is pale worn tin beside the dark cans; without the key it takes the tone of the can of its material
+        MS = c['stain']; noise, Vector = G['noise'], G['Vector']; sh.tone += [None] * (mug0 - len(sh.tone))
+        sh.tone += [MS['base'] * (1.0 - (1.0 - MS['dark']) * min(1.0, max(0.0, (0.5 + 0.5 * noise.noise(Vector((q[0] / MS['scaleM'] + MS.get('seed', 0) * 7.3, q[1] / MS['scaleM'], q[2] / MS['scaleM']))) - MS['from01']) / MS['edge01']))) for q in sh.v[mug0:]]
     c = K.get('candle')
     if c:   # take 6: the candle stub, a spread foot of run wax and a sunk top
         p = foot(c['at']); r, h = c['r'], c['h']; lathe(shape(part(s), slug(c['material'])), p, up, [(0.0, r * 1.5), (0.003, r * 1.35), (0.007, r), (h - 0.004, r * 0.96), (h, r * 0.8), (h - 0.004, r * 0.35), (h - 0.004, 0.0)], c['sides'] if not rough else 5, closed=False)
@@ -279,6 +287,7 @@ def things():
         if TU: d_ = v[0] - (tu_at if origin else 0.0); v = ((tu_at if origin else 0.0) + d_ * tu_c + v[2] * tu_s, v[1], -d_ * tu_s + v[2] * tu_c)
         p = [s['centre'][0], seat, s['centre'][2]] if origin else [0.0, 0.0, 0.0]
         if origin: p[ax] = face
+        if origin: p[2 - ax] += K.get('alongM', 0.0)   # `alongM` (take 49, S11; optional): his seat moved this far along the wall he sits against, from the middle of his box (toward the corner where S11 has him); the box stays the layout's
         p[ax] += sgn * v[2]; p[2 - ax] += v[0]; p[1] += v[1]; return tuple(p)
     J = {k: local(v) for k, v in K['joints'].items()}
     bone = stained(shape(part(s), slug(K['bone'])), K.get('boneStain')); cloth = stained(shape(part(s), slug(K['cloth'])), K.get('clothStain')); dist = lambda a, b: math.sqrt(sum((b[i] - a[i]) ** 2 for i in range(3))); way = lambda a, b: unit(tuple(b[i] - a[i] for i in range(3)))
@@ -381,7 +390,7 @@ def things():
             ground(on, J['pelvis'], JD['seatWideM']); before = cloth.v[vb0:vb0 + nV]
             pin = [i * m_ + k for i in range(cuts + 1) for k in range(m_) if t_of(i) >= JD['heldFrom01'] or abs(wrap(ang(t_of(i), k))) >= math.radians(JD['heldFromDeg'])]
             far_ = drape(cloth, vb0, vb0 + nV, cloth.f[fb0:fb0 + nF], m_, pin, on, JD, AREA['floor_y'] + JD['clearM']); DV = [tuple(cloth.v[vb0 + j][q] - before[j][q] for q in range(3)) for j in range(nV)]
-            held_ = set(pin); worn_ = {j - vb0 for f_ in cloth.f[fb0:fb0 + nF] for j in f_}   # the points a face of the jacket holds: those in the open breast are no cloth and count for nothing
+            held_ = set(pin); HELD_IK = [divmod(j, m_) for j in pin]; worn_ = {j - vb0 for f_ in cloth.f[fb0:fb0 + nF] for j in f_}   # the points a face of the jacket holds: those in the open breast are no cloth and count for nothing
             for _ in range(JD.get('smooth', 0)):   # `smooth`: so many times each free point's way is evened out with its four neighbours' on the grid (by `smooth01`): the solver's fine crumple goes, its folds stay, and a sewn piece that follows is not torn
                 D2 = list(DV)
                 for j in range((cuts + 1) * m_):
@@ -390,7 +399,17 @@ def things():
                     if not nb: continue
                     D2[j] = tuple(DV[j][q] + JD['smooth01'] * (sum(n_[q] for n_ in nb) / len(nb) - DV[j][q]) for q in range(3))
                 DV = D2
-            if JD.get('smooth', 0):
+            CRM = JD.get('crumple')
+            if CRM:   # `crumple` (take 49, S11; the deputy's note n3072: `without folds`; optional): the jacket's body is no smooth shell after its fall: creases run across it, `alongM` apart up the trunk and `acrossM` long round it, each free point moved by up to `M` along the body's own outward way (a ridge out, a crease in, the crease the sharper), least at a held point; a crease's bottom is shut in the look's blue mask by `dark01`. The sewn pieces that follow lie on the creased body
+                noise, Vector = G['noise'], G['Vector']
+                for j in range((cuts + 1) * m_):
+                    if j in held_ or j not in worn_: continue
+                    i, k = divmod(j, m_); t_ = t_of(i); a_ = ang(t_, k); p0 = shell(t_, a_, 0.0); p1 = shell(t_, a_, 0.01); nr_ = unit(tuple(p1[q] - p0[q] for q in range(3))); b_ = before[j]
+                    w_ = noise.noise(Vector((b_[0] / CRM['acrossM'] + CRM.get('seed', 0) * 5.7, b_[1] / CRM['alongM'], b_[2] / CRM['acrossM']))); rg_ = 1.0 - 2.0 * min(1.0, abs(w_) * CRM.get('sharp', 2.0))   # 1 on a crease's line, -1 between two
+                    near_ = min(1.0, min([abs(i - i2) + abs((k - k2 + m_ // 2) % m_ - m_ // 2) for i2, k2 in HELD_IK] or [9]) / CRM.get('easeCells', 3.0)) if CRM.get('easeCells') else 1.0
+                    d_ = -CRM['M'] * rg_ * near_; DV[j] = tuple(DV[j][q] + nr_[q] * d_ for q in range(3))
+                    if rg_ > 0 and CRM.get('dark01'): c_ = cloth.col[vb0 + j]; cloth.col[vb0 + j] = (c_[0], c_[1], c_[2] * (1.0 - CRM['dark01'] * rg_ * near_))
+            if JD.get('smooth', 0) or CRM:
                 for j in range(nV): cloth.v[vb0 + j] = tuple(before[j][q] + DV[j][q] for q in range(3))
             def col_of(t, a):   # the column, with its share on to the next, that lies at the angle `a` on the ring at `t`
                 a = wrap(a)
@@ -704,6 +723,24 @@ def things():
                 tube(bone, pts, FT['M'], 4)
             facts.setdefault('feet', {})[side] = nt
         else: limb(an, toe, K['boneM'])
+    CW = K.get('clothStain') or {}
+    if any(k_ in CW for k_ in ('fold01', 'low', 'fine', 'dust')):   # take 49 (S11; the deputy's note n3072: `His clothes are one flat glowing ochre without folds, seams or dirt; S11's are a dull olive jacket and trousers with creases and dust`; each key optional): under the ray's flat light the cloth's folds and seams are read by their own tone, not by their shade alone. Every point of his cloth takes its tone (`base`, the stains) and on it: `fold01`, darker by that share where the look's blue mask is shut (the bottom of a fold, a sewn edge); `low`, dirt from the floor up: down to `dark` at the floor, none `overM` above it; `fine`, a second, finer run of stains (`scaleM`, `from01`, `edge01`, `dark`, `seed`); `dust`, paler (`pale`) where the cloth looks up by more than `from01`
+        noise, Vector = G['noise'], G['Vector']; cl01 = lambda x_: max(0.0, min(1.0, x_)); NY = [0.0] * len(cloth.v); cloth.tone += [None] * (len(cloth.v) - len(cloth.tone)); LW, FN_, DU = CW.get('low'), CW.get('fine'), CW.get('dust')
+        if DU:
+            NV = [[0.0, 0.0, 0.0] for _ in cloth.v]
+            for f_ in cloth.f:
+                for t_ in range(1, len(f_) - 1):
+                    a_, b_, c_ = cloth.v[f_[0]], cloth.v[f_[t_]], cloth.v[f_[t_ + 1]]; nn = cross(tuple(b_[q] - a_[q] for q in range(3)), tuple(c_[q] - a_[q] for q in range(3)))
+                    for i_ in (f_[0], f_[t_], f_[t_ + 1]):
+                        for q in range(3): NV[i_][q] += nn[q]
+            NY = [v_[1] / (math.sqrt(sum(x_ * x_ for x_ in v_)) or 1.0) for v_ in NV]
+        for i_, p_ in enumerate(cloth.v):
+            t_ = cloth.tone[i_] if cloth.tone[i_] is not None else (cloth.tone_at(p_) if cloth.tone_at else 1.0)
+            t_ *= 1.0 - CW.get('fold01', 0.0) * (1.0 - cloth.col[i_][2])
+            if LW: t_ *= 1.0 - (1.0 - LW['dark']) * cl01(1.0 - (p_[1] - AREA['floor_y']) / LW['overM'])
+            if FN_: t_ *= 1.0 - (1.0 - FN_['dark']) * cl01((0.5 + 0.5 * noise.noise(Vector((p_[0] / FN_['scaleM'] + FN_.get('seed', 0) * 3.1, p_[1] / FN_['scaleM'], p_[2] / FN_['scaleM']))) - FN_['from01']) / FN_['edge01'])
+            if DU: t_ *= 1.0 + (DU['pale'] - 1.0) * cl01((NY[i_] - DU['from01']) / (1.0 - DU['from01']))
+            cloth.tone[i_] = t_
     facts['skeleton'] = {'joints': len(J), 'sides': n}
 
     # Dressing (the lead's note n2930 of Dec 5, 2026, point 5): what S11 shows and the layout lists no thing for. Each is built into the file of the thing
