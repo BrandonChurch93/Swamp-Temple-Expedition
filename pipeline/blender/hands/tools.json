@@ -601,12 +601,12 @@
   },
   "brass": {
    "colour": [
-    0.47,
-    0.35,
-    0.14
+    0.36,
+    0.26,
+    0.11
    ],
    "metal": 1.0,
-   "rough": 0.46,
+   "rough": 0.55,
    "wear": [
     {
      "note": "tarnish",
@@ -618,11 +618,12 @@
      "rough": 0.62,
      "metal": 0.7,
      "perMetre": 60.0,
-     "from": 0.34,
+     "from": 0.3,
      "to": 0.6
     }
    ],
-   "dullNote": "After the same view: the filler cap stood a bright clean yellow; the picture's is a dull brass, dark with tarnish between its knurls. The brass is a fifth darker and less smooth and its tarnish covers more. The sheet is the machete's and the sheath's brass too: their small brass parts go duller with it."
+   "dullNote": "After the same view: the filler cap stood a bright clean yellow; the picture's is a dull brass, dark with tarnish between its knurls. The brass is a fifth darker and less smooth and its tarnish covers more. The sheet is the machete's and the sheath's brass too: their small brass parts go duller with it.",
+   "dullNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the collar under the globe and the filler cap still read as bright gold (colour 0.47, 0.35, 0.14); the picture's brass is a dull brown. A quarter darker and browner now, less smooth, the tarnish a little wider. The machete's and the sheath's small brass parts wear the same sheet and go duller with it."
   },
   "copper": {
    "colour": [
@@ -1543,31 +1544,31 @@
      0.14
     ],
     [
-     0.78,
+     0.79,
      0.2
     ],
     [
-     0.92,
-     0.27
+     0.96,
+     0.265
     ],
     [
-     0.985,
+     1.06,
      0.36
     ],
     [
-     0.985,
-     0.6
+     1.0,
+     0.56
     ],
     [
-     0.965,
+     0.94,
      0.74
     ],
     [
-     0.9,
+     0.87,
      0.815
     ],
     [
-     0.72,
+     0.7,
      0.838
     ],
     [
@@ -1585,7 +1586,8 @@
    },
    "grooveNote": "After the view of the lantern held near beside T-B (Dec 7, 2026, 12:23 AM MT): the strips' broad faces were flat and plain; the picture's carry a pressed line down their middle. deep01 is how far the middle of each broad face is pressed in, as a share of the tank's radius; wide01 the share of the face's half breadth over which it rises back to the face. The build's starting numbers.",
    "footNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): each tube came straight down to the tank's shoulder and turned in flat, so its end hung beside the tank's wall as a stub; the picture's tubes sweep in and down onto the tank's dome, their bend standing clear over the foot. The first four points of the path are that sweep: the end inside the dome, the bend's outermost point a third of the lantern's height up.",
-   "footNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:57 AM MT): the foot of each tube lay so flat on the dome that the dome cut it to a point; the picture's strip runs into the shoulder as broad as it is. The path starts deeper inside the tank and rises more steeply through the dome, so the whole breadth of the tube stands out of the tin where it leaves it."
+   "footNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:57 AM MT): the foot of each tube lay so flat on the dome that the dome cut it to a point; the picture's strip runs into the shoulder as broad as it is. The path starts deeper inside the tank and rises more steeply through the dome, so the whole breadth of the tube stands out of the tin where it leaves it.",
+   "leanNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the two tubes stood upright, the lantern's outline a box; the picture's tubes stand widest beside the tank, outside its wall, and lean in toward the hood. Each tube's middle line stands 1.06 of the lantern's radius out where it has left the tank and 0.94 under the hood's brim now (0.985 and 0.965 before): a lean of about five degrees."
   },
   "guard": {
    "wire01": 0.012,
@@ -1628,14 +1630,15 @@
   "cap": {
    "at": [
     0.0,
-    -0.7,
-    0.18
+    -0.62,
+    0.19
    ],
-   "radius01": 0.17,
-   "high01": 0.03,
-   "tiltDeg": 8,
+   "radius01": 0.22,
+   "high01": 0.034,
+   "tiltDeg": -24,
    "around": 22,
-   "knurl01": 0.06
+   "knurl01": 0.06,
+   "note": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the filler cap was small (0.17 of the radius) and stood nearly flat in the dome's front, its outer edge past the shoulder; the picture's is a broad knurled cap that lies on the shoulder's slope and leans out with it. It is 0.22 of the radius now, a little higher, and leans out 24 degrees with the dome (a tilt below 0 leans its top away from the lantern's middle line); by the tank's own profile its neck stands in the tin all round and its plate 1 to 7 mm over the dome."
   },
   "wickKnob": {
    "path": [
@@ -1660,7 +1663,7 @@
    "thick01": 0.032,
    "path": [
     [
-     1.1,
+     1.0,
      0.75
     ],
     [
@@ -1689,7 +1692,8 @@
     ]
    ],
    "smooth": 5,
-   "pathNote": "the wire hook for the belt at the side of the other hand, as T-B shows it: out from the tube's top, down, and back in toward the tube, where its end turns up"
+   "pathNote": "the wire hook for the belt at the side of the other hand, as T-B shows it: out from the tube's top, down, and back in toward the tube, where its end turns up",
+   "footNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the tubes lean in now, so the hook's root starts inside the tube (1.0 of the radius; 1.1 before), not in the air beside it."
   },
   "flame": [
    [
@@ -1819,11 +1823,11 @@
   "bail": {
    "path": [
     [
-     1.1,
+     1.07,
      0.7
     ],
     [
-     1.13,
+     1.11,
      0.84
     ],
     [
@@ -1846,7 +1850,8 @@
    "smooth": 3,
    "pin01": 1.6,
    "note": "The wire bail (the lead's notes n2610 of Dec 4, 2026, point 6, n3010 of Dec 5, 2026, point 6, and n3030 of Dec 5, 2026, point 2; the landing's picture hangs the lantern by a tall wire bail from its two tubes): one leg from each tube's shoulder up and in over the cap, [across as a share of the lantern's radius, how high as a share of its height], its last point the foot of the ring's upper half, which stands as the bail's eye: the hook and the forefinger take it there, and the top of the file's box is its top. rise01: how far the eye stands over where the ring stood on the cap, as a share of the lantern's height; in the landing's picture the hook's crook stands about a third of the lantern's height over the cap (STATED: read by eye from a cut of the picture, no mark drawn on it: the cap's top to the crook about 105 rows where the lantern is about 320 rows high). The lantern's body keeps its place in the hand and at the belt; the hand and the belt's hook stand higher by the rise, and on the post the body hangs lower by it (n3030, point 2). pin01: the round head of the pin at each leg's foot, in radii of the wire.",
-   "rise01": 0.28
+   "rise01": 0.28,
+   "footNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the tubes lean in now, so the bail's foot goes in with the tube's outer face (1.07 and 1.11 of the radius; 1.1 and 1.13 before)."
   },
   "flameNote": "After the views of the lantern held near beside T-B (Dec 5, 2026): the flame a pointed tongue as the picture's, about 15 mm across and 27 mm high on a lantern 0.30 m high (the picture's flame measures a twelfth of the lantern's height and three fifths as wide as high); the pass before made it too slim and too tall.",
   "hoodNote": "After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045): the hood stood as a flat plate under a narrow can; the picture's is a bell nearly as wide as its own rim, its shoulder rounded in to the chimney's neck. Then, after the view from the lantern's own height beside T-B (Dec 6, 2026): the bell stood a sixth wider than the cap over it; the picture's bell is as wide as its cap, a straight wall over a small flange.",
