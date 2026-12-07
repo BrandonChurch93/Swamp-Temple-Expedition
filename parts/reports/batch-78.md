@@ -191,3 +191,5 @@ Read every 10 s (`mem.log`: time, chrome processes, their memory together in kB,
 
 GREEN on the gate tree: every command above ended with exit 0, each alone, and the tree stood unchanged after them.
 Batch 79 is laid on this head with the heads the lines offer, and its five lines run on its own head.
+
+After the gate `main` moved from `7b0db094` to `4d81e8ca` in `kit/CLOCK.json` and `kit/PROGRESS.md` alone (`git diff --stat`). It is merged (`e34a0c05`, 12:26 AM MT, Dec 7), and the thirteen test files that read those two files ran again on the merge: 13 of 13 files, 256 of 256 tests, exit 0. The four have not run on the merge. MEASURED.
