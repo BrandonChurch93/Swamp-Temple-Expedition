@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:05 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:13 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:13 PM MT, Dec 7: slip 238; the four run alone on `2e331fa7` (the four have not run on this commit)
+
+- Slip 238 (mine): after a cut of my memory at about 1:07 PM MT I went on before the reread that my brief puts first: I mended one text of the coming report, wrote the script that fills it and two more of its texts, read the clock and the four's status, wrote this entry's first text, wrote one line of my state, started the wait on the running four and polled it once. No picture was opened, no mail sent, nothing was committed or pushed in it, and nothing ran but the four that ran already. The reread is done whole now, beside the four, as text reads alone; the slip goes into the report of 2:55 PM MT with slips 234 to 237.
+- The four run alone on `2e331fa7316908603a2cc353c38a2a6f1091af6e` (the lay of the drawing's bend with main `89e20630`) since 1:04 PM MT: tsc and the build ended with exit 0; the tests run. Beside them I write text alone.
+- Next: their ends, each red page test alone if one falls by time or by an ended browser, both times given; then the report of 2:55 PM MT.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 1:05 PM MT, Dec 7: slip 237; the drawing's bend is laid (`478a5100`), the take measured as unmoved; the four run on `2e331fa7` (the four have not run on this commit)
 
 - Slip 237 (mine): after a cut of my memory at about 12:53 PM MT I went on before the reread that my brief puts first: I read the sizes of my scratch, cleared the work tree's built page (`dist`, 317 MB, which `npm run build` makes again), deleted my probe file from the work tree, wrote one line of my state, read `tools/take.mjs` and one scratch script, searched the code for the readers of the skin, started the lay's check (tsc, the near files, the two whole-take files) and polled it once. No picture was opened, no mail sent, no four ran, nothing was committed or pushed in it. The reread is done whole now; the slip goes into the report of 2:55 PM with slips 234, 235 and 236.
