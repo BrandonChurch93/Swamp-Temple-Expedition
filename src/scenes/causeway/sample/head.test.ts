@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -21,7 +21,7 @@ const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
 const keys = sampleHeadKeys(sources);
 const TIERS = tierNames(sources);
 const FULL = fullTier(sources);
-const data = { ...JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')), modelFile: keys.file } as HeadData & { materials: { stone: string; roots: string; plant: string }; attributes: { along: string } };
+const data = { ...JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')), modelFile: keys.file } as HeadData & { materials: { stone: string; fallenStone: string; roots: string; plant: string }; attributes: { along: string; tone: string } };
 const numberOf = (name: string): number => data.numbers[name].v as number;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const HEIGHTS = ['bandTopZ', 'bandBottomZ', 'browEdgeZ', 'noseBaseZ', 'mouthZ', 'underLipZ'] as const;
@@ -765,6 +765,61 @@ describe('the sample causeway head: a file for each tier', () => {
       expect(has(clearFaceFaults(windowMossOf(new Uint8Array(readFileSync(join(ROOT, file))), data.materials.stone, { ...windowOf(tall), halfM: 0 }), keep), /no triangle inside its face's window/), file).toBe(true);
     }
     expect(has(clearFaceFaults({ inside: 0, outside: 1, insideTriangles: 1 }, 1), /is not a share under 1/)).toBe(true);
+  });
+
+  it("darkens the roots of every head and the stone of the unit's two fallen heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone at every point, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, and no other mesh a tone: not a standing head's stone, not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none", () => {
+    const row = data.attributes.tone;
+    const tol = numberOf('toneRowTolerance');
+    const rootTone = numberOf('rootTone');
+    const fallenTone = data.numbers.fallenStoneTone.v as number[];
+    const beforeTone = (data.numbers.fallenBefore.v as { fallenStoneTone: number[] }).fallenStoneTone;
+    const { stone, fallenStone, roots, plant } = data.materials;
+    expect(row.length).toBeGreaterThan(1);
+    expect(rootTone).toBeGreaterThan(0);
+    expect(rootTone).toBeLessThan(1);
+    expect(fallenTone[0]).toBeLessThan(1);
+    expect(beforeTone).toEqual([1, 1]);
+    const filesOf = (table: Record<string, { tiers: Record<string, { file: string }> }> | undefined): string[] => [...new Set(Object.values(table ?? {}).flatMap((head) => Object.values(head.tiers).map((r) => r.file)))];
+    const read = (file: string): Uint8Array => new Uint8Array(readFileSync(join(ROOT, file)));
+    // the sample head: its roots at every tier; its stone and its leaves bear none
+    const own = [...new Set(TIERS.map((t) => headRecord(sources, t).file))];
+    for (const file of own) {
+      expect(toneFaults(read(file), roots, row, [rootTone, rootTone], tol), file).toEqual([]);
+      expect(toneFaults(read(file), stone, row, null, tol), file).toEqual([]);
+      expect(toneFaults(read(file), plant, row, null, tol), file).toEqual([]);
+    }
+    // every other standing head: its roots, where it has any; its stone bears none
+    const standing = filesOf(headTable.others);
+    expect(standing.length).toBeGreaterThan(0);
+    for (const file of standing) {
+      expect(toneFaults(read(file), roots, row, [rootTone, rootTone], tol, false), file).toEqual([]);
+      expect(toneFaults(read(file), stone, row, null, tol), file).toEqual([]);
+    }
+    // the unit's fallen heads: the stone from the least to the most, the roots where a head lies in roots
+    const lying = filesOf(headTable.fallen);
+    expect(lying.length).toBeGreaterThan(0);
+    for (const file of lying) {
+      expect(toneFaults(read(file), fallenStone, row, fallenTone, tol), file).toEqual([]);
+      expect(toneFaults(read(file), roots, row, [rootTone, rootTone], tol, false), file).toEqual([]);
+    }
+    // the fallen head of the unit before this one keeps its row's colour whole
+    const before = filesOf(headTable.fallenBefore);
+    expect(before.length).toBeGreaterThan(0);
+    for (const file of before) expect(toneFaults(read(file), fallenStone, row, beforeTone, tol), file).toEqual([]);
+    // broken copies of the sample head's heaviest file
+    const tone = (b: Uint8Array): string[] => toneFaults(b, roots, row, [rootTone, rootTone], tol);
+    expect(has(tone(broken((g) => { delete primOf(g, roots).attributes[row]; })), new RegExp(`has no ${row}`))).toBe(true);
+    expect(has(tone(broken((g) => changeRows(g, primOf(g, roots).attributes[row], (r) => r.map((v) => v * 2)))), /bear a tone outside the data's/)).toBe(true);
+    expect(has(tone(broken((g) => { const a = primOf(g, roots).attributes; a[row] = a.COLOR_0; })), /is not one float a point/)).toBe(true);
+    expect(has(tone(broken((g) => { g.json.materials!.find((m) => m.name === roots)!.name = 'some-other-bark'; })), /has no mesh of the material/)).toBe(true);
+    expect(has(toneFaults(broken((g) => { primOf(g, stone).attributes[row] = primOf(g, roots).attributes[row]; }), stone, row, null, tol), /names no tone for it/)).toBe(true);
+    expect(has(toneFaults(bytes, roots, row, [rootTone, rootTone / 2], tol), /is not two numbers over 0, the lesser first/)).toBe(true);
+    expect(has(toneFaults(bytes, roots, row, [rootTone / 2, rootTone], tol), /run from/)).toBe(true);
+    // and of a fallen head's file: the whole stone at one tone, and the stone without its row
+    const fallenBytes = read(lying[0]);
+    const brokenFallen = (change: (glb: Glb) => void): Uint8Array => { const g = readGlb(fallenBytes); const copy: Glb = { json: JSON.parse(JSON.stringify(g.json)) as Glb['json'], bin: new Uint8Array(g.bin) }; change(copy); return writeGlb(copy); };
+    expect(has(toneFaults(brokenFallen((g) => changeRows(g, primOf(g, fallenStone).attributes[row], () => [(fallenTone[0] + fallenTone[1]) / 2])), fallenStone, row, fallenTone, tol), /run from/)).toBe(true);
+    expect(has(toneFaults(brokenFallen((g) => { delete primOf(g, fallenStone).attributes[row]; }), fallenStone, row, fallenTone, tol), new RegExp(`has no ${row}`))).toBe(true);
   });
 
   it("leaves the sample head's eyes, nose and mouth free of every root save those the data lays across the face on purpose (take 24; the lead's word on run v75): the record of every tier says which lines lie over each of the three, and each comes from rootsNotHeldOff; told from a record that is silent, from one silent on one height, and from one with a root of the list roots over an eye", () => {

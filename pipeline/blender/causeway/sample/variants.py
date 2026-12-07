@@ -160,6 +160,8 @@ def variant(data, seed, name, place=None, roots=None):
         n["rootEase"]["v"] = list(v("variantRootEase"))
         n["rootThickFrom"]["v"] = list(v("variantRootThickFrom"))
         n["rootOpenLead"]["v"] = v("variantRootOpenLead")
+    if "variantRootSway" in n:  # and the swing round the head (take 37: the sample head's roots swing further, so that they cross)
+        n["rootSway"]["v"] = list(v("variantRootSway"))
     if "variantRootBridgeM" in n:  # and the width of the hollows they bridge
         n["rootBridgeM"]["v"] = v("variantRootBridgeM")
     if "variantRootFlare" in n:  # and the swelling toward the foot and the flattening on the stone (take 32: the sample head's roots stand rounder and thinner at the foot)
