@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:28 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:34 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:34 PM MT, Dec 6: the report for the limit of 10:55 PM MT is on the report branch; slip 206; a trial of the face's parting (trial 50, on the bake branch's tree, not laid) (the four have not run on this commit)
+
+- The report for the limit of 10:55 PM MT stands on `agent/creatures-report` at `03f9f983c99ceb0c278a314dd1bf3636db2c4f14`, pushed 10:29 PM MT (MEASURED by the push's own line): `report.md` and three pictures of the twenty-third take beside S08, unmarked (from the walker's eyes; from a scratch camera set back; the face).
+- SLIP 206, mine, said plainly: after a cut of my memory at about 10:29 PM MT I went on before the reread of my saved brief. Before it I copied the report and its three pictures into the report branch's tree, read the staged list, committed and pushed that report (the report branch alone), wrote two lines of my state, opened one picture I had seen before (the face beside S08, unmarked), read the heads of two scratch scripts, and started and polled trial 50 on the bake branch's tree (uncommitted there). No push to `agent/creatures`, no mail, no fetch, nothing that moves the performer's whole take. The reread was then done whole (the saved brief, its sum as the lead's note n2170 names it; every note from n2170 to the lead's correction of 10:12 PM MT, Dec 6; the peers' saved lines; my state). It is the two hundred and sixth slip of this kind; each was a step before the reread.
+- Trial 50, first try (STATED from my own eye on the unmarked pair beside S08's face; MEASURED where a number stands): the two jaws set apart so that they no longer run into one lump (`jaws.halfWide01` 0.16 where it was 0.255, `jaws.atWide01` 0.15 where it was 0.11; the file 9,506,548 bytes at the film tier, 2,578,784 at the thin one). Seen: two domed jaws with a parting between them, nearer S08 than the one wide lump of the twenty-third take. Still wrong in it: the parting opens to a gap at its top where the hall shows through (S08's jaws touch all the way up, the parting a dark groove); the fangs stand still further apart (S08's hang near the middle and curl in); pale hair tips line the parting where S08's is dark. Next: a second try with the jaws overlapping a little (a groove, no gap) and the fangs set inward; it is laid only if it reads nearer S08 than the twenty-third take.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 10:28 PM MT, Dec 6: my four on the tip with the spider's twenty-third take: one file ended with its browser, green when run again alone (`0fda28f8`) (the four have not run on this commit)
 
 - Neither green nor red by my four #26, run alone on `0fda28f8fe120112fdce4e233775cc2d1bdb8d6e`, 9:57:39 to 10:19:29 PM MT (MEASURED; logs kept aside):
