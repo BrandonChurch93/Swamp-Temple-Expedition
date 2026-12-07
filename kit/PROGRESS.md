@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
 - Open step: since about 3:20 PM MT, Dec 6, no command starts on the lead's machine, cause UNKNOWN; files read and edit. Each turn: one try, then the desktop's terminal. The edits since then are uncommitted.
-- Open step: batch 55 (`129f7d09`): build, tsc pass; 4 tests fail in two page files; both run alone on the trial since 3:01 PM MT, Dec 6; then the merge with addendum 016's edits, or a note.
+- Open step: batch 55 (`129f7d09`): run alone on the trial, one page test still fails in each of two files (core: a look of a part; hands: taken and put away on the emulator); a note went to hands and engine; not merged.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2527,6 +2527,9 @@ none
 - Dec 6, 2026, 5:08 PM MT: compaction, the three-hundred-and-ninetieth. The check of the approved pictures passed, 26 of 26. The command line answers again since 5:06 PM MT; the cause of its silence from 3:20 PM is UNKNOWN.
 - Dec 6, 2026, 5:08 PM MT: Said late: the cut read at 4:08 PM MT has no line of its own, so the count runs one more behind.
 - Dec 6, 2026, 5:08 PM MT: The status went out about 4:10 PM MT, its turn's last message, five files attached 3:58 PM; whether the 4:08 PM reading still stood whole before it cannot be shown now.
+- Dec 6, 2026, 5:12 PM MT: Batch 55's two page files ended 3:52 and 4:01 PM on the trial, each alone: one test still fails in each, two of the four came of load; not merged; a note to hands and engine.
+- Dec 6, 2026, 5:12 PM MT: Those two runs (51 and 9 minutes) are the likely cause of the silent command line from 3:20 PM; not proven. No heavy test runs on the lead's machine beside other work again.
+- Dec 6, 2026, 5:12 PM MT: Status prepared, to go out as this turn's last message: clock ticked 5:07 PM, 24.9 of 36.0; same first line; the four frames of 2:40 to 3:00 PM and preview 04 again, no newer one opened.
 
 ## From planning (Dec 1, 2026)
 
