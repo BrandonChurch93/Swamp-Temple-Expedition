@@ -1,9 +1,13 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:42 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:59 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:59 AM MT, Dec 7: the second scratch trial's still is being drawn (the four have not run on this commit)
+
+- Nothing new is laid. The still of the second scratch trial of the spider's bend (the inner raised pair as an arch beside the head) has been drawing since 11:42 AM MT, alone on the machine. Before it the free space stood at 1,779 MB, under 2 GB: I cleared one build of the page that a test writes and makes again (317 MB under `out/work/`), free then 2,096 MB (MEASURED).
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 11:42 AM MT, Dec 7: the first still of the bend seen beside S08; a second scratch trial for the inner pair (the four have not run on this commit)
 
 - Scratch alone, nothing of it committed or pushed. The still of the first trial (tick 520 of the hall's test fight, film tier, a scratch camera set back, and from his eyes) lies beside S08, unmarked, on my machine. SEEN by me: the first raised pair now rises as two slanted legs with a knee and a hooked tip, where it went out and then straight up; the hind body hangs as a round ball low at the middle. Still wrong, plainly: (1) the inner raised pair hangs down beside the body as two thick dark masses and reads as standing legs, where S08's rise to a knee over the head and come back down to tips by the mouth; (2) the standing legs are columns close under the body, where S08's stand wide with knees at the back's height; (3) the hind body is a small separate ball, where S08's is as wide as the fore body; and every leg is a thicker tube than S08's.
