@@ -135,8 +135,8 @@ export interface LookNumbers {
     coatByName: Record<string, { sheen: number; soft01: number }>;
     /** `coatMirrorByName`: how much of the mirrored light of a surface is left where its coat of hair stands whole, by the surface's name: `mirror01`, 1 for all of it and 0 for none; a surface without a row keeps all of it, and a row wants a coat of that name (`coatByName`). */
     coatMirrorByName: Record<string, { mirror01: number }>;
-    /** `rimConeByName`: the share of a surface's rim that the light of an inside opening's cone gives where the cone stands behind the shape, by the surface's name: `cone01`, 0 to 1 of what the sun's own light would give; a surface without a row takes its rim from the sun alone, and a row wants a surface with a rim (`rim01` over 0). */
-    rimConeByName: Record<string, { cone01: number }>;
+    /** `rimConeByName`: the share of a surface's rim that the light of an inside opening's cone gives where the cone stands behind the shape, by the surface's name: `cone01`, 0 to 1 of what the sun's own light would give; a surface without a row takes its rim from the sun alone, and a row wants a surface with a rim (`rim01` over 0). `coated01`: the share of that rim left on skin under a coat at its full length, 0 to 1 (1: the skin takes it whole, as a surface with no coat does). */
+    rimConeByName: Record<string, { cone01: number; coated01: number }>;
     /** `wearByUnit`: the surface that the built models of one unit wear in place of the one their files name, by the unit's name in the config and then by the name the file gives: `wears`, the name of the surface worn. It is for a place whose own bark or stone has a row here while the maker's files still name the shared one. A unit without a row, and a name without one in the unit's row, wear what the file names; the maker's sheets are still found by the file's own name. */
     wearByUnit: Record<string, Record<string, string>>;
     /** `coursesByName`: the courses of a wall of blocks, by the surface's name: `courseM`, the height of a course; `blockM`, the length of a block along it; `jointM`, how far the dark of a joint reaches from its middle; `jointMoss`, what a joint adds to the moss's field. A surface without a row has no courses. The joints are laid by the place in the world alone, never by the turning normal, so that carved stone wears them without a swirl. */
@@ -427,10 +427,12 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!byName.names().includes(name)) throw new Error(`\`surfaces.rimConeByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
     if (!(byName.child(name).number('rim01') > 0)) throw new Error(`\`surfaces.rimConeByName\` of the look file names "${name}", and that surface has no rim (\`rim01\` 0): a cone can add nothing to it.`);
   }
-  const rimConeRow = (r: Reader): { cone01: number } => {
+  const rimConeRow = (r: Reader): { cone01: number; coated01: number } => {
     const cone01 = r.number('cone01');
     if (!(cone01 >= 0) || !(cone01 <= 1)) throw new Error('`cone01` of the look file (surfaces.rimConeByName) is not a share from 0 to 1.');
-    return { cone01 };
+    const coated01 = r.number('coated01');
+    if (!(coated01 >= 0) || !(coated01 <= 1)) throw new Error('`coated01` of the look file (surfaces.rimConeByName) is not a share from 0 to 1.');
+    return { cone01, coated01 };
   };
   const wears = surfaces.child('wearByUnit');
   const wearRow = (unit: string): Record<string, string> => {
