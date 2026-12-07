@@ -676,8 +676,8 @@
    "note": "Starting number. How far out of the skin a root's middle sits, as a part of its radius."
   },
   "rootLump": {
-   "v": 0.1,
-   "note": "Starting number. How much a root's thickness swells and thins along it, as a part of its radius (eased along the root). Since v72 0.1: the sheet's roots keep their width along their length; at 0.35 they read as knuckled fingers from the candidate camera (before: 0.35)."
+   "v": 0.18,
+   "note": "Starting number. How much a root's thickness swells and thins along it, as a part of its radius (eased along the root). Since v72 0.1: the sheet's roots keep their width along their length; at 0.35 they read as knuckled fingers from the candidate camera (before: 0.35). Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n3044 on the gate's roots, which read as pale smooth tubes, as these did): STATED by eye from two scratch bakes at the tier preview, laid nowhere, each drawn once by the page from the camera of S04 and held beside that picture, unmarked: with the numbers before, the near left head's roots hung as smooth pale tape; the picture's are ropes of wood, a few thick strands twisted round each other with dark furrows between. 0.18: a root swells and thins a little more along its length, as wood does, well under the 0.35 at which the lead's word on run v72 had knuckled fingers (before: 0.1). 0.1 and one bake of each head take it back."
   },
   "rootMoss": {
    "v": 0.15,
@@ -760,8 +760,8 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The height at which the eye's hollow has run out into the cheek."
   },
   "socketDepthM": {
-   "v": 0.27,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the eye deeper under the brow (before: 0.17). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.195)."
+   "v": 0.33,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the eye deeper under the brow (before: 0.17). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.195). Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): STATED by eye from a scratch bake at the tier preview, laid nowhere, drawn once by the page from the camera of S04 and held beside that picture and beside the sheet T-G, unmarked: from that camera the near left head's eye read as a shallow slit between two thin lines, where the picture's and the sheet's eye is a large open almond, a full ball between heavy lids, deep under the brow. The hollow deeper under the brow's edge (before: 0.27). The fallen heads keep their own (`fallenCarve`)."
   },
   "socketInnerSlope": {
    "v": 1.2,
@@ -784,18 +784,12 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The eye's middle, metres from the middle of the face."
   },
   "lidOuterM": {
-   "v": [
-    0.245,
-    0.12
-   ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the lids: half across, half tall. Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [0.285, 0.115])."
+   "v": [0.26, 0.14],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the lids: half across, half tall. Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [0.285, 0.115]). Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): STATED by eye from a scratch bake at the tier preview, laid nowhere, drawn once by the page from the camera of S04 and held beside that picture and beside the sheet T-G, unmarked: from that camera the near left head's eye read as a shallow slit between two thin lines, where the picture's and the sheet's eye is a large open almond, a full ball between heavy lids, deep under the brow. The almond of the lids larger, taller above all (before: [0.245, 0.12]). The fallen heads keep their own (`fallenCarve`)."
   },
   "lidInnerM": {
-   "v": [
-    0.19,
-    0.05
-   ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the blank ball inside the lids. Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [0.235, 0.08]). Since v92 for the eye (the lead's note n2440, point 4: the fault that stands largest from the ruled close place, named in my mail of 10:28 AM MT, Dec 4, 2026: the eye read as a raised ring laid on the stone, its ball sunk in a moat behind a high narrow rim), STATED by eye from the eye of T-G and of S04 held beside working looks of the stone from the ruled close place, unmarked: there the eye is one swollen almond, a full ball between two soft low lids, the upper one heavier (before: [0.2, 0.085])."
+   "v": [0.2, 0.075],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The almond of the blank ball inside the lids. Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [0.235, 0.08]). Since v92 for the eye (the lead's note n2440, point 4: the fault that stands largest from the ruled close place, named in my mail of 10:28 AM MT, Dec 4, 2026: the eye read as a raised ring laid on the stone, its ball sunk in a moat behind a high narrow rim), STATED by eye from the eye of T-G and of S04 held beside working looks of the stone from the ruled close place, unmarked: there the eye is one swollen almond, a full ball between two soft low lids, the upper one heavier (before: [0.2, 0.085]). Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): STATED by eye from a scratch bake at the tier preview, laid nowhere, drawn once by the page from the camera of S04 and held beside that picture and beside the sheet T-G, unmarked: from that camera the near left head's eye read as a shallow slit between two thin lines, where the picture's and the sheet's eye is a large open almond, a full ball between heavy lids, deep under the brow. The ball taller between the lids, so that the eye reads as open; under the 0.085 of before v92, at which the ball lay sunk behind a high narrow rim: here the ball stays full between the lids, as v92 made it (before: [0.19, 0.05]). The fallen heads keep their own (`fallenCarve`)."
   },
   "lidBandM": {
    "v": -0.125,
@@ -1187,13 +1181,8 @@
    "note": "Starting number. How full the lid's fold is across its width (below 1 fuller)."
   },
   "eyeCornerPit": {
-   "v": [
-    0.9,
-    0.06,
-    0.0,
-    0.05
-   ],
-   "note": "Starting number. The deep inner corner of the eye: where it lies across the lid's half width (share), its radius in metres, its height over the eye's line in metres, its depth in metres. Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: [0.9, 0.06, 0.0, 0.03])."
+   "v": [0.9, 0.06, 0.0, 0.07],
+   "note": "Starting number. The deep inner corner of the eye: where it lies across the lid's half width (share), its radius in metres, its height over the eye's line in metres, its depth in metres. Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: [0.9, 0.06, 0.0, 0.03]). Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): STATED by eye from a scratch bake at the tier preview, laid nowhere, drawn once by the page from the camera of S04 and held beside that picture and beside the sheet T-G, unmarked: from that camera the near left head's eye read as a shallow slit between two thin lines, where the picture's and the sheet's eye is a large open almond, a full ball between heavy lids, deep under the brow. The inner corner deeper (before: [0.9, 0.06, 0.0, 0.05]). The fallen heads keep their own (`fallenCarve`)."
   },
   "eyeSinkM": {
    "v": 0.0,
@@ -1204,8 +1193,8 @@
    "note": "Starting number. The cut line in which the lids meet across the ball: how deep, how wide, and how far it bows down toward its two ends, in metres (a depth of 0: no line). Since the fallen heads' take 13 (the lead's note n3030 of Dec 5, 2026, point 3: heavier lids, a deeper inner corner and a brow that overhangs, so that form alone throws the socket's shadow; reshape the eye). The standing heads keep the number that changes nothing; a fallen head takes its own from fallenCarve."
   },
   "lidLine": {
-   "v": [0.0, 0.02],
-   "note": "Starting number. The cut line round the lids, where they meet the hollow: how deep and how wide, in metres (a depth of 0: no line). Since the fallen heads' take 13 (the lead's note n3030 of Dec 5, 2026, point 3: heavier lids, a deeper inner corner and a brow that overhangs, so that form alone throws the socket's shadow; reshape the eye). The standing heads keep the number that changes nothing; a fallen head takes its own from fallenCarve."
+   "v": [0.018, 0.025],
+   "note": "Starting number. The cut line round the lids, where they meet the hollow: how deep and how wide, in metres (a depth of 0: no line). Since the fallen heads' take 13 (the lead's note n3030 of Dec 5, 2026, point 3: heavier lids, a deeper inner corner and a brow that overhangs, so that form alone throws the socket's shadow; reshape the eye). The standing heads keep the number that changes nothing; a fallen head takes its own from fallenCarve. Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): STATED by eye from a scratch bake at the tier preview, laid nowhere, drawn once by the page from the camera of S04 and held beside that picture and beside the sheet T-G, unmarked: from that camera the near left head's eye read as a shallow slit between two thin lines, where the picture's and the sheet's eye is a large open almond, a full ball between heavy lids, deep under the brow. A cut line round the lids on the standing heads too, 0.018 m deep and 0.025 m wide, so that the lids part from the socket by a line of shade (before: [0.0, 0.02], no line). The fallen heads keep their own (`fallenCarve`)."
   },
   "cheekFold": {
    "v": [0.035, 0.07, 0.05, -0.03, 0.04, 0.14],
@@ -1510,14 +1499,8 @@
    "note": "Starting number. How far the trunk and the roots may reach past the layout box of the head: sideways (the plinth and rootRunOutM past it), below its foot (the plinth and the dive into the platform) and over its top (the trunk), in metres. The manager ruled on Dec 3 that they may pass the box so long as the path of the walker stays clear; the test beside the code of the scene checks both."
   },
   "bark": {
-   "v": [
-    30,
-    14,
-    0.011,
-    150,
-    0.002
-   ],
-   "note": "Starting number, STATED from the sheet (bark, not hose). The bark of the roots, baked into their normal map: fibres a metre across a root, how many times longer than wide they run with an upright root, the depth of the furrows between them in metres, the grain a metre, and its depth in metres. Deeper since v70 (before: 0.008 and 0.0015): in the page the roots read smooth."
+   "v": [18, 14, 0.02, 150, 0.003],
+   "note": "Starting number, STATED from the sheet (bark, not hose). The bark of the roots, baked into their normal map: fibres a metre across a root, how many times longer than wide they run with an upright root, the depth of the furrows between them in metres, the grain a metre, and its depth in metres. Deeper since v70 (before: 0.008 and 0.0015): in the page the roots read smooth. Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n3044 on the gate's roots, which read as pale smooth tubes, as these did): STATED by eye from two scratch bakes at the tier preview, laid nowhere, each drawn once by the page from the camera of S04 and held beside that picture, unmarked: with the numbers before, the near left head's roots hung as smooth pale tape; the picture's are ropes of wood, a few thick strands twisted round each other with dark furrows between. Wider and deeper furrows and a deeper grain (before: [30, 14, 0.011, 150, 0.002]). The numbers before and one bake of each head take it back."
   },
   "rootBakeCageM": {
    "v": 0.012,
@@ -1637,13 +1620,8 @@
    "note": "Starting number, STATED from the sheet (the tree stands on the crown on its roots, no smooth cone). Over each root the trunk stands out as a buttress that runs down into that root: how far in metres (for the thickest root; thinner ones by their share), over what height that dies away in metres, and its half width round the trunk in degrees."
   },
   "rootRidges": {
-   "v": [
-    0.04,
-    0.2,
-    3,
-    0.25
-   ],
-   "note": "Starting number, STATED from the sheet (a root is ridged along its length like a rope of wood, no hose). The long ridges of a root: how far apart round it in metres, their height as a share of its radius, the fewest round one root (a count), and their twist in turns a metre."
+   "v": [0.08, 0.45, 3, 0.9],
+   "note": "Starting number, STATED from the sheet (a root is ridged along its length like a rope of wood, no hose). The long ridges of a root: how far apart round it in metres, their height as a share of its radius, the fewest round one root (a count), and their twist in turns a metre. Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n3044 on the gate's roots, which read as pale smooth tubes, as these did): STATED by eye from two scratch bakes at the tier preview, laid nowhere, each drawn once by the page from the camera of S04 and held beside that picture, unmarked: with the numbers before, the near left head's roots hung as smooth pale tape; the picture's are ropes of wood, a few thick strands twisted round each other with dark furrows between. Fewer and taller ridges, twisted more: about 0.08 m apart round a root, 0.45 of its radius high, 0.9 turns a metre (before: [0.04, 0.2, 3, 0.25]). The numbers before and one bake of each head take it back."
   },
   "meshNoAreaM": {
    "v": 1e-05,

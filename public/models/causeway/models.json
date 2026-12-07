@@ -8,7 +8,7 @@
     "height": "head-wrapped-in-roots.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 491406
+     "height": 494420
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -18,7 +18,7 @@
     "height": "head-wrapped-in-roots.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1426436
+     "height": 1427902
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -28,7 +28,7 @@
     "height": "head-wrapped-in-roots.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1378965
+     "height": 1375006
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -38,7 +38,7 @@
     "height": "far-left-head-wrapped-in-roots.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1405014
+     "height": 1411172
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -48,7 +48,7 @@
     "height": "far-left-head-wrapped-in-roots.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 491448
+     "height": 491022
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -58,7 +58,7 @@
     "height": "far-right-head-plain-brow-band.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1405540
+     "height": 1413894
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -68,7 +68,7 @@
     "height": "far-right-head-plain-brow-band.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 487945
+     "height": 490644
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -78,7 +78,7 @@
     "height": "near-right-head-flat-disc-and-fringe.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1253916
+     "height": 1256866
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -88,7 +88,7 @@
     "height": "near-right-head-flat-disc-and-fringe.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1385370
+     "height": 1386655
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -98,7 +98,7 @@
     "height": "near-right-head-flat-disc-and-fringe.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 475449
+     "height": 476507
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -599,8 +599,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 1821452,
-   "sha256": "5cc65e373b37524b484e248796ab84d5838d11da662b9af1fed84b4f8223e770",
+   "bytes": 1918096,
+   "sha256": "8ecddd102644a400a651a8e6289a93701ec69d9c6e4c73cba6a3c4c543af66df",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -611,8 +611,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 8295,
-     "points": 3971
+     "triangles": 8190,
+     "points": 3940
     },
     {
      "material": "fern",
@@ -627,8 +627,8 @@
      0.923
     ],
     [
-     0.897,
-     -0.1825,
+     0.8981,
+     -0.1829,
      1.378
     ]
    ],
@@ -648,6 +648,28 @@
    ],
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
    "blender": "4.5.17 LTS",
+   "eye": {
+    "socketDepthM": 0.33,
+    "lidOuterM": [
+     0.26,
+     0.14
+    ],
+    "lidInnerM": [
+     0.2,
+     0.075
+    ],
+    "lidLine": [
+     0.018,
+     0.025
+    ],
+    "cornerPit": [
+     0.9,
+     0.06,
+     0.0,
+     0.07
+    ],
+    "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+   },
    "roots": {
     "lines": 35,
     "ease": [
@@ -670,6 +692,20 @@
      0.85,
      1.1
     ],
+    "ridges": [
+     0.08,
+     0.45,
+     3,
+     0.9
+    ],
+    "lump": 0.18,
+    "bark": [
+     18,
+     14,
+     0.02,
+     150,
+     0.003
+    ],
     "over": {
      "eyeZ": [
       {
@@ -687,14 +723,14 @@
       }
      ]
     },
-    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
    },
    "heightSheet": {
     "file": "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
     "sizePx": 1024,
-    "bytes": 491406,
-    "sha256": "70262e34df3bd49c98cd27b542d9ccffa90e2d687651c482b2f4500a7a20f58d",
+    "bytes": 494420,
+    "sha256": "17e6d638f0fb80bcfe9ee34cb171157a89b2e4155c50a0dc6f3e576fe2a3f6ed",
     "depthM": 0.03,
     "pitShadeUnder": 0.0
    }
@@ -702,8 +738,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5064212,
-   "sha256": "2ca1557b5775943098a24eac594a239ec38ac282b7aaf0f4232f6e1418ab0849",
+   "bytes": 5327620,
+   "sha256": "25b2acb557ea23a06062add6c20b8e7dbc592b405e6a91479f3785fac97a5c28",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -714,8 +750,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 25733,
-     "points": 12690
+     "triangles": 25628,
+     "points": 12659
     },
     {
      "material": "fern",
@@ -730,7 +766,7 @@
      0.923
     ],
     [
-     0.898,
+     0.8981,
      -0.1829,
      1.378
     ]
@@ -751,6 +787,28 @@
    ],
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
    "blender": "4.5.17 LTS",
+   "eye": {
+    "socketDepthM": 0.33,
+    "lidOuterM": [
+     0.26,
+     0.14
+    ],
+    "lidInnerM": [
+     0.2,
+     0.075
+    ],
+    "lidLine": [
+     0.018,
+     0.025
+    ],
+    "cornerPit": [
+     0.9,
+     0.06,
+     0.0,
+     0.07
+    ],
+    "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+   },
    "roots": {
     "lines": 35,
     "ease": [
@@ -773,6 +831,20 @@
      0.85,
      1.1
     ],
+    "ridges": [
+     0.08,
+     0.45,
+     3,
+     0.9
+    ],
+    "lump": 0.18,
+    "bark": [
+     18,
+     14,
+     0.02,
+     150,
+     0.003
+    ],
     "over": {
      "eyeZ": [
       {
@@ -790,14 +862,14 @@
       }
      ]
     },
-    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
    },
    "heightSheet": {
     "file": "public/models/causeway/head-wrapped-in-roots.preview.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
     "sizePx": 2048,
-    "bytes": 1426436,
-    "sha256": "4482474df62520042a1cdaefb831ceb4734b888d618b0b4e268fd596337718a7",
+    "bytes": 1427902,
+    "sha256": "cd1fc52d1e12bca7de13e9731aab76b719db2633cb08e19fc5df04dc91c30bfd",
     "depthM": 0.03,
     "pitShadeUnder": 0.0
    }
@@ -805,20 +877,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9117804,
-   "sha256": "508b7de8b877ac71aeaf08cbe53b835ffb1b1f204fae2ca163cdd1c88f8d5459",
+   "bytes": 9340644,
+   "sha256": "6079037b7b5978352094b62f1f850bf31f1099c44ede1fdca3771d4749138cc2",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 103400,
-     "points": 51700
+     "triangles": 103108,
+     "points": 51554
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 65855,
-     "points": 32751
+     "triangles": 65750,
+     "points": 32720
     },
     {
      "material": "fern",
@@ -854,6 +926,28 @@
    ],
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
    "blender": "4.5.17 LTS",
+   "eye": {
+    "socketDepthM": 0.33,
+    "lidOuterM": [
+     0.26,
+     0.14
+    ],
+    "lidInnerM": [
+     0.2,
+     0.075
+    ],
+    "lidLine": [
+     0.018,
+     0.025
+    ],
+    "cornerPit": [
+     0.9,
+     0.06,
+     0.0,
+     0.07
+    ],
+    "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+   },
    "roots": {
     "lines": 35,
     "ease": [
@@ -876,6 +970,20 @@
      0.85,
      1.1
     ],
+    "ridges": [
+     0.08,
+     0.45,
+     3,
+     0.9
+    ],
+    "lump": 0.18,
+    "bark": [
+     18,
+     14,
+     0.02,
+     150,
+     0.003
+    ],
     "over": {
      "eyeZ": [
       {
@@ -893,7 +1001,7 @@
       }
      ]
     },
-    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+    "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
    },
    "unseen": {
     "note": "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched. An unseen triangle that shares a point with a seen one (the ring) stays as it is; thinnedFrom counts the triangles inside the ring that hold a point that may move.",
@@ -901,12 +1009,12 @@
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 105799,
-    "unseen": 9860,
-    "thinnedFrom": 3410,
-    "gone": 2399,
-    "turns": 1,
-    "ringKept": 5927,
-    "nearestEyePlaceM": 0.477,
+    "unseen": 10875,
+    "thinnedFrom": 3845,
+    "gone": 2691,
+    "turns": 2,
+    "ringKept": 6234,
+    "nearestEyePlaceM": 0.47,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,
     "cameIntoSight": 0
@@ -915,8 +1023,8 @@
     "file": "public/models/causeway/head-wrapped-in-roots.stone-height.png",
     "material": "causeway-head-stone-pitted-with-lichen",
     "sizePx": 2048,
-    "bytes": 1378965,
-    "sha256": "706e94a565a074ce4493421bcca6167d6001ca2bbe651fa78782fc9de68bc1e5",
+    "bytes": 1375006,
+    "sha256": "fbcf4a338419d702dac4bd94365f4c16e518a4bc1f475120fb8cc108b2d0c0cd",
     "depthM": 0.03,
     "pitShadeUnder": 0.0
    }
@@ -928,8 +1036,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
-     "bytes": 1863556,
-     "sha256": "c7850ba22d9194681cdc7477b2aba2b8c60e668e221bd7c179dd5b5ee5b64183",
+     "bytes": 1933904,
+     "sha256": "cc0a79250746d867775653cbff4683e49879c882a15e2451beabe8be63e5a348",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -940,8 +1048,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8408,
-       "points": 3935
+       "triangles": 8143,
+       "points": 3907
       },
       {
        "material": "fern",
@@ -956,7 +1064,7 @@
        0.8875
       ],
       [
-       0.8859,
+       0.8858,
        -0.1784,
        1.325
       ]
@@ -1002,6 +1110,28 @@
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
      },
+     "eye": {
+      "socketDepthM": 0.33,
+      "lidOuterM": [
+       0.26,
+       0.14
+      ],
+      "lidInnerM": [
+       0.2,
+       0.075
+      ],
+      "lidLine": [
+       0.018,
+       0.025
+      ],
+      "cornerPit": [
+       0.9,
+       0.06,
+       0.0,
+       0.07
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "roots": {
       "lines": 37,
       "ease": [
@@ -1024,40 +1154,54 @@
        0.65,
        1.25
       ],
+      "ridges": [
+       0.08,
+       0.45,
+       3,
+       0.9
+      ],
+      "lump": 0.18,
+      "bark": [
+       18,
+       14,
+       0.02,
+       150,
+       0.003
+      ],
       "over": {
        "eyeZ": [
         {
          "line": "0/3",
          "list": "roots",
-         "at": -0.65
+         "at": -0.644
         },
         {
          "line": "0/16",
          "list": "roots",
-         "at": -0.705
+         "at": -0.704
         },
         {
          "line": "1/2",
          "list": "rootsNotHeldOff",
-         "at": -0.67
+         "at": -0.669
         },
         {
          "line": "1/4",
          "list": "rootsNotHeldOff",
-         "at": -0.282
+         "at": -0.278
         }
        ],
        "noseBaseZ": [],
        "mouthZ": []
       },
-      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 491448,
-      "sha256": "14e463d36025060ea3560ea54b4eae4f8c92485179d15f0f703407aada714dbf",
+      "bytes": 491022,
+      "sha256": "8c05b3e13508dbba9fc629fb1108c0ccba4b46575c85209a25e5030c96b30c9c",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1065,8 +1209,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5180480,
-     "sha256": "cad72e40c0dca3809cb91980cb9f7f67f145b633c95d043e290af5e8c09920ed",
+     "bytes": 5298228,
+     "sha256": "43593dafeb7693b8d851a21253b51b7e1b739dffaef6203d9a03e34a63f4d350",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1077,8 +1221,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25848,
-       "points": 12654
+       "triangles": 25581,
+       "points": 12626
       },
       {
        "material": "fern",
@@ -1093,8 +1237,8 @@
        0.8875
       ],
       [
-       0.8864,
-       -0.1786,
+       0.8865,
+       -0.1787,
        1.325
       ]
      ],
@@ -1139,6 +1283,28 @@
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
      },
+     "eye": {
+      "socketDepthM": 0.33,
+      "lidOuterM": [
+       0.26,
+       0.14
+      ],
+      "lidInnerM": [
+       0.2,
+       0.075
+      ],
+      "lidLine": [
+       0.018,
+       0.025
+      ],
+      "cornerPit": [
+       0.9,
+       0.06,
+       0.0,
+       0.07
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "roots": {
       "lines": 37,
       "ease": [
@@ -1161,40 +1327,54 @@
        0.65,
        1.25
       ],
+      "ridges": [
+       0.08,
+       0.45,
+       3,
+       0.9
+      ],
+      "lump": 0.18,
+      "bark": [
+       18,
+       14,
+       0.02,
+       150,
+       0.003
+      ],
       "over": {
        "eyeZ": [
         {
          "line": "0/3",
          "list": "roots",
-         "at": -0.65
+         "at": -0.644
         },
         {
          "line": "0/16",
          "list": "roots",
-         "at": -0.705
+         "at": -0.704
         },
         {
          "line": "1/2",
          "list": "rootsNotHeldOff",
-         "at": -0.67
+         "at": -0.669
         },
         {
          "line": "1/4",
          "list": "rootsNotHeldOff",
-         "at": -0.282
+         "at": -0.278
         }
        ],
        "noseBaseZ": [],
        "mouthZ": []
       },
-      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1405014,
-      "sha256": "09350c854b3ff029dad35ee6e090315fd7f5e30be5de2b4e473549f771b91abe",
+      "bytes": 1411172,
+      "sha256": "55cf7f7f3a595d6855e2f7af94dac697fddc9a6a9b502112396e64e691c43d42",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1202,8 +1382,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5180480,
-     "sha256": "cad72e40c0dca3809cb91980cb9f7f67f145b633c95d043e290af5e8c09920ed",
+     "bytes": 5298228,
+     "sha256": "43593dafeb7693b8d851a21253b51b7e1b739dffaef6203d9a03e34a63f4d350",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1214,8 +1394,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25848,
-       "points": 12654
+       "triangles": 25581,
+       "points": 12626
       },
       {
        "material": "fern",
@@ -1230,8 +1410,8 @@
        0.8875
       ],
       [
-       0.8864,
-       -0.1786,
+       0.8865,
+       -0.1787,
        1.325
       ]
      ],
@@ -1276,6 +1456,28 @@
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
      },
+     "eye": {
+      "socketDepthM": 0.33,
+      "lidOuterM": [
+       0.26,
+       0.14
+      ],
+      "lidInnerM": [
+       0.2,
+       0.075
+      ],
+      "lidLine": [
+       0.018,
+       0.025
+      ],
+      "cornerPit": [
+       0.9,
+       0.06,
+       0.0,
+       0.07
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "roots": {
       "lines": 37,
       "ease": [
@@ -1298,40 +1500,54 @@
        0.65,
        1.25
       ],
+      "ridges": [
+       0.08,
+       0.45,
+       3,
+       0.9
+      ],
+      "lump": 0.18,
+      "bark": [
+       18,
+       14,
+       0.02,
+       150,
+       0.003
+      ],
       "over": {
        "eyeZ": [
         {
          "line": "0/3",
          "list": "roots",
-         "at": -0.65
+         "at": -0.644
         },
         {
          "line": "0/16",
          "list": "roots",
-         "at": -0.705
+         "at": -0.704
         },
         {
          "line": "1/2",
          "list": "rootsNotHeldOff",
-         "at": -0.67
+         "at": -0.669
         },
         {
          "line": "1/4",
          "list": "rootsNotHeldOff",
-         "at": -0.282
+         "at": -0.278
         }
        ],
        "noseBaseZ": [],
        "mouthZ": []
       },
-      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1405014,
-      "sha256": "09350c854b3ff029dad35ee6e090315fd7f5e30be5de2b4e473549f771b91abe",
+      "bytes": 1411172,
+      "sha256": "55cf7f7f3a595d6855e2f7af94dac697fddc9a6a9b502112396e64e691c43d42",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1343,8 +1559,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-right-head-plain-brow-band.rough.glb",
-     "bytes": 762416,
-     "sha256": "1d0453fd03cd76c2b0a08fa1054727bdefe47d6a06a432c668676694c2538820",
+     "bytes": 761912,
+     "sha256": "99ae33668779801bf30a04c3fbf4bed4654163342abd06200bc7c9423cbe0b38",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1426,12 +1642,34 @@
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
      },
+     "eye": {
+      "socketDepthM": 0.33,
+      "lidOuterM": [
+       0.26,
+       0.14
+      ],
+      "lidInnerM": [
+       0.2,
+       0.075
+      ],
+      "lidLine": [
+       0.018,
+       0.025
+      ],
+      "cornerPit": [
+       0.9,
+       0.06,
+       0.0,
+       0.07
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "heightSheet": {
       "file": "public/models/causeway/far-right-head-plain-brow-band.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 487945,
-      "sha256": "07a3bbe092a808ab72aea185542bf351f397b9c7575aebce093f31d7a9dbe23c",
+      "bytes": 490644,
+      "sha256": "66e7d3738b83be031ba59c19aab3951c6f0bb835fe073f1239b469db420b0725",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1439,8 +1677,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 2326204,
-     "sha256": "42f0f0d9ddba31d19839527bf4c206afb6e1bd5ffce117ee965ccb4210647013",
+     "bytes": 2334548,
+     "sha256": "a5ce2bd817b5daa716cd819a8b63e65fec510bad716aeb1b01e0fac623054e8f",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1522,12 +1760,34 @@
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
      },
+     "eye": {
+      "socketDepthM": 0.33,
+      "lidOuterM": [
+       0.26,
+       0.14
+      ],
+      "lidInnerM": [
+       0.2,
+       0.075
+      ],
+      "lidLine": [
+       0.018,
+       0.025
+      ],
+      "cornerPit": [
+       0.9,
+       0.06,
+       0.0,
+       0.07
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "heightSheet": {
       "file": "public/models/causeway/far-right-head-plain-brow-band.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1405540,
-      "sha256": "eb181f96e7e0550c34011926ccd4d629b6b09095ac4f3d85ed5575768fc0e6af",
+      "bytes": 1413894,
+      "sha256": "2e7cbe250a188bfcfe98ae700e23a9c047adc7a9c12eccd22dc19cc4c4370a6a",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1535,8 +1795,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 2326204,
-     "sha256": "42f0f0d9ddba31d19839527bf4c206afb6e1bd5ffce117ee965ccb4210647013",
+     "bytes": 2334548,
+     "sha256": "a5ce2bd817b5daa716cd819a8b63e65fec510bad716aeb1b01e0fac623054e8f",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1618,12 +1878,34 @@
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
      },
+     "eye": {
+      "socketDepthM": 0.33,
+      "lidOuterM": [
+       0.26,
+       0.14
+      ],
+      "lidInnerM": [
+       0.2,
+       0.075
+      ],
+      "lidLine": [
+       0.018,
+       0.025
+      ],
+      "cornerPit": [
+       0.9,
+       0.06,
+       0.0,
+       0.07
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "heightSheet": {
       "file": "public/models/causeway/far-right-head-plain-brow-band.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1405540,
-      "sha256": "eb181f96e7e0550c34011926ccd4d629b6b09095ac4f3d85ed5575768fc0e6af",
+      "bytes": 1413894,
+      "sha256": "2e7cbe250a188bfcfe98ae700e23a9c047adc7a9c12eccd22dc19cc4c4370a6a",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1635,20 +1917,20 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
-     "bytes": 1598544,
-     "sha256": "499a1f2e94810013487d2191d963936cb3722c4a1cef86418506aa9ea83afdb6",
+     "bytes": 1671908,
+     "sha256": "e4955e9c35608d918d2e1c110c130a58c47f3e4d20b5db654e7f384e595f09b3",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 10726,
-       "points": 5329
+       "points": 5331
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8433,
-       "points": 4209
+       "triangles": 8427,
+       "points": 4234
       },
       {
        "material": "fern",
@@ -1663,8 +1945,8 @@
        0.923
       ],
       [
-       0.8917,
-       -0.1806,
+       0.8944,
+       -0.1815,
        1.378
       ]
      ],
@@ -1765,6 +2047,28 @@
       "keptTriangles": 90000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
      },
+     "eye": {
+      "socketDepthM": 0.33,
+      "lidOuterM": [
+       0.26,
+       0.14
+      ],
+      "lidInnerM": [
+       0.2,
+       0.075
+      ],
+      "lidLine": [
+       0.018,
+       0.025
+      ],
+      "cornerPit": [
+       0.9,
+       0.06,
+       0.0,
+       0.07
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "roots": {
       "lines": 4,
       "ease": [
@@ -1779,19 +2083,41 @@
       "openLead": 0.0,
       "bridgeM": 0.07,
       "hollowReachM": 0.035,
+      "flare": [
+       0.3,
+       0.5
+      ],
+      "flat": [
+       0.65,
+       1.25
+      ],
+      "ridges": [
+       0.08,
+       0.45,
+       3,
+       0.9
+      ],
+      "lump": 0.18,
+      "bark": [
+       18,
+       14,
+       0.02,
+       150,
+       0.003
+      ],
       "over": {
        "eyeZ": [],
        "noseBaseZ": [],
        "mouthZ": []
       },
-      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 475449,
-      "sha256": "d8289f7efd8cf481e583bc2073d761e4fcc2a36e36f83dc38d2e8d804f0f0797",
+      "bytes": 476507,
+      "sha256": "74b282515781000c42199a7ad05abf754e5926921fd330c41d7947cb23ef6795",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1799,20 +2125,20 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
-     "bytes": 4371588,
-     "sha256": "7203303c167c54b7fb8de2178fbec42c8eb84f6b1f1e4d76a7a764d8b0d4a4b4",
+     "bytes": 4650924,
+     "sha256": "11631078c9f6bf770dcd381ba9389e3255f3bffd3bfe366254ebb2e46910c4ec",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 32927,
-       "points": 16426
+       "points": 16428
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25871,
-       "points": 12928
+       "triangles": 25865,
+       "points": 12953
       },
       {
        "material": "fern",
@@ -1827,7 +2153,7 @@
        0.923
       ],
       [
-       0.8957,
+       0.8958,
        -0.182,
        1.378
       ]
@@ -1929,6 +2255,28 @@
       "keptTriangles": 90000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
      },
+     "eye": {
+      "socketDepthM": 0.33,
+      "lidOuterM": [
+       0.26,
+       0.14
+      ],
+      "lidInnerM": [
+       0.2,
+       0.075
+      ],
+      "lidLine": [
+       0.018,
+       0.025
+      ],
+      "cornerPit": [
+       0.9,
+       0.06,
+       0.0,
+       0.07
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "roots": {
       "lines": 4,
       "ease": [
@@ -1943,19 +2291,41 @@
       "openLead": 0.0,
       "bridgeM": 0.07,
       "hollowReachM": 0.035,
+      "flare": [
+       0.3,
+       0.5
+      ],
+      "flat": [
+       0.65,
+       1.25
+      ],
+      "ridges": [
+       0.08,
+       0.45,
+       3,
+       0.9
+      ],
+      "lump": 0.18,
+      "bark": [
+       18,
+       14,
+       0.02,
+       150,
+       0.003
+      ],
       "over": {
        "eyeZ": [],
        "noseBaseZ": [],
        "mouthZ": []
       },
-      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1385370,
-      "sha256": "2c8093ae8532103a1a5af36754fbffe7dfbb9344db1981f4fa8ffbe844290441",
+      "bytes": 1386655,
+      "sha256": "9bb1a497cb02bbe0afa51655901e65d301874bc092f1688c871f688bcdf0ab30",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1963,20 +2333,20 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
-     "bytes": 7770384,
-     "sha256": "e3ca118c6e0f9a2cfa52b6b82b40060826f726cc9b72960901cfe38df9ad5f90",
+     "bytes": 8056084,
+     "sha256": "44b75a145195250923900f6f853a0bc4105256b3498c1a54a809f17df750ae6a",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 89993,
-       "points": 44958
+       "points": 44960
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 65993,
-       "points": 32989
+       "triangles": 65988,
+       "points": 33014
       },
       {
        "material": "fern",
@@ -1991,8 +2361,8 @@
        0.923
       ],
       [
-       0.8958,
-       -0.1821,
+       0.8954,
+       -0.1819,
        1.378
       ]
      ],
@@ -2093,6 +2463,28 @@
       "keptTriangles": 90000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
      },
+     "eye": {
+      "socketDepthM": 0.33,
+      "lidOuterM": [
+       0.26,
+       0.14
+      ],
+      "lidInnerM": [
+       0.2,
+       0.075
+      ],
+      "lidLine": [
+       0.018,
+       0.025
+      ],
+      "cornerPit": [
+       0.9,
+       0.06,
+       0.0,
+       0.07
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "roots": {
       "lines": 4,
       "ease": [
@@ -2107,19 +2499,41 @@
       "openLead": 0.0,
       "bridgeM": 0.07,
       "hollowReachM": 0.035,
+      "flare": [
+       0.3,
+       0.5
+      ],
+      "flat": [
+       0.65,
+       1.25
+      ],
+      "ridges": [
+       0.08,
+       0.45,
+       3,
+       0.9
+      ],
+      "lump": 0.18,
+      "bark": [
+       18,
+       14,
+       0.02,
+       150,
+       0.003
+      ],
       "over": {
        "eyeZ": [],
        "noseBaseZ": [],
        "mouthZ": []
       },
-      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1253916,
-      "sha256": "90f175ae64c9de36fa453d053e4d0c3fc2a62df8ce744ab181dc2384e29b6652",
+      "bytes": 1256866,
+      "sha256": "cecd0d17d6cb1a372f5cbcb6055e8fc68d9bd68525b61d6dc6aba39dd7c3ea8d",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2134,8 +2548,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 1754836,
-     "sha256": "7e2e8ded3af43ca5d609d3160f43cc395d2060b7da3c6cca80a23e898e7538e6",
+     "bytes": 1847676,
+     "sha256": "c0706ce08f53221ea676443e77b121c632be32c5a112486a3fed743be61b8884",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2146,8 +2560,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8059,
-       "points": 4243
+       "triangles": 8048,
+       "points": 4309
       }
      ],
      "plantFeet": [],
@@ -2245,6 +2659,28 @@
        "rootsNotHeldOff": 1
       }
      },
+     "eye": {
+      "socketDepthM": 0.5,
+      "lidOuterM": [
+       0.26,
+       0.105
+      ],
+      "lidInnerM": [
+       0.2,
+       0.05
+      ],
+      "lidLine": [
+       0.08,
+       0.03
+      ],
+      "cornerPit": [
+       0.9,
+       0.09,
+       0.0,
+       0.1
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "lying": {
       "tall": 2.522,
       "wide": 1.746,
@@ -2273,12 +2709,26 @@
        0.65,
        1.25
       ],
+      "ridges": [
+       0.08,
+       0.45,
+       3,
+       0.9
+      ],
+      "lump": 0.18,
+      "bark": [
+       18,
+       14,
+       0.02,
+       150,
+       0.003
+      ],
       "over": {
        "eyeZ": [],
        "noseBaseZ": [],
        "mouthZ": []
       },
-      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
       "wet": 1.0
      },
      "heightSheet": {
@@ -2294,8 +2744,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 5075316,
-     "sha256": "016ab56c6f5fec89abec8197cb17d85b64e691b03d9c578b74358dfbfcebc64e",
+     "bytes": 5245300,
+     "sha256": "460433730a7dcf40a0136294f1ae43dbcbce06bdd7aede3a2f7a972089ca4a7f",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2306,8 +2756,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25498,
-       "points": 12962
+       "triangles": 25489,
+       "points": 13028
       }
      ],
      "plantFeet": [],
@@ -2405,6 +2855,28 @@
        "rootsNotHeldOff": 1
       }
      },
+     "eye": {
+      "socketDepthM": 0.5,
+      "lidOuterM": [
+       0.26,
+       0.105
+      ],
+      "lidInnerM": [
+       0.2,
+       0.05
+      ],
+      "lidLine": [
+       0.08,
+       0.03
+      ],
+      "cornerPit": [
+       0.9,
+       0.09,
+       0.0,
+       0.1
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "lying": {
       "tall": 2.522,
       "wide": 1.746,
@@ -2433,12 +2905,26 @@
        0.65,
        1.25
       ],
+      "ridges": [
+       0.08,
+       0.45,
+       3,
+       0.9
+      ],
+      "lump": 0.18,
+      "bark": [
+       18,
+       14,
+       0.02,
+       150,
+       0.003
+      ],
       "over": {
        "eyeZ": [],
        "noseBaseZ": [],
        "mouthZ": []
       },
-      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
       "wet": 1.0
      },
      "heightSheet": {
@@ -2454,8 +2940,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 5075316,
-     "sha256": "016ab56c6f5fec89abec8197cb17d85b64e691b03d9c578b74358dfbfcebc64e",
+     "bytes": 5245300,
+     "sha256": "460433730a7dcf40a0136294f1ae43dbcbce06bdd7aede3a2f7a972089ca4a7f",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2466,8 +2952,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25498,
-       "points": 12962
+       "triangles": 25489,
+       "points": 13028
       }
      ],
      "plantFeet": [],
@@ -2565,6 +3051,28 @@
        "rootsNotHeldOff": 1
       }
      },
+     "eye": {
+      "socketDepthM": 0.5,
+      "lidOuterM": [
+       0.26,
+       0.105
+      ],
+      "lidInnerM": [
+       0.2,
+       0.05
+      ],
+      "lidLine": [
+       0.08,
+       0.03
+      ],
+      "cornerPit": [
+       0.9,
+       0.09,
+       0.0,
+       0.1
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "lying": {
       "tall": 2.522,
       "wide": 1.746,
@@ -2593,12 +3101,26 @@
        0.65,
        1.25
       ],
+      "ridges": [
+       0.08,
+       0.45,
+       3,
+       0.9
+      ],
+      "lump": 0.18,
+      "bark": [
+       18,
+       14,
+       0.02,
+       150,
+       0.003
+      ],
       "over": {
        "eyeZ": [],
        "noseBaseZ": [],
        "mouthZ": []
       },
-      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone).",
       "wet": 1.0
      },
      "heightSheet": {
@@ -2724,6 +3246,28 @@
       "fringeRods": 19,
       "bandBreakM": 0.119,
       "bandBites": 5
+     },
+     "eye": {
+      "socketDepthM": 0.5,
+      "lidOuterM": [
+       0.26,
+       0.105
+      ],
+      "lidInnerM": [
+       0.2,
+       0.05
+      ],
+      "lidLine": [
+       0.08,
+       0.03
+      ],
+      "cornerPit": [
+       0.9,
+       0.09,
+       0.0,
+       0.1
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
      },
      "lying": {
       "tall": 2.444,
@@ -2851,6 +3395,28 @@
       "bandBreakM": 0.119,
       "bandBites": 5
      },
+     "eye": {
+      "socketDepthM": 0.5,
+      "lidOuterM": [
+       0.26,
+       0.105
+      ],
+      "lidInnerM": [
+       0.2,
+       0.05
+      ],
+      "lidLine": [
+       0.08,
+       0.03
+      ],
+      "cornerPit": [
+       0.9,
+       0.09,
+       0.0,
+       0.1
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "lying": {
       "tall": 2.444,
       "wide": 1.692,
@@ -2977,6 +3543,28 @@
       "bandBreakM": 0.119,
       "bandBites": 5
      },
+     "eye": {
+      "socketDepthM": 0.5,
+      "lidOuterM": [
+       0.26,
+       0.105
+      ],
+      "lidInnerM": [
+       0.2,
+       0.05
+      ],
+      "lidLine": [
+       0.08,
+       0.03
+      ],
+      "cornerPit": [
+       0.9,
+       0.09,
+       0.0,
+       0.1
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "lying": {
       "tall": 2.444,
       "wide": 1.692,
@@ -3089,6 +3677,28 @@
        "cornerPowerFront"
       ]
      },
+     "eye": {
+      "socketDepthM": 0.5,
+      "lidOuterM": [
+       0.26,
+       0.105
+      ],
+      "lidInnerM": [
+       0.2,
+       0.05
+      ],
+      "lidLine": [
+       0.08,
+       0.03
+      ],
+      "cornerPit": [
+       0.9,
+       0.09,
+       0.0,
+       0.1
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
+     },
      "lying": {
       "tall": 1.794,
       "wide": 1.242,
@@ -3108,8 +3718,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb",
-     "bytes": 2310128,
-     "sha256": "29775ca71e53c12b7b8e69e296ceab6f59bdfd67123c8e36133f2f12d8092d78",
+     "bytes": 2310156,
+     "sha256": "06f1d773fd08371ca49970615e0801851e61a3733f283f38101757c03ed8853b",
      "layoutSolid": "Fallen head lying in the water, left of the steps",
      "sheetKey": "T-G",
      "meshes": [
@@ -3193,6 +3803,28 @@
        "blockHalfWidth",
        "cornerPowerFront"
       ]
+     },
+     "eye": {
+      "socketDepthM": 0.5,
+      "lidOuterM": [
+       0.26,
+       0.105
+      ],
+      "lidInnerM": [
+       0.2,
+       0.05
+      ],
+      "lidLine": [
+       0.08,
+       0.03
+      ],
+      "cornerPit": [
+       0.9,
+       0.09,
+       0.0,
+       0.1
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
      },
      "lying": {
       "tall": 1.794,
@@ -3213,8 +3845,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb",
-     "bytes": 2310128,
-     "sha256": "29775ca71e53c12b7b8e69e296ceab6f59bdfd67123c8e36133f2f12d8092d78",
+     "bytes": 2310156,
+     "sha256": "06f1d773fd08371ca49970615e0801851e61a3733f283f38101757c03ed8853b",
      "layoutSolid": "Fallen head lying in the water, left of the steps",
      "sheetKey": "T-G",
      "meshes": [
@@ -3298,6 +3930,28 @@
        "blockHalfWidth",
        "cornerPowerFront"
       ]
+     },
+     "eye": {
+      "socketDepthM": 0.5,
+      "lidOuterM": [
+       0.26,
+       0.105
+      ],
+      "lidInnerM": [
+       0.2,
+       0.05
+      ],
+      "lidLine": [
+       0.08,
+       0.03
+      ],
+      "cornerPit": [
+       0.9,
+       0.09,
+       0.0,
+       0.1
+      ],
+      "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."
      },
      "lying": {
       "tall": 1.794,
