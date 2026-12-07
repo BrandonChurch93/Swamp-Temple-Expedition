@@ -1165,3 +1165,8 @@ Each built frame lies under `out/look/`, unmarked; I held each beside its pictur
 - The idol, from his stand before it (tick 33,271; `perform-heart-at-the-idol-on-batch-78-tick-33271-take-97d2b607.jpg`): the trunk from close, the idol's head at the top of the middle, flat grey shapes with orange lines lying over the middle of the frame, a flower at the right. Still wrong beside picture 12b: the flat grey and orange shapes hide the idol's body, where the picture has it whole, curled in grey-green stone under one mossy root in warm light; only the idol's head shows, at the top of the frame. The shapes are the heart scene's or the shapes' (not mine, n2630; ask H waits on them). Mine: his look goes down past the idol; it stands 0.36 m over the picture's camera (ask H).
 
 The four have NOT run on these lines (text and four looks alone; no code): the four on `829ef0c1` was running on the tools' batch 79 as this was written.
+
+## The four on `829ef0c1` (the look back in the escape, and the disc's room) on the tools' batch 79, one worker, alone (Dec 7, 2026)
+
+- Started 1:35:40 AM MT in the scratch tree that is never pushed: the tools' batch 79 (`743bb17a`) with `829ef0c1`'s `src/perform` and its lines of `performer.build` (scratch head `d4f7a0d2`). `npm ci` exit 0; `npx tsc --noEmit` clean; the build exit 0; the take before the tests `edb7b3f0`, the same as on my own tree. The tests began at 1:36:41 AM MT with one worker (`tests/hands/reading.test.mjs` left out, as always). Nothing runs beside it.
+- 1:54 AM MT: running; no test has failed so far; the kernel has killed nothing (MEASURED: its log holds no new line; 6,373 MB of memory free).
