@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:27 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:34 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:34 PM MT, Dec 7: the perform builder's ask M measured; the lay of the drawing's bend begun; slip 235 (the four have not run on this commit)
+
+- The deputy's notes n3073 (12:28 PM MT) and n3074 (12:31 PM MT) are saved word for word beside my notes and held as data that orders routine work. By them: the bend of a raised leg in the drawing is laid first, its numbers in a data file of my own with notes; the hang of the hind body and the two values of `creatures.spider.build.rearFeetM` go into one commit of the rig on the lead's terms. That commit moves the performer's whole take; I push it only after I have read the lead's own word for it in the record on `main`, by git.
+- The perform builder's ask M (`creatures.spider.build.lightReachM` 4.7 for 4), what it costs the fight: MEASURED 12:29 PM MT by a scratch probe that plays the performer's whole take twice on my tip's tree, once in the world as built and once in a copy whose config holds 4.7 (nothing changed on disk, nothing pushed).
+  - What it gives: at the first rear before the lantern he stands 5.411 m before the spider's body (5.412 m by `picturedStandM`); as built 4.796 m.
+  - What stays: four times the lantern's act, four step backs, four rounds of hits, the fall; no set-back; 822 events in both takes.
+  - What it costs: the take moves and grows. The spider comes to lie at tick 23,344 for 23,195, the take's last event at tick 40,733 for 40,601, the cues go from 506 to 510: one more strike of the spider's own with its stand-off, which ends 0.234 m short of him.
+  - My recommendation: yes to 4.7 only in a batch that pins the take anew, best the batch of the hang, so the take moves once.
+- The lay of the drawing's bend is begun on my work tree at the pushed tip, uncommitted: the bend in `src/creatures/spider/skin.ts` and its numbers in `src/creatures/spider/bend.json`, on the feet's places as the repo has them and without the hang. A still of the fight at tick 520, film tier, runs on it now; it is pushed only if it reads nearer `S08` than the tip does, with the skin's test changed as the report of 12:55 PM names it and the performer's whole take measured as unmoved.
+- Slip 235 (mine): after a cut of my memory at about 12:30 PM MT I went on before the reread that my brief puts first. Before it I cut the drawing's part out of the scratch trial as a patch, laid it on my work tree (uncommitted), ran my scratch probe once, read four files, wrote two lines of my state, started the still named above, and saved the deputy's note n3074. No picture was opened, no mail sent, no four ran, nothing was committed or pushed. The reread is done whole now; the slip goes into the report of 2:55 PM with slip 234.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 12:27 PM MT, Dec 7: the report of 12:55 PM is up with the pair beside S08; slip 234 (the four have not run on this commit)
 
 - The report for the limit of 12:55 PM MT stands on `agent/creatures-report` at `474b125c5c4a2a1a8929ae60738060bc0decbca7` (pushed 12:24 PM MT, MEASURED by the push's own line): `p1.jpg` and `p2.jpg` are the third scratch trial of the spider's bent legs and hang beside `S08`, unmarked, film tier, from the scratch camera set back and from the performer's eyes; under them what still reads wrong, the largest first. One line went to the deputy at 12:25 PM MT that the pair is up, as its notes n3064 and n3069 ask.
