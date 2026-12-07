@@ -522,7 +522,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -2612,14 +2612,58 @@ function sunken(p: Performer): Vec3[] {
   return things.sort((a, b) => far(b) - far(a)).map((s): Vec3 => [s.centre[0] as number, (s.centre[1] as number) + (s.size[1] as number) / 4, s.centre[2] as number]);
 }
 
-/** The seconds the layout plans for the stop of the way that lies nearest to his feet in the unit he stands in (`stop_s`); 0 where that unit has no stop. */
-function stopSecondsHere(p: Performer): number {
+/**
+ * Where he puts his head under, when the picture of the place was taken under its water (quality first, the lead's
+ * notes n3040 of Dec 5, 2026, point 3, and n3045, point 1: "take the worst fault you can see in your part beside
+ * its approved picture, mend it"; the lead's note of Dec 6, 2026, 10:07 PM MT: "the part that looks furthest from
+ * it first"). Beside the picture of the pool his first look under the water stood a step to the right of the
+ * picture's camera, at the kerb, the ring before his face: the picture has the ring at its right edge and the
+ * fallen heads across its middle. Where world/layout.json has a picture's camera for an area of the unit he
+ * stands in that lies under the surface of the water at its own place, no further over the ground from the point
+ * of the way he would go under at than a step and an arm's reach (walk.stepLengthM, performer.build.armReachM),
+ * on a floor as deep as that point's: the place under that camera, what the picture looks at, and the point of
+ * the way with its place in the way's list. Null else.
+ */
+interface UnderView { place: Vec3; to: Vec3; kerb: Vec3; last: number }
+
+/** The angle between the way his head looks and the way a point lies from his eyes, in degrees. */
+function offLookDeg(p: Performer, at: Vec3): number {
+  const head = p.state.walker.head;
+  const [x, y, z, w] = head.q;
+  const f = [-2 * (x * z + w * y), -2 * (y * z - w * x), -(1 - 2 * (x * x + y * y))];
+  const d = [at[0] - head.p[0], at[1] - head.p[1], at[2] - head.p[2]];
+  const far = Math.hypot(d[0], d[1], d[2]);
+  if (!(far > 0)) return 0;
+  return (Math.acos(Math.max(-1, Math.min(1, (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) / far))) * 180) / Math.PI;
+}
+function underViewOf(p: Performer, kerb: Vec3, last: number): UnderView | null {
+  const unit = p.state.walker.table.at.split('.')[0];
+  const areas = p.world.sources.layout.areas as unknown as { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[] }[];
+  const reach = p.world.sources.config.walk.stepLengthM + p.n.armReachM;
+  const floor = floorAt(p.world.ground, kerb[0], kerb[2]);
+  for (const area of areas) if (area.unit === unit) for (const camera of area.cameras ?? []) {
+    if (!Array.isArray(camera.p) || camera.p.length !== 3 || !Array.isArray(camera.look_at) || camera.look_at.length !== 3) continue;
+    const [x, y, z] = camera.p as [number, number, number];
+    const surface = p.surfaceAt(x, z);
+    if (surface === null || y >= surface) continue;
+    if (Math.hypot(x - kerb[0], z - kerb[2]) > reach) continue;
+    if (floor === null || floorAt(p.world.ground, x, z) !== floor) continue;
+    return { place: [x, floor, z], to: [camera.look_at[0] as number, camera.look_at[1] as number, camera.look_at[2] as number], kerb, last };
+  }
+  return null;
+}
+
+/**
+ * The seconds the layout plans for the stop of the way that lies nearest to his feet in the unit he stands in
+ * (`stop_s`), or nearest to the place given; 0 where that unit has no stop.
+ */
+function stopSecondsHere(p: Performer, at: Vec3 | null = null): number {
   const unit = p.state.walker.table.at.split('.')[0];
   const areas = p.world.sources.layout.areas as unknown as { unit?: string; path?: { p: number[]; stop_s?: number }[] }[];
   let best: { far: number; seconds: number } | null = null;
   for (const a of areas) if (a.unit === unit) for (const point of a.path ?? []) {
     if (!((point.stop_s ?? 0) > 0)) continue;
-    const far = Math.hypot(point.p[0] - p.feet[0], point.p[point.p.length - 1] - p.feet[2]);
+    const far = Math.hypot(point.p[0] - (at ?? p.feet)[0], point.p[point.p.length - 1] - (at ?? p.feet)[2]);
     if (best === null || far < best.far) best = { far, seconds: point.stop_s as number };
   }
   return best?.seconds ?? 0;
@@ -2641,7 +2685,31 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
     // for the look the grip itself gives the thing. The furthest thing first; then the nearest ones, the nearest
     // of all (the ring) last.
     const [least, most] = p.n.lookSeconds;
-    const count = Math.min(looks, sunk.length, Math.max(1, Math.floor((stopSecondsHere(p) - most) / least)));
+    // Where he went under a step from the point at the kerb (`underViewOf`), the stop is that point's.
+    const view = c.r.under ?? null;
+    const count = Math.min(looks, sunk.length, Math.max(1, Math.floor((stopSecondsHere(p, view?.kerb ?? null) - most) / least)));
+    c.r.under = null;
+    if (view !== null && p.flatTo(view.place) <= p.n.passWithinM && count > 2) {
+      // Where he went under at the place the picture of the pool was taken from (`underViewOf`): his first look
+      // is the picture's own, at what it looks at, the shortest look; then he wades the step to the point at the
+      // kerb, his eyes on the furthest sunken thing; and at the kerb the nearest ones, the ring last, as before.
+      // The picture's look and the wade take the place of as many looks as they last, so that he is under no longer.
+      p.gaze = view.to;
+      p.wait(least);
+      p.gaze = sunk[0] as Vec3;
+      const from = p.state.tick;
+      c.r.goal = view.kerb;
+      p.walk([view.kerb], { stop: true, look: false });
+      c.r.next = Math.max(c.r.next, view.last + 1);
+      p.arrive(p.n.comeSeconds);
+      halt(p);
+      const waded = Math.max(1, Math.ceil(((p.state.tick - from) * p.dt) / least));
+      const stood = (from + Math.round((waded * least) / p.dt)) - p.state.tick;
+      if (stood > 0) p.wait(stood * p.dt);
+      const near = sunken(p);
+      for (const at of near.slice(near.length - Math.max(1, count - 1 - waded))) { p.gaze = at; p.wait(least); }
+      return;
+    }
     const seen = count <= 1 ? sunk.slice(-1) : count >= sunk.length ? sunk : [sunk[0] as Vec3, ...sunk.slice(sunk.length - (count - 1))];
     for (const at of seen) { p.gaze = at; p.wait(least); }
     return;
@@ -2719,15 +2787,28 @@ function headAct(c: Ctx, row: ActRow, done: () => boolean): void {
     : reachAt(p.world, { ...p.state, walker: { ...p.state.walker, table: { ...p.state.walker.table, at: row.to } } }).find((x) => x.verb === then.verb && x.thing === then.thing)?.shape;
   let last = Math.min(c.r.next, c.r.points.length - 1);
   if (shape !== undefined) for (let i = c.r.next; i < c.r.points.length; i += 1) if (gapTo(shape, c.r.points[i][0], c.r.points[i][2]) < gapTo(shape, c.r.points[last][0], c.r.points[last][2])) last = i;
-  if (c.r.next < c.r.points.length) {
+  // Where the picture of the place was taken under its water a step from that point, he goes under there, and
+  // the point at the kerb stays before him (`underViewOf`; `stay` wades him to it after the picture's look).
+  const view = c.r.next < c.r.points.length ? underViewOf(p, c.r.points[last] as Vec3, last) : null;
+  c.r.under = view;
+  if (view !== null) {
+    c.r.goal = view.place;
+    p.walk([...c.r.points.slice(c.r.next, last), view.place], { stop: true });
+    c.r.next = last;
+    p.until(() => left() || !p.walking, p.n.comeSeconds);
+  }
+  else if (c.r.next < c.r.points.length) {
     c.r.goal = c.r.points[last];
     p.walk(c.r.points.slice(c.r.next, last + 1), { stop: true });
     c.r.next = last + 1;
     p.until(() => left() || !p.walking, p.n.comeSeconds);
   }
-  if (!left() && p.state.walker.depthM < need) onward(p, c.r, () => p.state.walker.depthM >= need || left(), false, p.n.comeSeconds);
+  if (!left() && p.state.walker.depthM < need) { c.r.under = null; onward(p, c.r, () => p.state.walker.depthM >= need || left(), false, p.n.comeSeconds); }
   if (left()) throw new Missed('the way led out of the state before the water stood deep enough to put the head under');
   halt(p);
+  // He turns to the pool as the picture looks at it before his head goes down, so that his eyes go under looking so.
+  const under = c.r.under ?? null;
+  if (under !== null) { p.gaze = under.to; p.until(() => left() || offLookDeg(p, under.to) <= p.n.idleHeadDeg, p.n.comeSeconds); }
   p.duckM = cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM;
   if (!p.until(done, p.n.headActSeconds)) throw new Missed('he put his head under the water and the table does not have it');
 }

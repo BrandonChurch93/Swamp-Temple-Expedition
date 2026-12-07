@@ -171,12 +171,14 @@ const UNDER_TURN_MOST_DPS = 207 / 2;
  * solids of world/layout.json of the kinds statue, rock, prop and root whose top lies under that water) stand in
  * the frame drawn from his head, which of them stand within its middle third (the nearest to him first), how fast
  * his head turns, and, while a hand of his that closed under the water is closed, where the thing it closed on
- * stands in the frame: where the scene has it as the hand closes, and where the scene has it at that tick.
+ * stands in the frame: where the scene has it as the hand closes, and where the scene has it at that tick. And,
+ * where a picture of the unit was taken under that water (world/layout.json, the unit's cameras), how far his
+ * eyes are from where it was taken and whether what it looks at stands within the middle third of his view.
  */
 function poolWatch(of: typeof world) {
-  type Row = { tick: number; at: string; seen: string[]; mid: string[]; dps: number; pull: { lay: boolean; now: boolean } | null };
+  type Row = { tick: number; at: string; seen: string[]; mid: string[]; dps: number; pull: { lay: boolean; now: boolean } | null; view: { far: number; mid: boolean } | null };
   const rows: Row[] = [];
-  const areas = of.sources.layout.areas as unknown as { unit?: string; solids?: { name?: string; kind?: string; centre: number[]; size: number[] }[] }[];
+  const areas = of.sources.layout.areas as unknown as { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; solids?: { name?: string; kind?: string; centre: number[]; size: number[] }[] }[];
   const third = (f: ReturnType<typeof framed>): boolean => f.ahead && Math.abs(f.x) <= 1 / 3 && Math.abs(f.y) <= 1 / 3;
   let before: number[] | null = null;
   let gripped: { verb: string; thing: string; lay: Vec3 } | null = null;
@@ -238,7 +240,10 @@ function poolWatch(of: typeof world) {
           pull = { lay: third(framed(of, w.head, its.lay)), now: third(framed(of, w.head, [now[0], now[1], now[2]])) };
         }
       }
-      rows.push({ tick: state.tick, at: w.table.at, seen, mid: mid.sort((a, b) => a.far - b.far).map((one) => one.name), dps: (Math.acos(dot) * 180) / Math.PI / of.tickSeconds, pull });
+      // The picture taken under this water: the camera of the unit that lies under its surface.
+      const shot = areas.filter((a) => a.unit === unit).flatMap((a) => a.cameras ?? []).find((one) => one.p?.length === 3 && one.look_at?.length === 3 && one.p[1] < (w.waterYM as number));
+      const view = shot === undefined ? null : { far: Math.hypot(w.head.p[0] - (shot.p as number[])[0], w.head.p[1] - (shot.p as number[])[1], w.head.p[2] - (shot.p as number[])[2]), mid: third(framed(of, w.head, shot.look_at as unknown as Vec3)) };
+      rows.push({ tick: state.tick, at: w.table.at, seen, mid: mid.sort((a, b) => a.far - b.far).map((one) => one.name), dps: (Math.acos(dot) * 180) / Math.PI / of.tickSeconds, pull, view });
     },
   };
 }
@@ -277,6 +282,33 @@ function poolFaults(of: typeof world, watch: Pick<ReturnType<typeof poolWatch>, 
   if (fast.length > 0) out.push(`his head turns ${most.dps.toFixed(1)} degrees a second at tick ${most.tick} under the water: over ${UNDER_TURN_MOST_DPS}, at ${fast.length} ticks`);
   const off = pull.filter((row) => row.pull !== null && !(row.pull.lay && row.pull.now));
   if (off.length > 0) out.push(`through the pull (ticks ${pull[0].tick} to ${pull[pull.length - 1].tick}) what his hand closed on (${watch.gripped}) stands outside the middle third of his view at ${off.length} of ${pull.length} ticks, first at ${off[0].tick}`);
+  return out;
+}
+/**
+ * The look of the picture taken under the water (references/approved, the unit's camera under its surface): the
+ * longest run of ticks at which his eyes are within performer.build.passWithinM of where it was taken from and
+ * what it looks at stands within the middle third of his view, and what that run holds against him.
+ */
+function poolViewRun(rows: ReturnType<typeof poolWatch>['rows']): { from: number; ticks: number } | null {
+  let best: { from: number; ticks: number } | null = null;
+  let run: { from: number; ticks: number } | null = null;
+  for (const row of rows) {
+    if (row.view !== null && row.view.far <= n.passWithinM && row.view.mid) {
+      run = run === null ? { from: row.tick, ticks: 1 } : { from: run.from, ticks: run.ticks + 1 };
+      if (best === null || run.ticks > best.ticks) best = run;
+    }
+    else run = null;
+  }
+  return best;
+}
+function poolViewFaults(of: typeof world, rows: ReturnType<typeof poolWatch>['rows']): string[] {
+  if (rows.length === 0) return ['his eyes are never under the water on the way in'];
+  if (!rows.some((row) => row.view !== null)) return ['no picture of the unit was taken under the water he stands in'];
+  const run = poolViewRun(rows);
+  const seconds = (run?.ticks ?? 0) * of.tickSeconds;
+  const out: string[] = [];
+  if (seconds < n.lookSeconds[0]) out.push(`under the water his eyes are within ${n.passWithinM} m of where the picture of the place was taken from, with what it looks at in the middle third of his view, for ${seconds.toFixed(2)} s: not a shortest look (${n.lookSeconds[0]} s)`);
+  else if (run !== null && (run.from - rows[0].tick) * of.tickSeconds > n.lookSeconds[0]) out.push(`the look of the picture taken under the water is not his first look there: it begins ${((run.from - rows[0].tick) * of.tickSeconds).toFixed(2)} s after his eyes went under`);
   return out;
 }
 const pool = poolWatch(world);
@@ -2318,6 +2350,23 @@ describe('the first whole take', () => {
     console.info(`the whole take: his eyes are under the water from tick ${pool.rows[0].tick} to ${pool.rows[pool.rows.length - 1].tick}, ${(pool.rows.length * world.tickSeconds).toFixed(2)} s; his fastest head turn there, ${most.dps.toFixed(1)} degrees a second at tick ${most.tick}; a hand that closed under the water is closed from tick ${pull[0]?.tick} to ${pull[pull.length - 1]?.tick} on \`${pool.gripped}\`; the furthest sunken thing, ${pool.furthest}, first in the middle third at tick ${pool.furthest === null ? undefined : pool.firstThird.get(pool.furthest)}.`);
     expect(poolFaults(world, pool)).toEqual([]);
     expect(pool.rows[pool.rows.length - 1].tick - pool.rows[0].tick).toBe(pool.rows.length - 1);
+  });
+
+  it('goes under where the picture of the pool was taken from, and looks as it looks (references/approved, the picture under the water; the lead\'s notes n3040 and n3045: the part furthest from its approved picture first): his eyes are within performer.build.passWithinM of the camera\'s place, with what the picture looks at in the middle third of his view, for a shortest look at least, and that look is his first under the water; a copy of the record in which his eyes are a step further from that place fails, and so does one in which that look comes a shortest look later', () => {
+    const run = poolViewRun(pool.rows);
+    const near = pool.rows.filter((row) => row.view !== null).reduce((a, b) => ((b.view as { far: number }).far < (a.view as { far: number }).far ? b : a), pool.rows[0]);
+    console.info(`the whole take, under the water: his eyes are within ${n.passWithinM} m of where the picture was taken from, with what it looks at in the middle third of his view, at ${run?.ticks ?? 0} ticks in one run from tick ${run?.from ?? -1} (${((run?.ticks ?? 0) * world.tickSeconds).toFixed(2)} s; ${(((run?.from ?? 0) - pool.rows[0].tick) * world.tickSeconds).toFixed(2)} s after his eyes went under at tick ${pool.rows[0].tick}); nearest to it at tick ${near.tick}, ${(near.view?.far ?? -1).toFixed(2)} m.`);
+    expect(poolViewFaults(world, pool.rows)).toEqual([]);
+    const step = world.sources.config.walk.stepLengthM;
+    const away = poolViewFaults(world, pool.rows.map((row) => ({ ...row, view: row.view === null ? null : { far: row.view.far + step, mid: row.view.mid } })));
+    console.info(`the whole take's record, his eyes a step further from the picture's place: ${away.join('; ')}`);
+    expect(away.length).toBe(1);
+    expect(away[0].includes('where the picture of the place was taken from')).toBe(true);
+    const wait = Math.round(n.lookSeconds[0] / world.tickSeconds) + 1;
+    const first = run?.from ?? 0;
+    const late = poolViewFaults(world, pool.rows.map((row) => (row.tick < first + wait ? { ...row, view: row.view === null ? null : { far: row.view.far, mid: false } } : row)));
+    console.info(`the whole take's record, the picture's look a shortest look later: ${late.join('; ')}`);
+    expect(late.length).toBe(1);
   });
 
   it('a broken copy fails: a performer who, once his eyes are under, no longer knows of the water he stands in looks about him as he does in the air, and each is named: the time under, the seconds that show no sunken thing, the head\'s turn, and the ring outside the middle third through the pull; and a copy of the kept take\'s record (not a second performance) in which the furthest thing never stands in the middle is named for it', () => {
