@@ -33,7 +33,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38604
+   "bytes": 38600
   },
   {
    "part": "landing.dock-post-centre-far",
@@ -43,7 +43,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38628
+   "bytes": 38624
   },
   {
    "part": "landing.dock-post-far-left",
@@ -53,7 +53,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38608
+   "bytes": 38616
   },
   {
    "part": "landing.dock-post-far-right",
@@ -63,7 +63,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38616
+   "bytes": 38620
   },
   {
    "part": "landing.dock-post-leaning-left",
@@ -103,11 +103,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 17790,
-   "bytes": 1156436
+   "triangles": 14238,
+   "bytes": 925040
   },
   {
    "part": "landing.landing-platform-of-the-dock",
@@ -222,11 +221,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 21358,
-   "bytes": 1444600
+   "triangles": 17486,
+   "bytes": 1190168
   },
   {
    "part": "landing.trunk-far-right",
@@ -234,11 +232,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 23112,
-   "bytes": 1565280
+   "triangles": 19400,
+   "bytes": 1320880
   },
   {
    "part": "landing.trunk-left",
@@ -246,11 +243,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 23532,
-   "bytes": 1576568
+   "triangles": 19820,
+   "bytes": 1332172
   },
   {
    "part": "landing.trunk-left-far",
@@ -258,11 +254,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 20578,
-   "bytes": 1365328
+   "triangles": 17826,
+   "bytes": 1187172
   },
   {
    "part": "landing.trunk-right-near",
@@ -270,11 +265,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 24726,
-   "bytes": 1660716
+   "triangles": 20374,
+   "bytes": 1373156
   },
   {
    "part": "landing.trunk-right-of-the-boardwalk",
@@ -282,11 +276,10 @@
    "materials": [
     "bracket-fungus",
     "hanging-moss",
-    "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 18520,
-   "bytes": 1195496
+   "triangles": 14648,
+   "bytes": 941032
   }
  ],
  "maps": {}

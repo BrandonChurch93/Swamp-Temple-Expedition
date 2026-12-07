@@ -191,6 +191,27 @@ const open = [];
 /** How many times a page of this file crashed so far: a test reads it before and after itself. */
 let ended = 0;
 
+/** The picture on a page's canvas, three bytes a pixel. The bytes come over as one word, as the interface
+ * hands its own pixels over: a list of as many numbers costs seconds each time it is handed from the page. */
+const shownOn = async (which) => {
+  const got = await which.evaluate(() => {
+    const view = document.getElementById('view');
+    const flat = document.createElement('canvas');
+    [flat.width, flat.height] = [view.width, view.height];
+    const pen = flat.getContext('2d');
+    pen.drawImage(view, 0, 0);
+    const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+    let word = '';
+    for (let y = 0; y < flat.height; y += 1) {
+      const row = [];
+      for (let i = 4 * y * flat.width; i < 4 * (y + 1) * flat.width; i += 4) row.push(px[i], px[i + 1], px[i + 2]);
+      word += String.fromCharCode(...row);
+    }
+    return { width: flat.width, height: flat.height, base64: btoa(word) };
+  });
+  return { width: got.width, height: got.height, rgb: Buffer.from(got.base64, 'base64') };
+};
+
 /** The file's browser, started anew where the one before has ended, so that one ended browser takes one test at most. */
 async function theBrowser() {
   if (!launched?.browser.isConnected()) launched = await launchBrowser();
@@ -664,26 +685,6 @@ part('window', 'the page in a window', () => {
     const size = { width: 2 * SIZE.width, height: 2 * SIZE.height };
     const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
     await holdFrames(page);
-    // The picture on a page's canvas, three bytes a pixel. The bytes come over as one word, as the interface
-    // hands its own pixels over: a list of as many numbers costs seconds each time it is handed from the page.
-    const shownOn = async (which) => {
-      const got = await which.evaluate(() => {
-        const view = document.getElementById('view');
-        const flat = document.createElement('canvas');
-        [flat.width, flat.height] = [view.width, view.height];
-        const pen = flat.getContext('2d');
-        pen.drawImage(view, 0, 0);
-        const px = pen.getImageData(0, 0, flat.width, flat.height).data;
-        let word = '';
-        for (let y = 0; y < flat.height; y += 1) {
-          const row = [];
-          for (let i = 4 * y * flat.width; i < 4 * (y + 1) * flat.width; i += 4) row.push(px[i], px[i + 1], px[i + 2]);
-          word += String.fromCharCode(...row);
-        }
-        return { width: flat.width, height: flat.height, base64: btoa(word) };
-      });
-      return { width: got.width, height: got.height, rgb: Buffer.from(got.base64, 'base64') };
-    };
     // The page is held to its ticks: a frame is handed out so long after the one before as so many ticks last.
     const tickMs = 1000 / CONFIG.clock.tickHz;
     const most = CONFIG.clock.maxCatchUpTicks;
@@ -767,6 +768,64 @@ part('window', 'the page in a window', () => {
     const apart = (a, b) => Math.hypot(...a.map((v, c) => (v - b[c]) / places));
     console.log(`What moves by itself: ${places} places; the picture stands ${apart(sums.shown, sums.alone).toFixed(2)} from a frame alone and ${apart(sums.shown, sums.past).toFixed(2)} from the past held within nine pixels (mean colour, 0 to 255).`);
     expect(apart(sums.shown, sums.alone)).toBeLessThan(apart(sums.shown, sums.past));
+  });
+
+  test('a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests\' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does', async () => {
+    const over = CONFIG.tiers.film.samples;
+    const size = { width: 2 * SIZE.width, height: 2 * SIZE.height };
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
+    await holdFrames(page);
+    const frame = async () => expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    // Twice round the samples of a film frame the gathering stands; then once round, the picture of each frame.
+    for (let i = 0; i < 2 * over; i += 1) await frame();
+    const run = [];
+    for (let i = 0; i < over; i += 1) {
+      await frame();
+      run.push(await shownOn(page));
+    }
+    expect(await page.evaluate(() => window.showcase.info().shown.gathered)).toBeGreaterThan(2 * over);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await done(page);
+    // The same scene drawn alone, a frame of one sample and a frame of the film tier's samples: the strand and the
+    // ground behind it stand still, so any frame of a capture shows them as the page's frames do.
+    const drawnAt = async (tier, index) => {
+      const capture = await openAt({ mode: 'capture', tier, scene: 'testscene' }, undefined, size, 'light');
+      await capture.page.evaluate(async ({ format, take }) => {
+        window.showcase.setFormat(format);
+        await window.showcase.loadTake(take);
+      }, { format: size, take: TAKE });
+      await capture.page.evaluate((frameIndex) => window.showcase.frame(frameIndex), index);
+      const picture = await shownOn(capture.page);
+      await done(capture.page);
+      return picture;
+    };
+    const alone = await drawnAt('rough', 0);
+    const later = await drawnAt('rough', 1);
+    const film = await drawnAt('film', 0);
+    const { width, height } = alone;
+    expect([width, height]).toEqual([size.width, size.height]);
+    for (const picture of [...run, later, film]) expect(picture.rgb.length).toBe(3 * width * height);
+    const light = (picture, p) => picture.rgb[3 * p] + picture.rgb[3 * p + 1] + picture.rgb[3 * p + 2];
+    const same = (a, p, b, q) => a.rgb[3 * p] === b.rgb[3 * q] && a.rgb[3 * p + 1] === b.rgb[3 * q + 1] && a.rgb[3 * p + 2] === b.rgb[3 * q + 2];
+    // The strand is the lightest thing of the scene and of one colour: where a frame alone meets it, the pixel has
+    // the bytes of the frame's lightest pixel, in the next frame too.
+    let lightest = 0;
+    for (let p = 1; p < width * height; p += 1) if (light(alone, p) > light(alone, lightest)) lightest = p;
+    let places = 0;
+    let worst = 0;
+    let lone = 0;
+    for (let p = 0; p < width * height; p += 1) {
+      if (!same(alone, p, alone, lightest) || !same(later, p, alone, lightest)) continue;
+      places += 1;
+      lone += Math.abs(light(alone, p) - light(film, p));
+      worst += Math.max(...run.map((shown) => Math.abs(light(shown, p) - light(film, p))));
+    }
+    // The strand crosses the picture from near its top to near its foot, and a frame alone meets it in a part of the rows.
+    expect(places, 'places where a frame alone meets the strand').toBeGreaterThan(0);
+    expect(places).toBeLessThan(height);
+    console.log(`A thing thinner than a pixel: ${places} places; a frame alone stands ${(lone / places).toFixed(2)} from the film frame there, the picture at its worst frame of a round ${(worst / places).toFixed(2)} (sum of three colours, 0 to 765).`);
+    expect(lone).toBeGreaterThan(0);
+    expect(worst).toBeLessThan(lone);
   });
 
   test('the light scene of these tests is in their own build only: the site as it ships does not hold it', () => {
@@ -2006,6 +2065,10 @@ part('world.models', 'the world on the page', () => {
         const pixels = window.showcase.pixels();
         return { record, pixels, scene: window.showcase.info().scene };
       }, Object.keys(CONFIG.views)[0]);
+      // Each page is closed once its still is taken: the test asks a fresh page for every still, and kept to its end
+      // they stood open together (MEASURED Dec 6, 2026, 11:17 PM MT: 33 renderer processes where one open page shows
+      // as 3, and 5,408 MB over the browser's processes; closed in turn, 3 and 1,087 MB).
+      await done(page);
       return { ...got, rgb: Buffer.from(got.pixels.base64, 'base64'), said };
     };
     const bare = await drawn({});
@@ -2152,6 +2215,8 @@ part('world.models', 'the world on the page', () => {
         }
         return { out, scene: window.showcase.info().scene, seen: window[seen] ?? null };
       }, { view: Object.keys(CONFIG.views)[0], frames, preset: START_PRESET, seen: LOOK_SEEN });
+      // One page at a time: each is closed once its pictures are taken.
+      await done(page);
       const all = got.out.map((one) => ({ ...one, rgb: Buffer.from(one.base64, 'base64') }));
       return { ...all[0], all, scene: got.scene, seen: got.seen };
     };
@@ -2877,6 +2942,8 @@ part('world.hook', 'the world on the page', () => {
         const info = window.showcase.info();
         return { record, refused, pixels: window.showcase.pixels().base64, scene: info.scene, built: info.diagnostics.built, seen: window[seen] ?? null };
       }, { still: Object.keys(CONFIG.views)[0], view, lightGroup, seen: LOOK_SEEN });
+      // One page at a time: each is closed once its still is taken.
+      await done(page);
       return { ...got, rgb: Buffer.from(got.pixels, 'base64'), said };
     };
     const share = (rgb, of, is) => {
