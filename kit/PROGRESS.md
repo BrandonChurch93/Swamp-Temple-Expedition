@@ -28,10 +28,10 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
-- Open step: layout asks: addendum 017 is a draft, not in force; scratch trials asked (n3059): the causeway's water (hero), the cameras of `S01` (near) and `S11` (walk); then a redraft for the lead.
-- Open step: asked of Brandon, unanswered: the deputy (below); may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 79 to 83 on `main` (`8bbd9587`); batch 84's second laying awaited from `tools_builder` (eight heads; perform's `f4eb0960` out: red with the creatures' new rear).
-- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Before it lifts a stop or takes a second way after a blocked turn, it mails the lead first.
+- Open step: layout asks: addendum 017 is a draft, not in force; scratch trials asked of hero, near and walk (n3059), then a redraft for the lead.
+- Open step: asked of Brandon, unanswered: may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
+- Open step: batches: 79 to 83 on `main` (`8bbd9587`); batch 84's second laying awaited from `tools_builder` (eight heads; perform's `f4eb0960` out).
+- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (the lead's reading of Brandon, 8:02 AM). It mails the lead before lifting a stop or taking a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -930,6 +930,7 @@ Later calls:
 - Dec 4, 2026, 10:35 PM MT, in this chat: "I’ll get back with you about the prompt opening. Later in the build. As far as the sound, are you still waiting on my review on the audio?" Applied: answered here.
 - Dec 5, 2026, 7:28 PM MT, in this chat: "Are you blocked? Please keep working until the project is finished". Applied: answered here: not blocked, slowed by the re-readings after memory cuts; the build carries on.
 - Dec 6, 2026, 10:01 PM MT, in this chat: "Continue working for another 36 hours, updating everything until it matches the quality bar". Applied: 36 hours added to the quality clock (`kit/shared/quality-bar.md`, rule 24), the new limit 72.0 hours; the builders are told; the work goes on by rules 11 to 17.
+- Dec 7, 2026, 8:02 AM MT, in this chat: "I’ll go with your recommendation". Applied: it answers the status's first-line question (keep the helper that does the lead's hands-on work, or stop it). The lead had stated no recommendation in words; it reads his words as keep and tells him so. Nothing widens: no stop is lifted by them.
 
 ## Blocked turns
 
@@ -955,7 +956,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 2,827 MB free (MEASURED Dec 7, 7:34 AM MT), under `work.freeDiskGb`. Memory: `world.ships` overran twice here; whole-world page tests run on builders' machines. One view's still here: about 3 minutes at preview, 14 to 17 at film.
+- Disk: 2,827 MB free (MEASURED Dec 7, 7:34 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines. One view's still here: about 3 minutes at preview, 14 to 17 at film.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -997,16 +998,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3051: the key for ask M | `agent/core-state` `32a06cdd` green by its five, for batch 85 (STATED) |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3050, n3056, n3057: what is its own of `flooded.under` first | `3c56943b` in batch 84's laying (STATED by tools) |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057, n3059: its own of `flooded.under`; `S11`'s trial | `3c56943b` in batch 84's laying (STATED) |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 84's second laying | batches 79 to 83 `075a2177` on `main`; logs to `agent/tools-report` |
-| `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3053, n3056, n3057 | `a2769ad8` in batch 84's laying; bake `c163ff55` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3050, n3053: the escape first | `8b564fb0` on `main`; `a9fd9a4c` in batch 84's laying; bake `ed923a64` |
+| `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3057, n3059: `S01`'s trial | `a2769ad8` in batch 84's laying; bake `c163ff55` |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053, n3058: the escape, then the murals | `a9fd9a4c` in batch 84's laying; `d7d02b6a` no four yet |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `1dbf7509` on `main`; `cb74a921` in batch 84's laying |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3050, n3053: where the alligator lies at each view | `fa981a99` in batch 84's laying (STATED by tools) |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3055: green with the creatures' new rear | `f4eb0960` red with `fa981a99` (STATED by tools) |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3050, n3053: the outside's air and water | `4f3e1e71` in batch 84's laying (STATED by tools) |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Notes n3050, n3053: the causeway's water | `9d8518cc` on `main`; `93cd761d` in batch 84's laying |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3053, n3058: the alligator at each view | `fa981a99` in batch 84's laying (STATED) |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3055: green with the creatures' new rear | `f4eb0960` red with `fa981a99` (STATED) |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3053, n3057: the white bars on the water first | `4f3e1e71` in batch 84's laying (STATED) |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3059: the causeway's water, a scratch trial | `93cd761d` in batch 84's laying |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2644,6 +2645,7 @@ none
 - Dec 7, 2026, 7:52 AM MT: the lead (`/root`, 7:53 AM) to `walk_builder`: the deputy's notes carry its word for routine work; not for lifting a stop, a second way, a paid call, a publish or a removal.
 - Dec 7, 2026, 8:00 AM MT: the lead read the deputy's draft of addendum 017 (`out/work/drafts/`): no yes, it stays a draft, nothing under `world/` changes; n3059 asks hero, near and walk for scratch trials with numbers.
 - Dec 7, 2026, 8:03 AM MT: compaction, the four-hundred-and-forty-fifth; picture check pass, 26 of 26 (8:03 AM). Read 8:03 AM by the deputy, late: n3059 to three builders, a log line, two edits went first. No blocked-turn notice.
+- Dec 7, 2026, 8:06 AM MT: Brandon, 8:02 AM, in the lead's chat: "I’ll go with your recommendation"; the lead reads it as keep the deputy and tells him so; nothing widens. Recorded under Notes from Brandon.
 
 ## From planning (Dec 1, 2026)
 
