@@ -1271,3 +1271,4 @@ MEASURED on the scratch tree (my head `d7e548fd` with the creatures' `fa981a99`)
 
 - 7:57 AM MT: the four on the scratch tree (`16d3c084` with `fa981a99`) still runs, one worker, alone; nothing runs beside it. The report of 8:55 AM MT is prepared beside it.
 - 8:15 AM MT: the four on the scratch tree: 21 files passed so far (722 tests in them), none failed; its first file (`tests/core/page.test.mjs`) took 1,290 s where it took 787 s at 4:33 AM MT, so the four will end later than its 64 minutes.
+- 8:33 AM MT: the four on the scratch tree: 67 files passed so far (1,378 tests in them), none failed.
