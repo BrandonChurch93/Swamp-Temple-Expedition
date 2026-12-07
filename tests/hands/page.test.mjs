@@ -16,7 +16,7 @@
 // itself, never for a time, and it draws no frame that it does not read.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
@@ -57,7 +57,7 @@ const stepUntilAt = (page, place, bound) => page.evaluate(([to, most]) => {
 }, [place, bound]);
 let server;
 let launched;
-/** Every page's context, closed at the end. */
+/** The context of the page a test has open: closed when the test ends. */
 const contexts = [];
 
 beforeAll(async () => {
@@ -67,8 +67,15 @@ beforeAll(async () => {
   launched = await launchBrowser();
 }, TEST_MS);
 
+// A page is closed when its test ends (the engine's builder, on the lead's mail of Dec 6, 2026, 10:46 PM MT): each
+// page of this file holds the whole world in the browser's graphics process, and kept to the file's end the
+// three lay there together. The numbers measured before and after stand in src/core/REPORT.md.
+afterEach(async () => {
+  for (const context of contexts.splice(0)) await context.close().catch(() => undefined);
+}, TEST_MS);
+
 afterAll(async () => {
-  for (const context of contexts) await context.close().catch(() => undefined);
+  for (const context of contexts.splice(0)) await context.close().catch(() => undefined);
   await launched?.browser.close().catch(() => undefined);
   await server?.close();
 }, TEST_MS);
