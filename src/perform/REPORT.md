@@ -1413,3 +1413,12 @@ MEASURED (the scene's shapes and his feet at each turn of the table, by code):
 - After the stay the way takes him to both stops (the 6 s at -14.6, the 5 s at 0.8, -16.0), so the stops' seconds are stood, but the act and the long stay are over by then.
 
 The mend I make now, on my branch: before an act with a tool at a thing of the scene he comes to the next stop of the way where it lies in the place the table stands in; of two shapes for one act he takes the one that hangs over the thing the next act is at; and the coming to a thing does not end on a table that has not changed. Then the take, this folder's tests, the stills beside picture 07 and the config's view `roots.murals`, and the whole four.
+
+### The mend of the hall's near end, as it plays now on my tree, not yet tested or pushed (11:53 AM MT, Dec 7)
+
+A third fault showed as I mended the two: `light murals` was never played at all. The table "has" an act that leaves it where it stands before he lifts a hand, and my route passed such an act over; the lantern came up only for the stay's first look.
+
+MEASURED on the changed tree (the take whole, by code): 40,970 ticks (was 40,602), 77 of 77 acts, 0 set-backs, 205 steps of the table (was 203).
+- He walks on to the layout's stop at 0, 0, -14.6, turns right and cuts the roots over the murals from 0.99, 0, -14.60 (ticks about 15,900 to 16,061); the four looks of that stay are made there.
+- He comes to the layout's stop at 0.8, 0, -16.0 (tick about 17,250), holds the lantern up to the murals, and makes the twelve looks there: six along the painted wall (59 to 106 degrees from the hall's line, 5 down to 5 up, no two the same), six about him, up and down the hall.
+- Not yet seen in a frame; not yet through this folder's tests or the four. The take's count changes, so the lines to the walk and the hands follow when the head is pushed.
