@@ -205,3 +205,19 @@ branch `agent/tools-report`.
 Disk: the most used by test builds in the run was 602 MB, first at 1:02:58 AM MT (195 readings); free after the
 run 6,041 MB. `/tmp`: no `sound-test-*` folder older than 30 minutes lay there before or after the run (0 removed).
 Kept logs: `out/work/kept-runs/b79-743bb17/run`.
+
+`origin/main` moved under the batch, from `4d81e8ca` to `c85c29e7`: the lead merged batch 78 (`819d1264`)
+at 12:57 AM MT with its own commit of addendum 016, Part B (`9bfae47d`: three texts of
+`config/showcase.json`, 3 lines in and 3 out, in `settled`, id `layout`, and `world.stillOpenNote`), and
+`kit/CLOCK.json` and `kit/PROGRESS.md` moved (`git diff --stat`). It was merged after the lines (`4002dc9d`,
+1:36 AM MT); git merged `config/showcase.json` by itself, perform's two keys and the lead's three texts side by
+side (`performer.build.carryLowerM` reads 0.26 and `world.layout.sha256` `1f699fd3...` on the merge). On the
+merge ran again: eighteen test files, the thirteen that read those two kit files and the six that read
+`settled` or `world.stillOpenNote` (one is in both), 18 of 18 files and 342 of 342 tests green; and `npx
+tsc --noEmit -p .`, exit 0. The four have not run on the merge or on this report's commits: over the lines'
+commit lie those three texts of the config, the two kit files and this report alone. The gate on batch 78
+ran with the same three texts and was green; batch 80's lines run on this head whole. MEASURED.
+
+Next: batch 80 on this head, from the `FOR THE BATCH:` lines as they stand (read at 1:27 AM MT: the hands'
+`1b35ba2c`, hero's `5ba1c70b`, near's `964fe05f`, far's `879fcd78`). The walk's head waits for the lead's
+word on its key (`report.md`, ask 8). The creatures' longer legs and pose wait for the lead's word.
