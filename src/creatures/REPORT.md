@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:47 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:00 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:00 PM MT, Dec 7: the four still run alone on the tip with batch 88 (the four have not run on this commit)
+
+- My four run alone since 2:45:09 PM MT on `1a54c2186abb4c187f8f3e2e39be01d2bb473395`; `tsc` and the build have ended with 0, the tests run. Nothing runs beside them but text and this push.
+- The machine answered no command of mine for some minutes before 3:00 PM MT, under the tests' load; it answers again. At 3:00 PM MT: 557 MB of memory available of 7,957, 1,246 MB of disk free (MEASURED). I wait and poll at long gaps, and go no other way round.
+- Next, when they have ended: any red of a page test alone; then the rig's commit in scratch, which stays unpushed until the lead's word on the two values of the held feet stands in the record on main.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 2:47 PM MT, Dec 7: the report of 2:55 PM MT is on the report branch; the four run alone on the tip with batch 88 (the four have not run on this commit)
 
 - The report for the limit of 2:55 PM MT went onto `agent/creatures-report` at 2:44 PM MT (`5190668ae855a25923daf8e1b37393e4ad704469`), with the pair of the bend's lay beside `S08`, unmarked, and what still reads wrong in it. Its line for the batch offers `2e331fa7316908603a2cc353c38a2a6f1091af6e`: not green whole in one run; three page tests of other folders red inside the four under the machine's load, each green alone, both times given there.
