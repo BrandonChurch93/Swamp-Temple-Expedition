@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:38 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:48 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:48 AM MT, Dec 7: the twenty-seventh take of the spider laid (the legs keep a body to their ends and close bluntly); a drawing alone; its four run (the four have not run on this commit)
+
+- Laid and pushed at 3:47:28 AM MT: `fa981a99015be6576a443ca63e394db4ce29a517`, the body of bake `2fbd96ef` of the bake branch (never merged; three bakes wrote the same bytes). The three outlines of a leg alone; no bone moves. MEASURED by the build: 145,093 points, 115,277 triangles, 34,727 hairs, 9,518,996 bytes (under 10,000,000); the thin file 41,865 points, 37,856 triangles, 8,920 hairs, 2,582,024 bytes; lowest point 0.006 m under the floor, as before; 2.940 m across with its legs at the build's rest (2.861 m before).
+- A drawing alone, MEASURED on the lay before its commit, alone (3:41:32 to 3:47:00 AM MT): tsc exit 0; the near tests 53 passed in 6 files; the performer's whole take 39,238 ticks, sum `1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005`, as on the same tree without the lay; the performer's whole test 90 passed. It does not move the performer's whole take.
+- Beside S08, by my eye, what still looks wrong: the standing legs hang straight as posts and do not arch (the pose; it waits for the lead's word); their lower parts are a little heavier than S08's; single spines stand out along the legs' edges where S08 has a soft fringe; the orange band on a raised leg's bare skin and the near-black body against the bright mist (both the look's, named; its builder has a cure on a head that is not on main).
+- The four run alone on `fa981a99` since 3:47 AM MT; their ends come in the next entry.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 3:38 AM MT, Dec 7: trial 53d seen beside S08 and beside the twenty-sixth take: kept; it is laid next as the twenty-seventh take (the four have not run on this commit)
 
 - The still of trial 53d (tick 520, film tier, my tip's tree, drawn 3:20:53 to 3:38:28 AM MT), from the walker's eyes beside S08 and from the scratch camera set back beside the twenty-sixth take and beside trial 53c, unmarked. SEEN: the legs keep a body to their ends and close bluntly, where the twenty-sixth take ran out into points; they are lighter than trial 53c's posts. Beside S08 by my eye: nearer in the legs' outline than the twenty-sixth take. Still wrong, plainly: the standing legs hang straight as posts and do not arch (the pose); their lower parts are a little heavier than S08's; the hairs along the legs' edges stand out as single spines where S08 has a soft fringe; the whole animal is a near-black shape against the hall's bright mist (the look's).
