@@ -2545,6 +2545,7 @@ none
 - Dec 6, 2026, 5:53 PM MT: `engine_builder` answered 5:51 PM (STATED, its machine): the core page file passes on `129f7d09`, 69 of 69 in 792.6 s; it splits the file into shorter parts on `agent/core-state`; its report due 6:55 PM MT. Not checked by the lead.
 - Dec 6, 2026, 5:54 PM MT: Note to `hands_builder`, 5:55 PM: the lead's result and the error; asked for a MEASURED run of its mended file on `129f7d09` itself, then a test-only mend or the files the batch must take; rule 18's three sentences carried.
 - Dec 6, 2026, 5:54 PM MT: Status of this turn: goes out after the push of this line as the turn's last message; clock ticked 5:54 PM MT; the five files of 3:58 PM attached again; no newer frame opened; `Decision needed:` the superseded working pictures.
+- Dec 6, 2026, 6:16 PM MT: compaction, the three-hundred-and-ninety-third. The check of the approved pictures passed, 26 of 26. Read late, after the 5:56 PM clock commit and the 5:58 PM status: my fault; told to Brandon at this turn's end. Lines capped.
 
 ## From planning (Dec 1, 2026)
 
