@@ -18,7 +18,7 @@ import { airOfTheRun } from './over-air.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
-import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, glowUniforms, surfaceMaterial, thrownUniforms } from './surfaces.ts';
+import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, glowUniforms, surfaceMaterial, thrownUniforms, wornName } from './surfaces.ts';
 import type { Glow, RoomSoft, SidePlace, SoftPlace, Thrown } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
@@ -791,7 +791,7 @@ const FAR_TRUNK_KNEE: readonly [number, number] = [0.3, 0.38];
 const vec = (t: Triple, by = 1) => new THREE.Vector3(t[0] * by, t[1] * by, t[2] * by);
 
 /** The outside's air and sky at one place: the numbers that a row of `fog.byArea` and `sky.byArea` may move. */
-export interface OutsideAt { densityPerM: number; skyScatter: number; sunScatter: number; sunPale01: number; ambientTint: Triple; horizonColour: Triple; skyStrength: number }
+export interface OutsideAt { densityPerM: number; skyScatter: number; sunScatter: number; sunPale01: number; ambientTint: Triple; horizonColour: Triple; skyStrength: number; sunGlow01: number }
 
 /**
  * How much of an area's row holds where the eyes stand: nothing outside the area's box and up to the first depth of
@@ -811,7 +811,7 @@ export function placeShare(bounds: { min: readonly number[]; max: readonly numbe
  * numbers come back as they are.
  */
 export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bounds: { min: readonly number[]; max: readonly number[] } }[], p: readonly number[]): OutsideAt {
-  let at: OutsideAt = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, sunPale01: look.fog.sunPale01, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
+  let at: OutsideAt = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, sunPale01: look.fog.sunPale01, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength, sunGlow01: 1 };
   for (const id of Object.keys(look.fog.byArea)) {
     const area = areas.find((a) => a.id === id);
     if (!area) continue;
@@ -821,7 +821,7 @@ export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bou
     if (w === 0) continue;
     const mix = (a: number, b: number) => a + (b - a) * w;
     const mix3 = (a: Triple, b: Triple) => [mix(a[0], b[0]), mix(a[1], b[1]), mix(a[2], b[2])] as unknown as Triple;
-    at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), sunScatter: mix(at.sunScatter, fog.sunScatter), sunPale01: mix(at.sunPale01, fog.sunPale01), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength) };
+    at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), sunScatter: mix(at.sunScatter, fog.sunScatter), sunPale01: mix(at.sunPale01, fog.sunPale01), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength), sunGlow01: mix(at.sunGlow01, sky.sunGlow01) };
   }
   return at;
 }
@@ -1094,19 +1094,21 @@ export class OutsideLook implements DrawableScene {
   /**
    * Dresses a built model as it is placed: each mesh takes the surface of the look that has the name of the
    * mesh's own material, with the maps that material holds kept under it; it casts and takes the sun's shadow.
-   * A name the look file has no surface for throws, with the names it has.
+   * A name the look file has no surface for throws, with the names it has. `wear` is the row of the look's
+   * `surfaces.wearByUnit` for the model's unit, where it has one: a name of that row is dressed in the surface
+   * the row gives it (wornName), and the maker's sheets are still found by the name the file gives.
    */
-  dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial): void } | null = null): void {
+  dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial, named: string): void } | null = null, wear: Readonly<Record<string, string>> | null = null): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
     // The grain runs along the maker's own direction where the file has one, else along a mesh's tangents; a mesh that has neither takes it upward.
     const dressed = (own: THREE.Material, grain: 'flow' | 'along' | 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean, field: boolean, tint: boolean, thin: boolean, coat: boolean): THREE.MeshStandardMaterial => {
       const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint} ${thin} ${coat}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown, glow: this.glow }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat);
+        have = surfaceMaterial(wornName(wear, own.name), this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft, rooms: this.facts.rooms, side: this.facts.side, sideOn: this.sideOn, thrown: this.thrown, glow: this.glow }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin, coat);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
-        sheets?.dress(have);
+        sheets?.dress(have, own.name);
         made.set(key, have);
       }
       return have;
@@ -1126,10 +1128,10 @@ export class OutsideLook implements DrawableScene {
       const tint = Boolean(mesh.geometry.getAttribute(TINT_ATTRIBUTE));
       // The maker's thinness, where the file has it; it is read by a surface that lets the carried light through, and by no other.
       const hasThin = Boolean(mesh.geometry.getAttribute(THIN_ATTRIBUTE));
-      const thinOf = (own: THREE.Material) => hasThin && lampThroughOf(this.facts.look, own.name) > 0;
+      const thinOf = (own: THREE.Material) => hasThin && lampThroughOf(this.facts.look, wornName(wear, own.name)) > 0;
       // The maker's coat, where the file has it; it is read by a surface that has a row of the coats' table, and by no other.
       const hasCoat = Boolean(mesh.geometry.getAttribute(COAT_ATTRIBUTE));
-      const coatIs = (own: THREE.Material) => hasCoat && coatOf(this.facts.look, own.name) !== null;
+      const coatIs = (own: THREE.Material) => hasCoat && coatOf(this.facts.look, wornName(wear, own.name)) !== null;
       mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves, tone, field, tint, thinOf(own), coatIs(own))) : dressed(mesh.material, grain, masks, moves, tone, field, tint, thinOf(mesh.material), coatIs(mesh.material));
       mesh.castShadow = true;
       mesh.receiveShadow = true;
@@ -1226,6 +1228,8 @@ export class OutsideLook implements DrawableScene {
     const du = this.skyMaterial.uniforms;
     du.uHorizon.value.copy(vec(at.horizonColour, at.skyStrength));
     du.uZenith.value.copy(vec(look.skySeen.zenithColour, at.skyStrength));
+    // The glow round the sun is the place's share of the file's own: the whole of it where no row names a share.
+    (du.uGlow.value as THREE.Vector3[]).forEach((glow, i) => { glow.x = look.skySeen.sunGlow[2 * i] * at.sunGlow01; });
     // The carried light: its flame gives and takes a little, as a function of the time alone.
     const l = look.lantern;
     const flame = this.lampAt ? l.strength * (1 + l.flickerShare01 * Math.sin(2 * Math.PI * l.flickerHz * this.seconds)) * on(lantern) : 0;

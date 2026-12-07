@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { bareFaults, discCarveFaults, discFaults, fringeBandFaults, modelFaults, otherRootsFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, stoneOutOfBox, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
+import { bareFaults, discCarveFaults, discFaults, fringeBandFaults, fringeRowFaults, fringeUnderBandFaults, modelFaults, otherRootsFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, stoneOutOfBox, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, otherHead, otherHeadRecord, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -354,6 +354,26 @@ describe('the other heads of the causeway: the flat disc', () => {
     c = fresh();
     c[plain[0]].tiers[TIERS[0]].variant!.fringeRods = rodsOf(bearing[0]);
     expect(has(faultsOf(c), /gives this head no fringe/)).toBe(true);
+  });
+
+  it('hangs the rods of the upright head\'s fringe side by side from under a plain band that stands before them; told from the same list without its last number, from a band as proud as the sample head\'s, from twice as many rods and from a third as many', () => {
+    const sample = sampleHeadSolid(sources);
+    const order = area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    const rodsOf = (name: string): number => numberOf<number[]>('variantFringeEach')[order.indexOf(name)];
+    const bearing = names.filter((name) => rodsOf(name) > 0);
+    expect(bearing.length).toBeGreaterThan(0);
+    const fringe = discCarve.fringe as number[];
+    const bandOut = (discCarve.bandOutM as number | undefined) ?? numberOf<number>('bandOutM');
+    for (const name of bearing) {
+      const wide = solidOf(area, name).size![0];
+      expect(fringeUnderBandFaults(name, fringe, bandOut), name).toEqual([]);
+      expect(fringeRowFaults(name, fringe, rodsOf(name), wide), name).toEqual([]);
+      // broken copies: the list as it stood before the rods hung from under the band, the sample head's band, and rows of twice and of a third as many rods
+      expect(has(fringeUnderBandFaults(name, fringe.slice(0, fringe.length - 1), bandOut), /no plain band stands over them/), name).toBe(true);
+      expect(has(fringeUnderBandFaults(name, fringe, numberOf<number>('bandOutM')), /does not stand before the rods/), name).toBe(true);
+      expect(has(fringeRowFaults(name, fringe, rodsOf(name) + rodsOf(name), wide), /run into one another/), name).toBe(true);
+      expect(has(fringeRowFaults(name, fringe, Math.ceil(rodsOf(name) / 3), wide), /wider than a rod/), name).toBe(true);
+    }
   });
 });
 

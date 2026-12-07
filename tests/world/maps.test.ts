@@ -341,6 +341,25 @@ describe('the sheets a table names for one model file alone', () => {
     expect(onMiddle.bumpMap).toBe(loader.sheets.get(`${folder}bark.preview.height.png`));
     expect(loader.asked.sort()).toEqual([folder + tableName, `${folder}bark.colour.png`, `${folder}bark.height.png`, `${folder}bark.preview.height.png`].sort());
   });
+
+  it('are found by the name the file gives where a row of the look file dresses the mesh in another surface (surfaces.wearByUnit)', async () => {
+    const loader = memory(table);
+    const sheets = new Sheets(loader, numbers, [unitTable]);
+    // A surface the table has no sheets for, as a mesh wears it by a unit's row; the file named the bark.
+    const worn = surfaceNames(look).find((name) => sheetsOf(table, name, film) === null) as string;
+    expect(typeof worn).toBe('string');
+    const [byTheFilesName, byItsOwn] = [surface(worn), surface(worn)];
+    sheets.dress(film, byTheFilesName, bark);
+    sheets.dress(film, byItsOwn);
+    await sheets.settled();
+    expect(sheets.without).toEqual([]);
+    expect(byTheFilesName.name).toBe(worn);
+    expect(byTheFilesName.map).toBe(loader.sheets.get(`${folder}bark.colour.png`));
+    expect(byTheFilesName.bumpMap).toBe(loader.sheets.get(`${folder}bark.height.png`));
+    // By the worn surface's own name the table has nothing: nothing is laid.
+    expect(byItsOwn.map).toBeNull();
+    expect(byItsOwn.bumpMap).toBeNull();
+  });
 });
 
 describe('the look the page is handed, and the sheets', () => {

@@ -433,7 +433,7 @@ describe('the lights of the inside', () => {
     }
   });
 
-  it('lets that beam into the flooded room as one soft streaked beam, not a slab and not hard bars, thins the mist in it so that the far wall stands clear behind it, and lifts the room\'s own soft light well over the common share (the lead\'s note n3040, point 3: the flooded room stood near black beside S09)', () => {
+  it('lets that beam into the flooded room as one narrow soft beam, not a slab, not a band of rays and not hard bars, thins the mist in it so that the far wall stands clear behind it, and lifts the room\'s own soft light well over the common share (the lead\'s note n3040, point 3: the flooded room stood near black beside S09)', () => {
     const area = layout.areas.find((a) => a.unit === views['flooded.test'].unit)!;
     const beam = shaftsOf(layout, n).find((s) => s.area === String(area.id))!;
     expect(beam.split, beam.name).toBeDefined();
@@ -454,11 +454,13 @@ describe('the lights of the inside', () => {
       if (share >= 0.5 && !open) gaps += 1;
       open = share >= 0.5;
     }
-    // A beam with streaks in it: three rays at the least, over two fifths of the light let in, and each edge
-    // fades over most of its gap's width (hard-rimmed bars stood here with a narrow gap and a short edge).
-    expect(gaps).toBeGreaterThanOrEqual(3);
-    expect(gaps).toBeLessThanOrEqual(8);
-    expect(passed).toBeGreaterThan(0.4);
+    // One narrow soft ray, two at the most (the lead's note n3047, line 3: S09's beam is soft and narrow; three
+    // rays at the least stood here before and gave a broad band): over a fifth of the light let in, under three
+    // quarters, and each edge fades over most of its gap's width (hard-rimmed bars stood here with a narrow gap
+    // and a short edge).
+    expect(gaps).toBeGreaterThanOrEqual(1);
+    expect(gaps).toBeLessThanOrEqual(2);
+    expect(passed).toBeGreaterThan(0.2);
     expect(passed).toBeLessThan(0.75);
     expect(split.softM).toBeGreaterThan(split.passM * 0.6);
     expect(split.softM).toBeLessThan(split.passM);
