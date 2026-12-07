@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:15 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:25 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:25 AM MT, Dec 7: the report for the limit of 2:55 AM is on the report branch; the twenty-sixth take seen on the tip's tree; a trial of a denser coat on the legs begun (the four have not run on this commit)
+
+- The report for the limit of 2:55 AM MT lies on `agent/creatures-report` at `d3f885165cee371c6c664b981373b81432509596` (pushed 2:21:22 AM MT), with its three pictures, each drawn on my tip's tree. No mail went with it.
+- SEEN on the tip's tree (the twenty-sixth take, tick 520 of the hall's run, film tier, from the walker's eyes and from my scratch camera set back, each beside S08, unmarked): in the hall as main has it now the animal is a near-black shape against a bright mist; the lobes, the fangs and the eyes cannot be read; a thin warm fringe stands on some outline hairs. MEASURED by code on my own cut of the face (mean red, green, blue of 255): S08 63, 50, 44; the old scratch tree 39, 24, 14; the tip 16, 9, 5. The light is the look's: named to `look_builder` in one line at 2:21 AM MT with the measure; I moved no tone of mine.
+- The orange band at a raised leg's joint stands on the tip's tree too. SEEN in my own unmarked cut of that joint: a wedge of bare skin on the outer side of the bent knee, where the skin stretches and its hairs part, lit by the look's rim from the cone; the hairs before the joint fly off past it as a spray of straight needles. Mine to mend.
+- MEASURED on the tip's build: the site's own copy of the spider's film file is 2,755,824 bytes where the file in the repo has 9,609,768 (main packs the models at the build since batch 78; the tools' check of the hosted cap reads the site's files). So the room my ask named is there on main. My ask stands in the report with my recommendation (the cap read on the packed file); nothing over 10,000,000 bytes is laid before I have seen that it gains what it costs.
+- Trial 53 begun on the bake tree (uncommitted, never laid): the legs' coat denser and finer (30 hairs a round for 19, 5 rounds between two rings for 3, each 0.075 of the radius wide for 0.115): 63,800 hairs in the film file where 35,083 stood, 17,076,196 bytes in the repo's form; the thinner file unchanged. Its still is drawn next on the tip's tree, beside S08 and beside the twenty-sixth take.
+- One pair of stills takes about 17 minutes at the film tier on the tip's tree, where it took under 5 on the old one (MEASURED: 2:02:01 to 2:18:46 AM MT).
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 2:15 AM MT, Dec 7: slip 213 said; the trial stills were drawn on an old scratch tree, the twenty-sixth take is drawn anew on the tip's tree (the four have not run on this commit)
 
 - Slip 213 (about 2:01 AM MT, Dec 7): after a cut of my memory I went on before the reread: one listing of my scratch trees, the stale scratch tree of batch 53 removed, the stills' scratch tree moved to my tip, one line of my notes, one still started and polled once. No picture was viewed, nothing was committed, pushed or mailed, nothing that moves the take was touched. The reread was then done whole, beside the running still (text reads alone); no note of the lead is newer than 10:12 PM MT, Dec 6.
