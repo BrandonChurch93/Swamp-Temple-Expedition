@@ -476,17 +476,18 @@
     {
      "note": "fine specks of rust; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): the tin's wear read soft, in broad smears, where the picture's is crisp, with specks a millimetre or two across",
      "colour": [
-      0.25,
-      0.105,
+      0.19,
+      0.085,
       0.04
      ],
      "rough": 0.92,
      "metal": 0.05,
-     "perMetre": 420.0,
-     "detail": 2.0,
-     "from": 0.66,
-     "to": 0.69,
-     "notOn": "worn"
+     "perMetre": 300.0,
+     "detail": 6.0,
+     "from": 0.71,
+     "to": 0.735,
+     "notOn": "worn",
+     "note2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:57 AM MT): the specks stood even as a rash and too red (420 to the metre, detail 2, from 0.66 to 0.69, colour 0.25, 0.105, 0.04); the picture has fewer, of many sizes and browner. Fewer and ragged now, by more detail in the noise and a higher step."
     },
     {
      "note": "small dark pits; after the same view, for the same reason",
@@ -552,11 +553,12 @@
   "rust": {
    "colour": [
     0.05,
-    0.035,
-    0.03
+    0.047,
+    0.045
    ],
    "metal": 0.3,
-   "rough": 0.9
+   "rough": 0.9,
+   "colourNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:57 AM MT): the cap over the chimney read brown from below (colour 0.05, 0.035, 0.03) where the picture's cap is a sooty dark grey; the swatch is a dark grey now, hardly warm. It has no layer of wear, so the dark discs of the chimney's holes, which wear it too, stay plain."
   },
   "glass": {
    "colour": [
@@ -1537,16 +1539,16 @@
    "sides": 20,
    "path": [
     [
-     0.56,
-     0.185
+     0.62,
+     0.14
     ],
     [
-     0.76,
-     0.225
+     0.78,
+     0.2
     ],
     [
      0.92,
-     0.28
+     0.27
     ],
     [
      0.985,
@@ -1582,7 +1584,8 @@
     "wide01": 0.72
    },
    "grooveNote": "After the view of the lantern held near beside T-B (Dec 7, 2026, 12:23 AM MT): the strips' broad faces were flat and plain; the picture's carry a pressed line down their middle. deep01 is how far the middle of each broad face is pressed in, as a share of the tank's radius; wide01 the share of the face's half breadth over which it rises back to the face. The build's starting numbers.",
-   "footNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): each tube came straight down to the tank's shoulder and turned in flat, so its end hung beside the tank's wall as a stub; the picture's tubes sweep in and down onto the tank's dome, their bend standing clear over the foot. The first four points of the path are that sweep: the end inside the dome, the bend's outermost point a third of the lantern's height up."
+   "footNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): each tube came straight down to the tank's shoulder and turned in flat, so its end hung beside the tank's wall as a stub; the picture's tubes sweep in and down onto the tank's dome, their bend standing clear over the foot. The first four points of the path are that sweep: the end inside the dome, the bend's outermost point a third of the lantern's height up.",
+   "footNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:57 AM MT): the foot of each tube lay so flat on the dome that the dome cut it to a point; the picture's strip runs into the shoulder as broad as it is. The path starts deeper inside the tank and rises more steeply through the dome, so the whole breadth of the tube stands out of the tin where it leaves it."
   },
   "guard": {
    "wire01": 0.012,
