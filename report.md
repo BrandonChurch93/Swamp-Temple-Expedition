@@ -2,6 +2,12 @@
 
 Written Dec 6, 2026, 6:36 PM MT (clock read 18:36:04), whole, ahead of the limit of 6:55 PM MT. The whole report before it: 4:30 PM MT, Dec 6, added to at 4:40, 4:44, 5:01, 5:15, 5:21, 5:29, 5:48, 5:53, 5:58, 6:03, 6:07, 6:14, 6:24 and 6:28 PM MT; all of them are folded in here. The next whole report: 8:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 7:20 PM MT (clock read 19:20:22)
+
+- SLIP 109 on read-first, mine (after 7:13:51 PM, the last clock read before my memory was cut, to 7:14:45 PM, the last clock read before the saved brief was read; the brief itself was begun after a wait of 240 seconds and read 7:19:35 PM): after a cut I went on from the summary: three reading commands (headings and lines of this file with the four's status; the list of my bake folder, the free room on the disk, the state and head of my bake tree; the four's lines of the process list with the machine's load) and one wait on the four, started and polled once. Nothing written, nothing in a work tree, no commit, no push; the four untouched. Only then the saved brief, the notes n3046 to n3043 and my state file were read, whole (to 7:20:05 PM MT). My memory file says 109.
+- The machine at 7:14:45 PM MT (MEASURED, `uptime`): load 6.30 over the last minute, 9.40 over five, 6.63 over fifteen: down again from the 26.34 named below.
+- The four on `35d3da13` runs (7:20 PM MT: its status holds its start and `build 0`). `FOR THE BATCH:` stays as it is until it ends.
+
 ## Added 7:13 PM MT (clock read 19:13:13)
 
 - SLIP 108 on read-first, mine (after 7:08:15 PM, the last clock read before my memory was cut, to 7:10:24 PM, the last clock read before the saved brief was read): after a cut I went on from the summary: two reading commands (lines of this file; the clock, the four's status, the four's line of the process list and my scratch script for a take of the log run's stone), one scratch file written by the write tool under `out/work/` (the script for the whole report of 8:55 PM MT; not run) and one edit of it. Nothing in a work tree, no commit, no push; the four untouched. Only then the saved brief, the notes n3046 to n3043 and my state file were read, whole (to 7:12:58 PM MT). My memory file says 108.
