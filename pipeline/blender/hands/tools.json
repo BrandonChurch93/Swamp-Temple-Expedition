@@ -274,9 +274,9 @@
   },
   "tin": {
    "colour": [
-    0.44,
-    0.39,
-    0.455
+    0.5,
+    0.485,
+    0.5
    ],
    "metal": 1.0,
    "rough": 0.5,
@@ -284,9 +284,9 @@
     {
      "note": "the dull grey of old zinc",
      "colour": [
-      0.235,
-      0.21,
-      0.255
+      0.27,
+      0.26,
+      0.275
      ],
      "rough": 0.72,
      "metal": 0.55,
@@ -297,9 +297,9 @@
     {
      "note": "the mottle of zinc",
      "colour": [
-      0.28,
-      0.25,
-      0.3
+      0.32,
+      0.31,
+      0.325
      ],
      "rough": 0.55,
      "perMetre": 70.0,
@@ -311,8 +311,8 @@
     {
      "note": "pale streaks that run down the tin",
      "colour": [
+      0.62,
       0.6,
-      0.53,
       0.62
      ],
      "rough": 0.5,
@@ -324,6 +324,19 @@
       0.07
      ],
      "from": 0.52,
+     "to": 0.7
+    },
+    {
+     "note": "pale bare patches, broad, where the zinc is rubbed clean; after the pair of T-B and the frame of Dec 7, 2026, 3:28 AM MT, for the spread of tone the picture has",
+     "colour": [
+      0.68,
+      0.67,
+      0.68
+     ],
+     "rough": 0.42,
+     "perMetre": 13.0,
+     "detail": 5.0,
+     "from": 0.56,
      "to": 0.7
     },
     {
@@ -397,6 +410,24 @@
       0.15,
       0.75,
       0.6
+     ]
+    },
+    {
+     "note": "bright bare metal on the pressed edges and rims, under the rust that lies along them; after the same pair: the picture has hard bright edges, ours had none",
+     "colour": [
+      0.7,
+      0.69,
+      0.7
+     ],
+     "rough": 0.35,
+     "perMetre": 60.0,
+     "detail": 6.0,
+     "from": 0.6,
+     "to": 0.78,
+     "edge": [
+      0.53,
+      0.6,
+      0.3
      ]
     },
     {
@@ -623,7 +654,8 @@
    "colourNote": "After the same view (Dec 6, 2026): in the world's light the tin stood dark green-grey beside the picture's neutral grey steel; the base is a sixth lighter and warmer, against the green the sky lays on it.",
    "colourNote2": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:40 PM MT): MEASURED in the frame, the tubes stood at 54, 48, 36 of 255 where the picture's stand at 79, 76, 71: darker, and yellow where the picture's tin is a neutral silver-grey. The base and the four layers of zinc and streaks are lighter and a little to the blue, against the warm light of the lantern's own flame and the green of the surround.",
    "sootNote": "After the same view (Dec 6, 2026, 11:40 PM MT): the soot lay from the hood's rim upward, at six tenths or more, so the whole hood stood near black (31, 30, 20 of 255 in the frame) where the picture's hood is its brightest tin (111, 109, 108) and its chimney the dark part (42, 36, 37). The soot lies on the chimney's wall now and, as before, from the hood's top upward; the hood itself carries none.",
-   "colourNote3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): MEASURED in the frame, of 255, the picture's first: the tubes 80, 75, 69 against 86, 87, 76; the hood 91, 90, 87 against 99, 105, 88; the tank's wall 69, 65, 60 against 103, 107, 94. The tin stood paler than the picture's and green over red in every part, though its sheet is grey: the green comes from the world's light among the leaves. The bare tin and its three grey layers are about a fifth darker now and hold a third less green than red and blue, against that light; the pale streaks keep more of their light, so that an edge can still shine; the dark streaks are more."
+   "colourNote3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): MEASURED in the frame, of 255, the picture's first: the tubes 80, 75, 69 against 86, 87, 76; the hood 91, 90, 87 against 99, 105, 88; the tank's wall 69, 65, 60 against 103, 107, 94. The tin stood paler than the picture's and green over red in every part, though its sheet is grey: the green comes from the world's light among the leaves. The bare tin and its three grey layers are about a fifth darker now and hold a third less green than red and blue, against that light; the pale streaks keep more of their light, so that an edge can still shine; the dark streaks are more.",
+   "toneNote142": "Dec 7, 2026, 3:28 AM MT: lighter and even grey. MEASURED on the pair of T-B and the frame before, the tin stood darker and browner than the picture's (the tank's wall 50, 44, 37 of 255 where T-B's is 73, 69, 63); the bare swatch was 0.44, 0.39, 0.455, the dull grey 0.235, 0.21, 0.255, the mottle 0.28, 0.25, 0.3, the pale streaks 0.6, 0.53, 0.62. Two layers are new: pale bare patches and bright bare rims, for the picture's spread of tone."
   },
   "rust": {
    "colour": [
@@ -1744,7 +1776,11 @@
     "sides": 6,
     "sidesNote": "Six sides, not five: with five every face of the twist's thin wire was laid on the copper sheet as a place of its own, under a pixel wide, and the bake drew nothing on most of them (tests/hands/sheets.test.mjs went red on the head with the first copper twists, Dec 5, 2026); with six the faces lie together in broader places.",
     "plain": true,
-    "plainNote": "The twist's wire is under a millimetre thick: it takes no places of its own on the copper sheet (sheets.plainPlace01)."
+    "plainNote": "The twist's wire is under a millimetre thick: it takes no places of its own on the copper sheet (sheets.plainPlace01).",
+    "ways": [
+     1
+    ],
+    "waysNote": "a twist on the wires that turn one way alone: two twists in all, where four stood (Dec 7, 2026, 3:28 AM MT; T-B shows one)"
    },
    "note": " After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045: the worst fault of my part beside its picture; the built guard stood as a close cage of thick wires, the picture's is a few thin wires that cross once before the glass): the wire about half as thick, three crossed pairs in the place of four, each wire a third of the way round, so that each pair crosses once at the middle and the ends meet at the upper ring.",
    "bare": 1.0,

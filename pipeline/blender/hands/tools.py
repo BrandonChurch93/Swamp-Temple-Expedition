@@ -380,7 +380,7 @@ def lantern():
                 path.append(base + Vector((math.cos(a) * r * R, math.sin(a) * r * R, z * H)))
             sh.tube(path, 'tin', wr, wr, Gd['sides'], up=Z, worn=Gd.get('bare'))
             Tw = Gd.get('twist')
-            if Tw:                                                        # the wire's end wound round itself in a twist
+            if Tw and way in Tw.get('ways', (1, -1)):                     # the wire's end wound round itself in a twist; ways: on the wires that turn that way alone
                 m0 = int(len(path) * (1 - Tw['share01'])); coil = []; rr = wr * Tw['radiusOfWire01']
                 for i in range(Tw['points'] + 1):
                     t = i / Tw['points']; f = m0 + (len(path) - 1 - m0) * t; i0 = min(int(f), len(path) - 2); p = path[i0].lerp(path[i0 + 1], f - i0)
