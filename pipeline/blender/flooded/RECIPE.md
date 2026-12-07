@@ -12,12 +12,12 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 39, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 40, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
-| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 40,460 |
-| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 137,772 |
+| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 40,072 |
+| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 138,732 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
 | Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
@@ -566,5 +566,20 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - Passed over, not mine: the far head's size (its box is the layout's; ask 10). The back wall's three files are the same bytes: plain stone, no head, no ray.
 - To take it back: put `whole.face.eyes` back and set the numbers above to take 38's (they stand in `take39Note`); the code is unchanged.
 - 50 files. The full set 405,358 triangles and 18,027,532 bytes, the smaller set 67,456 triangles and 3,749,376 bytes. 1 file new or changed, 49 the same bytes as take 38 (MEASURED; three wall files of this bake differ from the handed-in ones by one to three tangents within 0.0001 alone and keep their handed-in bytes). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1801 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 40 of `walk_builder` (Dec 7, 2026, 6:11 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `ab3f6686`; the same command as above, in that branch's tree.
+- On the lead's note n3047 of Dec 6, 2026, lines 5 and 6; from the page's still of take 39 drawn on the new look of `main` (on `95ead4b9`, film tier) beside S09, unmarked, then five rounds a to e of toned working looks in the modelling program from S09's eye, narrowed to each head, beside the same cut of S09 (the numbers and the rounds stand in `take40Note` of each head in the bake's shapes).
+- The near head's tone, by measure and not by eye: the mean linear brightness of its cheek against its wall beside it was 2.5 to 1 in the still and is 1.13 to 1 in S09 (boxes cut from both frames by code, nothing drawn on either); `tone.base` 2.4 to 1.25.
+- The pits of both heads: `whole.stone.pitTone01` 0.55 and `pitToneFull01` 0.35, new optional keys of the script: a pit of the round's own wear is darker by the maker's tone too, so that the stone reads as pitted in the page's flat light; few, small, single pits (`pitFrom01` 0.45, `pitScaleM` 0.02 and 0.022, `pitM` 0.012). With more of take 39's field the dark pits ran together into a net over the whole head; that round was not kept.
+- The near head's neck: `whole.neck.stone` and `whole.neck.cutUnderM`, new optional keys: the neck is a short pillar nearly as broad as the head (`rM` 0.23), of the head's own worn and pitted stone, with one straight edge 0.02 m under the head's foot, in the place of take 39's narrow dark stub.
+- The far head: `tone.base` 3.0 to 1.9 (against the dark wall beside it 8.9 to 1 in the still, 6.3 to 1 in S09); `whole.wideM` 0.56 to 0.68, `whole.face.brow01` 0.14 to 0.2, `whole.face.socket01` 0.22 to 0.3. It keeps to its box: no point outside it (MEASURED from the baked file; the lead's note n2940).
+- Still wrong in the last working looks beside S09, in plain words: the near head's chin is narrow and pointed where S09's jaw is heavy and square, and it is seen nearly in profile where S09's is turned toward the eye; the far head is a broad flat mask on the wall, its face low under a tall bare forehead, where S09's is a whole round head turned toward the room, far larger (its box is the layout's, 0.35 m deep; ask 10). A working look's lamp stands at the eye and says nothing of a head's tone against its wall: the page's still decides.
+- Passed over, not mine: the back wall's three files are the same bytes: plain stone, no head, no ray.
+- To take it back: remove the new keys and set the numbers above to take 39's (they stand in `take40Note`); without the keys the script bakes take 39's heads.
+- 50 files. The full set 405,930 triangles and 18,054,064 bytes, the smaller set 67,446 triangles and 3,748,776 bytes. 2 files new or changed, 48 the same bytes as take 39 (MEASURED); two walls' files came out of this bake with the same mesh but for 1 and 2 tangents within 0.0002 and keep take 39's bytes. The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1801 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
+- The room's own test (`src/scenes/flooded/made.test.ts`, `lets a thing leave its box only over the walker`): with the neck cut off flat the near head's lowest point lies 2.06 m over the room's floor, over the height at which a thing may leave its box (2.05 m; before, its neck hung to 1.93 m; MEASURED from both files). What the test holds is unchanged and passes. Its second broken copy (the file built as far toward the room as it may stand out of its box) narrowed the ledge only through points under that height and found none any more; it is measured from just over the files' lowest point now, so that it is still a copy that fails. A change of walk_builder's own test, named in the report.
 - Every row of these takes stays `stand-in` and names its made files.
 
