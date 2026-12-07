@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:36 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:44 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:44 PM MT, Dec 6: a trial on the bake tree: each hair faces as the skin at its root, so the coat takes the light as one pelt (the four have not run on this commit)
+
+- The newest green head by my four stays `57f771de5b42a9b1a5e14bd4d7e1850b92c4cc2b` (the twenty-second take); this entry is report text alone on top of it.
+- The fault taken (my eye, beside S08, unmarked): the coat reads as hard single spikes, each hair lit by itself, where S08 has a soft pelt of long strands.
+- The trial (the bake tree alone, uncommitted; nothing laid): a new number in the bake's table, `coat.hairSkinNormal01`: how far a hair's four points face as the skin under the hair faces (0 as its own three sides, 1 wholly as the skin at its root). At 0 the two files' bytes are as laid (MEASURED: sha 4eb4163c and aef12f6f).
+- First way, at 1 (trial 49a): SEEN unmarked beside the twenty-second take and beside S08 (the face; the scratch camera set back): the pelt shades softer and rounder, the hard glints on single hairs are gone; the outline's hairs still stand as spikes. A little nearer. But the file's writer split the hairs' points: 214,953 points and 13,463,744 bytes (MEASURED), over the cap. Not layable.
+- Mended way (trial 49b, its stills run as I write): the ways laid one a point, as a free attribute of the mesh, so that no point is split: 148,681 points and 9,752,508 bytes as before, the thinner 42,785 points and 2,637,832 bytes, no new attribute in the file, 41,266 distinct ways where the laid file has 148,205 (MEASURED). No hair less.
+- Next (STATED): the stills of 49b beside the twenty-second take and S08; if they show what 49a showed, the bake committed, three bakes for the same bytes, the lay with its check on both trees (a drawing alone or it is not laid), then my four. My report for the limit of 10:55 PM MT on `agent/creatures-report`.
 ## 9:36 PM MT, Dec 6: my four green alone on the tip with the spider's twenty-second take (`57f771de`) (the four have not run on this commit)
 
 - Green by my four #25, run alone on `57f771de5b42a9b1a5e14bd4d7e1850b92c4cc2b`, 9:08:20 to 9:35:54 PM MT (MEASURED; logs kept aside):
