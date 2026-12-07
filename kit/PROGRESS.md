@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
 - Open step: the lead's machine runs commands again since 5:06 PM MT, Dec 6 (cause of the stop UNKNOWN); it is far slower than a builder's: one heavy run at a time, nothing beside it.
-- Open step: batch 55 (`129f7d09`), not merged: hands' page test 3 of 3 here, 7:12 PM, its builder's newer test file laid over (MEASURED). Owed: the engine's page test in parts, one at a time; then the merge.
+- Open step: batches: 55 (`129f7d09`) not merged; its engine code is too old for the page test in parts. Batch 74 (`03dd6b55`) holds 55. Next: the trial on the newest batch that holds the hands' `ac99320e`; then that merge.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2557,6 +2557,7 @@ none
 - Dec 6, 2026, 7:09 PM MT: compaction, the three-hundred-and-ninety-eighth; picture check pass, 26 of 26 hashes equal. My fault: a clock mark, push c22b612d and the 6:52 PM status went out before its reading (read 7:09 PM).
 - Dec 6, 2026, 7:15 PM MT: compaction, the three-hundred-and-ninety-ninth; picture check pass, 26 of 26 hashes equal. Read 7:15 PM, in capped parts. The hands' run of 7:09 to 7:12 PM: before or after the cut UNKNOWN; no paid call, publish or picture.
 - Dec 6, 2026, 7:15 PM MT: Batch 55's trial tree, the hands' newer test file laid over (blob ba310cd0, head ac99320e): its page test 3 of 3, 130.89 s, exit 0, 7:09 to 7:12 PM; no second page needed. MEASURED.
+- Dec 6, 2026, 7:18 PM MT: By git, 7:17 PM: batch 74 (03dd6b55) holds batch 55 whole (0 behind) and the engine's 681548c3, not the hands' ac99320e (2 commits). Engine's code d4155de2 is not in 55: its part-run test file fits 74, not 55. MEASURED.
 
 ## From planning (Dec 1, 2026)
 
