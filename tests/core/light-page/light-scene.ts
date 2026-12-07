@@ -5,6 +5,7 @@
 // site built by `npm run build` never holds it, and tests/core/page.test.mjs checks that.
 import * as THREE from 'three';
 import { hash01 } from '../../../src/core/random.ts';
+import type { Ball } from '../../../src/core/moved.ts';
 import { viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../../../src/core/renderer.ts';
 
 export interface LightSceneNumbers {
@@ -15,6 +16,13 @@ export interface LightSceneNumbers {
 
 /** The light scene draws the clean picture only. */
 export const TESTSCENE_DIAGNOSTICS: readonly string[] = [];
+
+/** The boxes: the length of a side, in metres. */
+const BOX_SIDE = 1.2;
+/** The post that swings: how wide and deep, how tall, and how far before the eyes, in metres. */
+const POST = { wide: 0.12, tall: 2.4, z: -3.5 };
+/** The post as the gathering of frames is told it: so many balls up its height, each round its own part of it. */
+const POST_BALLS = 8;
 
 /** Speckled colours, from the seed alone: a shown picture of them is a picture and no flat field. */
 function speckle(seed: number, side: number, tint: [number, number, number]): THREE.DataTexture {
@@ -53,6 +61,14 @@ export class LightScene implements DrawableScene {
    * by itself in the world (tests/core/page.test.mjs).
    */
   private readonly post: THREE.Mesh;
+  /**
+   * A strand that stands still beside the boxes, thinner than a pixel of the tests' windows, the lightest thing of
+   * the scene and of one flat colour, a little aslant so that it crosses its pixels at every part of their width.
+   * A frame of one sample meets it at some pixels and misses it at others; a test of what a page gathers has in it
+   * a thing thinner than a pixel (tests/core/page.test.mjs). The post never swings before it and no box turns
+   * behind it.
+   */
+  private readonly strand: THREE.Mesh;
 
   constructor(seed: number, numbers: LightSceneNumbers) {
     this.seed = seed;
@@ -65,13 +81,17 @@ export class LightScene implements DrawableScene {
     this.scene.add(back);
     const tints: [number, number, number][] = [[0.9, 0.5, 0.3], [0.3, 0.7, 0.9], [0.9, 0.85, 0.4]];
     tints.forEach((tint, i) => {
-      const box = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), new THREE.MeshBasicMaterial({ map: speckle(seed + 2 + i, 64, tint) }));
+      const box = new THREE.Mesh(new THREE.BoxGeometry(BOX_SIDE, BOX_SIDE, BOX_SIDE), new THREE.MeshBasicMaterial({ map: speckle(seed + 2 + i, 64, tint) }));
       box.position.set((i - 1) * 2.4, 0.9, -6);
       this.boxes.push(box);
       this.scene.add(box);
     });
-    this.post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.4, 0.12), new THREE.MeshBasicMaterial({ map: speckle(seed + 2 + tints.length, 64, [0.95, 0.35, 0.8]) }));
+    this.post = new THREE.Mesh(new THREE.BoxGeometry(POST.wide, POST.tall, POST.wide), new THREE.MeshBasicMaterial({ map: speckle(seed + 2 + tints.length, 64, [0.95, 0.35, 0.8]) }));
     this.scene.add(this.post);
+    this.strand = new THREE.Mesh(new THREE.BoxGeometry(0.003, 2.4, 0.003), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    this.strand.position.set(2.1, 1.2, -3.5);
+    this.strand.rotation.z = 0.02;
+    this.scene.add(this.strand);
   }
 
   /** A pure function of the time and the seed. */
@@ -82,7 +102,33 @@ export class LightScene implements DrawableScene {
     this.boxes.forEach((box, i) => {
       box.rotation.y = seconds * 0.5 + i;
     });
-    this.post.position.set(1.6 * Math.sin(seconds * 3), 1.2, -3.5);
+    this.post.position.set(1.6 * Math.sin(seconds * 3), POST.tall / 2, POST.z);
+  }
+
+  /** Where the post stood and how the boxes were turned when it was asked last what moved. */
+  private told: { post: number; turn: number } | null = null;
+
+  /**
+   * What moved by itself since this was asked last: the boxes, where they turned, each as the ball round it; the
+   * post, where it swung, as balls up its height where it stood and where it stands. The strand never moves.
+   */
+  takeMoved(): readonly Ball[] | null {
+    const now = { post: this.post.position.x, turn: this.boxes[0].rotation.y };
+    const was = this.told;
+    this.told = now;
+    if (was === null) return null;
+    const balls: Ball[] = [];
+    if (was.turn !== now.turn) {
+      for (const box of this.boxes) balls.push([box.position.x, box.position.y, box.position.z, (BOX_SIDE / 2) * Math.sqrt(3)]);
+    }
+    if (was.post !== now.post) {
+      const part = POST.tall / POST_BALLS;
+      const radius = Math.hypot(part / 2, POST.wide / 2, POST.wide / 2);
+      for (const x of [was.post, now.post]) {
+        for (let k = 0; k < POST_BALLS; k += 1) balls.push([x, (k + 0.5) * part, POST.z, radius]);
+      }
+    }
+    return balls;
   }
 
   beginFrame(frame: FrameRenderer, _seconds: number, _tierSamples: number): void {

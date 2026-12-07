@@ -494,14 +494,17 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   /**
    * The frames the display loop of live and autopilot has drawn and handed to the display, the size of the last
    * one, how many frames stand gathered in it (the frame renderer's `gather`; none where it does not gather),
+   * how many of them in a row, up to the last, were gathered at rest (`rest`: the eyes stood where they stood the
+   * frame before and the scene told what moved by itself),
    * and how many times the graphics context was taken from the page while it drew by itself (`lost`).
    */
-  const shown = { frames: 0, width: 0, height: 0, gathered: 0, lost: 0 };
+  const shown = { frames: 0, width: 0, height: 0, gathered: 0, rest: 0, lost: 0 };
   const countShown = (): void => {
     shown.frames += 1;
     shown.width = renderer!.width;
     shown.height = renderer!.height;
     shown.gathered = renderer!.gatheredFrames;
+    shown.rest = renderer!.gatheredAtRest;
   };
 
   // The desktop's mouse and keys, where the walker walks the world himself: in live, or where the address asks

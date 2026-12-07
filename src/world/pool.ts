@@ -194,6 +194,7 @@ uniform float uAdds;
 uniform vec4 uUnder;
 uniform vec4 uLid;
 uniform vec2 uTop;
+uniform vec4 uTop2;
 uniform vec3 uMurk;
 uniform vec4 uConeAt[${cones}];
 uniform vec4 uConeTo[${cones}];
@@ -253,6 +254,12 @@ void main() {
   float beat = uRipple.w * uLid.z;
   float fineLid = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uLid.y;
   vec2 wave = (1.0 - smoothstep(uFade.x, uFade.y, fineLid)) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));
+  // A second pattern of the same ripples, of another length and turned against the first (roomRippleSecond of the
+  // look file: one over its length's multiple, the cosine and sine of its turn, its share): laid over the first,
+  // the two stand in no rows and no zigzags. The eye under the water keeps the first alone.
+  vec2 q2 = uTop2.x * vec2(uTop2.y * q.x - uTop2.z * q.y, uTop2.z * q.x + uTop2.y * q.y);
+  vec2 wave2 = (1.0 - smoothstep(uFade.x, uFade.y, fineLid * uTop2.x)) * vec2(cos(q2.x + sin(q2.y - beat)), cos(q2.y + sin(q2.x + beat)));
+  wave = mix(wave, vec2(uTop2.y * wave2.x + uTop2.z * wave2.y, uTop2.y * wave2.y - uTop2.z * wave2.x), uTop2.w);
   vec2 top = uTop.x * wave;
   vec3 n = normalize(vec3(-g.x - top.x, 1.0, -g.y - top.y));
   if (uAdds > 1.5) {
@@ -447,6 +454,8 @@ export class RoomWater {
       uLid: { value: new THREE.Vector4(w.underRippleSlope, 2 * Math.PI / w.underRippleEveryM, 2 * Math.PI * w.underRippleTurnsPerS, 2 * Math.PI * w.underRippleWanderTurns) },
       // The slope of those small ripples for an eye over the water.
       uTop: { value: new THREE.Vector2(w.roomRippleSlope, w.roomRippleShiftM) },
+      // The second pattern of those ripples: one over its length's multiple, the cosine and sine of its turn, its share.
+      uTop2: { value: new THREE.Vector4(1 / w.roomRippleSecond[0], Math.cos(2 * Math.PI * w.roomRippleSecond[1]), Math.sin(2 * Math.PI * w.roomRippleSecond[1]), w.roomRippleSecond[2]) },
     };
     const sheet = (adds: boolean): THREE.ShaderMaterial => new THREE.ShaderMaterial({
       vertexShader: POOL_VERT, fragmentShader: poolFrag(this.cones, this.wakes), fog: false, side: THREE.DoubleSide, transparent: true, depthWrite: adds,
