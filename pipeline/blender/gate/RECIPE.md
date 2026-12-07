@@ -351,3 +351,7 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The gate's growth, take 52 (Dec 7, 2026, 12:20 AM MT)
 
 - Shapes only. The ends and forks of the great root at the right jamb stay nearer the jamb (S05's ends in a few short claws there); the right tiers' roots come down steeper; the left jamb's roots run a short way out and then along the wall's foot, and their ends are shorter; fewer thin strands hang at the lintel's left and under the three left tiers. On `agent/scenes-far-bake` at `b7a4dd33`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The gate, take 53: the tiers in tighter courses, the moss on them flat (Dec 7, 2026, 4:01 AM MT)
+
+- The tiers' rows (the base tier, the second tier, the third tier, the top blocks and the wall above the lintel): joints 0.018 to 0.04 m and worn edges 0.015 to 0.04 m (0.035 to 0.07 and 0.03 to 0.07 before); on the base and second tiers the stones stand back by at most 0.035 m (0.07), 0.22 of them carry a broken edge (0.4) and a break is at most 0.22 m (0.32). The moss on the tiers: a cushion rises by 0.12 of its radius (0.5) and is 0.12 to 0.32 m in radius (0.08 to 0.22); 6 stand on a metre of ledge (8) and 1.5 on a metre of the face under it (8). Shapes alone; no script changed. On `agent/scenes-far-bake` at `99bca968`; run as above. 10 files of each set change; the others come out the same bytes.

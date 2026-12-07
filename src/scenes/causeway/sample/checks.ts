@@ -920,7 +920,9 @@ export function wetOf(bytes: Uint8Array, material: string): { mean: number; leas
 /** What a bake says of the roots it laid: how many lines, how each was eased, and which roots were laid thicker. */
 /** One line of roots that a bake found lying over an eye, the nose or the mouth: its name, the data's list it comes from, where it crosses that height (metres from the head's middle). */
 export interface RootOver { line: string; list: string; at: number }
-export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; flare?: number[]; flat?: number[]; wet?: number; over?: Record<string, RootOver[]> }
+export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; flare?: number[]; flat?: number[]; ridges?: number[]; lump?: number; bark?: number[]; wet?: number; over?: Record<string, RootOver[]> }
+/** The eye as a bake carved it (take 35): the hollow's depth under the brow's edge, the almonds of the lids and of the ball, the cut line round the lids and the deep inner corner, each as the data had it for that head. */
+export interface EyeSaid { socketDepthM: number; lidOuterM: number[]; lidInnerM: number[]; lidLine: number[]; cornerPit: number[] }
 
 /**
  * The roots as the data has them (head.json; take 22): a record that says how its roots were laid says the
@@ -1007,6 +1009,63 @@ export function rootFootFaults(records: Record<string, { roots?: RootsSaid }>, f
     }
     if (said.flare === undefined ? must : !same(said.flare, flare)) faults.push(`${name}: its roots swell toward the foot by [${String(said.flare)}], the data has [${flare.join(', ')}]`);
     if (said.flat === undefined ? must : !same(said.flat, flat)) faults.push(`${name}: its roots are flattened by [${String(said.flat)}], the data has [${flat.join(', ')}]`);
+  }
+  return faults;
+}
+
+/**
+ * The skin of the roots, as the data has it (head.json; take 35: S04 has the near left head's roots as ropes
+ * of wood, a few thick strands twisted round each other, where they hung as smooth pale tape): a record that
+ * says the long ridges of a root (`rootRidges`, the record's `ridges`: how far apart round it in metres, their
+ * height as a share of its radius, the fewest round a root, their turns a metre), how much a root swells and
+ * thins along it (`rootLump`, the record's `lump`, a share of its radius) and the bark baked into the roots'
+ * normal map (`bark`) says the numbers the data has. With `must`, every record has to say all three (a head
+ * that bears roots, baked anew for the take); without, a record that says nothing of its roots is passed (a
+ * head that bears none). Ridges that are not four numbers, the first two over 0, a swell that is not a share
+ * from 0 to under 1, or a bark that is not five numbers over 0, is a fault of the data. Nothing where it holds.
+ */
+export function rootSkinFaults(records: Record<string, { roots?: RootsSaid }>, ridges: readonly number[], lump: number, bark: readonly number[], must: boolean): string[] {
+  const faults: string[] = [];
+  if (!(ridges.length === 4 && ridges[0] > 0 && ridges[1] > 0 && ridges[2] >= 1 && ridges[3] >= 0)) faults.push(`the data's ridges of a root, [${ridges.join(', ')}], are not four numbers: a width and a height over 0, a count of 1 or more, turns of 0 or more`);
+  if (!(Number.isFinite(lump) && lump >= 0 && lump < 1)) faults.push(`the data's swell of a root along its length, ${String(lump)}, is not a share of its radius from 0 to under 1`);
+  if (!(bark.length === 5 && bark.every((v) => Number.isFinite(v) && v > 0))) faults.push(`the data's bark, [${bark.join(', ')}], is not five numbers over 0`);
+  const same = (a: readonly number[] | undefined, b: readonly number[]): boolean => a !== undefined && a.length === b.length && a.every((v, i) => v === b[i]);
+  for (const [name, record] of Object.entries(records)) {
+    const said = record.roots;
+    if (said === undefined) {
+      if (must) faults.push(`${name}: the record does not say how its roots were laid`);
+      continue;
+    }
+    if (!same(said.ridges, ridges)) faults.push(`${name}: its roots are ridged by [${String(said.ridges)}], the data has [${ridges.join(', ')}]`);
+    if (said.lump !== lump) faults.push(`${name}: its roots swell and thin along their length by ${String(said.lump)}, the data has ${String(lump)}`);
+    if (!same(said.bark, bark)) faults.push(`${name}: the bark of its roots is [${String(said.bark)}], the data has [${bark.join(', ')}]`);
+  }
+  return faults;
+}
+
+/**
+ * The eye of a head, as the data has it (head.json; take 35: the sheet `T-G` and `S04` have a large open
+ * almond, a full ball between heavy lids, deep under the brow, where the near left head's eye read as a
+ * shallow slit between two thin lines): every record says the eye as its bake carved it, and says the numbers
+ * `eye` that the data has for that head. An eye whose ball is not smaller than its lids both ways, or whose
+ * hollow has no depth, is a fault of the data: the ball would fill the lids or stand before them. Nothing
+ * where it holds.
+ */
+export function eyeFaults(records: Record<string, { eye?: EyeSaid }>, eye: EyeSaid): string[] {
+  const faults: string[] = [];
+  const pair = (v: readonly number[] | undefined): boolean => v !== undefined && v.length === 2 && v.every((x) => Number.isFinite(x) && x >= 0);
+  if (!(pair(eye.lidOuterM) && pair(eye.lidInnerM) && pair(eye.lidLine)) || !(eye.cornerPit?.length === 4)) return [`the data's eye ${JSON.stringify(eye)} is not two numbers each for the lids, the ball and the cut line, and four for the inner corner.`];
+  if (!(eye.socketDepthM > 0)) faults.push(`the data's depth of the eye's hollow, ${String(eye.socketDepthM)}, is not over 0`);
+  if (!(eye.lidInnerM[0] < eye.lidOuterM[0] && eye.lidInnerM[1] < eye.lidOuterM[1])) faults.push(`the data's ball, [${eye.lidInnerM.join(', ')}], is not smaller than its lids, [${eye.lidOuterM.join(', ')}], both ways`);
+  const same = (a: readonly number[] | undefined, b: readonly number[]): boolean => a !== undefined && a.length === b.length && a.every((v, i) => v === b[i]);
+  for (const [name, record] of Object.entries(records)) {
+    const said = record.eye;
+    if (said === undefined) { faults.push(`${name}: the record does not say how its eye was carved`); continue; }
+    if (said.socketDepthM !== eye.socketDepthM) faults.push(`${name}: its eye's hollow is ${String(said.socketDepthM)} m deep, the data has ${String(eye.socketDepthM)}`);
+    if (!same(said.lidOuterM, eye.lidOuterM)) faults.push(`${name}: its lids are [${String(said.lidOuterM)}], the data has [${eye.lidOuterM.join(', ')}]`);
+    if (!same(said.lidInnerM, eye.lidInnerM)) faults.push(`${name}: its ball is [${String(said.lidInnerM)}], the data has [${eye.lidInnerM.join(', ')}]`);
+    if (!same(said.lidLine, eye.lidLine)) faults.push(`${name}: the cut line round its lids is [${String(said.lidLine)}], the data has [${eye.lidLine.join(', ')}]`);
+    if (!same(said.cornerPit, eye.cornerPit)) faults.push(`${name}: its eye's inner corner is [${String(said.cornerPit)}], the data has [${eye.cornerPit.join(', ')}]`);
   }
   return faults;
 }

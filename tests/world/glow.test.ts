@@ -306,6 +306,9 @@ describe('the glow of a shaft in the mist, mirrored by a wet surface', () => {
     expect(outside.split('thrown: this.thrown, glow: this.glow }')).toHaveLength(3);
     const air = readFileSync(resolve(root, 'src/world/air.ts'), 'utf8');
     expect(air.split('beams: glowBeamsOf(look, this.facts.shafts.filter((s) => s.area === id), openings, floor, most),')).toHaveLength(2);
-    expect(air.split('mist: [look.inside.mistPerM * open.mistTimes, look.inside.lowMistPerM * open.mistTimes, look.inside.lowMistHeightM, floor],')).toHaveLength(2);
+    // The mirrored glow and the mist's pass take the room's mist from one function (restated Dec 7, 2026, with
+    // `inside.lowMistTimesByArea`: the room's own low mist reaches both).
+    expect(air.split('mist: [...roomMistOf(look, id), floor],')).toHaveLength(2);
+    expect(air.split('uMist: { value: new THREE.Vector4(...roomMistOf(look, id), floor) },')).toHaveLength(2);
   });
 });

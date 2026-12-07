@@ -295,6 +295,20 @@ export function openAirOf(look: LookNumbers, id: string): { mistTimes: number; s
   return { mistTimes: row.mistTimes, sky: [row.horizonColour[0] * by, row.horizonColour[1] * by, row.horizonColour[2] * by] };
 }
 
+/**
+ * The mist of one room, by its area's id: the thin mist a metre, the low mist a metre at the floor, and the height
+ * the low mist thins over. The thin and the low mist are the common ones (`inside.mistPerM`, `inside.lowMistPerM`)
+ * times the open room's own number (`openAirOf`); the low mist is taken once more times the room's row of
+ * `inside.lowMistTimesByArea`, where it has one: a room whose light falls from high holes keeps its glow at the
+ * holes and not in a pool on the floor. A room with no row holds the common low mist.
+ */
+export function roomMistOf(look: LookNumbers, id: string): readonly [number, number, number] {
+  const n = look.inside;
+  const open = openAirOf(look, id);
+  const low = n.lowMistTimesByArea[id] ?? 1;
+  return [n.mistPerM * open.mistTimes, n.lowMistPerM * open.mistTimes * low, n.lowMistHeightM];
+}
+
 /** The mist's pass: `steps` steps of the way inside the room's box, `shafts` beams. */
 export const airFrag = (steps: number, shafts: number) => /* glsl */ `
 precision highp float;
@@ -542,10 +556,9 @@ export class InsideAir {
   glowOf(id: string, box: AirBox, most: number): { beams: GlowBeam[]; mist: GlowMist } {
     const { look, openings } = this.facts;
     const floor = this.facts.floors[id] ?? box.min[1];
-    const open = openAirOf(look, id);
     return {
       beams: glowBeamsOf(look, this.facts.shafts.filter((s) => s.area === id), openings, floor, most),
-      mist: [look.inside.mistPerM * open.mistTimes, look.inside.lowMistPerM * open.mistTimes, look.inside.lowMistHeightM, floor],
+      mist: [...roomMistOf(look, id), floor],
     };
   }
 
@@ -584,7 +597,7 @@ export class InsideAir {
       uTime: { value: 0 }, uDither: { value: 0 }, uWeight: { value: 1 },
       uNoiseScale: { value: vec(look.fog.noiseScalePerM) }, uDrift: { value: vec(look.fog.driftPerSecond) }, uNoise: { value: new THREE.Vector2(look.fog.noiseFloor01, look.fog.noiseGain) },
       uBoxMin: { value: vec(box.min) }, uBoxMax: { value: vec(box.max) },
-      uMist: { value: new THREE.Vector4(n.mistPerM * open.mistTimes, n.lowMistPerM * open.mistTimes, n.lowMistHeightM, floor) },
+      uMist: { value: new THREE.Vector4(...roomMistOf(look, id), floor) },
       uAmbient: { value: vec(light.colour, back).add(vec(open.sky)) }, uSoftM: { value: n.shaftEdgeSoftM },
       uLampPos: { value: new THREE.Vector3() }, uLampColor: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector2(look.lantern.nearM, look.lantern.reachM) },
       uFrom: { value: list((b) => vec(b.from), vec(none)) }, uAlong: { value: list((b) => vec(b.along), vec(none)) },
