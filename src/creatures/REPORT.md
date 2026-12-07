@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:45 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:56 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:56 PM MT, Dec 7: the rig's commit measured in scratch on the tip with batch 89: it shortens the performer's whole take by 10 ticks and two tests of the performer's folder go red, so it stays out (the four have not run on this commit)
+
+- Slip 241: after a cut of my memory at about 3:46 PM MT I went on before the reread. I wrote a scratch script, laid the rig's change into my work tree (uncommitted), started its check, wrote one line of my state and polled once. No picture opened, no mail, no commit, no push. The reread was then done whole, beside the check.
+- MEASURED 3:47 to 3:54 PM MT on `790b73ded1f1df95c81577c501e93f088dcabc2d` with the rig's change laid uncommitted (the hind body's hang in `src/creatures/spider/rig.ts`, the two values of `creatures.spider.build.rearFeetM` and no other config line, my two test files): tsc 0; my six near files "Tests 55 passed (55)"; `tests/creatures/whole-take.test.ts` "Tests 23 passed (23)"; `npm run pictures` passes.
+- What does not hold (MEASURED in the same run): `npm run take` prints "ticks: 40592 made, 40602 kept" (sum made `14f7266c9abee686f843fc3b9ce5c741a649ad1da50bc00928a90014e20d16e5`), so the take's length is not unchanged, which the lead's terms ask. And `src/perform/whole.test.ts` ends "Tests 2 failed | 105 passed (107)": "the first rear before the lantern, from tick 21724: it takes 0.57 of his frame's width, over the picture's 0.44, and the lantern is 3.82 m from the middle of its body, where its light reaches 4.85 m: he has not stood back", and that test's broken copy with it. The five strikes keep the body and the eyes in his frame at 30 of 30 ticks each.
+- So the rig's commit does not meet its terms as it stands. It stays in scratch, uncommitted and unpushed, and I change no test of the performer's folder. UNKNOWN yet: which of the two parts (the hang, the two values) shortens the take and which widens the first rear in his frame.
+- Next: the same check with the hang alone and with the two values alone, then the least change of my own files that keeps the take's length and the first rear's width; the result goes into my report of 4:55 PM MT.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 3:45 PM MT, Dec 7: the two page tests of the tools are green alone on `1a54c218`; that head counts as green and is the one I offer next (the four have not run on this commit)
 
 - Each red of my four on `1a54c2186abb4c187f8f3e2e39be01d2bb473395` was an ended browser (the kernel's log: one ended at 3:00:21 PM MT, one at 3:04:35 PM MT). Run alone on that head, one after the other, nothing beside them (MEASURED): `tests/tools/determinism.test.mjs` exit 0 after 492 s, "Tests  3 passed (3)", "Duration  491.39s" (inside the four: 528 s as a file, its world draw ended with "Target crashed"); `tests/tools/preset.test.mjs` exit 0 after 326 s, "Tests  19 passed (19)", "Duration  325.31s" (inside the four: 463 s as a file, "Target crashed").
