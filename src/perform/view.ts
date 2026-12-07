@@ -70,6 +70,35 @@ export function spiderEyes(world: World, pose: { p: Vec3; q: Quat }): Vec3 {
 /** One strike of the spider: the tick it starts, its ticks, and at how many of them its body and its eyes stood in his frame. */
 export interface Strike { tick: number; ticks: number; body: number; eyes: number }
 
+/** The spider's action in which it shrinks from the light. The rig's own name. */
+const SHRINKS: SpiderAction = 'flinch';
+/** The spider's actions in which it rears and in which it comes after him. The rig's own names. */
+const REARS: SpiderAction = 'rear';
+const COMES: SpiderAction = 'come';
+/** A rear begun where the table has the spider rear: its first tick, its length, where its eyes stand in his frame at its last tick, and whether it shrank from the light at its end. */
+export interface Reared { tick: number; ticks: number; eyes: Framed; shrank: boolean }
+/** The fight as he sees it: each such rear, and of the ticks the spider comes after him, at how many its eyes stand at the middle of his frame's height. */
+export interface Fight { rears: Reared[]; come: { ticks: number; mid: number } }
+/** As near the middle of the frame's height as counts for looking a thing in the eyes: half of the middle third. */
+const MID = 1 / 6;
+/** How much of the half frame is to be free over its eyes as a rear ends, for his head to have gone up with it: a quarter. */
+const OVER = 1 / 4;
+/**
+ * His look in the fight beside the picture of the spider (the cut list's line of it: "there it rears, and the
+ * head goes up with it"): at the last tick of each rear before the lantern (one that ends in its shrinking from the
+ * light) its eyes stand in his frame with a quarter of the half frame free about them; and as it comes after him he
+ * looks it in the eyes: they stand at the middle of his frame's height at most of those ticks.
+ */
+export function fightLookFaults(watch: Fight): string[] {
+  const out: string[] = [];
+  const lit = watch.rears.filter((rear) => rear.shrank);
+  if (lit.length === 0) out.push('the spider never rears before the lantern and shrinks from it');
+  for (const rear of lit) if (!inFrame(rear.eyes, OVER)) out.push(`the rear from tick ${rear.tick}: at its last tick its eyes stand at x ${rear.eyes.x.toFixed(2)}, y ${rear.eyes.y.toFixed(2)} of his frame (1 is the edge): his head has not gone up with it`);
+  if (!(watch.come.ticks > 0)) out.push('the spider never comes after him');
+  else if (!(watch.come.mid * 2 > watch.come.ticks)) out.push(`as it comes after him its eyes stand at the middle of his frame's height at ${watch.come.mid} of ${watch.come.ticks} ticks: he does not look it in the eyes`);
+  return out;
+}
+
 /**
  * The watch of what he has in view. It is shown every tick and keeps: each pick-up (a thing that no hand held and
  * that did not ride on him comes into a hand), with where its grip stood in the frame at the tick before; and
@@ -104,12 +133,14 @@ export function waitFaults(world: Pick<World, 'sources'>, rows: readonly WaitRow
   return out;
 }
 
-export function viewWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; pickUps: Seen[]; drops: Seen[]; fall: { ticks: number; seen: number }; waits: { ticks: number; seen: number; rows: WaitRow[] }; strikes: Strike[] } {
+export function viewWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; pickUps: Seen[]; drops: Seen[]; fall: { ticks: number; seen: number }; waits: { ticks: number; seen: number; rows: WaitRow[] }; strikes: Strike[]; fight: Fight } {
   const pickUps: Seen[] = [];
   const drops: Seen[] = [];
   const fall = { ticks: 0, seen: 0 };
   const waits: { ticks: number; seen: number; rows: WaitRow[] } = { ticks: 0, seen: 0, rows: [] };
   const strikes: Strike[] = [];
+  const fight: Fight = { rears: [], come: { ticks: 0, mid: 0 } };
+  const rearsAt = spiderNumbers(world).states.rears;
   const see = (was: WorldState, _inputs: unknown, state: WorldState): void => {
     const before = slotOf<HandsSlot>(was, HANDS);
     const now = slotOf<HandsSlot>(state, HANDS);
@@ -146,8 +177,21 @@ export function viewWatch(world: World): { see: (was: WorldState, inputs: unknow
       if (inFrame(framed(world, state.walker.head, pose.p))) strike.body += 1;
       if (inFrame(framed(world, state.walker.head, spiderEyes(world, pose)))) strike.eyes += 1;
     }
+    // The fight as he sees it: its rears where the table has it rear, and its coming after him.
+    if (spider && spider.action === REARS && (spiderWas?.action === REARS ? fight.rears.length > 0 && fight.rears[fight.rears.length - 1].tick + fight.rears[fight.rears.length - 1].ticks === state.tick : state.walker.table.at === rearsAt)) {
+      if (spiderWas?.action !== REARS) fight.rears.push({ tick: state.tick, ticks: 0, eyes: { x: Infinity, y: Infinity, ahead: false }, shrank: false });
+      const rear = fight.rears[fight.rears.length - 1];
+      rear.ticks += 1;
+      rear.eyes = framed(world, state.walker.head, spiderEyes(world, spiderPose(spider, state.tick, world)));
+    }
+    if (spider && spiderWas?.action === REARS && spider.action === SHRINKS && fight.rears.length > 0 && fight.rears[fight.rears.length - 1].tick + fight.rears[fight.rears.length - 1].ticks === state.tick) fight.rears[fight.rears.length - 1].shrank = true;
+    if (spider && spider.action === COMES) {
+      fight.come.ticks += 1;
+      const eyes = framed(world, state.walker.head, spiderEyes(world, spiderPose(spider, state.tick, world)));
+      if (inFrame(eyes) && Math.abs(eyes.y) <= MID) fight.come.mid += 1;
+    }
   };
-  return { see, pickUps, drops, fall, waits, strikes };
+  return { see, pickUps, drops, fall, waits, strikes, fight };
 }
 
 /**

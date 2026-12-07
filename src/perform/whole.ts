@@ -254,6 +254,23 @@ function overSightOf(p: Performer, area: unknown, next: unknown, point: unknown)
  * there. The look is owed only where his look on the way does not hold that end in the middle half of his frame's
  * height as he stands on the stop. Null else.
  */
+/**
+ * Where a picture's line of sight ends in its own area (`ownSightOf`, `backShotsOf`): the last point of the line
+ * from the camera through its `look_at`, read at every width of his body from the camera on, that is clear of every
+ * solid of the still world by half a width and lies within the area's bounds. Null where not even the first does.
+ */
+function lineEndIn(world: Performer['world'], min: readonly number[], max: readonly number[], from: readonly number[], to: readonly number[]): Vec3 | null {
+  const span = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+  if (!(span > 0)) return null;
+  const by = world.sources.config.walk.bodyWidthM;
+  let end: Vec3 | null = null;
+  for (let d = by; ; d += by) {
+    const q: Vec3 = [from[0] + ((to[0] - from[0]) * d) / span, from[1] + ((to[1] - from[1]) * d) / span, from[2] + ((to[2] - from[2]) * d) / span];
+    if (q.some((x, k) => x < min[k] || x > max[k]) || world.ground.solids.some((solid) => clearOf(solid.shape, q) < by / 2)) break;
+    end = q;
+  }
+  return end;
+}
 function ownSightOf(p: Performer, area: unknown, point: unknown): Vec3 | null {
   const here = area as { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number }[] } | undefined;
   const camera = (here?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
@@ -265,15 +282,7 @@ function ownSightOf(p: Performer, area: unknown, point: unknown): Vec3 | null {
   if (stops.length === 0) return null;
   const far = (other: { p: number[] }): number => Math.hypot(other.p[0] - from[0], other.p[2] - from[2]);
   if (stops.reduce((a, b) => (far(b) < far(a) ? b : a)) !== point) return null;
-  const span = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
-  if (!(span > 0)) return null;
-  const by = p.world.sources.config.walk.bodyWidthM;
-  let end: Vec3 | null = null;
-  for (let d = by; ; d += by) {
-    const q: Vec3 = [from[0] + ((to[0] - from[0]) * d) / span, from[1] + ((to[1] - from[1]) * d) / span, from[2] + ((to[2] - from[2]) * d) / span];
-    if (q.some((x, k) => x < min[k] || x > max[k]) || p.world.ground.solids.some((solid) => clearOf(solid.shape, q) < by / 2)) break;
-    end = q;
-  }
+  const end = lineEndIn(p.world, min, max, from, to);
   if (end === null) return null;
   // Owed where his look on the way does not hold it: as he stands on the stop, his head toward that end and
   // performer.build.walkLookDownDeg under the flat, the end lies outside the middle half of his frame's height.
@@ -523,7 +532,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -735,12 +744,28 @@ function lanternBack(p: Performer, r: Route, took: boolean): void {
 /** After each tick: how far the raised hand is up, eased on its way up and on its way down, never at once; it comes down early where a creature comes after him or the hand lets the light go. */
 function lanternTick(p: Performer, r: Route): void {
   const up = r.up;
-  if (up === null) return;
+  if (up === null) { fightLow(p, r); return; }
   const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
   const tick = p.state.tick;
   if (up.until > tick + ease && (handsOf(p).light?.hand !== up.hand || (afterHim(p) !== null && up.fight !== true))) up.until = tick + ease;
   p.raised[up.hand] = tick >= up.until ? 0 : Math.min(glide(Math.min(1, (tick - up.from) / ease)), glide(Math.min(1, (up.until - tick) / ease)));
   if (tick >= up.until) r.up = null;
+  fightLow(p, r);
+}
+
+/**
+ * While the lantern is held up to the spider as it rears (the lantern's act of the fight), the hand at his right
+ * rests low and the blade hangs with it (`lowTick`): that rear is the view of the picture of the spider, and at a
+ * look that stands for an approved picture's view hands and what they carry rest low (the lead's note n3030,
+ * point 3). It comes up again as the lantern starts down, eased as every lowering is.
+ */
+function fightLow(p: Performer, r: Route): void {
+  const held = r.up !== null && r.up.fight === true && r.up.until === Number.MAX_SAFE_INTEGER;
+  if (held && r.low === null) {
+    const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+    if (right !== undefined) r.low = { hand: right, from: p.state.tick, until: null, fight: true };
+  }
+  if (!held && r.low !== null && r.low.fight === true && r.low.until === null) r.low.until = p.state.tick;
 }
 
 /**
@@ -812,15 +837,17 @@ function underTick(p: Performer, r: Route): void {
  * unit's way never goes by that place along the picture's line: where it does (a room he walks into and out of
  * again), the picture has its look on the way in.
  */
+/** A picture owed a look back: where it was taken from, its line of sight from there to what it looks at, and where that line ends in its own area (`lineEndIn`), null where it has no such end. */
+export interface BackShot { p: Vec3; line: Vec3; end: Vec3 | null }
 interface BackLook { phase: 'wait' | 'to' | 'from' | 'done'; was: [number, number] | null; from: number; seen: number; unit: string; low: boolean }
-const BACK_SHOTS = new WeakMap<object, Map<string, { p: Vec3; line: Vec3 }[]>>();
+const BACK_SHOTS = new WeakMap<object, Map<string, BackShot[]>>();
 /**
  * The pictures of a unit that are owed a look back (`backLookTick`): where each was taken from, and its line of sight
  * from there to what it looks at. Owed: the unit's way (world/layout.json, the path of its areas) goes by the place no
  * further aside than a step, against the picture's line, and never along it.
  */
-export function backShotsOf(world: Performer['world'], unit: string): { p: Vec3; line: Vec3 }[] {
-  const layout = world.sources.layout as unknown as { areas: { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] }[] };
+export function backShotsOf(world: Performer['world'], unit: string): BackShot[] {
+  const layout = world.sources.layout as unknown as { areas: { unit?: string; bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] }[] };
   const step = world.sources.config.walk.stepLengthM;
   let kept = BACK_SHOTS.get(layout);
   if (kept === undefined) { kept = new Map(); BACK_SHOTS.set(layout, kept); }
@@ -841,9 +868,13 @@ export function backShotsOf(world: Performer['world'], unit: string): { p: Vec3;
       if (Math.hypot(a[0] + dx * t - at[0], a[a.length - 1] + dz * t - at[2]) > step) return false;
       return which === 'along' ? dx * line[0] + dz * line[2] > 0 : Math.abs(wrap(headingOf(line[0], line[2]) - headingOf(-dx, -dz))) <= back;
     }));
-    shots = areas.flatMap((area) => area.cameras ?? [])
-      .filter((camera) => Array.isArray(camera.p) && camera.p.length === 3 && Array.isArray(camera.look_at) && camera.look_at.length === 3)
-      .map((camera) => { const [a, b] = [camera.p as number[], camera.look_at as number[]]; return { p: [a[0], a[1], a[2]] as Vec3, line: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as Vec3 }; })
+    shots = areas.flatMap((area) => (area.cameras ?? []).map((camera) => ({ camera, bounds: area.bounds })))
+      .filter(({ camera }) => Array.isArray(camera.p) && camera.p.length === 3 && Array.isArray(camera.look_at) && camera.look_at.length === 3)
+      .map(({ camera, bounds }) => {
+        const [a, b] = [camera.p as number[], camera.look_at as number[]];
+        const end = Array.isArray(bounds?.min) && Array.isArray(bounds?.max) ? lineEndIn(world, bounds.min, bounds.max, a, b) : null;
+        return { p: [a[0], a[1], a[2]] as Vec3, line: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as Vec3, end };
+      })
       .filter((shot) => goesBy(shot.p, shot.line, 'against') && !goesBy(shot.p, shot.line, 'along'));
     kept.set(unit, shots);
   }
@@ -879,8 +910,12 @@ function backLookTick(p: Performer, r: Route): void {
       b.unit = unit;
       const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
       if (right !== undefined && r.low === null) { r.low = { hand: right, from: p.state.tick, until: null }; b.low = true; }
-      const line = shot.line;
-      p.gaze = (): Vec3 => { const eye = p.state.walker.head.p; return [eye[0] + line[0], eye[1] + line[1], eye[2] + line[2]]; };
+      // He looks at what the picture looks at: where its line of sight ends in its own area. The picture's camera
+      // may stand far under his eyes (the escape inside: near the floor, looking up); its line laid through his
+      // eyes would lift his frame onto the roof, where the picture has the hall's far end at its middle. Where the
+      // line has no such end, the line itself, laid through his eyes.
+      const [line, end] = [shot.line, shot.end];
+      p.gaze = end !== null ? end : (): Vec3 => { const eye = p.state.walker.head.p; return [eye[0] + line[0], eye[1] + line[1], eye[2] + line[2]]; };
       p.backward(true);
       return;
     }
@@ -1326,8 +1361,12 @@ const STRIKES: readonly SpiderAction[] = [REAR, STRIKE];
  * body and its eyes lie in his view before it strikes and through the strike (the lead's note of Dec 3, 2026,
  * 10:04 AM MT). While it rears and strikes his look is held still between its eyes as they stand reared and as
  * they will stand at the far end of the strike, each as he will see it from where his step back takes him
- * (`stepsBackM` from where he stands as the look begins): a lunge is over before a head has followed it. At
- * every other time he looks midway between its eyes as they stand and as a strike from there would bring them.
+ * (`stepsBackM` from where he stands as the look begins): a lunge is over before a head has followed it.
+ * Where it rears before the lantern he holds up to it (the table stands where it rears, and it shrinks from the
+ * light: no strike comes of that rear), his head goes up with it, to its eyes as they stand reared, by as much as
+ * the lantern is up (the cut list's line of the picture of the spider: "there it rears, and the head goes up with
+ * it"). At every other time he looks it in the eyes as they stand; where a strike from there would end lower
+ * than half way from the middle of his frame to its lower edge, as much lower as keeps it there.
  * Its eyes are `spiderEyes` of the view. Null where nothing is after him.
  */
 function afterHim(p: Performer, stepsBackM = 0): (() => Vec3) | null {
@@ -1340,18 +1379,27 @@ function afterHim(p: Performer, stepsBackM = 0): (() => Vec3) | null {
     const far = eyes(spiderPose(standing(p.world, STRIKE, 0, slot.body, slot.cameM), n.strikeOutTicks, p.world));
     const offM = p.flatTo(slot.body.p);
     if (stoodM < 0) stoodM = offM;
-    if (!STRIKES.includes(slot.action) || !(offM > 0)) {
-      const now = eyes(spiderPose(slot, p.state.tick, p.world));
-      return [(now[0] + far[0]) / 2, (now[1] + far[1]) / 2, (now[2] + far[2]) / 2];
-    }
+    const head = p.state.walker.head.p;
+    const flat = (to: Vec3, from: Vec3): number => Math.hypot(to[0] - from[0], to[2] - from[2]);
+    const riseFrom = (from: Vec3) => (to: Vec3): number => Math.atan2(to[1] - from[1], flat(to, from));
+    const half = Math.atan(viewOf(p.world).halfHigh / 2);
+    const now = eyes(spiderPose(slot, p.state.tick, p.world));
     const up = eyes(spiderPose(standing(p.world, REAR, 0, slot.body, slot.cameM), n.rearRiseTicks, p.world));
+    // Before the lantern, where the table has it rear: up to its eyes as they will stand reared, by as much as the
+    // lantern is up in the hand at his left; until it rears, its eyes as they stand no lower than half way to his
+    // frame's lower edge.
+    const lit = p.state.walker.table.at === n.states.rears && slot.action !== FLINCH && slot.action !== STRIKE ? Math.min(1, Math.max(0, p.raised[p.leftHand])) : 0;
+    const look = (base: number, over: Vec3): Vec3 => {
+      const lifted = base + (Math.atan2(up[1] - head[1], flat(over, head)) - base) * lit;
+      const aim = lit > 0 && slot.action !== REAR ? Math.min(lifted, riseFrom(head)(now) + half) : lifted;
+      return [over[0], head[1] + Math.tan(aim) * flat(over, head), over[2]];
+    };
+    if (!STRIKES.includes(slot.action) || !(offM > 0)) return look(Math.min(riseFrom(head)(now), riseFrom(head)(far) + half), now);
     // Where his head will be when the strike comes: what is left of his step back, away from it.
     const leftM = Math.max(0, stoodM + stepsBackM - offM);
-    const head = p.state.walker.head.p;
     const then: Vec3 = [head[0] + ((p.feet[0] - slot.body.p[0]) / offM) * leftM, head[1], head[2] + ((p.feet[2] - slot.body.p[2]) / offM) * leftM];
-    const rise = (to: Vec3): number => Math.atan2(to[1] - then[1], Math.hypot(to[0] - then[0], to[2] - then[2]));
-    const between: Vec3 = [(up[0] + far[0]) / 2, 0, (up[2] + far[2]) / 2];
-    return [between[0], head[1] + Math.tan((rise(up) + rise(far)) / 2) * Math.hypot(between[0] - head[0], between[2] - head[2]), between[2]];
+    const rise = riseFrom(then);
+    return look((rise(up) + rise(far)) / 2, [(up[0] + far[0]) / 2, 0, (up[2] + far[2]) / 2]);
   };
   let last = at();
   if (!last) return null;
