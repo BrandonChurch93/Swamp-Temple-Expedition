@@ -160,6 +160,8 @@ def variant(data, seed, name, place=None, roots=None):
         n["rootEase"]["v"] = list(v("variantRootEase"))
         n["rootThickFrom"]["v"] = list(v("variantRootThickFrom"))
         n["rootOpenLead"]["v"] = v("variantRootOpenLead")
+    if "variantRootSway" in n:  # and the swing round the head (take 37: the sample head's roots swing further, so that they cross)
+        n["rootSway"]["v"] = list(v("variantRootSway"))
     if "variantRootBridgeM" in n:  # and the width of the hollows they bridge
         n["rootBridgeM"]["v"] = v("variantRootBridgeM")
     if "variantRootFlare" in n:  # and the swelling toward the foot and the flattening on the stone (take 32: the sample head's roots stand rounder and thinner at the foot)
@@ -170,6 +172,9 @@ def variant(data, seed, name, place=None, roots=None):
             n[key]["v"] = copy.deepcopy(value)
     if "variantRootHollowReachM" in n:  # and the reach of the shade where a root lies on the stone
         n["rootHollowReachM"]["v"] = v("variantRootHollowReachM")
+    if place is not None and "variantProudToneEach" in n and "proudTone" in n:  # an upright other head has its own tone of the whole stone and its own gain where the carving stands proud (take 37: the far heads darker, with less gain)
+        n["proudTone"]["v"][0], n["proudTone"]["v"][1] = (float(x) for x in v("variantProudToneEach")[place])
+        said["proudTone"] = list(n["proudTone"]["v"][:2])
     if place is not None and "variantRootHollowReachEach" in n:  # an upright other head may be shaded from as far off the stone as the sample head (take 27: the far left head); no draw is added for it
         n["rootHollowReachM"]["v"] = v("variantRootHollowReachEach")[place]
     if place is not None:
