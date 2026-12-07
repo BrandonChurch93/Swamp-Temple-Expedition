@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:34 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:47 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:47 PM MT, Dec 6: trial 50 of the spider's face kept on the bake branch (two lobes with a dark groove), its lay under check (the four have not run on this commit)
+
+- Trial 50, third try, kept (STATED from my own eye on the unmarked pair, my crop of S08's face beside my frame from the walker's eyes at tick 520 of the hall's run, film tier; MEASURED where a number stands): the jaws stand as two lobes that meet in a shallow notch, and the hair is darker at its tips toward the animal's middle plane, so that a dark groove runs down between the lobes as in S08, where the twenty-third take had one wide lump with a faint dimple. In the bake's table: `jaws.atWide01` 0.105 (0.11 before), `jaws.halfWide01` 0.2 (0.255); new there, with their lines in the build's script: `jaws.hair.partWide01` 0.6 and `jaws.hair.partTone` 0.12 (absent or at nought the build writes what it wrote). Bake branch `1267f1e1507c57cd8e4dc1f659c144ea8a67396f`, pushed 10:44 PM MT, never merged; three runs of both lines there wrote the same bytes (MEASURED): `spider.glb` 9,609,768 bytes (under 10,000,000), 146,485 points, 116,345 triangles, 35,083 hairs (35,632 before: the jaws are narrower); the thin file 2,603,952 bytes, 42,225 points, 38,150 triangles, 9,018 hairs; the lowest point 0.006 m under the floor, as before.
+- Not kept: the first try (the jaws set apart: a gap at the parting's top through which the hall showed) and the second without the darker tips (two lobes, but the parting as pale as the lobes).
+- Still wrong on the face beside S08, by my eye: the lobes carry no pale sheen on their crowns; the fangs are short dark horns under the lobes where S08's are long thin crescents half hidden in the hair; a patch of pale tips stands between the fangs.
+- It is laid on my tree as the twenty-fourth take and under my check now (tsc, the near tests, the performer's whole take on my tree and on the batch's tree); it is committed only if green and the take unmoved. The fangs' bones lie 0.006 m nearer the middle with the jaws, a number of the drawing alone if the check holds.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 10:34 PM MT, Dec 6: the report for the limit of 10:55 PM MT is on the report branch; slip 206; a trial of the face's parting (trial 50, on the bake branch's tree, not laid) (the four have not run on this commit)
 
 - The report for the limit of 10:55 PM MT stands on `agent/creatures-report` at `03f9f983c99ceb0c278a314dd1bf3636db2c4f14`, pushed 10:29 PM MT (MEASURED by the push's own line): `report.md` and three pictures of the twenty-third take beside S08, unmarked (from the walker's eyes; from a scratch camera set back; the face).
