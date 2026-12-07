@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:30 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:45 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:45 AM MT, Dec 7: my report for the limit of 4:55 AM MT is on the report branch; the fight is being drawn in a scratch tree on the look's newest head, for a measure alone (the four have not run on this commit)
+
+- My report for the limit of 4:55 AM MT stands on `agent/creatures-report` since 4:31:24 AM MT (`ffca03a5`): the twenty-seventh take with its pictures beside S08, my four #30 (green, one case of the tools red by its time limit alone inside the run and green alone), slips 214 to 216, the asks.
+- Running now, a scratch alone (never committed, never pushed): my tip with the look's newest head `58a0b6d8` merged in a scratch tree (it holds `be6f5a21`, the rim kept off coated skin and a lighter brown for the spider's surface, STATED by the look's builder, and its later commits on the hall's mist and beam), and one still of the fight at tick 520 of the hall's run, film tier. From it I measure by code the band's cut on the raised leg and the face's cut, beside the same cuts on my tip, and send the look's builder the numbers in one line. I move no tone of mine.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 4:30 AM MT, Dec 7: the one red of my four #30 on `fa981a99` passes alone: red by a time limit alone, so it counts as green by note n3030, point C; both times given (the four have not run on this commit)
 
 - The one red of my four #30 (entry 264): `tests/tools/seq.test.mjs`, the case that has the built page play a take file of the walk's format, timed out at its limit of 120,000 ms after 121,719 ms inside the whole run (MEASURED).
