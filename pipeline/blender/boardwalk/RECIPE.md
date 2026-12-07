@@ -56,7 +56,7 @@ A step of its own for the hanging moss of a trunk's file as it lies (take 119, D
 python3 pipeline/blender/boardwalk/thicken_moss.py <trunk.glb in> <trunk.glb out> [<tree whose config and layout are read>]
 ```
 
-It widens each tress of which the layout's camera of a named view sees a point inside its frame, and hangs more tresses from the same place, turned, shorter and fanned out below; no tress moves, and the file's other lists stay byte for byte. The views and the numbers are `thickenMoss` in `shapes.json` beside the script. Its words: `looks/crossing-moss-take-119.txt`.
+It widens each tress of which the layout's camera of a named view sees a point inside its frame, and hangs more tresses from the same place, turned, shorter and fanned out below; a tress that the camera sees before a solid of the layout of a kind named in `leftAsItIsBeforeKinds` (the great stone heads) is left as it is; no tress moves, and the file's other lists stay byte for byte. The views and the numbers are `thickenMoss` in `shapes.json` beside the script. Its words: `looks/crossing-moss-take-119.txt`.
 
 ## What it writes (all in `public/models/boardwalk/`)
 

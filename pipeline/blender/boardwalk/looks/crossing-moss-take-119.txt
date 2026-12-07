@@ -31,8 +31,39 @@ as they lie)
 - Numbers as first written: views crossing.test; judgedAlsoIn boardwalk.look; widenTo 2.2; twins 3; twinTurnDeg 20
   to 160; twinLength 0.55 to 0.95; twinWide 0.6 to 1.1; twinSplayM 0.05 to 0.3.
 
-RUN
-Not yet: WRITTEN, NOT RUN (the script has never run; shapes.json has not been read by code since the key was added).
+RUN (Dec 6, 2026; on the two trunk files as they lie on my head b77f1941, read from git; MEASURED, the step's own
+lines)
+- First run, 6:37 PM MT (clock), the numbers as first written: 195 of the 197 tresses of
+  crossing-trunk-behind-the-platform-left.glb and 39 of the 309 of crossing-trunk-crossing-right-1.glb thickened;
+  notRead 0; no tress lower than before (0.64 and 0.846 m); two runs wrote the same bytes. In the frame of
+  boardwalk.look all 234 stand too (the step's line; 22.1 m off and farther).
+- Laid as a trial, seen 6:43 to 6:46 PM MT in crossing.test and boardwalk.look, unmarked, beside the frames before
+  and beside their pictures: behind the left bough the moss hangs as a curtain, nearer the picture's; but the
+  thickened tresses of the right trunk hang as three yellow-green brooms before the face of the right stone head,
+  and some of the left trunk's before the left head; the pictures' heads are clear.
+- So the step leaves a tress as it is where a named view's camera sees it before a solid of the layout of a kind
+  named in leftAsItIsBeforeKinds (the tress nearer than the solid's middle, their boxes in the frame meeting):
+  leftAsItIsBeforeKinds ["statue"], added 6:46 PM MT.
+- Second run, 6:46 PM MT (clock): the left trunk's file: 166 thickened, 29 left as they are before "Near left head
+  (wrapped in roots)"; tresses 197 -> 695; moss triangles 1,576 -> 5,560; the file 26,012 -> 29,996 triangles,
+  1,699,136 -> 2,001,924 bytes; wide at the top 0.02 to 0.227 m before, 0.045 to 0.499 m now (middle 0.079 ->
+  0.174); lowest 0.64 m before and now; sha256 787977faecc750a40104e6119a29248bebec5607ba4c9a6a130cd06546f1aa72;
+  two runs the same bytes. In the frame of boardwalk.look 166 of the thickened stand, 0.222 to 0.365 across, 0.093
+  to 0.311 down, 26.3 m off and farther. The first right trunk's file: 0 thickened, all 39 left as they are before
+  "Near right head (flat disc and fringe)"; its file comes out byte for byte as it lies and is not laid.
+- The walker's way (my scratch measure of the new left file against the way of every area of the layout): no point
+  of its moss lower than 2.2 m over the way lies within 0.6 m of it in plan.
 
 LAID, SEEN
-Not yet.
+The left trunk's file laid on my tree (crossing-trunk-behind-the-platform-left.glb with its row of
+public/models/boardwalk/crossing.models.json). Seen 6:51 PM MT in crossing.test and 6:55 PM MT in boardwalk.look
+(frames at the film tier, 1360x765, unmarked; the frame before beside the new one, then each beside its picture):
+- crossing.test beside S03: the moss behind the left bough hangs as a curtain of many tresses, nearer the picture's
+  draped moss; the two heads have only the thin strands they had. Still differs: ours are straight splayed strips,
+  yellow-green; the picture's are feathery, grey-green beards (the colour is the look's row hanging-moss).
+- boardwalk.look beside LOOK: the same curtain stands left of the near left head, small in the fog 26 m off and
+  more; LOOK hangs dark moss from its limbs at that side. The heads' faces are clear, as before.
+Kept, to be judged by the lead's eye; nothing here is called finished. Out again by one commit on the branch it is
+laid on (the file and its row as they were).
+UNKNOWN: how the curtain reads from the walker's other places (the rule judges the one camera); a tress the camera
+sees before a head is thin from every side.

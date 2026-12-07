@@ -13,7 +13,10 @@ camera sees inside its frame, and prints how many of those another judged view h
 
 The step takes a trunk's file as it lies and, with no Blender, for each tress (a card of rows of two points, each
 row level) of which the camera of one of the named views sees a point inside its frame:
-- widens it about its own middle line to `widenTo` of its width;
+- leaves it as it is where that camera sees it before a solid of the layout of one of the kinds `leftAsItIsBeforeKinds`
+  (the tress nearer than the solid's middle, their boxes in the frame meeting): the pictures have no moss before the
+  faces of the great stone heads;
+- else widens it about its own middle line to `widenTo` of its width;
 - hangs `twins` more tresses from the same place: the tress again, turned about the upright line through the middle
   of its top by an angle drawn from `twinTurnDeg` (to either side), shortened to a share drawn from `twinLength` of
   its length, its width a share drawn from `twinWide` of the widened width, and its lower end drawn aside by a
@@ -55,6 +58,20 @@ def in_frame(at, cam):
     fx, fy, depth = seen(at, cam)
     return (depth > 0.1) & (fx >= 0) & (fx <= 1) & (fy >= 0) & (fy <= 1), fx, fy, depth
 
+def boxes(lay, kinds, cam):
+    """Where the camera sees each solid of the layout of one of the kinds: its box in the frame and how far its middle is."""
+    out = []
+    for area in lay['areas']:
+        for s in area.get('solids', []):
+            if s.get('kind') not in kinds or s.get('shape') != 'box': continue
+            c = np.array(s['centre'], dtype=np.float64); h = np.array(s['size'], dtype=np.float64) / 2; t = math.radians(s.get('turn_y_deg', 0))
+            corners = np.array([[x * h[0], y * h[1], z * h[2]] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)])
+            corners = np.stack([corners[:, 0] * math.cos(t) + corners[:, 2] * math.sin(t), corners[:, 1], -corners[:, 0] * math.sin(t) + corners[:, 2] * math.cos(t)], axis=1) + c
+            fx, fy, depth = seen(corners, cam)
+            if depth.min() <= 0.1: continue
+            out.append((s['name'], float(fx.min()), float(fx.max()), float(fy.min()), float(fy.max()), float(seen(c[None, :], cam)[2][0])))
+    return out
+
 def pieces(I, count):
     """The piece each point belongs to: points joined by a triangle are of one piece."""
     par = np.arange(count)
@@ -93,6 +110,7 @@ def main(src, out, root):
     of_point = pieces(I, count); of_tri = of_point[I[:, 0]]
     cams = [(row['view'], camera(cfg, lay, row['view'])) for row in STEP['views']]
     also = [(name, camera(cfg, lay, name)) for name in STEP.get('judgedAlsoIn', [])]
+    kinds = STEP.get('leftAsItIsBeforeKinds', []); shields = [(cam, boxes(lay, kinds, cam)) for _, cam in cams] if kinds else []; before = {}
     rng = np.random.default_rng(random.Random(f"{cfg['seed']}:boardwalk:thicken-moss:{os.path.basename(src)}").getrandbits(32))
     widen = float(STEP['widenTo']); twins = int(STEP['twins']); gs = np.arange(ROWS) / (ROWS - 1)
     lists = {name: [data[pr['attributes'][name]]] for name in names}; P_new = P.copy(); more_tris = []; base = count
@@ -106,6 +124,15 @@ def main(src, out, root):
         Q = P[v] + move; hits = [name for name, cam in cams if in_frame(Q, cam)[0].any()]
         for name in hits: by_view[name] += 1
         if not hits: continue
+        # A tress that a named view's camera sees before a solid of one of the named kinds (nearer than the solid's middle, their boxes in the frame meeting) is left as it is.
+        stands = None
+        for cam, rows in shields:
+            ok, fx, fy, depth = in_frame(Q, cam)
+            if not ok.any(): continue
+            for name, x0, x1, y0, y1, far in rows:
+                if depth[ok].min() < far and fx[ok].max() >= x0 and fx[ok].min() <= x1 and fy[ok].max() >= y0 and fy[ok].min() <= y1: stands = name; break
+            if stands: break
+        if stands: before[stands] = before.get(stands, 0) + 1; continue
         d0 = R[0, 1] - R[0, 0]
         for r in range(ROWS):
             if (R[r, 1] - R[r, 0]) @ d0 < 0: order[r] = order[r][::-1]
@@ -164,7 +191,7 @@ def main(src, out, root):
                           'down': [r3(min(q[2] for q in rows)), r3(max(q[3] for q in rows))] if rows else None, 'nearestM': round(min(q[4] for q in rows), 1) if rows else None}
     print('THICKEN', json.dumps({'file': os.path.basename(src), 'views': STEP['views'], 'widenTo': widen, 'twins': twins, 'twinTurnDeg': STEP['twinTurnDeg'], 'twinLength': STEP['twinLength'],
                                  'twinWide': STEP['twinWide'], 'twinSplayM': STEP['twinSplayM'], 'seed': cfg['seed'], 'tressesOfTheFile': all_tresses, 'inFrameByView': by_view,
-                                 'thickened': done, 'notRead': not_read, 'tressesNow': all_tresses + done * twins, 'mossTrianglesBefore': int(len(I)), 'mossTrianglesNow': int(len(I2)),
+                                 'thickened': done, 'leftAsItIsBeforeKinds': kinds, 'leftAsItIsBefore': before, 'notRead': not_read, 'tressesNow': all_tresses + done * twins, 'mossTrianglesBefore': int(len(I)), 'mossTrianglesNow': int(len(I2)),
                                  'mossPoints': points, 'trianglesOfTheFile': whole, 'bytes': total, 'wideAtTopBeforeM': three(wide_before),
                                  'wideAtTopNowM': three([w * widen for w in wide_before]), 'longM': three(long_), 'lowestBeforeM': r3(P[:, 1].min() + move[1]),
                                  'lowestNowM': r3(now[:, 1].min() + move[1]), 'judgedAlsoIn': also_out}))
