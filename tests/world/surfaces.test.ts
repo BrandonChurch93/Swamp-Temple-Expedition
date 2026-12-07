@@ -1401,7 +1401,9 @@ describe('the courses of a wall of blocks', () => {
     once('  float sfWorn = 0.0;\n  float sfStained = 0.0;\n  if (uSfCourse.x > 0.0) {\n');
     once('    float sfToJoint = min(sfBed, min(mix(uSfCourse.y, sfUp.x, sfTurned.x), mix(uSfCourse.y, sfUp.y, sfTurned.y)));\n');
     once('    sfWorn = (1.0 - smoothstep(0.0, uSfWear.x, sfToJoint)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfWear.x));\n');
-    once('    sfStained = uSfWear.w * smoothstep(0.42, 0.58, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));\n');
+    // Restated Dec 7, 2026 (the deputy's note n3050): the stain has its own lines after the courses', so that a shape of
+    // laid stones, which gets no drawn course, keeps its stains; it is laid on upright faces by the same line as before.
+    once('  if (uSfWear.w > 0.0) {\n    sfStained = uSfWear.w * smoothstep(0.42, 0.58, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * (1.0 - smoothstep(0.5, 0.8, abs(sfN.y))) * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));\n  }\n');
     once('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n');
     once('  sfHm -= uSfWear.y * sfWorn * sfWorn;\n');
     // Under the lichen and the moss, which lie over a stain; and the edge's fall is laid before the normal is bent.
