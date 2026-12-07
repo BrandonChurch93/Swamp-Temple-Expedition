@@ -78,7 +78,7 @@
     "markShare": 0.16,
     "markSize": 0.27,
     "markTone": 0.62,
-    "overAll": [0.9495, 1.0319, 1.0812],
+    "overAll": [0.8546, 1.1145, 1.3515],
     "overAllNote": "Hand take 44: one tint over the whole sheet, set so that the sheet's mean colour stands where it stood in take 43 after the marks changed (MEASURED over the sheet's own places; the numbers are in ASSETS.md). The arm's shade in the look is not the sheet's to move."
    },
    "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json",
@@ -94,7 +94,7 @@
      ]
     },
     "knuckle": {
-     "share": 0.22,
+     "share": 0.35,
      "tint": [
       1.0,
       0.85,
@@ -161,10 +161,10 @@
     "hair": {
      "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The hairs are wider and longer (a cell 0.0019 m across and 0.02 m along, was 0.0013 and 0.014; wide01 0.26), more of them are drawn (the sets' shares 0.7, 0.55, 0.4, were 0.55, 0.45, 0.3), none is fainter than 0.7 of the strongest (least, was 0.5; thinnest 0.7, was 0.55), and they are darker (share 0.9, tint 0.34, 0.25, 0.2; were 0.62 and 0.5, 0.37, 0.29).",
      "acrossM": 0.001,
-     "alongM": 0.022,
+     "alongM": 0.034,
      "wide01": 0.3,
      "drawn": 0.85,
-     "sets": [{"turnDeg": 8, "long01": 1.0, "drawn": 0.9}, {"turnDeg": -13, "long01": 0.7, "drawn": 0.8}, {"turnDeg": 21, "long01": 0.45, "drawn": 0.7}],
+     "sets": [{"turnDeg": 18, "long01": 1.0, "drawn": 0.9}, {"turnDeg": 30, "long01": 0.7, "drawn": 0.8}, {"turnDeg": 8, "long01": 0.45, "drawn": 0.7}],
      "take58Note": "Hand take 58 (the lead's note n3047, line 1): the hairs read as sparse dark strokes near by and hardly at all at the held frame's size. They are about three times as many now, shorter, as fine in metres, paler and laid on thinner (acrossM was 0.0014, alongM 0.036, wide01 0.23; sets: drawn was 0.7, 0.6, 0.5; share was 0.85, tint [0.38, 0.28, 0.22]). The build's starting numbers.",
      "least": 0.7,
      "thickM": 0.035,
@@ -177,9 +177,9 @@
       0.0,
       0.36
      ],
-     "share": 0.7,
-     "tint": [0.47, 0.36, 0.29],
-     "arm": {"acrossM": 0.0028, "alongM": 0.02, "wide01": 0.24, "sets": [{"turnDeg": 10, "long01": 1.0, "drawn": 0.6}, {"turnDeg": -16, "long01": 0.75, "drawn": 0.45}], "from": [0.1, -0.25], "share": 0.55, "tint": [0.5, 0.38, 0.3], "note": "Hand take 61 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: no hairs that read at this size). Held up from his eyes a pixel of the frame is about half a millimetre of the forearm, and the fine hairs above are thinner than that: there they give a tone and no hairs. On the forearm alone a second, coarser set is drawn over them, as the eye sees the hairs of an arm from that far: fewer, each about two thirds of a millimetre wide at its foot. Its keys read as the fine set's; from is where it comes in, in hands before the wrist (negative is behind it): none at from[0], whole at from[1]. The build's starting numbers, by eye."}
+     "share": 0.9,
+     "tint": [0.36, 0.27, 0.22],
+     "arm": {"acrossM": 0.0022, "alongM": 0.1, "wide01": 0.15, "sets": [{"turnDeg": 22, "long01": 1.0, "drawn": 0.7}, {"turnDeg": 34, "long01": 0.8, "drawn": 0.55}, {"turnDeg": 12, "long01": 1.2, "drawn": 0.45}, {"turnDeg": 40, "long01": 0.6, "drawn": 0.4}, {"turnDeg": -8, "long01": 0.9, "drawn": 0.2}], "from": [0.1, -0.25], "share": 0.85, "tint": [0.33, 0.25, 0.2], "note": "Hand take 61 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: no hairs that read at this size). Held up from his eyes a pixel of the frame is about half a millimetre of the forearm, and the fine hairs above are thinner than that: there they give a tone and no hairs. On the forearm alone a second, coarser set is drawn over them, as the eye sees the hairs of an arm from that far: fewer, each about two thirds of a millimetre wide at its foot. Its keys read as the fine set's; from is where it comes in, in hands before the wrist (negative is behind it): none at from[0], whole at from[1]. The build's starting numbers, by eye."}
     },
     "hairNote": "Take 41 (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 3: from the walker's eyes the bare forearm read large and smooth beside the built vines): short hairs drawn into the sheet's colour, along the arm, on its back and its sides, none on the palm's side. Each lies in a cell acrossM wide and alongM long; it is wide01 of a cell wide at its foot and soft to half of that; drawn is the share of the cells that hold one; they thin out over the back of the hand between fadeAt[0] and fadeAt[1] of a hand before the wrist; share and tint as for the other marks. The colour alone: the height is not changed by them. The builder's numbers, by eye from the page's frames at the walker's eye.",
     "mottle": {
@@ -189,13 +189,16 @@
      "sizeM": 0.02,
      "from": 0.2,
      "to": 0.8,
-     "darker": [0.93, 0.88, 0.85],
+     "darker": [0.9, 0.85, 0.82],
      "paler": [1.05, 1.035, 1.02]
     },
-    "flush": {"sizeM": 0.06, "from": 0.3, "to": 0.7, "cooler": [0.97, 1.0, 1.01], "redder": [1.08, 0.95, 0.92]},
+    "flush": {"sizeM": 0.09, "from": 0.3, "to": 0.7, "cooler": [0.94, 1.0, 1.02], "redder": [1.1, 0.94, 0.9]},
     "armVein": {"share": 0.42, "tint": [0.82, 0.89, 0.92], "take60Note": "Hand take 60: in take 59 the vein down the forearm at his right read as a dark drawn stroke; its shade is laid on thinner and paler (share was 0.6, tint [0.78, 0.86, 0.9]).", "note": "Hand take 59 (the same line of n3047: no veins that read at this size). The veins of the forearm stood out of the skin as low ridges alone and did not read. Along each of them (the forms of detail.arm that carry vein) the skin has a soft cooler shade now, as a vein shows through it: share is how much of the tint is laid on at the vein's middle."},
-    "along": {"at": [-0.15, -1.35], "share": 1.0, "tint": [0.86, 0.82, 0.8]},
-    "sun": {"from": 0.1, "to": 0.8, "share": 1.0, "tint": [0.9, 0.86, 0.81]},
+    "along": {"at": [-0.15, -1.35], "share": 1.0, "tint": [0.76, 0.71, 0.68]},
+    "sun": {"from": 0.1, "to": 0.8, "share": 1.0, "tint": [0.86, 0.81, 0.76]},
+    "freckle": {"sets": [{"cellM": 0.006, "drawn": 0.35, "size": [0.07, 0.16], "soft": 0.5, "share": 0.3, "tint": [0.62, 0.5, 0.42], "lessUnder": 0.85}, {"cellM": 0.016, "drawn": 0.25, "size": [0.05, 0.1], "soft": 0.6, "share": 0.4, "tint": [0.55, 0.42, 0.36], "lessUnder": 0.7}, {"cellM": 0.045, "drawn": 0.3, "size": [0.02, 0.04], "soft": 0.75, "share": 0.75, "tint": [0.38, 0.27, 0.22], "lessUnder": 0.3}]},
+    "spatter": {"sets": [{"cellM": 0.004, "drawn": 0.5, "size": [0.08, 0.22], "soft": 0.7, "share": 0.75, "tint": [0.42, 0.38, 0.33], "lessUnder": 0.2, "patchM": 0.05, "patchAt": [0.52, 0.62], "from": [0.2, -0.3]}, {"cellM": 0.014, "drawn": 0.3, "size": [0.06, 0.16], "soft": 0.8, "share": 0.8, "tint": [0.4, 0.36, 0.31], "lessUnder": 0.2, "patchM": 0.07, "patchAt": [0.55, 0.65], "from": [0.2, -0.3]}]},
+    "take73Note": "Hand take 73 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: the arms are smooth as wax, one tone from wrist to elbow, no hairs that read at this size): seen at 10:59 AM MT, Dec 7, in the judged view of both hands held up (preview tier) after take 72, the forearm at his left stood as one saturated orange brown from the wrist to the frame's edge, like plastic: its middle read (75,47,26) of 255 with its light between 44 and 57 from the 5th to the 95th hundredth, and no hair, freckle or dirt read at half size. So the sheet's ground is duller and less red (skin.sheet.colour.overAll), the hairs of the hand and of the arm are darker, the arm's thinner and longer and in five sets that lean one way (marks.hair), the soft wide changes of tone are wider and stronger (marks.flush, marks.mottle.darker), the arm darkens more toward the elbow and on its sunned side (marks.along, marks.sun), the knuckles are redder (marks.knuckle.share), and two new kinds of small round marks are drawn by new code in build.py: marks.freckle (three sets: fine freckles, larger spots, a few moles; fewer on the palm's side) and marks.spatter (dried specks of mud in patches, on the arm behind the wrist alone). Tried four times in scratch before it was written here (trials a to d; a's hairs drew as fat dark dashes like fur, b's ground stayed as orange as before). MEASURED in trial d's frame beside take 72's, the same view: the wrist (81,55,32) -> (72,54,35), the forearm's middle (75,47,26) -> (62,42,25), toward the elbow (75,44,24) -> (58,40,25); the sheet's mean over its used texels (155.4,116.3,96.2) -> (139.5,112.8,99.5). The shape and the sheet's lie are take 72's. The build's starting numbers, by eye beside take 72's frame; the kit shows the arms in no picture.",
     "groundNote": "Hand take 44 (the same note and fault): wide, soft change in the ground itself, so that the skin is not one even tone where the light washes the marks out. flush: patches sizeM wide go from a cooler to a redder tint. sun: the skin that faces up as the hand lies in its file, palm down (the back of the hand, of the fingers and of the arm), is browner by tint, from where its normal leans up by from to where it leans up by to. The knuckles' share went from 0.4 to 0.5 with them."
    }
   }

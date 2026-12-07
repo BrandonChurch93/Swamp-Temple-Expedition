@@ -560,6 +560,17 @@ def sheet(hand, folder, pressed):
                 step(at.outputs['Y'], m(VT['armFadeAt'][1]), m(VT['armFadeAt'][0])))
     colour = mix('MULTIPLY', calc('MULTIPLY', veinTone, VT['share']), colour, VT['tint'])
     if 'armVein' in M and 'armVein' in pressed: colour = mix('MULTIPLY', calc('MULTIPLY', of('armVein'), M['armVein']['share']), colour, M['armVein']['tint'])          # a vein of the forearm showing through the skin
+    def dots_of(way):          # one set of small round marks, each with a size of its own, none in rows: where a set names `patchM` they gather in patches that wide, and where it names `from` they lie on the arm behind that place alone
+        dots = node('ShaderNodeTexVoronoi', feature='F1'); link(moved.outputs[0], dots.inputs['Vector']); dots.inputs['Scale'].default_value = 1 / way['cellM']
+        lot = node('ShaderNodeSeparateColor'); link(dots.outputs['Color'], lot.inputs[0])
+        reach = calc('ADD', way['size'][0], calc('MULTIPLY', lot.outputs[1], way['size'][1] - way['size'][0]))          # a mark's half width, as a share of its cell
+        dot = calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(calc('DIVIDE', dots.outputs['Distance'], reach), way['soft'], 1.0)), calc('GREATER_THAN', lot.outputs[0], 1 - way['drawn'])),
+                   calc('SUBTRACT', 1.0, calc('MULTIPLY', under, way['lessUnder'])))
+        if 'patchM' in way: dot = calc('MULTIPLY', dot, step(noise(way['patchM'], 1).outputs[0], way['patchAt'][0], way['patchAt'][1]))
+        if 'from' in way: dot = calc('MULTIPLY', dot, calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(way['from'][1]), m(way['from'][0]))))
+        return calc('MULTIPLY', dot, way['share'])
+    for name in ('freckle', 'spatter'):          # the skin's own small darker marks (freckles the sun has drawn, larger spots, a few moles), then what the swamp has left on the arm (dried specks of mud)
+        for way in M.get(name, {}).get('sets', []): colour = mix('MULTIPLY', dots_of(way), colour, way['tint'])
     R = M['hair']
     def hairs_of(way, G=None):          # one set of hairs (G: the rows its cells are read from, the fine set's where none is given): every hair of it lies at the set's turn and is as long as the set says; which are drawn and how strong each is, is the cell's own
         G = G or R
