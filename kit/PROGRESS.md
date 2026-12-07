@@ -29,8 +29,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: the deputy (below); may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 79 to 83 on `main` (`8bbd9587`); batch 84 awaited from `tools_builder`: creatures' legs, the walk's head, perform's `f4eb0960`.
-- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Owed: the reports of 6:55 AM MT; faults of its own stills of `main` to the builders.
+- Open step: batches: 79 to 83 on `main` (`8bbd9587`); batch 84's second laying awaited from `tools_builder` (eight heads; perform's `f4eb0960` out: red with the creatures' new rear).
+- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Owed: the rest of 6:55 AM MT's frames.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -1001,10 +1001,10 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3045 | `683b5761` green and offered (STATED 10:30 AM, Dec 6); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13; n3047 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load; n3047 | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; tip `5aac379d`; pushes nothing that moves the take |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3049: the fight seen from further back, the lantern out of the lower left | `f4eb0960` green by its four, for the batch (STATED 5:40 AM MT, Dec 7) |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Note n3043: place and target of `crossing.walker`; log run's shaft, dust, mist; n3047 | `87245db1` for batch 48 |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3043: one scratch bake: disc and rods against the layout's box | `cdbac6cc` in the second laying; `74399ac5` for batch 48; tip `1654cfa9` |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3050, n3053: where the alligator lies at each view | `fa981a99` in batch 84's laying (STATED by tools) |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3049: the fight seen from further back, the lantern out of the lower left | `f4eb0960` red with creatures' `fa981a99` (STATED by tools, 7:04 AM MT, Dec 7); n3055 |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3050, n3053: the outside's air and water | `4f3e1e71` in batch 84's laying (STATED by tools) |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Notes n3050, n3053: the causeway's water | `9d8518cc` on `main`; `93cd761d` in batch 84's laying |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2632,6 +2632,11 @@ none
 - Dec 7, 2026, 6:57 AM MT: batch 83 `075a2177` merged 6:31 AM, `8bbd9587`: tsc 0, build 0, `npm run judged` and its check 0. n3051 to `engine_builder`: its key for ask M, yes. `look_builder`'s machine silent 19 minutes, answers again.
 - Dec 7, 2026, 6:57 AM MT: the deputy drew thirteen preview stills of judged views on `main`, one at a time, and opened five beside their pictures, none marked. Clock ticked 6:57 AM. A status package: `out/work/share/s0710/`.
 - Dec 7, 2026, 7:00 AM MT: n3053 to five builders (far, near, hero second, look, creatures): faults from the deputy's own stills of `main`; `escape.test` is the worst frame, the causeway dry, no alligator seen. n3052 drafted, not sent.
+- Dec 7, 2026, 7:01 AM MT: fault (the deputy's): after the cut before this reading, a message to the lead, two unmarked pairs opened (landing, escape), n3053 to five builders, a log line and a commit went first.
+- Dec 7, 2026, 7:01 AM MT: compaction, the four-hundred-and-forty-fourth; picture check pass, 26 of 26 (7:01 AM). Read 7:01 AM by the deputy, late: the line above. No new notice told, no blocked-turn notice.
+- Dec 7, 2026, 7:04 AM MT: batch 84's first laying red by perform's `f4eb0960` with the creatures' new rear (STATED by tools); perform out, n3055; n3054 to tools. Ten more report frames opened, none marked.
+- Dec 7, 2026, 7:04 AM MT: the lead (`/root`, 7:05 AM): before the deputy lifts a stop that waits for the lead's word, or takes a second way after a blocked turn, it mails the lead first and names it in the status.
+- Dec 7, 2026, 7:07 AM MT: n3056 to four builders (walk, hands, creatures, near): faults from their 6:55 AM frames, twenty opened by the deputy, none marked; kept as said: the skull, the stand-back, the log run's logs.
 
 ## From planning (Dec 1, 2026)
 
