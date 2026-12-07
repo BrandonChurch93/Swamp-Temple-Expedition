@@ -80,13 +80,14 @@
   "note": "The heart's chamber, its passage and the things of stone that stand in it, first pass (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT: every area gets a first built look in place of its grey stand-ins). The numbers without a note of their own are the hall of roots' as they stood at take 37 (pipeline/blender/roots/shapes.json, `stone`): the same wear, joints, masks and growth. Metres. The build's own starting numbers, by eye beside S12; nothing here is judged.",
   "wall": {
    "material": "Wet wall block stone",
+   "take18Note": "Take 18 (the deputy's note of Dec 7, 2026, 7:06 AM MT: 'The walls there are glossy embossed square blocks, every block with the same bump, laid in even rows. `S06` has great uneven blocks, matt, wet and mossy'; written 7:26 AM MT beside a four, NOT RUN when written). Read first: the wall is 3.2 m high (world/layout.json), so takes 2 to 17 cut it into about four courses of 0.7 to 0.95 m, blocks 0.8 to 1.5 m long: near S06's count already. The even rows of small squares in the frame are two nets one over the other: these blocks, and the courses the look draws over the walls' surface (config/look.json, surfaces.coursesByName, `log-run-wall-stone`: 0.6 m by 1.05 m, every one worn round the same way), which are the look builder's and named so in the report. What this file can do: blocks less alike. courseM 0.7 to 1.15 (was 0.7 to 0.95: three or four courses, a great one beside a low one), blockM 0.9 to 2.3 (was 0.8 to 1.5: S06 has blocks twice as long as their neighbours). Numbers only; no solid moves.",
    "courseM": [
     0.7,
-    0.95
+    1.15
    ],
    "blockM": [
-    0.8,
-    1.5
+    0.9,
+    2.3
    ],
    "jointM": [
     0.008,
