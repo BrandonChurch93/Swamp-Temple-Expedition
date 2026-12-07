@@ -2022,7 +2022,8 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
     const open = Object.keys(look.inside.openSkyByArea);
     expect(open.length).toBe(1);
     const heart = layout.areas.find((a) => String(a.id) === open[0])!;
-    const mine = rows.filter((name) => areaOf(name) === heart && (file[name] as Row).surface === 'wet-wall-block-stone');
+    // (The altar wears the same stone and has a row of its own since the lead's note n3047 of Dec 6, line 1: the wall's row is the one on a wall.)
+    const mine = rows.filter((name) => areaOf(name) === heart && (file[name] as Row).surface === 'wet-wall-block-stone' && /wall/i.test(name));
     expect(mine.length).toBe(1);
     const row = file[mine[0]] as Row;
     const place = places[rows.indexOf(mine[0])];
@@ -2059,7 +2060,11 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
     expect(trees.length).toBe(2);
     const mine = rows.filter((name) => (file[name] as Row).surface === 'bark-of-the-heart-tree');
     expect(mine.slice().sort()).toEqual(trees.map((s) => s.name).sort());
-    const wall = file[rows.find((name) => (heart.solids ?? []).some((s) => s.name === name) && (file[name] as Row).surface === 'wet-wall-block-stone')!] as Row;
+    const wall = file[rows.find((name) => (heart.solids ?? []).some((s) => s.name === name) && (file[name] as Row).surface === 'wet-wall-block-stone' && /wall/i.test(name))!] as Row;
+    // The strongest light on the gate's front, the most any side light of the inside takes.
+    const areaOf = (name: string) => layout.areas.find((a) => (a.solids ?? []).some((solid) => solid.name === name))!;
+    const gate = areaOf(rows.find((name) => (file[name] as Row).surface === 'round-door-stone')!);
+    const gateMost = Math.max(...rows.filter((name) => areaOf(name) === gate).map((name) => (file[name] as Row).strength));
     const first = file[mine[0]] as Row;
     for (const name of mine) {
       const row = file[name] as Row;
@@ -2075,10 +2080,10 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
       expect(row.colour[0]).toBeGreaterThan(row.colour[1]);
       expect(row.colour[1]).toBeGreaterThan(row.colour[2]);
       expect(row.colour[2] / row.colour[0]).toBeLessThan(wall.colour[2] / wall.colour[0]);
-      // Soft, with no shade of its own, and no stronger than the near wall's light.
+      // Soft, with no shade of its own. Stronger than the near wall's light, which stands in shade (the lead's note n3047 of Dec 6, line 1: 'warm on trunk and altar, with the walls in cool shade'; this case read 'no stronger than the near wall's'), and no stronger than the strongest light on the gate's front.
       expect(row.shade01).toBe(1);
-      expect(row.strength).toBeGreaterThanOrEqual(2);
-      expect(row.strength).toBeLessThanOrEqual(wall.strength);
+      expect(row.strength).toBeGreaterThan(wall.strength);
+      expect(row.strength).toBeLessThanOrEqual(gateMost);
       expect(row.easeM).toBeLessThanOrEqual(0.5);
       // Whole at the solid's own middle; nothing of it at the room's walls, floor corners or the way in.
       const solid = trees.find((s) => s.name === name)!;
@@ -2086,5 +2091,33 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
       const b = heart.bounds as { min: number[]; max: number[] };
       for (const at of [[b.min[0], 0, b.min[2]], [b.max[0], 0, b.min[2]], [b.min[0], 0, b.max[2]], [b.max[0], 0, b.max[2]], [b.max[0], 2, (b.min[2] + b.max[2]) / 2], [b.min[0], 2, (b.min[2] + b.max[2]) / 2]]) expect(sideShareAt(place, at as [number, number, number]), `${name} at ${at.join(', ')}`).toBe(0);
     }
+  });
+
+  it('falls on the altar under the tree of the heart, which stood grey where S12 has it warm in the sun: one row on the altar\'s own stone, in the tree\'s light (the lead\'s note n3047 of Dec 6, line 1: warm on trunk and altar, with the walls in cool shade)', () => {
+    const open = Object.keys(look.inside.openSkyByArea);
+    expect(open.length).toBe(1);
+    const heart = layout.areas.find((a) => String(a.id) === open[0])!;
+    const inHeart = rows.filter((name) => (heart.solids ?? []).some((s) => s.name === name));
+    const mine = inHeart.filter((name) => /altar/i.test(name));
+    expect(mine.length).toBe(1);
+    const row = file[mine[0]] as Row;
+    const place = places[rows.indexOf(mine[0])];
+    const solid = (heart.solids ?? []).find((s) => s.name === mine[0])!;
+    // The tree's light: the same way, the same gold, no shade with it.
+    const tree = file[rows.find((name) => (file[name] as Row).surface === 'bark-of-the-heart-tree')!] as Row;
+    expect([row.toLight, row.colour, row.shade01]).toEqual([tree.toLight, tree.colour, tree.shade01]);
+    expect(row.surface).not.toBe(tree.surface);
+    // Stronger than the near wall's, which stands in shade; no stronger than the tree's.
+    const wall = file[inHeart.find((name) => /wall/i.test(name))!] as Row;
+    expect(row.strength).toBeGreaterThan(wall.strength);
+    expect(row.strength).toBeLessThanOrEqual(tree.strength);
+    expect(row.easeM).toBeLessThanOrEqual(0.5);
+    // Whole at the altar's own middle; nothing of it at either pier, at the walls or at the room's corners.
+    expect(sideShareAt(place, solid.centre as [number, number, number])).toBe(1);
+    const others = (heart.solids ?? []).filter((s) => /pier|wall/i.test(s.name));
+    expect(others.length).toBeGreaterThan(2);
+    for (const other of softPlacesOf(layout, Object.fromEntries(others.map((s) => [s.name, 1])))) expect(sideShareAt(place, other.at), other.name).toBe(0);
+    const b = heart.bounds as { min: number[]; max: number[] };
+    for (const at of [[b.min[0], 0, b.min[2]], [b.max[0], 0, b.max[2]]]) expect(sideShareAt(place, at as [number, number, number])).toBe(0);
   });
 });
