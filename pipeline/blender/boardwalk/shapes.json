@@ -13,6 +13,21 @@
    {"view": "landing.test", "nearerThanM": 50.0}
   ]
  },
+ "mossBark": {
+  "note": "Take 131 (pipeline/blender/boardwalk/moss_bark.py, a step on laid files with no Blender; written Dec 7, 2026, beside a four, NOT RUN when written; seen in take 130's frame beside `LOOK`: its trunks carry moss and lichen in streaks up their flanks, ours at the foot alone): the red of the points' colour of the trunk's own skin is raised in streaks: each at a place round the trunk drawn for it, widthOfRound of the round wide, from fromM (a height in the layout's frame) fading (fadePow) to a top drawn from topM, its red drawn from strength, wandering wanderOfRound of the round with the height (wanderPerM). A red is never lowered. files: the four trunks of the view `boardwalk.look`. Working numbers, set by eye beside `LOOK`.",
+  "files": ["near-trunk-left-of-the-break.glb", "near-trunk-right-of-the-break.glb", "trunk-boardwalk-left.glb", "trunk-boardwalk-right.glb"],
+  "material": "swamp-trunk-bark",
+  "seed": 131,
+  "streaks": 6,
+  "widthOfRound": [0.03, 0.08],
+  "fromM": 0.5,
+  "topM": [2.0, 6.0],
+  "strength": [0.5, 1.0],
+  "fadePow": 0.7,
+  "wanderOfRound": 0.03,
+  "wanderPerM": 1.3,
+  "leastShareOfPoints": 0.5
+ },
  "widenBark": {
   "note": "Take 130 (pipeline/blender/boardwalk/widen_bark.py, a step on laid files with no Blender; the deputy's note of Dec 7, 2026, 5:19 AM MT: 'trunks dark and flat where `LOOK` has deep furrowed bark lit warm'): the bark's sheet lies roundTimes as many times round the trunk's own skin as it lay (4 times, fromRounds: the step stops at any other number, so it cannot run on its own output), so that its furrows draw twice as broad. files: the four trunks of the view `boardwalk.look`. leastShareOfPoints: the skin is at least this share of the bark's points, or the step stops.",
   "files": ["near-trunk-left-of-the-break.glb", "near-trunk-right-of-the-break.glb", "trunk-boardwalk-left.glb", "trunk-boardwalk-right.glb"],
