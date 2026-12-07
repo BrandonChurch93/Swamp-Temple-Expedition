@@ -1,9 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:11 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:25 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:25 AM MT, Dec 7: my four red in one test of the tools, by its time limit alone, on the tip with the spider's twenty-seventh take (`fa981a99`) (the four have not run on this commit)
+
+- RED in one test, by its time limit alone, by my four #30, run alone on `fa981a99015be6576a443ca63e394db4ce29a517`, 3:47:41 to 4:25:24 AM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 3.44s".
+- npm test : exit 1; "Test Files  1 failed | 244 passed (245)"; "Tests  1 failed | 2611 passed | 1 expected fail | 2 skipped (2615)"; "Duration  2197.96s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The one red (MEASURED): `tests/tools/seq.test.mjs`, the case that has the built page play a take file of the walk's format and say in which row of the table the page's walker stands: "Error: Test timed out in 120000ms." (it ran 121,719 ms inside the whole run; the file's other 31 cases passed). No case of my folder is red. By note n3030, point C, I run that file once alone now, nothing beside it, and say both times in the next entry; until then this head is neither offered nor called green.
+- The head of this entry is that head with my report's text alone on top (entries 261 to 264); the four have not run on it. `fa981a99` holds main with the tools' batch 78 and the spider's twenty-seventh take (the legs keep a body to their ends and close bluntly), MEASURED before its push as a drawing alone (39,238 ticks, sum 1a2f0e80, as on the same tree without it), on the twenty-sixth take of `859be6ab`, green by my four #29.
+- The work disk stood at 2,948 MB free after the four; the tests left no page builds to clear.
+- Next (STATED): the fight measured in a scratch tree on the look's head `be6f5a21` (the band's cut and the face's cut; one line of numbers to its builder; nothing pushed); then, worst first beside S08, on the bake branch: the single hairs that stand off the legs' edges as spines toward a soft fringe; the thighs toward a close pelt; the feelers' ends; the lobes taller and the fangs nearer together; then the alligator at the landing (rows of black plates with pale seams). The legs standing as straight posts is the pose, which waits for the lead's word.
+- This commit is report text alone; it does not move the performer's whole take.
 ## 4:11 AM MT, Dec 7: my four still running alone on `fa981a99` (the spider's twenty-seventh take); nothing else changed (the four have not run on this commit)
 
 - My four #30 runs alone on `fa981a99015be6576a443ca63e394db4ce29a517` since 3:47:41 AM MT, Dec 7 (MEASURED so far: tsc exit 0, build exit 0; the rest has not ended). Nothing runs beside it. Its ends come in the next entry.
