@@ -1363,7 +1363,7 @@
     0.6
    ]
   ],
-  "globeWall01": 0.012,
+  "globeWall01": 0,
   "gallery": [
    [
     0.44,
@@ -1759,7 +1759,7 @@
   "hoodNote": "After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045): the hood stood as a flat plate under a narrow can; the picture's is a bell nearly as wide as its own rim, its shoulder rounded in to the chimney's neck. Then, after the view from the lantern's own height beside T-B (Dec 6, 2026): the bell stood a sixth wider than the cap over it; the picture's bell is as wide as its cap, a straight wall over a small flange.",
   "wickAround": 20,
   "wickNote": "After the same view: the flame stood on a thin bright stub that read as a candle; the picture's burns at the slot of a low brass dome, the burner's cap, about a third as wide as the globe. This profile is that dome with the slot's lip at its top.",
-  "globeNote": "After the view of the lantern held near beside T-B (Dec 5, 2026): the globe stood as a ball; the picture's has straighter sides, widest over the middle third of its height, drawn in to the plate below and to the gallery above. Then, after the view from the lantern's own height beside T-B (Dec 6, 2026): the globe stood wider than the picture's and widest at its middle; the picture's is widest high, under its shoulder, and draws in to the plate.",
+  "globeNote": "After the view of the lantern held near beside T-B (Dec 5, 2026): the globe stood as a ball; the picture's has straighter sides, widest over the middle third of its height, drawn in to the plate below and to the gallery above. Then, after the view from the lantern's own height beside T-B (Dec 6, 2026): the globe stood wider than the picture's and widest at its middle; the picture's is widest high, under its shoulder, and draws in to the plate. Then, after the view of the lantern held near beside T-B (Dec 6, 2026): the globe read as milk white where the picture's is clear. MEASURED from the file: the globe was a wall with an outer and an inner skin, each drawn from both sides, so a line of sight through it crossed four see-through faces, and at the look's 0.2 a face 59 in 100 of what lay behind was covered. With `globeWall01` 0 the globe is one skin: two faces, 36 in 100.",
   "tankNote": "After the view from the lantern's own height beside T-B (Dec 6, 2026): the tank stood as a drum with a nearly flat top; the picture's is a dome on a stepped foot, its wall short, its shoulder rounding in to the burner's collar.",
   "topKind": "rust",
   "topNote": "After the same view: the cap stood as a flat pale disc; the picture's is a dark dome, blackened by the heat. topKind: the cap's own metal, the dark burnt tin the chimney's neck and holes have."

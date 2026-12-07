@@ -318,8 +318,8 @@ def lantern():
     sh = Shape(); fl = Shape(); base = Vector((0, 0, -H))                # the origin at the top: where it hangs
     def prof(key): return [(r * R, z * H) for r, z in N[key]]
     sh.lathe(prof('tank'), 'tin', n, base); sh.lathe(prof('burner'), 'brass', n, base); sh.lathe(prof('plate'), 'tin', n, base)
-    g = prof('globe'); w = N['globeWall01'] * R
-    sh.lathe(g + [(r - w, z) for r, z in reversed(g)] + [g[0]], 'glass', n, base)
+    g = prof('globe'); w = N['globeWall01'] * R       # a wall of 0 is one skin: the page draws the glass see-through face by face, and every skin a line of sight crosses lays its pale cover on once more
+    sh.lathe(g + [(r - w, z) for r, z in reversed(g)] + [g[0]] if w > 0 else g, 'glass', n, base)
     sh.lathe(prof('gallery'), 'tin', n, base); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), 'brass', N.get('wickAround', 12), base)
     sh.lathe(prof('neck'), 'rust', n, base); sh.lathe(prof('top'), N.get('topKind', 'tin'), n, base)       # the cap stands clear of the chimney: dark between, posts round it
     Po = N['posts']
