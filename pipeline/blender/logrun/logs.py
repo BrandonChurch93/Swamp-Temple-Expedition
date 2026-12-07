@@ -90,6 +90,15 @@ def spiked_log(s):
             ph = 2 * math.pi * strand / Rp['strands']
             line = [top.lerp(low, t / m) + bow * math.sin(math.pi * t / m) + (across * math.cos(ph + 2 * math.pi * Rp['twistPerM'] * length * t / m) + along * math.sin(ph + 2 * math.pi * Rp['twistPerM'] * length * t / m)) * (rr * Rp['strandOff']) for t in range(m + 1)]
             B.tube(rope, line, [rr * Rp['strandOfRope']] * (m + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True, skin=Rp.get('skin'), hollow=[Rp.get('deep', 0.0)] * (m + 1))  # take 14: the long run reads deep too
+        # Take 15 (the deputy's note of Dec 7, 2026, 5:29 AM MT: "hangs on pale hemp rope with knots, not straight dark cable"): a knot of the rope's own
+        # thickness on each rope, a little over the log's bark: turns of rope wound about the rope's line, widest at their middle. Without the key
+        # (rope.highKnot) nothing is drawn and nothing is made: the files come out as before.
+        Hk = Rp.get('highKnot')
+        if Hk:
+            y0 = c.y + r + rng.uniform(*Hk['aboveBarkM']); t0 = (top.y - y0) / (top.y - low.y); at = top.lerp(low, t0) + bow * math.sin(math.pi * t0)
+            kn = int(Hk['turns'] * Hk['cuts']); ph = rng.uniform(0, 2 * math.pi)
+            coil = [at + UP * (rr * Hk['riseOfRope'] * (t / kn - 0.5)) + (across * math.cos(ph + 2 * math.pi * t / Hk['cuts']) + along * math.sin(ph + 2 * math.pi * t / Hk['cuts'])) * (rr * Hk['outOfRope'] * (0.4 + 0.6 * math.sin(math.pi * t / kn))) for t in range(kn + 1)]
+            B.tube(rope, coil, [rr * Hk['thin']] * (kn + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True, skin=Rp.get('skin'), hollow=[Rp.get('deep', 0.0)] * (kn + 1))
     PIVOTS[part] = [round(c.x, 4), round(roof, 4), round(c.z, 4)]
     print('LOG', s['name'], {'roofY': roof, 'ropeM': round(D - r, 3), 'pastMiddleM': round(past, 3), 'spikes': Sp['rings'] * Sp['perRing']})
 
