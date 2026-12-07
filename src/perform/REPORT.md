@@ -1422,3 +1422,12 @@ MEASURED on the changed tree (the take whole, by code): 40,970 ticks (was 40,602
 - He walks on to the layout's stop at 0, 0, -14.6, turns right and cuts the roots over the murals from 0.99, 0, -14.60 (ticks about 15,900 to 16,061); the four looks of that stay are made there.
 - He comes to the layout's stop at 0.8, 0, -16.0 (tick about 17,250), holds the lantern up to the murals, and makes the twelve looks there: six along the painted wall (59 to 106 degrees from the hall's line, 5 down to 5 up, no two the same), six about him, up and down the hall.
 - Not yet seen in a frame; not yet through this folder's tests or the four. The take's count changes, so the lines to the walk and the hands follow when the head is pushed.
+
+### The hall of roots' near end, mended: state at 12:11 PM MT, Dec 7 (code not pushed yet: two of its own tests are red)
+
+MEASURED on my tree (code uncommitted), `tsc` clean, the take whole: **40,642 ticks** (kept take: 40,602), 77 of 77 acts, 0 set-backs.
+
+- The cut, tick 16,061: his feet 0.51 m from the roots that hang over the murals, 1.79 m from the near-left roots (before: the other way round, from the hall's mouth).
+- The murals: he stands on the layout's stop `[0.8, 0, −16.0]` for 32.9 s (1,971 ticks); the lantern goes up there; seven looks rest on the painted wall at seven places along it (z −15.09 to −17.18), 1.7 to 4.4 s each.
+- This folder's tests: 121 of 123 pass. The two red ones are the two I wrote for this mend: they ask the table for a step that names the act `light murals`, and the table's record has none (the act leaves the table where it stands). I am reading what the record does hold before I change either the test or the code. Nothing is pushed as code until they ran green.
+- Stills of the take before the lantern's change, opened unmarked: at the cut the frame holds a panel behind thin roots, the blade low right; from the stop the ring painting and the disc-and-crescent panel fill the frame. What looks wrong: the first look after the cut (tick 16,300) is a pier and bare courses from 1 m, the lantern large at lower left; one look about him (tick 18,040) is 60 % near wall; the pier `right 1` hides the right third of one look along the murals (tick 18,500).
