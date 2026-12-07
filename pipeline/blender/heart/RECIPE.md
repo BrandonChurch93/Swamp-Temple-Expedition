@@ -425,3 +425,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart, take 44 (Dec 7, 2026, 1:29 AM MT)
 
 - the tree's roots: buttress roots stand off the trunk's foot on both sides, starting 1.5 to 2.6 m up and flaring concave to the ground (a root kind may lean out: leanOutM, leanPower); the fallen block is smaller, lies lower and further left, so that the altar shows beside it On `agent/scenes-far-bake` at `09f775f1`; run as above. 3 files of each set change; the others come out the same bytes.
+
+## The heart, take 45 (Dec 7, 2026, 2:44 AM MT)
+
+- The altar under the tree is laid in courses under a cap that stands over them, with ripple rings cut into its front; the pier at the near right is laid in squared blocks with open joints and broken corners, where it stood as round drums; three thicker roots clasp it, where five thin ones lay on it; the thick root across the altar's front climbs at its two ends and lies low between them, with one thin strand that falls across the front, where it lay as one band across the front's middle. The stepping slabs' file changed with it by a few hundred bytes (cause not read). On `agent/scenes-far-bake` at `39fc2754`; run as above. 5 files of each set change; the others come out the same bytes.
