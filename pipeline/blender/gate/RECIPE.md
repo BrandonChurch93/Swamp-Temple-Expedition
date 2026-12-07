@@ -327,3 +327,15 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The gate's stone, takes 47 and 48 (Dec 6, 2026, 9:26 PM MT)
 
 - Take 47: the inner core of each solid stands behind the furthest-back face a stone of its kind may have (`stone.behind.clearM`; under the cap of a tier the stones stand back, and the core stood before them: MEASURED from S05's camera, over eight tenths of what was seen of a tier was that one flat shut face); the upper corners of the door's opening are wound toward the walker (they looked away from him). Take 48: stones beside the door's round against each jamb, behind the door's plane, between the lower corners and the upper ones (`doorCorners.sides`), and the fronts of the stone behind the door carry a lowered open mask (`doorCorners.masks.front01`): the disc sits in dark stone. On `agent/scenes-far-bake` at `6c29baad`; run as above. 15 files of each set change; the others come out the same bytes.
+
+## The gate's growth, take 49 (Dec 6, 2026, 10:12 PM MT)
+
+- Take 49 (the lead's note n3047, line 1: the bark in the shape itself): between the cords of a stout root the bark folds in as a crease, not as a soft swell (the knot's wave is drawn to a cusp between two cords: `wallGrowth.bark.crease01` 0.8, `creasePower` 0.6, `knotLeast01` 0.55), the cords stand further apart from one another (`cord01Times` 0.5 to 0.7), and the ridges and furrows are deeper (`ridgeM` 0.07 to 0.085, `furrow01` 0.3 to 0.38, `deep01` 0.22 to 0.34). On `agent/scenes-far-bake` at `ec04ad55`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 6, 2026, 10:12 PM MT)
+
+- Take 21: the same bark as the growth's take 49 (creases between the cords, deeper ridges and furrows); the roots' ways are as in take 20. On `agent/scenes-far-bake` at `ec04ad55`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The growth over the temple front, take 50 (Dec 6, 2026, 11:14 PM MT)
+
+- Fewer thin roots hang alone over the tiers and more of them leave in bunches that fan (wallGrowth.roots.bunch; count [4,7] to [2,5]); at the left jamb's foot the great roots turn away from the door on the paving (floorSplay), their limbs leave higher and part early (forks.from01, forks.power), and they swing out from the tier's face over a longer way (cling.footM 0.45 to 0.9). On `agent/scenes-far-bake` at `35464a78`; run as above. 1 files of each set change; the others come out the same bytes.
