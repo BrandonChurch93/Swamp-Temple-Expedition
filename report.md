@@ -4,6 +4,13 @@ Written Dec 6, 2026, 10:18 PM MT (clock read 22:18:28), whole, ahead of the limi
 
 The lead's two mails of 10:07 PM and 10:12 PM MT (Brandon's 36 more hours; the correction) are saved word for word and read again. The sentence on mailing each finished take is withdrawn, so I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly. My addition of 10:10 PM MT named that sentence and n3045's line as two lines that read against each other and took a reading (one mail a take); that reading is void since the correction, and no mail was sent under it.
 
+## Added 10:51 PM MT (clock read 22:51:46)
+
+- `9480a246` is GREEN by its four, alone on the machine, 10:14:30 to 10:51:05 PM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (233 files of 233 passed; 2,518 tests passed, 1 expected fail, 2 skipped; 2,134.31 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes, every frame the same bytes; take hash `03a35478...dd81`, the same as before). `tests/core/page.test.mjs` passed inside it (ask r: four fours red by that check, six green now). Where this report says below that this head is not green yet and that its four runs, this section stands in their place.
+- `FOR THE BATCH:` is changed in place to `9480a24689f9fa0b769ae4eb12183d9e6286cac3`. It holds takes 121 and 122 and main `a3b7fdf0`; out again by a revert of `1478ce32` (take 122) and of `8a120688` (take 121).
+- Beside that four, from its start to its end: the edit and write tools on files outside its tree, reading (pictures of my own too), git (this branch fetched and pushed at 10:18, 10:20 and 10:37 PM MT) and waits alone.
+- Next, now that nothing runs: by code, which shapes stand at the lower right of the landing's frame, where the red and yellow blotches lie on the water, and which stand where the pale splats lie on the trunks.
+
 ## Added 10:37 PM MT (clock read 22:37:12)
 
 - The four on `9480a246` still runs (since 10:14:30 PM MT; `npm run build` 0, the tests running; its end is due at about 10:51 PM MT). Beside it since 10:20 PM MT: reading alone (the bake's script for the trunks, my measuring script), and waits. Nothing else changed; `FOR THE BATCH:` stays `ff82008f` until that four has ended.
@@ -34,7 +41,9 @@ The lead's two mails of 10:07 PM and 10:12 PM MT (Brandon's 36 more hours; the c
 - `b34ff3a9`: GREEN. The four alone on it, 8:03:04 to 8:39:25 PM MT: every line 0 (233 of 233 files; 2,518 passed, 1 expected fail, 2 skipped; determinism PASS, the same take hash).
 - The heads under them: as the report of 8:40 PM MT gives them, line by line.
 
-FOR THE BATCH: ff82008f720c273a58800ca6b3b1d36f7e60bc8d
+FOR THE BATCH: 9480a24689f9fa0b769ae4eb12183d9e6286cac3
+
+(Changed at 10:51 PM MT, Dec 6. `9480a246` is green by its four, every line 0 (10:14:30 to 10:51:05 PM MT). It holds all that `ff82008f` holds, with take 122 and main `a3b7fdf0` on it. Before it, from 9:54 PM MT, this line offered `ff82008f`, green too, which stands under it. The line that follows is the note of 9:54 PM MT as it stood.)
 
 (Changed at 9:54 PM MT, Dec 6. `ff82008f` is green by its four, every line 0. It holds all that `b34ff3a9` holds, with take 121 and main `efad1841` on it. `9480a246` takes its place here once its own four has ended green, not before.)
 
