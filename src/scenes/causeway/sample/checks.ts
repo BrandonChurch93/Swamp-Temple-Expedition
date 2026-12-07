@@ -487,6 +487,57 @@ export function grainFaults(bytes: Uint8Array, material: string, row: string, un
 }
 
 /**
+ * The maker's tone (take 37): one number a point under the name the data file gives (`row`, its `attributes.tone`),
+ * which the look lays onto the colour of the mesh's own row before lichen, moss and wet. The roots of `S04` are
+ * dark wood and its fallen heads dark and weathered, where the rows alone drew pale roots and pale dry blocks.
+ * What is wrong with it on the mesh of `material` in one file. `want` is what the data has for that mesh: null,
+ * or both numbers 1, where it names no tone, and then the mesh carries no such row; else the least and the most,
+ * and then the mesh carries the row, one float a point, a number for every point, none outside the two within
+ * `tolerance`, the darkest at the least and the palest at the most. A file with no mesh of the material is a
+ * fault where `must` is set.
+ */
+export function toneFaults(bytes: Uint8Array, material: string, row: string, want: readonly number[] | null, tolerance: number, must = true): string[] {
+  if (want !== null && !(want.length === 2 && want.every((v) => Number.isFinite(v) && v > 0) && want[0] <= want[1])) {
+    return [`the data's tone for "${material}", ${JSON.stringify(want)}, is not two numbers over 0, the lesser first.`];
+  }
+  const none = want === null || (want[0] === 1 && want[1] === 1);
+  const glb = readGlb(bytes);
+  const faults: string[] = [];
+  let found = false;
+  let [least, most, outside, points] = [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, 0, 0];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      found = true;
+      const index = prim.attributes[row];
+      if (none) {
+        if (index !== undefined) faults.push(`the mesh of "${material}" carries ${row}, and the data names no tone for it.`);
+        continue;
+      }
+      const a = index === undefined ? undefined : glb.json.accessors?.[index];
+      if (!a) { faults.push(`the mesh of "${material}" has no ${row}: the page draws it in its row's own colour alone.`); continue; }
+      if (a.type !== 'SCALAR' || a.componentType !== FLOAT) { faults.push(`${row} of "${material}" is not one float a point.`); continue; }
+      const rows = rowsOf(glb, index as number);
+      const count = glb.json.accessors?.[prim.attributes.POSITION]?.count ?? 0;
+      if (rows.length !== count) { faults.push(`${row} of "${material}" has ${rows.length} numbers for ${count} points.`); continue; }
+      for (const r of rows) {
+        const v = r[0];
+        if (!(v >= want![0] - tolerance && v <= want![1] + tolerance)) outside += 1;
+        if (v < least) least = v;
+        if (v > most) most = v;
+        points += 1;
+      }
+    }
+  }
+  if (!found && must) faults.push(`the file has no mesh of the material "${material}".`);
+  if (!none && points > 0) {
+    if (outside > 0) faults.push(`${outside} of ${points} points of "${material}" bear a tone outside the data's ${want![0]} to ${want![1]}.`);
+    else if (least > want![0] + tolerance || most < want![1] - tolerance) faults.push(`the tones of "${material}" run from ${least.toFixed(4)} to ${most.toFixed(4)}: the data has them from ${want![0]} to ${want![1]}.`);
+  }
+  return faults;
+}
+
+/**
  * The count of points a model file holds for the mesh of `material`, held under `under`: with fewer a triangle names its three points in two
  * bytes each, and the file says so (the data file's `stonePointsUnder`; the bake stops at that count).
  */
