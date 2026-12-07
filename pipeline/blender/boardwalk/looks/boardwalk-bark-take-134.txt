@@ -1,0 +1,39 @@
+The boardwalk's near trunk at the right edge of the look picture, take 134: the bark's sheet four times round it again
+Written Dec 7, 2026, 11:17 AM MT (clock read 11:17:47), scenes_near_builder. AFTER the run and the frame.
+
+Why: the lead's word of Dec 7, 2026, 10:44 AM MT, passed on by the deputy at 10:45 AM MT (n3071): "the boardwalk
+beside `LOOK`, of yours the bark's blotched plates on the right trunk (your worst place 2)".
+
+Measured first, by code (nothing drawn on a picture), 11:08 AM MT:
+- the trunk at the right edge of the view `boardwalk.look` is `near-trunk-right-of-the-break.glb`: its bark has
+  points in that frame 7.2 to 8.5 m from the view's camera; `trunk-boardwalk-right.glb` and `trunk-boardwalk-left.glb`
+  have no point in that frame;
+- its own skin stands 0.67 to 1.83 m from its middle line at the water (0.92 m in the middle: about 5.8 m round);
+  the sheet lay twice round it since take 130 (u from 0 to 2), once every 2 m up it;
+- so one sheet covered about 2.9 m round by 2 m up, where the sheet's own tile is 1.5 m by 2 m: its strands drew
+  nearly twice as broad as the sheet has them, and read as broad soft plates.
+
+What the step does (bark_rounds.py, key `barkRounds` of shapes.json): in that ONE laid file the across-coordinate of
+the unwrap of the trunk's own skin is doubled: the sheet lies four times round it, as before take 130 (one sheet
+about 1.45 m round). No point, triangle, colour or other byte changes; limbs, roots and moss are left as they are.
+The other three trunks of take 130 stay twice round.
+
+MEASURED by the step's own line (11:08:58 AM MT): 37,092 points of bark, 31,900 of them the skin; rounds 2.0 to
+4.0; the file's length as before (2,297,192 bytes); 52,580 bytes differ.
+
+Seen at 11:17 AM MT, unmarked: the frame of `boardwalk.look` at the film tier beside `LOOK`, and the right trunk cut
+out of the frame before (take 130) beside the same cut of this one, and `LOOK`'s right trunk beside ours. The right
+trunk's bark draws as narrow upright strands, where it drew as a few broad plates with soft dark gaps: nearer
+`LOOK`'s fine upright ridges. KEPT.
+
+What still reads wrong, plainly:
+- our trunk is tan and pale brown; `LOOK`'s right trunk is a dark red-brown, nearly black in its furrows (the light
+  and the sheet's tint are the look's; the sheet itself is mine and is paler than `LOOK`'s bark);
+- at this size in the frame the strands are soft: one sheet of 2,048 pixels spans 1.45 m, and no ridge stands out
+  of the trunk's outline as `LOOK`'s do;
+- a pale wedge stands on the lit face of a fold at the trunk's foot, with the look's pale lichen fleck on it;
+  `LOOK` has small flakes of lichen and green streaks of moss up the flank, ours none up the flank;
+- `LOOK`'s right trunk stands whole in the frame and broad at the foot; ours stands at the frame's edge, cut by
+  it (the layout's place and camera);
+- the left trunk keeps take 130 (the sheet twice round it): not judged again in this take.
+UNKNOWN: how this trunk reads in `boardwalk.test` (not drawn again).
