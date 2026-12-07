@@ -523,7 +523,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -735,12 +735,28 @@ function lanternBack(p: Performer, r: Route, took: boolean): void {
 /** After each tick: how far the raised hand is up, eased on its way up and on its way down, never at once; it comes down early where a creature comes after him or the hand lets the light go. */
 function lanternTick(p: Performer, r: Route): void {
   const up = r.up;
-  if (up === null) return;
+  if (up === null) { fightLow(p, r); return; }
   const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
   const tick = p.state.tick;
   if (up.until > tick + ease && (handsOf(p).light?.hand !== up.hand || (afterHim(p) !== null && up.fight !== true))) up.until = tick + ease;
   p.raised[up.hand] = tick >= up.until ? 0 : Math.min(glide(Math.min(1, (tick - up.from) / ease)), glide(Math.min(1, (up.until - tick) / ease)));
   if (tick >= up.until) r.up = null;
+  fightLow(p, r);
+}
+
+/**
+ * While the lantern is held up to the spider as it rears (the lantern's act of the fight), the hand at his right
+ * rests low and the blade hangs with it (`lowTick`): that rear is the view of the picture of the spider, and at a
+ * look that stands for an approved picture's view hands and what they carry rest low (the lead's note n3030,
+ * point 3). It comes up again as the lantern starts down, eased as every lowering is.
+ */
+function fightLow(p: Performer, r: Route): void {
+  const held = r.up !== null && r.up.fight === true && r.up.until === Number.MAX_SAFE_INTEGER;
+  if (held && r.low === null) {
+    const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+    if (right !== undefined) r.low = { hand: right, from: p.state.tick, until: null, fight: true };
+  }
+  if (!held && r.low !== null && r.low.fight === true && r.low.until === null) r.low.until = p.state.tick;
 }
 
 /**
