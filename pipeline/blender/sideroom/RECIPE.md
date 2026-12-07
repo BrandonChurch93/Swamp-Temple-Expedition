@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 19,950 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 71,161 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 71,391 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 3,486 |
 
-The triangles above are take 49's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 50's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -696,3 +696,17 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - What the working looks in the modelling program show (never a frame of the page; they hide faults and do not show the page's light): the man as in take 48 with narrower shoulders and a hand on his knee, the slab in three pieces, a web at the lantern, the mug in the shade right of the journal. Not to be told there: whether the cloth's tones read under the ray. The page's still decides.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 11 files new, 14 the same bytes (MEASURED). 25 files. The full set 370,885 triangles and 18,971,804 bytes, the smaller set 42,933 triangles and 2,564,276 bytes.
+
+## Take 50 (Dec 7, 2026, 3:57 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `0b932f39`; the same command as take 1.
+- The page's still of take 49 beside S11 (its gap line above): `his cloth: a dark blotched shag with ragged sleeves and no collar, pocket, button or crease that is read, the lap one dark lump`, `his ribs a flat pale ladder`, `the web hard white lines`; the deputy's picture note of 2:31 PM MT, Dec 7 (saved word for word) on take 48 on `main`: `everything is smooth and waxy in one yellow-brown tone; the jambs are big smooth slabs with no orange brick, moss or webs; the torso reads as a solid mannequin`.
+- The clothes (`things.skeleton.clothStain`, numbers alone): take 49 went too far, its broad stains were strong and small and read as blots. Now weaker and larger (`dark` 0.45 to 0.75, `scaleM` 0.14 to 0.3 m), the fine run fainter (`fine.dark` 0.82 to 0.92), the floor's dirt lighter (`low.dark` 0.6 to 0.7), the dust less pale (`dust.pale` 1.45 to 1.25), `fold01` 0.65 to 0.55, `base` 0.32 to 0.34. The jacket's creases fewer, longer and shallower (`body.drape.crumple`: `M` 0.01 to 0.007, `alongM` 0.09 to 0.13, `acrossM` 0.25 to 0.35, `dark01` 0.7 to 0.5). The cloth's colour is the look's (`khaki-cloth`).
+- The bones: his left hand on top of the raised knee's cloth (`joints.handL` [0.04, 0.49, 0.45] to [0.05, 0.525, 0.49]); darker with deeper stains (`boneStain.base` 0.46 to 0.4, `dark` 0.35 to 0.3); the cage rounder to the front (`body.cage.barrel.proudM` 0.03 to 0.045 m).
+- The two jambs and the passage's two walls (`stone.faces`, numbers of `of.near`, keys the stone script holds already; no line of that script changed): `hewnM` to 0.024, `hewnScaleM` 0.16, `pitM` to 0.028, the hollows darker (`hewnShut01` 0.5, `pitShut01` 0.55). The orange of S11's left jamb and the moss are the look's.
+- The hat paler (`tone` 0.34 to 0.55), the lantern's tin and glass paler (`stain.base` 0.26 to 0.36, `glassTone` 0.3 to 0.45), every web's threads thinner and dimmer (`strandM` times 0.65, `thread01` times 0.6; the fine gauze stays).
+- MEASURED from the baked files and `world/layout.json`: the skeleton leaves its box by 0.713 m (the allowance `units.sideroom.build.leavesM` is not raised) and comes no nearer than 0.406 m to the walker's way; the cans 0.302 m, the bedroll 0.316 m, the lantern 0.534 m.
+- What the working look in the modelling program shows (lamp at the eye; never a frame of the page; it hides faults and does not show the page's light): the jacket and trousers of one even tone with creases, the hand on the knee, the ribs darker than the cloth. Still wrong there, plainly: the jacket still closes round the cage as a tube, where S11's hangs open and off the shoulders with the spine and the pelvis seen under it; no collar, pocket or button is read at this size; the trouser legs are thick rolls; the tins are hidden behind the right jamb from the judged eye, as before.
+- To take it back: set the numbers back from `take50Note`, `take50NoteBones`, `take50NoteWebs` and the lantern's `take50Note` in the bake's shapes (take 49's stand in each).
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 8 files new, 17 the same bytes (MEASURED). 25 files. The full set 371,115 triangles and 18,977,980 bytes, the smaller set 42,933 triangles and 2,564,276 bytes.
