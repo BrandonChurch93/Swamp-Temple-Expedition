@@ -885,10 +885,31 @@
   "take54Note": "Take 54 of the hall, the murals (written 8:21 AM MT, Dec 7, 2026, before its bake). Why: the deputy's note n3058 (7:48 AM MT, Dec 7), on the view roots.murals: \"the plaques are smooth floating slabs with clean bright-orange printed rings; the moon and the sun on the left plaque are stepped like coarse pixels. Nothing is carved into the stone, nothing is worn or flaked, no moss sits in the cuts.\" Read by code before this take: the paint was flat pieces 4 mm before the face; the disc and the crescent were laid in square pieces of 12 mm; the stone's carving stood at the tier's cell of 17 mm; each stone was a plain slab 0.05 m thick with edges worn by 3 mm. What changes. Each stone: corners knocked off and one edge broken (chipM, chipShare01, brokenShare01, brokenM of the murals' own), a little more wear, and its margin flared toward the wall (flare: over the last rimM of the face the stone runs out by up to outM at its back, with moss on that slope), so that it reads as a block that runs into the wall. In the full set (film): the carving at a cell of 8 mm (filmCellM); the rings as flat lands with round-edged grooves (groove01), deeper, moss in them; the disc and the crescent cut INTO the face (sunk) with flat floors; the signs of the rings' order cut into the third stone as round grooves (paintOn.film.sunk). The paint in the full set lies in the cuts alone, just over their floors (liftM), flaked away in patches by a noise of its place (flake); the dots and the water's line of the order stay on the face, whole, so that the order reads. The disc and the crescent are laid in upright strips whose ends lie on the true round (strips), in both sets. The smaller set keeps its carving and the paint's places as before (its cell cannot hold the cuts), with the strips and the flaking. The colour of the paint is the look's row. The build's starting numbers; nothing here is judged.",
   "take54bNote": "Take 54b of the hall, the murals (written 12:59 PM MT, Dec 7, 2026, before its bake). Why: the deputy's lines of Dec 7. 7:48 AM MT (n3058): \"smooth floating slabs with clean bright-orange printed rings\"; 10:27 AM MT, of the state on main: \"Three clean flat tan plaques with new bright orange paint\", \"no wear, no flaked or faded pigment, no cracks, moss or roots across them; the plaques float before the wall instead of being its stones.\" Take 54's own picture, seen: its flare made each stone a cushion with slanted sides before the wall, and the stone of the rings' order stood behind the square pier. MEASURED from world/layout.json by code: the box of the murals is 0.05 m thick, 1.8 m high and 3.0 m long; the solid \"Square pier, right 1\" fills its last 0.8 m, so that 2.2 m of it are seen; take 54's stone of the order (0.8 m across at 0.83 of the length) lay with all but its first 0.11 m inside that pier. What changes. (1) The three stones are stones of the wall: their material is the wall's own (\"Wet wall block stone\"; the inventory names for them \"carved stone with worn red and white paint\" and no row of its own), all 0.7 m across (the inventory: 0.7 to 1.0) and 0.9 m high, in one course, edge to edge with a joint of 7.5 mm, the last one ending at the pier: the order's stone is seen whole. (2) No flare; each stands proudM before the wall's face and no further (the layout's box is kept: nothing leaves it). (3) The ring relief has four rings (five no longer fit the stone); the order's field is 0.26 m to each side. (4) In the full set the carved face is pitted between the cuts (film.pit: hollows of deepM by a noise of scaleM, from from01 up; none in a groove). (5) The paint: the strips of the disc and the crescent half as wide and half as high; more flaked away (keep01); the red faded in patches (fade: a share of the second tint, by a noise of the place: tint01 from, to). The paint's colour and the stone's are the look's rows. No solid moves; the builder's new lines do nothing where a kind names no proudM, pit or fade.",
   "take54bToneNote": "Take 54b, second form (written 1:06 PM MT, Dec 7, 2026, before its bake). SEEN in the first form's look at roots.murals: straight dark joints with moss ran across the three carved stones, a bed and upright joints, where the stones have none. READ in `src/world/surfaces.ts` (drawnCourseM and the lines above it): the look draws the courses of a wall of blocks on this surface by the place alone, and draws none on a shape whose file carries the maker's tone, the attribute `_TONE`, one number a point, laid onto the surface's own colour (\"its joints are the maker's\"). So each stone of the murals carries a tone of its own, drawn once a stone from tone01: its joints are its own edges, and it stands a little darker than the wall round it. The paint carries a tone too (paintOn.fade.tone01, by a noise of the piece's place): a duller, darker red and a dirtier white in patches; its hue is the look's row. The hall's own walls carry no tone yet (the look's courses lie over their laid stones): that is the hall's line 6, a take of its own.",
+  "take56Note": "Take 56 (written 2:01 PM MT, Dec 7, 2026, before its bake). SEEN in take 54b beside S07: the ring relief shallow and blurred where S07's rings are cut deep; the faces smooth; no cracks; the paint one clean orange-red inside each piece. So: (1) toneCut: the maker's tone of a stone is darker the further a point lies behind the stone's face (dark01 at overM and deeper): a cut lies in its own shade under any light, and the pits read; (2) cracks: one to two cracks a stone, each a wandering line from the stone's top toward its foot, some ending on the way, darker by dark01 on the line and fading out over halfM (by the tone alone: no shape is cut); drawn from a seed of their own, so that no other number of the stone moves; (3) in the full set the cuts deeper and steeper: the rings 0.022 m (proudM less wearM: no cut reaches the wall's face), their flanks between 0.35 and 0.7 of the wave; the disc and the crescent 0.02 m; the order's signs 0.012 m; (4) paintOn.fade.fineM, fine01: the paint's tone differs from point to point inside a piece, by a fine noise of the place. Each key absent: as before.",
+  "take56bNote": "Take 56, second form (written 2:04 PM MT, Dec 7, 2026, before its bake). SEEN in the first form's look at roots.murals: the rings read as cut, dark in their beds (a gain); but the steeper flanks show the points' rows as short strokes across each groove; the cracks hardly read; the paint inside a piece is still one clean orange-red. So: the rings' flanks gentler again (groove01 0.25 to 0.75) on finer points (filmCellM 0.006); the tone falls over the cut's whole depth (overM 0.02); the cracks wider and darker (halfM 0.012, dark01 0.75); the paint duller (fade.tone01 0.35 to 0.8) and more uneven inside a piece (fineM 0.02, fine01 0.6).",
   "tone01": [
    0.6,
    0.85
   ],
+  "toneCut": {
+   "dark01": 0.55,
+   "overM": 0.02
+  },
+  "cracks": {
+   "each": [
+    1,
+    2
+   ],
+   "halfM": 0.012,
+   "dark01": 0.75,
+   "stepM": 0.05,
+   "wanderM": 0.03,
+   "leanM": 0.25,
+   "end01": [
+    0.45,
+    1.0
+   ]
+  },
   "proudM": 0.026,
   "chipM": 0.045,
   "chipShare01": 0.6,
@@ -896,17 +917,17 @@
   "brokenM": 0.08,
   "film": {
    "rings": {
-    "deepM": 0.02,
+    "deepM": 0.022,
     "groove01": [
      0.25,
-     0.8
+     0.75
     ],
     "moss01": 0.8,
-    "filmCellM": 0.008
+    "filmCellM": 0.006
    },
    "discOverCrescent": {
     "sunk": true,
-    "deepM": 0.016,
+    "deepM": 0.02,
     "moss01": 0.7,
     "filmCellM": 0.008
    },
@@ -985,9 +1006,11 @@
      0.34
     ],
     "tone01": [
-     0.45,
-     0.9
-    ]
+     0.35,
+     0.8
+    ],
+    "fineM": 0.02,
+    "fine01": 0.6
    },
    "film": {
     "liftM": 0.003,
@@ -1000,7 +1023,7 @@
     "orderSegments": 64,
     "orderFlake01": 0.5,
     "sunk": {
-     "deepM": 0.009,
+     "deepM": 0.012,
      "edgeM": 0.005,
      "moss01": 0.6,
      "cellM": 0.008,

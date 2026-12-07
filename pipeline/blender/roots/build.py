@@ -1327,7 +1327,22 @@ def build_murals():
                     for a_ in (run, 1):
                         e_ = max(0.0, min(1.0, (abs(p[a_] - centre[a_]) - ((h2[a_] - l2[a_]) / 2 - FL['rimM'])) / FL['rimM'])); p[a_] += (1 if p[a_] > centre[a_] else -1) * FL['outM'] * td * e_; most = max(most, e_)
                     c0 = sh.col[iv]; sh.v[iv] = tuple(p); sh.col[iv] = (min(1.0, c0[0] + FL['moss01'] * td * most), c0[1], c0[2])
-            if U.get('tone01'): sh.tone = getattr(sh, 'tone', []) + [rng.uniform(*U['tone01'])] * (len(sh.v) - v0)   # the hall's take 54b, second form: each stone of the murals carries the maker's tone (`_TONE`), one number for the whole stone, drawn after the stone is made: the look then draws no courses of its own across it. An absent key: no tone, as before
+            if U.get('tone01'):   # the hall's take 54b, second form: each stone of the murals carries the maker's tone (`_TONE`), one number for the whole stone, drawn after the stone is made: the look then draws no courses of its own across it. An absent key: no tone, as before
+                tone0 = rng.uniform(*U['tone01']); TC, CR = U.get('toneCut'), U.get('cracks'); tones = [tone0] * (len(sh.v) - v0)
+                if TC or CR:   # the hall's take 56: the tone is darker the further a point lies behind the stone's face (toneCut: a cut lies in its own shade), and along a crack (cracks: wandering lines from the stone's top toward its foot, from a seed of their own; the tone alone, no shape is cut). Both keys absent: one number for the whole stone, as before
+                    face0 = h2[thin] if inner > 0 else l2[thin]; segs = []
+                    if CR:
+                        rc = rng_for(f"{s['name']}:stone:{i}:cracks")
+                        for _ in range(rc.randint(*CR['each'])):
+                            cx0 = rc.uniform(l2[run], h2[run]); cx1 = cx0 + rc.uniform(-CR['leanM'], CR['leanM']); cy0 = h2[1]; cy1 = lerp(h2[1], l2[1], rc.uniform(*CR['end01'])); cn = max(2, round((cy0 - cy1) / CR['stepM']))
+                            cl = [(lerp(cx0, cx1, ck / cn) + (rc.uniform(-CR['wanderM'], CR['wanderM']) if 0 < ck else 0.0), lerp(cy0, cy1, ck / cn)) for ck in range(cn + 1)]; segs += list(zip(cl, cl[1:]))
+                    def crack_off(cpx, cpy, a_, b_):
+                        cex, cey = b_[0] - a_[0], b_[1] - a_[1]; cf = max(0.0, min(1.0, ((cpx - a_[0]) * cex + (cpy - a_[1]) * cey) / (cex * cex + cey * cey + 1e-12))); return math.hypot(cpx - a_[0] - cf * cex, cpy - a_[1] - cf * cey)
+                    for ck, iv in enumerate(range(v0, len(sh.v))):
+                        cp = sh.v[iv]
+                        if TC: tones[ck] *= 1.0 - TC['dark01'] * max(0.0, min(1.0, (face0 - cp[thin]) * inner / TC['overM']))
+                        if segs: tones[ck] *= 1.0 - CR['dark01'] * max(0.0, 1.0 - min(crack_off(cp[run], cp[1], a_, b_) for a_, b_ in segs) / CR['halfM'])
+                sh.tone = getattr(sh, 'tone', []) + tones
             if not painted: continue
             # The paint: flat pieces in the plane of the stone's carved face, `a` toward the right hand of one who faces the stone, `b` up, from the stone's middle;
             # `out` how far before the face (under 0: behind it, in a groove, where the stone itself hides what does not lie in the groove).
@@ -1342,7 +1357,8 @@ def build_murals():
                 if P.get('fade') and tint < 0.5:   # the hall's take 54b: the red is faded in patches: a share of the second tint by a noise of the piece's place (paintOn.fade); no number is drawn for it. An absent key: as before
                     FD = P['fade']; ma, mb = sum(a for a, _ in q) / 3, sum(b_ for _, b_ in q) / 3; tint = lerp(FD['tint01'][0], FD['tint01'][1], max(0.0, min(1.0, 0.5 + 0.8 * noise.noise(Vector((ma / FD['patchM'], mb / FD['patchM'], 5.7 + 17.0 * i))))))
                 if P.get('fade', {}).get('tone01'):   # the hall's take 54b, second form: the paint's own tone, by a second noise of the piece's place: duller and darker in patches
-                    FD = P['fade']; ma, mb = sum(a for a, _ in q) / 3, sum(b_ for _, b_ in q) / 3; psh.tone = getattr(psh, 'tone', []) + [lerp(FD['tone01'][0], FD['tone01'][1], max(0.0, min(1.0, 0.5 + 0.8 * noise.noise(Vector((ma / FD['patchM'] + 31.7, mb / FD['patchM'], 2.3 + 17.0 * i))))))] * 3
+                    FD = P['fade']; ma, mb = sum(a for a, _ in q) / 3, sum(b_ for _, b_ in q) / 3; pt = lerp(FD['tone01'][0], FD['tone01'][1], max(0.0, min(1.0, 0.5 + 0.8 * noise.noise(Vector((ma / FD['patchM'] + 31.7, mb / FD['patchM'], 2.3 + 17.0 * i))))))
+                    psh.tone = getattr(psh, 'tone', []) + ([pt * (1.0 - FD['fine01'] * max(0.0, min(1.0, 0.5 + 0.8 * noise.noise(Vector((a_ / FD['fineM'] + 3.1, b_ / FD['fineM'], 7.7 + 17.0 * i)))))) for a_, b_ in q] if FD.get('fineM') else [pt] * 3)   # the hall's take 56: with fineM the tone differs from point to point inside a piece, by a fine noise of the place; an absent key: one tone a piece, as before
                 psh.add(W3, [[0, 1, 2]], [(a, b) for a, b in q]); psh.tint += [tint] * 3
             FLK = P.get('flake')
             def gone(a, b, fl):
