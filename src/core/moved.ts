@@ -50,6 +50,14 @@ export class Moved {
   }
 }
 
+/** Whether one ball holds another whole: the other's farthest point from this one's middle is within its radius. */
+export const ballHolds = (outer: Ball, inner: Ball): boolean =>
+  Math.hypot(inner[0] - outer[0], inner[1] - outer[1], inner[2] - outer[2]) + inner[3] <= outer[3];
+
+/** Whether four numbers are a ball: each one finite, and a radius of 0 or more. */
+export const isBall = (ball: readonly number[]): ball is Ball =>
+  ball.length === 4 && ball.every((n) => Number.isFinite(n)) && ball[3] >= 0;
+
 /** The least ball round some balls: round the middle of the box of their middles. */
 export const ballRound = (balls: readonly Ball[]): Ball => {
   if (balls.length === 0) return [0, 0, 0, 0];
