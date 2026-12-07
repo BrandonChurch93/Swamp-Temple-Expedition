@@ -128,7 +128,7 @@
     "height": "fallen-head-in-the-water-right.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1443860
+     "height": 1431696
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -138,7 +138,7 @@
     "height": "fallen-head-in-the-water-right.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 488860
+     "height": 488420
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -2480,15 +2480,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
-     "bytes": 808184,
-     "sha256": "0c20040a9a3c0cd16ed3d4592c47bb9109d8651c03aaeba41339b923f2b98b2f",
+     "bytes": 804976,
+     "sha256": "25f5758929e445ca7da1c2b7a556dcf2d0b48c073c1ce0ff946306d4b4ef3682",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 10736,
-       "points": 5285
+       "triangles": 10733,
+       "points": 5295
       }
      ],
      "plantFeet": [],
@@ -2498,12 +2498,12 @@
      "seed": 46198,
      "boxMin": [
       -0.9497,
-      -0.9531,
+      -0.953,
       0.0
      ],
      "boxMax": [
       0.9584,
-      0.9056,
+      0.9051,
       2.4948
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -2566,7 +2566,9 @@
        "blockHalfWidth",
        "cheekFold",
        "chipZ",
+       "cornerPowerBack",
        "cornerPowerFront",
+       "faceDepth",
        "fringe",
        "lipBow",
        "lipHalfM",
@@ -2595,8 +2597,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
-      "bytes": 488860,
-      "sha256": "8f1fcd2cf0b75a512320b362f603becd929ca3aeb6bf0c1d2b15b2b98f0d13fd",
+      "bytes": 488420,
+      "sha256": "1c4d9b0d77874ba77501230d52f8494273df4f768d8d9a1887842f602b1cc182",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2604,15 +2606,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2296024,
-     "sha256": "878f4194140ad5c5f3e0ee7ce47c39d5559e4bbb6dacea1285f650c56eb0cb09",
+     "bytes": 2293960,
+     "sha256": "d835ee92435a023f0b7e5747a5ae3338fbcf4967e595e856a2e9a3754ccf9e16",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 32933,
-       "points": 16382
+       "triangles": 32932,
+       "points": 16392
       }
      ],
      "plantFeet": [],
@@ -2622,12 +2624,12 @@
      "seed": 46198,
      "boxMin": [
       -0.9497,
-      -0.9531,
+      -0.953,
       0.0
      ],
      "boxMax": [
       0.9584,
-      0.9056,
+      0.9051,
       2.4948
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -2690,7 +2692,9 @@
        "blockHalfWidth",
        "cheekFold",
        "chipZ",
+       "cornerPowerBack",
        "cornerPowerFront",
+       "faceDepth",
        "fringe",
        "lipBow",
        "lipHalfM",
@@ -2719,8 +2723,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1443860,
-      "sha256": "2eca4befe4dd00d932ac794e53e809c565adbdf8bd7ca377f050780d6c3722a4",
+      "bytes": 1431696,
+      "sha256": "40648cfa03bdc7cbf872698f7c60cfe93cddbb35c05a9989a1d2daf8ae6961c1",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2728,15 +2732,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2296024,
-     "sha256": "878f4194140ad5c5f3e0ee7ce47c39d5559e4bbb6dacea1285f650c56eb0cb09",
+     "bytes": 2293960,
+     "sha256": "d835ee92435a023f0b7e5747a5ae3338fbcf4967e595e856a2e9a3754ccf9e16",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 32933,
-       "points": 16382
+       "triangles": 32932,
+       "points": 16392
       }
      ],
      "plantFeet": [],
@@ -2746,12 +2750,12 @@
      "seed": 46198,
      "boxMin": [
       -0.9497,
-      -0.9531,
+      -0.953,
       0.0
      ],
      "boxMax": [
       0.9584,
-      0.9056,
+      0.9051,
       2.4948
      ],
      "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
@@ -2814,7 +2818,9 @@
        "blockHalfWidth",
        "cheekFold",
        "chipZ",
+       "cornerPowerBack",
        "cornerPowerFront",
+       "faceDepth",
        "fringe",
        "lipBow",
        "lipHalfM",
@@ -2843,8 +2849,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1443860,
-      "sha256": "2eca4befe4dd00d932ac794e53e809c565adbdf8bd7ca377f050780d6c3722a4",
+      "bytes": 1431696,
+      "sha256": "40648cfa03bdc7cbf872698f7c60cfe93cddbb35c05a9989a1d2daf8ae6961c1",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }

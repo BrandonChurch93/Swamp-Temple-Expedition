@@ -238,21 +238,25 @@ describe('the fallen heads of the causeway: their files', () => {
     }
   });
 
-  it('has the block of a fallen head as round as the data asks: at every tier the stone stays off the back corners of its block, seen from above, by the data\'s fallenRoundEach at least, in the slab of heights the data names (take 29); told from the head that is asked nothing, held to the same number, and from a slab that holds no point', () => {
+  it('has the block of a fallen head as round as the data asks: at every tier the stone stays off the back corners of its block, seen from above, by the data\'s fallenRoundEach at least, in the slab of heights the data names (takes 29 and 30); told from the standing heads\' own files, square at the back, held to the least of those numbers, and from a slab that holds no point', () => {
     const each = numberOf<number[]>('fallenRoundEach');
     const slab = numberOf<number[]>('fallenRoundSlab');
     const leastOf = (name: string): number => each[solidOf(area, name).centre[0] < WAY ? 0 : 1];
     const round = names.filter((name) => leastOf(name) > 0);
-    const square = names.filter((name) => !(leastOf(name) > 0));
     expect(round.length).toBeGreaterThan(0);
-    expect(square.length).toBeGreaterThan(0);
-    const least = leastOf(round[0]);
+    const least = Math.min(...round.map(leastOf));
     for (const { name, record } of made) {
       const gap = backCornerGap(bytesOf(record.file), STONE, slab);
       expect(roundFaults(gap, leastOf(name)), record.file).toEqual([]);
-      // a head the data asks nothing of is the standing head's block, lying: square at the back, and told so when it is held to the round head's number
+      // a head the data asks nothing of is told as square when it is held to the least number asked of a round one
       if (leastOf(name) > 0) continue;
       expect(has(roundFaults(gap, least), /square where a rounded head is asked/), record.file).toBe(true);
+    }
+    // the standing heads keep the block the fallen ones had: square at the back, and told so by the same check
+    const standing = [...new Set(Object.values(headTable.others ?? {}).map((head) => head.tiers[TIERS[0]].file))];
+    expect(standing.length).toBeGreaterThan(0);
+    for (const file of standing) {
+      expect(has(roundFaults(backCornerGap(bytesOf(file), data.materials.stone, slab), least), /square where a rounded head is asked/), file).toBe(true);
     }
     expect(has(roundFaults(backCornerGap(bytesOf(made[0].record.file), STONE, [2, 3]), least), /no point in the slab/)).toBe(true);
   });

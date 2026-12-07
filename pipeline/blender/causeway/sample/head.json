@@ -2497,9 +2497,9 @@
   "fallenRoundEach": {
    "v": [
     0.2,
-    0.0
+    0.18
    ],
-   "note": "Starting number. The fallen heads, take 29 (Dec 6, 2026, 7:15 PM MT; the lead's note n3045 of Dec 5, 2026, point 1). How far, in metres at least, the stone of a fallen head stays off the back corners of its own block, seen from above, in the slab of fallenRoundSlab: the head left of the walker's way, then the head right of it; 0 asks nothing. MEASURED on the files by code (the least way in plan from a back corner of the slab's own box to a point of the stone): the left head, round since take 29 (fallenCarveEach), 0.258 m at rough and 0.254 m at preview, where its files of take 28 had 0.101 and 0.099 m; the right head, the standing head's block lying, 0.114 m at both. fallen.test.ts holds the left head to this number at every tier and is red on the right head's files held to it."
+   "note": "Starting number. The fallen heads, take 29 (Dec 6, 2026, 7:15 PM MT; the lead's note n3045 of Dec 5, 2026, point 1). How far, in metres at least, the stone of a fallen head stays off the back corners of its own block, seen from above, in the slab of fallenRoundSlab: the head left of the walker's way, then the head right of it; 0 asks nothing. MEASURED on the files by code (the least way in plan from a back corner of the slab's own box to a point of the stone): the left head, round since take 29 (fallenCarveEach), 0.258 m at rough and 0.254 m at preview, where its files of take 28 had 0.101 and 0.099 m; the right head, the standing head's block lying, 0.114 m at both. fallen.test.ts holds the left head to this number at every tier and is red on the right head's files held to it. Since take 30 (Dec 6, 2026, 8:02 PM MT) the right head is held too, to 0.18 m: round since that take (fallenCarveEach), its scratch file at preview 0.226 m. No fallen head is asked nothing now; fallen.test.ts is red on the standing heads' own files held to the least of these numbers (0.094 to 0.121 m, MEASURED on their rough files)."
   },
   "fallenCoverFaceDeg": {
    "v": 60.0,
@@ -2698,19 +2698,19 @@
      "blockHalfWidth": [
       [
        0,
-       0.74
+       0.64
       ],
       [
        0.08,
-       0.86
+       0.76
       ],
       [
        0.2,
-       0.96
+       0.9
       ],
       [
        0.35,
-       1.01
+       0.99
       ],
       [
        0.5,
@@ -2729,14 +2729,41 @@
        0.92
       ]
      ],
-     "cornerPowerFront": 4.5,
+     "cornerPowerFront": 2.6,
      "chipZ": [
       0.36,
       0.93
+     ],
+     "cornerPowerBack": 3.0,
+     "faceDepth": [
+      [
+       0,
+       0.32
+      ],
+      [
+       0.1,
+       0.37
+      ],
+      [
+       0.3,
+       0.42
+      ],
+      [
+       0.5,
+       0.43
+      ],
+      [
+       0.72,
+       0.43
+      ],
+      [
+       1,
+       0.4
+      ]
      ]
     }
    ],
-   "note": "Starting number. The fallen heads, take 17 (Dec 6, 2026, 5:18 AM MT; the lead's note n3040 of Dec 5, 2026, point 3: first what is furthest from the approved picture; the lead's note n2620 of Dec 4, 2026, point 1: a fallen head is the same carving as a standing one, lying). What each fallen head has of its own over the common numbers of fallenCarve, each by its own name in this file: the head left of the walker's way, then the head right of it; variants.py writes them into the head's data after fallenCarve and says their names in the head's record (carveOwn). The left head has none. The right head bears the flat disc and the fringe, and takes what its standing twin, the near right head, has of its own in variantDiscCarve, the values the same: the fringe's bars cut flat (fringe), the nose a ridge with two wings and a round tip (noseBall, noseWingOutM, noseSideSlope, noseBridgeHalfM, noseWingHalfM, noseWingSideSlope, noseChip, noseBreak), the fuller lips and the fold from wing to mouth (lipBow, lipHalfM, lipLine, cheekFold), the block narrower toward its foot (blockHalfWidth, cornerPowerFront) and no spall by the seed under the nose (chipZ). It keeps from fallenCarve what a head seen from afar needs: the deep sockets, the lids, the brow's shade, the wide deep cut between the lips and the nose's tip further out. The first number of flatDisc and of fringe is set after this by fallenFlatDiscEach and fallenFringeEach, as before. Not the twin's disc (written 6:00 AM MT, Dec 6, 2026): with the twin's flatDisc and gridMarginM a scratch bake's stone came out 2.28 m wide and 2.85 m long against the 1.69 and 2.44 of the fallen head's own measures, and its furthest point to the front was the disc's rim, not the nose: fallen.test.ts was red by it, rightly; the unit's approved picture has the fallen head's ribbed band about as wide as the head. So the disc stays as fallenCarve has it. One value is not the twin's (written 6:04 AM MT, Dec 6, 2026): the fourth number of noseBall, how far the round tip stands out, 0.38 here (the twin: 0.42), as far as fallenCarve's noseTipOutM: with 0.42 the tip of a scratch bake stood 0.990 m before the middle of the stone, 0.024 m past what fitToleranceM allows the fallen head's own depth, and fallen.test.ts was red by it. Since take 28 (Dec 6, 2026, 5:55 PM MT; the lead's note n3045 of Dec 5, 2026, point 1) the right head's fringe is no longer the twin's in six numbers, for the 19 rods fallenFringeEach gives it: the longest and the shortest rod 0.34 and 0.3 of the head's height (the twin: 0.36 and 0.24), so that the row ends nearly even; the radius 0.041 m (the twin: 0.06), which is the twin's by 12 over 18, so that 19 rods stand as near to one another as 13 did; the inset -0.04 m (the twin: -0.02), so that a rod stands out of the skin by nearly its whole thickness and throws a shade between itself and the next; one length to a rod (the twin: 6), so that a rod is one straight bar from the band to its end and no longer bends over the brow; and over the nose a rod keeps 0.8 of its length (the twin: 0.5). The unit's approved picture has that head's rods thin, straight, of nearly one length and side by side; with the twin's numbers ours read as about nine thick bent fingers. STATED by eye from two scratch bakes, each drawn by the page at the film tier from the picture's camera and held beside the picture, unmarked. The twin's six numbers (0.36, 0.24, 0.06, -0.02, 6, 0.5) and one bake of that head take it back. Since take 29 (Dec 6, 2026, 7:11 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture) the sentence above that the left head has none no longer holds: the left head bears four numbers of its own. Seen from above its block is round, not square (cornerPowerFront and cornerPowerBack 2.5 where the standing head has 7.5 and 8.5), and it narrows toward its foot and its crown (blockHalfWidth from 0.72 at the foot over 1.022 at half its height to 0.84 at the crown, where the standing head has 0.92, 1.022 and 0.92): the unit's approved picture has that head as a rounded head lying in a net of roots, ours was a flat-sided block with a box's corner at its chin. STATED by eye from four scratch bakes, each drawn by the page at the film tier from the picture's camera and held beside the picture, unmarked. On the rounder block the roots' ways moved, and two lines came to lie 0.055 m inside the outer corner of the upper eye (MEASURED by the scratch bake's own lines): so what the roots leave open over the face is wider on this head, 62 degrees either side of the face's middle (rootsOpen; the other heads -40 to 46, the sample head -48 to 46); with it and with the cord of fallenRootsOwn moved, the bake has no line over an eye, the nose or the mouth. It reads against the lead's note n2620 of Dec 4, 2026, point 1 (a fallen head is the same carving as a standing one, lying): the face's carving is the standing head's still, the block under it is not; the unit's approved picture is taken for this head alone, and it is named among the asks. An empty entry for the left head, the cord of fallenRootsOwn as before and one bake of that head take it back."
+   "note": "Starting number. The fallen heads, take 17 (Dec 6, 2026, 5:18 AM MT; the lead's note n3040 of Dec 5, 2026, point 3: first what is furthest from the approved picture; the lead's note n2620 of Dec 4, 2026, point 1: a fallen head is the same carving as a standing one, lying). What each fallen head has of its own over the common numbers of fallenCarve, each by its own name in this file: the head left of the walker's way, then the head right of it; variants.py writes them into the head's data after fallenCarve and says their names in the head's record (carveOwn). The left head has none. The right head bears the flat disc and the fringe, and takes what its standing twin, the near right head, has of its own in variantDiscCarve, the values the same: the fringe's bars cut flat (fringe), the nose a ridge with two wings and a round tip (noseBall, noseWingOutM, noseSideSlope, noseBridgeHalfM, noseWingHalfM, noseWingSideSlope, noseChip, noseBreak), the fuller lips and the fold from wing to mouth (lipBow, lipHalfM, lipLine, cheekFold), the block narrower toward its foot (blockHalfWidth, cornerPowerFront) and no spall by the seed under the nose (chipZ). It keeps from fallenCarve what a head seen from afar needs: the deep sockets, the lids, the brow's shade, the wide deep cut between the lips and the nose's tip further out. The first number of flatDisc and of fringe is set after this by fallenFlatDiscEach and fallenFringeEach, as before. Not the twin's disc (written 6:00 AM MT, Dec 6, 2026): with the twin's flatDisc and gridMarginM a scratch bake's stone came out 2.28 m wide and 2.85 m long against the 1.69 and 2.44 of the fallen head's own measures, and its furthest point to the front was the disc's rim, not the nose: fallen.test.ts was red by it, rightly; the unit's approved picture has the fallen head's ribbed band about as wide as the head. So the disc stays as fallenCarve has it. One value is not the twin's (written 6:04 AM MT, Dec 6, 2026): the fourth number of noseBall, how far the round tip stands out, 0.38 here (the twin: 0.42), as far as fallenCarve's noseTipOutM: with 0.42 the tip of a scratch bake stood 0.990 m before the middle of the stone, 0.024 m past what fitToleranceM allows the fallen head's own depth, and fallen.test.ts was red by it. Since take 28 (Dec 6, 2026, 5:55 PM MT; the lead's note n3045 of Dec 5, 2026, point 1) the right head's fringe is no longer the twin's in six numbers, for the 19 rods fallenFringeEach gives it: the longest and the shortest rod 0.34 and 0.3 of the head's height (the twin: 0.36 and 0.24), so that the row ends nearly even; the radius 0.041 m (the twin: 0.06), which is the twin's by 12 over 18, so that 19 rods stand as near to one another as 13 did; the inset -0.04 m (the twin: -0.02), so that a rod stands out of the skin by nearly its whole thickness and throws a shade between itself and the next; one length to a rod (the twin: 6), so that a rod is one straight bar from the band to its end and no longer bends over the brow; and over the nose a rod keeps 0.8 of its length (the twin: 0.5). The unit's approved picture has that head's rods thin, straight, of nearly one length and side by side; with the twin's numbers ours read as about nine thick bent fingers. STATED by eye from two scratch bakes, each drawn by the page at the film tier from the picture's camera and held beside the picture, unmarked. The twin's six numbers (0.36, 0.24, 0.06, -0.02, 6, 0.5) and one bake of that head take it back. Since take 29 (Dec 6, 2026, 7:11 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture) the sentence above that the left head has none no longer holds: the left head bears four numbers of its own. Seen from above its block is round, not square (cornerPowerFront and cornerPowerBack 2.5 where the standing head has 7.5 and 8.5), and it narrows toward its foot and its crown (blockHalfWidth from 0.72 at the foot over 1.022 at half its height to 0.84 at the crown, where the standing head has 0.92, 1.022 and 0.92): the unit's approved picture has that head as a rounded head lying in a net of roots, ours was a flat-sided block with a box's corner at its chin. STATED by eye from four scratch bakes, each drawn by the page at the film tier from the picture's camera and held beside the picture, unmarked. On the rounder block the roots' ways moved, and two lines came to lie 0.055 m inside the outer corner of the upper eye (MEASURED by the scratch bake's own lines): so what the roots leave open over the face is wider on this head, 62 degrees either side of the face's middle (rootsOpen; the other heads -40 to 46, the sample head -48 to 46); with it and with the cord of fallenRootsOwn moved, the bake has no line over an eye, the nose or the mouth. It reads against the lead's note n2620 of Dec 4, 2026, point 1 (a fallen head is the same carving as a standing one, lying): the face's carving is the standing head's still, the block under it is not; the unit's approved picture is taken for this head alone, and it is named among the asks. An empty entry for the left head, the cord of fallenRootsOwn as before and one bake of that head take it back. Since take 30 (Dec 6, 2026, 8:02 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture) the right head's block is round seen from above too and narrower and shallower toward its chin: cornerPowerFront 2.6 (4.5 before on this head) and cornerPowerBack 3.0, a number of its own for the first time (the standing head's 8.5 before), blockHalfWidth from 0.64 at the foot over 0.76 and 0.9 to 0.99 at 0.35 of the height (0.74, 0.86, 0.96 and 1.01 before; from half the height up as before, since the flat disc stands there), and faceDepth, a number of its own for the first time, 0.32 at the foot and 0.37 at a tenth of the height (the standing head's 0.36 and 0.39): from the camera of the unit's approved picture that head lay with a box's corner at its chin and a flat cheek where the picture's jaw is rounded and comes to a point at the lips. STATED by eye from two scratch bakes, each drawn by the page at the film tier from the picture's camera and held beside the picture, unmarked. The face's carving, the rods and the disc stay as they were. Leaving these four names out of the second entry takes it back."
   },
   "fallenFringeBand": {
    "v": {"breakShare": 0.35, "bandChips": [5, 0.95, -0.004, 0.03, 0.05, 0.11]},
