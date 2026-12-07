@@ -2671,6 +2671,7 @@ none
 - Dec 7, 2026, 10:18 AM MT: `look_builder`'s machine stopped answering (STATED by it; `20adb8d3` pushed 9:53 AM, its four's result UNKNOWN); it polls. `4c65cf6b` stays in batch 86.
 - Dec 7, 2026, 10:18 AM MT: engine's head `79950490` green by its five (STATED), for batch 87: `alligator.test`'s look point old [0, -1.2, 39], new [1.3, -1.35, 37.06] (`9e9d9457`), nothing else; its pair opened by the deputy: the animal stands mid-frame.
 - Dec 7, 2026, 10:18 AM MT: the deputy read the builders' reports since 9:51 AM and opened their pairs, unmarked; n3068 (walk, near), n3069 (the lead's word to tools, far, hero, creatures, engine). Clock ticked 10:17 AM. Package: `out/work/share/s1100/`.
+- Dec 7, 2026, 10:53 AM MT: compaction, the four-hundred-and-forty-ninth; picture check pass, 26 of 26 (10:53 AM). late: perform's report read, two of its pairs opened, a line in the seen file, a poll of refs went first.
 
 ## From planning (Dec 1, 2026)
 
