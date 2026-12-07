@@ -1,0 +1,64 @@
+Take 126 of the boardwalk's bake: the folds of the feet of the landing's seven trunks, a few broad lobes with deep creases
+Written Dec 7, 2026, 12:18 AM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture;
+the lead's mail of 10:07 PM MT, Dec 6: the part furthest from its picture first (the landing).
+Nothing here is called finished: his eye judges.
+
+WHY
+In the frame of landing.test (the layout's camera of the landing's picture S01) on my head 30c5bb9a (takes 123, 124 and
+125 laid), beside S01, unmarked, at the film tier (1360x765): the foot of S01's great trunk is a few broad, rounded lobes
+with narrow, deep, dark creases between them. Ours was a round cone with many narrow sharp fins on it, which read as fine
+straight ridges. Take 123's words left it open: "Whether deeper flutes (valley) would bring the foot nearer: not tried".
+
+MEASURED (by code; no picture opened or marked)
+- The bake's code of a trunk's girth (build.py, def trunk; read, not changed): at a height inside the buttress the radius
+  is the bole's plus the flare times (valley x body + (1 - valley) x L), where L is the sum of the lobes round the trunk,
+  each fluteWidthRad wide and falling across its width by the power fluteSharp (2 is a round swell, lower a sharp crest),
+  and valley is the part of the flare that stays between the lobes. The numbers of all trunks: valley 0.24, fluteWidthRad
+  0.17 to 0.28, fluteSharp 1.35, 7 to 10 lobes.
+- The great trunk's bark as laid before (take 123), by height over the water (scratch/trunk_girth.py of my machine: the
+  points of the bark in bands, their distance in plan from the solid's middle line; mean, greatest, least):
+  0 m 1.25, 2.14, 0.69; 0.5 m 0.96, 1.80, 0.65; 1 m 0.85, 1.47, 0.62; 1.5 m 0.75, 1.18, 0.58; 2 m 0.68, 0.94, 0.54;
+  3 m 0.60, 0.74, 0.49; 4 m 0.58, 0.67, 0.50; 9 m 0.56, 0.68, 0.47.
+
+WHAT
+No line of the bake's code changes. shapes.json, trunksOfOtherUnitsBuild.byName: the landing's seven trunks by the names
+world/layout.json gives them, each with valley 0.1, fluteWidthRad [0.26, 0.36], fluteSharp 3.0 beside the keys of takes
+123 and 124: less of the flare stays between the lobes, each lobe is wider and its crest is rounder. The number of lobes
+(7 to 10) is not changed, so the trunk's draws are the same in number and order: its lean, roots, limbs, moss, lianas,
+fungi and knees are drawn from the same numbers as before; what lies on the skin lies on the new skin. The boardwalk's and
+the crossing's trunks have none of the three keys by name, and a key by name is read only while the trunk of that name
+is made (STATED from the code; their files were not compared again in this take). Nothing of world/layout.json moves.
+
+RUN (between 12:10 and 12:12 AM MT, Dec 7, with the config and the layout of my tree at 30c5bb9a)
+- The bake: 0.
+- Then take 121's step on the seven (thicken_moss.py, its code and numbers unchanged; run a second time at 12:18 AM MT:
+  the second run's seven files are, byte for byte, the laid ones): moss triangles before -> now on
+  landing-trunk-far-right.glb 2,240 -> 5,336, on landing-trunk-left.glb 2,392 -> 4,384 (8 tresses left as they are), on
+  landing-trunk-right-near.glb 3,984 -> 4,008, the other four unchanged: the same as at takes 121 and 123.
+- The great trunk's bark now, by the same measure (mean, greatest, least): 0 m 1.30, 2.29, 0.56; 0.5 m 1.00, 1.93, 0.55;
+  1 m 0.88, 1.58, 0.54; 1.5 m 0.78, 1.25, 0.53; 2 m 0.70, 0.98, 0.51; 3 m 0.62, 0.77, 0.49; 4 m 0.60, 0.69, 0.51;
+  9 m 0.56, 0.68, 0.47. So the creases lie deeper (least 0.69 -> 0.56 at the water, 0.62 -> 0.54 at 1 m) and the lobes
+  reach a little further (greatest 2.14 -> 2.29 at the water: a root, as before; 1.47 -> 1.58 at 1 m).
+
+LAID
+The seven files on agent/scenes-near-logrun, each in the place of the file of the same name. The triangles of each row of
+public/models/boardwalk/landing.models.json are as before; the bytes of two rows change: landing-trunk-left.glb
+1,446,152 -> 1,446,148; landing-trunk-right-of-the-boardwalk.glb 1,055,040 -> 1,055,036.
+
+SEEN (the frame with the files laid, the film tier, 1360x765, unmarked; 12:17 AM MT, Dec 7)
+- landing.test, the frame before beside the new one: the great trunk's foot now stands as a few broad lobes with dark creases
+  between them, where it was a cone with fine ridges (the trunk right of the walk likewise, less plainly); green shows in
+  the creases low on the great trunk's right. The boles above, the boards, the posts and the moss are as before.
+  MEASURED on the two frames: 0.0951 of the frame differs by more than 8 of 255.
+- landing.test beside S01: the foot is nearer the picture's in its folds. Kept. Still differs, plainly: S01's trunk is
+  grey-brown and soft with moss and lichen; ours is a saturated orange-red-brown with hard grey-white patches (the
+  look's). S01's lobes are fewer still and run out into the water as roots with knees beside them. Thin lianas stand as
+  round hoops beside our great trunk and one runs down its right flank as a yellow band; S01 has none there. S01 is
+  warm gold with the low sun behind many thin trunks; ours is cold and grey. S01 has the boat's bow, its rope and the
+  lit lantern at the frame's foot; ours has none of them in the frame.
+
+UNKNOWN
+- boardwalk.look, crossing.test and the other views were not drawn again with this take (take 123 changed no pixel of
+  boardwalk.look by more than 8 of 255).
+- How the feet read from the walker's other places on the landing: the frame judges one camera.
+Out again by one commit on each branch.
