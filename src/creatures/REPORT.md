@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:33 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:50 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:50 AM MT, Dec 7: the lay is not the cause: `tests/hands/reading.test.mjs` is green alone with it; one file is left to settle (the four have not run on this commit)
+
+- MEASURED, alone on a scratch tree, one run at a time, 4,700 to 5,400 MB of memory free before each:
+  - on `b92b0d8e57f2a4f09738923550c515982902cf48` (before the lay): `tests/hands/reading.test.mjs` exit 0, 10:32:44 to 10:40:36 AM MT, 472 s;
+  - on `58414f925dc95700024449f78f1a67d7e87a725a` (with the lay `37bf401b`): `tests/hands/reading.test.mjs` exit 0, 10:41:02 to 10:49:16 AM MT, 494 s.
+- So the lay does not break that file. Its three results on `58414f92`: in the four, timed out after 1,800,000 ms under the load; alone at 10:10 AM MT, a browser that ended after 183 s ("Target crashed"), which is no red and no green (n2780); alone again, green in 494 s. I count it green alone, with these times.
+- `tests/tools/determinism.test.mjs` on the tree before the lay gave no proof: the scratch tree had no built page, so two of its three cases were skipped (exit 0 in 6 s). It runs once more alone on `58414f92`, where the page is built, since 10:49:32 AM MT. Its red alone at 10:07 AM MT (WebGL error 0x502 in the world's draw) stands until then; `58414f92` is not called green yet.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 10:33 AM MT, Dec 7: the third of the three is green alone; two stay red alone, both on the graphics side; the same two run now on the tree before the lay (the four have not run on this commit)
 
 - MEASURED, the third alone on `58414f925dc95700024449f78f1a67d7e87a725a`: `tests/core/page.test.mjs`, 10:13:34 to 10:31:56 AM MT, 1,102 s, exit 0. In the four it had failed by its bound of time on the autopilot's take, after 225 s, under the load. Red by a limit of time alone and green alone: that one counts as green (n3030, C), both times given.
