@@ -1,0 +1,61 @@
+Take 124 of the boardwalk's bake: no shelf of fungus on the side of the landing's trunks that the landing's picture sees
+Written Dec 6, 2026, 11:19 PM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture;
+the lead's mail of 10:07 PM MT, Dec 6: the part furthest from its picture first (the landing).
+Nothing here is called finished: his eye judges.
+
+WHY
+In the frame of landing.test (the layout's camera of the landing's picture S01) after take 123, beside S01, unmarked, at
+the film tier (1360x765): tan lens-shaped shelves stand in tiers on the great trunk left of the boardwalk and on the
+trunk right of it. They read as discs stuck on the bark. S01 shows no shelf of fungus on its trunks.
+
+MEASURED (by code; no picture opened or marked)
+- world/inventory.json names bracket fungi for the boardwalk's deck edge, the log run's walls and the side room's back
+  wall; it names none for the landing.
+- The shelves are this bake's own (build.py, def trunk, "Bracket fungus on the foot, in tiers"; shapes.json, fungus:
+  perTrunk 3 to 6, heightM 0.25 to 2.4 over the water, widthM 0.16 to 0.38), drawn at any angle round the trunk.
+- Before the take, the points of the material bracket-fungus in each of the seven files, by their angle in plan round
+  the solid's middle line away from the direction to S01's camera (scratch/fungus_side.py of my machine), least angle
+  and the points nearer than 90 degrees: giant trunk 6 deg, 818 of 1,399; far left 36, 365 of 580; far right 0, 602 of
+  929; left 36, 453 of 1,396; left far 0, 933 of 1,400; right near 10, 993 of 1,278; right of the boardwalk 0, 1,154 of
+  1,750.
+- The pale grey-white flat patches on the same bark are not fungi and not this bake's: they are the look's lichen on the
+  surface swamp-trunk-bark (config/look.json; an ask in my report, nothing changed here).
+
+WHAT
+- build.py, def trunk, the fungus loop: a key fungus.awayFromTheAreasCameras (with awayFromDeg). Where it is set, a
+  shelf whose drawn angle stands nearer than awayFromDeg round the trunk from the side that faces the nearest camera of
+  the trunk's own area (world/layout.json, the area's cameras, read by code) is turned into the span beyond it, on its
+  own side: an angle a from that side becomes awayFromDeg + a * (180 - awayFromDeg) / awayFromDeg. Every draw is made as
+  before, in the same order, so nothing else of the trunk changes, and the shelves keep their number, heights and sizes.
+- build.py, the loop over the trunks of other units: a trunk's byName keys may now hold "fungus" as they hold "trunk" and
+  "liana"; the unit's own fungus keys are put back after each trunk.
+- shapes.json, trunksOfOtherUnitsBuild.byName: each of the landing's seven trunks gets
+  "fungus": {"awayFromTheAreasCameras": true, "awayFromDeg": 140}. The boardwalk's and the crossing's trunks have no such
+  key and keep every byte.
+
+RUN (ended 11:13 PM MT by its status file's time, with the config and the layout of my tree at 27bad805)
+- The bake: 0. Of its files only the landing's seven trunk files differ from a bake before the take, beyond those that
+  later steps changed on the laid files (the canopy, the crossing's trunks' moss, the curtain's cut file, the tables).
+- Then take 121's step on the seven (thicken_moss.py, unchanged): 129, 83 and 1 tresses thickened, as at takes 121, 123.
+- After the take, by the same measure, least angle and points nearer than 90 degrees: giant trunk 127 deg, 0; far left
+  144, 0; far right 118, 0; left 124, 0; left far 125, 0; right near 123, 0; right of the boardwalk 121, 0. (The least
+  angle is under 140 because a shelf is up to 0.38 m wide and its tiers are drawn up to 0.12 radians aside.)
+
+LAID
+The seven files on agent/scenes-near-logrun, each in the place of the file of the same name. Triangles as at take 123
+(15,390; 19,118; 21,032; 18,498; 21,452; 22,486; 16,280). Bytes as at take 123 but for landing-trunk-left-far.glb,
+1,234,904 (before 1,234,908).
+
+SEEN (frames with the files laid, the film tier, 1360x765, unmarked; 11:17 PM MT)
+- landing.test, the frame of take 123 beside the new one: the tan shelves are gone from the great trunk and from the
+  trunk right of the boardwalk; nothing else changes. MEASURED on the two frames: 0.0016 of the frame differs by more
+  than 8 of 255. Kept.
+- Still differs from S01, plainly: as take 123's words say (our bark orange-red with shallow flutes and flat pale
+  patches of lichen, S01's grey-brown, deeply fluted, mossy; our posts thick, upright and dark; our light cold; no boat
+  and no lit lantern in our frame).
+
+UNKNOWN
+How the shelves read from behind: the walker passes the great trunk on the boardwalk and may look back; there they stand
+closer together than before (the same number on a narrower span). boardwalk.look and crossing.test were not framed again
+for this take: their trunks' files keep every byte (MEASURED by the bake's file list), and the landing's trunks lie
+behind those cameras. Out again by one commit on each branch.

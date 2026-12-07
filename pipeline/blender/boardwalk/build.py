@@ -597,8 +597,15 @@ def trunk(s, part, rng):
         tube(sh, [knee_c(y) for y in ys_], [knee_r(y) for y in ys_], segs=10, tile=0.5)
     # Bracket fungus on the foot, in tiers.
     F = SH['fungus']; fsh = shape(part.rsplit('.', 1)[0] + '.bracket-fungus', 'bracket-fungus')
+    # Take 124 (fungus.awayFromTheAreasCameras, by a trunk's name): the shelves of such a trunk grow on the side turned away from the camera of its area's picture
+    # (the landing's picture has no shelf on its trunks; ours showed as pale discs stuck on the bark). The draws are the same; a shelf drawn nearer than awayFromDeg
+    # round the trunk from the side that faces the camera is turned into the span beyond it, on its own side.
+    cams = [Vector(c['p']) for c in (AREA.get('cameras') or [])] if F.get('awayFromTheAreasCameras') else []
     for fi in range(rng.randint(*F['perTrunk'])):
         th = rng.uniform(0, 2 * math.pi); y = WATER_Y + rng.uniform(*F['heightM'])
+        if cams:
+            to = min(cams, key=lambda c_: math.hypot(c_.x - cx, c_.z - cz)); a0 = math.atan2(to.z - cz, to.x - cx); a_ = (th - a0 + math.pi) % (2 * math.pi) - math.pi; m_ = math.radians(F['awayFromDeg'])
+            if abs(a_) < m_: th = a0 + math.copysign(m_ + abs(a_) * (math.pi - m_) / m_, a_)
         for tier in range(rng.randint(1, 3)):
             yy = y + tier * rng.uniform(0.07, 0.14); tt = th + rng.uniform(-0.12, 0.12); base = point(yy, tt); out = Vector((math.cos(tt), 0, math.sin(tt))); tan = Vector((-math.sin(tt), 0, math.cos(tt)))
             wd = rng.uniform(*F['widthM']); dp = wd * rng.uniform(0.45, 0.7); tk = wd * rng.uniform(0.18, 0.3); kk = rng.random() * 50; base = base - out * 0.04
@@ -1951,7 +1958,7 @@ def build():
         here, AREA, door_here, DOOR = AREA, there, DOOR, (there['doors'][0]['p'] if there.get('doors') else None)
         # The lead's note n2440 (Dec 4, 2026, 10:24 AM MT), point 4: such a trunk is lighter than this unit's and its limbs and lianas are its own (`trunksOfOtherUnitsBuild`):
         # the keys named there stand in for the trunk's and the liana's while it is made, and this unit's own trunks, made before, keep every byte.
-        Ov = SH.get('trunksOfOtherUnitsBuild') or {}; own_trunk, own_liana = SH['trunk'], SH['liana']
+        Ov = SH.get('trunksOfOtherUnitsBuild') or {}; own_trunk, own_liana, own_fungus = SH['trunk'], SH['liana'], SH['fungus']
         SH['trunk'] = {**own_trunk, **(Ov.get('trunk') or {})}; SH['liana'] = {**own_liana, **(Ov.get('liana') or {})}
         own_judged = JUDGED
         if unit_ in (SH['moss'].get('whereALimbIsSeenInUnits') or []):
@@ -1960,7 +1967,7 @@ def build():
             for s in there['solids']:
                 if s['kind'] != 'tree' or s['name'] not in names: continue
                 By = (Ov.get('byName') or {}).get(s['name']) or {}  # the keys of one trunk alone, over those of all of them
-                SH['trunk'] = {**own_trunk, **(Ov.get('trunk') or {}), **(By.get('trunk') or {})}; SH['liana'] = {**own_liana, **(Ov.get('liana') or {}), **(By.get('liana') or {})}
+                SH['trunk'] = {**own_trunk, **(Ov.get('trunk') or {}), **(By.get('trunk') or {})}; SH['liana'] = {**own_liana, **(Ov.get('liana') or {}), **(By.get('liana') or {})}; SH['fungus'] = {**own_fungus, **(By.get('fungus') or {})}
                 part_ = f"{unit_}.{slug(s['name'])}"; trunk(s, part_, rng_for(s['name']))
                 for hung in ('hanging-moss', 'lianas', 'bracket-fungus'):
                     for material, sh_ in (PARTS.pop(f'{unit_}.{hung}', None) or {}).items():
@@ -1968,7 +1975,7 @@ def build():
                         if material in PARTS[part_]: raise SystemExit(f'{part_} wears {material} already')
                         PARTS[part_][material] = sh_
                 print('TRUNK OF', unit_, s['name'], sorted(PARTS[part_]))
-        finally: AREA, DOOR = here, door_here; SH['trunk'], SH['liana'] = own_trunk, own_liana; JUDGED = own_judged
+        finally: AREA, DOOR = here, door_here; SH['trunk'], SH['liana'], SH['fungus'] = own_trunk, own_liana, own_fungus; JUDGED = own_judged
     # The lead's note n2500 (Dec 4, 2026, 2:38 PM MT), point 2: a first built pass over another unit whose things are this unit's kinds of thing (the landing: its dock,
     # its posts, its sunken plank, its bed), by the names world/layout.json gives them; each is made by this bake's own way for its kind, from a stream of its own
     # (the unit's name stands in the stream's name, so that no thing reads as a copy of a thing of this unit), and lies in this folder with a row in that unit's table.
