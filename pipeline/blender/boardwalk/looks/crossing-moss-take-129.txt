@@ -1,0 +1,74 @@
+Take 129 of the boardwalk's bake: the crossing's hanging moss behind the left bough, closed up into veils
+Written Dec 7, 2026, 4:59 AM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture.
+
+TWO LINES OF THE LEAD'S NOTES, BOTH NAMED (as in take 119)
+- n2260, point 1 (the boardwalk's moss): "narrower, thinner strands, hung where a limb is seen. The look picture's
+  fine pale strands decide."
+- n2490, point 3 (the crossing's limbs): "moss tresses on the limbs, as the crossing's picture hangs them".
+My reading, as before: each picture decides for the trunks of its own unit. This take changes only tresses of the
+crossing's own trunk that the camera of the crossing's picture sees in its frame; the frame of boardwalk.look, in
+which they stand too, was drawn and looked at before the take was kept.
+
+WHY
+In the frame of crossing.test (the layout's camera of the crossing's picture S03) on my head 82bca17f, beside S03,
+unmarked, the upper left of the frame: after take 119 the moss under the left bough still read as fans of thin, hard,
+yellow-green threads, each apart. The picture hangs dense, soft, grey-green veils with ragged ends, close along its
+limbs.
+MEASURED before the take (my scratch measure, every file of public/models/gate and public/models/boardwalk through
+the layout's camera of S03, the piece of the frame 0.1 to 0.3 across and 0.1 to 0.5 down): those threads are the
+moss of crossing-trunk-behind-the-platform-left.glb, 3,019 triangles, 16.5 to 18.9 m from the camera; the gate's
+own moss stands behind them, 575 triangles, 34.9 to 45.6 m off.
+
+WHAT WAS TRIED FIRST AND TAKEN BACK WHOLE (4:38 to 4:40 AM MT)
+Wider cards for the trunks of the crossing in build.py itself (a key of the crossing's own beside the moss's), the
+bake run, its six crossing trunk files laid. MEASURED (the points of each material, laid file against the bake's):
+the bake's trunk files of today differ from the laid ones in the bark too, so laying them would have changed more
+than the moss. The lay and both edits were taken back before any frame was drawn; nothing of it is kept.
+
+WHAT (thicken_moss.py and thickenMoss in shapes.json; no bpy; no bake is run; no sheet is made or changed; no solid
+moves, none is added; build.py is not changed)
+- thicken_moss.py: a row of thickenMoss.views may hold numbers of its own (widenTo, twins, twinTurnDeg, twinLength,
+  twinWide, twinSplayM); they stand over the step's for the files of that view's unit. With no numbers of its own a
+  row gives the bytes it gave before.
+- shapes.json, thickenMoss.views: the crossing's row holds widenTo 2.8 (the step's 2.2), twins 8 (3), twinWide 0.7
+  to 1.2 (0.6 to 1.1), twinSplayM 0.02 to 0.12 (0.05 to 0.3): more and wider tresses at a place, their lower ends
+  drawn less far apart, so that the cards of one place lie over each other and read as one veil. twinTurnDeg and
+  twinLength are the step's. The landing's row holds none.
+- The step is run on the file as the bake wrote it, not on its own output (a widened tress would be widened again):
+  on crossing-trunk-behind-the-platform-left.glb as it lay before take 119, read from git (the scenes' commit
+  e3099cf2, take 65).
+
+RUN (Dec 7, 2026, 4:41 to 4:57 AM MT; MEASURED, the step's own lines and cmp)
+- The changed step with no numbers in the crossing's row, on the two files of take 119 as they lay before it: both
+  come out byte for byte as the laid files of take 119.
+- With the crossing's numbers, crossing-trunk-behind-the-platform-left.glb: 197 tresses in the file, 195 with a
+  point in the frame of crossing.test, 166 thickened, 29 left as they are before "Near left head (wrapped in
+  roots)"; notRead 0; tresses 197 -> 1,525; moss triangles 1,576 -> 12,200 (take 119: 5,560); moss points 15,250;
+  the file 36,636 triangles (take 119: 29,996), 2,506,572 bytes (2,001,924); wide at the top 0.02 to 0.227 m before
+  the step (middle 0.079), 0.057 to 0.634 m now (middle 0.221); long 0.702 to 2.969 m (middle 1.744); lowest 0.64 m
+  before and now; sha256 6ce812b76cb3f1103878a49d1fed7c58cef1e982dd2479a007692f9ef16de2ab; two runs the same bytes.
+  In the frame of boardwalk.look the 166 stand at 0.222 to 0.365 across, 0.093 to 0.311 down, 26.3 m off and
+  farther.
+- The crossing's other five trunk files, run the same way from the files of e3099cf2: each byte for byte the laid
+  file (no tress of four of them has a point in the frame; the 39 of the first right trunk stand before "Near right
+  head (flat disc and fringe)" and are left as they are). They are not laid anew.
+- The walker's way (my scratch measure of the new file's moss against the way of every area of the layout): no
+  point of it lower than 2.2 m over the way lies within 0.6 m of it in plan; the nearest such point is 3.25 m off.
+
+LAID, SEEN
+The file laid on my tree in the place of the file of the same name, with its row of
+public/models/boardwalk/crossing.models.json. Frames at the film tier, 1360x765, unmarked, drawn 4:43 to 4:55 AM MT
+(build 0, both views 0); each beside the frame before it and beside its picture. MEASURED: 3.1 % of the points of
+crossing.test differ from the frame before, all between 68 and 326 px across (the moss and its image in the water);
+1.0 % of boardwalk.look, between 308 and 462 px across.
+- crossing.test beside S03: under the left bough the moss hangs as five soft veils that close up, nearer the
+  picture's dense drapes than the fans of threads before. Still differs, plainly: ours is yellow-green, the
+  picture's grey-green and darker (the colour is the look's row hanging-moss); the five veils hang in a row, all of
+  about one length, under the bough, where the picture's hang uneven and close along the limbs and the trunk; before
+  the bright fog they read see-through. The two heads are clear, as before.
+- boardwalk.look beside LOOK: the same moss, 26 m off, reads as dark soft tresses left of the near left head,
+  nearer to the dark moss LOOK hangs at that side. The heads' faces are clear.
+Kept, to be judged by the lead's eye; nothing here is called finished. Out again by one commit on the branch it is
+laid on (the file and its row as they were).
+UNKNOWN: how the veils read from the walker's other places (the rule judges the one camera); the cost of the 6,640
+more triangles in a frame (the four of the head it is laid on says whether the head is green).

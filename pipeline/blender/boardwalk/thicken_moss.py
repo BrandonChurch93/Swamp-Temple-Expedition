@@ -33,6 +33,12 @@ unit's files alone, that is of the files that are rows of the table of the view'
 units.<unit>.build.models, read in the tree named). Before it every named view was read for every file; the one
 view named then was the crossing's, and the crossing's six files come out byte for byte as before.
 
+Take 129 (Dec 7, 2026; the crossing's moss beside the crossing's picture again): a row of `views` may hold numbers of
+its own (widenTo, twins, twinTurnDeg, twinLength, twinWide, twinSplayM); they stand over the step's for the files of
+that view's unit. With no numbers of its own a row gives the bytes it gave before (the two files of take 119, run
+again from the files as they lay before it: byte for byte the laid ones). The step is run on a file as the bake
+wrote it, never on its own output: a tress it has widened would be widened again.
+
   python3 pipeline/blender/boardwalk/thicken_moss.py <trunk.glb in> <trunk.glb out> [<tree whose config and layout are read>]
 """
 import json, math, os, random, struct, sys
@@ -119,11 +125,13 @@ def main(src, out, root):
         return any(r['file'] == os.path.basename(src) for r in table['parts'])
     rows_of_views = [row for row in STEP['views'] if of_its_unit(row['view'])]
     assert rows_of_views, os.path.basename(src) + ' is a file of no unit whose view the table names'
+    # Take 129: a row of `views` may hold numbers of its own (widenTo, twins, twinTurnDeg, twinLength, twinWide, twinSplayM); they stand over the step's for the files of that view's unit.
+    NUM = {**STEP, **{k: v for row in rows_of_views for k, v in row.items() if k != 'view'}}
     cams = [(row['view'], camera(cfg, lay, row['view'])) for row in rows_of_views]
     also = [(name, camera(cfg, lay, name)) for name in STEP.get('judgedAlsoIn', [])]
     kinds = STEP.get('leftAsItIsBeforeKinds', []); shields = [(cam, boxes(lay, kinds, cam)) for _, cam in cams] if kinds else []; before = {}
     rng = np.random.default_rng(random.Random(f"{cfg['seed']}:boardwalk:thicken-moss:{os.path.basename(src)}").getrandbits(32))
-    widen = float(STEP['widenTo']); twins = int(STEP['twins']); gs = np.arange(ROWS) / (ROWS - 1)
+    widen = float(NUM['widenTo']); twins = int(NUM['twins']); gs = np.arange(ROWS) / (ROWS - 1)
     lists = {name: [data[pr['attributes'][name]]] for name in names}; P_new = P.copy(); more_tris = []; base = count
     done = 0; not_read = 0; all_tresses = 0; by_view = {name: 0 for name, _ in cams}; also_seen = {name: [] for name, _ in also}; wide_before = []; long_ = []
     for c in np.unique(of_point):
@@ -155,8 +163,8 @@ def main(src, out, root):
         P_new[order[:, 0]] = mid - half * widen; P_new[order[:, 1]] = mid + half * widen
         flat = order.reshape(-1); place = {int(p_): j for j, p_ in enumerate(flat)}; tris = I[of_tri == c]
         for _ in range(twins):
-            deg = rng.uniform(*STEP['twinTurnDeg']) * rng.choice([-1.0, 1.0]); share = rng.uniform(*STEP['twinLength']); wide = rng.uniform(*STEP['twinWide'])
-            splay = rng.uniform(*STEP['twinSplayM']); way = rng.uniform(0, 2 * math.pi); co = math.cos(math.radians(deg)); si = math.sin(math.radians(deg))
+            deg = rng.uniform(*NUM['twinTurnDeg']) * rng.choice([-1.0, 1.0]); share = rng.uniform(*NUM['twinLength']); wide = rng.uniform(*NUM['twinWide'])
+            splay = rng.uniform(*NUM['twinSplayM']); way = rng.uniform(0, 2 * math.pi); co = math.cos(math.radians(deg)); si = math.sin(math.radians(deg))
             def turned(a):
                 """Vectors turned about the upright line by this twin's angle."""
                 return np.stack([a[..., 0] * co + a[..., 2] * si, a[..., 1], -a[..., 0] * si + a[..., 2] * co], axis=-1)
@@ -200,8 +208,8 @@ def main(src, out, root):
     for name, rows in also_seen.items():
         also_out[name] = {'thickenedInItsFrame': len(rows), 'across': [r3(min(q[0] for q in rows)), r3(max(q[1] for q in rows))] if rows else None,
                           'down': [r3(min(q[2] for q in rows)), r3(max(q[3] for q in rows))] if rows else None, 'nearestM': round(min(q[4] for q in rows), 1) if rows else None}
-    print('THICKEN', json.dumps({'file': os.path.basename(src), 'views': rows_of_views, 'widenTo': widen, 'twins': twins, 'twinTurnDeg': STEP['twinTurnDeg'], 'twinLength': STEP['twinLength'],
-                                 'twinWide': STEP['twinWide'], 'twinSplayM': STEP['twinSplayM'], 'seed': cfg['seed'], 'tressesOfTheFile': all_tresses, 'inFrameByView': by_view,
+    print('THICKEN', json.dumps({'file': os.path.basename(src), 'views': rows_of_views, 'widenTo': widen, 'twins': twins, 'twinTurnDeg': NUM['twinTurnDeg'], 'twinLength': NUM['twinLength'],
+                                 'twinWide': NUM['twinWide'], 'twinSplayM': NUM['twinSplayM'], 'seed': cfg['seed'], 'tressesOfTheFile': all_tresses, 'inFrameByView': by_view,
                                  'thickened': done, 'leftAsItIsBeforeKinds': kinds, 'leftAsItIsBefore': before, 'notRead': not_read, 'tressesNow': all_tresses + done * twins, 'mossTrianglesBefore': int(len(I)), 'mossTrianglesNow': int(len(I2)),
                                  'mossPoints': points, 'trianglesOfTheFile': whole, 'bytes': total, 'wideAtTopBeforeM': three(wide_before),
                                  'wideAtTopNowM': three([w * widen for w in wide_before]), 'longM': three(long_), 'lowestBeforeM': r3(P[:, 1].min() + move[1]),
