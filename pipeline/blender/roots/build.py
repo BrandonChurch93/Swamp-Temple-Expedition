@@ -2884,10 +2884,10 @@ def build_torrents():
         TR = K.get('torn')   # take 6: the sheet torn into ribbons (S13 has torn white water): one body at the lip, apart the farther they fall, each on its own arc, thinner and whiter as it falls
         sheets = [(top, bot, k)]
         if TR:
-            tr = rng_for('torrents-torn:' + E['wall']); kr = max(2, TR['acrossSteps'] // coarse); nr = TR['ribbons']; sheets = []
+            tr = rng_for('torrents-torn:' + E['wall']); kr = max(2, TR['acrossSteps'] // coarse); nr = TR['ribbons']; sheets = [(top, bot, k)] if TR.get('over') else []   # take 17: where the shapes ask for it (`over`) the fall's one body stays under its ribbons; without the key the ribbons alone, as before
             for r in range(nr):
                 ur = -1 + 2 * (r + 0.5 + tr.uniform(-TR['jitter01'], TR['jitter01'])) / nr; prof_g = max(TR['least01'], max(0.0, 1 - ur * ur) ** K['roundPower'])
-                vr = v * (1 + tr.uniform(-TR['speed01'], TR['speed01'])); yr = y0 + h0 * TR['high01'] * tr.uniform(-1, 1) * prof_g; Tr = math.sqrt(2 * (yr - floor) / g); sd = tr.uniform(0, 100); rt, rb, alr, wasr = [], [], 0.0, None
+                vr = v * (1 + TR.get('faster01', 0.0) + tr.uniform(-TR['speed01'], TR['speed01'])); yr = y0 + h0 * TR['high01'] * tr.uniform(-1, 1) * prof_g; Tr = math.sqrt(2 * (yr - floor) / g); sd = tr.uniform(0, 100); rt, rb, alr, wasr = [], [], 0.0, None
                 for i in range(n + 1):
                     s = i / n; tau = Tr * s; cx, cy = x0 + d * vr * tau, yr - 0.5 * g * tau * tau; L = math.hypot(vr, g * tau); nx, ny = d * g * tau / L, vr / L
                     if wasr: alr += math.hypot(cx - wasr[0], cy - wasr[1])
