@@ -231,11 +231,13 @@ def machete():
     for i in range(B['stations'] + 1):
         u = i / B['stations']; y = y0 - tang + (length + tang) * u; ub = max(0.0, (y - y0) / length)
         top, low = blade_profile(B, length, height, ub)
+        clean = low       # the edge before its nicks: the bevel's line is measured from it, so a nick bites the edge alone and the line where the ground band begins stays clean, as T-A has it
         for nu, deep in nicks: low += height * B['nickDeep01'] * deep * math.exp(-((ub - nu) / B['nickLong01']) ** 2)
         low = min(low, top - 1e-4)
         t = thick * B['spineOfThick01'] / 2 * (1 - (1 - B['tipThick01']) * ub ** 2); e = t * B['edge01']
         whole = blade_profile(B, length, height, ub, swept=False)       # the ground band keeps toward the tip the breadth it has on the unswept blade, up to a share of the height left there: the tip is nearly all band
-        bev = low + min((whole[0] - whole[1]) * B['bevelOfHeight01'], (top - low) * B.get('bevelMostOfLocal01', B['bevelOfHeight01']))
+        bev = clean + min((whole[0] - whole[1]) * B['bevelOfHeight01'], (top - clean) * B.get('bevelMostOfLocal01', B['bevelOfHeight01']))
+        bev = min(max(bev, low), top)       # never under a nick's own floor, never over the spine
         ground = ub >= B.get('ricasso01', 0.0)       # before this share of the length the edge is left unground: as thick below as at the spine, and no bright band
         if not ground: e = t
         worns.append(B['worn'] if ground else B.get('wornUnground', B['worn']))

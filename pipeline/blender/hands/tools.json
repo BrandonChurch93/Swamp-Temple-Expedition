@@ -31,31 +31,31 @@
  "swatches": {
   "steel": {
    "colour": [
-    0.255,
-    0.245,
-    0.335
+    0.25,
+    0.24,
+    0.355
    ],
    "metal": 1.0,
    "rough": 0.45,
    "wear": [
     {
      "colour": [
-      0.1,
       0.098,
-      0.13
+      0.094,
+      0.139
      ],
      "rough": 0.5,
      "perMetre": 14.0,
      "detail": 6.0,
-     "from": 0.5,
+     "from": 0.55,
      "to": 0.6,
      "note": "soft darker clouds in the grey, as T-A has them (its flat stands between 108 and 130 of 255)"
     },
     {
      "colour": [
-      0.118,
       0.116,
-      0.16
+      0.111,
+      0.165
      ],
      "rough": 0.5,
      "perMetre": 6.0,
@@ -70,15 +70,15 @@
     },
     {
      "colour": [
-      0.5,
-      0.49,
-      0.55
+      0.58,
+      0.57,
+      0.66
      ],
      "rough": 0.4,
      "perMetre": 30.0,
      "detail": 8.0,
-     "from": 0.6,
-     "to": 0.72,
+     "from": 0.56,
+     "to": 0.68,
      "note": "paler worn patches in the grey",
      "stretch": [
       1.0,
@@ -247,9 +247,9 @@
     {
      "by": "worn",
      "colour": [
-      0.29,
       0.285,
-      0.37
+      0.275,
+      0.39
      ],
      "rough": 0.4,
      "metal": 1.0,
@@ -481,7 +481,8 @@
    "note150": "Dec 7, 2026, 7:57 AM MT, beside T-A in the pair of k149 (read by code): the flat stood warm (104, 98, 90) where T-A is a blue grey (120, 123, 130), and too even: the bare colour and the grey layers bluer (0.19, 0.2, 0.23 before), the clouds darker with a firmer rim, the pale patches larger and paler, more dark stains and long scratches; more rust near the grip, on the line of the band (from 0.4) and along the edge (from 0.9); the band a cooler steel with a more ragged rim (scuff 0.2) and a duller layer toward the edge",
    "note151": "Dec 7, 2026, 9:36 AM MT, beside T-A by bands read by code (the numbers stand at the head of the recipe of k151): the bare colour lighter and bluer (0.19, 0.215, 0.275 before) and the dark clouds drawn back from the middle of the flat (the flat of T-A reads 1.4 to 1.8 times ours in linear light, the blue the most), the dark and the pale patches further apart and the fine scratches paler, so that the flat is less even (T-A: three to one between its darkest and its palest twentieth, ours two to one); the rust a tan and not an orange, a fifth as much of it, in smaller patches; the bright band in streaks along the blade over a grey bevel, duller toward the very edge; the spine side darker and pitted",
    "note152": "Dec 7, 2026, 9:58 AM MT, beside T-A by bands read by code (the numbers stand at the head of the recipe of k152): the spine's pits a dark brown and no black, smaller, with a soft rim, a little more of them; the small pits of the whole blade browner; a dark stain beside the grip that fades along the length; the ground bevel with fewer bright streaks, a little bluer and under white, its line toward the flat straighter (scuff 0.06 and 0.3; before 0.2 and 0.5), the rust of the edge held to the outer part of the length and to the edge itself; the flat a little less blue, its dark blots darker, smaller and more, its pale patches fewer and drawn out along the blade, its fine pale scratches thinner and fewer",
-   "note153": "Dec 7, 2026, 12:19 PM MT, beside T-A in the judged view hands.test, by strips read by code along the flat (the numbers stand at the head of the recipe of k153): under the open sky the steel read sky blue, short of red by about 12 of 255 where T-A is a grey with hardly a tint; so the flat, its darker clouds, its paler patches, its fine scratches and the ground band each take more red and a little less blue; the paler worn patches a little lighter and a little more of them, the fine scratches lighter, since T-A has 2.5 to 13 of 100 of its flat lighter than 150 and ours 0.3. The ground band, by cross cuts read by code (light of 255): T-A 185 to 230 over 0.15 to 0.28 of the blade's height, ours 139 to 173 over 0.12 with teeth along its inner rim where the streaks crossed the bevel's line onto the flat; so the streaks are held to the bevel (scuff 1.0 to 0.35, whole from 0.68 of the worn number), lighter, and the duller patches toward the very edge begin later (0.8) and are lighter, so the band is a bright clean line and wider"
+   "note153": "Dec 7, 2026, 12:19 PM MT, beside T-A in the judged view hands.test, by strips read by code along the flat (the numbers stand at the head of the recipe of k153): under the open sky the steel read sky blue, short of red by about 12 of 255 where T-A is a grey with hardly a tint; so the flat, its darker clouds, its paler patches, its fine scratches and the ground band each take more red and a little less blue; the paler worn patches a little lighter and a little more of them, the fine scratches lighter, since T-A has 2.5 to 13 of 100 of its flat lighter than 150 and ours 0.3. The ground band, by cross cuts read by code (light of 255): T-A 185 to 230 over 0.15 to 0.28 of the blade's height, ours 139 to 173 over 0.12 with teeth along its inner rim where the streaks crossed the bevel's line onto the flat; so the streaks are held to the bevel (scuff 1.0 to 0.35, whole from 0.68 of the worn number), lighter, and the duller patches toward the very edge begin later (0.8) and are lighter, so the band is a bright clean line and wider",
+   "note154": "Dec 7, 2026, 12:40 PM MT, beside T-A in the judged view hands.test (the numbers stand at the head of the recipe of k154): k153 took the whole tint out of the flat (blue over red 0 to 1 of 255, T-A 7 to 9), so the steel, its clouds, its paler patches and the bevel's grey take half of the blue back (by the two takes' own numbers 0.01 of the sheet's blue over red moves the view by about 3 of 255: 0.08 to 0.105 aims at 8) and give a little red and green; the flat read as even as a plate from rim to rim (113 to 116 where T-A runs 90 to 140), so the paler worn patches are lighter and more of them and the darker clouds end in a harder rim"
   },
   "wood": {
    "colour": [
@@ -1536,7 +1537,7 @@
    "stations": 160,
    "spineOfThick01": 0.44,
    "edge01": 0.02,
-   "bevelOfHeight01": 0.14,
+   "bevelOfHeight01": 0.2,
    "heightAtBase01": 0.62,
    "fullAt01": 0.6,
    "sweepFrom01": 0.66,
@@ -1545,8 +1546,8 @@
    "spineDropFrom01": 0.86,
    "tipThick01": 0.35,
    "tangIntoGrip01": 0.12,
-   "nicks": 14,
-   "nickDeep01": 0.03,
+   "nicks": 7,
+   "nickDeep01": 0.015,
    "nickLong01": 0.006,
    "seed": 7,
    "bellyOfHeight01": 1.7,
@@ -1573,7 +1574,8 @@
    "note149": "Dec 7, 2026, 7:37 AM MT, beside T-A (read by code in both pictures, the tool held across the view): the edge sweeps up to the point over the last third (sweepFrom01 0.66, sweepPower 1.8; before 0.84, 2.4) and the blade is broadest at 0.6 of its length (fullAt01; before 0.8); the spine no longer turns up at the tip but drops a little (spineDropAtTip01 0.05 from 0.86; before -0.08 from 0.7); the ground band keeps its breadth toward the tip, up to bevelMostOfLocal01 of the height left there; before ricasso01 of the length the edge is left unground (wornUnground marks those rings); the marks of worn are -1 on the spine, 0.5 on the line where the bevel meets the flat and 1 on the edge (before 0, 0.34, 1), so that the band begins on that line. The length, the thickness and the height at the base stand as they were",
    "note150": "Dec 7, 2026, 7:57 AM MT, beside T-A in the pair of k149 (by eye, unmarked): the blade at its base 0.62 of its greatest height (heightAtBase01; before 0.5), so that it is nearer even in breadth, as T-A is",
    "note151": "Dec 7, 2026, 9:36 AM MT, beside T-A by bands read by code: the ground bevel 0.14 of the height (bevelOfHeight01; before 0.24): T-A is bright in about a third of the last eighth of its height, ours was bright over the whole last quarter",
-   "note152": "Dec 7, 2026, 9:58 AM MT, beside T-A: the stretch before the ground part carries the flat's own numbers below the spine (wornUnground -0.2 there; before -1 on every point), so that the spine's stain and its pits no longer fill it to a hard line; its dark comes from a layer of its own that fades along the length"
+   "note152": "Dec 7, 2026, 9:58 AM MT, beside T-A: the stretch before the ground part carries the flat's own numbers below the spine (wornUnground -0.2 there; before -1 on every point), so that the spine's stain and its pits no longer fill it to a hard line; its dark comes from a layer of its own that fades along the length",
+   "note154": "Dec 7, 2026, 12:40 PM MT, beside T-A in the judged view hands.test: the ground band was 0.10 to 0.14 of the blade's height where T-A's is about 0.2, so bevelOfHeight01 0.14 to 0.2; its inner line was stepped at each of the 14 nicks, because a nick lifted the bevel's line with the edge: the line is measured from the edge before its nicks now (tools.py), and the nicks are fewer and shallower (14 to 7, nickDeep01 0.03 to 0.015), as T-A's edge has a few small ones"
   },
   "grip": {
    "rings": 40,
