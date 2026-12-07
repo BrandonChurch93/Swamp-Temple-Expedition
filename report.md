@@ -2,6 +2,11 @@
 
 Written Dec 6, 2026, 4:30 PM MT (clock read 16:30:15), whole, ahead of the limit of 4:55 PM MT. The whole report before it: 2:14 PM MT, Dec 6, added to at 2:18, 2:33, 2:52, 3:03, 3:08, 3:25, 3:35, 3:38, 3:47 and 4:05 PM MT; all of them are folded in here. The next whole report: 6:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 5:01 PM MT (clock read 17:01:18)
+
+- The four on `6206f61f` runs (MEASURED at 5:01 PM MT: `npm run build` 0, the tests under way since 4:40 PM MT). The line `FOR THE BATCH:` below stands until it ends.
+- Read beside it for the next mend, nothing measured in a frame yet (STATED, from the bake's own line of take 118's run): the same bake hangs the moss of the crossing's six trunks, and its rule "hung where a limb is seen" judges them by the boardwalk's two pictures, not by the crossing's own; it left out 1,506 of their tresses and laid 238 under their forks. The crossing's approved picture hangs moss on its limbs (the lead's notes n2490, point 3, and n2510, point 5). After the four I measure, through the layout's camera of the crossing's picture, what of the laid moss shows in its frame, and draw my five units' frames on the new head beside their approved pictures.
+
 ## Added 4:44 PM MT (clock read 16:44:20)
 
 - A slip of mine, the 96th on read-first: after a cut of my memory I went on from the summary before reading my saved brief. From after 4:40:35 PM MT (my last clock read before the cut) to 4:43:47 PM MT (the clock when the memory file was read): I wrote two scratch scripts for the next whole report (never run), made three edits of my state file and one of a scratch script, ran one reading command (the clock, the four's status, two files' times) and started one wait on the four. Nothing was written in a work tree, committed or pushed in between; the four was not touched (beside it: the write and edit tools on files outside its tree, reading, a wait). Then I read the memory file, the lead's notes n3046 to n3043 and my state file, whole (4:43:47 to 4:44:12 PM MT). My memory file says 96 in both copies.
