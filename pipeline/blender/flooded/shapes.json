@@ -974,7 +974,7 @@
      "yawDeg": 45,
      "centreOutM": 0.06,
      "alongM": 0.0,
-     "wideM": 0.56,
+     "wideM": 0.68,
      "frontM": 0.29,
      "backM": 0.27,
      "square": 2.6,
@@ -1005,10 +1005,11 @@
      "stone": {
       "wornM": 0.006,
       "wornScaleM": 0.2,
-      "pitM": 0.01,
-      "pitScaleM": 0.04,
-      "pitFrom01": 0.32,
-      "pitTone01": 0.4
+      "pitM": 0.012,
+      "pitScaleM": 0.022,
+      "pitFrom01": 0.45,
+      "pitTone01": 0.55,
+      "pitToneFull01": 0.35
      },
      "face": {
       "mouth01": 0.1,
@@ -1018,9 +1019,9 @@
       "nose01": 0.4,
       "noseWide01": 0.1,
       "noseUnder01": 0.08,
-      "brow01": 0.14,
+      "brow01": 0.2,
       "browWide01": 0.36,
-      "socket01": 0.22,
+      "socket01": 0.3,
       "cheek01": 0.06,
       "eyes": {
        "tall": 1.25,
@@ -1068,7 +1069,7 @@
     "up01": -1.0,
     "take28Note": "Take 28 (Dec 6, 2026; the lead's note n3045; the page's still of take 26 beside S09, by eye: `the far head is a dark flat lump on the wall, where S09's is a round bald head that looks toward the viewer over the water, its ring under its chin`): the far head in the round too (`whole`, as the near head's), turned `yawDeg` 45 along the wall toward S09's place, wholly inside its box (the lead's note n2940: the far head keeps to its box; `outM` 0, and it has no `out`), no neck (its chin stands at the water), `tall01` 0.75 at the box's lower end (`up01` -1) so that its chin stays by its ring. The ring is the layout's solid and is not touched. To take the step back: remove `whole`, `tall01` and `up01`. Its open eyes (the lead's note n3010, point 5) keep their ball, ring, pupil and rim, each wider and shallower on the round (`whole.face.eyes`), where the relief's own numbers tore across the round's cells in the first working look.",
     "take35Note": "Take 35 (Dec 6, 2026; the lead's note n3047, line 5: `The far head is far too small beside S09's`): the far head as large as its box of the layout lets it be (`tall01` 0.75 to 0.9, `whole.wideM` 0.5 to 0.56, `frontM` 0.26 to 0.29, `backM` 0.24 to 0.27), still wholly inside that box (the lead's note n2940). Larger than that it cannot be made here: the box is the layout's (ask 10).",
-    "take40Note": "Take 40 (Dec 7, 2026; the same still of take 39 on the new look of `main` beside S09: `a pale egg-shaped mask with a tiny face`). The tone, by measure: the head against the dark wall beside it is 8.9 to 1 in my still and 6.3 to 1 in S09, and my frame is about a third as bright as S09 at the right wall's stones; `tone.base` 3.0 to 1.9. `whole.stone.pitTone01` 0.4 (the same new optional key as on the near head): its pits are dark by the maker's tone too. Its outline and its face are not touched in this take; the head keeps to its box (n2940; ask 10)."
+    "take40Note": "Take 40 (Dec 7, 2026; the same still of take 39 on the new look of `main` beside S09: `a pale egg-shaped mask with a tiny face`). The tone, by measure: the head against the dark wall beside it is 8.9 to 1 in my still and 6.3 to 1 in S09, and my frame is about a third as bright as S09 at the right wall's stones; `tone.base` 3.0 to 1.9. `whole.stone.pitTone01` 0.55 and `pitToneFull01` 0.35 (the same new optional keys as on the near head), on few, small, single pits (`pitFrom01` 0.45, `pitScaleM` 0.022, `pitM` 0.012; before 0.32, 0.04, 0.01): its pits are dark by the maker's tone too. By one working look in the modelling program from S09's eye beside the same cut of S09 (round e): S09's far head is a broad round dome with a heavy brow over dark hollows; mine was a narrow egg with a small face low in it. `whole.wideM` 0.56 to 0.68 (it keeps to its box: no point outside it, MEASURED from the baked file; n2940; ask 10), `whole.face.brow01` 0.14 to 0.2, `whole.face.socket01` 0.22 to 0.3. Still wrong in that look: it is a broad flat mask on the wall, its face low under a tall bare forehead, where S09's is a whole round head turned toward the room with an ear at its side, sunk to its lips; its box is 0.35 m deep."
    },
    {
     "material": "Causeway head stone pitted with lichen",
