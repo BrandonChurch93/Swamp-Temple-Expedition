@@ -27,4 +27,10 @@ What still reads wrong, plainly:
   are few, and all at the upper left; S05's hang on the right, behind the gate.
 - Crossing: our veils are flat sheets of broad blades in even rows; S03's moss hangs in ragged dark wisps of unlike
   length from the limbs. Ours are still paler than S03's.
-- UNKNOWN when this is written: the boardwalk's frame beside LOOK (not drawn yet with take 135).
+- Added Dec 7, 2026, 11:53 AM MT (clock read 11:53:14): the boardwalk's frame of `boardwalk.look` was drawn at 11:48 AM MT and seen beside LOOK and
+  beside the frame before, unmarked (boardwalk/looks/boardwalk-look-LOOK-and-moss-take-135-film.jpg): the veils in the
+  middle distance draw grey-olive and darker where they drew pale yellow-green. Nearer LOOK's grey-green moss. KEPT.
+  Still wrong there: ours hangs as thin veils in the haze of the middle distance only; LOOK has heavy dark curtains
+  of moss across the top of the frame from the near limbs, ours none there.
+- Laid on agent/scenes-near-logrun as commit d4fba156 (head 3209c35d after main was merged, pushed 11:52 AM MT). The
+  four have not run on that head when this is written.
