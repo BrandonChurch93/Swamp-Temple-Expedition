@@ -1,10 +1,10 @@
 # perform_builder: report
 
-Time: 4:36 PM MT, Dec 7, 2026 (from the clock). The report of the limit of 4:55 PM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067). The next limit, 6:55 PM MT, stands. MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
+Time: 4:37 PM MT, Dec 7, 2026 (from the clock). The report of the limit of 4:55 PM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067). The next limit, 6:55 PM MT, stands. MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
-- Branch `agent/perform`, head `b8827693`, pushed 4:09 PM MT, Dec 7. Since the last report (2:42 PM MT, head `c443f7a4`): `main` merged with the tools' batch 89; the two looks that report named as open are mended (below); a four of mine lost to a full disk and started again. My tree is clean.
+- Branch `agent/perform`, head `b8827693`, pushed 4:09 PM MT, Dec 7. Since the last report (2:42 PM MT, head `c443f7a4`): `main` merged with the tools' batch 89; the two looks that report named as open are mended (below); a four of mine lost to a full disk and started again. My tree holds, uncommitted, the work named under what comes next, point 6 (written, not run).
 
 ## Green or red, and by which lines
 
@@ -123,4 +123,4 @@ FOR THE BATCH: 5aa51102 (the mend of the hall of roots' near end; the whole four
 
 ## Disk
 
-- Free 4695 MB.
+- Free 4705 MB.
