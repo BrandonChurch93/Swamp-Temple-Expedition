@@ -4,6 +4,12 @@ Written Dec 7, 2026, 7:28 AM MT (clock read 07:27:56), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19, 5:29, 6:59 and 7:06 AM MT, Dec 7, the last with its correction of 7:09: `S07` reads `S06`) were read again after each cut of my memory. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 9:40 AM MT, Dec 7 (clock read 09:39:59): `5f5e8693` is green; it is offered to the batch
+
+- `agent/scenes-near-logrun` `5f5e86937715435c4370f083840f941552d4adca` (the walls' take 18 with main `5920e8e3` merged in): GREEN. The four alone on it, 8:50:57 to 9:39:22 AM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (249 files of 249; 2,660 tests passed, 1 expected fail, 2 skipped; 2,834.32 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS: 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as before). No file was red.
+- The `FOR THE BATCH:` line below names it now, changed in place.
+- Next, started 9:39:47 AM MT: takes 19 (log run), 132 and 133 (boardwalk) are baked and laid into the worktree as trials, not committed; their frames follow, each beside its picture.
+
 ## Added 9:25 AM MT, Dec 7 (clock read 09:25:16): one more take written (not run); a second fault of mine
 
 - The four of `5f5e8693` still runs (its status at 09:25:16: `build 0`, the tests under way). Nothing is green by it yet.
@@ -139,9 +145,9 @@ What else moves (the walk, the set-backs, the take's hash, other views): the fra
 - `a2769ad8`: GREEN. The four alone on it, 6:09:11 to 6:54:38 AM MT, Dec 7 (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (247 files of 247; 2,646 tests passed, 1 expected fail, 2 skipped; 2,660.88 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as before). `tests/core/page.test.mjs` passed inside it (ask r).
 - The heads under it: as the reports of 6:17, 4:27 and 2:01 AM MT, Dec 7, and 8:40 PM MT, Dec 6, give them, line by line.
 
-FOR THE BATCH: 0265ea87de29d7b21200fa1bcfa2c021f3cd44d4
+FOR THE BATCH: 5f5e86937715435c4370f083840f941552d4adca
 
-(Changed in place at 8:08 AM MT, Dec 7: the four on `0265ea87` ended green, every line 0; the addition of 8:08 AM above holds its lines. Before it the line named `a2769ad8`.)
+(Changed in place at 9:40 AM MT, Dec 7: the four on `5f5e8693` ended green, every line 0; the addition of 9:40 AM above holds its lines. Before it the line named `0265ea87`, green too, changed in place at 8:08 AM MT.)
 
 ## Done since the last whole report (6:17 AM MT, Dec 7)
 
