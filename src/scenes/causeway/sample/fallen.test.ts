@@ -114,7 +114,7 @@ describe('the fallen heads of the causeway: the table', () => {
     expect(has(faultsOf(c), /gives this head no fringe/)).toBe(true);
   });
 
-  it('lays the rods of a fallen head\'s fringe side by side: no rod thicker than the step to the next, no gap wider than a rod; told from the same rods as thick as the standing twin\'s and from a row of a third as many', () => {
+  it('lays the rods of a fallen head\'s fringe side by side: no rod thicker than the step to the next, no gap wider than a rod; told from twice as many of the same rods and from a row of a third as many', () => {
     const side = (name: string): number => (solidOf(area, name).centre[0] < WAY ? 0 : 1);
     const rodsOf = (name: string): number => numberOf<number[]>('fallenFringeEach')[side(name)];
     const fringeOf = (name: string): number[] => numberOf<{ fringe?: number[] }[]>('fallenCarveEach')[side(name)].fringe ?? numberOf<{ fringe?: number[] }>('fallenCarve').fringe ?? numberOf<number[]>('fringe');
@@ -123,9 +123,8 @@ describe('the fallen heads of the causeway: the table', () => {
     expect(bearing.length).toBeGreaterThan(0);
     for (const name of bearing) expect(fringeRowFaults(name, fringeOf(name), rodsOf(name), wideOf(name)), name).toEqual([]);
     const name = bearing[0];
-    const twin = numberOf<{ fringe: number[] }>('variantDiscCarve').fringe;
-    expect(rodsOf(name)).toBeGreaterThan(numberOf<number[]>('variantFringeEach').reduce((most, v) => Math.max(most, v), 0)); // more rods than the standing twin (take 28)
-    expect(has(fringeRowFaults(name, twin, rodsOf(name), wideOf(name)), /run into one another/)).toBe(true);
+    expect(rodsOf(name)).toBeGreaterThanOrEqual(numberOf<number[]>('variantFringeEach').reduce((most, v) => Math.max(most, v), 0)); // as many rods as the standing twin or more (take 28: more; take 31: the twin has as many), on a smaller head
+    expect(has(fringeRowFaults(name, fringeOf(name), rodsOf(name) + rodsOf(name), wideOf(name)), /run into one another/)).toBe(true); // until take 31 the broken copy was the standing twin's thick rods; the twin's are thin since
     expect(has(fringeRowFaults(name, fringeOf(name), Math.ceil(rodsOf(name) / 3), wideOf(name)), /wider than a rod/)).toBe(true);
   });
 

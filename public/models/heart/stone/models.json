@@ -10,9 +10,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 288,
-   "bytes": 17188,
-   "sha256": "3bdd37b7c8855dc9a6f14d6b27ba60d1777411cefd81f43e10bf0d3dab807d26"
+   "triangles": 2802,
+   "bytes": 122844,
+   "sha256": "793aa3727476f42e7dfa5e9c0427dd414828cbbc037835ec48aa6685543765c5"
   },
   {
    "part": "heart.chamber-paving",
@@ -23,7 +23,7 @@
    ],
    "triangles": 44075,
    "bytes": 3125504,
-   "sha256": "c9f40e5ca73803924481ed1e8262c9ed34260b181f00e9094057a72ceecb0362"
+   "sha256": "980aeb4b8028fb324a6c69acc577d49665ab4b663b61889812e87482653bd384"
   },
   {
    "part": "heart.chamber-wall-run-1",
@@ -181,9 +181,9 @@
    "materials": [
     "ripple-ring-carved-stone"
    ],
-   "triangles": 16250,
-   "bytes": 643400,
-   "sha256": "c4966cfb3edfb16145d70b8b60d4625a7806450fcc54395d8448cf97c6abad43"
+   "triangles": 11646,
+   "bytes": 474204,
+   "sha256": "d7b69a20fa39e222bf0146b4a2523a110880a310af72075727000fd0ae38cc23"
   },
   {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
@@ -213,7 +213,7 @@
    ],
    "triangles": 10056,
    "bytes": 1751360,
-   "sha256": "cbc50b11b67fdd7c54898b4bf7d3eee4bfc6e53221f7f27fb5f160259576cee1"
+   "sha256": "4b9fa7cbd03c446c0e55a3abf23258ae062738cc9e31254b2882fecb927617bb"
   },
   {
    "part": "heart.fluted-pier-near-left",
@@ -314,9 +314,9 @@
    "materials": [
     "ripple-ring-carved-stone"
    ],
-   "triangles": 812,
-   "bytes": 42592,
-   "sha256": "4fb9c680829eff0501caae92611a073e86713f189d65eeed0be934d8a438323a"
+   "triangles": 1006,
+   "bytes": 54960,
+   "sha256": "2c12a96bcad7e38724d26b4ac0807e26090bcecd6300f651308cb719b176c9e2"
   },
   {
    "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
@@ -324,9 +324,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 43608,
-   "bytes": 1657408,
-   "sha256": "cb5b402f1fb8d80510ade377223bb09274a6c8c5fe6c7d850e43f4841c7cce43"
+   "triangles": 66456,
+   "bytes": 2493600,
+   "sha256": "c50a8391ac21c92a2f47edeafb351f40a89517e04f003141393ac1e94284b91b"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1231,9 +1231,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 9072,
-   "bytes": 395804,
-   "sha256": "a038d642ba64b69bb81b4cbaa1db5ca9be3af2fedfd22d36c4a993103a4c3b61"
+   "triangles": 8980,
+   "bytes": 378228,
+   "sha256": "9c2b82807ea49b9bead055c4eac68b8c518cc1919da13d9d6c2be2ee428c0e13"
   },
   {
    "part": "heart.step-up-to-the-heart-1",
@@ -1302,9 +1302,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 1279,
-   "bytes": 93396,
-   "sha256": "dffaaa9dd8e8cbcc046e43ba0038527ea4815db3930d9cc10a810f6e8408176f"
+   "triangles": 1236,
+   "bytes": 90004,
+   "sha256": "e84d4eb68b352f52406dfaa408565e3a71ebfac8bbf3fbd33bf570a8027f165c"
   },
   {
    "part": "heart.thick-root-across-the-altar-front",
@@ -1312,14 +1312,14 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 2688,
-   "bytes": 108520,
-   "sha256": "dbd9731b30dcfe7657240307b2ef0ec4bcf8c230e196db470e49289b006d798a"
+   "triangles": 2580,
+   "bytes": 104624,
+   "sha256": "239722b2f7b4a6b0aeb88f1062aab8cc01ea5d43dbdec60c000fc3b15f959de1"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 502426,
+ "triangles": 523135,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1368,14 +1368,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -1.2904,
+    -1.3223,
     -1.02,
     -44.253
    ],
    "max": [
-    -0.2229,
-    -0.0384,
-    -43.2053
+    -0.2544,
+    -0.2649,
+    -43.2299
    ]
   },
   {
@@ -1387,12 +1387,12 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.4956,
-    -1.0521,
+    -3.5413,
+    -1.0555,
     -49.9856
    ],
    "max": [
-    2.5252,
+    3.0538,
     3.3803,
     -45.6493
    ]
@@ -1425,26 +1425,26 @@
     "Roots round the idol"
    ],
    "min": [
-    2.699,
-    -1.0023,
-    -49.6694
+    2.6919,
+    -1.0035,
+    -49.9784
    ],
    "max": [
-    4.6959,
-    2.278,
-    -46.4577
+    4.6991,
+    2.3182,
+    -46.9059
    ]
   }
  ],
  "stone": {
   "solids": 32,
-  "blocks": 600,
+  "blocks": 609,
   "leftOpen": [],
-  "paving": 214,
+  "paving": 215,
   "endCut": 4,
   "ruinGone": 21,
   "litter": {
-   "pieces": 5176,
+   "pieces": 5162,
    "leavesAtTheFeet": 0,
    "twigs": 141,
    "heaps": 23,
@@ -1549,11 +1549,11 @@
      -45.508
     ],
     [
-     -0.81,
+     -0.93,
      -42.845
     ],
     [
-     -1.298,
+     -1.418,
      -42.937
     ]
    ]
@@ -1614,16 +1614,16 @@
   "fallenBlock": {
    "stones": 3,
    "rings": 5,
-   "points": 8131,
+   "points": 5829,
    "min": [
-    -1.29,
+    -1.322,
     -1.02,
     -44.253
    ],
    "max": [
-    -0.223,
-    -0.038,
-    -43.205
+    -0.254,
+    -0.265,
+    -43.23
    ]
   },
   "tree": {
@@ -1634,12 +1634,14 @@
    "roots": {
     "thick": 4,
     "thin": 5,
-    "tried": 21,
+    "tried": 27,
     "longestM": 5.49,
     "forks": 5,
     "stout": 7,
     "gripRight": 2,
-    "gripLeft": 2
+    "gripLeft": 2,
+    "buttressRight": 3,
+    "buttressLeft": 3
    }
   },
   "wallGrowth": {
@@ -1651,10 +1653,10 @@
   },
   "claspRoots": {
    "Pier with roots, near right": {
-    "roots": 5,
-    "longestM": 5.49,
-    "fingers": 13,
-    "strands": 4
+    "roots": 3,
+    "longestM": 5.53,
+    "fingers": 8,
+    "strands": 6
    }
   },
   "cutVines": {

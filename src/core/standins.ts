@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { standInsOf, type BuiltModel, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
+import { Moved, ballOfShape, type Ball, type Stood } from './moved.ts';
 import { countWhite } from './count-white.ts';
 import type { LookHook } from './look-hook.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
@@ -304,6 +305,8 @@ interface Kept {
   mesh: THREE.Mesh;
   shapeKey: string;
   thing: StandIn;
+  /** Where the stand-in stood when it was laid last, as the gathering of frames is told it (./moved.ts). */
+  stood: Stood | null;
 }
 
 const plain = (v: Vec3): [number, number, number] => [v[0], v[1], v[2]];
@@ -343,6 +346,12 @@ export class StandInWorld implements DrawableScene {
   private rigs: ReadonlySet<string> = new Set();
   private marksOf: string | null = null;
   private marksStale = true;
+  /** What moved by itself since it was asked last, as the gathering of frames is told it (`takeMoved`). */
+  private readonly moved = new Moved();
+  /** The light of the picture shown last, as one word: a light that changed is a change no ball tells. */
+  private lightOf: string | null = null;
+  /** Whether something changed since it was asked last that no ball tells: the light, or a mark on the water. */
+  private untold = true;
   /** How many shapes were built since the start: a thing that only moves builds none. */
   private builtCount = 0;
   /** The drawer of the words that float, where the look of the words was handed in, or once they were turned on (`setWords`). */
@@ -450,7 +459,7 @@ export class StandInWorld implements DrawableScene {
         kept = undefined;
       }
       if (!kept) {
-        kept = { mesh: this.meshOf(thing.shape, [1, 1, 1]), shapeKey, thing };
+        kept = { mesh: this.meshOf(thing.shape, [1, 1, 1]), shapeKey, thing, stood: null };
         // What a pass of the look tells a mesh by (./look-hook.ts).
         kept.mesh.userData = { part: thing.part, unit: thing.unit, piece: thing.piece ?? null, standIn: true };
         this.scene.add(kept.mesh);
@@ -458,12 +467,24 @@ export class StandInWorld implements DrawableScene {
       }
       kept.thing = thing;
       StandInWorld.place(kept.mesh, thing.pose);
+      const mesh = kept.mesh;
+      kept.stood = this.moved.tell(kept.stood, [...thing.pose.p, ...thing.pose.q], shapeKey, () => {
+        mesh.updateMatrixWorld();
+        const ball = ballOfShape(mesh);
+        if (ball === null) this.untold = true;
+        return ball ?? [0, 0, 0, 0];
+      });
     }
     for (const [key, kept] of this.kept) {
       if (seen.has(key)) continue;
       this.drop(kept);
       this.kept.delete(key);
     }
+    // What no ball tells: a light that is not the light of the picture before, and a mark on the water, which
+    // spreads or moves with the tick (./draw.ts, WaterMark) and is drawn by the look.
+    const light = JSON.stringify(picture.lights ?? null);
+    if (light !== this.lightOf || (picture.waterMarks?.length ?? 0) > 0) this.untold = true;
+    this.lightOf = light;
     this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights, picture.eyes.p);
     StandInWorld.place(this.camera, picture.eyes);
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
@@ -472,7 +493,21 @@ export class StandInWorld implements DrawableScene {
     this.look?.setPicture?.(picture);
   }
 
+  /**
+   * What moved by itself since this was asked last (the frame renderer's `takeMoved`): the stand-ins and the
+   * built models that are not where they stood, that came or that went. Null where something changed that no
+   * ball tells. What a look moves by the clock in its own passes (the water's waves, the air) is not among them.
+   */
+  takeMoved(): readonly Ball[] | null {
+    const own = this.moved.take();
+    const built = this.models?.takeMoved() ?? [];
+    const untold = this.untold;
+    this.untold = false;
+    return untold ? null : [...own, ...built];
+  }
+
   private drop(kept: Kept): void {
+    this.moved.gone(kept.stood);
     this.scene.remove(kept.mesh);
     kept.mesh.geometry.dispose();
     (kept.mesh.material as THREE.Material).dispose();

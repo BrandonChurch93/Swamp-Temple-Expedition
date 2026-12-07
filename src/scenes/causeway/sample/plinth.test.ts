@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { modelFaults, plinthFaults, plinthsDue, pointCountFaults, sheetFaults, standingFaults, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
+import { modelFaults, plinthFaults, plinthRingFaults, plinthsDue, pointCountFaults, sheetFaults, standingFaults, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, plinth, plinthRecord, plinthSolids, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -88,6 +88,37 @@ describe('the plinths of the causeway: the table', () => {
       const copies = faultsOfTable(c);
       for (const what of [/the same file/, /the same sha256/]) expect(has(copies, what), String(what)).toBe(true);
     }
+  });
+});
+
+describe('the plinths of the causeway: the carved ring', () => {
+  it("has the ring on every plinth as the data has it (take 32; the layout's note on the near left plinth: carved with ripple rings): eight rings or more that leave stone between them and stay on the front, and the record of every tier says how they were cut; told from a record that is silent, from one cut by other numbers, from rings too wide for their count, from a ring larger than the front, and from data that is no ring", () => {
+    const [ring, groove, kept] = [numberOf<number[]>('plinthRing'), numberOf<number[]>('plinthRingGrooveM'), numberOf<number[]>('plinthRingKept')];
+    expect(plinthRingFaults(fresh(), ring, groove, kept)).toEqual([]);
+    // the take's own number: S04 has eight or nine fine even rings under the near left head, where four broad ones stood
+    expect(ring[2]).toBeGreaterThanOrEqual(8);
+    const first = names[0];
+    const lightest = TIERS.find((t) => plinths[first].tiers[t].tier === t)!;
+    const withRing = (change: (r: { at: number[]; grooveM: number[]; kept: number[] }) => void): ReturnType<typeof fresh> => {
+      const c = fresh();
+      const p = c[first].tiers[lightest].plinth!;
+      const r = JSON.parse(JSON.stringify(p.ring)) as { at: number[]; grooveM: number[]; kept: number[] };
+      change(r);
+      c[first].tiers[lightest] = { ...c[first].tiers[lightest], plinth: { ...p, ring: r } };
+      return c;
+    };
+    let c = fresh();
+    c[first].tiers[lightest] = { ...c[first].tiers[lightest], plinth: { ...c[first].tiers[lightest].plinth!, ring: undefined } };
+    expect(has(plinthRingFaults(c, ring, groove, kept), /does not say how its ring was cut/)).toBe(true);
+    expect(has(plinthRingFaults(withRing((r) => { r.at[2] -= 1; }), ring, groove, kept), /its ring is cut by/)).toBe(true);
+    expect(has(plinthRingFaults(withRing((r) => { r.grooveM[1] += 0.001; }), ring, groove, kept), /wide and deep, the data has/)).toBe(true);
+    expect(has(plinthRingFaults(withRing((r) => { r.kept[0] += 1; }), ring, groove, kept), /the ring's face was kept by/)).toBe(true);
+    const least = Math.min(...names.map((n) => Math.min(plinths[n].tiers[lightest].plinth!.wide, plinths[n].tiers[lightest].plinth!.tall)));
+    expect(has(plinthRingFaults(fresh(), ring, [(ring[1] * least) / ring[2], groove[1]], kept), /leave no stone between them/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), [ring[0], 1 - ring[0] + 0.01, ring[2]], groove, kept), /does not stay on a front/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), [ring[0], ring[1], 0], groove, kept), /is not a height between 0 and 1/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), ring, [groove[0], 0], kept), /is not a width and a depth over 0/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), ring, groove, [0.5, kept[1]]), /is not a factor of 1 or more/)).toBe(true);
   });
 });
 
