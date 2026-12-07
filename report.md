@@ -4,6 +4,12 @@ Written Dec 7, 2026, 6:17 AM MT (clock read 06:16:24), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19 and 5:29 AM MT, Dec 7) were read again after each cut of my memory. From 4:58 AM my mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (see ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 6:34 AM MT, Dec 7 (clock read 06:34:06)
+
+- The four on `a2769ad8` still runs: `npm run build` 0, `npm test` not yet ended (the status file, read 6:34 AM MT). Nothing else ran beside it.
+- Read beside it, not run: the step for the moss on the bark (`moss_bark.py` on the bake branch) finds the trunks' skin by the same lines as take 130's step, which ran; its numbers hold the four near trunks' files and the look's surface `swamp-trunk-bark` (READ).
+- Next, unchanged: the four's lines booked here; then the three written takes in one run, each framed beside its picture.
+
 ## Heads
 
 - `agent/scenes-near-logrun`: `a2769ad837bc23c7c75d5e54e7258e6fb2e0e301` (pushed 6:08 AM MT; read on the remote 6:16 AM MT): the merge of `main` at `6e33856ec7ed2e041797cdcad39a80ebb62c3a36` (216 files) on `c39a21331b30bed260ae18e4fd9a44e789a5880b` (take 130 of the boardwalk's bark and take 15 of the log run's logs). NOT GREEN YET: its four runs (below).
