@@ -417,3 +417,11 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart's fluted stone at the frame's left, take 41, and the trunk's bark and moss, take 42 (Dec 6, 2026, 8:29 PM MT)
 
 - The lead's note n3047, lines 4 and 5. Take 41 (seen beside S12: the fluted end stones of the chamber wall's run 15 parted into courses by wide dark bands, where S12's flutes run through thin joints): a fluted end stone's bed joints keep 0.3 of the joint drawn for it and its chips are smaller (0.04 m), so that the flutes run on from course to course. Take 42 (MEASURED from the trunk's file: the moss mask stood over 0.5 on 89 percent of its points in the first metre over the floor, 69 in the second, 43 in the third: the smooth green column was the mask): the moss lies in patches from the flare's top on, with bark between, and the bark's furrows and plates are cut deeper (0.12 and 0.075 of the radius; 0.085 and 0.055), as S12's grey furrowed trunk has them. On `agent/scenes-far-bake` at `6dda948c`; run as above. 3 files of the full set and 2 of the smaller set change (the smaller set keeps the bytes of `giant-tree-of-the-heart-root-flare.glb`); the others come out the same bytes.
+
+## The heart, take 43 (Dec 7, 2026, 12:58 AM MT)
+
+- the stepping slabs in front of the altar are laid as a few large slabs with wide, uneven joints, broken corners and chipped edges, where a ruled patch of small flat squares lay On `agent/scenes-far-bake` at `927ec22d`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The heart, take 44 (Dec 7, 2026, 1:29 AM MT)
+
+- the tree's roots: buttress roots stand off the trunk's foot on both sides, starting 1.5 to 2.6 m up and flaring concave to the ground (a root kind may lean out: leanOutM, leanPower); the fallen block is smaller, lies lower and further left, so that the altar shows beside it On `agent/scenes-far-bake` at `09f775f1`; run as above. 3 files of each set change; the others come out the same bytes.

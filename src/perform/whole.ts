@@ -3,7 +3,7 @@
 // as optional; each act is played by the head, the feet and the hands, and counts only when the walk's own state
 // says it is done. Where the performer cannot yet play an act, the take ends there and says so: nothing is skipped.
 import type { HandName, Shape, Vec3 } from '../walk/contract.ts';
-import { movingOf, slotOf } from '../walk/state.ts';
+import { floorAt, movingOf, slotOf } from '../walk/state.ts';
 import { facing, gapTo, headingOf, inside, turned, turnedBy } from '../walk/geometry.ts';
 import { actsFrom, HAND_VERBS, startWalk, step } from '../walk/step.ts';
 import type { ActRow, Input, Walker } from '../walk/types.ts';
@@ -20,10 +20,11 @@ import { bodyShapes } from '../creatures/reach.ts';
 import { ALLIGATOR, alligatorNumbers, noseOf, piecesOf, shows, type Animal, type AlligatorNumbers, type AlligatorSlot } from '../creatures/alligator/rig.ts';
 import { handsRead } from '../creatures/hands.ts';
 import { SPIDER, spiderNumbers, spiderPose, standing, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
-import { glide } from './motion.ts';
+import { glide, wrap } from './motion.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
-import { apart, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
+import { apart, clearOf, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
+import { buildOf } from './numbers.ts';
 import type { PassRow } from './numbers.ts';
 import { STRIKE, carvedHeads, spiderEyes, viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
@@ -54,7 +55,7 @@ export function routeActs(p: Performer): Input[] {
  * hang dead on the axis and the round door stands at its last gap: there the way goes along the wall on the gap's
  * side, the logged line of the way in turned round, and through the middle of the gap.
  */
-function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; views: (View | null)[] } {
+function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; views: (View | null)[]; passes: (Pass | null)[] } {
   const sources = p.world.sources;
   const out: Vec3[] = [];
   // Beside each point of the way, the seconds the layout has the walker stop at it (`stop_s`), 0 where it has none.
@@ -64,16 +65,24 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
   const firsts: (Vec3 | null)[] = [];
   // And the height the camera of that picture stood at (`firstEyeOf`), null where the stop has no such first look.
   const firstEyes: (number | null)[] = [];
-  // And where the picture of the next area looks, at the stop of this area it was taken nearest to (`aheadSightOf`), null else.
+  // And where the picture of the next area looks, at the stop of this area it was taken nearest to (`aheadSightOf`), or where the area's own picture looks, at the stop it was taken nearest to (`ownSightOf`); null else.
   const aheads: (Vec3 | null)[] = [];
+  // And the place that picture was taken from (`aheadFromOf`), null where `aheads` is.
+  const aheadFroms: (Vec3 | null)[] = [];
+  // Whether the look of `aheads` is where the area's OWN picture looks (`ownSightOf`): made when he goes on from the stop (`standOut`).
+  const owns: boolean[] = [];
+  // Whether the look of `aheads` is where the picture of the next place looks from over a place his eyes do not come up to (`overSightOf`): made last at the stop, before he goes on.
+  const lates: boolean[] = [];
   // And where the picture of its area looks from it, null where the picture was not taken from it (`viewFrom`).
   const views: (View | null)[] = [];
+  // And where the way from it to the next point passes the place the picture of its area was taken from (`passOf`), null else.
+  const passes: (Pass | null)[] = [];
   const through: Vec3[] = [];
   const areas = p.world.table.areas;
   areas.forEach((area, k) => {
     const found = sources.layout.areas.find((a) => a.unit === area.unit);
     const path: Vec3[] = (found?.path ?? []).map((point) => [point.p[0], point.p[1], point.p[2]]);
-    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); firsts.push(...(found?.path ?? []).map((point) => firstSightOf(found, point))); firstEyes.push(...(found?.path ?? []).map((point) => firstEyeOf(found, point))); { const after = areas[k + 1] === undefined ? undefined : sources.layout.areas.find((a) => a.unit === areas[k + 1].unit); aheads.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point))); } views.push(...(found?.path ?? []).map((point) => viewFrom(found, point, area.unit, p.n.passWithinM))); return; }
+    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); firsts.push(...(found?.path ?? []).map((point) => firstSightOf(found, point))); firstEyes.push(...(found?.path ?? []).map((point) => firstEyeOf(found, point))); { const after = areas[k + 1] === undefined ? undefined : sources.layout.areas.find((a) => a.unit === areas[k + 1].unit); aheads.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point) ?? overSightOf(p, found, after, point) ?? ownSightOf(p, found, point))); lates.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point) === null && overSightOf(p, found, after, point) !== null)); aheadFroms.push(...(found?.path ?? []).map((point) => aheadFromOf(found, after, point))); owns.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point) === null && overSightOf(p, found, after, point) === null && ownSightOf(p, found, point) !== null)); } views.push(...(found?.path ?? []).map((point) => viewFrom(found, point, area.unit, p.n.passWithinM))); passes.push(...(found?.path ?? []).map((point) => passOf(p, found, point) ?? comeDownOf(p, found, point))); return; }
     const run = logRunOf(sources);
     const gap = gapPoint(sources, 0);
     const side = Math.sign(gap[0]) || 1;
@@ -97,8 +106,12 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
   while (firsts.length < out.length) firsts.push(null);
   while (firstEyes.length < out.length) firstEyes.push(null);
   while (aheads.length < out.length) aheads.push(null);
+  while (aheadFroms.length < out.length) aheadFroms.push(null);
+  while (owns.length < out.length) owns.push(false);
+  while (lates.length < out.length) lates.push(false);
   while (views.length < out.length) views.push(null);
-  return { points: out, gap: through, stops, sights, firsts, firstEyes, aheads, views };
+  while (passes.length < out.length) passes.push(null);
+  return { points: out, gap: through, stops, sights, firsts, firstEyes, aheads, aheadFroms, owns, lates, views, passes };
 }
 
 /**
@@ -167,6 +180,107 @@ function aheadSightOf(area: unknown, next: unknown, point: unknown): Vec3 | null
   const far = (other: { p: number[] }): number => Math.hypot(other.p[0] - from[0], other.p[2] - from[2]);
   const nearest = stops.reduce((a, b) => (far(b) < far(a) ? b : a));
   return nearest === point ? [to[0], to[1], to[2]] : null;
+}
+
+/** The place the picture of the next area was taken from, at the stop that has its look (`aheadSightOf`): the first camera of the next area (world/layout.json, `cameras`). Null where the stop has no such look. */
+function aheadFromOf(area: unknown, next: unknown, point: unknown): Vec3 | null {
+  if (aheadSightOf(area, next, point) === null) return null;
+  const camera = ((next as { cameras?: { p?: number[]; look_at?: number[] }[] } | undefined)?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
+  const from = camera?.p;
+  return from === undefined ? null : [from[0], from[1], from[2]];
+}
+
+/**
+ * Where the picture of the NEXT area of the way was taken inside that area, over a place his eyes do not come up
+ * to (world/layout.json: the first camera of the next area stands within that area's own bounds, seen from above,
+ * and higher than his standing eyes, walk.eyeHeightM, are at the nearest place of that area's own way: he wades
+ * under it), the last stop of this area's way has that picture's look where it stands behind that camera on its
+ * line of sight, no further from the line over the ground than a step (walk.stepLengthM), and his standing eyes
+ * are there less than half as far from the camera's height as they are on the next area's way. What he looks at
+ * is what the camera looks at (`look_at`), moved as far as his standing eyes at the stop lie from the camera: the
+ * camera's own line of sight, laid through his eyes. He makes it last at the stop, the stop's seconds stood out,
+ * before he goes on (`standOut`): the picture of the crossing was taken 2.4 m over the water he wades through, and
+ * from the broken end of the boardwalk, before he climbs down, his eyes stand 0.2 m under that camera and 3.6 m
+ * behind it (quality first, the lead's notes n3040 of Dec 5, 2026, point 3, and n3045, point 1: "take the worst
+ * fault you can see in your part beside its approved picture, mend it"). Null else.
+ */
+function overSightOf(p: Performer, area: unknown, next: unknown, point: unknown): Vec3 | null {
+  const here = area as { path?: { p: number[]; stop_s?: number }[] } | undefined;
+  const there = next as { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] } | undefined;
+  const camera = (there?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
+  const [min, max] = [there?.bounds?.min, there?.bounds?.max];
+  if (here === undefined || there === undefined || camera === undefined || !Array.isArray(min) || !Array.isArray(max)) return null;
+  const [from, to] = [camera.p as number[], camera.look_at as number[]];
+  if (from[0] < min[0] || from[0] > max[0] || from[2] < min[2] || from[2] > max[2]) return null;
+  const stops = (here.path ?? []).filter((other) => (other.stop_s ?? 0) > 0);
+  if (stops.length === 0 || stops[stops.length - 1] !== point) return null;
+  // The nearest place of the next area's own way to the camera, over the ground, and its height.
+  const way = there.path ?? [];
+  let near: { far: number; y: number } | null = null;
+  for (let k = 0; k + 1 < way.length; k += 1) {
+    const [a, b] = [way[k].p, way[k + 1].p];
+    const long = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2;
+    if (!(long > 0)) continue;
+    const t = Math.min(1, Math.max(0, ((from[0] - a[0]) * (b[0] - a[0]) + (from[2] - a[2]) * (b[2] - a[2])) / long));
+    const far = Math.hypot(a[0] + (b[0] - a[0]) * t - from[0], a[2] + (b[2] - a[2]) * t - from[2]);
+    if (near === null || far < near.far) near = { far, y: a[1] + (b[1] - a[1]) * t };
+  }
+  const walk = p.world.sources.config.walk;
+  if (near === null || !(from[1] > near.y + walk.eyeHeightM)) return null;
+  const stop = (point as { p: number[] }).p;
+  const eyes = stop[1] + walk.eyeHeightM;
+  if (!(Math.abs(eyes - from[1]) < (from[1] - near.y - walk.eyeHeightM) / 2)) return null;
+  const flat = Math.hypot(to[0] - from[0], to[2] - from[2]);
+  if (!(flat > 0)) return null;
+  const [ux, uz] = [(to[0] - from[0]) / flat, (to[2] - from[2]) / flat];
+  const behind = (from[0] - stop[0]) * ux + (from[2] - stop[2]) * uz;
+  const aside = Math.abs((from[0] - stop[0]) * -uz + (from[2] - stop[2]) * ux);
+  if (!(behind > 0) || aside > walk.stepLengthM) return null;
+  return [to[0] + stop[0] - from[0], to[1] + eyes - from[1], to[2] + stop[2] - from[2]];
+}
+
+/**
+ * Where the picture of an area was taken inside the area itself and looks level or up (world/layout.json: the
+ * area's first camera stands within the area's own bounds, seen from above, and its `look_at` lies no lower than
+ * the camera), the stop of the area's own way that lies nearest that camera has the picture's look too, made as
+ * the look where the picture of a next place looks is made (`lookAhead`), his hands low: as he goes on from that
+ * stop, the work of his hands there done and the way open (`standOut`), he comes to stand on it and looks. No look from a picture's place serves such a picture (`viewFrom` takes a
+ * camera that looks down, at the floor), and at his look on the way the floor fills his frame where the picture
+ * has the vault (quality first, the lead's notes n3040 of Dec 5, 2026, point 3, and n3045, point 1: "take the
+ * worst fault you can see in your part beside its approved picture, mend it"). What he looks at is where that
+ * camera's line of sight ends in its own area: the last point of the line, read at every width of his body from
+ * the camera on, that is clear of every solid of the still world by half a width and lies within the area's
+ * bounds; his eyes stand higher than the camera's, so the middle of his frame lies on the middle of the picture
+ * there. The look is owed only where his look on the way does not hold that end in the middle half of his frame's
+ * height as he stands on the stop. Null else.
+ */
+function ownSightOf(p: Performer, area: unknown, point: unknown): Vec3 | null {
+  const here = area as { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number }[] } | undefined;
+  const camera = (here?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
+  const [min, max] = [here?.bounds?.min, here?.bounds?.max];
+  if (here === undefined || camera === undefined || !Array.isArray(min) || !Array.isArray(max)) return null;
+  const [from, to] = [camera.p as number[], camera.look_at as number[]];
+  if (from[0] < min[0] || from[0] > max[0] || from[2] < min[2] || from[2] > max[2] || to[1] < from[1]) return null;
+  const stops = (here.path ?? []).filter((other) => (other.stop_s ?? 0) > 0);
+  if (stops.length === 0) return null;
+  const far = (other: { p: number[] }): number => Math.hypot(other.p[0] - from[0], other.p[2] - from[2]);
+  if (stops.reduce((a, b) => (far(b) < far(a) ? b : a)) !== point) return null;
+  const span = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+  if (!(span > 0)) return null;
+  const by = p.world.sources.config.walk.bodyWidthM;
+  let end: Vec3 | null = null;
+  for (let d = by; ; d += by) {
+    const q: Vec3 = [from[0] + ((to[0] - from[0]) * d) / span, from[1] + ((to[1] - from[1]) * d) / span, from[2] + ((to[2] - from[2]) * d) / span];
+    if (q.some((x, k) => x < min[k] || x > max[k]) || p.world.ground.solids.some((solid) => clearOf(solid.shape, q) < by / 2)) break;
+    end = q;
+  }
+  if (end === null) return null;
+  // Owed where his look on the way does not hold it: as he stands on the stop, his head toward that end and
+  // performer.build.walkLookDownDeg under the flat, the end lies outside the middle half of his frame's height.
+  const stop = (point as { p: number[] }).p;
+  const up = Math.atan2(end[1] - (stop[1] + p.world.sources.config.walk.eyeHeightM), Math.hypot(end[0] - stop[0], end[2] - stop[2]));
+  if (Math.abs(Math.tan(up + (p.n.walkLookDownDeg * Math.PI) / 180)) <= viewOf(p.world).halfHigh / 2) return null;
+  return end;
 }
 
 /** A look from the place a picture was taken from: what he looks at there, and the unit of the area it stands in. */
@@ -241,6 +355,162 @@ function viewFirst(p: Performer, r: Route): void {
   if (!(lower > 0) && r.low !== null && r.low.until === null) r.low.until = p.state.tick;
 }
 
+/** Where the way passes the place a picture was taken from: where he stands for its look, what he looks at there, and the height the camera stood at. */
+interface Pass { foot: Vec3; to: Vec3; eyeY: number }
+
+/**
+ * Where the picture of an area was taken inside the area itself, looks down, and no point of the area's way lies
+ * at its camera (`viewFrom` has those), but the way passes it: the camera of the area's picture (world/layout.json,
+ * `cameras`) stands within the area's bounds, seen from above; the nearest place of the area's way to it, over the
+ * ground, lies between two points of the way, within one step of the camera (walk.stepLengthM), in the stretch that
+ * begins at `point`; and the camera stood no higher than his standing eyes are there (walk.eyeHeightM), so his
+ * head can come to its height. There he stops as he goes by and looks as that picture looks (`passLook`; quality
+ * first, the lead's notes n3040 of Dec 5, 2026, point 3, and n3045, point 1: "take the worst fault you can see in
+ * your part beside its approved picture, mend it"): the picture of the broken boardwalk was taken 2 m before the
+ * broken end, where the way has no point, and from the stop at the end the planks lie under him and not before him.
+ * What he looks at is where the camera's line of sight, laid over the place he stands on, meets the floor of the
+ * area (`floor_y`): the same line beside the camera's, so that what stands far off lies where the picture has it.
+ * Null else.
+ */
+function passOf(p: Performer, area: unknown, point: unknown): Pass | null {
+  const here = area as { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number }[]; floor_y?: number } | undefined;
+  const camera = (here?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
+  const [min, max] = [here?.bounds?.min, here?.bounds?.max];
+  if (here === undefined || camera === undefined || !Array.isArray(min) || !Array.isArray(max) || typeof here.floor_y !== 'number') return null;
+  const [from, to] = [camera.p as number[], camera.look_at as number[]];
+  if (from[0] < min[0] || from[0] > max[0] || from[2] < min[2] || from[2] > max[2] || !(to[1] < from[1]) || !(from[1] > here.floor_y)) return null;
+  const path = here.path ?? [];
+  if (path.some((other) => Math.hypot(other.p[0] - from[0], other.p[2] - from[2]) <= p.n.passWithinM)) return null;
+  // The nearest place of each stretch of the way to the camera, over the ground; the nearest of them all.
+  let best: { k: number; t: number; far: number } | null = null;
+  for (let k = 0; k + 1 < path.length; k += 1) {
+    const [a, b] = [path[k].p, path[k + 1].p];
+    const long = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2;
+    if (!(long > 0)) continue;
+    const t = Math.min(1, Math.max(0, ((from[0] - a[0]) * (b[0] - a[0]) + (from[2] - a[2]) * (b[2] - a[2])) / long));
+    const far = Math.hypot(a[0] + (b[0] - a[0]) * t - from[0], a[2] + (b[2] - a[2]) * t - from[2]);
+    if (best === null || far < best.far) best = { k, t, far };
+  }
+  const walk = p.world.sources.config.walk;
+  if (best === null || path[best.k] !== point || !(best.t > 0) || !(best.t < 1) || best.far > walk.stepLengthM) return null;
+  const [a, b] = [path[best.k].p, path[best.k + 1].p];
+  const foot: Vec3 = [a[0] + (b[0] - a[0]) * best.t, a[1] + (b[1] - a[1]) * best.t, a[2] + (b[2] - a[2]) * best.t];
+  if (from[1] > foot[1] + walk.eyeHeightM) return null;
+  const k = (from[1] - here.floor_y) / (from[1] - to[1]);
+  return { foot, to: [foot[0] + (to[0] - from[0]) * k, here.floor_y, foot[2] + (to[2] - from[2]) * k], eyeY: from[1] };
+}
+
+/**
+ * Where the picture of an area was taken inside the area itself, looks down, and stands over a place his eyes do
+ * not come up to (world/layout.json: the camera of the area's picture stands within the area's bounds, seen from
+ * above, and higher than his standing eyes, walk.eyeHeightM, are at the nearest place of the area's way), but his
+ * way comes DOWN to it: on the stretch of the way that begins at `point` his standing eyes go from over the
+ * camera's height to under it, and the place of that stretch at which they are nearest that height on the ground
+ * as it lies (the middle of that tread of a stair) lies behind the camera on its line of sight, no further from
+ * the line over the ground than a step (walk.stepLengthM). There he
+ * stops as he comes down and looks as that picture looks (`passLook`), the hand at his right low: what the camera
+ * looks at (`look_at`), moved as far as his standing eyes there lie from the camera, the camera's own line of sight
+ * laid through his eyes. Not in an area one of whose stops sends his look up (there `firstSightOf` has the
+ * picture's look). Quality first (the lead's notes n3040 of Dec 5, 2026, point 3, and n3045, point 1: "take the
+ * worst fault you can see in your part beside its approved picture, mend it"): the picture of the flooded hall was
+ * taken 0.6 m over his eyes where he wades, his one look there held the blade a quarter up the middle of his
+ * frame for a second, and on the stair down into the water his eyes pass the camera's height 2 m behind it.
+ * Null else.
+ */
+function comeDownOf(p: Performer, area: unknown, point: unknown): Pass | null {
+  const here = area as { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number }[] } | undefined;
+  const camera = (here?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
+  const [min, max] = [here?.bounds?.min, here?.bounds?.max];
+  if (here === undefined || camera === undefined || !Array.isArray(min) || !Array.isArray(max)) return null;
+  const [from, to] = [camera.p as number[], camera.look_at as number[]];
+  if (from[0] < min[0] || from[0] > max[0] || from[2] < min[2] || from[2] > max[2] || !(to[1] < from[1])) return null;
+  const path = here.path ?? [];
+  if (path.some((other) => sightOf(area, other) !== null)) return null;
+  const walk = p.world.sources.config.walk;
+  // The nearest place of the area's way to the camera, over the ground, and its height.
+  let near: { far: number; y: number } | null = null;
+  for (let k = 0; k + 1 < path.length; k += 1) {
+    const [a, b] = [path[k].p, path[k + 1].p];
+    const long = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2;
+    if (!(long > 0)) continue;
+    const t = Math.min(1, Math.max(0, ((from[0] - a[0]) * (b[0] - a[0]) + (from[2] - a[2]) * (b[2] - a[2])) / long));
+    const far = Math.hypot(a[0] + (b[0] - a[0]) * t - from[0], a[2] + (b[2] - a[2]) * t - from[2]);
+    if (near === null || far < near.far) near = { far, y: a[1] + (b[1] - a[1]) * t };
+  }
+  if (near === null || !(from[1] > near.y + walk.eyeHeightM)) return null;
+  const k = path.findIndex((other) => other === point);
+  if (k < 0 || k + 1 >= path.length) return null;
+  const [a, b] = [path[k].p, path[k + 1].p];
+  if (!(a[1] + walk.eyeHeightM > from[1]) || !(from[1] > b[1] + walk.eyeHeightM)) return null;
+  // The ground of that stretch as he walks it, a tick's walk apart (walk.walkSpeedMps): the run of it, in one piece,
+  // on which his standing eyes are nearest the camera's height (a stair comes down in treads, the way's line does
+  // not), and the middle of that run.
+  const long = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  const pieces = Math.ceil(long / (walk.walkSpeedMps * p.dt));
+  if (!(pieces > 0)) return null;
+  const at = (i: number): [number, number] => [a[0] + ((b[0] - a[0]) * i) / pieces, a[2] + ((b[2] - a[2]) * i) / pieces];
+  const off = (i: number): number | null => { const y = floorAt(p.world.ground, ...at(i)); return y === null ? null : Math.abs(y + walk.eyeHeightM - from[1]); };
+  let best: { i: number; off: number } | null = null;
+  for (let i = 0; i <= pieces; i += 1) { const o = off(i); if (o !== null && (best === null || o < best.off)) best = { i, off: o }; }
+  if (best === null) return null;
+  let last = best.i;
+  while (last < pieces && off(last + 1) === best.off) last += 1;
+  const [x, z] = at((best.i + last) / 2);
+  const y = floorAt(p.world.ground, x, z);
+  if (y === null) return null;
+  const foot: Vec3 = [x, y, z];
+  const flat = Math.hypot(to[0] - from[0], to[2] - from[2]);
+  if (!(flat > 0)) return null;
+  const [ux, uz] = [(to[0] - from[0]) / flat, (to[2] - from[2]) / flat];
+  const behind = (from[0] - foot[0]) * ux + (from[2] - foot[2]) * uz;
+  const aside = Math.abs((from[0] - foot[0]) * -uz + (from[2] - foot[2]) * ux);
+  if (!(behind > 0) || aside > walk.stepLengthM) return null;
+  return { foot, to: [to[0] + foot[0] - from[0], to[1] + foot[1] + walk.eyeHeightM - from[1], to[2] + foot[2] - from[2]], eyeY: from[1] };
+}
+
+/**
+ * The look as the way passes the place the picture of the area was taken from (`passOf`): as a going takes him
+ * along the stretch of the way that passes it, he walks to that place of the way, his head going down to the height the camera stood
+ * at (as at a look from a picture's place, `viewFirst`; as far as engine.desktopLoweredHeadM lets a head go) and
+ * the hand at his right going low as he comes (the lead's note n3030, point 3), stops, and looks as the picture
+ * looks for a longest look (performer.build.lookSeconds) once his head has come to it; then he stands up and goes
+ * on. Once. Not while a creature is after him, not aboard, not while both hands carry one thing (the same note,
+ * point 1), and not where the place lies behind him. True where the state of the table changed as he came.
+ */
+function passLook(p: Performer, r: Route, target: number, run: boolean, changed: () => boolean): boolean {
+  // The first stretch of the way he is about to walk, from the point he stands by to the one the going ends at, that passes such a place.
+  let s = Math.max(0, r.next - 1);
+  while (s < target && (r.passes[s] ?? null) === null) s += 1;
+  const pass = s < target ? (r.passes[s] ?? null) : null;
+  const on = r.points[s + 1];
+  if (pass === null || on === undefined || r.passed[s] || afterHim(p) !== null || aboard(p) !== null) return false;
+  if (HANDS in p.state.slots && p.world.table.tools.some((tool) => tool.hands > 1 && holders(p, tool.id).length > 0)) return false;
+  if ((pass.foot[0] - p.feet[0]) * (on[0] - pass.foot[0]) + (pass.foot[2] - p.feet[2]) * (on[2] - pass.foot[2]) <= 0) return false;
+  r.passed[s] = true;
+  const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number } };
+  const lower = Math.min(Math.max(0, pass.foot[1] + cfg.walk.eyeHeightM - pass.eyeY), cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM);
+  const base = r.roofBase;
+  const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+  if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+  const up = (): void => { r.roofBase = base; p.duckM = Math.max(base, r.roof); if (r.low !== null && r.low.until === null) r.low.until = p.state.tick; };
+  p.gaze = null;
+  if (p.flatTo(pass.foot) > p.n.passWithinM) {
+    p.walk([...r.points.slice(r.next, s + 1), pass.foot], { stop: true, run });
+    r.next = Math.max(r.next, s + 1);
+    p.until(() => changed() || !p.walking || p.flatTo(pass.foot) <= byM(p), p.n.wayOnSeconds);
+    if (!changed()) { p.duckM = Math.max(p.duckM, lower); r.roofBase = Math.max(r.roofBase, lower); p.until(() => changed() || !p.walking, p.n.comeSeconds); }
+  }
+  if (changed()) { up(); return true; }
+  p.duckM = Math.max(p.duckM, lower);
+  r.roofBase = Math.max(r.roofBase, lower);
+  halt(p);
+  p.gaze = pass.to;
+  p.wait(lowLeft(p, r) + p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
+  p.gaze = null;
+  up();
+  return changed();
+}
+
 /** The seconds the hand that is asked down (`Route.low`) still needs to come to its low rest; 0 where none is asked down. */
 function lowLeft(p: Performer, r: Route): number {
   if (r.low === null || r.low.until !== null) return 0;
@@ -253,7 +523,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -500,6 +770,144 @@ function hangTo(p: Performer, hand: HandName): Vec3 {
 }
 
 /**
+ * With his head under the water (world/layout.json, the stop at the kerb of the flooded hall: "Head under: look
+ * into the pool, find the ring on the sunken head among fish and sunken statues") the hand at his right rests low
+ * and what it carries hangs (`lowTick`, `hangTo`): from the tick his head is asked under the surface of the water
+ * he stands in until his eyes are over it again. His look there stands where the picture of the pool looks, and
+ * with his head lowered his hands stand a forearm under his eyes: the blade stood upright through his frame, up to
+ * its middle, for as long as he was under (quality first, the lead's notes n3040 of Dec 5, 2026, point 3, and
+ * n3045, point 1; n3030, point 3: at a look that stands for an approved picture's view hands and what they carry
+ * rest low). Another step's word that the hand may come up does not raise it while his head is under.
+ */
+function underTick(p: Performer, r: Route): void {
+  const surface = p.surfaceAt(p.feet[0], p.feet[2]);
+  const eye = (p.world.sources.config as unknown as { walk: { eyeHeightM: number } }).walk.eyeHeightM;
+  const under = surface !== null && (p.feet[1] + eye - p.duckM < surface || p.state.walker.head.p[1] < surface);
+  if (!under) {
+    if (r.low !== null && r.low.wet === true) { r.low.wet = false; if (r.low.until === null) r.low.until = p.state.tick; }
+    return;
+  }
+  const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+  if (r.low === null) { if (right !== undefined) r.low = { hand: right, from: p.state.tick, until: null, wet: true }; return; }
+  // A hand on its way up from another look comes up first and is asked down anew (no leap of the hand).
+  if (r.low.wet !== true && r.low.until !== null) return;
+  r.low.wet = true;
+  r.low.until = null;
+}
+
+/**
+ * The look back on his way out (references/approved, the picture of the escape inside; quality first, the lead's
+ * notes n3040 of Dec 5, 2026, point 3, and n3045, point 1: "take the worst fault you can see in your part beside
+ * its approved picture, mend it"). That picture was taken on his way through the hall as it comes down, looking
+ * back into it, against the way he flees: he went by its place with his eyes on the way out and the picture's
+ * view never stood in his frame. Now, where the way of the unit he is in passes the place a picture of that unit
+ * was taken from (world/layout.json, the unit's cameras: no further aside of his way than a step,
+ * walk.stepLengthM) and that picture looks back along his way (within the head's own turn,
+ * performer.build.headMaxYawDeg, of straight back), he turns as he comes to it and goes on backward
+ * (`WalkAsk.back`), without slowing and without standing (the lead's note n3030, point 1; what catches a walker
+ * who stops there is the water), his look along the picture's own line of sight laid through his eyes, for the
+ * shortest look (performer.build.lookSeconds) with the place in the middle of it; then he turns to his way again.
+ * The hand at his right rests low for it (the same note, point 3). Once in a unit. Not aboard, not while a creature is
+ * after him, not while both hands carry one thing, and not where another look holds his head. And only where the
+ * unit's way never goes by that place along the picture's line: where it does (a room he walks into and out of
+ * again), the picture has its look on the way in.
+ */
+interface BackLook { phase: 'wait' | 'to' | 'from' | 'done'; was: [number, number] | null; from: number; seen: number; unit: string; low: boolean }
+const BACK_SHOTS = new WeakMap<object, Map<string, { p: Vec3; line: Vec3 }[]>>();
+/**
+ * The pictures of a unit that are owed a look back (`backLookTick`): where each was taken from, and its line of sight
+ * from there to what it looks at. Owed: the unit's way (world/layout.json, the path of its areas) goes by the place no
+ * further aside than a step, against the picture's line, and never along it.
+ */
+export function backShotsOf(world: Performer['world'], unit: string): { p: Vec3; line: Vec3 }[] {
+  const layout = world.sources.layout as unknown as { areas: { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] }[] };
+  const step = world.sources.config.walk.stepLengthM;
+  let kept = BACK_SHOTS.get(layout);
+  if (kept === undefined) { kept = new Map(); BACK_SHOTS.set(layout, kept); }
+  let shots = kept.get(unit);
+  if (shots === undefined) {
+    const areas = layout.areas.filter((area) => area.unit === unit);
+    // The stretches of the unit's way that go by the place, no further aside than a step: one that goes along the
+    // picture's line (not against it), and one that goes against it, the picture looking back within the head's
+    // own turn of straight back.
+    const back = buildOf(world).headMaxYawDeg;
+    const goesBy = (at: Vec3, line: Vec3, which: 'along' | 'against'): boolean => areas.some((area) => (area.path ?? []).some((point, k, path) => {
+      if (k + 1 >= path.length) return false;
+      const [a, b] = [point.p, path[k + 1].p];
+      const [dx, dz] = [b[0] - a[0], b[b.length - 1] - a[a.length - 1]];
+      const long = dx * dx + dz * dz;
+      if (!(long > 0) || !(Math.hypot(line[0], line[2]) > 0)) return false;
+      const t = Math.min(1, Math.max(0, ((at[0] - a[0]) * dx + (at[2] - a[a.length - 1]) * dz) / long));
+      if (Math.hypot(a[0] + dx * t - at[0], a[a.length - 1] + dz * t - at[2]) > step) return false;
+      return which === 'along' ? dx * line[0] + dz * line[2] > 0 : Math.abs(wrap(headingOf(line[0], line[2]) - headingOf(-dx, -dz))) <= back;
+    }));
+    shots = areas.flatMap((area) => area.cameras ?? [])
+      .filter((camera) => Array.isArray(camera.p) && camera.p.length === 3 && Array.isArray(camera.look_at) && camera.look_at.length === 3)
+      .map((camera) => { const [a, b] = [camera.p as number[], camera.look_at as number[]]; return { p: [a[0], a[1], a[2]] as Vec3, line: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as Vec3 }; })
+      .filter((shot) => goesBy(shot.p, shot.line, 'against') && !goesBy(shot.p, shot.line, 'along'));
+    kept.set(unit, shots);
+  }
+  return shots;
+}
+function backLookTick(p: Performer, r: Route): void {
+  const b = (r.back ??= { phase: 'wait', was: null, from: -1, seen: 0, unit: '', low: false });
+  const feet = p.feet;
+  const was = b.was;
+  b.was = [feet[0], feet[2]];
+  const unit = p.state.walker.table.at.split('.')[0];
+  if (b.phase === 'done' && unit !== b.unit) b.phase = 'wait';
+  if (b.phase === 'done' || was === null) return;
+  const [mx, mz] = [feet[0] - was[0], feet[2] - was[1]];
+  const moved = Math.hypot(mx, mz);
+  const up = (): void => { if (b.low && r.low !== null && r.low.until === null) r.low.until = p.state.tick; b.low = false; };
+  if (b.phase === 'wait') {
+    if (!(moved > 0) || !p.walking || p.gaze !== null) return;
+    const shots = backShotsOf(p.world, unit);
+    if (shots.length === 0 || aboard(p) !== null || afterHim(p) !== null) return;
+    if (HANDS in p.state.slots && p.world.table.tools.some((tool) => tool.hands > 1 && holders(p, tool.id).length > 0)) return;
+    const [ux, uz] = [mx / moved, mz / moved];
+    const walk = p.world.sources.config.walk;
+    const lead = 180 / p.n.bodyTurnMaxDegPerSecond + p.n.headSettleSeconds + p.n.aimEaseSeconds + p.n.lookSeconds[0] / 2;
+    for (const shot of shots) {
+      const flat = Math.hypot(shot.line[0], shot.line[2]);
+      if (!(flat > 0) || Math.abs(wrap(headingOf(shot.line[0], shot.line[2]) - headingOf(-ux, -uz))) > p.n.headMaxYawDeg) continue;
+      const ahead = (shot.p[0] - feet[0]) * ux + (shot.p[2] - feet[2]) * uz;
+      const aside = Math.abs((shot.p[0] - feet[0]) * -uz + (shot.p[2] - feet[2]) * ux);
+      if (aside > walk.stepLengthM || !(ahead > 0) || ahead > (moved / p.dt) * lead) continue;
+      b.phase = 'to';
+      b.from = p.state.tick;
+      b.unit = unit;
+      const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+      if (right !== undefined && r.low === null) { r.low = { hand: right, from: p.state.tick, until: null }; b.low = true; }
+      const line = shot.line;
+      p.gaze = (): Vec3 => { const eye = p.state.walker.head.p; return [eye[0] + line[0], eye[1] + line[1], eye[2] + line[2]]; };
+      p.backward(true);
+      return;
+    }
+    return;
+  }
+  // The look is given up where the table has him elsewhere, a creature is after him, the boat has him, or he no longer goes.
+  if (unit !== b.unit || aboard(p) !== null || afterHim(p) !== null || !p.walking) {
+    if (b.phase === 'to') p.gaze = null;
+    up();
+    p.backward(false);
+    b.phase = 'done';
+    return;
+  }
+  p.backward(true);
+  if (b.phase === 'to') {
+    const gaze = typeof p.gaze === 'function' ? p.gaze() : p.gaze;
+    if (gaze !== null && offLookDeg(p, gaze) <= p.n.idleHeadDeg) b.seen += 1;
+    const lead = 180 / p.n.bodyTurnMaxDegPerSecond + p.n.headSettleSeconds + p.n.aimEaseSeconds;
+    // The look has lasted the shortest look, or the turn to it and twice that look are over (a head the walk holds from it).
+    if (b.seen * p.dt >= p.n.lookSeconds[0] || (p.state.tick - b.from) * p.dt >= lead + 2 * p.n.lookSeconds[0]) { p.gaze = null; up(); b.phase = 'from'; }
+    return;
+  }
+  // He goes on backward until his body has come round to his way again, within half the head's own turn of it.
+  if (moved > 0 && Math.abs(wrap(headingOf(mx, mz) - p.state.walker.rig.yawDeg)) <= p.n.headMaxYawDeg / 2) { p.backward(false); b.phase = 'done'; }
+}
+
+/**
  * The hand at his right goes lower while he reads (the lead's note n2650, point 2: "While he reads, the right hand
  * lower, out of the slab's way"): its rest is lowered by performer.build.readCarryLowerM, a key of its own by the
  * lead's ruling (note n2750, c), set to what stood here before it: twice performer.build.glanceCarryLowerM (once
@@ -508,12 +916,16 @@ function hangTo(p: Performer, hand: HandName): Vec3 {
  * The blade in it hangs down for as long (`hangTo`), turned as fast as a hand settles, so that it keeps pace with the hand's way down.
  */
 function lowTick(p: Performer, r: Route): void {
+  underTick(p, r);
   const low = r.low;
   if (low === null) return;
   const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
   const tick = p.state.tick;
   const share = low.until === null ? glide(Math.min(1, (tick - low.from) / ease)) : Math.min(glide(Math.min(1, (low.until - low.from) / ease)), glide(Math.max(0, 1 - (tick - low.until) / ease)));
-  p.lowered[low.hand] = p.n.readCarryLowerM * share;
+  // With his head under the water his hands hang near the floor already: the rest goes no lower than the blade's
+  // width over his feet (`hangTo` lays the blade there), never under the ground he stands on.
+  const room = low.wet === true ? Math.max(0, p.state.walker.hands[low.hand].p[1] + p.lowered[low.hand] - p.feet[1] - handsBuild(p.world).macheteBladeM[0]) : Infinity;
+  p.lowered[low.hand] = Math.min(p.n.readCarryLowerM * share, room);
   // What the hand carries hangs with it (`hangTo`) for as long as the hand is asked down, so that the blade does
   // not reach up into the frame of a head bent over the slab (the weakest look of this folder beside S11, the
   // lead's note n2810, point 1), and turns as the arm does again as the hand comes up.
@@ -568,6 +980,19 @@ function lookFirst(p: Performer, r: Route, i: number): void {
   if (r.low !== null && r.low.until === null) r.low.until = p.state.tick;
 }
 
+/** Whether no solid of the still world stands between his eyes and a point, read as `clearTo` reads. */
+function clearStill(p: Performer, to: Vec3): boolean {
+  const from = p.state.walker.head.p;
+  const far = apart(from, to);
+  const by = p.world.sources.config.walk.bodyWidthM;
+  for (let d = by; d < far; d += by) {
+    const k = d / far;
+    const q: Vec3 = [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k, from[2] + (to[2] - from[2]) * k];
+    if (p.world.ground.solids.some((solid) => clearOf(solid.shape, q) < by / 2)) return false;
+  }
+  return true;
+}
+
 /** True where no solid thing stands on the line from his eyes to a point: read at every width of his body along it, a solid within half a width of a reading shuts it. */
 function clearTo(p: Performer, to: Vec3): boolean {
   const from = p.state.walker.head.p;
@@ -600,9 +1025,14 @@ function lookAhead(p: Performer, r: Route, i: number): void {
   // Once for a stop, made or not: a stop he comes to with both hands full has no such look later either.
   const due = aheadDue(p, r, i);
   r.aheadSeen[i] = true;
-  if (!due || !clearTo(p, to)) { if (due && (r.firsts[i] === null || r.framed[i]) && r.low !== null && r.low.until === null) r.low.until = p.state.tick; return; }
+  // What the area's own picture looks at lies behind what he is still to cut on his way (roots, webs): things of that
+  // picture itself, so only the still world can shut it.
+  const open = due && (r.owns[i] ? clearStill(p, to) : clearTo(p, to));
+  if (!open) { if (due && (r.firsts[i] === null || r.framed[i]) && r.low !== null && r.low.until === null) r.low.until = p.state.tick; return; }
   const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
   if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+  // Made standing, it is owed no longer on the walk past the place the picture was taken from (`looksOnTheWay`, the look of the kind `picture`).
+  p.owedViews = p.owedViews.filter((view) => view.at !== to);
   p.gaze = to;
   p.wait(lowLeft(p, r) + p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
   p.gaze = null;
@@ -624,17 +1054,31 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   const coming = p.walking && r.goal === at;
   // What the words of the stop name is looked at for the stop's seconds, once, whatever he has stood by it already.
   const sight = r.looked[i] ? null : r.sights[i];
+  // Where the picture of the area itself was taken beside this stop and looks level or up (`ownSightOf`): before he
+  // goes on from it, whatever he has stood by it already, he comes to stand on the stop, the hand at his right
+  // going down as he comes, and looks where that picture looks (`lookAhead`).
+  if (r.owns[i] && aheadDue(p, r, i) && (coming || p.flatTo(at) <= byM(p))) {
+    const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+    if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+    // His eyes leave what the work of his hands held them on: he walks to the stop looking where he goes.
+    p.gaze = null;
+    if (p.flatTo(at) > p.n.passWithinM) { p.walk([at], { stop: true, run }); p.until(() => !p.walking, p.n.comeSeconds); }
+    halt(p);
+    lookAhead(p, r, i);
+  }
+  // The stop's seconds stood out already (by the work of his hands there): the look that is made last at it (`overSightOf`) is still his, before he goes on.
+  if (r.lates[i] && aheadDue(p, r, i) && sight === null && r.stops[i] - stoodBy(p, r, i) <= 0 && p.flatTo(at) <= byM(p)) { halt(p); lookAhead(p, r, i); return; }
   if ((!coming && p.flatTo(at) > byM(p)) || (sight === null && r.stops[i] - stoodBy(p, r, i) <= 0)) return;
   // Where his first look there is the picture's (`firsts`), his hands and what they carry rest low for it (the lead's
   // note n3030, point 3): the hand at his right goes down as he comes to the stop, the blade hanging, and comes up
   // again as his head goes up from the picture's look.
   const framedFirst = sight !== null && r.firsts[i] !== null;
   const rightHand = HAND_NAMES.find((hand) => hand !== p.leftHand);
-  if (((framedFirst && !r.framed[i]) || aheadDue(p, r, i)) && rightHand !== undefined && r.low === null) r.low = { hand: rightHand, from: p.state.tick, until: null };
+  if (((framedFirst && !r.framed[i]) || (aheadDue(p, r, i) && !r.lates[i])) && rightHand !== undefined && r.low === null) r.low = { hand: rightHand, from: p.state.tick, until: null };
   if (p.flatTo(at) > p.n.passWithinM) { p.walk([at], { stop: true, run }); p.until(() => !p.walking, p.n.comeSeconds); }
   halt(p);
   // First, where the picture of the next place was taken beside this stop, the look where that picture looks (`lookAhead`).
-  lookAhead(p, r, i);
+  if (!r.lates[i]) lookAhead(p, r, i);
   // Where the picture of the place has his first look (n2610, point 1), the lantern stays at rest until his look up is
   // done (the lead's note n2650, point 3: the picture has no hand, and its lower left holds what lies there).
   const took = sight !== null && r.firsts[i] !== null ? false : lanternUp(p, r, `stop ${i}`, r.stops[i]);
@@ -683,6 +1127,8 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   }
   p.gaze = null;
   lanternBack(p, r, took);
+  // Last, where the picture of the next place was taken over a place his eyes do not come up to (`overSightOf`): the look as that picture looks, before he goes on.
+  if (r.lates[i]) lookAhead(p, r, i);
 }
 
 /**
@@ -978,6 +1424,8 @@ function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): 
   // A point of the way before the place that has a stop of its own: he comes to it, stops and stands it out, then goes on.
   for (let i = r.next; i < target && !changed(); i += 1) {
     if (!(r.stops[i] > 0) || r.stops[i] - stoodBy(p, r, i) <= 0 || after !== null) continue;
+    // Where his way to that stop passes the place the picture of the area was taken from, he stops there first for that picture's look (`passLook`).
+    if (passLook(p, r, i, run, changed)) return;
     p.walk(r.points.slice(r.next, i + 1), { stop: true, run });
     r.goal = r.points[i];
     r.next = i + 1;
@@ -1000,6 +1448,8 @@ function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): 
     standOut(p, r, i, run);
   }
   if (changed()) return;
+  // Where the way on passes the place the picture of the area was taken from, he stops there for that picture's look (`passLook`).
+  if (after === null && passLook(p, r, target, run, changed)) return;
   p.walk(r.points.slice(r.next, target + 1), { stop: !goesOn, run, ...wary(p, after, r.points[target]) });
   r.goal = r.points[target];
   r.next = target + 1;
@@ -1276,6 +1726,7 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     mine = null;
     aside = null;
     p.paceNow = 1;
+    p.carryHigh = false;
   };
   // The carved heads that stand upright beside the causeway, as world/layout.json has them (the solids of the kind `statue` of the unit the note names, taller than they are wide), each with the unit of its area.
   const heads = carvedHeads(p.world).map((x) => ({ unit: 'causeway', centre: x.centre, size: x.size }));
@@ -1317,6 +1768,8 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     const at = (): Vec3 => { const pose = handsOf(p).things[id]?.pose; return pose ? [pose.p[0], pose.p[1], pose.p[2]] : [p.feet[0], p.feet[1], p.feet[2]]; };
     mine = at;
     p.gaze = at;
+    // For this one look he lifts it before his chest, into his view (performer.build.carryLowerM is taken off his hands until the look ends).
+    p.carryHigh = true;
     aside = null;
     p.paceNow = between(n.wayLookFootingPaceTimes);
     until = tick + ticksOf(between(n.wayLookFootingSeconds));
@@ -1347,6 +1800,51 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
       kept.turn = kind + 1;
     }
   };
+  /**
+   * The look where the picture of the next place looks, where he has not made it standing at the stop it was taken
+   * beside (`lookAhead`: he does not stand for it with one thing in both hands; the lead's note n3030, point 1:
+   * "Nobody stands still holding a heavy stone"): he makes it walking, as he passes the place that picture was taken from, the thing carried low
+   * (performer.build.carryLowerM; the same note, point 3: "hands and what they carry rest low"). Quality first (the
+   * lead's notes n3040, point 3, and n3044: "take the worst place of your own area beside its approved picture and
+   * mend that"): the picture of the gate was taken from the causeway's deck, and from there he had no look at the
+   * temple's front at all, his eyes on the deck before his feet. His eyes go along the picture's own line of sight:
+   * to what its camera looks at until he is by the camera's place, then to the point of that line as far before
+   * him as that lay before the camera. As long as a longest look of a stop (performer.build.lookSeconds), slower
+   * as at any look aside; it begins so that his head has come to it as he is by the place (aimEaseSeconds and
+   * headSettleSeconds before it), and as the look at a carved head he passes it waits for no turn and no gap: it
+   * has its place. Not where the leg he walks is too short for the whole of it, nor through a solid; and it is
+   * owed no longer once he is past the place by more than he walks in such a look.
+   */
+  const picture = (h: [number, number], tick: number): boolean => {
+    if (p.carried() === null) return false;
+    const seconds = n.lookSeconds[1];
+    const reach = walk.walkSpeedMps * seconds;
+    for (let k = 0; k < p.owedViews.length; k += 1) {
+      const { from, at: on } = p.owedViews[k];
+      const d: [number, number] = [from[0] - p.feet[0], from[2] - p.feet[2]];
+      const along = d[0] * h[0] + d[1] * h[1];
+      if (Math.hypot(d[0], d[1]) > reach) { if (along < 0) { p.owedViews.splice(k, 1); k -= 1; } continue; }
+      if (along > walk.walkSpeedMps * (n.aimEaseSeconds + n.headSettleSeconds)) continue;
+      const far = apart(from, on);
+      if (!(far > 0)) continue;
+      const u: Vec3 = [(on[0] - from[0]) / far, (on[1] - from[1]) / far, (on[2] - from[2]) / far];
+      const at = (): Vec3 => {
+        const eyes = p.state.walker.head.p;
+        const t = Math.max(0, (eyes[0] - from[0]) * u[0] + (eyes[1] - from[1]) * u[1] + (eyes[2] - from[2]) * u[2]) + far;
+        return [from[0] + u[0] * t, from[1] + u[1] * t, from[2] + u[2] * t];
+      };
+      if (farTo(to) - standM < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0]) || !clearTo(p, at())) continue;
+      p.owedViews.splice(k, 1);
+      mine = at;
+      p.gaze = at;
+      aside = null;
+      p.paceNow = between(n.wayLookAsidePaceTimes);
+      until = tick + ticksOf(seconds);
+      kept.log.push({ tick, until: -1, kind: 'picture' });
+      return true;
+    }
+    return false;
+  };
   const look = (): void => {
     const feet = p.feet;
     const moved = Math.hypot(feet[0] - was[0], feet[2] - was[2]);
@@ -1373,6 +1871,8 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
       return;
     }
     if (p.gaze !== null || heading === null || !p.walking) return;
+    // First the look he owes to the picture of the next place, as he passes where it was taken (`picture`).
+    if (picture(heading, tick)) return;
     const head = carved(heading);
     if (head !== null && head.untilM <= 0) {
       // As he passes a carved head he looks at it, once in its unit: no shorter than the longest look beside the way, no longer than the longest look of a stop.
@@ -2225,14 +2725,58 @@ function sunken(p: Performer): Vec3[] {
   return things.sort((a, b) => far(b) - far(a)).map((s): Vec3 => [s.centre[0] as number, (s.centre[1] as number) + (s.size[1] as number) / 4, s.centre[2] as number]);
 }
 
-/** The seconds the layout plans for the stop of the way that lies nearest to his feet in the unit he stands in (`stop_s`); 0 where that unit has no stop. */
-function stopSecondsHere(p: Performer): number {
+/**
+ * Where he puts his head under, when the picture of the place was taken under its water (quality first, the lead's
+ * notes n3040 of Dec 5, 2026, point 3, and n3045, point 1: "take the worst fault you can see in your part beside
+ * its approved picture, mend it"; the lead's note of Dec 6, 2026, 10:07 PM MT: "the part that looks furthest from
+ * it first"). Beside the picture of the pool his first look under the water stood a step to the right of the
+ * picture's camera, at the kerb, the ring before his face: the picture has the ring at its right edge and the
+ * fallen heads across its middle. Where world/layout.json has a picture's camera for an area of the unit he
+ * stands in that lies under the surface of the water at its own place, no further over the ground from the point
+ * of the way he would go under at than a step and an arm's reach (walk.stepLengthM, performer.build.armReachM),
+ * on a floor as deep as that point's: the place under that camera, what the picture looks at, and the point of
+ * the way with its place in the way's list. Null else.
+ */
+interface UnderView { place: Vec3; to: Vec3; kerb: Vec3; last: number }
+
+/** The angle between the way his head looks and the way a point lies from his eyes, in degrees. */
+function offLookDeg(p: Performer, at: Vec3): number {
+  const head = p.state.walker.head;
+  const [x, y, z, w] = head.q;
+  const f = [-2 * (x * z + w * y), -2 * (y * z - w * x), -(1 - 2 * (x * x + y * y))];
+  const d = [at[0] - head.p[0], at[1] - head.p[1], at[2] - head.p[2]];
+  const far = Math.hypot(d[0], d[1], d[2]);
+  if (!(far > 0)) return 0;
+  return (Math.acos(Math.max(-1, Math.min(1, (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) / far))) * 180) / Math.PI;
+}
+function underViewOf(p: Performer, kerb: Vec3, last: number): UnderView | null {
+  const unit = p.state.walker.table.at.split('.')[0];
+  const areas = p.world.sources.layout.areas as unknown as { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[] }[];
+  const reach = p.world.sources.config.walk.stepLengthM + p.n.armReachM;
+  const floor = floorAt(p.world.ground, kerb[0], kerb[2]);
+  for (const area of areas) if (area.unit === unit) for (const camera of area.cameras ?? []) {
+    if (!Array.isArray(camera.p) || camera.p.length !== 3 || !Array.isArray(camera.look_at) || camera.look_at.length !== 3) continue;
+    const [x, y, z] = camera.p as [number, number, number];
+    const surface = p.surfaceAt(x, z);
+    if (surface === null || y >= surface) continue;
+    if (Math.hypot(x - kerb[0], z - kerb[2]) > reach) continue;
+    if (floor === null || floorAt(p.world.ground, x, z) !== floor) continue;
+    return { place: [x, floor, z], to: [camera.look_at[0] as number, camera.look_at[1] as number, camera.look_at[2] as number], kerb, last };
+  }
+  return null;
+}
+
+/**
+ * The seconds the layout plans for the stop of the way that lies nearest to his feet in the unit he stands in
+ * (`stop_s`), or nearest to the place given; 0 where that unit has no stop.
+ */
+function stopSecondsHere(p: Performer, at: Vec3 | null = null): number {
   const unit = p.state.walker.table.at.split('.')[0];
   const areas = p.world.sources.layout.areas as unknown as { unit?: string; path?: { p: number[]; stop_s?: number }[] }[];
   let best: { far: number; seconds: number } | null = null;
   for (const a of areas) if (a.unit === unit) for (const point of a.path ?? []) {
     if (!((point.stop_s ?? 0) > 0)) continue;
-    const far = Math.hypot(point.p[0] - p.feet[0], point.p[point.p.length - 1] - p.feet[2]);
+    const far = Math.hypot(point.p[0] - (at ?? p.feet)[0], point.p[point.p.length - 1] - (at ?? p.feet)[2]);
     if (best === null || far < best.far) best = { far, seconds: point.stop_s as number };
   }
   return best?.seconds ?? 0;
@@ -2254,7 +2798,31 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
     // for the look the grip itself gives the thing. The furthest thing first; then the nearest ones, the nearest
     // of all (the ring) last.
     const [least, most] = p.n.lookSeconds;
-    const count = Math.min(looks, sunk.length, Math.max(1, Math.floor((stopSecondsHere(p) - most) / least)));
+    // Where he went under a step from the point at the kerb (`underViewOf`), the stop is that point's.
+    const view = c.r.under ?? null;
+    const count = Math.min(looks, sunk.length, Math.max(1, Math.floor((stopSecondsHere(p, view?.kerb ?? null) - most) / least)));
+    c.r.under = null;
+    if (view !== null && p.flatTo(view.place) <= p.n.passWithinM && count > 2) {
+      // Where he went under at the place the picture of the pool was taken from (`underViewOf`): his first look
+      // is the picture's own, at what it looks at, the shortest look; then he wades the step to the point at the
+      // kerb, his eyes on the furthest sunken thing; and at the kerb the nearest ones, the ring last, as before.
+      // The picture's look and the wade take the place of as many looks as they last, so that he is under no longer.
+      p.gaze = view.to;
+      p.wait(least);
+      p.gaze = sunk[0] as Vec3;
+      const from = p.state.tick;
+      c.r.goal = view.kerb;
+      p.walk([view.kerb], { stop: true, look: false });
+      c.r.next = Math.max(c.r.next, view.last + 1);
+      p.arrive(p.n.comeSeconds);
+      halt(p);
+      const waded = Math.max(1, Math.ceil(((p.state.tick - from) * p.dt) / least));
+      const stood = (from + Math.round((waded * least) / p.dt)) - p.state.tick;
+      if (stood > 0) p.wait(stood * p.dt);
+      const near = sunken(p);
+      for (const at of near.slice(near.length - Math.max(1, count - 1 - waded))) { p.gaze = at; p.wait(least); }
+      return;
+    }
     const seen = count <= 1 ? sunk.slice(-1) : count >= sunk.length ? sunk : [sunk[0] as Vec3, ...sunk.slice(sunk.length - (count - 1))];
     for (const at of seen) { p.gaze = at; p.wait(least); }
     return;
@@ -2332,15 +2900,28 @@ function headAct(c: Ctx, row: ActRow, done: () => boolean): void {
     : reachAt(p.world, { ...p.state, walker: { ...p.state.walker, table: { ...p.state.walker.table, at: row.to } } }).find((x) => x.verb === then.verb && x.thing === then.thing)?.shape;
   let last = Math.min(c.r.next, c.r.points.length - 1);
   if (shape !== undefined) for (let i = c.r.next; i < c.r.points.length; i += 1) if (gapTo(shape, c.r.points[i][0], c.r.points[i][2]) < gapTo(shape, c.r.points[last][0], c.r.points[last][2])) last = i;
-  if (c.r.next < c.r.points.length) {
+  // Where the picture of the place was taken under its water a step from that point, he goes under there, and
+  // the point at the kerb stays before him (`underViewOf`; `stay` wades him to it after the picture's look).
+  const view = c.r.next < c.r.points.length ? underViewOf(p, c.r.points[last] as Vec3, last) : null;
+  c.r.under = view;
+  if (view !== null) {
+    c.r.goal = view.place;
+    p.walk([...c.r.points.slice(c.r.next, last), view.place], { stop: true });
+    c.r.next = last;
+    p.until(() => left() || !p.walking, p.n.comeSeconds);
+  }
+  else if (c.r.next < c.r.points.length) {
     c.r.goal = c.r.points[last];
     p.walk(c.r.points.slice(c.r.next, last + 1), { stop: true });
     c.r.next = last + 1;
     p.until(() => left() || !p.walking, p.n.comeSeconds);
   }
-  if (!left() && p.state.walker.depthM < need) onward(p, c.r, () => p.state.walker.depthM >= need || left(), false, p.n.comeSeconds);
+  if (!left() && p.state.walker.depthM < need) { c.r.under = null; onward(p, c.r, () => p.state.walker.depthM >= need || left(), false, p.n.comeSeconds); }
   if (left()) throw new Missed('the way led out of the state before the water stood deep enough to put the head under');
   halt(p);
+  // He turns to the pool as the picture looks at it before his head goes down, so that his eyes go under looking so.
+  const under = c.r.under ?? null;
+  if (under !== null) { p.gaze = under.to; p.until(() => left() || offLookDeg(p, under.to) <= p.n.idleHeadDeg, p.n.comeSeconds); }
   p.duckM = cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM;
   if (!p.until(done, p.n.headActSeconds)) throw new Missed('he put his head under the water and the table does not have it');
 }
@@ -2516,7 +3097,9 @@ export function wholeRoute(p: Performer): Told {
   const same = (w: Walker): boolean => p.state.walker.table.at === w.at && Object.keys(w.tools).every((t) => p.state.walker.table.tools[t] === w.tools[t]);
   // The table's walker, stepped along the outline beside the real one: after each act the two must stand alike.
   const way = wayPoints(p);
-  const c: Ctx = { p, r: { ...way, framed: way.stops.map(() => false), aheadSeen: way.stops.map(() => false), looked: way.stops.map(() => false), held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null, up: null, upAt: [], light: null, low: null, roof: 0, roofBase: 0, roofSet: 0, roofFeet: null, roofAlong: null }, want: startWalk(table, p.state.seed).walker };
+  const c: Ctx = { p, r: { ...way, framed: way.stops.map(() => false), aheadSeen: way.stops.map(() => false), passed: way.stops.map(() => false), looked: way.stops.map(() => false), held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null, up: null, upAt: [], light: null, low: null, roof: 0, roofBase: 0, roofSet: 0, roofFeet: null, roofAlong: null }, want: startWalk(table, p.state.seed).walker };
+  // The looks where the picture of a next place looks, each owed until he has made it standing at its stop (`lookAhead`).
+  p.owedViews = way.aheads.flatMap((at, k) => { const from = way.aheadFroms[k]; return at === null || from === null ? [] : [{ from, at }]; });
   // The lantern taken from where it rides for a look, and put back: acts of the hands the outline does not name.
   const lightThing = handsBuild(p.world).lightThing;
   c.r.light = {
@@ -2528,7 +3111,7 @@ export function wholeRoute(p: Performer): Told {
     },
     stow: () => extra(c, { verb: STOW, thing: lightThing }),
   };
-  p.each = () => { counts(p, c.r); lanternTick(p, c.r); lowTick(p, c.r); roofTick(p, c.r); };
+  p.each = () => { counts(p, c.r); lanternTick(p, c.r); backLookTick(p, c.r); lowTick(p, c.r); roofTick(p, c.r); };
   let n = 0;
   // A take that begins later begins with what its hands hold held.
   for (const hand of HAND_NAMES) if (typeof handsOf(p).hands[hand].holds === 'string') p.grip(hand, true);

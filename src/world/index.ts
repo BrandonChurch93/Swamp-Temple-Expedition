@@ -386,7 +386,10 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     },
     dressModel(thing: unknown, object: THREE.Object3D): void {
       const file = isRecord(thing) && typeof thing.file === 'string' ? thing.file : null;
-      outside.dressModel(object, sheets && file !== null ? { dress: (material) => sheets.dress(file, material) } : null);
+      // The unit's own row of `surfaces.wearByUnit`, where the look file has one: its names are dressed in the surfaces it gives them.
+      const unit = isRecord(thing) && typeof thing.unit === 'string' ? thing.unit : null;
+      const wear = unit !== null && Object.hasOwn(look.surfaces.wearByUnit, unit) ? look.surfaces.wearByUnit[unit] : null;
+      outside.dressModel(object, sheets && file !== null ? { dress: (material, named) => sheets.dress(file, material, named) } : null, wear);
     },
     settled(): Promise<void> {
       return sheets ? sheets.settled() : Promise.resolve();
