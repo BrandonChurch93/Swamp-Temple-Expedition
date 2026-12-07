@@ -13,8 +13,18 @@
    {"view": "landing.test", "nearerThanM": 50.0}
   ]
  },
+ "peelBranch": {
+  "note": "peel_branch.py beside this file (take 133, written Dec 7, 2026, 9:10 AM MT beside a four, NOT RUN when written; the builder's ask G and the deputy's note n3062 of 8:58 AM MT: 'Ask G: as you recommend'): beside S02 the length that lies over the planks at the deck's end is pale, dry and peeled; ours is mossed and wet. LOOK shows it mossy: a half step. Where the bark's skin looks up (the normal's y over upFrom; fading to none at downTo) its moss mask is taken times mossTimes, its wet mask times wetTimes, and its third mask (how open the place is) raised to openLeast at the least. No point moves. Working numbers, set by eye beside S02 and LOOK.",
+  "file": "fallen-branch-across-the-planks.glb",
+  "material": "swamp-trunk-bark",
+  "mossTimes": 0.3,
+  "wetTimes": 0.3,
+  "openLeast": 0.9,
+  "upFrom": 0.2,
+  "downTo": -0.5
+ },
  "postFungi": {
-  "note": "post_fungi.py beside this file (take 132, written Dec 7, 2026, 9:02 AM MT beside a four, NOT RUN when written; the deputy's note n3057 of Dec 7, 2026, 7:33 AM MT: '`S02`'s is a whole deck end with a root lying over it, a gap, shelf fungi on the post'). The layout's plank on end at the break stands where the picture has its post (MEASURED by code for the report of 8:08 AM MT), and no shelf grew there. file: the unit's file of shelves; on: the laid file of the layout's solid `solid`; view: the view of the config whose camera decides which face of the thing bears the shelves (the face turned toward it). count shelves, each acrossM wide (the picture's read about a hand wide: a working number, by eye; the trunks' are 0.16 to 0.38), at overFootM over the thing's foot, one after another upward; intoM: how far a shelf's root stands inside the wood; rootShare: the share of a shelf's width at whose two ends the wood must be found too; flatM: how far the wood may stand back or forth between those three places; leastStepM: two shelves nearer in height than this do not overlap along the face; draw: a number that names the draw (another number, other places); tries: draws for a place before the run stops. Dressing: no solid, no state, no cut, no stop of the body. Working numbers of the bake, set by eye beside S02.",
+  "note": "post_fungi.py beside this file (take 132, written Dec 7, 2026, between the clock reads 08:57:29 and 08:59:05 AM MT beside a four, NOT RUN when written (the commit e175bd83 said '9:02 AM MT' here, a time ahead of the clock when it was written: put right); the deputy's note n3057 of Dec 7, 2026, 7:33 AM MT: '`S02`'s is a whole deck end with a root lying over it, a gap, shelf fungi on the post'). The layout's plank on end at the break stands where the picture has its post (MEASURED by code for the report of 8:08 AM MT), and no shelf grew there. file: the unit's file of shelves; on: the laid file of the layout's solid `solid`; view: the view of the config whose camera decides which face of the thing bears the shelves (the face turned toward it). count shelves, each acrossM wide (the picture's read about a hand wide: a working number, by eye; the trunks' are 0.16 to 0.38), at overFootM over the thing's foot, one after another upward; intoM: how far a shelf's root stands inside the wood; rootShare: the share of a shelf's width at whose two ends the wood must be found too; flatM: how far the wood may stand back or forth between those three places; leastStepM: two shelves nearer in height than this do not overlap along the face; draw: a number that names the draw (another number, other places); tries: draws for a place before the run stops. Dressing: no solid, no state, no cut, no stop of the body. Working numbers of the bake, set by eye beside S02.",
   "file": "bracket-fungus.glb",
   "material": "bracket-fungus",
   "on": "loose-plank-standing-on-end-at-the-break.glb",
