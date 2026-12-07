@@ -1,0 +1,71 @@
+Take 123 of the boardwalk's bake: the foot of the landing's seven trunks, a bell as the landing's picture has it
+Written Dec 6, 2026, 11:07 PM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture;
+the lead's mail of 10:07 PM MT, Dec 6: the part furthest from its picture first (the landing).
+Nothing here is called finished: his eye judges.
+
+WHY
+In the frame of landing.test (the layout's camera of the landing's picture S01) on my head 9480a246, beside S01, unmarked,
+at the film tier (1360x765): our great trunk left of the boardwalk and the trunk right of it stand as almost straight
+columns, as wide at the frame's top as near the water. S01's great trunk is bell-footed: a narrow bole above, widening
+fast to a wide fluted foot at the water. The layout's own note on each of the seven trunks says: "Width is at the water
+line; the trunk narrows to about 0.4 of it above the buttress."
+
+MEASURED (by code; no picture opened or marked)
+- The bake's numbers of a trunk (shapes.json, trunk): the buttress is 5.5 to 7.0 m high (buttressHeightM), the flare runs
+  over 1.5 of that height (flareOverButtress) and falls almost evenly (flareBow 0.85). Their note says they were set so for
+  LOOK ("boles that hardly narrow in frame"): the boardwalk's own picture.
+- S01's camera stands 10 m from the great trunk and its frame holds that trunk from the water to about 3.6 m over it
+  (the camera at y 0.488, the water at -1.2, a frame 39.72 degrees high, looking 9 degrees down; by hand, STATED).
+  So the whole of what the frame shows lay inside the lower half of an even 8 to 10 m flare: a column.
+- The great trunk's bark as laid before, by height over the water (scratch/trunk_girth.py of my machine: the points of
+  the bark in bands of 0.4 m, their mean distance in plan from the solid's middle line; the solid is 3.0 m wide):
+  0 m 1.26; 1 m 1.03; 2 m 0.98; 3 m 0.94; 4 m 0.89; 6 m 0.76; 9 m 0.60.
+
+WHAT
+No line of the bake's code changes. shapes.json, trunksOfOtherUnitsBuild.byName (the keys of one trunk alone, read only
+while that trunk of another unit is made): the landing's seven trunks by the names world/layout.json gives them, each
+with buttressHeightM [2.4, 3.0], flareOverButtress 1.25, flareBow 1.7: a buttress 2.4 to 3.0 m high whose flare ends
+3.0 to 3.75 m over the water and falls fast near the foot. The trunk's draws are the same in number and order, so its
+flutes, roots, lean, limbs, moss, lianas, fungi and knees are drawn from the same numbers as before; what lies on the
+skin (lianas, fungi) lies on the new skin. The boardwalk's and the crossing's trunks keep every byte. Nothing of
+world/layout.json moves: each trunk is as wide at the water line as its solid, as before.
+
+RUN (10:58 PM MT, with the config and the layout of my tree at 9480a246)
+- The bake: 0. Of its files only the landing's seven trunk files differ from a bake before the take (the others that
+  differ from the laid ones are those that later steps changed on the laid files: the canopy, the crossing's trunks'
+  moss, the curtain's cut file, the tables).
+- Then take 121's step on the seven (thicken_moss.py, its code and numbers unchanged): 129 tresses thickened on
+  landing-trunk-far-right.glb, 83 on landing-trunk-left.glb (8 left as they are), 1 on landing-trunk-right-near.glb, none
+  on the other four: the same counts as at take 121.
+- The great trunk's bark now, by the same measure: 0 m 1.25; 0.5 m 0.96; 1 m 0.85; 1.5 m 0.75; 2 m 0.68; 2.5 m 0.63;
+  3 m 0.60; 4 m 0.58; 9 m 0.56. Its greatest reach at the water is 2.14 m as before (a root).
+
+LAID
+The seven files on agent/scenes-near-logrun, each in the place of the file of the same name, with the triangles and bytes
+of its row of public/models/boardwalk/landing.models.json (triangles, bytes; before -> now):
+- landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb: 17,790, 1,156,436 -> 15,390, 1,005,948
+- landing-trunk-far-left.glb: 21,358, 1,444,600 -> 19,118, 1,304,152
+- landing-trunk-far-right.glb: 23,112, 1,565,280 -> 21,032, 1,434,860
+- landing-trunk-left-far.glb: 20,578, 1,365,328 -> 18,498, 1,234,908
+- landing-trunk-left.glb: 23,532, 1,576,568 -> 21,452, 1,446,152
+- landing-trunk-right-near.glb: 24,726, 1,660,716 -> 22,486, 1,520,264
+- landing-trunk-right-of-the-boardwalk.glb: 18,520, 1,195,496 -> 16,280, 1,055,040
+(Fewer triangles: the rings stand closest inside the buttress, which is lower now.)
+
+SEEN (frames with the files laid, the film tier, 1360x765, unmarked; 11:06 PM MT)
+- landing.test, the frame before beside the new one: the two trunks beside the walk and the far ones now widen to a foot
+  at the water and are narrow boles above it; more fog and far trunks show between them. The boards, the posts and the
+  moss of take 121 are as before. MEASURED on the two frames: 0.2087 of the frame differs by more than 8 of 255.
+- boardwalk.look: MEASURED on the frames before and after: no pixel differs at all.
+- landing.test beside S01: the great trunk's outline is now near the picture's: about as wide at the water, about as
+  narrow at the frame's top. Kept. Still differs, plainly: S01's trunk is grey-brown with deep, wide flutes and green moss
+  and pale lichen on its lower flank; ours is a saturated orange-red-brown with fine straight ridges and shallow flutes,
+  and wears flat pale grey-white patches and tan shelves of fungus that read as stuck on. S01's posts are slim, lean and
+  are grey with moss; ours are thick, upright and dark. S01 is warm gold, with the low sun behind many thin trunks; ours
+  is cold and grey. S01 has the boat's bow, its rope and the lit lantern at the frame's foot; ours has none of them in the
+  frame (ask s).
+
+UNKNOWN
+How the seven feet read from the walker's other places on the landing (he walks past the great trunk on the boardwalk): the
+frame judges one camera. Whether deeper flutes (valley) would bring the foot nearer: not tried in this take. Out again by
+one commit on each branch.
