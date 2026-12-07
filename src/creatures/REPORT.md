@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:59 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:09 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:09 PM MT, Dec 7: slip 233; the second trial seen beside S08, the third is being drawn (the four have not run on this commit)
+
+- Slip 233: after a cut of my memory (about 12:05 PM MT) one poll of the running still came before the reread of my brief. Nothing else came before it: no picture, no edit, no push, no mail, no run. The reread was then done whole, beside the still.
+- The second scratch trial of the spider's bend, seen beside `S08`, unmarked, from the scratch camera set back (SEEN by me): the two raised forelegs now slant with a knee and a hooked tip; the standing legs show as arches; the inner raised pair is not read (it merges with the forelegs' thighs and the dark body); the hind body hangs as a round ball low at the middle. It reads nearer `S08` than the trial before it. What still reads wrong: the inner pair; the standing feet stand narrower than `S08`'s; the legs are far thicker against the body than `S08`'s.
+- A third trial (the inner pair's knee carried straight up, to show as arches above the head) has been drawing since 12:03 PM MT, alone on the machine. Nothing of the trials is laid or pushed; they stand uncommitted in a scratch tree.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 11:59 AM MT, Dec 7: the second scratch trial's still is being drawn (the four have not run on this commit)
 
 - Nothing new is laid. The still of the second scratch trial of the spider's bend (the inner raised pair as an arch beside the head) has been drawing since 11:42 AM MT, alone on the machine. Before it the free space stood at 1,779 MB, under 2 GB: I cleared one build of the page that a test writes and makes again (317 MB under `out/work/`), free then 2,096 MB (MEASURED).
