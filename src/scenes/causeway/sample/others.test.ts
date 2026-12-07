@@ -175,19 +175,24 @@ describe('the other heads of the causeway: the head left bare', () => {
     expect(each.length).toBe(order.length);
     const bareOf = (name: string): boolean => each[order.indexOf(name)] > 0;
     // the lists as every other head was drawn from them: the data's lists with what `variantRootLists` keeps laid back (the sample head's own lists have moved on since take 23)
-    const asDrawn = (list: string): unknown[] => {
+    const keptOf: Record<string, number> = 'variantRootCount' in data.numbers ? numberOf<Record<string, number>>('variantRootCount') : {};
+    const asDrawn = (list: string, whole = false): unknown[] => {
       const rows = [...numberOf<unknown[]>(list)];
       for (const [at, row] of Object.entries(numberOf<Record<string, Record<string, unknown>>>('variantRootLists')[list] ?? {})) rows[Number(at)] = row;
-      return rows;
+      // and cut to the count every other head draws from: what the sample head has gained at a list's end since is not theirs (`variantRootCount`, take 38)
+      return whole ? rows : rows.slice(0, keptOf[list] ?? rows.length);
     };
-    const counts = { roots: asDrawn('roots').filter((row) => row !== null).length, rootsNotHeldOff: asDrawn('rootsNotHeldOff').filter((row) => row !== null).length };
-    const faultsOf = (table = others): string[] => bareFaults(table, bareOf, data.materials.stone, counts);
+    const countsOf = (whole = false): Record<'roots' | 'rootsNotHeldOff', number> => ({ roots: asDrawn('roots', whole).filter((row) => row !== null).length, rootsNotHeldOff: asDrawn('rootsNotHeldOff', whole).filter((row) => row !== null).length });
+    const counts = countsOf();
+    const faultsOf = (table = others, by = counts): string[] => bareFaults(table, bareOf, data.materials.stone, by);
     const bare = names.filter(bareOf);
     const rooted = names.filter((name) => !bareOf(name));
     expect(bare.length).toBeGreaterThan(0);
     expect(rooted.length).toBeGreaterThan(0);
     expect(counts.roots).toBeGreaterThan(0);
     expect(faultsOf()).toEqual([]);
+    // a broken copy of the count: held against the sample head's whole lists, where those have gained entries that no other head draws, a bare head's record falls short
+    if (Object.entries(keptOf).some(([list, kept]) => numberOf<unknown[]>(list).length > kept)) expect(has(faultsOf(others, countsOf(true)), /has every root taken out/)).toBe(true);
     let c = fresh();
     delete c[bare[0]].tiers[TIERS[0]].variant!.bare;
     expect(has(faultsOf(c), /its record does not say so/)).toBe(true);

@@ -187,8 +187,11 @@ describe('a room that stands open to the sky', () => {
     const lying = rowAcross.map((c, i) => c - beam.along[i] * part);
     for (let i = 0; i < 3; i += 1) expect(split.across[i]).toBeCloseTo(lying[i] / Math.hypot(...lying), 12);
     expect([split.everyM, split.passM, split.softM, split.wanderM, split.wanderEveryM]).toEqual([row.everyM, row.passM, row.softM, row.wanderM, row.wanderEveryM]);
-    // Several rays stand side by side in the shaft's width with dark between them, the middle of the light in a gap,
-    // and less of the light passes than is held back or as much.
+    // A few broad shafts stand side by side in the light's width with dark between them, the middle of the light
+    // in a gap, and less of the light passes than is held back or as much. (It read: four rays at the least, by
+    // the lead's note n3047, line 1, 'narrow shafts'. The deputy's notes n3049 and n3065 are newer and hold: 'few,
+    // broad, soft ones'; 'fewer, wider, softer shafts, no hard edge'. So: two to four shafts, each half a metre
+    // broad at the least where the light is measured, and each edge a ramp over six tenths of the gap or more.)
     const steps = 4000;
     let passed = 0;
     let rays = 0;
@@ -199,8 +202,11 @@ describe('a room that stands open to the sky', () => {
       if (share >= 0.5 && !inGap) rays += 1;
       inGap = share >= 0.5;
     }
-    expect(rays).toBeGreaterThanOrEqual(4);
-    expect(rays).toBeLessThanOrEqual(20);
+    expect(rays).toBeGreaterThanOrEqual(2);
+    expect(rays).toBeLessThanOrEqual(4);
+    expect(split.passM).toBeGreaterThanOrEqual(0.5);
+    expect(split.softM).toBeGreaterThanOrEqual(0.6 * split.passM);
+    expect(split.softM).toBeLessThanOrEqual(split.passM);
     expect(passed).toBeGreaterThan(0.15);
     expect(passed).toBeLessThanOrEqual(0.5);
     expect(splitShareAt(split, 0)).toBe(1);
@@ -227,14 +233,19 @@ describe('a room that stands open to the sky', () => {
       expect(cut.share[j * cut.cells + i], `cell ${i}, ${j}`).toBe(Math.round(splitShareAt(split, dot(ray, split.across) * beam.fromM / dot(ray, beam.along)) * crossShareAt(split, dot(ray, crossWayOf(beam.along, split.across)) * beam.fromM / dot(ray, beam.along)) * 255));
     }
     let lit = 0;
+    let half = 0;
     let dark = 0;
     for (const b of cut.share) {
       if (b === 255) lit += 1;
+      if (b >= 128) half += 1;
       if (b === 0) dark += 1;
     }
-    // A ray's whole-lit middle is the gap less its soft rim: narrow, and there (a fiftieth of the sheet at least: the
-    // lead's note n3047, line 1, asks narrow shafts with the walls in shade between them; this read 0.03 before).
-    expect(lit).toBeGreaterThan(cut.share.length * 0.02);
+    // A shaft has no hard edge: it is a ramp from its middle out (the deputy's note n3065). So over a fiftieth of the
+    // sheet is half lit or more, the whole-lit middle is small beside that (under a quarter of it), and a fifth of
+    // the sheet at the least stays dark. (It read: the whole-lit cells over a fiftieth of the sheet, by the lead's
+    // note n3047, line 1, 'narrow shafts'; n3049 and n3065 are newer.)
+    expect(half).toBeGreaterThan(cut.share.length * 0.02);
+    expect(lit).toBeLessThan(half * 0.25);
     expect(dark).toBeGreaterThan(cut.share.length * 0.2);
     // The lamp of that shaft wears the sheet; with an empty table the shaft has no gaps, no cut and no sheet.
     const whole = shaftsOf(layout, { ...n, shaftSplitByFire: {} }).find((s) => s.name === beam.name)!;
@@ -298,7 +309,7 @@ describe('a room that stands open to the sky', () => {
     expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { ...n.shaftSplitByFire, [beam.name]: { ...row, across: [beam.along[0], beam.along[1], beam.along[2]] } } })).toThrow(/runs along the light/);
   });
 
-  it('lets that light down as pencils where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose rays are thin from every side), in the lamp\'s sheet, in the air and on the specks alike; a light through an opening takes none', () => {
+  it('lets that light down in shafts with an end before and behind where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose shafts leave the near things unlit), in the lamp\'s sheet, in the air and on the specks alike; a light through an opening takes none', () => {
     const dot = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
     const n = look.inside;
     const mine = shaftsOf(layout, n).filter((s) => s.area === open.id && !s.opening);
@@ -319,6 +330,9 @@ describe('a room that stands open to the sky', () => {
     expect(split.crossPassM!).toBeLessThanOrEqual(split.crossEveryM! / 2);
     expect(split.crossEveryM!).toBeGreaterThanOrEqual(split.everyM);
     expect(split.crossPassM!).toBeGreaterThanOrEqual(split.passM);
+    // The second way's gaps stand further apart than the first way's by half or more, so that no lit air hangs
+    // before the near things (the deputy's note n3065: 'nothing drawn over near things').
+    expect(split.crossEveryM!).toBeGreaterThanOrEqual(1.5 * split.everyM);
     // Between a twenty-fifth and a third of the light comes down: rays with dark between them, and enough for dapples
     // (it read a twelfth before: with that share the rays lay as a pale wash over the court's right wall; the lead's
     // note n3047, line 1: narrow shafts, the walls in cool shade).
