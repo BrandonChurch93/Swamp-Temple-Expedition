@@ -205,15 +205,15 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "f55496bf",
+  "commit": "d39d3e4e",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
   ],
   "files": {
    "blade": {
-    "bytes": 1063440,
-    "sha256": "5cb1e66623cc0398a033bc486a843f4ada04873b79fbabc6f41101816dfeed0a"
+    "bytes": 1063448,
+    "sha256": "3d3da6d747339859066b5122e5cb2934912e611ac96813ad7fd167ff3b73424c"
    },
    "sheath": {
     "bytes": 605784,
@@ -242,12 +242,12 @@
   },
   "sheets": {
    "machete-steel.colour.png": {
-    "bytes": 300636,
-    "sha256": "e701518a719fbfa265241286c8230082062196424264138c26fdf2444a0103a1"
+    "bytes": 314014,
+    "sha256": "b508de854f081e760482057a506a0bc57daf4015916185d753df39c364a40fdc"
    },
    "tool-grip-wood.colour.png": {
-    "bytes": 372945,
-    "sha256": "f55c21d44778f1bbd9b99f8d0672fd77e92ae9f252be1be51028dbb0b89abb58"
+    "bytes": 575228,
+    "sha256": "aca1e39a99aafc9bee2b0ff3fd989fe0a220903ee2b1972f8562064b1ec22fe2"
    },
    "tool-brass.colour.png": {
     "bytes": 48298,
@@ -292,7 +292,7 @@
   },
   "table": {
    "bytes": 8650,
-   "sha256": "5747615bc39c837033a8db9c91355c0cb404ba3253d5e50c0eb6413826470900",
+   "sha256": "bfc0acb9fe69555fcfbf934a0f230fd961ec9a9d15bfd87a740f0310aeb91f29",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -310,7 +310,7 @@
      "tool-copper",
      "sheath-leather"
     ],
-    "bytes": 1063440
+    "bytes": 1063448
    },
    "sheath": {
     "triangles": 8432,
@@ -363,7 +363,7 @@
      "colour": "machete-steel.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 366880
+      "colour": 378636
      },
      "wornBy": [
       "machete"
@@ -374,7 +374,7 @@
      "colour": "tool-grip-wood.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 517558
+      "colour": 722209
      },
      "wornBy": [
       "machete"
