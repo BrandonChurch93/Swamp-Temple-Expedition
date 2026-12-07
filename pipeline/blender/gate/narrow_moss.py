@@ -23,6 +23,15 @@ No tress moves; nothing of world/layout.json is read or changed. The draws come 
 config's seed, as the bake's are, so two runs write the same bytes. The numbers stand in shapes.json beside this
 file (narrowMoss). No bpy: binary glTF by hand.
 
+Take 136 (Dec 7, 2026; the lead's word of 10:44 AM MT, passed on by the deputy at 10:45 AM MT: "the gate's moss as
+tufts"; before it the lead's note n3045: the worst fault of the part beside its approved picture). SEEN in the
+gate's test view beside S05, unmarked: the picture's moss hangs in soft grey tufts close under what bears it; ours
+hung as single long threads, each apart. `twinSplayM`, if the step holds it: a twin's top is not the tress's own top
+but a point at the same height, aside of it by a length drawn from `twinSplayM` in a drawn direction, so that the
+twins of a tress stand as a tuft about it and not all on one upright line. Without that key the step writes what it
+wrote before, byte for byte. The step always starts from the moss as the bake wrote it (the file of the commit
+before the first narrowing), never from its own output.
+
   python3 pipeline/blender/gate/narrow_moss.py <hanging-moss.glb in> <hanging-moss.glb out> [<tree whose config is read>]
 """
 import json, os, random, struct, sys
@@ -72,6 +81,9 @@ def main(src, out, root):
             x = v[..., 0] * c[:, None] + v[..., 2] * s[:, None]; z = -v[..., 0] * s[:, None] + v[..., 2] * c[:, None]
             return np.stack([x, v[..., 1], z], axis=-1)
         top = mid[:, :1]; rel = mid - top; rel = rel * np.array([1.0, 0.0, 1.0]) + rel * np.array([0.0, 1.0, 0.0]) * share[:, None, None]
+        if 'twinSplayM' in STEP:                                                                            # take 136: a twin hangs a little aside of its tress, at the same height
+            away = rng.uniform(*STEP['twinSplayM'], size=count); toward = rng.uniform(0.0, 2 * np.pi, size=count)
+            top = top + np.stack([away * np.cos(toward), np.zeros(count), away * np.sin(toward)], axis=-1)[:, None, :]
         m2 = top + turned(rel); h2 = turned(half2) * share[:, None, None]
         lists['POSITION'].append(np.stack([m2 - h2, m2 + h2], axis=2).reshape(count, per, 3).astype(np.float32))
         nrm = data[pr['attributes']['NORMAL']].reshape(count, per, 3).astype(np.float64); lists['NORMAL'].append(turned(nrm).astype(np.float32))
@@ -100,7 +112,7 @@ def main(src, out, root):
     open(out, 'wb').write(b'glTF' + struct.pack('<II', 2, total) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(blob)) + b'BIN\0' + bytes(blob))
     now = data[pr['attributes']['POSITION']].astype(np.float64)
     def r3(v): return round(float(v), 3)
-    print('NARROW', json.dumps({'narrowTo': narrow, 'tip01': tip, 'twins': twins, 'twinTurnDeg': STEP['twinTurnDeg'], 'twinLength': STEP['twinLength'], 'seed': cfg['seed'],
+    print('NARROW', json.dumps({'narrowTo': narrow, 'tip01': tip, 'twins': twins, 'twinTurnDeg': STEP['twinTurnDeg'], 'twinLength': STEP['twinLength'], 'twinSplayM': STEP.get('twinSplayM'), 'seed': cfg['seed'],
                                 'tressesBefore': count, 'tressesNow': count * (twins + 1), 'trianglesBefore': int(len(I)), 'trianglesNow': int(len(I2)), 'points': points, 'bytes': total,
                                 'wideAtTopBeforeM': [r3(wide_before.min()), r3(np.median(wide_before)), r3(wide_before.max())],
                                 'wideAtTopNowM': [r3(wide_before.min() * narrow), r3(np.median(wide_before) * narrow), r3(wide_before.max() * narrow)],
