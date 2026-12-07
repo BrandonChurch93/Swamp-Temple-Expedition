@@ -250,7 +250,7 @@
     "swamp-trunk-bark"
    ],
    "triangles": 21452,
-   "bytes": 1446152
+   "bytes": 1446148
   },
   {
    "part": "landing.trunk-left-far",
@@ -286,7 +286,7 @@
     "swamp-trunk-bark"
    ],
    "triangles": 16280,
-   "bytes": 1055040
+   "bytes": 1055036
   }
  ],
  "maps": {}
