@@ -4,6 +4,15 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 11:07:38 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, sixty-first part: the gate in film, take 6 (the far builder's newest shapes, the roots in the gate's bark, lit from the right)
+
+- MEASURED (film tier, gate.test, 1280 by 720, 371.71 s; the file of 532da93e; the far builder's shapes of 541b0697 in my scratch tree; take 5 | take 6 | S05): frame 74.6 | 78.3 | 81.1; door 85.9 | 86.0 (108/82/52) | 85.2; thick root 61.8 (59/63/46) | 61.6 (75/60/35) | 54.1 (65/53/26); lintel 88.9 | 94.1 | 86.1; tier right 61.0 | 68.3 | 64.2; tier left 38.9 | 51.8 | 37.2; the far air, upper left 101/94/86 | 101/94/86 | 102/97/88; upper right 162/147/124 | 160/144/119 | 161/138/109; top middle right 96/90/75 | 119/96/66 | 127/107/81. Take 5 was drawn with the shapes of Dec 5 (the part before the last says so).
+- Look: `looks/gate-take6-brown-roots-lit-from-the-right-gate.test-film-take5-left-film-now-middle-beside-S05-right.jpg` (opened, unmarked).
+- SEEN: take 5: pale grey-white smooth tubes over the front. Take 6: a great brown root mass over the front, warm tan where it turns to the right, darker beneath and in its folds, thin roots over the tiers; the door a gold disc. It reads as S05's tree for the first time.
+- WHERE IT DIFFERS, worst first: (1) the air behind the temple: ours is a pale grey-white sky with the far trunks as pale blue-white pillars; S05's is one amber haze with dark trunks in it and shafts at the right. (2) The tiers: courses of small bricks, the left tier paler than S05's (52 | 37), where S05 has large mossy blocks (shape and maps: the far builder's; the value is mine to hold). (3) The door: a flat disc with rings where S05's is a carved wheel in a deep recess (shape: the far builder's). (4) The lintel a little pale (94 | 86).
+- The disk: 2006 MB free at 10:59 PM MT; cleared 394 scratch stills of my scratch tree that stand byte for byte under `out/work/air/v/` (note n3030, point F); 2556 MB free after.
+- NEXT: the far trunks' tone and the air behind the gate; then the hall of roots (the furthest from its picture by measure: top third 38 | 79), the flooded room's water, the heart.
+
 ## Written at 10:59:01 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, sixtieth part: a cut and slip 140; the gate's roots take the warm light from the right (one row of `surround.sideLightByPlace` on the bark)
 
 - MEASURED: one cut of my memory (about 10:54 PM MT, Dec 6). SLIP 140: two calls came before the reread of the saved brief (one mark added to my restated case, `gate.unit!`; one poll of a rough chain). Nothing was committed, pushed or sent by them. The reread ran from 10:56:36 to 10:57:11 PM MT (lines 1 to 62 and 3035 to the end; lines 63 to 3034 are held by summary alone).
