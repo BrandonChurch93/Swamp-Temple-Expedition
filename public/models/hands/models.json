@@ -17,7 +17,7 @@
     "sheath-leather"
    ],
    "triangles": 16464,
-   "bytes": 1063328
+   "bytes": 1063608
   },
   {
    "thing": "sheath",
@@ -30,7 +30,7 @@
     "tool-brass"
    ],
    "triangles": 8432,
-   "bytes": 605840
+   "bytes": 605896
   },
   {
    "thing": "light",
@@ -44,20 +44,70 @@
     "tool-brass",
     "lantern-glass",
     "rusted-tin",
+    "tool-copper",
     "lantern-flame"
    ],
-   "triangles": 47972,
-   "bytes": 2474620
+   "triangles": 49656,
+   "bytes": 2527892
+  },
+  {
+   "thing": "beltHook",
+   "file": "belt-hook.glb",
+   "nodes": [
+    "belt-hook"
+   ],
+   "materials": [
+    "sheath-leather",
+    "tool-brass"
+   ],
+   "triangles": 1420,
+   "bytes": 90172
+  },
+  {
+   "thing": "postHook",
+   "file": "post-hook.glb",
+   "nodes": [
+    "post-hook"
+   ],
+   "materials": [
+    "lantern-tin"
+   ],
+   "triangles": 1552,
+   "bytes": 88184
+  },
+  {
+   "thing": "disc",
+   "file": "disc.glb",
+   "nodes": [
+    "disc"
+   ],
+   "materials": [
+    "disc-stone-pitted-grey"
+   ],
+   "triangles": 49916,
+   "bytes": 2104680
+  },
+  {
+   "thing": "idol",
+   "file": "idol.glb",
+   "nodes": [
+    "idol"
+   ],
+   "materials": [
+    "idol-stone-mottled-green"
+   ],
+   "triangles": 15918,
+   "bytes": 727484
   }
  ],
  "maps": {
   "walker-skin": {
    "colour": "walker-skin.colour.png",
    "height": "walker-skin.height.png",
-   "sizePx": 1024,
+   "sizePx": 2048,
    "bytes": {
-    "colour": 919600,
-    "height": 651293
+    "colour": 3585826,
+    "height": 2269159
    },
    "wornBy": [
     "hand"
@@ -69,7 +119,7 @@
    "colour": "machete-steel.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 300645
+    "colour": 300726
    },
    "wornBy": [
     "machete"
@@ -80,7 +130,7 @@
    "colour": "tool-grip-wood.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 371339
+    "colour": 370788
    },
    "wornBy": [
     "machete"
@@ -91,7 +141,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 65386
+    "colour": 67276
    },
    "wornBy": [
     "machete",
@@ -102,12 +152,13 @@
   },
   "tool-copper": {
    "colour": "tool-copper.colour.png",
-   "sizePx": 256,
+   "sizePx": 512,
    "bytes": {
-    "colour": 68045
+    "colour": 212768
    },
    "wornBy": [
-    "machete"
+    "machete",
+    "lantern"
    ],
    "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
   },
@@ -115,7 +166,7 @@
    "colour": "sheath-leather.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 202250
+    "colour": 201498
    },
    "wornBy": [
     "machete",
@@ -127,7 +178,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 804971
+    "colour": 750594
    },
    "wornBy": [
     "lantern"
@@ -138,12 +189,108 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 17378
+    "colour": 8023
    },
    "wornBy": [
     "lantern"
    ],
    "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+  },
+  "disc-stone-pitted-grey": {
+   "colour": "disc-stone-pitted-grey.colour.png",
+   "sizePx": 1024,
+   "bytes": {
+    "colour": 403469,
+    "height": 487269
+   },
+   "wornBy": [
+    "disc"
+   ],
+   "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json",
+   "height": "disc-stone-pitted-grey.height.png",
+   "of": "disc"
+  },
+  "idol-stone-mottled-green": {
+   "colour": "idol-stone-mottled-green.colour.png",
+   "sizePx": 1024,
+   "bytes": {
+    "colour": 921992,
+    "height": 418968
+   },
+   "wornBy": [
+    "idol"
+   ],
+   "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json",
+   "height": "idol-stone-mottled-green.height.png",
+   "of": "idol"
+  }
+ },
+ "mapsByFile": {
+  "belt-hook.glb": {
+   "sheath-leather": {
+    "of": "beltHook"
+   },
+   "tool-brass": {
+    "of": "beltHook"
+   }
+  },
+  "post-hook.glb": {
+   "lantern-tin": {
+    "colour": "post-hook-iron.colour.png",
+    "sizePx": 256,
+    "bytes": {
+     "colour": 35698
+    },
+    "of": "postHook"
+   }
+  },
+  "disc.glb": {
+   "disc-stone-pitted-grey": {
+    "colour": "disc-stone-pitted-grey.colour.png",
+    "height": "disc-stone-pitted-grey.height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 403469,
+     "height": 487269
+    },
+    "of": "disc"
+   }
+  },
+  "idol.glb": {
+   "idol-stone-mottled-green": {
+    "colour": "idol-stone-mottled-green.colour.png",
+    "height": "idol-stone-mottled-green.height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 921992,
+     "height": 418968
+    },
+    "of": "idol"
+   }
+  },
+  "hand-right.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1158411,
+     "height": 658892
+    },
+    "of": "hand"
+   }
+  },
+  "hand-left.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1158411,
+     "height": 658892
+    },
+    "of": "hand"
+   }
   }
  }
 }

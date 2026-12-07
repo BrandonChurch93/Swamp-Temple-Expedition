@@ -25,8 +25,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 23912,
-   "bytes": 1545412
+   "triangles": 29996,
+   "bytes": 2001924
   },
   {
    "part": "crossing.trunk-crossing-left",
@@ -37,8 +37,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 16648,
-   "bytes": 1079984
+   "triangles": 18240,
+   "bytes": 1196616
   },
   {
    "part": "crossing.trunk-crossing-left-far",
@@ -49,8 +49,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 16200,
-   "bytes": 1048092
+   "triangles": 17640,
+   "bytes": 1153504
   },
   {
    "part": "crossing.trunk-crossing-right-1",
@@ -61,8 +61,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 19392,
-   "bytes": 1289564
+   "triangles": 21368,
+   "bytes": 1433696
   },
   {
    "part": "crossing.trunk-crossing-right-2",
@@ -73,8 +73,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 21752,
-   "bytes": 1411084
+   "triangles": 23800,
+   "bytes": 1561024
   },
   {
    "part": "crossing.trunk-crossing-right-far",
@@ -85,8 +85,77 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 18088,
-   "bytes": 1185880
+   "triangles": 19460,
+   "bytes": 1286284
+  },
+  {
+   "part": "crossing.old-post-left-1",
+   "file": "crossing-old-post-left-1.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 360,
+   "bytes": 19780
+  },
+  {
+   "part": "crossing.old-post-left-2",
+   "file": "crossing-old-post-left-2.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 360,
+   "bytes": 19788
+  },
+  {
+   "part": "crossing.old-post-left-3",
+   "file": "crossing-old-post-left-3.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 360,
+   "bytes": 19780
+  },
+  {
+   "part": "crossing.old-post-right-1",
+   "file": "crossing-old-post-right-1.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 360,
+   "bytes": 19784
+  },
+  {
+   "part": "crossing.old-post-right-2",
+   "file": "crossing-old-post-right-2.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 360,
+   "bytes": 19788
+  },
+  {
+   "part": "crossing.sunken-plank-on-the-path",
+   "file": "crossing-sunken-plank-on-the-path.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 216,
+   "bytes": 14028
+  },
+  {
+   "part": "crossing.pale-roots-under-the-surface-on-the-path",
+   "file": "crossing-pale-roots-under-the-surface-on-the-path.glb",
+   "materials": [
+    "pale-root-bark-of-the-temple-tree"
+   ],
+   "triangles": 8200,
+   "bytes": 555996
   }
  ],
  "maps": {}

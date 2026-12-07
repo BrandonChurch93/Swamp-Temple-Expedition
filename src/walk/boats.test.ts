@@ -18,15 +18,22 @@
 // to a tick and leave it there"; the lead's ruling of Dec 4, 2026, 12:39 AM MT): this file follows his whole take
 // once, to the tick the table takes the boarding, keeps the state `leavesHere` of ./boats.ts last held for, and
 // hands it to the lists and to every playing of them. No state is made for them.
+//
+// What the lists of the escape hand as they are made (the lead's note of Dec 4, 2026, 1:28 PM MT; `EachMade` of
+// ./boats.ts): every state of every list, so that a caller who measures at every tick of them need not play them
+// again. This file keeps the sum of each state handed, and holds the first playing of each list in the site as it
+// is to them: every state of the list played as built is, byte for byte, the state handed as it was made. The
+// broken copies of the handing stand at the end of this file. No test here reads a state that was not played.
 // No number of the layout or the config is written down here.
 import { describe, expect, it, vi } from 'vitest';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { buildOf } from '../perform/numbers.ts';
 import { perform } from '../perform/take.ts';
 import { boarding, boatOf } from '../scenes/escape/system.ts';
 import type { Shape, World, WorldState } from './contract.ts';
 import { REACHED_M } from './drive.ts';
-import { boatLists, deckUnder, flightLists, glideIn, leavesHere, rideLists, rideSite, type Ride } from './boats.ts';
+import { boatLists, deckUnder, flightLists, glideIn, leavesHere, rideLists, rideSite, type EachMade, type Ride } from './boats.ts';
 import { freeFigures, playFree, type FreeList } from './free.ts';
 import { inside, topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
@@ -67,11 +74,70 @@ function followed(): { from: WorldState; onTheFlight: WorldState } {
 
 /** His state at the tick the lists leave his list at, and his last before the table takes the boarding: down the flight, for the broken copy. */
 const { from, onTheFlight } = followed();
-const out = rideLists(world, ride, from);
-const flight = flightLists(world, ride, from);
+/** The sum of a state: of every byte of it as it is written out. */
+const sumOf = (state: WorldState): string => createHash('sha256').update(JSON.stringify(state)).digest('hex');
 
-/** Plays a list: one that leaves the performer's list, from his state at that tick. */
-const play = (w: World, list: FreeList, each: (state: WorldState) => void): WorldState => playFree(w, list, each, list.leavesAtTick === undefined ? undefined : from);
+/** The sum of every state of every list of the escape as the list was made, by the list's name: of what `rideLists` and `flightLists` hand as they step. */
+const made = new Map<string, string[]>();
+const keep: EachMade = (name, state) => {
+  const of = made.get(name);
+  if (of) of.push(sumOf(state));
+  else made.set(name, [sumOf(state)]);
+};
+const out = rideLists(world, ride, from, keep);
+const flight = flightLists(world, ride, from, keep);
+
+/** Plays a list as built: one that leaves the performer's list, from his state at that tick. */
+const stepped = (w: World, list: FreeList, each: (state: WorldState) => void): WorldState => playFree(w, list, each, list.leavesAtTick === undefined ? undefined : from);
+
+/**
+ * Where the states of a list played as built are not the states whose sums are handed in: the place in their
+ * order of the first that is not (or of the first that is missing or over), null where every one is. With `each`,
+ * the whole list is played and every state handed on; without, the playing ends at the first that differs.
+ */
+function differsAt(w: World, list: FreeList, sums: readonly string[], each?: (state: WorldState) => void): { at: number | null; last: WorldState | null } {
+  const found = new Error('one differs');
+  let at: number | null = null;
+  let i = 0;
+  let last: WorldState | null = null;
+  try {
+    last = stepped(w, list, (state) => {
+      if (at === null && (i >= sums.length || sums[i] !== sumOf(state))) {
+        at = i;
+        if (!each) throw found;
+      }
+      i += 1;
+      each?.(state);
+    });
+  } catch (e) {
+    if (e !== found) throw e;
+  }
+  return { at: at ?? (sums.length === i ? null : i), last };
+}
+
+/** Of each list of the escape played in the site as it is: where its first playing differed from what was handed as it was made (`differsAt`). */
+const unlike = new Map<string, number | null>();
+
+/** The ticks of each list of the escape at which his feet stood on a marked floor (`markedAt`), gathered at its first playing in the site as it is. */
+const faultsOf = new Map<string, string[]>();
+
+/**
+ * Plays a list as built and hands every state of the playing. The first playing of a list of the escape in the
+ * site as it is is held to the sums of the states handed as it was made, and its ticks on a marked floor are
+ * kept: the playing is the same, and it is read twice.
+ */
+function play(w: World, list: FreeList, each: (state: WorldState) => void): WorldState {
+  const sums = w === world && !unlike.has(list.name) ? made.get(list.name) : undefined;
+  if (sums === undefined) return stepped(w, list, each);
+  const faults: string[] = [];
+  const played = differsAt(w, list, sums, (state) => {
+    faults.push(...markedAt(w, list, state));
+    each(state);
+  });
+  unlike.set(list.name, played.at);
+  faultsOf.set(list.name, faults);
+  return played.last as WorldState;
+}
 
 /** The floors of the layout that the config marks as no floor in the states of other units: each with its units. */
 const marked: { name: string; units: string[]; shape: Shape }[] = sources.layout.areas.flatMap((area) => {
@@ -89,18 +155,38 @@ function unmarked(): World {
   return makeWorld({ ...sources, config }, gatherSystems());
 }
 
-/** The ticks of a list at which his feet stand on a marked floor, in a state of a unit it is marked for, with no other floor of the ground under them there. */
-function onMarked(w: World, list: FreeList): string[] {
+/** The unit of each state of a world's table. */
+const unitsOf = new WeakMap<World, Map<string, string>>();
+function unitOf(w: World, id: string): string {
+  let units = unitsOf.get(w);
+  if (!units) {
+    units = new Map(allStates(w.table).map((s) => [s.id, s.unit]));
+    unitsOf.set(w, units);
+  }
+  return units.get(id) ?? '';
+}
+
+/** A state of a list in which his feet stand on a marked floor, in a state of a unit it is marked for, with no other floor of the ground under them there: one line for each such floor. */
+function markedAt(w: World, list: FreeList, s: WorldState): string[] {
   const faults: string[] = [];
-  const unitOf = new Map(allStates(w.table).map((s) => [s.id, s.unit]));
-  play(w, list, (s) => {
-    const [x, y, z] = s.walker.feet;
-    const held = (shape: Shape): boolean => Math.abs(topOf(shape) - y) <= REACHED_M && inside(shape, x, z);
-    for (const m of marked) {
-      if (!m.units.includes(unitOf.get(s.walker.table.at) ?? '') || !held(m.shape)) continue;
-      if (!w.ground.floors.some((f) => JSON.stringify(f.shape) !== JSON.stringify(m.shape) && f.notIn === undefined && held(f.shape))) faults.push(`${list.name}: at tick ${s.tick} his feet stand on "${m.name}"`);
-    }
-  });
+  const [x, y, z] = s.walker.feet;
+  const held = (shape: Shape): boolean => Math.abs(topOf(shape) - y) <= REACHED_M && inside(shape, x, z);
+  for (const m of marked) {
+    if (!m.units.includes(unitOf(w, s.walker.table.at)) || !held(m.shape)) continue;
+    if (!w.ground.floors.some((f) => JSON.stringify(f.shape) !== JSON.stringify(m.shape) && f.notIn === undefined && held(f.shape))) faults.push(`${list.name}: at tick ${s.tick} his feet stand on "${m.name}"`);
+  }
+  return faults;
+}
+
+/**
+ * The ticks of a list at which his feet stand on a marked floor (`markedAt`). Of a list of the escape in the site
+ * as it is, they are those of its first playing there, kept by `play`: where it was played, it is not played again.
+ */
+function onMarked(w: World, list: FreeList): string[] {
+  const kept = w === world ? faultsOf.get(list.name) : undefined;
+  if (kept !== undefined) return kept;
+  const faults: string[] = [];
+  play(w, list, (s) => faults.push(...markedAt(w, list, s)));
   return faults;
 }
 
@@ -265,3 +351,33 @@ describe('the crossing\'s bed in the escape', () => {
   });
 });
 
+// The last of this file: by here every list of the escape has been played in the site as it is, and none is played again for it.
+describe('what the lists of the escape hand as they are made', () => {
+  it('is every state of each list, of the boat\'s and of the flight\'s: the state it leaves his list at and the state after each tick, in their order, byte for byte the states of the list played as built', () => {
+    expect([...made.keys()].sort()).toEqual([...out, ...flight].map((l) => l.name).sort());
+    for (const list of [...out, ...flight]) {
+      const sums = made.get(list.name)!;
+      expect(sums.length, list.name).toBe(list.inputs.length + 1);
+      expect(sums[0], list.name).toBe(sumOf(from));
+      if (!unlike.has(list.name)) play(world, list, () => {});
+      expect(unlike.has(list.name), list.name).toBe(true);
+      expect(unlike.get(list.name), list.name).toBeNull();
+    }
+  });
+
+  it('changes no list: the flight\'s, made again with nothing handed, are the same lists', () => {
+    expect(flightLists(world, ride, from)).toEqual(flight);
+  });
+
+  it('fails on the broken copies of the handing: the state he starts from not handed, the states a tick late, the last left out, one too many, and the states of another list', () => {
+    const [list, other] = [flight[0], flight[1]];
+    const sums = made.get(list.name)!;
+    expect(differsAt(world, list, sums.slice(1)).at).toBe(0);
+    expect(differsAt(world, list, [sums[0], ...sums.slice(0, -1)]).at).toBe(1);
+    expect(differsAt(world, list, sums.slice(0, -1)).at).toBe(sums.length - 1);
+    expect(differsAt(world, list, [...sums, sums[sums.length - 1]]).at).toBe(sums.length);
+    const others = differsAt(world, list, made.get(other.name)!).at;
+    expect(others).not.toBeNull();
+    expect(others!).toBeGreaterThan(0);
+  });
+});

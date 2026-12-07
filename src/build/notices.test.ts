@@ -1,7 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { noticesText, packageDirOf, shippedPackages } from './notices.ts';
+import { noticesText, ownNoticeOf, packageDirOf, shippedPackages } from './notices.ts';
 
 // A small made-up repo under out/work/ (git ignores it): our own code, and four installed packages.
 const ROOT = resolve(__dirname, '..', '..', 'out', 'work', 'test-notices', 'repo');
@@ -163,5 +163,54 @@ describe('a font that ships', () => {
     expect(shippedPackages([{ id: at('node_modules', '@marsh', 'moss', 'index.js'), renderedLength: 30 }], options)[0].font).toBe(false);
     // And a font the bundler kept nothing of ships nothing.
     expect(shippedPackages([{ id: `${at('node_modules', '@type', 'mire', 'files', 'mire.woff')}?inline`, renderedLength: 0 }], options)).toEqual([]);
+  });
+});
+
+// A package can carry another's code in a file that begins with that other's notice. The bundler drops such
+// first lines, so they are read from the file as installed and written under the package's entry.
+describe('a module that begins with a notice of its own', () => {
+  const lines = '// This file is part of the sedge library and is distributed under the terms of MIT License.\n// Copyright (C) 2020-2026, by A Sedge Author\nvar sedge = 1;\n// Copyright (c) 1999 Nobody: a later comment is not read\n';
+  const block = '/**\n * @license\n * Copyright 2010-2026 Reed Authors\n * SPDX-License-Identifier: MIT\n */\nconst reed = 2;\n';
+  const plain = '// A helper of the reeds.\nexport const n = 3;\n';
+  const late = 'export const m = 4;\n// Copyright (c) 2001 Somebody\n';
+  const lib = (name: string) => at('node_modules', 'reed', 'libs', name);
+
+  beforeAll(() => {
+    mkdirSync(at('node_modules', 'reed', 'libs'), { recursive: true });
+    for (const [name, text] of Object.entries({ 'sedge.js': lines, 'block.js': block, 'plain.js': plain, 'late.js': late })) writeFileSync(lib(name), text);
+  });
+
+  it('is read from the comment the file opens with, and from nothing after its first line of code', () => {
+    expect(ownNoticeOf(lib('sedge.js'))).toEqual(['This file is part of the sedge library and is distributed under the terms of MIT License.', 'Copyright (C) 2020-2026, by A Sedge Author']);
+    expect(ownNoticeOf(lib('block.js'))).toEqual(['@license', 'Copyright 2010-2026 Reed Authors', 'SPDX-License-Identifier: MIT']);
+    expect(ownNoticeOf(lib('plain.js'))).toBeNull();
+    expect(ownNoticeOf(lib('late.js'))).toBeNull();
+    expect(ownNoticeOf(lib('not-there.js'))).toBeNull();
+  });
+
+  it('is named under its package with that notice word for word, once, in the order of the modules\' paths', () => {
+    const found = shippedPackages(
+      [
+        { id: lib('sedge.js'), renderedLength: 400 },
+        { id: `${lib('sedge.js')}?url`, renderedLength: 10 },
+        { id: lib('plain.js'), renderedLength: 20 },
+        { id: lib('block.js'), renderedLength: 30 },
+        { id: at('node_modules', 'reed', 'build', 'a.js'), renderedLength: 1000 },
+      ],
+      options,
+    );
+    expect(found.map((p) => [p.installedAs, p.modules, p.carried.map((c) => c.module)])).toEqual([['reed', 5, ['libs/block.js', 'libs/sedge.js']]]);
+    expect(noticesText(found)).toContain(
+      'In the built scripts: 5 modules, 1460 bytes\n' +
+        'Begins with a notice of its own: libs/block.js\n  @license\n  Copyright 2010-2026 Reed Authors\n  SPDX-License-Identifier: MIT\n' +
+        'Begins with a notice of its own: libs/sedge.js\n  This file is part of the sedge library and is distributed under the terms of MIT License.\n  Copyright (C) 2020-2026, by A Sedge Author\n',
+    );
+  });
+
+  it('is not named for a module the bundler kept nothing of, and a package without one reads as before', () => {
+    expect(shippedPackages([{ id: lib('sedge.js'), renderedLength: 0 }], options)).toEqual([]);
+    const found = shippedPackages([{ id: lib('plain.js'), renderedLength: 20 }], options);
+    expect(found[0].carried).toEqual([]);
+    expect(noticesText(found)).not.toContain('Begins with a notice of its own');
   });
 });

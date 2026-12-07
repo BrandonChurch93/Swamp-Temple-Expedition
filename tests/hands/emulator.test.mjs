@@ -19,7 +19,7 @@
 // large, have as many lines, and each line stands in the same rows and columns as in the picture drawn here.
 // Where no look draws the session (the page says so: info().scene.lookDraws), the kept still's letters and their
 // ground are as bright as in the picture drawn here too, so a still drawn before the greys of a session changed
-// fails. Not held where a look draws: the kept pair was drawn without one, and how bright a look leaves the
+// fails. Not held where a look draws: how bright a look leaves the
 // ground is the look's own. The pictures drawn here are written, unmarked, to out/work/hands/reading/.
 // Not held here: how high a capital stands in an eye (the emulator's own lens is not this test's to measure).
 // The walk is asked of the page in runs of ticks, not tick by tick.
@@ -243,7 +243,11 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
     expect(kept.lines.length, 'the lines of the kept still').toBe(drawn.lines.length);
     for (const [i, line] of kept.lines.entries()) {
       for (const edge of ['fromRow', 'toRow', 'fromColumn', 'toColumn']) expect(Math.abs(line[edge] - drawn.lines[i][edge]), `the kept still's line ${i}, ${edge}`).toBeLessThanOrEqual(AS_PLACED_PX);
-      // How bright: only where no look draws the session, as none drew the kept pair.
+      // How bright: only where no look draws the session. The kept pair of Dec 4, 2026, 7:08 PM MT is drawn under the
+      // look, with the words' soft dark before a bright ground (the engine's head 9a265e37, the lead's note n2610,
+      // point 4: each line's rows and columns reach 3 to 5 pixels further out by it than in the pair of 5:10 PM MT,
+      // its letters as bright); on a page that no look draws it is not as bright as the picture, and the pair is
+      // drawn again there.
       if (lookDraws) continue;
       expect(Math.abs(line.lettersBrightness - drawn.lines[i].lettersBrightness), `the kept still's letters, line ${i}`).toBeLessThan(AS_BRIGHT);
       expect(Math.abs(line.groundBrightness - drawn.lines[i].groundBrightness), `the kept still's ground, line ${i}`).toBeLessThan(AS_BRIGHT);

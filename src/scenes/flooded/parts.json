@@ -313,7 +313,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/wading-ledge-landing-at-the-foot-of-the-stair.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -325,7 +328,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/wading-ledge-along-the-right-wall.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -337,7 +343,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/wading-ledge-in-front-of-the-back-wall.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -349,7 +358,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -361,7 +373,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/floor-of-the-deep-pool-main-part.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -373,7 +388,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/floor-of-the-deep-pool-far-part.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -385,7 +403,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/kerb-along-the-landing.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -397,7 +418,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/kerb-along-the-right-ledge.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -409,7 +433,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/kerb-along-the-back-ledge.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -421,7 +448,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/kerb-along-the-widened-left-end-side.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -433,7 +463,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/kerb-along-the-widened-left-end-front.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -457,7 +490,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/left-wall-near-part.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -469,7 +505,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/left-wall-beyond-the-doorway.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -481,7 +520,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/left-wall-above-the-doorway.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -493,7 +535,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/right-wall.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -619,7 +664,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/roof-slabs-back-left-edge.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -667,7 +715,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/carved-head-on-the-right-wall-far-ring-half-in-the-water.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -679,7 +730,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/carved-head-on-the-right-wall-near-no-ring.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -691,7 +745,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-head-under-the-surface-in-the-pool.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -703,7 +760,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-back-wall-left-head.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -715,7 +775,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-back-wall-right-head.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -727,7 +790,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-right-wall-far-head-half-in-the-water.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -739,7 +805,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-under-the-surface.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -751,7 +820,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-head-toppled-wrapped-in-roots.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -763,7 +835,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-head-pitted-on-its-side.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -775,7 +850,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-boulder-or-broken-piece.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -787,7 +865,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-plank.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -799,7 +880,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/pale-roots-on-the-floor-under-the-water.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },

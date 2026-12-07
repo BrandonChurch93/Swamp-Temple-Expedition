@@ -1,23 +1,53 @@
 // The drawing of the hands (src/core/draw.ts): the walker's two hands, each a built file with its skin and its
 // bones set from the state (./rig.ts); the machete, its sheath and the lantern, each a built file laid on the
-// place the state gives (./built.ts); the stone disc, the jade idol, the belt hook and the hook on the mooring
-// post, each still a grey stand-in; and the pick-up messages that show, each as its words and its place.
+// place the state gives (./built.ts); the hook on the belt and the hook on the mooring post, each a built file
+// where its grey box stood; the stone disc, a built file too; the jade idol, still a grey stand-in; and the pick-up messages that show, each as its words and its place.
 // The rows of ./parts.json say which is which: built by script, or staging in code (addendum 005, rule 55).
 import { type DrawThing, type FolderDrawing, type Pose, type StandIn, type Vec3 } from '../core/draw.ts';
-import { quatOfYaw } from '../walk/geometry.ts';
-import { bladeModel, lightModel, sheathModel } from './built.ts';
+import { beltHookModel, bladeModel, hasFile, lightModel, plainModel, postHookModel, sheathModel } from './built.ts';
 import { HANDS, HAND_NAMES, buildOf } from './numbers.ts';
 import { isRound, kindOf, postHook, sizeOf } from './places.ts';
 import { lightOf, lightOn, type Standing } from './light.ts';
 import { handModel } from './rig.ts';
 import type { World } from '../walk/contract.ts';
-import type { ToolPlace } from '../walk/types.ts';
-import type { HandsSlot } from './slot.ts';
+import type { ToolPlace, ToolRow } from '../walk/types.ts';
+import { handsHolding, type HandsSlot } from './slot.ts';
+import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
+import { heldUpSlot } from './held-up.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
   is: 'standin', part, unit: HANDS, standIn: true, ...(piece === undefined ? {} : { piece }), shape: { kind: 'box', size: [size[0], size[1], size[2]] }, pose: { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] },
 });
+
+/**
+ * Where the stone disc is drawn while two hands carry it (the lead's notes n2610, point 3, and n2620, points 1 to
+ * 3, of Dec 4, 2026): a round plain thing held in both hands lies on the two hands, its middle
+ * `hands.build.discCarry.beforeHandsM` before them, lifted by half its own height (its solid's in the layout) and
+ * half a hand's thickness, its far edge tipped up toward the eyes by `tipDeg` about the line of the hands, and
+ * rolled about its own line toward him until the line from the one hand to the other lies in its plane: it lies on
+ * both hands where one is higher than the other (the lead's note n2650, point 5; the roll turns about the middle
+ * of the two hands, so the disc stays over them as the key says). Drawn
+ * so only: the state's pose stays the middle of the two hands, flat, and the gate's fitting reads that; the
+ * hands' places are the performer's. Null for any other thing and any other hold.
+ */
+function carriedPose(world: World, slot: HandsSlot, tool: ToolRow, place: ToolPlace, pose: Pose): Pose | null {
+  const n = buildOf(world) as ReturnType<typeof buildOf> & { discCarry?: { tipDeg: number; beforeHandsM: number } };
+  const held = handsHolding(slot, tool.id);
+  if (!n.discCarry || place !== 'hand' || !isRound(world, tool) || held.length < 2) return null;
+  const tip = (n.discCarry.tipDeg * Math.PI) / 180;
+  const out = n.discCarry.beforeHandsM;
+  const [fx, fz] = facing(yawOf(pose.q));
+  const up = sizeOf(world, tool)[1] / 2 + n.handSizeM[1] / 2 + Math.sin(tip) * out;
+  const tipped = quatTimes(pose.q, [Math.sin(tip / 2), 0, 0, Math.cos(tip / 2)]);
+  const back: Pose['q'] = [-tipped[0], -tipped[1], -tipped[2], tipped[3]];
+  const [a, b] = held.map((h) => slot.hands[h].pose.p);
+  const across = turnedBy([a[0] - b[0], a[1] - b[1], a[2] - b[2]], back);
+  const roll = Math.atan2(across[0] < 0 ? -across[1] : across[1], Math.abs(across[0]));
+  const q = quatTimes(tipped, [0, 0, Math.sin(roll / 2), Math.cos(roll / 2)]);
+  const off = turnedBy(turnedBy([fx * Math.cos(tip) * out, up, fz * Math.cos(tip) * out], back), q);
+  return { p: [pose.p[0] + off[0], pose.p[1] + off[1], pose.p[2] + off[2]], q };
+}
 
 /** The part id of a thing of the hands, of a hand, or of a riding place: the same strings ./parts.json lists. */
 export const partOf = (name: string): string => `${HANDS}.${name}`;
@@ -47,6 +77,12 @@ export interface HandsDrawing extends FolderDrawing<HandsSlot> {
    * parts. Each id is the `part` of a thing of `draw`'s list at the same state. Pure.
    */
   waiting(part: HandsSlot, tick: number, world: World): readonly string[];
+  /**
+   * The slot of the same walker with both hands held up into his own view (./held-up.ts; the engine's line of
+   * Dec 6, 2026, 8:41 AM MT, on the still of the hands' own view): `draw` and `light` of it are the things and
+   * the flame as he holds them up. The state is not moved by it. Pure.
+   */
+  heldUp(part: HandsSlot, tick: number, world: World): HandsSlot;
 }
 
 /** The places of the table where a thing is in the world and not on the walker: where it is found (it waits), and down (it lies where it was let go). */
@@ -56,7 +92,6 @@ export const drawing: HandsDrawing = {
   slot: HANDS,
   draw(given, _tick, world, standing) {
     const slot = (standing ? standingSlot(world, given, standing) : null) ?? given;
-    const n = buildOf(world);
     const list: DrawThing[] = [];
     // The two hands: each one skin over a skeleton, a built file, every bone set from the state at this tick (./rig.ts).
     for (const hand of HAND_NAMES) list.push(handModel(world, slot, hand, partOf(hand)));
@@ -64,17 +99,18 @@ export const drawing: HandsDrawing = {
     for (const tool of world.table.tools) {
       const thing = slot.things[tool.id];
       const kind = kindOf(world, tool.id);
-      // Where a thing rides: the sheath hangs down from its mouth, a built file; the hook is at its place; both turned with the body.
+      // Where a thing rides: the sheath hangs down from its mouth, a built file; the hook is at its place, a built file too; both turned with the body.
       const ride = slot.rides[tool.id];
       if (ride && kind === 'blade') list.push(sheathModel(world, partOf('sheath'), ride, slot.body.yawDeg));
-      if (ride && kind === 'light') list.push(box(partOf('beltHook'), n.beltHookM, { p: ride, q: quatOfYaw(slot.body.yawDeg) }));
+      if (ride && kind === 'light') list.push(beltHookModel(world, partOf('beltHook'), ride, slot.body.yawDeg));
       // The hook a thing hangs on where it waits stays on its post, whether the thing hangs there or not.
       const hook = postHook(world, tool);
-      if (hook) list.push(box(partOf('postHook'), hook.size, { p: hook.centre, q: quatOfYaw(hook.turnYDeg) }));
+      if (hook) list.push(postHookModel(world, partOf('postHook'), hook.centre, hook.turnYDeg));
       if (!thing?.pose) continue;
       const part = partOf(tool.id);
       if (kind === 'blade') list.push(bladeModel(world, part, thing.pose, thing.place));
       else if (kind === 'light') list.push(lightModel(world, part, thing.pose));
+      else if (hasFile(world, tool.id)) list.push(plainModel(world, tool.id, part, carriedPose(world, slot, tool, thing.place, thing.pose) ?? thing.pose));
       else if (isRound(world, tool)) {
         list.push({ is: 'standin', part, unit: HANDS, standIn: true, shape: { kind: 'cylinder', size: sizeOf(world, tool), axis: 'y' }, pose: { p: [...thing.pose.p], q: [...thing.pose.q] } });
       } else list.push(box(part, sizeOf(world, tool), thing.pose));
@@ -82,8 +118,11 @@ export const drawing: HandsDrawing = {
 
     // One line of words for each message that shows, at the letter height its message has (the engine's, or
     // less for the words beside a thing nearer than reading distance); a message that does not show is left out.
+    // With each line, how long it has stood and, where it goes, in how many ticks it is gone: the engine lets
+    // it come and go softly by them (engine.wordsFadeInSeconds, engine.wordsFadeOutSeconds). A line that shows
+    // no longer is handed in still while it goes.
     for (const m of slot.messages) {
-      if (m.showing && m.at) list.push({ is: 'words', id: m.id, unit: HANDS, text: m.text, at: [m.at[0], m.at[1], m.at[2]], letterHeightM: m.letterHeightM, why: m.why });
+      if ((m.showing || m.goesInTicks !== null) && m.at) list.push({ is: 'words', id: m.id, unit: HANDS, text: m.text, at: [m.at[0], m.at[1], m.at[2]], letterHeightM: m.letterHeightM, why: m.why, shownTicks: m.shownTicks, ...(m.goesInTicks === null ? {} : { goesInTicks: m.goesInTicks }) });
     }
     return list;
   },
@@ -92,6 +131,9 @@ export const drawing: HandsDrawing = {
   },
   stand(slot, world, standing) {
     return standingSlot(world, slot, standing);
+  },
+  heldUp(slot, _tick, world) {
+    return heldUpSlot(world, slot);
   },
   waiting(slot, _tick, world) {
     const ids = new Set<string>();

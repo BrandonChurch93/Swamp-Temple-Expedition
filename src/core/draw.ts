@@ -155,6 +155,16 @@ export interface Words {
   letterHeightM: number;
   /** Why it shows, in a few plain words, for the `messages` view ("the machete was never picked up"). May be left out. */
   why?: string;
+  /**
+   * For how many ticks the line has stood before this one: 0 at the tick it comes. With it the engine lets the
+   * line come softly, over the length the config gives. Left out, the line is whole from its first tick.
+   */
+  shownTicks?: number;
+  /**
+   * In how many ticks from this one the line is gone, once its going has begun. With it the engine lets the line
+   * go softly, over the length the config gives. Left out, the line is whole until it leaves the list.
+   */
+  goesInTicks?: number;
 }
 
 /**
@@ -331,6 +341,17 @@ export interface FolderDrawing<Part = unknown> {
    */
   stand?(part: Part, world: World, standing: Standing): Part | null;
   /**
+   * Left out by every folder but the one whose things the walker can hold up before his eyes (the hands'). The
+   * part of the state of the same walker with what he holds held up into his own view, the rest as this part has
+   * it: `draw` and `light` of it are his things and his flame so held. The state is not moved by it. A still
+   * beside no picture whose view names the folder's own unit (`views.<view>.unit`) is drawn with it: the still of
+   * a folder's own view shows what the folder makes, where the walker at rest holds it under the frame (the
+   * lead's note n2145, point 6: "what falls outside the frame is not seen"). Every other still, every take and
+   * every frame of a visitor's page draws the part as the state has it. Pure, like `draw`. A folder without the
+   * member: its part is drawn as the state has it, the same bytes as before the member was.
+   */
+  heldUp?(part: Part, tick: number, world: World): Part;
+  /**
    * Left out by every folder whose things do not move through the water. The marks its things leave on the water
    * at this part of the state (`WaterMark`, above): the engine lays them into the picture of the tick as
    * `waterMarks` (src/core/standins.ts, WorldPicture), every folder's after the other in the folders' own order,
@@ -429,6 +450,9 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
       if (!Array.isArray(thing.at) || thing.at.length !== 3 || !finite(thing.at)) say('its place is not three numbers');
       if (!positive(thing.letterHeightM)) say('the height of its letters is not a number above zero');
       if (thing.why !== undefined && !named(thing.why)) say('its reason is empty');
+      for (const [name, ticks] of [['shownTicks', thing.shownTicks], ['goesInTicks', thing.goesInTicks]] as const) {
+        if (ticks !== undefined && !(Number.isInteger(ticks) && ticks >= 0)) say(`its ${name} is not a whole number of ticks, 0 or more`);
+      }
       return undefined;
     }
     if (thing.is !== 'standin' && thing.is !== 'model') return say(`"${String((thing as { is?: unknown }).is)}" is not a kind of thing of the contract`);

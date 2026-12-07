@@ -35,6 +35,26 @@
    "sha256": "0809c9ea1349ee94993b3575008e6ad371a29b8d3b5afbb55d1edef897098c6c"
   },
   {
+   "part": "flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water",
+   "file": "carved-head-on-the-right-wall-far-ring-half-in-the-water.glb",
+   "materials": [
+    "causeway-head-stone-pitted-with-lichen"
+   ],
+   "triangles": 556,
+   "bytes": 24052,
+   "sha256": "bffc38324383e42ab97d59e354b7b6a8dd05c320ff266034436e6154f2db0429"
+  },
+  {
+   "part": "flooded.carved-head-on-the-right-wall-near-no-ring",
+   "file": "carved-head-on-the-right-wall-near-no-ring.glb",
+   "materials": [
+    "causeway-head-stone-pitted-with-lichen"
+   ],
+   "triangles": 752,
+   "bytes": 31780,
+   "sha256": "21a91cec810ec08f30daf58e2f86e86acbf2653da4fe60ee6be47b163aa75bb9"
+  },
+  {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
    "file": "entry-wall-left-of-the-stair-mouth.glb",
    "materials": [
@@ -73,6 +93,189 @@
    "triangles": 12,
    "bytes": 3040,
    "sha256": "b24b60a970b75784369ff7eecd75d5ede4e4a0d9417de8de531c554cfc9f949f"
+  },
+  {
+   "part": "flooded.floor-of-the-deep-pool-far-part",
+   "file": "floor-of-the-deep-pool-far-part.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 276,
+   "bytes": 18988,
+   "sha256": "09011362d6260ddb217bc87120ec6c5b1894dd6913f4bb6203b5f1ad5e1f8496"
+  },
+  {
+   "part": "flooded.floor-of-the-deep-pool-main-part",
+   "file": "floor-of-the-deep-pool-main-part.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1002,
+   "bytes": 62776,
+   "sha256": "b595208f197d91fb872765b18497dac5502fc862345d5702fdfed2bcea7313d1"
+  },
+  {
+   "part": "flooded.kerb-along-the-back-ledge",
+   "file": "kerb-along-the-back-ledge.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13092,
+   "sha256": "8fb5b49c503af37684ddaaba5d2f99d2946b16a5396ab357b1ef60d0a8161778"
+  },
+  {
+   "part": "flooded.kerb-along-the-landing",
+   "file": "kerb-along-the-landing.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 642,
+   "bytes": 38192,
+   "sha256": "b941768883051a71808c0e28da76863c2e4a5870204ce9c3bf1a5fb4cf603397"
+  },
+  {
+   "part": "flooded.kerb-along-the-right-ledge",
+   "file": "kerb-along-the-right-ledge.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1002,
+   "bytes": 58284,
+   "sha256": "d8e84a58ca0fa1304a3402dd2a0ee419c91becdc6c7805a9f1fdf5cb4b5e7431"
+  },
+  {
+   "part": "flooded.kerb-along-the-widened-left-end-front",
+   "file": "kerb-along-the-widened-left-end-front.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 462,
+   "bytes": 28180,
+   "sha256": "092c44ff93e5075e1a510fe85f991765c0716e69915f15619ab359ffa83013c8"
+  },
+  {
+   "part": "flooded.kerb-along-the-widened-left-end-side",
+   "file": "kerb-along-the-widened-left-end-side.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 372,
+   "bytes": 23156,
+   "sha256": "42688015db9f304118e9f406d233117dfe6cb144595e5ca0f03b2e7bbf64ebb2"
+  },
+  {
+   "part": "flooded.left-wall-above-the-doorway",
+   "file": "left-wall-above-the-doorway.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 642,
+   "bytes": 38204,
+   "sha256": "93852d5afd64282e065c48d94617a086d6f6c1236f94467c58a5fe26a8f1a070"
+  },
+  {
+   "part": "flooded.left-wall-beyond-the-doorway",
+   "file": "left-wall-beyond-the-doorway.glb",
+   "materials": [
+    "pale-root-bark-of-the-temple-tree",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 2598,
+   "bytes": 149672,
+   "sha256": "a4657bb35e5e046329dd6350a8651e1728b859f63aa75696d4fd69f1a82eaffa"
+  },
+  {
+   "part": "flooded.left-wall-near-part",
+   "file": "left-wall-near-part.glb",
+   "materials": [
+    "pale-root-bark-of-the-temple-tree",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 4962,
+   "bytes": 282564,
+   "sha256": "7536072182dea0a242099406a2dfba56f9047d59273cc320ecb71d691bc9e083"
+  },
+  {
+   "part": "flooded.pale-roots-on-the-floor-under-the-water",
+   "file": "pale-roots-on-the-floor-under-the-water.glb",
+   "materials": [
+    "pale-root-bark-of-the-temple-tree"
+   ],
+   "triangles": 840,
+   "bytes": 47036,
+   "sha256": "073ace461656c7bc6c94f69d798c7cc4658905b1fb5c507b60cf2457b01377bb"
+  },
+  {
+   "part": "flooded.right-wall",
+   "file": "right-wall.glb",
+   "materials": [
+    "pale-root-bark-of-the-temple-tree",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 5484,
+   "bytes": 332196,
+   "sha256": "662615b2b086603cf0a66941531c54bc027cc84e8aaa013abb4a4473f33b45e3"
+  },
+  {
+   "part": "flooded.ring-back-wall-left-head",
+   "file": "ring-back-wall-left-head.glb",
+   "materials": [
+    "green-bronze-ring"
+   ],
+   "triangles": 168,
+   "bytes": 9804,
+   "sha256": "ea192df22bf93e634531d1cc52e8a4edef9d3384de10c52b86500610641b5735"
+  },
+  {
+   "part": "flooded.ring-back-wall-right-head",
+   "file": "ring-back-wall-right-head.glb",
+   "materials": [
+    "green-bronze-ring"
+   ],
+   "triangles": 168,
+   "bytes": 9804,
+   "sha256": "71861d827f9d090f8d73c42a92de0bdb8cce1ee6805e533222d65d315b85bd04"
+  },
+  {
+   "part": "flooded.ring-head-under-the-surface-in-the-pool",
+   "file": "ring-head-under-the-surface-in-the-pool.glb",
+   "materials": [
+    "causeway-head-stone-pitted-with-lichen"
+   ],
+   "triangles": 614,
+   "bytes": 27540,
+   "sha256": "dbb58c8ad0637a0457529f7b74cc43c2f88adf2970ac754ba01a3b14dc2c0485"
+  },
+  {
+   "part": "flooded.ring-right-wall-far-head-half-in-the-water",
+   "file": "ring-right-wall-far-head-half-in-the-water.glb",
+   "materials": [
+    "green-bronze-ring"
+   ],
+   "triangles": 168,
+   "bytes": 9828,
+   "sha256": "ff363d064a54d36b5dc2847e5276202f4ce91d29dfa85221b903d2a06a0a1b60"
+  },
+  {
+   "part": "flooded.ring-under-the-surface",
+   "file": "ring-under-the-surface.glb",
+   "materials": [
+    "green-bronze-ring"
+   ],
+   "triangles": 168,
+   "bytes": 9800,
+   "sha256": "97ac82daf7a7de1e618dd382b113b3398d9cfd240bbb032b5c5ffdfc824063cd"
+  },
+  {
+   "part": "flooded.roof-slabs-back-left-edge",
+   "file": "roof-slabs-back-left-edge.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 408,
+   "bytes": 26936,
+   "sha256": "995aa4b5b76c82a5a200ce03e0fd068b937758658023ff2b1de0a7369f2a1eda"
   },
   {
    "part": "flooded.roof-slabs-back-strip",
@@ -223,18 +426,202 @@
    "triangles": 12,
    "bytes": 2980,
    "sha256": "f59ea037a76a6ca066514d54b0770216e38ef4cbba0db857b5502849cc2bbd43"
+  },
+  {
+   "part": "flooded.sunken-boulder-or-broken-piece",
+   "file": "sunken-boulder-or-broken-piece.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 90,
+   "bytes": 6660,
+   "sha256": "af6dfedc727e813f0b70ebab6d4facd616c5cf0c5d0f5ef60556ecc356a0b8f7"
+  },
+  {
+   "part": "flooded.sunken-head-pitted-on-its-side",
+   "file": "sunken-head-pitted-on-its-side.glb",
+   "materials": [
+    "causeway-head-stone-pitted-with-lichen"
+   ],
+   "triangles": 340,
+   "bytes": 15812,
+   "sha256": "6ad4593f4f41cd5f5e30bfa3c9455d41570dbea698552de08f9805551ccb6943"
+  },
+  {
+   "part": "flooded.sunken-head-toppled-wrapped-in-roots",
+   "file": "sunken-head-toppled-wrapped-in-roots.glb",
+   "materials": [
+    "causeway-head-stone-pitted-with-lichen",
+    "pale-root-bark-of-the-temple-tree"
+   ],
+   "triangles": 1920,
+   "bytes": 95608,
+   "sha256": "a4e8fa02db0650025d610df3f623ec5e826497b8781516327c368b0e754eba72"
+  },
+  {
+   "part": "flooded.sunken-plank",
+   "file": "sunken-plank.glb",
+   "materials": [
+    "broken-plank-wood"
+   ],
+   "triangles": 108,
+   "bytes": 7392,
+   "sha256": "bf57b4c8445878e6b2a0962961eae97757484c8979f2b6c6a2d3f50b7e6fb3b2"
+  },
+  {
+   "part": "flooded.wading-ledge-along-the-right-wall",
+   "file": "wading-ledge-along-the-right-wall.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 804,
+   "bytes": 50832,
+   "sha256": "b20976887d9168bdb3cd2b814de6d8141ac3650085eb0d97e830d3229ce2d31c"
+  },
+  {
+   "part": "flooded.wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway",
+   "file": "wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 276,
+   "bytes": 18996,
+   "sha256": "a7cbcf7b5e0ef6c8e5ded2fc3cb6dcd97a9461e4cbad36f054863fdcbed9a408"
+  },
+  {
+   "part": "flooded.wading-ledge-in-front-of-the-back-wall",
+   "file": "wading-ledge-in-front-of-the-back-wall.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1002,
+   "bytes": 62780,
+   "sha256": "35cb104ac608ab70432b1bcc2385517a72baf92e74b917c10fdd13f0f1adfd1c"
+  },
+  {
+   "part": "flooded.wading-ledge-landing-at-the-foot-of-the-stair",
+   "file": "wading-ledge-landing-at-the-foot-of-the-stair.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 606,
+   "bytes": 38896,
+   "sha256": "6e570f1106a5492eba613b19be81680f202a2b340922b0c2d458a1b04c716ff8"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 12826,
+ "triangles": 39448,
  "dressing": [],
  "stone": {
-  "solids": 22,
-  "blocks": 166,
+  "solids": 38,
+  "blocks": 382,
   "leftOpen": [
    "Hole in the roof, back left"
   ],
-  "plain": 12
+  "plain": 12,
+  "paving": 65,
+  "things": {
+   "blocks": 2,
+   "roots": {
+    "strands": 15,
+    "sides": 4
+   },
+   "hangs": [
+    {
+     "on": "Right wall",
+     "strands": 26
+    },
+    {
+     "on": "Left wall, near part",
+     "strands": 15
+    },
+    {
+     "on": "Left wall, beyond the doorway",
+     "strands": 7
+    }
+   ],
+   "rings": [
+    {
+     "thing": "Ring, back wall left head",
+     "acrossM": 0.3,
+     "thickM": 0.05,
+     "flatAlong": "z"
+    },
+    {
+     "thing": "Ring, back wall right head",
+     "acrossM": 0.3,
+     "thickM": 0.05,
+     "flatAlong": "z"
+    },
+    {
+     "thing": "Ring, right wall far head (half in the water)",
+     "acrossM": 0.3,
+     "thickM": 0.05,
+     "flatAlong": "x"
+    },
+    {
+     "thing": "Ring under the surface",
+     "acrossM": 0.3,
+     "thickM": 0.05,
+     "flatAlong": "z"
+    }
+   ],
+   "frames": [
+    {
+     "above": "Left wall, above the doorway",
+     "blocks": 21
+    }
+   ],
+   "heads": [
+    {
+     "thing": "Carved head on the right wall, near (no ring)",
+     "cells": [
+      20,
+      27
+     ],
+     "faces": 376
+    },
+    {
+     "thing": "Carved head on the right wall, far (ring half in the water)",
+     "cells": [
+      18,
+      22
+     ],
+     "faces": 278
+    },
+    {
+     "thing": "Sunken head, toppled, wrapped in roots",
+     "cells": [
+      11,
+      20
+     ],
+     "faces": 324
+    },
+    {
+     "thing": "Sunken head, pitted, on its side",
+     "cells": [
+      9,
+      13
+     ],
+     "faces": 170
+    },
+    {
+     "thing": "Ring head under the surface, in the pool",
+     "cells": [
+      11,
+      15
+     ],
+     "faces": 262
+    }
+   ],
+   "wraps": [
+    {
+     "thing": "Sunken head, toppled, wrapped in roots",
+     "strands": 15,
+     "sides": 4
+    }
+   ]
+  }
  }
 }

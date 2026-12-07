@@ -2602,6 +2602,9 @@ none
 - Dec 6, 2026, 11:49 PM MT: compaction, the four-hundred-and-thirtieth; picture check pass, 26 of 26 (11:46 PM). Read 11:46 PM, first. No new notice, no blocked-turn notice.
 - Dec 6, 2026, 11:53 PM MT: compaction, the four-hundred-and-thirty-first; picture check pass, 26 of 26 (11:53 PM). Read 11:51 PM, first; 430's record ended 11:50 PM. No new notice, no blocked-turn notice.
 - Dec 6, 2026, 11:59 PM MT: compaction, the four-hundred-and-thirty-second; picture check pass, 26 of 26 (11:59 PM). Read 11:58 PM, first; 431's record ended 11:54 PM. No new notice, no blocked-turn notice.
+- Dec 7, 2026, 12:28 AM MT: compaction, the four-hundred-and-thirty-third; picture check pass, 26 of 26 (12:28 AM). Read 12:20 AM, cut; read 12:24 AM after read-only look-ups. Remembered fault: 12:01 AM's status went before its reading. No new notice of either kind.
+- Dec 7, 2026, 12:39 AM MT: compaction, the four-hundred-and-thirty-fourth; picture check pass, 26 of 26 (12:39 AM). Fault: 433's record went before a reading in its window. Read 12:37 AM, after read-only checks. No new notice.
+- Dec 7, 2026, 12:57 AM MT: compaction, the four-hundred-and-thirty-fifth; picture check pass, 26 of 26 (12:57 AM). Read 12:52 AM after look-ups. Hook refused 78's layout; addendum 016 lets it in. No new notice.
 
 ## From planning (Dec 1, 2026)
 

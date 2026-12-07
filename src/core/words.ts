@@ -16,6 +16,28 @@ export interface WordsNumbers extends LetterNumbers {
   shadowStrength01: number;
   /** How many times over the soft shadow is laid, so that it holds close to its letter. */
   shadowSpreadTimes: number;
+  /** How far the stronger shadow comes in where what lies behind a line is as bright as the letters, 0 to 1; none of it where nothing lies behind. */
+  strongerShare01: number;
+  /**
+   * At which ground the stronger shadow is in whole: the light behind a line as a share of the letters' own light,
+   * over 0 and up to 1. At 1 it is whole only where the ground is as bright as the letters.
+   */
+  strongerWholeAtGround01: number;
+  /** The stronger shadow of the named fallback: how dark, and how many times over it is laid. */
+  strongerStrength01: number;
+  strongerSpreadTimes: number;
+  /** How many times over the wide, soft part of the stronger shadow is laid; it is never capped, it nears its darkest smoothly. */
+  strongerSoftTimes: number;
+  /** How many ticks a line takes to come, and to go, where the list says how long it has stood and when it goes; 0 is at once. */
+  fadeInTicks: number;
+  fadeOutTicks: number;
+  /** An arm's length, in metres: a thing that stands no further than this before a line does not cut it. */
+  overM: number;
+  /**
+   * How many sizes sharper the letters' sheet is read than the size the drawer would take by itself for a line that
+   * is drawn small: 0 is the drawer's own choice, and the read is then the one that stood before this number.
+   */
+  sheetSharperSteps: number;
 }
 
 /** The keys of `engine` in config/showcase.json that hold the look of the words. */
@@ -28,22 +50,40 @@ export interface WordsKeys {
   wordsShadowStrength01: number;
   wordsShadowSpreadTimes: number;
   wordsStrongerShadow01: number;
+  wordsStrongerShadowWholeAtGround01: number;
   wordsStrongerShadowStrength01: number;
   wordsStrongerShadowSpreadTimes: number;
+  wordsStrongerShadowReachLetterHeights: number;
+  wordsStrongerShadowSoftTimes: number;
   wordsPictureLetterHeightPx: number;
   wordsPictureMaxWidthPx: number;
+  wordsSheetSharperSteps: number;
+  wordsFadeInSeconds: number;
+  wordsFadeOutSeconds: number;
+  /** The length of an arm, as the engine has it for the desktop's hand. */
+  desktopHandFarM: number;
 }
 
 /**
  * The numbers of the words' look, from `engine`. The stronger shadow of the named fallback (messages.lookFallback:
- * the same letters with a stronger shadow, never a card) is one key: 0 is the look's own shadow, 1 the stronger one.
+ * the same letters with a stronger shadow, never a card) comes in by what lies behind a line (`strongerShareAt`):
+ * one key says how far, and one at which ground it is in whole. `tickHz` is the fixed clock's.
  */
-export function wordsNumbers(e: WordsKeys): WordsNumbers {
-  const t = Math.min(1, Math.max(0, e.wordsStrongerShadow01));
+export function wordsNumbers(e: WordsKeys, tickHz: number): WordsNumbers {
   return {
     colour: [e.wordsColourRed01, e.wordsColourGreen01, e.wordsColourBlue01],
-    shadowStrength01: e.wordsShadowStrength01 + (e.wordsStrongerShadowStrength01 - e.wordsShadowStrength01) * t,
-    shadowSpreadTimes: e.wordsShadowSpreadTimes + (e.wordsStrongerShadowSpreadTimes - e.wordsShadowSpreadTimes) * t,
+    shadowStrength01: e.wordsShadowStrength01,
+    shadowSpreadTimes: e.wordsShadowSpreadTimes,
+    strongerShare01: Math.min(1, Math.max(0, e.wordsStrongerShadow01)),
+    strongerWholeAtGround01: Math.min(1, Math.max(LEAST_WHOLE_AT, e.wordsStrongerShadowWholeAtGround01)),
+    strongerStrength01: e.wordsStrongerShadowStrength01,
+    strongerSpreadTimes: e.wordsStrongerShadowSpreadTimes,
+    strongerSoftTimes: Math.max(0, e.wordsStrongerShadowSoftTimes),
+    strongerReachLetterHeights: e.wordsStrongerShadowReachLetterHeights,
+    fadeInTicks: Math.max(0, e.wordsFadeInSeconds * tickHz),
+    fadeOutTicks: Math.max(0, e.wordsFadeOutSeconds * tickHz),
+    overM: Math.max(0, e.desktopHandFarM),
+    sheetSharperSteps: Math.max(0, e.wordsSheetSharperSteps),
     pixelsPerLetterHeight: e.wordsPictureLetterHeightPx,
     maxWidthPx: e.wordsPictureMaxWidthPx,
     shadowReachLetterHeights: e.wordsShadowReachLetterHeights,
@@ -51,8 +91,89 @@ export function wordsNumbers(e: WordsKeys): WordsNumbers {
   };
 }
 
+/** A ground at which the stronger shadow is whole is a light, and so over nothing: a key at 0 or under is held to this. */
+const LEAST_WHOLE_AT = 1 / 4096;
+
+/** The eye's weights on the three colours of linear light. */
+const WEIGHTS: Vec3 = [0.2126, 0.7152, 0.0722];
+
+/** The light of a colour of linear light, as the eye weighs it: 0 for black, 1 for white. */
+export function lightOf(c: Vec3): number {
+  return WEIGHTS[0] * c[0] + WEIGHTS[1] * c[1] + WEIGHTS[2] * c[2];
+}
+
+/**
+ * How far the stronger shadow is in at one place of a line: by the light of what lies behind it there, against
+ * the light of the letters themselves. Nothing behind, none of it, and the shadow is the look's own; from the
+ * ground at which it is whole (`strongerWholeAtGround01` of the letters' light) upward, all that the key allows;
+ * between the two it grows evenly. The shader of a line laid over a sample does the same sum.
+ */
+export function strongerShareAt(behind: Vec3, n: Pick<WordsNumbers, 'colour' | 'strongerShare01' | 'strongerWholeAtGround01'>): number {
+  const letters = lightOf(n.colour);
+  if (!(letters > 0)) return 0;
+  const whole = letters * n.strongerWholeAtGround01;
+  if (!(whole > 0)) return 0;
+  return n.strongerShare01 * Math.min(1, Math.max(0, lightOf(behind) / whole));
+}
+
+/**
+ * How much of a line shows at a tick, 0 to 1: it comes over `fadeInTicks` from the tick it first stands, and
+ * goes over `fadeOutTicks` before the tick it is gone, each by a soft step. A line that says neither how long it
+ * has stood nor when it goes shows whole, as does one where the length is 0. It is the list's numbers alone, so
+ * a tick is drawn the same however it was reached.
+ */
+export function fadeOf(words: Pick<Words, 'shownTicks' | 'goesInTicks'>, n: Pick<WordsNumbers, 'fadeInTicks' | 'fadeOutTicks'>): number {
+  const soft = (share: number): number => {
+    const t = Math.min(1, Math.max(0, share));
+    return t * t * (3 - 2 * t);
+  };
+  const came = words.shownTicks === undefined || !(n.fadeInTicks > 0) ? 1 : soft(words.shownTicks / n.fadeInTicks);
+  const goes = words.goesInTicks === undefined || !(n.fadeOutTicks > 0) ? 1 : soft(words.goesInTicks / n.fadeOutTicks);
+  return came * goes;
+}
+
 /** The shadow is black: the dark behind a letter has no colour of its own to set. */
 const SHADOW: Vec3 = [0, 0, 0];
+
+/**
+ * How a line's shader reads the letters' sheet. The sheet holds how much of a pixel a letter covers, and it is kept
+ * in smaller copies too, each half the size of the one before; for a line drawn small the drawer blends the two
+ * copies nearest to the line's size on the screen. A thin stroke then covers its pixel only in part and is blended
+ * with the dark round it, so small letters stand greyer than large ones (MEASURED in the emulator's view, where a
+ * capital is 11 to 12 rows high). With `sharperSteps` over 0 the read is taken that many sizes nearer to the full
+ * sheet: whiter and crisper letters, with thinner strokes. At 0 the text of the read is the one that stood before:
+ * no word of it changes, so the picture cannot.
+ */
+export function sheetRead(sharperSteps: number): { uniform: string; read: string } {
+  if (!(sharperSteps > 0)) return { uniform: '', read: 'texture(uLetters, vUv)' };
+  return { uniform: SHARPER_GLSL, read: 'sheetSharper(vUv)' };
+}
+
+/**
+ * The sharper read of the sheet. One read a pixel of a sharper copy would miss parts of it: a thin stroke would gain
+ * and lose light as it crosses a pixel, and the line would flicker as the head turns (MEASURED in the emulator's
+ * view: the whole light of a line changed by 2.2% to 2.5% of itself from one frame to the next, against 0.8% to
+ * 1.2% with the drawer's own read). So the sharper copy is read at four places spread over the pixel, each in a row
+ * and a column of its own, and the mean is taken: the whole pixel is covered, and no more than the pixel.
+ * The four places are a pattern of the reading and no number of the world: eighths of a pixel from its middle.
+ */
+const SHARPER_GLSL = /* glsl */ `uniform float uSharper;  // how many sizes sharper the sheet is read than the drawer would choose
+vec4 sheetSharper(vec2 at) {
+  vec2 across = dFdx(at);
+  vec2 down = dFdy(at);
+  float finer = exp2(-uSharper);
+  vec2 one = 0.125 * across + 0.375 * down;
+  vec2 other = 0.375 * across - 0.125 * down;
+  return 0.25 * (textureGrad(uLetters, at + one, across * finer, down * finer) + textureGrad(uLetters, at - one, across * finer, down * finer)
+    + textureGrad(uLetters, at + other, across * finer, down * finer) + textureGrad(uLetters, at - other, across * finer, down * finer));
+}
+`;
+
+/** The two fragment shaders of a line (among the things, and alone) as they are compiled for a number of sharper sizes. */
+export function wordsFragments(sharperSteps: number): { among: string; alone: string } {
+  const sheet = sheetRead(sharperSteps);
+  return { among: fragAmong(sheet), alone: fragAlone(sheet) };
+}
 
 const VERT = /* glsl */ `
 precision highp float;
@@ -68,7 +189,7 @@ void main() {
 }
 `;
 
-const FRAG = /* glsl */ `
+const fragAmong = (sheet: { uniform: string; read: string }): string => /* glsl */ `
 precision highp float;
 uniform sampler2D uLetters;  // r: how much of the pixel a letter covers; g: its soft shadow
 uniform vec3 uColour;
@@ -76,11 +197,12 @@ uniform vec3 uShadowColour;
 uniform float uShadow;
 uniform float uSpread;
 uniform float uDisplay;  // 1: a session's draw, where no last pass runs: the flat view's curve and the display's transfer are applied here
-in vec2 vUv;
+uniform float uFade;     // how much of the line shows at this tick, 0 to 1
+${sheet.uniform}in vec2 vUv;
 out vec4 outColor;
 ${DISPLAY_GLSL}
 void main() {
-  vec2 t = texture(uLetters, vUv).rg;
+  vec2 t = ${sheet.read}.rg;
   float shade = min(1.0, t.g * uSpread) * uShadow;
   // The letter lies over its shadow; the colour goes out already multiplied by how much of the pixel it covers.
   float cover = t.r + (1.0 - t.r) * shade;
@@ -88,32 +210,58 @@ void main() {
   vec3 c = uColour * t.r + uShadowColour * (1.0 - t.r) * shade;
   // In a session the curve and the transfer go on the colour before its cover; the edges are then blended as the display shows them.
   if (uDisplay > 0.5) c = toSrgb(filmic(c / cover)) * cover;
-  outColor = vec4(c, cover);
+  outColor = vec4(c, cover) * uFade;
 }
 `;
 
 /**
  * A line alone, for the sample that lays it over the scene's last pass (./renderer.ts, SampleLayer): the letter
  * over its shadow as one plain colour, not multiplied by its cover; the cover as alpha; and the sheet's own depth.
- * What stands before the sheet in the scene's depth hides it, as the depth test did when it was drawn among the things.
+ * The shadow is the look's own before the dark and grows to the stronger one by the light of what lies under the
+ * line at each place (`strongerShareAt`). What stands before the sheet in the scene's depth hides it, as the depth
+ * test did when it was drawn among the things, but for a thing no further than an arm before it: the line is laid
+ * over that, and a wall further off still hides it.
  */
-const FRAG_ALONE = /* glsl */ `
+const fragAlone = (sheet: { uniform: string; read: string }): string => /* glsl */ `
 precision highp float;
+uniform mat4 projectionMatrix;
 uniform sampler2D uLetters;
 uniform highp sampler2D tSceneDepth;
+uniform sampler2D tBelow;     // what is under the line, as the last pass leaves it, in linear light
 uniform vec3 uColour;
 uniform vec3 uShadowColour;
 uniform float uShadow;
 uniform float uSpread;
-in vec2 vUv;
+uniform float uStronger;      // how far the stronger shadow comes in where it is in whole
+uniform float uStrongerWholeAt; // the ground at which it is whole, as a share of the letters' light
+uniform float uShadowStrong;
+uniform float uSpreadStrong;
+uniform float uSoftStrong;    // how many times over the wide part of the stronger shadow is laid
+uniform float uFade;
+uniform float uOverM;
+${sheet.uniform}in vec2 vUv;
 out vec4 outColor;
+// How far before the eye a depth of the picture lies, in metres along the view.
+float metres(float depth) {
+  return projectionMatrix[3][2] / (depth * 2.0 - 1.0 + projectionMatrix[2][2]);
+}
 void main() {
-  vec2 t = texture(uLetters, vUv).rg;
-  float shade = min(1.0, t.g * uSpread) * uShadow;
+  vec3 t = ${sheet.read}.rgb;
+  ivec2 px = ivec2(gl_FragCoord.xy);
+  float before = texelFetch(tSceneDepth, px, 0).r;
+  if (gl_FragCoord.z > before && (uOverM <= 0.0 || metres(gl_FragCoord.z) - metres(before) > uOverM)) discard;
+  const vec3 weights = vec3(0.2126, 0.7152, 0.0722);
+  float letters = dot(uColour, weights);
+  float whole = letters * uStrongerWholeAt;
+  float share = whole > 0.0 ? uStronger * clamp(dot(texelFetch(tBelow, px, 0).rgb, weights) / whole, 0.0, 1.0) : 0.0;
+  float near = min(1.0, t.g * mix(uSpread, uSpreadStrong, share)) * mix(uShadow, uShadowStrong, share);
+  // The wide part: the letters softened further. It nears its darkest smoothly and is cut by no cap, so that it
+  // falls off outward as a shadow that lies under the letters, and not as a line drawn round them.
+  float wide = share * uShadowStrong * (1.0 - exp(-t.b * uSoftStrong));
+  float shade = 1.0 - (1.0 - near) * (1.0 - wide);
   float cover = t.r + (1.0 - t.r) * shade;
   if (cover <= 0.0) discard;
-  if (gl_FragCoord.z > texelFetch(tSceneDepth, ivec2(gl_FragCoord.xy), 0).r) discard;
-  outColor = vec4((uColour * t.r + uShadowColour * (1.0 - t.r) * shade) / cover, cover);
+  outColor = vec4((uColour * t.r + uShadowColour * (1.0 - t.r) * shade) / cover, cover * uFade);
 }
 `;
 
@@ -123,6 +271,8 @@ interface Line {
   picture: LetterPicture;
   words: Words;
   out: Vec3;
+  /** How much of the line shows at the tick it was last handed in: this line's own number, read by its material. */
+  fade: { value: number };
 }
 
 /** One line as it is drawn: where, how large, and which way it faces. For `info()` and the tests. */
@@ -139,6 +289,8 @@ export interface DrawnWords {
   /** The pixels of its picture, and how many a capital is high in it. */
   picturePx: [number, number];
   pixelsPerLetterHeight: number;
+  /** How much of it shows at this tick, 0 to 1 (`fadeOf`). */
+  shows01: number;
 }
 
 /** Draws the words of a list. What it has built for a line is kept until the line's text or size changes. */
@@ -169,7 +321,7 @@ export class WordsDrawer {
     this.aloneMaterial = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3,
       vertexShader: VERT,
-      fragmentShader: FRAG_ALONE,
+      fragmentShader: wordsFragments(numbers.sheetSharperSteps).alone,
       side: THREE.DoubleSide,
       transparent: false,
       blending: THREE.NoBlending,
@@ -181,8 +333,17 @@ export class WordsDrawer {
         tSceneDepth: { value: null },
         uColour: { value: new THREE.Vector3(numbers.colour[0], numbers.colour[1], numbers.colour[2]) },
         uShadowColour: { value: new THREE.Vector3(SHADOW[0], SHADOW[1], SHADOW[2]) },
+        tBelow: { value: null },
         uShadow: { value: numbers.shadowStrength01 },
         uSpread: { value: numbers.shadowSpreadTimes },
+        uStronger: { value: numbers.strongerShare01 },
+        uStrongerWholeAt: { value: numbers.strongerWholeAtGround01 },
+        uShadowStrong: { value: numbers.strongerStrength01 },
+        uSpreadStrong: { value: numbers.strongerSpreadTimes },
+        uSoftStrong: { value: numbers.strongerSoftTimes },
+        uFade: { value: 1 },
+        uOverM: { value: numbers.overM },
+        uSharper: { value: numbers.sheetSharperSteps },
       },
     });
     this.aloneMesh = new THREE.Mesh(this.geometry, this.aloneMaterial);
@@ -203,6 +364,8 @@ export class WordsDrawer {
     const corner = new THREE.Vector4();
     const out: { layer: SampleLayer; away: number; id: string }[] = [];
     for (const line of this.lines.values()) {
+      // A line of which nothing shows at this tick touches no pixel.
+      if (!(line.fade.value > 0)) continue;
       let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
       let behind = false;
       for (const [cx, cy] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]) {
@@ -224,9 +387,11 @@ export class WordsDrawer {
         id: line.words.id,
         layer: {
           rect: [left, low, right - left, high - low],
-          draw: (renderer, cam, sceneDepth) => {
+          draw: (renderer, cam, sceneDepth, below) => {
             this.aloneMaterial.uniforms.uLetters.value = line.texture;
             this.aloneMaterial.uniforms.tSceneDepth.value = sceneDepth;
+            this.aloneMaterial.uniforms.tBelow.value = below;
+            this.aloneMaterial.uniforms.uFade.value = line.fade.value;
             this.aloneMesh.matrix.copy(line.mesh.matrix);
             this.aloneMesh.matrixWorldNeedsUpdate = true;
             renderer.render(this.aloneScene, cam);
@@ -248,17 +413,26 @@ export class WordsDrawer {
     const n = this.numbers;
     const picture = letterPicture(this.font(), words.text, n);
     this.filled += 1;
-    const texture = new THREE.DataTexture(picture.data, picture.widthPx, picture.heightPx, THREE.RGFormat, THREE.UnsignedByteType);
+    // Four bytes a pixel: the letter, its shadow, the stronger shadow's wide picture, and one that is not read.
+    const bytes = new Uint8Array(4 * picture.wide.length);
+    for (let i = 0; i < picture.wide.length; i += 1) {
+      bytes[4 * i] = picture.data[2 * i];
+      bytes[4 * i + 1] = picture.data[2 * i + 1];
+      bytes[4 * i + 2] = picture.wide[i];
+      bytes[4 * i + 3] = 255;
+    }
+    const texture = new THREE.DataTexture(bytes, picture.widthPx, picture.heightPx, THREE.RGBAFormat, THREE.UnsignedByteType);
     texture.colorSpace = THREE.NoColorSpace;
     texture.unpackAlignment = 1;
     texture.magFilter = THREE.LinearFilter;
     texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.generateMipmaps = true;
     texture.needsUpdate = true;
+    const fade = { value: 1 };
     const material = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3,
       vertexShader: VERT,
-      fragmentShader: FRAG,
+      fragmentShader: wordsFragments(n.sheetSharperSteps).among,
       side: THREE.DoubleSide,
       transparent: true,
       depthWrite: false,
@@ -275,13 +449,15 @@ export class WordsDrawer {
         uShadow: { value: n.shadowStrength01 },
         uSpread: { value: n.shadowSpreadTimes },
         uDisplay: this.display,
+        uFade: fade,
+        uSharper: { value: n.sheetSharperSteps },
       },
     });
     const mesh = new THREE.Mesh(this.geometry, material);
     mesh.renderOrder = 1;
     mesh.frustumCulled = false;
     this.group.add(mesh);
-    return { mesh, texture, picture, words, out: [0, 0, 1] };
+    return { mesh, texture, picture, words, out: [0, 0, 1], fade };
   }
 
   private drop(line: Line): void {
@@ -305,6 +481,8 @@ export class WordsDrawer {
         this.lines.set(words.id, line);
       }
       line.words = words;
+      line.fade.value = fadeOf(words, this.numbers);
+      line.mesh.visible = line.fade.value > 0;
       const { right, up, out } = facing(words.at, eyes);
       line.out = out;
       const h = words.letterHeightM;
@@ -338,6 +516,7 @@ export class WordsDrawer {
         faces: [line.out[0], line.out[1], line.out[2]],
         picturePx: [line.picture.widthPx, line.picture.heightPx],
         pixelsPerLetterHeight: line.picture.pixelsPerLetterHeight,
+        shows01: line.fade.value,
       };
     });
   }

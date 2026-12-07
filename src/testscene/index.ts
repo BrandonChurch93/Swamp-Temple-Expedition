@@ -389,6 +389,12 @@ export class TestScene implements DrawableScene {
   private readonly waterDiag: THREE.ShaderMaterial;
   private readonly fogMaterial: THREE.RawShaderMaterial;
   private readonly mirrorFog: THREE.FogExp2;
+  // The view's own pass has no fog of three.js and cuts nothing. It is still given a fog of no density and a plane
+  // that cuts nothing, so that a surface is drawn by one program in the mirror and in the view: a second program
+  // for each surface is a second wait before the first frame. The pixels are the same (a fog of no density mixes
+  // nothing in; a plane without a direction has every point on its kept side).
+  private readonly noFog: THREE.FogExp2;
+  private readonly noCut = [new THREE.Plane(new THREE.Vector3(0, 0, 0), 0)];
   // The mirror keeps what stands over the water, and a hand's width under it, so no gap opens at a waterline.
   private readonly clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), PLACE.waterY + 0.12);
   private readonly mirrorMatrix = new THREE.Matrix4();
@@ -527,6 +533,7 @@ export class TestScene implements DrawableScene {
       uWaterY: { value: PLACE.waterY }, uTime: { value: 0 }, uDither: { value: 0 }, uMaxDist: { value: 140 }, uWeight: { value: 1 },
     }, true);
     this.mirrorFog = new THREE.FogExp2(new THREE.Color(0.34, 0.29, 0.18), 0.022);
+    this.noFog = new THREE.FogExp2(this.mirrorFog.color.clone(), 0);
 
     this.mirrorMatrix.makeScale(1, -1, 1).setPosition(0, 2 * PLACE.waterY, 0);
     this.tiny = new THREE.WebGLRenderTarget(16, 16, { depthBuffer: true });
@@ -602,7 +609,7 @@ export class TestScene implements DrawableScene {
     for (const b of this.batches) b.mesh.material = b.lit;
     this.water.material = this.waterLit;
     this.sky.visible = true;
-    this.scene.fog = null;
+    this.scene.fog = this.noFog;
   }
 
   drawSample(ctx: SampleContext): void {
@@ -641,9 +648,9 @@ export class TestScene implements DrawableScene {
     r.setClearColor(0x000000, 1);
     r.clear();
     r.render(this.scene, camera);
-    r.clippingPlanes = [];
+    r.clippingPlanes = this.noCut;
     this.sun.shadow.matrix.copy(this.shadowMatrix);
-    this.scene.fog = null;
+    this.scene.fog = this.noFog;
     this.water.visible = true;
     this.world.matrix.identity();
     this.world.updateMatrixWorld(true);
@@ -657,6 +664,7 @@ export class TestScene implements DrawableScene {
     r.setRenderTarget(ctx.sceneTarget);
     r.clear();
     r.render(this.scene, camera);
+    r.clippingPlanes = [];
 
     // 3. The fog and the sun's shafts, marched from the eye to what the pixel shows, added to the frame.
     const fu = this.fogMaterial.uniforms;

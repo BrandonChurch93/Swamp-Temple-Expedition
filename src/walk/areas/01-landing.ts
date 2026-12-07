@@ -29,6 +29,11 @@ export function landing(b: AreaBuilder): void {
   b.message(lantern, 'dropped', 'let go and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM; and at the shut way forward, toward the thing', 'picked up; at once where it cannot be reached');
 
   const wake = b.beat('alligator', 'its wake crosses the water at the landing', boat, { point: 'The landing wake', reading: 'the wake crosses behind the boat; the walker turns to see it', ruled: true });
+  // What the build does (kit/addenda/009-the-layouts-seventh-pass.md, rule 6; the lead's rulings of Dec 4, 2026,
+  // 3:18 AM MT and note n2580): the walk's timetable of the arrival (../arrival.ts), in the row's words. Its
+  // seconds and the line's length are read here from the config and the layout.
+  const told = b.arrivalTold();
+  wake.goes = `the animal crosses behind the boat as the boat glides in, on its \`line_before\` of world/layout.json (${told.lengthM.toFixed(1)} m in ${told.crossSeconds} s, walk.build.arrival.crossSeconds), and draws a wake as it goes. It goes under while it still glides, over the last ${told.underSeconds} s (underSeconds), and is wholly under at that line's end. From there to its rest it is under water and not drawn (${told.hiddenSeconds} s, hiddenSeconds). At its rest it comes straight up from wholly under to afloat in ${told.upSeconds} s (upSeconds), drawn from the first tick of its way up and with no wake, and lies afloat there by the time the walker stands on the platform and first faces the boardwalk: ahead of him and to his left (kit/addenda/009-the-layouts-seventh-pass.md, rule 6; src/walk/arrival.ts). The timetable runs on the ticks of a walk made in the table's first state at no set-back's start, as the boat's glide in does; in every other walk the arrival is over, and the animal lies afloat at its rest until its next beat`;
   const frogs = b.small('frogs', dock);
   b.small('fireflies', run);
   b.mechanism('Small reactions', [off], 'frogs jump');

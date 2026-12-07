@@ -59,9 +59,14 @@ def tile(material, P):
     dv = (np.roll(hv, -1, 0) - np.roll(hv, 1, 0)) / 2 * m / P['tileM'][1] * P['reliefM']
     ln = np.sqrt(du * du + dv * dv + 1); nrm = np.stack([-du / ln, -dv / ln, 1 / ln], axis=2)[::-1]
     files = {'colour': f'{material}.colour.png', 'normal': f'{material}.normal.png', 'height': f'{material}.height.png'}
-    sizes = {'colour': save(np.round(img * 255).astype(np.uint8), files['colour']),
-             'normal': save(np.round(127.5 + 127.5 * nrm).astype(np.uint8), files['normal']),
-             'height': save(np.round(h * 255).astype(np.uint8), files['height'])}
+    # tone (the lead's note n2480, Dec 4, 2026, 1:21 PM MT, point 4: the bark reads orange in the frame): the colour sheet alone keeps keepColour of
+    # each pixel's colour beside its own grey and is made gain times as bright; the relief is that of the picture as it came. reliefOf: the relief is
+    # the named material's own files, and none is written here.
+    tone = P.get('tone'); col = img
+    if tone: g3 = grey[..., None]; col = np.clip((g3 + tone['keepColour'] * (img - g3)) * tone['gain'], 0, 1)
+    sizes = {'colour': save(np.round(col * 255).astype(np.uint8), files['colour'])}
+    if P.get('reliefOf'): files.update(normal=f"{P['reliefOf']}.normal.png", height=f"{P['reliefOf']}.height.png")
+    else: sizes.update(normal=save(np.round(127.5 + 127.5 * nrm).astype(np.uint8), files['normal']), height=save(np.round(h * 255).astype(np.uint8), files['height']))
     return {**files, 'sizePx': n, 'reliefSizePx': m, 'tileM': P['tileM'], 'reliefM': P['reliefM'], 'bytes': sizes, 'from': P['from'],
             'reads': 'colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/' + os.path.basename(HERE) + '/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats.'}
 
@@ -92,7 +97,34 @@ def cards(material, P):
             'cards': [{'uv': [x0 / w, 1 - y1 / h, x1 / w, 1 - y0 / h], 'px': [x1 - x0, y1 - y0]} for (y0, x0, y1, x1) in boxes],
             'reads': 'colour: sRGB with alpha, 8 bits a channel: the sprigs of a generated picture (pipeline/generated/' + os.path.basename(HERE) + '/RECIPE.md) at their own size and with their own alpha, laid out again in rows so that each has a box to itself, the colour of the nearest leaf written under the clear pixels. cards: the box of each sprig as u0, v0, u1, v1 (row 0 of the file is v = 1) and its size in pixels. It does not repeat.'}
 
-table = {'tiles': {m: tile(m, P) for m, P in PAR['tiles'].items()}, 'cards': {m: cards(m, P) for m, P in PAR['cards'].items()}}
+def face(material, P):
+    """A cut end of a felled trunk drawn by this script alone, from no picture: year rings round a dark heart, cracks out from it, fine grain."""
+    n = P['sizePx']; rng = np.random.default_rng(P['seed'])
+    y, x = np.mgrid[0:n, 0:n]; x = (x + 0.5) / n * 2 - 1; y = (y + 0.5) / n * 2 - 1
+    rho = np.sqrt(x * x + y * y); th = np.arctan2(y, x)
+    slow = ndimage.gaussian_filter(rng.standard_normal((n, n)), P['wanderPx']); slow /= np.abs(slow).max()
+    r = rho * (1 + sum(share * np.sin(lobes * th + rng.uniform(0, 2 * np.pi)) for lobes, share in P['ringLobes'])) + P['ringWander'] * slow
+    line = (0.5 + 0.5 * np.cos(2 * np.pi * r * P['rings'])) ** P['ringSharp']
+    t = np.clip(r, 0, 1)[..., None]
+    col = np.array(P['heart']) * (1 - t) + np.array(P['rim']) * t
+    col = col * (1 - P['ringDark'] * line[..., None])
+    col = col * (1 - (1 - P['rimDark']) * step((rho - P['rimFrom']) / (1 - P['rimFrom'])))[..., None]
+    for _ in range(P['checks']):
+        a = rng.uniform(0, 2 * np.pi); far = rng.uniform(*P['checkLong']); bend = rng.uniform(-P['checkBend'], P['checkBend'])
+        d = np.angle(np.exp(1j * (th - a - bend * rho))) * rho               # how far aside of the crack's line
+        wide = P['checkWide'] * np.clip(1 - rho / far, 0, 1)
+        col = col * (1 - (1 - P['checkDark']) * np.clip(1 - np.abs(d) / np.maximum(wide, 1e-6), 0, 1) * (rho < far))[..., None]
+    fine = ndimage.gaussian_filter(rng.standard_normal((n, n)), P['grainPx']); fine /= np.abs(fine).max()
+    col = np.clip(col * (1 + P['grain'] * fine[..., None]), 0, 1)
+    name = f'{material}.colour.png'
+    return {'colour': name, 'sizePx': n, 'bytes': {'colour': save(np.round(col * 255).astype(np.uint8), name)},
+            'reads': 'colour: sRGB, 8 bits a channel, drawn by script from no picture (pipeline/generated/' + os.path.basename(HERE) + '/RECIPE.md, Sheets drawn by script): the cut end of a felled trunk seen flat on, its heart in the middle of the sheet and its rim at the edge. It does not repeat; row 0 of the file is v = 1.'}
+
+# --only <name>: makes that one sheet alone (a take of one sheet does not make the others again).
+ONLY = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
+def wanted(rows): return {m: P for m, P in rows.items() if ONLY in (None, m)}
+table = {'tiles': {m: tile(m, P) for m, P in wanted(PAR['tiles']).items()}, 'cards': {m: cards(m, P) for m, P in wanted(PAR['cards']).items()},
+         'faces': {m: face(m, P) for m, P in wanted(PAR.get('faces', {})).items()}}
 json.dump(table, open(os.path.join(OUT, 'sheets.json'), 'w', encoding='utf8'), indent=1, ensure_ascii=False)
 for kind in table.values():
     for m, t in kind.items(): print('SHEET', m, t['bytes'], len(t.get('cards', [])) or '')
