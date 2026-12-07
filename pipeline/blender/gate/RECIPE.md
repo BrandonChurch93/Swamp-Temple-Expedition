@@ -335,3 +335,7 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The roof tree's stout roots over the temple top, remade (Dec 6, 2026, 10:12 PM MT)
 
 - Take 21: the same bark as the growth's take 49 (creases between the cords, deeper ridges and furrows); the roots' ways are as in take 20. On `agent/scenes-far-bake` at `ec04ad55`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The growth over the temple front, take 50 (Dec 6, 2026, 11:14 PM MT)
+
+- Fewer thin roots hang alone over the tiers and more of them leave in bunches that fan (wallGrowth.roots.bunch; count [4,7] to [2,5]); at the left jamb's foot the great roots turn away from the door on the paving (floorSplay), their limbs leave higher and part early (forks.from01, forks.power), and they swing out from the tier's face over a longer way (cling.footM 0.45 to 0.9). On `agent/scenes-far-bake` at `35464a78`; run as above. 1 files of each set change; the others come out the same bytes.
