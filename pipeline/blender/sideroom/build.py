@@ -419,9 +419,9 @@ def things():
             else: tube(cloth, [shell(co['at01'] - co['dip01'] * abs(2 * k / kk - 1), math.pi - rad(co['halfDeg']) * (2 * k / kk - 1), co['M'] * 0.6) for k in range(kk + 1)], co['M'], 4 if rough else 8)
             BT = None if rough else FR.get('buttons')   # `buttons` (take 44, S11): S11's jacket is read as a jacket by its dark buttons too: one on each pocket's flap and a row down one front's edge; each a low dark disc on the cloth, laid on the body's own round so that it goes with the cloth under it
             if BT:
-                spots = [(t_, rad(BT['edgeDeg']) + edge(t_)) for t_ in BT.get('front01', ())] + [(t_, sg * rad(d_)) for sg in (1, -1) for t_, d_ in BT.get('flaps', ())]
-                for t_, a_ in spots:
-                    c_ = shell(t_, a_, 0.0); e1 = way(c_, shell(t_ + 0.01, a_, 0.0)); e2 = way(c_, shell(t_, a_ + 0.02, 0.0)); nr = unit(cross(e1, e2)); out_ = shell(t_, a_, 0.01)
+                spots = [(t_, rad(BT['edgeDeg']) + edge(t_), 0.0) for t_ in BT.get('front01', ())] + [(t_, sg * rad(d_), BT.get('onFlapM', 0.0)) for sg in (1, -1) for t_, d_ in BT.get('flaps', ())]   # `onFlapM` (take 46): a flap's button lies on the flap, which stands this far off the body; without it the disc lay under its own flap and was not seen (a working look in the modelling program)
+                for t_, a_, up_ in spots:
+                    c_ = shell(t_, a_, up_); e1 = way(c_, shell(t_ + 0.01, a_, up_)); e2 = way(c_, shell(t_, a_ + 0.02, up_)); nr = unit(cross(e1, e2)); out_ = shell(t_, a_, up_ + 0.01)
                     if sum(nr[q] * (out_[q] - c_[q]) for q in range(3)) < 0: nr = tuple(-x for x in nr)
                     e2 = cross(nr, e1); kb = BT['sides']; ring = lambda r_, h_: [tuple(c_[q] + nr[q] * h_ + (e1[q] * math.cos(2 * math.pi * k_ / kb) + e2[q] * math.sin(2 * math.pi * k_ / kb)) * r_ for q in range(3)) for k_ in range(kb)]
                     V = ring(BT['rM'], -0.002) + ring(BT['rM'], BT['proudM']) + ring(BT['rM'] * 0.6, BT['proudM'] * 1.15) + [tuple(c_[q] + nr[q] * BT['proudM'] * 0.8 for q in range(3))]
