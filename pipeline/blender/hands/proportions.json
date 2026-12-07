@@ -193,7 +193,7 @@
      "paler": [1.05, 1.035, 1.02]
     },
     "flush": {"sizeM": 0.09, "from": 0.3, "to": 0.7, "cooler": [0.94, 1.0, 1.02], "redder": [1.1, 0.94, 0.9]},
-    "armVein": {"share": 0.42, "tint": [0.82, 0.89, 0.92], "take60Note": "Hand take 60: in take 59 the vein down the forearm at his right read as a dark drawn stroke; its shade is laid on thinner and paler (share was 0.6, tint [0.78, 0.86, 0.9]).", "note": "Hand take 59 (the same line of n3047: no veins that read at this size). The veins of the forearm stood out of the skin as low ridges alone and did not read. Along each of them (the forms of detail.arm that carry vein) the skin has a soft cooler shade now, as a vein shows through it: share is how much of the tint is laid on at the vein's middle."},
+    "armVein": {"share": 0.5, "tint": [0.82, 0.89, 0.92], "take60Note": "Hand take 60: in take 59 the vein down the forearm at his right read as a dark drawn stroke; its shade is laid on thinner and paler (share was 0.6, tint [0.78, 0.86, 0.9]).", "note": "Hand take 59 (the same line of n3047: no veins that read at this size). The veins of the forearm stood out of the skin as low ridges alone and did not read. Along each of them (the forms of detail.arm that carry vein) the skin has a soft cooler shade now, as a vein shows through it: share is how much of the tint is laid on at the vein's middle.", "take74Note": "Hand take 74 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: no veins that read at this size, no wrist bones; line 2: creases that hold shade): seen at 11:17 AM MT, Dec 7, in the judged view of both hands held up (preview tier) after take 73, the forearm at his left was a long even tube under its hairs, the wrist showed no bone and the fist at the lantern's bail read as one mass with no shade between its fingers. So the swell of the bone at the wrist stands higher and a little wider (detail.wrist.bone 0.02 by 0.08 -> 0.025 by 0.085: a swell and no knob; the knob the lead named in n2484 was 0.032 by 0.05), the two bone ends of the arm's forms likewise (0.018 by 0.06 -> 0.024 by 0.065; 0.016 by 0.05 -> 0.022 by 0.06), the cords on the palm's side (0.009 -> 0.012), the seven stretches of vein on the forearm are higher and wider (0.007 by 0.014 -> 0.01 by 0.016) and their tint in the sheet is stronger (share 0.42 -> 0.5; at 0.6 take 59 read as a dark drawn stroke), the bone's line, the furrow and the two muscle masses of the forearm stand out more (0.011 -> 0.014, -0.009 -> -0.013, 0.035 -> 0.045, 0.024 -> 0.03), and the sides of two fingers that face each other are darker in the skin's tone (detail.tone.between 0.08 -> 0.14). The build's starting numbers, by eye from the frame at the walker's eye."},
     "along": {"at": [-0.15, -1.35], "share": 1.0, "tint": [0.76, 0.71, 0.68]},
     "sun": {"from": 0.1, "to": 0.8, "share": 1.0, "tint": [0.86, 0.81, 0.76]},
     "freckle": {"sets": [{"cellM": 0.006, "drawn": 0.35, "size": [0.07, 0.16], "soft": 0.5, "share": 0.3, "tint": [0.62, 0.5, 0.42], "lessUnder": 0.85}, {"cellM": 0.016, "drawn": 0.25, "size": [0.05, 0.1], "soft": 0.6, "share": 0.4, "tint": [0.55, 0.42, 0.36], "lessUnder": 0.7}, {"cellM": 0.045, "drawn": 0.3, "size": [0.02, 0.04], "soft": 0.75, "share": 0.75, "tint": [0.38, 0.27, 0.22], "lessUnder": 0.3}]},
@@ -1003,8 +1003,8 @@
      -0.07
     ],
     "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The bone at the wrist is a clearer swell again, still wide and no knob (take 47 had it lower after the lead's note n2484 named a knob on the outline: height 0.02, wide 0.08; were 0.014, 0.085); the two cords on the palm's side stand higher (0.009, was 0.006).",
-    "height": 0.02,
-    "wide": 0.08,
+    "height": 0.025,
+    "wide": 0.085,
     "take47Note": "Hand take 47 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (c): the bump on the forearm's upper outline gone). Held up before the eyes, the bone at the wrist stood on the arm's upper outline as a knob. It is lower and wider, a swell of the wrist and no knob: height was 0.032, wide 0.05.",
     "take46Note": "Hand take 46 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (a): the skin read smooth as wax from the walker's own eyes). The bone at the wrist stands higher, so that it is seen as a bump on the little finger's side: height was 0.022. This is in the skin's shape, not in the sheet."
    },
@@ -1015,11 +1015,11 @@
     ],
     "from": -0.6,
     "to": -0.02,
-    "height": 0.009,
+    "height": 0.012,
     "wide": 0.015
    }
   },
-  "tone": {"between": 0.08, 
+  "tone": {"between": 0.14, 
    "note": "The skin's own tone, one number a point of the skin, in the file as the attribute named here (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a); the look multiplies it onto the surface's own colour: 1 leaves it, less is darker, more is paler). Each is a share of that colour, the builder's starting number by eye: how much darker the bottom of a crease, a hollow and the wrinkled skin over a knuckle are, how much paler the nail's plate and the palm's side are; palmFrom and palmTo are how far a point's normal leans to the palm's side where the paler skin starts and where it is whole; least and most bound the number. Take 26 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1): crease 0.38 to 0.14, since at the walker's eye the creases at the base of the thumb, across the thumb's knuckles and at the wrist read as dark strokes drawn on; the relief and the sheet darken a crease already.",
    "attribute": "_TONE",
    "crease": 0.38,
@@ -1118,8 +1118,8 @@
       172,
       172
      ],
-     "height": 0.018,
-     "wide": 0.06
+     "height": 0.024,
+     "wide": 0.065
     },
     {
      "name": "the end of the bone on the little finger's side",
@@ -1131,16 +1131,16 @@
       40,
       40
      ],
-     "height": 0.016,
-     "wide": 0.05
+     "height": 0.022,
+     "wide": 0.06
     },
-    {"name": "a vein up the thumb's side of the forearm, its first stretch", "behind": [0.12, 0.55], "roundDeg": [166, 140], "height": 0.007, "wide": 0.014, "vein": 1.0},
-    {"name": "a vein up the thumb's side of the forearm, its second stretch", "behind": [0.55, 1.15], "roundDeg": [140, 152], "height": 0.007, "wide": 0.014, "vein": 1.0},
-    {"name": "a vein over the back of the forearm, its first stretch", "behind": [0.2, 0.6], "roundDeg": [102, 80], "height": 0.007, "wide": 0.014, "vein": 1.0},
-    {"name": "a vein over the back of the forearm, its second stretch", "behind": [0.6, 1.0], "roundDeg": [80, 106], "height": 0.007, "wide": 0.014, "vein": 1.0},
-    {"name": "a vein up the palm's side of the forearm, its first stretch", "behind": [0.14, 0.6], "roundDeg": [252, 232], "height": 0.007, "wide": 0.014, "vein": 1.0},
-    {"name": "a vein up the palm's side of the forearm, its second stretch", "behind": [0.6, 1.2], "roundDeg": [232, 246], "height": 0.007, "wide": 0.014, "vein": 1.0},
-    {"name": "a branch of the vein of the palm's side toward the thumb's side", "behind": [0.6, 0.95], "roundDeg": [232, 204], "height": 0.007, "wide": 0.014, "vein": 1.0},
+    {"name": "a vein up the thumb's side of the forearm, its first stretch", "behind": [0.12, 0.55], "roundDeg": [166, 140], "height": 0.01, "wide": 0.016, "vein": 1.0},
+    {"name": "a vein up the thumb's side of the forearm, its second stretch", "behind": [0.55, 1.15], "roundDeg": [140, 152], "height": 0.01, "wide": 0.016, "vein": 1.0},
+    {"name": "a vein over the back of the forearm, its first stretch", "behind": [0.2, 0.6], "roundDeg": [102, 80], "height": 0.01, "wide": 0.016, "vein": 1.0},
+    {"name": "a vein over the back of the forearm, its second stretch", "behind": [0.6, 1.0], "roundDeg": [80, 106], "height": 0.01, "wide": 0.016, "vein": 1.0},
+    {"name": "a vein up the palm's side of the forearm, its first stretch", "behind": [0.14, 0.6], "roundDeg": [252, 232], "height": 0.01, "wide": 0.016, "vein": 1.0},
+    {"name": "a vein up the palm's side of the forearm, its second stretch", "behind": [0.6, 1.2], "roundDeg": [232, 246], "height": 0.01, "wide": 0.016, "vein": 1.0},
+    {"name": "a branch of the vein of the palm's side toward the thumb's side", "behind": [0.6, 0.95], "roundDeg": [232, 204], "height": 0.01, "wide": 0.016, "vein": 1.0},
     {
      "name": "the bone's line down the little finger's side, from the wrist to the elbow's point",
      "behind": [
@@ -1151,7 +1151,7 @@
       35,
       -25
      ],
-     "height": 0.011,
+     "height": 0.014,
      "wide": 0.028,
      "fade01": 0.15
     },
@@ -1165,7 +1165,7 @@
       95,
       70
      ],
-     "height": -0.009,
+     "height": -0.013,
      "wide": 0.04,
      "fade01": 0.2
     },
@@ -1179,7 +1179,7 @@
       150,
       125
      ],
-     "height": 0.035,
+     "height": 0.045,
      "wide": 0.14,
      "fade01": 0.3
     },
@@ -1193,7 +1193,7 @@
       290,
       280
      ],
-     "height": 0.024,
+     "height": 0.03,
      "wide": 0.15,
      "fade01": 0.3
     },
