@@ -28,25 +28,25 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage step up 6 | `side-passage-step-up-6.glb` | 24,480 |
 | Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 428 |
 | Side passage landing | `side-passage-landing.glb` | 4,138 |
-| Side passage wall, north | `side-passage-wall-north.glb` | 31,599 |
-| Side passage wall, south | `side-passage-wall-south.glb` | 29,865 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 30,534 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 28,630 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
 | Cell floor | `cell-floor.glb` | 15,588 |
 | Cell back wall | `cell-back-wall.glb` | 31,831 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 37,949 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 48,429 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,854 |
-| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 7,692 |
-| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 30,932 |
+| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 7,340 |
+| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 29,526 |
 | Cell roof, main | `cell-roof-main.glb` | 1,668 |
 | Cell roof, edge | `cell-roof-edge.glb` | 476 |
-| Raised slab | `raised-slab.glb` | 16,696 |
+| Raised slab | `raised-slab.glb` | 19,950 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 72,582 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 71,161 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 3,486 |
 
-The triangles above are take 48's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 49's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -677,3 +677,20 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - Not touched: the walls, the floor, the webs, the fungi: the same bytes.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 5 files new, 20 the same bytes (MEASURED; the passage's south wall differed by its tangents alone and keeps take 47's bytes). 25 files. The full set 362,630 triangles and 17,788,972 bytes, the smaller set 42,683 triangles and 2,530,424 bytes.
+
+## Take 49 (Dec 7, 2026, 12:08 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `9a3ca101`; the same command as take 1.
+- The deputy's note n3072 (Dec 7, 11:33 AM MT, saved word for word) on take 48 beside S11, its four lines, worst first: `His clothes are one flat glowing ochre without folds, seams or dirt; S11's are a dull olive jacket and trousers with creases and dust`; `The near jambs left and right are smooth flat tan-orange slabs without block joints, chips or moss`; `Cans, mug and candle are barely seen; no cobwebs between the lantern and the wall`; `The floor is mottled grey without the raised slab's worn edge and cracks`. Its order: the clothes first.
+- The clothes (`things.skeleton.clothStain`: `fold01` 0.65, `low`, `fine`, `dust`, four new optional keys of the bake's code; `base` 0.42 to 0.32, `dark` 0.75 to 0.45, `scaleM` 0.22 to 0.14): every point of his cloth carries its own tone now: darker at the bottom of a fold and along a sewn edge, darker with dirt toward the floor, with a second, finer run of stains, paler with dust where the cloth looks up. MEASURED from the baked file: the cloth's tone runs from 0.04 to 0.46 with its middle at 0.25 and a tenth of its points under 0.10, where take 48's was 0.42 over most of it. The cloth's colour itself (`khaki-cloth`) is the look's and is not changed: whether it draws olive or ochre under the ray is the look's.
+- The jacket's body (`body.drape.crumple`, a new optional key: creases up to 0.01 m deep across the body after its fall, their bottoms shut in the look's blue mask; `body.drape.dark01` and `folds.drape.dark01` 0.5 to 0.75). His frame (`joints`, `body.rings`, `sleeveM`, `trouserM`): shoulders 0.33 m apart where they stood 0.44 m, thinner sleeves and trouser legs, the left knee raised with the left hand on it.
+- Tried and TAKEN BACK before this hand-in, in a working look in the modelling program: the man seated in the corner of the back wall and the left wall (`alongM` -0.55, `turn` 45 degrees). From the layout's eye he stood higher and smaller than in take 48, and the lead's note n2700, point 3, has him `against the left wall`, `from the centre of its box`. He sits where take 48 had him; the key `alongM` stays in the code, unused.
+- The raised slab (`things.slab.cracks`, a new optional key: at 0.2 and 0.72 of its length, 0.004 m apart; `of.edgeM` 0.012 to 0.022, `of.wearM` 0.02): three pieces, each with its own worn edges and chips, all inside the slab's box; the layout's solid is unchanged.
+- The passage's two walls and the two jambs (`stone.faces`, numbers of keys the stone script holds already; no line of that script changed): `jointM` 0.006 to 0.011, `edgeM` 0.008 to 0.016, `chipShare01` 0.3, `chipM` 0.04, `proudM` -0.016 to 0.008. The moss on them is laid by the look's red mask as before; its colour is the look's.
+- The webs (`dressing.webs`): the web at the left jamb fuller (`strandM` 0.0022, `thread01` 0.85), and a fourth web from the lantern's end to the wall and the floor behind it.
+- The tins (`things.tins`): the mug, the candle, the opened can and the shut can in a row along the one corner of their box that the right jamb does not hide from the judged eye (by rays, by code), behind the journal's far end; the mug stands just outside the box's end toward the cell, inside `proudM` (0.144 m, MEASURED), and no nearer than 0.302 m to the walker's way, flat (MEASURED; the rule of the lead's note n2700 is 0.3 m). A first row nearer the journal came to 0.18 m from the way and was taken back before any hand-in. `mug.stain` (new optional key): the mug paler than the cans; the candle as tall as the mug. `stain` on the cans and on the lantern, `glassTone` on its glass.
+- The journal (`journal.age`: `base` 0.7, `edge01` 0.65 over 0.05 m, `stain01` 0.5), the bones paler (`boneStain.base` 0.46), the hat darker (`tone` 0.34).
+- MEASURED from the baked files and `world/layout.json`: the skeleton leaves its box by 0.713 m (the allowance `units.sideroom.build.leavesM` 0.881 is not raised) and comes no nearer than 0.406 m to the walker's way; the lantern 0.140 m out of its box, the bedroll's hat 0.147 m, the journal 0.048 m, each inside `proudM` 0.15.
+- What the working looks in the modelling program show (never a frame of the page; they hide faults and do not show the page's light): the man as in take 48 with narrower shoulders and a hand on his knee, the slab in three pieces, a web at the lantern, the mug in the shade right of the journal. Not to be told there: whether the cloth's tones read under the ray. The page's still decides.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 11 files new, 14 the same bytes (MEASURED). 25 files. The full set 370,885 triangles and 18,971,804 bytes, the smaller set 42,933 triangles and 2,564,276 bytes.
