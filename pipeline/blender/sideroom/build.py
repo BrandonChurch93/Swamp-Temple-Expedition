@@ -49,12 +49,13 @@ def lathe(sh, at, d, profile, sides, smooth=False, closed=True, mask=OPEN):
             f = [v for n, v in enumerate(f) if v not in f[:n]]
             if len(f) >= 3: sh.f.append(f)
 
-def tube(sh, pts, r, sides, ref=None, mask=OPEN):
-    """A thin round strand through `pts`, open at its ends."""
+def tube(sh, pts, r, sides, ref=None, mask=OPEN, blade=None):
+    """A thin round strand through `pts`, open at its ends. `blade` (take 41): two numbers that make the round a flat oval: the radius times the first across `ref` and the strand, times the second toward `ref`."""
+    ku, kw = blade or (1.0, 1.0)
     rings = []
     for i, p in enumerate(pts):
         d = unit(tuple(pts[min(i + 1, len(pts) - 1)][a] - pts[max(i - 1, 0)][a] for a in range(3))); u, w = frame(d, ref); base = len(sh.v)
-        sh.add([tuple(p[a] + r * (math.cos(2 * math.pi * k / sides) * u[a] + math.sin(2 * math.pi * k / sides) * w[a]) for a in range(3)) for k in range(sides)], [],
+        sh.add([tuple(p[a] + r * (ku * math.cos(2 * math.pi * k / sides) * u[a] + kw * math.sin(2 * math.pi * k / sides) * w[a]) for a in range(3)) for k in range(sides)], [],
                [(2 * math.pi * r * k / sides, float(i)) for k in range(sides)], [mask] * sides); rings.append(base)
     for i in range(len(rings) - 1):
         for k in range(sides): k1 = (k + 1) % sides; sh.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
@@ -287,10 +288,10 @@ def things():
             for k in range(nv): lathe(bone, sp(tlo + (thi - tlo) * (k + 0.14) / nv), ta_, [(0.0, r_ * 0.7), (h_ * 0.5, r_), (h_, r_ * 0.7)], 5 if rough else 8, smooth=True)   # the bones of the back, one over another
             tube(bone, [sp(tlo), sp(thi)], r_ * 0.5, 4 if rough else 6)
             rb = CG['ribs']; b0, b1 = CG['breast']; ms = 5 if rough else 10; back = math.radians(rb['backDeg'])
-            for k in range(rb['count']):   # each rib from the back round to the breastbone, falling as it goes round; the lowest end free
+            for k in range(rb['count']):   # each rib from the back round to the breastbone, falling as it goes round; the lowest end free. `fall` (take 41, S11: its ribs curve down and round): the power of the fall along the rib: over 1 the rib leaves the breastbone all but flat and falls faster toward the side, an arch and no straight bar
                 t = rb['from01'] + (rb['to01'] - rb['from01']) * k / (rb['count'] - 1); a0 = math.radians(rb['frontDeg'] + (rb['freeDeg'] - rb['frontDeg']) * max(0.0, min(1.0, (b0 - t) / max(b0 - rb['from01'], 1e-9))))
-                for sg in (1, -1): tube(bone, [within(t - rb['droopM'] * (a - a0) / (back - a0) / L, sg * a, rb['inM']) for a in (a0 + (back - a0) * j / ms for j in range(ms + 1))], rb['M'], 4 if rough else 6)
-            tube(bone, [within(b0, 0.0, rb['inM'] - rb['M']), within((b0 + b1) / 2, 0.0, rb['inM'] - rb['M'] * 1.5), within(b1, 0.0, rb['inM'] - rb['M'])], CG['breastM'], 4 if rough else 6)
+                for sg in (1, -1): tube(bone, [within(t - rb['droopM'] * ((a - a0) / (back - a0)) ** rb.get('fall', 1.0) / L, sg * a, rb['inM']) for a in (a0 + (back - a0) * j / ms for j in range(ms + 1))], rb['M'], 4 if rough else 6, ref=ta_ if rb.get('blade') else None, blade=rb.get('blade'))   # `blade` (take 41, S11; the lead's note n3047, line 2): a rib is a flat blade and no round rod: thin from the cage's inside to its outside, taller along the trunk
+            tube(bone, [within(b0, 0.0, rb['inM'] - rb['M']), within((b0 + b1) / 2, 0.0, rb['inM'] - rb['M'] * 1.5), within(b1, 0.0, rb['inM'] - rb['M'])], CG['breastM'], 4 if rough else 6, ref=bf if CG.get('breastBlade') else None, blade=CG.get('breastBlade'))   # `breastBlade` (take 41, S11): the breastbone is a flat plate, wide across the chest and thin from front to back
             CB = CG.get('collarBones')   # `cage.collarBones` (take 39, S11): from the breastbone's top a thin bone runs out to each shoulder, bowed a little forward, as S11 shows them over the uppermost ribs
             if CB and not rough:
                 top_b = within(b1, 0.0, rb['inM'] - rb['M'])
@@ -366,12 +367,12 @@ def things():
                 line = max(math.exp(-((x - wv(z)) / SU['wide']) ** 2) * (1.0 if z < SU['crossAt'] else 0.0), math.exp(-((z - SU['crossAt'] - wv(x) + SU['sweep'] * x * x) / SU['wide']) ** 2), math.exp(-((z - SU['backAt'] - wv(x) - SU['sweep'] * x * x) / SU['wide']) ** 2)) * min(1.0, (y - SU['fromUp']) / 0.1)
                 r -= SU['cut01'] * line
             return r, max(0.0, min(1.0, 1.0 - 1.7 * eye - 1.7 * nose - 0.8 * teeth - (SU['dark01'] * line if SU else 0.0)))
-        V, UV, M, F_ = [], [], [], []
+        V, UV, M, F_, SKD = [], [], [], [], []
         for i in range(nl + 1):
             th = math.pi * i / nl
             for j in range(nm):
                 ph = 2 * math.pi * j / nm; x, y, z = math.sin(th) * math.sin(ph), math.cos(th), math.sin(th) * math.cos(ph); r, o = field(x, y, z)
-                V.append(tuple(c[k] + R * r * (x * rt[k] + y * sa[k] + z * fw[k]) for k in range(3))); UV.append((R * ph, R * th)); M.append((0.0, 0.0, o))
+                V.append(tuple(c[k] + R * r * (x * rt[k] + y * sa[k] + z * fw[k]) for k in range(3))); UV.append((R * ph, R * th)); M.append((0.0, 0.0, o)); SKD.append((x, y, z))
                 if i in (0, nl): break   # one point at each end
         ring = lambda i: 0 if i == 0 else 1 + (i - 1) * nm   # the first point of a ring
         for i in range(nl):
@@ -382,9 +383,33 @@ def things():
                 else: F_.append([ring(i) + j, ring(i + 1) + j, ring(i + 1) + j1, ring(i) + j1])
         a_, b_, c_ = (V[k] for k in F_[nm][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3)))
         if sum(nrm[k] * (a_[k] - c[k]) for k in range(3)) < 0: F_ = [q[::-1] for q in F_]   # wound so that it looks outward
+        PK = SK.get('pockets'); pockets = []
+        # `pockets` (take 41, S11; the lead's note n3047, line 2: `deep sockets, a nose hole`): a socket is a hole in the bone and no dent of its skin. The skin is cut open along the hollow's
+        # outline (the points next to the cut are set onto the outline, so that it runs smooth), and behind the hole stands a dark pocket of its own: from every stretch of the outline a face runs
+        # to one point that lies `inM` behind the hole and `downM` under it, by the skull's own up. So every face the eye sees through the hole looks down or to the side, away from the light
+        # over the skull, and the pocket's lower faces fall away behind the lower rim. Why: the page's still of take 40 showed pale streaked smears in both sockets and the nose hole; a working
+        # look with its lamp over the skull showed the cause: whatever in a dent looks up gives back the lamp's glance, however dark its tone, and a dent of a skin cannot undercut.
+        for which, pk_way, wx, wy in ((('eye', SK['eyeAt'], ewx, ewy), ('nose', SK['noseAt'], nwx, nwy)) if PK else ()):
+            pk_ = PK.get(which); pk_m = math.sqrt(sum(v * v for v in pk_way))
+            for sx in ((1.0, -1.0) if which == 'eye' else (1.0,)) if pk_ else ():
+                pk_e = (sx * pk_way[0] / pk_m, pk_way[1] / pk_m, pk_way[2] / pk_m); fr = lambda pk_q, pk_e=pk_e: ((pk_q[0] - pk_e[0]) ** 2 + (pk_q[2] - pk_e[2]) ** 2) / (wx * wx) + (pk_q[1] - pk_e[1]) ** 2 / (wy * wy)
+                ins = [fr(pk_q) < 1.0 for pk_q in SKD]; gone = [f for f in F_ if all(ins[i] for i in f)]
+                if not gone: continue
+                F_ = [f for f in F_ if not all(ins[i] for i in f)]; had = {(f[k], f[(k + 1) % len(f)]) for f in gone for k in range(len(f))}; pk_rim = [(a_, b_) for a_, b_ in had if (b_, a_) not in had]
+                for i in {i for f in F_ for i in f if ins[i]}:   # onto the outline
+                    pk_q = SKD[i]
+                    for _ in range(3): pk_k = 1.0 / math.sqrt(max(fr(pk_q), 1e-9)); pk_q = unit(tuple(pk_e[j] + (pk_q[j] - pk_e[j]) * pk_k for j in range(3)))
+                    r, o = field(*pk_q); SKD[i] = pk_q; M[i] = (0.0, 0.0, o); V[i] = tuple(c[k] + R * r * (pk_q[0] * rt[k] + pk_q[1] * sa[k] + pk_q[2] * fw[k]) for k in range(3))
+                on_rim = sorted({i for ed in pk_rim for i in ed}); pk_mid = tuple(sum(V[i][k] for i in on_rim) / len(on_rim) for k in range(3))
+                apex = tuple(pk_mid[k] - pk_['inM'] * (pk_e[0] * rt[k] + pk_e[1] * sa[k] + pk_e[2] * fw[k]) - pk_['downM'] * sa[k] for k in range(3)); pk_at = {i: n_ for n_, i in enumerate(on_rim)}
+                pockets.append(([V[i] for i in on_rim] + [apex], [[pk_at[a_], pk_at[b_], len(on_rim)] for a_, b_ in pk_rim], [UV[i] for i in on_rim] + [UV[on_rim[0]]]))
+        if pockets:   # the points of the cut-out skin go with it
+            used = sorted({i for f in F_ for i in f}); new = {i: n_ for n_, i in enumerate(used)}; V, UV, M = [V[i] for i in used], [UV[i] for i in used], [M[i] for i in used]; F_ = [[new[i] for i in f] for f in F_]
         if 'dark01' in SK: bone.add(V, F_, UV, M, [(bone.tone_at(v) if bone.tone_at else 1.0) * SK.get('tone01', 1.0) * (1.0 - SK['dark01'] * (1.0 - m[2])) for v, m in zip(V, M)])   # take 33 (S11): the hollows of the eyes and the nose are dark holes: the maker's tone falls with the skin's openness, point by point
         else: bone.add(V, F_, UV, M)
+        for pv, pf, puv in pockets: bone.add(pv, pf, puv, [(0.0, 0.0, 0.0)] * len(pv), [(bone.tone_at(v) if bone.tone_at else 1.0) * SK.get('tone01', 1.0) * (1.0 - SK.get('dark01', 0.0)) for v in pv] if 'dark01' in SK else None)
         facts['skull'] = {'cuts': [nl, nm], 'radiusM': R}
+        if pockets: facts['skull']['pockets'] = len(pockets)
         TE = SK.get('teeth')
         if TE:   # take 17: the teeth, each a peg of its own on the bone, an upper row and a lower one with the dark line of the bite between them
             def on(y, ph, proud):
