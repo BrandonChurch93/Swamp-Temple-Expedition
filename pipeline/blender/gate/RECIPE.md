@@ -339,3 +339,15 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The growth over the temple front, take 50 (Dec 6, 2026, 11:14 PM MT)
 
 - Fewer thin roots hang alone over the tiers and more of them leave in bunches that fan (wallGrowth.roots.bunch; count [4,7] to [2,5]); at the left jamb's foot the great roots turn away from the door on the paving (floorSplay), their limbs leave higher and part early (forks.from01, forks.power), and they swing out from the tier's face over a longer way (cling.footM 0.45 to 0.9). On `agent/scenes-far-bake` at `35464a78`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The gate's growth, take 51 (Dec 7, 2026, 12:01 AM MT)
+
+- the limbs and thin roots of the great roots lie on the tiers' faces and across their ledges (cling.limbsOn, cling.ledge), and the tiers' own taut roots lie on the stone between two edges instead of sagging from edge to edge (taut.lie01) On `agent/scenes-far-bake` at `12c77744`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 7, 2026, 12:01 AM MT)
+
+- take 22: the roots over the temple top meet the starts of the tiers' roots of the growth's take 51 (the same bake as that take) On `agent/scenes-far-bake` at `12c77744`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The gate's growth, take 52 (Dec 7, 2026, 12:20 AM MT)
+
+- Shapes only. The ends and forks of the great root at the right jamb stay nearer the jamb (S05's ends in a few short claws there); the right tiers' roots come down steeper; the left jamb's roots run a short way out and then along the wall's foot, and their ends are shorter; fewer thin strands hang at the lintel's left and under the three left tiers. On `agent/scenes-far-bake` at `b7a4dd33`; run as above. 2 files of each set change; the others come out the same bytes.
