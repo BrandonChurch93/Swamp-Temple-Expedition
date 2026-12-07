@@ -4,6 +4,12 @@ Written Dec 7, 2026, 11:54 AM MT (clock read 11:54:12), whole, ahead of the limi
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of Dec 7 up to n3071 of 10:45 AM MT) were read again after the cut of my memory at about 11:23 AM MT; n3071 first among the notes. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. One line was mailed at 10:46 AM MT, as n3071 asks: what I took up, with the clock.
 
+## Added 12:13 PM MT, Dec 7 (clock read 12:13:16)
+
+- The four of `3209c35d` runs alone since 11:53:16 AM MT; `build 0`; the tests run. Nothing else runs beside it.
+- `agent/scenes-near-bake`: `09d8f7de5d96036353136c39dbaeb8e550dbf82e`, pushed 11:56 AM MT: the next take of the gate's moss (137) is WRITTEN, NOT RUN. `pipeline/blender/gate/narrow_moss.py` may let each tress hang aside toward its foot with a slow wave on it, so that it does not hang as a ruler (worst place 1). Its python was written by hand beside the four and has not been run once; `shapes.json` holds no number for it yet, so the laid file of take 136 is still what the step is meant to write (STATED; measured after the four).
+- `FOR THE BATCH` stays as it is.
+
 ## The blocked turn (n3071)
 
 - A turn of mine failed before 10:44 AM MT (the time of the lead's word; I have no clock read of the failure itself) with the notice "Response blocked by safety filter". The step under way was the log run's stone, take 20.
