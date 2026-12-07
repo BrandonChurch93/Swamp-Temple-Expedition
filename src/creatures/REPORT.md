@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:24 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:43 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:43 PM MT, Dec 7: the third page test green alone on `2e331fa7`; each of the three reds of the four is green alone (the four have not run on this commit)
+
+- MEASURED, alone on `2e331fa7316908603a2cc353c38a2a6f1091af6e`, nothing beside it but text and a push: `tests/core/page.test.mjs`, its second run alone, exit 0 after 1,162 s (2:23:34 to 2:42:56 PM MT), "Test Files  1 passed (1)", "Tests  79 passed (79)", "Duration  1161.92s". Inside the four it was red by one test of 79, the autopilot's take, by its bound of time (the file 2,039 s there); its first run alone was ended by a signal after 1,121 s (exit 143), no red and no green; UNKNOWN what sent it.
+- With the two of the entry above (`tests/tools/determinism.test.mjs` 465 s, `tests/tools/seq.test.mjs` 290 s) each of the three reds of the four on that head is green alone. By the lead's notes n3030, point C, and n2780 I count the head as green, not whole in one run, and offer it to the batch in the report of 2:55 PM MT: it adds to main's batch 87 the lay `478a5100` alone, a drawing alone that does not move the performer's whole take.
+- A line of the deputy (2:31 PM MT, saved word for word, data): on main with batch 87 its own draw of `spider.test` shows the spider without the bend. So it is: the bend's lay is on my branch since 1:03 PM MT and has been in no batch yet.
+- The tip of my branch holds main with batch 88; my four are owed on it and start after the report, alone.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 2:24 PM MT, Dec 7: two of the three page tests green alone on `2e331fa7`; the third runs alone a second time (the four have not run on this commit)
 
 - MEASURED, alone on `2e331fa7316908603a2cc353c38a2a6f1091af6e`, nothing beside them but text: `tests/tools/determinism.test.mjs` exit 0 after 465 s (ended 2:17:39 PM MT), "Test Files  1 passed (1)", "Tests  3 passed (3)", "Duration  463.70s"; inside the four its world draw ended by "Test timed out in 600000ms.". `tests/tools/seq.test.mjs` exit 0 after 290 s (ended 2:22:29 PM MT), "Test Files  1 passed (1)", "Tests  32 passed (32)", "Duration  288.90s"; inside the four it ended by "seq: page.evaluate: Target crashed".
