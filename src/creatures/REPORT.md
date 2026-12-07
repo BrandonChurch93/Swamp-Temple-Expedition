@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:20 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:25 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:25 PM MT, Dec 7: the report for the limit of 4:55 PM MT is on the report branch; slip 244; the fish of `S10` begun (the four have not run on this commit)
+
+- Slip 244: after a cut of my memory at about 4:21 PM MT I went on before the reread. I mended the scratch script that fills the report by one replace and ran it, wrote the report commit's message, copied the report into the report branch's tree, committed and pushed it there, wrote one line of my state, brought my work tree to my pushed tip, and read by five commands the lines of the kit, the config and the layout on the fish and the code they would be drawn through. No picture opened, no mail, nothing pushed to `agent/creatures`, no edit in the repo, nothing that moves the take. The reread was then done whole; nothing ran beside it. The report pushed at 4:22 PM MT names slips 240 to 243 and not this one; the report of 6:55 PM MT will.
+- The report for the limit of 4:55 PM MT lies on `agent/creatures-report` since 4:22 PM MT (`f87fb6d6b0e00334c53b51beed84563ec9f2ced4`): the rig's change measured in parts and kept out; `FOR THE BATCH:` offers `1a54c2186abb4c187f8f3e2e39be01d2bb473395`, which counts as green (the four with two page tests ended by the machine, both green when run alone; both times are in the report). Its three pictures are unchanged.
+- Begun: the fish of `S10` (the deputy's n3061). READ by code, nothing built yet: the config's one row for them under `creatures.small` gives the name and the area and no count and no size; the kit's table of creatures gives \"about 35 to 40 in one school\", \"ESTIMATED 0.08 to 0.12 m long\", \"Silver, slim\"; the layout's note on the deep pool gives \"a shoal of small pale fish, 0.5 to 1.5 m under the surface\". The two lines that read against each other on where their numbers live are named in the report's asks, with what I take until overruled: a data file of my own with notes, directly under `src/creatures/`, read by code.
+- Next: the one fish as a shape and the school's list by seed, with tests and their broken copies; then the standing legs' spread as a trial in scratch.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 4:20 PM MT, Dec 7: the hang and the two values with the perform builder's ask M tried together, in scratch: a strike takes him and the take breaks; the rig's change stays out; slip 243 (the four have not run on this commit)
 
 - Slip 243: after a cut of my memory at about 4:14 PM MT I went on before the reread. I wrote four texts for the next report and a scratch script that fills it, started the wait on the running scratch check and polled it once, reading its result. No picture opened, no mail, no commit, no push, no edit in the repo. The reread was then done whole; nothing ran beside it.
