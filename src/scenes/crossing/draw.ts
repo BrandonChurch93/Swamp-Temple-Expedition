@@ -10,13 +10,15 @@ import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
 import table from '../../../public/models/boardwalk/crossing.models.json';
 import { buildOf, type UnitBuild } from '../area.ts';
 import { builtModels, type ModelTable } from '../boardwalk/models.ts';
+// The fallen head left of the steps, built from the causeway's fallen-head form (the lead's note n2990, Dec 5, 2026, point 5; the two lines are hero_second_builder's): the causeway's sample folder hands it in as a part of this unit.
+import { builtBefore } from '../causeway/sample/head.ts';
 import { stillStandIns } from '../standins.ts';
 import { UNIT } from './system.ts';
 
 export const drawing: FolderDrawing<null> = {
   slot: UNIT,
   draw: (_slot, _tick, world): DrawThing[] => {
-    const models = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);
+    const models = [...builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models), ...builtBefore(world.sources)];
     const built = new Set(models.map((model) => model.part));
     return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)), ...models];
   },

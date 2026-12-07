@@ -2,9 +2,9 @@
 // folders stand: plain shapes, flagged as stand-ins by this file's name, never drawn and never shown as built.
 // Its sizes are the tests' own numbers, in metres; they are no sizes of the site.
 import type { Ground, Moving, Shape, System, Vec3 } from './contract.ts';
-import { facing, headingOf, turned } from './geometry.ts';
+import { facing, headingOf, inside, turned } from './geometry.ts';
 import { INPUT_LIST_FORMAT, type InputList } from './inputs.ts';
-import type { WalkSources } from './sources.ts';
+import type { LayoutArea, LayoutSolid, WalkSources } from './sources.ts';
 import { SET_BACK_PRESET } from './state.ts';
 import { actsFrom } from './step.ts';
 import { allSetBacks, buildWalkTable } from './table.ts';
@@ -22,6 +22,28 @@ export function spot(base: TestBase, forwardM: number, rightM: number): [number,
 function box(base: TestBase, forwardM: number, rightM: number, acrossM: number, alongM: number, bottomM: number, topM: number): Shape {
   const [x, z] = spot(base, forwardM, rightM);
   return { kind: 'box', centre: [x, base.p[1] + (bottomM + topM) / 2, z], size: [acrossM, topM - bottomM, alongM], turnYDeg: base.yawDeg };
+}
+
+
+/** A solid of the layout as it lies, seen from above. */
+const liesAs = (s: LayoutSolid): Shape => ({ kind: 'box', centre: [s.centre[0], s.centre[1], s.centre[2]], size: [s.size![0], s.size![1], s.size![2]], turnYDeg: s.turn_y_deg ?? 0 });
+
+/**
+ * Where the walk first stands in an area by world/layout.json, worked out here apart from ./state.ts: the first
+ * point of its path; and, where that point lies on a solid that comes in along a line and a camera of the area
+ * stands over the same solid, the point abreast of that camera on the line through the path's point along the
+ * solid's own line (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 2).
+ */
+export function firstStandOf(area: LayoutArea): Vec3 {
+  const p = area.path[0].p;
+  const boat = area.solids.find((s) => s.moves && s.line_in !== undefined && s.size !== undefined && inside(liesAs(s), p[0], p[2]));
+  const camera = boat && (area.cameras ?? []).find((c) => inside(liesAs(boat), c.p[0], c.p[2]));
+  if (!boat || !camera) return [p[0], p[1], p[2]];
+  const [a, b] = [boat.line_in![0], boat.line_in![boat.line_in!.length - 1]];
+  const length = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  const [dx, dz] = [(b[0] - a[0]) / length, (b[2] - a[2]) / length];
+  const along = (camera.p[0] - p[0]) * dx + (camera.p[2] - p[2]) * dz;
+  return [p[0] + dx * along, p[1], p[2] + dz * along];
 }
 
 /** A flat floor at the height of a point, wide enough to walk on. */

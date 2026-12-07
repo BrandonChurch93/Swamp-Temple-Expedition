@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from './config-facts.ts';
 import { finalSize } from './page-config.ts';
 import { facing, fill, letterPicture, lineSize, lineWidth, type LetterFont, type LetterNumbers, type PathStep } from './letters.ts';
-import { fadeOf, strongerShareAt, wordsNumbers } from './words.ts';
+import { fadeOf, lightOf, sheetRead, strongerShareAt, wordsFragments, wordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -305,15 +305,44 @@ describe('the numbers of the words\' look', () => {
     expect(wordsNumbers({ ...e, wordsStrongerShadow01: 7 }, hz).strongerShare01).toBe(1);
     expect(wordsNumbers({ ...e, wordsStrongerShadow01: -1 }, hz).strongerShare01).toBe(0);
     // Before the dark there is none of the stronger shadow; it grows with the light behind the line; and where the
-    // ground is as bright as the letters, or brighter, it is all the key allows.
+    // ground is at the key's own share of the letters' light, or brighter, it is all the key allows.
     const grey = (v: number): [number, number, number] => [v, v, v];
     expect(strongerShareAt(grey(0), look)).toBe(0);
-    const shares = [0.05, 0.2, 0.5, 0.8].map((v) => strongerShareAt(grey(v), look));
+    // The eye's weights add up to one, so a grey's light is its number; the letters' own light is their colour's.
+    expect(lightOf(grey(1))).toBeCloseTo(1, 12);
+    const lettersLight = lightOf(look.colour);
+    // The ground at which the stronger shadow is whole is a key of its own: a share of the letters' light.
+    expect(look.strongerWholeAtGround01).toBe(e.wordsStrongerShadowWholeAtGround01);
+    expect(look.strongerWholeAtGround01).toBeGreaterThan(0);
+    expect(look.strongerWholeAtGround01).toBeLessThanOrEqual(1);
+    const edge = lettersLight * look.strongerWholeAtGround01;
+    const shares = [0.05, 0.2, 0.5, 0.8].map((share) => strongerShareAt(grey(edge * share), look));
     for (let i = 1; i < shares.length; i += 1) expect(shares[i]).toBeGreaterThan(shares[i - 1]);
     expect(shares[0]).toBeGreaterThan(0);
-    expect(strongerShareAt(look.colour, look)).toBeCloseTo(look.strongerShare01, 12);
+    // Under the edge it grows evenly: half the ground of the edge, half of what the key allows.
+    expect(strongerShareAt(grey(edge / 2), look)).toBeCloseTo(look.strongerShare01 / 2, 12);
+    // At the key's edge: a little under that ground the shadow is not yet whole, at it and over it it is.
+    const STEP = 1 / 255;
+    expect(strongerShareAt(grey(edge - STEP), look)).toBeLessThan(look.strongerShare01);
+    expect(strongerShareAt(grey(edge - STEP), look)).toBeGreaterThan(look.strongerShare01 * (1 - 2 * STEP / edge));
+    expect(strongerShareAt(grey(edge), look)).toBeCloseTo(look.strongerShare01, 12);
+    expect(strongerShareAt(grey(edge + STEP), look)).toBe(look.strongerShare01);
+    expect(strongerShareAt(look.colour, look)).toBe(look.strongerShare01);
     expect(strongerShareAt(grey(40), look)).toBe(look.strongerShare01);
-    expect(strongerShareAt(grey(1), { colour: look.colour, strongerShare01: 0 })).toBe(0);
+    // With the key at 1 the shadow is whole only where the ground is as bright as the letters, as before the key.
+    const before = wordsNumbers({ ...e, wordsStrongerShadowWholeAtGround01: 1 }, hz);
+    expect(before.strongerWholeAtGround01).toBe(1);
+    expect(strongerShareAt(look.colour, before)).toBeCloseTo(before.strongerShare01, 12);
+    expect(strongerShareAt(grey(lettersLight / 2), before)).toBeCloseTo(before.strongerShare01 / 2, 12);
+    expect(strongerShareAt(grey(edge), before)).toBeCloseTo(before.strongerShare01 * look.strongerWholeAtGround01, 12);
+    // A key past its ends is held to them: over 1 is 1; at 0 or under, the least ground that is a light.
+    expect(wordsNumbers({ ...e, wordsStrongerShadowWholeAtGround01: 7 }, hz).strongerWholeAtGround01).toBe(1);
+    const least = wordsNumbers({ ...e, wordsStrongerShadowWholeAtGround01: -1 }, hz);
+    expect(least.strongerWholeAtGround01).toBeGreaterThan(0);
+    expect(least.strongerWholeAtGround01).toBe(wordsNumbers({ ...e, wordsStrongerShadowWholeAtGround01: 0 }, hz).strongerWholeAtGround01);
+    expect(strongerShareAt(grey(0), least)).toBe(0);
+    expect(strongerShareAt(grey(STEP), least)).toBe(least.strongerShare01);
+    expect(strongerShareAt(grey(1), { colour: look.colour, strongerShare01: 0, strongerWholeAtGround01: look.strongerWholeAtGround01 })).toBe(0);
     // An arm's length is the one the engine has for the desktop's hand; the fade's lengths are the keys', in ticks.
     expect(look.overM).toBe(e.desktopHandFarM);
     expect([look.fadeInTicks, look.fadeOutTicks]).toEqual([e.wordsFadeInSeconds * hz, e.wordsFadeOutSeconds * hz]);
@@ -333,5 +362,65 @@ describe('the numbers of the words\' look', () => {
     // The look of the config: warm white, the red above the blue, and the letters no card.
     expect(look.colour[0]).toBeGreaterThan(look.colour[2]);
     expect(CONFIG.messages.look).toMatch(/warm white/);
+  });
+});
+
+describe('how sharp the letters\' sheet is read', () => {
+  const e = CONFIG.engine;
+  const hz = CONFIG.clock.tickHz;
+  /** How often a piece of text stands in a text. */
+  const times = (text: string, piece: string): number => text.split(piece).length - 1;
+
+  it('is the key engine.wordsSheetSharperSteps, never under 0', () => {
+    expect(wordsNumbers(e, hz).sheetSharperSteps).toBe(e.wordsSheetSharperSteps);
+    expect(e.wordsSheetSharperSteps).toBeGreaterThanOrEqual(0);
+    expect(wordsNumbers({ ...e, wordsSheetSharperSteps: 0 }, hz).sheetSharperSteps).toBe(0);
+    expect(wordsNumbers({ ...e, wordsSheetSharperSteps: -3 }, hz).sheetSharperSteps).toBe(0);
+    expect(wordsNumbers({ ...e, wordsSheetSharperSteps: 2 }, hz).sheetSharperSteps).toBe(2);
+  });
+
+  it('at 0 reads the sheet as before the key: the drawer\'s own choice of size, and no word of the read changes', () => {
+    const plain = sheetRead(0);
+    // The read of before the key, word for word: the sheet at the line's own place, and no third number.
+    expect(plain.read).toBe('texture(uLetters, vUv)');
+    expect(plain.uniform).toBe('');
+    expect(sheetRead(-1)).toEqual(plain);
+    expect(sheetRead(Number.NaN)).toEqual(plain);
+    const shaders = wordsFragments(0);
+    for (const text of [shaders.among, shaders.alone]) {
+      // One read of the letters' sheet in each shader, and it is the plain one; nothing of the sharper read is compiled.
+      expect(times(text, 'texture(uLetters,')).toBe(1);
+      expect(times(text, plain.read)).toBe(1);
+      expect(text).not.toContain('uSharper');
+      expect(text).not.toContain('undefined');
+    }
+  });
+
+  it('over 0 changes the read alone: the same shader with the sheet read that many sizes sharper', () => {
+    const plain = wordsFragments(0);
+    const sharper = wordsFragments(Math.max(1, e.wordsSheetSharperSteps));
+    const read = sheetRead(1);
+    expect(read.read).not.toBe(sheetRead(0).read);
+    // The sharper read is a mean of four reads of the sheet, spread over the pixel (one read a pixel flickers on
+    // thin strokes as the head turns), each that many sizes nearer to the full sheet: the size goes in as a number.
+    expect(read.read).toBe('sheetSharper(vUv)');
+    expect(read.uniform).toContain('uniform float uSharper;');
+    expect(read.uniform).toContain('exp2(-uSharper)');
+    expect(times(read.uniform, 'textureGrad(uLetters,')).toBe(4);
+    expect(read.uniform).toContain('0.25 * (');
+    // The four places lie about the pixel's middle, two and two across from each other: their mean is the middle.
+    expect(times(read.uniform, 'at + ')).toBe(2);
+    expect(times(read.uniform, 'at - ')).toBe(2);
+    for (const [before, after] of [[plain.among, sharper.among], [plain.alone, sharper.alone]] as const) {
+      expect(after).not.toBe(before);
+      expect(times(after, read.read)).toBe(1);
+      expect(times(after, read.uniform)).toBe(1);
+      // Nothing of the plain read is left in it.
+      expect(times(after, 'texture(uLetters,')).toBe(0);
+      // Taken back to the plain read, it is the shader of 0 to the letter.
+      expect(after.replace(read.uniform, '').replace(read.read, sheetRead(0).read)).toBe(before);
+    }
+    // The number of sizes is a number handed to the shader, not a word of it: 1 and 2 compile the same text.
+    expect(wordsFragments(2)).toEqual(wordsFragments(1));
   });
 });

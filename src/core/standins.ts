@@ -115,6 +115,12 @@ export interface WorldPicture extends Carried {
    * config's eye height over it, looking straight ahead, and the hands' things and the carried light are his too.
    */
   stoodAt?: Vec3;
+  /**
+   * Only in a picture that was asked for a still of a folder's own view (a still beside no picture whose view
+   * names the folder's unit), and only where that folder's drawing knows how (`heldUp`, src/core/draw.ts): the
+   * slots whose part is drawn held up into the walker's own view, in place of how the state has it.
+   */
+  heldUp?: readonly string[];
 }
 
 // The colours of the diagnostic views. They are marks, no setting of the world and no part of the look:
@@ -458,7 +464,7 @@ export class StandInWorld implements DrawableScene {
       this.drop(kept);
       this.kept.delete(key);
     }
-    this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights);
+    this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights, picture.eyes.p);
     StandInWorld.place(this.camera, picture.eyes);
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.

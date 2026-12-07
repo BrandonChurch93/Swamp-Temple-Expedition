@@ -9,9 +9,9 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
-import { InsideAir, airFrag, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, lampGlowOf, mistAt, specksOf } from '../../src/world/air.ts';
+import { InsideAir, airFrag, airTintOf, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, hazeOf, lampGlowOf, mistAt, mistShareAt, murkBeamOf, roomMurkOf, specksOf } from '../../src/world/air.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
-import { InsideLook, type Shaft } from '../../src/world/inside.ts';
+import { InsideLook, type Shaft, cutOf, shaftsOf, splitShareAt } from '../../src/world/inside.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
 import { LIGHT_VIEW } from '../../src/world/outside.ts';
 
@@ -108,6 +108,80 @@ describe('the share of a shaft\'s light at a point of the air', () => {
   });
 });
 
+describe('the gaps the light of an opening comes through', () => {
+  // Gaps of this file's own across the hole of `down`: every half metre, a fifth of a metre wide, none of them wandering.
+  const split = { across: [1, 0, 0] as [number, number, number], everyM: 0.5, passM: 0.2, softM: 0.05, wanderM: 0, wanderEveryM: 1 };
+  const whole = beamOf(down, n.shaftSoft01);
+  const gapped = beamOf({ ...down, split }, n.shaftSoft01);
+  const fromY = down.through[1] + down.fromM;
+  const faceY = down.opening!.centre[1] - down.opening!.size[1] / 2;
+  const under = (onFace: number, y: number) => onFace * (fromY - y) / (fromY - faceY);
+
+  it('lets the light through in rays side by side: whole in a gap, none between two, a half at a gap\'s edge, and carried on from the light\'s place as the opening\'s own edge is', () => {
+    expect(whole.split).toBeNull();
+    expect(gapped.split).toEqual(split);
+    for (const y of [4, 2, 0]) {
+      expect(beamShareAt(gapped, [under(0, y), y, 0], softM)).toBe(1);
+      expect(beamShareAt(gapped, [under(split.everyM, y), y, 0], softM)).toBeCloseTo(1, 9);
+      expect(beamShareAt(gapped, [under(-split.everyM, y), y, 0], softM)).toBeCloseTo(1, 9);
+      expect(beamShareAt(gapped, [under(split.everyM / 2, y), y, 0], softM)).toBe(0);
+      expect(beamShareAt(gapped, [under(split.passM / 2, y), y, 0], softM)).toBeCloseTo(0.5, 9);
+      // Along the gaps, not across them, the light is as it is without them.
+      expect(beamShareAt(gapped, [under(0, y), y, under(0.3, y)], softM)).toBe(beamShareAt(whole, [under(0, y), y, under(0.3, y)], softM));
+      for (let k = -20; k <= 20; k += 1) {
+        const onFace = k * 0.057;
+        const p: [number, number, number] = [under(onFace, y), y, under(0.1, y)];
+        expect(beamShareAt(gapped, p, softM)).toBeCloseTo(beamShareAt(whole, p, softM) * splitShareAt(split, onFace), 9);
+      }
+    }
+    // Before the face the light leaves by there is none, gaps or not.
+    expect(beamShareAt(gapped, [0, faceY + 0.1, 0], softM)).toBe(0);
+  });
+
+  it('is handed to the mist and to the dust as two fours for each shaft, from the look file\'s row, and as no gaps for a shaft with no row (`inside.shaftSplitByFire`)', () => {
+    const withGaps = shafts.filter((s) => s.split);
+    expect(withGaps.length).toBe(Object.keys(n.shaftSplitByFire).length);
+    expect(withGaps.length).toBeGreaterThan(0);
+    expect(airFrag(24, 3)).toContain('uniform vec4 uSplit[3];');
+    expect(airFrag(24, 3)).toContain('uniform vec4 uGap[3];');
+    expect(airFrag(12, 0)).toContain('uniform vec4 uSplit[1];');
+    expect(airFrag(24, 3)).toContain('uSoftM, uSplit[k], uGap[k])');
+    const camera = new THREE.PerspectiveCamera(50, 2, 0.1, 100);
+    camera.updateMatrixWorld();
+    camera.updateProjectionMatrix();
+    const ctx = { camera, sceneTarget: { texture: new THREE.Texture(), depthTexture: new THREE.Texture() }, sample: { dither: 0 }, time: 3, width: 640, height: 360, diagnostic: null } as unknown as SampleContext;
+    const air = airOf();
+    const rooms = areas.filter((a) => !a.outside && shafts.some((s) => s.area === a.id));
+    let gaps = 0;
+    let none = 0;
+    for (const a of rooms) {
+      const mine = shafts.filter((s) => s.area === a.id);
+      const u = air.passOf(a.id, a.bounds, ctx).uniforms;
+      expect(u.uSplit.value.length).toBe(mine.length);
+      expect(u.uGap.value.length).toBe(mine.length);
+      const clouds = (air.dustOf(a.id, a.bounds, ctx).children as THREE.Points[]).map((c) => (c.material as THREE.ShaderMaterial).uniforms);
+      const dusty = mine.filter((s) => specksOf(config.seed, s, dustBoxOf(s, a.bounds, n.shaftEdgeSoftM), look.dust.perCubicM).length > 0);
+      expect(clouds.length).toBe(dusty.length);
+      mine.forEach((s, i) => {
+        const row = n.shaftSplitByFire[s.name];
+        const wantSplit = row ? [...s.split!.across, row.everyM] : [0, 0, 0, 0];
+        const wantGap = row ? [row.passM, row.softM, row.wanderM, row.wanderEveryM] : [0, 1, 0, 1];
+        expect(u.uSplit.value[i].toArray(), s.name).toEqual(wantSplit);
+        expect(u.uGap.value[i].toArray(), s.name).toEqual(wantGap);
+        const d = dusty.indexOf(s);
+        if (d >= 0) {
+          expect(clouds[d].uSplit.value.toArray(), s.name).toEqual(wantSplit);
+          expect(clouds[d].uGap.value.toArray(), s.name).toEqual(wantGap);
+        }
+        if (row) gaps += 1;
+        else none += 1;
+      });
+    }
+    expect(gaps).toBe(withGaps.length);
+    expect(none).toBeGreaterThan(0);
+  });
+});
+
 describe('the mist of a room', () => {
   const grain = (v: number) => look.fog.noiseFloor01 + look.fog.noiseGain * v;
 
@@ -174,15 +248,62 @@ describe('the mist\'s pass', () => {
     expect(u.uLight.value.length).toBe(roomShafts.length);
     roomShafts.forEach((s, i) => {
       const b = beamOf(s, n.shaftSoft01);
-      for (let k = 0; k < 3; k += 1) expect(u.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * s.tint[k] * n.shaftMistTimes / (4 * Math.PI), 12);
+      for (let k = 0; k < 3; k += 1) expect(u.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * airTintOf(s)[k] * n.shaftMistTimes * (n.shaftMistTimesByFire[s.name] ?? 1) / (4 * Math.PI), 12);
       expect(u.uFrom.value[i].toArray()).toEqual(b.from);
       expect(u.uAlong.value[i].toArray()).toEqual([...s.along]);
-      expect(u.uHalf.value[i].toArray()).toEqual(b.face ? b.face.half : [-1, -1]);
+      // A round cone has no face: its first number is under 0, its second is how far ahead of the light's start it passes its place (there a cone's gaps are counted).
+      expect(u.uHalf.value[i].toArray()).toEqual(b.face ? b.face.half : [-1, b.throughM]);
       expect(u.uFaceAt.value[i].toArray()).toEqual(b.face ? b.face.at : [0, 0, 0]);
     });
     // What the room throws back, on the look file's one plain grey: the mean of the soft light above and below.
     const back = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 / Math.PI * look.standIn.albedo01;
     for (let k = 0; k < 3; k += 1) expect(u.uAmbient.value.toArray()[k]).toBeCloseTo(light.colour[k] * back, 12);
+  });
+
+  it('is murk in place of mist for an eye under a room\'s water: as thick as the water\'s own length of sight, lit from above in the water\'s own hue, and only under the water\'s top', () => {
+    const water = look.water;
+    const air = airOf();
+    // No water handed in, or an eye over it: the mist as it was.
+    const dryPass = air.passOf(room.id, room.bounds, ctx).uniforms;
+    expect(dryPass.uSunk.value.toArray()).toEqual([0, 1 / water.murkSightM, 0, 0]);
+    const eyeY = camera.position.y;
+    expect(air.passOf(room.id, room.bounds, ctx, eyeY - 0.5).uniforms.uSunk.value.toArray()).toEqual([eyeY - 0.5, 1 / water.murkSightM, 0, 0]);
+    // The eye under the water's top: the switch is on, with the top's own height.
+    expect(air.passOf(room.id, room.bounds, ctx, eyeY + 0.5).uniforms.uSunk.value.toArray()).toEqual([eyeY + 0.5, 1 / water.murkSightM, 1, 0]);
+    // And off again at the next sample with no water.
+    expect(air.passOf(room.id, room.bounds, ctx).uniforms.uSunk.value.toArray()).toEqual([0, 1 / water.murkSightM, 0, 0]);
+    // The murk's own light: its colour, by the look file's share, of the daylight the room throws on its water from all round.
+    const on = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 * water.roomMurkLight;
+    const murk = roomMurkOf(look, openings);
+    for (let k = 0; k < 3; k += 1) {
+      expect(murk[k]).toBeCloseTo(water.roomMurkColour[k] * light.colour[k] * on, 12);
+      expect(dryPass.uMurk.value.toArray()[k]).toBeCloseTo(murk[k], 12);
+    }
+    // What it gives back of a shaft: its hue (its largest share whole) by the same share; no brighter than the shaft, and of the murk's colour.
+    const beam = murkBeamOf(look);
+    const most = Math.max(...water.roomMurkColour);
+    for (let k = 0; k < 3; k += 1) {
+      expect(beam[k]).toBeCloseTo(water.roomMurkColour[k] / most * water.murkLight, 12);
+      expect(dryPass.uMurkBeam.value.toArray()[k]).toBeCloseTo(beam[k], 12);
+    }
+    expect(Math.max(...beam)).toBeCloseTo(water.murkLight, 12);
+    expect(murkBeamOf({ ...look, water: { ...water, roomMurkColour: [0, 0, 0] } })).toEqual([0, 0, 0]);
+    // A grey green, paler and cooler than the swamp's olive murk: green over red and over blue, each over the swamp's own, and no brighter than a half.
+    // Restated at 9:37 PM MT, Dec 5, 2026, before any push of it: the line first asked red over blue, written before a frame was measured; beside S10 the measured
+    // colour holds blue over red (the room's warm light turns it back in the frame), so green over both is what is asked.
+    expect(water.roomMurkColour[1]).toBeGreaterThan(water.roomMurkColour[0]);
+    expect(water.roomMurkColour[1]).toBeGreaterThan(water.roomMurkColour[2]);
+    for (let k = 0; k < 3; k += 1) expect(water.roomMurkColour[k]).toBeGreaterThan(water.murkColour[k]);
+    expect(Math.max(...water.roomMurkColour)).toBeLessThanOrEqual(0.5);
+    expect(water.roomMurkColour[2] / water.roomMurkColour[1]).toBeGreaterThan(water.murkColour[2] / water.murkColour[1]);
+    expect(water.roomMurkLight).toBeGreaterThan(0);
+    // The march: under the top alone, with the drift's grain, the light less the deeper the place lies; over it the mist stays.
+    const text = airFrag(24, 3);
+    expect(text).toContain('if (uSunk.z > 0.5 && p.y < uSunk.x) {');
+    expect(text).toContain('dens = uSunk.y * (uNoise.x + uNoise.y * n);');
+    expect(text).toContain('S = (uMurk + (S - uAmbient) * uMurkBeam) * exp(-(uSunk.x - p.y) * uSunk.y);');
+    expect(text.indexOf('if (uSunk.z > 0.5 && p.y < uSunk.x) {')).toBeGreaterThan(text.indexOf('S += uLight[k] * beamShare('));
+    expect(text.indexOf('if (uSunk.z > 0.5 && p.y < uSunk.x) {')).toBeLessThan(text.indexOf('float a = exp(-dens * stepLen);'));
   });
 
   it('sends a shaft\'s light toward the eyes by the look file\'s gain, and leaves the light the room throws back as it is', () => {
@@ -203,6 +324,206 @@ describe('the mist\'s pass', () => {
     expect(three.uMist.value.toArray()).toEqual(one.uMist.value.toArray());
     // No gain leaves no beam in the mist.
     for (const v of of(0).uLight.value) expect(v.toArray()).toEqual([0, 0, 0]);
+  });
+
+  it('gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead\'s note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`)', () => {
+    // A room with more shafts than one, so that a row is seen to leave its neighbours alone.
+    const hall = areas.find((a) => !a.outside && shafts.filter((s) => s.area === a.id).length > 1)!;
+    expect(hall).toBeDefined();
+    const roomShafts = shafts.filter((s) => s.area === hall.id);
+    const uniformsOf = (table: Record<string, number>) => {
+      const other = { ...look, inside: { ...n, shaftMistTimesByFire: table } };
+      return new InsideAir({ look: other, seed: config.seed, shafts, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) }).passOf(hall.id, hall.bounds, ctx).uniforms;
+    };
+    // With no row every shaft's light stands in the air by the one gain: the numbers of before the key (in the
+    // shaft's air tint where it has one, which the case below holds).
+    const plain = uniformsOf({});
+    roomShafts.forEach((s, i) => {
+      for (let k = 0; k < 3; k += 1) expect(plain.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * airTintOf(s)[k] * n.shaftMistTimes / (4 * Math.PI), 12);
+    });
+    expect(beamGainOf({ ...look, inside: { ...n, shaftMistTimesByFire: {} } }, roomShafts[0].name)).toBe(beamGainOf(look));
+    expect(beamGainOf(look, 'a hole nobody cut')).toBe(beamGainOf(look));
+    // A row moves its own shaft's light in the air by its number, and no other shaft's, nor the mist, nor what the room throws back.
+    for (const named of roomShafts.map((s) => s.name)) for (const times of [0.25, 2.5]) {
+      const own = uniformsOf({ [named]: times });
+      roomShafts.forEach((s, i) => {
+        const by = s.name === named ? times : 1;
+        for (let k = 0; k < 3; k += 1) expect(own.uLight.value[i].toArray()[k]).toBeCloseTo(by * plain.uLight.value[i].toArray()[k], 12);
+      });
+      expect(own.uAmbient.value.toArray()).toEqual(plain.uAmbient.value.toArray());
+      expect(own.uMist.value.toArray()).toEqual(plain.uMist.value.toArray());
+      expect(beamGainOf({ ...look, inside: { ...n, shaftMistTimesByFire: { [named]: times } } }, named)).toBeCloseTo(times * n.shaftMistTimes / (4 * Math.PI), 12);
+    }
+    const named = roomShafts[1].name;
+    // The light on the stone is not the air's: the shaft's tint is the same with a row and without.
+    const lit = (table: Record<string, number>) => new InsideLook({ look: { ...look, inside: { ...n, shaftMistTimesByFire: table } }, layout, openings });
+    expect(lit({ [named]: 2.5 }).shafts).toEqual(lit({}).shafts);
+    expect(lit({ [named]: 2.5 }).cones.map((c) => [c.color.toArray(), c.intensity])).toEqual(lit({}).cones.map((c) => [c.color.toArray(), c.intensity]));
+    // The look file's own rows: each names a shaft of the layout, has a number of 0 or more, and is read as it is written.
+    const table = lookFile.inside.shaftMistTimesByFire as Record<string, { times: number } | string>;
+    const rows = Object.keys(table).filter((name) => name !== 'note');
+    expect(Object.keys(n.shaftMistTimesByFire).sort()).toEqual([...rows].sort());
+    for (const name of rows) {
+      expect(shafts.map((s) => s.name)).toContain(name);
+      expect(n.shaftMistTimesByFire[name]).toBe((table[name] as { times: number }).times);
+      expect(n.shaftMistTimesByFire[name]).toBeGreaterThanOrEqual(0);
+      expect(beamGainOf(look, name)).toBeCloseTo(n.shaftMistTimesByFire[name] * n.shaftMistTimes / (4 * Math.PI), 12);
+    }
+    // A name the layout does not carry and a number under 0 are loud failures.
+    expect(() => lit({ 'a hole nobody cut': 1 })).toThrow(/a hole nobody cut/);
+    const ids = layout.areas.map((a) => String(a.id));
+    const withRow = (name: string, times: number) => ({ ...lookFile, inside: { ...lookFile.inside, shaftMistTimesByFire: { ...lookFile.inside.shaftMistTimesByFire, [name]: { times, timesNote: 'a row of the test' } } } });
+    expect(() => readLook(withRow(named, -0.1), config.look.lightGroups, ids)).toThrow(/under 0/);
+    expect(readLook(withRow(named, 0), config.look.lightGroups, ids).inside.shaftMistTimesByFire[named]).toBe(0);
+  });
+
+  it('lights a shaft\'s air in a colour of its own where its row names one, and leaves its light on the stone as it stands (the lead\'s note n3047 of Dec 6, 2026, line 2: the hall of roots beside S07, a lit far end; the note n2720, point 2: that hole cool and dim on the stone; `airTint` of `inside.shaftMistTimesByFire`)', () => {
+    const file = lookFile.inside.shaftMistTimesByFire as Record<string, Record<string, unknown> | string>;
+    const rows = Object.keys(file).filter((name) => name !== 'note' && (file[name] as Record<string, unknown>).airTint !== undefined);
+    // The look file names one for a shaft at least, each with its note, and each is read as it is written.
+    expect(rows.length).toBeGreaterThan(0);
+    expect(Object.keys(n.shaftAirTintByFire).sort()).toEqual([...rows].sort());
+    for (const name of rows) {
+      const row = file[name] as { airTint: number[]; airTintNote: string };
+      expect(row.airTintNote.length, name).toBeGreaterThan(0);
+      expect(n.shaftAirTintByFire[name], name).toEqual(row.airTint);
+      const shaft = shafts.find((s) => s.name === name)!;
+      expect(shaft, name).toBeDefined();
+      // The shaft carries both: the air's colour, and its tint for the stone, which the row does not move.
+      expect(shaft.airTint, name).toEqual(row.airTint);
+      expect(shaft.tint, name).toEqual(n.shaftTintByFire[name] ?? [1, 1, 1]);
+      expect(airTintOf(shaft), name).toEqual(row.airTint);
+      expect(airTintOf(shaft), name).not.toEqual(shaft.tint);
+      // The pass lays the air's colour in the mist: the group's light times the air tint times the shaft's gain.
+      const area = areas.find((a) => a.id === shaft.area)!;
+      const roomShafts = shafts.filter((s) => s.area === area.id);
+      const u = new InsideAir({ look, seed: config.seed, shafts, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) }).passOf(area.id, area.bounds, ctx).uniforms;
+      const i = roomShafts.indexOf(shaft);
+      for (let k = 0; k < 3; k += 1) {
+        expect(u.uLight.value[i].toArray()[k], name).toBeCloseTo(light.colour[k] * light.strength * row.airTint[k] * beamGainOf(look, name), 12);
+        expect(Math.abs(u.uLight.value[i].toArray()[k] - light.colour[k] * light.strength * shaft.tint[k] * beamGainOf(look, name)), name).toBeGreaterThan(1e-6);
+      }
+    }
+    // A shaft whose row names none, and one with no row, has its tint in the air as on the stone.
+    const plain = shafts.filter((s) => !rows.includes(s.name));
+    expect(plain.length).toBeGreaterThan(0);
+    for (const s of plain) { expect(s.airTint, s.name).toBeUndefined(); expect(airTintOf(s), s.name).toEqual(s.tint); }
+    // The light on the stone is not the air's: without the air tint the shafts' cones stand with the same colour and strength.
+    const named = rows[0];
+    const without = { ...look, inside: { ...n, shaftAirTintByFire: {} } };
+    const cones = (l: typeof look) => new InsideLook({ look: l, layout, openings }).cones.map((c) => [c.color.toArray(), c.intensity]);
+    expect(cones(without)).toEqual(cones(look));
+    expect(new InsideLook({ look: without, layout, openings }).shafts.find((s) => s.name === named)!.airTint).toBeUndefined();
+    // A share under 0 and a colour of nothing are loud failures.
+    const ids = layout.areas.map((a) => String(a.id));
+    const withTint = (airTint: number[]) => ({ ...lookFile, inside: { ...lookFile.inside, shaftMistTimesByFire: { ...lookFile.inside.shaftMistTimesByFire, [named]: { ...(file[named] as Record<string, unknown>), airTint } } } });
+    expect(() => readLook(withTint([1, -0.1, 1]), config.look.lightGroups, ids)).toThrow(/air tint/);
+    expect(() => readLook(withTint([0, 0, 0]), config.look.lightGroups, ids)).toThrow(/air tint/);
+    expect(readLook(withTint([0.5, 0.25, 0.125]), config.look.lightGroups, ids).inside.shaftAirTintByFire[named]).toEqual([0.5, 0.25, 0.125]);
+  });
+
+  it('holds a share of a shaft\'s whole light in the mist between its rays, by its row\'s own number, and leaves the stone and a row without the number as they stand (the lead\'s note n3045 of Dec 5, 2026: the log run beside S06, whose rays stand in a glow of their own light; `haze01` of `inside.shaftSplitByFire`)', () => {
+    const file = lookFile.inside.shaftSplitByFire as Record<string, Record<string, unknown> | string>;
+    const hazed = shafts.filter((s) => s.split && s.split.haze01 !== undefined);
+    expect(hazed.length).toBeGreaterThan(0);
+    // Not every row names it: a row without the number keeps plain air between its rays.
+    const dry = shafts.filter((s) => s.split && s.split.haze01 === undefined);
+    expect(dry.length).toBeGreaterThan(0);
+    for (const s of dry) expect(hazeOf(beamOf(s, n.shaftSoft01)), s.name).toBe(0);
+    for (const s of shafts.filter((x) => !x.split)) {
+      const b = beamOf(s, n.shaftSoft01);
+      expect(hazeOf(b), s.name).toBe(0);
+      expect(mistShareAt(b, [s.through[0] + s.along[0], s.through[1] + s.along[1], s.through[2] + s.along[2]], n.shaftEdgeSoftM)).toBe(beamShareAt(b, [s.through[0] + s.along[0], s.through[1] + s.along[1], s.through[2] + s.along[2]], n.shaftEdgeSoftM));
+    }
+    for (const s of hazed) {
+      const row = file[s.name] as Record<string, number>;
+      const split = s.split!;
+      // The number is the look file's own, under its own name, a share.
+      expect(split.haze01, s.name).toBe(row.haze01);
+      expect(split.haze01!).toBeGreaterThan(0);
+      expect(split.haze01!).toBeLessThanOrEqual(1);
+      expect(typeof (file[s.name] as Record<string, unknown>).haze01Note).toBe('string');
+      const b = beamOf(s, n.shaftSoft01);
+      // The haze is that share of what the gaps let through on the mean: a gap's width over the step to the next, each way the row names.
+      const second = !b.face && split.crossEveryM !== undefined && split.crossPassM !== undefined ? split.crossPassM / split.crossEveryM : 1;
+      expect(hazeOf(b)).toBeCloseTo(split.haze01! * split.passM / split.everyM * second, 12);
+      expect(hazeOf(b)).not.toBeCloseTo(split.haze01! * split.everyM / split.passM * second, 6);
+      expect(hazeOf(b)).not.toBeCloseTo(split.haze01!, 6);
+      expect(hazeOf({ ...b, split: { ...split, haze01: split.haze01! / 2 } })).toBeCloseTo(hazeOf(b) / 2, 12);
+      expect(hazeOf({ ...b, split: { ...split, passM: split.passM / 2 } })).toBeCloseTo(hazeOf(b) / 2, 12);
+      expect(hazeOf({ ...b, split: { ...split, everyM: split.everyM * 2 } })).toBeCloseTo(hazeOf(b) / 2, 12);
+      expect(hazeOf({ ...b, split: null })).toBe(0);
+      // A ray stays lighter than the haze beside it, and the haze is seen: a glow, no wall of light and no dark gap.
+      expect(hazeOf(b)).toBeGreaterThan(0.05);
+      expect(hazeOf(b)).toBeLessThan(0.5);
+      // Across the light, a metre on from where it passes its place: in a ray the mist holds the ray and the haze,
+      // between two rays the haze alone, beside the whole light nothing.
+      const across = split.across;
+      let inRay = 0;
+      let between = 0;
+      let beside = 0;
+      // The walk across reaches past the light's own edge: a light under the open sky is wider than a hole's.
+      const reach = Math.max(3, 2 * s.halfWidthM);
+      for (let d = -reach; d <= reach; d += 0.004) {
+        const p: [number, number, number] = [s.through[0] + s.along[0] + across[0] * d, s.through[1] + s.along[1] + across[1] * d, s.through[2] + s.along[2] + across[2] * d];
+        const rays = beamShareAt(b, p, n.shaftEdgeSoftM);
+        const whole = beamShareAt({ ...b, split: null }, p, n.shaftEdgeSoftM);
+        const mist = mistShareAt(b, p, n.shaftEdgeSoftM);
+        expect(mist).toBeCloseTo(rays + hazeOf(b) * whole, 12);
+        expect(mist).toBeGreaterThanOrEqual(rays);
+        if (whole === 0) { beside += 1; expect(mist).toBe(0); }
+        if (whole === 1 && rays === 0) { between += 1; expect(mist).toBeCloseTo(hazeOf(b), 12); }
+        if (whole === 1 && rays === 1) { inRay += 1; expect(mist).toBeCloseTo(1 + hazeOf(b), 12); }
+      }
+      expect(inRay).toBeGreaterThan(0);
+      expect(between).toBeGreaterThan(0);
+      expect(beside).toBeGreaterThan(0);
+      // The pass is handed the same number for this shaft and 0 for a shaft without it, in the room's own order.
+      const room = areas.find((a) => a.id === s.area)!;
+      const roomShafts = shafts.filter((x) => x.area === room.id);
+      const pass = new InsideAir({ look, seed: config.seed, shafts, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) }).passOf(room.id, room.bounds, ctx);
+      expect(pass.uniforms.uHaze.value).toEqual(roomShafts.map((x) => hazeOf(beamOf(x, n.shaftSoft01))));
+      expect(pass.uniforms.uHaze.value[roomShafts.indexOf(s)]).toBe(hazeOf(b));
+      // The stone takes the rays alone: the sheet that cuts this shaft's light on the surfaces is the same without the number.
+      const { haze01: _none, ...bare } = split;
+      const plain = shaftsOf(layout, { ...n, shaftSplitByFire: { ...n.shaftSplitByFire, [s.name]: bare } }).find((x) => x.name === s.name)!;
+      expect(plain.split!.haze01).toBeUndefined();
+      const a = cutOf(s, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
+      const c = cutOf(plain, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
+      expect(a === null).toBe(c === null);
+      if (a && c) expect(Array.from(a.share)).toEqual(Array.from(c.share));
+      // And so do the specks' and the rays' own share.
+      expect(beamShareAt(beamOf(plain, n.shaftSoft01), [s.through[0] + s.along[0], s.through[1] + s.along[1], s.through[2] + s.along[2]], n.shaftEdgeSoftM)).toBe(beamShareAt(b, [s.through[0] + s.along[0], s.through[1] + s.along[1], s.through[2] + s.along[2]], n.shaftEdgeSoftM));
+    }
+    // A room none of whose shafts names the number is handed 0 for each of them: plain air between its rays.
+    const plainRooms = areas.filter((a) => !a.outside && shafts.some((x) => x.area === a.id) && !hazed.some((x) => x.area === a.id));
+    expect(plainRooms.length).toBeGreaterThan(0);
+    for (const room of plainRooms) {
+      const pass = new InsideAir({ look, seed: config.seed, shafts, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) }).passOf(room.id, room.bounds, ctx);
+      const handed = pass.uniforms.uHaze.value as number[];
+      expect(handed.length, String(room.id)).toBeGreaterThan(0);
+      for (const v of handed) expect(v, String(room.id)).toBe(0);
+    }
+    // On the card: one number a shaft, and a second line after the rays' own, the whole light of the opening at
+    // that share (no gaps: the way across and the spacing are 0), before the place under a room's water is weighed.
+    const text = airFrag(24, 3);
+    expect(text).toContain('uniform float uHaze[3];');
+    const rays = text.indexOf('for (int k = 0; k < SHAFTS; k++) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * beamShare(');
+    const haze = text.indexOf('for (int k = 0; k < SHAFTS; k++) if (uHaze[k] > 0.0) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * (uHaze[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, vec4(0.0), uGap[k]));');
+    expect(rays).toBeGreaterThan(0);
+    expect(haze).toBeGreaterThan(rays);
+    expect(text.indexOf('if (uSunk.z > 0.5 && p.y < uSunk.x) {')).toBeGreaterThan(haze);
+    expect(text.split('uHaze[k]').length - 1).toBe(2);
+    // The look file's reader takes a row with or without the number, and refuses a share outside 0 to 1.
+    const name = hazed[0].name;
+    const withRow = (row: Record<string, unknown>) => readLook({ ...lookFile, inside: { ...lookFile.inside, shaftSplitByFire: { ...lookFile.inside.shaftSplitByFire, [name]: row } } }, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+    const row = file[name] as Record<string, unknown>;
+    expect(withRow({ ...row, haze01: 0 }).inside.shaftSplitByFire[name].haze01).toBe(0);
+    expect(withRow({ ...row, haze01: 1 }).inside.shaftSplitByFire[name].haze01).toBe(1);
+    expect(() => withRow({ ...row, haze01: -0.1 })).toThrow(/a haze of -0\.1/);
+    expect(() => withRow({ ...row, haze01: 1.5 })).toThrow(/a haze of 1\.5/);
+    const { haze01: _gone, haze01Note: _note, ...rest } = row;
+    expect(withRow(rest).inside.shaftSplitByFire[name].haze01).toBeUndefined();
   });
 
   it('is handed the sample: its picture and depth, its size, its time, its share of the dither and the eye', () => {
@@ -235,6 +556,13 @@ describe('the mist\'s pass', () => {
     expect(l.strength * n.lanternTimes * l.fogScatter).toBeGreaterThan(0);
     for (let k = 0; k < 3; k += 1) expect(u.uLampColor.value.toArray()[k]).toBeCloseTo(l.colour[k] * l.strength * n.lanternTimes * l.fogScatter, 12);
     expect(u.uLamp.value.toArray()).toEqual([l.nearM, l.reachM]);
+    // In the mist of a room that has a number of its own (inside.lanternTimesByArea) the glow goes by that number.
+    const dim = Object.keys(n.lanternTimesByArea)[0];
+    expect(dim).toBeDefined();
+    expect(dim).not.toBe(room.id);
+    expect(n.lanternTimesByArea[dim]).not.toBe(n.lanternTimes);
+    const dimmed = air.passOf(dim, room.bounds, ctx).uniforms.uLampColor.value.toArray();
+    for (let k = 0; k < 3; k += 1) expect(dimmed[k]).toBeCloseTo(l.colour[k] * l.strength * n.lanternTimesByArea[dim] * l.fogScatter, 12);
     // It is put down again: the glow goes.
     air.setLantern(null);
     expect(air.passOf(room.id, room.bounds, ctx).uniforms.uLampColor.value.toArray()).toEqual([0, 0, 0]);

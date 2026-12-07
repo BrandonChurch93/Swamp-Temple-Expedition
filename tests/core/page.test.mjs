@@ -10,9 +10,21 @@
 //
 // No test here waits on wall time: each waits on what the page itself reports (its ready state, its count
 // of shown frames, its notice). The one timeout below only decides when a page that never answers is given up.
+//
+// The file is cut into parts, each named below where it begins, so that one part can be run alone:
+//   PAGE_PART=world.ships npx vitest run tests/core/page.test.mjs
+// runs the tests of that part and no other; several parts are given with commas between them, and `world` alone is
+// every part whose name begins with `world.`. With no part named the whole file runs, as before, and every test has
+// the name it had. A word that names no part stops the file and lists the parts.
+// Why parts of one file and not files: in a whole run the runner lays files side by side on the machine's
+// processors, and two of these parts side by side are two browsers, each with the whole world drawn by the
+// processor alone (MEASURED Dec 5, 2026: under a whole run's load the browser of this one file ended, 58 reds).
+// As one file its parts run one after the other in a whole run, and alone each is run by its name.
+// A part run alone builds the two sites only where what they are built of has changed since they were built
+// (`builtOf` below says what that is); the whole file builds both anew, always.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -42,9 +54,62 @@ const PAGE_WAIT_MS = Math.ceil(SLOWEST_FRAME_SECONDS * UNDER_LOAD * FRAMES_A_WAI
 const TEST_MS = 2 * PAGE_WAIT_MS;
 /** How often the page is asked while a test waits on it. */
 const ASK_EVERY_MS = 50;
+/** How many times a test is run at most: once, and once more where its browser ended under it. */
+const TWO_RUNS = 2;
+/** The sites the file builds before its tests: each is given a test's time. */
+const SITES = 2;
 
-/** A test with the file's timeout. */
-const test = (name, run) => it(name, run, TEST_MS);
+/** The parts the file is cut into, by name, as each begins: `part` below fills it. */
+const PARTS = [];
+/** The parts asked for in `PAGE_PART`; none is the whole file. */
+const ASKED = (process.env.PAGE_PART ?? '').split(',').map((word) => word.trim()).filter(Boolean);
+/** Whether a part runs: every part where none is asked for; else the part asked for by its name or by the word before its dot. */
+const runs = (name) => ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`));
+/**
+ * A part of the file: a group of tests under the name it had, registered only where the part runs.
+ * Two parts may carry the same group's name; the tests of both then stand under that one name.
+ */
+const part = (name, group, tests) => {
+  if (!PARTS.includes(name)) PARTS.push(name);
+  if (runs(name)) describe(group, tests);
+};
+
+/**
+ * A test with the file's timeout, run once more where the browser ended under it.
+ *
+ * A browser or a page of it that ends under a test (the machine's memory beside a whole run) is no word on the
+ * page: by the build's rule such a red is no red and no green. Left as it was, one ended browser took every test
+ * after it with it: MEASURED Dec 5, 2026, in the near builder's whole run 58 tests of this file were red, 1 at
+ * `page.evaluate` and 57 at `browser.newContext`, each with "Target page, context or browser has been closed", and
+ * the file alone was green, 69 of 69. So a test under which the browser ended, or a page of it crashed, is run
+ * once more in a browser started anew, and the run's own text names it. A test that fails with its browser and
+ * its pages alive fails as before: nothing is tried twice for an answer of the page.
+ *
+ * `pages` is how many pages of the site as it ships the test opens one after the other, where that is more than
+ * one: each such page draws the whole world for the first time, and the test is given a test's time for each.
+ * MEASURED Dec 6, 2026 on the trial merge 129f7d09, the file alone: such a page took 28 s on the engine builder's
+ * machine (4 processors) and over 243 s on the lead's in a slow hour, where a test of three pages ran into the
+ * limit of one.
+ */
+const test = (name, run, pages = 1) =>
+  it(
+    name,
+    async () => {
+      const endedBefore = ended;
+      try {
+        await run();
+      } catch (error) {
+        if (ended === endedBefore && launched?.browser.isConnected()) throw error;
+        const first = String(error?.message ?? error).split('\n')[0];
+        console.warn(`tests/core/page.test.mjs: the browser or a page of it ended under "${name}" (${first}); the test is run once more in a browser started anew.`);
+        for (const context of open.splice(0)) await context.close().catch(() => undefined);
+        await launched?.browser.close().catch(() => undefined);
+        launched = await launchBrowser();
+        await run();
+      }
+    },
+    pages * TWO_RUNS * TEST_MS,
+  );
 
 /** Waits until the page itself says so: `ask` runs in the page and answers true. */
 const waitOnPage = (page, ask, arg) => page.waitForFunction(ask, arg, { polling: ASK_EVERY_MS, timeout: PAGE_WAIT_MS });
@@ -60,13 +125,18 @@ const handOutFrames = (page) => page.evaluate(() => {
   let handle = Number.MAX_SAFE_INTEGER;
   window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
   window.cancelAnimationFrame = (which) => { waiting.delete(which); };
-  window.frame = () => {
+  // The time a frame is handed out with is the display's own; a test that holds the page to its ticks gives the
+  // milliseconds since the frame handed out before, and the page's clock runs the ticks of just that long.
+  let handed = performance.now();
+  window.frame = (after) => {
     const asked = [...waiting.values()];
     waiting.clear();
-    const now = performance.now();
+    const now = after === undefined ? performance.now() : handed + after;
+    handed = now;
     for (const each of asked) each(now);
     return asked.length;
   };
+  window.framesWaiting = () => waiting.size;
 });
 // The emulator's next frame, read by the page: asked of the page and counted by the page. The device says how many
 // frames of the session it has read; the frame asked here is one more.
@@ -86,6 +156,30 @@ const eyesOn = (page) => page.evaluate(() => {
   return asked;
 });
 
+// A page that draws on its own, live or in autopilot, draws its scene anew at every frame of the display, and goes
+// on doing so behind every question of its test. MEASURED Dec 4, 2026 on the site as it ships, the whole world drawn
+// by the processor alone: 5 frames shown in 27.9 s, a question to the page answered up to 11.9 s later, behind the
+// frame that was being drawn; with the display's frames held in the test's list an empty question took 1 to 31 ms.
+// So the test of such a page holds the display's frames as soon as the page is open and hands out the frames it
+// reads. That the page asks the display for its next frame by itself is not lost with it: that ask is the frame
+// that waits in the list, and the last line here holds it.
+const holdFrames = async (page) => {
+  await handOutFrames(page);
+  // Where no frame comes to wait, the line below says so, and not the wait's own words.
+  await waitOnPage(page, () => window.framesWaiting() > 0).catch(() => {});
+  expect(await page.evaluate(() => window.framesWaiting()), 'the frame the page asked of the display by itself waits in the list').toBeGreaterThan(0);
+};
+// Hands the page one frame after another until it says what is waited for, and says how many frames that took. It
+// waits for the frames and for no time: the one limit is the file's own for an answer of the page.
+const framesUntil = async (page, ask, arg) => {
+  const until = Date.now() + PAGE_WAIT_MS;
+  for (let handed = 0; ; handed += 1) {
+    if (await page.evaluate(ask, arg)) return handed;
+    expect(Date.now(), `the page said what was waited for within the ${handed} frames handed to it`).toBeLessThan(until);
+    expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
+  }
+};
+
 // Two test files build the site at the same time, each into a folder of its own; the bundler would refuse
 // the second build of one project while the first runs, so each build is told that it may run alongside.
 const ALONGSIDE = ['--bypass-lock'];
@@ -94,10 +188,21 @@ const SIZE = { width: 320, height: 180 };
 const servers = {};
 let launched;
 const open = [];
+/** How many times a page of this file crashed so far: a test reads it before and after itself. */
+let ended = 0;
+
+/** The file's browser, started anew where the one before has ended, so that one ended browser takes one test at most. */
+async function theBrowser() {
+  if (!launched?.browser.isConnected()) launched = await launchBrowser();
+  return launched.browser;
+}
 
 async function openAt(query, init, size = SIZE, site = 'shipped') {
-  const { context, page } = await openPage(launched.browser, size);
+  const { context, page } = await openPage(await theBrowser(), size);
   open.push(context);
+  page.on('crash', () => {
+    ended += 1;
+  });
   // Every call that waits on this page (its load, its answers, a picture of it) takes the file's one timeout.
   context.setDefaultTimeout(PAGE_WAIT_MS);
   const said = [];
@@ -146,14 +251,41 @@ async function frameHash(page, index) {
 
 const TAKE = { preset: START_PRESET, seed: 1936, inputs: [] };
 
+/** Where the two built sites say what they were built of. */
+const BUILT = rootPath('out', 'work', 'test-page', 'built.json');
+/**
+ * What the two sites are built of, as one word: every file of the project that git knows or would take up (so
+ * nothing under a folder git ignores: not `out/`, not `node_modules/`, whose packages `package-lock.json` names),
+ * each by its path, its size and the time it was last written. A file changed, added or gone gives another word.
+ */
+function builtOf() {
+  const listed = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+  const hash = createHash('sha256');
+  for (const file of listed.toString('utf8').split('\0').filter(Boolean).sort()) {
+    const is = statSync(join(ROOT, file), { throwIfNoEntry: false });
+    hash.update(`${file}\0${is ? `${is.size} ${is.mtimeMs}` : 'gone'}\n`);
+  }
+  return hash.digest('hex');
+}
+
 beforeAll(async () => {
-  const vite = rootPath('node_modules', 'vite', 'bin', 'vite.js');
-  execFileSync(process.execPath, [vite, 'build', '--outDir', dirs.shipped, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
-  execFileSync(process.execPath, [vite, 'build', '--config', rootPath('tests', 'core', 'light-page', 'vite.config.ts'), '--outDir', dirs.light, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
+  // The whole file builds both sites anew. A part run alone takes the two that stand where they were built of
+  // just what the project holds now, and says so; where they were not, or do not stand, it builds them.
+  const of = builtOf();
+  const stands = ASKED.length > 0 && existsSync(BUILT) && Object.values(dirs).every((dir) => existsSync(join(dir, 'index.html'))) && JSON.parse(readFileSync(BUILT, 'utf8')).of === of;
+  if (stands) console.log(`tests/core/page.test.mjs, part ${ASKED.join(', ')}: the two sites under out/work/test-page are used as they stand; nothing they were built of has changed.`);
+  else {
+    // The word is taken away before the build and written after it: a build that ends halfway leaves none.
+    rmSync(BUILT, { force: true });
+    const vite = rootPath('node_modules', 'vite', 'bin', 'vite.js');
+    execFileSync(process.execPath, [vite, 'build', '--outDir', dirs.shipped, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync(process.execPath, [vite, 'build', '--config', rootPath('tests', 'core', 'light-page', 'vite.config.ts'), '--outDir', dirs.light, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
+    writeFileSync(BUILT, JSON.stringify({ of }));
+  }
   servers.shipped = await serveDist({ dir: dirs.shipped });
   servers.light = await serveDist({ dir: dirs.light });
   launched = await launchBrowser();
-}, TEST_MS);
+}, SITES * TEST_MS);
 
 // A page is closed when its test ends: each holds a process of its own and a drawing context, and a file of
 // many tests that kept them all to its end took the machine's memory (MEASURED Dec 3: 180 processes, 7.8 of 7.9 GB).
@@ -168,7 +300,7 @@ afterAll(async () => {
   await servers.light?.close();
 }, TEST_MS);
 
-describe('the page in capture mode', () => {
+part('capture', 'the page in capture mode', () => {
   test('answers with every call of the frame interface, and says what stands in', async () => {
     const { page, said } = await capturePage();
     const got = await page.evaluate(() => ({ keys: Object.keys(window.showcase), info: window.showcase.info(), film: window.showcase.film(), filmState: window.showcase.filmState(0), events: window.showcase.events() }));
@@ -306,18 +438,22 @@ async function canvasInWindow(page, { trySetFormat = false } = {}) {
 }
 
 /** Waits, on the page's own count of shown frames, for a frame drawn in buffers of this size after the frames counted so far. */
+const shownAt = ({ size: want, after: n }) => {
+  const shown = window.showcase.info().shown;
+  return shown.frames > n && shown.width === want.width && shown.height === want.height;
+};
 async function frameShownAt(page, size, after) {
-  await waitOnPage(page, ({ size: want, after: n }) => {
-    const shown = window.showcase.info().shown;
-    return shown.frames > n && shown.width === want.width && shown.height === want.height;
-  }, { size, after });
+  await waitOnPage(page, shownAt, { size, after });
 }
 
 /**
  * What a page that fills its window must do, whatever the scene: lie over the whole window, be drawn at the
  * size it is shown, show a picture, follow a resize with new buffers and a frame in them, and take no format.
  */
-async function fillsItsWindow(page, size) {
+async function fillsItsWindow(page, size, { held = false } = {}) {
+  // Where the test holds the display's frames (`holdFrames`), it hands out the frames this reads: none where the
+  // page has shown one already, and after the resize as many as it takes until one stands in the new buffers.
+  if (held) await framesUntil(page, () => window.showcase.info().shown.frames > 0);
   const first = await canvasInWindow(page);
   expect(first.mode).toBe('live');
   expect(first.window).toEqual([size.width, size.height]);
@@ -335,6 +471,7 @@ async function fillsItsWindow(page, size) {
 
   const next = { width: size.height, height: size.width - 200 };
   await page.setViewportSize(next);
+  if (held) await framesUntil(page, shownAt, { size: next, after: first.shown.frames });
   // A frame is drawn in the new buffers, with the camera's shape following the window.
   await frameShownAt(page, next, first.shown.frames);
   const second = await canvasInWindow(page, { trySetFormat: true });
@@ -346,7 +483,7 @@ async function fillsItsWindow(page, size) {
   return { first, second, next };
 }
 
-describe('the page in a window', () => {
+part('window', 'the page in a window', () => {
   for (const size of [{ width: 1356, height: 848 }, { width: 800, height: 600 }]) {
     test(`fills a window of ${size.width}x${size.height} in live mode, at the size it is shown, and again after a resize`, async () => {
       const { page, said } = await openAt({ mode: 'live', tier: 'rough', stats: '1', scene: 'testscene' }, undefined, size, 'light');
@@ -395,7 +532,8 @@ describe('the page in a window', () => {
   test('the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize', async () => {
     const size = { width: 800, height: 600 };
     const { page, said } = await openAt({}, undefined, size, 'shipped');
-    const { first } = await fillsItsWindow(page, size);
+    await holdFrames(page);
+    const { first } = await fillsItsWindow(page, size, { held: true });
     // The folders the repo holds are the repo's to say: the page names the drawings it gathered, and stands on the scene that follows from them.
     const world = await page.evaluate(() => window.showcase.info().world);
     const stands = world.drawings.length > 0 ? 'world' : 'testscene';
@@ -419,6 +557,216 @@ describe('the page in a window', () => {
     const small = await canvasInWindow(page);
     expect(small.buffer).toEqual([320, 180]);
     expect(small.box).toEqual([240, 210, 320, 180]);
+  });
+
+  test('a page that draws by itself gathers its frames in the flat view: each frame is laid into the frames before it, over the samples of the film tier; the gathered picture is smoother than a frame alone; a still asked through the interface is drawn alone and what was gathered is forgotten; a capture gathers nothing', async () => {
+    const over = CONFIG.tiers.film.samples;
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, undefined, SIZE, 'light');
+    await holdFrames(page);
+    // How rough the picture on the canvas is: the mean step of the light from a pixel to the two beside it, each way.
+    const rough = () => page.evaluate(() => {
+      const view = document.getElementById('view');
+      const flat = document.createElement('canvas');
+      [flat.width, flat.height] = [view.width, view.height];
+      const pen = flat.getContext('2d');
+      pen.drawImage(view, 0, 0);
+      const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+      const light = (x, y) => { const i = 4 * (y * flat.width + x); return px[i] + px[i + 1] + px[i + 2]; };
+      let sum = 0;
+      let count = 0;
+      for (let y = 1; y < flat.height - 1; y += 1) {
+        for (let x = 1; x < flat.width - 1; x += 1) {
+          sum += Math.abs(light(x - 1, y) - 2 * light(x, y) + light(x + 1, y)) + Math.abs(light(x, y - 1) - 2 * light(x, y) + light(x, y + 1));
+          count += 2;
+        }
+      }
+      return sum / count;
+    });
+    const gathered = () => page.evaluate(() => window.showcase.info().shown.gathered);
+    const frame = async () => expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    // The frame the page draws as it opens is drawn alone; each frame of the display after it is one more gathered.
+    const from = await gathered();
+    await frame();
+    expect(await gathered()).toBe(from + 1);
+    // A still asked through the interface is a frame of its own tick alone: the next frame of the display begins anew.
+    const still = await page.evaluate((view) => window.showcase.still(view), Object.keys(CONFIG.views)[0]);
+    expect(still.gathersOver).toBeUndefined();
+    await frame();
+    expect(await gathered()).toBe(1);
+    const alone = await rough();
+    // Once round the samples of a film frame, the picture stands smoother than the frame that began it.
+    await framesUntil(page, (n) => window.showcase.info().shown.gathered >= n, over);
+    expect(await gathered()).toBe(over);
+    const evened = await rough();
+    expect(alone).toBeGreaterThan(0);
+    expect(evened).toBeLessThan(alone);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await done(page);
+    // A capture draws each frame from its own tick alone: its record names no gathering.
+    const capture = await openAt({ mode: 'capture', tier: 'rough', scene: 'world' }, undefined, SIZE, 'light');
+    const record = await capture.page.evaluate((view) => window.showcase.still(view), Object.keys(CONFIG.views)[0]);
+    expect(record.gathersOver).toBeUndefined();
+    expect((await capture.page.evaluate(() => window.showcase.info())).shown).toMatchObject({ frames: 0, gathered: 0 });
+  });
+
+  test('a turn of the head leaves no trail in what a page gathers: the picture gathered through a turn there and back stands nearer to the picture gathered at rest than a frame drawn alone does', async () => {
+    const over = CONFIG.tiers.film.samples;
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'world', device: 'desktop' }, undefined, SIZE, 'light');
+    await holdFrames(page);
+    // The light of each pixel of the picture on the canvas.
+    const lights = () => page.evaluate(() => {
+      const view = document.getElementById('view');
+      const flat = document.createElement('canvas');
+      [flat.width, flat.height] = [view.width, view.height];
+      const pen = flat.getContext('2d');
+      pen.drawImage(view, 0, 0);
+      const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+      const out = [];
+      for (let i = 0; i < px.length; i += 4) out.push(px[i] + px[i + 1] + px[i + 2]);
+      return out;
+    });
+    const apart = (a, b) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
+    const gathered = () => page.evaluate(() => window.showcase.info().shown.gathered);
+    const frame = async () => expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const facing = () => page.evaluate(() => window.showcase.state().walker.rig.yawDeg);
+    // The mouse is used once; then the picture gathers at rest, once round the samples of a film frame.
+    const [midX, midY] = [SIZE.width / 2, SIZE.height / 2];
+    await page.mouse.move(midX, midY);
+    await frame();
+    const from = await gathered();
+    await framesUntil(page, (n) => window.showcase.info().shown.gathered >= n, from + over);
+    const faced = await facing();
+    const rest = await lights();
+    // A turn there and back, a frame after each move of the mouse, and one frame more: the walker faces as before.
+    // Each move is the width of the picture over the samples of a film frame: what stood at an edge leaves the picture.
+    const moves = [1, 2, 3, 4, 3, 2, 1, 0];
+    const step = Math.round(SIZE.width / over);
+    for (const k of moves) {
+      await page.mouse.move(midX + k * step, midY);
+      await frame();
+    }
+    await frame();
+    expect(await facing()).toBeCloseTo(faced, 9);
+    expect(await gathered()).toBe(from + over + moves.length + 1);
+    const turned = await lights();
+    // A frame drawn alone where the walker stands now: a still asked through the interface begins the gathering anew.
+    await page.evaluate((view) => window.showcase.still(view), Object.keys(CONFIG.views)[0]);
+    await frame();
+    expect(await gathered()).toBe(1);
+    const alone = await lights();
+    expect(apart(turned, rest)).toBeLessThan(apart(alone, rest));
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await done(page);
+  });
+
+  test('what moves by itself leaves no second outline in what a page gathers: where the post of the tests\' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post\'s past held within the nine pixels round the place', async () => {
+    const over = CONFIG.tiers.film.samples;
+    const size = { width: 2 * SIZE.width, height: 2 * SIZE.height };
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
+    await holdFrames(page);
+    // The picture on a page's canvas, three bytes a pixel. The bytes come over as one word, as the interface
+    // hands its own pixels over: a list of as many numbers costs seconds each time it is handed from the page.
+    const shownOn = async (which) => {
+      const got = await which.evaluate(() => {
+        const view = document.getElementById('view');
+        const flat = document.createElement('canvas');
+        [flat.width, flat.height] = [view.width, view.height];
+        const pen = flat.getContext('2d');
+        pen.drawImage(view, 0, 0);
+        const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+        let word = '';
+        for (let y = 0; y < flat.height; y += 1) {
+          const row = [];
+          for (let i = 4 * y * flat.width; i < 4 * (y + 1) * flat.width; i += 4) row.push(px[i], px[i + 1], px[i + 2]);
+          word += String.fromCharCode(...row);
+        }
+        return { width: flat.width, height: flat.height, base64: btoa(word) };
+      });
+      return { width: got.width, height: got.height, rgb: Buffer.from(got.base64, 'base64') };
+    };
+    // The page is held to its ticks: a frame is handed out so long after the one before as so many ticks last.
+    const tickMs = 1000 / CONFIG.clock.tickHz;
+    const most = CONFIG.clock.maxCatchUpTicks;
+    const aFrame = CONFIG.clock.tickHz / CONFIG.clock.captureFps;
+    const step = most - (most % aFrame);
+    expect(step).toBeGreaterThan(0);
+    const frameAfter = async (ticks) => expect(await page.evaluate((ms) => window.frame(ms), ticks * tickMs), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const tick = () => page.evaluate(() => window.showcase.state().tick);
+    // Longer than the clock runs in one frame: it runs its most and carries nothing over. Then half a tick is
+    // carried, so that a frame of whole ticks runs just those whatever the last bit of the sum says.
+    await frameAfter(2 * most);
+    await frameAfter(aFrame + 0.5);
+    // A capture draws its frames at every `aFrame` ticks: the page is brought to such a tick.
+    while ((await tick()) % aFrame !== 0) await frameAfter(1);
+    // Once round the samples of a film frame the gathering stands; then five frames, the tick and the picture of each.
+    for (let i = 0; i < over; i += 1) await frameAfter(step);
+    const run = [];
+    for (let i = 0; i < 5; i += 1) {
+      await frameAfter(step);
+      run.push({ tick: await tick(), ...(await shownOn(page)) });
+    }
+    expect(run.map((r) => r.tick - run[0].tick)).toEqual(run.map((_, i) => i * step));
+    expect(run[0].tick % aFrame).toBe(0);
+    expect(await page.evaluate(() => window.showcase.info().shown.gathered)).toBeGreaterThan(over);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await done(page);
+    // The same ticks drawn alone, and one frame more: a capture draws each frame from its own tick.
+    const capture = await openAt({ mode: 'capture', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
+    await capture.page.evaluate(async ({ format, take }) => {
+      window.showcase.setFormat(format);
+      await window.showcase.loadTake(take);
+    }, { format: size, take: TAKE });
+    const alone = [];
+    for (let i = 0; i <= run.length; i += 1) {
+      await capture.page.evaluate((index) => window.showcase.frame(index), (run[0].tick + i * step) / aFrame);
+      alone.push(await shownOn(capture.page));
+    }
+    const { width, height } = run[0];
+    expect([width, height]).toEqual([size.width, size.height]);
+    for (const picture of [...run, ...alone]) expect(picture.rgb.length).toBe(3 * width * height);
+    // A ground that stands keeps its bytes from one frame drawn alone to the next; what moves by itself does not.
+    const same = (a, b, p) => a.rgb[3 * p] === b.rgb[3 * p] && a.rgb[3 * p + 1] === b.rgb[3 * p + 1] && a.rgb[3 * p + 2] === b.rgb[3 * p + 2];
+    // The page draws each of its frames a part of a pixel aside (the place of its sample): a place counts where
+    // the thing stood a frame before at every pixel up to two away.
+    const round = 2;
+    const sums = { shown: [0, 0, 0], alone: [0, 0, 0], past: [0, 0, 0] };
+    let places = 0;
+    for (let j = 1; j < run.length; j += 1) {
+      const [before, now, after] = [alone[j - 1], alone[j], alone[j + 1]];
+      for (let y = round; y < height - round; y += 1) {
+        for (let x = round; x < width - round; x += 1) {
+          const p = y * width + x;
+          // Its ground stands there now and in the frame after.
+          if (!same(now, after, p)) continue;
+          // A frame before, the thing stood there and all round.
+          let stood = true;
+          for (let dy = -round; dy <= round && stood; dy += 1) {
+            for (let dx = -round; dx <= round && stood; dx += 1) stood = !same(before, now, p + dy * width + dx);
+          }
+          if (!stood) continue;
+          places += 1;
+          for (let c = 0; c < 3; c += 1) {
+            // The thing's past, as the page showed it a frame before, held within the new frame's nine pixels.
+            let lo = now.rgb[3 * p + c];
+            let hi = lo;
+            for (let dy = -1; dy <= 1; dy += 1) {
+              for (let dx = -1; dx <= 1; dx += 1) {
+                const v = now.rgb[3 * (p + dy * width + dx) + c];
+                lo = Math.min(lo, v);
+                hi = Math.max(hi, v);
+              }
+            }
+            sums.shown[c] += run[j].rgb[3 * p + c];
+            sums.alone[c] += now.rgb[3 * p + c];
+            sums.past[c] += Math.min(hi, Math.max(lo, run[j - 1].rgb[3 * p + c]));
+          }
+        }
+      }
+    }
+    expect(places, 'places the post left between two frames').toBeGreaterThan(0);
+    const apart = (a, b) => Math.hypot(...a.map((v, c) => (v - b[c]) / places));
+    console.log(`What moves by itself: ${places} places; the picture stands ${apart(sums.shown, sums.alone).toFixed(2)} from a frame alone and ${apart(sums.shown, sums.past).toFixed(2)} from the past held within nine pixels (mean colour, 0 to 255).`);
+    expect(apart(sums.shown, sums.alone)).toBeLessThan(apart(sums.shown, sums.past));
   });
 
   test('the light scene of these tests is in their own build only: the site as it ships does not hold it', () => {
@@ -467,7 +815,7 @@ const WALK_TAKE = {
   ],
 };
 
-describe('the world on the page', () => {
+part('world.state', 'the world on the page', () => {
   test('state() after a refused drawing: from the tick at which the contract refuses a folder\'s list, state() gives the walk\'s state as at any other tick and beside it the fault (the refusal\'s words, its tick, the part\'s name); a still asked there is refused as before', async () => {
     const { FAULT_WORD, FAULT_PART } = await import('./small-world/small-world.ts');
     const FROM = 5;
@@ -1143,9 +1491,14 @@ describe('the world on the page', () => {
   });
 
   test('a line of words is not cut by a thing beside it: it is drawn over what stands within engine.desktopHandFarM before it, and a wall further off before it still hides it', async () => {
-    const { READING_ASK, READING_BESIDE, READING_POST_BEFORE_M, READING_WALL_BEFORE_M } = await import('./small-world/small-world.ts');
+    const { READING_ASK, READING_BESIDE, READING_OFF_M, READING_POST_BEFORE_M, READING_WALL_BEFORE_M } = await import('./small-world/small-world.ts');
     expect(READING_POST_BEFORE_M).toBeLessThan(CONFIG.engine.desktopHandFarM);
     expect(READING_WALL_BEFORE_M).toBeGreaterThan(CONFIG.engine.desktopHandFarM);
+    // The drawer measures the arm along the view, and the wall stands on a line that slants from the eyes down to the
+    // lower line of words and to its side: so the wall is held further than an arm along the view too.
+    const readM = CONFIG.messages.readDistanceM;
+    const alongView = Math.sqrt(readM * readM - READING_OFF_M * READING_OFF_M) / Math.hypot(READING_BESIDE.wallX, readM);
+    expect(READING_WALL_BEFORE_M * alongView).toBeGreaterThan(CONFIG.engine.desktopHandFarM + 0.1);
     const [beside] = await wordsUnderLook({ reading: READING_ASK.beside }, [0]);
     const [bare] = await wordsUnderLook({ reading: READING_ASK.beside, [WORDS_WORD]: WORDS_OFF }, [0]);
     const [free] = await wordsUnderLook({ reading: 1 }, [0]);
@@ -1350,7 +1703,9 @@ describe('the world on the page', () => {
     expect(one.state.tick).toBe(30);
     expect(one.state.walker.head.p).toEqual(none.state.walker.head.p);
   });
+});
 
+part('world.autopilot', 'the world on the page', () => {
   // The four tests that follow were one test until Dec 4, 2026: nine pages of the site as it ships, opened one after
   // the other, 276 s and 292 s of its 364 s in two whole runs alone and over them in batch 24's. Each part is a test of
   // its own now, with the expectations it had; the limit of a test is what it was.
@@ -1392,6 +1747,8 @@ describe('the world on the page', () => {
   /** Opens the site in autopilot with a file as its take, steps it past the take's end and says what the page holds. */
   const idAndEndOf = async (file, ticks) => {
     const opened = await openAt({ mode: 'autopilot', tier: 'rough', take: file });
+    // The clock is stepped by the test here: no frame of the display is read, and none is handed out.
+    await holdFrames(opened.page);
     const answer = await opened.page.evaluate(async (t) => {
       const ready = await window.showcase.ready;
       if (!ready.world.autopilot.loaded) return { autopilot: ready.world.autopilot, id: ready.take ? ready.take.id : null };
@@ -1409,11 +1766,12 @@ describe('the world on the page', () => {
     const take = await turnTakeOnTheSite();
     const { ticks, ended, tickHz } = take;
     const { page, said } = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test.take.json', stats: '1' });
+    await holdFrames(page);
     await page.evaluate(() => window.showcase.ready);
-    // Played in real time to its end, in whole ticks. The line of `?stats=1` says the take and its end, on the page itself.
-    await waitOnPage(page, () => window.showcase.info().world.autopilot.ended);
+    // Played in real time to its end, in whole ticks, frame after frame as the display would hand them out. The line of `?stats=1` says the take and its end, on the page itself.
+    await framesUntil(page, () => window.showcase.info().world.autopilot.ended);
     expect((await page.evaluate(() => window.showcase.state())).tick).toBe(ticks);
-    await waitOnPage(page, (words) => document.getElementById('stats').textContent.includes(words), `take takes/core-test.take.json: ended at tick ${ticks}`);
+    await framesUntil(page, (words) => document.getElementById('stats').textContent.includes(words), `take takes/core-test.take.json: ended at tick ${ticks}`);
     // In a test its clock is stepped like any other: past the take's end the state holds.
     const state = await page.evaluate((t) => {
       window.showcase.step(0);
@@ -1436,9 +1794,16 @@ describe('the world on the page', () => {
 
   test('autopilot with a take that is not there, or a word that is no file of the site: the page says that it is not played, and the walker stands at the start', async () => {
     const { ended } = await turnTakeOnTheSite();
-    for (const word of ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json']) {
+    const words = ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json'];
+    for (const word of words) {
       const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word, stats: '1' });
-      await waitOnPage(other.page, (words) => document.getElementById('stats').textContent.includes(words), `take ${word}: not played`);
+      await holdFrames(other.page);
+      await other.page.evaluate(() => window.showcase.ready);
+      // The line of `?stats=1` says it on the page itself: read for the first word alone. The line is written from
+      // what info() holds of the take (src/capture/handed.ts, handedText, with a test of its own for a word that is
+      // refused), and that is asked of every word below; a page of the whole world that draws a frame pays the cost
+      // of its first frame, and one that draws none does not (the seconds stand in src/core/REPORT.md).
+      if (word === words[0]) await framesUntil(other.page, (said) => document.getElementById('stats').textContent.includes(said), `take ${word}: not played`);
       const got = await other.page.evaluate(async () => {
         await window.showcase.ready;
         window.showcase.step(0);
@@ -1452,7 +1817,7 @@ describe('the world on the page', () => {
       expect(got.state.walker.rig.yawDeg).not.toBe(ended.headingDeg);
       await done(other.page);
     }
-  });
+  }, 3);
 
   test('autopilot plays a take that is packed with gzip: told by its bytes, under its own name and under a plain one, unpacked by the browser, and the same take inside, by its id and its end', async () => {
     const { ticks, tickHz, plainText, packedBytes, playedId } = await turnTakeOnTheSite();
@@ -1468,7 +1833,7 @@ describe('the world on the page', () => {
       expect({ ...packed, autopilot: null }, file).toEqual({ ...plain, autopilot: null });
     }
     expect(packedBytes.length).toBeLessThan(Buffer.byteLength(plainText));
-  });
+  }, 3);
 
   test('autopilot with a file of the site that cannot be played, a packed file cut short or a file that holds no take: the page says the fault and plays nothing', async () => {
     const { ticks, tickHz } = await turnTakeOnTheSite();
@@ -1478,11 +1843,14 @@ describe('the world on the page', () => {
     expect(cut.id).toBeNull();
     // A file of the site that holds no take is said too.
     const empty = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test-none.json' });
+    await holdFrames(empty.page);
     const none = await empty.page.evaluate(async () => (await window.showcase.ready).world.autopilot);
     expect(none.loaded).toBe(false);
     expect(none.fault).toMatch(/is not played: its take names no count of frames and holds no input/);
-  });
+  }, 2);
+});
 
+part('world.look', 'the world on the page', () => {
   test('a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part', async () => {
     // A part by its row in the register, and the view the look draws it at: both read, none written here.
     const register = JSON.parse(readFileSync(rootPath('parts', 'PARTS.json'), 'utf8'));
@@ -1491,12 +1859,15 @@ describe('the world on the page', () => {
     const view = `${unit}.test`;
     const look = async (query) => {
       const { page } = await openAt({ mode: 'capture', tier: 'rough', ...query });
-      return page.evaluate(async (v) => {
+      const got = await page.evaluate(async (v) => {
         await window.showcase.ready;
         const record = await window.showcase.still(v);
         const info = window.showcase.info();
         return { record, scene: info.scene.name, part: info.world.part };
       }, view);
+      // One page at a time, as in the look test of the shipped site below: closed before the next is opened.
+      await done(page);
+      return got;
     };
     // As the helper opens it: capture, the part, and the mark of a look.
     const given = await look({ part, look: '1' });
@@ -1519,20 +1890,16 @@ describe('the world on the page', () => {
     expect(none.scene).not.toBe(given.scene);
     expect(none.record.scene).toBe(none.scene);
     expect(given.record.scene).toBe(given.scene);
-    // A word that is no part of the world: the look is drawn all the same, and says that the list does not hold it.
-    const unknown = await look({ part: `${part}-no-such-part`, look: '1' });
-    expect(unknown.record.scene).toBe(given.scene);
-    expect(unknown.record.part).toMatchObject({ id: `${part}-no-such-part`, inList: false });
-    expect(unknown.record.part.why).toMatch(/holds no stand-in and no built model of this part/);
-    // Counted all the same, from the same list: no pixel is a thing's that the list does not hold.
-    expect(unknown.record.part).toMatchObject({ ownPixels: 0, ofPixels });
+    // A word that is no part of the world is drawn all the same and said by the still: that is the page's own rule
+    // whatever world it draws, and the test of the look's camera below asks it on the small world, where a page does
+    // not pay the first frame of the whole world a second time.
     // The address may still ask for the test scene, which holds no part of the world.
     const other = await look({ part, look: '1', scene: 'testscene' });
     expect(other.record.scene).toBe(none.scene);
     expect(other.record.part).toMatchObject({ id: part, inList: false });
     expect(other.record.part.why).toMatch(/heavy test scene/);
     expect(other.record.part.ownPixels).toBeUndefined();
-  });
+  }, 3);
 
   test('a look of a part is of that part: with the part and the mark of a look in the address the still\'s camera is turned to the part\'s middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole', async () => {
     const view = Object.keys(CONFIG.views)[0];
@@ -1604,6 +1971,10 @@ describe('the world on the page', () => {
     expect(none.record.look).toMatchObject({ drawn: false });
     expect(none.record.look.why).toMatch(/draws nothing of this part/);
     expect(none.record.drawnFrom).toEqual(eyes);
+    // The still says of such a word that the list does not hold it, and counts its pixels all the same, from the same list: no pixel is a thing's that the list does not hold.
+    expect(none.record.part).toMatchObject({ id: `${thing.part}-no-such-part`, inList: false, ownPixels: 0, ofPixels: none.record.width * none.record.height });
+    expect(none.record.part.why).toMatch(/holds no stand-in and no built model of this part/);
+    expect(none.record.scene).toBe(whole.record.scene);
     // A part that lies around the camera (the walker stands inside its ball): the view whole, and the record says why.
     const around = bare.things.find((t) => t.is === 'standin' && t.shape.kind === 'floor');
     const wide = await draw({ [PART_WORD]: around.part, [LOOK_WORD]: LOOK_MARK });
@@ -1612,7 +1983,9 @@ describe('the world on the page', () => {
     expect(wide.record.drawnFrom).toEqual(eyes);
     for (const got of [bare, whole, look, none, wide]) expect(got.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
+});
 
+part('world.models', 'the world on the page', () => {
   test('a built model is drawn: its .glb is loaded with its colour and normal maps and stands under the light groups, the same picture on every load', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
@@ -1986,6 +2359,53 @@ describe('the world on the page', () => {
     await expect(page.evaluate((v) => window.showcase.still(v), view)).rejects.toThrow(/No floor lies under the place the still is taken from \(x 30, z 30\)/);
   });
 
+  test('a still beside no picture whose view names a folder\'s own unit shows that folder\'s things held up, where its drawing knows how, and its record says so; every other still and a frame of a take stay as they were', async () => {
+    const { CARRIED_WORD, CARRIED_AT, carriedBy, HOLDS_WORD, HELD_AT, OWN_VIEW } = await import('./small-world/small-world.ts');
+    const [view, other] = Object.keys(CONFIG.views);
+    const [unit] = Object.keys(CONFIG.units);
+    const drawn = async (query, views = [view, other, view]) => {
+      const { page } = await worldPage(query);
+      return page.evaluate(async ({ views, preset }) => {
+        const s = window.showcase;
+        const out = [];
+        for (const view of views) {
+          const record = await s.still(view);
+          out.push({ record, base64: s.pixels().base64 });
+        }
+        await s.loadTake({ preset, frames: 2, inputs: [] });
+        const record = await s.frame(0);
+        out.push({ record, base64: s.pixels().base64 });
+        return out;
+      }, { views, preset: START_PRESET });
+    };
+    // The small rig stands in for the hands' folder: it knows `heldUp`, and hands in the place of a light.
+    const rig = { [RIG_WORD.key]: RIG_WORD.untold, [CARRIED_WORD.key]: CARRIED_WORD.lit, [HOLDS_WORD]: '1' };
+    const [shown, others, again, frame] = await drawn({ ...rig, [OWN_VIEW]: view });
+    const [plain, othersPlain, , framePlain] = await drawn(rig);
+    // A page that is told of no view of the rig's own draws it as the state has it, and its record has no such field.
+    expect('heldUp' in plain.record).toBe(false);
+    expect(plain.record.carriedLight.at).toEqual(CARRIED_AT);
+    // In the still of its own view the rig's part is the one its drawing gives as held up: its box and its light are there, and the record names the slot, the unit and why.
+    expect(shown.record.heldUp).toEqual({ slots: [SMALL_RIG.slot], unit, why: expect.stringMatching(/held up into the walker's own view/) });
+    expect(shown.record.carriedLight).toEqual({ at: carriedBy(HELD_AT), from: expect.stringMatching(/held up into the walker's own view/) });
+    expect(plain.record.carriedLight.from).not.toMatch(/held up/);
+    expect(shown.base64).not.toBe(plain.base64);
+    expect(shown.record.tick).toBe(plain.record.tick);
+    // A rig that knows no `heldUp` is drawn as the state has it in its own view too: the same bytes, no field.
+    const { [HOLDS_WORD]: _, ...knowsNone } = rig;
+    const [unmoved] = await drawn({ ...knowsNone, [OWN_VIEW]: view }, [view]);
+    expect('heldUp' in unmoved.record).toBe(false);
+    expect(unmoved.record.carriedLight.at).toEqual(CARRIED_AT);
+    expect(unmoved.base64).toBe(plain.base64);
+    // The same still twice is the same bytes; every other view and the frames of a take are as they were, right after it too.
+    expect(again.base64).toBe(shown.base64);
+    expect(again.record.heldUp).toEqual(shown.record.heldUp);
+    expect(others.base64).toBe(othersPlain.base64);
+    expect('heldUp' in others.record).toBe(false);
+    expect(frame.base64).toBe(framePlain.base64);
+    expect('heldUp' in frame.record).toBe(false);
+  });
+
   test('the light the walker carries: a seam whose folders hand none in gives a picture without the field and asks its look as before; where a folder hands one in, the look is handed its place, from the state in a frame and in a still that holds the hands, and in a still that sits beside a picture on a walker standing at the camera\'s place in plan', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
@@ -2246,7 +2666,9 @@ describe('the world on the page', () => {
     }, { view, other });
     expect(refused).toMatch(/answers in capture mode only/);
   });
+});
 
+part('world.ships', 'the world on the page', () => {
   test('on the site as it ships, every view of the config that names a state is drawn in it, from its camera or, beside no picture, from a walker\'s eyes; the views the look sample is judged by are not blind: no one part fills most of their frame', async () => {
     // What "most of a frame" is here: a camera that stands behind one stand-in sees that part and little else.
     const MOST_OF_A_FRAME = 0.5;
@@ -2345,7 +2767,14 @@ describe('the world on the page', () => {
         const record = await window.showcase.still(v);
         return { record, parts: window.showcase.testscene.parts() };
       }, view);
-      return { ...got, said };
+      // One page of the whole world at a time: its lines are taken and it is closed before the next is opened.
+      // MEASURED Dec 6, 2026 on this test alone: with the three pages (bare, the part, the part's look) left open
+      // together the browser's graphics process held 3127 MB and the machine had 1849 MB left; closed one by one,
+      // 1243 MB and 4898 MB. A machine with less to give takes a context away from an older page (the browser's own
+      // console line "CONTEXT_LOST_WEBGL: loseContext: context lost"), which no line of the page calls for.
+      const lines = [...said];
+      await done(page);
+      return { ...got, said: lines };
     };
     const along = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
     const unit = (v) => v.map((x) => x / Math.hypot(...v));
@@ -2419,8 +2848,10 @@ describe('the world on the page', () => {
     }
     console.log(`The parts of ${sample} before the camera of ${view} as the list stands: ${before.filter(kinds['a stand-in']).length} stand-in, ${before.filter(kinds.built).length} built; a look held of ${held.map((h) => h.kind).join(' and of ')}.`);
     expect(bare.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
-  });
+  }, 5);
+});
 
+part('world.hook', 'the world on the page', () => {
   test('the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer\'s group, draws the sample and its own views, dresses a model and grades the frame', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
@@ -2868,7 +3299,7 @@ describe('the world on the page', () => {
 const EMULATOR = `${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
 ;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`;
 
-describe('the page in the headset emulator', () => {
+part('emulator', 'the page in the headset emulator', () => {
   test('an emulator run: a session is entered, and the head, a hand, a squeeze and the sticks become the inputs of a tick', async () => {
     const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, EMULATOR, SIZE, 'light');
     const state = () => page.evaluate(() => window.showcase.state());
@@ -3221,6 +3652,22 @@ describe('the page in the headset emulator', () => {
     const size = CONFIG.formats.preview;
     // The two presets the greys were measured at on the site as it ships: the start, and the hall of roots.
     const hall = Object.keys(CONFIG.units).find((unit) => unit === 'roots');
+    // Where a preset stands the walker is the walk's word and no number of this test. An eye's field is taller than
+    // the flat frame's, so what lies at his feet is in an eye and under the frame of the head held straight: MEASURED Dec 4, 2026 from the
+    // start place of agent/walk 8fd6d429 (1.611 m further back on the boat): the deck before him fills 20,769 pixels
+    // of an eye, none of that frame, and 112,592 of the frame with the head bowed. So the flat view is read
+    // three times in the same state: the head straight as the state is made, and bowed and raised by half the flat
+    // frame's own field in a take of the test's own, which together hold an eye's field up and down from any place.
+    const { readWalkSources } = await import('../../src/walk/sources-node.ts');
+    const { makeWorld, stillInputs } = await import('../../src/walk/state.ts');
+    const still = stillInputs(makeWorld(readWalkSources(ROOT), []));
+    const halfField = CONFIG.formats.captureFovDegrees / 2;
+    expect(halfField).toBeGreaterThan(0);
+    /** The inputs of a few ticks with the head turned about its own axis from ear to ear: under 0 bowed, over 0 raised. */
+    const headHeld = (deg) => {
+      const half = (deg * Math.PI) / 360;
+      return [0, 1, 2, 3].map((tick) => ({ tick, ...still, head: { p: still.head.p, q: [Math.sin(half), 0, 0, Math.cos(half)] } }));
+    };
     for (const preset of [START_PRESET, hall]) {
       const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', preset }, EMULATOR, size);
       await page.evaluate((eyeHeightM) => {
@@ -3228,19 +3675,30 @@ describe('the page in the headset emulator', () => {
         window.emulator.primaryInputMode = 'controller';
         window.emulator.position.set(0, eyeHeightM, 0);
       }, CONFIG.walk.eyeHeightM);
-      // The flat view of the same state, through its last pass.
-      const flat = await page.evaluate(async (take) => {
-        await window.showcase.loadTake(take);
-        await window.showcase.frame(0);
-        return window.showcase.pixels();
-      }, { preset, seed: CONFIG.seed, inputs: [] });
-      const rgb = Buffer.from(flat.base64, 'base64');
-      expect(rgb.length).toBe(flat.width * flat.height * 3);
+      // The flat view of the same state, through its last pass: bowed, raised, and last straight, at tick 0 with no
+      // inputs, as the page stands when the session is entered.
       const counted = new Map();
-      for (let i = 0; i < rgb.length; i += 3) {
-        const colour = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
-        counted.set(colour, (counted.get(colour) ?? 0) + 1);
+      const newColours = [];
+      for (const [inputs, index] of [[headHeld(-halfField), 1], [headHeld(halfField), 1], [[], 0]]) {
+        const flat = await page.evaluate(async ({ take, index }) => {
+          await window.showcase.loadTake(take);
+          await window.showcase.frame(index);
+          return { ...window.showcase.pixels(), tick: window.showcase.state().tick };
+        }, { take: { preset, seed: CONFIG.seed, inputs }, index });
+        // A frame with the head turned is drawn after its inputs were read; the straight one is the state as made.
+        if (index > 0) expect(flat.tick, preset).toBeGreaterThan(0);
+        else expect(flat.tick, preset).toBe(0);
+        const rgb = Buffer.from(flat.base64, 'base64');
+        expect(rgb.length).toBe(flat.width * flat.height * 3);
+        const before = counted.size;
+        for (let i = 0; i < rgb.length; i += 3) {
+          const colour = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
+          counted.set(colour, (counted.get(colour) ?? 0) + 1);
+        }
+        newColours.push(counted.size - before);
       }
+      // Each turn of the head showed what the others did not, or the three frames would be one frame.
+      expect(newColours.every((n) => n > 0), `${preset}: new colours of each of the three flat frames: ${newColours.join(', ')}`).toBe(true);
       // A colour of the flat view counts where it fills more than a speck of the picture.
       const flatColours = [...counted.entries()].filter(([, n]) => n >= 16).map(([c]) => [c >> 16, (c >> 8) & 255, c & 255]);
       await handOutFrames(page);
@@ -3263,15 +3721,19 @@ describe('the page in the headset emulator', () => {
       expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
       await done(page);
     }
-  });
+  }, 2);
 
   test('an emulator run: where a look draws the sample of the flat view it draws each eye of a session too, through its own passes and the last pass with its grade: an eye shows the look\'s sky and the stand-ins in the flat view\'s colours', async () => {
     const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
     const size = CONFIG.formats.preview;
     const skies = [];
-    // The small look, plain and with a grade of its own: the eye follows the flat view in both.
+    // The small look, plain and with a grade of its own: the eye follows the flat view in both. The words that float
+    // are left out of these pictures: a pixel is counted as drawn here where it is not black, and the shadow under a
+    // letter may be black. MEASURED Dec 5, 2026 with engine.wordsSheetSharperSteps at 1: one pixel of 460,800 of an
+    // eye stood black under the line of the small world (460,799 counted), and none with the words left out. The
+    // words in a session are read by their own tests above.
     for (const grade of [null, EYE_GRADE]) {
-      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [LOOK_WORD.draws]: '1', ...(grade === null ? {} : { [LOOK_WORD.grade]: grade }) }, EMULATOR, size, 'light');
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [WORDS_WORD]: WORDS_OFF, [LOOK_WORD.draws]: '1', ...(grade === null ? {} : { [LOOK_WORD.grade]: grade }) }, EMULATOR, size, 'light');
       await page.evaluate((eyeHeightM) => {
         window.emulator.stereoEnabled = true;
         window.emulator.primaryInputMode = 'controller';
@@ -3497,7 +3959,7 @@ function refuseOneCall() {
   };
 }
 
-describe('a call the graphics side refused', () => {
+part('faults', 'a call the graphics side refused', () => {
   test('is thrown by the frame in capture, as before', async () => {
     const { page } = await openAt({ mode: 'capture', tier: 'rough' }, refuseOneCall);
     await page.evaluate(async (size) => {
@@ -3531,7 +3993,240 @@ describe('a call the graphics side refused', () => {
   });
 });
 
-describe('the page where it cannot draw', () => {
+part('faults', 'a graphics context that is taken from the page for a while', () => {
+  test('holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one', async () => {
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, { width: 2 * SIZE.width, height: 2 * SIZE.height }, 'light');
+    await holdFrames(page);
+    // The page is held to its ticks: a frame is handed out so long after the one before as so many ticks last.
+    const tickMs = 1000 / CONFIG.clock.tickHz;
+    const most = CONFIG.clock.maxCatchUpTicks;
+    const frameAfter = async (ticks) => expect(await page.evaluate((ms) => window.frame(ms), ticks * tickMs), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const now = () => page.evaluate(() => {
+      const notice = document.getElementById('notice');
+      return { tick: window.showcase.state().tick, shown: window.showcase.info().shown, notice: notice.hidden ? null : notice.textContent };
+    });
+    // The picture on the page's canvas, three bytes a pixel.
+    const picture = () => page.evaluate(() => {
+      const view = document.getElementById('view');
+      const flat = document.createElement('canvas');
+      [flat.width, flat.height] = [view.width, view.height];
+      const pen = flat.getContext('2d');
+      pen.drawImage(view, 0, 0);
+      const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+      const rgb = [];
+      for (let i = 0; i < px.length; i += 4) rgb.push(px[i], px[i + 1], px[i + 2]);
+      return rgb;
+    });
+    // Longer than the clock runs in one frame: it runs its most and carries nothing over. Then half a tick is
+    // carried, so that a frame of whole ticks runs just those whatever the last bit of the sum says.
+    await frameAfter(2 * most);
+    await frameAfter(1.5);
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const before = await now();
+    const pictureBefore = await picture();
+    expect(before.shown.lost, 'no context was lost yet').toBe(0);
+    expect(before.notice, 'the page says nothing yet').toBe(null);
+    expect(before.shown.gathered, 'the page gathers its frames').toBeGreaterThan(1);
+
+    // The page's own context gives its render path only the extensions proved portable, so the one that takes a
+    // context away and gives it back is asked of the browser itself.
+    await page.evaluate(() => {
+      const view = document.getElementById('view');
+      window.contextSaid = [];
+      view.addEventListener('webglcontextlost', () => window.contextSaid.push('lost'));
+      view.addEventListener('webglcontextrestored', () => window.contextSaid.push('back'));
+      window.taker = WebGL2RenderingContext.prototype.getExtension.call(view.getContext('webgl2'), 'WEBGL_lose_context');
+      window.taker.loseContext();
+    });
+    await waitOnPage(page, () => window.contextSaid.includes('lost'));
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const lost = await now();
+    expect(lost.tick, 'the world waits at its tick while nothing can be drawn').toBe(before.tick);
+    expect(lost.shown.frames, 'no frame is counted as shown while nothing can be drawn').toBe(before.shown.frames);
+    expect(lost.shown.lost).toBe(1);
+    expect(lost.notice).toMatch(/picture is lost.*the world waits/);
+
+    await page.evaluate(() => window.taker.restoreContext());
+    await waitOnPage(page, () => window.contextSaid.includes('back'));
+    await frameAfter(1);
+    const back = await now();
+    expect(back.notice, 'the words are taken away when the picture is back').toBe(null);
+    expect(back.tick, 'the ticks go on from where they stood').toBe(before.tick + 1);
+    expect(back.shown.frames).toBe(before.shown.frames + 1);
+    expect(back.shown.lost).toBe(1);
+    expect(back.shown.gathered, 'what was gathered went with the old buffers').toBeLessThan(before.shown.gathered);
+    const pictureBack = await picture();
+    expect(pictureBack.length).toBe(pictureBefore.length);
+    let fromBefore = 0;
+    let fromEmpty = 0;
+    for (let i = 0; i < pictureBefore.length; i += 1) {
+      fromBefore += Math.abs(pictureBack[i] - pictureBefore[i]);
+      fromEmpty += pictureBefore[i];
+    }
+    console.log(`a context lost and given back: the picture after it stands ${(fromBefore / pictureBefore.length).toFixed(2)} of 255 from the one before, an empty one ${(fromEmpty / pictureBefore.length).toFixed(2)}`);
+    expect(fromEmpty, 'the picture before is not empty').toBeGreaterThan(0);
+    expect(fromBefore).toBeLessThan(fromEmpty);
+    // The drawing goes on: more frames are shown and gathered, and the page named no fault.
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const on = await now();
+    expect(on.tick).toBe(back.tick + most);
+    expect(on.shown.gathered).toBeGreaterThan(back.shown.gathered);
+    expect(on.notice).toBe(null);
+    expect(await page.evaluate(() => window.showcase.state().fault ?? null), 'state() names no fault').toBe(null);
+    // A window of another size after it: the buffers of the old size were made before the loss, and three.js
+    // deletes them by handles of the context that is gone. The graphics side refuses that, and it is no fault
+    // of a frame: the page draws on in the new buffers and names none.
+    const next = { width: 3 * SIZE.width, height: 3 * SIZE.height };
+    await page.setViewportSize(next);
+    await framesUntil(page, shownAt, { size: next, after: on.shown.frames });
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const resized = await now();
+    expect([resized.shown.width, resized.shown.height]).toEqual([next.width, next.height]);
+    expect(resized.shown.frames).toBeGreaterThan(on.shown.frames + most);
+    expect(resized.notice, 'no words on the page after the resize').toBe(null);
+    expect(await page.evaluate(() => window.showcase.state().fault ?? null), 'state() names no fault after the resize').toBe(null);
+    const refused = await page.evaluate(() => {
+      const gl = document.getElementById('view').getContext('webgl2');
+      const codes = [];
+      for (let e = gl.getError(); e !== gl.NO_ERROR && codes.length < 8; e = gl.getError()) codes.push(`0x${e.toString(16)}`);
+      return codes;
+    });
+    console.log(`a context lost and given back, then a resize: the graphics side refused ${refused.length === 0 ? 'nothing' : refused.join(', ')} of the old buffers' dropping`);
+    expect(said.filter((line) => /error/i.test(line)), 'the page said no error').toEqual([]);
+    await page.context().close();
+  });
+
+  test('counts a context that was taken and given back between two frames, where no frame met it lost: a tab laid aside draws no frame, so the page learns of it from the canvas alone; it is one loss like any other, the window may take a new size before the next frame, and the page draws on and names no fault', async () => {
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, { width: 2 * SIZE.width, height: 2 * SIZE.height }, 'light');
+    await holdFrames(page);
+    const tickMs = 1000 / CONFIG.clock.tickHz;
+    const most = CONFIG.clock.maxCatchUpTicks;
+    const frameAfter = async (ticks) => expect(await page.evaluate((ms) => window.frame(ms), ticks * tickMs), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const now = () => page.evaluate(() => {
+      const notice = document.getElementById('notice');
+      return { tick: window.showcase.state().tick, shown: window.showcase.info().shown, notice: notice.hidden ? null : notice.textContent };
+    });
+    await frameAfter(2 * most);
+    await frameAfter(1.5);
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const before = await now();
+    expect(before.shown.lost, 'no context was lost yet').toBe(0);
+    expect(before.shown.gathered, 'the page gathers its frames').toBeGreaterThan(1);
+
+    // Taken and given back, and no frame of the page between the two.
+    await page.evaluate(() => {
+      const view = document.getElementById('view');
+      window.contextSaid = [];
+      view.addEventListener('webglcontextlost', () => window.contextSaid.push('lost'));
+      view.addEventListener('webglcontextrestored', () => window.contextSaid.push('back'));
+      window.taker = WebGL2RenderingContext.prototype.getExtension.call(view.getContext('webgl2'), 'WEBGL_lose_context');
+      window.taker.loseContext();
+    });
+    await waitOnPage(page, () => window.contextSaid.includes('lost'));
+    await page.evaluate(() => window.taker.restoreContext());
+    await waitOnPage(page, () => window.contextSaid.includes('back'));
+    const unseen = await now();
+    expect(unseen.shown.frames, 'no frame was drawn meanwhile').toBe(before.shown.frames);
+    expect(unseen.shown.lost, 'and so none has met it yet').toBe(0);
+
+    // A window of another size before the next frame: the buffers of the old size and what was gathered were made
+    // in the context that is gone.
+    const next = { width: 3 * SIZE.width, height: 3 * SIZE.height };
+    await page.setViewportSize(next);
+    await framesUntil(page, shownAt, { size: next, after: before.shown.frames });
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const on = await now();
+    expect(on.shown.lost, 'the loss no frame met is counted once').toBe(1);
+    expect([on.shown.width, on.shown.height]).toEqual([next.width, next.height]);
+    expect(on.shown.frames).toBeGreaterThan(before.shown.frames + most);
+    expect(on.tick, 'the ticks went on').toBeGreaterThan(before.tick);
+    expect(on.shown.gathered, 'the gathering goes on in the new buffers').toBeGreaterThan(1);
+    expect(on.notice, 'no words on the page').toBe(null);
+    expect(await page.evaluate(() => window.showcase.state().fault ?? null), 'state() names no fault').toBe(null);
+    expect(said.filter((line) => /error/i.test(line)), 'the page said no error').toEqual([]);
+    await page.context().close();
+  });
+
+  test('after a context was given back, a thing made before the loss may be dropped in any frame, the first one too: the graphics side refuses that delete, which says nothing about the frame, and the page draws on; a call of a frame itself that is refused still stops the drawing, and is told with its own number', async () => {
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, { width: 2 * SIZE.width, height: 2 * SIZE.height }, 'light');
+    await holdFrames(page);
+    const tickMs = 1000 / CONFIG.clock.tickHz;
+    const most = CONFIG.clock.maxCatchUpTicks;
+    const frameAfter = async (ticks) => expect(await page.evaluate((ms) => window.frame(ms), ticks * tickMs), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const now = () => page.evaluate(() => {
+      const notice = document.getElementById('notice');
+      return { tick: window.showcase.state().tick, shown: window.showcase.info().shown, notice: notice.hidden ? null : notice.textContent, dropped: window.dropped, fault: window.showcase.state().fault ?? null };
+    });
+    await frameAfter(2 * most);
+    await frameAfter(1.5);
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+
+    // Two things of the context that will be gone, as a stand-in or a line of words is one; then the loss, met by a frame.
+    await page.evaluate(() => {
+      const view = document.getElementById('view');
+      const gl = view.getContext('webgl2');
+      window.old = [gl.createTexture(), gl.createTexture()];
+      window.dropped = 0;
+      window.contextSaid = [];
+      view.addEventListener('webglcontextlost', () => window.contextSaid.push('lost'));
+      view.addEventListener('webglcontextrestored', () => window.contextSaid.push('back'));
+      window.taker = WebGL2RenderingContext.prototype.getExtension.call(gl, 'WEBGL_lose_context');
+      window.taker.loseContext();
+    });
+    await waitOnPage(page, () => window.contextSaid.includes('lost'));
+    await frameAfter(1);
+    await page.evaluate(() => window.taker.restoreContext());
+    await waitOnPage(page, () => window.contextSaid.includes('back'));
+    // At the first call that draws in the next frame the test does what three.js does when a thing is dropped: it
+    // deletes through the context, by a handle of the context that is gone; and where it is told to, it first
+    // makes a call that the graphics side refuses for its own sake (a switch that does not exist).
+    await page.evaluate(() => {
+      const gl = document.getElementById('view').getContext('webgl2');
+      window.atDraw = null;
+      for (const name of ['drawArrays', 'drawElements']) {
+        const draw = gl[name].bind(gl);
+        gl[name] = (...given) => {
+          const what = window.atDraw;
+          window.atDraw = null;
+          if (what === 'refused') gl.enable(0);
+          if (what) {
+            gl.deleteTexture(window.old.pop());
+            window.dropped += 1;
+          }
+          return draw(...given);
+        };
+      }
+      window.atDraw = 'drop';
+    });
+    await frameAfter(1);
+    const back = await now();
+    expect(back.dropped, 'the old thing was dropped while the first frame in the given-back context was drawn').toBe(1);
+    expect(back.shown.lost).toBe(1);
+    expect(back.notice, 'the page draws on and says nothing').toBe(null);
+    expect(back.fault, 'state() names no fault').toBe(null);
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const on = await now();
+    expect(on.shown.frames).toBe(back.shown.frames + most);
+    expect(on.fault).toBe(null);
+    expect(said.filter((line) => /error/i.test(line)), 'the page said no error').toEqual([]);
+
+    // A window of another size: its first frame is checked as ever. A call of that frame which the graphics side
+    // refuses is told, though a delete of an old thing comes after it in the same frame.
+    await page.evaluate(() => {
+      window.atDraw = 'refused';
+    });
+    const next = { width: 3 * SIZE.width, height: 3 * SIZE.height };
+    await page.setViewportSize(next);
+    await expect(framesUntil(page, shownAt, { size: next, after: on.shown.frames })).rejects.toThrow(/stopped drawing.*refused a call.*0x500/);
+    const stopped = await now();
+    expect(stopped.dropped).toBe(2);
+    expect(stopped.notice).toMatch(/stopped drawing.*0x500/);
+    expect(stopped.fault, 'state() names the fault').not.toBe(null);
+    await page.context().close();
+  });
+});
+
+part('faults', 'the page where it cannot draw', () => {
   test('says so loudly in a browser with no WebGL2, and its ready fails instead of hanging', async () => {
     const { page } = await openAt({ mode: 'capture' }, () => {
       const real = HTMLCanvasElement.prototype.getContext;
@@ -3548,3 +4243,6 @@ describe('the page where it cannot draw', () => {
     expect(notice).toMatch(/WebGL2/);
   });
 });
+
+// A word of `PAGE_PART` that names no part stops the file here, where every part has said its name.
+for (const word of ASKED) if (!PARTS.some((name) => name === word || name.startsWith(`${word}.`))) throw new Error(`tests/core/page.test.mjs has no part "${word}". Its parts: ${PARTS.join(', ')}.`);

@@ -242,6 +242,34 @@ describe('the landing\'s arrival, the walk\'s timetable (addendum 009, rule 6)',
     console.info(`the landing's arrival:\n  ${lines.join('\n  ')}`);
   });
 
+  /** What the row of the beat tells of a world's timetable, read from the timetable's own ticks and line: each of the words the row must hold. */
+  const toldOf = (w: World): string[] => {
+    const t = arrivalOf(w);
+    const s = (ticks: number): string => `${ticks * w.tickSeconds} s`;
+    return [`${t.lengthM.toFixed(1)} m in ${s(t.crossTicks)}`, `over the last ${s(t.underTick - t.underFromTick)}`, `not drawn (${s(t.upFromTick - t.underTick)}`, `afloat in ${s(t.afloatTick - t.upFromTick)}`];
+  };
+  const rowOf = (w: World): string => {
+    const t = arrivalOf(w);
+    const beat = w.table.areas.flatMap((x) => x.beats).filter((b) => 'state' in b.on && b.on.state === w.table.first && b.creature === t.creature);
+    expect(beat.length).toBe(1);
+    return beat[0].goes ?? '';
+  };
+
+  it('is told in the row of its beat as it goes: the line\'s length and the seconds of the crossing, of the going under, of the way under water and of the coming up, as the timetable has them', () => {
+    const row = rowOf(world);
+    const told = toldOf(world);
+    told.forEach((words) => expect(row).toContain(words));
+    // In the timetable's own order: the crossing, the going under, the way under water, the coming up.
+    const at = told.map((words) => row.indexOf(words));
+    expect(at).toEqual([...at].sort((x, y) => x - y));
+    // Broken copy: a timetable with other seconds has other words in its row, and the row of the site tells none of them.
+    const other = withKeys((k) => { k.crossSeconds += 1; k.underSeconds += 0.5; k.hiddenSeconds += 0.5; k.upSeconds += 1; });
+    const otherTold = toldOf(other);
+    otherTold.forEach((words) => expect(rowOf(other)).toContain(words));
+    otherTold.forEach((words) => expect(row).not.toContain(words));
+    told.forEach((words) => expect(rowOf(other)).not.toContain(words));
+  });
+
   it('begins with the walks whose boat glides in, and with no other: the first unit\'s own, not another area\'s preset, not a set-back\'s', () => {
     const seed = sources.config.seed;
     const begins = (preset: string): boolean => arrivalBegins(world, { preset, table: tableAt(world, seed, preset) });

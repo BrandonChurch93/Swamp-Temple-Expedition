@@ -5,192 +5,304 @@
       "id": "flooded.step-down-1",
       "name": "Step down 1",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/step-down-1.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.step-down-2",
       "name": "Step down 2",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/step-down-2.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.step-down-3",
       "name": "Step down 3",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/step-down-3.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.step-down-4",
       "name": "Step down 4",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/step-down-4.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.step-down-5",
       "name": "Step down 5",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/step-down-5.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.step-down-6",
       "name": "Step down 6",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/step-down-6.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.step-down-7",
       "name": "Step down 7",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/step-down-7.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.step-down-8",
       "name": "Step down 8",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/step-down-8.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.step-down-9",
       "name": "Step down 9",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/step-down-9.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.step-down-10",
       "name": "Step down 10",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/step-down-10.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.stair-side-wall-left",
       "name": "Stair side wall, left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/stair-side-wall-left.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.stair-side-wall-right",
       "name": "Stair side wall, right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/stair-side-wall-right.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.stair-roof",
       "name": "Stair roof",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/stair-roof.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.entry-wall-of-the-room-above-the-stair-mouth",
       "name": "Entry wall of the room above the stair mouth",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/entry-wall-of-the-room-above-the-stair-mouth.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.entry-wall-left-of-the-stair-mouth",
       "name": "Entry wall, left of the stair mouth",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/entry-wall-left-of-the-stair-mouth.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.entry-wall-right-of-the-stair-mouth",
       "name": "Entry wall, right of the stair mouth",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/entry-wall-right-of-the-stair-mouth.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
@@ -201,7 +313,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/wading-ledge-landing-at-the-foot-of-the-stair.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -213,7 +328,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/wading-ledge-along-the-right-wall.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -225,7 +343,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/wading-ledge-in-front-of-the-back-wall.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -237,7 +358,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -249,7 +373,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/floor-of-the-deep-pool-main-part.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -261,7 +388,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/floor-of-the-deep-pool-far-part.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -273,7 +403,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/kerb-along-the-landing.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -285,7 +418,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/kerb-along-the-right-ledge.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -297,7 +433,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/kerb-along-the-back-ledge.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -309,7 +448,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/kerb-along-the-widened-left-end-side.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -321,7 +463,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/kerb-along-the-widened-left-end-front.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -345,7 +490,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/left-wall-near-part.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -357,7 +505,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/left-wall-beyond-the-doorway.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -369,7 +520,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/left-wall-above-the-doorway.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -381,7 +535,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/right-wall.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -389,72 +546,114 @@
       "id": "flooded.back-wall-left-of-the-far-door",
       "name": "Back wall, left of the far door",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/back-wall-left-of-the-far-door.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.back-wall-right-of-the-far-door",
       "name": "Back wall, right of the far door",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/back-wall-right-of-the-far-door.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.back-wall-above-the-far-door",
       "name": "Back wall, above the far door",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/back-wall-above-the-far-door.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.far-door-the-block-that-carries-the-middle-head",
       "name": "Far door (the block that carries the middle head)",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/far-door-the-block-that-carries-the-middle-head.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.roof-slabs-main",
       "name": "Roof slabs, main",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/roof-slabs-main.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.roof-slabs-back-strip",
       "name": "Roof slabs, back strip",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/flooded/roof-slabs-back-strip.glb",
+          "public/models/flooded/models.json",
           "src/scenes/flooded/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "7fc82198",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
@@ -465,7 +664,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/roof-slabs-back-left-edge.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -513,7 +715,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/carved-head-on-the-right-wall-far-ring-half-in-the-water.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -525,7 +730,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/carved-head-on-the-right-wall-near-no-ring.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -537,7 +745,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-head-under-the-surface-in-the-pool.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -549,7 +760,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-back-wall-left-head.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -561,7 +775,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-back-wall-right-head.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -573,7 +790,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-right-wall-far-head-half-in-the-water.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -585,7 +805,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-under-the-surface.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -597,7 +820,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-head-toppled-wrapped-in-roots.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -609,7 +835,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-head-pitted-on-its-side.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -621,7 +850,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-boulder-or-broken-piece.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -633,7 +865,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-plank.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -645,7 +880,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/pale-roots-on-the-floor-under-the-water.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },

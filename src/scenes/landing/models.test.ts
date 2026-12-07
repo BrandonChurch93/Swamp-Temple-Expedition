@@ -1,0 +1,248 @@
+// The landing's first built pass (the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2): the dock's platform and
+// the first run, the posts, the trunks, the sunken plank and the bed as files of the bake, each in the place of
+// its grey stand-in. The boat (it moves) is no file of this table: it is the escape's one made file (./boat.test.ts).
+// The bow step is a file of the table since take 73 (the lead's note n2610, Dec 4, 2026, 6:51 PM MT, point 2): short
+// boards under the step's footing. The water stays as it was. Each check here finds a broken copy of what it holds.
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { standInsOf } from '../../core/draw.ts';
+import { makeState } from '../../walk/state.ts';
+import { drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
+import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
+import { areaOf, buildOf, grown, partOf, stairsOf, thingOf, within, type UnitBuild } from '../area.ts';
+import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
+import { ownParts, stairPart, stillStandIns } from '../standins.ts';
+import { UNIT } from './system.ts';
+
+const config = sources.config as unknown as { repo: { hostedFileMaxMb: number }; look: { file: string }; units: Record<string, { build?: { models?: string } }> };
+const json = <T>(path: string): T => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8')) as T;
+const tablePath = buildOf<UnitBuild & { models: string }>(sources, UNIT).models;
+const table = json<ModelTable>(tablePath);
+/** The part of the area that no file of this table may stand for: the boat, which moves (the escape's one made file is drawn for it, ./boat.test.ts). */
+const moving = [partOf(UNIT, thingOf(sources, UNIT, 'boat').name)];
+/** What lies in the boat and moves with it (a piece of the boat's part: its thwart and its coil of rope, ./boat.test.ts holds it): no still thing. */
+const lying = table.parts.filter((row) => moving.includes(row.part) && row.piece !== undefined);
+/** The still things of the table: every row but those. A row that is the boat itself (its part with no piece) stays among them, and is found as a fault. */
+const things = table.parts.filter((row) => !lying.includes(row)).map((row) => ({ part: row.part, file: `${modelsFolder(tablePath)}/${row.file}` }));
+/** The unit's ways of steps: no things of the layout; a file of the table stands for one as boards under its footing. */
+const ways = ownParts(sources, UNIT);
+
+/** What is wrong with the parts of the table: a part it names twice, one the layout does not lay in this area, one that moves. */
+function tableFaults(parts: string[], laid: string[], kept: string[]): string[] {
+  return [
+    ...parts.filter((part, i) => parts.indexOf(part) !== i).map((part) => `${part}: twice`),
+    ...parts.filter((part) => !laid.includes(part)).map((part) => `${part}: no thing of this area`),
+    ...parts.filter((part) => kept.includes(part)).map((part) => `${part}: it moves`),
+  ];
+}
+
+/**
+ * The foot of a built thing against its solid of the layout, between the solid's own foot and the walker's eyes
+ * over it: how many corners of its triangles lie there, and how far the middle of them lies off the solid seen
+ * from above (0: on it).
+ */
+function footOf(points: ArrayLike<number>, solid: { name: string; centre: number[]; size?: number[]; turn_y_deg?: number }, eyeHeightM: number): { corners: number; middleOff: number } {
+  const size = solid.size; if (size === undefined) throw new Error(`"${solid.name}" has no size in the layout.`);
+  const foot = solid.centre[1] - size[1] / 2;
+  const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+  const off = (x: number, z: number): number => {
+    const dx = x - solid.centre[0]; const dz = z - solid.centre[2];
+    const along = dx * Math.cos(turn) - dz * Math.sin(turn); const across = dx * Math.sin(turn) + dz * Math.cos(turn);
+    return Math.hypot(Math.max(Math.abs(along) - size[0] / 2, 0), Math.max(Math.abs(across) - size[2] / 2, 0));
+  };
+  let corners = 0; let sumX = 0; let sumZ = 0;
+  for (let i = 0; i < points.length; i += 3) {
+    if (points[i + 1] < foot || points[i + 1] > foot + eyeHeightM) continue;
+    corners += 1; sumX += points[i]; sumZ += points[i + 2];
+  }
+  return { corners, middleOff: corners === 0 ? Infinity : off(sumX / corners, sumZ / corners) };
+}
+
+/**
+ * How much of a thing's skin faces the wrong way: the length of the sum of its triangles' faces (each its normal,
+ * long as its area) over the sum of their areas. A whole thing whose every side faces out sums to nothing; a side
+ * wound inward is not drawn from outside, and leaves twice its own area in the sum.
+ */
+function inwardShare(points: ArrayLike<number>): number {
+  const sum = [0, 0, 0]; let area = 0;
+  for (let i = 0; i < points.length; i += 9) {
+    const u = [points[i + 3] - points[i], points[i + 4] - points[i + 1], points[i + 5] - points[i + 2]];
+    const v = [points[i + 6] - points[i], points[i + 7] - points[i + 1], points[i + 8] - points[i + 2]];
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    sum[0] += n[0]; sum[1] += n[1]; sum[2] += n[2]; area += Math.hypot(n[0], n[1], n[2]);
+  }
+  return area === 0 ? 1 : Math.hypot(sum[0], sum[1], sum[2]) / area;
+}
+
+describe('the landing\'s first built pass', () => {
+  it('hands to the page the table the config names, each part of it a still thing of its area once, and no stand-in of them; the boat is no part of it', () => {
+    const drawTs = resolve(ROOT, 'src', 'scenes', UNIT, 'draw.ts');
+    const tables = [...readFileSync(drawTs, 'utf8').matchAll(/from '([^']+\.json)'/g)].map((m) => resolve(drawTs, '..', m[1]));
+    expect(tables).toEqual([resolve(ROOT, tablePath)]);
+    expect(table.unit).toBe(UNIT);
+    const parts = things.map((thing) => thing.part).sort();
+    const laid = stillStandIns(sources, UNIT).map((thing) => thing.part);
+    expect(parts.length).toBeGreaterThan(0);
+    expect(tableFaults(parts, laid, moving)).toEqual([]);
+    // The broken copies: a table with a part twice, one with a part this area does not lay, one with the boat in it.
+    expect(tableFaults([...parts, parts[0]], laid, moving)).not.toEqual([]);
+    expect(tableFaults([...parts, `${UNIT}.no-thing-of-the-layout`], laid, moving)).not.toEqual([]);
+    expect(tableFaults([...parts, moving[0]], laid, moving)).not.toEqual([]);
+    const list = drawn(UNIT, makeState(world, SEED, UNIT));
+    // The boat is drawn as the escape's one made file, which this table does not name (./boat.test.ts holds it).
+    const models = list.filter((thing) => thing.is === 'model').filter((thing) => thing.part !== moving[0]);
+    expect(models.map((thing) => thing.part).sort()).toEqual(parts);
+    expect(models.every((thing) => thing.unit === UNIT && thing.standIn === false)).toBe(true);
+    expect(standInsOf(list).filter((thing) => parts.includes(thing.part))).toEqual([]);
+    // Every other still thing of the area is drawn as its stand-in, as before.
+    expect(laid.filter((part) => !parts.includes(part) && !standInsOf(list).some((thing) => thing.part === part))).toEqual([]);
+  });
+
+  it('holds each file to its row of the table and to the sheets of the folder it lies in, and a material of no table is found', () => {
+    // The sheets of a file are those of the table a unit names for the file's own folder (src/world/maps.ts).
+    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) && Object.keys(json<ModelTable>(unit.build.models).maps ?? {}).length > 0 ? [unit.build.models] : []));
+    expect(beside.length).toBe(1);
+    const sheets = Object.keys(json<ModelTable>(beside[0]).maps);
+    // A material that wears no sheet is one a part of that table wears too.
+    const bare = json<ModelTable>(beside[0]).parts.flatMap((part) => part.materials).filter((name) => !sheets.includes(name));
+    // Or it is a surface of the look by its own name, drawn without a sheet (the pale roots: the lead's note n2550 of Dec 4, 2026, 4:07 PM MT, point 5).
+    const surfaces = Object.keys(json<{ surfaces: { byName: Record<string, unknown> } }>(config.look.file).surfaces.byName);
+    const unknown = (names: string[]): string[] => names.filter((name) => !sheets.includes(name) && !bare.includes(name) && !surfaces.includes(name));
+    expect(unknown([...sheets, ...bare, ...surfaces, 'a material of no table'])).toEqual(['a material of no table']);
+    expect(table.parts.flatMap((row) => row.materials).some((name) => !sheets.includes(name) && !bare.includes(name))).toBe(true);
+    // Every file of the table, what lies in the boat with the still things.
+    table.parts.map((row) => ({ row, thing: { part: row.part, file: `${modelsFolder(tablePath)}/${row.file}` } })).forEach(({ row, thing }) => {
+      expect(thing.file).toMatch(/^public\/([A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.glb$/);
+      const path = resolve(ROOT, thing.file);
+      expect(existsSync(path), thing.file).toBe(true);
+      expect(statSync(path).size, thing.file).toBe(row.bytes);
+      expect(row.bytes, thing.file).toBeLessThanOrEqual(config.repo.hostedFileMaxMb * 1024 * 1024);
+      const glb = readGlb(path);
+      expect(glb.magic, thing.file).toBe('glTF');
+      expect(glb.version, thing.file).toBe(2);
+      expect((glb.json.extensionsUsed ?? []).filter((name) => /meshopt|draco|basisu/i.test(name)), thing.file).toEqual([]);
+      for (const node of glb.json.nodes ?? []) {
+        expect(node.scale ?? [1, 1, 1], thing.file).toEqual([1, 1, 1]);
+        (node.translation ?? [0, 0, 0]).forEach((v) => expect(Math.abs(v), `${thing.file}: ${node.name} is moved`).toBeLessThan(1e-5));
+        expect(Math.abs((node.rotation ?? [0, 0, 0, 1])[3]), `${thing.file}: ${node.name} is turned`).toBeGreaterThan(1 - 1e-9);
+      }
+      const materials = (glb.json.materials ?? []).map((material) => material.name);
+      expect(materials.sort(), thing.file).toEqual([...row.materials].sort());
+      expect(unknown(materials), thing.file).toEqual([]);
+      expect(trianglesOf(glb).length / 9, thing.file).toBe(row.triangles);
+    });
+  });
+
+  it('stands each built thing on its own solid of the layout where the walker comes up to it, and a copy pushed aside by the solid\'s width is found', () => {
+    const area = areaOf(sources, UNIT);
+    const placed = things.flatMap((thing) => area.solids.filter((solid) => partOf(UNIT, solid.name) === thing.part).map((solid) => ({ thing, solid })));
+    // Every file but a way of steps stands for a solid of the layout (the next check holds the ways of steps).
+    expect(placed.map(({ thing }) => thing.part).sort()).toEqual(things.map((thing) => thing.part).filter((part) => !ways.includes(part)).sort());
+    expect(placed.length).toBeGreaterThan(0);
+    const { eyeHeightM } = sources.config.walk;
+    for (const { thing, solid } of placed) {
+      const points = trianglesOf(readGlb(resolve(ROOT, thing.file)));
+      const found = footOf(points, solid, eyeHeightM);
+      expect(found.corners, `${thing.file}: corners between its foot and his eyes`).toBeGreaterThan(0);
+      expect(found.middleOff, `${thing.file}: the middle of its foot lies off the solid`).toBe(0);
+      // The broken copy: the same thing pushed aside by the width of its solid.
+      const pushed = footOf(Float32Array.from(points, (v, i) => (i % 3 === 0 ? v + (solid.size ?? [])[0] : v)), solid, eyeHeightM);
+      expect(pushed.middleOff, 'the copy pushed aside').toBeGreaterThan(0);
+    }
+  });
+
+  it('lays the boards of a way of steps under its footing and no wider than it, and a copy raised by a hand or pushed aside is found', () => {
+    /** What is wrong with the points of a way's file: a point that lies over the step it lies on or under the lowest floor, or beside every step. */
+    const stepFaults = (key: string, points: ArrayLike<number>): string[] => {
+      const steps = stairsOf(sources, UNIT).filter((step) => step.key === key).map((step) => step.shape);
+      const faults: string[] = [];
+      if (steps.length === 0) faults.push(`${key}: no way of steps of the unit`);
+      for (let i = 0; i < points.length && faults.length === 0; i += 3) {
+        const point = [points[i], points[i + 1], points[i + 2]];
+        if (!steps.some((step) => within(grown(step, 1e-4), point))) faults.push(`${key}: a point at ${point.join(', ')} lies over its step, under it or beside it`);
+      }
+      return faults;
+    };
+    const made = things.filter((thing) => ways.includes(thing.part));
+    expect(made.map((thing) => thing.part).sort()).toEqual([...ways].sort());
+    for (const thing of made) {
+      const key = Object.keys(buildOf(sources, UNIT).stairs).find((name) => stairPart(UNIT, name) === thing.part);
+      if (key === undefined) throw new Error(`${thing.part} is no way of steps`);
+      const points = trianglesOf(readGlb(resolve(ROOT, thing.file)));
+      expect(points.length, thing.file).toBeGreaterThan(0);
+      expect(stepFaults(key, points), thing.file).toEqual([]);
+      // The broken copies: the boards a hand higher, and the boards pushed aside by the step's width.
+      const hand = sources.config.walk.eyeHeightM / 16;
+      expect(stepFaults(key, Float32Array.from(points, (v, i) => (i % 3 === 1 ? v + hand : v)))).not.toEqual([]);
+      expect(stepFaults(key, Float32Array.from(points, (v, i) => (i % 3 === 0 ? v + buildOf(sources, UNIT).stairs[key].widthM : v)))).not.toEqual([]);
+      expect(stepFaults(`${key}-of-no-unit`, points)).not.toEqual([]);
+    }
+  });
+
+  it('names in the mooring post\'s row its four drawn faces, each where the file\'s skin lies and looking out of the wood, and a copy with the faces of the solid is found', () => {
+    const solid = thingOf(sources, UNIT, 'post');
+    const row = table.parts.find((r) => r.part === partOf(UNIT, solid.name));
+    if (row === undefined || row.post === undefined || solid.size === undefined) throw new Error('the mooring post has no row with its faces');
+    const points = trianglesOf(readGlb(resolve(ROOT, modelsFolder(tablePath), row.file)));
+    const top = solid.centre[1] + solid.size[1] / 2;
+    const { eyeHeightM } = sources.config.walk;
+    /** How far the file's skin lies from a face's plane, at most, among its points beside the face from the solid's top down to the walker's eyes under it: 0 where the face is the skin's. */
+    const offOf = (face: { at: number[]; facing: number[] }): number => {
+      let far = -Infinity;
+      for (let i = 0; i < points.length; i += 3) {
+        if (points[i + 1] > top || points[i + 1] < top - eyeHeightM) continue;
+        far = Math.max(far, (points[i] - face.at[0]) * face.facing[0] + (points[i + 1] - face.at[1]) * face.facing[1] + (points[i + 2] - face.at[2]) * face.facing[2]);
+      }
+      return Math.abs(far);
+    };
+    const post = row.post;
+    expect(post.faces.length).toBe(4);
+    // A finger's width: the wander of the timber's edges about its plane (the bake's raggedM and its skin).
+    const finger = eyeHeightM / 80;
+    for (const face of post.faces) {
+      expect(Math.hypot(face.facing[0], face.facing[1], face.facing[2])).toBeCloseTo(1, 4);
+      expect(Math.abs(face.facing[0] * post.along[0] + face.facing[1] * post.along[1] + face.facing[2] * post.along[2])).toBeLessThan(1e-4);
+      expect(face.at[1]).toBeCloseTo(top, 2);
+      // It looks out of the wood: away from the solid's middle line.
+      expect((face.at[0] - solid.centre[0]) * face.facing[0] + (face.at[2] - solid.centre[2]) * face.facing[2]).toBeGreaterThan(0);
+      expect(offOf(face), JSON.stringify(face)).toBeLessThan(finger);
+      // The broken copies: the face of the layout's solid in its place (the drawn timber is thicker), and the face turned about.
+      const half = Math.abs(face.facing[0]) > Math.abs(face.facing[2]) ? solid.size[0] / 2 : solid.size[2] / 2;
+      const ofSolid = { at: [solid.centre[0] + face.facing[0] * half, face.at[1], solid.centre[2] + face.facing[2] * half], facing: face.facing };
+      expect(offOf(ofSolid), 'the face of the solid').toBeGreaterThan(finger);
+      expect(offOf({ at: face.at, facing: face.facing.map((v) => -v) }), 'the face turned about').toBeGreaterThan(finger);
+    }
+    // The four look four ways: each pair is opposite or square.
+    const dots = post.faces.flatMap((a, i) => post.faces.slice(i + 1).map((b) => a.facing[0] * b.facing[0] + a.facing[1] * b.facing[1] + a.facing[2] * b.facing[2]));
+    expect(dots.filter((d) => d < -0.999).length).toBe(2);
+    expect(dots.filter((d) => Math.abs(d) < 1e-3).length).toBe(4);
+    expect(post.topM).toBeLessThanOrEqual(top);
+  });
+
+  it('shows a face of every post to every side, and a copy with one side wound inward is found', () => {
+    // Found in the still of take 68 (Dec 4, 2026, 4:46 PM MT): the posts' side toward the boat was wound inward in
+    // takes 66 to 68 and was not drawn, so each post read as a thin board. A post is a solid of the layout that
+    // stands taller than the walker's eyes and is narrower than his body.
+    const area = areaOf(sources, UNIT);
+    const { eyeHeightM, bodyWidthM } = sources.config.walk;
+    const posts = things.filter((thing) => area.solids.some((solid) => partOf(UNIT, solid.name) === thing.part
+      && solid.size !== undefined && solid.size[1] > eyeHeightM && Math.max(solid.size[0], solid.size[2]) < bodyWidthM));
+    expect(posts.length).toBeGreaterThan(0);
+    for (const post of posts) {
+      const points = trianglesOf(readGlb(resolve(ROOT, post.file)));
+      const whole = inwardShare(points);
+      expect(whole, `${post.file}: the share of its skin that faces in`).toBeLessThan(0.001);
+      // The broken copy: every triangle that faces the boat (+z, most of all) turned about.
+      const turned = Float32Array.from(points);
+      for (let i = 0; i < turned.length; i += 9) {
+        const nz = (turned[i + 3] - turned[i]) * (turned[i + 7] - turned[i + 1]) - (turned[i + 4] - turned[i + 1]) * (turned[i + 6] - turned[i]);
+        const nx = (turned[i + 4] - turned[i + 1]) * (turned[i + 8] - turned[i + 2]) - (turned[i + 5] - turned[i + 2]) * (turned[i + 7] - turned[i + 1]);
+        const ny = (turned[i + 5] - turned[i + 2]) * (turned[i + 6] - turned[i]) - (turned[i + 3] - turned[i]) * (turned[i + 8] - turned[i + 2]);
+        if (nz <= Math.abs(nx) || nz <= Math.abs(ny)) continue;
+        for (let k = 0; k < 3; k += 1) { const keep = turned[i + 3 + k]; turned[i + 3 + k] = turned[i + 6 + k]; turned[i + 6 + k] = keep; }
+      }
+      expect(inwardShare(turned), `${post.file}: the copy with a side turned about`).toBeGreaterThan(0.1);
+    }
+  });
+});

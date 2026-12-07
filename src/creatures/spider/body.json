@@ -1,0 +1,484 @@
+{
+ "note": "What the page and the tests read of the spider's built body (kit/06-ASSETS.md, Built assets): the folder the file lies under, and the file's skeleton as its bake wrote it down. Every number here is written by pipeline/blender/spider/record.py on the bake branch from what the bake script wrote beside the file (./model.json names the branch and the commits); none is set by hand. under: the folder the build copies into the site; the file's path under it is creatures.spider.build.model of the config. skin and skeleton: the names of the node of the one mesh and of the node the bones hang under. material: the kit's name the look dresses the mesh by. bones: every bone by its name in the file, with the bone it hangs on, its length in metres and its turn at rest in the frame of the bone it hangs on (a bone runs from its joint along its own +y). body, abdomen, fangs: which bone is which. fangAt: where each fang hangs, its joint in the body's frame (metres), the left one first. legs: the eight legs in the rig's order (the left side's four from the front to the back, then the right side's), each with its hip in the body's frame (metres, +y up, ahead toward -z, the origin at the middle of the body) and its three bones from the body outward: the thigh, the shin and the foot's part. foot: the rule the bake stood each ankle by over its foot (long01 of the config's lower leg long, steepDeg steep to the floor, leaning in toward the hip); the rig lays the foot's part by the same rule (./skin.ts). standsOverFloorM: how high the body's middle stands over the floor at rest. restSpanM: the lowest and the highest of the mesh's points at rest on each axis. coat: what the file's own points carry of the coat: the name of the attribute that holds one number a point (0 none, 1 the coat's full length), how many points, the least and the most of it and on how many it is over nought, as the bake read them back out of the file. tone: what the file's own points carry of the tone: the name of the attribute that holds one number a point, which the look lays onto the surface's own colour (1 the colour as it is; a file without it is drawn in the surface's colour alone), how many points, and the least and the most of it. thin: the thinner file, for the tiers that draw fewer (./draw.ts hands it by tier; its path is the file's own with the name of the config's lightest tier before its ending): the same skin, skeleton, material and bones with fewer and broader hairs; its bytes, its span and what its points carry, written by the same record.py with --thin.",
+ "under": "public",
+ "skin": "spider",
+ "skeleton": "spider-skeleton",
+ "material": [
+  "spider-hair-and-fangs"
+ ],
+ "bytes": 8998516,
+ "sha256": "6793ac9c67838bae3d8c0ca9cb1cfa06c2adc915e981f205e6e3881a139ea93b",
+ "bones": [
+  {
+   "name": "body",
+   "on": null,
+   "lengthM": 0.51,
+   "q": [
+    -0.7071067690849304,
+    0,
+    0,
+    0.7071067690849304
+   ]
+  },
+  {
+   "name": "abdomen",
+   "on": "body",
+   "lengthM": 0.57308,
+   "q": [
+    0.9984349012374878,
+    0,
+    0,
+    0.05592590942978859
+   ]
+  },
+  {
+   "name": "leg-left-1-upper",
+   "on": "body",
+   "lengthM": 0.9,
+   "q": [
+    0.15732787549495697,
+    0,
+    0.4509623050689697,
+    0.8785675764083862
+   ]
+  },
+  {
+   "name": "leg-left-1-lower",
+   "on": "leg-left-1-upper",
+   "lengthM": 0.50999,
+   "q": [
+    -0.509128749370575,
+    0.1751764565706253,
+    -0.48111990094184875,
+    0.6918271780014038
+   ]
+  },
+  {
+   "name": "leg-left-1-foot",
+   "on": "leg-left-1-lower",
+   "lengthM": 0.34,
+   "q": [
+    -0.20103943347930908,
+    -0.10420099645853043,
+    0.18582387268543243,
+    0.9561353325843811
+   ]
+  },
+  {
+   "name": "leg-left-2-upper",
+   "on": "body",
+   "lengthM": 0.9,
+   "q": [
+    0.23157213628292084,
+    9.773970077731065e-09,
+    0.6043933629989624,
+    0.7622880339622498
+   ]
+  },
+  {
+   "name": "leg-left-2-lower",
+   "on": "leg-left-2-upper",
+   "lengthM": 0.50999,
+   "q": [
+    -0.6042754054069519,
+    0.37147438526153564,
+    -0.35431569814682007,
+    0.609359085559845
+   ]
+  },
+  {
+   "name": "leg-left-2-foot",
+   "on": "leg-left-2-lower",
+   "lengthM": 0.34,
+   "q": [
+    -0.11276014894247055,
+    -0.0025889365933835506,
+    0.04207884520292282,
+    0.9927274584770203
+   ]
+  },
+  {
+   "name": "leg-left-3-upper",
+   "on": "body",
+   "lengthM": 0.9,
+   "q": [
+    0.2727353572845459,
+    0,
+    0.7118275165557861,
+    0.64723801612854
+   ]
+  },
+  {
+   "name": "leg-left-3-lower",
+   "on": "leg-left-3-upper",
+   "lengthM": 0.50999,
+   "q": [
+    -0.6584838032722473,
+    0.6235146522521973,
+    -0.23892974853515625,
+    0.3471902906894684
+   ]
+  },
+  {
+   "name": "leg-left-3-foot",
+   "on": "leg-left-3-lower",
+   "lengthM": 0.34,
+   "q": [
+    0.11488780379295349,
+    -0.004102603532373905,
+    -0.03586466982960701,
+    0.9927223920822144
+   ]
+  },
+  {
+   "name": "leg-left-4-upper",
+   "on": "body",
+   "lengthM": 0.90001,
+   "q": [
+    0.27644479274749756,
+    0,
+    0.7826189398765564,
+    0.5577508211135864
+   ]
+  },
+  {
+   "name": "leg-left-4-lower",
+   "on": "leg-left-4-upper",
+   "lengthM": 0.51,
+   "q": [
+    -0.6212285161018372,
+    0.7112634181976318,
+    -0.3236720561981201,
+    0.058445725589990616
+   ]
+  },
+  {
+   "name": "leg-left-4-foot",
+   "on": "leg-left-4-lower",
+   "lengthM": 0.34,
+   "q": [
+    0.21500946581363678,
+    -0.14400582015514374,
+    0.05931124836206436,
+    0.9641137719154358
+   ]
+  },
+  {
+   "name": "leg-right-1-upper",
+   "on": "body",
+   "lengthM": 0.9,
+   "q": [
+    0.15732787549495697,
+    0,
+    -0.4509623050689697,
+    0.8785675764083862
+   ]
+  },
+  {
+   "name": "leg-right-1-lower",
+   "on": "leg-right-1-upper",
+   "lengthM": 0.50999,
+   "q": [
+    -0.509128749370575,
+    -0.1751764565706253,
+    0.48111990094184875,
+    0.6918271780014038
+   ]
+  },
+  {
+   "name": "leg-right-1-foot",
+   "on": "leg-right-1-lower",
+   "lengthM": 0.34,
+   "q": [
+    -0.20103943347930908,
+    0.10420099645853043,
+    -0.18582387268543243,
+    0.9561353325843811
+   ]
+  },
+  {
+   "name": "leg-right-2-upper",
+   "on": "body",
+   "lengthM": 0.9,
+   "q": [
+    0.23157213628292084,
+    -9.773970077731065e-09,
+    -0.6043933629989624,
+    0.7622880339622498
+   ]
+  },
+  {
+   "name": "leg-right-2-lower",
+   "on": "leg-right-2-upper",
+   "lengthM": 0.50999,
+   "q": [
+    -0.6042754054069519,
+    -0.37147438526153564,
+    0.35431569814682007,
+    0.609359085559845
+   ]
+  },
+  {
+   "name": "leg-right-2-foot",
+   "on": "leg-right-2-lower",
+   "lengthM": 0.34,
+   "q": [
+    -0.11276014894247055,
+    0.0025889365933835506,
+    -0.04207884520292282,
+    0.9927274584770203
+   ]
+  },
+  {
+   "name": "leg-right-3-upper",
+   "on": "body",
+   "lengthM": 0.9,
+   "q": [
+    0.2727353572845459,
+    0,
+    -0.7118275165557861,
+    0.64723801612854
+   ]
+  },
+  {
+   "name": "leg-right-3-lower",
+   "on": "leg-right-3-upper",
+   "lengthM": 0.50999,
+   "q": [
+    -0.6584838032722473,
+    -0.6235146522521973,
+    0.23892974853515625,
+    0.3471902906894684
+   ]
+  },
+  {
+   "name": "leg-right-3-foot",
+   "on": "leg-right-3-lower",
+   "lengthM": 0.34,
+   "q": [
+    0.11488780379295349,
+    0.004102603532373905,
+    0.03586466982960701,
+    0.9927223920822144
+   ]
+  },
+  {
+   "name": "leg-right-4-upper",
+   "on": "body",
+   "lengthM": 0.90001,
+   "q": [
+    0.27644479274749756,
+    0,
+    -0.7826189398765564,
+    0.5577508211135864
+   ]
+  },
+  {
+   "name": "leg-right-4-lower",
+   "on": "leg-right-4-upper",
+   "lengthM": 0.51,
+   "q": [
+    -0.6212285161018372,
+    -0.7112634181976318,
+    0.3236720561981201,
+    0.058445725589990616
+   ]
+  },
+  {
+   "name": "leg-right-4-foot",
+   "on": "leg-right-4-lower",
+   "lengthM": 0.34,
+   "q": [
+    0.21500946581363678,
+    0.14400582015514374,
+    -0.05931124836206436,
+    0.9641137719154358
+   ]
+  },
+  {
+   "name": "fang-left",
+   "on": "body",
+   "lengthM": 0.20689,
+   "q": [
+    -0.864005982875824,
+    0,
+    0,
+    0.5034815669059753
+   ]
+  },
+  {
+   "name": "fang-right",
+   "on": "body",
+   "lengthM": 0.20689,
+   "q": [
+    -0.864005982875824,
+    0,
+    0,
+    0.5034815669059753
+   ]
+  }
+ ],
+ "body": "body",
+ "abdomen": "abdomen",
+ "fangs": [
+  "fang-left",
+  "fang-right"
+ ],
+ "fangAt": [
+  [
+   -0.114,
+   -0.22112,
+   -0.6545
+  ],
+  [
+   0.114,
+   -0.22112,
+   -0.6545
+  ]
+ ],
+ "legs": [
+  {
+   "hip": [
+    -0.21548,
+    0.0,
+    -0.2758
+   ],
+   "upper": "leg-left-1-upper",
+   "lower": "leg-left-1-lower",
+   "foot": "leg-left-1-foot"
+  },
+  {
+   "hip": [
+    -0.33287,
+    0.0,
+    -0.10816
+   ],
+   "upper": "leg-left-2-upper",
+   "lower": "leg-left-2-lower",
+   "foot": "leg-left-2-foot"
+  },
+  {
+   "hip": [
+    -0.33287,
+    0.0,
+    0.10816
+   ],
+   "upper": "leg-left-3-upper",
+   "lower": "leg-left-3-lower",
+   "foot": "leg-left-3-foot"
+  },
+  {
+   "hip": [
+    -0.2758,
+    0.0,
+    0.21548
+   ],
+   "upper": "leg-left-4-upper",
+   "lower": "leg-left-4-lower",
+   "foot": "leg-left-4-foot"
+  },
+  {
+   "hip": [
+    0.21548,
+    0.0,
+    -0.2758
+   ],
+   "upper": "leg-right-1-upper",
+   "lower": "leg-right-1-lower",
+   "foot": "leg-right-1-foot"
+  },
+  {
+   "hip": [
+    0.33287,
+    0.0,
+    -0.10816
+   ],
+   "upper": "leg-right-2-upper",
+   "lower": "leg-right-2-lower",
+   "foot": "leg-right-2-foot"
+  },
+  {
+   "hip": [
+    0.33287,
+    0.0,
+    0.10816
+   ],
+   "upper": "leg-right-3-upper",
+   "lower": "leg-right-3-lower",
+   "foot": "leg-right-3-foot"
+  },
+  {
+   "hip": [
+    0.2758,
+    0.0,
+    0.21548
+   ],
+   "upper": "leg-right-4-upper",
+   "lower": "leg-right-4-lower",
+   "foot": "leg-right-4-foot"
+  }
+ ],
+ "foot": {
+  "long01": 0.4,
+  "steepDeg": 70
+ },
+ "standsOverFloorM": 0.456,
+ "restSpanM": {
+  "low": [
+   -1.52808,
+   -0.46197,
+   -1.29324
+  ],
+  "high": [
+   1.53688,
+   0.61636,
+   1.04227
+  ]
+ },
+ "coat": {
+  "attribute": "_COAT",
+  "count": 115755,
+  "least": 0.0,
+  "most": 1.0,
+  "over0": 5457
+ },
+ "tone": {
+  "attribute": "_TONE",
+  "count": 115755,
+  "least": 0.2,
+  "most": 0.95
+ },
+ "thin": {
+  "bytes": 2712832,
+  "sha256": "bf985c104de610830f093e671b67d0390a7053b15081431da4f640241b23d233",
+  "restSpanM": {
+   "low": [
+    -1.52961,
+    -0.46199,
+    -1.29166
+   ],
+   "high": [
+    1.51602,
+    0.62234,
+    1.02949
+   ]
+  },
+  "coat": {
+   "attribute": "_COAT",
+   "count": 36759,
+   "least": 0.0,
+   "most": 1.0,
+   "over0": 5457
+  },
+  "tone": {
+   "attribute": "_TONE",
+   "count": 36759,
+   "least": 0.2,
+   "most": 0.95
+  },
+  "tiers": [
+   "rough",
+   "preview"
+  ]
+ }
+}
