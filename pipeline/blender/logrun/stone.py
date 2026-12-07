@@ -120,6 +120,45 @@ for ROW in G['ST'].get('faces', ()):
     print('RING BLOCKS', ROW['match'], 'courses at', [round(u, 4) for u in ASK['rowsUp01']], 'of the height; a ring\'s block', round(2 * (ASK['reachM'] + ASK['marginM']), 3), 'm long')
 G['cuts'] = cuts_about_rings
 
+# Take 20, second part (written 10:31 AM MT, Dec 7, 2026, beside a four, NOT RUN when written). The look draws
+# courses of its own over a wall's surface (config/look.json, surfaces.coursesByName: for the log run's walls 0.6 m
+# by 1.05 m, the small even bricks of the deputy's note n3068), except on a shape whose file carries laid stones
+# of its own: one that has the maker's tone, one number a point, as the attribute `_TONE` (src/world/surfaces.ts,
+# drawnCourseM and TONE_ATTRIBUTE, read only: "its joints are the maker's, and drawn ones over them read as new
+# brick"). The look multiplies the surface's own colour by that number. So, where a solid's own numbers
+# (`stone.faces`, `of.tone01`) name it, every stone of that solid gets one tone of its own, drawn from `block` by
+# the stone's own box (the hall's chances are not touched), and what else lies in the same shape (what grows in
+# the joints) gets `behind`. Done by laying two functions of this file over the hall's `block` and `to_blender`;
+# not a line of the hall's file is changed. (The walk's builder has a key `stone.tone` in its own copy of the
+# hall's script, origin/main:pipeline/blender/flooded/RECIPE.md; this branch's copy of that script has none.)
+import random
+HALL_BLOCK = G['block']; HALL_TO_BLENDER = G['to_blender']
+
+def block_toned(sh, lo, hi, rng, *rest, **named):
+    """The hall's stone, and for a solid with `tone01` the stone's one tone on every point it adds to the shape."""
+    T = (named.get('of') or {}).get('tone01'); before = len(sh.v)
+    out = HALL_BLOCK(sh, lo, hi, rng, *rest, **named)
+    if T:
+        if not hasattr(sh, 'tone'): sh.tone = []; sh.toneBehind = T['behind']
+        sh.tone += [T['behind']] * (before - len(sh.tone))
+        sh.tone += [random.Random('tone:' + ','.join(f'{v:.3f}' for v in list(lo) + list(hi))).uniform(*T['block'])] * (len(sh.v) - before)
+    return out
+
+def to_blender_toned():
+    """The hall's meshes, and on each whose shape bears tones the attribute `_TONE`, one float a point."""
+    made, mats = HALL_TO_BLENDER(); toned = 0
+    for ob in made:
+        sh = G['PARTS'][ob['part']].get(ob.data.materials[0].name)
+        if sh is None or not hasattr(sh, 'tone'): continue
+        sh.tone += [sh.toneBehind] * (len(sh.v) - len(sh.tone))
+        if len(sh.tone) != len(ob.data.vertices): raise SystemExit(f"{ob.name}: tones for {len(sh.tone)} of {len(ob.data.vertices)} points")
+        tone = ob.data.attributes.new('_TONE', 'FLOAT', 'POINT')
+        for vi, tv in enumerate(sh.tone): tone.data[vi].value = tv
+        toned += 1; print('TONED', ob['part'], ob.data.materials[0].name, len(sh.tone), 'points', round(min(sh.tone), 3), 'to', round(max(sh.tone), 3))
+    return made, mats
+
+G['block'] = block_toned; G['to_blender'] = to_blender_toned
+
 if 'holeRoots' in G['SH']:
     hall_hole_roots = G['build_hole_roots']
     def hole_roots_folded():
