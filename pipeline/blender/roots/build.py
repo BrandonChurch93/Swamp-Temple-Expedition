@@ -1634,12 +1634,12 @@ def tree_roots(T, K, seed_of, solids, mat, mid, f_lo, f_hi, t_foot, H, Rf, Rt, s
     in_clear = lambda p, r: any(all(lo[i] - r - K['clearM'] < p[i] < hi[i] + r + K['clearM'] for i in range(3)) for lo, hi in clear)
     facts = {'thick': 0, 'thin': 0, 'tried': 0, 'longestM': 0.0}; every = TIER.get('treeRootEveryPoint', 1)
     rf = rng_for(seed_of + ':roots:forks')                                                                 # the forks draw from a seed of their own, so that a tree without forks comes out the same bytes
-    def one(G, a0, y0, r0, drift, sv, lg, top01, fork=False):
+    def one(G, a0, y0, r0, drift, sv, lg, top01, fork=False, lean=0.0):
         """One root from a place on the skin down to the ground and out over it: its points, their radii, and the angle round the trunk of each point on the skin. None where it is too short or enters what is kept clear."""
         pts, radii, angs = [], [], []; y = y0; sway0 = noise.noise(Vector((sv, y0 / K['swayScaleM'], 3.3))) if fork else 0.0   # a fork starts where its root is
         while True:                                                                                             # down the skin
             a = a0 + drift * (y0 - y) + K['swayRad'] * (noise.noise(Vector((sv, y / K['swayScaleM'], 3.3))) - sway0); r = r0 * lerp(top01, 1.0, min(1.0, (y0 - y) / max(1e-9, y0 - floor)))
-            d = skin(a, y) + r * K['proud01']; x = cx + math.cos(a) * d; z = cz + math.sin(a) * d
+            d = skin(a, y) + r * K['proud01'] + (lean * min(1.0, (y0 - y) / max(1e-9, y0 - floor)) ** G.get('leanPower', 2.0) if lean else 0.0); x = cx + math.cos(a) * d; z = cz + math.sin(a) * d   # the heart's take 44 (the lead's note n3047, line 5; S12's trunk widens to its foot in roots that stand off it): a kind may lean out from the skin on its way down, by `leanOutM` at the ground, grown in by `leanPower`; a kind without the key clings as before
             if y <= ground(x, z, r) + r * K['sunk01']: break
             pts.append([x, y, z]); radii.append(r); angs.append(a); y -= K['stepM']
         run = 0.0
@@ -1657,11 +1657,11 @@ def tree_roots(T, K, seed_of, solids, mat, mid, f_lo, f_hi, t_foot, H, Rf, Rt, s
         tube(sh, pts, radii, max(4, round(G['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False, lies=lies if 'shutAtSkin01' in K else None, bark=BKr)
         facts['longestM'] = max(facts['longestM'], round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
     for kind in K.get('kinds', ('thick', 'thin')):                                                          # take 10: the shapes may name further kinds (stout roots low on the trunk)
-        G = K[kind]; facts.setdefault(kind, 0)
+        G = K[kind]; facts.setdefault(kind, 0); rl = rng_for(seed_of + ':roots:lean:' + kind) if 'leanOutM' in G else None   # take 44: the lean is drawn from a seed of the kind's own
         while facts[kind] < G['count'] and facts['tried'] < K['tries']:
             facts['tried'] += 1; a0 = rr.uniform(*G['sector']) if 'sector' in G else rr.uniform(0, 2 * math.pi); y0 = floor + rr.uniform(*G['fromM']); r0 = rr.uniform(*G['radiusM']); dr = G.get('driftRadPerM', K['driftRadPerM']); drift = rr.uniform(-dr, dr);   # take 35: a kind may start in a part of the round only (sector, radians about the trunk) and wind less on its way down: the roots that grip the altar
             sv = rr.uniform(0, 1000); lg = rr.uniform(*G['groundM'])
-            got = one(G, a0, y0, r0, drift, sv, lg, G['top01'])
+            got = one(G, a0, y0, r0, drift, sv, lg, G['top01'], lean=rl.uniform(*G['leanOutM']) if rl else 0.0)
             if got is None: continue
             pts, radii, angs = got; lay(G, pts, radii); facts[kind] += 1
             for _ in range(rf.randint(*K['fork']['count']) if 'fork' in K and kind in K['fork']['of'] else 0):  # take 8: a root forks on the skin; the fork winds the other way round the trunk and crosses its neighbours
