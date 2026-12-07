@@ -326,7 +326,7 @@ def sheath():
 # ---- the lantern ---------------------------------------------------------------------------------------------
 
 def lantern():
-    N = T['lantern']; box = at(T['config']['lantern']); R = box[0] / 2; H = box[1]; n = N['around']
+    N = T['lantern']; box = at(T['config']['lantern']); Rcfg = box[0] / 2; R = Rcfg * N.get('radiusShare01', 1.0); H = box[1]; n = N['around']       # radiusShare01: the body's radius as a share of the config's; the ring it hangs by keeps the config's (Rcfg), as the rig's record has it
     sh = Shape(); fl = Shape(); base = Vector((0, 0, -H))                # the origin at the top: where it hangs
     def prof(key): return [(r * R, z * H) for r, z in N[key]]
     sh.lathe(prof('tank'), 'tin', n, base); sh.lathe(prof('burner'), 'brass', n, base); sh.lathe(prof('plate'), 'tin', n, base)
@@ -352,8 +352,8 @@ def lantern():
             a = (k + (0.5 if len(Ho['rows']) > 1 and z == Ho['rows'][1] else 0)) / Ho['count'] * 2 * math.pi; d = Vector((math.cos(a), math.sin(a), 0))
             rot = Quaternion(Z, a).to_matrix() @ Matrix.Rotation(math.pi / 2, 3, 'Y')
             sh.lathe([(0, -0.004 * R), (Ho['radius01'] * R, -0.004 * R), (Ho['radius01'] * R, 0.012 * R), (0, 0.012 * R)], 'rust', 8, base + d * (Ho['at01'] * R) + Z * (z * H), rot)
-    Rg = N['ring']; c = base + Z * (Rg['at01'] * H + Rg['radius01'] * R * 0.8)
-    Bl = N.get('bail'); rr = Rg['radius01'] * R; wr = Rg['wire01'] * R
+    Rg = N['ring']; c = base + Z * (Rg['at01'] * H + Rg['radius01'] * Rcfg * 0.8)
+    Bl = N.get('bail'); rr = Rg['radius01'] * Rcfg; wr = Rg['wire01'] * Rcfg
     if Bl:       # the wire bail: from each tube's shoulder up and in over the cap, its top the ring's upper half, an eye for the hook and the finger
         c = c + Z * (Bl.get('rise01', 0) * H)                             # a tall bail: its eye stands that share of the lantern's height over where the ring stood
         half = Rg['around'] // 2; eye = [c + Vector((math.cos(a) * rr, 0, math.sin(a) * rr)) for a in [k / half * math.pi for k in range(half + 1)]]

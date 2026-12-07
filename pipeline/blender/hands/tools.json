@@ -309,16 +309,17 @@
     {
      "note": "the dull grey of old zinc",
      "colour": [
-      0.235,
-      0.212,
-      0.252
+      0.27,
+      0.243,
+      0.292
      ],
      "rough": 0.72,
      "metal": 0.55,
      "perMetre": 9.0,
-     "from": 0.3,
-     "to": 0.56,
-     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: darker and on more of the tin (before: colour [0.27, 0.243, 0.292], from 0.38, to 0.62)"
+     "from": 0.38,
+     "to": 0.62,
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: darker and on more of the tin (before: colour [0.27, 0.243, 0.292], from 0.38, to 0.62)",
+     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: colour [0.235, 0.212, 0.252], from 0.3, to 0.56). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
     },
     {
      "note": "the mottle of zinc",
@@ -337,9 +338,9 @@
     {
      "note": "pale streaks that run down the tin",
      "colour": [
-      0.44,
-      0.4,
-      0.475
+      0.62,
+      0.558,
+      0.67
      ],
      "rough": 0.5,
      "perMetre": 150.0,
@@ -349,24 +350,26 @@
       1.0,
       0.07
      ],
-     "from": 0.58,
-     "to": 0.74,
-     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: less pale and fewer (before: colour [0.62, 0.558, 0.67], from 0.52, to 0.7)"
+     "from": 0.52,
+     "to": 0.7,
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: less pale and fewer (before: colour [0.62, 0.558, 0.67], from 0.52, to 0.7)",
+     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: colour [0.44, 0.4, 0.475], from 0.58, to 0.74). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
     },
     {
      "note": "pale bare patches, broad, where the zinc is rubbed clean; after the pair of T-B and the frame of Dec 7, 2026, 3:28 AM MT, for the spread of tone the picture has",
      "colour": [
-      0.47,
-      0.425,
-      0.505
+      0.66,
+      0.594,
+      0.713
      ],
      "rough": 0.42,
      "perMetre": 30.0,
      "detail": 5.0,
-     "from": 0.64,
-     "to": 0.76,
+     "from": 0.58,
+     "to": 0.7,
      "note143": "Dec 7, 2026, 3:38 AM MT: smaller and fewer (13 a metre from 0.56 before): the tubes stood pale along their whole length",
-     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: less pale and fewer (before: colour [0.66, 0.594, 0.713], from 0.58, to 0.7)"
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: less pale and fewer (before: colour [0.66, 0.594, 0.713], from 0.58, to 0.7)",
+     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: colour [0.47, 0.425, 0.505], from 0.64, to 0.76). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
     },
     {
      "note": "dark streaks that run down the tin",
@@ -399,9 +402,10 @@
      "metal": 0.45,
      "perMetre": 22.0,
      "detail": 7.0,
-     "from": 0.46,
-     "to": 0.64,
-     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the tin (before: from 0.52, to 0.7)"
+     "from": 0.52,
+     "to": 0.7,
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the tin (before: from 0.52, to 0.7)",
+     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: from 0.46, to 0.64). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
     },
     {
      "note": "grime on the tank, from its foot to the top of its dome; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tank was the palest part of the lantern where the picture's is its darkest tin",
@@ -446,38 +450,40 @@
     {
      "note": "bright bare metal on the pressed edges and rims, under the rust that lies along them; after the same pair: the picture has hard bright edges, ours had none",
      "colour": [
-      0.46,
-      0.415,
-      0.495
+      0.7,
+      0.63,
+      0.756
      ],
      "rough": 0.35,
      "perMetre": 60.0,
      "detail": 6.0,
-     "from": 0.68,
-     "to": 0.86,
+     "from": 0.6,
+     "to": 0.78,
      "edge": [
       0.53,
       0.6,
       0.3
      ],
-     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: less bright and on fewer of the edges: T-B has rust there, not bare metal (before: colour [0.7, 0.63, 0.756], from 0.6, to 0.78)"
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: less bright and on fewer of the edges: T-B has rust there, not bare metal (before: colour [0.7, 0.63, 0.756], from 0.6, to 0.78)",
+     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: colour [0.46, 0.415, 0.495], from 0.68, to 0.86). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
     },
     {
      "note": "rust in patches; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): fewer patches, a duller and darker brown",
      "colour": [
-      0.125,
-      0.06,
-      0.03
+      0.11,
+      0.058,
+      0.034
      ],
      "rough": 0.92,
      "metal": 0.05,
      "perMetre": 26.0,
      "detail": 9.0,
-     "from": 0.5,
-     "to": 0.66,
+     "from": 0.555,
+     "to": 0.7,
      "notOn": "worn",
      "note3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the tin stood cleaner than the picture's, which is blotched with rust on every part; the patches are more now (from 0.555 to 0.7, were 0.58 to 0.72).",
-     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the tin, a little redder (before: colour [0.11, 0.058, 0.034], from 0.555, to 0.7)"
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the tin, a little redder (before: colour [0.11, 0.058, 0.034], from 0.555, to 0.7)",
+     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: colour [0.125, 0.06, 0.03], from 0.5, to 0.66). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
     },
     {
      "note": "specks of rust; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): darker; after the view of the lantern held near beside T-B on Dec 6, 2026 (the built tin stood dotted dark all over, the picture's tin has stains and streaks and few dots): fewer",
@@ -583,15 +589,16 @@
      "metal": 0.05,
      "perMetre": 45.0,
      "detail": 8.0,
-     "from": 0.52,
-     "to": 0.72,
+     "from": 0.62,
+     "to": 0.8,
      "edge": [
       0.51,
       0.58,
       0.22
      ],
      "notOn": "worn",
-     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the edges (before: from 0.62, to 0.8)"
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: on more of the edges (before: from 0.62, to 0.8)",
+     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: from 0.52, to 0.72). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
     },
     {
      "note": "thin streaks of rust that run down the tin; after the same view: the picture's tubes carry rust in runs down their length",
@@ -609,9 +616,10 @@
       1.0,
       0.05
      ],
-     "from": 0.58,
-     "to": 0.72,
-     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: more of them (before: from 0.66, to 0.78)"
+     "from": 0.66,
+     "to": 0.78,
+     "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: more of them (before: from 0.66, to 0.78)",
+     "note148": "Dec 7, 2026, 7:08 AM MT: taken back to what it was before k147 (in between: from 0.58, to 0.72). By the same boxes read by code in the frames of k144 and of k147, the tin of k144 stood nearer T-B: the hood's drum 84, 80, 72 of 255 then and 63, 55, 45 after k147, T-B 92, 91, 88; k147 had darkened it by eye"
     },
     {
      "note": "fine specks of rust; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): the tin's wear read soft, in broad smears, where the picture's is crisp, with specks a millimetre or two across",
@@ -769,9 +777,9 @@
     {
      "note": "dull brown brass where a shape marks its points worn (the lantern's filler cap); after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT). from lies over what the scuff alone can reach, so an unmarked point takes none of it",
      "colour": [
-      0.115,
-      0.08,
-      0.042
+      0.185,
+      0.128,
+      0.068
      ],
      "rough": 0.72,
      "metal": 0.5,
@@ -780,7 +788,8 @@
      "from": 0.35,
      "to": 0.9,
      "by": "worn",
-     "scuff": 0.5
+     "scuff": 0.5,
+     "note148": "Dec 7, 2026, 7:08 AM MT, beside T-B, whose filler cap reads 135, 105, 71 of 255 on its top and 39, 28, 16 on its side (medians read by code in the pair of k147), ours 83, 61, 27 and 20, 12, 4: the dulled layer 1.6 times as light (0.115, 0.08, 0.042 before); the cap alone is marked for it"
     }
    ],
    "dullNote": "After the same view: the filler cap stood a bright clean yellow; the picture's is a dull brass, dark with tarnish between its knurls. The brass is a fifth darker and less smooth and its tarnish covers more. The sheet is the machete's and the sheath's brass too: their small brass parts go duller with it.",
@@ -1726,7 +1735,7 @@
   },
   "tubes": {
    "wide01": 0.07,
-   "deep01": 0.125,
+   "deep01": 0.15,
    "sides": 20,
    "path": [
     [
@@ -1780,7 +1789,8 @@
    "footNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:57 AM MT): the foot of each tube lay so flat on the dome that the dome cut it to a point; the picture's strip runs into the shoulder as broad as it is. The path starts deeper inside the tank and rises more steeply through the dome, so the whole breadth of the tube stands out of the tin where it leaves it.",
    "leanNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the two tubes stood upright, the lantern's outline a box; the picture's tubes stand widest beside the tank, outside its wall, and lean in toward the hood. Each tube's middle line stands 1.06 of the lantern's radius out where it has left the tank and 0.94 under the hood's brim now (0.985 and 0.965 before): a lean of about five degrees.",
    "narrowNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tubes stood broader than the picture's strips and thick toward the eye. MEASURED in the picture against the tank's breadth, a strip's face is about 0.32 of the lantern's radius broad, and its edge is thin. The face is 0.32 of the radius now (0.37 before) and the strip 0.14 thick (0.22 before); the pressed line is shallower with it (0.03 of the radius; 0.045 before), so that the two faces do not meet.",
-   "channelNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:59 AM MT): the tubes still stood broader than the picture's strips (MEASURED in the picture against the tank's breadth: a strip's face about 0.25 of the lantern's radius broad; 0.32 before, 0.25 now) and their faces were smooth, with one faint line; the picture's are pressed channels, a flat floor between two raised rims. groove.flat01: the share of the half breadth over which the pressed floor lies at its whole depth; from there it rises to the rim at wide01."
+   "channelNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:59 AM MT): the tubes still stood broader than the picture's strips (MEASURED in the picture against the tank's breadth: a strip's face about 0.25 of the lantern's radius broad; 0.32 before, 0.25 now) and their faces were smooth, with one faint line; the picture's are pressed channels, a flat floor between two raised rims. groove.flat01: the share of the half breadth over which the pressed floor lies at its whole depth; from there it rises to the rim at wide01.",
+   "note148": "Dec 7, 2026, 7:08 AM MT, beside T-B, whose tubes are about 0.31 of the radius across (read by code; ours twice 0.125): deep01 0.15 (0.125 before)"
   },
   "guard": {
    "wire01": 0.012,
@@ -1860,7 +1870,7 @@
   },
   "hook": {
    "wide01": 0.032,
-   "thick01": 0.032,
+   "thick01": 0.04,
    "path": [
     [
      1.0,
@@ -1893,7 +1903,8 @@
    ],
    "smooth": 5,
    "pathNote": "the wire hook for the belt at the side of the other hand, as T-B shows it: out from the tube's top, down, and back in toward the tube, where its end turns up",
-   "footNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the tubes lean in now, so the hook's root starts inside the tube (1.0 of the radius; 1.1 before), not in the air beside it."
+   "footNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the tubes lean in now, so the hook's root starts inside the tube (1.0 of the radius; 1.1 before), not in the air beside it.",
+   "note148": "Dec 7, 2026, 7:08 AM MT, beside T-B, whose flat wire loop is about 0.08 of the radius broad (read by code; ours twice 0.032): thick01 0.04 (0.032 before)"
   },
   "flame": [
    [
@@ -1901,27 +1912,27 @@
     0.316
    ],
    [
-    0.048,
+    0.0648,
     0.32
    ],
    [
-    0.076,
+    0.1026,
     0.3299
    ],
    [
-    0.072,
+    0.0972,
     0.3391
    ],
    [
-    0.0496,
+    0.067,
     0.3536
    ],
    [
-    0.0256,
+    0.0346,
     0.3655
    ],
    [
-    0.0088,
+    0.0119,
     0.3721
    ],
    [
@@ -2061,7 +2072,7 @@
   "tankNote": "After the view from the lantern's own height beside T-B (Dec 6, 2026): the tank stood as a drum with a nearly flat top; the picture's is a dome on a stepped foot, its wall short, its shoulder rounding in to the burner's collar. Then: after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 12:45 AM MT): the foot stepped out a twentieth of the tank's radius and the wall ran smooth; the picture's foot steps out about an eighth of it (MEASURED in the picture: the wall 0.81 and the foot 0.94 of the tank's radius as the table counts it), and its wall carries a pressed bead low and one under the shoulder.",
   "topKind": "rust",
   "topNote": "After the same view: the cap stood as a flat pale disc; the picture's is a dark dome, blackened by the heat. topKind: the cap's own metal, the dark burnt tin the chimney's neck and holes have.",
-  "wickKind": "tin",
+  "wickKind": "brass",
   "wickKindNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the burner's dome stood as a large bright gold boss under the flame, the brightest thing of the lantern after the flame; the picture's is a small dull pale cone, half hidden by the plate and the guard. wickKind: the swatch the dome wears (brass where the key is absent); wick: the same dome four fifths as wide, its slot's lip and its height as before, so that the flame stands where it stood.",
   "galleryMarked": 1.0,
   "galleryMarkedNote": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:46 PM MT): the soot of the chimney, a band of the lantern's height, lay across the two tubes and the belt's hook at the same height as a black band. galleryMarked: how far the chimney's points are marked for the layers of wear (0 to 1), as the ring's and the guard's are; the soot is drawn in by that mark inside its band, so it lies on the chimney alone, and the rust of the patches, the specks and the creases is held off it.",
@@ -2081,8 +2092,13 @@
     0.57
    ],
    "sootShut01": 1.0,
-   "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: seven skins of soot in the place of three (0.47, 0.52, 0.555 before), so that the veil under the hood reads as smoke on the glass and thins out downward"
-  }
+   "note147": "Dec 7, 2026, 5:44 AM MT, beside T-B: seven skins of soot in the place of three (0.47, 0.52, 0.555 before), so that the veil under the hood reads as smoke on the glass and thins out downward",
+   "note148": "Dec 7, 2026, 7:08 AM MT: left as they are. MEASURED in nine frames from the same place (k137 to k147: no skin of soot, three, seven): the upper glass reads 166, 161, 155 of 255 in all nine, the air beside it 163, 159, 152; T-B's upper glass stands at half its air (78 before 159). More skins change nothing where far air stands behind the glass; named to the look in the report"
+  },
+  "radiusShare01": 0.9,
+  "radiusShareNote148": "Dec 7, 2026, 7:08 AM MT, beside T-B: the body's radius as a share of the config's (tools.py, lantern). T-B is 0.575 as broad across its tubes as it is high from its foot to the cap's top (384 px on 667, read by code); ours was 0.644 (0.1866 m on 0.2898 m, read from the model file). The heights, the ring it hangs by and the flame's place on the axis stay",
+  "flameNote148": "Dec 7, 2026, 7:08 AM MT, beside T-B, whose flame is about 0.19 of the radius broad at its white heart (read by code; ours 0.15): the breadths 1.35 times what they were, the heights as they were, so that the carried light's place does not move. Before: [[0.0, 0.316], [0.048, 0.32], [0.076, 0.3299], [0.072, 0.3391], [0.0496, 0.3536], [0.0256, 0.3655], [0.0088, 0.3721], [0.0, 0.3754]]",
+  "wickKindNote148": "Dec 7, 2026, 7:08 AM MT, beside T-B, whose burner is a small dome lit warm (144, 113, 89 of 255, read by code) where ours in tin stood grey and dark (106, 101, 91 in the frame of k144; 75, 65, 53 in that of k147): brass again, at the smaller size"
  },
  "render": {
   "samples": 48,
