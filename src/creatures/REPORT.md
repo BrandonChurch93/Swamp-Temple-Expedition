@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:44 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:58 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:58 AM MT, Dec 7: the trial with the legs' skin fully under the coat's mask and calmer long hairs seen and measured; the pale ring at the knees is still there (the four have not run on this commit)
+
+- The still ended at 5:57:03 AM MT (the scratch tree at my tip with the look's head `58a0b6d8` merged uncommitted; tick 520 of the hall's run, from the performer's eyes and from the scratch camera set back, film tier). MEASURED on my own cuts, red, green, blue of 255, the trial before it and this one: the band at the right raised knee, lightest tenth 111, 86, 64 to 88, 71, 55, mean 57, 43, 31 to 50, 38, 27; the face's mean 35, 25, 17 to 34, 24, 16; the whole frame 70, 61, 49 to 69, 60, 48.
+- SEEN unmarked (the raised knees cut out and doubled, the two trials side by side; the face's cut; both pairs beside S08): the wedge of skin at the raised knee is darker and narrower but still reads as a pale torn band across the joint, from the eyes and as a thin pale line from the scratch camera set back; the long hairs lie nearer to the limb and are a little less pale, yet still read as single spines; the face is the same. A small gain, kept for now; not yet laid.
+- So the coat's mask was only a part of the cause: with the rim and the mirrored light held off that skin it is still paler than the coat round it. Next I read what tone and what shape the bake gives the skin at a joint, by code, before the next trial.
+- From the scratch camera set back, beside S08, my three largest gaps as before: the stance (straight thick legs, the body low, the hind body a ball of its own under it), the light, and the coat (single pale spines, the pale line at each raised knee).
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 5:44 AM MT, Dec 7: the bare band at the knees measured by code; the trial before it dropped; a new trial under its still (the four have not run on this commit)
 
 - MEASURED by a scratch script that runs the bake's own script and writes no file (the right first leg; the knee turned about its own line; a place of the skin within 0.28 m of the knee counts as covered when a hair passes over it, seen square to the skin): at rest 61.2 % of that skin's area has no hair over it; with the knee opened by 80 and by 120 degrees 64.7 % and 62.9 %, and on the knee's under side 88 % and 100 %. So the legs' skin is seen between the hairs everywhere, and in the reared pose the under side of a raised knee stretches with no hair lying over it. That skin then takes the rim of the hall's light: the pale wedge in my frames.
