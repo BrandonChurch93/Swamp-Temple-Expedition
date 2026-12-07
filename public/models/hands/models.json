@@ -97,7 +97,7 @@
     "idol-stone-mottled-green"
    ],
    "triangles": 15918,
-   "bytes": 766628
+   "bytes": 727484
   }
  ],
  "maps": {
@@ -106,8 +106,8 @@
    "height": "walker-skin.height.png",
    "sizePx": 2048,
    "bytes": {
-    "colour": 3129375,
-    "height": 2120442
+    "colour": 3388470,
+    "height": 2300135
    },
    "wornBy": [
     "hand"
@@ -214,8 +214,8 @@
    "colour": "idol-stone-mottled-green.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 929705,
-    "height": 421704
+    "colour": 921992,
+    "height": 418968
    },
    "wornBy": [
     "idol"
@@ -226,30 +226,6 @@
   }
  },
  "mapsByFile": {
-  "hand-right.rough.glb": {
-   "walker-skin": {
-    "colour": "walker-skin.colour.rough.png",
-    "height": "walker-skin.height.rough.png",
-    "sizePx": 1024,
-    "bytes": {
-     "colour": 1015993,
-     "height": 617739
-    },
-    "of": "hand"
-   }
-  },
-  "hand-left.rough.glb": {
-   "walker-skin": {
-    "colour": "walker-skin.colour.rough.png",
-    "height": "walker-skin.height.rough.png",
-    "sizePx": 1024,
-    "bytes": {
-     "colour": 1015993,
-     "height": 617739
-    },
-    "of": "hand"
-   }
-  },
   "belt-hook.glb": {
    "sheath-leather": {
     "of": "beltHook"
@@ -286,10 +262,34 @@
     "height": "idol-stone-mottled-green.height.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 929705,
-     "height": 421704
+     "colour": 921992,
+     "height": 418968
     },
     "of": "idol"
+   }
+  },
+  "hand-right.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1130624,
+     "height": 670422
+    },
+    "of": "hand"
+   }
+  },
+  "hand-left.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1130624,
+     "height": 670422
+    },
+    "of": "hand"
    }
   }
  }
