@@ -31,9 +31,9 @@
  "swatches": {
   "steel": {
    "colour": [
-    0.11,
-    0.115,
-    0.125
+    0.075,
+    0.078,
+    0.086
    ],
    "metal": 1.0,
    "rough": 0.42,
@@ -41,15 +41,16 @@
     {
      "note": "dark stains in patches, as T-A has them: worn steel shows between (the lead's note n2040, point 1 (iii): the blade was dark and evenly speckled); take 19 (the lead's note n2100, point 2): darker over more of its length, so the stains reach farther and the steel between them is darker",
      "colour": [
-      0.05,
-      0.053,
-      0.06
+      0.028,
+      0.03,
+      0.035
      ],
-     "rough": 0.6,
+     "rough": 0.7,
      "metal": 0.8,
      "perMetre": 11.0,
-     "from": 0.36,
-     "to": 0.52
+     "from": 0.4,
+     "to": 0.5,
+     "note145": "Dec 7, 2026, 5:16 AM MT: darker, rougher and with a harder rim (colour 0.05, 0.053, 0.06, rough 0.6, from 0.36 to 0.52 before), so the blotches read as blotches"
     },
     {
      "note": "paler worn patches in the grey",
@@ -61,8 +62,9 @@
      "rough": 0.4,
      "perMetre": 26.0,
      "detail": 8.0,
-     "from": 0.6,
-     "to": 0.76
+     "from": 0.66,
+     "to": 0.8,
+     "note145": "Dec 7, 2026, 5:16 AM MT: fewer (from 0.6 to 0.76 before): the pale patches made the flat read clean"
     },
     {
      "note": "fine scratches run along the blade",
@@ -105,8 +107,9 @@
      "metal": 0.15,
      "perMetre": 22.0,
      "detail": 9.0,
-     "from": 0.62,
-     "to": 0.72
+     "from": 0.6,
+     "to": 0.72,
+     "note145": "Dec 7, 2026, 5:16 AM MT: a little more rust (from 0.62 before)"
     },
     {
      "note": "specks of rust",
@@ -170,13 +173,14 @@
      "from": 0.66,
      "to": 0.76
     }
-   ]
+   ],
+   "note145": "Dec 7, 2026, 5:16 AM MT: darker (0.11, 0.115, 0.125 before): from his own eyes the blade's flat stood as a pale clean plate, MEASURED 144, 138, 122 of 255 where T-A's flat is 114, 115, 122 with dark blotches down to 34"
   },
   "wood": {
    "colour": [
-    0.02,
-    0.014,
-    0.011
+    0.06,
+    0.04,
+    0.028
    ],
    "metal": 0.0,
    "rough": 0.6,
@@ -184,9 +188,9 @@
     {
      "note": "grain along the grip",
      "colour": [
+      0.016,
       0.011,
-      0.008,
-      0.006
+      0.008
      ],
      "rough": 0.7,
      "perMetre": 520.0,
@@ -195,20 +199,44 @@
       0.05,
       1.0
      ],
-     "from": 0.45,
-     "to": 0.65
+     "from": 0.42,
+     "to": 0.6,
+     "note145": "Dec 7, 2026, 5:16 AM MT: more of it and a harder rim (from 0.45 to 0.65 before), so the dark grain reads on the lighter wood"
+    },
+    {
+     "note": "a second, pale grain along the grip, as weathered wood has it in T-A (Dec 7, 2026, 5:16 AM MT)",
+     "colour": [
+      0.16,
+      0.12,
+      0.085
+     ],
+     "rough": 0.55,
+     "perMetre": 300.0,
+     "stretch": [
+      1.0,
+      0.04,
+      1.0
+     ],
+     "from": 0.56,
+     "to": 0.7
     },
     {
      "note": "where the hand has worn it pale and smooth",
      "colour": [
-      0.2,
-      0.14,
-      0.09
+      0.3,
+      0.25,
+      0.2
      ],
      "rough": 0.38,
-     "perMetre": 24.0,
-     "from": 0.57,
-     "to": 0.66
+     "perMetre": 14.0,
+     "from": 0.5,
+     "to": 0.62,
+     "edge": [
+      0.5,
+      0.6,
+      0.35
+     ],
+     "note145": "Dec 7, 2026, 5:16 AM MT: greyer, in larger patches and gathered on the ridges (colour 0.2, 0.14, 0.09, from 0.57 to 0.66, 24 a metre and no edge before): T-A's grip is worn pale grey toward the blade, MEASURED 148, 133, 124 of 255 there"
     },
     {
      "note": "dirt",
@@ -222,7 +250,8 @@
      "from": 0.6,
      "to": 0.75
     }
-   ]
+   ],
+   "note145": "Dec 7, 2026, 5:16 AM MT: browner and lighter (0.02, 0.014, 0.011 before): beside T-A the grip stood as one plain black, MEASURED 19, 18, 11 of 255 where the picture's wood is 64, 55, 58 at its dark end"
   },
   "leather": {
    "colour": [
