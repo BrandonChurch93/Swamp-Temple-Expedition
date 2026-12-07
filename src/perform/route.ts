@@ -53,12 +53,25 @@ export function lookAt(p: Performer, at: Vec3 | (() => Vec3), share = 1): void {
 
 /** A look about him that would end on a solid of the world nearer than this, in metres over the ground, is a wall from near: he looks where the place lies open. */
 export const OPEN_M = 3;
-/** The step in which the line of such a look is read, in metres over the ground. */
-const OPEN_STEP_M = 0.25;
+/**
+ * The step in which the line of such a look is read, in metres over the ground, and how near a solid a place of
+ * the line counts as in it: more than half the step, so that no solid is thin enough to lie between two places
+ * (the murals' own solid is 0.05 m thick; read every 0.25 m, the line went through the hall's wall and a jamb of
+ * the side room unseen: MEASURED Dec 7, 2026, 2:36 PM MT, ticks 16,320 to 16,520 and 29,160 to 29,220).
+ */
+const OPEN_STEP_M = 0.05;
+const OPEN_WITHIN_M = 0.03;
 /** The turns of a look about him, in degrees to one side of the way he faces: the least, and how much more the stream may draw. */
 const TURN_DEG: [number, number] = [35, 55];
 /** The step in which he tries other turns where the drawn one ends on a wall from near, in degrees. */
 const TURN_STEP_DEG = 10;
+/**
+ * How far to either side of a look's line the place must lie open as well, in degrees: a look is a frame, not a
+ * line. The line of the look of tick 16,375 (the take of 2:35 PM MT, Dec 7, 2026) went past the end of the hall's
+ * right wall by 0.03 m and counted as open; ten degrees to either side of it the wall stood 1.75 m from his eyes,
+ * and the frame was a corner of wall from near (MEASURED 3:55 PM MT).
+ */
+const BESIDE_DEG = 8;
 
 /** How far a line from his eyes sees over the ground, up to `OPEN_M`, before a solid stands in it: turned `yawDeg`, rising `rise` for each metre. */
 export function opensTo(solids: readonly { shape: Shape }[], eye: Vec3, yawDeg: number, rise: number): number {
@@ -67,15 +80,16 @@ export function opensTo(solids: readonly { shape: Shape }[], eye: Vec3, yawDeg: 
   for (let k = 1; k <= steps; k += 1) {
     const d = k * OPEN_STEP_M;
     const q: Vec3 = [eye[0] + fx * d, eye[1] + rise * d, eye[2] + fz * d];
-    if (solids.some((solid) => clearOf(solid.shape, q) <= 0)) return d - OPEN_STEP_M;
+    if (solids.some((solid) => clearOf(solid.shape, q) < OPEN_WITHIN_M)) return d - OPEN_STEP_M;
   }
   return OPEN_M;
 }
 
 /**
  * The turn of a look about him, in degrees from the way he faces (`yawDeg`): the drawn one (`turn`, to the drawn
- * `side`) where its line lies open; else the nearest other turn of that side, then of the other side, whose line
- * lies open; and where none does, the one that sees furthest. It draws nothing: the streams run as before.
+ * `side`) where its line lies open, and the lines `BESIDE_DEG` to either side of it; else the nearest other turn of
+ * that side, then of the other side, that lies open so; and where none does, the one that sees furthest (the
+ * shortest of its three lines). It draws nothing: the streams run as before.
  */
 export function openTurn(solids: readonly { shape: Shape }[], eye: Vec3, yawDeg: number, side: number, turn: number, rise: number): number {
   const [least, more] = TURN_DEG;
@@ -84,7 +98,7 @@ export function openTurn(solids: readonly { shape: Shape }[], eye: Vec3, yawDeg:
   let best = side * turn;
   let most = -1;
   for (const to of [side, -side]) for (const t of turns) {
-    const sees = opensTo(solids, eye, yawDeg + to * t, rise);
+    const sees = Math.min(...[-BESIDE_DEG, 0, BESIDE_DEG].map((by) => opensTo(solids, eye, yawDeg + to * t + by, rise)));
     if (sees >= OPEN_M) return to * t;
     if (sees > most) { most = sees; best = to * t; }
   }

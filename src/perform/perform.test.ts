@@ -219,9 +219,12 @@ describe('a look about him', () => {
   const YAW = 0;
   const TURN = 60;
   const RISE = 0.05;
-  const wall = (side: number): { shape: Shape } => {
+  // `end`: how far ahead of him the wall ends (it then lies from there back, 40 m long); without it the wall lies 20 m to either hand.
+  const wall = (side: number, off = 1, thick = 0.2, end?: number): { shape: Shape } => {
     const [sx, sz] = facing(YAW + side * 90);
-    return { shape: { kind: 'box', centre: [sx, 1.5, sz], size: Math.abs(sx) > 0.5 ? [0.2, 3, 40] : [40, 3, 0.2], turnYDeg: 0 } };
+    const [fx, fz] = facing(YAW);
+    const along = end === undefined ? 0 : end - 20;
+    return { shape: { kind: 'box', centre: [sx * off + fx * along, 1.5, sz * off + fz * along], size: Math.abs(sx) > 0.5 ? [thick, 3, 40] : [40, 3, thick], turnYDeg: 0 } };
   };
 
   it('goes as the stream draws where no solid stands near (a take in the open draws as before)', () => {
@@ -237,6 +240,29 @@ describe('a look about him', () => {
       const turn = openTurn(solids, eye, YAW, side, TURN, RISE);
       expect(opensTo(solids, eye, YAW + turn, RISE)).toBe(OPEN_M);
       expect(Math.sign(turn)).toBe(-side);
+    }
+  });
+
+  it('sees a wall as thin as the murals\' own solid (0.05 m), from straight before it (the looks at ticks 16,320 to 16,520 and 29,160 to 29,220 of the take of 2:35 PM MT, Dec 7, went through a wall and a jamb read every quarter metre)', () => {
+    for (const side of [1, -1]) for (const off of [1.1, 1.13, 1.17, 1.84]) {
+      const solids = [wall(side, off, 0.05)];
+      const sees = opensTo(solids, eye, YAW + side * 90, 0);
+      expect(sees).toBeLessThan(off);
+      expect(sees).toBeGreaterThan(off - 0.2);
+      expect(Math.sign(openTurn(solids, eye, YAW, side, 90, 0))).toBe(-side);
+    }
+  });
+
+  it('does not look past the end of a wall that stands near beside the look\'s line (the look of tick 16,375 of the take of 2:35 PM MT, Dec 7: its line passed the end of the hall\'s wall by 0.03 m); the line alone, a broken copy, is named open', () => {
+    for (const side of [1, -1]) {
+      // The wall's near face 1.5 m to his side, ending 1.4 m ahead of him: the line 45 degrees to that side passes its end by 0.1 m.
+      const solids = [wall(side, 1.5 + 0.4, 0.8, 1.4)];
+      // The broken copy: the look judged by its line alone.
+      expect(opensTo(solids, eye, YAW + side * 45, 0)).toBe(OPEN_M);
+      expect(opensTo(solids, eye, YAW + side * 53, 0)).toBeLessThan(OPEN_M);
+      expect(openTurn(solids, eye, YAW, side, 45, 0)).not.toBe(side * 45);
+      const turn = openTurn(solids, eye, YAW, side, 45, 0);
+      for (const by of [-8, 0, 8]) expect(opensTo(solids, eye, YAW + turn + by, 0)).toBe(OPEN_M);
     }
   });
 
