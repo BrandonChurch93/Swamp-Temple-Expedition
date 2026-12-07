@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
 - Open step: the lead's machine runs commands again since 5:06 PM MT, Dec 6 (cause of the stop UNKNOWN); it is far slower than a builder's: one heavy run at a time, nothing beside it.
-- Open step: batch 55 (`129f7d09`), not merged: hands' mended test (`88d0ee95`) run here: no time-out, 2 of 3, emulator case fails (TypeError); builder asked. Engine's file passes at its builder's (STATED); being split, report 6:55 PM.
+- Open step: batches: 55 skipped; trial `2a143784` (main, batch 74, hands' head, addendum 016's config) under test by the lead since 7:31 PM MT, Dec 6 (Running jobs); merge when both page tests pass here.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -249,6 +249,8 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 6, 2026, 3:34 PM MT, with the status: four working frames from the builders' reports of 2:40 to 3:00 PM MT, opened by the lead first and sent as copies from `out/work/share/s1526/`: the heart beside S12 (take 35), the gate beside S05 (the growth's take 38), the causeway over S04 (take 25), both hands from the walker's eyes at the boardwalk (hand take 52). Working frames; stand-ins are named in the files' names. With them Preview 04, the blockout walk, again.
 - Dec 6, 2026, 5:13 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
 - Dec 6, 2026, 5:54 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
+- Dec 6, 2026, 6:49 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
+- Dec 6, 2026, 7:34 PM MT, with the status that follows the push of the commit with this line (its turn's last message): hands take 60 from the hands' branch head, opened by the lead (no grid; a working frame, the far end grey stand-ins); heart take 35, gate take 38, causeway take 25 and preview 04 unchanged, attached again, not opened this turn.
 
 ## Clock
 
@@ -975,7 +977,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- None.
+- Trial `2a143784` (main, batch 74, hands' head, addendum 016's config) in `/home/user/b55` by `out/work/b74-run.sh`, since 7:31 PM MT, Dec 6: build, hands' page test, core page test, whole test, tsc; state `out/work/b74.state`; due by 11:00 PM MT.
 
 ## Running agents
 
@@ -2546,6 +2548,21 @@ none
 - Dec 6, 2026, 5:54 PM MT: Note to `hands_builder`, 5:55 PM: the lead's result and the error; asked for a MEASURED run of its mended file on `129f7d09` itself, then a test-only mend or the files the batch must take; rule 18's three sentences carried.
 - Dec 6, 2026, 5:54 PM MT: Status of this turn: goes out after the push of this line as the turn's last message; clock ticked 5:54 PM MT; the five files of 3:58 PM attached again; no newer frame opened; `Decision needed:` the superseded working pictures.
 - Dec 6, 2026, 6:16 PM MT: compaction, the three-hundred-and-ninety-third. The check of the approved pictures passed, 26 of 26. Read late, after the 5:56 PM clock commit and the 5:58 PM status: my fault; told to Brandon at this turn's end. Lines capped.
+- Dec 6, 2026, 6:20 PM MT: compaction, the three-hundred-and-ninety-fourth. The check of the approved pictures passed, 26 of 26. Line 393, its push and the start of the hands' run went before this cut's reading, 6:19 PM, lines capped: my fault.
+- Dec 6, 2026, 6:20 PM MT: The lead's run of the hands' file of `ccc0517c` on the trial ended 6:19 PM: EXIT 1, 2 of 3, 120.4 s (MEASURED); the same `null` TypeError, emulator case; the reading ran beside its end; not merged.
+- Dec 6, 2026, 6:43 PM MT: compaction, the three-hundred-and-ninety-fifth. The check of the approved pictures passed, 26 of 26. Its reading was lost; line 394, its push and the third run's start went before it: my fault.
+- Dec 6, 2026, 6:43 PM MT: compaction, the three-hundred-and-ninety-sixth. The check of the approved pictures passed, 26 of 26. Read first at 6:41 PM, after polls of the lost reading and one small check of the machine; nothing else went before.
+- Dec 6, 2026, 6:43 PM MT: Third run of the hands' file (`ccc0517c`) ended 6:37 PM: EXIT 1, 2 of 3, 997 s (MEASURED); a 600 s time-out at 355:3, not the null; reading beside it; load about 10.
+- Dec 6, 2026, 6:47 PM MT: compaction, the three-hundred-and-ninety-seventh. The check of the approved pictures passed, 26 of 26. Read first, at 6:47 PM, in capped parts; nothing went before it.
+- Dec 6, 2026, 6:49 PM MT: Note to `hands_builder`, 6:49 PM: its point 4 applies (the same null with its file here; a 600 s time-out under load); asked for the one fresh page on a lost context, test only. Delivered.
+- Dec 6, 2026, 7:09 PM MT: compaction, the three-hundred-and-ninety-eighth; picture check pass, 26 of 26 hashes equal. My fault: a clock mark, push c22b612d and the 6:52 PM status went out before its reading (read 7:09 PM).
+- Dec 6, 2026, 7:15 PM MT: compaction, the three-hundred-and-ninety-ninth; picture check pass, 26 of 26 hashes equal. Read 7:15 PM, in capped parts. The hands' run of 7:09 to 7:12 PM: before or after the cut UNKNOWN; no paid call, publish or picture.
+- Dec 6, 2026, 7:15 PM MT: Batch 55's trial tree, the hands' newer test file laid over (blob ba310cd0, head ac99320e): its page test 3 of 3, 130.89 s, exit 0, 7:09 to 7:12 PM; no second page needed. MEASURED.
+- Dec 6, 2026, 7:18 PM MT: By git, 7:17 PM: batch 74 (03dd6b55) holds batch 55 whole (0 behind) and the engine's 681548c3, not the hands' ac99320e (2 commits). Engine's code d4155de2 is not in 55: its part-run test file fits 74, not 55. MEASURED.
+- Dec 6, 2026, 7:20 PM MT: compaction, the four-hundredth; picture check pass, 26 of 26 hashes equal. Read 7:20 PM, in capped parts. Two pushes and a helper's note, 7:16 to 7:18 PM: before or after it UNKNOWN; no paid call, publish or picture.
+- Dec 6, 2026, 7:25 PM MT: compaction, the four-hundred-and-first; picture check pass, 26 of 26 hashes equal. Read 7:24 PM, in capped parts. Before it, my fault: the 400th's line and facts read by git; no paid call, publish or picture.
+- Dec 6, 2026, 7:29 PM MT: compaction, the four-hundred-and-second; picture check pass, 26 of 26 hashes equal. Read 7:28 PM, in capped parts. Before it, my fault: the 401st's line and facts read by git; no paid call, publish or picture.
+- Dec 6, 2026, 7:33 PM MT: compaction, the four-hundred-and-third; picture check pass, 26 of 26 hashes equal. Read 7:32 PM, in capped parts. Before it, my fault: a trial tree made and its run started 7:31 PM; no paid call, publish or picture.
 
 ## From planning (Dec 1, 2026)
 
