@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -650,6 +650,91 @@ describe('the sample causeway head: a file for each tier', () => {
       const aside = asked[1] + (asked[3] * wide - asked[1]) / 2;
       expect(has(moved((q) => (Math.abs(q[0] - middle) < asked[3] * wide && inBand(q) && q[2] > tipFront - asked[0] / 2 ? [middle + (q[0] < middle ? -aside : aside), q[1], q[2]] : q)), /wide half way out/), r.file).toBe(true);
     }
+  });
+
+  it("twists the roots of every head into ropes of wood (take 35; S04 has the near left head's roots as a few thick strands twisted round each other, where they hung as smooth pale tape; the lead's note n3044 on roots that read as pale smooth tubes): the record of every tier of the sample head, and every record of an other head that bears roots, upright or fallen, says the data's rootRidges, rootLump and bark; told from a record that is silent on one of them, from one that says other numbers, from a sample head's record without roots, and from data that is no ridge, no share or no bark", () => {
+    const list = (name: string): number[] => data.numbers[name].v as number[];
+    const [ridges, lump, bark] = [list('rootRidges'), data.numbers.rootLump.v as number, list('bark')];
+    const said = (): Record<string, { roots?: RootsSaid }> => JSON.parse(JSON.stringify(Object.fromEntries(TIERS.map((t) => [t, headTable.tiers[t]])))) as Record<string, { roots?: RootsSaid }>;
+    expect(rootSkinFaults(said(), ridges, lump, bark, true)).toEqual([]);
+    // the take's own: a root's ridges turn round it along its length, as the strands of a rope do
+    expect(ridges[3]).toBeGreaterThan(0);
+    type Row = { tiers: Record<string, { roots?: RootsSaid }> };
+    const table = headTable as unknown as { others?: Record<string, Row>; fallen?: Record<string, Row>; fallenBefore?: Record<string, Row> };
+    const others = Object.fromEntries([table.others, table.fallen, table.fallenBefore].flatMap((group) => Object.entries(group ?? {}))
+      .flatMap(([name, row]) => Object.entries(row.tiers).map(([t, r]) => [`${name}, ${t}`, r] as const)));
+    const rooted = Object.fromEntries(Object.entries(others).filter(([, r]) => r.roots !== undefined));
+    expect(Object.keys(rooted).length).toBeGreaterThan(0);
+    expect(Object.keys(rooted).length).toBeLessThan(Object.keys(others).length);
+    expect(rootSkinFaults(rooted, ridges, lump, bark, true)).toEqual([]);
+    expect(rootSkinFaults(others, ridges, lump, bark, false)).toEqual([]);
+    // broken copies of the records
+    let c = said();
+    delete c[TIERS[0]].roots!.ridges;
+    expect(has(rootSkinFaults(c, ridges, lump, bark, true), /are ridged by \[undefined\]/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots!.lump;
+    expect(has(rootSkinFaults(c, ridges, lump, bark, true), /swell and thin along their length by undefined/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots!.bark;
+    expect(has(rootSkinFaults(c, ridges, lump, bark, true), /the bark of its roots is \[undefined\]/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.ridges = ridges.map((v) => v / 2);
+    expect(has(rootSkinFaults(c, ridges, lump, bark, true), /are ridged by/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.lump = lump / 2;
+    expect(has(rootSkinFaults(c, ridges, lump, bark, true), /swell and thin along their length by/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.bark = bark.map((v) => v * 2);
+    expect(has(rootSkinFaults(c, ridges, lump, bark, true), /the bark of its roots is/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots;
+    expect(has(rootSkinFaults(c, ridges, lump, bark, true), /does not say how its roots were laid/)).toBe(true);
+    const told = JSON.parse(JSON.stringify(rooted)) as typeof rooted;
+    told[Object.keys(told)[0]].roots!.ridges = ridges.map((v) => v / 2);
+    expect(has(rootSkinFaults(told, ridges, lump, bark, true), /are ridged by/)).toBe(true);
+    // broken data
+    expect(has(rootSkinFaults(said(), [0, ...ridges.slice(1)], lump, bark, true), /are not four numbers/)).toBe(true);
+    expect(has(rootSkinFaults(said(), ridges, 1, bark, true), /is not a share of its radius/)).toBe(true);
+    expect(has(rootSkinFaults(said(), ridges, lump, bark.slice(0, 4), true), /is not five numbers over 0/)).toBe(true);
+  });
+
+  it("opens the eye of every standing head (take 35; the sheet T-G and S04 have a large open almond, a full ball between heavy lids, deep under the brow, where the near left head's eye read as a shallow slit): the record of every file says the eye as its bake carved it; the sample head and every other standing head say the data's hollow, lids, ball, cut line and inner corner, a fallen head those with the data's fallenCarve laid over them; told from a record that is silent, from ones that say another hollow, other lids, another ball, another line or another corner, and from data whose ball fills its lids, whose hollow has no depth, or that is not the numbers of an eye", () => {
+    const NAMES: Record<keyof EyeSaid, string> = { socketDepthM: 'socketDepthM', lidOuterM: 'lidOuterM', lidInnerM: 'lidInnerM', lidLine: 'lidLine', cornerPit: 'eyeCornerPit' };
+    const eyeOf = (over: Record<string, unknown> = {}): EyeSaid => Object.fromEntries(Object.entries(NAMES).map(([k, name]) => [k, over[name] ?? data.numbers[name].v])) as unknown as EyeSaid;
+    const [standing, lying] = [eyeOf(), eyeOf(data.numbers.fallenCarve.v as Record<string, unknown>)];
+    type Row = { tiers: Record<string, { eye?: EyeSaid }> };
+    const table = headTable as unknown as { others?: Record<string, Row>; fallen?: Record<string, Row>; fallenBefore?: Record<string, Row> };
+    const recordsOf = (...groups: (Record<string, Row> | undefined)[]): Record<string, { eye?: EyeSaid }> => Object.fromEntries(groups.flatMap((group) => Object.entries(group ?? {}))
+      .flatMap(([name, row]) => Object.entries(row.tiers).map(([t, r]) => [`${name}, ${t}`, r] as const)));
+    const said = (): Record<string, { eye?: EyeSaid }> => JSON.parse(JSON.stringify(Object.fromEntries(TIERS.map((t) => [t, headTable.tiers[t]])))) as Record<string, { eye?: EyeSaid }>;
+    expect(eyeFaults(said(), standing)).toEqual([]);
+    const [upright, fallen] = [recordsOf(table.others), recordsOf(table.fallen, table.fallenBefore)];
+    expect(Object.keys(upright).length).toBeGreaterThan(0);
+    expect(Object.keys(fallen).length).toBeGreaterThan(0);
+    expect(eyeFaults(upright, standing)).toEqual([]);
+    expect(eyeFaults(fallen, lying)).toEqual([]);
+    // the take's own: a line is cut round the standing heads' lids, and the ball stands over half as tall as its lids: an open eye, no slit
+    expect(standing.lidLine[0]).toBeGreaterThan(0);
+    expect(standing.lidInnerM[1]).toBeGreaterThan(standing.lidOuterM[1] / 2);
+    // a fallen head's eye is its own: a standing head's numbers are told on it
+    expect(has(eyeFaults(fallen, standing), /its eye's hollow is/)).toBe(true);
+    // broken copies of the records
+    const broken = (change: (eye: EyeSaid) => void, drop = false): string[] => {
+      const c = said();
+      if (drop) delete c[TIERS[0]].eye; else change(c[TIERS[0]].eye!);
+      return eyeFaults(c, standing);
+    };
+    expect(has(broken(() => undefined, true), /does not say how its eye was carved/)).toBe(true);
+    expect(has(broken((e) => { e.socketDepthM /= 2; }), /its eye's hollow is/)).toBe(true);
+    expect(has(broken((e) => { e.lidOuterM = e.lidOuterM.map((v) => v / 2); }), /its lids are/)).toBe(true);
+    expect(has(broken((e) => { e.lidInnerM = e.lidInnerM.map((v) => v / 2); }), /its ball is/)).toBe(true);
+    expect(has(broken((e) => { e.lidLine = [0, e.lidLine[1]]; }), /the cut line round its lids is/)).toBe(true);
+    expect(has(broken((e) => { e.cornerPit = e.cornerPit.map((v) => v / 2); }), /its eye's inner corner is/)).toBe(true);
+    // broken data
+    expect(has(eyeFaults(said(), { ...standing, lidInnerM: standing.lidOuterM }), /is not smaller than its lids/)).toBe(true);
+    expect(has(eyeFaults(said(), { ...standing, socketDepthM: 0 }), /is not over 0/)).toBe(true);
+    expect(has(eyeFaults(said(), { ...standing, lidLine: standing.lidLine.slice(0, 1) }), /is not two numbers each/)).toBe(true);
   });
 
   it("leaves the sample head's eyes, nose and mouth free of every root save those the data lays across the face on purpose (take 24; the lead's word on run v75): the record of every tier says which lines lie over each of the three, and each comes from rootsNotHeldOff; told from a record that is silent, from one silent on one height, and from one with a root of the list roots over an eye", () => {

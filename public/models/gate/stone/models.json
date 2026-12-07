@@ -2042,9 +2042,9 @@
     "hanging-root-curtain",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 151586,
-   "bytes": 7156152,
-   "sha256": "d4516a7c262d6fb4661aaf66a2f068e000480ff35e1694fd348aa28acf28b9cf"
+   "triangles": 143192,
+   "bytes": 6773708,
+   "sha256": "563235fb9459fb0736f2154324b30b1886638fd830ea10014b8aca5c13560af6"
   },
   {
    "part": "gate.round-stone-door",
@@ -2083,9 +2083,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 11990,
-   "bytes": 512468,
-   "sha256": "2e12533ec35e695584a189dd4c8cbc8dbd53c84cebf9dbe199b0cd6d867d9e71"
+   "triangles": 14780,
+   "bytes": 618584,
+   "sha256": "aca32f9b960afab7888c5f3e44f72955e63e6121cef49e98dfceb57c9ca1bddc"
   },
   {
    "part": "gate.temple-front-base-tier-right",
@@ -2093,9 +2093,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 16991,
-   "bytes": 750356,
-   "sha256": "6d11a51f5e50b3e02235b69da725ecd67ccf57187f2c1aa835b9207c29a725ad"
+   "triangles": 19708,
+   "bytes": 854800,
+   "sha256": "02a361462dcd95f023f4ae1578d77dbcfb700466ccdeee2da3dc778b79f4f43c"
   },
   {
    "part": "gate.temple-front-second-tier-left",
@@ -2103,9 +2103,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 10576,
-   "bytes": 453024,
-   "sha256": "a2f7808795b1d98b10ec704597a242ab7fe17220b20aa87f039133cb78cde087"
+   "triangles": 13336,
+   "bytes": 556220,
+   "sha256": "ba441135b04d4e34fa521dd99f163231607210d8348567fd8f46de06a37378f1"
   },
   {
    "part": "gate.temple-front-second-tier-right",
@@ -2113,9 +2113,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 9390,
-   "bytes": 395284,
-   "sha256": "482e139a391bcf800bb30653cd7fa79628c05b17c2e6f4d7472f13d55bb303b9"
+   "triangles": 11891,
+   "bytes": 488524,
+   "sha256": "bbe7d8f5643c15d818f677d2fe01cec84f5ed23b45fb387117b3b1bcf2361720"
   },
   {
    "part": "gate.temple-front-third-tier-left",
@@ -2123,9 +2123,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 3242,
-   "bytes": 163228,
-   "sha256": "fd0057765f09e2e05bc4aeeb3f8b8eaca8edef88de755029b990c1fdb40147e7"
+   "triangles": 3510,
+   "bytes": 174360,
+   "sha256": "e7c42bda1943b6df097253e2069866c53af2d7bfcf26dad6f8a94c2a16d82ec5"
   },
   {
    "part": "gate.temple-front-third-tier-right",
@@ -2133,9 +2133,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 3186,
-   "bytes": 159532,
-   "sha256": "6acbadc5434480c45a48287f0c682b2b601622081f1011f0a95eb82d0e4b4995"
+   "triangles": 3378,
+   "bytes": 167408,
+   "sha256": "c46423a993e53999e5ae24559ffcf5df3ca3460cbb7ca84a8fca374327a0b996"
   },
   {
    "part": "gate.top-blocks-left",
@@ -2143,9 +2143,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 2892,
-   "bytes": 148220,
-   "sha256": "3c6eeb1ad46cfeab1730f43380774c56c9d071e6c75ab02845acc885bd990c83"
+   "triangles": 3076,
+   "bytes": 155824,
+   "sha256": "8380c9431a98ac8e8f09cfd72e8d09a52dd900c901d6f25bdcd4524df7d29c38"
   },
   {
    "part": "gate.top-blocks-right",
@@ -2153,9 +2153,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 2780,
-   "bytes": 143520,
-   "sha256": "ea7fa69aff949f44bd92bb0c835ed27f9a689dde7ef45ef09e1ef9d9017a77f9"
+   "triangles": 2970,
+   "bytes": 151488,
+   "sha256": "b087d69e55cb38d4e9ace575722c700298092097375f682f129b2fd80f1e79d7"
   },
   {
    "part": "gate.trunk-in-the-fog-left-of-the-front",
@@ -2183,14 +2183,14 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 2120,
-   "bytes": 106976,
-   "sha256": "45e04ec61a81cecd2c359f7fb334f687e0434eee7f245d6ab27ff8c84eeb5241"
+   "triangles": 2258,
+   "bytes": 112620,
+   "sha256": "37a598f9d57ddcfeabb585a3328e4ac1724abc1d40a9e1b5876ee9e843ebcd0a"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 322999,
+ "triangles": 326345,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2239,13 +2239,13 @@
     "Leafy vines and hanging roots over the door"
    ],
    "min": [
-    -5.5302,
+    -5.406,
     -0.0403,
-    -2.6798
+    -2.8272
    ],
    "max": [
-    5.4758,
-    5.6885,
+    5.4698,
+    5.6772,
     2.6866
    ]
   },
@@ -2442,11 +2442,11 @@
   ],
   "wallGrowth": {
    "walls": 9,
-   "roots": 21,
-   "pads": 396,
-   "longestM": 4.36,
-   "runOn": 6,
-   "forks": 26,
+   "roots": 19,
+   "pads": 186,
+   "longestM": 3.68,
+   "runOn": 3,
+   "forks": 20,
    "stout": 22,
    "stoutTwigs": 292,
    "stoutLongestM": 7.49,
