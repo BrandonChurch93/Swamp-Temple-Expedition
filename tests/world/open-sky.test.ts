@@ -440,7 +440,7 @@ describe('a room that stands open to the sky', () => {
     expect(text).toContain('float over = dot(ray, normalize(cross(along, split.xyz))) * halfSize.y / ahead;');
     expect(text).toContain('float so = (over + gap.z * sin(6.283185307179586 * over / gap.w)) / second.x;');
     expect(text).toContain('float go = clamp((second.y * 0.5 - abs(fract(so + 0.5) - 0.5) * second.x) / gap.y + 0.5, 0.0, 1.0);');
-    expect(text).toContain('uSoftM, uSplit[k], uGap[k]) * secondShare(p, uFrom[k], uAlong[k], uHalf[k], uSplit[k], uGap[k], uSecond[k]);');
+    expect(text).toContain('uSoftM, uSplit[k], uGap[k]) * secondShare(p, uFrom[k], uAlong[k], uHalf[k], uSplit[k], uGap[k], uSecond[k]) * airShare(distance(p, uCamPos), p.y - uMist.w, uAirEye[k], uAirRise[k]);');
     const air = new InsideAir({ look, seed: config.seed, shafts: mine, floors: floorsOf(layout), noise: new THREE.Data3DTexture(new Uint8Array(1), 1, 1, 1), openings, steps: marchStepsOf(look.fog) });
     const camera = new THREE.PerspectiveCamera();
     const ctx = { camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 4, height: 2 } as unknown as SampleContext;

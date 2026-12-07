@@ -107,6 +107,30 @@ export function spreadMeanOf(b: Beam, startM: number, endM: number): number {
 const ease = (t: number): number => t * t * (3 - 2 * t);
 
 /**
+ * Where a shaft's glow in the mist stands before the eyes (`airNearM`, `airFarM` of its row of
+ * `inside.shaftSplitByFire`): none of it nearer than the first length of the way from the eyes, the whole of it from
+ * the second on; 0 and 0 where the row names none (the whole everywhere). Beside S12, whose shafts stand in the air
+ * behind the tree and lie over nothing near. The light on the surfaces is not changed.
+ */
+export function airEyeOf(b: Beam): [number, number] {
+  const s = b.split;
+  return s && s.airNearM !== undefined && s.airFarM !== undefined ? [s.airNearM, s.airFarM] : [0, 0];
+}
+/** And how it thins toward the floor (`airLowM`, `airHighM`, `airLow01`): the two heights over the room's floor and the share left at the lower one and under it; 0, 0 and 1 where the row names none. */
+export function airRiseOf(b: Beam): [number, number, number] {
+  const s = b.split;
+  return s && s.airLowM !== undefined && s.airHighM !== undefined && s.airLow01 !== undefined ? [s.airLowM, s.airHighM, s.airLow01] : [0, 0, 1];
+}
+/** What is left of a beam's glow at a place of the air `wayM` from the eyes and `upM` over the room's floor (the pass's own line, airShare). */
+export function airShareAt(b: Beam, wayM: number, upM: number): number {
+  const [near, far] = airEyeOf(b);
+  const [low, high, low01] = airRiseOf(b);
+  const eye = far > near ? ease(Math.min(1, Math.max(0, (wayM - near) / (far - near)))) : 1;
+  const rise = high > low ? low01 + (1 - low01) * ease(Math.min(1, Math.max(0, (upM - low) / (high - low)))) : 1;
+  return eye * rise;
+}
+
+/**
  * How much of a shaft's light stands at a point of the air, 0 to 1. Through an opening: nothing before the face
  * the light leaves by; beyond it, the ray from the light's place to the point meets the face inside the opening
  * (the whole light), outside it (none), or within `softM` of its edge (eased between): the cut of `cutOf` in
@@ -347,6 +371,8 @@ uniform vec4 uGap[${Math.max(shafts, 1)}];
 uniform vec2 uSecond[${Math.max(shafts, 1)}];
 uniform float uHaze[${Math.max(shafts, 1)}];
 uniform vec2 uSpread[${Math.max(shafts, 1)}];
+uniform vec2 uAirEye[${Math.max(shafts, 1)}];
+uniform vec3 uAirRise[${Math.max(shafts, 1)}];
 uniform vec3 uLight[${Math.max(shafts, 1)}];
 uniform vec4 uSunk;
 uniform vec3 uMurk;
@@ -355,6 +381,15 @@ out vec4 outColor;
 const int STEPS = ${steps};
 const int SHAFTS = ${shafts};
 ${BEAM_SHARE}
+// A beam's glow may stand off the way just before the eyes and thin toward the floor (airShareAt): eye is the two
+// lengths of the way from the eyes, rise the two heights over the floor and the share left low down.
+float airShare(float wayM, float upM, vec2 eye, vec3 rise) {
+  float e = 1.0;
+  if (eye.y > eye.x) { float t = clamp((wayM - eye.x) / (eye.y - eye.x), 0.0, 1.0); e = t * t * (3.0 - 2.0 * t); }
+  float r = 1.0;
+  if (rise.y > rise.x) { float t = clamp((upM - rise.x) / (rise.y - rise.x), 0.0, 1.0); r = rise.z + (1.0 - rise.z) * t * t * (3.0 - 2.0 * t); }
+  return e * r;
+}
 // A beam's glow thins as its light spreads below its opening (spreadOf): the way to the opening and the power.
 float spreadShare(vec3 p, vec3 from, vec2 spread) {
   if (spread.y <= 0.0) return 1.0;
@@ -398,9 +433,9 @@ void main() {
     float n = texture(tNoise, p * uNoiseScale + uDrift * uTime).r;
     float dens = (uMist.x + uMist.y * exp(-max(p.y - uMist.w, 0.0) / uMist.z)) * (uNoise.x + uNoise.y * n);
     vec3 S = uAmbient;
-    for (int k = 0; k < SHAFTS; k++) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, uSplit[k], uGap[k]) * secondShare(p, uFrom[k], uAlong[k], uHalf[k], uSplit[k], uGap[k], uSecond[k]);
+    for (int k = 0; k < SHAFTS; k++) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, uSplit[k], uGap[k]) * secondShare(p, uFrom[k], uAlong[k], uHalf[k], uSplit[k], uGap[k], uSecond[k]) * airShare(distance(p, uCamPos), p.y - uMist.w, uAirEye[k], uAirRise[k]);
     // The haze between the rays: the whole light that came in by the opening, at the row's share (hazeOf).
-    for (int k = 0; k < SHAFTS; k++) if (uHaze[k] > 0.0) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * (uHaze[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, vec4(0.0), uGap[k]));
+    for (int k = 0; k < SHAFTS; k++) if (uHaze[k] > 0.0) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * (uHaze[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, vec4(0.0), uGap[k])) * airShare(distance(p, uCamPos), p.y - uMist.w, uAirEye[k], uAirRise[k]);
     if (uSunk.z > 0.5 && p.y < uSunk.x) {
       // The eye is under a room's water and so is this place: not mist but murk, as thick as the length of sight
       // in a room's water (water.roomSightM: the same length by which an eye over it sees its bed) makes it, drifting as the mist drifts. It is lit from above: by the daylight the room
@@ -605,7 +640,7 @@ export class InsideAir {
       uSideA: { value: list((b) => vec(b.face ? b.face.sideA : none), vec(none)) }, uSideB: { value: list((b) => vec(b.face ? b.face.sideB : none), vec(none)) },
       uHalf: { value: list((b) => new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : b.throughM), new THREE.Vector2(-1, -1)) },
       uCone: { value: list((b) => new THREE.Vector2(b.cone[0], b.cone[1]), new THREE.Vector2(0, 1)) },
-      uSplit: { value: list((b) => splitOf(b), new THREE.Vector4(0, 0, 0, 0)) }, uGap: { value: list((b) => gapOf(b), new THREE.Vector4(0, 1, 0, 1)) }, uSecond: { value: list((b) => secondOf(b), new THREE.Vector2(0, 1)) }, uHaze: { value: list((b) => hazeOf(b), 0) }, uSpread: { value: list((b) => new THREE.Vector2(...spreadOf(b)), new THREE.Vector2(1, 0)) },
+      uSplit: { value: list((b) => splitOf(b), new THREE.Vector4(0, 0, 0, 0)) }, uGap: { value: list((b) => gapOf(b), new THREE.Vector4(0, 1, 0, 1)) }, uSecond: { value: list((b) => secondOf(b), new THREE.Vector2(0, 1)) }, uHaze: { value: list((b) => hazeOf(b), 0) }, uSpread: { value: list((b) => new THREE.Vector2(...spreadOf(b)), new THREE.Vector2(1, 0)) }, uAirEye: { value: list((b) => new THREE.Vector2(...airEyeOf(b)), new THREE.Vector2(0, 0)) }, uAirRise: { value: list((b) => new THREE.Vector3(...airRiseOf(b)), new THREE.Vector3(0, 0, 1)) },
       // Air that sent a shaft's light to all sides alike would give a share of one in the whole sphere. Mist does not:
       // its drops send most of the light on along its way and to the sides near it, so a beam seen across the room
       // stands bright against the haze beside it. `inside.shaftMistTimes` is that gain, for the shafts alone; the
