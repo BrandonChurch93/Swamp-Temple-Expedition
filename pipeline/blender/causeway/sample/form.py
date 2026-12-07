@@ -335,6 +335,8 @@ def build(data, size, vox, upto=None, seed=0):
     off -= st[1] * sstep((zs - zst) / e + 0.5)
     seam = N("bandSeam")
     off -= seam[1] * sstep(1.0 - np.abs(zs - N("bandTopZ") * H) / (seam[0] / 2.0))
+    for at, wide, deep in (N("crownCuts") if "crownCuts" in N.n else ()):  # bands cut round the whole head, as the fallen heads of the unit's approved picture bear across band and crown: each where in the head's height (a share), how wide and how deep in metres; data without the name, or with an empty list, has none
+        off -= deep * sstep(1.0 - np.abs(zs - at * H) / (wide / 2.0))
     y0 = D / 2 - N("backDepthAtWidest") * D  # the block's own axis, set so the back stands on the box's back
     nF, nB = N("cornerPowerFront"), N("cornerPowerBack")
 

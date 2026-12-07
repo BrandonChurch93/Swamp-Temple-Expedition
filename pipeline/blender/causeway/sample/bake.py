@@ -543,8 +543,8 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         proud = proud * proud * (3.0 - 2.0 * proud)
         tone = base + gain * proud * (1.0 - broken * np.clip(patch, 0.0, 1.0))
         said["pointsProud"] = int((proud > 0.5).sum())
-    if not lies and "paleSpots" in N.n and not N.j.get("stone") and not N.j.get("plinth"):
-        # a standing head: a scatter of small pale spots, as the white lichen on the faces of the approved picture. Space is cut into cells in the head's own metres (so every tier
+    if (not lies or N.j.get("lyingSpots")) and "paleSpots" in N.n and not N.j.get("stone") and not N.j.get("plinth"):
+        # a standing head, and a fallen head whose data says so (lyingSpots, written by variants.py with that head's own numbers): a scatter of small pale spots, as the white lichen on the faces of the approved picture. Space is cut into cells in the head's own metres (so every tier
         # has the same spots in the same places); a cell holds one spot at most, a ball somewhere in it, and the skin is pale where it cuts the ball, the edge broken by the fine noise.
         ps = N("paleSpots")  # a cell's size in metres, the share of cells that hold a spot, a spot's least and greatest radius in metres, the tone of a spot's middle, the share of the radius over which its edge fades, how far the fine noise moves the edge (a share of the radius), on which share of the skin spots stand at all (where the slow noise of the moss is lowest, so that they gather in places bare of moss; 1: everywhere), and over which share of that noise's spread the edge of such a place fades
         cell, share, r0, r1, spot_tone, fade, ragged, skin_share, place_fade = (float(v) for v in ps)
