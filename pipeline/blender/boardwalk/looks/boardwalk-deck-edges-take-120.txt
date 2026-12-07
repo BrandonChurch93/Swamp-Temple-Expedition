@@ -15,14 +15,33 @@ WHAT (build.py, shapes.json)
   top's masks as before; its points read the masks' noise where they now lie.
 - deck() reads deck.wornEdge and gives each board its own place in the noise from a stream of its own (the solid's
   name with ":wornEdge"), so that no other draw of the deck changes. Without the key every file comes out as
-  before (STATED from the code; not yet shown by a run).
-- deck.wornEdge: deepM 0.0 to 0.025, perM 2.4. A board is 0.2 to 0.3 m wide, a gap 0.006 to 0.035 m; a board's
+  before (MEASURED by the third run, below).
+- deck.wornEdge: deepM 0.0 to 0.025, perM 2.4 (first run), then deepM 0.0 to 0.05 (second run). THE KEY IS OUT of
+  shapes.json since Dec 6, 2026, 9:01 PM MT (clock); see SEEN. A board is 0.2 to 0.3 m wide, a gap 0.006 to 0.035 m; a board's
   long edge has 12 cuts along it (deck.topCuts), so the edge wanders in 12 straight pieces.
 - It holds for every deck this script makes: the boardwalk's, and the landing's two (STATED from the script and
   its table: "Landing platform of the dock", "Boardwalk, first run from the platform").
 
-RUN
-Not yet. The JSON of shapes.json is not yet read by code.
+RUN (Dec 6, 2026, MT, each time read from the run's own first and last line; exit 0 each time: MEASURED)
+- First run, deepM 0.0 to 0.025: 8:42:07 to 8:42:32 PM. Besides the files that always differ from the laid ones
+  (the canopy's, the crossing's six trunks, the cut curtain's, three tables), five came out other than they lay:
+  boardwalk-bend-1.glb (10,024 triangles, 559,760 B), boardwalk-bend-2.glb (6,660; 357,008),
+  boardwalk-last-run-to-the-break.glb (10,588; 561,852), landing-boardwalk-first-run-from-the-platform.glb
+  (12,360; 662,768), landing-landing-platform-of-the-dock.glb (7,276; 386,724). Triangles as before.
+- Second run, deepM 0.0 to 0.05: 8:51:50 to 8:52:15 PM. The same five files.
+- Third run, WITHOUT the key: 9:01:45 to 9:02:08 PM. The five deck files come out the same, byte for byte, as they
+  lie on agent/scenes-near-logrun at b34ff3a9 (the run's own list says SAME for each). So without the key every
+  file comes out as before: MEASURED.
 
-LAID, SEEN
-Not yet.
+LAID
+Each of the two runs was laid on my tree as a trial only (the five files, `npm run parts` 0), never committed, and
+taken back: the tree is at b34ff3a9 again, unchanged. Nothing of take 120 lies anywhere.
+
+SEEN (unmarked; each view's frame before beside the new one, and the new one beside its approved picture:
+boardwalk.look beside LOOK, landing.test beside the landing's picture)
+- First run: no change that my eye could find in either view at the frame's size.
+- Second run: in boardwalk.look the gaps between the boards read wider, darker and wandering; in landing.test
+  slightly more uneven. Beside the two pictures it is not nearer: both have narrow, straight seams between their
+  boards. What makes the pictures' boards read worn is their colour, their wet, their moss and their litter (the
+  look's rows; my asks a and f), not the line of their long edges (STATED, my eye).
+- So the key is out and the code stays, idle without it. Not to be run a third time.
