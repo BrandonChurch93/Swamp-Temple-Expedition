@@ -12,35 +12,64 @@
 //   engine's alone and are not read here (tests/core/hand-rest.test.ts holds that no other folder names them).
 // - The hand with the light is lifted by the lantern's own hang under a hand (./places.ts, heldPose), so that the
 //   lantern's middle, not the fist over it, lies that far under the eyes: the flame stands in the view.
-// - The hand with the blade is tilted up until the blade's tip stands at the height of his eyes (./places.ts,
-//   bladeEnds), so that the blade rises into the view and does not point away from it.
+// - The hand with the blade is held nearer: in the middle of a reach, half way between where a reach starts
+//   (engine.desktopHandNearM) and where it ends (engine.desktopHandFarM). The blade is aimed from the fist at the
+//   place straight ahead of his eyes at the far end of a reach, so that it rises up and inward across the view,
+//   and it is rolled about its own length until its flat faces his eyes, the back of the hand toward him: the
+//   deputy's note n3058 of Dec 7, 2026, 7:48 AM MT, found the blade "a thin sliver behind the right fist", and
+//   by the measure it stood 22.6 degrees off his line of sight with its flat turned 10.6 degrees toward him.
 // What the table has in a hand is in that hand; what rides, rides where the state has it; a thing that waits or
 // lies stays where it is in the world, and so do the words. The blade's swing and the light held up are measures
 // of the walk and not of a drawing: this slot carries none, as the standing slot carries none (./standing.ts).
 // Pure: the slot it is given is not changed, and the same arguments give the same slot. No key of the config is
 // added for it. Which still or view draws it is the engine's and the lead's to say; the state is never moved by it.
-import type { Pose, World } from '../walk/contract.ts';
-import { quatOfYaw } from '../walk/geometry.ts';
-import { handHeld, lookOf, turnOf, type HandRestKeys } from '../capture/hand-rest.ts';
+import type { Pose, Quat, Vec3, World } from '../walk/contract.ts';
+import { quatOfYaw, turnedBy } from '../walk/geometry.ts';
+import { handHeld, lookOf, type HandRestKeys } from '../capture/hand-rest.ts';
 import { HAND_NAMES } from './numbers.ts';
 import { bladeEnds, heldPose, kindOf } from './places.ts';
 import { handsHolding, type HandsSlot } from './slot.ts';
 
 /** The keys of `engine` that the held-up hands are placed by, as paths from the top of the config (./config-paths.ts names the same). */
-export const HELD_UP_PATHS = ['engine.desktopHandSideM', 'engine.desktopHandDownM', 'engine.desktopHandFarM'] as const;
+export const HELD_UP_PATHS = ['engine.desktopHandSideM', 'engine.desktopHandDownM', 'engine.desktopHandFarM', 'engine.desktopHandNearM'] as const;
 
 const copy = (pose: Pose | null): Pose | null => (pose ? { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] } : null);
 
-/** The numbers of those keys as the engine's sum of a reach takes them, the hand half as far under the eyes, and how far out it is held; a key the config lacks is named in words. */
-function keysOf(world: World): { reach: HandRestKeys; outM: number } {
+const minus = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const along = (a: Vec3, d: Vec3, m: number): Vec3 => [a[0] + d[0] * m, a[1] + d[1] * m, a[2] + d[2] * m];
+const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const lengthOf = (a: Vec3): number => Math.hypot(a[0], a[1], a[2]);
+
+/** The turn that carries a thing's own right, up and back (x, y, z) onto three given directions, each of length one and square to the others, right-handed. */
+function turnOfAxes(x: Vec3, y: Vec3, z: Vec3): Quat {
+  const trace = x[0] + y[1] + z[2];
+  if (trace > 0) {
+    const s = Math.sqrt(trace + 1) * 2;
+    return [(y[2] - z[1]) / s, (z[0] - x[2]) / s, (x[1] - y[0]) / s, s / 4];
+  }
+  if (x[0] > y[1] && x[0] > z[2]) {
+    const s = Math.sqrt(1 + x[0] - y[1] - z[2]) * 2;
+    return [s / 4, (y[0] + x[1]) / s, (z[0] + x[2]) / s, (y[2] - z[1]) / s];
+  }
+  if (y[1] > z[2]) {
+    const s = Math.sqrt(1 + y[1] - x[0] - z[2]) * 2;
+    return [(y[0] + x[1]) / s, s / 4, (z[1] + y[2]) / s, (z[0] - x[2]) / s];
+  }
+  const s = Math.sqrt(1 + z[2] - x[0] - y[1]) * 2;
+  return [(z[0] + x[2]) / s, (z[1] + y[2]) / s, s / 4, (x[1] - y[0]) / s];
+}
+
+/** The numbers of those keys as the engine's sum of a reach takes them, the hand half as far under the eyes, how far out a hand is held and how far the hand with the blade (the middle of a reach); a key the config lacks is named in words. */
+function keysOf(world: World): { reach: HandRestKeys; outM: number; midM: number } {
   const engine = world.sources.config.engine as unknown as Record<string, unknown>;
   const read = (path: (typeof HELD_UP_PATHS)[number]): number => {
     const v = engine?.[path.slice(path.indexOf('.') + 1)];
     if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`The config has no number \`${path}\`: the hands held up into the walker's view have no place without it.`);
     return v;
   };
-  const [side, down, far] = HELD_UP_PATHS.map(read);
-  return { reach: { desktopHandSideM: side, desktopHandDownM: down / 2, desktopHandNearM: far }, outM: far };
+  const [side, down, far, near] = HELD_UP_PATHS.map(read);
+  return { reach: { desktopHandSideM: side, desktopHandDownM: down / 2, desktopHandNearM: far }, outM: far, midM: (near + far) / 2 };
 }
 
 /** The slot of the same walker with both hands held up into his own view, the table as the given slot has it. */
@@ -60,11 +89,29 @@ export function heldUpSlot(world: World, slot: HandsSlot): HandsSlot {
       // The lantern hangs under the hand: the hand goes up by that hang.
       pose.p[1] += pose.p[1] - heldPose(world, tool, [pose]).p[1];
     } else if (kind === 'blade') {
-      // The blade runs out ahead of the hand: tilted up until its tip is as high as the eyes, or straight up where it is too short for that.
-      const tip = bladeEnds(world, pose).tip;
-      const long = Math.hypot(tip[0] - pose.p[0], tip[1] - pose.p[1], tip[2] - pose.p[2]);
-      const tiltDeg = long > 0 ? (Math.asin(Math.min(1, Math.max(0, (head.p[1] - pose.p[1]) / long))) * 180) / Math.PI : 0;
-      pose.q = turnOf(look.yawDeg, tiltDeg);
+      // The fist with the blade is held in the middle of a reach, and the blade is aimed from it at the place straight
+      // ahead of his eyes at the far end of a reach: up and inward across his view.
+      const near = handHeld(held[0], head.p, look.yawDeg, keys.reach, { yawDeg: 0, pitchDeg: look.pitchDeg, reachM: keys.midM });
+      pose.p = near.p;
+      const aim = along(head.p, turnedBy([0, 0, -1], head.q), keys.outM);
+      const way = minus(aim, pose.p);
+      const far = lengthOf(way);
+      if (far > 0) {
+        const d: Vec3 = [way[0] / far, way[1] / far, way[2] / far];
+        // Rolled about its length until its flat faces his eyes, as seen from the blade's middle; the back of the
+        // hand (the hand's own outer side) is the face toward him.
+        const ends = bladeEnds(world, pose);
+        const middle = along(pose.p, d, (lengthOf(minus(ends.from, pose.p)) + lengthOf(minus(ends.tip, pose.p))) / 2);
+        const toEyes = minus(head.p, middle);
+        const flat = along(toEyes, d, -dot(toEyes, d));
+        const broad = lengthOf(flat);
+        if (broad > 0) {
+          const outer = dot(minus(pose.p, head.p), turnedBy([1, 0, 0], head.q)) < 0 ? -1 : 1;
+          const x: Vec3 = [(flat[0] / broad) * outer, (flat[1] / broad) * outer, (flat[2] / broad) * outer];
+          const z: Vec3 = [-d[0], -d[1], -d[2]];
+          pose.q = turnOfAxes(x, cross(z, x), z);
+        }
+      }
     }
   }
   const things: HandsSlot['things'] = {};
