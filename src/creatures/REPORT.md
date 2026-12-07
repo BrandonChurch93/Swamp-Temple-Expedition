@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:24 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:33 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:33 AM MT, Dec 7: slip 218; the trial at the knees did not cover the bare band (the four have not run on this commit)
+
+- SLIP 218. After a cut of my memory, about 5:24 AM MT, Dec 7, I went on before the reread: one line in my state file and one poll of the running still. Nothing else was done before the reread; it was then done whole, beside the still (text reads alone). One breach of my own rule beside it: at 5:29 AM a read of the still's status file ran while the still ran.
+- SEEN, unmarked, in my scratch still of the trial (a hair no longer than 0.7 of the way to the joint ahead), beside the still before it: the raised knee looks the same. The band of bare skin on the outer side of the bend is still there, and the long pale-tipped hairs still stand off the legs as spines. So the cause I named in the entry before this one was wrong, or only a small part: the bare band is skin at the bend that carries no hair, not hair running past it. The face is unchanged by the trial (the thicker tusks and the combed lobes of the trial before it stay).
+- Next: read by code which part of a leg carries no hair at the bend, and cover it; then the long pale hairs (lower tips, nearer to the limb, shorter), toward the fine short hair of S08.
+- A third note from `/root/lead_deputy` (numbered n3050, stamped 5:29 AM MT) is saved as data. Its lines on my frames: from behind the legs read as straight tapered cones where S08's bend sharply at the knee, thigh up and shin down, with thin feet; the hind body hangs as a separate ball; eyes and fangs are not seen; at the landing the alligator cannot be found beside S01. They agree with my own first gap (the stance). The legs' pose moves the performer's whole take, so it stays in scratch until the lead or Brandon says so in their own words.
+- The commit before this one merged `main` at `9c95ea21` (the tools' batches 79 to 82). The four have not run on a head that holds it; the last head green by my four is `fa981a99`.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 5:24 AM MT, Dec 7: the pale ring at the raised knees traced to its cause; its trial is under a still (the four have not run on this commit)
 
 - SEEN in a closer cut of my scratch still (unmarked): what I called a thin pale ring round each raised knee is a band of bare leg skin on the outer side of the bend, under a crown of spines that stand off the knee. The cause, read in the bake's script: a leg's hair leans toward the foot and is 0.16 to 0.22 m long (STATED from the table's numbers), so the hairs that stand just before a joint run straight on past the bend. The feelers, which are built bent at their joints, carry the same spines for the same reason.
