@@ -4,7 +4,7 @@
 // Nothing here reads a clock: the time of a frame is handed in.
 import * as THREE from 'three';
 import { gatherSample, gatherShare, keptFrames, type Sample } from './sampler.ts';
-import { MOVED_MOST, type Ball } from './moved.ts';
+import { BOXES_MOST, BOX_FURTHER, MOVED_MOST, type Ball, type Box } from './moved.ts';
 import { seenThroughOrder, solidOrder } from './draw-order.ts';
 
 /**
@@ -92,7 +92,7 @@ export interface DrawableScene {
    * where the scene cannot tell; a scene without the member cannot tell. The eyes are not among them: the frame
    * renderer sees by itself whether they moved. It is asked once a frame (`gather` of a draw reads it).
    */
-  takeMoved?(): readonly Ball[] | null;
+  takeMoved?(): readonly (Ball | Box)[] | null;
 }
 
 /** The grade's numbers. They move to config/look.json when the quality team creates it (look). */
@@ -218,6 +218,9 @@ const CALM_GLSL = /* glsl */ `
 uniform vec3 uEyes;
 uniform int uMovedCount;
 uniform vec4 uMoved[${MOVED_MOST}];
+uniform int uBoxCount;
+uniform vec3 uBoxLow[${BOXES_MOST}];
+uniform vec3 uBoxHigh[${BOXES_MOST}];
 // Whether nothing that moved lies on the way from the eyes to a point of the world, the point itself counted.
 bool calm(vec3 point) {
   vec3 way = point - uEyes;
@@ -227,6 +230,16 @@ bool calm(vec3 point) {
     vec3 to = uMoved[k].xyz - uEyes;
     vec3 off = to - way * clamp(dot(to, way) / whole, 0.0, 1.0);
     if (dot(off, off) < uMoved[k].w * uMoved[k].w) return false;
+  }
+  // A box (a sheet of water that moved, ./moved.ts): whether the way, a little further than the point, goes through it.
+  vec3 along = vec3(abs(way.x) < 1e-9 ? 1e-9 : way.x, abs(way.y) < 1e-9 ? 1e-9 : way.y, abs(way.z) < 1e-9 ? 1e-9 : way.z);
+  for (int k = 0; k < ${BOXES_MOST}; k++) {
+    if (k >= uBoxCount) break;
+    vec3 a = (uBoxLow[k] - uEyes) / along;
+    vec3 b = (uBoxHigh[k] - uEyes) / along;
+    vec3 first = min(a, b);
+    vec3 last = max(a, b);
+    if (max(max(first.x, first.y), max(first.z, 0.0)) <= min(min(last.x, last.y), min(last.z, ${(1 + BOX_FURTHER).toFixed(6)}))) return false;
   }
   return true;
 }
@@ -556,11 +569,11 @@ export class FrameRenderer {
     this.gatherMaterial = passMaterial(GATHER_FRAG, {
       tNow: { value: null }, tBefore: { value: null }, tDepth: { value: null }, uBackToWorld: { value: new THREE.Matrix4() },
       uWorldToBefore: { value: new THREE.Matrix4() }, uSize: { value: new THREE.Vector2(1, 1) }, uShare: { value: 1 }, uHas: { value: 0 },
-      uRest: { value: 0 }, tKept: { value: null }, uKept: { value: 0 }, uEyes: { value: new THREE.Vector3() }, uMovedCount: { value: 0 }, uMoved: { value: Array.from({ length: MOVED_MOST }, () => new THREE.Vector4()) },
+      uRest: { value: 0 }, tKept: { value: null }, uKept: { value: 0 }, uEyes: { value: new THREE.Vector3() }, uMovedCount: { value: 0 }, uMoved: { value: Array.from({ length: MOVED_MOST }, () => new THREE.Vector4()) }, uBoxCount: { value: 0 }, uBoxLow: { value: Array.from({ length: BOXES_MOST }, () => new THREE.Vector3()) }, uBoxHigh: { value: Array.from({ length: BOXES_MOST }, () => new THREE.Vector3()) },
     });
     // The pass that keeps a frame whole asks the rule of rest with the gathering's own numbers: the same uniforms.
     const g = this.gatherMaterial.uniforms;
-    this.keepMaterial = passMaterial(KEEP_FRAG, { tNow: g.tNow, tDepth: g.tDepth, uBackToWorld: g.uBackToWorld, uSize: g.uSize, uEyes: g.uEyes, uMovedCount: g.uMovedCount, uMoved: g.uMoved });
+    this.keepMaterial = passMaterial(KEEP_FRAG, { tNow: g.tNow, tDepth: g.tDepth, uBackToWorld: g.uBackToWorld, uSize: g.uSize, uEyes: g.uEyes, uMovedCount: g.uMovedCount, uMoved: g.uMoved, uBoxCount: g.uBoxCount, uBoxLow: g.uBoxLow, uBoxHigh: g.uBoxHigh });
     this.copyAtMaterial = passMaterial(COPY_AT_FRAG, { tColor: { value: null }, uCorner: { value: new THREE.Vector2(0, 0) } });
     // Over what is under it: the colour goes in multiplied by the cover, and what is under keeps the rest.
     this.layMaterial = passMaterial(LAY_FRAG, { tColor: { value: null }, tCover: { value: null } });
@@ -719,7 +732,7 @@ export class FrameRenderer {
    * `moved` is what the scene says moved by itself since the frame before (`takeMoved`), null where it cannot tell.
    * `round` is how many frames at rest are kept whole, the round the frame's place in the pixel goes (none: 0).
    */
-  private gatherInto(now: THREE.WebGLRenderTarget, depth: THREE.DepthTexture, camera: THREE.PerspectiveCamera, share: number, moved: readonly Ball[] | null, round: number): THREE.WebGLRenderTarget {
+  private gatherInto(now: THREE.WebGLRenderTarget, depth: THREE.DepthTexture, camera: THREE.PerspectiveCamera, share: number, moved: readonly (Ball | Box)[] | null, round: number): THREE.WebGLRenderTarget {
     const { width, height } = this;
     if (!this.gathered) {
       // Read between its pixels where the head has turned: these two alone are read by a place, not by a pixel.
@@ -736,12 +749,19 @@ export class FrameRenderer {
     (u.uWorldToBefore.value as THREE.Matrix4).copy(g.worldToBefore);
     g.worldToBefore.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     // At rest: the eyes look as they looked the frame before, to the last bit, and the scene has told what moved,
-    // in no more balls than the pass takes.
-    const rest = g.has && moved !== null && moved.length <= MOVED_MOST && g.worldToBefore.equals(u.uWorldToBefore.value as THREE.Matrix4);
+    // in no more balls and boxes than the pass takes.
+    const balls = (moved ?? []).filter((m): m is Ball => m.length === 4);
+    const boxes = (moved ?? []).filter((m): m is Box => m.length === 6);
+    const rest = g.has && moved !== null && balls.length <= MOVED_MOST && boxes.length <= BOXES_MOST && g.worldToBefore.equals(u.uWorldToBefore.value as THREE.Matrix4);
     u.uRest.value = rest ? 1 : 0;
     (u.uEyes.value as THREE.Vector3).setFromMatrixPosition(camera.matrixWorld);
-    u.uMovedCount.value = rest ? moved.length : 0;
-    if (rest) moved.forEach((ball, k) => (u.uMoved.value as THREE.Vector4[])[k].set(ball[0], ball[1], ball[2], ball[3]));
+    u.uMovedCount.value = rest ? balls.length : 0;
+    u.uBoxCount.value = rest ? boxes.length : 0;
+    if (rest) balls.forEach((ball, k) => (u.uMoved.value as THREE.Vector4[])[k].set(ball[0], ball[1], ball[2], ball[3]));
+    if (rest) boxes.forEach((box, k) => {
+      (u.uBoxLow.value as THREE.Vector3[])[k].set(box[0], box[1], box[2]);
+      (u.uBoxHigh.value as THREE.Vector3[])[k].set(box[3], box[4], box[5]);
+    });
     g.rest = rest ? g.rest + 1 : 0;
     (u.uBackToWorld.value as THREE.Matrix4).copy(g.worldToBefore).invert();
     u.uSize.value.set(width, height);

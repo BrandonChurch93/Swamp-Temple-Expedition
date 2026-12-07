@@ -372,4 +372,22 @@ describe('the drawer of stand-ins and the marks on the water, as the gathering o
     expect(told(world, 7)).toEqual([[0, 0, 1, 2]]);
     expect(told(world, 8)).toEqual([]);
   });
+
+  it('a sheet of water that rises is told as boxes, from its face down as deep as it is: where it lay and where it lies', () => {
+    const world = new StandInWorld(numbers);
+    const rising = (y: number): WorldPicture => {
+      const base = picture(0);
+      const sheet: StandIn = { is: 'standin', part: 'small.rising', unit, standIn: true, shape: { kind: 'water', outline: [[-4, -6], [4, -6], [4, 6], [-4, 6]], depthM: 2 }, pose: { p: [10, y, -20], q: NO_TURN } };
+      return { ...base, things: [...base.things, sheet] };
+    };
+    world.show(rising(0));
+    expect(world.takeMoved()).toBeNull();
+    world.show(rising(0));
+    expect(world.takeMoved()).toEqual([]);
+    world.show(rising(0.25));
+    expect(world.takeMoved()).toEqual([[6, -2, -26, 14, 0, -14], [6, -1.75, -26, 14, 0.25, -14]]);
+    // Gone from the list: the box where it lay.
+    world.show(picture(0));
+    expect(world.takeMoved()).toEqual([[6, -1.75, -26, 14, 0.25, -14]]);
+  });
 });

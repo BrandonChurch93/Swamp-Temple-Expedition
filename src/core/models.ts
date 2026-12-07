@@ -22,7 +22,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clone as cloneWithSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { Moved, ballOfShape, ballRound, reachOfSkin, type Ball, type Stood } from './moved.ts';
+import { Moved, ballOfShape, ballRound, reachOfSkin, type Ball, type Box, type Stood } from './moved.ts';
 import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
 import { rank, unrank } from './draw-order.ts';
 import { PUBLIC_DIR } from './public-dir.ts';
@@ -311,7 +311,7 @@ export class ModelsDrawer {
   }
 
   /** What moved by itself since this was asked last (the frame renderer's `takeMoved`). */
-  takeMoved(): Ball[] {
+  takeMoved(): (Ball | Box)[] {
     return this.moved.take();
   }
 

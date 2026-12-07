@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { standInsOf, type BuiltModel, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
-import { Moved, ballHolds, ballOfShape, isBall, type Ball, type Stood } from './moved.ts';
+import { Moved, ballHolds, ballOfShape, boxOfShape, isBall, type Ball, type Box, type Stood } from './moved.ts';
 import { countWhite } from './count-white.ts';
 import type { LookHook } from './look-hook.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
@@ -475,9 +475,12 @@ export class StandInWorld implements DrawableScene {
       kept.thing = thing;
       StandInWorld.place(kept.mesh, thing.pose);
       const mesh = kept.mesh;
+      // A sheet of water that moves (water that rises) is told as a box, from its face down as deep as it is: a
+      // ball round a wide flat sheet holds the room over it too, and often the eyes.
+      const deep = thing.shape.kind === 'water' ? thing.shape.depthM : null;
       kept.stood = this.moved.tell(kept.stood, [...thing.pose.p, ...thing.pose.q], shapeKey, () => {
         mesh.updateMatrixWorld();
-        const ball = ballOfShape(mesh);
+        const ball = deep === null ? ballOfShape(mesh) : boxOfShape(mesh, deep);
         if (ball === null) this.untold = true;
         return ball ?? [0, 0, 0, 0];
       });
@@ -531,10 +534,11 @@ export class StandInWorld implements DrawableScene {
   /**
    * What moved by itself since this was asked last (the frame renderer's `takeMoved`): the stand-ins and the
    * built models that are not where they stood, that came or that went, and the marks on the water where the
-   * look said what it draws for them. Null where something changed that no ball tells. What a look moves by the
+   * look said what it draws for them: balls, and boxes for sheets of water. Null where something changed that
+   * neither tells. What a look moves by the
    * clock in its own passes (the water's waves, the air) is not among them.
    */
-  takeMoved(): readonly Ball[] | null {
+  takeMoved(): readonly (Ball | Box)[] | null {
     const own = this.moved.take();
     const built = this.models?.takeMoved() ?? [];
     const marks = this.marksTold;
