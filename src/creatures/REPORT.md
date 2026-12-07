@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:08 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:19 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:19 PM MT, Dec 6: the fore body's underside, two trials not kept; what reads as made there (the four have not run on this commit)
+
+- Worst first beside S08 after the eighteenth take, by my own eye in my scratch stills of the hall's run at tick 520, film tier, from the walker's eyes and from the scratch camera set back: the fore body reads as a wide brown mass with a straight lower edge where S08 has a round fore body over a round hind body.
+- Two trials on the bake tree, each beside the eighteenth take, unmarked (SEEN; nothing committed, the table put back): t44a, the fore body's underside deeper (`body.carapace.bottomTall01` 0.3 for 0.18; `spider.glb` 9,734,236 bytes, lowest point -0.006 m): hardly a change in either view. t44b, the fore body rounder along its length (`body.carapace.round` 2.0 for 2.6; 9,525,976 bytes, lowest point -0.006 m): hardly a change either. So the straight edge is not the fore body's own outline.
+- What I see in the still from his eyes, close: at the lower corners of that mass stand bare dark shapes with straight edges and no hair, between the fore body and the hind legs. STATED, not yet MEASURED by code: these are parts of the skin that carry no hair (the legs' first ring at the hip, or the hips' caps). That is what reads as made there, and it is a drawing alone.
+- Next (STATED): find by code which part those shapes are, give them hair or draw them in, one trial at a time; a kept trial is laid here only when MEASURED as a drawing alone on both trees. The legs' straight V and the low body are the pose, which waits for the lead's word.
+- This entry is text alone and does not move the performer's whole take.
 ## 5:08 PM MT, Dec 6: my four green alone on the tip with the spider's eighteenth take (`5baca265`) (the four have not run on this commit)
 
 - Green by my four #21, run alone on `5baca2656d6feade7a77a61b983039bf21863622`, 4:42:45 to 5:08:15 PM MT (MEASURED; logs kept aside):
