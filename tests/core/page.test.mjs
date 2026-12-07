@@ -10,9 +10,21 @@
 //
 // No test here waits on wall time: each waits on what the page itself reports (its ready state, its count
 // of shown frames, its notice). The one timeout below only decides when a page that never answers is given up.
+//
+// The file is cut into parts, each named below where it begins, so that one part can be run alone:
+//   PAGE_PART=world.ships npx vitest run tests/core/page.test.mjs
+// runs the tests of that part and no other; several parts are given with commas between them, and `world` alone is
+// every part whose name begins with `world.`. With no part named the whole file runs, as before, and every test has
+// the name it had. A word that names no part stops the file and lists the parts.
+// Why parts of one file and not files: in a whole run the runner lays files side by side on the machine's
+// processors, and two of these parts side by side are two browsers, each with the whole world drawn by the
+// processor alone (MEASURED Dec 5, 2026: under a whole run's load the browser of this one file ended, 58 reds).
+// As one file its parts run one after the other in a whole run, and alone each is run by its name.
+// A part run alone builds the two sites only where what they are built of has changed since they were built
+// (`builtOf` below says what that is); the whole file builds both anew, always.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -44,6 +56,23 @@ const TEST_MS = 2 * PAGE_WAIT_MS;
 const ASK_EVERY_MS = 50;
 /** How many times a test is run at most: once, and once more where its browser ended under it. */
 const TWO_RUNS = 2;
+/** The sites the file builds before its tests: each is given a test's time. */
+const SITES = 2;
+
+/** The parts the file is cut into, by name, as each begins: `part` below fills it. */
+const PARTS = [];
+/** The parts asked for in `PAGE_PART`; none is the whole file. */
+const ASKED = (process.env.PAGE_PART ?? '').split(',').map((word) => word.trim()).filter(Boolean);
+/** Whether a part runs: every part where none is asked for; else the part asked for by its name or by the word before its dot. */
+const runs = (name) => ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`));
+/**
+ * A part of the file: a group of tests under the name it had, registered only where the part runs.
+ * Two parts may carry the same group's name; the tests of both then stand under that one name.
+ */
+const part = (name, group, tests) => {
+  if (!PARTS.includes(name)) PARTS.push(name);
+  if (runs(name)) describe(group, tests);
+};
 
 /**
  * A test with the file's timeout, run once more where the browser ended under it.
@@ -55,8 +84,14 @@ const TWO_RUNS = 2;
  * the file alone was green, 69 of 69. So a test under which the browser ended, or a page of it crashed, is run
  * once more in a browser started anew, and the run's own text names it. A test that fails with its browser and
  * its pages alive fails as before: nothing is tried twice for an answer of the page.
+ *
+ * `pages` is how many pages of the site as it ships the test opens one after the other, where that is more than
+ * one: each such page draws the whole world for the first time, and the test is given a test's time for each.
+ * MEASURED Dec 6, 2026 on the trial merge 129f7d09, the file alone: such a page took 28 s on the engine builder's
+ * machine (4 processors) and over 243 s on the lead's in a slow hour, where a test of three pages ran into the
+ * limit of one.
  */
-const test = (name, run) =>
+const test = (name, run, pages = 1) =>
   it(
     name,
     async () => {
@@ -73,7 +108,7 @@ const test = (name, run) =>
         await run();
       }
     },
-    TWO_RUNS * TEST_MS,
+    pages * TWO_RUNS * TEST_MS,
   );
 
 /** Waits until the page itself says so: `ask` runs in the page and answers true. */
@@ -216,14 +251,41 @@ async function frameHash(page, index) {
 
 const TAKE = { preset: START_PRESET, seed: 1936, inputs: [] };
 
+/** Where the two built sites say what they were built of. */
+const BUILT = rootPath('out', 'work', 'test-page', 'built.json');
+/**
+ * What the two sites are built of, as one word: every file of the project that git knows or would take up (so
+ * nothing under a folder git ignores: not `out/`, not `node_modules/`, whose packages `package-lock.json` names),
+ * each by its path, its size and the time it was last written. A file changed, added or gone gives another word.
+ */
+function builtOf() {
+  const listed = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+  const hash = createHash('sha256');
+  for (const file of listed.toString('utf8').split('\0').filter(Boolean).sort()) {
+    const is = statSync(join(ROOT, file), { throwIfNoEntry: false });
+    hash.update(`${file}\0${is ? `${is.size} ${is.mtimeMs}` : 'gone'}\n`);
+  }
+  return hash.digest('hex');
+}
+
 beforeAll(async () => {
-  const vite = rootPath('node_modules', 'vite', 'bin', 'vite.js');
-  execFileSync(process.execPath, [vite, 'build', '--outDir', dirs.shipped, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
-  execFileSync(process.execPath, [vite, 'build', '--config', rootPath('tests', 'core', 'light-page', 'vite.config.ts'), '--outDir', dirs.light, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
+  // The whole file builds both sites anew. A part run alone takes the two that stand where they were built of
+  // just what the project holds now, and says so; where they were not, or do not stand, it builds them.
+  const of = builtOf();
+  const stands = ASKED.length > 0 && existsSync(BUILT) && Object.values(dirs).every((dir) => existsSync(join(dir, 'index.html'))) && JSON.parse(readFileSync(BUILT, 'utf8')).of === of;
+  if (stands) console.log(`tests/core/page.test.mjs, part ${ASKED.join(', ')}: the two sites under out/work/test-page are used as they stand; nothing they were built of has changed.`);
+  else {
+    // The word is taken away before the build and written after it: a build that ends halfway leaves none.
+    rmSync(BUILT, { force: true });
+    const vite = rootPath('node_modules', 'vite', 'bin', 'vite.js');
+    execFileSync(process.execPath, [vite, 'build', '--outDir', dirs.shipped, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync(process.execPath, [vite, 'build', '--config', rootPath('tests', 'core', 'light-page', 'vite.config.ts'), '--outDir', dirs.light, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
+    writeFileSync(BUILT, JSON.stringify({ of }));
+  }
   servers.shipped = await serveDist({ dir: dirs.shipped });
   servers.light = await serveDist({ dir: dirs.light });
   launched = await launchBrowser();
-}, TEST_MS);
+}, SITES * TEST_MS);
 
 // A page is closed when its test ends: each holds a process of its own and a drawing context, and a file of
 // many tests that kept them all to its end took the machine's memory (MEASURED Dec 3: 180 processes, 7.8 of 7.9 GB).
@@ -238,7 +300,7 @@ afterAll(async () => {
   await servers.light?.close();
 }, TEST_MS);
 
-describe('the page in capture mode', () => {
+part('capture', 'the page in capture mode', () => {
   test('answers with every call of the frame interface, and says what stands in', async () => {
     const { page, said } = await capturePage();
     const got = await page.evaluate(() => ({ keys: Object.keys(window.showcase), info: window.showcase.info(), film: window.showcase.film(), filmState: window.showcase.filmState(0), events: window.showcase.events() }));
@@ -421,7 +483,7 @@ async function fillsItsWindow(page, size, { held = false } = {}) {
   return { first, second, next };
 }
 
-describe('the page in a window', () => {
+part('window', 'the page in a window', () => {
   for (const size of [{ width: 1356, height: 848 }, { width: 800, height: 600 }]) {
     test(`fills a window of ${size.width}x${size.height} in live mode, at the size it is shown, and again after a resize`, async () => {
       const { page, said } = await openAt({ mode: 'live', tier: 'rough', stats: '1', scene: 'testscene' }, undefined, size, 'light');
@@ -753,7 +815,7 @@ const WALK_TAKE = {
   ],
 };
 
-describe('the world on the page', () => {
+part('world.state', 'the world on the page', () => {
   test('state() after a refused drawing: from the tick at which the contract refuses a folder\'s list, state() gives the walk\'s state as at any other tick and beside it the fault (the refusal\'s words, its tick, the part\'s name); a still asked there is refused as before', async () => {
     const { FAULT_WORD, FAULT_PART } = await import('./small-world/small-world.ts');
     const FROM = 5;
@@ -1641,7 +1703,9 @@ describe('the world on the page', () => {
     expect(one.state.tick).toBe(30);
     expect(one.state.walker.head.p).toEqual(none.state.walker.head.p);
   });
+});
 
+part('world.autopilot', 'the world on the page', () => {
   // The four tests that follow were one test until Dec 4, 2026: nine pages of the site as it ships, opened one after
   // the other, 276 s and 292 s of its 364 s in two whole runs alone and over them in batch 24's. Each part is a test of
   // its own now, with the expectations it had; the limit of a test is what it was.
@@ -1748,7 +1812,7 @@ describe('the world on the page', () => {
       expect(got.state.walker.rig.yawDeg).not.toBe(ended.headingDeg);
       await done(other.page);
     }
-  });
+  }, 3);
 
   test('autopilot plays a take that is packed with gzip: told by its bytes, under its own name and under a plain one, unpacked by the browser, and the same take inside, by its id and its end', async () => {
     const { ticks, tickHz, plainText, packedBytes, playedId } = await turnTakeOnTheSite();
@@ -1764,7 +1828,7 @@ describe('the world on the page', () => {
       expect({ ...packed, autopilot: null }, file).toEqual({ ...plain, autopilot: null });
     }
     expect(packedBytes.length).toBeLessThan(Buffer.byteLength(plainText));
-  });
+  }, 3);
 
   test('autopilot with a file of the site that cannot be played, a packed file cut short or a file that holds no take: the page says the fault and plays nothing', async () => {
     const { ticks, tickHz } = await turnTakeOnTheSite();
@@ -1778,8 +1842,10 @@ describe('the world on the page', () => {
     const none = await empty.page.evaluate(async () => (await window.showcase.ready).world.autopilot);
     expect(none.loaded).toBe(false);
     expect(none.fault).toMatch(/is not played: its take names no count of frames and holds no input/);
-  });
+  }, 2);
+});
 
+part('world.look', 'the world on the page', () => {
   test('a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part', async () => {
     // A part by its row in the register, and the view the look draws it at: both read, none written here.
     const register = JSON.parse(readFileSync(rootPath('parts', 'PARTS.json'), 'utf8'));
@@ -1829,7 +1895,7 @@ describe('the world on the page', () => {
     expect(other.record.part).toMatchObject({ id: part, inList: false });
     expect(other.record.part.why).toMatch(/heavy test scene/);
     expect(other.record.part.ownPixels).toBeUndefined();
-  });
+  }, 4);
 
   test('a look of a part is of that part: with the part and the mark of a look in the address the still\'s camera is turned to the part\'s middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole', async () => {
     const view = Object.keys(CONFIG.views)[0];
@@ -1909,7 +1975,9 @@ describe('the world on the page', () => {
     expect(wide.record.drawnFrom).toEqual(eyes);
     for (const got of [bare, whole, look, none, wide]) expect(got.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
+});
 
+part('world.models', 'the world on the page', () => {
   test('a built model is drawn: its .glb is loaded with its colour and normal maps and stands under the light groups, the same picture on every load', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
@@ -2590,7 +2658,9 @@ describe('the world on the page', () => {
     }, { view, other });
     expect(refused).toMatch(/answers in capture mode only/);
   });
+});
 
+part('world.ships', 'the world on the page', () => {
   test('on the site as it ships, every view of the config that names a state is drawn in it, from its camera or, beside no picture, from a walker\'s eyes; the views the look sample is judged by are not blind: no one part fills most of their frame', async () => {
     // What "most of a frame" is here: a camera that stands behind one stand-in sees that part and little else.
     const MOST_OF_A_FRAME = 0.5;
@@ -2763,8 +2833,10 @@ describe('the world on the page', () => {
     }
     console.log(`The parts of ${sample} before the camera of ${view} as the list stands: ${before.filter(kinds['a stand-in']).length} stand-in, ${before.filter(kinds.built).length} built; a look held of ${held.map((h) => h.kind).join(' and of ')}.`);
     expect(bare.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
-  });
+  }, 5);
+});
 
+part('world.hook', 'the world on the page', () => {
   test('the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer\'s group, draws the sample and its own views, dresses a model and grades the frame', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
@@ -3212,7 +3284,7 @@ describe('the world on the page', () => {
 const EMULATOR = `${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
 ;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`;
 
-describe('the page in the headset emulator', () => {
+part('emulator', 'the page in the headset emulator', () => {
   test('an emulator run: a session is entered, and the head, a hand, a squeeze and the sticks become the inputs of a tick', async () => {
     const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }, EMULATOR, SIZE, 'light');
     const state = () => page.evaluate(() => window.showcase.state());
@@ -3634,7 +3706,7 @@ describe('the page in the headset emulator', () => {
       expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
       await done(page);
     }
-  });
+  }, 2);
 
   test('an emulator run: where a look draws the sample of the flat view it draws each eye of a session too, through its own passes and the last pass with its grade: an eye shows the look\'s sky and the stand-ins in the flat view\'s colours', async () => {
     const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
@@ -3872,7 +3944,7 @@ function refuseOneCall() {
   };
 }
 
-describe('a call the graphics side refused', () => {
+part('faults', 'a call the graphics side refused', () => {
   test('is thrown by the frame in capture, as before', async () => {
     const { page } = await openAt({ mode: 'capture', tier: 'rough' }, refuseOneCall);
     await page.evaluate(async (size) => {
@@ -3906,7 +3978,7 @@ describe('a call the graphics side refused', () => {
   });
 });
 
-describe('a graphics context that is taken from the page for a while', () => {
+part('faults', 'a graphics context that is taken from the page for a while', () => {
   test('holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one', async () => {
     const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, { width: 2 * SIZE.width, height: 2 * SIZE.height }, 'light');
     await holdFrames(page);
@@ -4010,7 +4082,7 @@ describe('a graphics context that is taken from the page for a while', () => {
   });
 });
 
-describe('the page where it cannot draw', () => {
+part('faults', 'the page where it cannot draw', () => {
   test('says so loudly in a browser with no WebGL2, and its ready fails instead of hanging', async () => {
     const { page } = await openAt({ mode: 'capture' }, () => {
       const real = HTMLCanvasElement.prototype.getContext;
@@ -4027,3 +4099,6 @@ describe('the page where it cannot draw', () => {
     expect(notice).toMatch(/WebGL2/);
   });
 });
+
+// A word of `PAGE_PART` that names no part stops the file here, where every part has said its name.
+for (const word of ASKED) if (!PARTS.some((name) => name === word || name.startsWith(`${word}.`))) throw new Error(`tests/core/page.test.mjs has no part "${word}". Its parts: ${PARTS.join(', ')}.`);
