@@ -4,6 +4,12 @@ Written Dec 7, 2026, 6:17 AM MT (clock read 06:16:24), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19 and 5:29 AM MT, Dec 7) were read again after each cut of my memory. From 4:58 AM my mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (see ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 6:58 AM MT, Dec 7 (clock read 06:57:35)
+
+- The three written takes ran, 6:55:54 to 6:57:19 AM MT, each exit 0 at the first go (MEASURED, the run's status and logs), and lie in my tree as trials, uncommitted: the logs' take 16 (20 stakes a log, dark by their masks; the coil at the log), the broken wood's take 17 (240 triangles, 29,976 bytes), the moss on the bark (points raised 7,452 / 4,420 / 5,738 / 7,126 on the four near trunks; the mean red of the skin above 0.5 m from 0.058 / 0.067 / 0.057 / 0.074 to 0.124 / 0.116 / 0.123 / 0.138; each file's length as before). Moved, by git's status: the four trunks, the six files of the logs, the broken wood's file, the log run's table, its parts' list and `parts/PARTS.json`; nothing else.
+- On that tree: `npm run parts` 0; the small run 31 files, 183 tests, all passed; `npx tsc --noEmit -p .` 0; `tests/tools/gate.test.mjs` 16 passed.
+- Now: the frames of `logrun.test` and `boardwalk.look`; each of the three is kept alone only if plainly nearer its picture. UNKNOWN until then.
+
 ## Added 6:55 AM MT, Dec 7 (clock read 06:55:04)
 
 - `a2769ad837bc23c7c75d5e54e7258e6fb2e0e301` (take 130 of the boardwalk's bark, take 15 of the log run's logs, `main` at `6e33856e`) is GREEN by its four, alone, 6:09:11 to 6:54:38 AM MT (MEASURED, the run's status and logs): `npm run build` 0; `npm test` 0 (247 files of 247; 2,646 tests passed, 1 expected fail, 2 skipped; 2,660.88 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`). `tests/core/page.test.mjs` passed inside it (ask r). The line `FOR THE BATCH:` below names it now.
