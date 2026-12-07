@@ -431,6 +431,9 @@ def build():
             core = cut
         for c_lo, c_hi in core:
             l2 = [c_lo[a] + ST['backM'] for a in range(3)]; h2 = [c_hi[a] - ST['backM'] for a in range(3)]
+            if 'clearM' in ST['behind']:   # the gate's stone, take 47: on the solid's thin way the core stands at least clearM behind the furthest-back face a stone of its kind may have (a stone under a cap stands back by its own number and the cap's), so that the core's flat face never stands before the stones; an absent key: as before
+                t_ = ov.get('thin', min(range(3), key=lambda a: hi[a] - lo[a])); pr_ = min(K.get('proudM', ST['proudM'])[0], 0.0) - (K['cap']['backM'] if K.get('cap') else 0.0); far_ = max(ST['backM'], ST['behind']['clearM'] - pr_)
+                l2[t_] = c_lo[t_] + far_; h2[t_] = c_hi[t_] - far_
             if K.get('brokenTop'): h2[1] -= K['brokenTop']['deepM'] + K['brokenTop']['keepM']   # under a broken top the core ends below the break, so that it does not stand through it
             if RU: h2[1] = min(h2[1], ruin_y - RU['backInM'])   # under a wall's broken top the core ends under the lowest course that may be left out
             if round_r is not None:   # under a round floor's stones: a round of the same stone, its top where a box's core would have it
@@ -2296,6 +2299,7 @@ def build_door_corners():
     part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, slug(K['material'])); c = door['centre']; R = door['size'][0] / 2 + K['playM']
     zf = c[2] - door['size'][2] / 2 - K['behindM']; x1 = op['width'] / 2; ys = {1: op['centre'][1] + op['height'] / 2, -1: op['centre'][1] - op['height'] / 2}
     facts = {'corners': 0, 'stones': 0, 'frontZ': round(zf, 4), 'backZ': round(zf - K['thickM'], 4), 'made': [], 'notMade': []}; M = K['masks']; n, k = K['alongSteps'], K['acrossSteps']
+    FRONT = OPEN[2] * M.get('front01', 1.0)   # take 48: the fronts stand in a recess behind the door's plane: their open mask may be lowered by data (absent: as before)
     for sy, row in ((1, 'upper'), (-1, 'lower')):
         edge = K['upperFromM'] if sy > 0 else K['lowerToM']; a0 = math.asin(max(-1.0, min(1.0, abs(edge - c[1]) / R))); aD = math.atan2(abs(ys[sy] - c[1]), x1)
         for sx, side in ((-1, 'left'), (1, 'right')):
@@ -2312,7 +2316,7 @@ def build_door_corners():
                         for m in range(k + 1):
                             x, y = c[0] + sx * q, floor_y + (top_of(q) - floor_y) * m / k; rim = i in (0, n) or m in (0, k)
                             z = zf - proud - (K['edgeM'] if rim else 0.0) - K['wearM'] * (0.5 + 0.5 * noise.noise(Vector((x / K['wearScaleM'], y / K['wearScaleM'], seed))))
-                            low = max(0.0, 1 - (y - ys[-1]) / M['mossLowOverM']); line.append(((x, y, z), (x / K['tileM'], y / K['tileM']), (min(1.0, M['moss01'] + M['mossLow01'] * low + (M['mossEdge01'] if rim else 0.0)), M['wet01'], OPEN[2])))
+                            low = max(0.0, 1 - (y - ys[-1]) / M['mossLowOverM']); line.append(((x, y, z), (x / K['tileM'], y / K['tileM']), (min(1.0, M['moss01'] + M['mossLow01'] * low + (M['mossEdge01'] if rim else 0.0)), M['wet01'], FRONT)))
                         grid.append(line)
                     P = [v for line in grid for v in line]; idx = lambda i, m: i * (k + 1) + m   # the net runs outward from the middle line and up: on the right its faces are wound back so that they look to the walker
                     F = [[idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)] for i in range(n) for m in range(k)]
@@ -2337,18 +2341,43 @@ def build_door_corners():
                         q = (min(q[0], x1), min(q[1], abs(ys[sy] - c[1])))   # no point past the opening's own edge: the jamb and the lintel or sill begin there
                         x, y = c[0] + sx * q[0], c[1] + sy * q[1]; rim = i in (0, n) or m in (0, k)
                         z = zf - proud - (K['edgeM'] if rim else 0.0) - K['wearM'] * (0.5 + 0.5 * noise.noise(Vector((x / K['wearScaleM'], y / K['wearScaleM'], seed))))
-                        low = max(0.0, 1 - (y - ys[-1]) / M['mossLowOverM']); line.append(((x, y, z), (x / K['tileM'], y / K['tileM']), (min(1.0, M['moss01'] + M['mossLow01'] * low + (M['mossEdge01'] if rim else 0.0)), M['wet01'], OPEN[2])))
+                        low = max(0.0, 1 - (y - ys[-1]) / M['mossLowOverM']); line.append(((x, y, z), (x / K['tileM'], y / K['tileM']), (min(1.0, M['moss01'] + M['mossLow01'] * low + (M['mossEdge01'] if rim else 0.0)), M['wet01'], FRONT)))
                     grid.append(line)
                 flip = sx * sy < 0   # a mirrored quarter turns the other way round: its faces are wound back so that they look to the walker
                 P = [v for line in grid for v in line]; idx = lambda i, m: i * (k + 1) + m
                 F = [[idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)] for i in range(n) for m in range(k)]
-                sh.add([v[0] for v in P], [f[::-1] for f in F] if not flip else F, [v[1] for v in P], [v[2] for v in P])
+                sh.add([v[0] for v in P], F if not flip else [f[::-1] for f in F], [v[1] for v in P], [v[2] for v in P])   # the gate's stone, take 47: an upper corner's front looks to the walker (it was wound away from him: MEASURED in the handed-in file, all of its front looked -z)
                 ring = [grid[i][0] for i in range(n + 1)] + [grid[n][m] for m in range(1, k + 1)] + [grid[i][k] for i in range(n - 1, -1, -1)] + [grid[0][m] for m in range(k - 1, 0, -1)]   # the stone's sides, from its front's rim back to its back
                 for e in range(len(ring)):
                     a, b = ring[e], ring[(e + 1) % len(ring)]; back = lambda v: (v[0][0], v[0][1], zf - K['thickM']); far = (M['moss01'], M['wet01'], OPEN[2] * (1 - M['shut01']))
                     Q = [a[0], b[0], back(b), back(a)]; uv = [a[1], b[1], (b[1][0], b[1][1] + K['thickM'] / K['tileM']), (a[1][0], a[1][1] + K['thickM'] / K['tileM'])]
                     sh.add(Q, [[0, 1, 2, 3]] if not flip else [[3, 2, 1, 0]], uv, [a[2], b[2], far, far])
                 facts['stones'] += 1
+    SD = K.get('sides')   # the gate's stone, take 48 (the lead's note n3047, line 2: S05's disc sits in a recess of dark stone; beside mine the opening stood open between the lower corners' top and the upper corners' foot): stones against each jamb beside the door's round, behind the door's plane as the corners are, never nearer the door's middle line than lowerClearM of its side; a seed of their own, so that no corner's draw moves
+    if SD:
+        y0, y1 = K['lowerToM'], K['upperFromM']; j = SD.get('jointM', K['jointM']) / 2; ns = SD['steps']; xo = x1 + SD.get('pastM', 0.0)   # a joint of their own and an outer edge pastM inside the jamb's box, so that no light of what lies behind shows in a seam
+        for sx, side in ((-1, 'left'), (1, 'right')):
+            rng = rng_for(f'doorCorners:side:{side}'); cuts = [y0] + sorted(y0 + (y1 - y0) * rng.uniform(*SD['cut01']) for _ in range(SD['pieces'] - 1)) + [y1]
+            inner = lambda y: max(math.sqrt(max(0.0, R * R - (y - c[1]) ** 2)), K['lowerClearM'][side] if K.get('lowerClearM') else 0.0)
+            for ya, yb in zip(cuts, cuts[1:]):
+                ya, yb = ya + j, yb - j; proud = rng.uniform(*K['backM']); seed = rng.uniform(0, 100); grid = []
+                if xo - max(inner(ya + (yb - ya) * i / ns) for i in range(ns + 1)) < SD['leastM']: continue
+                for i in range(ns + 1):
+                    y = ya + (yb - ya) * i / ns; q0 = inner(y); line = []
+                    for m in range(k + 1):
+                        x = c[0] + sx * (q0 + (xo - q0) * m / k); rim = i in (0, ns) or m in (0, k)
+                        z = zf - proud - (K['edgeM'] if rim else 0.0) - K['wearM'] * (0.5 + 0.5 * noise.noise(Vector((x / K['wearScaleM'], y / K['wearScaleM'], seed))))
+                        low = max(0.0, 1 - (y - ys[-1]) / M['mossLowOverM']); line.append(((x, y, z), (x / K['tileM'], y / K['tileM']), (min(1.0, M['moss01'] + M['mossLow01'] * low + (M['mossEdge01'] if rim else 0.0)), M['wet01'], FRONT)))
+                    grid.append(line)
+                P = [v for line in grid for v in line]; idx = lambda i, m: i * (k + 1) + m   # the net runs up and outward from the door's round: on the left its faces are wound back so that they look to the walker
+                F = [[idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)] for i in range(ns) for m in range(k)]
+                sh.add([v[0] for v in P], F if sx > 0 else [f[::-1] for f in F], [v[1] for v in P], [v[2] for v in P])
+                ring = [grid[i][0] for i in range(ns + 1)] + [grid[ns][m] for m in range(1, k + 1)] + [grid[i][k] for i in range(ns - 1, -1, -1)] + [grid[0][m] for m in range(k - 1, 0, -1)]
+                for e in range(len(ring)):
+                    a, b = ring[e], ring[(e + 1) % len(ring)]; back = lambda v: (v[0][0], v[0][1], zf - K['thickM']); far = (M['moss01'], M['wet01'], OPEN[2] * (1 - M['shut01']))
+                    Q = [a[0], b[0], back(b), back(a)]; uv = [a[1], b[1], (b[1][0], b[1][1] + K['thickM'] / K['tileM']), (a[1][0], a[1][1] + K['thickM'] / K['tileM'])]
+                    sh.add(Q, [[0, 1, 2, 3]] if sx > 0 else [[3, 2, 1, 0]], uv, [a[2], b[2], far, far])
+                facts['sideStones'] = facts.get('sideStones', 0) + 1
     if facts['corners']: DRESSING.append({'part': part, 'name': K['name'], 'at': K['at'], 'clearOf': K['clearOf']})
     return facts
 
