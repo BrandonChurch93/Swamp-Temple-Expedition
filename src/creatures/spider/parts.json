@@ -19,7 +19,7 @@
         ],
         "script": {
           "branch": "agent/creatures-bake",
-          "commit": "1267f1e1507c57cd8e4dc1f659c144ea8a67396f",
+          "commit": "019c48505fd92abf282185d9da2d6a83626e37a7",
           "path": "pipeline/blender/spider/build.py"
         }
       }
