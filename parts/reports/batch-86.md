@@ -203,3 +203,21 @@ had 633 MB. Free before the run 6,462 MB, after it 6,439 MB. `/tmp`: no `sound-t
 minutes lies there after the run. Kept logs: `out/work/kept-runs/b86-557bae3/run`; the raw logs are also on
 the branch `agent/tools-report`, in `batch86/`.
 
+
+`main` moved while the lines ran, from `a9df04f0` to `5f8d295d`: six commits of `kit/CLOCK.json` and
+`kit/PROGRESS.md` alone (`ed9d2b96`, `d46c0af3`, `8367d5c2`, `f0d989e5`, `5c08fff6`, `5f8d295d`). Merged
+after the lines (`5088f3fc`): against the batch's head it brings `kit/CLOCK.json` 4 in, 4 out and
+`kit/PROGRESS.md` 32 in, 20 out, and no other file. The thirteen test files that read those two files ran
+again on the merge: 13 of 13 files, 256 of 256 tests. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 87 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid. By n3069 (10:16
+AM MT, the lead's word of 10:13 AM MT passed on) far's `078812a1` goes in: before its lines run, every file
+under `public/models/escape` and `pipeline/blender/escape` on the batch is measured against `main`'s bytes
+and written in its report; the walk's and the escape's set-back lists stand in that report, each PASS or
+its exact message. Hero's `0fe90518`, the engine's head with `9e9d9457` and the creatures' head each only
+by its own line. Then, by n3066, the tools measure whether test files that each open a page of the whole
+world run side by side in one `npm test`.
