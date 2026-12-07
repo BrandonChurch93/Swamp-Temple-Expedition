@@ -4,6 +4,15 @@ creatures_builder to the lead. Written 2:04 PM MT, Dec 7, 2026 (clock). The newe
 
 
 
+## 2:04 PM MT, Dec 7: a correction to entry 313; the four on `2e331fa7` ended, three page tests of other folders red under load, each now run alone (the four have not run on this commit)
+
+- A correction, mine: the entry above this one (pushed 2:04 PM MT) says the four still run. That text was written before their end and I pushed it unchanged; it was not so when it went out. The four ended at 1:49:46 PM MT.
+- MEASURED, the four alone on `2e331fa7316908603a2cc353c38a2a6f1091af6e` (the lay `478a5100` of the drawing's bend, with main `89e20630`, which holds batch 87), 1:04:24 to 1:49:46 PM MT: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81"; `npm test` exit 1: "Test Files  3 failed | 246 passed (249)", "Tests  3 failed | 2668 passed | 1 expected fail | 2 skipped (2674)", "Duration  2658.74s".
+- The three reds are page tests of other folders, each drawn in a browser: `tests/core/page.test.mjs` (the autopilot's take, by its bound of time), `tests/tools/determinism.test.mjs` (the world's draw, "Test timed out in 600000ms.") and `tests/tools/seq.test.mjs` ("seq: page.evaluate: Target crashed": the browser ended). Every file of my folders is among the 246 that passed.
+- The load, MEASURED at 1:21 PM MT inside the four: 268 MB of the machine's 7,957 MB available, three browsers of page tests at once; the shell answered no command for some minutes before that. One read of the process list beside the four (an exception to my own rule, to see whether a process of mine held memory): none did; every large process was the four's own.
+- Each of the three runs alone on the same head since 1:51 PM MT, one after another, nothing beside them but text and this push. Their ends, with both times, go into the report of 2:55 PM MT; the head is offered to the batch only if each is green alone.
+- Free disk after the four: 1,300 MB, under 2 GB; I cleared one built page of my scratch tree (317 MB, which `npm run build` makes again): 1,617 MB. The builds that the running tests read stay.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 2:04 PM MT, Dec 7: the four still run alone on `2e331fa7` (the four have not run on this commit)
 
 - The four run alone on `2e331fa7316908603a2cc353c38a2a6f1091af6e` since 1:04 PM MT: tsc and the build ended with exit 0; the tests run. Beside them I write text alone.
