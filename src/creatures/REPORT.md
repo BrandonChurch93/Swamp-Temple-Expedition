@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:23 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:31 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:31 AM MT, Dec 7: the report for the limit of 12:55 AM MT is on the report branch; trial 52 of the spider's face finds the source of the pale fringe under the jaws (not laid) (the four have not run on this commit)
+
+- The report for the limit of 12:55 AM MT stands on `agent/creatures-report` at `5f331f7f6b00b57d38f708a35b986d2a73acc493`, pushed 12:25 AM MT, Dec 7 (MEASURED by the push's own line): `report.md` and three pictures of the twenty-fifth take beside S08, unmarked (from the walker's eyes; from a scratch camera set back; the face). It says slips 206 to 209.
+- The newest head green by a whole run of my four is `ab049209b72de058583ac26d9f834ace60cce376` (entry 242): it holds the spider's twenty-fifth take.
+- Trial 52, first try, a try for finding alone, on the bake branch's tree, nothing committed there (SEEN by me beside the twenty-fifth take and beside a closer cut of S08's front, unmarked, film tier, tick 520 of the hall's run, from the walker's eyes): with no hair on the lowest three tenths of each jaw the pale fringe along the lobes' lower edge and the fan of pale tips at the parting's foot are gone. So the fringe is the jaws' own lowest hair: by the build's script (read, not run) the bristles near a jaw's lowest point all run toward that point and on past it, and stand out under the jaw as a tuft; seen from below at the rear they lie edge-on, where the light at the edge falls on them whatever their tone (the tone at their tips was already dark: that is why darker tips moved nothing in trial 51).
+- What that try loses: the lower third of each lobe is bare smooth skin. S08's lobes are dark there but haired. So the next try keeps the hair and ends each bristle before the jaw's lowest point (a new number of the bake's table, absent writing what was written); it is laid only if it reads nearer S08 than the twenty-fifth take and is MEASURED as a drawing alone on both trees.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 12:23 AM MT, Dec 7: my four green alone on the tip with the spider's twenty-fifth take (`ab049209`) (the four have not run on this commit)
 
 - Green by my four #28, run alone on `ab049209b72de058583ac26d9f834ace60cce376`, 11:56:35 PM, Dec 6, to 12:23:06 AM, Dec 7, MT (MEASURED; logs kept aside):
