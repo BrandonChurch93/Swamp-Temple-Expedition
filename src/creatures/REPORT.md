@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:24 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:35 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:35 AM MT, Dec 7: slip 225; the two stills of trial A are drawn (the four have not run on this commit)
+
+- SLIP 225 (MEASURED from my own lines): after a cut of my memory at about 8:24 AM MT I went on before the reread of my saved brief: I committed and pushed the staged report of 8:55 AM on the report branch, wrote and pushed entry 286, wrote two lines of my state and started a still. No picture was opened, no mail sent, nothing laid or baked, nothing that moves the take. The reread was then done whole (the saved brief, its sum as it must be; the lead's notes to the mail of 10:12 PM MT, Dec 6, none later; the peers' lines; the deputy's eight, none later; my state).
+- Trial A (scratch alone, nothing of it on this branch): the alligator at the pass drawn at the landing's float, with no fade of `restUpM` past the rest. Both stills at the film tier ended whole on the scratch tree, each with nothing beside it but its polls (MEASURED): `boardwalk.look` 8:24:51 to 8:30:26 AM MT, `boardwalk.test` 8:30:45 to 8:35:01 AM MT. Next: each beside its approved picture, unmarked, with its three largest gaps.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 8:24 AM MT, Dec 7: the report for the limit of 8:55 AM is on the report branch; trial A's stills run next, alone (the four have not run on this commit)
 
 - The report for the limit of 8:55 AM MT lies on `agent/creatures-report` at `3ca58f47021b72522b9e1db188c2011a474f5c7e` (pushed 8:24:19 AM MT; that branch is never merged anywhere): my four #31 green on `6af9019d7682c234501d97739bb0ad90787238fa`; the alligator against three judged views; trial A; the spider in the escape's view; slips 221 to 224; three new asks, each with my recommendation (the look point of `alligator.test`; how high the animal glides at the pass; the fallen spider on the way out). Its three pictures are those of the twenty-eighth take beside S08.
