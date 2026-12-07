@@ -2593,6 +2593,9 @@ none
 - Dec 6, 2026, 11:01 PM MT: opened 10:46 PM: the side room's take 43 beside S11 and its skeleton beside S11 (copies under `out/work/share/s2245`); no grid; working frames, far below S11.
 - Dec 6, 2026, 11:08 PM MT: compaction, the four-hundred-and-twenty-second; picture check pass, 26 of 26 (11:05 PM). Read 11:05 PM, after 421's record and push: a fault, nothing taken back. No new notice from Brandon, no blocked-turn notice.
 - Dec 6, 2026, 11:12 PM MT: compaction, the four-hundred-and-twenty-third; picture check pass, 26 of 26 (11:11 PM). Read 11:11 PM in two capped parts, first; 422's record script, started before it, ended meanwhile. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:16 PM MT: compaction, the four-hundred-and-twenty-fourth; picture check pass, 26 of 26 (11:15 PM). Read 11:15 PM in two capped parts, first; no new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:21 PM MT: compaction, the four-hundred-and-twenty-fifth; picture check pass, 26 of 26 (11:18 PM). Read 11:18 PM, first; no new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:26 PM MT: compaction, the four-hundred-and-twenty-sixth; picture check pass, 26 of 26 (11:23 PM). Read 11:23 PM, first; 425's record script, started before it, ended 11:22 PM. No new notice, no blocked-turn notice.
 
 ## From planning (Dec 1, 2026)
 
