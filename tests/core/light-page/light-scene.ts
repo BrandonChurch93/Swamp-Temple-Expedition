@@ -66,7 +66,9 @@ export class LightScene implements DrawableScene {
    * the scene and of one flat colour, a little aslant so that it crosses its pixels at every part of their width.
    * A frame of one sample meets it at some pixels and misses it at others; a test of what a page gathers has in it
    * a thing thinner than a pixel (tests/core/page.test.mjs). The post never swings before it and no box turns
-   * behind it.
+   * behind it; it stands clear of the balls round the boxes too, as the eyes see it (the line of sight through it
+   * passes the middle of the right box at about 1.3 m, and the ball round that box reaches 1.04 m), so every
+   * place of it is at rest.
    */
   private readonly strand: THREE.Mesh;
 
@@ -89,7 +91,7 @@ export class LightScene implements DrawableScene {
     this.post = new THREE.Mesh(new THREE.BoxGeometry(POST.wide, POST.tall, POST.wide), new THREE.MeshBasicMaterial({ map: speckle(seed + 2 + tints.length, 64, [0.95, 0.35, 0.8]) }));
     this.scene.add(this.post);
     this.strand = new THREE.Mesh(new THREE.BoxGeometry(0.003, 2.4, 0.003), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    this.strand.position.set(2.1, 1.2, -3.5);
+    this.strand.position.set(2.3, 1.2, -3.5);
     this.strand.rotation.z = 0.02;
     this.scene.add(this.strand);
   }
