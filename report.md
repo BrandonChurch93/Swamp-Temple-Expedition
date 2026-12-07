@@ -4,6 +4,12 @@ Written Dec 7, 2026, 2:01 AM MT (clock read 02:01:07), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 2:37 AM MT, Dec 7 (clock read 02:37:26)
+
+- Take 128, still a trial, nothing committed. Its first frames are drawn (the view beside S02 and `landing.test` ended 2:30 AM MT; the first frame of `boardwalk.look` came back with a closed browser and is void; drawn again alone, ended 2:36 AM MT). SEEN, each frame opened alone, then S02 opened alone (STATED, by eye): the hung lianas of the boardwalk's trunks are single dark stems now, no longer two tan bands side by side; that is nearer both pictures. But at 0.6 of their girth they are thin as wire, and S02's liana at the left is a thick woody stem, arm-thick, with bends: too thin now. The two heavy lianas look as tan as before although they wear less moss (0.2 to 0.55 of the mask, before 0.6 to 1.0): so their pale tan is not the bake's moss; it is the sheet's own colour under this light (the sheet is pale grey-tan; READ). That part of the trial changes nothing I can see.
+- So a second bake of the same trial at 2:37 AM MT: the hung liana one stem at 1.1 of its girth (not 0.6), thinning to 0.55 of that at its lower end. MEASURED (every shape hashed): it changes the one shape of `lianas.glb` alone. Laid; its frames are drawn next. I judge after them.
+- Next push after this one: by 2:57 AM MT.
+
 ## Added 2:16 AM MT, Dec 7 (clock read 02:16:01)
 
 - Take 128 (a trial; nothing of it is committed): the frames before it are drawn (`boardwalk.look`, the view beside S02, `landing.test`; on `fc0f8947`, so with main's batch 78 in them; ended 2:15 AM MT, each line 0). Three files of the bake are laid in my tree at 2:15 AM MT (MEASURED, the laying's own lines): `lianas.glb` 26,912 -> 22,112 triangles, 1,858,536 -> 1,527,336 bytes; the vine curtain's two files keep their triangles (108,240 and 94,138). The frames with it are being drawn since 2:15:45 AM MT. Not judged yet.
