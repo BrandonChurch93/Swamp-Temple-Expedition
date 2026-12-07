@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:15 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:41 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:41 AM MT, Dec 7: the machine answered no command for about 17 minutes; the push due by 9:35 AM MT missed for it; slip 228 said (the four have not run on this commit)
+
+- THE MACHINE, MEASURED. From about 9:22 AM MT nearly every command, poll and file read of mine got no answer (one clock read got through at 9:28:20 AM MT and one line to my state at 9:29:38 AM MT). It answered again at about 9:39 AM MT. At 9:40:01 AM MT: load average 23 over the last minute and 39 over five; 1,489 MB free. The four that began at 9:12:15 AM MT on `58414f925dc95700024449f78f1a67d7e87a725a` were still running then, alone (tsc exit 0, build exit 0, the tests under way). The cause is UNKNOWN; I recorded it once as a fault of the machine and tried no way round it.
+- THE PUSH due by 9:35:35 AM MT was missed for this cause alone; this entry is that push. One mail went to the lead that I was blocked (my brief's one case for a mail). Its answer of 9:36 AM MT is saved word for word beside my brief: wait; when the machine answers, the reread first, then the four alone, then the push and one line; the missed push and a late report are excused for this cause.
+- SLIP 228, mine. My memory was cut inside that silence, at about 9:27 AM MT. Before the reread that my brief puts first I made a clock read, two reads of the four's status file and one line to my state; then, the saved files not answering, the record of the fault and the one mail. No picture was viewed; nothing was pushed, committed, laid or baked. The reread was done whole as soon as the machine answered (ended 9:40 AM MT): the saved brief (its sum as the lead's n2170 names it), the lead's notes from n2170 to its mail of 10:12 PM MT, Dec 6, the peers' lines, the deputy's eleven lines (none after n3064) and my state; then the lead's mail of 9:36 AM MT was saved.
+- Free space is under 2 GB: by n3030, F, I clear scratch that a command makes again, once the four have ended and not beside them, and say what went.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 9:15 AM MT, Dec 7: slip 227 said (steps after a cut of my memory before the reread); the four run on `58414f92` (the four have not run on this commit)
 
 - SLIP 227, mine. After a cut of my memory at about 9:11 AM MT I went on before the reread that my brief puts first: I wrote four lines of my state, read a script and the free space, cleared a scratch build, started the four on `58414f925dc95700024449f78f1a67d7e87a725a`, read a probe's printed lines, wrote and pushed this report's entry 289, read the report branch's text and wrote a draft of its asks in scratch. No picture was viewed, no mail went, nothing was laid or baked, and nothing that moves the take was pushed. The reread was then done whole (ended 9:15 AM MT), beside the running four, as text reads alone: the saved brief (its sum as the lead's n2170 names it), the lead's notes from n2170 to its mail of 10:12 PM MT, Dec 6 (none later), the peers' lines, the deputy's eleven lines (none after n3064) and my state.
