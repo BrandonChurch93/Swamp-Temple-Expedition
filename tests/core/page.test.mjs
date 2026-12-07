@@ -2006,6 +2006,10 @@ part('world.models', 'the world on the page', () => {
         const pixels = window.showcase.pixels();
         return { record, pixels, scene: window.showcase.info().scene };
       }, Object.keys(CONFIG.views)[0]);
+      // Each page is closed once its still is taken: the test asks a fresh page for every still, and kept to its end
+      // they stood open together (MEASURED Dec 6, 2026, 11:17 PM MT: 33 renderer processes where one open page shows
+      // as 3, and 5,408 MB over the browser's processes; closed in turn, 3 and 1,087 MB).
+      await done(page);
       return { ...got, rgb: Buffer.from(got.pixels.base64, 'base64'), said };
     };
     const bare = await drawn({});
@@ -2152,6 +2156,8 @@ part('world.models', 'the world on the page', () => {
         }
         return { out, scene: window.showcase.info().scene, seen: window[seen] ?? null };
       }, { view: Object.keys(CONFIG.views)[0], frames, preset: START_PRESET, seen: LOOK_SEEN });
+      // One page at a time: each is closed once its pictures are taken.
+      await done(page);
       const all = got.out.map((one) => ({ ...one, rgb: Buffer.from(one.base64, 'base64') }));
       return { ...all[0], all, scene: got.scene, seen: got.seen };
     };
@@ -2877,6 +2883,8 @@ part('world.hook', 'the world on the page', () => {
         const info = window.showcase.info();
         return { record, refused, pixels: window.showcase.pixels().base64, scene: info.scene, built: info.diagnostics.built, seen: window[seen] ?? null };
       }, { still: Object.keys(CONFIG.views)[0], view, lightGroup, seen: LOOK_SEEN });
+      // One page at a time: each is closed once its still is taken.
+      await done(page);
       return { ...got, rgb: Buffer.from(got.pixels, 'base64'), said };
     };
     const share = (rgb, of, is) => {
