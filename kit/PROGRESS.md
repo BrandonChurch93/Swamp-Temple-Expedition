@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
 - Open step: since about 3:20 PM MT, Dec 6, no command starts on the lead's machine, cause UNKNOWN; files read and edit. Each turn: one try, then the desktop's terminal. The edits since then are uncommitted.
-- Open step: batch 55 (`129f7d09`): run alone on the trial, one page test still fails in each of two files (core: a look of a part; hands: taken and put away on the emulator); a note went to hands and engine; not merged.
+- Open step: batch 55 (`129f7d09`): on the trial, one page test timed out in each of two files (core: a look of a part, 728 s; hands: taken and put away, 240 s); builders asked about 5:13 PM; not merged.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -247,6 +247,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 6, 2026, 11:14 AM MT, the status (its line was written 10:59 AM MT; it went out only now): three working frames from builders' reports, attached as copies from `out/work/share/s1045/`, opened by the lead first: the hall of roots at `roots.test`, the roots' take 47 beside S07 (report of 10:44 AM MT, 1600x450, film tier, a scratch tree); the heart at `heart.test`, the look's takes 9 and 10 beside S12 (report of 10:42 AM MT, 1599x300, film tier); both hands with the lantern and the carried tool from the walker's eyes at the boardwalk (report of 10:36 AM MT, 1280x720, film tier, a scratch pose). Seen by the lead: the hall's light is one flat pale slab, its far end a grey haze, roots thin and even, the floor clean; the heart is washed pale by broad rays, its paving smooth bars, the left slab pitted like a print; the arms are smooth as wax, the lianas striped like rope, the far end grey stand-in blocks. Preview 04 attached again, unchanged since Dec 5.
 - Dec 6, 2026, 1:05 PM MT, with the status: four working frames from the builders' reports of 12:16 and 12:17 PM MT, opened by the lead first and sent as copies from `out/work/share/s1240/`: the gate beside S05 (the growth's take 36), the heart beside S12 (take 32), the flooded room beside S09 (take 34), the side room's skeleton beside S11 (take 37). Working frames; stand-ins are named in the files' names. With them Preview 04, the blockout walk, again.
 - Dec 6, 2026, 3:34 PM MT, with the status: four working frames from the builders' reports of 2:40 to 3:00 PM MT, opened by the lead first and sent as copies from `out/work/share/s1526/`: the heart beside S12 (take 35), the gate beside S05 (the growth's take 38), the causeway over S04 (take 25), both hands from the walker's eyes at the boardwalk (hand take 52). Working frames; stand-ins are named in the files' names. With them Preview 04, the blockout walk, again.
+- Dec 6, 2026, 5:13 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
 
 ## Clock
 
@@ -2530,6 +2531,10 @@ none
 - Dec 6, 2026, 5:12 PM MT: Batch 55's two page files ended 3:52 and 4:01 PM on the trial, each alone: one test still fails in each, two of the four came of load; not merged; a note to hands and engine.
 - Dec 6, 2026, 5:12 PM MT: Those two runs (51 and 9 minutes) are the likely cause of the silent command line from 3:20 PM; not proven. No heavy test runs on the lead's machine beside other work again.
 - Dec 6, 2026, 5:12 PM MT: Status prepared, to go out as this turn's last message: clock ticked 5:07 PM, 24.9 of 36.0; same first line; the four frames of 2:40 to 3:00 PM and preview 04 again, no newer one opened.
+- Dec 6, 2026, 5:13 PM MT: The 5:05 PM reading does not stand in the chat now; whether it stood at the 390th line cannot be shown. If not, the steps since were made before a reading: a fault, named here.
+- Dec 6, 2026, 5:13 PM MT: Corrected: batch 55's two failures are time-outs on the lead's machine (728 s for the engine's page test, 240 s for the hands'), so the machine may be the cause; UNKNOWN.
+- Dec 6, 2026, 5:13 PM MT: The notes to hands_builder and engine_builder were sent and delivered after the 5:12 PM lines, which named them too early; each is asked to run its test at its head and report.
+- Dec 6, 2026, 5:13 PM MT: Status of this turn: the five files of 3:58 PM attached again; no picture opened this turn; the builders' branches checked by their newest commits; the status follows the push.
 
 ## From planning (Dec 1, 2026)
 
