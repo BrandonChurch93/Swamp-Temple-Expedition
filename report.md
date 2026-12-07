@@ -4,6 +4,11 @@ Written Dec 7, 2026, 12:12 AM MT (clock read 00:12:10), whole, ahead of the limi
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 1:54 AM MT, Dec 7 (clock read 01:54:29)
+
+- The four on `fc0f8947` still runs, 38 minutes in (MEASURED 01:54:29: the build's line is 0; the tests run; the four before it had ended after 36 minutes). Not green, not offered.
+- Take 128 is prepared in the bake's worktree, not run, not committed (a trial; the bake waits for the four's end). Opened whole, each alone: `LOOK` and the boardwalk's own picture of the break (S02). SEEN (STATED, by eye): `LOOK` has two heavy rope lianas, dark olive and brown; S02 has hung lianas too, dark brown woody single stems with bends, one thick one at the left that runs down to the water and thin ones at the right. So the hung lianas of the boardwalk's trunks stay and are reshaped: one stem each (before: one or two thick strands side by side), 0.6 of their girth, thinning to 0.55 of it at the lower end, and the lianas of the boardwalk's own trunks keep 0.3 of the moss their facing gives them; the two heavy lianas wear moss 0.2 to 0.55 of the mask (before 0.6 to 1.0). No draw is added or left out; the trunks of the other units read neither new key. READ: the lianas' sheet is pale grey-tan and the look's colour for that surface is dark brown, so the pale olive-yellow of our lianas is most likely the moss of the mask; the trial will show whether that is so (UNKNOWN until then).
+
 ## Added 1:36 AM MT, Dec 7 (clock read 01:36:13)
 
 - The four on `fc0f8947` runs, 20 minutes in (MEASURED 01:36:13: the build's line is 0; the tests run). Not green, not offered. Nothing else runs on the machine.
