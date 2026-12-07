@@ -4,6 +4,10 @@ Written Dec 7, 2026, 11:54 AM MT (clock read 11:54:12), whole, ahead of the limi
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of Dec 7 up to n3071 of 10:45 AM MT) were read again after the cut of my memory at about 11:23 AM MT; n3071 first among the notes. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. One line was mailed at 10:46 AM MT, as n3071 asks: what I took up, with the clock.
 
+## Added 12:31 PM MT, Dec 7 (clock read 12:31:05)
+
+- The four of `3209c35d` still runs alone (since 11:53:16 AM MT; `build 0`; the tests run). Nothing new beside it. `FOR THE BATCH` stays as it is.
+
 ## Added 12:13 PM MT, Dec 7 (clock read 12:13:16)
 
 - The four of `3209c35d` runs alone since 11:53:16 AM MT; `build 0`; the tests run. Nothing else runs beside it.
