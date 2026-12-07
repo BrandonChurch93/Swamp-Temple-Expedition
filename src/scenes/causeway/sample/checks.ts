@@ -799,10 +799,82 @@ export function fallenRootFaults(table: Record<string, { tiers: Record<string, F
   return faults;
 }
 
+/**
+ * The roots of a fallen head that lies in roots, as the data has them since take 26: damp as its stone is
+ * (`fallenRootWet`, the record's `roots.wet`: the green of the roots' point colour), shaded from as far off
+ * the stone as the data names for it (`fallenRootHollowReachM`, the record's `roots.hollowReachM`), with the
+ * roots of its own that the data lays at the end of each list (`fallenRootsOwn`, the record's
+ * `variant.rootsOwn`: how many a list), and with none of those over an eye, the nose or the mouth: a line
+ * the record has over one of `heights` is no root of its own, which is one laid after the roots the data's
+ * list holds for every head (`lengths`: how many each list holds; a line is named by its list's place, its
+ * root's place in the list, and its forks). A head without roots says none of it. Nothing where it holds.
+ */
+export function fallenRootDampFaults(table: Record<string, { tiers: Record<string, FallenRecord> }>, inRoots: (name: string) => boolean, wet: number, reachM: number, own: Record<string, unknown[]>, heights: readonly string[], lengths: Record<string, number>): string[] {
+  const faults: string[] = [];
+  if (!(wet >= 0 && wet <= 1)) faults.push(`the data's share of wet on a fallen head's roots, ${String(wet)}, is not from 0 to 1`);
+  if (!(reachM > 0)) faults.push(`the data's reach of the shade under a fallen head's root, ${String(reachM)} m, is not over 0`);
+  for (const [name, entry] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(entry.tiers)) {
+      const said = record?.roots;
+      const ownSaid = record?.variant?.rootsOwn;
+      if (!inRoots(name)) {
+        if (said?.wet !== undefined || ownSaid !== undefined) faults.push(`${name}, ${tier}: a head without roots says how damp its roots are or names roots of its own`);
+        continue;
+      }
+      if (said?.wet !== wet) faults.push(`${name}, ${tier}: its roots are damp by ${String(said?.wet)}, the data has ${String(wet)}`);
+      if (said?.hollowReachM !== reachM) faults.push(`${name}, ${tier}: its roots count as open from ${String(said?.hollowReachM)} m off the stone, the data has ${String(reachM)} m`);
+      for (const [key, rows] of Object.entries(own)) {
+        if (ownSaid?.[key] !== rows.length) faults.push(`${name}, ${tier}: ${String(ownSaid?.[key])} roots of its own in the list "${key}", the data has ${rows.length}`);
+      }
+      for (const key of Object.keys(ownSaid ?? {})) {
+        if (!(key in own)) faults.push(`${name}, ${tier}: roots of its own in the list "${key}", which the data does not name`);
+      }
+      for (const height of heights) {
+        const found = said?.over?.[height];
+        if (found === undefined) {
+          faults.push(`${name}, ${tier}: the record does not say which roots lie over the height "${height}"`);
+          continue;
+        }
+        for (const one of found) {
+          const place = Number(one.line.split('/')[1]);
+          if (!(place < lengths[one.list])) faults.push(`${name}, ${tier}: the root ${one.line} of the list "${one.list}", one of the head's own, lies over the height "${height}", ${String(one.at)} m from the middle; the face is left free`);
+        }
+      }
+    }
+  }
+  return faults;
+}
+
+/**
+ * How wet the points of one material of a `.glb` are: the green of their point colour, as the mean over the
+ * points, the least, the most, and how many points there are. Nothing of a material the file does not hold
+ * (0 points).
+ */
+export function wetOf(bytes: Uint8Array, material: string): { mean: number; least: number; most: number; points: number } {
+  const glb = readGlb(bytes);
+  let sum = 0;
+  let least = 1;
+  let most = 0;
+  let points = 0;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      if (prim.attributes.COLOR_0 === undefined) throw new Error(`the material "${material}" of the .glb has no COLOR_0.`);
+      for (const colour of rowsOf(glb, prim.attributes.COLOR_0)) {
+        sum += colour[1];
+        least = Math.min(least, colour[1]);
+        most = Math.max(most, colour[1]);
+        points += 1;
+      }
+    }
+  }
+  return { mean: points > 0 ? sum / points : 0, least: points > 0 ? least : 0, most, points };
+}
+
 /** What a bake says of the roots it laid: how many lines, how each was eased, and which roots were laid thicker. */
 /** One line of roots that a bake found lying over an eye, the nose or the mouth: its name, the data's list it comes from, where it crosses that height (metres from the head's middle). */
 export interface RootOver { line: string; list: string; at: number }
-export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; over?: Record<string, RootOver[]> }
+export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; wet?: number; over?: Record<string, RootOver[]> }
 
 /**
  * The roots as the data has them (head.json; take 22): a record that says how its roots were laid says the
@@ -894,7 +966,8 @@ export function rootReachFaults(records: Record<string, { roots?: RootsSaid }>, 
 /** One record of a fallen head: the stone alone, upright in its file, with the head's own measures as the bake wrote them. */
 export interface FallenRecord extends TierRecord {
   lying?: { tall: number; wide: number; deep: number };
-  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carveOwn?: string[]; rootKeep?: number; rootThick?: number; roots?: { takenOut: number[]; turned: number } };
+  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carveOwn?: string[]; rootKeep?: number; rootThick?: number; roots?: { takenOut: number[]; turned: number }; rootsOwn?: Record<string, number> };
+  roots?: RootsSaid;
 }
 
 /**

@@ -259,6 +259,12 @@ def main():
             said["trunkHighM"] = tk[3]
             if "fallenRootFoot" in n:  # at the break there is no plinth to run on over: the roots end at the foot
                 n["rootFoot"]["v"] = list(n["fallenRootFoot"]["v"])
+            if "fallenRootHollowReachM" in n:  # its roots are shaded from as far off the stone as the sample head's (take 26), in the place of the other heads' number
+                n["rootHollowReachM"]["v"] = n["fallenRootHollowReachM"]["v"]
+            if "fallenRootsOwn" in n:  # roots of its own, each laid at the end of the list the data names: after this head's draws, so no draw is added or moved, and not made thicker
+                for key, rows in n["fallenRootsOwn"]["v"].items():
+                    n[key]["v"] = list(n[key]["v"]) + copy.deepcopy(rows)
+                said["rootsOwn"] = {key: len(rows) for key, rows in n["fallenRootsOwn"]["v"].items()}
         if "fallenFlatDiscEach" in n:
             n["flatDisc"]["v"][0], n["fringe"]["v"][0] = n["fallenFlatDiscEach"]["v"][side], n["fallenFringeEach"]["v"][side]
             if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:
