@@ -2704,7 +2704,7 @@ describe('the first whole take', () => {
     // The act passed over: the light never up on the stop.
     const passedOver = stayFaults(world, { cuts: [], stands: stays.stands.map((stand) => ({ ...stand, up: 0 })) });
     // A tick too few on the stop.
-    const short = stayFaults(world, { cuts: [], stands: stays.stands.map((stand) => ({ ...stand, onStop: Math.ceil((stand.looks * n.lookSeconds[0]) / dt) - 1 })) });
+    const short = stayFaults(world, { cuts: [], stands: stays.stands.map((stand) => ({ ...stand, onStop: Math.floor((stand.looks * n.lookSeconds[0]) / dt) - 1 })) });
     // Every look at the one place: where the first rested.
     const onePlace = stayFaults(world, { cuts: [], stands: stays.stands.map((stand) => ({ ...stand, rests: stand.rests.map((rest) => ({ ...rest, at: stand.rests[0].at })) })) });
     console.info(`the whole take's record, broken: ${[...cutFaults, ...passedOver, ...short, ...onePlace].join('; ')}`);

@@ -3028,11 +3028,16 @@ function onFace(p: Performer, shape: Shape, f: number, g: number): Vec3 {
   return shape.size[2] >= shape.size[0] ? [near[0], y, shape.centre[2] + (f * shape.size[2]) / 2] : [shape.centre[0] + (f * shape.size[0]) / 2, y, near[2]];
 }
 
-/** Whether nothing of the still world stands on the line from his eyes to a place on a thing's face: read every tenth of a metre, up to the face. */
+/**
+ * Whether nothing of the still world stands on the line from his eyes to a place on a thing's face: read every
+ * twentieth of a metre, up to the place itself (it lies a tenth of a metre before the thing's own solid). The
+ * reading stopped 0.12 m short of the place, and a place 1 cm past the far side of a pier passed: the pier stood
+ * in the middle of his frame (SEEN Dec 7, 2026, 12:33 PM MT, tick 18,100).
+ */
 function faceSeen(p: Performer, to: Vec3): boolean {
   const from = p.state.walker.head.p;
   const far = apart(from, to);
-  for (let d = p.world.sources.config.walk.bodyWidthM; d < far - 0.12; d += 0.1) {
+  for (let d = p.world.sources.config.walk.bodyWidthM; d <= far; d += 0.05) {
     const k = d / far;
     const q: Vec3 = [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k, from[2] + (to[2] - from[2]) * k];
     if (p.world.ground.solids.some((solid) => clearOf(solid.shape, q) < 0.02)) return false;
@@ -3097,6 +3102,11 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
   // eyes (SEEN Dec 7, 2026, 12:05 PM MT, tick 16,300).
   const face = c.still === true ? shape : c.bared;
   const wide = face !== undefined;
+  // A place of the face is free for a look where his eyes see it and the face a body's width to either side of it:
+  // a look at a place just clear of the pier had the pier over the right 40 % of his frame (SEEN at tick 17,560).
+  const halfLong = face !== undefined && face.kind === 'box' ? Math.max(face.size[0], face.size[2]) / 2 : 1;
+  const beside = p.world.sources.config.walk.bodyWidthM / halfLong;
+  const free = (f: number, g: number): boolean => face !== undefined && [f - beside, f, f + beside].every((x) => faceSeen(p, onFace(p, face, Math.max(-1, Math.min(1, x)), g)));
   let side = wide && p.stream('along').next() < 0.5 ? 1 : -1;
   for (let i = 0; i < looks; i += 1) {
     if (shape !== undefined && i % 2 === 0) {
@@ -3106,8 +3116,8 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
         let f = side * (0.25 + 0.6 * s.next());
         const g = 0.5 * (s.next() - 0.5);
         side = -side;
-        if (c.still !== true && i === 0 && faceSeen(p, onFace(p, face, 0, 0))) f = 0;
-        for (let n = 0; n < 3 && !faceSeen(p, onFace(p, face, f, g)); n += 1) f /= 2;
+        if (c.still !== true && i === 0 && free(0, 0)) f = 0;
+        for (let n = 0; n < 3 && !free(f, g); n += 1) f /= 2;
         at = onFace(p, face, f, g);
       }
       // The first look, the lantern up (n2610, point 2): he bends to a thing that lies low, as he does to reach it
