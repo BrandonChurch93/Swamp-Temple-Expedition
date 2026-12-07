@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:19 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:21 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:21 AM MT, Dec 7: entry 256's numbers checked (one was wrong: the span before); trial 53d, a middle outline of the legs, baked and its still begun (the four have not run on this commit)
+
+- Entry 256, checked. (a) The thicknesses in metres hold by the bake's script: a ring's radius is the outline's share times `legThickM` times the table's `radiusThick` (read in `build.py` on the bake branch); not measured in the baked file. (b) The span of the twenty-sixth take with its legs is 2.861 m across, MEASURED now by a bake of the committed table; "2.900" in entry 256 was wrong. Trial 53c: 3.018 m. (c) The feelers wear the same three outlines as the legs, so a trial of the legs' outline changes them too.
+- Trial 53d on the bake tree (uncommitted, not laid): the shin 0.37 to 0.22 m and the foot 0.24 to 0.19 m across, closed bluntly over its last tenth; between the twenty-sixth take (0.17 to 0.035 m at the foot) and trial 53c (0.30 to 0.24 m). MEASURED on the bake: lowest point -0.006 m; 34,727 hairs; 9,518,996 bytes; 2.940 m across. Its still is being drawn (tick 520, film tier, my tip's tree).
+- A line of the look's builder reached me at 3:13 AM MT (data): on a head of its own, not on main, the rim from the hall's cone is cut on coated skin (meant to take the orange band off the legs' skin) and the coat's colour is lifted. I measure the fight on that head in a scratch tree after this trial; nothing of it is pushed by me, and I move no tone of mine.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 3:19 AM MT, Dec 7: trial 53c seen beside S08 and beside the twenty-sixth take: the raised legs end bluntly as S08's do; the standing legs now read too heavy at the foot (the four have not run on this commit)
 
 - The still of trial 53c (tick 520, film tier, my tip's tree, drawn 3:01:28 to 3:18:56 AM MT), from the scratch camera set back, beside S08 and beside the twenty-sixth take, unmarked. SEEN: the two raised legs keep their thickness to a blunt end, as S08's raised legs do, where the twenty-sixth take narrows to a point; the standing legs' lower parts are now heavy posts with stump ends, heavier than S08's, whose standing legs narrow a little toward a paw that rests on the floor. Not kept as it is.
