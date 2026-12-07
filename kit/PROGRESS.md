@@ -2639,6 +2639,7 @@ none
 - Dec 7, 2026, 7:04 AM MT: the lead (`/root`, 7:05 AM): before the deputy lifts a stop that waits for the lead's word, or takes a second way after a blocked turn, it mails the lead first and names it in the status.
 - Dec 7, 2026, 7:07 AM MT: n3056 to four builders (walk, hands, creatures, near): faults from their 6:55 AM frames, twenty opened by the deputy, none marked; kept as said: the skull, the stand-back, the log run's logs.
 - Dec 7, 2026, 7:36 AM MT: the deputy drew `boardwalk.test`, `flooded.under` and `crossing.test` (film) on `main`; n3057 to walk, look, near. `engine_builder`: `32a06cdd` green, for batch 85 (STATED). Clock ticked 7:34 AM. A status package: `out/work/share/s0800/`.
+- Dec 7, 2026, 7:48 AM MT: the deputy drew `alligator.test`, `roots.murals` and `causeway.head` on `main` and opened them, unmarked; n3058 to hands, creatures, far: no alligator in its own view. Status package s0800 went to the lead 7:40 AM.
 
 ## From planning (Dec 1, 2026)
 
