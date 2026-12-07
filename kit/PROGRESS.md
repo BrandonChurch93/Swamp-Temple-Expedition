@@ -999,11 +999,11 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064: `alligator.test`'s look point | `agent/core-state` `71a1e907` green by its five, for batch 85 (STATED) |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057, n3059, n3060: its own of `flooded.under`; `S11`'s trial | `3c56943b` on `main`; flooded take 41 `9bcb48ad`, no four yet |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064: `alligator.test`'s look point | `71a1e907` in batch 85, green by its five (STATED) |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `3c56943b` on `main`; flooded take 41 `9bcb48ad`, no four yet |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 85 | batch 84 `bfe5173e` on `main`; logs to `agent/tools-report` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3057, n3059: `S01`'s trial | `a2769ad8` on `main`; bake `c163ff55` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3062: the log run's walls | `a2769ad8` on `main`; bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053 to n3063: the escape, then the murals | `a9fd9a4c` on `main`; `80651a9d` in no batch |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `cb74a921` on `main`; `e73b42c6` for batch 85 (STATED) |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3061, n3064: the spider's legs, the fish of `S10` | `fa981a99` on `main` |
