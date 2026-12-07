@@ -33,7 +33,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38604
+   "bytes": 38600
   },
   {
    "part": "landing.dock-post-centre-far",
@@ -43,7 +43,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38628
+   "bytes": 38624
   },
   {
    "part": "landing.dock-post-far-left",
@@ -53,7 +53,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38608
+   "bytes": 38616
   },
   {
    "part": "landing.dock-post-far-right",
@@ -63,7 +63,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 828,
-   "bytes": 38616
+   "bytes": 38620
   },
   {
    "part": "landing.dock-post-leaning-left",
@@ -106,8 +106,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 17790,
-   "bytes": 1156436
+   "triangles": 15390,
+   "bytes": 1005948
   },
   {
    "part": "landing.landing-platform-of-the-dock",
@@ -225,8 +225,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 21358,
-   "bytes": 1444600
+   "triangles": 19118,
+   "bytes": 1304152
   },
   {
    "part": "landing.trunk-far-right",
@@ -237,8 +237,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 23112,
-   "bytes": 1565280
+   "triangles": 21032,
+   "bytes": 1434860
   },
   {
    "part": "landing.trunk-left",
@@ -249,8 +249,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 23532,
-   "bytes": 1576568
+   "triangles": 21452,
+   "bytes": 1446152
   },
   {
    "part": "landing.trunk-left-far",
@@ -261,8 +261,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 20578,
-   "bytes": 1365328
+   "triangles": 18498,
+   "bytes": 1234904
   },
   {
    "part": "landing.trunk-right-near",
@@ -273,8 +273,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 24726,
-   "bytes": 1660716
+   "triangles": 22486,
+   "bytes": 1520264
   },
   {
    "part": "landing.trunk-right-of-the-boardwalk",
@@ -285,8 +285,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 18520,
-   "bytes": 1195496
+   "triangles": 16280,
+   "bytes": 1055040
   }
  ],
  "maps": {}
