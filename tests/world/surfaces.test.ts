@@ -262,6 +262,19 @@ describe('a surface of the look', () => {
     expect(weed[1]).toBeGreaterThan(2 * weed[2]);
   });
 
+  it('keeps the rooms\' wall stone free of vein lines: its dark furrows are faint, fainter than on every other stone but the idol\'s, and its grain stays (the deputy\'s note n3060 of Dec 7, 2026, beside S09: marks as strong as veins of marble)', () => {
+    // What drew the marks (rough stills of the flooded room, Dec 7): this row's furrow share, the dark winding
+    // lines of the grain, at 0.5; at 0 they are gone, at 0.15 faint. Not the water's thrown light, not the wet
+    // glow, not the ripples (each tried at 0: the marks stayed).
+    const wall = look.surfaces.byName['wet-wall-block-stone'];
+    expect(wall.furrow01).toBeGreaterThan(0);
+    expect(wall.furrow01).toBeLessThanOrEqual(0.15);
+    for (const name of ['log-run-wall-stone', 'gate-front-stone', 'round-door-stone', 'causeway-head-stone-pitted-with-lichen']) {
+      expect(wall.furrow01, name).toBeLessThan(look.surfaces.byName[name].furrow01);
+    }
+    expect(wall.grainM[0]).toBeGreaterThan(0);
+  });
+
   it('gives the temple\'s front at the gate a surface of its own, apart from the hall\'s wall and from the round door: weathered stone with lichen and more moss, matte, no light of its own (the lead\'s notes n2590 and n2610 of Dec 4)', () => {
     const front = look.surfaces.byName['gate-front-stone'];
     const hall = look.surfaces.byName['wet-wall-block-stone'];

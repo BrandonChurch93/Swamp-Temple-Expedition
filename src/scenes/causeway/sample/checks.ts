@@ -494,9 +494,11 @@ export function grainFaults(bytes: Uint8Array, material: string, row: string, un
  * or both numbers 1, where it names no tone, and then the mesh carries no such row; else the least and the most,
  * and then the mesh carries the row, one float a point, a number for every point, none outside the two within
  * `tolerance`, the darkest at the least and the palest at the most. A file with no mesh of the material is a
- * fault where `must` is set.
+ * fault where `must` is set. Where `reach` is not set the two numbers are bounds alone: no point outside them, and
+ * the darkest and the palest need not stand at them (take 38: bark of uneven tone, whose darkest and palest point
+ * each bake finds by its own chance; `toneUnevenFaults` holds that it is uneven).
  */
-export function toneFaults(bytes: Uint8Array, material: string, row: string, want: readonly number[] | null, tolerance: number, must = true): string[] {
+export function toneFaults(bytes: Uint8Array, material: string, row: string, want: readonly number[] | null, tolerance: number, must = true, reach = true): string[] {
   if (want !== null && !(want.length === 2 && want.every((v) => Number.isFinite(v) && v > 0) && want[0] <= want[1])) {
     return [`the data's tone for "${material}", ${JSON.stringify(want)}, is not two numbers over 0, the lesser first.`];
   }
@@ -532,8 +534,40 @@ export function toneFaults(bytes: Uint8Array, material: string, row: string, wan
   if (!found && must) faults.push(`the file has no mesh of the material "${material}".`);
   if (!none && points > 0) {
     if (outside > 0) faults.push(`${outside} of ${points} points of "${material}" bear a tone outside the data's ${want![0]} to ${want![1]}.`);
-    else if (least > want![0] + tolerance || most < want![1] - tolerance) faults.push(`the tones of "${material}" run from ${least.toFixed(4)} to ${most.toFixed(4)}: the data has them from ${want![0]} to ${want![1]}.`);
+    else if (reach && (least > want![0] + tolerance || most < want![1] - tolerance)) faults.push(`the tones of "${material}" run from ${least.toFixed(4)} to ${most.toFixed(4)}: the data has them from ${want![0]} to ${want![1]}.`);
   }
+  return faults;
+}
+
+/**
+ * Bark of uneven tone (take 38; the roots of `S04` are dark brown and differ from root to root and along a root,
+ * where one tone at every point read as painted tubes): what is wrong with the maker's tone on the mesh of
+ * `material` in one file where the data asks for an uneven one. Some point stands darker than `base`, the tone
+ * of the whole bark, and some point paler, and the darkest and the palest lie `spread` apart at least. A mesh
+ * without the row is `toneFaults`' to tell; a file with no mesh of the material is a fault where `must` is set.
+ */
+export function toneUnevenFaults(bytes: Uint8Array, material: string, row: string, base: number, spread: number, must = true): string[] {
+  const glb = readGlb(bytes);
+  let found = false;
+  let [least, most, points] = [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, 0];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      found = true;
+      const index = prim.attributes[row];
+      if (index === undefined) continue;
+      for (const r of rowsOf(glb, index)) {
+        if (r[0] < least) least = r[0];
+        if (r[0] > most) most = r[0];
+        points += 1;
+      }
+    }
+  }
+  if (!found) return must ? [`the file has no mesh of the material "${material}".`] : [];
+  if (points === 0) return [];
+  const faults: string[] = [];
+  if (!(least < base && most > base)) faults.push(`the tones of "${material}" run from ${least.toFixed(4)} to ${most.toFixed(4)}: none darker, or none paler, than the whole bark's ${base}.`);
+  if (!(most - least >= spread)) faults.push(`the tones of "${material}" run from ${least.toFixed(4)} to ${most.toFixed(4)}: bark of one tone, where the data asks for ${spread} between its darkest and its palest point at least.`);
   return faults;
 }
 
