@@ -169,7 +169,8 @@
       0.36
      ],
      "share": 0.7,
-     "tint": [0.47, 0.36, 0.29]
+     "tint": [0.47, 0.36, 0.29],
+     "arm": {"acrossM": 0.0028, "alongM": 0.02, "wide01": 0.24, "sets": [{"turnDeg": 10, "long01": 1.0, "drawn": 0.6}, {"turnDeg": -16, "long01": 0.75, "drawn": 0.45}], "from": [0.1, -0.25], "share": 0.55, "tint": [0.5, 0.38, 0.3], "note": "Hand take 61 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: no hairs that read at this size). Held up from his eyes a pixel of the frame is about half a millimetre of the forearm, and the fine hairs above are thinner than that: there they give a tone and no hairs. On the forearm alone a second, coarser set is drawn over them, as the eye sees the hairs of an arm from that far: fewer, each about two thirds of a millimetre wide at its foot. Its keys read as the fine set's; from is where it comes in, in hands before the wrist (negative is behind it): none at from[0], whole at from[1]. The build's starting numbers, by eye."}
     },
     "hairNote": "Take 41 (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 3: from the walker's eyes the bare forearm read large and smooth beside the built vines): short hairs drawn into the sheet's colour, along the arm, on its back and its sides, none on the palm's side. Each lies in a cell acrossM wide and alongM long; it is wide01 of a cell wide at its foot and soft to half of that; drawn is the share of the cells that hold one; they thin out over the back of the hand between fadeAt[0] and fadeAt[1] of a hand before the wrist; share and tint as for the other marks. The colour alone: the height is not changed by them. The builder's numbers, by eye from the page's frames at the walker's eye.",
     "mottle": {

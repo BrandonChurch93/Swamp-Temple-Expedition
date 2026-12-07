@@ -553,19 +553,27 @@ def sheet(hand, folder, pressed):
     colour = mix('MULTIPLY', calc('MULTIPLY', veinTone, VT['share']), colour, VT['tint'])
     if 'armVein' in M and 'armVein' in pressed: colour = mix('MULTIPLY', calc('MULTIPLY', of('armVein'), M['armVein']['share']), colour, M['armVein']['tint'])          # a vein of the forearm showing through the skin
     R = M['hair']
-    def hairs_of(way):          # one set of hairs: every hair of it lies at the set's turn and is as long as the set says; which are drawn and how strong each is, is the cell's own
+    def hairs_of(way, G=None):          # one set of hairs (G: the rows its cells are read from, the fine set's where none is given): every hair of it lies at the set's turn and is as long as the set says; which are drawn and how strong each is, is the cell's own
+        G = G or R
         turned = node('ShaderNodeVectorRotate', rotation_type='Z_AXIS'); link(moved.outputs[0], turned.inputs['Vector']); turned.inputs['Angle'].default_value = math.radians(way['turnDeg'])
-        drawnOut = node('ShaderNodeVectorMath', operation='MULTIPLY'); link(turned.outputs[0], drawnOut.inputs[0]); drawnOut.inputs[1].default_value = (1.0, R['acrossM'] / (R['alongM'] * way['long01']), 1.0)
-        hairs = node('ShaderNodeTexVoronoi', feature='F1'); link(drawnOut.outputs[0], hairs.inputs['Vector']); hairs.inputs['Scale'].default_value = 1 / R['acrossM']
+        drawnOut = node('ShaderNodeVectorMath', operation='MULTIPLY'); link(turned.outputs[0], drawnOut.inputs[0]); drawnOut.inputs[1].default_value = (1.0, G['acrossM'] / (G['alongM'] * way['long01']), 1.0)
+        hairs = node('ShaderNodeTexVoronoi', feature='F1'); link(drawnOut.outputs[0], hairs.inputs['Vector']); hairs.inputs['Scale'].default_value = 1 / G['acrossM']
         some = node('ShaderNodeSeparateColor'); link(hairs.outputs['Color'], some.inputs[0])
         strong = calc('ADD', R['least'], calc('MULTIPLY', some.outputs[1], 1 - R['least']))
-        return calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(hairs.outputs['Distance'], R['wide01'] * 0.5, R['wide01'])), calc('GREATER_THAN', some.outputs[0], 1 - way['drawn'])), strong)
+        return calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(hairs.outputs['Distance'], G['wide01'] * 0.5, G['wide01'])), calc('GREATER_THAN', some.outputs[0], 1 - way['drawn'])), strong)
     hair = hairs_of(R['sets'][0])
     for way in R['sets'][1:]: hair = calc('MAXIMUM', hair, hairs_of(way))
     thick = calc('ADD', R['thinnest'], calc('MULTIPLY', step(noise(R['thickM'], 1).outputs[0], R['thickFrom'], R['thickTo']), 1 - R['thinnest']))
     hair = calc('MULTIPLY', calc('MULTIPLY', hair, thick),
                 calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(R['fadeAt'][0]), m(R['fadeAt'][1]))), calc('SUBTRACT', 1.0, under)))          # short hairs along the arm, on its back and its sides, none on the palm's side
     colour = mix('MULTIPLY', calc('MULTIPLY', hair, R['share']), colour, R['tint'])
+    if 'arm' in R:          # the forearm's coarser hairs, drawn over the fine ones behind the wrist alone: wide enough to stand in a frame from his own eyes
+        A = R['arm']
+        coarse = hairs_of(A['sets'][0], A)
+        for way in A['sets'][1:]: coarse = calc('MAXIMUM', coarse, hairs_of(way, A))
+        coarse = calc('MULTIPLY', calc('MULTIPLY', coarse, thick),
+                      calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(A['from'][1]), m(A['from'][0]))), calc('SUBTRACT', 1.0, under)))
+        colour = mix('MULTIPLY', calc('MULTIPLY', coarse, A['share']), colour, A['tint'])
     colour = mix('MULTIPLY', calc('MINIMUM', 1.0, calc('ADD', calc('MULTIPLY', crease, M['crease']['share']), calc('MULTIPLY', wrinkle, M['wrinkle']['share']))), colour, M['crease']['tint'])
     if 'nail' in M and 'nail' in pressed: colour = mix('MULTIPLY', calc('MULTIPLY', of('nail'), M['nail']['share']), colour, M['nail']['tint'])          # the nail: paler and pinker than the skin round it
     for name in ('nailMoon', 'nailTip'):          # the half-moon at the nail's root and its pale free edge
