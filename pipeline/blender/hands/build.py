@@ -339,8 +339,9 @@ def detail(hand, CH):
     co += no * move[:, None]; me.vertices.foreach_set('co', co.ravel()); me.update()
     return np.clip(crease, 0, 1), np.clip(nail, 0, 1), np.clip(knuckle, 0, 1), np.clip(between, 0, 1)
 
-def masks(hand, crease):
-    """COLOR_0 as the look reads it: red moss, green wet, blue open. A hand: no moss, not wet, open; less open in a crease and in a hollow."""
+def masks(hand, crease, nail):
+    """COLOR_0 as the look reads it: red moss, green wet, blue open. A hand: no moss, not wet, open; less open in a crease and in a hollow.
+    The nail's plate alone takes a share of the green (detail.mask.nailGloss): the look draws a place of that mask smoother, which is what a nail is beside the skin."""
     M = P['detail']['mask']; me = hand.data; n = len(me.vertices)
     co = np.empty(n * 3); me.vertices.foreach_get('co', co); co = co.reshape(n, 3)
     no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
@@ -356,7 +357,7 @@ def masks(hand, crease):
     blue = M['open'] - (M['open'] - M['inCrease']) * crease - M['hollow'] * hollow
     blue = np.clip(blue, 0, 1)
     att = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
-    rgba = np.zeros((n, 4)); rgba[:, 2] = blue; rgba[:, 3] = 1; att.data.foreach_set('color', rgba.ravel())
+    rgba = np.zeros((n, 4)); rgba[:, 1] = M.get('nailGloss', 0.0) * nail; rgba[:, 2] = blue; rgba[:, 3] = 1; att.data.foreach_set('color', rgba.ravel())
     me.color_attributes.active_color = att; me.color_attributes.render_color_index = 0
     return float(blue.min()), float(blue.mean()), hollow
 
@@ -846,7 +847,7 @@ def export(hand, skeleton, folder, record):
 def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     CH = chains(); hand = build_skin(CH); bones = bone_list(CH)
-    crease, nail, knuckle, between = detail(hand, CH); low, mean_blue, hollow = masks(hand, crease); made_tone = tone(hand, crease, nail, knuckle, hollow, between); made_thin = thinness(hand)
+    crease, nail, knuckle, between = detail(hand, CH); low, mean_blue, hollow = masks(hand, crease, nail); made_tone = tone(hand, crease, nail, knuckle, hollow, between); made_thin = thinness(hand)
     fine = None
     N = P['detail']['normalMap']; made = dict(N, **N.get('tiers', {}).get(flag('tier'), {})).get('made', False)       # the table says which file of the take keeps one (`made`, a tier's own under `tiers`)
     if flag('normal-map', '1' if made else '0') == '1' and flag('out'):       # `--normal-map 1` or `0` on the line overrules the table, for a trial
@@ -870,7 +871,7 @@ def main():
                       'note': 'In the frame of the file (the wrist at its origin, the fingers toward -z, the back of the hand up): the middle of the rod the closed pose is shut round, the way it runs toward the little finger\'s side, and its radius.'}
     hooks = [k for k, C in P['poses'].items() if C.get('hook')]       # the pose in which one finger is bent to a hook that carries a ring of wire: handin.py finds the hollow of that finger on the skin
     if hooks: record['hook'] = {'pose': hooks[0], 'as': P['poses'][hooks[0]]['as'], 'finger': P['poses'][hooks[0]]['hook']}
-    record['masks'] = {'attribute': 'COLOR_0', 'red': 'moss, 0', 'green': 'wet, 0', 'blue': 'open', 'blueLeast': low, 'blueMean': mean_blue}
+    record['masks'] = {'attribute': 'COLOR_0', 'red': 'moss, 0', 'green': "wet, 0 but on the nail's plate (smoother there)" if P['detail']['mask'].get('nailGloss') else 'wet, 0', 'blue': 'open', 'blueLeast': low, 'blueMean': mean_blue}
     if made_normal: record['normalMap'] = made_normal
     record['unwrap'] = dict(laid, note='TEXCOORD_0 as this file holds it: the share of the sheet\'s square its faces fill, and the least and the most of its places before the triangles were folded away.')
     if made_sheet: record['sheet'] = made_sheet
