@@ -216,3 +216,18 @@ Disk: the most used by test builds in the run was 1,091 MB, at 3:55:45 PM MT, wh
 Free before the run 5,913 MB, after it 5856 MB. `/tmp`: no `sound-test-*` folder lies there after the run.
 Kept logs: `out/work/kept-runs/b90-c8bc456/run`; the raw logs are also on the branch `agent/tools-report`, in
 `batch90/`.
+
+`main` moved while the lines ran, from `fb0722a7` to `f690d02c`: three commits of `kit/CLOCK.json` and
+`kit/PROGRESS.md` alone (`760dc844`, `37c527e2`, `f690d02c`). Merged after the lines (`c5a9e612`): against
+the batch's head it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 10 in, 5 out, and no other
+file. The thirteen test files that read those two files ran again on the merge: 13 of 13 files, 256 of 256
+tests. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: n3066 (the deputy's notes of 2:04 PM MT, "then n3066", and of 3:26 PM MT, "Next: batch 90"): what one
+plain `npm test` costs and which tests go red in it, with the test files that each open a page of the whole
+world side by side as they stand today and one after another. Then batch 91 on this head, from the `FOR THE
+BATCH:` lines as they stand when it is laid; of the look's heads none but those the deputy names.
