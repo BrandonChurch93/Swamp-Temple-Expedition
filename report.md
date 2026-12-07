@@ -2,6 +2,14 @@
 
 Written Dec 6, 2026, 6:36 PM MT (clock read 18:36:04), whole, ahead of the limit of 6:55 PM MT. The whole report before it: 4:30 PM MT, Dec 6, added to at 4:40, 4:44, 5:01, 5:15, 5:21, 5:29, 5:48, 5:53, 5:58, 6:03, 6:07, 6:14, 6:24 and 6:28 PM MT; all of them are folded in here. The next whole report: 8:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 7:37 PM MT (clock read 19:37:00)
+
+- The four alone on `35d3da130a578b4a3ff2b5bea98b4309dcde6ba1` has ended, 6:58:24 to 7:36:38 PM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 1 (232 files of 233 passed, 1 failed; 2,517 tests passed, 1 failed, 1 expected fail, 2 skipped; 2,231.93 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; the same take hash `03a35478...dd81`). NOT GREEN by these lines.
+- The one red is the same line as inside the fours on `8e62eb5b`, `3bf78143` and `b77f1941` (the fourth time inside a four): `tests/core/page.test.mjs`, "on the site as it ships, a look is of the part it is given" (line 2498): `boardwalk.loose-plank-standing-on-end-at-the-break, built: its own pixels in the look, over the whole view's 1517: expected 0 to be greater than 1517`. Not a lost browser and not a time-out. Cause UNKNOWN (ask r). Take 119 changed one trunk file of the crossing.
+- That file runs alone on the same tree since 7:36:54 PM MT, nothing beside it. Green alone: the head is green by n3043 e, the file named, and is offered. Red alone: `FOR THE BATCH:` stays `b77f1941`.
+- Beside this four, mine: the three kinds of slips named below (backticks in a search pattern; `python3 --version` once; two redirects of the error stream to nowhere), and the machine's stall of 7:10 to 7:12 PM MT. The lead may hold the run void.
+- Room on the disk after the four's working folders were removed: 5,036 MB free (MEASURED).
+
 ## Added 7:20 PM MT (clock read 19:20:22)
 
 - SLIP 109 on read-first, mine (after 7:13:51 PM, the last clock read before my memory was cut, to 7:14:45 PM, the last clock read before the saved brief was read; the brief itself was begun after a wait of 240 seconds and read 7:19:35 PM): after a cut I went on from the summary: three reading commands (headings and lines of this file with the four's status; the list of my bake folder, the free room on the disk, the state and head of my bake tree; the four's lines of the process list with the machine's load) and one wait on the four, started and polled once. Nothing written, nothing in a work tree, no commit, no push; the four untouched. Only then the saved brief, the notes n3046 to n3043 and my state file were read, whole (to 7:20:05 PM MT). My memory file says 109.
