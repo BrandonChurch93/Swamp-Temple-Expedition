@@ -350,7 +350,7 @@ def lantern():
         sh.tube(path, 'tin', Tu['deep01'] * R, Tu['wide01'] * R, Tu['sides'], up=Y, square=Tu.get('square', 2.6))
     Gd = N['guard']; wr = Gd['wire01'] * R
     for (r, z), _ in zip(Gd['rings'], range(2)):
-        sh.tube([base + Vector((math.cos(a) * r * R, math.sin(a) * r * R, z * H)) for a in [k / n * 2 * math.pi for k in range(n)]], 'tin', wr, wr, Gd['sides'], up=Z, closed_path=True)
+        sh.tube([base + Vector((math.cos(a) * r * R, math.sin(a) * r * R, z * H)) for a in [k / n * 2 * math.pi for k in range(n)]], 'tin', wr, wr, Gd['sides'], up=Z, closed_path=True, worn=Gd.get('bare'))       # bare: the wire holds no rust of the patches, the specks or the creases
     for k in range(Gd['cross']):
         for way in (1, -1):                                               # the wires of the guard, crossed before the glass
             a0 = k / Gd['cross'] * 2 * math.pi; path = []
@@ -358,7 +358,7 @@ def lantern():
                 t = i / Gd['steps']; a = a0 + way * rad(Gd['crossSweepDeg']) * t; z = Gd['crossFrom01'] + (Gd['crossTo01'] - Gd['crossFrom01']) * t
                 r = lerp([(0.0, Gd['rings'][0][0]), (0.5, Gd['ringR01'][1]), (1.0, Gd['rings'][1][0])], t)
                 path.append(base + Vector((math.cos(a) * r * R, math.sin(a) * r * R, z * H)))
-            sh.tube(path, 'tin', wr, wr, Gd['sides'], up=Z)
+            sh.tube(path, 'tin', wr, wr, Gd['sides'], up=Z, worn=Gd.get('bare'))
             Tw = Gd.get('twist')
             if Tw:                                                        # the wire's end wound round itself in a twist
                 m0 = int(len(path) * (1 - Tw['share01'])); coil = []; rr = wr * Tw['radiusOfWire01']

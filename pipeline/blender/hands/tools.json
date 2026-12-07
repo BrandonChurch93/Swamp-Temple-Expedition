@@ -360,7 +360,7 @@
      "notOn": "worn"
     },
     {
-     "note": "specks of rust; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): darker",
+     "note": "specks of rust; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): darker; after the view of the lantern held near beside T-B on Dec 6, 2026 (the built tin stood dotted dark all over, the picture's tin has stains and streaks and few dots): fewer",
      "colour": [
       0.1,
       0.05,
@@ -369,8 +369,8 @@
      "rough": 0.95,
      "metal": 0.05,
      "perMetre": 140.0,
-     "from": 0.6,
-     "to": 0.7,
+     "from": 0.67,
+     "to": 0.75,
      "notOn": "worn"
     },
     {
@@ -434,7 +434,7 @@
      ]
     },
     {
-     "note": "rust in the creases; after the view of the lantern held near beside T-B on Dec 5, 2026 (the lead's note n3045: the worst fault of my part beside its picture; the built tin stood clean with small specks, the picture's steel carries orange-brown rust where its parts meet: round the tubes' feet and heads, under the hood, round the plate): gathered in the hollows of the lantern's own shape, not on its open planes",
+     "note": "rust in the creases; after the view of the lantern held near beside T-B on Dec 5, 2026 (the lead's note n3045: the worst fault of my part beside its picture; the built tin stood clean with small specks, the picture's steel carries orange-brown rust where its parts meet: round the tubes' feet and heads, under the hood, round the plate): gathered in the hollows of the lantern's own shape, not on its open planes; from Dec 6, 2026 held off the wires marked bare (the ring, the guard), which lie in such a hollow whole and stood rust-orange from end to end",
      "colour": [
       0.24,
       0.1,
@@ -449,7 +449,8 @@
      "hollow": [
       0.012,
       0.7
-     ]
+     ],
+     "notOn": "worn"
     },
     {
      "note": "thin streaks of rust that run down the tin; after the same view: the picture's tubes carry rust in runs down their length",
@@ -1530,7 +1531,9 @@
     "plain": true,
     "plainNote": "The twist's wire is under a millimetre thick: it takes no places of its own on the copper sheet (sheets.plainPlace01)."
    },
-   "note": " After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045: the worst fault of my part beside its picture; the built guard stood as a close cage of thick wires, the picture's is a few thin wires that cross once before the glass): the wire about half as thick, three crossed pairs in the place of four, each wire a third of the way round, so that each pair crosses once at the middle and the ends meet at the upper ring."
+   "note": " After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045: the worst fault of my part beside its picture; the built guard stood as a close cage of thick wires, the picture's is a few thin wires that cross once before the glass): the wire about half as thick, three crossed pairs in the place of four, each wire a third of the way round, so that each pair crosses once at the middle and the ends meet at the upper ring.",
+   "bare": 1.0,
+   "bareNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the guard's two rings and its crossed wires read as bright copper; the picture's are grey wire with one copper twist. The wires lie against the globe, in a hollow of the lantern's own shape, and the rust of the creases gathered on them whole. bare: how far the wires are marked for the layers of wear as the ring is (0 to 1; swatches.tin.notOnNote), so that the layers held off the ring are held off them."
   },
   "cap": {
    "at": [
