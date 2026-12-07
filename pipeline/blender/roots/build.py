@@ -2877,6 +2877,8 @@ def build_torrents():
                 if RG: streak += RG['lumpM'] * s * noise.noise(Vector((u * RG['lumps'] + seed, s * RG['lumpsAlong'] + seed, 3.0)))   # and its face broken into lumps, more the farther it has fallen
                 up = max(0.0, up_m * prof + streak * min(1.0, 3 * prof)); dn = dn_m * prof
                 if K.get('underRough'): dn *= 1 + K['underRough']['gain'] * noise.noise(Vector((u * K['underRough']['across'] + seed, s * K['underRough']['along'] + seed, 21.0)))   # take 21: where the shapes give it, the body's under face swells and sinks in lumps; without the key as before
+                FY = K.get('fray')   # take 24 (the deputy's line of Dec 7, 2026, 12:12 PM MT: clean outlines, no torn water): where the shapes give it, the body thins to tongues from fray.fromS of its fall on, in patches that run along the flow; without the key as before
+                if FY and s > FY['fromS']: fq = max(FY['least01'], 1 - ((s - FY['fromS']) / (1 - FY['fromS'])) ** FY['power'] * min(1.0, max(0.0, FY['bias'] + FY['gain'] * noise.noise(Vector((u * FY['across'] + seed, s * FY['along'] + seed, 31.0)))))); up *= fq; dn *= fq
                 tw = 0.0 if not FT else min(1.0, max(0.0, max(1 - s / FT['lipS'], (s - FT['footS']) / (1 - FT['footS']), FT.get('edgeGain', 1.0) * (abs(u) - FT['edge01']) / (1 - FT['edge01']), FT['crest'] * s * streak / K['streakM'])
                                                     * (1 + FT['patch01'] * noise.noise(Vector((u * FT['patches'] + seed, s * FT['patchesAlong'], 11.0))))))   # foam at the lip, at the foot, along the torn edges and on the crests, in patches
                 for row, off in ((ta, up), (ba, -dn)):
@@ -2890,7 +2892,7 @@ def build_torrents():
             tr = rng_for('torrents-torn:' + E['wall']); kr = max(2, TR['acrossSteps'] // coarse); nr = TR['ribbons']; sheets = [(top, bot, k)] if TR.get('over') else []   # take 17: where the shapes ask for it (`over`) the fall's one body stays under its ribbons; without the key the ribbons alone, as before
             for r in range(nr):
                 ur = -1 + 2 * (r + 0.5 + tr.uniform(-TR['jitter01'], TR['jitter01'])) / nr; prof_g = max(TR['least01'], max(0.0, 1 - ur * ur) ** K['roundPower'])
-                vr = v * (1 + TR.get('faster01', 0.0) + tr.uniform(-TR['speed01'], TR['speed01'])); yr = y0 + h0 * TR['high01'] * tr.uniform(-1, 1) * prof_g; Tr = math.sqrt(2 * (yr - floor) / g); sd = tr.uniform(0, 100); rt, rb, alr, wasr = [], [], 0.0, None
+                vr = v * (1 + TR.get('faster01', 0.0) + tr.uniform(-TR['speed01'], TR['speed01'])); yr = y0 + h0 * TR['high01'] * tr.uniform(-1, 1) * prof_g; Tr = math.sqrt(2 * (yr - floor) / g); sd = tr.uniform(0, 100); rt, rb, alr, wasr, gqs = [], [], 0.0, None, []
                 SL = TR.get('slow'); slow = bool(SL) and tr.random() < SL['share']; ride = tr.uniform(*TR['ride01']) if TR.get('ride01') and not slow else 0.0; peel = tr.uniform(0.0, TR['peelM']) if TR.get('peelM') and not slow else 0.0   # take 21 (the deputy's note n3067: then the edges): where the shapes give them, a ribbon rides on the body's face (ride01) and peels off it as it falls (peelM), and a share of the ribbons (slow) leaves the lip slower and falls under the arc; without the keys the bytes as before
                 if slow: vr = v * tr.uniform(*SL['speed01'])
                 for i in range(n + 1):
@@ -2902,7 +2904,7 @@ def build_torrents():
                     GO = TR.get('gouts'); gq = 1.0 if not GO else max(GO['least01'], 1 - GO['deep01'] * min(1.0, s / GO['byS']) * min(1.0, max(0.0, 0.5 + GO['gain'] * noise.noise(Vector((s * GO['along'] + sd * 1.7, sd, 13.0))))))   # take 12: a ribbon pinched and swollen along its fall, torn into gouts (without the key as before)
                     wr *= gq
                     if slow: wr *= SL.get('wider', 1.0)
-                    if ride or peel: lift = ride * lerp(h0, K['upM'], s) * prof_g + peel * s * s; cx += nx * lift; cy += ny * lift
+                    if ride or peel or TR.get('flutterM'): lift = ride * lerp(h0, K['upM'], s) * prof_g + peel * s * s + (TR['flutterM'] * s * noise.noise(Vector((s * TR['flutterAlong'] + sd * 2.3, sd, 17.0))) if TR.get('flutterM') else 0.0); cx += nx * lift; cy += ny * lift   # take 24: where the shapes give it (torn.flutterM), a ribbon swings off its arc as it falls, so that no strand is a straight line; without the key as before
                     thin = (1 - TR['thinner01'] * s) * prof_g * gq ** 0.5 * (SL.get('flat01', 1.0) if slow else TR.get('flat01', 1.0)); up_m, dn_m = lerp(h0, K['upM'], s) * thin, lerp(h0, K['downM'], s) * thin; ta, ba = [], []
                     for m in range(kr + 1):
                         ul = -1 + 2 * m / kr; prof = max(0.0, 1 - ul * ul) ** 0.5; ug = ur + ul / nr; z = zc + ul * wr
@@ -2915,13 +2917,14 @@ def build_torrents():
                             x, y = cx + nx * off, max(floor, cy + ny * off)
                             if (x - face) * d > 0: x = face + d * max(0.0, (x - face) * d); x = mid - d * max(K['wayClearM'], (mid - x) * d)
                             row.append(((x, y, z), (z / K['tileM'], alr / K['tileM']), tw if row is ta else tw * (FT['under01'] if FT else 0), (d * vr / L, -g * tau / L, 0.0))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
-                    rt.append(ta); rb.append(ba)
-                sheets.append((rt, rb, kr))
+                    rt.append(ta); rb.append(ba); gqs.append(gq)
+                sheets.append((rt, rb, kr, gqs))
             facts['ribbons'] = facts.get('ribbons', 0) + nr
-        for g_top, g_bot, kk in sheets:
+        for sheet in sheets:
+            g_top, g_bot, kk = sheet[:3]; cut = (TR.get('gouts') or {}).get('cut01') if TR and len(sheet) > 3 else None   # take 24: where the shapes give it (torn.gouts.cut01), a ribbon has no face where its gout is thinner than that at both ends of the face: torn into tatters; without the key every face, as before
             for grid, sign in ((g_top, 1), (g_bot, -1)):
                 P = [q[0] for line in grid for q in line]; idx = lambda i, m: i * (kk + 1) + m
-                F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(kk)]
+                F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(kk) if not cut or max(sheet[3][i], sheet[3][i + 1]) > cut]
                 lay(water, P, F, [q[1] for line in grid for q in line], [wm] * len(P), [q[2] for line in grid for q in line], [q[3] for line in grid for q in line], [(q[1][0] * K['tileM'], q[1][1] * K['tileM']) for line in grid for q in line])
         facts['torrents'] += 1; foot_x, foot_half = x0 + d * v * T, w0 / 2 + K['spreadM'] / 2
         for j in range(J['count']):                                                                                       # thin jets from the same hole, beside the sheet
@@ -2981,11 +2984,22 @@ def build_torrents():
             lay(foam, P, F, UV, [fm] * len(P), [lerp(FO['tint01'][0], FO['tint01'][1], a / A) for a in range(A + 1) for b in range(B)] if FO.get('tint01') else 1.0); facts['foam'] += 1   # take 21: where the shapes give it (foam.tint01), a mound's share of foam runs from its foot to its top; without the key 1 all over, as before
         SP = K.get('spray')
         if SP:                                                                                                            # spray: drops thrown off the sheet as it falls, and thrown up where it lands
-            def drop(c, r):
+            def rad():   # take 24: where the shapes give it (spray.radiusPower), most drops are fine and few are large: the radius runs between its two ends by a power of the one number drawn; without the key evenly, as before
+                if not SP.get('radiusPower'): return rng.uniform(*SP['radiusM'])
+                return SP['radiusM'][0] * (SP['radiusM'][1] / SP['radiusM'][0]) ** (rng.uniform(0, 1) ** SP['radiusPower'])
+            def drop(c, r, vel=None):
                 nonlocal nearest
                 if (c.x - face) * d <= r: return False
                 c.x = mid - d * max(K['wayClearM'] + r, (mid - c.x) * d); c.y = max(floor + r, c.y)
                 if (c.x - face) * d <= r: return False
+                ST = SP.get('streak')   # take 24 (the deputy's line of Dec 7, 2026, 10:31 AM MT: your drops are sharp dots; S13's water is blurred): where the shapes give it, a drop is a streak along its own flight, as long as it flies in streak.shutterS, its head thick and its tail a point; without the key as before
+                if ST and vel is not None and vel.length > 1e-6:
+                    t = vel.normalized(); ln = max(ST['leastM'], vel.length * rng.uniform(*ST['shutterS'])); e1 = t.cross(Vector((0, 0, 1))); e1 = e1.normalized() if e1.length > 1e-6 else Vector((1, 0, 0)); e2 = t.cross(e1); hd = c + t * (ln * ST['head01'])
+                    Q = [c - t * (ln * (1 - ST['head01']))] + [hd + (e1 * math.cos(2 * math.pi * q / 3) + e2 * math.sin(2 * math.pi * q / 3)) * r for q in range(3)]
+                    for q in Q: q.x = mid - d * max(K['wayClearM'], (mid - q.x) * d); q.x = face + d * max(0.001, (q.x - face) * d); q.y = max(floor, q.y)   # no point nearer the way than wayClearM, none in the wall, none under the floor
+                    P = [tuple(q) for q in Q]; cen = (Q[0] + Q[1] + Q[2] + Q[3]) / 4; T3 = [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]]
+                    F = [faced(P, t3 + [t3[0]], Vector(P[t3[0]]) + Vector(P[t3[1]]) + Vector(P[t3[2]]) - 3 * cen)[:3] for t3 in T3]
+                    lay(foam, P, F, [(0.5, 0.5)] * len(P), [fm] * len(P), rng.uniform(*SP['tint01']) if SP.get('tint01') else 1.0); nearest = min([nearest] + [off_way(q.x, q.z) for q in Q]); facts['drops'] = facts.get('drops', 0) + 1; return True
                 ax = [Vector((r, 0, 0)), Vector((0, r * SP['longer'], 0)), Vector((0, 0, r))]
                 P = [tuple(c + q) for q in ((ax[1], ax[0], ax[2], -ax[0]) if (coarse > 1 or SP.get('tetra')) else (ax[1], -ax[1], ax[0], ax[2], -ax[0], -ax[2]))]
                 T3 = [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]] if (coarse > 1 or SP.get('tetra')) else [[0, 2, 3], [0, 3, 4], [0, 4, 5], [0, 5, 2], [1, 3, 2], [1, 4, 3], [1, 5, 4], [1, 2, 5]]
@@ -2994,10 +3008,10 @@ def build_torrents():
             for j in range(SP['offTheSheet'] // (coarse if SP.get('tetra') else 1)):   # where the film's drops have four faces too (spray.tetra), the rough set carries half of them
                 s = rng.uniform(SP['fromS'], 1.0); u = rng.uniform(-1, 1) * SP['beside']; tau = T * s; L = math.hypot(v, g * tau); nx, ny = d * g * tau / L, v / L
                 half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; off = lerp(h0, K['upM'], s) * max(0.0, 1 - min(1.0, u * u)) ** K['roundPower'] + rng.uniform(0.02, SP['offM']) * s
-                drop(Vector((x0 + d * v * tau + nx * off, y0 - 0.5 * g * tau * tau + ny * off, z0 + u * half)), rng.uniform(*SP['radiusM']))
+                drop(Vector((x0 + d * v * tau + nx * off, y0 - 0.5 * g * tau * tau + ny * off, z0 + u * half)), rad(), Vector((d * v, -g * tau, u * K['spreadM'] / 2 / T)) if SP.get('streak') else None)
             for j in range(SP['atTheFoot'] // (coarse if SP.get('tetra') else 1)):
                 vy, vx, vz = rng.uniform(*SP['upMps']), rng.uniform(-SP['outMps'], SP['outMps']), rng.uniform(-SP['outMps'], SP['outMps']); tau = rng.uniform(0.05, 2 * vy / g)
-                drop(Vector((foot_x + d * rng.uniform(-FO['alongM'], FO['alongM']) + vx * tau, floor + vy * tau - 0.5 * g * tau * tau, z0 + rng.uniform(-1, 1) * foot_half + vz * tau)), rng.uniform(*SP['radiusM']))
+                drop(Vector((foot_x + d * rng.uniform(-FO['alongM'], FO['alongM']) + vx * tau, floor + vy * tau - 0.5 * g * tau * tau, z0 + rng.uniform(-1, 1) * foot_half + vz * tau)), rad(), Vector((vx, vy - g * tau, vz)) if SP.get('streak') else None)
         FR = K.get('froth')
         if FR:                                                                                                            # froth: pale rough lumps that ride the lower sheet, and low ones run out over the floor toward the middle of the hall
             fr = rng_for('torrents-froth:' + E['wall']); A, B = max(2, FR['rings'] // coarse), max(5, FR['around'] // coarse)
