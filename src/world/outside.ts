@@ -158,22 +158,65 @@ uniform vec3 uHorizon;
 uniform vec3 uZenith;
 uniform float uZenithAt;
 uniform vec3 uGlow[3];
+uniform vec4 uCrown;
+uniform vec4 uCrownFar;
+uniform vec3 uCrownColour;
 varying vec3 vDir;
+float skyLump(float cell, float count) {
+  return fract(sin(mod(cell, count) * 12.9898 + count) * 43758.5453);
+}
+// How high the crowns stand at one place round the horizon: lumps between the lowest and the highest top.
+float skyCrownTop(float turn, float count, float top, float low) {
+  float at = turn * count;
+  float i = floor(at);
+  float f = fract(at);
+  f = f * f * (3.0 - 2.0 * f);
+  float broad = mix(skyLump(i, count), skyLump(i + 1.0, count), f);
+  float at2 = turn * count * 2.0;
+  float i2 = floor(at2);
+  float f2 = fract(at2);
+  f2 = f2 * f2 * (3.0 - 2.0 * f2);
+  float fine = mix(skyLump(i2, count * 2.0), skyLump(i2 + 1.0, count * 2.0), f2);
+  return top * (low + (1.0 - low) * (broad * 2.0 + fine) / 3.0);
+}
 void main() {
   vec3 d = normalize(vDir);
   vec3 c = mix(uHorizon, uZenith, smoothstep(0.0, uZenithAt, abs(d.y)));
   float s = max(dot(d, uSunDir), 0.0);
   for (int i = 0; i < 3; i++) c += uSunColor * (uGlow[i].x * pow(s, uGlow[i].y));
+  if (uCrown.x > 0.0) {
+    // The trees beyond the wall, in the haze: a farther row, paler, behind a nearer one.
+    float turn = atan(d.z, d.x) / 6.283185307179586 + 0.5;
+    float farTop = skyCrownTop(turn + 0.5 / uCrown.w, uCrown.w, uCrownFar.x, uCrown.y);
+    c = mix(c, mix(uCrownColour, c, uCrownFar.y), 1.0 - smoothstep(farTop - uCrown.z, farTop + uCrown.z, d.y));
+    float top = skyCrownTop(turn, uCrown.w, uCrown.x, uCrown.y);
+    c = mix(c, uCrownColour, 1.0 - smoothstep(top - uCrown.z, top + uCrown.z, d.y));
+  }
   gl_FragColor = vec4(c, 1.0);
 }
 `;
 
+/** The crowns of the trees that stand beyond a wall, as a sky's dome shows them in its haze (a row's `crowns`). */
+export interface SkyCrowns { topUp01: number; lowShare01: number; softUp01: number; perTurn: number; colour: Triple; farUp01: number; farPale01: number }
+
+/**
+ * How much of the sky the nearer row of crowns covers at one rise of the eye's way (0 along the ground, 1 straight up), where
+ * the row's top stands at `top01` of its highest: 1 under the top, 0 over it, eased over the row's soft edge. The
+ * dome's shader does the same sum.
+ */
+export function crownCoverAt(up01: number, top01: number, crowns: SkyCrowns): number {
+  const top = crowns.topUp01 * (crowns.lowShare01 + (1 - crowns.lowShare01) * top01);
+  const t = Math.min(1, Math.max(0, (up01 - (top - crowns.softUp01)) / (2 * crowns.softUp01)));
+  return 1 - t * t * (3 - 2 * t);
+}
+
 /**
  * The sky's dome: the upper half of a sphere, seen from within, in the colours and the sun's glow the numbers give.
  * The outside has one from the water's line up; a room of the inside that stands open to the sky has its own
- * (`inside.openSkyByArea` of the look file), with the same sun.
+ * (`inside.openSkyByArea` of the look file), with the same sun, and may show the crowns of the trees beyond its wall
+ * (the row's `crowns`).
  */
-export function skyDomeOf(seen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number }, toSun: Triple, sunColour: Triple): THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial> {
+export function skyDomeOf(seen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number; crowns?: SkyCrowns }, toSun: Triple, sunColour: Triple): THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial> {
   const material = new THREE.ShaderMaterial({
     vertexShader: SKY_VERT, fragmentShader: SKY_FRAG, side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: {
@@ -181,6 +224,10 @@ export function skyDomeOf(seen: { horizonColour: Triple; zenithColour: Triple; z
       uHorizon: { value: new THREE.Vector3(seen.horizonColour[0], seen.horizonColour[1], seen.horizonColour[2]).multiplyScalar(seen.strength) },
       uZenith: { value: new THREE.Vector3(seen.zenithColour[0], seen.zenithColour[1], seen.zenithColour[2]).multiplyScalar(seen.strength) }, uZenithAt: { value: seen.zenithAtUp01 },
       uGlow: { value: [0, 1, 2].map((i) => new THREE.Vector3(seen.sunGlow[2 * i], seen.sunGlow[2 * i + 1], 0)) },
+      // The crowns beyond the wall: none where the sky's numbers name none (the first number 0).
+      uCrown: { value: seen.crowns ? new THREE.Vector4(seen.crowns.topUp01, seen.crowns.lowShare01, seen.crowns.softUp01, seen.crowns.perTurn) : new THREE.Vector4(0, 0, 0, 0) },
+      uCrownFar: { value: seen.crowns ? new THREE.Vector4(seen.crowns.farUp01, seen.crowns.farPale01, 0, 0) : new THREE.Vector4(0, 0, 0, 0) },
+      uCrownColour: { value: seen.crowns ? new THREE.Vector3(seen.crowns.colour[0], seen.crowns.colour[1], seen.crowns.colour[2]).multiplyScalar(seen.strength) : new THREE.Vector3(0, 0, 0) },
     },
   });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(seen.domeRadiusM, seen.domeSides, seen.domeSides / 2, 0, 2 * Math.PI, 0, Math.PI / 2), material);
