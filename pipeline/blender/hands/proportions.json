@@ -94,7 +94,7 @@
      ]
     },
     "knuckle": {
-     "share": 0.3,
+     "share": 0.22,
      "tint": [
       1.0,
       0.85,
@@ -105,8 +105,9 @@
     "wrinkle": {
      "stepM": 0.003,
      "wide01": 0.2,
-     "deep": 0.2,
-     "share": 0.1
+     "deep": 0.45,
+     "share": 0.5,
+     "take64Note": "Hand take 64 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: finger joints, creases that hold shade): the band over a finger's joint read as a dull smudge with no fine line. The lines the sheet draws across a joint are darker and deeper (share was 0.1, deep 0.2) and the smudge under them is weaker (knuckle.share was 0.3). The build's starting numbers."
     },
     "hollow": {
      "share": 0.78,
