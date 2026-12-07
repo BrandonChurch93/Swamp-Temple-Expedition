@@ -251,23 +251,28 @@ def chance(*at):
     v = math.sin(sum(n * k for n, k in zip(at, (12.9898, 78.233, 37.719, 4.581)))) * 43758.5453
     return v - math.floor(v)
 
-def hairs(sh, rows, row, across, over=None):
+def hairs(sh, rows, row, across, over=None, parts=1):
     """The hair of a leg (legs.hair; the lead's note of Dec 3, 2026, 11:00 PM MT, point 4): at each ring of the leg and between the rings a round of bristles, each a thin
     spike of three sides that stands out of the skin and leans toward the foot. A bristle is held by the bones of the ring it stands on, so it bends with
     its part of the leg and with nothing else; it is part of the one skin and takes the leg's place on the sheet. None at the hip's cap or at the toe."""
-    H, kind = dict(LG['hair'], **(over or {})), sh.tag  # a feeler may carry numbers of its own over the legs' (palps.hair)
+    H0, kind = dict(LG['hair'], **(over or {})), sh.tag  # a feeler may carry numbers of its own over the legs' (palps.hair)
+    # A part of a leg may carry numbers of its own over the leg's (legs.hair.byPart, one table a part from the hip on): the foot's part is slim and its hair short.
+    by = H0.get('byPart') if over is None else None
     sh.tag = 'hair'
     thick = BUILD['legThickM'] * LG['radiusThick']
     # A round stands at each ring and, between two rings, at each of legs.hair.between places more, on the bones of the ring before it.
     rounds = []
     for i, (p, radius, v, bind) in enumerate(rows):
-        if i < H['skipFirst'] or i >= len(rows) - H['skipLast']: continue
+        if i < H0['skipFirst'] or i >= len(rows) - H0['skipLast']: continue
+        H = dict(H0, **by[min(int(v * parts), parts - 1)]) if by else H0
+        # A part's count to a round as a share of the leg's own (around01), so that the thinner coat's fewer hairs stay fewer there too.
+        if 'around01' in H: H = dict(H, around=max(3, round(H0['around'] * H['around01'])))
         along = (rows[min(i + 1, len(rows) - 1)][0] - rows[max(i - 1, 0)][0]).normalized()
         q, radius_q, v_q, _ = rows[i + 1]
         for m in range(H['between'] + 1):
             k = m / (H['between'] + 1)
-            rounds.append((lerp(p, q, k), lerp(radius, radius_q, k), lerp(v, v_q, k), bind, along))
-    for i, (p, radius, v, bind, along) in enumerate(rounds):
+            rounds.append((lerp(p, q, k), lerp(radius, radius_q, k), lerp(v, v_q, k), bind, along, H))
+    for i, (p, radius, v, bind, along, H) in enumerate(rounds):
         sidev = (across - along * across.dot(along)).normalized()
         upv = sidev.cross(along).normalized()
         sh.bind = bind
@@ -342,7 +347,7 @@ def limb(sh, joints, names, thick, row, outlines, hairy=False, hair=None, round_
                 if s < reach_a: at = curve(joints[i + 1] - (joints[i + 1] - joints[i]).normalized() * reach_a, joints[i + 1], joints[i + 1] + after.normalized() * reach_b, (1 - s / reach_a) / 2)
             rows.append((at, eased(outlines[i], u) * thick, (i + u) / parts, bind))
     tube(sh, rows, LG['around'], row, hinge)
-    if hairy and LG.get('hair'): hairs(sh, rows, row, hinge, hair)
+    if hairy and LG.get('hair'): hairs(sh, rows, row, hinge, hair, parts)
 
 def ankle_of(hip, foot):
     """Where the ankle stands over a foot, by rule: the foot's part, footLong01 of the config's lower leg long, stands footSteepDeg steep to the floor
