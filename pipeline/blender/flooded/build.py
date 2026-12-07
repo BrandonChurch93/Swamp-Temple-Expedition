@@ -247,6 +247,9 @@ def things():
     heads = 0
     for K in T.get('heads', ()):   # a carved head on a wall: a relief that stands out of the wall's face inside its own box
         s = solids[K['thing']]; lo, hi = box_of(s)
+        RL = K.get('roll'); real_ = s   # `roll` (take 43, S10; optional, on a head with `faces` and `whole`): a toppled head is a whole head that lies on its side, no relief on a slab. It is made standing, in its own box set on end (the box's height and its length across the face change places), and then every point made for it, its roots with it, is turned by `deg` degrees about the box's middle, about the way its face looks: at 90 its crown points along the floor and the stood-up box is the layout's box again. `sinkM`: it lies this deep in the pool's floor (what would go under the box's foot is laid flat on it, under the silt). `mossTop`: the look's moss mask on the side that is up now, by `by01` from `fromM` under the box's top, over `edgeM`. No point of its stone leaves the layout's box
+        if RL:
+            roll_ax = 2 - K['faces'][0]; sz_ = list(s['size']); sz_[roll_ax], sz_[1] = sz_[1], sz_[roll_ax]; s = {**s, 'size': sz_}; lo, hi = box_of(s); had_ = {m_k: len(x_.v) for m_k, x_ in G['PARTS'].get(part(s), {}).items()}
         if K.get('lies') == 'side':   # a fallen head on its side: its face looks along the floor, across its box's short way, its crown along the long way
             ax = 2 if s['size'][0] >= s['size'][2] else 0; av = 2 - ax; au = 1; sgn = K.get('faceSign', 1.0); base = lo[ax] if sgn > 0 else hi[ax]
         elif K.get('faces'):   # a head that stands free in the room: `faces` names the way its face looks, as an axis (0: x, 2: z) and a sign
@@ -355,7 +358,7 @@ def things():
             a, b, c = (V[k] for k in F[(nl_ // 2) * nm_][:3]); nrm = cross(tuple(b[i] - a[i] for i in range(3)), tuple(c[i] - a[i] for i in range(3)))
             if sum(nrm[i] * fw_[i] for i in range(3)) < 0: F = [q[::-1] for q in F]   # wound so that it looks outward (the face of the middle row, at the nose, looks the way the head does)
             F = [q for q in F if any(sgn * (V[k][ax] - base) > 1e-6 for k in q)]   # what lies wholly in the wall is not drawn
-            RO = WH.get('rootsOver')   # `whole.rootsOver` (take 42, S09; optional): thin roots come down the wall onto a wall head's crown and run on down over its stone, as S09's first head has them: dressing in the head's own file, no thing of the layout. Each of `count` strands begins on the wall `aboveM` over the crown, takes the head at `across01` of its width (-1 to 1 across the front half), wanders by `waveU` and `driftU` as it falls and ends at `to01` of the head's height (1 the crown, -1 the chin); it lies on the head's own points, lifted by `lift01` of its thickness. Its own draw, so that no other strand moves
+            RO = WH.get('rootsOver')   # `whole.rootsOver` (take 42, S09; optional): thin roots come down the wall onto a wall head's crown and run on down over its stone, as S09's first head has them: dressing in the head's own file, no thing of the layout. Each of `count` strands begins on the wall `aboveM` over the crown, takes the head at `across01` of its width (-1 to 1 across the front half), wanders by `waveU` and `driftU` as it falls and ends at `to01` of the head's height (1 the crown, -1 the chin); `acrossEach01` (take 43; optional) names the place of each strand in turn, where a face must stay clear; it lies on the head's own points, lifted by `lift01` of its thickness. Its own draw, so that no other strand moves
             if RO:
                 rs = shape(part(s), slug(RO['material'])); rr_ = __import__('random').Random(RO['seed']); cl_ = []
                 for j_r in range(nm_):
@@ -363,7 +366,7 @@ def things():
                     if cs_ > 0.05: cl_.append((math.copysign(abs(sn_) ** (2.0 / m_), sn_), j_r))
                 made_ = 0
                 for c_r in range(RO['count']):
-                    ua_ = rr_.uniform(*RO['across01']); ub_ = ua_ + rr_.uniform(-1.0, 1.0) * RO['driftU']; ph_ = rr_.uniform(0, 2 * math.pi); ra_ = rr_.uniform(*RO['thickM']); to_ = rr_.uniform(*RO['to01']); wv_ = rr_.uniform(*RO['waves'])
+                    ua_ = rr_.uniform(*RO['across01']); ua_ = RO['acrossEach01'][c_r] if RO.get('acrossEach01') else ua_; ub_ = ua_ + rr_.uniform(-1.0, 1.0) * RO['driftU']; ph_ = rr_.uniform(0, 2 * math.pi); ra_ = rr_.uniform(*RO['thickM']); to_ = rr_.uniform(*RO['to01']); wv_ = rr_.uniform(*RO['waves'])
                     rw_ = [i_r for i_r in range(1, nl_) if math.cos(math.pi * i_r / nl_) >= to_]; rw_ = rw_[::max(1, len(rw_) // (RO['roughCuts'] if rough else RO['cuts']))]
                     rp_, rd_ = [], []
                     for k_, i_r in enumerate(rw_):
@@ -375,6 +378,20 @@ def things():
                     tp_ = list(rp_[0]); tp_[ax] = base + sgn * ra_; tp_[1] = rp_[0][1] + RO['aboveM']
                     taper(rs, [tuple(tp_)] + [tuple(q_r) for q_r in rp_], [ra_] + rd_, RO['roughSides'] if rough else RO['sides'], tone=rr_.uniform(*RO['tone']) if RO.get('tone') else None); made_ += 1
                 facts.setdefault('rootsOver', []).append({'thing': K['thing'], 'strands': made_})
+            RA = WH.get('rootsAcross')   # `whole.rootsAcross` (take 43, S10; optional): roots that wrap a whole head: each of `count` strands begins behind the head at one side, goes round over its face at `at01` of its height (1 the crown, -1 the chin), or at its own entry of `atEach01` where that list stands, slanting by `slantV` and waving by `waveV`, and ends behind it at the other side, `span01` of the whole way round; it lies on the head's own points, lifted by `lift01` of its thickness, thinner toward its end (`tipM`). Dressing in the head's own file, no thing of the layout. Its own draw, so that no other strand moves
+            if RA:
+                rs = shape(part(s), slug(RA['material'])); rr_ = __import__('random').Random(RA['seed']); made_ = 0; nc_ = RA['roughCuts'] if rough else RA['cuts']
+                for c_r in range(RA['count']):
+                    v0_ = rr_.uniform(*RA['at01']); v0_ = RA['atEach01'][c_r] if RA.get('atEach01') else v0_; sl_ = rr_.uniform(-1.0, 1.0) * RA['slantV']; ph_ = rr_.uniform(0, 2 * math.pi); th_ = rr_.uniform(*RA['thickM']); way_ = 1 if c_r % 2 == 0 else -1; wv_ = rr_.uniform(*RA['waves'])
+                    rp_, rd_ = [], []
+                    for k_ in range(nc_ + 1):
+                        f_s = k_ / nc_; g_ = way_ * (2.0 * f_s - 1.0); j_r = round(RA['span01'] * g_ / 2 * nm_) % nm_   # the way round the head: 0 at the middle of its face
+                        vv_ = clamp(v0_ + sl_ * g_ + RA['waveV'] * math.sin(ph_ + wv_ * 2 * math.pi * f_s), -0.92, 0.92); i_r = min(nl_ - 1, max(1, round(math.acos(vv_) / math.pi * nl_)))
+                        p_ = V[i_r * nm_ + j_r]; o3_ = [p_[a3] - c0[a3] for a3 in range(3)]; ln_r = math.sqrt(sum(x_r * x_r for x_r in o3_)) or 1.0; r_s = th_ + (RA['tipM'] - th_) * f_s
+                        rp_.append([p_[a3] + o3_[a3] / ln_r * r_s * RA['lift01'] for a3 in range(3)]); rd_.append(r_s)
+                    for _ in range(2): rp_ = [rp_[0]] + [[(rp_[i_r - 1][a3] + 2 * rp_[i_r][a3] + rp_[i_r + 1][a3]) / 4 for a3 in range(3)] for i_r in range(1, len(rp_) - 1)] + [rp_[-1]]   # its line evened over the head's cells
+                    taper(rs, [tuple(q_r) for q_r in rp_], rd_, RA['roughSides'] if rough else RA['sides'], tone=rr_.uniform(*RA['tone']) if RA.get('tone') else None); made_ += 1
+                facts.setdefault('rootsAcross', []).append({'thing': K['thing'], 'strands': made_})
             NK = WH.get('neck')
             if NK:   # the neck: from inside the head, under its middle, down and back into the wall, as S09's necks go; no stump under the chin
                 base_v = len(sh.v); base_f = len(sh.f); top = [c0[k] + fw_[k] * NK['frontM'] for k in range(3)]; top[1] = cv - b_ * NK['from01']
@@ -522,8 +539,24 @@ def things():
                     fp[0][ax] = pts[i0][ax]   # it starts in the root it leaves
                     taper(rs, [tuple(q) for q in fp], gnarled(fp, frad, 1000 + 10 * c + k), n); made += 1
             facts.setdefault('wraps', []).append({'thing': K['thing'], 'strands': made, 'sides': n})
+        if RL:   # the head is laid over (`roll`)
+            an_ = math.radians(RL['deg']); ca_, sa_ = math.cos(an_), math.sin(an_); ctr_ = real_['centre']; s = real_; lo, hi = box_of(s); rolled = {'thing': K['thing'], 'flattened': 0, 'underFoot': 0, 'farthestOutM': 0.0}; tip_ = math.radians(RL.get('tipDeg', 0.0)); ct_, st_ = math.cos(tip_), math.sin(tip_); fa_, fs_ = K['faces'][0], K['faces'][1]
+            def laid(p_, stone):
+                d0_, d1_ = p_[roll_ax] - ctr_[roll_ax], p_[1] - ctr_[1]; q_ = list(p_); q_[roll_ax] = ctr_[roll_ax] + d0_ * ca_ - d1_ * sa_; q_[1] = ctr_[1] + d0_ * sa_ + d1_ * ca_
+                if tip_: e1_, e2_ = q_[1] - ctr_[1], q_[fa_] - ctr_[fa_]; q_[1] = ctr_[1] + e1_ * ct_ + fs_ * e2_ * st_; q_[fa_] = ctr_[fa_] - fs_ * e1_ * st_ + e2_ * ct_   # `tipDeg`: the laid head turned about its own length, so that its face looks up to the eye over it
+                q_[1] -= RL.get('sinkM', 0.0)
+                if q_[1] < lo[1]: q_[1] = lo[1]; rolled['underFoot'] += 1
+                if stone:
+                    c_ = [clamp(q_[a3], lo[a3], hi[a3]) for a3 in range(3)]; far_ = max(abs(c_[a3] - q_[a3]) for a3 in range(3)); rolled['farthestOutM'] = max(rolled['farthestOutM'], far_); rolled['flattened'] += 1 if far_ > 1e-6 else 0; q_ = c_
+                return tuple(q_)
+            V[:] = [laid(p_, True) for p_ in V]
+            for m_k, x_ in G['PARTS'][part(s)].items():
+                n0_ = had_.get(m_k, 0); x_.v[n0_:] = [laid(p_, x_ is sh) for p_ in x_.v[n0_:]]
+            MT = RL.get('mossTop')
+            if MT: M[:] = [(clamp(m_[0] + MT['by01'] * clamp((V[k_][1] - (hi[1] - MT['fromM']) + MT.get('raggedM', 0.0) * noise.noise(Vector((V[k_][0] / MT['scaleM'], V[k_][2] / MT['scaleM'], off + 29.0)))) / MT['edgeM'])), m_[1], m_[2]) for k_, m_ in enumerate(M)]
+            rolled['farthestOutM'] = round(rolled['farthestOutM'], 4); facts.setdefault('rolled', []).append(rolled)
         WD = K.get('weeds')
-        if WD and F and K.get('lies'):   # take 22 (S10): water weed stands in tufts on the pool's floor round a fallen head: thin blades from the floor up, bent over, inside the head's own box. Its own draw, so that no other strand moves
+        if WD and F and (K.get('lies') or RL):   # take 22 (S10): water weed stands in tufts on the pool's floor round a fallen head: thin blades from the floor up, bent over, inside the head's own box. Its own draw, so that no other strand moves
             ws = shape(part(s), slug(WD['material'])); wr = __import__('random').Random(WD['seed']); blades = 0
             hl = 0 if s['size'][0] >= s['size'][2] else 2; hs = 2 - hl; fs = sgn if ax == hs else 1.0   # the box's long way and its short way on the floor; the side the face looks to
             for _ in range(WD['roughTufts'] if rough else WD['tufts']):

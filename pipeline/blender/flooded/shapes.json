@@ -1798,25 +1798,272 @@
     "cellM": 0.02,
     "roughCellM": 0.07,
     "standM": 0.004,
-    "wide01": 0.8,
-    "jaw01": 0.3,
-    "dome01": 0.56,
-    "brow01": 0.3,
-    "nose01": 0.4,
-    "noseWide01": 0.09,
-    "mouthWide01": 0.2,
-    "mouthTall01": 0.04,
-    "mouth01": 0.3,
-    "earAt01": 0.86,
-    "ear01": 0.12,
-    "pitM": 0.0176,
-    "pitScaleM": 0.022,
+    "wide01": 0.64,
+    "jaw01": 0.28,
+    "dome01": 0.6,
+    "brow01": 0.26,
+    "nose01": 0.34,
+    "noseWide01": 0.085,
+    "mouthWide01": 0.24,
+    "mouthTall01": 0.05,
+    "mouth01": 0.24,
+    "earAt01": 0.72,
+    "ear01": 0.3,
+    "pitM": 0.022,
+    "pitScaleM": 0.05,
     "streakM": 0.12,
     "streakLong": 6.0,
-    "moss01": 0.8,
+    "moss01": 0.15,
     "wet01": 1.0,
-    "lips01": 0.17,
+    "lips01": 0.14,
     "chin01": 0.2,
+    "socket01": 0.16,
+    "lid01": 0.085,
+    "wornM": 0.02,
+    "wornScaleM": 0.14,
+    "pitFrom01": 0.12,
+    "eyes": {
+     "tall": 1.25,
+     "wide01": 0.17,
+     "open01": 0.095,
+     "ball01": 0.14,
+     "lid01": 0.0,
+     "ring01": 0.13,
+     "ringAt01": 0.105,
+     "ringWide01": 0.03,
+     "pupil01": 0.2,
+     "pupilWide01": 0.045,
+     "rim01": 0.11,
+     "rimAt": 1.3,
+     "rimWide": 0.24,
+     "groove01": 0.06,
+     "grooveAt": 0.95,
+     "grooveWide": 0.18
+    },
+    "cracks": {
+     "seed": 53,
+     "count": 7,
+     "segs": [
+      4,
+      8
+     ],
+     "stepM": 0.06,
+     "turn": 0.7,
+     "wideM": 0.0035,
+     "M": 0.012,
+     "dark01": 0.85,
+     "aroundM": 0.45
+    },
+    "tone": {
+     "base": 0.7,
+     "blotch": 0.4,
+     "blotchScaleM": 0.06,
+     "blotchFrom01": 0.62,
+     "blotchEdge01": 0.1,
+     "M": 0.1,
+     "scaleM": 0.045,
+     "crust": {
+      "from01": 0.1,
+      "over01": 0.5,
+      "by01": 0.18
+     }
+    },
+    "whole": {
+     "yawDeg": 14,
+     "centreOutM": 0.44,
+     "alongM": -0.04,
+     "wideM": 0.7,
+     "frontM": 0.42,
+     "backM": 0.4,
+     "square": 2.4,
+     "squareAround": 2.2,
+     "jawDeep01": 0.15,
+     "front01": 0.5,
+     "faceAt01": 0.8,
+     "reliefM": 0.3,
+     "outM": 0.0,
+     "riseM": 0.04,
+     "around": 190,
+     "down": 200,
+     "roughAround": 30,
+     "roughDown": 24,
+     "ear": {
+      "atDeg": 78,
+      "wideDeg": 12,
+      "mid01": -0.04,
+      "tall01": 0.3,
+      "M": 0.012,
+      "holeM": 0.001,
+      "plate01": 0.6,
+      "rimAt01": 0.8,
+      "rimWide01": 0.16,
+      "inner01": 0.3,
+      "dark01": 0.05
+     },
+     "stone": {
+      "wornM": 0.008,
+      "wornScaleM": 0.2,
+      "pitM": 0.02,
+      "pitScaleM": 0.022,
+      "pitFrom01": 0.34,
+      "pitTone01": 0.75,
+      "pitToneFull01": 0.35
+     },
+     "face": {
+      "mouth01": 0.2,
+      "mouthTall01": 0.05,
+      "mouthWide01": 0.17,
+      "lips01": 0.2,
+      "lipsWide": 0.8,
+      "lipsAt": {
+       "upper": -0.41,
+       "upperTall": 0.045,
+       "lower": -0.62,
+       "lowerTall": 0.05,
+       "lower01": 0.9,
+       "line": -0.515
+      },
+      "chin01": 0.22,
+      "nose01": 0.34,
+      "noseWide01": 0.13,
+      "noseUnder01": 0.08,
+      "bridge01": 0.07,
+      "noseTip": {
+       "by01": 0.1,
+       "wide01": 0.13,
+       "at01": -0.17,
+       "tall01": 0.1
+      },
+      "brow01": 0.2,
+      "browWide01": 0.38,
+      "browTall01": 0.11,
+      "browArch01": 0.05,
+      "socket01": 0.2,
+      "cheek01": 0.09,
+      "eyes": {
+       "tall": 1.2,
+       "wide01": 0.17,
+       "open01": 0.08,
+       "ball01": 0.2,
+       "lid01": 0.12,
+       "ring01": 0.04,
+       "ringAt01": 0.105,
+       "ringWide01": 0.05,
+       "pupil01": 0.12,
+       "pupilWide01": 0.06,
+       "rim01": 0.06,
+       "rimAt": 1.3,
+       "rimWide": 0.3,
+       "groove01": 0.06,
+       "grooveAt": 0.95,
+       "grooveWide": 0.25
+      },
+      "edgeOn": 3.0,
+      "crisp01": 0.6
+     },
+     "crackM": 0.008,
+     "cracksOver01": 0.25,
+     "carve": {
+      "down01": 0.022,
+      "around01": 0.028,
+      "M": 0.006,
+      "dark01": 0.7,
+      "shade01": 0.75,
+      "pale01": 0.35,
+      "wide": {
+       "down01": 0.07,
+       "around01": 0.06,
+       "M": 0.02,
+       "shade01": 0.45,
+       "pale01": 0.25
+      },
+      "cutM": 0.004,
+      "crack01": 0.85
+     },
+     "rootsAcross": {
+      "material": "Pale root bark of the temple tree",
+      "seed": 43,
+      "count": 7,
+      "at01": [
+       -0.75,
+       0.85
+      ],
+      "slantV": 0.14,
+      "waveV": 0.05,
+      "waves": [
+       1.0,
+       2.5
+      ],
+      "thickM": [
+       0.014,
+       0.034
+      ],
+      "tipM": 0.006,
+      "span01": 0.8,
+      "lift01": 0.6,
+      "tone": [
+       0.18,
+       0.42
+      ],
+      "sides": 6,
+      "roughSides": 4,
+      "cuts": 64,
+      "roughCuts": 20,
+      "atEach01": [
+       0.8,
+       0.6,
+       -0.8,
+       -0.62,
+       0.7,
+       0.5,
+       -0.42
+      ]
+     },
+     "rootsOver": {
+      "material": "Pale root bark of the temple tree",
+      "seed": 47,
+      "count": 3,
+      "across01": [
+       -0.8,
+       0.8
+      ],
+      "driftU": 0.12,
+      "waveU": 0.06,
+      "waves": [
+       0.8,
+       2.0
+      ],
+      "thickM": [
+       0.012,
+       0.026
+      ],
+      "tipM": 0.004,
+      "to01": [
+       -0.95,
+       -0.55
+      ],
+      "lift01": 0.7,
+      "aboveM": 0.1,
+      "cuts": 40,
+      "roughCuts": 10,
+      "sides": 6,
+      "roughSides": 3,
+      "tone": [
+       0.18,
+       0.42
+      ],
+      "acrossEach01": [
+       0.92,
+       -0.88,
+       0.78
+      ]
+     }
+    },
+    "faces": [
+     2,
+     1
+    ],
+    "thing": "Sunken head, toppled, wrapped in roots",
     "weeds": {
      "material": "Fern",
      "seed": 5,
@@ -1842,141 +2089,21 @@
      "front01": 0.7,
      "note": "Take 22 (Dec 5, 2026; the lead's note n3045; the working look of take 21 from S10's own place beside S10: `the fallen heads lie on bare stone where S10's lie in tufts of water weed`): dressing, no thing of the layout: `tufts` tufts of water weed on the pool's floor round the head, `front01` of them before its face and the others at its crown's end or its neck's, each within `rimM` of the edge of the head's own box and inside it, of `blades` thin blades (`wideM` at the foot, `longM` long) that stand up from the floor and bend over by up to `leanM`; in the look's `fern` (green blades, darker at the foot: the builder's choice among the look's surfaces). One optional key of the bake's code. The first working look had them thin and short beside S10's; more tufts of more and longer blades since. By eye in a working look in the modelling program beside S10, unmarked."
     },
-    "thing": "Sunken head, toppled, wrapped in roots",
-    "lies": "side",
-    "tall01": 0.7,
-    "note": "A fallen head on the pool's floor (the inventory: green algae-covered stone). Take 5 (the lead's note n2930, point 5): on its side, as S10 has it: its face looks along the pool's floor toward the near end (+z), its crown along the box's long way, a whole head with `back01` of its depth behind the face's plane. The roots that wrap it (`wraps`) come up from the floor, over its face and to its upper side.",
-    "socket01": 0.34,
-    "lid01": 0.085,
-    "wornM": 0.012,
-    "wornScaleM": 0.14,
-    "pitFrom01": 0.25,
-    "wraps": {
-     "material": "Pale root bark of the temple tree",
-     "count": 3,
-     "sides": 6,
-     "roughSides": 4,
-     "cuts": 36,
-     "roughCuts": 14,
-     "thickM": [
-      0.012,
-      0.028
-     ],
-     "tipM": 0.01,
-     "slant01": 0.9,
-     "wave01": 0.12,
-     "lift01": 0.5,
-     "note": "Take 4: the roots that wrap the toppled head (the layout's name; S10 shows them over it): strands that come up from the pool's floor at one side of its box, ride over the face and go down at the other, each thinner toward its end. By eye.",
-     "take6Note": "Take 6 (the working look of take 5 showed seven thick bands that stood off the head; S10 has many thin roots that lie on the face): twelve thinner strands that lie closer on the stone, with more slant and wave.",
-     "runs": {
-      "count": 4,
-      "cross": 2,
-      "from01": [
-       0.72,
-       0.96
-      ],
-      "to01": [
-       0.7,
-       0.95
-      ],
-      "crossTo01": [
-       -0.6,
-       0.05
-      ],
-      "crossThickM": [
-       0.008,
-       0.016
-      ],
-      "take22Note": "Take 22 (Dec 5, 2026; the working look of take 21 from S10's own place beside S10: `under a tangle of thick roots, its face not to be read`): fewer and thinner roots over it (`count` 6 to 4; the wraps' `thickM` [0.016, 0.04] to [0.012, 0.028], `crossThickM` [0.01, 0.022] to [0.008, 0.016]). By eye in a working look in the modelling program beside S10, unmarked; its face is still hard to read under them.",
-      "hold01": 0.15,
-      "in01": 0.92,
-      "end01": 1.45,
-      "note": "Take 8: S10 has a few roots that come bundled over the crown, run along the head's upper side to its neck, and two that come down across the face. `count` strands from the pool's floor beyond the crown to the floor beyond the chin, inside the head's outline over it (`in01`), `cross` of them thinner and down over the face (`crossTo01`, shares of the face's half width; under 0 is toward the floor). No hoops across (`count` 0). By eye.",
-      "forks": 1,
-      "forkSeed": 41,
-      "forkFrom01": [
-       0.2,
-       0.55
-      ],
-      "forkLong01": [
-       0.25,
-       0.45
-      ],
-      "forkOut01": [
-       0.2,
-       0.45
-      ],
-      "forkThick01": 0.6,
-      "take10Note": "Take 10 (the working look of take 9 beside S10: `roots even tubes without forks`): nine roots, and each forks twice: a fork leaves its root at a share of its length (`forkFrom01`), runs beside it over a share (`forkLong01`), goes off by a share of the face's half width (`forkOut01`), thinner (`forkThick01`) and thins out. The forks draw from their own seed (`forkSeed`), so that no other strand moves. By eye.",
-      "take11Note": "Take 11 (the working look of take 10 beside S10: nine roots with two forks each lay as one bundle and hid the face): six roots, three of them down across the face, one fork each that goes farther off; the others keep nearer the head's upper edge, so that brow, eye, nose and lips stay clear between them, as S10 has them. By eye.",
-      "take17Note": "Take 17 (Dec 5, 2026; the working look of take 16 from S10's own place beside S10: `the roots lie in one sheaf across the face and hide it`): the roots that run along the head keep to its upper side (`from01`, `to01` nearer 1), and two, not three, come down across the face, so that the eye, the nose and the lips lie free as in S10. Numbers only; by eye in a working look in the modelling program: seen from above little is changed, the face's lower half lies freer."
+    "tall01": 0.56,
+    "up01": 0.0,
+    "roll": {
+     "deg": 84,
+     "sinkM": 0.04,
+     "mossTop": {
+      "by01": 0.5,
+      "fromM": 0.3,
+      "edgeM": 0.25,
+      "raggedM": 0.08,
+      "scaleM": 0.09
      },
-     "gnarl": {
-      "seed": 7,
-      "knot01": 0.7,
-      "swell01": 0.18,
-      "knotsPerStrand": [
-       3,
-       6
-      ],
-      "note": "Take 15 (Dec 5, 2026; gap 3 of take 13's line beside S10: `the roots are smooth pale hoses`; the lead's look of 4:01 PM MT at the gate names the same fault there): a root swells into knots along its way: `knotsPerStrand` knots, each thicker by up to `knot01` of the strand's own girth, and a slower swell of `swell01`. Drawn from its own seed, so that no other strand moves; nowhere thicker than the room it has inside the head's box. By eye beside S10, unmarked."
-     },
-     "take19Note": "Take 19 (Dec 5, 2026; the working look of take 18 beside S10: `the roots lie as one sheaf of strands all the same way, where S10's cross one another as a net over crown, cheek and neck`): three strands across the head again (`count`), now steeply slanted and waved (`slant01`, `wave01`), so that they cross the runs and no even cage of hoops stands as in take 6. By eye in a working look in the modelling program beside S10, unmarked."
+     "tipDeg": 28
     },
-    "faceSign": 1.0,
-    "deep01": 0.92,
-    "back01": 0.42,
-    "take8Note": "Take 8 (the lead's note n3010, point 5; the working look of take 6 beside S10 showed no face and an even cage of hoops): brow, nose, hollows, mouth and lips deeper, cells of 0.02 m, and the roots run along the head (`wraps.runs`). By eye beside S10. Its crown lies toward -x, as S10 has it (`crownSign` -1), and its ears stand lower (`ear01` 0.12). It is a little longer along its box (`tall01` 0.7; the layout's note has it 1.8 to 2.2 long with its neck).",
-    "crownSign": -1.0,
-    "eyes": {
-     "tall": 1.25,
-     "wide01": 0.17,
-     "open01": 0.095,
-     "ball01": 0.14,
-     "lid01": 0.0,
-     "ring01": 0.0,
-     "ringAt01": 0.105,
-     "ringWide01": 0.03,
-     "pupil01": 0.0,
-     "pupilWide01": 0.045,
-     "rim01": 0.16,
-     "rimAt": 1.3,
-     "rimWide": 0.4,
-     "groove01": 0.07,
-     "grooveAt": 0.95,
-     "grooveWide": 0.35,
-     "note": "Take 9 (the working look of take 8 beside S10: no eye read on the face): a lidded eye as S10's toppled head has it: the ball between a raised rim, a cut inside the rim, no ring and no pupil. By eye beside S10."
-    },
-    "ends": [
-     {
-      "at": "chin",
-      "round": true,
-      "longM": 0.28,
-      "overM": 0.3,
-      "bevelM": 0.03,
-      "rM": 0.21,
-      "in01": 0.9,
-      "end01": 0.86,
-      "deepM": 0.02,
-      "sides": 12,
-      "roughSides": 8,
-      "jagM": 0.07,
-      "jagSeed": 5,
-      "sunk01": 0.8
-     }
-    ],
-    "endsNote": "Take 12 (the working look of take 11 beside S10: `a low round lump where S10's is a long head with a neck`): beyond the chin, along the head's long way and inside its box, the neck: a round stump with flat sides (`rM` its radius, `longM` beyond the head's end, `overM` into it, `bevelM` drawn in at its flat end, `deepM` before the face's own plane). Three tries with a worn block over the crown, as S10 has a squared band there, stood as a box on the head and were not handed in; the bake's code still builds an end without `round` as such a block. By eye beside S10, unmarked.",
-    "band": {
-     "at": 0.48,
-     "tall": 0.24,
-     "wide": 0.76,
-     "edge": 0.03,
-     "top01": 0.74,
-     "cuts": 7,
-     "cut01": 0.06
-    },
-    "take13Note": "Take 13 (Dec 5, 2026, the lead's note n3043: the toppled head's face cut deeper; gaps 1 and 2 of take 12 beside S10): the brow, the eyes' hollows, the nose, the lips, the mouth and the chin each stand or sink by a larger share of the depth, over a lower dome, so that none is cut off flat; `band`: a flat band over the brow as part of the head's own stone (`at`, `tall`, `wide` in the face's own measure; `edge` the width of its wall; `top01` how far it stands, a share of the depth; `cuts` upright cuts across it, each `cut01` deep). The build's own starting numbers, by eye beside S10, unmarked.",
-    "take18Note": "Take 18 (Dec 5, 2026; the working look of take 17 beside S10: `the neck is a sawn pipe`): the neck is broken off: round its end the rim stands back by unlike lengths, up to `ends[0].jagM`, and its middle is sunk by `sunk01` of that. It only grows shorter, so it stays inside the head's box. One optional key of the bake's code. By eye in a working look in the modelling program beside S10, unmarked."
+    "take43Note": "Take 43 (Dec 7, 2026; S10; the working look of take 42 from S10's own place beside S10: the toppled head is a slab with lumps under thick pale roots, and no face is read from that eye, where S10's is a whole head on its side, its face to the eye, with roots over it): the head is a whole head in the round now, of the same making as the ring head under the surface (`whole`, with `faces`), and is laid over by `roll`, a new optional key of the bake's code: made standing in its own box set on end and then turned 84 degrees about the box's middle, about the way its face looks, so that its crown points along the floor toward -x and a little up, its face toward +z, where S10's eye is, and turned 14 degrees up (`whole.yawDeg`); 1.12 m from crown to chin and 0.7 m across; `roll.sinkM`: 0.04 m into the floor, what would go under the box's foot laid flat on it under the silt; `roll.mossTop`: the look's moss mask on the side that is up; little moss elsewhere (`moss01` 0.15), because the look's moss reads mustard-yellow under the pool's light (the page's still of take 42). Roots wrap it (`whole.rootsAcross`, a new optional key: seven strands round the head from behind) and run along it from its crown (`whole.rootsOver`, take 42's key). The relief of takes 4 to 42 (`lies: side`, with `wraps`, `ends`, `band`) goes with this; it stands in the bake branch at d15ebf6d. No point of the stone leaves the layout's box, which is not changed; the roots are dressing and stand off it by their own thickness at most, inside `units.flooded.build.proudM`. Taken back by restoring the entry of take 42. Tuned in four rounds of working looks in the modelling program (lamp at the eye; never a frame of the page), from S10's own place and from near: in the first the head lay with its face straight to the side and every root across eyes and nose, and read as a crumpled lump; `roll.tipDeg` (new, optional) turns the laid head 28 degrees about its own length so that its face looks up to the eye over it; `atEach01` and `acrossEach01` (new, optional lists) name each strand's place, so that the roots go round the crown, the brow and the jaw and along the two temples and leave eyes, nose and mouth clear; larger sockets, eyes and lips; the roots darker by the maker's tone (0.18 to 0.42). Seen in the last look: a head on its side with brow, one eye in its socket, nose and lips, roots round crown and jaw; from S10's own place it lies at the frame's lower left edge, cut by the frame, where S10's lies in the middle distance (its box is the layout's)."
    },
    {
     "material": "Causeway head stone pitted with lichen",
@@ -2063,7 +2190,7 @@
     "pitScaleM": 0.05,
     "streakM": 0.12,
     "streakLong": 6.0,
-    "moss01": 0.7,
+    "moss01": 0.15,
     "wet01": 1.0,
     "lips01": 0.14,
     "chin01": 0.2,
@@ -2105,7 +2232,7 @@
      "aroundM": 0.45
     },
     "tone": {
-     "base": 0.8,
+     "base": 0.6,
      "blotch": 0.4,
      "blotchScaleM": 0.06,
      "blotchFrom01": 0.62,
@@ -2256,7 +2383,8 @@
      }
     },
     "take41Note": "Take 41 (S10; the deputy's note n3057 read as another agent's words and weighed: `The jade ring floats before a yellow dome`). The pool's ring head was a relief on a block: from S10's eye and from the walker's at the kerb, both over it, it showed a plain dome. It is a whole head in the round now, as the wall heads are (`whole`), with a ring head's open eyes (the lead's n3010, point 5), turned a little toward S10's eye (`yawDeg`) and leaning back (`whole.leanBackDeg`, a new optional key), so that the eye over it meets its face, its brow under the layout's own ring. It stands on its plinth inside its own box; no solid moves; the ring is the layout's and is not touched (the lead's n3043: `no change to the ring in the mouth now`).",
-    "take42Note": "Take 42 (Dec 7, 2026; the page's still of `flooded.under` of take 41 beside S10: the ring head `too yellow, too smooth`): darker by the maker's tone (`tone.base` 1.15 to 0.8), more moss (`moss01` 0.5 to 0.7), more and deeper pits that are dark (`whole.stone.pitM` 0.012 to 0.02, `pitFrom01` 0.42 to 0.34, `pitTone01` 0.55 to 0.75), its carving shaded deeper (`whole.carve.shade01` 0.6 to 0.75). Its size is its box's, the layout's."
+    "take42Note": "Take 42 (Dec 7, 2026; the page's still of `flooded.under` of take 41 beside S10: the ring head `too yellow, too smooth`): darker by the maker's tone (`tone.base` 1.15 to 0.8), more moss (`moss01` 0.5 to 0.7), more and deeper pits that are dark (`whole.stone.pitM` 0.012 to 0.02, `pitFrom01` 0.42 to 0.34, `pitTone01` 0.55 to 0.75), its carving shaded deeper (`whole.carve.shade01` 0.6 to 0.75). Its size is its box's, the layout's.",
+    "take43Note": "Take 43, text before a look (Dec 7, 2026; the page's still of `flooded.under` of take 42 on 45611ae1 beside S10: the ring head is still a mustard-yellow face, where S10's is dark grey stone with green in patches): the yellow is the look's moss under the pool's light, which take 42 had made more of; `moss01` 0.7 to 0.15, and darker by the maker's tone (`tone.base` 0.8 to 0.6). The moss's colour is the look's."
    }
   ],
   "rings": [
