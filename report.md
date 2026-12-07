@@ -2,6 +2,11 @@
 
 Written Dec 6, 2026, 4:30 PM MT (clock read 16:30:15), whole, ahead of the limit of 4:55 PM MT. The whole report before it: 2:14 PM MT, Dec 6, added to at 2:18, 2:33, 2:52, 3:03, 3:08, 3:25, 3:35, 3:38, 3:47 and 4:05 PM MT; all of them are folded in here. The next whole report: 6:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 6:24 PM MT (clock read 18:24:19)
+
+- The four on `b77f1941576f7acbf3125cacdad10440efd3200d` has ended, with ONE RED LINE. The four alone on it, 5:47:10 to 6:23:30 PM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 1 (232 files of 233 passed; 2,517 tests passed, 1 failed, 1 expected fail, 2 skipped; 2,120.74 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; the same take hash `03a35478...dd81`). The one red, in `tests/core/page.test.mjs` (not a file of mine), "on the site as it ships, a look is of the part it is given": the built part `boardwalk.loose-plank-standing-on-end-at-the-break` had 0 pixels of its own in its look, over 1,517 in the whole view. It is the same line, with the same numbers, as inside the fours of `8e62eb5b` and `3bf78143` (ask r): three times now inside a four; it passed inside the four of `6206f61f` between them. Why: UNKNOWN. The head's own change is the gate's far canopy file alone (take 8).
+- That file runs alone on the same head since 6:23:47 PM MT (n3043 e). Until it ends the head is neither green nor red by that rule, and the line `FOR THE BATCH:` below stands: `6206f61f`.
+
 ## Added 6:14 PM MT (clock read 18:14:14)
 
 - A slip of mine, the 104th on read-first: after a cut of my memory I went on from the summary before reading my saved brief. From after 6:08:06 PM MT (my last clock read before the cut) to 6:13:34 PM MT (the clock when the memory file was read): one poll of the wait on the four, and nothing else. Nothing was written, committed or pushed in between; the four was not touched. Then I read the memory file, the lead's notes n3046 to n3043 and my state file whole (6:13:34 to 6:13:48 PM MT by the clock). 104 slips in all.
