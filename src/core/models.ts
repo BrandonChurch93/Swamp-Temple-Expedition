@@ -22,6 +22,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clone as cloneWithSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { Moved, ballOfShape, ballRound, reachOfSkin, type Ball, type Stood } from './moved.ts';
 import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
 import { rank, unrank } from './draw-order.ts';
 import { PUBLIC_DIR } from './public-dir.ts';
@@ -106,6 +107,10 @@ interface Placed {
   flat: THREE.MeshBasicMaterial;
   /** The bones of the thing's own skeleton, by the names the file gives them, each with its rest in the file. Empty where the file carries no skin. */
   bones: Map<string, { bone: THREE.Object3D; p: THREE.Vector3; q: THREE.Quaternion }>;
+  /** Where the thing stood when it was laid last (./moved.ts): null until it is laid. */
+  stood: Stood | null;
+  /** How far at most a point of its skin lies from a bone that bends it: found the first time the thing moves. */
+  reach: number | null;
 }
 
 /** True where a file carries a skin: a mesh that a skeleton bends. */
@@ -171,6 +176,8 @@ export class ModelsDrawer {
   private readonly lights = new THREE.Group();
   private readonly files = new Map<string, Loaded>();
   private readonly placed = new Map<string, Placed>();
+  /** What moved by itself since the frame renderer asked last (./moved.ts). */
+  private readonly moved = new Moved();
   private models: readonly BuiltModel[] = [];
   /** The things of the shown list whose file is loaded and that are not drawn: the file holds no node of the name, or the look does not dress it. */
   private readonly without = new Map<string, { file: string; node?: string; why: string }>();
@@ -263,6 +270,51 @@ export class ModelsDrawer {
     return null;
   }
 
+  /**
+   * Tells what the gathering of frames is told (./moved.ts): a thing that is not where it was laid last, by the
+   * numbers of its pose and of the bones it sets, with a ball round where it stood and one round where it stands.
+   */
+  private tell(placed: Placed): void {
+    const { pose, bones } = placed.thing;
+    const at: number[] = [pose.p[0], pose.p[1], pose.p[2], pose.q[0], pose.q[1], pose.q[2], pose.q[3]];
+    let names = '';
+    for (const [name, set] of Object.entries(bones ?? {})) {
+      names += `${name}${set.p ? '+' : ''}\u0000`;
+      at.push(set.q[0], set.q[1], set.q[2], set.q[3]);
+      if (set.p) at.push(set.p[0], set.p[1], set.p[2]);
+    }
+    placed.stood = this.moved.tell(placed.stood, at, names, () => ModelsDrawer.ballOf(placed));
+  }
+
+  /** The ball round a thing as it is laid now: round its shapes, and round the bones of a skin by the skin's reach. */
+  private static ballOf(placed: Placed): Ball {
+    placed.root.updateWorldMatrix(true, true);
+    const balls: Ball[] = [];
+    let reach = 0;
+    if (placed.bones.size > 0) {
+      if (placed.reach === null) {
+        placed.reach = 0;
+        for (const shape of placed.shapes) if ((shape as THREE.SkinnedMesh).isSkinnedMesh) placed.reach = Math.max(placed.reach, reachOfSkin(shape as THREE.SkinnedMesh));
+      }
+      reach = placed.reach;
+      for (const { bone } of placed.bones.values()) {
+        const e = bone.matrixWorld.elements;
+        balls.push([e[12], e[13], e[14], reach]);
+      }
+    }
+    for (const shape of placed.shapes) {
+      if ((shape as THREE.SkinnedMesh).isSkinnedMesh) continue;
+      const ball = ballOfShape(shape);
+      if (ball !== null) balls.push(ball);
+    }
+    return ballRound(balls);
+  }
+
+  /** What moved by itself since this was asked last (the frame renderer's `takeMoved`). */
+  takeMoved(): Ball[] {
+    return this.moved.take();
+  }
+
   private static place(root: THREE.Object3D, pose: Pose): void {
     // A model's sizes are in its file, in metres: the pose turns and places and never scales.
     root.position.set(pose.p[0], pose.p[1], pose.p[2]);
@@ -273,6 +325,7 @@ export class ModelsDrawer {
     const was = this.placed.get(key);
     if (!was) return;
     this.group.remove(was.root);
+    this.moved.gone(was.stood);
     for (const shape of was.shapes) unrank(shape);
     was.flat.dispose();
     this.placed.delete(key);
@@ -329,7 +382,7 @@ export class ModelsDrawer {
           if ((o as THREE.SkinnedMesh).isSkinnedMesh) o.frustumCulled = false;
           if ((o as THREE.Bone).isBone) bones.set(nameInFile(o), { bone: o, p: o.position.clone(), q: o.quaternion.clone() });
         });
-        placed = { file: drawn, thing, root, own, shapes, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones };
+        placed = { file: drawn, thing, root, own, shapes, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones, stood: null, reach: null };
         this.placed.set(key, placed);
         this.group.add(root);
       }
@@ -340,7 +393,7 @@ export class ModelsDrawer {
         if (lacking !== null) {
           this.without.set(key, { file: drawn, why: lacking });
           this.drop(key);
-        }
+        } else this.tell(placed);
       }
     }
     for (const key of [...this.placed.keys()]) if (!seen.has(key)) this.drop(key);

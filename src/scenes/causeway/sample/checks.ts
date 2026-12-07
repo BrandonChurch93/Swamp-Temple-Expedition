@@ -763,6 +763,52 @@ export function wideAt(bytes: Uint8Array, stone: string, solid: LayoutSolid, at:
 }
 
 /**
+ * How the nose of a head's stone stands, on the file's own points (take 33): how far its tip stands before the
+ * cheeks beside it and how wide it is half way out (half its width), both in metres. The nose is looked for
+ * between `between`, two shares of the stone's height (its underside and the brow's edge); `seen` is the data's
+ * `noseSeen`, of which the third number is the share of the stone's width either side of the middle within which
+ * the tip is looked for, and the fourth and fifth the shares of the width, from the middle, between which the
+ * cheek is taken. Null where the stone has no point in one of those places.
+ */
+export function noseOf(bytes: Uint8Array, stone: string, between: readonly number[], seen: readonly number[]): { outM: number; halfWideM: number } | null {
+  const glb = readGlb(bytes);
+  const points: number[][] = [];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const p of rowsOf(glb, prim.attributes.POSITION)) points.push(p);
+    }
+  }
+  if (points.length === 0) return null;
+  const lo = [0, 1].map((k) => points.reduce((a, p) => Math.min(a, p[k]), Infinity));
+  const hi = [0, 1].map((k) => points.reduce((a, p) => Math.max(a, p[k]), -Infinity));
+  const [wide, tall, middle] = [hi[0] - lo[0], hi[1] - lo[1], (lo[0] + hi[0]) / 2];
+  const band = points.filter((p) => p[1] - lo[1] > between[0] * tall && p[1] - lo[1] < between[1] * tall);
+  const off = (p: number[]): number => Math.abs(p[0] - middle);
+  const front = (of: number[][]): number => of.reduce((a, p) => Math.max(a, p[2]), -Infinity);
+  const tip = front(band.filter((p) => off(p) < seen[2] * wide));
+  const cheek = front(band.filter((p) => off(p) > seen[3] * wide && off(p) < seen[4] * wide));
+  if (!Number.isFinite(tip) || !Number.isFinite(cheek)) return null;
+  const halfWay = band.filter((p) => off(p) < seen[4] * wide && p[2] > (tip + cheek) / 2);
+  return { outM: tip - cheek, halfWideM: halfWay.reduce((a, p) => Math.max(a, off(p)), 0) };
+}
+
+/**
+ * What is wrong with the nose of the sample head (take 33; the sheet `T-G` and `S04` have a nose that stands far
+ * out with steep sides, where the head's was a low broad wedge). Nothing where the nose of the file `name` stands
+ * at least `seen[0]` metres before the cheeks beside it and is at most `seen[1]` metres wide half way out (half
+ * its width). `seen` is the data's `noseSeen`.
+ */
+export function noseFaults(name: string, nose: { outM: number; halfWideM: number } | null, seen: readonly number[]): string[] {
+  if (seen.length < 5 || !seen.every((v) => Number.isFinite(v) && v > 0) || seen[3] >= seen[4]) return [`the data's noseSeen ${JSON.stringify(seen)} is not five numbers over 0, the fourth under the fifth.`];
+  if (nose === null) return [`the stone of ${name} has no nose to measure: no point of it where the tip or the cheek is looked for.`];
+  const faults: string[] = [];
+  if (nose.outM < seen[0]) faults.push(`the nose of ${name} stands only ${nose.outM.toFixed(3)} m before the cheeks beside it, where the data asks for ${seen[0]} m at least.`);
+  if (nose.halfWideM > seen[1]) faults.push(`the nose of ${name} is ${nose.halfWideM.toFixed(3)} m wide half way out (half its width), where the data allows ${seen[1]} m at most.`);
+  return faults;
+}
+
+/**
  * What is wrong with a head's headdress (the lead's note n2610 of Dec 4, 2026, point 5: the near right head's
  * flat disc). Nothing where a head whose record says it bears a flat disc stands at least `seen[1]` of its box's
  * width across at `seen[0]` of its height (the disc's rim), and a head without stands narrower there (its crown
@@ -874,7 +920,7 @@ export function wetOf(bytes: Uint8Array, material: string): { mean: number; leas
 /** What a bake says of the roots it laid: how many lines, how each was eased, and which roots were laid thicker. */
 /** One line of roots that a bake found lying over an eye, the nose or the mouth: its name, the data's list it comes from, where it crosses that height (metres from the head's middle). */
 export interface RootOver { line: string; list: string; at: number }
-export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; wet?: number; over?: Record<string, RootOver[]> }
+export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; flare?: number[]; flat?: number[]; wet?: number; over?: Record<string, RootOver[]> }
 
 /**
  * The roots as the data has them (head.json; take 22): a record that says how its roots were laid says the
@@ -934,6 +980,33 @@ export function rootsOverFaults(records: Record<string, { roots?: RootsSaid }>, 
         if (!free.includes(one.list)) faults.push(`${name}: the root ${one.line} of the list "${one.list}" lies over the height "${height}", ${String(one.at)} m from the middle; the face is left free`);
       }
     }
+  }
+  return faults;
+}
+
+/**
+ * The feet of the roots, as the data has them (head.json; take 32): a record that says how a root swells
+ * toward the head's foot (`rootFlare`, the record's `flare`: under which share of the head's height, by which
+ * share of its thickness) and how it is flattened on what it lies on (`rootFlat`, the record's `flat`: its
+ * share of the thickness away from the stone, and along it) says the numbers its head has in the data. With
+ * `must`, every record has to say both (the sample head, baked anew for the take); without, a record baked
+ * before the take may be silent on them (an other head, which keeps what it was baked with). A swelling that
+ * is not two numbers, the first over 0 and at most 1, the second 0 or more, or a flattening that is not two
+ * numbers over 0, is a fault of the data. Nothing where it holds.
+ */
+export function rootFootFaults(records: Record<string, { roots?: RootsSaid }>, flare: readonly number[], flat: readonly number[], must: boolean): string[] {
+  const faults: string[] = [];
+  if (!(flare.length === 2 && flare[0] > 0 && flare[0] <= 1 && flare[1] >= 0)) faults.push(`the data's swelling of a root toward the foot, [${flare.join(', ')}], is not a share of the height over 0 and at most 1 with a share of the thickness of 0 or more`);
+  if (!(flat.length === 2 && flat[0] > 0 && flat[1] > 0)) faults.push(`the data's flattening of a root, [${flat.join(', ')}], is not two shares over 0`);
+  const same = (a: readonly number[] | undefined, b: readonly number[]): boolean => a !== undefined && a.length === b.length && a.every((v, i) => v === b[i]);
+  for (const [name, record] of Object.entries(records)) {
+    const said = record.roots;
+    if (said === undefined) {
+      if (must) faults.push(`${name}: the record does not say how its roots were laid`);
+      continue;
+    }
+    if (said.flare === undefined ? must : !same(said.flare, flare)) faults.push(`${name}: its roots swell toward the foot by [${String(said.flare)}], the data has [${flare.join(', ')}]`);
+    if (said.flat === undefined ? must : !same(said.flat, flat)) faults.push(`${name}: its roots are flattened by [${String(said.flat)}], the data has [${flat.join(', ')}]`);
   }
   return faults;
 }
@@ -1121,6 +1194,24 @@ export function fringeBandFaults(
 /** Where the data's list `fringe` says how far the row of rods reaches (a share of half the head's width) and how thick a rod is (its radius, metres): bake branch, form.py. */
 const FRINGE_REACH = 1;
 const FRINGE_RADIUS = 4;
+/** Where the same list says how far a rod's middle lies inside the skin (metres; under 0: before it) and, where it has one, how far under the band's lower edge the rod's line is taken from the skin (metres; over 0: the rod hangs from under the band). */
+const FRINGE_INSIDE = 5;
+const FRINGE_UNDER_BAND = 15;
+
+/**
+ * What is wrong with the way the rods of an upright head's fringe hang (take 31: the sheet `T-H` and the unit's
+ * approved picture have a plain band between the disc and the rods, and the rods hang from under it): `fringe` is
+ * the data's list for that head, `bandOutM` how far its band stands out of the face under it. Nothing where the
+ * list says the rods hang from under the band's lower edge and the band stands further out of the face than a rod
+ * does (its radius less how far its middle lies inside the skin), so that the band's edge reads over the rods' tops.
+ */
+export function fringeUnderBandFaults(name: string, fringe: readonly number[], bandOutM: number): string[] {
+  const faults: string[] = [];
+  if (!((fringe[FRINGE_UNDER_BAND] ?? 0) > 0)) faults.push(`"${name}": the rods' tops lie on the band's face: no plain band stands over them.`);
+  const proud = fringe[FRINGE_RADIUS] - fringe[FRINGE_INSIDE];
+  if (!(bandOutM > proud)) faults.push(`"${name}": the band stands ${bandOutM.toFixed(3)} m out of the face and a rod ${proud.toFixed(3)} m: the band does not stand before the rods.`);
+  return faults;
+}
 
 /**
  * What is wrong with the row of rods of a head that bears a fringe (take 28: the right fallen head has more and
@@ -1692,8 +1783,10 @@ export function othersFaults(
   return faults;
 }
 /** One record of a plinth: the stone alone, its foot at the origin, with the box's own measures as the bake wrote them. */
+/** The ring carved on a plinth's front as a bake cut it: the data's `plinthRing`, `plinthRingGrooveM` and `plinthRingKept`. */
+export interface PlinthRing { at: number[]; grooveM: number[]; kept: number[] }
 export interface PlinthRecord extends TierRecord {
-  plinth?: { wide: number; tall: number; deep: number };
+  plinth?: { wide: number; tall: number; deep: number; ring?: PlinthRing };
   stone?: { wide: number; tall: number; deep: number };
   variant?: { head: string; seedAdd: number };
 }
@@ -1705,6 +1798,40 @@ export function plinthsDue(solids: readonly LayoutSolid[], sampleName: string): 
   const heads = solids.filter((s) => s.kind === sample.kind && (s.turn_y_deg ?? 0) === 0 && s.size !== undefined);
   const near = (a: number, b: number): boolean => Math.abs(a - b) < 1e-9;
   return solids.filter((s) => s.size !== undefined && s.kind !== sample.kind && heads.some((h) => near(s.centre[0], h.centre[0]) && near(s.centre[2], h.centre[2]) && near(s.centre[1] + s.size![1] / 2, h.centre[1] - h.size![1] / 2)));
+}
+
+/**
+ * The ring carved on each plinth's front (head.json; take 32; the layout's note on the near left plinth:
+ * carved with ripple rings): what is wrong with it. Nothing where: the data's `plinthRing` is a height of
+ * its middle between 0 and 1 of the plinth's height, a radius over 0 as a part of the lesser of the plinth's
+ * width and height, and a whole count of rings of 1 or more; `plinthRingGrooveM` is a width and a depth over
+ * 0; `plinthRingKept` is a factor of 1 or more and a multiple over 0; on every plinth of the table the ring
+ * stays on the front (its middle's height less its radius is 0 or more, plus its radius the plinth's height
+ * at most) and the rings leave stone between them (the radius divided by the count is more than a ring's
+ * width); and the record of every tier says the three as the data has them.
+ */
+export function plinthRingFaults(plinths: Record<string, { tiers: Record<string, PlinthRecord | undefined> }>, ring: readonly number[], grooveM: readonly number[], kept: readonly number[]): string[] {
+  const faults: string[] = [];
+  const [shareZ, shareR, count] = ring;
+  if (!(ring.length === 3 && shareZ > 0 && shareZ < 1 && shareR > 0 && Number.isInteger(count) && count >= 1)) faults.push(`the data's ring of a plinth, [${ring.join(', ')}], is not a height between 0 and 1, a radius over 0 and a whole count of 1 or more`);
+  if (!(grooveM.length === 2 && grooveM[0] > 0 && grooveM[1] > 0)) faults.push(`the data's cut of a ring, [${grooveM.join(', ')}] m, is not a width and a depth over 0`);
+  if (!(kept.length === 2 && kept[0] >= 1 && kept[1] > 0)) faults.push(`the data's keeping of the ring's face, [${kept.join(', ')}], is not a factor of 1 or more and a multiple over 0`);
+  if (faults.length > 0) return faults;
+  const same = (a: readonly number[] | undefined, b: readonly number[]): boolean => a !== undefined && a.length === b.length && a.every((v, i) => v === b[i]);
+  for (const [name, entry] of Object.entries(plinths)) {
+    for (const [tier, r] of Object.entries(entry.tiers)) {
+      if (!r?.plinth) continue;
+      const radius = shareR * Math.min(r.plinth.wide, r.plinth.tall);
+      if (shareZ * r.plinth.tall - radius < 0 || shareZ * r.plinth.tall + radius > r.plinth.tall) faults.push(`"${name}", ${tier}: its ring of ${String(radius)} m about ${String(shareZ * r.plinth.tall)} m does not stay on a front ${String(r.plinth.tall)} m tall`);
+      if (!(radius / count > grooveM[0])) faults.push(`"${name}", ${tier}: ${String(count)} rings ${String(grooveM[0])} m wide leave no stone between them inside ${String(radius)} m`);
+      const said = r.plinth.ring;
+      if (said === undefined) { faults.push(`"${name}", ${tier}: the record does not say how its ring was cut`); continue; }
+      if (!same(said.at, ring)) faults.push(`"${name}", ${tier}: its ring is cut by [${String(said.at)}], the data has [${ring.join(', ')}]`);
+      if (!same(said.grooveM, grooveM)) faults.push(`"${name}", ${tier}: its rings are cut [${String(said.grooveM)}] m wide and deep, the data has [${grooveM.join(', ')}] m`);
+      if (!same(said.kept, kept)) faults.push(`"${name}", ${tier}: the ring's face was kept by [${String(said.kept)}], the data has [${kept.join(', ')}]`);
+    }
+  }
+  return faults;
 }
 
 /**

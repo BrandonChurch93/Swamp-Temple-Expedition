@@ -106,13 +106,19 @@ export interface LookNumbers {
   surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number; softLightByPlace: Record<string, number>; sideLightByPlace: Record<string, { surface: string; toLight: Triple; colour: Triple; strength: number; shade01: number; easeM: number }> };
   /** The far trunks beyond the areas: how many, how far, how thick, how high, and the surface they wear. */
   farTrunks: { count: number; nearM: number; farM: number; girthM: readonly [number, number]; heightM: number; flare: number; flareHeightM: number; sinkM: number; topShare01: number; sides: number; surface: string };
-  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number; byArea: Record<string, { horizonColour: Triple; strength: number }> };
+  /**
+   * What is seen where nothing stands. A row of `byArea` holds a place's own colour at the horizon and its strength;
+   * `sunGlow01` is the share of the glow round the sun (`sunGlow`) that is seen from the place; a row may leave the
+   * key out, and has the whole glow then (the lead's note n3047, line 4, of Dec 6, 2026: the gate's far air has no
+   * white patch between its far trunks).
+   */
+  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number; byArea: Record<string, { horizonColour: Triple; strength: number; sunGlow01: number }> };
   water: {
     deepColour: Triple; deepSun01: number; weedSlant: readonly [number, number]; weedFleck: Triple; weedFlecksPerLength: number; weedShoreReachM: number; weedShore01: number; weedShoreCellM: number; weedShoreUnderM: number; weedShoreRiseM: number; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
     mirrorFogPerM: number; rippleCount: number; rippleLengthM: readonly [number, number]; rippleSlope: number;
     rippleSpeedMps: readonly [number, number]; rippleBend: number; weedColour: Triple; weedCover01: number; weedPatchM: number;
     murkColour: Triple; /** The murk of water that stands under a roof, for an eye under its top: its colour, and how much of the room's light on the water it sends to that eye. */ roomMurkColour: Triple; roomMurkLight: number; /** Water that stands under a roof holds silt: how far the eye sees down through it, what it gives back of the light on it, and the share of a shaft's own light that it gives back. */ roomSightM: number; roomSiltColour: Triple; /** The share of the room's own soft light on the water that the silt gives back. */ roomSiltSoft01: number; roomSiltSun01: number; /** Round where a shaft falls on such water the silt carries its light on: the share of the lit pool's light that stands at the pool's rim, and the length over which it dies away from there. */ roomSiltSpread01: number; roomSiltSpreadM: number; /** The light a lit pool of a room's water throws up on the roof and walls over it: the share of the shaft's light, the reach in metres at which a half of it is left, and the length in metres of one mesh of its net of ripples on the stone. */ roomThrow01: number; roomThrowM: number; roomThrowEveryM: number; murkSightM: number; ringMax: number; ringSpeedMps: number; ringLengthM: number; ringWidthM: number; ringLifeSeconds: number; ringSlope: number; wakeMax: number; wakeHalfAngleDeg: number; wakeLifeSeconds: number; wakeSlope: number; wakeGlint01: number; wakeCrestWidthM: number; wakeCrests: number;
-    seeIntoM: number; murkLight: number; underWindowCos: number; underWindowSoft: number; underWindowLight: number; underMirror01: number; /** The small ripples of the top of a room's water, for an eye under it: their slope, their length in metres, their turns a second. */ underRippleSlope: number; underRippleEveryM: number; underRippleTurnsPerS: number; /** How far the room's long swells push those ripples about, in turns of a ripple. */ underRippleWanderTurns: number; /** `roomRippleSlope`: the slope of those same small ripples for an eye over a room's water: by it the mirror on the water wavers. 0 leaves the long swells alone. */ roomRippleSlope: number; /** `roomRippleShiftM`: how far, in metres, those ripples at their steepest shift the place where a shaft's light is read on a room's water: by it the rim of the lit pool wavers with the ripples and has no ruled edge. 0 leaves the rim as the opening cuts it. */ roomRippleShiftM: number; rippleFade: readonly [number, number]; weedLight: number;
+    seeIntoM: number; murkLight: number; underWindowCos: number; underWindowSoft: number; underWindowLight: number; underMirror01: number; /** The small ripples of the top of a room's water, for an eye under it: their slope, their length in metres, their turns a second. */ underRippleSlope: number; underRippleEveryM: number; underRippleTurnsPerS: number; /** How far the room's long swells push those ripples about, in turns of a ripple. */ underRippleWanderTurns: number; /** `roomRippleSlope`: the slope of those same small ripples for an eye over a room's water: by it the mirror on the water wavers. 0 leaves the long swells alone. */ roomRippleSlope: number; /** `roomRippleShiftM`: how far, in metres, those ripples at their steepest shift the place where a shaft's light is read on a room's water: by it the rim of the lit pool wavers with the ripples and has no ruled edge. 0 leaves the rim as the opening cuts it. */ roomRippleShiftM: number; /** `roomRippleSecond`: a second pattern of those ripples for an eye over a room's water, laid over the first so that the two stand in no rows: its length as a multiple of the first's, its turn against the first in turns of a full circle, and its share of the ripples (0 leaves the first alone). */ roomRippleSecond: Triple; rippleFade: readonly [number, number]; weedLight: number;
     calmPatchM: number; calmDriftPerSecond: number; calmFloor01: number; calmGain: number; bendFadePerM: number; weedFineM: number; weedFineShare01: number; weedEdge01: number; weedSpeckM: number; weedSpeckShare01: number; weedMirror01: number; shadowBias: number; reachM: number;
   };
   lens: { apertureM: number; focusM: number; nearM: number; farM: number };
@@ -131,6 +137,8 @@ export interface LookNumbers {
     coatMirrorByName: Record<string, { mirror01: number }>;
     /** `rimConeByName`: the share of a surface's rim that the light of an inside opening's cone gives where the cone stands behind the shape, by the surface's name: `cone01`, 0 to 1 of what the sun's own light would give; a surface without a row takes its rim from the sun alone, and a row wants a surface with a rim (`rim01` over 0). */
     rimConeByName: Record<string, { cone01: number }>;
+    /** `wearByUnit`: the surface that the built models of one unit wear in place of the one their files name, by the unit's name in the config and then by the name the file gives: `wears`, the name of the surface worn. It is for a place whose own bark or stone has a row here while the maker's files still name the shared one. A unit without a row, and a name without one in the unit's row, wear what the file names; the maker's sheets are still found by the file's own name. */
+    wearByUnit: Record<string, Record<string, string>>;
     /** `coursesByName`: the courses of a wall of blocks, by the surface's name: `courseM`, the height of a course; `blockM`, the length of a block along it; `jointM`, how far the dark of a joint reaches from its middle; `jointMoss`, what a joint adds to the moss's field. A surface without a row has no courses. The joints are laid by the place in the world alone, never by the turning normal, so that carved stone wears them without a swirl. */
     /** `pitsByName`: the pits and pocks in a stone's face, by the surface's name: `pit01`, how much of the face's colour a pit's middle takes away; `pitM`, the size of the pits' field in metres; `pitDeepM`, how deep a pit's middle lies. A surface with no row has none. */
     pitsByName: Record<string, { pit01: number; pitM: number; pitDeepM: number }>;
@@ -244,6 +252,14 @@ function least0(r: Reader, key: string): number {
   return n;
 }
 
+/** A second pattern of ripples of the look file: a length as a multiple (over 0), a turn, a share from 0 to 1, or a loud failure. */
+function rippleSecond(r: Reader, key: string): Triple {
+  const t = r.triple(key);
+  if (!(t[0] > 0)) throw new Error(`\`${key}\` of the look file begins with ${t[0]}: the second pattern's length is a multiple over 0 of the first's.`);
+  if (!(t[2] >= 0 && t[2] <= 1)) throw new Error(`\`${key}\` of the look file ends with ${t[2]}: the second pattern's share is 0 to 1.`);
+  return t;
+}
+
 /** A share of the look file: a number from 0 to 1, or a loud failure. */
 function share01(r: Reader, key: string): number {
   const n = r.number(key);
@@ -336,8 +352,9 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     return row;
   };
   const skyRow = (r: Reader) => {
-    const row = { horizonColour: r.triple('horizonColour'), strength: r.number('strength') };
+    const row = { horizonColour: r.triple('horizonColour'), strength: r.number('strength'), sunGlow01: r.has('sunGlow01') ? r.number('sunGlow01') : 1 };
     if (!(row.strength >= 0)) throw new Error('`strength` of a row of `sky.byArea` of the look file is under 0.');
+    if (!(row.sunGlow01 >= 0 && row.sunGlow01 <= 1)) throw new Error('`sunGlow01` of a row of `sky.byArea` of the look file is not a share from 0 to 1.');
     return row;
   };
   const openSky = inside.child('openSkyByArea');
@@ -414,6 +431,21 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const cone01 = r.number('cone01');
     if (!(cone01 >= 0) || !(cone01 <= 1)) throw new Error('`cone01` of the look file (surfaces.rimConeByName) is not a share from 0 to 1.');
     return { cone01 };
+  };
+  const wears = surfaces.child('wearByUnit');
+  const wearRow = (unit: string): Record<string, string> => {
+    const r = wears.child(unit);
+    const row: Record<string, string> = {};
+    for (const from of r.names()) {
+      const to = r.child(from).text('wears');
+      if (!byName.names().includes(from)) throw new Error(`\`surfaces.wearByUnit\` of the look file names "${from}" for the unit "${unit}", and the look file has no surface of that name (surfaces.byName).`);
+      if (!byName.names().includes(to)) throw new Error(`\`surfaces.wearByUnit\` of the look file lets "${from}" of the unit "${unit}" wear "${to}", and the look file has no surface of that name (surfaces.byName).`);
+      if (to === from) throw new Error(`\`surfaces.wearByUnit\` of the look file lets "${from}" of the unit "${unit}" wear itself: the row says nothing.`);
+      if (r.names().includes(to)) throw new Error(`\`surfaces.wearByUnit\` of the look file lets "${from}" of the unit "${unit}" wear "${to}", which the same row sends on to another surface: a surface is worn as it stands.`);
+      row[from] = to;
+    }
+    if (Object.keys(row).length === 0) throw new Error(`\`surfaces.wearByUnit\` of the look file has a row for the unit "${unit}" that names no surface: the row says nothing.`);
+    return row;
   };
   const pits = surfaces.child('pitsByName');
   for (const name of pits.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.pitsByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
@@ -563,7 +595,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       rippleSpeedMps: water.pair('rippleSpeedMps'), rippleBend: water.number('rippleBend'), weedColour: water.triple('weedColour'),
       weedCover01: water.number('weedCover01'), weedPatchM: water.number('weedPatchM'), murkColour: water.triple('murkColour'), roomMurkColour: water.triple('roomMurkColour'), roomMurkLight: water.number('roomMurkLight'), roomSightM: water.number('roomSightM'), roomSiltColour: water.triple('roomSiltColour'), roomSiltSun01: water.number('roomSiltSun01'), roomSiltSoft01: share(water, 'roomSiltSoft01'), roomSiltSpread01: water.number('roomSiltSpread01'), roomSiltSpreadM: water.number('roomSiltSpreadM'), roomThrow01: share(water, 'roomThrow01'), roomThrowM: length(water, 'roomThrowM'), roomThrowEveryM: length(water, 'roomThrowEveryM'), murkSightM: water.number('murkSightM'), ringMax: whole(water, 'ringMax', 1), ringSpeedMps: water.number('ringSpeedMps'), ringLengthM: water.number('ringLengthM'),
       ringWidthM: water.number('ringWidthM'), ringLifeSeconds: water.number('ringLifeSeconds'), ringSlope: water.number('ringSlope'), wakeMax: whole(water, 'wakeMax', 1), wakeHalfAngleDeg: water.number('wakeHalfAngleDeg'), wakeLifeSeconds: water.number('wakeLifeSeconds'), wakeSlope: water.number('wakeSlope'), wakeGlint01: share01(water, 'wakeGlint01'), wakeCrestWidthM: water.number('wakeCrestWidthM'), wakeCrests: water.number('wakeCrests'), seeIntoM: water.number('seeIntoM'), murkLight: water.number('murkLight'),
-      underWindowCos: water.number('underWindowCos'), underWindowSoft: water.number('underWindowSoft'), underWindowLight: water.number('underWindowLight'), underMirror01: water.number('underMirror01'), underRippleSlope: water.number('underRippleSlope'), underRippleEveryM: water.number('underRippleEveryM'), underRippleTurnsPerS: water.number('underRippleTurnsPerS'), underRippleWanderTurns: water.number('underRippleWanderTurns'), roomRippleSlope: share01(water, 'roomRippleSlope'), roomRippleShiftM: least0(water, 'roomRippleShiftM'), rippleFade: water.pair('rippleFade'), weedLight: water.number('weedLight'),
+      underWindowCos: water.number('underWindowCos'), underWindowSoft: water.number('underWindowSoft'), underWindowLight: water.number('underWindowLight'), underMirror01: water.number('underMirror01'), underRippleSlope: water.number('underRippleSlope'), underRippleEveryM: water.number('underRippleEveryM'), underRippleTurnsPerS: water.number('underRippleTurnsPerS'), underRippleWanderTurns: water.number('underRippleWanderTurns'), roomRippleSlope: share01(water, 'roomRippleSlope'), roomRippleShiftM: least0(water, 'roomRippleShiftM'), roomRippleSecond: rippleSecond(water, 'roomRippleSecond'), rippleFade: water.pair('rippleFade'), weedLight: water.number('weedLight'),
       calmPatchM: water.number('calmPatchM'), calmDriftPerSecond: water.number('calmDriftPerSecond'), calmFloor01: water.number('calmFloor01'), calmGain: water.number('calmGain'), bendFadePerM: water.number('bendFadePerM'), weedFineM: water.number('weedFineM'), weedFineShare01: water.number('weedFineShare01'), weedEdge01: water.number('weedEdge01'), weedSpeckM: water.number('weedSpeckM'), weedSpeckShare01: water.number('weedSpeckShare01'), weedMirror01: water.number('weedMirror01'), shadowBias: water.number('shadowBias'), reachM: water.number('reachM'),
     },
     lens: { apertureM: lens.number('apertureM'), focusM: lens.number('focusM'), nearM: lens.number('nearM'), farM: lens.number('farM') },
@@ -581,6 +613,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       coatMirrorByName: Object.fromEntries(coatMirrors.names().map((name) => [name, coatMirrorRow(coatMirrors.child(name))])),
       coursesByName: Object.fromEntries(courses.names().map((name) => [name, courseRow(courses.child(name))])),
       rimConeByName: Object.fromEntries(rimCones.names().map((name) => [name, rimConeRow(rimCones.child(name))])),
+      wearByUnit: Object.fromEntries(wears.names().map((unit) => [unit, wearRow(unit)])),
       pitsByName: Object.fromEntries(pits.names().map((name) => [name, pitRow(pits.child(name))])),
       mossRunsByName: Object.fromEntries(runs.names().map((name) => [name, runRow(runs.child(name))])),
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
