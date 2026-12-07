@@ -4,6 +4,13 @@ Written Dec 7, 2026, 4:27 AM MT (clock read 04:27:41), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 6:05 AM MT, Dec 7 (clock read 06:04:36)
+
+- The frames of the two trials are drawn (5:50 to 6:03 AM; build 0, both views 0) and viewed, each beside its picture, unmarked. BOTH ARE KEPT by my eye; they are still uncommitted (the commit, the merge of `main` and the four come next); the head offered stays `c3d9e96e`.
+- `p3.jpg` (new): `S06` left, `logrun.test` with the logs' take 15 right. SEEN: each log now carries a few stout wooden stakes (about ten on the seen side) where it bristled with dozens of thin needles; the ropes are pale and twisted, with a coil high on each, where they were dark straight cable. Nearer `S06`, plainly. Worst fault that is mine: the stakes are smooth pale orange cones, clean as new wood, where `S06`'s are dark, weathered and split; the coil sits high on the rope where `S06` ties a large knot at the log; the floor is still flat and pale with a few thin boards (`S06`: wet dark flags, leaves, splinters): the floor is my next take. Not mine: the pale walls and the hard shafts (the look's). MEASURED: share of the frame that differs from the frame before by more than 8 of 255: 0.0762.
+- `p1.jpg` (new): `LOOK` left, `boardwalk.look` with the bark twice round right. SEEN: the near left trunk and the trunk at the right edge now show broad plates and furrows of bark, a hand wide, where they showed thin upright lines; a little nearer `LOOK`'s deep furrows. Worst fault: the trunks are still dark and not lit warm (`LOOK`'s left trunk glows red-brown in low sun: the light is the look's; MEASURED 5:45: where `LOOK`'s trunk is lit it is nearly twice as bright as ours); the plates read blotched with pale spots on the right trunk; no moss or lichen runs up the flanks as in `LOOK`; the large right trunk in shade is near black. MEASURED: share that differs from the frame before: 0.0801.
+- `p2.jpg` stays (the crossing, take 129).
+
 ## Added 5:50 AM MT, Dec 7 (clock read 05:49:56)
 
 - A cut of my memory fell about 5:49 AM (last clock read before it 05:49:29; the clock read with the lead's notes 05:49:39). Read-first was done in order (MEMORY first and alone; the nine notes; STATE whole): no slip, the count stays 132.
