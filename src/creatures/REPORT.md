@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:04 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:21 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:21 PM MT, Dec 6: my four green alone on the tip with the spider's twenty-fourth take (`4c9ffca1`) (the four have not run on this commit)
+
+- Green by my four #27, run alone on `4c9ffca127006afafdb2a5b25bde7971981e5265`, 10:54:52 to 11:21:12 PM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.72s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1520.22s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entry 236 with its slip 207, main's kit text and this one); the four have not run on it. `4c9ffca1` holds the spider's twenty-fourth take (commit `0cf8c7a8`: the jaws as two lobes with a dark groove between them), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the twenty-third take of `0fda28f8`, whose own run of the four ended neither green nor red (one file's browser ended; that file green when run again alone). This run is a whole run over both takes.
+- The work disk stood at 1,883 MB free after the four; the six page builds of the tests (1,373 MB, each made again by a run) were cleared, and 3,251 MB stand free.
+- Next (STATED): worst first beside S08, on the bake branch: the pale band at a raised leg's joint; the fangs, short dark horns where S08's are long thin crescents; the hairs at the outline as spikes and the thighs' as long hard needles; then the alligator's head beside T-F. The legs standing as straight poles is the pose, which waits for the lead's word. My report for the limit of 12:55 AM MT on `agent/creatures-report`.
+- This commit is report text alone; it does not move the performer's whole take.
 ## 11:04 PM MT, Dec 6: the spider's twenty-fourth take laid and pushed (the jaws as two lobes with a dark groove; `4c9ffca1`), my four running alone on it (the four have not run on this commit)
 
 - Laid as commit `0cf8c7a87842eb152c897b50038b86dca0c4d143` and pushed 10:53 PM MT as the tip `4c9ffca127006afafdb2a5b25bde7971981e5265` (that commit with entry 235's text merged; main `a3b7fdf0` in it), on the lead's note n3045, point 2, by my own recommendation, as a commit of its own that one revert takes back. The bake is `1267f1e1507c57cd8e4dc1f659c144ea8a67396f` of the bake branch, never merged.
