@@ -93,8 +93,11 @@ export interface LookNumbers {
      * which the row comes in: none of it at the first, all of it at the second. `sky.byArea` has the same areas.
      * `sunScatter` is the share of the sun's light that the place's mist turns toward the eyes; a row may leave the
      * key out, and has the file's own `fog.sunScatter` then (the lead's note n2810, point 4, of Dec 5, 2026).
+     * `sunPale01` is how far the place's mist takes the sun's colour toward grey, as `fog.sunPale01` does for the
+     * whole outside; a row may leave the key out, and has the file's own then (the lead's note n3047, line 4, of
+     * Dec 6, 2026: warm light in the gate's far air).
      */
-    byArea: Record<string, { densityPerM: number; skyScatter: number; sunScatter: number; ambientTint: Triple; fromEdgeM: readonly [number, number] }>;
+    byArea: Record<string, { densityPerM: number; skyScatter: number; sunScatter: number; sunPale01: number; ambientTint: Triple; fromEdgeM: readonly [number, number] }>;
   };
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
   /** What stands around a surface and comes back from it where it is wet, metal or glass. */
@@ -326,8 +329,9 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   for (const id of [...fogByArea.names(), ...skyByArea.names()]) if (!areaIds.includes(id)) throw new Error(`\`fog.byArea\` or \`sky.byArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
   if (!sameSet(fogByArea.names(), skyByArea.names())) throw new Error(`\`fog.byArea\` of the look file has the areas ${fogByArea.names().join(', ') || 'none'} and \`sky.byArea\` the areas ${skyByArea.names().join(', ') || 'none'}: a place has a row in both.`);
   const fogRow = (r: Reader) => {
-    const row = { densityPerM: r.number('densityPerM'), skyScatter: r.number('skyScatter'), sunScatter: r.has('sunScatter') ? r.number('sunScatter') : top.child('fog').number('sunScatter'), ambientTint: r.triple('ambientTint'), fromEdgeM: r.pair('fromEdgeM') };
+    const row = { densityPerM: r.number('densityPerM'), skyScatter: r.number('skyScatter'), sunScatter: r.has('sunScatter') ? r.number('sunScatter') : top.child('fog').number('sunScatter'), sunPale01: r.has('sunPale01') ? r.number('sunPale01') : top.child('fog').number('sunPale01'), ambientTint: r.triple('ambientTint'), fromEdgeM: r.pair('fromEdgeM') };
     if (!(row.densityPerM >= 0) || !(row.skyScatter >= 0) || !(row.sunScatter >= 0) || row.ambientTint.some((n) => !(n >= 0))) throw new Error('A row of `fog.byArea` of the look file has a number under 0.');
+    if (!(row.sunPale01 >= 0 && row.sunPale01 <= 1)) throw new Error('`sunPale01` of a row of `fog.byArea` of the look file is not a share from 0 to 1.');
     if (!(row.fromEdgeM[0] >= 0 && row.fromEdgeM[1] > row.fromEdgeM[0])) throw new Error('`fromEdgeM` of a row of `fog.byArea` of the look file is not two depths, the second the larger.');
     return row;
   };
