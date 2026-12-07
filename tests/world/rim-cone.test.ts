@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { readLook } from '../../src/world/look.ts';
-import { coatMirrorLines, rimConeGain, rimConeLines, rimConeOf, rimShare, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
+import { coatMirrorLines, rimConeCoated, rimConeGain, rimConeLines, rimConeOf, rimShare, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -20,7 +20,7 @@ const names = surfaceNames(look);
 const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
 const facts = { seed: config.seed, waterY: 0, pass };
 
-type ConeRow = { cone01: number; cone01Note: string };
+type ConeRow = { cone01: number; cone01Note: string; coated01: number; coated01Note: string };
 const file = read(config.look.file).surfaces.rimConeByName as Record<string, ConeRow> & { note: string };
 const rows = Object.keys(file).filter((k) => typeof file[k] === 'object');
 
@@ -38,7 +38,12 @@ describe('the rim from an inside cone', () => {
       expect(typeof row.cone01, name).toBe('number');
       expect(typeof row.cone01Note, name).toBe('string');
       expect(row.cone01Note.length, name).toBeGreaterThan(0);
-      expect(rimConeOf(look, name), name).toEqual({ cone01: row.cone01 });
+      expect(typeof row.coated01, name).toBe('number');
+      expect(typeof row.coated01Note, name).toBe('string');
+      expect(row.coated01Note.length, name).toBeGreaterThan(0);
+      expect(row.coated01, name).toBeGreaterThanOrEqual(0);
+      expect(row.coated01, name).toBeLessThanOrEqual(1);
+      expect(rimConeOf(look, name), name).toEqual({ cone01: row.cone01, coated01: row.coated01 });
       // A row of nothing is no row, and a cone gives no more than the sun's own light would.
       expect(row.cone01, name).toBeGreaterThan(0);
       expect(row.cone01, name).toBeLessThanOrEqual(1);
@@ -56,6 +61,9 @@ describe('the rim from an inside cone', () => {
     expect(broken((r) => { r.cone01 = 1.2; })).toThrow(/cone01/);
     expect(broken((r) => { r.cone01 = -0.1; })).toThrow(/cone01/);
     expect(broken((r) => { r.cone01Note = ''; })).toThrow(/cone01Note/);
+    expect(broken((r) => { r.coated01 = 1.2; })).toThrow(/coated01/);
+    expect(broken((r) => { r.coated01 = -0.1; })).toThrow(/coated01/);
+    expect(broken((r) => { r.coated01Note = ''; })).toThrow(/coated01Note/);
     const rimless = names.find((name) => look.surfaces.byName[name].rim01 === 0) as string;
     expect(typeof rimless).toBe('string');
     expect(broken((r, all) => { all[rimless] = { ...r }; })).toThrow(new RegExp(`rimConeByName.*${rimless}.*no rim`));
@@ -97,6 +105,8 @@ describe('the rim from an inside cone', () => {
       const shader = compile(surfaceMaterial(name, look, facts, 'attribute'));
       const own = rimConeOf(look, name);
       expect(shader.uniforms.uSfRimCone.value, name).toBe(own ? own.cone01 : 0);
+      expect(shader.uniforms.uSfRimConeCoated.value, name).toBe(own ? own.coated01 : 1);
+      expect(shader.fragmentShader.split('uniform float uSfRimConeCoated;'), name).toHaveLength(2);
       const f = shader.fragmentShader;
       expect(f.split('uniform float uSfRimCone;'), name).toHaveLength(2);
       expect(f.split(rimConeLines), name).toHaveLength(2);
@@ -116,5 +126,25 @@ describe('the rim from an inside cone', () => {
     expect(rimConeLines).not.toContain('Specular');
     expect(rimConeLines).not.toContain('totalEmissiveRadiance');
     expect(rimConeLines.split('reflectedLight.').length).toBe(2);
+  });
+
+  it('is the hairs\' under a coat: the skin they stand on keeps the row\'s share where the coat has its full length, the whole where none stands, and the hard band on a coated limb goes', () => {
+    for (const name of rows) {
+      const { coated01 } = look.surfaces.rimConeByName[name];
+      // A hair (no coat on its own points) takes the cone's rim whole; skin under the full coat keeps the row's share alone.
+      expect(rimConeCoated(0, coated01), name).toBe(1);
+      expect(rimConeCoated(1, coated01), name).toBeCloseTo(coated01, 12);
+      // Between them by the coat's length, never more under a longer coat; out of range is held to 0 and 1.
+      expect(rimConeCoated(0.8, coated01), name).toBeCloseTo(1 - 0.8 * (1 - coated01), 12);
+      expect(rimConeCoated(0.8, coated01), name).toBeLessThanOrEqual(rimConeCoated(0.4, coated01));
+      expect(rimConeCoated(-1, coated01), name).toBe(1);
+      expect(rimConeCoated(2, coated01), name).toBeCloseTo(coated01, 12);
+      // The spider's row: its skin under the coat keeps under a third of the rim (the peer's measure: a band of 125 of 255 beside skin of 13).
+      expect(rimConeCoated(0.8, coated01), name).toBeLessThan(1 / 3);
+    }
+    // The shader's own line, on the edge's share, before the cones are walked; the coat's length is the one COAT_SOFT reads.
+    expect(rimConeLines).toContain('sfRimEdge *= 1.0 - sfCoat * (1.0 - uSfRimConeCoated);');
+    expect(rimConeLines.indexOf('sfRimEdge *= 1.0 - sfCoat * (1.0 - uSfRimConeCoated);')).toBeGreaterThan(rimConeLines.indexOf('float sfRimEdge = pow('));
+    expect(rimConeLines.indexOf('sfRimEdge *= 1.0 - sfCoat * (1.0 - uSfRimConeCoated);')).toBeLessThan(rimConeLines.indexOf('for (int sfK = 0;'));
   });
 });
