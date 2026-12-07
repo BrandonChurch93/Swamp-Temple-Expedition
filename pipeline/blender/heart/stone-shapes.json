@@ -658,7 +658,7 @@
       0.02,
       0.05
      ],
-     "cap": {"highM": 0.12, "leastM": 0.1},
+     "cap": {"highM": 0.12, "leastM": 0.1, "backM": 0.03},
      "rings": {"face": [2, 1], "upM": 0.17, "rings": 4, "pitchM": 0.042, "deepM": 0.022, "cellM": 0.02, "moss01": 0.3},
      "jointM": [0.012, 0.03],
      "chipShare01": 0.55,
@@ -962,20 +962,7 @@
   "wetOverM": 1.2,
   "lying": {
    "Thick root across the altar front": {
-    "strands": [
-     [
-      0.95,
-      1.0
-     ],
-     [
-      0.45,
-      0.55
-     ],
-     [
-      0.4,
-      0.8
-     ]
-    ],
+    "strands": [[0.95, 1.0], [0.45, 0.9], [0.4, 0.8]], "courses": ["valley", "fall", "valley"], "valleyPower": 2.2, "lowRadius01": 0.55, "take45bNote": "Take 45, second form (why: SEEN by the builder in the pair of take 45 beside S12, unmarked: the root lay as one broad band across the middle of the altar's front and hid it; S12's roots come down over the altar's ends and one thin root runs down its front, and the front's rings show): `courses` gives each strand its way along the box: `valley` is up at both ends and low between them, `fall` runs from up at the box's low end down to its foot at the high end, `hump` is the way of before; valleyPower narrows the high ends; a strand is lowRadius01 of its thickness where it lies low. The root stays in its box of the layout. The build's starting numbers; nothing here is judged.",
     "humpFrom01": 0.2,
     "humpTo01": 0.9,
     "weaves": 1.5,
@@ -1722,7 +1709,7 @@
    ],
    "material": "Hanging root curtain",
    "count": 3,
-   "radiusM": [0.07, 0.11],
+   "radiusM": [0.045, 0.075],
    "sides": 10,
    "take45Note": "Take 45 of the heart (why: SEEN by the builder in the pair of take 44 beside S12, unmarked: five thin roots lay on the pier as flat pale ribbons; S12 has one or two thick dark roots that twist down its front and fork into claws at its foot): count 5 to 3, radiusM 0.02 to 0.05 becomes 0.07 to 0.11, sides 8 to 10, flareM 0.14 to 0.22. The build's starting numbers; nothing here is judged.",
    "stepM": 0.07,
@@ -1737,7 +1724,7 @@
    "top01": 0.85,
    "tip01": 0.4,
    "sunk01": 0.95,
-   "flareM": 0.22,
+   "flareM": 0.16,
    "flareOverM": 0.7,
    "groundM": [
     1.0,

@@ -1576,6 +1576,8 @@ def build_tree(T, seed_of='tree'):
             for i in range(m + 1):
                 u = i / m; r = r0 * (1 + K['gnarl01'] * noise.noise(Vector((off, u * L / K['gnarlScaleM'], 1.1)))) * lerp(K['end01'], 1.0, math.sin(math.pi * u) ** 0.5)
                 hump = 0.5 - 0.5 * math.cos(2 * math.pi * min(1.0, max(0.0, (u - K['humpFrom01']) / (K['humpTo01'] - K['humpFrom01']))))
+                if 'courses' in K:   # the heart's take 45, second form: a strand may take another course than a hump (`valley`: up at both ends and low between them; `fall`: from up at the box's low end down to its foot at the high end), and is thinner where it lies low (lowRadius01)
+                    way = K['courses'][n]; hump = (1 - hump) ** K['valleyPower'] if way == 'valley' else (0.5 + 0.5 * math.cos(math.pi * u)) if way == 'fall' else hump; r = r * lerp(K['lowRadius01'], 1.0, hump)
                 pts.append([lerp(lo[0] + r, hi[0] - r, u), lo[1] + r + (hi[1] - lo[1] - 2 * r) * lift * hump, zc + (half - r0) * math.sin(ph + 2 * math.pi * K['weaves'] * u) * (1 if n else 0)]); radii.append(min(r, half))
             tube(sh, pts, radii, max(6, round(K['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False, bark=None if TIER.get('treeNoBark') else K.get('bark'))   # take 35: a root of the tree in its own box may carry bark in its shape (cuts only, where its shapes say so); none in a set without bark
         facts['lying'] = facts.get('lying', 0) + len(K['strands'])
