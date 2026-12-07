@@ -82,3 +82,15 @@ def build(N, size, vox, seed=0):
     g.F = np.maximum(g.F, sharp)  # never past the layout's box: it stands on the bed, its top is the head's foot
     g.y0 = 0.0
     return g
+
+
+def off_the_ring(N, co, size):
+    """For each point of a plinth's fine stone: 0 on the round face that bears the carved ring, 1 on the rest of the block. The kept stone is thinned first where this is 1 (sculpt_head.py, where the data's plinthRingKept stands), so that the rings stay whole."""
+    W, H, D = size
+    share_z, share_r, count = N("plinthRing")
+    gw, gd = N("plinthRingGrooveM")
+    if count <= 0:
+        return np.ones(len(co), np.float64)
+    rho = np.sqrt(co[:, 0] ** 2 + (co[:, 2] - share_z * H) ** 2)
+    on = (co[:, 1] < -D / 2 + N("plinthRingKept")[1] * max(N("plinthJointDepthM"), gd)) & (rho < share_r * min(W, H) + gw)
+    return np.where(on, 0.0, 1.0)

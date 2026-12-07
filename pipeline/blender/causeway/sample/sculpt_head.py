@@ -382,6 +382,8 @@ def main():
             import hidden
             hidden_of = hidden.rule(a.repo, os.path.basename(os.path.dirname(HERE)), N, solid, (W, H, D))
             lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=hidden_of(co).astype(np.float64), N=N, factor=N("stoneHidden")[2], again=N("stoneThinAgain") if "stoneThinAgain" in N.n else None)
+        elif a.plinth and "plinthRingKept" in N.n:  # a plinth whose data says so keeps its triangles on the carved ring's face: the rest of the block is thinned first
+            lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=plinth.off_the_ring(N, co, (W, H, D)), N=N, factor=N("plinthRingKept")[0])
         else:
             lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=None if a.plinth or a.stone else bake.away_from_the_walker(N, co, g.y0), N=N)
         if a.stone:  # the lighter mesh never passes the layout's box either: the thinning moves a point a little, most where the field's cell is coarse
@@ -482,10 +484,12 @@ def main():
                 rec["lying"] = {"tall": H, "wide": W, "deep": D, "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."}
             if a.plinth:
                 rec["plinth"] = {"wide": W, "tall": H, "deep": D, "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."}
+                if "plinthRingKept" in N.n:  # the carved ring as this bake cut it, and how the kept stone held its triangles on the ring's face
+                    rec["plinth"]["ring"] = {"at": list(N("plinthRing")), "grooveM": list(N("plinthRingGrooveM")), "kept": list(N("plinthRingKept")), "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."}
             if a.stone:
                 rec["stone"] = {"wide": W, "tall": H, "deep": D, "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."}
             if root_lines is not None:
-                rec["roots"] = {"lines": root_lines, "ease": list(N("rootEase")), "thickFrom": list(N("rootThickFrom")), "openLead": float(N("rootOpenLead")), "bridgeM": float(N("rootBridgeM")), "hollowReachM": float(N("rootHollowReachM")), "over": {what: list(found) for what, found in sys.modules["roots"].OVER.items()},
+                rec["roots"] = {"lines": root_lines, "ease": list(N("rootEase")), "thickFrom": list(N("rootThickFrom")), "openLead": float(N("rootOpenLead")), "bridgeM": float(N("rootBridgeM")), "hollowReachM": float(N("rootHollowReachM")), "flare": list(N("rootFlare")), "flat": list(N("rootFlat")), "over": {what: list(found) for what, found in sys.modules["roots"].OVER.items()},
                                 "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."}
                 if a.lying and "fallenRootWet" in N.n:  # a fallen head that lies in roots: how damp its roots are (bake.py, roots_object)
                     rec["roots"]["wet"] = float(N("fallenRootWet"))
