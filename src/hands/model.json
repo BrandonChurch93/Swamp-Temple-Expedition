@@ -205,15 +205,15 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "290b0f34",
+  "commit": "da3a1124",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
   ],
   "files": {
    "blade": {
-    "bytes": 1063220,
-    "sha256": "468a7c13f1037d0866e3c2507d72fa55d2ad40301b7628b0fdcc5bc266a1541e"
+    "bytes": 1062736,
+    "sha256": "fc64fc8dc85d40b0d1e616df00711b95ae20a56395a7bbb3620a953418ec454b"
    },
    "sheath": {
     "bytes": 605784,
@@ -242,12 +242,12 @@
   },
   "sheets": {
    "machete-steel.colour.png": {
-    "bytes": 279775,
-    "sha256": "b933772c8e31dc4d3e3adc72a55a0921c13b3601cf6d6b894a6200a4256c1b26"
+    "bytes": 276632,
+    "sha256": "5f646e96aad5c55c0c024837e35a4b26ddd01a3b7d797562d0b90cbed6ace9e9"
    },
    "tool-grip-wood.colour.png": {
-    "bytes": 698401,
-    "sha256": "243f837241b94622e16d08785b7c83a726a5c043c894a0d1512cb32eb3a0181a"
+    "bytes": 698400,
+    "sha256": "e23fb2662348adf60581240eef4fd69e13f2f30c423b99a07e5edb7480c48628"
    },
    "tool-brass.colour.png": {
     "bytes": 47692,
@@ -292,12 +292,12 @@
   },
   "table": {
    "bytes": 8650,
-   "sha256": "d0bc8e54b71d93e4ad72a0592945968430c4a86dfab79943e3c4c4f60aa1db43",
+   "sha256": "41f3a538ef7254c6d503a726cf70e235bda88f24bfbf6aabba338fca9a42a605",
    "file": "public/models/hands/models.json"
   },
   "record": {
    "machete": {
-    "triangles": 16464,
+    "triangles": 16460,
     "boxM": [
      0.0335,
      0.6078,
@@ -310,7 +310,7 @@
      "tool-copper",
      "sheath-leather"
     ],
-    "bytes": 1063220
+    "bytes": 1062736
    },
    "sheath": {
     "triangles": 8432,
@@ -363,7 +363,7 @@
      "colour": "machete-steel.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 348992
+      "colour": 342163
      },
      "wornBy": [
       "machete"
@@ -374,7 +374,7 @@
      "colour": "tool-grip-wood.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 824367
+      "colour": 824378
      },
      "wornBy": [
       "machete"
