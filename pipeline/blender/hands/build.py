@@ -336,6 +336,21 @@ def detail(hand, CH):
         pts = [np.array([m(x), m(y)]) for x, y in line]; best = np.full(n, 9.0)
         for a0, b0 in zip(pts, pts[1:]): best = np.minimum(best, seg_dist(p2, a0, b0)[0])
         k = bump(best, m(C['wide'])) * under; move -= m(C['depth']) * k; crease = np.maximum(crease, np.clip(C['fold'] * k, 0, 1))
+    # the back of the thumb's root (hand take 77): a cord along the back of the thumb's first bone, a hollow beside it at the wrist, folds in the loose skin of the web
+    TB = D.get('thumbBack')
+    if TB:
+        up = sstep(TB['upFrom'], TB['upTo'], no[:, 2])          # the faces that look out of the back of the hand
+        Q = TB['cord']; pts = [np.array([m(x), m(y)]) for x, y in Q['line']]; best = np.full(n, 9.0); far = np.zeros(n)
+        for i, (a0, b0) in enumerate(zip(pts, pts[1:])):
+            d, t = seg_dist(p2, a0, b0); nearer = d < best; best = np.where(nearer, d, best); far = np.where(nearer, (i + np.clip(t, 0, 1)) / (len(pts) - 1), far)
+        move += m(Q['height']) * bump(best, m(Q['wide'])) * up * sstep(0.0, Q['fadeIn01'], far) * (1 - sstep(Q['fadeOut01'], 1.0, far))
+        H = TB['hollow']; d = p2 - np.array([m(H['at'][0]), m(H['at'][1])])
+        move -= m(H['depth']) * np.exp(-(d[:, 0] / m(H['wide'])) ** 2 - (d[:, 1] / m(H['long'])) ** 2) * up
+        F = TB['folds']
+        for j, line in enumerate(F['lines']):
+            pts = [np.array([m(x), m(y)]) for x, y in line]; best = np.full(n, 9.0)
+            for a0, b0 in zip(pts, pts[1:]): best = np.minimum(best, seg_dist(p2, a0, b0)[0])
+            k = F['deep01'][j % len(F['deep01'])] * bump(best, m(F['wide'])) * up; move -= m(F['depth']) * k; crease = np.maximum(crease, np.clip(F['fold'] * k, 0, 1))
     co += no * move[:, None]; me.vertices.foreach_set('co', co.ravel()); me.update()
     return np.clip(crease, 0, 1), np.clip(nail, 0, 1), np.clip(knuckle, 0, 1), np.clip(between, 0, 1)
 
