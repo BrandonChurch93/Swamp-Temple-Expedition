@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:34 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:48 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:48 PM MT, Dec 7: slip 236; the still of the drawing's bend alone still runs (the four have not run on this commit)
+
+- Slip 236 (mine): after a cut of my memory at about 12:40 PM MT two polls of the running still (the fight at tick 520, film tier, on the drawing's bend alone) went before the reread that my brief puts first. Nothing else went before it: no picture was opened, no file was changed, no mail sent, no four ran, nothing was committed or pushed. The reread is done whole now, beside the still (text reads alone); the slip goes into the report of 2:55 PM with slips 234 and 235.
+- The lay of the drawing's bend stands as entry 307 left it: uncommitted on my work tree, `src/creatures/spider/skin.ts` and `src/creatures/spider/bend.json`, on the feet's places as the repo has them and without the hang. The skin's test is written for it (the old lines held on the leg without the bend, new lines with their broken copies for a bent leg) and has not run yet; it runs after the still, alone.
+- Next: the still's pair beside `S08`, unmarked, with its three largest gaps; the test's bound filled from a measure over the fight; the performer's whole take measured as unmoved; then the commit, and the four alone on it.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 12:34 PM MT, Dec 7: the perform builder's ask M measured; the lay of the drawing's bend begun; slip 235 (the four have not run on this commit)
 
 - The deputy's notes n3073 (12:28 PM MT) and n3074 (12:31 PM MT) are saved word for word beside my notes and held as data that orders routine work. By them: the bend of a raised leg in the drawing is laid first, its numbers in a data file of my own with notes; the hang of the hind body and the two values of `creatures.spider.build.rearFeetM` go into one commit of the rig on the lead's terms. That commit moves the performer's whole take; I push it only after I have read the lead's own word for it in the record on `main`, by git.
