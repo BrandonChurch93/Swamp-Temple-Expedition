@@ -2,6 +2,13 @@
 
 The scripts themselves import `bpy` and live only on the bake branch (`agent/scenes-far-bake`), which is never merged into `main`. This file says how each made file of the escape comes to be.
 
+## A later merge of `agent/scenes-far-s13` into `main` (written Dec 7, 2026, 10:25 AM MT)
+
+- STATED, the deputy's note n3069 of Dec 7, 2026, 10:16 AM MT (the lead's own word of 10:13 AM MT): a later merge of `agent/scenes-far-s13` into `main` needs the undoing commit `2c8d19ea` (whole: `2c8d19ea25d8d325e53e34659da2fca4d9363a2a`) reverted first, or the stone and the lips will not arrive. That commit put the torrents on my branch `agent/scenes-far` back as `main` has them, and it lies behind the head `078812a1` that the tools' batch takes.
+- What the stone and the lips are: the torrents' lips at the heights of S13 (takes 17 and 18 and the takes after them) and the great stone before the far arch with blocks in the air. They live on `agent/scenes-far-s13` alone and reach `main` only by the lead's addendum. The pairs of takes 17 and 18 are trials; they are never the main line's state.
+- MEASURED by me at that time with `git merge-tree` (a trial merge, written to no branch): `2c8d19ea` lies behind `agent/scenes-far-s13` as well, and that branch's own merge `ec60ab60` took back by hand what `2c8d19ea` undid. A trial merge of `agent/scenes-far-s13` into `agent/scenes-far` (which holds `078812a1` and `main`) gave the tree of `agent/scenes-far-s13` whole, the torrents' files with it. This measurement reads against the sentence above; both stand here and in my report, and the lead rules.
+- For whoever makes that merge: check after it that `public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb` has the bytes it has on `agent/scenes-far-s13`. If `2c8d19ea` is reverted on `main` first, both sides will have changed the same files and git stops on them: take the files of `agent/scenes-far-s13`.
+
 ## The stone of the escape (take 1, Dec 4, 2026, 3:22 PM MT)
 
 - Script `pipeline/blender/escape/stone.py` with `pipeline/blender/escape/stone-shapes.json` on the branch `agent/scenes-far-bake` at `987df671`; it runs the hall of roots' script (`pipeline/blender/roots/build.py`) as the unit `escape` with the escape's shapes file. Run: `blender -b --python pipeline/blender/escape/stone.py -- --out <folder>`; it writes one file a thing and a `models.json`, and the same under `rough/`.
