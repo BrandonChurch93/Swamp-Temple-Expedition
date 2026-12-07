@@ -2,6 +2,13 @@
 
 Written Dec 6, 2026, 4:30 PM MT (clock read 16:30:15), whole, ahead of the limit of 4:55 PM MT. The whole report before it: 2:14 PM MT, Dec 6, added to at 2:18, 2:33, 2:52, 3:03, 3:08, 3:25, 3:35, 3:38, 3:47 and 4:05 PM MT; all of them are folded in here. The next whole report: 6:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 5:15 PM MT (clock read 17:15:15)
+
+- `6206f61fc674aa6f613d732771ccdc5a84142eb3` is GREEN. The four alone on it, 4:39:30 to 5:14:29 PM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (233 files of 233 passed; 2,518 tests passed, 1 expected fail, 2 skipped; 2,038.97 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; the same take hash `03a35478...dd81`). The file `tests/core/page.test.mjs`, red once inside the fours of `8e62eb5b` and `3bf78143` (ask r), passed inside this one.
+- The line `FOR THE BATCH:` below now offers it; the head under it and the paragraph say the rest.
+- Beside that four: the write and edit tools on files outside its tree (this report, my state file, my memory file's one line, my scratch scripts), reading, one picture of my own opened, git (the report branch fetched and pushed at 4:40, 4:44 and 5:01 PM MT), waits. Nothing else that I know of.
+- Running now, no four beside it: the frames of `crossing.test` and `logrun.test` on the new head, for the pairs beside their approved pictures.
+
 ## Added 5:01 PM MT (clock read 17:01:18)
 
 - The four on `6206f61f` runs (MEASURED at 5:01 PM MT: `npm run build` 0, the tests under way since 4:40 PM MT). The line `FOR THE BATCH:` below stands until it ends.
@@ -52,9 +59,9 @@ Written Dec 6, 2026, 4:30 PM MT (clock read 16:30:15), whole, ahead of the limit
 - Earlier, as the reports before this one give them: `cc9176bf`, `6fc16559`, `b641f58a`, `aead008b`, `15eaccbb`, `0ce499a6`, `dae46040`, `8755220f`, `da652fd6`, `c9820948` green; `74b70121` and `6c60a46c` green by n3043 e.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: 3bf78143c470ef818285117b313cc7d65dd39b57
+FOR THE BATCH: 6206f61fc674aa6f613d732771ccdc5a84142eb3
 
-(Changed at 4:30 PM MT. It is green by n3043 e, the one file `tests/core/page.test.mjs` named, red once in its four and green alone (above); it holds all that `69bb8578` holds, with take 117 (the landing's dock posts worn) on it and main `73ca07dd`. If the tools hold a head with one red line in its four out of a batch, the head under it stands: `69bb8578b2b76864d3e23578072b7102bed0eaa2`, green by its four with every line 0, as `fc6ef49d` under it; `8e62eb5b` under them is green by n3043 e, the same file named, red once in its four and green alone. `c3a06555` is in the tools' batch 64 already (STATED, the tools builder's word of 8:14 AM MT). `9f2188d8` and `f8ba37c7` hold take 112 and are not offered.)
+(Changed at 5:15 PM MT. It is green by its four with every line 0 (the section "Added 5:15 PM MT" at the top); it holds all that `3bf78143` holds, with take 118 (the landing's moss, hung where a limb is seen in the landing's picture) on it. Under it stands `3bf78143c470ef818285117b313cc7d65dd39b57`, of which the paragraph of 4:30 PM MT said, and it still holds: it is green by n3043 e, the one file `tests/core/page.test.mjs` named, red once in its four and green alone (above); it holds all that `69bb8578` holds, with take 117 (the landing's dock posts worn) on it and main `73ca07dd`. If the tools hold a head with one red line in its four out of a batch, the head under it stands: `69bb8578b2b76864d3e23578072b7102bed0eaa2`, green by its four with every line 0, as `fc6ef49d` under it; `8e62eb5b` under them is green by n3043 e, the same file named, red once in its four and green alone. `c3a06555` is in the tools' batch 64 already (STATED, the tools builder's word of 8:14 AM MT). `9f2188d8` and `f8ba37c7` hold take 112 and are not offered.)
 
 ## Done since the last whole report (2:14 PM MT, Dec 6)
 
