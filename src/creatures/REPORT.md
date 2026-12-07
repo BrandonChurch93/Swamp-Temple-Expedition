@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:19 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:29 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:29 PM MT, Dec 6: the bare shapes under the fore body are the legs' hip ends; a narrower root, a trial (the four have not run on this commit)
+
+- Slip 194, said here: after a cut of my memory (about 5:27 PM MT) I asked once for the end of the running trial before the reread. Nothing else was done before it: no edit, no commit, no push, no mail, no fetch, no picture, no bake. The reread was then done whole (the saved brief, the lead's notes from n2170 to n3045, the peers' lines, my state).
+- What the bare dark shapes at the lower corners of the fore body are, MEASURED from `config/showcase.json` and the bake's script by reading: the eight hips lie `hipRadiusM` 0.35 m from the middle, at the body's middle height. A leg's skin begins there with a closed end of 12 sides, 0.173 m in radius (the first row of the bake's `legs.upper01`, 0.72, times `legThickM` 0.08 times the bake's `legs.radiusThick` 3.0). The bake leaves the first ring of each leg without hair (`legs.hair.skipFirst` 1). So a hairless closed end 0.35 m across stands out under the fore body where a hind leg leaves it. STATED from that sum and SEEN in the stills; not MEASURED in a frame point by point.
+- Trial t44c (hair on the first ring too, `legs.hair.skipFirst` 0; `spider.glb` 9,829,656 bytes): SEEN beside the eighteenth take, unmarked: a few hairs lie over the shape, the bare shape stays. Not kept.
+- Trial t44d (the leg's root narrower so that its end hides inside the body: `legs.upper01` begins `[0, 0.36], [0.11, 0.96]` for `[0, 0.72], [0.08, 1.0]`; the end's radius 0.086 m for 0.173 m; 9,632,836 bytes as before, the same count of points; lowest point -0.006 m): SEEN beside the eighteenth take, unmarked, from the walker's eyes at tick 520, film tier, and set back: the hard-edged corner under the fore body's left side is gone, hair stands there; under its right side a dark wedge stays, smaller. No thin neck shows at any leg's root or at the feelers in either view. A step, kept on the bake tree for now, not committed and not laid.
+- The three largest gaps beside S08 as I see them now, set back, unmarked: (1) the legs: S08's arch high in round bends and carry the body well over the floor; mine go out straight in a V with the body low (the pose: waits for the lead's word); (2) the light on the coat: S08's hairs stand lit and gold against the light behind; mine are one dark brown with no lit fringe (the look's row; nothing of mine moves for it); (3) the fore body: S08 has a round dome with the face hanging under it; mine is a wide low mass with two lumps over the fangs.
+- Next (STATED): the right side's wedge (the same trial one step further, or the first ring drawn in), then the fore body's dome; a kept trial is laid here only when MEASURED as a drawing alone on both trees, with its four.
+- This entry is text alone and does not move the performer's whole take.
 ## 5:19 PM MT, Dec 6: the fore body's underside, two trials not kept; what reads as made there (the four have not run on this commit)
 
 - Worst first beside S08 after the eighteenth take, by my own eye in my scratch stills of the hall's run at tick 520, film tier, from the walker's eyes and from the scratch camera set back: the fore body reads as a wide brown mass with a straight lower edge where S08 has a round fore body over a round hind body.
