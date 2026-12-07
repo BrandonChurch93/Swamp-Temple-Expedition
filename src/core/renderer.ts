@@ -485,7 +485,9 @@ export class FrameRenderer {
    * `shown` is made when a frame first has layers (the words that float): they are laid over a copy of what was
    * gathered and are never gathered themselves, so a line of words stands as sharp as in a frame drawn alone.
    */
-  private gathered: { into: [THREE.WebGLRenderTarget, THREE.WebGLRenderTarget]; shown: THREE.WebGLRenderTarget | null; newest: 0 | 1; has: boolean; turn: number; rest: number; worldToBefore: THREE.Matrix4; kept: THREE.WebGLArrayRenderTarget | null; round: number; whole: number } | null = null;
+  private gathered: { into: [THREE.WebGLRenderTarget, THREE.WebGLRenderTarget]; shown: THREE.WebGLRenderTarget | null; newest: 0 | 1; has: boolean; turn: number; rest: number; worldToBefore: THREE.Matrix4; kept: THREE.WebGLArrayRenderTarget | null; round: number; whole: number; refused: boolean } | null = null;
+  /** The times the graphics side refused the buffer of the frames kept whole (`keptRefused`). */
+  private refusals = 0;
   /** The times a lost graphics context was given back to this canvas, by the canvas's own word (`givenBacks`). */
   private backs = 0;
   /** Whether the deletes of this context are hushed (`hushDeletes`), and what was refused before one of them and is still owed to a frame's check. */
@@ -623,6 +625,15 @@ export class FrameRenderer {
   }
 
   /**
+   * How many times the graphics side refused the buffer of the frames kept whole (no memory left for it, or a
+   * buffer of layers it cannot draw into). After a refusal the page keeps none at that size and shows what it
+   * gathers, as it did before it kept any; a picture of another size asks once more.
+   */
+  get keptRefused(): number {
+    return this.refusals;
+  }
+
+  /**
    * True while the graphics context is taken from the page (a driver that starts anew, a tab laid aside on a
    * phone or a headset): no call draws anything until it is given back.
    */
@@ -713,7 +724,7 @@ export class FrameRenderer {
     if (!this.gathered) {
       // Read between its pixels where the head has turned: these two alone are read by a place, not by a pixel.
       const soft = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace, depthBuffer: false, stencilBuffer: false, samples: 0 };
-      this.gathered = { into: [new THREE.WebGLRenderTarget(width, height, soft), new THREE.WebGLRenderTarget(width, height, soft)], shown: null, newest: 0, has: false, turn: 0, rest: 0, worldToBefore: new THREE.Matrix4(), kept: null, round: 0, whole: 0 };
+      this.gathered = { into: [new THREE.WebGLRenderTarget(width, height, soft), new THREE.WebGLRenderTarget(width, height, soft)], shown: null, newest: 0, has: false, turn: 0, rest: 0, worldToBefore: new THREE.Matrix4(), kept: null, round: 0, whole: 0, refused: false };
     }
     const g = this.gathered;
     const u = this.gatherMaterial.uniforms;
@@ -742,18 +753,42 @@ export class FrameRenderer {
       g.kept = null;
       g.round = round;
       g.whole = 0;
+      g.refused = false;
     }
-    g.whole = rest && round > 0 ? Math.min(g.whole + 1, round) : 0;
-    if (rest && round > 0) {
+    if (rest && round > 0 && !g.refused && !g.kept) {
       const whole = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace, depthBuffer: false, stencilBuffer: false, samples: 0 };
-      g.kept ??= new THREE.WebGLArrayRenderTarget(width, height, round, whole);
+      // The largest buffer the page asks for, and the one it can do without: the graphics side is asked whether
+      // it holds, once, before anything is drawn into it. What was refused before is the frame's check's to tell
+      // (`checkGraphics`); what this buffer raises is read here and told here.
+      const gl = this.renderer.getContext();
+      const most = 8;
+      for (let e = gl.getError(); e !== gl.NO_ERROR && this.owed.length < most; e = gl.getError()) this.owed.push(e);
+      const kept = new THREE.WebGLArrayRenderTarget(width, height, round, whole);
+      this.renderer.setRenderTarget(kept, 0);
+      const stands = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      let raised = 0;
+      for (let n = 0; n < most && gl.getError() !== gl.NO_ERROR; n += 1) raised += 1;
+      if ((stands && raised === 0) || gl.isContextLost()) {
+        g.kept = kept;
+      } else {
+        this.renderer.setRenderTarget(null);
+        kept.dispose();
+        for (let n = 0; n < most && gl.getError() !== gl.NO_ERROR; n += 1);
+        g.refused = true;
+        this.refusals += 1;
+        console.warn(`The graphics side refused the buffer of the frames kept whole at rest (${width} x ${height}, ${round} frames): the page shows what it gathers, and keeps none at this size.`);
+      }
+    }
+    const keeps = rest && round > 0 && g.kept !== null;
+    g.whole = keeps ? Math.min(g.whole + 1, round) : 0;
+    if (keeps && g.kept) {
       // The frame's place in the round is its layer: a round of frames in a row fills every layer once.
       this.quad.material = this.keepMaterial;
       this.renderer.setRenderTarget(g.kept, g.turn % round);
       this.renderer.render(this.quadScene, this.quadCamera);
     }
     u.tKept.value = g.kept?.texture ?? null;
-    u.uKept.value = round > 0 && g.whole >= round ? round : 0;
+    u.uKept.value = round > 0 && g.kept !== null && g.whole >= round ? round : 0;
     this.pass(this.gatherMaterial, g.into[next]);
     g.newest = next;
     g.has = true;
