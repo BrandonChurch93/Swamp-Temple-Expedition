@@ -4,6 +4,12 @@ Written Dec 7, 2026, 12:57 PM MT (clock read 12:57:21), whole, ahead of the limi
 
 The saved notes were read again after the cut of my memory at about 12:54 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. One line was mailed at 10:46 AM MT, as n3071 asks.
 
+## Added 1:56 PM MT, Dec 7 (clock read 13:56:54)
+
+- Take 138, a darker sheet for the gate's moss alone, lies in my worktree as a trial, not committed: the gate's own copy of the sheet made with a tone of its own (0.3 of each pixel's colour beside its grey, 0.5 times as bright; the common sheet is 0.4 and 0.88); 1,304,194 bytes (was 1,444,321). MEASURED: without the new flag the script writes the common sheet byte for byte; the sprigs' boxes are unchanged; `npm run parts` 0, tsc 0, the small run 32 files, 199 tests passed, `npm run build` 0.
+- A fault of mine: the first frame of it (1:55 PM MT) was drawn from the build of before the take, so it showed take 136 again: MEASURED, no pixel of the moss differed. I had left out the build. It is built now (the built copy of the sheet is the new one, byte for byte) and the frame is drawn again right after this push. No verdict was taken from the wrong frame.
+- `FOR THE BATCH` stays `cc78ba36`. Take 138 is not on that head.
+
 ## Added 1:45 PM MT, Dec 7 (clock read 13:45:06)
 
 - The four of `cc78ba36649ccea2b0c5fbd4d481578818a28ca8` ended at 1:44:29 PM MT (started 12:55:41), every line 0, MEASURED: `npm run build` 0; `npm test` 0 (249 of 249 files; 2,670 passed, 1 expected fail, 2 skipped; 2,863.25 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0, PASS ("9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"), the same take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
