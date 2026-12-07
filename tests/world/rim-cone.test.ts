@@ -139,9 +139,16 @@ describe('the rim from an inside cone', () => {
       expect(rimConeCoated(0.8, coated01), name).toBeLessThanOrEqual(rimConeCoated(0.4, coated01));
       expect(rimConeCoated(-1, coated01), name).toBe(1);
       expect(rimConeCoated(2, coated01), name).toBeCloseTo(coated01, 12);
-      // The spider's row: its skin under the coat keeps under a third of the rim (the peer's measure: a band of 125 of 255 beside skin of 13).
-      expect(rimConeCoated(0.8, coated01), name).toBeLessThan(1 / 3);
+      // A surface with a coat (the spider's row): its skin under the coat keeps under a third of the rim (the peer's measure: a band of 125 of 255 beside skin of 13).
+      // A surface without one (the hanging roots) has nothing to hide a band under: its rim is left whole, and the number says so.
+      if (Object.hasOwn(look.surfaces.coatByName, name)) expect(rimConeCoated(0.8, coated01), name).toBeLessThan(1 / 3);
+      else expect(coated01, name).toBe(1);
     }
+    // Both kinds stand in the table: a coated animal, and bare strands that catch a room's beam from behind (the hall of roots beside S07).
+    expect(rows.filter((name) => Object.hasOwn(look.surfaces.coatByName, name)).length).toBeGreaterThan(0);
+    const bare = rows.filter((name) => !Object.hasOwn(look.surfaces.coatByName, name));
+    expect(bare.length).toBeGreaterThan(0);
+    for (const name of bare) expect(rimConeGain(look.surfaces.rimGain, look.surfaces.byName[name].rim01, look.surfaces.rimConeByName[name].cone01), name).toBeGreaterThanOrEqual(look.surfaces.rimGain * 0.5 * 0.6);
     // The shader's own line, on the edge's share, before the cones are walked; the coat's length is the one COAT_SOFT reads.
     expect(rimConeLines).toContain('sfRimEdge *= 1.0 - sfCoat * (1.0 - uSfRimConeCoated);');
     expect(rimConeLines.indexOf('sfRimEdge *= 1.0 - sfCoat * (1.0 - uSfRimConeCoated);')).toBeGreaterThan(rimConeLines.indexOf('float sfRimEdge = pow('));
