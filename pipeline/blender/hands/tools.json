@@ -31,31 +31,31 @@
  "swatches": {
   "steel": {
    "colour": [
-    0.19,
-    0.215,
-    0.275
+    0.21,
+    0.24,
+    0.36
    ],
    "metal": 1.0,
    "rough": 0.45,
    "wear": [
     {
      "colour": [
-      0.085,
-      0.097,
-      0.13
+      0.105,
+      0.12,
+      0.18
      ],
      "rough": 0.5,
      "perMetre": 9.0,
      "detail": 6.0,
-     "from": 0.42,
-     "to": 0.6,
+     "from": 0.5,
+     "to": 0.66,
      "note": "soft darker clouds in the grey, as T-A has them (its flat stands between 108 and 130 of 255)"
     },
     {
      "colour": [
-      0.09,
       0.1,
-      0.135
+      0.115,
+      0.17
      ],
      "rough": 0.5,
      "perMetre": 6.0,
@@ -70,15 +70,15 @@
     },
     {
      "colour": [
-      0.32,
-      0.35,
-      0.42
+      0.4,
+      0.44,
+      0.54
      ],
      "rough": 0.4,
      "perMetre": 18.0,
      "detail": 8.0,
-     "from": 0.56,
-     "to": 0.74,
+     "from": 0.54,
+     "to": 0.7,
      "note": "paler worn patches in the grey"
     },
     {
@@ -97,19 +97,19 @@
     },
     {
      "colour": [
-      0.3,
-      0.325,
-      0.38
+      0.45,
+      0.48,
+      0.55
      ],
      "rough": 0.32,
-     "perMetre": 900.0,
+     "perMetre": 600.0,
      "stretch": [
       1.0,
       0.02,
       1.0
      ],
-     "from": 0.66,
-     "to": 0.78,
+     "from": 0.6,
+     "to": 0.72,
      "note": "fine pale scratches run along the blade"
     },
     {
@@ -130,6 +130,22 @@
      "note": "a few long dark scratches along the blade, as T-A has them in its middle"
     },
     {
+     "by": "worn",
+     "colour": [
+      0.11,
+      0.118,
+      0.14
+     ],
+     "rough": 0.6,
+     "metal": 0.9,
+     "perMetre": 45.0,
+     "detail": 9.0,
+     "from": -0.55,
+     "to": -0.95,
+     "scuff": 0.7,
+     "note": "darker and a little warmer toward the spine, in patches, as T-A has it (86, 84, 82 in the first eighth of its height against 113, 113, 120 on the flat); the pair from and to stands turned round: whole at the spine, nothing a third of the way down the flat"
+    },
+    {
      "colour": [
       0.025,
       0.025,
@@ -143,17 +159,33 @@
      "note": "pits"
     },
     {
+     "by": "worn",
      "colour": [
-      0.34,
-      0.17,
-      0.07
+      0.03,
+      0.027,
+      0.025
+     ],
+     "rough": 0.9,
+     "metal": 0.4,
+     "perMetre": 260.0,
+     "detail": 9.0,
+     "from": -1.14,
+     "to": -1.24,
+     "scuff": 2.5,
+     "note": "small dark pits gathered along the spine, as T-A has them (19 of 100 dark in the first eighth of its height, 5 in the second, none below); turned round as the layer before"
+    },
+    {
+     "colour": [
+      0.3,
+      0.21,
+      0.17
      ],
      "rough": 0.9,
      "metal": 0.15,
-     "perMetre": 30.0,
+     "perMetre": 45.0,
      "detail": 9.0,
-     "from": 0.54,
-     "to": 0.62,
+     "from": 0.62,
+     "to": 0.7,
      "alongBlade01": [
       0.5,
       0.14
@@ -162,9 +194,9 @@
     },
     {
      "colour": [
-      0.22,
-      0.1,
-      0.045
+      0.2,
+      0.14,
+      0.1
      ],
      "rough": 0.9,
      "metal": 0.15,
@@ -176,18 +208,34 @@
     {
      "by": "worn",
      "colour": [
-      0.3,
-      0.15,
-      0.065
+      0.27,
+      0.19,
+      0.14
      ],
      "rough": 0.9,
      "metal": 0.15,
-     "perMetre": 28.0,
+     "perMetre": 40.0,
      "detail": 9.0,
-     "from": 0.4,
-     "to": 0.5,
-     "scuff": 0.9,
+     "from": 0.56,
+     "to": 0.6,
+     "scuff": 0.5,
      "note": "rust in patches on the line where the ground band begins, as T-A has it; the band, laid after it, covers what falls on the band"
+    },
+    {
+     "by": "worn",
+     "colour": [
+      0.25,
+      0.28,
+      0.4
+     ],
+     "rough": 0.4,
+     "metal": 1.0,
+     "perMetre": 55.0,
+     "detail": 8.0,
+     "from": 0.5,
+     "to": 0.54,
+     "scuff": 0.2,
+     "note": "the ground bevel under its bright streaks: a grey a little paler than the flat (T-A: 110 to 123 in the middle of the last quarter of its height, hardly over its flat), laid over the rust of the line so that the rust stays on the line"
     },
     {
      "by": "worn",
@@ -198,24 +246,24 @@
      ],
      "rough": 0.3,
      "metal": 1.0,
-     "perMetre": 55.0,
-     "detail": 9.0,
+     "perMetre": 500.0,
+     "detail": 6.0,
      "stretch": [
       1.0,
-      0.22,
+      0.03,
       1.0
      ],
-     "from": 0.47,
-     "to": 0.53,
-     "scuff": 0.2,
-     "note": "the bright ground band along the edge: it begins on the line where the bevel meets the flat (the points there are marked 0.5, the spine -1, the edge 1) and its rim is only a little ragged; a cool pale steel, as T-A has it (209, 209, 212 of 255)"
+     "from": 0.56,
+     "to": 0.66,
+     "scuff": 1.0,
+     "note": "the bright ground band along the edge, in streaks that run along the blade: thin and broken at the line where the bevel meets the flat, close in the middle of the bevel, reaching a little over the line onto the flat; between the streaks the grey bevel shows as scratches"
     },
     {
      "by": "worn",
      "colour": [
-      0.4,
-      0.39,
-      0.385
+      0.25,
+      0.25,
+      0.26
      ],
      "rough": 0.45,
      "metal": 1.0,
@@ -226,9 +274,9 @@
       0.3,
       1.0
      ],
-     "from": 0.72,
-     "to": 1.05,
-     "scuff": 0.5,
+     "from": 0.74,
+     "to": 1.0,
+     "scuff": 0.6,
      "note": "the band duller and a little warmer toward the very edge, in patches, as T-A has it (227 of 255 at its line, 187 and 164 at the edge)"
     },
     {
@@ -248,9 +296,9 @@
     {
      "by": "worn",
      "colour": [
-      0.24,
-      0.12,
-      0.06
+      0.26,
+      0.19,
+      0.14
      ],
      "rough": 0.9,
      "metal": 0.15,
@@ -264,8 +312,8 @@
     {
      "colour": [
       0.2,
-      0.09,
-      0.045
+      0.14,
+      0.1
      ],
      "rough": 0.9,
      "metal": 0.15,
@@ -403,7 +451,8 @@
     }
    ],
    "note149": "Dec 7, 2026, 7:37 AM MT, beside T-A: the flat read 35 to 55 of 255 where T-A reads 108 to 130 (a blue grey), and the bright band was a soft cream ramp over 0.44 of the blade's height where T-A has a sharp pale band over a quarter of it. The bare colour 2.5 times as light and bluer (0.075, 0.078, 0.086 before); the layers written anew (what stood before: wearBefore149)",
-   "note150": "Dec 7, 2026, 7:57 AM MT, beside T-A in the pair of k149 (read by code): the flat stood warm (104, 98, 90) where T-A is a blue grey (120, 123, 130), and too even: the bare colour and the grey layers bluer (0.19, 0.2, 0.23 before), the clouds darker with a firmer rim, the pale patches larger and paler, more dark stains and long scratches; more rust near the grip, on the line of the band (from 0.4) and along the edge (from 0.9); the band a cooler steel with a more ragged rim (scuff 0.2) and a duller layer toward the edge"
+   "note150": "Dec 7, 2026, 7:57 AM MT, beside T-A in the pair of k149 (read by code): the flat stood warm (104, 98, 90) where T-A is a blue grey (120, 123, 130), and too even: the bare colour and the grey layers bluer (0.19, 0.2, 0.23 before), the clouds darker with a firmer rim, the pale patches larger and paler, more dark stains and long scratches; more rust near the grip, on the line of the band (from 0.4) and along the edge (from 0.9); the band a cooler steel with a more ragged rim (scuff 0.2) and a duller layer toward the edge",
+   "note151": "Dec 7, 2026, 9:36 AM MT, beside T-A by bands read by code (the numbers stand at the head of the recipe of k151): the bare colour lighter and bluer (0.19, 0.215, 0.275 before) and the dark clouds drawn back from the middle of the flat (the flat of T-A reads 1.4 to 1.8 times ours in linear light, the blue the most), the dark and the pale patches further apart and the fine scratches paler, so that the flat is less even (T-A: three to one between its darkest and its palest twentieth, ours two to one); the rust a tan and not an orange, a fifth as much of it, in smaller patches; the bright band in streaks along the blade over a grey bevel, duller toward the very edge; the spine side darker and pitted"
   },
   "wood": {
    "colour": [
@@ -1458,7 +1507,7 @@
    "stations": 160,
    "spineOfThick01": 0.44,
    "edge01": 0.02,
-   "bevelOfHeight01": 0.24,
+   "bevelOfHeight01": 0.14,
    "heightAtBase01": 0.62,
    "fullAt01": 0.6,
    "sweepFrom01": 0.66,
@@ -1493,7 +1542,8 @@
     -1.0
    ],
    "note149": "Dec 7, 2026, 7:37 AM MT, beside T-A (read by code in both pictures, the tool held across the view): the edge sweeps up to the point over the last third (sweepFrom01 0.66, sweepPower 1.8; before 0.84, 2.4) and the blade is broadest at 0.6 of its length (fullAt01; before 0.8); the spine no longer turns up at the tip but drops a little (spineDropAtTip01 0.05 from 0.86; before -0.08 from 0.7); the ground band keeps its breadth toward the tip, up to bevelMostOfLocal01 of the height left there; before ricasso01 of the length the edge is left unground (wornUnground marks those rings); the marks of worn are -1 on the spine, 0.5 on the line where the bevel meets the flat and 1 on the edge (before 0, 0.34, 1), so that the band begins on that line. The length, the thickness and the height at the base stand as they were",
-   "note150": "Dec 7, 2026, 7:57 AM MT, beside T-A in the pair of k149 (by eye, unmarked): the blade at its base 0.62 of its greatest height (heightAtBase01; before 0.5), so that it is nearer even in breadth, as T-A is"
+   "note150": "Dec 7, 2026, 7:57 AM MT, beside T-A in the pair of k149 (by eye, unmarked): the blade at its base 0.62 of its greatest height (heightAtBase01; before 0.5), so that it is nearer even in breadth, as T-A is",
+   "note151": "Dec 7, 2026, 9:36 AM MT, beside T-A by bands read by code: the ground bevel 0.14 of the height (bevelOfHeight01; before 0.24): T-A is bright in about a third of the last eighth of its height, ours was bright over the whole last quarter"
   },
   "grip": {
    "rings": 40,
