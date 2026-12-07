@@ -28,9 +28,9 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
-- Open step: layout asks: addendum 017 is a draft, not in force; hero's third scratch trial, the last (the lead's yes); walk's owed.
+- Open step: layout asks: addendum 017 is a draft, not in force; the causeway's water is parked and asked of Brandon (the lead, 1:31 PM); walk's owed.
 - Open step: asked of Brandon, unanswered: may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 87 on `main`; 88 is laid next.
+- Open step: batches: 88 on `main`; 89 is laid next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -954,6 +954,7 @@ A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that
 - Dec 4, 2026, 1:43 AM MT: `walk_builder`. The same notice, seven minutes into note n2250 (the hull's lift at E15); nothing built; cause UNKNOWN. Stopped; no second way taken.
 - Dec 4, 2026, 2:31 PM MT: `scenes_far_builder`. The same notice, six minutes after its mail that named its next step: the ray and the three carved heads on the flooded room's back wall; cause UNKNOWN. Stopped; the second way: `walk_builder` carves the heads (n3050).
 - Dec 7, 2026, 10:41 AM MT: `scenes_near_builder`. The same notice, at the log run's stone, take 20; cause UNKNOWN. That step is ended (the lead, 10:44 AM MT); no second way.
+- Dec 7, 2026, 1:39 PM MT: `look_builder`. The same notice, at the heart's lit air; cause UNKNOWN. That step is ended (the lead, 1:41 PM MT); its two commits enter no batch.
 
 ## Probe results
 
@@ -1008,17 +1009,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `79950490` on `main`; `9c6c0033` for the next batch |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `7583a7a3` on `main`; `bdb3ebe3` for the next batch |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 88, then note n3066 | batch 87 `76ab21d8` on `main` |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `9c6c0033` on `main` |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `bdb3ebe3` on `main` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 89, then note n3066 | batch 88 `fb5cbadd` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `5f5e8693` on `main`; `3209c35d` once green (the lead's yes) |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `5f5e8693` on `main`; `cc78ba36` for the next batch |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053 to n3063: the escape, then the murals | `078812a1` on `main` |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `842b09a4` on `main`; `a0ac72ed` for the next batch |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `a0ac72ed` on `main` |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider's bend, hang and held feet; the fish of `S10` | `58414f92` on `main` |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `ab610890` on `main` |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3060, n3072: the heart, the flooded roof | `4c65cf6b` on `main`; `34d6f611` for the next batch |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3069: the causeway; a third trial, the last | `0fe90518` on `main` |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Note n3075: the flooded roof, on `agent/look-roof` | `34d6f611` on `main`; `f912cc5c` alone for the next batch |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Take 39; the water is parked | `f69aef3c` on `main` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2686,6 +2687,8 @@ none
 - Dec 7, 2026, 12:50 PM MT: the deputy drew `causeway.test` and `heart.test` on batch 87, opened each beside its picture, unmarked; n3073, n3074. Clock ticked 12:50 PM. Package: `out/work/share/s1420/`.
 - Dec 7, 2026, 12:59 PM MT: compaction, the four-hundred-and-fifty-first; picture check pass, 26 of 26 (12:59 PM). late, the fifth: a grep of hero's report, two low lines (far, hero), a build, a gate still went first.
 - Dec 7, 2026, 1:25 PM MT: the deputy drew `gate.test` and `spider.test` on batch 87, opened each beside its picture, unmarked; hero's last water trial read, its pairs opened; 017 is draft 4. Clock ticked 1:25 PM. Package: `out/work/share/s1520/`.
+- Dec 7, 2026, 2:03 PM MT: batch 88 `fb5cbadd` merged: tsc 0, build 0 here; five lines green (STATED by tools, none run twice); the look's soft shafts, hero's take 38, walk's flooded take 41, hands' takes; engine's note string alone in `config/showcase.json`.
+- Dec 7, 2026, 2:03 PM MT: `look_builder`'s turn failed 1:39 PM at the heart's lit air; the lead: that step is ended, its two commits enter no batch; n3075: the flooded roof alone, on `agent/look-roof`. Water parked; Brandon is asked.
 
 ## From planning (Dec 1, 2026)
 
