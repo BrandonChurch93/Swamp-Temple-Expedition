@@ -1,0 +1,30 @@
+The gate's hanging moss as tufts, take 136, and the hanging moss's sheet toward grey, take 135
+Written Dec 7, 2026, 11:42 AM MT (clock read 11:42:12), scenes_near_builder. AFTER the runs and the frames.
+
+Why: the lead's word of Dec 7, 2026, 10:44 AM MT, passed on by the deputy at 10:45 AM MT (n3071): "the hanging
+moss's sheet toward grey at the boardwalk, the crossing and the gate; the gate's moss as tufts".
+
+Take 136 (narrow_moss.py with the key narrowMoss of shapes.json, here; no Blender): at each tress four more tresses
+(was one), 0.35 to 0.85 of its length (was 0.55 to 0.9), each standing 0.03 to 0.2 m aside of it in a drawn
+direction (new: twinSplayM). MEASURED by the step's own line: 682 tresses before the step, 3,410 after (was 1,364);
+27,280 triangles (was 10,912); 2,074,900 bytes (was 830,924); lowest 2.6 m, highest 9.426 m, as before. With the
+numbers as they were the step writes the laid file byte for byte (MEASURED before the take).
+
+Take 135 (on agent/scenes-near-logrun, pipeline/generated/boardwalk/sheets.py and sheets.params.json; not here): the
+card sheet hanging-moss.colour.png keeps 0.4 of each pixel's colour beside its own grey and is 0.88 times as bright;
+alpha untouched. The same sheet lies at the boardwalk (the crossing's veils too) and at the gate.
+
+Seen at 11:42 AM MT, unmarked: the frames of gate.test and crossing.test at the film tier beside S05 and S03, the
+frames before beside these, and the upper left of gate.test cut out beside S05's moss.
+- Gate: where single long pale yellow-green blades hung apart, bunches of several strands of unlike length hang; they
+  are paler and greyer. Nearer S05's tufts. KEPT.
+- Crossing: the veils at the upper left draw grey-green and darker, where they drew pale yellow-green. Nearer S03's
+  dark moss. KEPT. (The light in this frame also changed: main's look was merged between the two frames.)
+
+What still reads wrong, plainly:
+- Gate: our strands are straight stiff strips, pale cream, lighter than the fog trunks behind them; S05's moss is
+  soft, feathery and dark grey-brown against bright fog. Ours hang with no limb seen above them in this frame. They
+  are few, and all at the upper left; S05's hang on the right, behind the gate.
+- Crossing: our veils are flat sheets of broad blades in even rows; S03's moss hangs in ragged dark wisps of unlike
+  length from the limbs. Ours are still paler than S03's.
+- UNKNOWN when this is written: the boardwalk's frame beside LOOK (not drawn yet with take 135).
