@@ -190,3 +190,22 @@ Disk: the most used by test builds in the run was 650 MB, at 1:25:03 PM MT (203 
 had 635 MB. Free before the run 6,215 MB, after it 6,156 MB. `/tmp`: no `sound-test-*` folder lies there after
 the run. Kept logs: `out/work/kept-runs/b88-0593ff6/run`; the raw logs are also on the branch
 `agent/tools-report`, in `batch88/`.
+
+`main` moved while the lines ran, from `1808e63d` to `dd048293`: three commits of `kit/CLOCK.json` and
+`kit/PROGRESS.md` alone (`92d40682`, `89e20630`, `dd048293`). Merged after the lines (`3097e32c`): against
+the batch's head it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 9 in, 4 out, and no other
+file. The thirteen test files that read those two files ran again on the merge: 13 of 13 files, 256 of 256
+tests. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: by the deputy's note of 12:41 PM MT ("Then n3066"), the tools measure what one plain `npm test` costs
+and which tests go red in it, with the test files that each open a page of the whole world side by side as
+they stand today and one after another, and change `vitest.config.ts` on the tools' own branch by the
+smallest change if it holds; it goes in a batch like any head. Then batch 89 on this head, from the `FOR
+THE BATCH:` lines as they stand when it is laid. Two notes of the deputy for it reached the tools while
+these lines ran (1:56 and 1:57 PM MT): of the look's heads `f912cc5c` alone, and no head of the look's that
+holds `74b4d9ba`, `8eee8a07` or the merge `99d2b448`; near's `cc78ba36` may ride in it, with nothing of the
+log run's stone take 20.
