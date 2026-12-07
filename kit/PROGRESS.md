@@ -249,6 +249,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 6, 2026, 3:34 PM MT, with the status: four working frames from the builders' reports of 2:40 to 3:00 PM MT, opened by the lead first and sent as copies from `out/work/share/s1526/`: the heart beside S12 (take 35), the gate beside S05 (the growth's take 38), the causeway over S04 (take 25), both hands from the walker's eyes at the boardwalk (hand take 52). Working frames; stand-ins are named in the files' names. With them Preview 04, the blockout walk, again.
 - Dec 6, 2026, 5:13 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
 - Dec 6, 2026, 5:54 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
+- Dec 6, 2026, 6:49 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
 
 ## Clock
 
@@ -2551,6 +2552,8 @@ none
 - Dec 6, 2026, 6:43 PM MT: compaction, the three-hundred-and-ninety-fifth. The check of the approved pictures passed, 26 of 26. Its reading was lost; line 394, its push and the third run's start went before it: my fault.
 - Dec 6, 2026, 6:43 PM MT: compaction, the three-hundred-and-ninety-sixth. The check of the approved pictures passed, 26 of 26. Read first at 6:41 PM, after polls of the lost reading and one small check of the machine; nothing else went before.
 - Dec 6, 2026, 6:43 PM MT: Third run of the hands' file (`ccc0517c`) ended 6:37 PM: EXIT 1, 2 of 3, 997 s (MEASURED); a 600 s time-out at 355:3, not the null; reading beside it; load about 10.
+- Dec 6, 2026, 6:47 PM MT: compaction, the three-hundred-and-ninety-seventh. The check of the approved pictures passed, 26 of 26. Read first, at 6:47 PM, in capped parts; nothing went before it.
+- Dec 6, 2026, 6:49 PM MT: Note to `hands_builder`, 6:49 PM: its point 4 applies (the same null with its file here; a 600 s time-out under load); asked for the one fresh page on a lost context, test only. Delivered.
 
 ## From planning (Dec 1, 2026)
 
