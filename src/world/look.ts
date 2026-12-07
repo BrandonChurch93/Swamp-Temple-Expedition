@@ -106,7 +106,13 @@ export interface LookNumbers {
   surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number; softLightByPlace: Record<string, number>; sideLightByPlace: Record<string, { surface: string; toLight: Triple; colour: Triple; strength: number; shade01: number; easeM: number }> };
   /** The far trunks beyond the areas: how many, how far, how thick, how high, and the surface they wear. */
   farTrunks: { count: number; nearM: number; farM: number; girthM: readonly [number, number]; heightM: number; flare: number; flareHeightM: number; sinkM: number; topShare01: number; sides: number; surface: string };
-  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number; byArea: Record<string, { horizonColour: Triple; strength: number }> };
+  /**
+   * What is seen where nothing stands. A row of `byArea` holds a place's own colour at the horizon and its strength;
+   * `sunGlow01` is the share of the glow round the sun (`sunGlow`) that is seen from the place; a row may leave the
+   * key out, and has the whole glow then (the lead's note n3047, line 4, of Dec 6, 2026: the gate's far air has no
+   * white patch between its far trunks).
+   */
+  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number; byArea: Record<string, { horizonColour: Triple; strength: number; sunGlow01: number }> };
   water: {
     deepColour: Triple; deepSun01: number; weedSlant: readonly [number, number]; weedFleck: Triple; weedFlecksPerLength: number; weedShoreReachM: number; weedShore01: number; weedShoreCellM: number; weedShoreUnderM: number; weedShoreRiseM: number; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
     mirrorFogPerM: number; rippleCount: number; rippleLengthM: readonly [number, number]; rippleSlope: number;
@@ -336,8 +342,9 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     return row;
   };
   const skyRow = (r: Reader) => {
-    const row = { horizonColour: r.triple('horizonColour'), strength: r.number('strength') };
+    const row = { horizonColour: r.triple('horizonColour'), strength: r.number('strength'), sunGlow01: r.has('sunGlow01') ? r.number('sunGlow01') : 1 };
     if (!(row.strength >= 0)) throw new Error('`strength` of a row of `sky.byArea` of the look file is under 0.');
+    if (!(row.sunGlow01 >= 0 && row.sunGlow01 <= 1)) throw new Error('`sunGlow01` of a row of `sky.byArea` of the look file is not a share from 0 to 1.');
     return row;
   };
   const openSky = inside.child('openSkyByArea');

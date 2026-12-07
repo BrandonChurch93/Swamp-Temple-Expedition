@@ -791,7 +791,7 @@ const FAR_TRUNK_KNEE: readonly [number, number] = [0.3, 0.38];
 const vec = (t: Triple, by = 1) => new THREE.Vector3(t[0] * by, t[1] * by, t[2] * by);
 
 /** The outside's air and sky at one place: the numbers that a row of `fog.byArea` and `sky.byArea` may move. */
-export interface OutsideAt { densityPerM: number; skyScatter: number; sunScatter: number; sunPale01: number; ambientTint: Triple; horizonColour: Triple; skyStrength: number }
+export interface OutsideAt { densityPerM: number; skyScatter: number; sunScatter: number; sunPale01: number; ambientTint: Triple; horizonColour: Triple; skyStrength: number; sunGlow01: number }
 
 /**
  * How much of an area's row holds where the eyes stand: nothing outside the area's box and up to the first depth of
@@ -811,7 +811,7 @@ export function placeShare(bounds: { min: readonly number[]; max: readonly numbe
  * numbers come back as they are.
  */
 export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bounds: { min: readonly number[]; max: readonly number[] } }[], p: readonly number[]): OutsideAt {
-  let at: OutsideAt = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, sunPale01: look.fog.sunPale01, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
+  let at: OutsideAt = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, sunPale01: look.fog.sunPale01, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength, sunGlow01: 1 };
   for (const id of Object.keys(look.fog.byArea)) {
     const area = areas.find((a) => a.id === id);
     if (!area) continue;
@@ -821,7 +821,7 @@ export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bou
     if (w === 0) continue;
     const mix = (a: number, b: number) => a + (b - a) * w;
     const mix3 = (a: Triple, b: Triple) => [mix(a[0], b[0]), mix(a[1], b[1]), mix(a[2], b[2])] as unknown as Triple;
-    at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), sunScatter: mix(at.sunScatter, fog.sunScatter), sunPale01: mix(at.sunPale01, fog.sunPale01), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength) };
+    at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), sunScatter: mix(at.sunScatter, fog.sunScatter), sunPale01: mix(at.sunPale01, fog.sunPale01), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength), sunGlow01: mix(at.sunGlow01, sky.sunGlow01) };
   }
   return at;
 }
@@ -1226,6 +1226,8 @@ export class OutsideLook implements DrawableScene {
     const du = this.skyMaterial.uniforms;
     du.uHorizon.value.copy(vec(at.horizonColour, at.skyStrength));
     du.uZenith.value.copy(vec(look.skySeen.zenithColour, at.skyStrength));
+    // The glow round the sun is the place's share of the file's own: the whole of it where no row names a share.
+    (du.uGlow.value as THREE.Vector3[]).forEach((glow, i) => { glow.x = look.skySeen.sunGlow[2 * i] * at.sunGlow01; });
     // The carried light: its flame gives and takes a little, as a function of the time alone.
     const l = look.lantern;
     const flame = this.lampAt ? l.strength * (1 + l.flickerShare01 * Math.sin(2 * Math.PI * l.flickerHz * this.seconds)) * on(lantern) : 0;
