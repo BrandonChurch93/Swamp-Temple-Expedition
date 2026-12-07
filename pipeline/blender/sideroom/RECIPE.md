@@ -23,30 +23,30 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage step up 1 | `side-passage-step-up-1.glb` | 254 |
 | Side passage step up 2 | `side-passage-step-up-2.glb` | 456 |
 | Side passage step up 3 | `side-passage-step-up-3.glb` | 356 |
-| Side passage step up 4 | `side-passage-step-up-4.glb` | 640 |
-| Side passage step up 5 | `side-passage-step-up-5.glb` | 458 |
-| Side passage step up 6 | `side-passage-step-up-6.glb` | 716 |
+| Side passage step up 4 | `side-passage-step-up-4.glb` | 6,268 |
+| Side passage step up 5 | `side-passage-step-up-5.glb` | 47,208 |
+| Side passage step up 6 | `side-passage-step-up-6.glb` | 69,352 |
 | Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 428 |
-| Side passage landing | `side-passage-landing.glb` | 1,534 |
-| Side passage wall, north | `side-passage-wall-north.glb` | 31,599 |
-| Side passage wall, south | `side-passage-wall-south.glb` | 29,865 |
+| Side passage landing | `side-passage-landing.glb` | 10,692 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 101,363 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 92,567 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
-| Cell floor | `cell-floor.glb` | 6,792 |
+| Cell floor | `cell-floor.glb` | 25,048 |
 | Cell back wall | `cell-back-wall.glb` | 31,819 |
 | Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 37,937 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,842 |
-| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 7,692 |
-| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 30,932 |
+| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 50,740 |
+| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 227,536 |
 | Cell roof, main | `cell-roof-main.glb` | 1,668 |
 | Cell roof, edge | `cell-roof-edge.glb` | 476 |
-| Raised slab | `raised-slab.glb` | 1,532 |
+| Raised slab | `raised-slab.glb` | 44,344 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
 | Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 71,680 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 44's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 45's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -617,3 +617,16 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take it back: remove `toneBlock`, `skinFrontDeg`, `seamTone01`, `buttons` and the two `tone01`, and set the numbers above to take 43's (they stand in the three `take44Note`).
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 6 files new, 19 the same bytes (MEASURED). 25 files. The full set 273,896 triangles and 14,423,224 bytes, the smaller set 38,713 triangles and 2,350,808 bytes.
+
+## Take 45 (Dec 7, 2026, 1:35 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `7e4d981a`; the same command as take 1.
+- On the gap line of take 44's still beside S11 as it stands above (`two thirds of the frame are huge smooth tan stones with hard black gaps at either side and a smooth brown floor with a few straight joints`), on my own list (the passage's walls beside S11's near jamb) and on the lead's note n3047 of Dec 6, 2026, line 3 (`its wall is hewn`); by toned working looks in the modelling program from S11's eye, whole and narrowed to the left jamb and to the floor, unmarked (rounds a to c; the numbers and the rounds stand in the two `take45Note` of the bake's shapes).
+- `near.grain`, a new optional key of the shared stone script (`pipeline/blender/roots/build.py`): a stone within `withinM` of a judged eye (1.25 m on the walls and jambs, 1.6 m on the floors and the slab) takes finer cells still (`cell01` 0.07 of the tier's cell: 0.0098 m in the full set), a second, finer layer of pits (`pitM` 0.005 deep, `pitScaleM` 0.06 across, where its field passes `pitFrom01`, full `pitEdge01` further; dark by `shut01` of the blue mask's and the tone's share) and pale flecks in its tone (`fleck01` 0.6 at `fleckScaleM` 0.05). Without the key a stone is as before, and no other room's bake changes.
+- On the jambs and the passage's walls the broad skin is shallower with it (`near.hewnM` 0.03 to 0.014, `near.pitM` 0.035 to 0.02): in the working look of round b its hollows 0.1 m across read as melted wax beside S11's flat hewn faces. The passage's steps take the landing's `near` (they had none); the south wall takes `near.tone01` 0.8 as the north wall has it.
+- The raised slab (`things.slab.of`): `near` with the grain, `edgeM` 0.008 to 0.018 (before 0.02 to 0.035), `chipShare01` 0.9 and `chipM` 0.05 (before 0.5 and the set's 0.06). S11's journal lies on a rough, worn flag with broken edges.
+- What the last working look shows beside S11, in plain words: the near stones read as pitted stone, the slab as a pitted flag; coarser than S11's, whose pits are a finger wide and whose faces are flat; the joints between the near stones are still hard dark lines. What the page makes of the grain under its own light is not known before the still.
+- The weight: the full set grows from 273,896 to 837,254 triangles; the heaviest file is the right jamb's, 227,536 triangles and 9.8 MB.
+- To take it back: remove the key `grain` from the rows of `stone.faces` and from the slab, and set `near.hewnM` and `near.pitM` of the three rows back.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 10 files new, 15 the same bytes (MEASURED). 25 files. The full set 837,254 triangles and 36,751,524 bytes, the smaller set 39,767 triangles and 2,397,192 bytes.
