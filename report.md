@@ -4,6 +4,13 @@ Written Dec 7, 2026, 4:27 AM MT (clock read 04:27:41), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 4:56 AM MT, Dec 7 (clock read 04:56:16)
+
+- Heads unchanged. The frames of the trial ended at 4:55 AM MT (build 0, both views 0). The trial of take 129 still lies uncommitted in my worktree; I keep it (my own eye, STATED) and now write its words, run its checks and commit it. Nothing runs.
+- `p2.jpg` is now this trial: `crossing.test` at film beside the crossing's approved picture (334,017 bytes). MEASURED against the frame before it: 3.1 % of the frame's points differ, all between 68 and 326 px across of 1,360 (the moss and its image in the water); in `boardwalk.look` 1.0 %, between 308 and 462 px across.
+- SEEN (STATED), the upper left of the frame, the picture, the frame before and the trial side by side: before, the moss under the left bough was fans of thin hard yellow-green threads, each apart; now it hangs as five soft veils that close up, nearer to the picture's dense drapes. In `boardwalk.look` the same moss, 26 m off, reads as dark soft tresses, nearer to the look picture's.
+- What still looks wrong, plainly: the moss is still yellow-green where the picture's is grey-green and darker (the colour is the look's row `hanging-moss` in `config/look.json`: an ask follows in the whole report if the sheet is not the cause); the five veils hang in a row, all of one length, under the bough, where the picture's hang uneven and close along the limbs and the trunk; they stand before bright fog, so they read see-through. The worst fault of the whole frame is unchanged (the vines that close the way before the temple; the pale right third).
+
 ## Added 4:42 AM MT, Dec 7 (clock read 04:42:08)
 
 - Heads unchanged. Take 129 is now the crossing's hanging moss; a trial lies uncommitted in my worktree, not pushed, not judged yet. Frames of `crossing.test` and `boardwalk.look` start now (nothing runs beside them); the pair and what still looks wrong follow in the next addition.
