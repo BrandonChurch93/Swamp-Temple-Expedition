@@ -274,9 +274,9 @@
   },
   "tin": {
    "colour": [
-    0.41,
-    0.385,
-    0.36
+    0.56,
+    0.57,
+    0.6
    ],
    "metal": 1.0,
    "rough": 0.5,
@@ -284,22 +284,22 @@
     {
      "note": "the dull grey of old zinc",
      "colour": [
-      0.19,
-      0.19,
-      0.185
+      0.3,
+      0.31,
+      0.335
      ],
      "rough": 0.72,
      "metal": 0.55,
      "perMetre": 9.0,
-     "from": 0.3,
-     "to": 0.56
+     "from": 0.38,
+     "to": 0.62
     },
     {
      "note": "the mottle of zinc",
      "colour": [
-      0.27,
-      0.27,
-      0.26
+      0.42,
+      0.43,
+      0.46
      ],
      "rough": 0.55,
      "perMetre": 70.0,
@@ -310,9 +310,9 @@
     {
      "note": "pale streaks that run down the tin",
      "colour": [
-      0.4,
-      0.4,
-      0.39
+      0.68,
+      0.69,
+      0.72
      ],
      "rough": 0.5,
      "perMetre": 150.0,
@@ -328,9 +328,9 @@
     {
      "note": "dark streaks that run down the tin",
      "colour": [
-      0.07,
-      0.068,
-      0.065
+      0.12,
+      0.12,
+      0.125
      ],
      "rough": 0.8,
      "metal": 0.5,
@@ -341,7 +341,7 @@
       1.0,
       0.05
      ],
-     "from": 0.58,
+     "from": 0.62,
      "to": 0.74
     },
     {
@@ -472,7 +472,26 @@
      "to": 0.78
     },
     {
-     "note": "soot on the hood and the chimney",
+     "note": "soot on the chimney: a band of the lantern's height with both its ends, the chimney's wall between the globe's collar and the hood's rim",
+     "colour": [
+      0.03,
+      0.027,
+      0.025
+     ],
+     "rough": 0.96,
+     "metal": 0.0,
+     "perMetre": 18.0,
+     "from": 0.12,
+     "to": 0.45,
+     "band01": [
+      0.615,
+      0.63,
+      0.735,
+      0.75
+     ]
+    },
+    {
+     "note": "soot under the cap: on the posts, the cap and what stands over the hood's top",
      "colour": [
       0.02,
       0.02,
@@ -484,15 +503,17 @@
      "from": 0.3,
      "to": 0.6,
      "height01": [
-      0.735,
-      0.78
+      0.86,
+      0.875
      ],
      "least01": 0.6
     }
    ],
    "notOnNote": "Tools take 23 (the lead's note n2430 of Dec 4, 2026, 7:35 AM MT, point 3: the ring's tone the cap's own metal): a layer with notOn is held off the points a shape marked by that name. The lantern's ring marks its points (lantern.ring.handled), so the rust in patches and the specks of rust do not lie on its wire; every other layer of the tin lies on it as on the cap. Before, the wire stood in a patch of rust and read dark and brown beside the cap.",
    "rustNote": "After the view from the lantern's own height beside T-B (Dec 6, 2026): the rust at the seams and in the creases stood dark red-brown; the picture's is orange-brown. The four layers' colours are lighter and more orange.",
-   "colourNote": "After the same view (Dec 6, 2026): in the world's light the tin stood dark green-grey beside the picture's neutral grey steel; the base is a sixth lighter and warmer, against the green the sky lays on it."
+   "colourNote": "After the same view (Dec 6, 2026): in the world's light the tin stood dark green-grey beside the picture's neutral grey steel; the base is a sixth lighter and warmer, against the green the sky lays on it.",
+   "colourNote2": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:40 PM MT): MEASURED in the frame, the tubes stood at 54, 48, 36 of 255 where the picture's stand at 79, 76, 71: darker, and yellow where the picture's tin is a neutral silver-grey. The base and the four layers of zinc and streaks are lighter and a little to the blue, against the warm light of the lantern's own flame and the green of the surround.",
+   "sootNote": "After the same view (Dec 6, 2026, 11:40 PM MT): the soot lay from the hood's rim upward, at six tenths or more, so the whole hood stood near black (31, 30, 20 of 255 in the frame) where the picture's hood is its brightest tin (111, 109, 108) and its chimney the dark part (42, 36, 37). The soot lies on the chimney's wall now and, as before, from the hood's top upward; the hood itself carries none."
   },
   "rust": {
    "colour": [
