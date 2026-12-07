@@ -4,6 +4,13 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 9:30:18 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, fifty-sixth part: the four on `b784317e`, a cut of my memory, slip 136
+
+- MEASURED: my four run alone, in the foreground, on `b784317ed364d33caa014de7f09d90704149fbfd` since about 9:23 PM MT: `npx tsc --noEmit -p .` 0, `npm run build` 0, `npm run determinism` 0 at 9:25 PM MT; `npm test` runs. UNKNOWN until it ends whether the head is green; the newest green head stays `2ceb4d26f12af8f6bc55072e046296b4f23d9d2f`.
+- MEASURED: a cut of my memory fell at about 9:25 PM MT (a summary took the place of my history). SLIP 136: two calls came before the reread of the saved brief: a note in the brief (the four's start, the report's draft, the pictures' plan) and one poll of the four. Nothing of the repo was changed, committed, pushed or sent by them. A system context block came at about 9:29 PM MT; after it the reread came first (lines 1 to 62 and 3035 to 3620, 9:29:26 to 9:29:52 PM MT). Lines 63 to 3034 of the brief are held by summary alone.
+- MEASURED by git at 9:24 PM MT: `main` at `efad1841` differs from `738bb2d4` in no file of `config/look.json`, `src/world` and `tests/world`; 284 first-parent commits of `agent/look` are not on `main`.
+- STATED (the plan, nothing run yet): after the four: film stills of the hall of roots at `roots.test` and `spider.test` with the far hole's nearer start (0.75 m); then the report of 10:55 PM MT; then, in the order of n3047: the gate's sky between the far trunks and shafts in its right mist, the flooded room's ripples and pool, the heart's gold glow, the hall's dome.
+
 ## Written at 9:22:42 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, fifty-fifth part: film stills of the gate (take 5) and the flooded room (take 10)
 
 - MEASURED (film tier, 1280 by 720, 16 samples; `gate.test`, 329.32 s; take 4 | take 5, the file of `c9145b2a` | the approved S05): the frame 77.6 | 74.6 | 81.1; the round door 82.7 | 85.9 | 85.2; the left tiers 39.7 | 38.9 | 37.2; the right tiers 66.9 | 61.0 | 64.2; the thick root 59.2 | 61.8 (59/63/46) | 54.1 (65/53/26); the lintel 87.2 | 88.9 | 86.1. The far air (take 5 | S05): upper left 101/94/86 | 102/97/88; upper right 162/147/124 | 161/138/109; top middle right 96/90/75 | 127/107/81.
