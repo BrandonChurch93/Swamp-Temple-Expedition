@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:20 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:33 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:33 AM MT, Dec 7: the third of the three is green alone; two stay red alone, both on the graphics side; the same two run now on the tree before the lay (the four have not run on this commit)
+
+- MEASURED, the third alone on `58414f925dc95700024449f78f1a67d7e87a725a`: `tests/core/page.test.mjs`, 10:13:34 to 10:31:56 AM MT, 1,102 s, exit 0. In the four it had failed by its bound of time on the autopilot's take, after 225 s, under the load. Red by a limit of time alone and green alone: that one counts as green (n3030, C), both times given.
+- The other two stay red alone, and neither by time: `tests/tools/determinism.test.mjs` (161 s; the world's draw: "The graphics side refused a call while this frame was drawn (WebGL error 0x502): the frame is not trusted.", read from the page's own check as it reads a frame back) and `tests/hands/reading.test.mjs` (183 s; "Error: page.evaluate: Target crashed"). Both are the page's drawing in the browser. The kernel's log holds no kill for want of memory after 9:39:02 AM MT; at 10:32 AM MT 5,404 MB of memory stood free.
+- So `58414f92` is NOT green and is offered to no batch.
+- Running now, alone, since 10:32:38 AM MT, on a scratch tree at `b92b0d8e57f2a4f09738923550c515982902cf48` (my branch one commit before the lay `37bf401b`: main's batch 84 without the lay): the same two files, one after the other. Red there too: the lay is not the cause, and I try them on `6af9019d`, the last head my four passed whole. Green there: the lay is the cause, and I take it back by one revert and look for the line.
+- Free space 2,138 MB at 10:32 AM MT.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 10:20 AM MT, Dec 7: slip 229; the second of the three reds is red alone too; the machine's silence was memory spent, by the kernel's own log (the four have not run on this commit)
 
 - SLIP 229, said plainly: after a cut of my memory at about 10:14 AM MT I went on before the reread of my brief: I read the kernel's log and the list of processes twice, read the clock, read the status file of the three tests that run alone, wrote one line of my state and polled that run once. No picture was opened, nothing was pushed, committed, mailed, laid or baked, nothing that moves the take. The reread is done whole now, beside the run, as text reads alone.
