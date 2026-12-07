@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:25 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:30 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:30 AM MT, Dec 7: the one red of my four #30 on `fa981a99` passes alone: red by a time limit alone, so it counts as green by note n3030, point C; both times given (the four have not run on this commit)
+
+- The one red of my four #30 (entry 264): `tests/tools/seq.test.mjs`, the case that has the built page play a take file of the walk's format, timed out at its limit of 120,000 ms after 121,719 ms inside the whole run (MEASURED).
+- Run alone on the same head `fa981a99015be6576a443ca63e394db4ce29a517`, nothing beside it, 4:26:01 to 4:30:28 AM MT (MEASURED; log kept aside): "Test Files  1 passed (1)"; "Tests  32 passed (32)"; "Duration  265.38s"; that case took 68,480 ms.
+- So by note n3030, point C ("A red by a time limit alone ... that is green when run alone counts as green: give both times"), the four #30 on `fa981a99` count as green: tsc exit 0; build exit 0; the tests 2611 passed, 1 expected fail, 2 skipped, and the one case above passed alone; determinism PASS, take hash 03a35478. No case of my folder was red. The test is the tools'; I change nothing in it and name its time in my report for the tools' builder: inside a whole run on my machine it stands at its limit.
+- The work disk: 2,948 MB free after the four.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 4:25 AM MT, Dec 7: my four red in one test of the tools, by its time limit alone, on the tip with the spider's twenty-seventh take (`fa981a99`) (the four have not run on this commit)
 
 - RED in one test, by its time limit alone, by my four #30, run alone on `fa981a99015be6576a443ca63e394db4ce29a517`, 3:47:41 to 4:25:24 AM MT (MEASURED; logs kept aside):
