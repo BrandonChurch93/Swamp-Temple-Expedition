@@ -2042,9 +2042,9 @@
     "hanging-root-curtain",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 156420,
-   "bytes": 7348280,
-   "sha256": "4748c49734579eff83957f0c63809d51943b590ca66a23855dafe04e8630175a"
+   "triangles": 160440,
+   "bytes": 7523080,
+   "sha256": "f44bbb921ddffb267dd61495a7715265d835865e24eb7c9d3bed0b287d9ef42d"
   },
   {
    "part": "gate.round-stone-door",
@@ -2190,7 +2190,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 332102,
+ "triangles": 336122,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2449,7 +2449,7 @@
    "forks": 26,
    "stout": 22,
    "stoutTwigs": 286,
-   "stoutLongestM": 7.77,
+   "stoutLongestM": 7.61,
    "stoutForks": 26,
    "stoutEnds": 33
   },
