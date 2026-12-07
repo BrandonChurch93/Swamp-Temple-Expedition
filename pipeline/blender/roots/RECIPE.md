@@ -72,3 +72,7 @@ Shapes with no surface of their own: the surfaces, the light and the mist are `l
 ## The hall of roots, take 52 (Dec 6, 2026, 6:27 PM MT)
 
 - The lead's note n3047 of Dec 6, 2026, line 6 (the floor), after take 51 (SEEN beside S07: one narrow flag lay as a roll in the middle of the light; MEASURED by code from the baked file: a stone 0.091 m wide and 0.397 m long): a stone of the paving narrower than 0.24 m in its smallest way has its knocked-off corners, its broken edge, its lean and its rounded edge smaller by its share of that width (the first form, without the rounded edge, was SEEN with no gain and not handed in). No number is drawn for it; a flag of that width and more stays as it was. On `agent/scenes-far-bake` at `f403948c`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The hall of roots, take 53: the tangents of two files rounded, so that a bake gives the same bytes each time (Dec 7, 2026, 5:50 AM MT)
+
+- The tangents of two files are rounded to three places (`roundTangents` in the hall's shapes, as the gate's and the heart's shapes have it): `floor-slabs.glb` and `roots-hanging-from-the-vault-before-the-webs.glb`. Why: three bakes of the hall from one tree gave these two files with two other bytes now and then (one number of one corner's tangent at the edge of the exporter's fourth place). No shape changes; the files are the same sizes. On `agent/scenes-far-bake` at `508222a1`; run as above. 2 files of each set change; the others come out the same bytes.

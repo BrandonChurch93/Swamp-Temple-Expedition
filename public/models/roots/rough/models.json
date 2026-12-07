@@ -133,7 +133,7 @@
    ],
    "triangles": 37301,
    "bytes": 2859336,
-   "sha256": "cff34206431ba802f3f0c6607d4472da393a78263ca9e3ceb6f02e7a43e3449a"
+   "sha256": "ad9eaa202a3d674a99811ba453a52740381897b08e8d706409be09aa68e87010"
   },
   {
    "part": "roots.hanging-roots-thick-near-left",
@@ -284,7 +284,7 @@
    ],
    "triangles": 7144,
    "bytes": 394820,
-   "sha256": "8b0b49fb0b08249ebbb880d540b3badf1d22105fd2f2a3fd8eecf3859afadb5b"
+   "sha256": "3590e4099b886050272461769c79ea78ef5357c3a1cddd8ebe8fc45ef1e5b1f1"
   },
   {
    "part": "roots.roots-sprawling-over-the-floor-on-the-path",

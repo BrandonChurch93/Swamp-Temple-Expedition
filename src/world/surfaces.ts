@@ -762,7 +762,11 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     // by what runs down the wall: streaks far longer down than across, laid by the world's place as the joints are.
     float sfToJoint = min(sfBed, min(mix(uSfCourse.y, sfUp.x, sfTurned.x), mix(uSfCourse.y, sfUp.y, sfTurned.y)));
     sfWorn = (1.0 - smoothstep(0.0, uSfWear.x, sfToJoint)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfWear.x));
-    sfStained = uSfWear.w * smoothstep(0.42, 0.58, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));
+  }
+  // The stains stand outside the courses' own lines: a shape whose file carries laid stones of its own (the maker's
+  // tone a point) has no drawn course (drawnCourseM), and what runs down its wall still runs.
+  if (uSfWear.w > 0.0) {
+    sfStained = uSfWear.w * smoothstep(0.42, 0.58, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * (1.0 - smoothstep(0.5, 0.8, abs(sfN.y))) * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));
   }
   // Pits and pocks in a stone's face (surfaces.pitsByName; pitAt is the same in numbers): two noises of the world's
   // place, the second finer, over an edge; they let go before a pixel is as wide as the finer noise's step (0.37 of
@@ -1015,6 +1019,14 @@ export const coatMirrorOf = (look: LookNumbers, name: string | null): { mirror01
 export function coatMirror(coat: number, mirror01: number): number {
   return 1 - Math.min(Math.max(coat, 0), 1) * (1 - mirror01);
 }
+
+/**
+ * The height of the courses drawn on a surface of a shape, in metres; 0 draws none. A shape whose file carries laid
+ * stones of its own (`laid`: the maker's tone a point, the attribute `_TONE`) gets none: its joints are the maker's,
+ * and drawn ones over them read as new brick (the walk builder's ask 9; the deputy's note n3050, Dec 7, 2026). The
+ * stains that run down the wall stay on it: they stand outside the courses' lines in the shader.
+ */
+export const drawnCourseM = (look: LookNumbers, name: string | null, laid: boolean): number => (laid ? 0 : (coursesOf(look, name)?.courseM ?? 0));
 
 /** The pits in a stone's face for a surface: the look file's row for its name (`surfaces.pitsByName`), and null where it has no row. */
 export const pitsOf = (look: LookNumbers, name: string | null): { pit01: number; pitM: number; pitDeepM: number } | null => (name !== null && Object.hasOwn(look.surfaces.pitsByName, name) ? look.surfaces.pitsByName[name] : null);
@@ -1556,7 +1568,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfMossEdge: { value: new THREE.Vector3(s.mossSoft, s.mossBreak, s.mossThin01) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
-    uSfCourse: { value: new THREE.Vector4(coursesOf(look, name)?.courseM ?? 0, coursesOf(look, name)?.blockM ?? 1, coursesOf(look, name)?.jointM ?? 1, coursesOf(look, name)?.jointMoss ?? 0) },
+    uSfCourse: { value: new THREE.Vector4(drawnCourseM(look, name, tone), coursesOf(look, name)?.blockM ?? 1, coursesOf(look, name)?.jointM ?? 1, coursesOf(look, name)?.jointMoss ?? 0) },
     uSfWear: { value: new THREE.Vector4(coursesOf(look, name)?.wearM ?? 1, coursesOf(look, name)?.wearDeepM ?? 0, coursesOf(look, name)?.wearDark01 ?? 0, coursesOf(look, name)?.stain01 ?? 0) },
     uSfStain: { value: new THREE.Vector2(...(coursesOf(look, name)?.stainM ?? [1, 1])) },
     uSfPit: { value: new THREE.Vector3(pitsOf(look, name)?.pit01 ?? 0, pitsOf(look, name)?.pitM ?? 1, pitsOf(look, name)?.pitDeepM ?? 0) },
