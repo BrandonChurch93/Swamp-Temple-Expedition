@@ -1326,8 +1326,12 @@ const STRIKES: readonly SpiderAction[] = [REAR, STRIKE];
  * body and its eyes lie in his view before it strikes and through the strike (the lead's note of Dec 3, 2026,
  * 10:04 AM MT). While it rears and strikes his look is held still between its eyes as they stand reared and as
  * they will stand at the far end of the strike, each as he will see it from where his step back takes him
- * (`stepsBackM` from where he stands as the look begins): a lunge is over before a head has followed it. At
- * every other time he looks midway between its eyes as they stand and as a strike from there would bring them.
+ * (`stepsBackM` from where he stands as the look begins): a lunge is over before a head has followed it.
+ * Where it rears before the lantern he holds up to it (the table stands where it rears, and it shrinks from the
+ * light: no strike comes of that rear), his head goes up with it, to its eyes as they stand reared, by as much as
+ * the lantern is up (the cut list's line of the picture of the spider: "there it rears, and the head goes up with
+ * it"). At every other time he looks it in the eyes as they stand; where a strike from there would end lower
+ * than half way from the middle of his frame to its lower edge, as much lower as keeps it there.
  * Its eyes are `spiderEyes` of the view. Null where nothing is after him.
  */
 function afterHim(p: Performer, stepsBackM = 0): (() => Vec3) | null {
@@ -1340,18 +1344,27 @@ function afterHim(p: Performer, stepsBackM = 0): (() => Vec3) | null {
     const far = eyes(spiderPose(standing(p.world, STRIKE, 0, slot.body, slot.cameM), n.strikeOutTicks, p.world));
     const offM = p.flatTo(slot.body.p);
     if (stoodM < 0) stoodM = offM;
-    if (!STRIKES.includes(slot.action) || !(offM > 0)) {
-      const now = eyes(spiderPose(slot, p.state.tick, p.world));
-      return [(now[0] + far[0]) / 2, (now[1] + far[1]) / 2, (now[2] + far[2]) / 2];
-    }
+    const head = p.state.walker.head.p;
+    const flat = (to: Vec3, from: Vec3): number => Math.hypot(to[0] - from[0], to[2] - from[2]);
+    const riseFrom = (from: Vec3) => (to: Vec3): number => Math.atan2(to[1] - from[1], flat(to, from));
+    const half = Math.atan(viewOf(p.world).halfHigh / 2);
+    const now = eyes(spiderPose(slot, p.state.tick, p.world));
     const up = eyes(spiderPose(standing(p.world, REAR, 0, slot.body, slot.cameM), n.rearRiseTicks, p.world));
+    // Before the lantern, where the table has it rear: up to its eyes as they will stand reared, by as much as the
+    // lantern is up in the hand at his left; until it rears, its eyes as they stand no lower than half way to his
+    // frame's lower edge.
+    const lit = p.state.walker.table.at === n.states.rears && slot.action !== FLINCH && slot.action !== STRIKE ? Math.min(1, Math.max(0, p.raised[p.leftHand])) : 0;
+    const look = (base: number, over: Vec3): Vec3 => {
+      const lifted = base + (Math.atan2(up[1] - head[1], flat(over, head)) - base) * lit;
+      const aim = lit > 0 && slot.action !== REAR ? Math.min(lifted, riseFrom(head)(now) + half) : lifted;
+      return [over[0], head[1] + Math.tan(aim) * flat(over, head), over[2]];
+    };
+    if (!STRIKES.includes(slot.action) || !(offM > 0)) return look(Math.min(riseFrom(head)(now), riseFrom(head)(far) + half), now);
     // Where his head will be when the strike comes: what is left of his step back, away from it.
     const leftM = Math.max(0, stoodM + stepsBackM - offM);
-    const head = p.state.walker.head.p;
     const then: Vec3 = [head[0] + ((p.feet[0] - slot.body.p[0]) / offM) * leftM, head[1], head[2] + ((p.feet[2] - slot.body.p[2]) / offM) * leftM];
-    const rise = (to: Vec3): number => Math.atan2(to[1] - then[1], Math.hypot(to[0] - then[0], to[2] - then[2]));
-    const between: Vec3 = [(up[0] + far[0]) / 2, 0, (up[2] + far[2]) / 2];
-    return [between[0], head[1] + Math.tan((rise(up) + rise(far)) / 2) * Math.hypot(between[0] - head[0], between[2] - head[2]), between[2]];
+    const rise = riseFrom(then);
+    return look((rise(up) + rise(far)) / 2, [(up[0] + far[0]) / 2, 0, (up[2] + far[2]) / 2]);
   };
   let last = at();
   if (!last) return null;
