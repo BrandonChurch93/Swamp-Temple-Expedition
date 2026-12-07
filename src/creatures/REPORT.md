@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:04 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:08 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:08 AM MT, Dec 7: main with the tools' batch 78 is in this branch; a wrong word in that merge's subject; disk; trial 52's eighth try seen (the four have not run on this commit)
+
+- At 1:04 AM MT, Dec 7, my push of entry 246 merged `main` at `2bbf38ee3617018b78d6d3c27556506b469350e9`. That `main` holds the merge of the tools' batch 78 (`9bfae47d`, "Merge agent/tools-batch78 (819d1264) with addendum 016 Part B's config texts"). The subject of my merge commit `39d263654548568bb453f3e6267bd7ac56ccd448` says "the kit's text alone": that is WRONG this once (the message was a saved one); it brought 1,281 files against my tip before it, `world/layout.json`, `config/showcase.json` and `config/look.json` among them. A pushed commit is not rewritten, so it is corrected here. From now on my merge's subject says no more than that `main` was merged.
+- MEASURED by git: the merge had no conflict (`ASSETS.md` and `config/showcase.json` merged by lines). Against `ab049209b72de058583ac26d9f834ace60cce376`, my newest head green by a whole run of my four, nothing under `src/creatures/`, `tests/creatures/`, `public/models/spider/`, `public/models/alligator/` or the two units' recipes differs but this report.
+- UNKNOWN until measured: whether my tests are green on the new tip, and the count and the sum of the performer's whole take there (the numbers 38,790 and 39,238 of my earlier entries were measured on the old tip and on batch 53's tree). A check of the tip alone runs now (tsc, my near tests, the whole take's test, the performer's whole test); a whole run of my four follows on the next take.
+- Disk: after the merge 1,258 MB were free, under 2 GB. Cleared, all of it scratch that a command makes again (old trial stills in the scratch tree, old trial bakes, old dumps of takes, the film stills of trials before the twenty-fifth take; the pairs beside the pictures stay): 2,399 MB free, MEASURED.
+- Trial 52, eighth try, SEEN by me beside the seventh, beside the twenty-fifth take and beside S08, unmarked, film tier, tick 520, from the walker's eyes: the feelers' hair at a length between the two reads as a short fuzz over the feelers, no long pale blades beside the face. I take it for the next take with the jaws' shorter low bristles and the thighs' shorter coat. What still looks wrong there: the feelers' ends are dark smooth domes; over the thighs sparse straight amber needles stand on smooth skin, where S08 has a fine velvety coat; S08's lobes are taller and its fangs nearer together.
+- Nothing of this is laid; the twenty-fifth take stands on this branch.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 1:04 AM MT, Dec 7: trial 52 of the spider goes on: the pale blades beside the face were the feelers' own hair (not laid); slip 211 (the four have not run on this commit)
 
 - SLIP 211 (about 12:59 AM MT, Dec 7): after a cut of my memory I went on before the reread of my saved brief: I changed one number of the bake's table in the bake branch's tree (uncommitted: the feelers' hair), wrote one line of my notes, started the eighth try of trial 52 and polled it once. No picture was opened, nothing was pushed, no mail was sent, nothing that moves the performer's whole take was touched. The reread was then done whole (the saved brief, every note of the lead from n2170 on, the peers' lines, my notes); no note of the lead is newer than its correction of 10:12 PM MT, Dec 6.
