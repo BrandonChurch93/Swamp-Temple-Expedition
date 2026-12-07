@@ -509,7 +509,40 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
     ca.data.foreach_set("color", col.ravel())
     me.color_attributes.active_color = ca
     me.color_attributes.render_color_index = me.color_attributes.find("Color")
-    return {"moss": float(moss.mean()), "wet": float(wet.mean()), "open": float(open_.mean()), "marks": float(marks.mean()), "pointsInAMark": int((marks > 0.25).sum()), "lit": float(lit.mean()), "pointsInShade": int((lit < 0.75).sum())}
+    said = {"moss": float(moss.mean()), "wet": float(wet.mean()), "open": float(open_.mean()), "marks": float(marks.mean()), "pointsInAMark": int((marks > 0.25).sum()), "lit": float(lit.mean()), "pointsInShade": int((lit < 0.75).sum())}
+    # The maker's tone (the look lays it onto the row's own colour before lichen, moss and wet): one number a point, written only where the data names one for this kind of thing.
+    tone = None
+    if lies and "fallenStoneTone" in N.n and not N.j.get("stone") and not N.j.get("plinth"):
+        # a head that lies: darker than its row, and darkest at its lowest point as it lies, where the picture's fallen heads stand dark and wet in the water
+        ft = N("fallenStoneTone")  # the tone at the lowest point as the head lies, and at its highest
+        if ft[0] != 1 or ft[1] != 1:  # where both stand at 1 the row's colour stays whole and no row is written
+            tone = ft[0] + (ft[1] - ft[0]) * hu
+    if not lies and "proudTone" in N.n and not N.j.get("stone") and not N.j.get("plinth"):
+        # a standing head: paler where the carving stands proud and is worn (the nose's ridge, the lips, the lids, the brow's edge, the band's ribs), as the faces of the approved
+        # picture are; a flat face and a hollow keep the tone of the whole. Proud is measured on the form's own field, so every tier says the same: round the point, in the plane
+        # its skin lies in, a ring of places is asked at each reach how far the air stands over the stone there; where the skin falls away to every side that is far, on a flat it is nothing.
+        pt = N("proudTone")  # the tone of the whole stone, how much paler the proudest point is, the two reaches of the ring in metres, the share of a reach at which a place counts as wholly free, the ways round the ring (a count), from which measure a point counts as proud and at which it counts whole, how far the slow noise of the moss breaks it (0 to 1)
+        base, gain, reaches2, full, ways, lo_p, hi_p, broken = float(pt[0]), float(pt[1]), (float(pt[2]), float(pt[3])), float(pt[4]), int(pt[5]), float(pt[6]), float(pt[7]), float(pt[8])
+        t1 = np.cross(no, np.array([0.0, 0.0, 1.0])[None, :])
+        thin = np.linalg.norm(t1, axis=1) < 1e-6
+        t1[thin] = np.cross(no[thin], np.array([1.0, 0.0, 0.0])[None, :])
+        t1 /= np.linalg.norm(t1, axis=1, keepdims=True)
+        t2 = np.cross(no, t1)
+        free = np.zeros(nv)
+        for k in range(ways):
+            ang = 2.0 * math.pi * k / ways
+            t = t1 * math.cos(ang) + t2 * math.sin(ang)
+            for reach in reaches2:
+                free += np.clip(sample_field(g, co + t * reach) / (full * reach), 0.0, 1.0)
+        proud = np.clip((free / (ways * len(reaches2)) - lo_p) / max(hi_p - lo_p, 1e-9), 0.0, 1.0)
+        proud = proud * proud * (3.0 - 2.0 * proud)
+        tone = base + gain * proud * (1.0 - broken * np.clip(patch, 0.0, 1.0))
+        said["pointsProud"] = int((proud > 0.5).sum())
+    if tone is not None:
+        ta = me.attributes.new(N.j["attributes"]["tone"], "FLOAT", "POINT")
+        ta.data.foreach_set("value", np.asarray(tone, dtype=np.float32))
+        said["tone"] = [float(tone.min()), float(tone.mean()), float(tone.max())]
+    return said
 
 
 def bark_material(N, name="bark-detail"):
@@ -658,6 +691,11 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
         if out_dir:
             bake_bark(N, hi, ob, mat, out_dir, stem)
         bpy.data.objects.remove(hi)
+    if kept and "rootTone" in N.n and N("rootTone") != 1:  # at 1 the row's colour stays whole and no row is written
+        # the maker's tone of the bark (the look lays it onto the row's own colour): the picture's roots are dark wood, as dark as the stone they lie on, where the row alone drew them pale
+        ta = me.attributes.new(N.j["attributes"]["tone"], "FLOAT", "POINT")
+        ta.data.foreach_set("value", np.full(len(me.vertices), N("rootTone"), np.float32))
+        print("ROOT TONE %s at %d points" % (N("rootTone"), len(me.vertices)))
     if kept:
         # the way the wood runs at each point, for the look's grain: in the file's own space (its y up), as the file's other rows stand
         run, trunk = along_the_roots(N, lines, points_of(ob), size[1])

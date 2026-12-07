@@ -400,7 +400,8 @@ def main():
         print("STONE'S SHEET " + bake.uv_report(lo))
         print("LIGHTER triangles %d verts %d, unwrapped, in %.1fs; on the walker's side, in front and behind: %.3f of them" % (len(lo.data.polygons), len(lo.data.vertices), time.time() - t, bake.share_near(N, lo, g.y0)))
         mat, paths = bake.bake(N, ob, lo, a.out, a.name)
-        print("SKIN", bake.skin_colour(N, g, lo, seed, a.name + ".height", sheet="sheet" in paths))
+        skin = bake.skin_colour(N, g, lo, seed, a.name + ".height", sheet="sheet" in paths)
+        print("SKIN", skin)
         ob.hide_render = True
         parts, fern_feet, unseen_facts = [lo], [], None
         root_lines = None  # how many roots were laid on this head, where any were
@@ -483,7 +484,10 @@ def main():
                 rec["variant"] = N.j["variant"]
             if not a.plinth and not a.stone:  # a head: the eye as this bake carved it (take 35)
                 rec["eye"] = {"socketDepthM": float(N("socketDepthM")), "lidOuterM": list(N("lidOuterM")), "lidInnerM": list(N("lidInnerM")), "lidLine": list(N("lidLine")), "cornerPit": list(N("eyeCornerPit")),
-                              "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres) and the deep inner corner (eyeCornerPit)."}
+                              "note": "The eye as this bake carved it, each as the data had it for this head: how deep its hollow lies under the brow's edge (socketDepthM, metres), the almond of the lids and that of the ball inside them (lidOuterM, lidInnerM: half across and half tall, metres), the cut line round the lids (lidLine: how deep and how wide, metres, and, where a third number stands, the share of the line kept under the eye's middle) and the deep inner corner (eyeCornerPit)."}
+                if skin.get("tone") is not None or (root_lines is not None and "rootTone" in N.n and N("rootTone") != 1):  # the maker's tone as this bake wrote it into the file (take 37)
+                    rec["tone"] = {"attribute": N.j["attributes"]["tone"], "stone": skin.get("tone"), "roots": float(N("rootTone")) if (root_lines is not None and "rootTone" in N.n and N("rootTone") != 1) else None,
+                                   "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone at every point; null where the file's mesh carries none."}
             if a.lying:
                 rec["lying"] = {"tall": H, "wide": W, "deep": D, "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."}
             if a.plinth:
