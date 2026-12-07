@@ -218,6 +218,37 @@ describe('what the water lets through', () => {
     for (const name of Object.keys(u)) if (name !== 'uAdds') expect(water.under.uniforms[name]).toBe(u[name]);
   });
 
+  it('lets the mirror on a room\'s water waver by the top\'s own small ripples for an eye over it, by the look file\'s slope (`water.roomRippleSlope`; beside S09, whose water mirrors and ripples): the ripples an eye under the water sees, with a slope of their own; 0 leaves the long swells alone', () => {
+    const water = new RoomWater(look, sides, 2);
+    const u = water.over.uniforms;
+    expect(u.uTop.value).toBe(w.roomRippleSlope);
+    expect(w.roomRippleSlope).toBe(lookFile.water.roomRippleSlope);
+    expect(lookFile.water.roomRippleSlopeNote).toContain('The build\'s starting number');
+    // A slope that is seen and that leaves a mirror: steeper than the long swells, far gentler than what an eye under the water sees against the light.
+    expect(w.roomRippleSlope).toBeGreaterThan(w.rippleSlope);
+    expect(w.roomRippleSlope).toBeLessThan(w.underRippleSlope / 2);
+    // The normal of the sheet is the long swells' and these ripples'; the ripples are the ones of the eye under the water (one length, one beat, one wander), and go out where they are finer than the picture can hold.
+    const frag = water.over.fragmentShader;
+    expect(frag).toContain('vec2 top = (uTop * (1.0 - smoothstep(uFade.x, uFade.y, fineLid))) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));');
+    expect(frag).toContain('vec3 n = normalize(vec3(-g.x - top.x, 1.0, -g.y - top.y));');
+    expect(frag.indexOf('vec2 top = ')).toBeGreaterThan(frag.indexOf('vec2 q = vWorld.xz * uLid.y'));
+    expect(frag.indexOf('vec2 top = ')).toBeLessThan(frag.indexOf('if (uAdds > 1.5) {'));
+    // The eye under the water keeps its own lines: its normal is made of the swells and its own ripples, not of these.
+    expect(frag).toContain('vec3 nu = normalize(vec3(-g.x - r.x, 1.0, -g.y - r.y));');
+    // The number is a share: a look file without it, or with one out of range, fails loudly; 0 is allowed.
+    const bent = (value: unknown) => {
+      const file = JSON.parse(JSON.stringify(lookFile));
+      if (value === undefined) delete file.water.roomRippleSlope;
+      else file.water.roomRippleSlope = value;
+      return () => readLook(file, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+    };
+    expect(bent(undefined)).toThrow(/roomRippleSlope/);
+    expect(bent(-0.1)).toThrow(/roomRippleSlope/);
+    expect(bent(1.5)).toThrow(/roomRippleSlope/);
+    expect(bent(0)).not.toThrow();
+    expect(new RoomWater(bent(0)(), sides, 2).over.uniforms.uTop.value).toBe(0);
+  });
+
   it('draws behind what moves through a room\'s water the same V of crests as the swamp\'s water: the tick\'s wakes by the look file\'s numbers, the strongest first, and none of a mark that stands still (the lead\'s note n2940 of Dec 5, 2026, point 6: rings and wakes)', () => {
     const water = new RoomWater(look, sides, 1);
     const u = water.over.uniforms;

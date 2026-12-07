@@ -193,6 +193,7 @@ uniform vec4 uSee;
 uniform float uAdds;
 uniform vec4 uUnder;
 uniform vec4 uLid;
+uniform float uTop;
 uniform vec3 uMurk;
 uniform vec4 uConeAt[${cones}];
 uniform vec4 uConeTo[${cones}];
@@ -244,7 +245,15 @@ void main() {
     float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uWakeCrest.x;
     g += out2 * (uWake.y * run.y * band * cos(6.2831853 * u / uWakeCrest.x) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
   }
-  vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
+  // The top's own small ripples: two swells that cross and bend each other, by the look file's length and beat,
+  // and wander with the room's long swells so that they stand in no rows; ripples finer than the picture can hold
+  // go out smoothly. An eye over the water sees the mirror waver by them (roomRippleSlope); an eye under it sees
+  // them against the light (underRippleSlope, below).
+  vec2 q = vWorld.xz * uLid.y + uLid.w * vec2(sin(uRipple.y * vWorld.z + turn), sin(uRipple.y * vWorld.x - turn));
+  float beat = uRipple.w * uLid.z;
+  float fineLid = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uLid.y;
+  vec2 top = (uTop * (1.0 - smoothstep(uFade.x, uFade.y, fineLid))) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));
+  vec3 n = normalize(vec3(-g.x - top.x, 1.0, -g.y - top.y));
   if (uAdds > 1.5) {
     // Seen from under the surface, as the swamp's water shows it (outside.ts, waterFrag): a bright window straight
     // overhead where the room above shows by the light that falls on its water, and round it the surface as a
@@ -252,9 +261,6 @@ void main() {
     // The top's own small ripples, which an eye under it sees against the light: two swells that cross and bend
     // each other, by the look file's slope, length and beat, and wander with the room's long swells so that they
     // stand in no rows; ripples finer than the picture can hold go out smoothly.
-    vec2 q = vWorld.xz * uLid.y + uLid.w * vec2(sin(uRipple.y * vWorld.z + turn), sin(uRipple.y * vWorld.x - turn));
-    float beat = uRipple.w * uLid.z;
-    float fineLid = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uLid.y;
     vec2 r = (uLid.x * (1.0 - smoothstep(uFade.x, uFade.y, fineLid))) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));
     vec3 nu = normalize(vec3(-g.x - r.x, 1.0, -g.y - r.y));
     float up = max(-dot(nu, V), 0.0);
@@ -435,6 +441,8 @@ export class RoomWater {
       uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: new THREE.Vector3() },
       // The top's own small ripples for an eye under it: their slope, one turn over their length and over their beat, and how far the long swells push them about.
       uLid: { value: new THREE.Vector4(w.underRippleSlope, 2 * Math.PI / w.underRippleEveryM, 2 * Math.PI * w.underRippleTurnsPerS, 2 * Math.PI * w.underRippleWanderTurns) },
+      // The slope of those small ripples for an eye over the water.
+      uTop: { value: w.roomRippleSlope },
     };
     const sheet = (adds: boolean): THREE.ShaderMaterial => new THREE.ShaderMaterial({
       vertexShader: POOL_VERT, fragmentShader: poolFrag(this.cones, this.wakes), fog: false, side: THREE.DoubleSide, transparent: true, depthWrite: adds,
