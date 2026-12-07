@@ -6,8 +6,8 @@
  "material": [
   "spider-hair-and-fangs"
  ],
- "bytes": 9755820,
- "sha256": "28f102df0e72d5351fd062879fb806fe227d17dcdb85ea21eced258bc6bc7c26",
+ "bytes": 9587928,
+ "sha256": "c883d3310c0e516e1880c486be8af96073d9c89555aac25851b50e02bcac0345",
  "bones": [
   {
    "name": "body",
@@ -425,54 +425,54 @@
  "standsOverFloorM": 0.456,
  "restSpanM": {
   "low": [
-   -1.48639,
-   -0.46199,
-   -1.27181
+   -1.43882,
+   -0.462,
+   -1.21574
   ],
   "high": [
-   1.48163,
+   1.42256,
    1.28025,
-   1.02556
+   0.99281
   ]
  },
  "coat": {
   "attribute": "_COAT",
-  "count": 148735,
+  "count": 146149,
   "least": 0.0,
   "most": 1.0,
-  "over0": 5593
+  "over0": 5571
  },
  "tone": {
   "attribute": "_TONE",
-  "count": 148735,
+  "count": 146149,
   "least": 0.06,
   "most": 1.6
  },
  "thin": {
-  "bytes": 2654312,
-  "sha256": "09d2ae0cc148afdf3e69f0f9f8bcbca7efb76a17366b5378c9cf1a60045e7f66",
+  "bytes": 2597176,
+  "sha256": "1205db8fae04c4b2f61e8a4f4dcc7a62138770e400fc39f55ac195b118123985",
   "restSpanM": {
    "low": [
-    -1.48184,
-    -0.46194,
-    -1.24482
+    -1.41292,
+    -0.46198,
+    -1.16709
    ],
    "high": [
-    1.47032,
+    1.46007,
     1.25126,
-    1.01627
+    0.98436
    ]
   },
   "coat": {
    "attribute": "_COAT",
-   "count": 43059,
+   "count": 42113,
    "least": 0.0,
    "most": 1.0,
-   "over0": 5593
+   "over0": 5571
   },
   "tone": {
    "attribute": "_TONE",
-   "count": 43059,
+   "count": 42113,
    "least": 0.06,
    "most": 1.6
   },
