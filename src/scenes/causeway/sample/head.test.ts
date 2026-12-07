@@ -527,8 +527,18 @@ describe('the sample causeway head: a file for each tier', () => {
       .flatMap(([name, row]) => Object.entries(row.tiers).map(([t, r]) => [`${name}, ${t}`, r as { roots?: RootsSaid }] as const))
       .filter(([, r]) => r.roots?.wet === undefined));
     expect(Object.keys(others).length).toBeGreaterThan(0);
-    expect(rootReachFaults(others, bridgeOfOthers, reachOfOthers, false)).toEqual([]);
-    const told = JSON.parse(JSON.stringify(others)) as typeof others;
+    // an upright other head is held to its own number of the data's list, in the order the layout has those heads (take 27: the far left head is shaded from as far off as the sample head); every other record to the others' common number
+    const sampleSolid = sampleHeadSolid(sources);
+    const upright = areaOf(sources, UNIT).solids.filter((s) => s.kind === sampleSolid.kind && s.name !== sampleSolid.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    const reachEach = data.numbers['variantRootHollowReachEach'].v as number[];
+    expect(reachEach.length).toBe(upright.length);
+    const reachOf = (key: string): number => { const at = upright.indexOf(key.slice(0, key.lastIndexOf(', '))); return at < 0 ? reachOfOthers : reachEach[at]; };
+    const byReach = new Map<number, typeof others>();
+    for (const [key, record] of Object.entries(others)) byReach.set(reachOf(key), { ...(byReach.get(reachOf(key)) ?? {}), [key]: record });
+    for (const [own, group] of byReach) expect(rootReachFaults(group, bridgeOfOthers, own, false)).toEqual([]);
+    const common = byReach.get(reachOfOthers)!;
+    expect(Object.keys(common).length).toBeGreaterThan(0);
+    const told = JSON.parse(JSON.stringify(common)) as typeof others;
     told[Object.keys(told)[0]].roots = { lines: 1, ease: [], thickFrom: [], bridgeM: bridgeOfOthers, hollowReachM: reach };
     expect(has(rootReachFaults(told, bridgeOfOthers, reachOfOthers, false), /count as open from/)).toBe(true);
   });

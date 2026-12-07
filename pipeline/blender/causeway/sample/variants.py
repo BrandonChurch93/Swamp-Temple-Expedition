@@ -164,6 +164,8 @@ def variant(data, seed, name, place=None, roots=None):
         n["rootBridgeM"]["v"] = v("variantRootBridgeM")
     if "variantRootHollowReachM" in n:  # and the reach of the shade where a root lies on the stone
         n["rootHollowReachM"]["v"] = v("variantRootHollowReachM")
+    if place is not None and "variantRootHollowReachEach" in n:  # an upright other head may be shaded from as far off the stone as the sample head (take 27: the far left head); no draw is added for it
+        n["rootHollowReachM"]["v"] = v("variantRootHollowReachEach")[place]
     if place is not None:
         share = v("variantTrunkEach")[place]
         tk = n["trunk"]["v"]  # its fourth number is how high it stands over the crown, its fifth its lean at the top: both by the same share, so its slope stays

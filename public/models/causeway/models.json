@@ -904,8 +904,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
-     "bytes": 1876420,
-     "sha256": "e0cca210263d5a029d4e0b31d43a8f674bd12a7ad58c81393f6c62a900259c3c",
+     "bytes": 1876312,
+     "sha256": "39db314a5b90de3b78299c26742ecad28cad0909be68b82bc961c0ffd6d164e3",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -916,8 +916,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8221,
-       "points": 3787
+       "triangles": 8396,
+       "points": 3933
       },
       {
        "material": "fern",
@@ -932,8 +932,8 @@
        0.8875
       ],
       [
-       0.8914,
-       -0.1804,
+       0.8859,
+       -0.1784,
        1.325
       ]
      ],
@@ -966,7 +966,7 @@
       },
       "place": 1,
       "rootKeep": 1.0,
-      "rootThick": 1.2,
+      "rootThick": 0.84,
       "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
@@ -977,6 +977,48 @@
       "chipCount": 16,
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
+     },
+     "roots": {
+      "lines": 37,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [
+        {
+         "line": "0/3",
+         "list": "roots",
+         "at": -0.634
+        },
+        {
+         "line": "0/16",
+         "list": "roots",
+         "at": -0.706
+        },
+        {
+         "line": "1/2",
+         "list": "rootsNotHeldOff",
+         "at": -0.67
+        },
+        {
+         "line": "1/4",
+         "list": "rootsNotHeldOff",
+         "at": -0.285
+        }
+       ],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.stone-height.png",
@@ -991,8 +1033,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5232940,
-     "sha256": "38caffbd195580aeec65f989da2b804ac6d66d64914949b9ef4ba20c0720fabe",
+     "bytes": 5167140,
+     "sha256": "81595a7d5818495c7acc3d9c12d6196ce70ebcbefc4ab3366c13fdb45a1be072",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1003,8 +1045,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25659,
-       "points": 12506
+       "triangles": 25835,
+       "points": 12652
       },
       {
        "material": "fern",
@@ -1019,8 +1061,8 @@
        0.8875
       ],
       [
-       0.8931,
-       -0.1811,
+       0.8864,
+       -0.1786,
        1.325
       ]
      ],
@@ -1053,7 +1095,7 @@
       },
       "place": 1,
       "rootKeep": 1.0,
-      "rootThick": 1.2,
+      "rootThick": 0.84,
       "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
@@ -1064,6 +1106,48 @@
       "chipCount": 16,
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
+     },
+     "roots": {
+      "lines": 37,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [
+        {
+         "line": "0/3",
+         "list": "roots",
+         "at": -0.634
+        },
+        {
+         "line": "0/16",
+         "list": "roots",
+         "at": -0.706
+        },
+        {
+         "line": "1/2",
+         "list": "rootsNotHeldOff",
+         "at": -0.67
+        },
+        {
+         "line": "1/4",
+         "list": "rootsNotHeldOff",
+         "at": -0.285
+        }
+       ],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.stone-height.png",
@@ -1078,8 +1162,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5232940,
-     "sha256": "38caffbd195580aeec65f989da2b804ac6d66d64914949b9ef4ba20c0720fabe",
+     "bytes": 5167140,
+     "sha256": "81595a7d5818495c7acc3d9c12d6196ce70ebcbefc4ab3366c13fdb45a1be072",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1090,8 +1174,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25659,
-       "points": 12506
+       "triangles": 25835,
+       "points": 12652
       },
       {
        "material": "fern",
@@ -1106,8 +1190,8 @@
        0.8875
       ],
       [
-       0.8931,
-       -0.1811,
+       0.8864,
+       -0.1786,
        1.325
       ]
      ],
@@ -1140,7 +1224,7 @@
       },
       "place": 1,
       "rootKeep": 1.0,
-      "rootThick": 1.2,
+      "rootThick": 0.84,
       "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
@@ -1151,6 +1235,48 @@
       "chipCount": 16,
       "keptTriangles": 100000,
       "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
+     },
+     "roots": {
+      "lines": 37,
+      "ease": [
+       2,
+       6,
+       0.0
+      ],
+      "thickFrom": [
+       0.022,
+       1.0
+      ],
+      "openLead": 0.0,
+      "bridgeM": 0.07,
+      "hollowReachM": 0.2,
+      "over": {
+       "eyeZ": [
+        {
+         "line": "0/3",
+         "list": "roots",
+         "at": -0.634
+        },
+        {
+         "line": "0/16",
+         "list": "roots",
+         "at": -0.706
+        },
+        {
+         "line": "1/2",
+         "list": "rootsNotHeldOff",
+         "at": -0.67
+        },
+        {
+         "line": "1/4",
+         "list": "rootsNotHeldOff",
+         "at": -0.285
+        }
+       ],
+       "noseBaseZ": [],
+       "mouthZ": []
+      },
+      "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."
      },
      "heightSheet": {
       "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.stone-height.png",

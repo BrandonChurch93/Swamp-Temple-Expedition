@@ -1110,6 +1110,14 @@
    "v": 0.035,
    "note": "Starting number. The other heads of the causeway and the crossing (variants.py), Dec 6, 2026, take 25: from how far off the stone's skin a root of another head counts as open (rootHollowReachM), which variants.py writes into that head's data in the place of the sample head's: the value every other head was baked with, so that its file stays as it is until that head is baked anew with the wider shade."
   },
+  "variantRootHollowReachEach": {
+   "v": [
+    0.035,
+    0.2,
+    0.035
+   ],
+   "note": "Starting number. The other upright heads of the causeway (variants.py), Take 27 (Dec 6, 2026, 4:58 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2480: thinner and more roots). From how far off the stone's skin a root of each upright other head counts as open (rootHollowReachM), one number for each such head in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here), which variants.py writes into that head's data in the place of variantRootHollowReachM; no draw is added for it. The far left head takes the sample head's number of take 25 (0.2), so that its roots are shaded where they lie on the stone as the sample head's are; the two others keep the number they were baked with (the near right head keeps no root, the far right is left bare). STATED from the unit's approved picture, held beside the page's own frame from its camera at the film tier, unmarked: the picture's far left head stands under roots darker than its stone, ours drew them pale. 0.035 for that head and one bake of it take it back."
+  },
   "variantRootLists": {
    "v": {
     "roots": {
@@ -2057,10 +2065,10 @@
   "variantRootThickEach": {
    "v": [
     0.9,
-    1.2,
+    0.84,
     0.85
    ],
-   "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. By what the thickness drawn for each of the head's roots (variantRootThick) is multiplied."
+   "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. By what the thickness drawn for each of the head's roots (variantRootThick) is multiplied. Since take 27 (Dec 6, 2026, 4:58 PM MT; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the lead's note n2480: thinner and more roots) the far left head's number is 0.84 where it was 1.2 (0.7 of it): held beside the unit's approved picture from its camera, the page's own frame at the film tier, unmarked, the thick roots down that head's side read as slabs where the picture has a net of thin roots; with 0.84 they read as cords. STATED by eye. 1.2 and one bake of that head take it back."
   },
   "variantTrunkEach": {
    "v": [
