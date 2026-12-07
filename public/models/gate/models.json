@@ -3,7 +3,7 @@
  "seed": 1936,
  "blender": "4.5.17 LTS",
  "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
- "vertexColour": "red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 on every shape of this unit)",
+ "vertexColour": "red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 on every shape of this unit but the roots, whose grooves lie deep between their ribs)",
  "parts": [
   {
    "part": "gate.far-canopy",
@@ -12,8 +12,8 @@
     "canopy-leaf",
     "swamp-trunk-bark"
    ],
-   "triangles": 68740,
-   "bytes": 8079688
+   "triangles": 57544,
+   "bytes": 6691380
   },
   {
    "part": "gate.giant-tree-on-the-roof-front-trunk",
@@ -31,8 +31,8 @@
    "materials": [
     "hanging-moss"
    ],
-   "triangles": 5456,
-   "bytes": 416256
+   "triangles": 10912,
+   "bytes": 830924
   },
   {
    "part": "gate.more-trunks-in-the-fog",
@@ -49,8 +49,8 @@
    "materials": [
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 22496,
-   "bytes": 1553908
+   "triangles": 65130,
+   "bytes": 2460396
   },
   {
    "part": "gate.thin-bare-limbs",
@@ -67,8 +67,8 @@
    "materials": [
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 4528,
-   "bytes": 314104
+   "triangles": 8490,
+   "bytes": 559748
   }
  ],
  "maps": {

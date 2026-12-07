@@ -41,8 +41,8 @@
     "causeway-head-stone-pitted-with-lichen"
    ],
    "triangles": 556,
-   "bytes": 23880,
-   "sha256": "05d7041c6a3aa11f870d0dd6e5773ae63a17e7e27f76843f02a2a7492ff7d700"
+   "bytes": 24052,
+   "sha256": "bffc38324383e42ab97d59e354b7b6a8dd05c320ff266034436e6154f2db0429"
   },
   {
    "part": "flooded.carved-head-on-the-right-wall-near-no-ring",
@@ -51,8 +51,8 @@
     "causeway-head-stone-pitted-with-lichen"
    ],
    "triangles": 752,
-   "bytes": 30268,
-   "sha256": "931321591f44c5a46bb55f3ef891ebfa7cc9bfdc1948a304b79abc99940e1e99"
+   "bytes": 31780,
+   "sha256": "21a91cec810ec08f30daf58e2f86e86acbf2653da4fe60ee6be47b163aa75bb9"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -178,21 +178,23 @@
    "part": "flooded.left-wall-beyond-the-doorway",
    "file": "left-wall-beyond-the-doorway.glb",
    "materials": [
+    "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 2262,
-   "bytes": 128580,
-   "sha256": "a3bcfcd369fd18c873e137f78a69e90734a555b585b0da96a0b5862b7f339642"
+   "triangles": 2598,
+   "bytes": 149672,
+   "sha256": "a4657bb35e5e046329dd6350a8651e1728b859f63aa75696d4fd69f1a82eaffa"
   },
   {
    "part": "flooded.left-wall-near-part",
    "file": "left-wall-near-part.glb",
    "materials": [
+    "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 4242,
-   "bytes": 239004,
-   "sha256": "adf5875a54c3df6b0dc122089e642971ad99c4b97576604461cf0f7d8601b0bf"
+   "triangles": 4962,
+   "bytes": 282564,
+   "sha256": "7536072182dea0a242099406a2dfba56f9047d59273cc320ecb71d691bc9e083"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
@@ -208,11 +210,12 @@
    "part": "flooded.right-wall",
    "file": "right-wall.glb",
    "materials": [
+    "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 4236,
-   "bytes": 257764,
-   "sha256": "96ee29caf4e7abaf091161fd5a0c9f2d4abce7acdade0d33a15745aecb8909e2"
+   "triangles": 5484,
+   "bytes": 332196,
+   "sha256": "662615b2b086603cf0a66941531c54bc027cc84e8aaa013abb4a4473f33b45e3"
   },
   {
    "part": "flooded.ring-back-wall-left-head",
@@ -451,9 +454,9 @@
     "causeway-head-stone-pitted-with-lichen",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 1584,
-   "bytes": 78472,
-   "sha256": "4f89f99365c64f0e7a1648bfd25f03f964465c21d5306d4a7e5a4e0856476dee"
+   "triangles": 1920,
+   "bytes": 95608,
+   "sha256": "a4e8fa02db0650025d610df3f623ec5e826497b8781516327c368b0e754eba72"
   },
   {
    "part": "flooded.sunken-plank",
@@ -508,7 +511,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 36808,
+ "triangles": 39448,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -524,6 +527,20 @@
     "strands": 15,
     "sides": 4
    },
+   "hangs": [
+    {
+     "on": "Right wall",
+     "strands": 26
+    },
+    {
+     "on": "Left wall, near part",
+     "strands": 15
+    },
+    {
+     "on": "Left wall, beyond the doorway",
+     "strands": 7
+    }
+   ],
    "rings": [
     {
      "thing": "Ring, back wall left head",
@@ -601,7 +618,7 @@
    "wraps": [
     {
      "thing": "Sunken head, toppled, wrapped in roots",
-     "strands": 12,
+     "strands": 15,
      "sides": 4
     }
    ]

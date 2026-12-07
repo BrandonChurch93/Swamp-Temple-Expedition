@@ -18,6 +18,50 @@ export interface SurfaceFacts {
   pass: { uLookWaterY: { value: number }; uLookSee: { value: number }; uLookOn: { value: number }; uLookPlain: { value: number } };
   /** The places where less of the soft light from all round reaches a thing (softPlacesOf). Left out, it is whole everywhere. */
   soft?: readonly SoftPlace[];
+  /** The rooms that throw back their daylight by a number of their own (roomSoftOf). Left out, every room throws it back by the common share. */
+  rooms?: readonly RoomSoft[];
+  /** The places where the sun's light comes round to a thing from the side (sidePlacesOf). Left out, it does nowhere. */
+  side?: readonly SidePlace[];
+  /** 1 where the group of the sun is drawn, 0 where another group is drawn alone: the side light is the sun's. Left out, 1. */
+  sideOn?: { value: number };
+  /** The light that the lit pools of a room's water throw up on what stands over the water (thrownUniforms): the look sets it by sample. Left out, none is thrown. */
+  thrown?: Thrown;
+  /** The glow of a room's shafts in its mist, as a wet surface mirrors it (glowUniforms): the look sets it by sample. Left out, none is mirrored. */
+  glow?: Glow;
+}
+
+/** A row of `inside.bounceTimesByArea` of the look file: the box of the room's bounds in world/layout.json, its own times and the length it eases over. */
+export interface RoomSoft {
+  id: string;
+  /** The middle of the room's bounds, m. */
+  at: Triple;
+  /** Half the bounds along each axis of the world, m. */
+  half: Triple;
+  times: number;
+  easeM: number;
+  /** How wet the room's floor stands, 0 to 1 (`inside.wetFloorByArea`); left out, the floor is as dry as its shape has it. */
+  wet01?: number;
+  /** The colour of the room's thrown-back daylight, three shares (`inside.bounceTintByArea`); left out, the light's own colour. */
+  tint?: Triple;
+}
+
+/** A place of `surround.sideLightByPlace` of the look file: the box of its solid in world/layout.json, the way from a point there to the light, and the light. */
+export interface SidePlace {
+  name: string;
+  /** The one surface of the look file the light and its shade fall on: what else stands in the box is not moved. */
+  surface: string;
+  /** The middle of the box, m. */
+  at: Triple;
+  /** Half its size along each axis of the world, m. */
+  half: Triple;
+  /** Beyond the box the light eases out to none over this length, m: the row's `easeM`. */
+  reachM: number;
+  /** The way from a point of the place to the light, in the layout's frame, of length 1. */
+  toLight: Triple;
+  /** The light: its colour times its strength. */
+  light: Triple;
+  /** The share of the soft light from all round that still reaches a thing in the place, 0 to 1: the shade beside the light. */
+  shade01: number;
 }
 
 /** A place of `surround.softLightByPlace` of the look file: the box of its solid in world/layout.json and the share of the soft light that reaches a thing there. */
@@ -44,19 +88,87 @@ const isBox = (s: unknown): s is { name: string; centre: number[]; size: number[
  * then the box along the world's axes that holds it). A share outside 0 to 1, or a name that no solid of the
  * layout carries, is a loud failure.
  */
-export function softPlacesOf(layout: unknown, byPlace: Readonly<Record<string, number>>): SoftPlace[] {
+export function softPlacesOf(layout: unknown, byPlace: Readonly<Record<string, number>>, table = 'surround.softLightByPlace'): SoftPlace[] {
   const areas = (layout as { areas?: unknown } | null)?.areas;
   const solids = (Array.isArray(areas) ? areas : []).flatMap((a) => (Array.isArray((a as { solids?: unknown })?.solids) ? (a as { solids: unknown[] }).solids : [])).filter(isBox);
   return Object.entries(byPlace).map(([name, share01]) => {
-    if (!(share01 >= 0 && share01 <= 1)) throw new Error(`\`surround.softLightByPlace\` of the look file gives "${name}" the share ${share01}: a share is 0 to 1.`);
+    if (!(share01 >= 0 && share01 <= 1)) throw new Error(`\`${table}\` of the look file gives "${name}" the share ${share01}: a share is 0 to 1.`);
     const solid = solids.find((s) => s.name === name);
-    if (!solid) throw new Error(`\`surround.softLightByPlace\` of the look file names "${name}", and no solid of world/layout.json with a box carries that name.`);
+    if (!solid) throw new Error(`\`${table}\` of the look file names "${name}", and no solid of world/layout.json with a box carries that name.`);
     const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
     const [c, sn] = [Math.abs(Math.cos(turn)), Math.abs(Math.sin(turn))];
     const [hx, hy, hz] = solid.size.map((n) => n / 2);
     const half: Triple = [hx * c + hz * sn, hy, hx * sn + hz * c];
     return { name, at: [solid.centre[0], solid.centre[1], solid.centre[2]], half, reachM: Math.max(...half), share01 };
   });
+}
+
+/**
+ * The places of `surround.sideLightByPlace` as the surfaces take them: each name is the name of a solid of
+ * world/layout.json, and the place is that solid's box, as `softPlacesOf` finds it. A way to the light of no
+ * length, a colour or a strength under 0, a share of shade outside 0 to 1, a length of ease that is none, or a name that no solid of the layout carries, is a loud failure.
+ */
+export function sidePlacesOf(layout: unknown, byPlace: Readonly<Record<string, { surface: string; toLight: Triple; colour: Triple; strength: number; shade01: number; easeM: number }>>): SidePlace[] {
+  const boxes = softPlacesOf(layout, Object.fromEntries(Object.keys(byPlace).map((name) => [name, 1])), 'surround.sideLightByPlace');
+  return boxes.map(({ name, at, half }) => {
+    const row = byPlace[name];
+    const length = Math.hypot(...row.toLight);
+    if (!(length > 0) || !Number.isFinite(length)) throw new Error(`\`surround.sideLightByPlace\` of the look file gives "${name}" the way [${row.toLight.join(', ')}] to its light: a way has a length.`);
+    if (!(row.strength >= 0)) throw new Error(`\`surround.sideLightByPlace\` of the look file gives "${name}" the strength ${row.strength}: a light has a strength of 0 or more.`);
+    if (!row.colour.every((c) => c >= 0)) throw new Error(`\`surround.sideLightByPlace\` of the look file gives "${name}" the colour [${row.colour.join(', ')}]: no part of a colour is under 0.`);
+    if (!(row.shade01 >= 0 && row.shade01 <= 1)) throw new Error(`\`surround.sideLightByPlace\` of the look file gives "${name}" the share ${row.shade01} of the soft light in its shade: a share is 0 to 1.`);
+    if (!(row.easeM > 0)) throw new Error(`\`surround.sideLightByPlace\` of the look file gives "${name}" the length ${row.easeM}: the light eases out over a length above 0.`);
+    const toLight = row.toLight.map((n) => n / length) as unknown as Triple;
+    const light = row.colour.map((c) => c * row.strength) as unknown as Triple;
+    return { name, surface: row.surface, at, half, reachM: row.easeM, toLight, light, shade01: row.shade01 };
+  });
+}
+
+/** How much of a place's side light reaches the point `p` of the world, 0 to 1: the shader's own lines (SIDE), for the tests and the notes. */
+export function sideShareAt(place: SidePlace, p: Triple): number {
+  const off = Math.hypot(...[0, 1, 2].map((i) => Math.max(Math.abs(p[i] - place.at[i]) - place.half[i], 0)));
+  const t = Math.min(Math.max(off / place.reachM, 0), 1);
+  return 1 - t * t * (3 - 2 * t);
+}
+
+/**
+ * The rows of `inside.bounceTimesByArea` as the surfaces take them: each id is an area of the inside of
+ * world/layout.json, and the place is the box of that area's bounds. An id the layout lacks, an area of the
+ * outside (one with a fog of its own), a number under 0 or a length of 0 or less is a loud failure. No row: no
+ * place, and every room is lit as it was before the key stood.
+ */
+export function roomSoftOf(layout: unknown, byArea: Readonly<Record<string, { times: number; easeM: number }>>, wetByArea: Readonly<Record<string, { wet01: number }>> = {}, tintByArea: Readonly<Record<string, { tint: Triple }>> = {}): RoomSoft[] {
+  // The colour of a room's thrown-back light lies in the room's box, and the box is the one of the room's own row.
+  for (const id of Object.keys(tintByArea)) if (!(id in byArea)) throw new Error(`\`inside.bounceTintByArea\` of the look file names the area "${id}", and \`inside.bounceTimesByArea\` has no row of that id: the colour lies in that row's box.`);
+  // A wet floor lies in a room's box, and the box is the one of the room's own row.
+  for (const id of Object.keys(wetByArea)) if (!(id in byArea)) throw new Error(`\`inside.wetFloorByArea\` of the look file names the area "${id}", and \`inside.bounceTimesByArea\` has no row of that id: the wet floor lies in that row's box.`);
+  const areas = (layout as { areas?: unknown } | null)?.areas;
+  const list = (Array.isArray(areas) ? areas : []) as { id?: unknown; bounds?: { min?: unknown; max?: unknown }; fog_end_m?: unknown }[];
+  const three = (v: unknown): v is number[] => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
+  return Object.entries(byArea).map(([id, row]) => {
+    const area = list.find((a) => String(a?.id) === id);
+    if (!area || !three(area.bounds?.min) || !three(area.bounds?.max)) throw new Error(`\`inside.bounceTimesByArea\` of the look file names the area "${id}", and world/layout.json has no area of that id with bounds.`);
+    if (typeof area.fog_end_m === 'number') throw new Error(`\`inside.bounceTimesByArea\` of the look file names the area "${id}", and that area is of the outside in world/layout.json: no room throws daylight back there.`);
+    if (!(row.times >= 0)) throw new Error(`\`inside.bounceTimesByArea\` of the look file gives the area "${id}" the number ${row.times}: a room throws back 0 times its daylight or more.`);
+    if (!(row.easeM > 0)) throw new Error(`\`inside.bounceTimesByArea\` of the look file gives the area "${id}" the length ${row.easeM}: the room's own share eases back over a length above 0.`);
+    const [lo, hi] = [area.bounds.min as number[], area.bounds.max as number[]];
+    const wet = wetByArea[id];
+    if (wet && (!(wet.wet01 >= 0) || !(wet.wet01 <= 1))) throw new Error(`\`inside.wetFloorByArea\` of the look file gives the area "${id}" the number ${wet.wet01}: a floor is wet by a share from 0 to 1.`);
+    const tint = tintByArea[id]?.tint;
+    if (tint && (tint.length !== 3 || !tint.every((t) => t >= 0) || !tint.some((t) => t > 0))) throw new Error(`\`inside.bounceTintByArea\` of the look file gives the area "${id}" the tint ${tint.join(', ')}: a light's share is 0 or more, and one of the three is over 0.`);
+    return { id, at: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], half: [(hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2, (hi[2] - lo[2]) / 2], times: row.times, easeM: row.easeM, ...(wet ? { wet01: wet.wet01 } : {}), ...(tint ? { tint: [tint[0], tint[1], tint[2]] as Triple } : {}) };
+  });
+}
+
+/** How many times the common share of a room's thrown-back daylight reaches the point `p` of the world: the shader's own lines (ROOM), for the tests and the notes. */
+export function roomSoftAt(rooms: readonly RoomSoft[], p: Triple): number {
+  let times = 1;
+  for (const room of rooms) {
+    const off = Math.hypot(...[0, 1, 2].map((i) => Math.max(Math.abs(p[i] - room.at[i]) - room.half[i], 0)));
+    const t = Math.min(Math.max(off / room.easeM, 0), 1);
+    times *= room.times + (1 - room.times) * (t * t * (3 - 2 * t));
+  }
+  return times;
 }
 
 /** The share of the soft light from all round that reaches the point `p` of the world: the shader's own lines (SOFT), for the tests and the notes. */
@@ -92,11 +204,379 @@ const SOFT = /* glsl */ `
 #endif
 `;
 
+// The daylight a room throws back (the inside's soft light from above and below), by the room a point stands in
+// (`inside.bounceTimesByArea`): laid before three.js hands that light to the surface. What the surroundings mirror
+// is not moved by it.
+const roomPars = (count: number) => (count > 0 ? `#define LOOK_ROOMS ${count}\nuniform vec3 uSfRoomAt[LOOK_ROOMS];\nuniform vec3 uSfRoomHalf[LOOK_ROOMS];\nuniform vec2 uSfRoomTimes[LOOK_ROOMS];\n` : '');
+// A room's wet floor (`inside.wetFloorByArea`): one share for each room of roomPars, 0 where the room has no row.
+const roomWetPars = (count: number) => (count > 0 ? `uniform float uSfRoomWet[LOOK_ROOMS];\n` : '');
+const FLOOR_WET = /* glsl */ `
+  #if defined(LOOK_ROOMS) && !defined(LOOK_OWN_SPACE)
+  {
+    // A room's floor stands wet by the room's own share (inside.wetFloorByArea): a face that looks up, inside the room's box, eased out beyond it as the room's light is (floorWetAt below is the same line).
+    // A shape that moves (a hand, a tool, a creature) is no floor: its place here is its own space at rest, and it keeps the wet its own mask gives it.
+    float sfFloorWet = 0.0;
+    for (int i = 0; i < LOOK_ROOMS; i++) {
+      float sfOff = length(max(abs(sfP - uSfRoomAt[i]) - uSfRoomHalf[i], 0.0));
+      sfFloorWet = max(sfFloorWet, uSfRoomWet[i] * (1.0 - smoothstep(0.0, uSfRoomTimes[i].y, sfOff)));
+    }
+    sfWet = max(sfWet, sfFloorWet * smoothstep(0.5, 0.8, sfN.y));
+  }
+  #endif
+`;
+// Where the body takes those lines: the whole line goes where no room has a wet floor, so that such a look draws letter for letter as before.
+const FLOOR_WET_PLACE = '//@FLOOR_WET@\n';
+/** The lines of the shader that lay a room's wet floor, for the tests. */
+export const floorWetLines: string = FLOOR_WET;
+/** How wet a face stands by the rooms' wet floors alone, 0 to 1: the shader's own line, for the tests. `up` is the y of the face's normal in the world. */
+export function floorWetAt(place: Triple, up: number, rooms: readonly RoomSoft[]): number {
+  const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  let wet = 0;
+  for (const r of rooms) {
+    const off = Math.hypot(...([0, 1, 2] as const).map((i) => Math.max(Math.abs(place[i] - r.at[i]) - r.half[i], 0)));
+    wet = Math.max(wet, (r.wet01 ?? 0) * (1 - step(0, r.easeM, off)));
+  }
+  return wet * step(0.5, 0.8, up);
+}
+const ROOM = /* glsl */ `
+#ifdef LOOK_ROOMS
+{
+  float sfRoom = 1.0;
+  for (int i = 0; i < LOOK_ROOMS; i++) {
+    float sfOff = length(max(abs(vLookWorld - uSfRoomAt[i]) - uSfRoomHalf[i], 0.0));
+    sfRoom *= mix(uSfRoomTimes[i].x, 1.0, smoothstep(0.0, uSfRoomTimes[i].y, sfOff));
+  }
+  #if defined( RE_IndirectDiffuse )
+    irradiance *= sfRoom;
+  #endif
+}
+#endif
+`;
+/** The lines of the shader that lay a room's own share of its thrown-back daylight, for the tests. */
+export const roomLines: string = ROOM;
+
+// The colour of a room's thrown-back daylight (`inside.bounceTintByArea`): one colour for each room of roomPars,
+// white where the room has no row. Its lines, its numbers and its word in the program's key are laid only where a
+// room has a row, so that a look without one draws letter for letter as before.
+const roomTintPars = (count: number) => (count > 0 ? `#define LOOK_ROOM_TINT\nuniform vec3 uSfRoomTint[LOOK_ROOMS];\n` : '');
+const ROOM_TINT = /* glsl */ `
+#if defined(LOOK_ROOMS) && defined(LOOK_ROOM_TINT)
+{
+  // The soft light from all round takes the room's own colour inside the room's box, eased out beyond it as the room's times are (roomTintAt below is the same line).
+  vec3 sfRoomTint = vec3(1.0);
+  for (int i = 0; i < LOOK_ROOMS; i++) {
+    float sfOff = length(max(abs(vLookWorld - uSfRoomAt[i]) - uSfRoomHalf[i], 0.0));
+    sfRoomTint *= mix(uSfRoomTint[i], vec3(1.0), smoothstep(0.0, uSfRoomTimes[i].y, sfOff));
+  }
+  #if defined( RE_IndirectDiffuse )
+    irradiance *= sfRoomTint;
+  #endif
+}
+#endif
+`;
+/** The lines of the shader that lay the colour of a room's thrown-back daylight, for the tests. */
+export const roomTintLines: string = ROOM_TINT;
+/** The colour the rooms' thrown-back daylight is taken times at the point `p` of the world: the shader's own line, for the tests. */
+export function roomTintAt(rooms: readonly RoomSoft[], p: Triple): Triple {
+  const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const out: [number, number, number] = [1, 1, 1];
+  for (const r of rooms) {
+    const off = Math.hypot(...([0, 1, 2] as const).map((i) => Math.max(Math.abs(p[i] - r.at[i]) - r.half[i], 0)));
+    const t = step(0, r.easeM, off);
+    for (const i of [0, 1, 2] as const) out[i] *= (r.tint ? r.tint[i] : 1) * (1 - t) + t;
+  }
+  return out;
+}
+
+// The sun's light come round to one thing from the side (`surround.sideLightByPlace`): one more light of the sun's
+// kind on what stands in the place's box and wears the row's surface, eased out to none beyond it, handed to the surface as three.js hands it
+// the sun. It casts no shadow of its own; where the group of the sun is not drawn it is out. Beside a light stands
+// shade: in the same box, over the same ease, the soft light from all round is taken to the row's share (as SOFT
+// takes it), whatever group is drawn.
+const sidePars = (count: number) => (count > 0 ? `#define LOOK_SIDE_PLACES ${count}\nuniform vec3 uSfSideAt[LOOK_SIDE_PLACES];\nuniform vec4 uSfSideHalf[LOOK_SIDE_PLACES];\nuniform vec3 uSfSideTo[LOOK_SIDE_PLACES];\nuniform vec3 uSfSideLight[LOOK_SIDE_PLACES];\nuniform float uSfSideShade[LOOK_SIDE_PLACES];\nuniform float uSfSideOn;\n` : '');
+const SIDE = /* glsl */ `
+#if defined( LOOK_SIDE_PLACES ) && defined( RE_Direct )
+{
+  for (int i = 0; i < LOOK_SIDE_PLACES; i++) {
+    float sfOff = length(max(abs(vLookWorld - uSfSideAt[i]) - uSfSideHalf[i].xyz, 0.0));
+    float sfHere = 1.0 - smoothstep(0.0, uSfSideHalf[i].w, sfOff);
+    float sfShade = mix(1.0, uSfSideShade[i], sfHere);
+    #if defined( RE_IndirectDiffuse )
+      irradiance *= sfShade;
+      iblIrradiance *= sfShade;
+    #endif
+    #if defined( RE_IndirectSpecular )
+      radiance *= sfShade;
+    #endif
+    float sfIn = sfHere * uSfSideOn;
+    if (sfIn > 0.0) {
+      IncidentLight sfSide;
+      sfSide.color = uSfSideLight[i] * sfIn;
+      sfSide.direction = normalize((viewMatrix * vec4(uSfSideTo[i], 0.0)).xyz);
+      sfSide.visible = true;
+      RE_Direct( sfSide, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+    }
+  }
+}
+#endif
+`;
+/** The lines of the shader that lay a place's side light, for the tests. */
+export const sideLines: string = SIDE;
+
+// The light a room's water throws up (`water.roomThrow01`, `roomThrowM`, `roomThrowEveryM`): where a shaft of
+// daylight falls on water under a roof, the lit pool gives a share of that light back upward, and the water's small
+// swells bend it: it lies on the roof and on the walls over the water as a net of bright lines that drifts. One more
+// light on what stands over the water's top, come from the pool's own place, weaker with the square of the way from
+// it; it casts no shadow of its own. Nothing glows here by itself: where no shaft's light lands on water, or the
+// shaft's group is not drawn, the pool's light is nothing and so is this. The look hands the pools in by sample.
+/** How many lit pools throw their light up at once. */
+export const THROWN_POOLS = 2;
+/** The least of the net of lines, and what its lines add: together their mean over a wall is about 1. */
+const RIPPLE_FLOOR = 0.15;
+const RIPPLE_LINES = 4.35;
+/** How thin the net's lines are: the power their rise is raised to. */
+const RIPPLE_THIN = 8;
+/** The uniforms of the thrown light, shared by every surface: each pool's middle at the water's top with its reach squared, its light, the net's numbers, and 1 where the world is drawn turned over at the water. */
+export interface Thrown {
+  uSfThrowAt: { value: THREE.Vector4[] };
+  uSfThrowLight: { value: THREE.Vector3[] };
+  /** 2 pi over the length of one mesh of the net, and the net's turn at this sample. */
+  uSfThrowWave: { value: THREE.Vector2 };
+  uSfThrowTurned: { value: number };
+}
+/** The thrown light's uniforms with no pool in them: nothing is thrown until the look hands pools in. */
+export function thrownUniforms(): Thrown {
+  return {
+    uSfThrowAt: { value: Array.from({ length: THROWN_POOLS }, () => new THREE.Vector4(0, 0, 0, 1)) },
+    uSfThrowLight: { value: Array.from({ length: THROWN_POOLS }, () => new THREE.Vector3(0, 0, 0)) },
+    uSfThrowWave: { value: new THREE.Vector2(1, 0) },
+    uSfThrowTurned: { value: 0 },
+  };
+}
+/**
+ * Sets the thrown light for a sample: the lit pools (their middle at the water's top and the light each throws up; at
+ * most THROWN_POOLS, the others are put out), the reach in metres, the length of one mesh of the net and its turn.
+ */
+export function setThrown(thrown: Thrown, pools: readonly { at: Triple; light: Triple }[], reachM: number, everyM: number, turns: number): void {
+  for (let i = 0; i < THROWN_POOLS; i += 1) {
+    const pool = i < pools.length ? pools[i] : null;
+    thrown.uSfThrowAt.value[i].set(pool ? pool.at[0] : 0, pool ? pool.at[1] : 0, pool ? pool.at[2] : 0, reachM * reachM);
+    thrown.uSfThrowLight.value[i].set(pool ? pool.light[0] : 0, pool ? pool.light[1] : 0, pool ? pool.light[2] : 0);
+  }
+  thrown.uSfThrowWave.value.set((2 * Math.PI) / everyM, 2 * Math.PI * (turns - Math.floor(turns)));
+}
+/** One sheet of the net of bright lines at the point (u, v) of a face, both in turns of the net's own mesh, at the turn `t`: 0 between the lines, 1 on them: the shader's own lines (sfNet). */
+export function thrownNetAt(u: number, v: number, t: number): number {
+  const x1 = u + 0.9 * Math.sin(0.83 * v + t);
+  const y1 = v + 0.9 * Math.sin(0.91 * u - 0.8 * t);
+  const x2 = x1 + 0.45 * Math.sin(2.1 * y1 - 1.3 * t);
+  const y2 = y1 + 0.45 * Math.sin(1.9 * x1 + 1.1 * t);
+  return Math.pow(1 - 0.5 * Math.abs(Math.sin(x2) + Math.sin(y2)), RIPPLE_THIN);
+}
+/** The ripples of light at the point (u, v) of a face: two sheets of the net, the second turned, wider and running the other way, so that no row of meshes stands; its mean over a wall is about 1. */
+export function thrownRippleAt(u: number, v: number, t: number): number {
+  return RIPPLE_FLOOR + RIPPLE_LINES * (0.6 * thrownNetAt(u, v, t) + 0.4 * thrownNetAt(0.51 * u + 0.37 * v, 0.51 * v - 0.37 * u, -t));
+}
+/**
+ * How much of a pool's thrown light reaches the point `p` before the ripples and the face's own turn: none at the
+ * water's top or under it; else the reach squared over the reach squared and the way squared, times the fourth
+ * power of the way's rise over its length: the water throws its light up, so the roof over the pool takes it whole
+ * and a wall beside the pool next to none.
+ */
+export function thrownShareAt(p: Triple, pool: Triple, reachM: number): number {
+  if (p[1] <= pool[1]) return 0;
+  const rise = p[1] - pool[1];
+  const far2 = (p[0] - pool[0]) ** 2 + rise ** 2 + (p[2] - pool[2]) ** 2;
+  const up2 = rise * rise / far2;
+  return (reachM * reachM / (reachM * reachM + far2)) * up2 * up2;
+}
+const thrownPars = (on: boolean) => (on ? `#define LOOK_THROWN ${THROWN_POOLS}\nuniform vec4 uSfThrowAt[LOOK_THROWN];\nuniform vec3 uSfThrowLight[LOOK_THROWN];\nuniform vec2 uSfThrowWave;\nuniform float uSfThrowTurned;\nfloat sfNet(vec2 q, float t) {\n  vec2 a = q + 0.9 * sin(vec2(0.83 * q.y + t, 0.91 * q.x - 0.8 * t));\n  vec2 b = a + 0.45 * sin(vec2(2.1 * a.y - 1.3 * t, 1.9 * a.x + 1.1 * t));\n  return pow(1.0 - 0.5 * abs(sin(b.x) + sin(b.y)), ${RIPPLE_THIN.toFixed(1)});\n}\nfloat sfRipple(vec2 q, float t) {\n  return ${RIPPLE_FLOOR.toFixed(2)} + ${RIPPLE_LINES.toFixed(2)} * (0.6 * sfNet(q, t) + 0.4 * sfNet(vec2(0.51 * q.x + 0.37 * q.y, 0.51 * q.y - 0.37 * q.x), -t));\n}\n` : '');
+const THROWN = /* glsl */ `
+#if defined( LOOK_THROWN ) && defined( RE_Direct )
+{
+  for (int i = 0; i < LOOK_THROWN; i++) {
+    if (uSfThrowLight[i].r + uSfThrowLight[i].g + uSfThrowLight[i].b > 0.0) {
+      // Where the world is drawn turned over at the water (the room's mirror) the point's own place lies as far over the water as it is drawn under it.
+      vec3 sfAt = vLookWorld;
+      if (uSfThrowTurned > 0.5) sfAt.y = 2.0 * uSfThrowAt[i].y - sfAt.y;
+      vec3 sfTo = uSfThrowAt[i].xyz - sfAt;
+      if (sfTo.y < 0.0) {
+        vec3 sfFace = abs(inverseTransformDirection(geometryNormal, viewMatrix));
+        sfFace = sfFace * sfFace * sfFace * sfFace;
+        sfFace /= sfFace.x + sfFace.y + sfFace.z;
+        vec3 sfQ = sfAt * uSfThrowWave.x;
+        float sfRip = sfFace.x * sfRipple(sfQ.zy, uSfThrowWave.y) + sfFace.y * sfRipple(sfQ.xz, uSfThrowWave.y) + sfFace.z * sfRipple(sfQ.xy, uSfThrowWave.y);
+        IncidentLight sfThrown;
+        float sfFar2 = dot(sfTo, sfTo);
+        float sfUp2 = sfTo.y * sfTo.y / sfFar2;
+        sfThrown.color = uSfThrowLight[i] * (sfRip * uSfThrowAt[i].w / (uSfThrowAt[i].w + sfFar2) * sfUp2 * sfUp2);
+        if (uSfThrowTurned > 0.5) sfTo.y = -sfTo.y;
+        sfThrown.direction = normalize((viewMatrix * vec4(sfTo, 0.0)).xyz);
+        sfThrown.visible = true;
+        RE_Direct( sfThrown, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+      }
+    }
+  }
+}
+#endif
+`;
+/** The lines of the shader that lay the light a room's water throws up, and the net's own functions, for the tests. */
+export const thrownLines: string = THROWN;
+export const thrownParsLines: string = thrownPars(true);
+
+// The glow a wet stone mirrors. A shaft's light stands in a room's mist as a glow (./air.ts lays it over the
+// finished picture as the sample's last pass), so no light of the drawer's carries it and a wet floor under it
+// mirrored nothing of it. The surfaces work that mirror out themselves: each beam of the room the eye stands in
+// is handed in by sample as a cone of lit mist round its own middle line, and a wet point looks along its own
+// mirrored line of sight for where that line passes the cone nearest.
+/** How many beams a wet surface mirrors the glow of at once. */
+export const GLOW_BEAMS = 2;
+/** What still water sends back of a light that meets it square on: the mirror's share at a square look (water's own number, no number of the look). */
+const WATER_SQUARE = 0.02;
+/** A beam as a wet surface mirrors it: where its light starts, its way, how much wider its half width grows a metre of the way, where along the way its lit mist begins and ends, and what a metre of sight through it sends on at a mist of 1 a metre. */
+export interface GlowBeam { from: Triple; along: Triple; widenPerM: number; startM: number; endM: number; light: Triple }
+/** The room's mist as the mirror reads it: the thin mist and the low mist a metre, the low mist's height, and the floor. */
+export type GlowMist = readonly [number, number, number, number];
+/** The uniforms of the mirrored glow, shared by every surface. */
+export interface Glow {
+  /** Where each beam's light starts, and how much its half width grows a metre of its way. */
+  uSfGlowFrom: { value: THREE.Vector4[] };
+  /** Each beam's way, and where along it the lit mist begins. */
+  uSfGlowAlong: { value: THREE.Vector4[] };
+  /** What a metre of sight through each beam sends on, and where along its way the lit mist ends. */
+  uSfGlowLight: { value: THREE.Vector4[] };
+  uSfGlowMist: { value: THREE.Vector4 };
+  /** The share of the glow a wet surface mirrors (`inside.wetGlow01`). */
+  uSfGlow: { value: number };
+}
+/** The mirrored glow's uniforms with no beam in them: nothing is mirrored until the look hands beams in. */
+export function glowUniforms(): Glow {
+  return {
+    uSfGlowFrom: { value: Array.from({ length: GLOW_BEAMS }, () => new THREE.Vector4(0, 0, 0, 0)) },
+    uSfGlowAlong: { value: Array.from({ length: GLOW_BEAMS }, () => new THREE.Vector4(0, -1, 0, 0)) },
+    uSfGlowLight: { value: Array.from({ length: GLOW_BEAMS }, () => new THREE.Vector4(0, 0, 0, 0)) },
+    uSfGlowMist: { value: new THREE.Vector4(0, 0, 1, 0) },
+    uSfGlow: { value: 0 },
+  };
+}
+/** Sets the mirrored glow for a sample: the beams of the room the eye stands in (at most GLOW_BEAMS, the others are put out), the room's mist, and the look file's share. */
+export function setGlow(glow: Glow, beams: readonly GlowBeam[], mist: GlowMist, share01: number): void {
+  for (let i = 0; i < GLOW_BEAMS; i += 1) {
+    const beam = i < beams.length ? beams[i] : null;
+    glow.uSfGlowFrom.value[i].set(beam ? beam.from[0] : 0, beam ? beam.from[1] : 0, beam ? beam.from[2] : 0, beam ? beam.widenPerM : 0);
+    glow.uSfGlowAlong.value[i].set(beam ? beam.along[0] : 0, beam ? beam.along[1] : -1, beam ? beam.along[2] : 0, beam ? beam.startM : 0);
+    glow.uSfGlowLight.value[i].set(beam ? beam.light[0] : 0, beam ? beam.light[1] : 0, beam ? beam.light[2] : 0, beam ? beam.endM : 0);
+  }
+  glow.uSfGlowMist.value.set(mist[0], mist[1], mist[2], mist[3]);
+  glow.uSfGlow.value = beams.length > 0 ? share01 : 0;
+}
+/** How far water stands on a wet face where the made field is `field01`: whole in a patch, `damp01` between the patches, a soft edge between (the shader's own line). */
+export function wetStandAt(field01: number, damp01: number): number {
+  const t = Math.min(1, Math.max(0, (field01 - 0.42) / (0.58 - 0.42)));
+  return damp01 + (1 - damp01) * t * t * (3 - 2 * t);
+}
+/** The mirror's share of what meets a wet face, by the cosine between the face's normal and the way to the eye: water's own share at a square look, the whole at a look along the face. */
+export function wetMirrorAt(cosine: number): number {
+  return WATER_SQUARE + (1 - WATER_SQUARE) * (1 - Math.min(1, Math.max(0, cosine))) ** 5;
+}
+/**
+ * What a wet point at `p` (its normal `normal`, the unit way to the eye `toEye`, its roughness) mirrors of one
+ * beam's glow, before the mirror's share, the wet's own gloss and the look file's share: the shader's own lines.
+ * The mirrored line of sight is followed to where it passes nearest the beam's middle line, between where the
+ * lit mist begins and ends; there the beam is as wide as its way has made it, the mirror as blurred as the
+ * roughness spreads it over the way, and the glow is the mist's light a metre times the way through the beam.
+ */
+export function glowAt(p: Triple, normal: Triple, toEye: Triple, roughness01: number, beam: GlowBeam, mist: GlowMist): Triple {
+  const d3 = (a: Triple, b: Triple): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const nv = d3(normal, toEye);
+  const r: Triple = [2 * nv * normal[0] - toEye[0], 2 * nv * normal[1] - toEye[1], 2 * nv * normal[2] - toEye[2]];
+  const w: Triple = [p[0] - beam.from[0], p[1] - beam.from[1], p[2] - beam.from[2]];
+  const b = d3(r, beam.along);
+  const den = Math.max(1 - b * b, 0.0001);
+  const d = d3(r, w);
+  const t = Math.min(beam.endM, Math.max(beam.startM, (d3(beam.along, w) - b * d) / den));
+  const s = b * t - d;
+  if (!(s > 0)) return [0, 0, 0];
+  const c: Triple = [w[0] + r[0] * s - beam.along[0] * t, w[1] + r[1] * s - beam.along[1] * t, w[2] + r[2] * s - beam.along[2] * t];
+  const wide = beam.widenPerM * t;
+  const blur = roughness01 * roughness01 * s;
+  const w2 = Math.max(wide * wide + blur * blur, 0.000001);
+  const dens = mist[0] + mist[1] * Math.exp(-Math.max(beam.from[1] + beam.along[1] * t - mist[3], 0) / mist[2]);
+  const chord = Math.min(2 * wide / Math.sqrt(den), beam.endM - beam.startM);
+  const k = dens * chord * wide * wide / w2 * Math.exp(-d3(c, c) / w2);
+  return [beam.light[0] * k, beam.light[1] * k, beam.light[2] * k];
+}
+const glowPars = (on: boolean) => (on ? `#define LOOK_GLOW ${GLOW_BEAMS}\nuniform vec4 uSfGlowFrom[LOOK_GLOW];\nuniform vec4 uSfGlowAlong[LOOK_GLOW];\nuniform vec4 uSfGlowLight[LOOK_GLOW];\nuniform vec4 uSfGlowMist;\nuniform float uSfGlow;\nuniform vec2 uSfGlowPatch;\n` : '');
+const GLOW = /* glsl */ `
+#if defined( LOOK_GLOW )
+{
+  float sfGOn = uSfGlow * sfWetGloss * sfWetStand;
+  #if defined( LOOK_THROWN )
+    // The room's mirror in its water is drawn turned over: the glow is left out of it.
+    if (uSfThrowTurned > 0.5) sfGOn = 0.0;
+  #endif
+  if (sfGOn > 0.0) {
+    vec3 sfGN = inverseTransformDirection(geometryNormal, viewMatrix);
+    vec3 sfGV = inverseTransformDirection(geometryViewDir, viewMatrix);
+    vec3 sfGR = reflect(-sfGV, sfGN);
+    float sfGMirror = ${WATER_SQUARE} + ${1 - WATER_SQUARE} * pow(1.0 - clamp(dot(sfGN, sfGV), 0.0, 1.0), 5.0);
+    float sfGSpread = material.roughness * material.roughness;
+    vec3 sfGSum = vec3(0.0);
+    for (int i = 0; i < LOOK_GLOW; i++) {
+      if (uSfGlowLight[i].r + uSfGlowLight[i].g + uSfGlowLight[i].b > 0.0) {
+        vec3 sfGA = uSfGlowAlong[i].xyz;
+        vec3 sfGW = vLookWorld - uSfGlowFrom[i].xyz;
+        float sfGB = dot(sfGR, sfGA);
+        float sfGDen = max(1.0 - sfGB * sfGB, 0.0001);
+        float sfGD = dot(sfGR, sfGW);
+        float sfGT = clamp((dot(sfGA, sfGW) - sfGB * sfGD) / sfGDen, uSfGlowAlong[i].w, uSfGlowLight[i].w);
+        float sfGS = sfGB * sfGT - sfGD;
+        if (sfGS > 0.0) {
+          vec3 sfGC = sfGW + sfGR * sfGS - sfGA * sfGT;
+          float sfGWide = uSfGlowFrom[i].w * sfGT;
+          float sfGBlur = sfGSpread * sfGS;
+          float sfGW2 = max(sfGWide * sfGWide + sfGBlur * sfGBlur, 0.000001);
+          float sfGDens = uSfGlowMist.x + uSfGlowMist.y * exp(-max(uSfGlowFrom[i].y + sfGA.y * sfGT - uSfGlowMist.w, 0.0) / uSfGlowMist.z);
+          float sfGChord = min(2.0 * sfGWide / sqrt(sfGDen), uSfGlowLight[i].w - uSfGlowAlong[i].w);
+          sfGSum += uSfGlowLight[i].rgb * (sfGDens * sfGChord * sfGWide * sfGWide / sfGW2 * exp(-dot(sfGC, sfGC) / sfGW2));
+        }
+      }
+    }
+    reflectedLight.indirectSpecular += sfGSum * (sfGMirror * sfGOn);
+  }
+}
+#endif
+`;
+/** The lines of the shader that lay the mirrored glow, for the tests. */
+export const glowLines: string = GLOW;
+export const glowParsLines: string = glowPars(true);
+
+// What a wet surface mirrors of the sun (`surfaces.wetSunMirror01`): three.js adds up what every light that falls
+// straight on a surface is mirrored by; here the part the sun (the lights of one direction) adds is kept apart and,
+// where the surface is wet and glossy, taken at that share. The lines are laid only where the share is not 1: at 1
+// the shader is the one that stood before the key.
+export const SUN_MIRROR_FROM = '#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )';
+export const SUN_MIRROR_TO = '#if ( NUM_RECT_AREA_LIGHTS > 0 ) && defined( RE_Direct_RectArea )';
+/** The chunk of three.js that adds the lights up, with the sun's mirrored part taken at the wet share; a loud failure where the chunk has not the two lines it is cut at. */
+export function sunMirrorChunk(chunk: string = THREE.ShaderChunk.lights_fragment_begin): string {
+  if (chunk.split(SUN_MIRROR_FROM).length !== 2 || chunk.split(SUN_MIRROR_TO).length !== 2 || chunk.indexOf(SUN_MIRROR_FROM) > chunk.indexOf(SUN_MIRROR_TO)) {
+    throw new Error('The chunk `lights_fragment_begin` of three.js has not the two lines between which the sun is added: `surfaces.wetSunMirror01` of the look file cannot be laid.');
+  }
+  return chunk
+    .replace(SUN_MIRROR_FROM, `vec3 sfMirroredBeforeSun = reflectedLight.directSpecular;\n${SUN_MIRROR_FROM}`)
+    .replace(SUN_MIRROR_TO, `reflectedLight.directSpecular = sfMirroredBeforeSun + (reflectedLight.directSpecular - sfMirroredBeforeSun) * mix(1.0, uSfWetSun, sfWetGloss);\n${SUN_MIRROR_TO}`);
+}
+/** What a surface mirrors of the sun, as a share of what it mirrored before: 1 where it is dry, `share01` where it is wet and glossy all through (the shader's own line). */
+export function wetSunMirror(wetGloss01: number, share01: number): number {
+  return 1 + (share01 - 1) * wetGloss01;
+}
+
 /**
  * Where the grain of a surface runs: along an attribute of the mesh in the world's space (`aLookGrain`), along the
- * maker's own direction a point in the mesh's space (`along`, the attribute ALONG_ATTRIBUTE), along its tangents, or up.
+ * maker's own direction a point in the mesh's space (`along`, the attribute ALONG_ATTRIBUTE), along its tangents, or up;
+ * or, for running water, by the maker's own two flow coordinates of each point (`flow`, the attribute FLOW_ATTRIBUTE).
  */
-export type GrainFrom = 'attribute' | 'along' | 'tangent' | 'up';
+export type GrainFrom = 'attribute' | 'along' | 'tangent' | 'up' | 'flow';
 
 const SURFACE_PARS = /* glsl */ `
 varying vec3 vLookWorld;
@@ -113,6 +593,9 @@ varying vec3 vLookWorld;
   varying vec3 vLookOwn;
 #endif
 varying vec3 vLookGrain;
+#ifdef LOOK_FLOW
+  varying vec2 vLookFlow;
+#endif
 uniform float uLookWaterY;
 uniform float uLookSee;
 uniform float uLookOn;
@@ -131,10 +614,17 @@ uniform vec4 uSfMossWhere;
 uniform vec3 uSfMossEdge;
 uniform vec4 uSfWet;
 uniform vec4 uSfTone;
+uniform vec4 uSfCourse;
+uniform vec4 uSfWear;
+uniform vec2 uSfStain;
+uniform vec3 uSfPit;
+uniform vec3 uSfRun;
 uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
 uniform float uSfWetOwn;
+uniform float uSfWetSun;
 uniform float uSfSeeBend;
+uniform vec3 uSfSeeHue;
 uniform float uSfFace;
 uniform vec3 uSfSecondTint;
 #ifdef LOOK_TINT
@@ -150,6 +640,9 @@ uniform vec3 uSfSecondTint;
 uniform vec4 uSfRim;
 uniform float uSfLampThrough;
 uniform vec2 uSfCoat;
+uniform float uSfCoatMirror;
+uniform vec3 uSfHollow;
+uniform float uSfRimCone;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
   p *= 17.0;
@@ -187,6 +680,14 @@ vec3 sfBump(vec3 surfPos, vec3 surfNorm, vec2 dHdxy) {
 
 // After the normal of the fragment is known: the colour, the roughness and the small relief of the surface.
 const SURFACE_BODY = /* glsl */ `
+// How far the surface is wet and glossy here, 0 to 1: 0 where the surface is not drawn.
+float sfWetGloss = 0.0;
+// How open the skin is here, 1 open, 0 deep in a hollow (the blue of the model's own mask): 1 where the surface is not drawn.
+float sfOpen = 1.0;
+#if defined( LOOK_GLOW )
+// How far water stands on the wet face here, as the mirror of the glow takes it: whole in a patch, the damp share between.
+float sfWetStand = 1.0;
+#endif
 if (uSfOn > 0.5 && uLookPlain < 0.5) {
   // The place in the world itself: in the water's mirror the world is drawn turned over, and the grain must not turn with it.
   vec3 sfP = vLookWorld;
@@ -213,6 +714,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   #else
     vec3 sfMask = vec3(0.0, 0.0, 1.0);
   #endif
+  // The place the courses of a wall are laid by: the world's own, before the surface's seed slides the grain.
+  vec3 sfC = sfP;
   sfP += uSfSeed;
   vec3 sfG = normalize(vLookGrain);
   float sfAlong = dot(sfP, sfG);
@@ -232,9 +735,57 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     float f = fract(s);
     sfSeam = 1.0 - smoothstep(0.0, uSfTone.z, min(f, 1.0 - f));
   }
-  vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
-  // Where a pixel is wider than the grain, the grain goes to its mean: no single bright or dark pixels far off.
+  // How wide a pixel is on the surface, in metres.
   float sfWide = length(fwidth(vLookWorld));
+  // The courses of a wall of blocks (surfaces.coursesByName; courseJointAt is the same in numbers): beds at even heights
+  // of the world, and upright joints at even places along the world's x and z, each course slid by a share of its own.
+  // The joints are laid by the place alone. The normal only says which joints a face can show (a face turned to x shows
+  // those across z; a face that looks up or down shows none), so over carved stone, where the normal turns from pixel
+  // to pixel, a joint may fade but never moves: no swirl (the plank's seam above is laid across the normal and swirled there).
+  float sfJoint = 0.0;
+  float sfWorn = 0.0;
+  float sfStained = 0.0;
+  if (uSfCourse.x > 0.0) {
+    float sfCy = sfC.y / uSfCourse.x;
+    float sfRow = floor(sfCy);
+    vec2 sfCu = sfC.zx / uSfCourse.y + sfHash(vec3(sfRow, 5.0, 2.0));
+    float sfBed = min(fract(sfCy), 1.0 - fract(sfCy)) * uSfCourse.x;
+    vec2 sfUp = min(fract(sfCu), 1.0 - fract(sfCu)) * uSfCourse.y;
+    vec2 sfTurned = smoothstep(0.55, 0.8, abs(sfN.xz));
+    float sfUpright = 1.0 - smoothstep(0.5, 0.8, abs(sfN.y));
+    vec2 sfUpJoint = (1.0 - smoothstep(0.0, uSfCourse.z, sfUp)) * sfTurned;
+    sfJoint = max(1.0 - smoothstep(0.0, uSfCourse.z, sfBed), max(sfUpJoint.x, sfUpJoint.y)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfCourse.z));
+    sfSeam = sfJoint;
+    sfPlank = sfHash(vec3(sfRow, abs(sfN.x) >= abs(sfN.z) ? floor(sfCu.x) : floor(sfCu.y), 7.0));
+    // The block's own face (courseWearAt is the same in numbers): worn round toward the joints it shows, and stained
+    // by what runs down the wall: streaks far longer down than across, laid by the world's place as the joints are.
+    float sfToJoint = min(sfBed, min(mix(uSfCourse.y, sfUp.x, sfTurned.x), mix(uSfCourse.y, sfUp.y, sfTurned.y)));
+    sfWorn = (1.0 - smoothstep(0.0, uSfWear.x, sfToJoint)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfWear.x));
+    sfStained = uSfWear.w * smoothstep(0.42, 0.58, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));
+  }
+  // Pits and pocks in a stone's face (surfaces.pitsByName; pitAt is the same in numbers): two noises of the world's
+  // place, the second finer, over an edge; they let go before a pixel is as wide as the finer noise's step (0.37 of
+  // the field), so that no speck flickers far off.
+  float sfPit = 0.0;
+  if (uSfPit.x > 0.0 || uSfPit.z > 0.0) {
+    sfPit = smoothstep(0.6, 0.72, 0.65 * sfNoise(sfC / uSfPit.y + 53.0) + 0.35 * sfNoise(sfC / (uSfPit.y * 0.37) + 19.0)) * (1.0 - sfJoint) * (1.0 - smoothstep(0.12, 0.6, sfWide / uSfPit.y));
+  }
+  // Moss runs down a wall where water seeps (surfaces.mossRunsByName; mossRunAt is the same in numbers): streaks far
+  // longer down than across, laid by the world's place as the stains are, on upright faces alone; they let go before
+  // a pixel is as wide as a run.
+  float sfRun = 0.0;
+  if (uSfRun.x > 0.0) {
+    sfRun = smoothstep(0.5, 0.62, sfFbm(vec3(sfC.x / uSfRun.y, sfC.y / uSfRun.z, sfC.z / uSfRun.y) + 67.0)) * (1.0 - smoothstep(0.5, 0.8, abs(sfN.y))) * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfRun.y));
+  }
+  vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
+  #ifdef LOOK_FLOW
+    // Running water: the grain's long way is the maker's own way down the fall (the flow's second number, metres from
+    // the lip along the fall's own arc), and its narrow way is the place on the ground plan of the world (x and z), so that a face
+    // of the water turned any way has a number that runs across it: the streaks run down the fall over every fold and
+    // side of it and never lie across it (see flowGrainPlace). The flow's first number (across the fall) is not asked:
+    // on a face turned to it, it is one number, and the grain there lay in bands across the fall.
+    sfGp = vec3(sfP.x / uSfGrain.y, vLookFlow.y / uSfGrain.x, sfP.z / uSfGrain.y);
+  #endif
   float sfFar = smoothstep(0.25, 1.5, sfWide / uSfGrain.y);
   float sfN1 = mix(sfFbm(sfGp), 0.5, sfFar);
   float sfFurrow = mix(smoothstep(0.0, uSfTone.x, abs(2.0 * sfFbm(sfGp * 0.5 + 3.7) - 1.0)) * (0.7 + 0.3 * sfN1), 0.7, sfFar);
@@ -270,10 +821,22 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     // The maker's tone, one number a point of the mesh (toneOf): onto the surface's own colour, before lichen, moss and wet.
     sfAlbedo *= vLookTone;
   #endif
+  #if defined(LOOK_FLOW) && defined(LOOK_TINT)
+    vec3 sfBare = sfAlbedo;
+  #endif
   #ifdef LOOK_TINT
     // The maker's tint, one number a point of the mesh (tintOf): 0 the surface's own colour, 1 that colour times the surface's second tint.
     sfAlbedo *= mix(vec3(1.0), uSfSecondTint, clamp(vLookTint, 0.0, 1.0));
   #endif
+  #if defined(LOOK_FLOW) && defined(LOOK_TINT)
+    // Running water: its foam rides the crests of the streaks, torn along the flow. In the furrows between them the
+    // water's own colour shows again, by the share the furrows have in the grain (tornTintShare).
+    sfAlbedo = mix(sfAlbedo, sfBare, clamp(vLookTint, 0.0, 1.0) * (1.0 - sfFurrow) * uSfGrain.z);
+  #endif
+  // A block of a wall is darker toward its worn edge and under its stains (surfaces.coursesByName); lichen and moss lie over both.
+  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);
+  // A pit is darker than the face it lies in: the light does not reach its floor.
+  sfAlbedo *= 1.0 - uSfPit.x * sfPit;
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
   // the share of the surface they cover, so that a stone keeps its pale tone far off.
@@ -288,17 +851,32 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   float sfLow = 1.0 - smoothstep(0.0, uSfMossWhere.z, sfOverWater);
   // Its edge is soft and broken by the fine grain, and the fine grain thins it, so the skin under it shows through (T-G).
   float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + uSfPatch.y * sfMask.r + uSfMore.y - 1.0 + uSfMossEdge.y * (sfFine - 0.5);
+  // Moss gathers in the joints of a wall of blocks (surfaces.coursesByName, jointMoss).
+  sfField += uSfCourse.w * sfJoint;
+  // And it runs down the wall in streaks (surfaces.mossRunsByName).
+  sfField += uSfRun.x * sfRun;
   float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + uSfMossEdge.x, sfField) * (1.0 - uSfMossEdge.z * (1.0 - sfFine)) * step(0.001, uSfMore.y + sfMask.r);
   sfAlbedo = mix(sfAlbedo, uSfMoss * (0.45 + 1.1 * sfFine * sfN1), sfMoss);
   sfRough = mix(sfRough, 1.0, sfMoss);
   sfH = mix(sfH, 0.6 + 0.4 * sfFine, sfMoss);
   // Wet: the dark band at the water line, and where the model's own mask (green) says so.
   float sfWet = clamp(1.0 - smoothstep(0.0, uSfWet.x, sfOverWater) + sfMask.g, 0.0, 1.0);
+//@FLOOR_WET@
   sfAlbedo *= (1.0 - uSfWet.y * sfWet) * mix(uSfWet.w, 1.0, sfMask.b);
+  sfOpen = clamp(sfMask.b, 0.0, 1.0);
   // The wet's gloss, as far as this surface takes it: a pitted stone stays matte under a run of water, a plank shines (wetRoughness below is the same line).
   sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss) * uSfWetOwn);
+  sfWetGloss = sfWet * (1.0 - sfMoss) * uSfWetOwn;
+  #if defined( LOOK_GLOW )
+    // Water stands in patches on a wet face and the stone between them is only damp (wetStandAt below is the same line).
+    sfWetStand = mix(uSfGlowPatch.y, 1.0, smoothstep(0.42, 0.58, sfFbm(sfP / uSfGlowPatch.x + 71.0)));
+  #endif
   // The small relief: the height, bent into the normal, and let go where a pixel is wider than the grain.
   float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.04, 0.3, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
+  // The block's edge falls away round toward the joint, by the row's depth.
+  sfHm -= uSfWear.y * sfWorn * sfWorn;
+  // A pit lies under the face by the row's depth.
+  sfHm -= uSfPit.z * sfPit;
   #if defined(USE_NORMALMAP) || defined(USE_BUMPMAP)
     // The maker's sheet has bent the normal already: the look's own made relief stays out, but for the moss that lies over it.
     sfHm *= sfMoss;
@@ -402,11 +980,106 @@ if (sfCoat > 0.0 && uSfCoat.x > 0.0) {
 }
 `;
 
+// The mirrored light under a coat: the drawer's standard surface mirrors a share of every light toward the eye, and at
+// a grazing eye that share grows toward the whole of the light whatever the surface's colour and however rough it is.
+// A skin does that; a coat of hair over it does not: the hairs break the mirror up. So where the coat stands, the
+// mirrored light the lights have laid, the direct and the soft alike, is multiplied by 1 - coat x (1 - mirror01):
+// `mirror01` is the row's number in `surfaces.coatMirrorByName`. Where the coat is short more is left, and where none
+// stands (a fang, an eye) all of it. It is laid after the sheen and after the rim, which is light the surface scatters
+// and so is left whole by these lines. coatMirror below is the same line.
+const COAT_MIRROR = /* glsl */ `
+if (sfCoat > 0.0 && uSfCoatMirror < 1.0) {
+  float sfMirror = 1.0 - sfCoat * (1.0 - uSfCoatMirror);
+  reflectedLight.directSpecular *= sfMirror;
+  reflectedLight.indirectSpecular *= sfMirror;
+}
+`;
+
+/** The lines of the shader that take the mirrored light away under a coat of hair, after the lights, the sheen and the rim. */
+export const coatMirrorLines: string = COAT_MIRROR;
+
 /** The lines of the shader that draw a coat of hair: the soft part before the lights, the sheen after them. */
 export const coatLines: { readonly soft: string; readonly sheen: string } = { soft: COAT_SOFT, sheen: COAT_SHEEN };
 
 /** The coat's two numbers for a surface: the look file's row for its name (`surfaces.coatByName`), and null where it has no row. */
 export const coatOf = (look: LookNumbers, name: string | null): { sheen: number; soft01: number } | null => (name !== null && Object.hasOwn(look.surfaces.coatByName, name) ? look.surfaces.coatByName[name] : null);
+
+/** What is left of a coated surface's mirrored light: the look file's row for its name (`surfaces.coatMirrorByName`), and null where it has no row. */
+export const coatMirrorOf = (look: LookNumbers, name: string | null): { mirror01: number } | null => (name !== null && Object.hasOwn(look.surfaces.coatMirrorByName, name) ? look.surfaces.coatMirrorByName[name] : null);
+
+/**
+ * What the mirrored light on a point is multiplied by under a coat of hair: the shader's own line in numbers. `coat`
+ * is how long the coat stands there (0 none, 1 its full length), `mirror01` the row's number.
+ */
+export function coatMirror(coat: number, mirror01: number): number {
+  return 1 - Math.min(Math.max(coat, 0), 1) * (1 - mirror01);
+}
+
+/** The pits in a stone's face for a surface: the look file's row for its name (`surfaces.pitsByName`), and null where it has no row. */
+export const pitsOf = (look: LookNumbers, name: string | null): { pit01: number; pitM: number; pitDeepM: number } | null => (name !== null && Object.hasOwn(look.surfaces.pitsByName, name) ? look.surfaces.pitsByName[name] : null);
+
+/**
+ * How far a place of a stone's face lies in a pit, 0 (the face) to 1 (a pit's middle): the shader's own lines in
+ * numbers, for a pixel far narrower than the pits' field and a place away from a joint. `pitM` is the size of that field.
+ */
+export function pitAt(place: readonly [number, number, number], pitM: number): number {
+  const wide = grainNoise(place[0] / pitM + 53, place[1] / pitM + 53, place[2] / pitM + 53);
+  const fine = grainNoise(place[0] / (pitM * 0.37) + 19, place[1] / (pitM * 0.37) + 19, place[2] / (pitM * 0.37) + 19);
+  const t = clamp01((0.65 * wide + 0.35 * fine - 0.6) / (0.72 - 0.6));
+  return t * t * (3 - 2 * t);
+}
+
+/** The moss that runs down a wall for a surface: the look file's row for its name (`surfaces.mossRunsByName`), and null where it has no row. */
+export const mossRunsOf = (look: LookNumbers, name: string | null): { run01: number; runAcrossM: number; runDownM: number } | null => (name !== null && Object.hasOwn(look.surfaces.mossRunsByName, name) ? look.surfaces.mossRunsByName[name] : null);
+
+/**
+ * How far a place of an upright wall lies in a run of moss, 0 (none) to 1 (a run's middle): the shader's own line in
+ * numbers, for a pixel far narrower than a run. `row` holds a run's width and its length down the wall.
+ */
+export function mossRunAt(place: readonly [number, number, number], row: { runAcrossM: number; runDownM: number }): number {
+  const field = grainFbm(place[0] / row.runAcrossM + 67, place[1] / row.runDownM + 67, place[2] / row.runAcrossM + 67);
+  const t = clamp01((field - 0.5) / (0.62 - 0.5));
+  return t * t * (3 - 2 * t);
+}
+
+/** The courses of a wall of blocks for a surface: the look file's row for its name (`surfaces.coursesByName`), and null where it has no row. */
+export const coursesOf = (look: LookNumbers, name: string | null): { courseM: number; blockM: number; jointM: number; jointMoss: number; wearM: number; wearDeepM: number; wearDark01: number; stain01: number; stainM: readonly [number, number] } | null => (name !== null && Object.hasOwn(look.surfaces.coursesByName, name) ? look.surfaces.coursesByName[name] : null);
+
+/**
+ * The joint between blocks at a place of a wall, 0 (the block's face) to 1 (the middle of a joint): the shader's own
+ * lines in numbers, for a pixel far narrower than a joint. `slide01` is the share of a block's length by which the
+ * place's course is slid (the shader takes it from its hash of the course's number). The place alone says where a
+ * joint lies; the normal only says which joints the face can show: beds and the upright joints across z on a face
+ * turned to x, those across x on a face turned to z, none on a face that looks up or down.
+ */
+export function courseJointAt(place: readonly [number, number, number], normal: readonly [number, number, number], row: { courseM: number; blockM: number; jointM: number }, slide01: number): number {
+  const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const fract = (x: number): number => x - Math.floor(x);
+  const near = (x: number): number => Math.min(fract(x), 1 - fract(x));
+  const bed = near(place[1] / row.courseM) * row.courseM;
+  const up = [near(place[2] / row.blockM + slide01) * row.blockM, near(place[0] / row.blockM + slide01) * row.blockM];
+  const turned = [step(0.55, 0.8, Math.abs(normal[0])), step(0.55, 0.8, Math.abs(normal[2]))];
+  const upright = 1 - step(0.5, 0.8, Math.abs(normal[1]));
+  const joint = (d: number): number => 1 - step(0, row.jointM, d);
+  return Math.max(joint(bed), joint(up[0]) * turned[0], joint(up[1]) * turned[1]) * upright;
+}
+
+/**
+ * How far a block's face is worn at a place of a wall, 0 (the face, a wear's reach or more from every joint it shows)
+ * to 1 (the middle of a joint): the shader's own lines in numbers, for a pixel far narrower than the wear. The edge is
+ * darker by `wearDark01` times this, and falls away by `wearDeepM` times its square.
+ */
+export function courseWearAt(place: readonly [number, number, number], normal: readonly [number, number, number], row: { courseM: number; blockM: number; wearM: number }, slide01: number): number {
+  const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const fract = (x: number): number => x - Math.floor(x);
+  const near = (x: number): number => Math.min(fract(x), 1 - fract(x));
+  const bed = near(place[1] / row.courseM) * row.courseM;
+  const up = [near(place[2] / row.blockM + slide01) * row.blockM, near(place[0] / row.blockM + slide01) * row.blockM];
+  const turned = [step(0.55, 0.8, Math.abs(normal[0])), step(0.55, 0.8, Math.abs(normal[2]))];
+  const upright = 1 - step(0.5, 0.8, Math.abs(normal[1]));
+  const toJoint = Math.min(bed, row.blockM + (up[0] - row.blockM) * turned[0], row.blockM + (up[1] - row.blockM) * turned[1]);
+  return (1 - step(0, row.wearM, toJoint)) * upright;
+}
 
 /**
  * By how much a coat multiplies the light on a point: `normalToEye` is the cosine between the surface's normal and
@@ -432,6 +1105,64 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0) {
   #endif
 }
 `;
+
+// The rim from an inside cone: under a roof no sun falls, and the light of an opening stands in the room as a cone. A
+// surface whose row has a share for it (`surfaces.rimConeByName`) catches that light on its edge where the cone's
+// light comes from behind the shape, as the rim above catches the sun's: the same narrowness, the same reach round
+// the shape, the surface's own colour. The cone's own fall and its own edge hold (the drawer's lines read them); a
+// cone throws no shadow in this build, so none is asked. rimShare below is the same line, with the way to the cone
+// for the way to the sun; rimConeGain is the number before it.
+// Deep in a hollow (an eye socket, a mouth, the gap under a root) no light glances off the face toward the eye and
+// little of the room's soft light finds its way in: the mask's blue darkens the colour (hollowDarken01, above), and
+// by these lines the mirrored light the lights have laid, the direct and the soft alike, keeps only `hollowMirror01`
+// of itself there, and the soft light on the colour `hollowSoft01`. An open face (blue 1, or no mask) keeps all of
+// both, and so does every face whose blue stands at `hollowDeep01` or over it: a face half in shade is no hollow (at the
+// gate the two shares, laid on every blue under 1, took the tiers away from the approved picture: MEASURED 7:46 PM MT,
+// Dec 6, 2026). Between 0 and that number the shares ease out. hollowKeep below is the same line.
+const HOLLOW = /* glsl */ `
+if (sfOpen < uSfHollow.z) {
+  float sfHollowOut = smoothstep(0.0, uSfHollow.z, sfOpen);
+  float sfHollowMirror = mix(uSfHollow.x, 1.0, sfHollowOut);
+  reflectedLight.directSpecular *= sfHollowMirror;
+  reflectedLight.indirectSpecular *= sfHollowMirror;
+  reflectedLight.indirectDiffuse *= mix(uSfHollow.y, 1.0, sfHollowOut);
+}
+`;
+/** The lines of the shader that shut the glance and the soft light out of a hollow. */
+export const hollowLines: string = HOLLOW;
+
+/**
+ * What a light on a point is multiplied by in a hollow: the shader's own line in numbers. `open` is the mask's blue
+ * there (1 open, 0 deep in a hollow), `keep01` the look file's share (`surfaces.hollowMirror01` for the mirrored
+ * light, `surfaces.hollowSoft01` for the soft light), `deep01` the blue from which the face is open
+ * (`surfaces.hollowDeep01`).
+ */
+export function hollowKeep(open: number, keep01: number, deep01: number): number {
+  const t = Math.min(Math.max(open / deep01, 0), 1);
+  return keep01 + (1 - keep01) * t * t * (3 - 2 * t);
+}
+
+const RIM_CONE = /* glsl */ `
+if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0 && uSfRimCone > 0.0) {
+  #if NUM_SPOT_LIGHTS > 0
+    IncidentLight sfRimCone;
+    float sfRimEdge = pow(1.0 - clamp(dot(geometryNormal, geometryViewDir), 0.0, 1.0), uSfRim.y);
+    for (int sfK = 0; sfK < NUM_SPOT_LIGHTS; sfK++) {
+      getSpotLightInfo(spotLights[sfK], geometryPosition, sfRimCone);
+      if (sfRimCone.visible) reflectedLight.directDiffuse += uSfRim.x * uSfRimCone * sfRimEdge * max(-dot(sfRimCone.direction, geometryViewDir), 0.0) * clamp((dot(geometryNormal, sfRimCone.direction) + uSfRim.w) / max(uSfRim.w, 0.0001), 0.0, 1.0) * sfRimCone.color * BRDF_Lambert(material.diffuseColor);
+    }
+  #endif
+}
+`;
+
+/** The lines of the shader that lay the rim from an inside cone, for the tests. */
+export const rimConeLines: string = RIM_CONE;
+
+/** The share of a surface's rim that an inside cone gives: the look file's row for its name (`surfaces.rimConeByName`), and null where it has no row. */
+export const rimConeOf = (look: LookNumbers, name: string | null): { cone01: number } | null => (name !== null && Object.hasOwn(look.surfaces.rimConeByName, name) ? look.surfaces.rimConeByName[name] : null);
+
+/** What a cone's light on a surface's edge is multiplied by before rimShare: the rim's gain for the surface (`rimGain` times its `rim01`) times the row's share. */
+export const rimConeGain = (rimGain: number, rim01: number, cone01: number): number => rimGain * rim01 * cone01;
 
 /**
  * The share of the sun's light a surface's edge catches when it is seen against the sun. `normalToEye` is the
@@ -473,13 +1204,37 @@ export function seenUnder(depthM: number, downSine: number, seeIntoM: number, be
   return Math.exp(-Math.max(depthM, 0) / (sightDownUnder(downSine, bend) * seeIntoM));
 }
 
+/** The hue the water lays on what is seen through it: the water's own dark colour over its largest share. */
+export function waterHue(deep: readonly number[]): [number, number, number] {
+  const most = Math.max(deep[0], deep[1], deep[2]);
+  if (!(most > 0)) return [1, 1, 1];
+  return [deep[0] / most, deep[1] / most, deep[2] / most];
+}
+
+/**
+ * The stain the water lays on a thing that stands `depthM` under the surface, seen from over it, red, green and
+ * blue: the water's hue (`waterHue`) once for each length of water the look file names (`water.seeIntoM`), over
+ * the two ways the light goes through the water: down to the thing (its depth) and up to the eye (the bent way,
+ * `sightDownUnder`). At the surface it is none; the water's largest share is never stained.
+ */
+export function stainUnder(depthM: number, downSine: number, seeIntoM: number, bend: number, hue: readonly number[]): [number, number, number] {
+  const deep = Math.max(depthM, 0);
+  const lengths = (deep + deep / sightDownUnder(downSine, bend)) / seeIntoM;
+  return [hue[0] ** lengths, hue[1] ** lengths, hue[2] ** lengths];
+}
+
 // What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the
 // way under the surface, and that way is the bent one (`sightDownUnder`), not the straight line from the eye.
+// And the water stains it (`stainUnder`): a pale plank a hand's depth under tea-brown water is a brown plank.
+// Where a room's water lays its own hue and loss on what stands under it, uLookSee is beyond every depth and
+// both lines leave the thing as it is.
 const SEE_INTO = /* glsl */ `
 if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWaterY) {
   vec3 lookV = normalize(cameraPosition - vLookWorld);
   float sfDown = clamp(lookV.y, 0.0, 1.0);
-  gl_FragColor.rgb *= exp(-(uLookWaterY - vLookWorld.y) / (sqrt(1.0 - (1.0 - sfDown * sfDown) * uSfSeeBend) * uLookSee));
+  float sfDeep = uLookWaterY - vLookWorld.y;
+  float sfWay = sfDeep / sqrt(1.0 - (1.0 - sfDown * sfDown) * uSfSeeBend);
+  gl_FragColor.rgb *= exp(-sfWay / uLookSee) * pow(uSfSeeHue, vec3((sfDeep + sfWay) / uLookSee));
 }
 `;
 
@@ -593,6 +1348,16 @@ export function tintOf(colour: Triple, secondTint: Triple, tint: number): Triple
   return [colour[0] * (1 + (secondTint[0] - 1) * share), colour[1] * (1 + (secondTint[1] - 1) * share), colour[2] * (1 + (secondTint[2] - 1) * share)];
 }
 
+/**
+ * How far running water shows its own colour again where the maker marks foam: the foam rides the crests of the
+ * streaks and is torn in the furrows between them. `furrow` is the grain's furrow at the place (0 in a furrow's
+ * line, 1 on a crest), `furrow01` the share the furrows have in the surface's grain: the share of the colour
+ * without the foam's tint that is mixed back over the tinted one. The shader's own line, in numbers.
+ */
+export function tornTintShare(tint: number, furrow: number, furrow01: number): number {
+  return Math.min(1, Math.max(0, tint)) * (1 - furrow) * furrow01;
+}
+
 /** The made grain's noise at a point: the same lines as the shader's sfHash, sfNoise and sfFbm. */
 function grainHash(x: number, y: number, z: number): number {
   const fract = (v: number): number => v - Math.floor(v);
@@ -685,9 +1450,31 @@ NO_SHEET.needsUpdate = true;
  */
 export const ALONG_ATTRIBUTE = '_along';
 
-/** Where the grain of a built mesh runs: along the maker's own direction where the file has one, else along its tangents, else up. */
-export function grainFrom(has: (attribute: string) => boolean): 'along' | 'tangent' | 'up' {
-  return has(ALONG_ATTRIBUTE) ? 'along' : has('tangent') ? 'tangent' : 'up';
+/**
+ * The attribute a maker of running water writes on each point of its body: two numbers in metres, the first across
+ * the fall and the second down the fall along its own arc, each running on without a break over one body (agreed
+ * with the far builder by mail, Dec 5, 2026, 7:17 and 7:38 PM MT). The loader hands a file's `_FLOW` over under
+ * this name.
+ */
+export const FLOW_ATTRIBUTE = '_flow';
+
+/**
+ * Where the grain of a built mesh runs: by the maker's flow coordinates where the file has them, else along the
+ * maker's own direction where the file has one, else along its tangents, else up.
+ */
+export function grainFrom(has: (attribute: string) => boolean): 'flow' | 'along' | 'tangent' | 'up' {
+  return has(FLOW_ATTRIBUTE) ? 'flow' : has(ALONG_ATTRIBUTE) ? 'along' : has('tangent') ? 'tangent' : 'up';
+}
+
+/**
+ * The place the made grain is read at for a point of running water (the shader's own line under LOOK_FLOW): the
+ * point's place on the ground plan of the world (its x and z, the seed added as for every surface) over the grain's width, and the
+ * flow's way down over the grain's length. Two points one under the other on the fall differ in the second number
+ * alone, so with a long grain and a narrow one the grain changes slowly down the fall and fast across it, on a face
+ * turned any way: streaks down the fall. The height of the place is not in it, nor the flow's first number.
+ */
+export function flowGrainPlace(place: readonly [number, number, number], flow: readonly [number, number], grainM: readonly [number, number]): [number, number, number] {
+  return [place[0] / grainM[1], flow[1] / grainM[0], place[2] / grainM[1]];
 }
 
 /**
@@ -760,17 +1547,28 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfMossEdge: { value: new THREE.Vector3(s.mossSoft, s.mossBreak, s.mossThin01) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
+    uSfCourse: { value: new THREE.Vector4(coursesOf(look, name)?.courseM ?? 0, coursesOf(look, name)?.blockM ?? 1, coursesOf(look, name)?.jointM ?? 1, coursesOf(look, name)?.jointMoss ?? 0) },
+    uSfWear: { value: new THREE.Vector4(coursesOf(look, name)?.wearM ?? 1, coursesOf(look, name)?.wearDeepM ?? 0, coursesOf(look, name)?.wearDark01 ?? 0, coursesOf(look, name)?.stain01 ?? 0) },
+    uSfStain: { value: new THREE.Vector2(...(coursesOf(look, name)?.stainM ?? [1, 1])) },
+    uSfPit: { value: new THREE.Vector3(pitsOf(look, name)?.pit01 ?? 0, pitsOf(look, name)?.pitM ?? 1, pitsOf(look, name)?.pitDeepM ?? 0) },
+    uSfRun: { value: new THREE.Vector3(mossRunsOf(look, name)?.run01 ?? 0, mossRunsOf(look, name)?.runAcrossM ?? 1, mossRunsOf(look, name)?.runDownM ?? 1) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
     uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
     uSfWetOwn: { value: n ? n.wetGloss01 : 1 },
+    uSfWetSun: { value: s.wetSunMirror01 },
     // The bend of the sight at the water's surface, for what stands under it (`sightBendOf`).
     uSfSeeBend: { value: sightBendOf(look.water.fresnelFloor01) },
+    // The water's hue, for the stain on what stands under the surface (`stainUnder`).
+    uSfSeeHue: { value: new THREE.Vector3(...waterHue(look.water.deepColour)) },
     // Read only under a height sheet of the maker's: the share of the colour its face takes (faceShareOf).
     uSfFace: { value: faceShareOf(n ? n.furrow01 : 0, s.furrowWidth01) },
     uSfSecondTint: { value: new THREE.Vector3(...(n ? n.secondTint : [1, 1, 1])) },
     uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
     uSfLampThrough: { value: lampThroughOf(look, name) },
     uSfCoat: { value: new THREE.Vector2(coatOf(look, name)?.sheen ?? 0, coatOf(look, name)?.soft01 ?? 0) },
+    uSfCoatMirror: { value: coatMirrorOf(look, name)?.mirror01 ?? 1 },
+    uSfHollow: { value: new THREE.Vector3(s.hollowMirror01, s.hollowSoft01, s.hollowDeep01) },
+    uSfRimCone: { value: rimConeOf(look, name)?.cone01 ?? 0 },
   };
   const soft = facts.soft ?? [];
   if (soft.length > 0) {
@@ -780,6 +1578,41 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       uSfSoftShare: { value: soft.map((p) => new THREE.Vector2(p.share01, p.reachM)) },
     });
   }
+  const rooms = facts.rooms ?? [];
+  if (rooms.length > 0) {
+    Object.assign(uniforms, {
+      uSfRoomAt: { value: rooms.map((r) => new THREE.Vector3(...r.at)) },
+      uSfRoomHalf: { value: rooms.map((r) => new THREE.Vector3(...r.half)) },
+      uSfRoomTimes: { value: rooms.map((r) => new THREE.Vector2(r.times, r.easeM)) },
+    });
+  }
+  // A room's wet floor (`inside.wetFloorByArea`): its lines, its numbers and its word in the program's key are laid only where a room has a row, so that a look without one draws letter for letter as before.
+  const wetFloor = rooms.some((r) => (r.wet01 ?? 0) > 0);
+  if (wetFloor) uniforms.uSfRoomWet = { value: rooms.map((r) => r.wet01 ?? 0) };
+  // The colour of a room's thrown-back daylight (`inside.bounceTintByArea`): laid only where a room has a row.
+  const roomTint = rooms.some((r) => r.tint !== undefined);
+  if (roomTint) uniforms.uSfRoomTint = { value: rooms.map((r) => new THREE.Vector3(...(r.tint ?? [1, 1, 1]))) };
+  // A place's side light falls on the one surface its row names, and on no other that stands in the box.
+  const side = (facts.side ?? []).filter((p) => p.surface === name);
+  if (side.length > 0) {
+    Object.assign(uniforms, {
+      uSfSideAt: { value: side.map((p) => new THREE.Vector3(...p.at)) },
+      uSfSideHalf: { value: side.map((p) => new THREE.Vector4(...p.half, p.reachM)) },
+      uSfSideTo: { value: side.map((p) => new THREE.Vector3(...p.toLight)) },
+      uSfSideLight: { value: side.map((p) => new THREE.Vector3(...p.light)) },
+      uSfSideShade: { value: side.map((p) => p.shade01) },
+      uSfSideOn: facts.sideOn ?? { value: 1 },
+    });
+  }
+  // The light a room's water throws up: the look's own shared uniforms, set by sample.
+  const thrown = facts.thrown ?? null;
+  if (thrown) Object.assign(uniforms, thrown);
+  // The glow of the room's shafts as a wet surface mirrors it: the look's own shared uniforms, set by sample.
+  const glow = facts.glow ?? null;
+  // Where water stands on a wet face, and what the damp stone between mirrors (`inside.wetGlowPatchM`, `inside.wetGlowDamp01`).
+  if (glow) Object.assign(uniforms, glow, { uSfGlowPatch: { value: new THREE.Vector2(look.inside.wetGlowPatchM, look.inside.wetGlowDamp01) } });
+  // The sun's mirrored part on a wet surface: its lines are laid only where the look file's share is not 1.
+  const wetSun = s.wetSunMirror01 !== 1;
   if (field) {
     // The second set of sheets: none until the table's are read and laid (./maps.ts, laySecond).
     const second: SecondSheets = { colour: { value: NO_SHEET }, normal: { value: NO_SHEET }, height: { value: NO_SHEET }, has: { value: new THREE.Vector3(0, 0, 0) } };
@@ -792,16 +1625,17 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     Object.assign(shader.uniforms, uniforms);
     const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'along' ? (ownSpace ? `vLookGrain = normalize(${ALONG_ATTRIBUTE});` : `vLookGrain = normalize(mat3(modelMatrix) * ${ALONG_ATTRIBUTE});`) : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grainLine}`);
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'flow' ? `\nattribute vec2 ${FLOW_ATTRIBUTE};\nvarying vec2 vLookFlow;` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grain === 'flow' ? `vLookFlow = ${FLOW_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${SURFACE_PARS}`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}\n${COAT_SOFT}`)
-      .replace('#include <lights_fragment_end>', `${soft.length > 0 ? SOFT : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${roomWetPars(wetFloor ? rooms.length : 0)}${roomTintPars(roomTint ? rooms.length : 0)}${sidePars(side.length)}${thrownPars(thrown !== null)}${glowPars(glow !== null)}${SURFACE_PARS}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY.replace(FLOOR_WET_PLACE, wetFloor ? FLOOR_WET : '')}\n${COAT_SOFT}`)
+      .replace('#include <lights_fragment_begin>', wetSun ? sunMirrorChunk() : '#include <lights_fragment_begin>')
+      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${thrown ? THROWN : ''}${glow ? GLOW : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}${roomTint ? ROOM_TINT : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}\n${COAT_MIRROR}\n${RIM_CONE}\n${HOLLOW}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}${rooms.length > 0 ? `-rooms${rooms.length}` : ''}${wetFloor ? '-wetfloor' : ''}${roomTint ? '-roomtint' : ''}${side.length > 0 ? `-side${side.length}` : ''}${wetSun ? '-wetsun' : ''}${thrown ? '-thrown' : ''}${glow ? '-glow' : ''}`;
   material.name = name ?? '';
   return material;
 }

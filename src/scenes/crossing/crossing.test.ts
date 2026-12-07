@@ -24,7 +24,8 @@ describe('the crossing', () => {
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
     // A thing of the layout that a built file stands for hands in no stand-in: its stand-in takes the file's place here,
     // so that the one check of the layout reads the whole area (as ../boardwalk/boardwalk.test.ts does).
-    const built = list.filter((thing) => thing.is !== 'standin').map((thing) => (thing.is === 'model' ? thing.part : thing.is)).sort();
+    // A built thing may be drawn in pieces under its one part id (the fallen head left of the steps and the mound it rests on, the lead's note n3010, Dec 5, 2026, point 3): each part is counted once.
+    const built = [...new Set(list.filter((thing) => thing.is !== 'standin').map((thing) => (thing.is === 'model' ? thing.part : thing.is)))].sort();
     const replaced = stillStandIns(sources, UNIT).filter((thing) => built.includes(thing.part) && !ownParts(sources, UNIT).includes(thing.part));
     expect(standInsOf(list).filter((thing) => built.includes(thing.part))).toEqual([]);
     expect(layoutFaults(UNIT, [...standInsOf(list), ...replaced])).toEqual([]);

@@ -1,14 +1,46 @@
-// The landing, drawn as grey stand-ins (src/core/draw.ts): every thing of area 1 of world/layout.json at its
-// size and place, the boat where it is at the tick (gliding in, or at its rest) and the bow step. The machete and the lantern are the hands' things in
-// every state of the table (the lead's ruling 5, Dec 3, 2026, 4:00 AM MT): src/hands/ draws them where they are
-// found, and this folder draws neither. Nothing here is built (addendum 005, rule 55).
-import type { FolderDrawing } from '../../core/draw.ts';
-import { thingOf } from '../area.ts';
+// The landing as it is drawn (src/core/draw.ts): the things of area 1 of world/layout.json that the bake has made as
+// their built models (the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2: a first built pass: the dock's
+// platform and the first run, the posts, the trunks, the sunken plank, the bed and the flat boat), a grey stand-in
+// for every other thing of the area, and the boat where it is at the tick (gliding in, or at its rest): its file
+// holds it at its rest in the layout, and its pose is how far from there it lies. A part that has a model hands in
+// no stand-in, and nothing of the walk's footing changes: the floors and the solids the walk reads stay the
+// layout's. The machete and the lantern are the hands' things in every state of the table (the lead's ruling 5,
+// Dec 3, 2026, 4:00 AM MT): src/hands/ draws them where they are found, and this folder draws neither.
+import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
+// The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
+// `models.test.ts` holds this line to the path the config names (`units.landing.build.models`).
+import table from '../../../public/models/boardwalk/landing.models.json';
+import { buildOf, partOf, thingOf, type UnitBuild } from '../area.ts';
+import { builtModels, type ModelTable } from '../boardwalk/models.ts';
+import { madeOf } from '../escape/made.ts';
+import { boatOf as waitingBoatOf } from '../escape/system.ts';
 import { standInOf, stillStandIns } from '../standins.ts';
 import { UNIT, boatAway, boatHere, type LandingSlot } from './system.ts';
 
 export const drawing: FolderDrawing<LandingSlot> = {
   slot: UNIT,
-  // One flat boat (addendum 009, rule 12): drawn here until it stands at the foot of the flight, and not after.
-  draw: (slot, tick, world) => [...stillStandIns(world.sources, UNIT), ...(boatHere(slot, world) ? [standInOf(UNIT, thingOf(world.sources, UNIT, 'boat'), { by: boatAway(slot, tick, world.sources) })] : [])],
+  draw: (slot, tick, world): DrawThing[] => {
+    const models = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);
+    const built = new Set(models.map((model) => model.part));
+    const boat = thingOf(world.sources, UNIT, 'boat');
+    const boatPart = partOf(UNIT, boat.name);
+    // One flat boat (addendum 009, rule 12): drawn here until it stands at the foot of the flight, and not after.
+    const away = boatHere(slot, world) ? boatAway(slot, tick, world.sources) : null;
+    // The one flat boat is one made file (the lead's notes n2570 and n2610, Dec 4, 2026: build no second boat): the
+    // escape's, as src/scenes/escape/made.ts hands it in, which stands in the box of the escape's waiting boat. Here
+    // it is drawn under the landing's own part, moved from that box to this boat's place at the tick; both boxes
+    // are the layout's, of one size and one turn (`boat.test.ts` holds that). Where no file is handed in for it,
+    // the grey stand-in is drawn as before.
+    // What lies in the boat (the lead's note n2620, Dec 4, 2026, 7:54 PM MT, point 3: a thwart and a coil of rope)
+    // is a file of the landing's own table, a piece of the boat's part, made in the boat's box at its rest: it is
+    // drawn moved with the boat, beside the boat's file or its stand-in, and not after the boat has gone.
+    const waiting = waitingBoatOf(world.sources);
+    const whole = models.some((model) => model.part === boatPart && model.piece === undefined);
+    const made = away === null ? undefined : madeOf(world.sources, waiting.part, away.map((v, i) => boat.centre[i] - waiting.solid.centre[i] + v));
+    return [
+      ...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)),
+      ...(made !== undefined ? [{ ...made, part: boatPart, unit: UNIT }] : away !== null && !whole ? [standInOf(UNIT, boat, { by: away })] : []),
+      ...models.flatMap((model) => (model.part !== boatPart ? [model] : away === null || (made !== undefined && model.piece === undefined) ? [] : [{ ...model, pose: { p: away, q: model.pose.q } }])),
+    ];
+  },
 };

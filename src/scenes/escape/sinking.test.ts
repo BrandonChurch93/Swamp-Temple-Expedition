@@ -10,6 +10,7 @@ import { drawingOf, sources, stateIn, statesOnTheWay, walkTo, world } from '../.
 import * as gate from '../gate/system.ts';
 import { systems } from '../systems.ts';
 import { areaOf, boundsOf, routeAreas, thingsOf, type Seen, type Sink } from '../logrun/blockout.ts';
+import { bake } from './made.ts';
 import { downAt, goesDown, lowered, sinkAt, sinkingOf, sinkNext, swamp, swampHeight, swampOver } from './sinking.ts';
 import { alongOf, pointAlong, UNIT, wayOut } from './way.ts';
 
@@ -40,7 +41,11 @@ const placedOf = (list: DrawList): Extract<DrawList[number], { is: 'standin' | '
 const allDown = (list: DrawList, sink: Sink | undefined): DrawList => list.map((t) => (t.is === 'standin' || t.is === 'model' ? { ...t, pose: { ...t.pose, p: [t.pose.p[0], t.pose.p[1] - (sink?.downM ?? 0), t.pose.p[2]] } } : t));
 
 /** Where a thing of the escape stands: a stand-in at its pose; a made file of the escape, which stands at its thing's place in the layout and is moved by its pose, at that place moved by it. */
-const boxes = new Map(thingsOf(sources, UNIT).map((thing) => [thing.part, thing.solid.centre]));
+// The dressing (the torrents) is no thing of the layout: its place is the middle of its box in the bake's table.
+const boxes = new Map<string, readonly number[]>([
+  ...thingsOf(sources, UNIT).map((thing): [string, readonly number[]] => [thing.part, thing.solid.centre]),
+  ...bake.dressing.map((d): [string, readonly number[]] => [d.part, d.min.map((v, i) => (v + d.max[i]) / 2)]),
+]);
 const placeOf = (t: { is: string; unit: string; part: string; pose: { p: readonly number[] } }): number[] => {
   const at = t.is === 'model' && t.unit === UNIT ? boxes.get(t.part) : undefined;
   return at ? [at[0] + t.pose.p[0], at[1] + t.pose.p[1], at[2] + t.pose.p[2]] : [...t.pose.p];

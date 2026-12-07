@@ -209,6 +209,12 @@ export interface BeatRow {
    * lie at their rests until the wave is in sight from the boat: ./scatter.ts).
    */
   then?: string;
+  /**
+   * Where a beat on a state begins with the coming to it and goes by a timetable of the walk's: how it goes there,
+   * in words. The creature's own code lays the animal by the timetable itself (the animal of the landing's
+   * arrival, which crosses behind the boat as it glides in: ./arrival.ts).
+   */
+  goes?: string;
   /** The cues of the sound list that the beat sets off, by their ids there. */
   cues?: string[];
   /**

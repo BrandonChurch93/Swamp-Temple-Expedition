@@ -13,7 +13,8 @@
 // and holds every question to the page back behind it. So this test hands the frames out itself, as the others
 // hand out the ticks: the page's display frames wait until the test asks for one, and the test asks for one
 // after each change of the emulator and reads from the page that the device read it. It waits for that frame
-// itself, never for a time, and it draws no frame that it does not read.
+// itself, never for a time, and it draws no frame that it does not read. Where the machine loses the page's
+// graphics context under it, that test is run once more on a fresh page, and no third time (the note beside it).
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -26,11 +27,26 @@ import { HANDS, buildOf } from '../../src/hands/numbers.ts';
 import { apart, bodyOf, gripPoint, ridePoint } from '../../src/hands/places.ts';
 import { Walk, inRig } from '../../src/hands/testing.ts';
 import { glideTicks } from './glide.mjs';
+import { MACHINE_ENDS, onceMore } from './once-more.mjs';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands', 'dist');
-/** How long the build, or the one test, may take in all: the file's own bound, no number of the world. */
-const TEST_MS = 240000;
+/**
+ * How long the build, or the one test, may take in all: the file's own bound, no number of the world. It stood at
+ * 240,000 ms and stands at 600,000 ms since Dec 6, 2026 (the lead's note of that day, 5:13 PM MT), as the bound of
+ * tests/hands/emulator.test.mjs beside it does. Why: on the builder's machine, alone, the test in the headset
+ * emulator took about 28 s and the whole file about 52 s; inside a whole run of the tests it took 44 s. Its
+ * seven frames of a session, drawn by the processor alone, are three quarters of that, and a slower machine
+ * stretches them all alike. On the lead's machine in a slow hour the build and the two tests before it took
+ * about 253 s where they take about 22 s here, eleven times as long; at that rate this test needs about 310 s
+ * and fell at 240 s with no assertion failed. A bound is not a measure of the hands: it only says when a run is
+ * taken to hang. The format is not set inside the session: for an hour of that day this file did so, to draw
+ * the session's frames small (about 28 s to about 24 s here). On the lead's machine the session's next frame
+ * then failed inside the emulator's own frame, with a null read where it reads the context's clear colour (the
+ * lead's note of 5:55 PM MT; a context that is lost gives null there; not seen on the builder's machine). It
+ * was taken out again, so that this test does in the session what it did before, and only the bound differs.
+ */
+const TEST_MS = 600000;
 /**
  * The page of a test that reads the state alone and never the picture is opened this many times smaller each way
  * than the preview's, and its format is set as small (`setFormat`): a frame under a look is slow where the
@@ -79,6 +95,31 @@ afterAll(async () => {
   await launched?.browser.close().catch(() => undefined);
   await server?.close();
 }, TEST_MS);
+
+/**
+ * Makes ready for a page of the headset emulator's test: the pages opened before it are closed, and a browser that
+ * is gone is started again. The two tests before it are ended by then and read their pages no more; a page left
+ * open keeps its graphics context beside the session's (STATED: one thing less on the machine's graphics side; not
+ * MEASURED to be what loses a context).
+ */
+const readyAnew = async () => {
+  for (const context of contexts.splice(0)) await context.close().catch(() => undefined);
+  if (!launched?.browser.isConnected()) launched = await launchBrowser();
+};
+
+/**
+ * Whether a page's graphics context is lost, asked of the page's own canvas, and how many frames of the session the
+ * device has read by then. Null where the page answers no more.
+ */
+const lostOn = (page) => page.evaluate(() => {
+  const lost = window.contextLost === true || [...document.querySelectorAll('canvas')].some((canvas) => {
+    const gl = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
+    return Boolean(gl && gl.isContextLost());
+  });
+  let frames = null;
+  try { frames = window.showcase.info().world.device.frames; } catch { frames = null; }
+  return { lost, frames };
+}).catch(() => null);
 
 describe('the hands on the built page', () => {
   it('take the machete and the lantern at the dock and put them where they ride, in the state the page gives', async () => {
@@ -353,127 +394,153 @@ describe('the hands on the built page', () => {
     /** The emulator's controller of a hand: the main hand's is on the side src/capture/hand-side.ts names. */
     const sideOfHand = (hand) => (hand === 'main' ? MAIN_HAND_SIDE : OTHER_HAND_SIDE);
 
-    const opened = await openPage(launched.browser, small);
-    contexts.push(opened.context);
-    opened.context.setDefaultTimeout(TEST_MS);
-    const { page } = opened;
-    const said = [];
-    page.on('pageerror', (e) => said.push(String(e.stack ?? e.message)));
-    await opened.context.addInitScript(`${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
+    /** The whole test on one page of its own, from the page's opening to the leaving of the session. */
+    const onPage = async (opened) => {
+      opened.context.setDefaultTimeout(TEST_MS);
+      const { page } = opened;
+      const said = [];
+      page.on('pageerror', (e) => said.push(String(e.stack ?? e.message)));
+      await opened.context.addInitScript(`${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
 ;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`);
-    await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }).toString()}`, { waitUntil: 'load' });
-    await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
-    const state = () => page.evaluate(() => window.showcase.state());
-    const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
-    const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
-    // From here on the test hands out the page's display frames: a frame that the page or the emulator asks for
-    // waits in a list, and `frame()` runs the list once, as the display would. Nothing is in flight when the
-    // emulator is changed, so the one frame asked after a change is a frame that holds the change.
-    await page.evaluate(() => {
-      const waiting = new Map();
-      let handle = Number.MAX_SAFE_INTEGER;
-      window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
-      window.cancelAnimationFrame = (which) => { waiting.delete(which); };
-      window.frame = () => {
-        const asked = [...waiting.values()];
-        waiting.clear();
-        const now = performance.now();
-        for (const each of asked) each(now);
-        return asked.length;
-      };
-    });
-    // The emulator's next frame, read by the page: asked of the page and counted by the page, never slept for.
-    // The device says how many frames of the session it has read; the frame asked here is one more.
-    const seen = async () => {
-      const read = await page.evaluate(() => {
-        const from = window.showcase.info().world.device.frames;
-        const ran = window.frame();
-        return { from, ran, now: window.showcase.info().world.device.frames };
+      await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }).toString()}`, { waitUntil: 'load' });
+      await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+      // The page notes a graphics context that is lost, for `lostOn`.
+      await page.evaluate(() => { window.addEventListener('webglcontextlost', () => { window.contextLost = true; }, true); });
+      const state = () => page.evaluate(() => window.showcase.state());
+      const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
+      const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
+      // From here on the test hands out the page's display frames: a frame that the page or the emulator asks for
+      // waits in a list, and `frame()` runs the list once, as the display would. Nothing is in flight when the
+      // emulator is changed, so the one frame asked after a change is a frame that holds the change.
+      await page.evaluate(() => {
+        const waiting = new Map();
+        let handle = Number.MAX_SAFE_INTEGER;
+        window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
+        window.cancelAnimationFrame = (which) => { waiting.delete(which); };
+        window.frame = () => {
+          const asked = [...waiting.values()];
+          waiting.clear();
+          const now = performance.now();
+          for (const each of asked) each(now);
+          return asked.length;
+        };
       });
-      expect(read.ran, 'a frame of the session waited to be run').toBeGreaterThan(0);
-      expect(read.now, 'the device read the frame the test asked for').toBe(read.from + 1);
-    };
-    const placeOf = (s, tool) => s.walker.table.tools[tool.id];
-    expect(await device()).toMatchObject({ name: 'headset', used: false, inSession: false });
+      // The emulator's next frame, read by the page: asked of the page and counted by the page, never slept for.
+      // The device says how many frames of the session it has read; the frame asked here is one more.
+      const seen = async () => {
+        const read = await page.evaluate(() => {
+          const from = window.showcase.info().world.device.frames;
+          const ran = window.frame();
+          return { from, ran, now: window.showcase.info().world.device.frames };
+        });
+        expect(read.ran, 'a frame of the session waited to be run').toBeGreaterThan(0);
+        expect(read.now, 'the device read the frame the test asked for').toBe(read.from + 1);
+      };
+      const placeOf = (s, tool) => s.walker.table.tools[tool.id];
+      expect(await device()).toMatchObject({ name: 'headset', used: false, inSession: false });
 
-    // A walker of the config's eye height enters the session, the controllers before him.
-    const rest = Object.fromEntries(['main', 'other'].map((hand) => [sideOfHand(hand), handHeld(hand, [0, config.walk.eyeHeightM, 0], 0, config.engine, { yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM }).p]));
-    await page.evaluate(({ eye, at }) => {
-      const e = window.emulator;
-      e.primaryInputMode = 'controller';
-      e.position.set(0, eye, 0);
-      for (const side of Object.keys(at)) e.controllers[side].position.set(at[side][0], at[side][1], at[side][2]);
-    }, { eye: config.walk.eyeHeightM, at: rest });
-    expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
-    await seen();
-    await step(1);
-    let s = await state();
-    expect((await device()).used).toBe(true);
-    for (const tool of tools) expect(placeOf(s, tool)).toBe('found');
-
-    // He stands in the boat until it lies at the dock; then the stick of the other hand, pushed away, walks ahead
-    // from it until the table has the walker where the tools are found.
-    if (glideTicks(config) > 0) { await step(glideTicks(config)); s = await state(); }
-    const stick = (side, x, y) => page.evaluate(([c, ax, ay]) => window.emulator.controllers[c].updateAxes('thumbstick', ax, ay), [side, x, y]);
-    const foundIn = tools[0].foundIn;
-    expect(s.walker.table.at).not.toBe(foundIn);
-    const bound = glideTicks(config) + config.clock.tickHz * config.messages.returnSeconds;
-    await stick(sideOfHand('other'), 0, -1);
-    await seen();
-    s = await stepUntilAt(page, foundIn, bound);
-    await stick(sideOfHand('other'), 0, 0);
-    await seen();
-    await step(1);
-    s = await state();
-    expect(s.walker.table.at).toBe(foundIn);
-    const stood = s.walker.feet;
-
-    // Each controller is held at its tool, in the room's own frame (the rig's). The grip of a controller sits a
-    // little off the point the emulator places, so the hand is held to the hands' reach, as a taking is.
-    const hold = async (point) => {
-      const at = Object.fromEntries(tools.map((tool) => [sideOfHand(handOf(tool)), inRig(s, point(tool)).p]));
-      await page.evaluate((to) => { for (const side of Object.keys(to)) window.emulator.controllers[side].position.set(to[side][0], to[side][1], to[side][2]); }, at);
+      // A walker of the config's eye height enters the session, the controllers before him.
+      const rest = Object.fromEntries(['main', 'other'].map((hand) => [sideOfHand(hand), handHeld(hand, [0, config.walk.eyeHeightM, 0], 0, config.engine, { yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM }).p]));
+      await page.evaluate(({ eye, at }) => {
+        const e = window.emulator;
+        e.primaryInputMode = 'controller';
+        e.position.set(0, eye, 0);
+        for (const side of Object.keys(at)) e.controllers[side].position.set(at[side][0], at[side][1], at[side][2]);
+      }, { eye: config.walk.eyeHeightM, at: rest });
+      expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
       await seen();
-    };
-    const squeeze = async (value) => {
-      await page.evaluate(([list, v]) => { for (const side of list) window.emulator.controllers[side].updateButtonValue('squeeze', v); }, [tools.map((tool) => sideOfHand(handOf(tool))), value]);
-      await seen();
-    };
-    const gripOf = (tool) => gripPoint(node.world, tool, s.slots[HANDS].things[tool.id].pose);
-    await hold(gripOf);
-    await step(1);
-    s = await state();
-    for (const tool of tools) {
-      expect(apart(s.walker.hands[handOf(tool)].p, gripOf(tool)), tool.id).toBeLessThan(n.reachM);
-      expect(placeOf(s, tool), tool.id).toBe('found');
-    }
-    // A squeeze past engine.headsetGripClosed01 closes each hand on its tool.
-    await squeeze(1);
-    await step(1);
-    s = await state();
-    expect(s.walker.feet).toEqual(stood);
-    for (const tool of tools) {
-      expect(s.walker.grip[handOf(tool)], tool.id).toBe(true);
-      expect(placeOf(s, tool), tool.id).toBe('hand');
-      expect(s.slots[HANDS].hands[handOf(tool)].holds, tool.id).toBe(tool.id);
-    }
+      await step(1);
+      let s = await state();
+      expect((await device()).used).toBe(true);
+      for (const tool of tools) expect(placeOf(s, tool)).toBe('found');
 
-    // Each hand carries its tool to where it rides; let go there, the tool rides.
-    await hold((tool) => ridePoint(node.world, tool, bodyOf(s.walker)));
-    await step(2);
-    s = await state();
-    for (const tool of tools) {
-      expect(apart(s.walker.hands[handOf(tool)].p, ridePoint(node.world, tool, bodyOf(s.walker))), tool.id).toBeLessThan(n.stowReachM);
-      expect(placeOf(s, tool), tool.id).toBe('hand');
-    }
-    await squeeze(0);
-    await step(2);
-    s = await state();
-    for (const tool of tools) {
-      expect(placeOf(s, tool), tool.id).toBe('rides');
-      expect(s.slots[HANDS].hands[handOf(tool)].holds, tool.id).toBe(null);
-    }
-    expect(await page.evaluate(() => window.showcase.leaveHeadset())).toEqual({ inSession: false });
-    expect(said).toEqual([]);
+      // He stands in the boat until it lies at the dock; then the stick of the other hand, pushed away, walks ahead
+      // from it until the table has the walker where the tools are found.
+      if (glideTicks(config) > 0) { await step(glideTicks(config)); s = await state(); }
+      const stick = (side, x, y) => page.evaluate(([c, ax, ay]) => window.emulator.controllers[c].updateAxes('thumbstick', ax, ay), [side, x, y]);
+      const foundIn = tools[0].foundIn;
+      expect(s.walker.table.at).not.toBe(foundIn);
+      const bound = glideTicks(config) + config.clock.tickHz * config.messages.returnSeconds;
+      await stick(sideOfHand('other'), 0, -1);
+      await seen();
+      s = await stepUntilAt(page, foundIn, bound);
+      await stick(sideOfHand('other'), 0, 0);
+      await seen();
+      await step(1);
+      s = await state();
+      expect(s.walker.table.at).toBe(foundIn);
+      const stood = s.walker.feet;
+
+      // Each controller is held at its tool, in the room's own frame (the rig's). The grip of a controller sits a
+      // little off the point the emulator places, so the hand is held to the hands' reach, as a taking is.
+      const hold = async (point) => {
+        const at = Object.fromEntries(tools.map((tool) => [sideOfHand(handOf(tool)), inRig(s, point(tool)).p]));
+        await page.evaluate((to) => { for (const side of Object.keys(to)) window.emulator.controllers[side].position.set(to[side][0], to[side][1], to[side][2]); }, at);
+        await seen();
+      };
+      const squeeze = async (value) => {
+        await page.evaluate(([list, v]) => { for (const side of list) window.emulator.controllers[side].updateButtonValue('squeeze', v); }, [tools.map((tool) => sideOfHand(handOf(tool))), value]);
+        await seen();
+      };
+      const gripOf = (tool) => gripPoint(node.world, tool, s.slots[HANDS].things[tool.id].pose);
+      await hold(gripOf);
+      await step(1);
+      s = await state();
+      for (const tool of tools) {
+        expect(apart(s.walker.hands[handOf(tool)].p, gripOf(tool)), tool.id).toBeLessThan(n.reachM);
+        expect(placeOf(s, tool), tool.id).toBe('found');
+      }
+      // A squeeze past engine.headsetGripClosed01 closes each hand on its tool.
+      await squeeze(1);
+      await step(1);
+      s = await state();
+      expect(s.walker.feet).toEqual(stood);
+      for (const tool of tools) {
+        expect(s.walker.grip[handOf(tool)], tool.id).toBe(true);
+        expect(placeOf(s, tool), tool.id).toBe('hand');
+        expect(s.slots[HANDS].hands[handOf(tool)].holds, tool.id).toBe(tool.id);
+      }
+
+      // Each hand carries its tool to where it rides; let go there, the tool rides.
+      await hold((tool) => ridePoint(node.world, tool, bodyOf(s.walker)));
+      await step(2);
+      s = await state();
+      for (const tool of tools) {
+        expect(apart(s.walker.hands[handOf(tool)].p, ridePoint(node.world, tool, bodyOf(s.walker))), tool.id).toBeLessThan(n.stowReachM);
+        expect(placeOf(s, tool), tool.id).toBe('hand');
+      }
+      await squeeze(0);
+      await step(2);
+      s = await state();
+      for (const tool of tools) {
+        expect(placeOf(s, tool), tool.id).toBe('rides');
+        expect(s.slots[HANDS].hands[handOf(tool)].holds, tool.id).toBe(null);
+      }
+      expect(await page.evaluate(() => window.showcase.leaveHeadset())).toEqual({ inSession: false });
+      expect(said).toEqual([]);
+    };
+
+    // One fresh page where the machine lost the graphics context under the session, and no third (the lead's note
+    // of Dec 6, 2026, 6:49 PM MT; tests/hands/once-more.mjs, the lead's note n2770: a red that the machine made is
+    // no red of the work, and no green either). MEASURED on the lead's machine, twice, run alone (2 processors):
+    // the fourth frame of the session failed inside the emulator's own frame with `Cannot read properties of null
+    // (reading '0')`, where it reads the context's clear colour; a context that is lost gives null there, and
+    // MEASURED on the builder's machine a context lost by `WEBGL_lose_context` before that frame fails with the
+    // same words at the same place. So a failure of this test is first asked of its page: if the page's context is
+    // lost, the failure is named as the engine names it and the test is run once more on a fresh page; lost there
+    // too, it fails with those words. Any other failure, an assertion among them, is thrown as it came, at once,
+    // and no second page hides it. What is said when a page is taken again goes to the test's output.
+    await onceMore(async (before) => {
+      await readyAnew();
+      const opened = await openPage(launched.browser, small);
+      contexts.push(opened.context);
+      try {
+        await onPage(opened);
+      } catch (error) {
+        const asked = await lostOn(opened.page);
+        if (!asked?.lost) throw error;
+        throw new Error(`${MACHINE_ENDS[1]}: page ${before + 1} of 2 at most, after ${asked.frames} frames of the session read by the device. The failure it made: ${String(error?.message ?? error).split('\n')[0]}`, { cause: error });
+      }
+    }, async () => undefined);
   }, TEST_MS);
 });

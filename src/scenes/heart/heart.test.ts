@@ -16,6 +16,7 @@ import { reach } from './system.ts';
 import { crown, crownStandIns, handedInOfCrown, hung } from './crown.ts';
 import { drawing } from './draw.ts';
 import { partOf } from '../area.ts';
+import { handedInPieces } from './roots.ts';
 import { bake, handedIn } from './stone.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -93,19 +94,25 @@ describe('the heart, drawn', () => {
     const builtFaults = (rows: typeof onDisk.parts): string[] => rows.flatMap((row) => {
       const made = [...handedIn, ...handedInOfCrown].find((r) => r.part === row.id);
       if (!made) return builtStates.includes(row.state) || row.madeOf.script ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
+      // A made file that is laid and drawn while its row's word waits for the lead's look (the lead's note n2630 of Dec 4, 2026,
+      // 8:10 PM MT, point 1: a row's word never changes on a builder's word): the row reads a stand-in still and names no script.
+      if (!builtStates.includes(row.state)) return row.madeOf.by === partsConfig.scriptMade || row.madeOf.script ? [`${row.id}: its word waits for the lead's look and it names a script`] : [];
       const out: string[] = [];
-      if (!builtStates.includes(row.state) || row.madeOf.by !== partsConfig.scriptMade) out.push(`${row.id}: a made file is drawn for it and its row does not read built by script`);
+      if (row.madeOf.by !== partsConfig.scriptMade) out.push(`${row.id}: a made file is drawn for it and its row does not read built by script`);
       if (!row.madeOf.script?.branch || !row.madeOf.script?.path || !/^[0-9a-f]{7,40}$/.test(row.madeOf.script?.commit ?? '')) out.push(`${row.id}: its script is not named with branch, commit and path`);
       return out;
     });
     expect(builtFaults(onDisk.parts)).toEqual([]);
     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
+    const waits = onDisk.parts.find((row) => handedIn.some((r) => r.part === row.id) && !builtStates.includes(row.state));
+    expect(waits).toBeDefined();
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === waits!.id ? { ...row, madeOf: { ...row.madeOf, script: onDisk.parts.find((r) => r.madeOf.script)!.madeOf.script } } : row)))).not.toEqual([]);
     // The tree's dressing is the heart's own too, and no thing of the layout (./stone.ts): its row stands under the
     // heading of the thing it clings to, and it has no stand-in to be drawn at rest.
     const things = partRows(sources, UNIT, [crown], idol);
     const own = [crown, ...hung, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: things.parts.find((row) => row.id === partOf(UNIT, d.at))!.method }))];
     const asked = partRows(sources, UNIT, own, idol) as { parts: { id: string }[] };
-    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown].some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
+    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown, ...handedInPieces()].some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     const list = greyAt();
     expect(partsFaults(sources, UNIT, file, list, own, idol)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, own, idol)).not.toEqual([]);

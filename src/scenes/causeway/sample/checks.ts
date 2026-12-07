@@ -65,8 +65,8 @@ export function writeGlb(glb: Glb): Uint8Array {
 }
 
 const WIDTH: Record<string, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
-const FLOAT = 5126;
-const USHORT = 5123;
+export const FLOAT = 5126;
+export const USHORT = 5123;
 const UBYTE = 5121;
 const UINT = 5125;
 
@@ -169,6 +169,21 @@ export interface ModelLimits {
   noseBetween: [number, number];
   /** A triangle whose area is under the square of this length, in metres, has no area (head.json, `meshNoAreaM`). */
   noAreaM: number;
+  /**
+   * A head that bears a flat disc wider and taller than its box (head.json, `variantDiscCarve`; the lead's note
+   * n3043, ask 2): from `fromM` over its foot upward the stone may pass the layout's box sideways by `sideM`
+   * (across, and front to back) and above by `overM` more than `fitToleranceM`; under that height the plain
+   * tolerance holds, and the nose is looked for there. The layout's box and its solid stay as they are.
+   */
+  discOver?: { fromM: number; sideM: [number, number]; overM: number };
+  /** True for a fallen head without roots, for an upright head the data leaves bare, for a plinth and for a stone floor or wall: the file holds the stone alone, no roots and no ferns. */
+  stoneAlone?: boolean;
+  /** True for a fallen head in a net of roots: its file holds the stone and the roots, and no ferns. */
+  noPlant?: boolean;
+  /** True for a plinth: a block with no face, so no nose is looked for, and its skin faces away from its own middle. */
+  noFace?: boolean;
+  /** True for a stone floor or wall: a slab far longer than tall, so its skin is held to face away from the face of its own box that lies nearest, not from its middle. */
+  slab?: boolean;
 }
 
 /** A plan in the world: from and to along x and along z, in metres. */
@@ -294,8 +309,19 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       const out = limits.fitToleranceM;
       const lo = stone ? [-size[0] / 2 - out, -out, -size[2] / 2 - out] : [-size[0] / 2 - side, -below, -size[2] / 2 - side];
       const hi = stone ? [size[0] / 2 + out, size[1] + out, size[2] / 2 + out] : [size[0] / 2 + side, size[1] + over, size[2] / 2 + side];
-      const min = [0, 1, 2].map((k) => pos.reduce((m, p) => Math.min(m, p[k]), Infinity));
-      const max = [0, 1, 2].map((k) => pos.reduce((m, p) => Math.max(m, p[k]), -Infinity));
+      // a disc that stands over the box: its points, from its underside up, keep to a wider and taller box of
+      // their own; every measure of the stone below is then taken under the disc
+      const disc = stone ? limits.discOver : undefined;
+      const under = disc ? pos.filter((p) => p[1] < disc.fromM) : pos;
+      if (disc) {
+        const wide = [size[0] / 2 + out + disc.sideM[0], size[1] + out + disc.overM, size[2] / 2 + out + disc.sideM[1]];
+        const past = pos.filter((p) => p[1] >= disc.fromM && (Math.abs(p[0]) > wide[0] || p[1] > wide[1] || Math.abs(p[2]) > wide[2])).length;
+        if (past > 0) faults.push(`${past} points of the disc of "${name}" stand out of the reach the data gives the disc over the layout's box.`);
+        if (under.length === 0) faults.push(`the stone of "${name}" has no point under its disc.`);
+        hi[1] = disc.fromM + out; // the stone under the disc ends at the disc's underside
+      }
+      const min = [0, 1, 2].map((k) => under.reduce((m, p) => Math.min(m, p[k]), Infinity));
+      const max = [0, 1, 2].map((k) => under.reduce((m, p) => Math.max(m, p[k]), -Infinity));
       if (!stone) {
         const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
         const [c, s] = [Math.cos(turn), Math.sin(turn)];
@@ -315,12 +341,22 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       if (stone) {
         // its skin faces outward: a normal points away from the upright line through the middle
         let outward = 0;
-        for (let i = 0; i < pos.length; i += 1) if (pos[i][0] * nor[i][0] + pos[i][2] * nor[i][2] > 0) outward += 1;
+        for (let i = 0; i < pos.length; i += 1) {
+          if (limits.slab) {
+            // a slab: the face of the box nearest the point says which way is out (a top's small slopes lean every way over a long floor)
+            let best = Infinity; let dot = 0;
+            for (const k of [0, 1, 2]) {
+              if (pos[i][k] - lo[k] < best) { best = pos[i][k] - lo[k]; dot = -nor[i][k]; }
+              if (hi[k] - pos[i][k] < best) { best = hi[k] - pos[i][k]; dot = nor[i][k]; }
+            }
+            if (dot > 0) outward += 1;
+          } else if (pos[i][0] * nor[i][0] + pos[i][2] * nor[i][2] + (limits.noFace ? (pos[i][1] - size[1] / 2) * nor[i][1] : 0) > 0) outward += 1;
+        }
         if (outward < 0.8 * pos.length) faults.push(`only ${outward} of ${pos.length} normals of the stone point outward.`);
         // glTF's +z is its front: the point furthest to +z is the nose, in the middle, between its underside and the brow
-        const tip = pos.reduce((a, b) => (b[2] > a[2] ? b : a));
+        const tip = (under.length > 0 ? under : pos).reduce((a, b) => (b[2] > a[2] ? b : a));
         const [n0, n1] = limits.noseBetween;
-        if (Math.abs(tip[0]) > size[0] / 4 || tip[1] < n0 * size[1] || tip[1] > n1 * size[1]) faults.push('the point of the stone furthest to +z is not the nose: +z is not the face.');
+        if (!limits.noFace && (Math.abs(tip[0]) > size[0] / 4 || tip[1] < n0 * size[1] || tip[1] > n1 * size[1])) faults.push('the point of the stone furthest to +z is not the nose: +z is not the face.');
       }
       // moss in red, wet in green, both parts of one, and not one flat number; alpha one
       for (const [k, what] of [[0, 'red (moss)'], [1, 'green (wet)']] as const) {
@@ -332,7 +368,9 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       if (col.some((c) => c.length === 4 && c[3] < 0.999)) faults.push(`the vertex colour's alpha of "${name}" is not one.`);
     }
   }
-  for (const want of [limits.materials.stone, limits.materials.roots, limits.materials.plant]) if (!seen.includes(want)) faults.push(`the file has no mesh of the material "${want}".`);
+  for (const want of [limits.materials.stone, ...(limits.stoneAlone ? [] : limits.noPlant ? [limits.materials.roots] : [limits.materials.roots, limits.materials.plant])]) if (!seen.includes(want)) faults.push(`the file has no mesh of the material "${want}".`);
+  if (limits.stoneAlone) for (const name of seen) if (name !== limits.materials.stone) faults.push(`the file has a mesh of the material "${name}": it holds the stone alone.`);
+  if (limits.noPlant && !limits.stoneAlone && seen.includes(limits.materials.plant)) faults.push(`the file of a fallen head in roots has a mesh of the material "${limits.materials.plant}": it holds the stone and the roots, no fern.`);
   // a fern grows out of the head: each clump begins at its foot, and its foot lies on the stone or on a root
   const leaves = placed.get(limits.materials.plant);
   if (leaves) {
@@ -579,6 +617,8 @@ export function sheetFaults(
   hostedFileMaxMb: number,
   /** The bytes of a file of the repo by its path from the root, with their sha256, or null where none lies there. */
   read: (file: string) => { bytes: Uint8Array; sha256: string } | null,
+  /** The files of the table's other heads, by their last names: their rows of `mapsByFile` are no fault here, each head's sheets being held on their own. */
+  ofOtherHeads: readonly string[] = [],
 ): string[] {
   const faults: string[] = [];
   const last = (file: string): string => file.slice(file.lastIndexOf('/') + 1);
@@ -620,6 +660,1235 @@ export function sheetFaults(
     if (typeof row.reads !== 'string' || row.reads.length === 0) faults.push(`the table's row for the height sheet of ${last(r.file)} does not say how it reads.`);
     for (const material of Object.keys(rows[last(r.file)] ?? {})) if (material !== stone) faults.push(`the table names sheets for "${material}" of ${last(r.file)}: the stone alone has one.`);
   }
-  for (const file of Object.keys(rows)) if (!named.has(file)) faults.push(`the table names sheets for ${file}, which is no file of a tier.`);
+  for (const file of Object.keys(rows)) if (!named.has(file) && !ofOtherHeads.includes(file)) faults.push(`the table names sheets for ${file}, which is no file of a tier.`);
   return faults;
+}
+
+/** A record of another head of the unit, with what variants.py drew for it as the bake wrote it down. */
+export interface OtherRecord extends TierRecord {
+  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carve?: string[]; bare?: boolean; roots?: { takenOut: number[]; turned: number }; rootsNotHeldOff?: { takenOut: number[]; turned: number } };
+}
+
+/**
+ * What is wrong with the upright other heads that the data leaves bare (head.json, `variantBareEach`: a head that
+ * the unit's picture has as plain stone bears no root and no fern). Nothing where every tier's record of a head
+ * that is `bare` says so, says that each of the `rootCounts` roots of the data's two lists was taken out, and names
+ * the one mesh of the `stone`; and the record of every other head does not say it and names more than the stone.
+ */
+export function bareFaults(table: Record<string, { tiers: Record<string, OtherRecord> }>, bare: (head: string) => boolean, stone: string, rootCounts: { roots: number; rootsNotHeldOff: number }): string[] {
+  const faults: string[] = [];
+  for (const [head, row] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const said = record.variant?.bare === true;
+      const others = record.meshes.filter((m) => m.material !== stone).map((m) => m.material);
+      if (bare(head)) {
+        if (!said) faults.push(`"${head}" at ${tier}: the data leaves this head bare, its record does not say so.`);
+        if (others.length > 0) faults.push(`"${head}" at ${tier}: the data leaves this head bare, its record names a mesh of "${others.join('", "')}".`);
+        for (const list of ['roots', 'rootsNotHeldOff'] as const) {
+          const out = record.variant?.[list]?.takenOut.length;
+          if (out !== rootCounts[list]) faults.push(`"${head}" at ${tier}: a bare head has every root taken out, its record has ${String(out)} of the ${rootCounts[list]} of "${list}".`);
+        }
+      } else {
+        if (said) faults.push(`"${head}" at ${tier}: the record says the head is bare, the data gives this head its roots.`);
+        if (others.length === 0) faults.push(`"${head}" at ${tier}: the record names the stone alone, the data gives this head its roots.`);
+      }
+    }
+  }
+  return faults;
+}
+
+/**
+ * What is wrong with the numbers a head is said to have in the place of the sample head's (head.json,
+ * `variantDiscCarve`; the lead's note n3043 of Dec 5, 2026, ask 2). Nothing where every tier's record of a head that
+ * `bears` the disc or the fringe names exactly the data's `names`, and the record of every other head names none.
+ */
+export function discCarveFaults(table: Record<string, { tiers: Record<string, OtherRecord> }>, names: readonly string[], bears: (head: string) => boolean): string[] {
+  const faults: string[] = [];
+  const want = [...names].sort().join(', ');
+  for (const [head, row] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const said = record.variant?.carve;
+      if (bears(head)) {
+        if (said === undefined || [...said].sort().join(', ') !== want) faults.push(`"${head}" at ${tier}: the record names ${said === undefined ? 'no numbers' : `"${said.join(', ')}"`} of its own, the data "${want}".`);
+      } else if (said !== undefined) faults.push(`"${head}" at ${tier}: the record names numbers of its own, the data gives this head none.`);
+    }
+  }
+  return faults;
+}
+
+/**
+ * The points of a file's stone that stand out of the layout's box of its solid by more than `outM`, in the world's
+ * metres: where a disc or a rod passes the box (the box stays the layout's; the lead's note n3043, ask 2).
+ */
+export function stoneOutOfBox(bytes: Uint8Array, stone: string, solid: LayoutSolid, outM: number): number[][] {
+  const glb = readGlb(bytes);
+  const size = solid.size ?? [0, 0, 0];
+  const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+  const [c, s] = [Math.cos(turn), Math.sin(turn)];
+  const foot = solid.centre[1] - size[1] / 2;
+  const found: number[][] = [];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const p of rowsOf(glb, prim.attributes.POSITION)) {
+        if (Math.abs(p[0]) <= size[0] / 2 + outM && Math.abs(p[2]) <= size[2] / 2 + outM && p[1] <= size[1] + outM) continue;
+        found.push([solid.centre[0] + c * p[0] + s * p[2], foot + p[1], solid.centre[2] - s * p[0] + c * p[2]]);
+      }
+    }
+  }
+  return found;
+}
+
+/**
+ * How wide the stone of a head's file stands at a share of its box's height, as a share of the box's width: the
+ * span across (the file's x) of the stone's points within `bandM` of that height. Null where the stone has no
+ * point there.
+ */
+export function wideAt(bytes: Uint8Array, stone: string, solid: LayoutSolid, at: number, bandM: number): number | null {
+  const glb = readGlb(bytes);
+  const size = solid.size ?? [0, 0, 0];
+  let low = Infinity;
+  let high = -Infinity;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) {
+        if (Math.abs(point[1] - at * size[1]) > bandM) continue;
+        low = Math.min(low, point[0]);
+        high = Math.max(high, point[0]);
+      }
+    }
+  }
+  return high < low ? null : (high - low) / size[0];
+}
+
+/**
+ * What is wrong with a head's headdress (the lead's note n2610 of Dec 4, 2026, point 5: the near right head's
+ * flat disc). Nothing where a head whose record says it bears a flat disc stands at least `seen[1]` of its box's
+ * width across at `seen[0]` of its height (the disc's rim), and a head without stands narrower there (its crown
+ * closes to a dome). `seen[2]` is how far above and below that height the stone's points are taken, in metres.
+ */
+export function discFaults(bytes: Uint8Array, stone: string, solid: LayoutSolid, disc: boolean, seen: readonly number[]): string[] {
+  let wide: number | null;
+  try { wide = wideAt(bytes, stone, solid, seen[0], seen[2]); } catch (e) { return [(e as Error).message]; }
+  if (wide === null) return ['the stone has no point at the height where a flat disc is looked for.'];
+  if (disc && wide < seen[1]) return [`the head is said to bear a flat disc, and its stone is ${wide.toFixed(3)} of its box across near its top: no disc stands there.`];
+  if (!disc && wide >= seen[1]) return [`the head is said to bear no flat disc, and its stone is ${wide.toFixed(3)} of its box across near its top.`];
+  return [];
+}
+
+/**
+ * A fallen head that lies in roots keeps the data's share of them, each thicker by the data's number
+ * (head.json, `fallenRootKeepThick`; take 19): every tier's record of such a head says both as variants.py handed
+ * them to its bake, and has roots taken out; the record of a head without roots says neither. Nothing where it holds.
+ */
+export function fallenRootFaults(table: Record<string, { tiers: Record<string, FallenRecord> }>, inRoots: (name: string) => boolean, keepThick: readonly number[]): string[] {
+  const faults: string[] = [];
+  for (const [name, entry] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(entry.tiers)) {
+      const v = record?.variant;
+      if (!inRoots(name)) {
+        if (v?.rootKeep !== undefined || v?.rootThick !== undefined) faults.push(`${name}, ${tier}: a head without roots says how many roots it keeps`);
+        continue;
+      }
+      if (v?.rootKeep !== keepThick[0]) faults.push(`${name}, ${tier}: keeps ${String(v?.rootKeep)} of its roots, the data has ${keepThick[0]}`);
+      if (v?.rootThick !== keepThick[1]) faults.push(`${name}, ${tier}: its roots are thicker by ${String(v?.rootThick)}, the data has ${keepThick[1]}`);
+      if (!(v?.roots && v.roots.takenOut.length > 0)) faults.push(`${name}, ${tier}: no root is taken out of its net`);
+    }
+  }
+  return faults;
+}
+
+/**
+ * The roots of a fallen head that lies in roots, as the data has them since take 26: damp as its stone is
+ * (`fallenRootWet`, the record's `roots.wet`: the green of the roots' point colour), shaded from as far off
+ * the stone as the data names for it (`fallenRootHollowReachM`, the record's `roots.hollowReachM`), with the
+ * roots of its own that the data lays at the end of each list (`fallenRootsOwn`, the record's
+ * `variant.rootsOwn`: how many a list), and with none of those over an eye, the nose or the mouth: a line
+ * the record has over one of `heights` is no root of its own, which is one laid after the roots the data's
+ * list holds for every head (`lengths`: how many each list holds; a line is named by its list's place, its
+ * root's place in the list, and its forks). A head without roots says none of it. Nothing where it holds.
+ */
+export function fallenRootDampFaults(table: Record<string, { tiers: Record<string, FallenRecord> }>, inRoots: (name: string) => boolean, wet: number, reachM: number, own: Record<string, unknown[]>, heights: readonly string[], lengths: Record<string, number>): string[] {
+  const faults: string[] = [];
+  if (!(wet >= 0 && wet <= 1)) faults.push(`the data's share of wet on a fallen head's roots, ${String(wet)}, is not from 0 to 1`);
+  if (!(reachM > 0)) faults.push(`the data's reach of the shade under a fallen head's root, ${String(reachM)} m, is not over 0`);
+  for (const [name, entry] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(entry.tiers)) {
+      const said = record?.roots;
+      const ownSaid = record?.variant?.rootsOwn;
+      if (!inRoots(name)) {
+        if (said?.wet !== undefined || ownSaid !== undefined) faults.push(`${name}, ${tier}: a head without roots says how damp its roots are or names roots of its own`);
+        continue;
+      }
+      if (said?.wet !== wet) faults.push(`${name}, ${tier}: its roots are damp by ${String(said?.wet)}, the data has ${String(wet)}`);
+      if (said?.hollowReachM !== reachM) faults.push(`${name}, ${tier}: its roots count as open from ${String(said?.hollowReachM)} m off the stone, the data has ${String(reachM)} m`);
+      for (const [key, rows] of Object.entries(own)) {
+        if (ownSaid?.[key] !== rows.length) faults.push(`${name}, ${tier}: ${String(ownSaid?.[key])} roots of its own in the list "${key}", the data has ${rows.length}`);
+      }
+      for (const key of Object.keys(ownSaid ?? {})) {
+        if (!(key in own)) faults.push(`${name}, ${tier}: roots of its own in the list "${key}", which the data does not name`);
+      }
+      for (const height of heights) {
+        const found = said?.over?.[height];
+        if (found === undefined) {
+          faults.push(`${name}, ${tier}: the record does not say which roots lie over the height "${height}"`);
+          continue;
+        }
+        for (const one of found) {
+          const place = Number(one.line.split('/')[1]);
+          if (!(place < lengths[one.list])) faults.push(`${name}, ${tier}: the root ${one.line} of the list "${one.list}", one of the head's own, lies over the height "${height}", ${String(one.at)} m from the middle; the face is left free`);
+        }
+      }
+    }
+  }
+  return faults;
+}
+
+/**
+ * How wet the points of one material of a `.glb` are: the green of their point colour, as the mean over the
+ * points, the least, the most, and how many points there are. Nothing of a material the file does not hold
+ * (0 points).
+ */
+export function wetOf(bytes: Uint8Array, material: string): { mean: number; least: number; most: number; points: number } {
+  const glb = readGlb(bytes);
+  let sum = 0;
+  let least = 1;
+  let most = 0;
+  let points = 0;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      if (prim.attributes.COLOR_0 === undefined) throw new Error(`the material "${material}" of the .glb has no COLOR_0.`);
+      for (const colour of rowsOf(glb, prim.attributes.COLOR_0)) {
+        sum += colour[1];
+        least = Math.min(least, colour[1]);
+        most = Math.max(most, colour[1]);
+        points += 1;
+      }
+    }
+  }
+  return { mean: points > 0 ? sum / points : 0, least: points > 0 ? least : 0, most, points };
+}
+
+/** What a bake says of the roots it laid: how many lines, how each was eased, and which roots were laid thicker. */
+/** One line of roots that a bake found lying over an eye, the nose or the mouth: its name, the data's list it comes from, where it crosses that height (metres from the head's middle). */
+export interface RootOver { line: string; list: string; at: number }
+export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; wet?: number; over?: Record<string, RootOver[]> }
+
+/**
+ * The roots as the data has them (head.json; take 22): a record that says how its roots were laid says the
+ * easing (`rootEase`: how often a line is eased, how often its thickness, how far a sunk point is lifted back
+ * onto the skin) and the thickening (`rootThickFrom`: from which radius at the trunk, by how much) its head
+ * has in the data, and at least one line. With `must`, every record has to say it (the sample head, baked
+ * anew for the take); without, a record baked before the take may be silent (an other head, which keeps the
+ * easing it was baked with). A thickening under 1 or a lift under 0 is a fault of the data. Since take 23 a record
+ * also says over what share of the head's height above a place the roots leave open a root was already turned
+ * aside (`rootOpenLead`, the record's `openLead`): with `must` it has to say the data's; without, a record baked
+ * before the take may be silent on it, and one that speaks says what its head has. A share under 0 or of 1 or
+ * more is a fault of the data. Nothing where it holds.
+ */
+export function rootEaseFaults(records: Record<string, { roots?: RootsSaid }>, ease: readonly number[], thickFrom: readonly number[], must: boolean, openLead: number): string[] {
+  const faults: string[] = [];
+  const same = (a: readonly number[] | undefined, b: readonly number[]): boolean => a !== undefined && a.length === b.length && a.every((v, i) => v === b[i]);
+  if (ease.length !== 3 || ease[0] < 0 || ease[1] < 0 || ease[2] < 0) faults.push(`the data's easing ${JSON.stringify(ease)} is not three numbers of 0 or more`);
+  if (thickFrom.length !== 2 || thickFrom[1] < 1) faults.push(`the data's thickening ${JSON.stringify(thickFrom)} would lay a thick root thinner`);
+  if (!(openLead >= 0 && openLead < 1)) faults.push(`the data's turn above an open place, ${String(openLead)}, is no share of the head's height`);
+  for (const [name, record] of Object.entries(records)) {
+    const said = record.roots;
+    if (said === undefined) {
+      if (must) faults.push(`${name}: the record does not say how its roots were laid`);
+      continue;
+    }
+    if (!(said.lines >= 1)) faults.push(`${name}: the record says ${String(said.lines)} lines of roots`);
+    if (!same(said.ease, ease)) faults.push(`${name}: its roots were eased by ${JSON.stringify(said.ease)}, the data has ${JSON.stringify(ease)}`);
+    if (!same(said.thickFrom, thickFrom)) faults.push(`${name}: its thick roots were laid by ${JSON.stringify(said.thickFrom)}, the data has ${JSON.stringify(thickFrom)}`);
+    if (said.openLead === undefined ? must : said.openLead !== openLead) faults.push(`${name}: its roots were turned aside over ${String(said.openLead)} of the head's height above an open place, the data has ${String(openLead)}`);
+  }
+  return faults;
+}
+
+/**
+ * The face left free (the lead's word on run v75: eyes, nose and mouth left free; take 24). A record of the
+ * sample head says which lines of its roots lie over an eye, the nose and the mouth, measured by the bake on
+ * the lines where each crosses that height (`over`, by the data's name of the height). Every height of
+ * `heights` has to be said, and every line said there comes from a list of `free` (the roots the data lays
+ * across the face on purpose): a root of another list, or a fork of one, over one of the three is a fault.
+ * Nothing where it holds.
+ */
+export function rootsOverFaults(records: Record<string, { roots?: RootsSaid }>, heights: readonly string[], free: readonly string[]): string[] {
+  const faults: string[] = [];
+  for (const [name, record] of Object.entries(records)) {
+    const over = record.roots?.over;
+    if (over === undefined) {
+      faults.push(`${name}: the record does not say which roots lie over the face`);
+      continue;
+    }
+    for (const height of heights) {
+      const found = over[height];
+      if (found === undefined) {
+        faults.push(`${name}: the record does not say which roots lie over the height "${height}"`);
+        continue;
+      }
+      for (const one of found) {
+        if (!free.includes(one.list)) faults.push(`${name}: the root ${one.line} of the list "${one.list}" lies over the height "${height}", ${String(one.at)} m from the middle; the face is left free`);
+      }
+    }
+  }
+  return faults;
+}
+
+/**
+ * How the roots meet the stone, as the data has it (head.json; takes 24 and 25): a record that says how wide a
+ * hollow of the stone the ground under its roots closes (`rootBridgeM`, the record's `bridgeM`, metres) and
+ * from how far off the stone's skin a root's own skin counts as open (`rootHollowReachM`, the record's
+ * `hollowReachM`, metres: the blue of the roots' point colour, which the look's recipe shades by) says the
+ * numbers its head has in the data. With `must`, every record has to say both (the sample head, baked anew
+ * for take 25); without, a record baked before the take may be silent on them (an other head, which keeps what
+ * it was baked with). A width or a reach that is not over 0 is a fault of the data. Nothing where it holds.
+ */
+export function rootReachFaults(records: Record<string, { roots?: RootsSaid }>, bridgeM: number, hollowReachM: number, must: boolean): string[] {
+  const faults: string[] = [];
+  if (!(bridgeM > 0)) faults.push(`the data's width of a bridged hollow, ${String(bridgeM)} m, is not over 0`);
+  if (!(hollowReachM > 0)) faults.push(`the data's reach of the shade under a root, ${String(hollowReachM)} m, is not over 0`);
+  for (const [name, record] of Object.entries(records)) {
+    const said = record.roots;
+    if (said === undefined) {
+      if (must) faults.push(`${name}: the record does not say how its roots were laid`);
+      continue;
+    }
+    if (said.bridgeM === undefined ? must : said.bridgeM !== bridgeM) faults.push(`${name}: its roots bridge hollows of ${String(said.bridgeM)} m, the data has ${String(bridgeM)} m`);
+    if (said.hollowReachM === undefined ? must : said.hollowReachM !== hollowReachM) faults.push(`${name}: its roots count as open from ${String(said.hollowReachM)} m off the stone, the data has ${String(hollowReachM)} m`);
+  }
+  return faults;
+}
+
+/**
+ * The roots of each upright other head, as the data has them a head (head.json, take 27; the lists that end in
+ * `Each` hold one number for each such head in the order the layout has them): by what the thickness drawn for
+ * each of its roots is multiplied (`variantRootThickEach`, the record's `variant.rootThick`) and from how far off
+ * the stone's skin a root's own skin counts as open (`variantRootHollowReachEach`, the record's
+ * `roots.hollowReachM`, metres: the blue of the roots' point colour, which the look's recipe shades by). A
+ * record that says either says its head's own number; and a head whose reach is not the other heads' common one
+ * (`reachOfOthers`: it was baked anew for it) and that keeps roots has to say its reach at every tier. A head the
+ * data has no number for is a fault. Nothing where it holds.
+ */
+export function otherRootsFaults(table: Record<string, { tiers: Record<string, { variant?: { rootKeep?: number; rootThick?: number; bare?: boolean }; roots?: RootsSaid }> }>, thickOf: (head: string) => number | undefined, reachOf: (head: string) => number | undefined, reachOfOthers: number): string[] {
+  const faults: string[] = [];
+  for (const [head, row] of Object.entries(table)) {
+    const [thick, reach] = [thickOf(head), reachOf(head)];
+    if (thick === undefined || !(thick > 0)) faults.push(`"${head}": the data has no thickness over 0 for this head's roots (${String(thick)})`);
+    if (reach === undefined || !(reach > 0)) faults.push(`"${head}": the data has no reach over 0 for the shade under this head's roots (${String(reach)})`);
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const v = record.variant;
+      if (v?.rootThick !== undefined && v.rootThick !== thick) faults.push(`"${head}" at ${tier}: its roots are thicker by ${String(v.rootThick)}, the data has ${String(thick)}`);
+      const rooted = v?.bare !== true && (v?.rootKeep ?? 0) > 0;
+      const said = record.roots?.hollowReachM;
+      if (said === undefined ? rooted && reach !== reachOfOthers : said !== reach) faults.push(`"${head}" at ${tier}: its roots count as open from ${String(said)} m off the stone, the data has ${String(reach)} m for this head`);
+    }
+  }
+  return faults;
+}
+
+/** One record of a fallen head: the stone alone, upright in its file, with the head's own measures as the bake wrote them. */
+export interface FallenRecord extends TierRecord {
+  lying?: { tall: number; wide: number; deep: number };
+  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carveOwn?: string[]; rootKeep?: number; rootThick?: number; roots?: { takenOut: number[]; turned: number }; rootsOwn?: Record<string, number> };
+  roots?: RootsSaid;
+}
+
+/**
+ * The points of a file's meshes of `material` that lie under the file's own floor (its y 0: the foot of a head, the
+ * break of one that lies) by more than `underM`, and the lowest of them. A fallen head lies broken off its plinth:
+ * nothing lies under its foot, so a root that runs on past the foot stands off the break in the air once the
+ * head is laid over (head.json, `fallenRootEndM`, take 18).
+ */
+export function underFloor(bytes: Uint8Array, material: string, underM: number): { points: number; under: number; lowest: number } {
+  const glb = readGlb(bytes);
+  let points = 0;
+  let under = 0;
+  let lowest = Infinity;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      for (const row of rowsOf(glb, prim.attributes.POSITION)) {
+        points += 1;
+        if (row[1] < -underM) under += 1;
+        if (row[1] < lowest) lowest = row[1];
+      }
+    }
+  }
+  return { points, under, lowest };
+}
+
+/**
+ * What is wrong with the numbers a fallen head is said to have of its own over the common `fallenCarve` (head.json,
+ * `fallenCarveEach`, take 17: a fallen head is the same carving as its standing twin, lying). `ownOf` gives the
+ * data's names for a head by its name. Nothing where every tier's record of a head with such numbers names
+ * exactly them (`carveOwn`, as variants.py wrote them into the head's data), and no record of a head without any
+ * names one.
+ */
+export function carveOwnFaults(fallen: Record<string, { tiers: Record<string, FallenRecord | undefined> }>, ownOf: (name: string) => readonly string[]): string[] {
+  const faults: string[] = [];
+  for (const [name, head] of Object.entries(fallen)) {
+    const want = [...ownOf(name)].sort().join(', ');
+    for (const [tier, record] of Object.entries(head.tiers)) {
+      const v = record?.variant;
+      if (!v) continue;
+      const said = v.carveOwn === undefined ? undefined : [...v.carveOwn].sort().join(', ');
+      if (want.length > 0) {
+        if (said !== want) faults.push(`"${name}" at ${tier}: the record names ${said === undefined ? 'no numbers' : `"${said}"`} of the head's own, the data "${want}".`);
+      } else if (said !== undefined) {
+        faults.push(`"${name}" at ${tier}: the record names numbers of the head's own, the data gives this head none.`);
+      }
+    }
+  }
+  return faults;
+}
+
+/**
+ * How far the stone of a head's file stands back from the back corners of its own block, seen from above
+ * (take 29: the fallen head left of the walker's way is a rounded head, as the unit's approved picture has it,
+ * where a standing head is a block with corners). Of the stone's points between `slab[0]` and `slab[1]` of the
+ * stone's height (a slab under the ears, where nothing but the block stands): the least way, in plan, from a
+ * back corner of that slab's own box (as wide as its widest point either side of the middle, as far back as
+ * its hindmost) to a point of the stone, in metres. A square block comes close to its corners, a round one
+ * stays off them. Null where the stone has no point in the slab.
+ */
+export function backCornerGap(bytes: Uint8Array, stone: string, slab: readonly number[]): number | null {
+  const glb = readGlb(bytes);
+  const points: number[][] = [];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) points.push(point);
+    }
+  }
+  const high = points.reduce((most, point) => Math.max(most, point[1]), -Infinity);
+  const inSlab = points.filter((point) => point[1] >= slab[0] * high && point[1] <= slab[1] * high);
+  if (inSlab.length === 0) return null;
+  const half = inSlab.reduce((most, point) => Math.max(most, Math.abs(point[0])), 0);
+  const back = inSlab.reduce((least, point) => Math.min(least, point[2]), Infinity);
+  return inSlab.reduce((least, point) => Math.min(least, Math.hypot(half - Math.abs(point[0]), point[2] - back)), Infinity);
+}
+
+/**
+ * What is wrong with how round a fallen head's block is (head.json, `fallenRoundEach`; take 29). `gap` is the
+ * head's `backCornerGap`, `least` what the data asks of it in metres (0: nothing is asked of this head).
+ * Nothing where the stone stays off the back corners of its block by `least` at least.
+ */
+export function roundFaults(gap: number | null, least: number): string[] {
+  if (!(least > 0)) return [];
+  if (gap === null) return ['the stone has no point in the slab where the block\'s back corners are looked for.'];
+  if (gap < least) return [`the stone comes within ${gap.toFixed(3)} m of the back corners of its block, the data asks ${least} m at least: the block is square where a rounded head is asked.`];
+  return [];
+}
+
+/**
+ * What is wrong with the band of the heads that bear a fringe (the data's `fallenFringeBand` for the fallen heads,
+ * take 15, and `variantFringeBand` for the upright other heads: the
+ * band's break and the bites out of its lower edge are cut after the fringe is laid and bit it off whole, so
+ * such a head keeps a share of the break and bites of its own). `rodsOf` gives the data's count of rods for a
+ * head by its name; `breakM` is the break's size on every other head; `keep` the data's share and its count of
+ * bites. Nothing where every tier's record of a head with a fringe says the data's rods, a break of the share
+ * at most and the data's bites, and no record of a head without a fringe says a fringe's band.
+ */
+export function fringeBandFaults(
+  fallen: Record<string, { tiers: Record<string, FallenRecord | undefined> }>,
+  rodsOf: (name: string) => number,
+  breakM: number,
+  keep: { breakShare: number; bites: number },
+): string[] {
+  const faults: string[] = [];
+  const most = breakM * keep.breakShare;
+  for (const [name, head] of Object.entries(fallen)) {
+    const rods = rodsOf(name);
+    for (const [tier, record] of Object.entries(head.tiers)) {
+      const v = record?.variant;
+      if (!v) continue;
+      if (rods > 0) {
+        if (v.fringeRods !== rods) faults.push(`"${name}" at ${tier}: the record says ${v.fringeRods ?? 'no'} rods of a fringe, the data ${rods}.`);
+        if (v.bandBreakM === undefined || v.bandBreakM > most + 1e-3) faults.push(`"${name}" at ${tier}: the band's break is ${v.bandBreakM ?? 'not said'} m, over ${most.toFixed(3)} m: it bites the fringe off.`);
+        if (v.bandBites !== keep.bites) faults.push(`"${name}" at ${tier}: ${v.bandBites ?? 'no count of'} bites out of the band's edge, the data has ${keep.bites} for a head with a fringe.`);
+      } else if (v.fringeRods || v.bandBites !== undefined) {
+        faults.push(`"${name}" at ${tier}: the record says a fringe's band, the data gives this head no fringe.`);
+      }
+    }
+  }
+  return faults;
+}
+
+/** Where the data's list `fringe` says how far the row of rods reaches (a share of half the head's width) and how thick a rod is (its radius, metres): bake branch, form.py. */
+const FRINGE_REACH = 1;
+const FRINGE_RADIUS = 4;
+
+/**
+ * What is wrong with the row of rods of a head that bears a fringe (take 28: the right fallen head has more and
+ * thinner rods than its standing twin, as the unit's approved picture has them): `fringe` is the data's list for
+ * that head, `rods` its count of rods, `wideM` the head's own width. The rods stand evenly across the list's
+ * reach of the width. Nothing where a rod is no thicker than the step from one rod to the next (they do not run
+ * into one another) and the gap between two is no wider than a rod (the row reads as a row, not as single bars).
+ */
+export function fringeRowFaults(name: string, fringe: number[], rods: number, wideM: number): string[] {
+  const faults: string[] = [];
+  if (rods < 2) return faults;
+  const step = (fringe[FRINGE_REACH] * wideM) / (rods - 1);
+  const thick = 2 * fringe[FRINGE_RADIUS];
+  if (thick > step) faults.push(`"${name}": ${rods} rods ${thick.toFixed(3)} m thick stand ${step.toFixed(3)} m apart: they run into one another.`);
+  if (step - thick > thick) faults.push(`"${name}": ${rods} rods ${thick.toFixed(3)} m thick stand ${step.toFixed(3)} m apart: the gap between two is wider than a rod.`);
+  return faults;
+}
+
+/**
+ * What is wrong with the fallen heads of the table of the made models (`fallen`, by the head's name in the
+ * layout; the lead's note n2500 of Dec 4, 2026, point 2) against the layout and the config. Nothing where:
+ * every thing of the area that is of the sample head's kind and that the layout turns has an entry, and no
+ * other name has one; each entry holds a record for every tier, made for that thing, of the tier it stands
+ * under or of a lighter one, no heavier than the config's count for the record's own tier and with that tier's
+ * side of maps; each record says the head lies, and its width, height and depth are those of a standing head
+ * by the data's share for its side of the walker's way (`own`: the data's `fallenSizeShare` and the middle of
+ * the walker's way, with the sample head's box of the layout; the lead's note n2620 of Dec 4, 2026, point 1:
+ * the same carving as a standing one, lying, a dressed shape larger than its box); and no file and no sha256
+ * stands under two heads.
+ */
+export function fallenFaults(
+  fallen: Record<string, { tiers: Record<string, FallenRecord | undefined> }>,
+  solids: readonly LayoutSolid[],
+  keys: { solid: string; triangles: Record<string, number>; mapSide: Record<string, number> },
+  tiers: readonly string[],
+  full: string,
+  own: { share: readonly number[]; way: number },
+): string[] {
+  const faults: string[] = [];
+  const sample = solids.find((s) => s.name === keys.solid);
+  if (!sample) return [`the layout has no thing "${keys.solid}".`];
+  const standing = sample.size ?? [0, 0, 0];
+  const due = solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) !== 0);
+  for (const s of due) if (!Object.hasOwn(fallen, s.name)) faults.push(`"${s.name}" lies in the layout as a fallen head and has no built form in the table.`);
+  const weight = (tier: string): number => (tier === full ? Infinity : keys.triangles[tier]);
+  const heavyFirst = [...tiers].sort((a, b) => weight(b) - weight(a));
+  const seen = { file: new Map<string, string>(), sha: new Map<string, string>() };
+  const once = (map: Map<string, string>, key: string, name: string, what: string): void => {
+    const before = map.get(key);
+    if (before !== undefined && before !== name) faults.push(`"${name}" and "${before}" have the same ${what}: one is a copy of the other.`);
+    map.set(key, name);
+  };
+  for (const [name, entry] of Object.entries(fallen)) {
+    const solid = due.find((s) => s.name === name);
+    if (!solid) { faults.push(`"${name}" has a built form among the fallen heads and is no turned thing of the sample head's kind in the layout.`); continue; }
+    const share = own.share[solid.centre[0] < own.way ? 0 : 1];
+    const size = standing.map((v) => Math.round(v * share * 1e4) / 1e4);
+    let lightest = -1;
+    for (const tier of heavyFirst) {
+      const r = entry.tiers[tier];
+      if (!r) { faults.push(`"${name}" has no record for the tier "${tier}".`); continue; }
+      const own = heavyFirst.indexOf(r.tier);
+      if (own < 0) { faults.push(`the record of "${name}" under "${tier}" says it is of "${r.tier}", which is no tier of the config.`); continue; }
+      if (own < heavyFirst.indexOf(tier)) faults.push(`the record of "${name}" under "${tier}" is of the heavier tier "${r.tier}".`);
+      if (own < lightest) faults.push(`"${name}" draws a heavier file at "${tier}" than at a heavier tier.`);
+      lightest = Math.max(lightest, own);
+      if (r.layoutSolid !== name) faults.push(`the record of "${name}" under "${tier}" was made for "${r.layoutSolid}".`);
+      const count = r.meshes.reduce((sum, m) => sum + m.triangles, 0);
+      if (r.tier !== full && !(count <= keys.triangles[r.tier])) faults.push(`the model of "${name}" under "${tier}" has ${count} triangles, over the config's ${keys.triangles[r.tier]} for "${r.tier}".`);
+      if (r.mapSize !== keys.mapSide[r.tier]) faults.push(`the maps of "${name}" under "${tier}" are ${r.mapSize} px a side, the config has ${keys.mapSide[r.tier]} for "${r.tier}".`);
+      once(seen.file, r.file, name, 'file');
+      once(seen.sha, r.sha256, name, 'sha256');
+      const l = r.lying;
+      if (!l) { faults.push(`the record of "${name}" under "${tier}" does not say that the head lies.`); continue; }
+      if (Math.abs(l.tall - size[1]) > 1e-9) faults.push(`the head of "${name}" under "${tier}" is ${l.tall} m tall, which is not a standing head's height by the data's share, ${size[1]} m.`);
+      if (Math.abs(l.wide - size[0]) > 1e-9 || Math.abs(l.deep - size[2]) > 1e-9) faults.push(`the head of "${name}" under "${tier}" is ${l.wide} by ${l.deep} m across, a standing head's by the data's share ${size[0]} by ${size[2]} m.`);
+      if (r.variant && r.variant.head !== name) faults.push(`the draws of the record of "${name}" under "${tier}" are those of "${r.variant.head}".`);
+    }
+    for (const tier of Object.keys(entry.tiers)) if (!tiers.includes(tier)) faults.push(`"${name}" has a record under "${tier}", which is no tier of the config.`);
+  }
+  return faults;
+}
+
+/** A direction as a turn leaves it (the turn a unit quaternion [x, y, z, w]). */
+function turnedAs(q: readonly number[], v: readonly number[]): number[] {
+  const [x, y, z, w] = q;
+  const t = [2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0])];
+  return [v[0] + w * t[0] + y * t[2] - z * t[1], v[1] + w * t[1] + z * t[0] - x * t[2], v[2] + w * t[2] + x * t[1] - y * t[0]];
+}
+
+/** What a fallen head's pose is held to: the data's tilt and rise, the bed it rests on, the water, and the walker's way. */
+export interface LyingLimits {
+  /** The head's own height, upright as its file holds it, in metres (its record's `lying.tall`). */
+  tallM: number;
+  /** How far the crown is lifted from flat, in degrees, and how far the head's middle stands over its box's middle, in metres. */
+  tiltDeg: number;
+  riseM: number;
+  /** How far the head's middle stands from its box's middle along the world's x and z, in metres (signed). */
+  outXM: number;
+  outZM: number;
+  /** How far the dressed head is turned about the upright beyond the layout's own turn of its thing, in degrees. */
+  turnDeg: number;
+  /** How far the head is first turned about its own long line, in degrees, signed as a turn about the file's upright (take 7: the face looks up). */
+  rollDeg: number;
+  /** The top of the bed under the water and the water's top, in metres, from the layout. */
+  bedTop: number;
+  water: number;
+  /** How far the stone's lowest point may lie under the bed's top, or miss the depth `underM`, in metres. */
+  restM: number;
+  /** How far under the water's top the stone's lowest point lies, in metres: the head stands on the silt over the bed, which the water hides. */
+  underM: number;
+  /** The points of the walker's path, and the least distance, seen from above, any point of the stone keeps from that line, in metres. */
+  path: readonly (readonly number[])[];
+  clearM: number;
+}
+
+/** The least distance, seen from above, from a point to the line of the walker's path, in metres. */
+export function fromPath(point: readonly number[], path: readonly (readonly number[])[]): number {
+  let least = Infinity;
+  for (let i = 0; i + 1 < path.length; i += 1) {
+    const [ax, , az] = path[i];
+    const [bx, , bz] = path[i + 1];
+    const len = (bx - ax) ** 2 + (bz - az) ** 2;
+    const t = len === 0 ? 0 : Math.min(1, Math.max(0, ((point[0] - ax) * (bx - ax) + (point[2] - az) * (bz - az)) / len));
+    least = Math.min(least, Math.hypot(point[0] - ax - t * (bx - ax), point[2] - az - t * (bz - az)));
+  }
+  return least;
+}
+
+/** Where the skins of a posed model (its stone, or its stone and its roots: the material names given) stand in the world: their lowest and highest point and their least distance from the walker's path, seen from above. */
+export function posedReach(thing: BuiltModel, bytes: Uint8Array, skins: readonly string[], path: readonly (readonly number[])[]): { low: number; high: number; fromPathM: number; meshes: number } {
+  const glb = readGlb(bytes);
+  let low = Infinity;
+  let high = -Infinity;
+  let off = Infinity;
+  let meshes = 0;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (!skins.includes(glb.json.materials?.[prim.material ?? -1]?.name ?? '')) continue;
+      meshes += 1;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) {
+        const w = turnedAs(thing.pose.q, point);
+        const at = [w[0] + thing.pose.p[0], w[1] + thing.pose.p[1], w[2] + thing.pose.p[2]];
+        low = Math.min(low, at[1]);
+        high = Math.max(high, at[1]);
+        off = Math.min(off, fromPath(at, path));
+      }
+    }
+  }
+  return { low, high, fromPathM: off, meshes };
+}
+
+/** What a mound under a fallen head is held to: the bed, the water, its own numbers and the walker's way. */
+export interface MoundLimits {
+  /** The top of the bed under the head's box, and the water's top, in metres. */
+  bedTop: number;
+  water: number;
+  /** How high the mound's flat top stands over the bed, and how far its rim may lie under the bed's top, in metres (the data's `fallenBeforeMound`). */
+  highM: number;
+  sunkM: number;
+  /** How far the mound's plan may reach about the plan of the head's box, in metres, and half the walker's body. */
+  outOfBoxM: number;
+  halfBodyM: number;
+  /** The share of the way out over which the top is flat, and by what share the rim draws in at most. */
+  flatShare: number;
+  edgeVary: number;
+  /** How far the lowest point of the head's stone may miss the mound's top, in metres (the data's `fallenRestM`). */
+  restM: number;
+  /** The material names: the silt, then the broken stone. */
+  materials: readonly [string, string];
+}
+
+/**
+ * What is wrong with the mound of silt and broken stone a fallen head rests on (the lead's note n3010 of Dec 5,
+ * 2026, point 3), as a thing to draw, against the head's box of the layout and the head as it is laid (`head`,
+ * with the bytes of its file and its stone's name). Nothing where: it is a built model of the unit, a piece of
+ * the head's own part, never scaled and turned about the upright alone; its file holds the silt and the broken
+ * stone and no other skin; the mound rests on the bed (its rim at the bed's top or under it by the data's
+ * margin at most, no point of it higher over the bed than the data's height, its top at that height), lies
+ * whole under the water, reaches out of the box's plan no further than the data has it and less than half the
+ * walker's body, with no broken stone over the silt's top; and the head's stone rests on the mound: its lowest
+ * point stands at the mound's top, to the data's rest, over the mound's flat top.
+ */
+export function moundFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, file: string, head: { thing: BuiltModel; bytes: Uint8Array; stone: string }, limits: MoundLimits): string[] {
+  const faults: string[] = [];
+  const near = 1e-4;
+  if (thing.is !== 'model' || thing.standIn !== false) faults.push('the mound is not a built model.');
+  if (thing.unit !== unit || thing.part !== head.thing.part || thing.piece === undefined) faults.push(`the mound is not a piece of the head's own part of the unit ${unit}.`);
+  if (thing.file !== file) faults.push('the mound does not name the file of its record.');
+  const q = thing.pose.q;
+  if (Math.abs(Math.hypot(q[0], q[1], q[2], q[3]) - 1) > 1e-9) faults.push('the mound\'s pose is no plain turn: it would scale the model.');
+  if (Math.abs(turnedAs(q, [0, 1, 0])[1] - 1) > 1e-9) faults.push('the mound does not lie flat: its pose turns it off the upright.');
+  let glb: Glb;
+  try { glb = readGlb(bytes); } catch (e) { return [...faults, (e as Error).message]; }
+  const skins = (glb.json.meshes ?? []).flatMap((mesh) => mesh.primitives.map((prim) => glb.json.materials?.[prim.material ?? -1]?.name ?? ''));
+  if (skins.join('|') !== limits.materials.join('|')) faults.push(`the mound's file holds the skins ${skins.join(', ')}: it should hold the silt and the broken stone, ${limits.materials.join(', ')}.`);
+  const placed = (of: BuiltModel, from: Uint8Array, names: readonly string[]): number[][] => {
+    const g = readGlb(from);
+    const out: number[][] = [];
+    for (const mesh of g.json.meshes ?? []) {
+      for (const prim of mesh.primitives) {
+        if (!names.includes(g.json.materials?.[prim.material ?? -1]?.name ?? '')) continue;
+        for (const point of rowsOf(g, prim.attributes.POSITION)) {
+          const w = turnedAs(of.pose.q, point);
+          out.push([w[0] + of.pose.p[0], w[1] + of.pose.p[1], w[2] + of.pose.p[2]]);
+        }
+      }
+    }
+    return out;
+  };
+  const silt = placed(thing, bytes, [limits.materials[0]]);
+  const broken = placed(thing, bytes, [limits.materials[1]]);
+  if (silt.length === 0 || broken.length === 0) return [...faults, 'the mound has no silt or no broken stone.'];
+  const ys = silt.map((p) => p[1]);
+  const low = Math.min(...ys);
+  const high = Math.max(...ys);
+  if (low > limits.bedTop + near || low < limits.bedTop - limits.sunkM - near) faults.push(`the mound does not rest on the bed: its rim stands at ${low.toFixed(3)} m, the bed's top at ${limits.bedTop.toFixed(3)} m.`);
+  if (Math.abs(high - limits.bedTop - limits.highM) > near) faults.push(`the mound's top does not stand the data's ${limits.highM} m over the bed: it stands at ${high.toFixed(3)} m, the bed's top at ${limits.bedTop.toFixed(3)} m.`);
+  if (high >= limits.water) faults.push(`the mound does not lie under the water: its top stands at ${high.toFixed(3)} m, the water at ${limits.water.toFixed(3)} m.`);
+  const brokenHigh = Math.max(...broken.map((p) => p[1]));
+  if (brokenHigh > high) faults.push(`a broken stone stands over the mound's top, where the head lies: ${brokenHigh.toFixed(3)} m over ${high.toFixed(3)} m.`);
+  if (Math.min(...broken.map((p) => p[1])) < limits.bedTop - limits.sunkM - near) faults.push('a broken stone reaches under the bed.');
+  // in the box's own plan: how far the mound stands out of it
+  const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+  const inPlan = (at: readonly number[]): [number, number] => {
+    const dx = at[0] - solid.centre[0];
+    const dz = at[2] - solid.centre[2];
+    return [dx * Math.cos(turn) - dz * Math.sin(turn), dx * Math.sin(turn) + dz * Math.cos(turn)];
+  };
+  const size = solid.size ?? [0, 0, 0];
+  const out = Math.max(...[...silt, ...broken].map((p) => { const [a, b] = inPlan(p); return Math.max(Math.abs(a) - size[0] / 2, Math.abs(b) - size[2] / 2); }));
+  if (out > limits.outOfBoxM + near || out >= limits.halfBodyM) faults.push(`the mound stands ${out.toFixed(3)} m out of the plan of the head's box: the data has ${limits.outOfBoxM} m, and half the walker's body is ${limits.halfBodyM} m.`);
+  // the head on the mound
+  const stone = placed(head.thing, head.bytes, [head.stone]);
+  if (stone.length === 0) return [...faults, `the head's file has no mesh of the material "${head.stone}".`];
+  const lowest = stone.reduce((least, p) => (p[1] < least[1] ? p : least));
+  if (Math.abs(lowest[1] - high) > limits.restM) faults.push(`the head's stone does not rest on the mound: its lowest point stands at ${lowest[1].toFixed(3)} m, the mound's top at ${high.toFixed(3)} m.`);
+  const [a, b] = inPlan(lowest);
+  const flat = limits.flatShare * (1 - limits.edgeVary);
+  if ((a / ((size[0] / 2 + limits.outOfBoxM) * flat)) ** 2 + (b / ((size[2] / 2 + limits.outOfBoxM) * flat)) ** 2 > 1) faults.push(`the head's lowest point does not lie over the mound's flat top: it lies ${a.toFixed(3)} m along the box and ${b.toFixed(3)} m across it from the middle.`);
+  return faults;
+}
+
+/**
+ * Which boxes of the layout the skins of a posed model meet (its stone, or its stone and its roots: the material
+ * names given), and how far they stand out of its own (the lead's
+ * note n2620 of Dec 4, 2026, point 1: a fallen head is a dressed shape larger than its box, which may stand out
+ * of it wherever it meets no path, step, plinth or other thing's box). `meets`: the names of the given things
+ * whose box, turned as the layout turns it, holds a point of those skins. `outM`: the furthest any point of
+ * them lies outside the model's own box along the box's own width, height and depth, in metres.
+ */
+export function posedAgainst(thing: BuiltModel, bytes: Uint8Array, skins: readonly string[], own: LayoutSolid, others: readonly LayoutSolid[]): { meets: string[]; outM: [number, number, number] } {
+  const glb = readGlb(bytes);
+  const inBox = (at: readonly number[], s: LayoutSolid): [number, number, number] => {
+    const a = (-(s.turn_y_deg ?? 0) * Math.PI) / 180;
+    const d = [at[0] - s.centre[0], at[1] - s.centre[1], at[2] - s.centre[2]];
+    const size = s.size ?? [0, 0, 0];
+    return [Math.abs(Math.cos(a) * d[0] + Math.sin(a) * d[2]) - size[0] / 2, Math.abs(d[1]) - size[1] / 2, Math.abs(-Math.sin(a) * d[0] + Math.cos(a) * d[2]) - size[2] / 2];  // the point in the box's own axes: turned back about y
+  };
+  const meets = new Set<string>();
+  const outM: [number, number, number] = [0, 0, 0];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (!skins.includes(glb.json.materials?.[prim.material ?? -1]?.name ?? '')) continue;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) {
+        const w = turnedAs(thing.pose.q, point);
+        const at = [w[0] + thing.pose.p[0], w[1] + thing.pose.p[1], w[2] + thing.pose.p[2]];
+        const out = inBox(at, own);
+        for (let i = 0; i < 3; i += 1) outM[i] = Math.max(outM[i], out[i]);
+        for (const s of others) {
+          if (s.size === undefined || meets.has(s.name)) continue;
+          const o = inBox(at, s);
+          if (o[0] < 0 && o[1] < 0 && o[2] < 0) meets.add(s.name);
+        }
+      }
+    }
+  }
+  return { meets: [...meets], outM };
+}
+
+/**
+ * How near the skins of a posed model (the material names given) come to the boxes of other things, each box
+ * turned as the layout turns it: the least distance from any point of those skins to any of the boxes, in
+ * metres (0 where a point lies inside one), the name of that box, the point and the box's nearest point to it.
+ * The measure of `measure_fallen.py` and `cover_fallen.py` (the gap), on the thing as the scene poses it.
+ */
+export function posedApart(thing: BuiltModel, bytes: Uint8Array, skins: readonly string[], others: readonly LayoutSolid[]): { leastM: number; nearest: string; from: [number, number, number]; to: [number, number, number] } {
+  const glb = readGlb(bytes);
+  let best = { leastM: Infinity, nearest: '', from: [0, 0, 0] as [number, number, number], to: [0, 0, 0] as [number, number, number] };
+  const boxes = others.filter((s) => s.size !== undefined).map((s) => {
+    const a = (-(s.turn_y_deg ?? 0) * Math.PI) / 180;
+    return { s, cos: Math.cos(a), sin: Math.sin(a), half: [s.size![0] / 2, s.size![1] / 2, s.size![2] / 2] };
+  });
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (!skins.includes(glb.json.materials?.[prim.material ?? -1]?.name ?? '')) continue;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) {
+        const w = turnedAs(thing.pose.q, point);
+        const at: [number, number, number] = [w[0] + thing.pose.p[0], w[1] + thing.pose.p[1], w[2] + thing.pose.p[2]];
+        for (const b of boxes) {
+          const d = [at[0] - b.s.centre[0], at[1] - b.s.centre[1], at[2] - b.s.centre[2]];
+          const own = [b.cos * d[0] + b.sin * d[2], d[1], -b.sin * d[0] + b.cos * d[2]];  // the point in the box's own axes: turned back about y
+          const held = own.map((v, i) => Math.min(b.half[i], Math.max(-b.half[i], v)));  // the box's nearest point to it, in the box's own axes
+          const off = Math.hypot(own[0] - held[0], own[1] - held[1], own[2] - held[2]);
+          if (off < best.leastM) {
+            best = { leastM: off, nearest: b.s.name, from: at, to: [b.s.centre[0] + b.cos * held[0] - b.sin * held[2], b.s.centre[1] + held[1], b.s.centre[2] + b.sin * held[0] + b.cos * held[2]] };
+          }
+        }
+      }
+    }
+  }
+  return best;
+}
+
+/** The bounds a fallen head's place and turn keep, from the data file: see `apartFaults`. */
+export interface ApartLimits {
+  /** The least distance the skins keep from the box of every other thing, in metres (`fallenApartM`). */
+  apartM: number;
+  /** The furthest the middle of the head's height may stand from the middle of its box, seen from above, in metres (`fallenReachM`). */
+  reachM: number;
+  /** How far the head's middle stands from its box's middle along x and z, in metres (the pose's `outXM`, `outZM`). */
+  outXM: number;
+  outZM: number;
+  /** The data's turn about the upright beyond the layout's, the furthest the scan tries it to either side and the scan's step, in degrees (`fallenTurnDeg`, `fallenTurnMostDeg`, `fallenTurnStepDeg`). */
+  turnDeg: number;
+  turnMostDeg: number;
+  turnStepDeg: number;
+}
+
+/**
+ * What is wrong with where a fallen head lies and how it is turned, against the bounds of the data file (the
+ * lead's note n2870 of Dec 5, 2026, point 5: a test for the turn's bounds follows the look; take 7 turned the
+ * left head to within 0.010 m of a plinth's box and only the script, run by hand, showed it). Nothing where its
+ * skins keep `apartM` from the box of every other thing; the middle of its height stands no further than
+ * `reachM` from the middle of its own box, seen from above; and its turn beyond the layout's is one the scan
+ * tries: no further than `turnMostDeg` to either side, a whole count of `turnStepDeg`.
+ */
+export function apartFaults(apart: { leastM: number; nearest: string }, limits: ApartLimits): string[] {
+  const faults: string[] = [];
+  if (!(apart.leastM >= limits.apartM)) faults.push(`the head comes within ${apart.leastM.toFixed(3)} m of the box of "${apart.nearest}": the data keeps it ${limits.apartM} m off every other thing's box.`);
+  const off = Math.hypot(limits.outXM, limits.outZM);
+  if (off > limits.reachM + 1e-9) faults.push(`the middle of the head stands ${off.toFixed(3)} m from the middle of its box, seen from above: the data's reach is ${limits.reachM} m.`);
+  if (Math.abs(limits.turnDeg) > limits.turnMostDeg) faults.push(`the head is turned ${limits.turnDeg} degrees beyond the layout's turn: the scan tries ${limits.turnMostDeg} to either side at most.`);
+  const steps = limits.turnDeg / limits.turnStepDeg;
+  if (Math.abs(steps - Math.round(steps)) > 1e-9) faults.push(`the head's turn of ${limits.turnDeg} degrees is no whole count of the scan's step of ${limits.turnStepDeg}: the scan did not set it.`);
+  return faults;
+}
+
+/**
+ * How much moss a head's stone carries, read from its point colour (red is moss): on its face and on the whole
+ * stone, each a mean by area, 0 to 1. The face here is the builder's measure that the lead's note n2930 names:
+ * the triangles of the stone whose own flat side looks within `faceDeg` degrees of the head's front, the file's
+ * +z, at any height. A triangle's moss is the mean of its three corners'.
+ */
+export function mossOf(bytes: Uint8Array, stone: string, faceDeg: number): { face: number; whole: number; faceTriangles: number } {
+  const glb = readGlb(bytes);
+  const least = Math.cos((faceDeg * Math.PI) / 180);
+  let faceArea = 0;
+  let faceMoss = 0;
+  let wholeArea = 0;
+  let wholeMoss = 0;
+  let faceTriangles = 0;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      if (prim.attributes.COLOR_0 === undefined) throw new Error(`the stone of the .glb has no COLOR_0.`);
+      const points = rowsOf(glb, prim.attributes.POSITION);
+      const colours = rowsOf(glb, prim.attributes.COLOR_0);
+      const corners = prim.indices === undefined ? points.map((_, i) => i) : cornersOf(glb, prim.indices);
+      for (let i = 0; i + 2 < corners.length; i += 3) {
+        const [a, b, c] = [points[corners[i]], points[corners[i + 1]], points[corners[i + 2]]];
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        const twice = Math.hypot(n[0], n[1], n[2]);
+        const moss = (colours[corners[i]][0] + colours[corners[i + 1]][0] + colours[corners[i + 2]][0]) / 3;
+        wholeArea += twice;
+        wholeMoss += twice * moss;
+        if (n[2] / Math.max(twice, 1e-12) > least) {
+          faceArea += twice;
+          faceMoss += twice * moss;
+          faceTriangles += 1;
+        }
+      }
+    }
+  }
+  return { face: faceArea > 0 ? faceMoss / faceArea : NaN, whole: wholeArea > 0 ? wholeMoss / wholeArea : NaN, faceTriangles };
+}
+
+/** The means, by area, of a stone floor's or wall's point colour on two kinds of its triangles: `top`, and `upright`. */
+export interface StoneFaces { top: { moss: number; wet: number; open: number; area: number }; upright: { moss: number; wet: number; open: number; area: number } }
+
+/**
+ * A stone floor's or wall's point colour (red is moss, green is wet, blue is how open a point lies), as means by
+ * area over the triangles whose own flat side looks within `leanDeg` degrees of straight up (the file's +y: its
+ * top, a tread) and over those that stand within `leanDeg` degrees of upright (a riser, a wall's face). A
+ * triangle's value is the mean of its three corners'. NaN where the stone has no such triangle.
+ */
+export function stoneFaces(bytes: Uint8Array, stone: string, leanDeg: number): StoneFaces {
+  const glb = readGlb(bytes);
+  const [up, flat] = [Math.cos((leanDeg * Math.PI) / 180), Math.sin((leanDeg * Math.PI) / 180)];
+  const sums = { top: [0, 0, 0, 0], upright: [0, 0, 0, 0] };
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      if (prim.attributes.COLOR_0 === undefined) throw new Error(`the stone of the .glb has no COLOR_0.`);
+      const points = rowsOf(glb, prim.attributes.POSITION);
+      const colours = rowsOf(glb, prim.attributes.COLOR_0);
+      const corners = prim.indices === undefined ? points.map((_, i) => i) : cornersOf(glb, prim.indices);
+      for (let i = 0; i + 2 < corners.length; i += 3) {
+        const [a, b, c] = [points[corners[i]], points[corners[i + 1]], points[corners[i + 2]]];
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        const twice = Math.hypot(n[0], n[1], n[2]);
+        if (!(twice > 0)) continue;
+        const lean = n[1] / twice;
+        const into = lean > up ? sums.top : Math.abs(lean) < flat ? sums.upright : null;
+        if (!into) continue;
+        into[3] += twice;
+        for (const k of [0, 1, 2]) into[k] += (twice * (colours[corners[i]][k] + colours[corners[i + 1]][k] + colours[corners[i + 2]][k])) / 3;
+      }
+    }
+  }
+  const of = (t: number[]): StoneFaces['top'] => ({ moss: t[3] > 0 ? t[0] / t[3] : NaN, wet: t[3] > 0 ? t[1] / t[3] : NaN, open: t[3] > 0 ? t[2] / t[3] : NaN, area: t[3] / 2 });
+  return { top: of(sums.top), upright: of(sums.upright) };
+}
+
+/**
+ * What is wrong with a stone floor's or wall's point colour beside `S04` (the lead's notes n3040, point 3, and
+ * n3045, point 1, Dec 5, 2026: the steps were the worst of this part, their treads green and their risers as
+ * light as their treads). Nothing where its upright faces lie less open than `uprightOpenMost` (a riser or a
+ * wall's face sees half the sky: the bake darkens the blue there by the data file's `stoneUprightShade`), and,
+ * where the walker treads on it, the moss of its top stays at `treadMossMost` or under (feet and water keep a
+ * tread bare; the moss keeps to joints and edges).
+ */
+export function stoneFaceFaults(faces: StoneFaces, walked: boolean, uprightOpenMost: number, treadMossMost: number): string[] {
+  const faults: string[] = [];
+  if (!(faces.upright.area > 0) || !Number.isFinite(faces.upright.open)) faults.push('the stone has no upright triangle: the shade of its upright faces cannot be measured.');
+  else if (!(faces.upright.open < uprightOpenMost)) faults.push(`the upright faces lie open ${faces.upright.open.toFixed(3)} by area: a face that sees half the sky stays under ${uprightOpenMost.toFixed(3)}.`);
+  if (walked) {
+    if (!(faces.top.area > 0) || !Number.isFinite(faces.top.moss)) faults.push('the stone has no triangle that looks up: the moss of its top cannot be measured.');
+    else if (faces.top.moss > treadMossMost) faults.push(`the top carries moss ${faces.top.moss.toFixed(3)} by area: where the walker treads it stays at ${treadMossMost} or under.`);
+  }
+  return faults;
+}
+
+/**
+ * What is wrong with the moss on a fallen head's face (the lead's note n2930 of Dec 5, 2026, point 3: the faces
+ * stay pale; the moss on each face stands about where take 8 had it). Nothing where the face's moss lies inside
+ * the band the data file names (`fallenFaceMoss`: the least and the most).
+ */
+export function paleFaults(moss: { face: number; faceTriangles: number }, band: readonly number[]): string[] {
+  const faults: string[] = [];
+  if (!(moss.faceTriangles > 0) || !Number.isFinite(moss.face)) return ['the head has no triangle that reads as its face: its moss cannot be measured.'];
+  if (moss.face > band[1]) faults.push(`the face carries moss ${moss.face.toFixed(3)} by area: the data keeps the faces pale, ${band[1]} at most.`);
+  if (moss.face < band[0]) faults.push(`the face carries moss ${moss.face.toFixed(3)} by area: the data keeps ${band[0]} at least, about where take 8 had it.`);
+  return faults;
+}
+
+/**
+ * What is wrong with a fallen head as a thing to draw against the layout's thing (the lead's note n2570 of Dec 4,
+ * 2026, ASK 2: it may rise and tilt out of its box as a dressed shape while the walker's path stays clear):
+ * nothing where it is a built model of the unit with the record's file; its pose turns and never scales; the
+ * head lies over by the data's tilt (the file's own upright line is lifted from flat by that much and no more)
+ * and is turned about the upright as the layout turns its thing and on by the data's turn;
+ * the middle of its height stands over the middle of the layout's box, raised by the data's rise; the stone's
+ * lowest point lies no lower than the bed's top and no higher than `underM` under the water (each within
+ * `restM`: it stands on the bed or on the silt over it, never over the water), and the stone stands half out: its top over the water, its
+ * middle no deeper under it than a quarter of its own height; and no point of the stone comes nearer the
+ * line of the walker's path, seen from above, than `clearM`.
+ */
+export function lyingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, file: string, stone: string, limits: LyingLimits): string[] {
+  const faults: string[] = [];
+  const near = 1e-6;
+  if (thing.is !== 'model' || thing.standIn !== false) faults.push('the thing is not a built model.');
+  if (thing.unit !== unit || !thing.part.startsWith(`${unit}.`)) faults.push(`the thing is not a part of the unit ${unit}.`);
+  if (thing.file !== file) faults.push('the thing does not name the file of the record.');
+  const q = thing.pose.q;
+  if (Math.abs(Math.hypot(q[0], q[1], q[2], q[3]) - 1) > 1e-9) faults.push('the pose is no plain turn: it would scale the model.');
+  const lift = (Math.asin(Math.min(1, Math.max(-1, turnedAs(q, [0, 1, 0])[1]))) * 180) / Math.PI;
+  if (Math.abs(lift - limits.tiltDeg) > near) faults.push(`the head does not lie as the data has it: its own upright line is lifted ${lift.toFixed(3)} degrees from flat, the data's tilt is ${limits.tiltDeg}.`);
+  // the face's own line (the file's +z), seen from above: where the layout turns the thing, and on by the data's turn
+  // (take 7: the head is first turned about its own long line by the data's roll; the line of the file that the roll leaves looking neither up nor down is read here, and it must look so)
+  const roll = (limits.rollDeg * Math.PI) / 180;
+  const face = turnedAs(q, [-Math.sin(roll), 0, Math.cos(roll)]);
+  const up = (Math.asin(Math.min(1, Math.max(-1, turnedAs(q, [0, 0, 1])[1]))) * 180) / Math.PI;
+  if (Math.abs(face[1]) > 1e-6) faults.push(`the head's face is not turned up as the data has it: it looks ${up.toFixed(3)} degrees up, and the data's turn about its own long line is ${limits.rollDeg}.`);
+  const faces = (Math.atan2(face[0], face[2]) * 180) / Math.PI;
+  const asked = (solid.turn_y_deg ?? 0) + limits.turnDeg;
+  if (Math.abs(((faces - asked + 540) % 360) - 180) > 1e-4) faults.push(`the head is not turned as the data has it: its face's line stands ${faces.toFixed(3)} degrees about the upright, the layout's turn and the data's make ${asked}.`);
+  const half = turnedAs(q, [0, limits.tallM / 2, 0]);
+  const mid = [thing.pose.p[0] + half[0], thing.pose.p[1] + half[1], thing.pose.p[2] + half[2]];
+  if (Math.abs(mid[0] - solid.centre[0] - limits.outXM) > near || Math.abs(mid[2] - solid.centre[2] - limits.outZM) > near || Math.abs(mid[1] - solid.centre[1] - limits.riseM) > near) {
+    faults.push(`the middle of the head's height does not stand over the middle of the layout's box, raised by the data's ${limits.riseM} m and ${limits.outXM} m along x and ${limits.outZM} m along z off it: it stands at ${mid.map((v) => v.toFixed(3)).join(', ')}.`);
+  }
+  let reach: ReturnType<typeof posedReach>;
+  try { reach = posedReach(thing, bytes, [stone], limits.path); } catch (e) { return [...faults, (e as Error).message]; }
+  if (reach.meshes === 0) return [...faults, `the file has no mesh of the material "${stone}".`];
+  if (reach.low < limits.bedTop - limits.restM || reach.low > limits.water - limits.underM + limits.restM) faults.push(`the stone does not rest on the bed or on the silt over it: its lowest point stands at ${reach.low.toFixed(3)} m, the bed's top at ${limits.bedTop.toFixed(3)} m, the water at ${limits.water.toFixed(3)} m, and the data keeps it ${limits.underM} m under the water.`);
+  if (reach.high <= limits.water || (reach.low + reach.high) / 2 < limits.water - (reach.high - reach.low) / 4) faults.push(`the stone does not stand half out of the water: it reaches from ${reach.low.toFixed(3)} to ${reach.high.toFixed(3)} m, the water lies at ${limits.water.toFixed(3)} m.`);
+  if (reach.fromPathM < limits.clearM) faults.push(`the stone comes within ${reach.fromPathM.toFixed(3)} m of the line of the walker's path: the data keeps it ${limits.clearM} m off.`);
+  return faults;
+}
+
+/**
+ * What is wrong with the other heads of the table of the made models (`others`, by the head's name in the
+ * layout; the lead's note n2500 of Dec 4, 2026, point 2) against the layout and the config. Nothing where:
+ * every thing of the area that is of the sample head's kind, stands unturned and is not the sample head has an
+ * entry, and no other name has one; each entry holds a record for every tier, made for that thing, of the
+ * tier it stands under or of a lighter one (a far head may be a lighter file), no heavier than the config's
+ * count for the record's own tier and with that tier's side of maps; the heaviest record of an entry is no
+ * lighter at a lighter tier; and no two heads are copies: no file, no sha256, no added seed and no lean stands
+ * under two heads, each head's draws are its own by name, and each lean and count lies where the data file's
+ * ranges have it (`ranges`: its `variantLeanDeg`, `variantChips`, `variantBandBreakAt`, `variantSeedMost`).
+ */
+export function othersFaults(
+  others: Record<string, { tiers: Record<string, OtherRecord | undefined> }>,
+  solids: readonly LayoutSolid[],
+  keys: { solid: string; triangles: Record<string, number>; mapSide: Record<string, number> },
+  tiers: readonly string[],
+  full: string,
+  ranges: { lean: [number, number]; chips: [number, number]; bandBreakAt: [number, number]; seedMost: number },
+): string[] {
+  const faults: string[] = [];
+  const sample = solids.find((s) => s.name === keys.solid);
+  if (!sample) return [`the layout has no thing "${keys.solid}".`];
+  const due = solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+  for (const name of due) if (!Object.hasOwn(others, name)) faults.push(`"${name}" stands in the layout as the sample head does and has no built form in the table.`);
+  // The tiers from the heaviest to the lightest: the one without a count first, then by the config's counts.
+  const weight = (tier: string): number => (tier === full ? Infinity : keys.triangles[tier]);
+  const heavyFirst = [...tiers].sort((a, b) => weight(b) - weight(a));
+  const count = (r: OtherRecord): number => r.meshes.reduce((sum, m) => sum + m.triangles, 0);
+  const seen = { file: new Map<string, string>(), sha: new Map<string, string>(), seed: new Map<number, string>(), lean: new Map<string, string>() };
+  const once = <K>(map: Map<K, string>, key: K, name: string, what: string): void => {
+    const before = map.get(key);
+    if (before !== undefined && before !== name) faults.push(`"${name}" and "${before}" have the same ${what}: one is a copy of the other.`);
+    map.set(key, name);
+  };
+  const within = (v: number, [lo, hi]: [number, number]): boolean => v >= lo && v <= hi;
+  for (const [name, entry] of Object.entries(others)) {
+    if (!due.includes(name)) { faults.push(`"${name}" has a built form in the table and is no unturned thing of the sample head's kind in the layout, or is the sample head.`); continue; }
+    let lightest = -1;
+    for (const tier of heavyFirst) {
+      const r = entry.tiers[tier];
+      if (!r) { faults.push(`"${name}" has no record for the tier "${tier}".`); continue; }
+      const own = heavyFirst.indexOf(r.tier);
+      if (own < 0) { faults.push(`the record of "${name}" under "${tier}" says it is of "${r.tier}", which is no tier of the config.`); continue; }
+      if (own < heavyFirst.indexOf(tier)) faults.push(`the record of "${name}" under "${tier}" is of the heavier tier "${r.tier}".`);
+      if (own < lightest) faults.push(`"${name}" draws a heavier file at "${tier}" than at a heavier tier.`);
+      lightest = Math.max(lightest, own);
+      if (r.layoutSolid !== name) faults.push(`the record of "${name}" under "${tier}" was made for "${r.layoutSolid}".`);
+      if (r.tier !== full && !(count(r) <= keys.triangles[r.tier])) faults.push(`the model of "${name}" under "${tier}" has ${count(r)} triangles, over the config's ${keys.triangles[r.tier]} for "${r.tier}".`);
+      if (r.mapSize !== keys.mapSide[r.tier]) faults.push(`the maps of "${name}" under "${tier}" are ${r.mapSize} px a side, the config has ${keys.mapSide[r.tier]} for "${r.tier}".`);
+      once(seen.file, r.file, name, 'file');
+      once(seen.sha, r.sha256, name, 'sha256');
+      const v = r.variant;
+      if (!v) { faults.push(`the record of "${name}" under "${tier}" does not say what was drawn for it.`); continue; }
+      if (v.head !== name) faults.push(`the draws of the record of "${name}" under "${tier}" are those of "${v.head}".`);
+      if (!(Number.isInteger(v.seedAdd) && v.seedAdd >= 1 && v.seedAdd <= ranges.seedMost)) faults.push(`"${name}" adds ${v.seedAdd} to the seed, outside 1 to ${ranges.seedMost}.`);
+      if (!within(v.lean[0], ranges.lean)) faults.push(`"${name}" leans ${v.lean[0]} degrees, outside ${ranges.lean[0]} to ${ranges.lean[1]}.`);
+      if (!within(v.chipCount, ranges.chips)) faults.push(`"${name}" has ${v.chipCount} spalls, outside ${ranges.chips[0]} to ${ranges.chips[1]}.`);
+      if (!within(v.bandBreakAt, ranges.bandBreakAt)) faults.push(`the band of "${name}" breaks at ${v.bandBreakAt}, outside ${ranges.bandBreakAt[0]} to ${ranges.bandBreakAt[1]}.`);
+      once(seen.seed, v.seedAdd, name, 'added seed');
+      once(seen.lean, v.lean.join(' toward '), name, 'lean');
+    }
+    for (const tier of Object.keys(entry.tiers)) if (!tiers.includes(tier)) faults.push(`"${name}" has a record under "${tier}", which is no tier of the config.`);
+  }
+  return faults;
+}
+/** One record of a plinth: the stone alone, its foot at the origin, with the box's own measures as the bake wrote them. */
+export interface PlinthRecord extends TierRecord {
+  plinth?: { wide: number; tall: number; deep: number };
+  stone?: { wide: number; tall: number; deep: number };
+  variant?: { head: string; seedAdd: number };
+}
+
+/** The things of the layout that an upright thing of the sample head's kind stands on: the same middle in plan, the top at that head's foot. */
+export function plinthsDue(solids: readonly LayoutSolid[], sampleName: string): LayoutSolid[] {
+  const sample = solids.find((s) => s.name === sampleName);
+  if (!sample) return [];
+  const heads = solids.filter((s) => s.kind === sample.kind && (s.turn_y_deg ?? 0) === 0 && s.size !== undefined);
+  const near = (a: number, b: number): boolean => Math.abs(a - b) < 1e-9;
+  return solids.filter((s) => s.size !== undefined && s.kind !== sample.kind && heads.some((h) => near(s.centre[0], h.centre[0]) && near(s.centre[2], h.centre[2]) && near(s.centre[1] + s.size![1] / 2, h.centre[1] - h.size![1] / 2)));
+}
+
+/**
+ * What is wrong with the plinths of the table of the made models (`plinths`, by the plinth's name in the
+ * layout; the lead's note n2500 of Dec 4, 2026, point 3) against the layout and the config. Nothing where:
+ * every thing of the area that an upright head stands on has an entry, and no other name has one; each entry
+ * holds a record for every tier, made for that thing, of the tier it stands under or of a lighter one, no
+ * heavier than the config's count for the record's own tier and with that tier's side of maps; each record
+ * says it is a plinth, as wide, tall and deep as the layout's box; and no file and no sha256 stands under two.
+ */
+export function plinthFaults(
+  plinths: Record<string, { tiers: Record<string, PlinthRecord | undefined> }>,
+  solids: readonly LayoutSolid[],
+  keys: { solid: string; triangles: Record<string, number>; mapSide: Record<string, number> },
+  tiers: readonly string[],
+  full: string,
+  dueGiven?: readonly LayoutSolid[],
+  as: BlockWords = PLINTH_WORDS,
+): string[] {
+  const faults: string[] = [];
+  if (!solids.some((s) => s.name === keys.solid)) return [`the layout has no thing "${keys.solid}".`];
+  const due = dueGiven ?? plinthsDue(solids, keys.solid);
+  for (const s of due) if (!Object.hasOwn(plinths, s.name)) faults.push(`"${s.name}" ${as.due} and has no built form in the table.`);
+  const weight = (tier: string): number => (tier === full ? Infinity : keys.triangles[tier]);
+  const heavyFirst = [...tiers].sort((a, b) => weight(b) - weight(a));
+  const seen = { file: new Map<string, string>(), sha: new Map<string, string>() };
+  const once = (map: Map<string, string>, key: string, name: string, what: string): void => {
+    const before = map.get(key);
+    if (before !== undefined && before !== name) faults.push(`"${name}" and "${before}" have the same ${what}: one is a copy of the other.`);
+    map.set(key, name);
+  };
+  for (const [name, entry] of Object.entries(plinths)) {
+    const solid = due.find((s) => s.name === name);
+    if (!solid) { faults.push(`"${name}" has a built form among the ${as.table} and ${as.notDue}.`); continue; }
+    const size = solid.size ?? [0, 0, 0];
+    let lightest = -1;
+    for (const tier of heavyFirst) {
+      const r = entry.tiers[tier];
+      if (!r) { faults.push(`"${name}" has no record for the tier "${tier}".`); continue; }
+      const own = heavyFirst.indexOf(r.tier);
+      if (own < 0) { faults.push(`the record of "${name}" under "${tier}" says it is of "${r.tier}", which is no tier of the config.`); continue; }
+      if (own < heavyFirst.indexOf(tier)) faults.push(`the record of "${name}" under "${tier}" is of the heavier tier "${r.tier}".`);
+      if (own < lightest) faults.push(`"${name}" draws a heavier file at "${tier}" than at a heavier tier.`);
+      lightest = Math.max(lightest, own);
+      if (r.layoutSolid !== name) faults.push(`the record of "${name}" under "${tier}" was made for "${r.layoutSolid}".`);
+      const count = r.meshes.reduce((sum, m) => sum + m.triangles, 0);
+      if (r.tier !== full && !(count <= keys.triangles[r.tier])) faults.push(`the model of "${name}" under "${tier}" has ${count} triangles, over the config's ${keys.triangles[r.tier]} for "${r.tier}".`);
+      if (r.mapSize !== keys.mapSide[r.tier]) faults.push(`the maps of "${name}" under "${tier}" are ${r.mapSize} px a side, the config has ${keys.mapSide[r.tier]} for "${r.tier}".`);
+      once(seen.file, r.file, name, 'file');
+      once(seen.sha, r.sha256, name, 'sha256');
+      const b = as.box(r);
+      if (!b) { faults.push(`the record of "${name}" under "${tier}" does not say that it is a ${as.one}.`); continue; }
+      if (Math.abs(b.wide - size[0]) > 1e-9 || Math.abs(b.tall - size[1]) > 1e-9 || Math.abs(b.deep - size[2]) > 1e-9) faults.push(`the ${as.one} of "${name}" under "${tier}" is ${b.wide} by ${b.tall} by ${b.deep} m, its box ${size[0]} by ${size[1]} by ${size[2]} m.`);
+      if (r.variant && r.variant.head !== name) faults.push(`the draws of the record of "${name}" under "${tier}" are those of "${r.variant.head}".`);
+    }
+    for (const tier of Object.keys(entry.tiers)) if (!tiers.includes(tier)) faults.push(`"${name}" has a record under "${tier}", which is no tier of the config.`);
+  }
+  return faults;
+}
+
+/**
+ * What is wrong with a plinth as a thing to draw against the layout's thing: nothing where it is a built model
+ * of the unit with the record's file; its pose turns and never scales and leaves the plinth upright; and every
+ * point of the file's stone, posed, stands inside the layout's box, turned as the layout turns it, by no more
+ * than `outM` (a plinth is cut inside its box: the head's roots lie on that box), and reaches each face of it
+ * within `fillM`.
+ */
+export function standingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, file: string, stone: string, outM: number, fillM: number, one = 'plinth'): string[] {
+  const faults: string[] = [];
+  const size = solid.size ?? [0, 0, 0];
+  if (thing.is !== 'model' || thing.standIn !== false) faults.push('the thing is not a built model.');
+  if (thing.unit !== unit || !thing.part.startsWith(`${unit}.`)) faults.push(`the thing is not a part of the unit ${unit}.`);
+  if (thing.file !== file) faults.push('the thing does not name the file of the record.');
+  const q = thing.pose.q;
+  if (Math.abs(Math.hypot(q[0], q[1], q[2], q[3]) - 1) > 1e-9) faults.push('the pose is no plain turn: it would scale the model.');
+  if (Math.abs(turnedAs(q, [0, 1, 0])[1] - 1) > 1e-9) faults.push(`the ${one} does not stand upright.`);
+  let glb: Glb;
+  try { glb = readGlb(bytes); } catch (e) { return [...faults, (e as Error).message]; }
+  const half = (-(solid.turn_y_deg ?? 0) * Math.PI) / 360;
+  const back = [0, Math.sin(half), 0, Math.cos(half)];
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  let meshes = 0;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      meshes += 1;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) {
+        const w = turnedAs(q, point);
+        const d = turnedAs(back, [w[0] + thing.pose.p[0] - solid.centre[0], w[1] + thing.pose.p[1] - solid.centre[1], w[2] + thing.pose.p[2] - solid.centre[2]]);
+        for (const k of [0, 1, 2]) { min[k] = Math.min(min[k], d[k]); max[k] = Math.max(max[k], d[k]); }
+      }
+    }
+  }
+  if (meshes === 0) return [...faults, `the file has no mesh of the material "${stone}".`];
+  for (const k of [0, 1, 2]) {
+    if (min[k] < -size[k] / 2 - outM || max[k] > size[k] / 2 + outM) faults.push(`the ${one}'s stone stands out of the layout's box along its ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m about its middle.`);
+    if (min[k] > -size[k] / 2 + fillM || max[k] < size[k] / 2 - fillM) faults.push(`the ${one}'s stone does not fill the layout's box along its ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m about its middle.`);
+  }
+  return faults;
+}
+/** The words a table of blocks of cut stone is checked in: the plinths, or the stone floors and walls. */
+export interface BlockWords {
+  table: string; one: string; due: string; notDue: string;
+  box: (r: PlinthRecord) => { wide: number; tall: number; deep: number } | undefined;
+}
+const PLINTH_WORDS: BlockWords = { table: 'plinths', one: 'plinth', due: 'bears a head in the layout', notDue: 'bears no head in the layout', box: (r) => r.plinth };
+const STONE_WORDS: BlockWords = { table: 'stone floors and walls', one: 'stone floor or wall', due: 'is a stone floor or wall of the layout', notDue: 'is no stone floor or wall of the layout', box: (r) => r.stone };
+
+/**
+ * The numbers a kind of stone floor or wall has of its own (head.json, `stoneOwnEach`): one entry for each kind
+ * the config counts, in the config's order, and an entry names only numbers the data file has, each of the
+ * common number's own make (a number for a number, a list for a list). Returns what is wrong; nothing where the
+ * data file names no such numbers.
+ */
+export function stoneOwnFaults(numbers: Record<string, { v?: unknown }>, kinds: readonly string[]): string[] {
+  const own = numbers.stoneOwnEach?.v;
+  if (own === undefined) return [];
+  if (!Array.isArray(own) || own.length !== kinds.length) return [`stoneOwnEach holds ${Array.isArray(own) ? own.length : 'no'} entries; the config counts ${kinds.length} kinds of floors and solids.`];
+  const faults: string[] = [];
+  own.forEach((entry: unknown, i: number) => {
+    if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) { faults.push(`stoneOwnEach: the entry of the kind "${kinds[i]}" is no set of numbers by their names.`); return; }
+    for (const [key, value] of Object.entries(entry)) {
+      const common = numbers[key]?.v;
+      if (common === undefined || key === 'stoneOwnEach') faults.push(`stoneOwnEach names "${key}" for the kind "${kinds[i]}": the data file has no such number.`);
+      else if (typeof value !== typeof common || Array.isArray(value) !== Array.isArray(common)) faults.push(`stoneOwnEach: "${key}" of the kind "${kinds[i]}" is not of the common number's make.`);
+    }
+  });
+  return faults;
+}
+
+/**
+ * Which row of the look a stone floor or wall wears, as the bake's data file has it (head.json, `stoneRowEach`
+ * and `stoneAgainstM`; variants.py, stone_row, reads the same): the key under the data file's `materials` that
+ * the thing's kind has. A thing that is no floor takes the row of the first floor, in the layout's order, whose
+ * box lies within `againstM` of its own (the largest of the three gaps along the axes, unturned), where that
+ * floor's row is another than the first floor kind's: the flight's side walls wear the steps' row.
+ */
+export function stoneRowKey(thing: LayoutSolid, things: readonly LayoutSolid[], floors: readonly string[], kinds: readonly string[], each: readonly string[], againstM: number): string {
+  const gap = (a: LayoutSolid, b: LayoutSolid): number => Math.max(...[0, 1, 2].map((i) => Math.abs(a.centre[i] - b.centre[i]) - ((a.size?.[i] ?? 0) + (b.size?.[i] ?? 0)) / 2));
+  if (!floors.includes(thing.kind)) {
+    for (const other of things) {
+      const row = each[kinds.indexOf(other.kind)];
+      if (floors.includes(other.kind) && row !== each[0] && gap(thing, other) <= againstM) return row;
+    }
+  }
+  return each[kinds.indexOf(thing.kind)];
+}
+
+/**
+ * What is wrong with the list of rows by kind (head.json, `stoneRowEach`): one entry for each kind the config
+ * counts, in the config's order, each a key of the data file's `materials` that names a row.
+ */
+export function stoneRowFaults(each: unknown, kinds: readonly string[], materials: Record<string, unknown>): string[] {
+  if (!Array.isArray(each) || each.length !== kinds.length) return [`stoneRowEach holds ${Array.isArray(each) ? each.length : 'no'} entries; the config counts ${kinds.length} kinds of floors and solids.`];
+  return each.flatMap((key: unknown, i: number) => (typeof key === 'string' && typeof materials[key] === 'string' ? [] : [`stoneRowEach: the entry of the kind "${kinds[i]}" names no row of the data file's materials.`]));
+}
+
+/**
+ * The stone floors and walls of an area (the lead's notes n2550 and n2570, Dec 4, 2026: the steps, the paved way
+ * and the wings out of their grey boxes): its things of a kind the config counts among the unit's floors or
+ * solids, that are not of the sample head's kind, bear no head, and are not named by the config as no floor.
+ */
+export function stonesDue(solids: readonly LayoutSolid[], sampleName: string, kinds: readonly string[], noFloor: readonly string[]): LayoutSolid[] {
+  const sample = solids.find((s) => s.name === sampleName);
+  if (!sample) return [];
+  const bears = new Set(plinthsDue(solids, sampleName).map((s) => s.name));
+  return solids.filter((s) => s.size !== undefined && kinds.includes(s.kind) && s.kind !== sample.kind && !bears.has(s.name) && !noFloor.includes(s.name));
+}
+
+/**
+ * What is wrong with the stone floors and walls of the table of the made models (`stones`, by the thing's name
+ * in the layout) against the layout and the config: as `plinthFaults` holds the plinths, with the stone floors
+ * and walls as the things that are due. A thing that is due and has no entry is named too: the test beside the
+ * scene's code holds each such thing to its row of the parts register, where it still reads a stand-in.
+ */
+export function stoneFaults(
+  stones: Record<string, { tiers: Record<string, PlinthRecord | undefined> }>,
+  solids: readonly LayoutSolid[],
+  keys: { solid: string; triangles: Record<string, number>; mapSide: Record<string, number> },
+  tiers: readonly string[],
+  full: string,
+  kinds: readonly string[],
+  noFloor: readonly string[],
+): string[] {
+  return plinthFaults(stones, solids, keys, tiers, full, stonesDue(solids, keys.solid, kinds, noFloor), STONE_WORDS);
 }

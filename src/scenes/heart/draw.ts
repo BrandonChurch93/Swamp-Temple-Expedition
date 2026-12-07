@@ -6,31 +6,42 @@
 // turn at the layout's origin, and it goes down with the temple as the stand-ins do. A thing the table holds no
 // file for stays a grey stand-in; the tree's root flare and trunk have one each. Over the tree's trunk stands its crown, a part of the heart's own and no thing
 // of the layout (./crown.ts). The tree's dressing, the roots down its trunk and over the altar, is no thing of the
-// layout either: one made file of the same table (./stone.ts, `dressingOf`).
+// layout either: one made file of the same table (./stone.ts, `dressingOf`). The roots round the idol, where
+// their two made files are handed in, stand whole until the cut and lie in their cut pieces from it on (./roots.ts);
+// where they are not, the thing is a grey box until the cut and is gone from it on, as before.
 import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
-import { goneDrawing, type GoneSlot } from '../logrun/takes.ts';
+import { goneDrawing } from '../logrun/takes.ts';
 import { crownStandIns, hungOf, madeOf } from './crown.ts';
+import { ROOTS, rootsModels, rootsOf } from './roots.ts';
 import { dressingOf, stoneOf } from './stone.ts';
-import { UNIT } from './system.ts';
+import { UNIT, type HeartSlot } from './system.ts';
+import rows from './parts.json';
 
 /** The heart as stand-ins alone, as the state has it: what is cut or taken is gone, what the temple took down is lower. */
 const grey = goneDrawing(UNIT, (sources) => crownStandIns(sources));
 
-export const drawing: FolderDrawing<GoneSlot | undefined> = {
+/** The heart's drawing by a list of parts: the made files that list hands in for the roots round the idol are drawn (the page's list is this folder's `parts.json`). */
+export const drawingBy = (list: Parameters<typeof rootsOf>[1] = rows): FolderDrawing<HeartSlot | undefined> => ({
   slot: grey.slot,
   draw: (part, tick, world) => {
     const downM = part?.sink?.downM ?? 0;
     const made = new Set<string>();
-    const list: DrawThing[] = [];
+    const things: DrawThing[] = [];
+    // The roots round the idol, where their files are handed in: the whole file until the cut, the cut pieces from it on (./roots.ts), and no grey box of theirs.
+    const roots = rootsOf(world.sources, list);
+    const rooted = roots.length === 0 || ROOTS === undefined ? [] : rootsModels(roots, { cut: part?.gone.includes(ROOTS) ?? false, cutAt: part?.cutAt }, tick, world, downM);
     for (const thing of grey.draw(part, tick, world)) {
-      if (thing.is !== 'standin') { list.push(thing); continue; }
+      if (thing.is !== 'standin') { things.push(thing); continue; }
+      if (rooted.length > 0 && thing.part === ROOTS) continue;
       const built = stoneOf(world.sources, thing.part, downM) ?? madeOf(world.sources, thing.part, downM);
       // A thing with no made file stays grey; one with a file is drawn once as that file, however many stand-ins it had.
-      if (!built) list.push(thing);
-      else if (!made.has(thing.part)) { made.add(thing.part); list.push(built); }
+      if (!built) things.push(thing);
+      else if (!made.has(thing.part)) { made.add(thing.part); things.push(built); }
     }
     // The tree's dressing (the roots down its trunk and over the altar) has no stand-in: it is drawn with the stone, lower by what the temple took it down.
     // So have the low boughs that hang under the crown (./crown.ts).
-    return [...list, ...dressingOf(world.sources, downM), ...hungOf(world.sources, downM)];
+    return [...things, ...rooted, ...dressingOf(world.sources, downM), ...hungOf(world.sources, downM)];
   },
-};
+});
+
+export const drawing: FolderDrawing<HeartSlot | undefined> = drawingBy();
