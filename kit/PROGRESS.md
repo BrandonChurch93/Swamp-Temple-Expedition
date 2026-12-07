@@ -2631,6 +2631,7 @@ none
 - Dec 7, 2026, 6:09 AM MT: clock ticked 6:08 AM. A status package for the lead: `out/work/share/s0615/` (the gate from `main` beside `S05`; the crossing, a trial of near's, beside its picture).
 - Dec 7, 2026, 6:57 AM MT: batch 83 `075a2177` merged 6:31 AM, `8bbd9587`: tsc 0, build 0, `npm run judged` and its check 0. n3051 to `engine_builder`: its key for ask M, yes. `look_builder`'s machine silent 19 minutes, answers again.
 - Dec 7, 2026, 6:57 AM MT: the deputy drew thirteen preview stills of judged views on `main`, one at a time, and opened five beside their pictures, none marked. Clock ticked 6:57 AM. A status package: `out/work/share/s0710/`.
+- Dec 7, 2026, 7:00 AM MT: n3053 to five builders (far, near, hero second, look, creatures): faults from the deputy's own stills of `main`; `escape.test` is the worst frame, the causeway dry, no alligator seen. n3052 drafted, not sent.
 
 ## From planning (Dec 1, 2026)
 
