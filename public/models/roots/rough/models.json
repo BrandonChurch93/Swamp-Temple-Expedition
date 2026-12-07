@@ -190,11 +190,11 @@
    "file": "murals-on-the-right-wall.glb",
    "materials": [
     "mural-paint",
-    "ripple-ring-carved-stone"
+    "wet-wall-block-stone"
    ],
-   "triangles": 5498,
-   "bytes": 432760,
-   "sha256": "379a026c1760880d7ceaa64a3d242da5223929d786e8d6712e37534958965e46"
+   "triangles": 4407,
+   "bytes": 381560,
+   "sha256": "986329dc4c2a614af794d0e6044c34ebeb09569a229b1f50921f6b0772c43f46"
   },
   {
    "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
@@ -550,7 +550,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 188614,
+ "triangles": 187523,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -1014,7 +1014,7 @@
    "stones": 3,
    "paint": {
     "surface": "mural-paint",
-    "triangles": 1456,
+    "triangles": 1229,
     "order": [
      "Ring under the surface",
      "Ring, right wall far head (half in the water)",
@@ -1027,28 +1027,28 @@
       "ring": "Ring under the surface",
       "turn": 1,
       "dots": 1,
-      "rightM": -0.0011,
+      "rightM": -0.0009,
       "upM": -0.18
      },
      {
       "ring": "Ring, right wall far head (half in the water)",
       "turn": 2,
       "dots": 2,
-      "rightM": 0.3,
+      "rightM": 0.26,
       "upM": 0.0454
      },
      {
       "ring": "Ring, back wall right head",
       "turn": 3,
       "dots": 3,
-      "rightM": 0.2118,
+      "rightM": 0.1836,
       "upM": 0.18
      },
      {
       "ring": "Ring, back wall left head",
       "turn": 4,
       "dots": 4,
-      "rightM": -0.3,
+      "rightM": -0.26,
       "upM": 0.18
      }
     ]
