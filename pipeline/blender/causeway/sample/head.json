@@ -1106,6 +1106,14 @@
    "v": 0.07,
    "note": "Starting number. Take 24 (Dec 6, 2026). What every other head (upright or fallen) has in the place of `rootBridgeM`: the bridging its roots were baked with, so that its files stay byte for byte as they are until its roots are held beside the picture with the sample head's value, head by head."
   },
+  "variantRootFlare": {
+   "v": [0.3, 0.5],
+   "note": "Starting number. Take 32 (Dec 6, 2026). What every other head (upright or fallen) has in the place of `rootFlare`: the swelling its roots were baked with, so that its files stay byte for byte as they are until its roots are held beside the picture with the sample head's values, head by head."
+  },
+  "variantRootFlat": {
+   "v": [0.65, 1.25],
+   "note": "Starting number. Take 32 (Dec 6, 2026). What every other head (upright or fallen) has in the place of `rootFlat`: the flattening its roots were baked with, for the same reason as `variantRootFlare`."
+  },
   "variantRootHollowReachM": {
    "v": 0.035,
    "note": "Starting number. The other heads of the causeway and the crossing (variants.py), Dec 6, 2026, take 25: from how far off the stone's skin a root of another head counts as open (rootHollowReachM), which variants.py writes into that head's data in the place of the sample head's: the value every other head was baked with, so that its file stays as it is until that head is baked anew with the wider shade."
@@ -1366,18 +1374,12 @@
    "note": "Starting number. The feet of the roots: how far a root runs on over the platform in metres before it goes into it, the share of the thickness its end has, how far it swings aside at the foot in degrees, and how likely it forks on the plinth. Since v66 the roots are thinner at their ends and fork more often on the plinth (the lead's eye on v63 beside the sheet, 3:50 PM MT, Dec 3) (before: [0.3, 0.9, 30, 0.35]). Since v82 for the lead's note n2150, point 4(c), the plinth's net: every root forks where it reaches the plinth, the forks swing wider and thin less toward their ends; a fifth number, how deep forks of forks go on the plinth, and a sixth, the share of its root's thickness a fork there keeps (without them the numbers of `rootForks` hold) (before: [0.3, 0.6, 30, 0.6]). Since v96 (Dec 6, 2026) no root forks on the plinth and a root's end there is as thick as the root is on the head: from the camera of `S04` the net read as a pale curtain over the plinth's face and hid its carved ring, where `S04` and the sheet `T-G` have few thick roots over the plinth with the stone open between them. This undoes the plinth's net of n2150, point 4(c), by my own recommendation (ask 8 of my reports of Dec 5 and 6, unruled; n3045, point 2), on this branch, where it can be taken back: the numbers before bring the net back with a bake (before: [0.3, 0.7, 50, 1.0, 3, 0.85])."
   },
   "rootFlare": {
-   "v": [
-    0.3,
-    0.5
-   ],
-   "note": "Starting number. Toward the foot a root swells: under this share of the head's height, and by this share of its thickness at the foot."
+   "v": [0.3, 0.2],
+   "note": "Starting number. Toward the foot a root swells: under this share of the head's height, and by this share of its thickness at the foot. Take 32 (Dec 6, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault beside the approved picture): by 0.2 on the sample head (before: [0.3, 0.5]), with `rootFlat`: where a root came down over the plinth it lay as a broad flat strap; S04 has that head's roots round and slender to the water, and the lead's word on run v72 was thick fingers where the sheet and S04 have slender cords."
   },
   "rootFlat": {
-   "v": [
-    0.65,
-    1.25
-   ],
-   "note": "Starting number. A root is flattened on what it lies on: its share of the thickness away from it, and along it."
+   "v": [0.85, 1.1],
+   "note": "Starting number. A root is flattened on what it lies on: its share of the thickness away from it, and along it. Take 32 (Dec 6, 2026): [0.85, 1.1] on the sample head (before: [0.65, 1.25]), so that a root stands rounder on the stone and on the plinth, as S04 has the near left head's roots."
   },
   "rootLayVoxelM": {
    "v": 0.016,
@@ -2303,19 +2305,16 @@
    "note": "Starting number. The stone floors and walls. Their own wear, as the head's `wear`: pairs of a size in metres and how far the skin moves at that size, in metres; rough hewn blocks, where the head's skin is dressed smoother. New with the take of Dec 5, 2026, about 8:10 PM MT; until then the head's `wear` held here."
   },
   "plinthRing": {
-   "v": [
-    0.5,
-    0.4,
-    4
-   ],
-   "note": "Starting number. The plinths. The ring carved on a plinth's front (the layout's note on the near left plinth: carved with ripple rings; S04 shows it under the near left head): its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of the plinth's width and height, and a count of rings round the middle. Every plinth carries it (S04 shows one plinth's front alone)."
+   "v": [0.5, 0.45, 8],
+   "note": "Starting number. The plinths. The ring carved on a plinth's front (the layout's note on the near left plinth: carved with ripple rings; S04 shows it under the near left head): its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of the plinth's width and height, and a count of rings round the middle. Every plinth carries it (S04 shows one plinth's front alone). Take 32 (Dec 6, 2026; the lead's note n3045 of Dec 5, 2026, point 1): eight rings out to 0.45 of the lesser measure (before: [0.5, 0.4, 4]); S04 has eight or nine fine even ripple rings that fill the plinth's height under the near left head, where four broad uneven ones stood."
   },
   "plinthRingGrooveM": {
-   "v": [
-    0.035,
-    0.022
-   ],
-   "note": "Starting number. The plinths. How wide and how deep one ring of plinthRing is cut, in metres."
+   "v": [0.018, 0.02],
+   "note": "Starting number. The plinths. How wide and how deep one ring of plinthRing is cut, in metres. Take 32 (Dec 6, 2026): [0.018, 0.02] (before: [0.035, 0.022]), narrower so that eight rings find room, and deep enough to read in dull shade from S04's camera (scratch trials at 0.008, 0.012 and 0.016 m gave clean rings in plain grey that all but vanished in the page's frame)."
+  },
+  "plinthRingKept": {
+   "v": [100.0, 2.0],
+   "note": "Starting number. Take 32 (Dec 6, 2026). The plinths. How a plinth's kept stone holds its triangles on the round face that bears the carved ring: [how hard the rest of the block is thinned before that face, as the factor of the thinning for its weights (the same kind of number as the third of `stoneHidden`); how far behind the front a point still counts as of that face, as a multiple of the deeper of `plinthJointDepthM` and the ring's depth]. Why: at the plinth's count of triangles (`plinthKeptShare`) rings deep enough to read came out broken into facets; with it they stay nearly whole at the same count."
   },
   "fallenWindow": {
    "v": [

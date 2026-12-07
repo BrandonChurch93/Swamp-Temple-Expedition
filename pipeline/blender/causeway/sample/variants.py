@@ -162,6 +162,9 @@ def variant(data, seed, name, place=None, roots=None):
         n["rootOpenLead"]["v"] = v("variantRootOpenLead")
     if "variantRootBridgeM" in n:  # and the width of the hollows they bridge
         n["rootBridgeM"]["v"] = v("variantRootBridgeM")
+    if "variantRootFlare" in n:  # and the swelling toward the foot and the flattening on the stone (take 32: the sample head's roots stand rounder and thinner at the foot)
+        n["rootFlare"]["v"] = list(v("variantRootFlare"))
+        n["rootFlat"]["v"] = list(v("variantRootFlat"))
     if "variantRootHollowReachM" in n:  # and the reach of the shade where a root lies on the stone
         n["rootHollowReachM"]["v"] = v("variantRootHollowReachM")
     if place is not None and "variantRootHollowReachEach" in n:  # an upright other head may be shaded from as far off the stone as the sample head (take 27: the far left head); no draw is added for it
