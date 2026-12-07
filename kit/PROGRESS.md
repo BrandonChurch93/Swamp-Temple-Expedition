@@ -264,17 +264,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 7, 2026, 10:18 AM MT, for the status the lead delivers next (files in `out/work/share/s1100/`): `hands.test` drawn on `main` `1560a309` (batch 84's world; batch 85 changes nothing of the hands) and `alligator.test` drawn on `main` `a9df04f0` (batch 85's world) by the lead's deputy, preview tier, 1280x720 (sha256 `8d247076f2cd49eb305c0f9560aab2eb46ac9b35cf6bc5c89c1c740a6acd7562` and `a19f4400e59dd0130b3eac0680db0f804b60cef6133b5b406ca62cc7baa25007`), opened, unmarked; neither view has an approved picture of its own. Stand-ins in part. The hands: bare orange forearms, a thin see-through lantern. The alligator's view: hands and lantern fill the frame, pale bars lie on the water (the look's mend is in batch 86, not on `main`), the animal a faint ridge at the upper edge; the view's new aim is on the engine's head for batch 87.
 - Dec 7, 2026, 10:55 AM MT, for the status the lead delivers next (files in `out/work/share/s1200/`): `landing.test` and `roots.murals` drawn on `main` `8367d5c2` (batch 85's world) by the lead's deputy, preview tier, 1280x720 (sha256 `b152c8f3aca03dd1fc989cc8705769cc66f4deb6786a419f4ec6baf221ec0a96` and `c2b4c1649aedb64f82eff054dba574ddae9b17213129aeff8522ed2794e5d85c`), opened, unmarked; the landing goes beside picture 01 as a plain pair, 1568x525; `roots.murals` has no approved picture of its own. Stand-ins in part. The landing: cold grey-white light where the picture has a low gold sun, no boat's bow, a post mid-frame, flat dark water. The murals, a stand-in: three clean plaques with new bright orange paint, a sun and a moon of visible square pixels, no wear, floating before a pale wall.
 - Dec 7, 2026, 11:31 AM MT, for the status the lead delivers next (files in `out/work/share/s1255/`): `boardwalk.test` and `sideroom.test` drawn on `main` `b0a9137d` (batch 86's world) by the lead's deputy, preview tier, 1280x720 (sha256 `417837dda8fe20a11bf24f7b0a5142d3fafe855002f89966b8258d0d100aea27` and `786849aabf23b4d823aa032ea01014eb2c7ed103f1bcfc53589f2b4dc0ed73e0`), opened, unmarked; each goes beside its picture (02, 11) as a plain pair, 1874x525. Stand-ins in part. The break: the white bars are gone from the water; the frame is grey and cold, the temple small and dark in haze, the planks pale clean timber. The side room: the skeleton against the back wall, the open journal, the lantern on its side; his clothes a flat ochre, no slanting shaft, the near jambs smooth.
+- Dec 7, 2026, 12:19 PM MT, for the status the lead delivers next (files in `out/work/share/s1335/`): `landing.test` and `flooded.under` drawn on `main` `0c786f03` (batch 86's world) by the lead's deputy, preview tier, 1280x720 (sha256 `3b5c585d662aab3bc1d6ea51d0ba9e45c9dda6ffdf8c62cf8cd93b9af75c67ee` and `41dcc5e26fde9a2775e530e842bfe2892f9d316cb00f786267e19a143906a4b2`), opened, unmarked; each goes beside its picture (01, 10) as a plain pair, 1874x525. Stand-ins in part. The landing: warmer than on batch 85, a pale sun haze with shafts; still no boat's bow, a post mid-frame, flat dark water. Under the water: the dashes are gone, the top rippled in soft bands; a ring on a plain stub where the picture has a great carved head; no fallen heads, silt, weeds or fish.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 7, 2026, 11:31 AM MT. 36 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 37.6 of 72.0 hours used, 34.4 left (running).
+- Clock tick, Dec 7, 2026, 12:19 PM MT. 48 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 38.4 of 72.0 hours used, 33.6 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 71.5 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 65.8).
+- Build time so far, measured only (build work has no hour cap): 72.3 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 66.6).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -964,7 +965,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 2,560 MB free (MEASURED Dec 7, 11:31 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 2550 MB free (MEASURED Dec 7, 12:19 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2677,6 +2678,7 @@ none
 - Dec 7, 2026, 10:55 AM MT: the deputy read perform's report of 10:44 AM and opened its pairs, unmarked: beside picture 14 the end has no dusk, wave or boat. Clock ticked 10:54 AM. Package: `out/work/share/s1200/`.
 - Dec 7, 2026, 11:14 AM MT: batch 86 `2a930fe7` merged: tsc 0, build 0 here; five lines green (STATED by tools, no browser ended); the look's wake mend and room water, near's log run walls, walk's side room and flooded heads, perform's far stand.
 - Dec 7, 2026, 11:31 AM MT: the deputy drew `boardwalk.test`, `flooded.test`, `logrun.test`, `sideroom.test` on batch 86, opened each beside its picture, unmarked: the white bars are gone. Clock ticked 11:31 AM. Package: `out/work/share/s1255/`.
+- Dec 7, 2026, 12:19 PM MT: the deputy drew `landing.test` and `flooded.under` on batch 86, opened each beside its picture, unmarked; five builders' reports read, their new pairs opened; n3072 to look and walk. Clock ticked 12:19 PM. Package: `out/work/share/s1335/`.
 
 ## From planning (Dec 1, 2026)
 
