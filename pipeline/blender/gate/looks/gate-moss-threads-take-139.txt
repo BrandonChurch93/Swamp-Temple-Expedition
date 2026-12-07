@@ -1,0 +1,31 @@
+The gate's hanging moss as hanks of thin threads, take 139
+Written Dec 7, 2026, 2:30 PM MT (clock read 14:29:47), scenes_near_builder. AFTER the runs and the frames.
+
+Why: the lead's word of Dec 7, 2026, 10:44 AM MT, passed on by the deputy at 10:45 AM MT (n3071): "the gate's moss as
+tufts", and what still read wrong after takes 136 and 138: ours were straight stiff strips, broad for moss, where
+S05's moss is soft and feathery in many thin threads.
+
+Take 139 (narrow_moss.py with the key narrowMoss of shapes.json, here; no Blender): each tress 0.25 of its width (was
+0.4); nine more tresses at each (was four); each twin 0.02 to 0.12 m aside of its tress (was 0.03 to 0.2). MEASURED by
+the step's own line: 682 tresses before the step, 6,820 after (was 3,410); 54,560 triangles (was 27,280); 4,475,540
+bytes (was 2,074,900); width at the top 0.012 to 0.217 m (0.058 m the middle number of the step's three); lowest
+2.6 m, highest 9.426 m, as before. With the numbers as they were the step writes the laid file byte for byte
+(MEASURED before the take).
+
+Two runs. The first, with five more tresses at each (4,092 tresses, 32,736 triangles), drawn at 2:19 PM MT: thin
+threads, no longer blades, but faint, with less weight than S05's hanks. Not kept as drawn. The second, with nine,
+drawn at 2:29 PM MT, is the one laid.
+
+Seen at 2:30 PM MT, unmarked: the frame of gate.test at the film tier beside S05
+(gate-test-S05-and-moss-take-139-film.jpg), and the upper left of that frame cut out beside S05's moss and beside the
+same cut of take 138's frame (gate-moss-S05-and-take-138-and-take-139.jpg).
+- Where a few broad dark blades hung, each hank is many thin threads of unlike length with the fog seen between them.
+  Nearer S05's soft hanks. KEPT.
+- The cost, said plainly: twice the triangles and a little over twice the bytes of the file that lay.
+
+What still reads wrong, plainly:
+- The hanks are lighter and greyer than S05's, which are dark grey-brown against bright fog; a few threads still draw
+  pale.
+- The threads are plumb and straight, every one; S05's sway and curl a little and fray at their ends.
+- They hang with no limb seen above most of them in this frame. They are all at the upper left; S05's hang on the
+  right, behind the gate, and across the top of the frame.

@@ -333,12 +333,13 @@
  },
  "narrowMoss": {
   "note": "narrow_moss.py beside this file (written Dec 6, 2026, 2:17 PM MT; the lead's note n3045: the worst fault of the part beside its approved picture). The gate's hanging moss as it is laid, narrowed with no Blender: each tress drawn in about its own middle line to narrowTo of its width and on to tip01 of that at its lower end (the boardwalk's take 47, the lead's note n2260, point 1: 'narrower, thinner strands'; there the card went from 0.45 to 0.75 of its picture's width to 0.16 to 0.3, and tip01 is its tressTip01), and twins more tresses hung from the same top as each, turned about the upright line by twinTurnDeg to either side and twinLength of its length (the boardwalk's take 47 hung more tresses at a place as well). No tress moves and no twin ends lower than its tress. Working numbers of the bake, set by eye beside S05 and LOOK. MEASURED before it, by code, on the laid file: 682 tresses; the strips at the upper left of the gate's test view hang from the thin bare limbs 13.9 to 21.4 m from its camera, 1.05 to 2.83 m long and 0.14 to 0.76 m wide in plan.",
-  "narrowTo": 0.4,
+  "narrowTo": 0.25,
   "tip01": 0.2,
-  "twins": 4,
+  "twins": 9,
   "twinTurnDeg": [50, 130],
   "twinLength": [0.35, 0.85],
-  "twinSplayM": [0.03, 0.2],
+  "twinSplayM": [0.02, 0.12],
+  "threadsNote": "Take 139 (Dec 7, 2026; the lead's word of 10:44 AM MT, passed on by the deputy at 10:45 AM MT: 'the gate's moss as tufts'; and what still read wrong after takes 136 and 138, SEEN in the gate's test view beside S05, unmarked: ours are straight stiff strips, broad for moss, where the picture's moss is soft and feathery in many thin threads). narrowTo 0.25 (was 0.4): each tress thinner. twins 9 (was 4; a first run of this take with 5 drew the threads thin but faint, with less weight than S05's hanks): more threads at each tress, so that the thinner threads keep the tuft's weight. twinSplayM 0.02 to 0.12 (was 0.03 to 0.2): the twins closer to their tress, so that a tuft reads as one bunch of threads. CHOSEN by eye; judged in the gate's test view.",
   "tuftsNote": "Take 136 (Dec 7, 2026; the lead's word of 10:44 AM MT, passed on by the deputy at 10:45 AM MT: 'the gate's moss as tufts'). SEEN in the gate's test view beside S05, unmarked: the picture's moss hangs in soft grey tufts close under what bears it; ours hung as single long threads, each apart. twins 4 (was 1): four more tresses at each tress. twinLength 0.35 to 0.85 (was 0.55 to 0.9): the twins shorter, so that a tuft is thickest close under the limb. twinSplayM: a twin's top stands at the tress's own height, aside of it by a length drawn from this in a drawn direction, so that the twins stand about their tress as a tuft and not on one upright line. MEASURED before it, with the numbers as they were (twins 1, no twinSplayM): the step writes the laid file byte for byte. Working numbers, set by eye beside S05."
  },
  "roofTree": {
