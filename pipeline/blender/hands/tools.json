@@ -695,6 +695,22 @@
      "perMetre": 60.0,
      "from": 0.3,
      "to": 0.6
+    },
+    {
+     "note": "dull brown brass where a shape marks its points worn (the lantern's filler cap); after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT). from lies over what the scuff alone can reach, so an unmarked point takes none of it",
+     "colour": [
+      0.115,
+      0.08,
+      0.042
+     ],
+     "rough": 0.72,
+     "metal": 0.5,
+     "perMetre": 70.0,
+     "detail": 5.0,
+     "from": 0.35,
+     "to": 0.9,
+     "by": "worn",
+     "scuff": 0.5
     }
    ],
    "dullNote": "After the same view: the filler cap stood a bright clean yellow; the picture's is a dull brass, dark with tarnish between its knurls. The brass is a fifth darker and less smooth and its tarnish covers more. The sheet is the machete's and the sheath's brass too: their small brass parts go duller with it.",
@@ -1623,10 +1639,11 @@
    "rows": [
     0.69
    ],
-   "count": 12,
+   "count": 14,
    "radius01": 0.033,
    "at01": 0.425,
-   "note2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the one row of sixteen holes of 0.022 of the lantern's radius did not read as holes at this size, only as specks at the chimney's sides; the picture's row reads plainly, each hole about a twelfth of the chimney's breadth. Twelve of 0.033 now."
+   "note2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 2:12 AM MT): the one row of sixteen holes of 0.022 of the lantern's radius did not read as holes at this size, only as specks at the chimney's sides; the picture's row reads plainly, each hole about a twelfth of the chimney's breadth. Twelve of 0.033 now.",
+   "note3": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT): fourteen holes round the chimney (twelve before); the picture shows about seven across the side that is seen."
   },
   "ring": {
    "radius01": 0.197,
@@ -1712,7 +1729,7 @@
     0.6,
     0.7
    ],
-   "cross": 3,
+   "cross": 2,
    "crossFrom01": 0.3,
    "crossTo01": 0.49,
    "crossSweepDeg": 120,
@@ -1731,7 +1748,8 @@
    },
    "note": " After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045: the worst fault of my part beside its picture; the built guard stood as a close cage of thick wires, the picture's is a few thin wires that cross once before the glass): the wire about half as thick, three crossed pairs in the place of four, each wire a third of the way round, so that each pair crosses once at the middle and the ends meet at the upper ring.",
    "bare": 1.0,
-   "bareNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the guard's two rings and its crossed wires read as bright copper; the picture's are grey wire with one copper twist. The wires lie against the globe, in a hollow of the lantern's own shape, and the rust of the creases gathered on them whole. bare: how far the wires are marked for the layers of wear as the ring is (0 to 1; swatches.tin.notOnNote), so that the layers held off the ring are held off them."
+   "bareNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the guard's two rings and its crossed wires read as bright copper; the picture's are grey wire with one copper twist. The wires lie against the globe, in a hollow of the lantern's own shape, and the rust of the creases gathered on them whole. bare: how far the wires are marked for the layers of wear as the ring is (0 to 1; swatches.tin.notOnNote), so that the layers held off the ring are held off them.",
+   "crossNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT): three wires each way read as a nest of six before the glass; the picture has two wires crossed there. Two each way now."
   },
   "cap": {
    "at": [
@@ -1742,9 +1760,11 @@
    "radius01": 0.22,
    "high01": 0.034,
    "tiltDeg": -24,
-   "around": 22,
-   "knurl01": 0.06,
-   "note": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the filler cap was small (0.17 of the radius) and stood nearly flat in the dome's front, its outer edge past the shoulder; the picture's is a broad knurled cap that lies on the shoulder's slope and leans out with it. It is 0.22 of the radius now, a little higher, and leans out 24 degrees with the dome (a tilt below 0 leans its top away from the lantern's middle line); by the tank's own profile its neck stands in the tin all round and its plate 1 to 7 mm over the dome."
+   "around": 36,
+   "knurl01": 0.035,
+   "note": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:13 AM MT): the filler cap was small (0.17 of the radius) and stood nearly flat in the dome's front, its outer edge past the shoulder; the picture's is a broad knurled cap that lies on the shoulder's slope and leans out with it. It is 0.22 of the radius now, a little higher, and leans out 24 degrees with the dome (a tilt below 0 leans its top away from the lantern's middle line); by the tank's own profile its neck stands in the tin all round and its plate 1 to 7 mm over the dome.",
+   "worn01": 1.0,
+   "wornNote": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT): the filler cap stood bright gold; the picture's is a dull brown brass. worn01 marks every point of the cap for the brass's own layer of handled, dulled metal (swatches.brass.wear, the layer drawn in by worn); no other brass shape is marked. Its knurl is finer too: 36 teeth 0.035 of its radius high (22 of 0.06 before, which read as a gear)."
   },
   "wickKnob": {
    "path": [
@@ -1807,32 +1827,32 @@
     0.316
    ],
    [
-    0.06,
-    0.322
+    0.048,
+    0.32
    ],
    [
-    0.095,
-    0.337
+    0.076,
+    0.3299
    ],
    [
-    0.09,
-    0.351
+    0.072,
+    0.3391
    ],
    [
-    0.062,
-    0.373
+    0.0496,
+    0.3536
    ],
    [
-    0.032,
-    0.391
+    0.0256,
+    0.3655
    ],
    [
-    0.011,
-    0.401
+    0.0088,
+    0.3721
    ],
    [
     0.0,
-    0.406
+    0.3754
    ]
   ],
   "wick": [
@@ -1971,7 +1991,19 @@
   "wickKindNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the burner's dome stood as a large bright gold boss under the flame, the brightest thing of the lantern after the flame; the picture's is a small dull pale cone, half hidden by the plate and the guard. wickKind: the swatch the dome wears (brass where the key is absent); wick: the same dome four fifths as wide, its slot's lip and its height as before, so that the flame stands where it stood.",
   "galleryMarked": 1.0,
   "galleryMarkedNote": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:46 PM MT): the soot of the chimney, a band of the lantern's height, lay across the two tubes and the belt's hook at the same height as a black band. galleryMarked: how far the chimney's points are marked for the layers of wear (0 to 1), as the ring's and the guard's are; the soot is drawn in by that mark inside its band, so it lies on the chimney alone, and the rust of the patches, the specks and the creases is held off it.",
-  "hoodNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:59 AM MT): the hood was a rounded pot that narrowed upward over a small lip; the picture's is a straight collar with a pressed ridge near its foot and one near its top, over a skirt that flares out to a sharp lip. The collar is 0.535 of the lantern's radius now and stands straight; the skirt's lip 0.635. The chimney under it is broader (0.42; 0.37 before), its foot a cone that widens down onto the globe (a flat plate before), and it has one row of sixteen small holes (two rows of ten large ones before). The cap's posts are eight and stouter and stand round a broader dark neck, so that the cap reads as a crown with openings."
+  "hoodNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:59 AM MT): the hood was a rounded pot that narrowed upward over a small lip; the picture's is a straight collar with a pressed ridge near its foot and one near its top, over a skirt that flares out to a sharp lip. The collar is 0.535 of the lantern's radius now and stands straight; the skirt's lip 0.635. The chimney under it is broader (0.42; 0.37 before), its foot a cone that widens down onto the globe (a flat plate before), and it has one row of sixteen small holes (two rows of ten large ones before). The cap's posts are eight and stouter and stand round a broader dark neck, so that the cap reads as a crown with openings.",
+  "flameNote2": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT): the flame stood about 0.09 of the lantern's height tall and broad as a drop; the picture's is about 0.056 of it and slim. Its heights are drawn toward its foot to 0.66 of what they were and its breadths to 0.8; its foot stays on the wick. The middle of the flame, which is where the carried light stands, comes down by that with it.",
+  "globeSkins": {
+   "note": "After the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 3:09 AM MT): the globe was not seen at all. The page draws the glass see-through face by face, each face laying the same thin pale cover (the look's lantern-glass, clear01), so one skin gives the glass no body. A work-around in the model alone, to be taken back when the look draws a glass's outline and soot itself (asked of the look's builder at 2:35 AM MT, Dec 7, 2026): whole: how many more whole skins stand inside the first; gap01: how far apart, as a share of the lantern's radius; sootFrom01: for each further skin the share of the lantern's height at which it begins (it runs from there to the globe's top); sootShut01: how shut those skins' points are marked (the look's third mask: 1 is the darkest), so that the glass is smoked under the hood as the picture's is.",
+   "whole": 1,
+   "gap01": 0.008,
+   "sootFrom01": [
+    0.47,
+    0.52,
+    0.555
+   ],
+   "sootShut01": 1.0
+  }
  },
  "render": {
   "samples": 48,

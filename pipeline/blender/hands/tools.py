@@ -39,14 +39,18 @@ class Shape:
     def slot(self, kind):
         if kind not in self.slots: self.slots.append(kind)
         return self.slots.index(kind)
-    def loft(self, rings, kind, closed=True, cap=(True, True), worn=None, plain=False):
+    def loft(self, rings, kind, closed=True, cap=(True, True), worn=None, plain=False, shut=None):
         i = self.slot(kind); bm = self.bm
         lay = bm.verts.layers.float.get('worn') or bm.verts.layers.float.new('worn')       # made before the points: a new layer drops the points made before it
         pl = bm.verts.layers.float.get('plain') or bm.verts.layers.float.new('plain')       # a wire too thin for a place of its own on a sheet (unwrap reads it)
+        sl = bm.verts.layers.float.get('shut') or bm.verts.layers.float.new('shut')       # how shut in a point is (0 to 1): soot inside a glass; the look's third mask reads it (mesh below)
         vs = [[bm.verts.new(p) for p in r] for r in rings]; n = len(rings[0])
         if plain:
             for r in vs:
                 for v in r: v[pl] = 1.0
+        if shut:
+            for r in vs:
+                for v in r: v[sl] = shut
         if worn:       # how bare each point of a ring is worn (0 to 1): the layers of wear read it by its name
             for r in vs:
                 for v, k in zip(r, worn): v[lay] = k
@@ -56,11 +60,11 @@ class Shape:
                 f = bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k])); f.material_index = i; f.smooth = True
         if closed and cap[0]: f = bm.faces.new(list(reversed(vs[0]))); f.material_index = i
         if closed and cap[1]: f = bm.faces.new(vs[-1]); f.material_index = i
-    def lathe(self, profile, kind, around, centre=Vector((0, 0, 0)), axis=None, worn=None):
+    def lathe(self, profile, kind, around, centre=Vector((0, 0, 0)), axis=None, worn=None, shut=None):
         """A profile of (radius, height) turned round the up axis; a point on the axis closes it."""
         rot = Matrix.Identity(3) if axis is None else axis
         rings = [[centre + rot @ Vector((r * math.cos(a), r * math.sin(a), z)) for a in [k / around * 2 * math.pi for k in range(around)]] for r, z in profile]
-        self.loft(rings, kind, True, (profile[0][0] > 0 and False, profile[-1][0] > 0 and False), worn=[worn] * around if worn else None)       # worn marks every point of it for the layers of wear, as a tube's does
+        self.loft(rings, kind, True, (profile[0][0] > 0 and False, profile[-1][0] > 0 and False), worn=[worn] * around if worn else None, shut=shut)       # worn marks every point of it for the layers of wear, as a tube's does
     def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0, worn=None, taper=None, plain=False, groove=None):
         """A tube along a path; its section is wide across and deep along `up` (a wire where both are one radius).
         `worn` marks every point of it for the layers of wear (0 to 1), as a loft's does. `taper`, where given, is
@@ -96,8 +100,9 @@ class Shape:
         for kind in self.slots: me.materials.append(material(kind))
         ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
         e = ob.modifiers.new('edges', 'EDGE_SPLIT'); e.split_angle = rad(40)
-        att = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')       # the look's masks: no moss, not wet, open
-        for d in att.data: d.color = (0, 0, 1, 1)
+        att = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')       # the look's masks: no moss, not wet, open; less open where a shape marked its points shut
+        marked = me.attributes.get('shut')
+        for k, d in enumerate(att.data): d.color = (0, 0, 1 - (marked.data[k].value if marked else 0.0), 1)
         me.color_attributes.active_color = att
         bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=rad(66), island_margin=0.003); bpy.ops.object.mode_set(mode='OBJECT')
@@ -327,6 +332,14 @@ def lantern():
     sh.lathe(prof('tank'), 'tin', n, base); sh.lathe(prof('burner'), 'brass', n, base); sh.lathe(prof('plate'), 'tin', n, base)
     g = prof('globe'); w = N['globeWall01'] * R       # a wall of 0 is one skin: the page draws the glass see-through face by face, and every skin a line of sight crosses lays its pale cover on once more
     sh.lathe(g + [(r - w, z) for r, z in reversed(g)] + [g[0]] if w > 0 else g, 'glass', n, base)
+    Sk = N.get('globeSkins')
+    if Sk:       # more skins inside the first, a gap apart: whole ones (the glass's body) and ones that begin part of the way up and are marked shut (soot under the hood)
+        for k, (z0, shut) in enumerate([(None, None)] * Sk['whole'] + [(z, Sk['sootShut01']) for z in Sk['sootFrom01']]):
+            skin = [(r - (k + 1) * Sk['gap01'] * R, z) for r, z in g]
+            if z0 is not None:
+                i = next(j for j, at_ in enumerate(skin) if at_[1] > z0 * H); a, b = skin[i - 1], skin[i]
+                skin = [(a[0] + (b[0] - a[0]) * (z0 * H - a[1]) / (b[1] - a[1]), z0 * H)] + skin[i:]
+            sh.lathe(skin, 'glass', n, base, shut=shut)
     sh.lathe(prof('gallery'), 'tin', n, base, worn=N.get('galleryMarked')); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), N.get('wickKind', 'brass'), N.get('wickAround', 12), base)
     sh.lathe(prof('neck'), 'rust', n, base); sh.lathe(prof('top'), N.get('topKind', 'tin'), n, base)       # the cap stands clear of the chimney: dark between, posts round it
     Po = N['posts']
@@ -376,7 +389,7 @@ def lantern():
                 sh.tube(coil, Tw.get('kind', 'tin'), wr * 0.8, wr * 0.8, Tw.get('sides', 5), up=Z, plain=bool(Tw.get('plain')))
     Cp = N['cap']; rot = Matrix.Rotation(-rad(Cp['tiltDeg']), 3, 'X'); cr = Cp['radius01'] * R; chh = Cp['high01'] * H
     ring = lambda r, z: [base + Vector((Cp['at'][0] * R, Cp['at'][1] * R, Cp['at'][2] * H)) + rot @ Vector((r * (1 + (Cp['knurl01'] if k % 2 else 0)) * math.cos(k / (Cp['around'] * 2) * 2 * math.pi), r * (1 + (Cp['knurl01'] if k % 2 else 0)) * math.sin(k / (Cp['around'] * 2) * 2 * math.pi), z)) for k in range(Cp['around'] * 2)]
-    sh.loft([ring(cr * 0.75, -chh * 0.6), ring(cr * 0.75, 0), ring(cr, 0), ring(cr, chh), ring(cr * 0.8, chh * 1.15)], 'brass')
+    sh.loft([ring(cr * 0.75, -chh * 0.6), ring(cr * 0.75, 0), ring(cr, 0), ring(cr, chh), ring(cr * 0.8, chh * 1.15)], 'brass', worn=[Cp['worn01']] * (Cp['around'] * 2) if Cp.get('worn01') else None)
     Wk = N['wickKnob']; pts = [base + Vector((r * R, -0.25 * R, z * H)) for r, z in Wk['path']]
     sh.tube(pts, 'tin', Wk['wire01'] * R, Wk['wire01'] * R, 6, up=Z)
     c = pts[-1] + X * (Wk['ring01'] * R)
