@@ -827,7 +827,7 @@
   },
   "handVein": {
    "note": "Hand take 53 (the same note, line 1: no veins that read): veins that stand out of the skin on the back of the hand, between the cords. Each line is a run of points, across and along the hand in shares of its length (the thumb's side is the lesser across); height and wide as the veins of the arm have them. The build's starting numbers.",
-   "height": 0.0055,
+   "height": 0.008,
    "wide": 0.012,
    "lines": [[[0.115, 0.5], [0.1, 0.4], [0.055, 0.3], [0.075, 0.17], [0.105, 0.04]], [[0.005, 0.5], [0.0, 0.42], [0.055, 0.3]], [[-0.11, 0.48], [-0.1, 0.38], [-0.065, 0.27], [-0.095, 0.14], [-0.12, 0.03]], [[-0.065, 0.27], [0.055, 0.3]]]
   },
@@ -852,10 +852,11 @@
    "thumb01Note": "Hand take 30: how much of the wrinkles over a knuckle, and of their tone and their mark in the sheet, the thumb's two knuckles keep. In the shut hand the thumb is bent round the grip and the skin over its knuckles is drawn smooth; whole, the wrinkles read as a dark knot there."
   },
   "tendon": {
-   "height": 0.015,
+   "height": 0.024,
+   "take76Note": "Hand take 76 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: knuckles and finger joints, creases that hold shade): seen at 2:59 PM MT, Dec 7, in the judged view of both hands held up (preview tier) after take 75, the fist at his left, lit from the front, was one smooth mass from the wrist to the knuckles' ridge, and the fist at his right, in shade, showed its cords only faintly. So, by numbers alone and tried first on a scratch copy of this table beside the frame before it: the cords of the back of the hand stand higher and are narrower (detail.tendon.height 0.015 to 0.024, wide 0.019 to 0.016), the valleys between the root knuckles are deeper, narrower and run much farther back between the cords (detail.knuckle.valley 0.038 to 0.05, valleyWide 0.024 to 0.021, valleyLong 0.14 to 0.24), the veins of the back of the hand stand higher (detail.handVein.height 0.0055 to 0.008), the skin between two fingers lies deeper and is darker (detail.between.depth 0.009 to 0.013, detail.tone.between 0.14 to 0.2), and a hollow is darker (detail.tone.hollow 0.28 to 0.36). In the skin's shape and its tone, not in the sheet's own marks. The build's starting numbers.",
    "take71Note": "Hand take 71 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: knuckles and finger joints, creases that hold shade): seen at 4:22 AM MT, Dec 7, in the frames from his own eyes, the fist was still close to a smooth mass, its knuckles told by outline more than by shade, and takes 68 to 70 had each been a slight step with no blotch seen. So a bolder one, by numbers alone: the cords of the back of the hand higher (detail.tendon.height 0.011 to 0.015), the valleys between the root knuckles deeper (detail.knuckle.valley 0.032 to 0.038), a hollow closed in more and darker (detail.mask.hollow 0.38 to 0.5, detail.tone.hollow 0.2 to 0.28), the wrinkles across the root knuckles deeper and more of a crease (rootWrinkle.depth 0.003 to 0.0045, crease01 0.35 to 0.5), the wrinkles across the fingers' joints deeper (detail.knuckleWrinkle.depth 0.0035 to 0.0045).",
    "take69Note": "Hand take 69 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): from the walker's eyes the back of the fist was one smooth mass between the wrist and the knuckles' ridge. The cords stand higher (height 0.008 to 0.011, a share of the hand's length) and run on nearer to the knuckles before they fade (fadeFrom01: index 0.55 to 0.72, middle 0.7 to 0.82, ring 0.5 to 0.68, little 0.4 to 0.55). In the skin's shape, not in the sheet. The build's starting numbers.",
-   "wide": 0.019,
+   "wide": 0.016,
    "from": [
     0.0,
     0.03
@@ -955,17 +956,17 @@
    "nailGlossNote": "Hand take 66 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: nails that catch light): the look gives the whole skin one roughness, so a nail could not shine more than the skin round it. nailGloss is the share of COLOR_0's green the nail's plate takes: the look draws such a place smoother and darker; the sheet's nail is paler by as much (skin.sheet.marks.nail.tint was [1.18, 1.27, 1.36]), so that the nail keeps its colour. The build's starting number.",
    "note": " Take 26 (the lead's note n2100, point 1): inCrease 0.45 to 0.72, with the tone's crease: a crease read as a dark stroke drawn on."
   },
-  "between": {"from01": 0.5, "to01": 0.95, "fade": 0.02, "depth": 0.009, "note": "Hand take 40 (the lead's note n2370 of Dec 4, 2026, 4:39 AM MT, point 4: the groove between the fingers below the knuckles): the side of a finger that faces the finger beside it, along its first two bones, from from01 to to01 of its half width out from its middle, is drawn in by depth (in hands) and is darker in the tone (detail.tone.between) and in the sheet (skin.sheet.marks.between); fade is how far before and behind the last joint it fades out. The thumb, the forefinger's side toward the thumb and the little finger's outer side keep their skin."},
+  "between": {"from01": 0.5, "to01": 0.95, "fade": 0.02, "depth": 0.013, "note": "Hand take 40 (the lead's note n2370 of Dec 4, 2026, 4:39 AM MT, point 4: the groove between the fingers below the knuckles): the side of a finger that faces the finger beside it, along its first two bones, from from01 to to01 of its half width out from its middle, is drawn in by depth (in hands) and is darker in the tone (detail.tone.between) and in the sheet (skin.sheet.marks.between); fade is how far before and behind the last joint it fades out. The thumb, the forefinger's side toward the thumb and the little finger's outer side keep their skin."},
   "knuckle": {
    "take48Note": "Hand take 48 (the lead's notes n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (b), and n2590 of 5:14 PM MT, point 2: the fist; fingers parted on its back, knuckles with bone under them, narrower folds). The domes over the roots stand higher and are narrower (height 0.025, across 0.03, along 0.042; before 0.019, 0.036, 0.05), so that a bone's head reads under each; the hollows between them are deeper and narrower (0.022 and 0.018; before 0.017 and 0.022). With it: detail.between.depth 0.008 (before 0.005), detail.knuckleWrinkle wide 0.004 and gap 0.011 (before 0.006 and 0.014), detail.flexCrease.wide 0.008 (before 0.011).",
    "take49Note": "Hand take 49 (the same notes): take 48 was hardly seen from the walker's eyes, so the same numbers go a step further. The domes stand at 0.031 (0.025 in take 48), the hollows between them are 0.03 deep (0.022) and run 0.14 back onto the hand (0.11), and detail.between.depth is 0.012 (0.008).",
    "height": 0.031,
    "wideAcross": 0.03,
    "wideAlong": 0.042,
-   "valley": 0.038,
-   "valleyWide": 0.024,
+   "valley": 0.05,
+   "valleyWide": 0.021,
    "take68Note": "Hand take 68 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the fist at the film's size was close to one smooth mass with no shade between its knuckles. valley 0.024 to 0.032 and valleyWide 0.021 to 0.024 (shares of the hand's length): the hollow between two root knuckles is deeper and a little wider. The build's starting numbers.",
-   "valleyLong": 0.14, "valleyNote": "Hand take 39: the hollows between the knuckles are deeper (0.017 where 0.009 was) and run further back onto the hand (0.11 where 0.07 was), and the domes over the roots are a little higher (0.019 where 0.016 was), so that from the walker's eyes the shut hand reads as four fingers side by side and not as one mound.",
+   "valleyLong": 0.24, "valleyNote": "Hand take 39: the hollows between the knuckles are deeper (0.017 where 0.009 was) and run further back onto the hand (0.11 where 0.07 was), and the domes over the roots are a little higher (0.019 where 0.016 was), so that from the walker's eyes the shut hand reads as four fingers side by side and not as one mound.",
    "secondHeight": 0.012,
    "secondWide": 0.026,
    "thumbHeight": 0.02,
@@ -1021,11 +1022,11 @@
     "wide": 0.015
    }
   },
-  "tone": {"between": 0.14, 
+  "tone": {"between": 0.2, 
    "note": "The skin's own tone, one number a point of the skin, in the file as the attribute named here (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a); the look multiplies it onto the surface's own colour: 1 leaves it, less is darker, more is paler). Each is a share of that colour, the builder's starting number by eye: how much darker the bottom of a crease, a hollow and the wrinkled skin over a knuckle are, how much paler the nail's plate and the palm's side are; palmFrom and palmTo are how far a point's normal leans to the palm's side where the paler skin starts and where it is whole; least and most bound the number. Take 26 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1): crease 0.38 to 0.14, since at the walker's eye the creases at the base of the thumb, across the thumb's knuckles and at the wrist read as dark strokes drawn on; the relief and the sheet darken a crease already.",
    "attribute": "_TONE",
    "crease": 0.38,
-   "hollow": 0.28,
+   "hollow": 0.36,
    "knuckle": 0.05,
    "root": 0.07,
    "palm": 0.14,
