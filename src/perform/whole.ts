@@ -3108,6 +3108,15 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
   const beside = p.world.sources.config.walk.bodyWidthM / halfLong;
   const free = (f: number, g: number): boolean => face !== undefined && [f - beside, f, f + beside].every((x) => faceSeen(p, onFace(p, face, Math.max(-1, Math.min(1, x)), g)));
   let side = wide && p.stream('along').next() < 0.5 ? 1 : -1;
+  // The places of the face open to a look, read once from where he stands: every tenth of its half length to
+  // either side of its middle that is free, as far as the strip he looks at lies within the face. Each is looked at
+  // once, and none next to the one before: drawn anew and halved toward the middle until free, three of his seven
+  // looks at the murals rested within 6 cm of one another, in what the pier leaves free of their near side
+  // (MEASURED Dec 7, 2026, 12:43 PM MT; SEEN 12:58 PM MT).
+  const open: number[] = [];
+  if (wide) for (let k = 1; k * 0.1 <= 1 - 2 * beside; k += 1) for (const to of [k * 0.1, -k * 0.1]) if (free(to, 0)) open.push(to);
+  // Its middle he has looked at as he lit it.
+  let last: number | null = c.still === true ? 0 : null;
   for (let i = 0; i < looks; i += 1) {
     if (shape !== undefined && i % 2 === 0) {
       let at = pointIn(p, shape, 0.1);
@@ -3116,8 +3125,15 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
         let f = side * (0.25 + 0.6 * s.next());
         const g = 0.5 * (s.next() - 0.5);
         side = -side;
+        const was = last;
+        const apartFromLast = open.filter((x) => was === null || Math.abs(x - was) > 0.15);
+        const from = apartFromLast.length > 0 ? apartFromLast : open;
         if (c.still !== true && i === 0 && free(0, 0)) f = 0;
-        for (let n = 0; n < 3 && !free(f, g); n += 1) f /= 2;
+        else if (from.length > 0) {
+          f = from[Math.min(from.length - 1, Math.floor(s.next() * from.length))];
+          open.splice(open.indexOf(f), 1);
+        } else for (let n = 0; n < 3 && !free(f, g); n += 1) f /= 2;
+        last = f;
         at = onFace(p, face, f, g);
       }
       // The first look, the lantern up (n2610, point 2): he bends to a thing that lies low, as he does to reach it
