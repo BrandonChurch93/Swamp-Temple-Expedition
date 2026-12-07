@@ -2474,29 +2474,32 @@ def build_round_door():
     const = lambda r: (lambda a: r)
     TR = K['surround'].get('trench')   # the door's take 2, second form (the lead's note n3047 of Dec 6, 2026, line 2: 'a round hole'): round the seat's cup the surround's floor is cut down to trench.deepM from the front, lipM out from the seat's wall, so that the pictured hole is a deep ring round the disc under any light; the seat and its depth stay (an absent key: a flat floor, as before)
     r_lip = (lambda a: r_seat(a) + TR['lipM']) if TR else None
-    rings = [(r_seat, d2, True), (r_seat, d1, True)] + ([(r_lip, d1, True), (r_lip, TR['deepM'], True), (r_hole, TR['deepM'], True)] if TR else [(r_hole, d1, True)]) + [(r_hole, 0.0, True), (const(C['outerM']), 0.0, False), (const(C['outerM']), F['deepM'], False)]
-    for g in F['rings']: rings += [(const(g['atM'] - g['wideM'] / 2), F['deepM'], False), (const(g['atM'] - g['wideM'] / 2), F['deepM'] + g['deepM'], False), (const(g['atM'] + g['wideM'] / 2), F['deepM'] + g['deepM'], False), (const(g['atM'] + g['wideM'] / 2), F['deepM'], False)]
+    rings = [(r_seat, d2, True), (r_seat, d1, True)] + ([(r_lip, d1, True), (r_lip, TR['deepM'], True), (r_hole, TR['deepM'], True)] if TR else [(r_hole, d1, True)]) + [(r_hole, 0.0, True), (const(C['outerM']), 0.0, False), (const(C['outerM'] + F.get('slopeM', 0.0)), F['deepM'], False)]   # field.slopeM (the door's take 3): the step from the collar down to the field, and from the field up to the rim band, leans over that width; an absent key: upright, as before
+    for g in F['rings']: gl = g.get('slopeM', 0.0); rings += [(const(g['atM'] - g['wideM'] / 2), F['deepM'], False, True), (const(g['atM'] - g['wideM'] / 2 + gl), F['deepM'] + g['deepM'], False, True), (const(g['atM'] + g['wideM'] / 2 - gl), F['deepM'] + g['deepM'], False, True), (const(g['atM'] + g['wideM'] / 2), F['deepM'], False, True)]   # a ring's slopeM (take 3): its two walls lean in by that width; the fourth mark names a groove's corners for the masks below; an absent key: upright walls, as before
     CH = K.get('rimChips')   # the door's take 2 (the lead's note n3047 of Dec 6, 2026, line 2: 'a worn, chipped rim'): where a noise round the rim passes rimChips.from01 the front edge is knocked off: the bevel there reaches rimChips.inM further in on the front and rimChips.deepM further down the side; no number is drawn for it; shapes without the key are made as before
     chip = (lambda a: max(0.0, noise.noise(Vector((math.cos(a) * R / CH['scaleM'], math.sin(a) * R / CH['scaleM'], CH['seed']))) - CH['from01']) / (1 - CH['from01'])) if CH else None
     r_rim = (lambda a: R - ch - CH['inM'] * chip(a)) if CH else const(R - ch); d_rim = (lambda a: ch + CH['deepM'] * chip(a)) if CH else ch
-    rings += [(const(R - B['wideM']), F['deepM'], False), (const(R - B['wideM']), 0.0, False), (r_rim, 0.0, False), (const(R), d_rim, False), (const(R), t - ch, False), (const(R - ch), t, False)]
+    rings += [(const(R - B['wideM'] - F.get('slopeM', 0.0)), F['deepM'], False), (const(R - B['wideM']), 0.0, False), (r_rim, 0.0, False), (const(R), d_rim, False), (const(R), t - ch, False), (const(R - ch), t, False)]
     num = lambda d: d(0.0) if callable(d) else d
-    def corner(rf, d, a, wall, inner=False):
-        d = d(a) if callable(d) else d; hs = M.get('holeShut01') if inner and d > 1e-9 else None   # inside the surround the skin shuts by masks.holeShut01, at any depth (an absent key: as before)
+    def corner(rf, d, a, wall, inner=False, groove=False):
+        d = d(a) if callable(d) else d; hs = M.get('holeShut01') if inner and d > 1e-9 else None; gs = M.get('grooveShut01') if groove and not inner and d > F['deepM'] + 1e-9 else None   # (take 3: under the field, in a ring's groove, the skin shuts by masks.grooveShut01 and is wet by masks.grooveWet01, so that each ring has a dark line at its foot under any light; inside the surround masks.holeMoss01 caps the moss and masks.holeWet01 is the least wet: a dark, damp hole; absent keys: as before) inside the surround the skin shuts by masks.holeShut01, at any depth (an absent key: as before)
         r = rf(a); x, y = c[0] + r * math.cos(a), c[1] + r * math.sin(a); low = max(0.0, 1 - (y - (c[1] - R)) / (M['mossLowOverM']))
         sunk = min(1.0, d / M['sunkAtM']) if d < t / 2 or hs is not None else 0.0
         moss = max(0.0, min(1.0, M['mossSunk01'] * sunk + M['mossLow01'] * low)); wet = max(0.0, min(1.0, M['wetLow01'] * low))
-        return (x, y, zf - d), ((a * r if wall else x) / K['tileM'], (d if wall else y) / K['tileM']), (moss, wet, OPEN[2] * (1 - (M['shut01'] if hs is None else hs) * sunk))
+        if hs is not None and 'holeMoss01' in M: moss = min(moss, M['holeMoss01'])
+        if hs is not None and 'holeWet01' in M: wet = max(wet, M['holeWet01'])
+        if gs is not None and 'grooveWet01' in M: wet = max(wet, M['grooveWet01'])
+        return (x, y, zf - d), ((a * r if wall else x) / K['tileM'], (d if wall else y) / K['tileM']), (moss, wet, OPEN[2] * (1 - (gs if gs is not None else M['shut01'] if hs is None else hs) * sunk))
     def band(p, q):
         """The strip between two rings: quads with their own corners; where a wall is notched, each run between two notch edges has corners of its own, and so has each edge."""
         wall = abs(num(p[1]) - num(q[1])) > 1e-9; split = wall and (p[2] or q[2])
         if not split:
-            P = [corner(p[0], p[1], a, wall, p[2] and q[2]) for a in A] + [corner(q[0], q[1], a, wall, p[2] and q[2]) for a in A]
+            P = [corner(p[0], p[1], a, wall, p[2] and q[2], len(p) > 3 and len(q) > 3) for a in A] + [corner(q[0], q[1], a, wall, p[2] and q[2], len(p) > 3 and len(q) > 3) for a in A]
             sh.add([v[0] for v in P], [[i, n + i, n + (i + 1) % n, (i + 1) % n] for i in range(n)], [v[1] for v in P], [v[2] for v in P]); return
         first = next(i for i in range(n) if step[i]) + 1; run = []
         def close(run):
             if len(run) < 2: return
-            P = [corner(p[0], p[1], a, wall, p[2] and q[2]) for a in run] + [corner(q[0], q[1], a, wall, p[2] and q[2]) for a in run]; m = len(run)
+            P = [corner(p[0], p[1], a, wall, p[2] and q[2], len(p) > 3 and len(q) > 3) for a in run] + [corner(q[0], q[1], a, wall, p[2] and q[2], len(p) > 3 and len(q) > 3) for a in run]; m = len(run)
             sh.add([v[0] for v in P], [[i, m + i, m + i + 1, i + 1] for i in range(m - 1)], [v[1] for v in P], [v[2] for v in P])
         for k in range(n):
             i = (first + k) % n; a0, a1 = A[i], A[(i + 1) % n] + (2 * math.pi if (i + 1) % n == 0 else 0.0)
