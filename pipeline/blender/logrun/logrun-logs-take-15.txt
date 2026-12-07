@@ -1,0 +1,28 @@
+The log run's logs, take 15: stakes of wood, few and thick; pale ropes with a coil
+Written Dec 7, 2026, 6:12 AM MT (clock read 06:11:28), scenes_near_builder. AFTER the run and the frame.
+
+Why: the deputy's note of Dec 7, 2026, 5:29 AM MT: "each log bristles with dozens of thin needles; `S06`'s has
+about ten thick wooden stakes, split bark, and hangs on pale hemp rope with knots, not straight dark cable."
+It reads against the lead's note n2990 of Dec 5, point 4c, by which the spikes and the ropes were made dark
+(takes 3 and 5 of this script). The newest line is taken; both are named in the builder's report.
+
+What changes (logs-shapes.json and logs.py at cbd9f815; read from that commit's own diff):
+- spikes: 4 rings of 5, 20 a log (before: 6 rings of 9, 54); 0.085 m thick at the foot and 0.014 m at the tip
+  (0.044 and 0.005); the look's surface broken-plank-wood (before lantern-tin); masks wet 0.6 to 0.9, deep 0.6
+  (wet 1.0, deep 0.9);
+- ropes: masks wet 0.6 to 0.9 and deep 0.0, those of take 13 again (wet 1.0, deep 1.0); they bow 0.03 of their
+  length (0.012); a new optional key rope.highKnot: a coil of three turns 0.14 to 0.34 m over the bark;
+- the logs' bodies, places, sizes and swings: as before. No solid of the layout moves and none is added.
+
+MEASURED by the bake's own log (5:45 AM MT, Blender 4.5.17, exit 0): each log 3,968 triangles (6,008 before),
+282,628 / 282,624 / 282,624 bytes; the ropes 7,896 / 8,472 / 7,392 triangles (7,128 / 7,704 / 6,624), 564,888 /
+605,972 / 528,932 bytes. On frames of logrun.test at the film tier, before and with the take, 0.0762 of the frame
+differs by more than 8 of 255.
+
+Seen at 6:04 AM MT beside S06 and beside the frame before, unmarked: each log carries a few stout stakes of wood
+(about ten on the seen side) and hangs on pale twisted rope with a coil; plainly nearer S06 than the bristle of
+needles on dark cable. So it is LAID (agent/scenes-near-logrun c39a2133, then main 6e33856e merged: a2769ad8,
+pushed 6:08 AM MT; the four runs on it since 6:09 AM MT and had not ended when this was written).
+What did not come: the stakes are smooth pale orange cones, clean as new wood, where S06's are dark, weathered and
+split; the coil sits high on the rope where S06 ties a large knot at the log; S06's logs show split bark and cut
+ends with rings. The floor is the stone's script (stone.py), the next take.

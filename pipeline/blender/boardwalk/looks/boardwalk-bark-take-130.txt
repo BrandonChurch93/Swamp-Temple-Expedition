@@ -1,0 +1,31 @@
+The boardwalk's near trunks, take 130: the bark's sheet twice round each trunk
+Written Dec 7, 2026, 6:12 AM MT (clock read 06:11:28), scenes_near_builder. AFTER the run and the frame.
+
+Why: the deputy's note of Dec 7, 2026, 5:19 AM MT, the line for this part: "boardwalk: trunks dark and flat where
+`LOOK` has deep furrowed bark lit warm".
+
+Measured first, by code (boxes that lie on trunks, as parts of the pictures; nothing drawn on a picture), 5:45 AM MT:
+- middle colour (sRGB, 0 to 1) of the near left trunk: ours 0.212, 0.137, 0.071; LOOK's 0.408, 0.216, 0.094;
+- of the large right trunk in shade: ours 0.118, 0.102, 0.075; LOOK's right trunk 0.118, 0.082, 0.059;
+- the bark sheet's mean 0.472, 0.367, 0.316; the masks of the four trunks above 1 m: wet 0, open 0.95 to 0.96.
+So in shade ours is as dark as LOOK's; where LOOK's trunk is lit it is nearly twice as bright as ours: the light, the
+look's. The masks darken almost nothing. What is this part's own: the sheet lay four times round a trunk and once
+every 2 m up it, so its strands drew as thin upright lines.
+
+What the step does (widen_bark.py, key `widenBark` of shapes.json, at cbd9f815): in each of the four laid files
+(near-trunk-left-of-the-break.glb, near-trunk-right-of-the-break.glb, trunk-boardwalk-left.glb,
+trunk-boardwalk-right.glb) the across-coordinate of the unwrap of the trunk's own skin is halved: the sheet lies
+twice round. No point, triangle, colour or other byte changes; limbs, roots and moss are left as they are.
+
+MEASURED by the step's own lines (5:47 AM MT): points of skin 32,480 / 31,900 / 32,480 / 33,930; rounds 4.0 to 2.0
+in each; bytes of each file as before (2,181,704 / 2,297,192 / 2,381,784 / 2,471,624); bytes that differ 53,536 /
+52,580 / 53,536 / 55,926. On frames of boardwalk.look at the film tier, before and with the take, 0.0801 of the
+frame differs by more than 8 of 255.
+
+Seen at 6:04 AM MT beside LOOK and beside the frame before, unmarked: the near left trunk and the trunk at the right
+edge show broad plates and furrows of bark, about a hand wide, where they showed thin upright lines; a little nearer
+LOOK's furrows. So it is LAID (agent/scenes-near-logrun c39a2133, then main 6e33856e merged: a2769ad8, pushed
+6:08 AM MT; the four runs on it since 6:09 AM MT and had not ended when this was written).
+What did not come: the trunks are still dark and not lit warm (the light); the plates read blotched, with pale spots
+on the right trunk; no moss or lichen runs up the flanks as in LOOK; the large right trunk in shade is near black.
+UNKNOWN: how the two trunks at the break read in boardwalk.test (not drawn again).
