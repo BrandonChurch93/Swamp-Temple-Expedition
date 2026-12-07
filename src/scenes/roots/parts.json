@@ -547,7 +547,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "5c441459",
+          "commit": "59557bc9",
           "path": "pipeline/blender/roots/build.py"
         }
       }

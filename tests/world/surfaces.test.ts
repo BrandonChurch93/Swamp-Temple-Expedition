@@ -351,8 +351,19 @@ describe('a surface of the look', () => {
     // Torn white water with light in it (the lead's note n3030 of Dec 5, point 4d): the daylight behind it comes
     // through it toward the eyes, though nothing is seen through it; it scatters the light and is no mirror; its
     // brown is pale, paler than the wall it bursts from.
-    expect(torrent.through01).toBeGreaterThanOrEqual(0.3);
-    expect(torrent.through01).toBeLessThanOrEqual(0.6);
+    // Restated on 12:18 PM MT, Dec 7, 2026 (the deputy's note n3070 with the far builder's three asks, beside S13):
+    // these two lines held the share of the daylight that comes through the water from behind at 0.3 to 0.6; S13's
+    // falls are opaque ochre water, and with a share ours read as lit foil. None comes through.
+    expect(torrent.through01).toBe(0);
+    // No dark veins run down the falls (the same note): the furrows' colour stays under the water's own in each
+    // part and over a third of it, where it stood at a sixth; the furrows' share stays over a half and under 0.7.
+    for (let i = 0; i < 3; i += 1) {
+      expect(torrent.darkColour[i]).toBeLessThan(torrent.colour[i]);
+      expect(torrent.darkColour[i]).toBeGreaterThan(torrent.colour[i] / 3);
+    }
+    expect(torrent.furrow01).toBeLessThan(0.7);
+    // Ochre, redder than yellow (the same note): the green under four fifths of the red.
+    expect(torrent.colour[1]).toBeLessThan(0.8 * torrent.colour[0]);
     expect(torrent.clear01).toBe(0);
     expect(torrent.roughness01).toBeGreaterThanOrEqual(0.2);
     expect(Math.max(...torrent.colour)).toBeGreaterThan(0.3);
