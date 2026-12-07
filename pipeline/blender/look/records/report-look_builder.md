@@ -4,6 +4,13 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 9:08:44 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, fifty-fourth part: the gate's far air as the file draws it, rough, beside S05
+
+- MEASURED (rough, `gate.test`, the file of `c9145b2a`; ours | the approved S05): the far air at the upper left 99/93/86 | 102/97/88; at the upper right 161/146/123 | 161/138/109; at the top middle right 94/88/73 | 127/107/81; the frame 73.6 | 81.1; the round door 85.5 | 85.2; the left tiers 37.1 | 37.2; the right tiers 61.2 | 64.2; the thick root 60.1 (57/62/44) | 54.1 (65/53/26); the lintel 83.8 | 86.1.
+- SEEN (the look `looks/gate-far-air-rough-L11-left-file-now-M0-middle-beside-S05-right.jpg`, unmarked: the trial L11 at the left, the file now in the middle, S05 at the right): far trunks stand as pillars in mist at both sides of the gate; the mist is a cool grey at the left and a warm cream at the right, as S05 has it. Where it differs: S05's right mist is a deeper amber with shafts in it and its trunks are darker; ours is paler between the trunks at the top middle right; the roots are pale smooth tubes (the far builder's bake, which waits for `main`); the round door is a flat tan disc.
+- MEASURED: no other judged place is moved by the row: `causeway.test` and `causeway.head`, drawn rough with the file and with the row as it was before, are the same bytes (of the layout's cameras only S05's stands in area 3's box).
+- Next: film stills of the gate and the flooded room, then of the hall at `roots.test` and `spider.test`; the four alone on the head.
+
 ## Written at 9:00:29 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, fifty-third part: a row's own paleness of the sun in its mist; the gate's far air warm at the right, with mist between the far trunks
 
 - A cut of my memory fell at about 8:54 PM MT (a context summary took the place of my history; a system context block came at about 8:57 PM MT). SLIP 135: eight calls came before the reread of the saved brief: lines of `src/world/look.ts`, `src/world/outside.ts` and `tests/world/by-place.test.ts` read (three calls); the code below written and my own cases restated (two calls, not run); one poll of the trials' chain; the measures of the trials L14 and L15; `out/work/setlook.py` read. Nothing was committed, pushed or sent by them. Then the reread, one call at a time: lines 1 to 62 and 3035 to 3587 (the whole tail). Lines 63 to 3034 are held by summary alone.
