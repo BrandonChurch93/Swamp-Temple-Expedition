@@ -4840,7 +4840,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "cd77ce0923c35f6f211afc8b510a2b2386aa7219693eeeaebb49c0412fe3268a"
+              "sha256": "915be40013ebae1f34ecc41d549c3b1e3fbffe5ed3c58dda645b5af78ed7d5dd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4965,7 +4965,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "cd77ce0923c35f6f211afc8b510a2b2386aa7219693eeeaebb49c0412fe3268a"
+              "sha256": "915be40013ebae1f34ecc41d549c3b1e3fbffe5ed3c58dda645b5af78ed7d5dd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4997,11 +4997,11 @@
           "files": [
             {
               "path": "public/models/gate/hanging-moss.glb",
-              "sha256": "ca1ab1d1a311dc7b511d1d14de31ec408a235479fb53d2be4bf5d9e54b91bb27"
+              "sha256": "0713a648c3d08691b1d975092afc5294e316d6a1b29d336f329e7e6cde86a104"
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "cd77ce0923c35f6f211afc8b510a2b2386aa7219693eeeaebb49c0412fe3268a"
+              "sha256": "915be40013ebae1f34ecc41d549c3b1e3fbffe5ed3c58dda645b5af78ed7d5dd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5037,7 +5037,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "cd77ce0923c35f6f211afc8b510a2b2386aa7219693eeeaebb49c0412fe3268a"
+              "sha256": "915be40013ebae1f34ecc41d549c3b1e3fbffe5ed3c58dda645b5af78ed7d5dd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5073,7 +5073,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "cd77ce0923c35f6f211afc8b510a2b2386aa7219693eeeaebb49c0412fe3268a"
+              "sha256": "915be40013ebae1f34ecc41d549c3b1e3fbffe5ed3c58dda645b5af78ed7d5dd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5109,7 +5109,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "cd77ce0923c35f6f211afc8b510a2b2386aa7219693eeeaebb49c0412fe3268a"
+              "sha256": "915be40013ebae1f34ecc41d549c3b1e3fbffe5ed3c58dda645b5af78ed7d5dd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5145,7 +5145,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "cd77ce0923c35f6f211afc8b510a2b2386aa7219693eeeaebb49c0412fe3268a"
+              "sha256": "915be40013ebae1f34ecc41d549c3b1e3fbffe5ed3c58dda645b5af78ed7d5dd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
