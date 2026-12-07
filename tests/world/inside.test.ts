@@ -482,7 +482,7 @@ describe('the lights of the inside', () => {
     expect(own.easeM).toBeGreaterThan(0);
   });
 
-  it('lays the light of the hall\'s gap and of its far hole through in gaps, the beam as rays seen edge on from the door and the far hole as thin rays before the way on, lifts the hall\'s own soft light under the log run\'s, and thins the webs\' sheet (the lead\'s note n3044: "Spider\'s hall at the rear: too bright; no webs", beside S08 and S07)', () => {
+  it('lays the light of the hall\'s gap and of its far hole through in gaps, the beam as rays seen edge on from the door and the far hole as thin rays before the way on, lifts the hall\'s own soft light between the log run\'s and the flooded room\'s, and thins the webs\' sheet (the lead\'s note n3044: "Spider\'s hall at the rear: too bright; no webs", beside S08 and S07)', () => {
     const shafts = shaftsOf(layout, n);
     const hall = layout.areas.find((a) => a.unit === views['roots.test'].unit)!;
     const inHall = shafts.filter((s) => s.area === String(hall.id));
@@ -543,13 +543,16 @@ describe('the lights of the inside', () => {
     expect(f.passed).toBeLessThan(0.5);
     expect(f.split.softM).toBeLessThan(f.split.passM);
     for (const t of n.shaftTintByFire[far.name]) expect(t).toBeLessThan(0.5);
-    // The room's own soft light: more than the common share, so that the walls read without the slab, and under
-    // the log run's, the narrower room.
+    // The room's own soft light: more than the common share and no less than the log run's, a tall room with
+    // three openings whose roof and walls read grey beside S07 (restated Dec 7, 2026: the bound under the log
+    // run's left the hall's top third at 50 of 255 where S07 has 79), and under the flooded room's, the small
+    // wet room whose walls throw its one beam about.
     const logRun = layout.areas.find((a) => a.unit === views['logrun.test'].unit)!;
+    const wetRoom = layout.areas.find((a) => a.unit === views['flooded.test'].unit)!;
     const own = n.bounceTimesByArea[String(hall.id)];
     expect(own, 'the hall of roots').toBeDefined();
-    expect(own.times).toBeGreaterThan(1.2);
-    expect(own.times).toBeLessThan(n.bounceTimesByArea[String(logRun.id)].times);
+    expect(own.times).toBeGreaterThanOrEqual(n.bounceTimesByArea[String(logRun.id)].times);
+    expect(own.times).toBeLessThan(n.bounceTimesByArea[String(wetRoom.id)].times);
     expect(own.easeM).toBeGreaterThan(0);
     // The webs' sheet covers a fifth of its file's own cover at the most, and is not gone.
     const web = look.surfaces.byName['spider-web'];
