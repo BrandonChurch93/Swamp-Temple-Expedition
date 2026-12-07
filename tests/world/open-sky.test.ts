@@ -13,7 +13,7 @@ import { InsideAir, airFrag, beamOf, beamShareAt, floorsOf, openAirOf } from '..
 import { areaAt, areasOf, makeLook, openSkiesOf } from '../../src/world/index.ts';
 import { InsideLook, crossShareAt, crossWayOf, cutOf, shaftsOf, splitShareAt } from '../../src/world/inside.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
-import { LIGHT_VIEW } from '../../src/world/outside.ts';
+import { LIGHT_VIEW, crownCoverAt, skyDomeOf } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -90,6 +90,65 @@ describe('a room that stands open to the sky', () => {
     expect(dome.geometry.parameters.radius).toBe(look.skySeen.domeRadiusM);
     expect(dome.material.side).toBe(THREE.BackSide);
     expect(dome.material.depthWrite).toBe(false);
+  });
+
+  it('shows the crowns of the trees beyond its wall in the dome\'s haze where the row names them (`crowns`): a nearer row, and a farther, paler one behind and over it; a sky without them shows none (the deputy\'s note n3072 of Dec 7, 2026, line 5: the sky over the heart\'s wall was one flat green band without trees in haze)', () => {
+    const row = rows[open.id];
+    const crowns = row.crowns!;
+    expect(crowns).toBeDefined();
+    const file = raw().inside.openSkyByArea[open.id].crowns as Record<string, unknown>;
+    for (const key of ['topUp01', 'lowShare01', 'softUp01', 'perTurn', 'farUp01', 'farPale01'] as const) expect(crowns[key]).toBe(file[key]);
+    expect(crowns.colour).toEqual(file.colour);
+    // Leaves in haze: green, and darker than the sky behind them in each part; the farther row stands over the
+    // nearer one and pales toward the sky, though it is still seen; the tops stand in lumps (the lowest top well
+    // under the highest, a dozen lumps or more round the horizon) with a soft edge, never a ruled line.
+    for (let i = 0; i < 3; i += 1) expect(crowns.colour[i]).toBeLessThan(row.horizonColour[i]);
+    expect(crowns.colour[1]).toBeGreaterThan(crowns.colour[0]);
+    expect(crowns.colour[1]).toBeGreaterThan(crowns.colour[2]);
+    expect(crowns.farUp01).toBeGreaterThan(crowns.topUp01);
+    expect(crowns.farPale01).toBeGreaterThanOrEqual(0.2);
+    expect(crowns.farPale01).toBeLessThanOrEqual(0.8);
+    expect(crowns.lowShare01).toBeLessThanOrEqual(0.9);
+    expect(crowns.softUp01).toBeGreaterThanOrEqual(0.01);
+    expect(crowns.perTurn).toBeGreaterThanOrEqual(12);
+    // The dome carries the row's numbers, the colour at the row's strength, and its shader lays the two rows.
+    const dome = openSkiesOf(look, areas, toSun, sun).get(open.id) as THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial>;
+    const u = dome.material.uniforms;
+    expect(u.uCrown.value.toArray()).toEqual([crowns.topUp01, crowns.lowShare01, crowns.softUp01, crowns.perTurn]);
+    expect(u.uCrownFar.value.toArray().slice(0, 2)).toEqual([crowns.farUp01, crowns.farPale01]);
+    expect(u.uCrownColour.value.toArray()).toEqual(crowns.colour.map((c) => c * row.strength));
+    const frag = dome.material.fragmentShader;
+    expect(frag).toContain('if (uCrown.x > 0.0) {');
+    expect(frag).toContain('c = mix(c, mix(uCrownColour, c, uCrownFar.y), 1.0 - smoothstep(farTop - uCrown.z, farTop + uCrown.z, d.y));');
+    expect(frag).toContain('c = mix(c, uCrownColour, 1.0 - smoothstep(top - uCrown.z, top + uCrown.z, d.y));');
+    expect(frag).toContain('return top * (low + (1.0 - low) * (broad * 2.0 + fine) / 3.0);');
+    // The same sum by code: whole under a top, nothing over it, half at the top itself; the lowest top stands at
+    // the row's share of the highest.
+    expect(crownCoverAt(0, 0, crowns)).toBe(1);
+    expect(crownCoverAt(1, 1, crowns)).toBe(0);
+    expect(crownCoverAt(crowns.topUp01, 1, crowns)).toBeCloseTo(0.5, 9);
+    expect(crownCoverAt(crowns.topUp01 - crowns.softUp01, 1, crowns)).toBeCloseTo(1, 9);
+    expect(crownCoverAt(crowns.topUp01 + crowns.softUp01, 1, crowns)).toBeCloseTo(0, 9);
+    expect(crownCoverAt(crowns.topUp01 * crowns.lowShare01, 0, crowns)).toBeCloseTo(0.5, 9);
+    expect(crownCoverAt(crowns.topUp01, 0, crowns)).toBeLessThan(crownCoverAt(crowns.topUp01, 1, crowns));
+    // The outside's own dome, and a room's sky whose row names none, show none.
+    const outsideDome = skyDomeOf(look.skySeen, toSun, look.lightGroups[sun].colour);
+    expect(outsideDome.material.uniforms.uCrown.value.toArray()).toEqual([0, 0, 0, 0]);
+    expect(outsideDome.material.uniforms.uCrownColour.value.toArray()).toEqual([0, 0, 0]);
+    const without = raw();
+    delete without.inside.openSkyByArea[open.id].crowns;
+    const bare = readLook(without, groups, areaIds);
+    expect(bare.inside.openSkyByArea[open.id].crowns).toBeUndefined();
+    expect((openSkiesOf(bare, areas, toSun, sun).get(open.id) as THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial>).material.uniforms.uCrown.value.x).toBe(0);
+    // The reader refuses a number out of its range and one without its note.
+    for (const [key, bad] of [['topUp01', 0], ['topUp01', 1], ['lowShare01', 0], ['lowShare01', 1.2], ['softUp01', 0], ['softUp01', 0.95], ['perTurn', 0], ['perTurn', 2.5], ['farUp01', 0.01], ['farUp01', 1], ['farPale01', 0], ['farPale01', 1], ['colour', [-0.1, 0, 0]]] as const) {
+      const out = raw();
+      (out.inside.openSkyByArea[open.id].crowns as Record<string, unknown>)[key] = bad;
+      expect(() => readLook(out, groups, areaIds), `${key} ${String(bad)}`).toThrow(/out of its range/);
+    }
+    const noNote = raw();
+    delete (noNote.inside.openSkyByArea[open.id].crowns as Record<string, unknown>).perTurnNote;
+    expect(() => readLook(noNote, groups, areaIds)).toThrow(/perTurnNote/);
   });
 
   it('fails loudly on a row for an area of the outside', () => {
