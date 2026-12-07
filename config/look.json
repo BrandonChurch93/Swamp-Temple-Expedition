@@ -4228,11 +4228,11 @@
       "spider-hair-and-fangs": {
         "note": "Spider hair and fangs: the giant spider's one surface, a coat of dark warm brown hair over the body and the legs, matte, paler where the light rakes it, and the fangs at the mouth; as T-E and S08 have it. The name is the build's, as the spider's built file carries it (creatures_builder; the lead's note n2483 of Dec 4, 2026, 1:48 PM MT). Nothing in it gives light by itself.",
         "colour": [
-          0.11,
-          0.07,
-          0.05
+          0.24,
+          0.18,
+          0.15
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. The colour of the surface where it is lightest. LOG 3:12 AM MT, Dec 7, 2026: [0.11, 0.07, 0.05] to [0.24, 0.18, 0.15]: beside S08 (rough stills sp-H0, sp-H3, sp-J1 at spider.test on the shapes of batch 78, trios opened, unmarked) the animal stood as a near-black shape before the far glow, its face unread (the creatures builder measured its face in the fight at film tier: 16, 9, 5 of 255 against 63, 50, 44 in S08); with this colour its front reads as brown fur with fangs (rear middle of the frame 46.0 to 52.9 against 90.5); greyer than before, as the fur of S08 is",
         "darkColour": [
           0.012,
           0.007,
