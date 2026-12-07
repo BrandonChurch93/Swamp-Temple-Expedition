@@ -323,3 +323,7 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The roof tree's stout roots over the temple top, remade (Dec 6, 2026, 8:29 PM MT)
 
 - Take 20: three thin top roots fewer lead down to the left jamb (the bundle there has three roots, take 46 of the growth), and the top root over the right jamb follows that root's new way (take 45); the others as they were. On `agent/scenes-far-bake` at `137822bd`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The gate's stone, takes 47 and 48 (Dec 6, 2026, 9:26 PM MT)
+
+- Take 47: the inner core of each solid stands behind the furthest-back face a stone of its kind may have (`stone.behind.clearM`; under the cap of a tier the stones stand back, and the core stood before them: MEASURED from S05's camera, over eight tenths of what was seen of a tier was that one flat shut face); the upper corners of the door's opening are wound toward the walker (they looked away from him). Take 48: stones beside the door's round against each jamb, behind the door's plane, between the lower corners and the upper ones (`doorCorners.sides`), and the fronts of the stone behind the door carry a lowered open mask (`doorCorners.masks.front01`): the disc sits in dark stone. On `agent/scenes-far-bake` at `6c29baad`; run as above. 15 files of each set change; the others come out the same bytes.
