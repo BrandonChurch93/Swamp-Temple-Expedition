@@ -4,6 +4,13 @@ Written Dec 7, 2026, 7:28 AM MT (clock read 07:27:56), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19, 5:29, 6:59 and 7:06 AM MT, Dec 7, the last with its correction of 7:09: `S07` reads `S06`) were read again after each cut of my memory. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 7:34 AM MT, Dec 7 (clock read 07:34:09)
+
+- A note of the deputy reached me at 7:34 AM MT (n3057: `boardwalk.test` beside `S02`; "Measure by code, from `world/layout.json` and the scene, what stands in this view's frame, and say in your report which differences are the layout's and which the build's. Change no camera."). Saved word for word, read again. It is my first work now; the measure itself is a script, so it runs when the four has ended (no script runs beside a four); until then I read the layout and the view's numbers.
+- The four on `0265ea87` still runs: `npm run build` 0, `npm test` not yet ended (the status file, read 7:34 AM MT). Nothing ran beside it.
+- Read beside it, why the moss on the bark (the trial taken back at 7:16 AM MT) showed nothing: the page draws moss where the model's red says so in the look's one moss colour (`config/look.json`, `surfaces.mossColour` 0.035, 0.055, 0.015: darker than the bark's own 0.2, 0.11, 0.06), by `src/world/surfaces.ts` (the field takes `mossMask01` 0.5 of the red, the row's `moss01` 0.6, and moss begins at `mossEdge` 0.35). So a full red on a flank in shade turns dark bark into dark green: it cannot read in `boardwalk.look`, however strong my mask. "A stronger try" is struck from my list; `LOOK`'s trunks carry no bright moss on their flanks either (seen again, unmarked). What `LOOK` has there and ours lacks is the warm light on the furrows (the look's).
+- Seen again in the frame of `logrun.test` (7:12 AM MT), of mine: the climbing roots at the left edge read as a flat orange band with no bark on it (`S06`'s roots there are lit orange too, but round and ribbed); the rings are cut deep with a heavy shade (take 18 makes them 0.03 m).
+
 ## Heads
 
 - `agent/scenes-near-logrun`: `0265ea87de29d7b21200fa1bcfa2c021f3cd44d4` (pushed 7:19 AM MT; read on the remote 7:27 AM MT) = the merge of `main` at `864510f6a763ed975eda89a5166da164dba06a7c` (the remote's `main` at 7:27 AM MT, read) on `6013727beb148a83b3518f6ded68f2e7445e5e68` (the log run's broken wood, take 17). NOT GREEN YET: its four runs since 7:21:03 AM MT (`npm run build` 0; `npm test` running; the status file, read 7:27 AM MT).
