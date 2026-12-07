@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:31 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:45 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:45 PM MT, Dec 7: the two page tests of the tools are green alone on `1a54c218`; that head counts as green and is the one I offer next (the four have not run on this commit)
+
+- Each red of my four on `1a54c2186abb4c187f8f3e2e39be01d2bb473395` was an ended browser (the kernel's log: one ended at 3:00:21 PM MT, one at 3:04:35 PM MT). Run alone on that head, one after the other, nothing beside them (MEASURED): `tests/tools/determinism.test.mjs` exit 0 after 492 s, "Tests  3 passed (3)", "Duration  491.39s" (inside the four: 528 s as a file, its world draw ended with "Target crashed"); `tests/tools/preset.test.mjs` exit 0 after 326 s, "Tests  19 passed (19)", "Duration  325.31s" (inside the four: 463 s as a file, "Target crashed").
+- So `1a54c2186abb4c187f8f3e2e39be01d2bb473395` counts as green by the lead's notes n2780 and n3030, point C: not green whole in one run; the other three lines 0, the tests 2,671 passed with two page tests of the tools ended by the machine's memory and green alone. It holds the drawing's bend (`478a510005d3e90e9ff216231705dd0a5e604ce9`), main with batch 88 and report text; it does not move the performer's whole take against the kept one. My report of 4:55 PM MT offers it in the place of `2e331fa7316908603a2cc353c38a2a6f1091af6e`.
+- Main moved at 3:25 PM MT to batch 89 (`fb0722a7b5b1e2fa5f7862f8d81d7de2bc6d615f`), merged into this branch at 3:31 PM MT: 72 files, none in my folders, none of my models, not the kept take, not `config/showcase.json` (MEASURED by git). My head is not in it. The four on a tip with batch 89 are owed and run with my next change of code.
+- Next: the rig's commit in scratch (the hind body's hang with the two values of the held feet): the take's length and its new sum measured, every reader of the key run and named. It stays unpushed until the lead's word on the two values stands in the record on main.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 3:31 PM MT, Dec 7: my four on the tip with batch 88 have ended: three lines green, two page tests of the tools red by ended browsers, each owed alone (the four have not run on this commit)
 
 - My four ran alone, 2:45:09 to 3:30:09 PM MT, on `1a54c2186abb4c187f8f3e2e39be01d2bb473395` (the tip that holds main with batch 88; MEASURED): `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm run determinism` 0, "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81"; `npm test` exit 1: "Test Files  2 failed | 247 passed (249)", "Tests  2 failed | 2671 passed | 1 expected fail | 2 skipped (2676)", "Duration  2630.58s".
