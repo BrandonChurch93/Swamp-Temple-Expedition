@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:45 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:51 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:51 AM MT, Dec 7: the fight measured in scratch on the look's newest head: the front reads as brown fur, the fangs can be read; my own next faults named (the four have not run on this commit)
+
+- A scratch alone, never committed, never pushed: my tip `71ae2bd5` with the look's head `58a0b6d8` merged in a scratch tree (it holds `be6f5a21`: the cone's rim cut on coated skin, a lighter brown for the spider's surface; and its later commits on the hall's mist and beam). One still of the fight, tick 520 of the hall's run, film tier, 4:32:18 to 4:50:20 AM MT; the merge was taken back after it.
+- MEASURED by code from the walker's eyes, beside the same still on my tip alone (red, green, blue of 255): the cut of the band on the raised leg, its lightest tenth 125, 76, 36 on my tip and 111, 86, 64 on the look's head (its mean 42, 25, 12 to 57, 43, 31); the cut of the face, its mean 16, 9, 5 to 36, 25, 17 (S08's cut 63, 50, 44), its lightest tenth 36, 24, 15 to 72, 57, 44; the whole frame's mean 49, 40, 29 to 70, 61, 49.
+- SEEN, unmarked, beside S08 and beside my tip's still: on the look's head the animal's front reads as brown fur for the first time, and the two lobes and both fangs can be read; the orange wedge is gone as a wedge, and a thin pale ring is left round each raised knee. The numbers went to the look's builder in one line at 4:50 AM MT (data; no picture). I moved no tone of mine.
+- What that lighter brown shows of my own part, STATED by my eye beside my cut of S08's face, worst first: the fangs are thin black wires set wide at the lobes' outer corners, where S08 has short thick tusks close under each lobe; the hairs on the lobes and the feelers stand off as spines, where S08's coat lies combed downward; the legs' skin reads as broad smooth boards with sparse spines; no eyes can be read. I take them in that order, on the bake branch, each as a trial first.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 4:45 AM MT, Dec 7: my report for the limit of 4:55 AM MT is on the report branch; the fight is being drawn in a scratch tree on the look's newest head, for a measure alone (the four have not run on this commit)
 
 - My report for the limit of 4:55 AM MT stands on `agent/creatures-report` since 4:31:24 AM MT (`ffca03a5`): the twenty-seventh take with its pictures beside S08, my four #30 (green, one case of the tools red by its time limit alone inside the run and green alone), slips 214 to 216, the asks.
