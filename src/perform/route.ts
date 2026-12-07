@@ -8,7 +8,7 @@ import type { Input } from '../walk/types.ts';
 import { gripPoint } from '../hands/places.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
-import { apart, plus, type Performer } from './performer.ts';
+import { apart, clearOf, plus, type Performer } from './performer.ts';
 
 /** A fault of the play: the walk's state did not come to what the script waited for. The take is not written. */
 export class Missed extends Error {}
@@ -51,13 +51,58 @@ export function lookAt(p: Performer, at: Vec3 | (() => Vec3), share = 1): void {
   p.wait((least + (most - least) * p.stream('look').next()) * share);
 }
 
-/** A point to one side of the way he faces, a little up or down, as far off and as far round as the stream draws. */
+/** A look about him that would end on a solid of the world nearer than this, in metres over the ground, is a wall from near: he looks where the place lies open. */
+export const OPEN_M = 3;
+/** The step in which the line of such a look is read, in metres over the ground. */
+const OPEN_STEP_M = 0.25;
+/** The turns of a look about him, in degrees to one side of the way he faces: the least, and how much more the stream may draw. */
+const TURN_DEG: [number, number] = [35, 55];
+/** The step in which he tries other turns where the drawn one ends on a wall from near, in degrees. */
+const TURN_STEP_DEG = 10;
+
+/** How far a line from his eyes sees over the ground, up to `OPEN_M`, before a solid stands in it: turned `yawDeg`, rising `rise` for each metre. */
+export function opensTo(solids: readonly { shape: Shape }[], eye: Vec3, yawDeg: number, rise: number): number {
+  const [fx, fz] = facing(yawDeg);
+  const steps = Math.round(OPEN_M / OPEN_STEP_M);
+  for (let k = 1; k <= steps; k += 1) {
+    const d = k * OPEN_STEP_M;
+    const q: Vec3 = [eye[0] + fx * d, eye[1] + rise * d, eye[2] + fz * d];
+    if (solids.some((solid) => clearOf(solid.shape, q) <= 0)) return d - OPEN_STEP_M;
+  }
+  return OPEN_M;
+}
+
+/**
+ * The turn of a look about him, in degrees from the way he faces (`yawDeg`): the drawn one (`turn`, to the drawn
+ * `side`) where its line lies open; else the nearest other turn of that side, then of the other side, whose line
+ * lies open; and where none does, the one that sees furthest. It draws nothing: the streams run as before.
+ */
+export function openTurn(solids: readonly { shape: Shape }[], eye: Vec3, yawDeg: number, side: number, turn: number, rise: number): number {
+  const [least, more] = TURN_DEG;
+  const turns = [turn];
+  for (let k = 1; k * TURN_STEP_DEG <= more; k += 1) for (const t of [turn - k * TURN_STEP_DEG, turn + k * TURN_STEP_DEG]) if (t >= least && t <= least + more) turns.push(t);
+  let best = side * turn;
+  let most = -1;
+  for (const to of [side, -side]) for (const t of turns) {
+    const sees = opensTo(solids, eye, yawDeg + to * t, rise);
+    if (sees >= OPEN_M) return to * t;
+    if (sees > most) { most = sees; best = to * t; }
+  }
+  return best;
+}
+
+/**
+ * A point to one side of the way he faces, a little up or down, as far off and as far round as the stream draws;
+ * where that look would end on a wall from near, as far round as the place lies open (`openTurn`).
+ */
 function aside(p: Performer, s: { next(): number }, side: number): Vec3 {
-  const yaw = p.state.walker.rig.yawDeg + side * (35 + 55 * s.next());
+  const turn = TURN_DEG[0] + TURN_DEG[1] * s.next();
   const far = 6 + 10 * s.next();
-  const [fx, fz] = facing(yaw);
+  const rise = 0.35 * s.next() - 0.12;
   const eye = p.state.walker.head.p;
-  return [eye[0] + fx * far, eye[1] + far * (0.35 * s.next() - 0.12), eye[2] + fz * far];
+  const yaw = p.state.walker.rig.yawDeg + openTurn(p.world.ground.solids, eye, p.state.walker.rig.yawDeg, side, turn, rise);
+  const [fx, fz] = facing(yaw);
+  return [eye[0] + fx * far, eye[1] + far * rise, eye[2] + fz * far];
 }
 
 /** Looks around: to one side, to the other, and up, each as far and as long as the seed draws, never the same twice. */

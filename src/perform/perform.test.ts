@@ -6,12 +6,12 @@ import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Shape, System, TickInputs, Vec3 } from '../walk/contract.ts';
 import { playList, takeOf, TAKE_FORMAT } from '../walk/play.ts';
-import { quatOfYaw, topOf, yawOf } from '../walk/geometry.ts';
+import { facing, quatOfYaw, topOf, yawOf } from '../walk/geometry.ts';
 import { makeWorld, presetPlace } from '../walk/state.ts';
 import { flatFloor } from '../walk/testworld.ts';
 import { START_PRESET } from '../capture/presets.ts';
 import { Performer } from './performer.ts';
-import { floorUnder, ridesIn } from './route.ts';
+import { floorUnder, OPEN_M, opensTo, openTurn, ridesIn } from './route.ts';
 import { motionOf, motionWatch, reachFaults, type Played } from './checks.ts';
 import { configPaths } from './config-paths.ts';
 import { buildOf } from './numbers.ts';
@@ -210,6 +210,44 @@ describe('the ride in', () => {
     expect(ridesIn(p, was, ahead)).toBe(0);
     expect(p.inputs.length).toBe(before);
     expect(offPlace(p)).toBeLessThan(n.arriveWithinM);
+  });
+});
+
+describe('a look about him', () => {
+  // Solids of the test's own, none of the site's: a long wall one metre to a side of where he stands, along the way he faces.
+  const eye: Vec3 = [0, 1.6, 0];
+  const YAW = 0;
+  const TURN = 60;
+  const RISE = 0.05;
+  const wall = (side: number): { shape: Shape } => {
+    const [sx, sz] = facing(YAW + side * 90);
+    return { shape: { kind: 'box', centre: [sx, 1.5, sz], size: Math.abs(sx) > 0.5 ? [0.2, 3, 40] : [40, 3, 0.2], turnYDeg: 0 } };
+  };
+
+  it('goes as the stream draws where no solid stands near (a take in the open draws as before)', () => {
+    for (const side of [1, -1]) expect(openTurn([], eye, YAW, side, TURN, RISE)).toBe(side * TURN);
+    expect(openTurn([wall(-1)], eye, YAW, 1, TURN, RISE)).toBe(TURN);
+  });
+
+  it('goes where the place lies open where the drawn look would end on a wall from near (the look at tick 16,500 of the take of 1:08 PM MT, Dec 7); the drawn look, a broken copy, is named', () => {
+    for (const side of [1, -1]) {
+      const solids = [wall(side)];
+      // The broken copy: the look as it was drawn, by its angle alone.
+      expect(opensTo(solids, eye, YAW + side * TURN, RISE)).toBeLessThan(OPEN_M);
+      const turn = openTurn(solids, eye, YAW, side, TURN, RISE);
+      expect(opensTo(solids, eye, YAW + turn, RISE)).toBe(OPEN_M);
+      expect(Math.sign(turn)).toBe(-side);
+    }
+  });
+
+  it('between two walls takes the turn that sees furthest', () => {
+    const solids = [wall(1), wall(-1)];
+    const turn = openTurn(solids, eye, YAW, 1, TURN, RISE);
+    const sees = opensTo(solids, eye, YAW + turn, RISE);
+    expect(sees).toBeLessThan(OPEN_M);
+    // The turns it tries: every ten degrees from the drawn one, within the span a look about him is drawn from.
+    for (let t = TURN - 20; t <= TURN + 30; t += 10) for (const side of [1, -1]) expect(opensTo(solids, eye, YAW + side * t, RISE)).toBeLessThanOrEqual(sees);
+    expect(Math.abs(turn)).toBe(TURN - 20);
   });
 });
 
