@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:42 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:52 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:52 PM MT, Dec 6: two trials of the legs' shape dropped; the jaws and fangs beside S08 are my next mend (the four have not run on this commit)
+
+- Two trials on the bake tree, in scratch, each seen as an unmarked pair beside the twenty-first take and beside S08 from my set-back scratch camera at the same tick (STATED, my own eye), neither kept:
+- Slimmer legs overall (the legs' thickest radius 2.5 for 3.0): not nearer. Held against its body, S08's legs are as thick as mine or thicker; a thinner leg only makes the body look heavier.
+- A swell in each part of a leg and a waist at each joint (the thigh's and the shin's outlines): hardly seen under the hair; the thighs' hair stood out longer and harder. Not nearer.
+- What I take from both: the legs read as straight poles because they stand nearly straight at the rear, not because of their outline. That is the pose, which waits for the lead's word (the block of 8:48 PM MT, Dec 5); I leave the legs' shape as the twenty-first take has it.
+- My next worst, found on a closer cut of S08's front beside my frame from the walker's eyes (both unmarked): S08's front is two tall furred jaws with a deep dark parting, their hair in long strands that run down toward the fangs, and the fangs are thin long crescents half hidden under them. Mine is a wide dome whose hair reads as short pale-tipped specks, with a bare dark band along the jaws' lower end from which two thick horns spring. A trial runs now on the bake tree: the jaws' hair longer, the band haired, the fangs thinner. Drawing alone; kept only if its pair reads nearer.
+- This commit adds report text alone and does not move the performer's whole take.
 ## 8:42 PM MT, Dec 6: the report for the limit of 8:55 PM is on the report branch; slip 202 said; a trial of slimmer legs runs on the bake tree (the four have not run on this commit)
 
 - The report for the limit of 8:55 PM MT (the lead's note n3045) was pushed to `agent/creatures-report` as `666eead1` at 8:38 PM MT: `report.md` with the twenty-first take (`b7b61027`) green by my four #24, slips 198 to 201, no head offered for the batch, and three unmarked pairs (`p1.jpg` and `p2.jpg`: the twenty-first take beside S08 from the walker's eyes and from my set-back scratch camera; `p3.jpg`: the twentieth take beside the twenty-first).
