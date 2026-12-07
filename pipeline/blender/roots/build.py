@@ -96,6 +96,8 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
     if rng.random() < of.get('brokenShare01', ST['brokenShare01']):   # a broken edge: two corners that share it, knocked off deep
         k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * of.get('brokenM', ST['brokenM'])   # a kind of stone may have its own chip, its own broken edge and its own masks over the stone's (the gate's tiers, the lead's note n3047 of Dec 6, 2026, line 3); a kind that names none is made as before
     lean = [rng.uniform(-1, 1) * lean_m for _ in range(3)]   # a face that is not true: it leans in over its length
+    if of.get('narrow') and 2 * min(h) < of['narrow']['underM']:   # the hall's take 52: a stone narrower than underM in its smallest way has its knocked-off corners, its broken edge, its lean and (second form) its rounded edge smaller by its share of underM: at their full size they wore a narrow flag round as a roll. No number is drawn for it; a kind without the key is made as before
+        sc = 2 * min(h) / of['narrow']['underM']; chips = {k: v * sc for k, v in chips.items()}; lean = [l * sc for l in lean]; r *= sc
     def place(q):
         inner = [max(-(h[i] - r), min(h[i] - r, q[i])) for i in range(3)]; d = Vector([q[i] - inner[i] for i in range(3)])
         p = Vector(inner) + (d.normalized() * r if d.length > 1e-9 else Vector((0, 0, 0)))
