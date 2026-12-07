@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:21 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:38 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:38 AM MT, Dec 7: trial 53d seen beside S08 and beside the twenty-sixth take: kept; it is laid next as the twenty-seventh take (the four have not run on this commit)
+
+- The still of trial 53d (tick 520, film tier, my tip's tree, drawn 3:20:53 to 3:38:28 AM MT), from the walker's eyes beside S08 and from the scratch camera set back beside the twenty-sixth take and beside trial 53c, unmarked. SEEN: the legs keep a body to their ends and close bluntly, where the twenty-sixth take ran out into points; they are lighter than trial 53c's posts. Beside S08 by my eye: nearer in the legs' outline than the twenty-sixth take. Still wrong, plainly: the standing legs hang straight as posts and do not arch (the pose); their lower parts are a little heavier than S08's; the hairs along the legs' edges stand out as single spines where S08 has a soft fringe; the whole animal is a near-black shape against the hall's bright mist (the look's).
+- Next: three bakes for the same bytes, the bake branch's commit, the lay as the twenty-seventh take with its lay check (drawing alone: the whole take's ticks and sum must stand), then the four alone on it.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 3:21 AM MT, Dec 7: entry 256's numbers checked (one was wrong: the span before); trial 53d, a middle outline of the legs, baked and its still begun (the four have not run on this commit)
 
 - Entry 256, checked. (a) The thicknesses in metres hold by the bake's script: a ring's radius is the outline's share times `legThickM` times the table's `radiusThick` (read in `build.py` on the bake branch); not measured in the baked file. (b) The span of the twenty-sixth take with its legs is 2.861 m across, MEASURED now by a bake of the committed table; "2.900" in entry 256 was wrong. Trial 53c: 3.018 m. (c) The feelers wear the same three outlines as the legs, so a trial of the legs' outline changes them too.
