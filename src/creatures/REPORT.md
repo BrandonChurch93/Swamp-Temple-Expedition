@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:47 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:04 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:04 PM MT, Dec 7: the four still run alone on `2e331fa7` (the four have not run on this commit)
+
+- The four run alone on `2e331fa7316908603a2cc353c38a2a6f1091af6e` since 1:04 PM MT: tsc and the build ended with exit 0; the tests run. Beside them I write text alone.
+- Next: their ends, each red page test alone if one falls by time or by an ended browser, both times given; then the report of 2:55 PM MT with the lay's pair beside `S08`.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 1:47 PM MT, Dec 7: the four still run alone on `2e331fa7` (the four have not run on this commit)
 
 - The four run alone on `2e331fa7316908603a2cc353c38a2a6f1091af6e` since 1:04 PM MT: tsc and the build ended with exit 0; the tests run. Beside them I write text alone.
