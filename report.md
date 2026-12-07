@@ -2,6 +2,15 @@
 
 Written Dec 6, 2026, 6:36 PM MT (clock read 18:36:04), whole, ahead of the limit of 6:55 PM MT. The whole report before it: 4:30 PM MT, Dec 6, added to at 4:40, 4:44, 5:01, 5:15, 5:21, 5:29, 5:48, 5:53, 5:58, 6:03, 6:07, 6:14, 6:24 and 6:28 PM MT; all of them are folded in here. The next whole report: 8:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 6:58 PM MT (clock read 18:58:51)
+
+- Head: `agent/scenes-near-logrun` is now `35d3da130a578b4a3ff2b5bea98b4309dcde6ba1` (pushed 6:57 PM MT): the merge of `main` at `c22b612dc7700ad9c0027a01970c7c508f42669c` (it brought `kit/CLOCK.json` and `kit/PROGRESS.md` only) on `6397b85a83342062353a4a2f4aaac50ad0141650`, take 119 laid on `b77f1941`. NOT YET green or red: the four alone on it runs since 6:58:24 PM MT (`npm run build` 0 so far). `FOR THE BATCH:` stays `b77f1941` until that four has ended. Out again by a revert of `6397b85a`.
+- Take 119 KEPT, to be judged by the lead's eye: seen at 6:55 PM MT in `boardwalk.look` beside the frame before and beside `LOOK`, unmarked: the curtain stands left of the near left head, small in the fog, where `LOOK` hangs dark moss from its limbs; the heads' faces are clear, as before. Laid: the one trunk file `public/models/boardwalk/crossing-trunk-behind-the-platform-left.glb` with its row of `crossing.models.json`, `parts/PARTS.json` by `npm run parts`, a line of `ASSETS.md`, a section of `src/scenes/REPORT-near.md`. Before its commit, on its tree (MEASURED): `npm run parts` 0; the tests of the crossing, the boardwalk, `tests/scenes` and `tests/parts`, 15 files of 15, 77 tests passed; `npx tsc --noEmit -p .` 0.
+- `agent/scenes-near-bake`: `188db6f0b0d7f3d985fa3ccbf05bde3f2b0b92af` (pushed 6:56 PM MT): take 119 RUN, LAID, SEEN: the step with its new rule (a tress the camera sees before a solid of the layout of the kind `statue` is left as it is), its numbers, its words, a line of the recipe.
+- `p1.jpg` and `p2.jpg` are written over with take 119 laid (their lines under Pictures are changed to say so).
+- Slip, mine, beside this four: one reading command held backticks inside its search pattern, against my own rule; the shell answered "command not found" twice and nothing ran; the search itself read this file only.
+- Next: the four's lines; if green, the head is offered; then the next worst fault of mine beside its picture (the log run's fungi shape, or the far end of `boardwalk.look`).
+
 ## Added 6:51 PM MT (clock read 18:51:38)
 
 - Head, green or red, `FOR THE BATCH:`: unchanged (`b77f1941`, below). Nothing committed since the whole report of 6:36 PM MT.
@@ -63,10 +72,10 @@ Each step is the worst fault of mine that I could see beside an approved picture
 
 ## Pictures (the approved picture left, our frame right, film tier, unmarked)
 
-`p1.jpg` and `p2.jpg` are new since 5:48 PM MT (take 8 of the far canopy laid; 276,972 and 332,760 bytes); `p3.jpg` is the one of 4:40 PM MT (take 118 laid; 282,290 bytes). The gate's and the log run's pairs are not on this branch now.
+`p1.jpg` and `p2.jpg` are new since 6:58 PM MT (take 119 laid; 278,387 and 333,287 bytes); `p3.jpg` is the one of 4:40 PM MT (take 118 laid; 282,290 bytes). The gate's and the log run's pairs are not on this branch now.
 
-- `p1.jpg`: `crossing.test` beside the crossing's approved picture, on my tree with take 8 of the far canopy laid, seen at 5:44 PM MT. Worst fault: the right third is pale empty fog where the picture has two great trunks (ask p; I add no solid); then the two great heads, which differ from the picture's (not mine); then, mine: the hanging moss reads as thin straight yellow-green strings where the picture hangs thick feathery grey-green curtains on its limbs; stems of the causeway's thick vines hang before the temple's front.
-- `p2.jpg`: `boardwalk.look` beside `LOOK`, on my tree with take 8 of the far canopy laid, seen at 5:44 PM MT. Worst fault: the boards of the deck are pale and dry where the picture's are dark, wet and mossed (ask a; the lead's n3044); then the far end: the picture has the roof tree's crown over the temple in the fog and two great stone heads, ours a leafy mass cut by the frame's top and heads small and dark; the weed yellow (the look's).
+- `p1.jpg`: `crossing.test` beside the crossing's approved picture, on my tree with take 119 laid, seen at 6:51 PM MT. Worst fault: the right third is pale empty fog where the picture has two great trunks (ask p; I add no solid); then the two great heads, which differ from the picture's (not mine); then, mine: the moss behind the left bough hangs as a curtain now, but as straight splayed yellow-green strips where the picture hangs feathery grey-green beards on its limbs; stems of the causeway's thick vines hang before the temple's front.
+- `p2.jpg`: `boardwalk.look` beside `LOOK`, on my tree with take 119 laid, seen at 6:55 PM MT. Worst fault: the boards of the deck are pale and dry where the picture's are dark, wet and mossed (ask a; the lead's n3044); then the far end: the picture has the roof tree's crown over the temple in the fog and two great stone heads, ours a leafy mass cut by the frame's top and heads small and dark; the weed yellow (the look's).
 - `p3.jpg`: `landing.test` beside the landing's approved picture, on my tree with take 118 laid, seen at 4:36 PM MT. Worst fault: of the boat only the bow's boards show at the frame's foot, where the picture has the bow, the thwart and the coil of rope across its lower third (ask s); then the light, cold and grey where the picture is warm gold (the look's); the trunks large and near; the picture has grey wisps of moss high on its far trunks at the left, ours little moss to be seen there.
 
 ## Worst place by name
