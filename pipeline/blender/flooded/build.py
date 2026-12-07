@@ -348,6 +348,13 @@ def things():
                         o3 = [V[k_][a3] - c0[a3] for a3 in range(3)]; ln = math.sqrt(sum(x * x for x in o3)) or 1.0
                         V[k_] = tuple(held([V[k_][a3] + o3[a3] / ln * CV['cutM'] * clamp(dv, -1.0, 1.0) for a3 in range(3)]))
                     M[k_] = (mk[0], mk[1], mk[2] * (1.0 - CV['dark01'] * hol)); TN.append((sh.tone_at(V[k_]) if sh.tone_at else 1.0) * (1.0 - CV['shade01'] * hol + CV['pale01'] * rid) * broad * (1.0 - CV.get('crack01', 0.0) * CK[k_]) * (1.0 - WS.get('pitTone01', 0.0) * clamp(PT[k_] / WS.get('pitToneFull01', 1.0))) * (1.0 - (WH['tears']['dark01'] * clamp(TR[k_]) if WH.get('tears') else 0.0)))   # `whole.stone.pitTone01` (take 40, S09; optional): a pit of the round's own wear is darker by the maker's tone too, by this share where it is `pitToneFull01` deep, so that the stone is read as pitted in the page's flat light, where the shallow pits alone were not seen   # `crack01` (take 34, S09): a crack is dark by the maker's tone too, so that it is read in the page's flat light
+            MW = WH.get('meet')   # `whole.meet` (take 44, S09; optional): where a wall head meets its wall it is no clean cut-out: within `withinM` of the wall's face (ragged by `raggedM` over `scaleM`) its stone is darker by the maker's tone (`dark01`) and carries the look's moss mask (`moss01`), most at the wall, none at `withinM`, as damp and growth sit in a corner. No point moves; taken back by removing the key
+            if MW:
+                for k_ in range(len(M)):
+                    w_m = clamp(1.0 - (sgn * (V[k_][ax] - base) + MW.get('raggedM', 0.0) * noise.noise(Vector((V[k_][au] / MW['scaleM'], V[k_][1] / MW['scaleM'], off + 41.0)))) / MW['withinM'])
+                    if w_m > 0.0:
+                        mk = M[k_]; M[k_] = (clamp(mk[0] + MW['moss01'] * w_m), mk[1], mk[2])
+                        if TN: TN[k_] *= 1.0 - MW['dark01'] * w_m
             F = []
             for i in range(nl_):
                 for j in range(nm_):

@@ -739,8 +739,8 @@
     "seamDown01": 0.035,
     "seamTall01": 0.022,
     "tone": {
-     "base": 1.25,
-     "blotch": 0.5,
+     "base": 1.05,
+     "blotch": 0.7,
      "blotchScaleM": 0.05,
      "blotchFrom01": 0.66,
      "blotchEdge01": 0.1,
@@ -752,7 +752,7 @@
      "crust": {
       "from01": 0.1,
       "over01": 0.5,
-      "by01": 0.2
+      "by01": 0.45
      }
     },
     "browTall01": 0.1,
@@ -826,39 +826,39 @@
       "pitToneFull01": 0.35
      },
      "face": {
-      "mouth01": 0.09,
+      "mouth01": 0.06,
       "mouthTall01": 0.011,
-      "lips01": 0.14,
-      "chin01": 0.24,
-      "nose01": 0.13,
-      "noseWide01": 0.16,
-      "brow01": 0.13,
+      "lips01": 0.16,
+      "chin01": 0.18,
+      "nose01": 0.15,
+      "noseWide01": 0.2,
+      "brow01": 0.17,
       "browWide01": 0.36,
-      "socket01": 0.3,
+      "socket01": 0.34,
       "lid01": 0.2,
       "cheek01": 0.1,
       "noseUnder01": 0.1,
       "seam01": 0.14,
       "seamTall01": 0.014,
-      "browTall01": 0.09,
+      "browTall01": 0.12,
       "lidWide01": 0.09,
       "lidTall01": 0.05,
       "seamDown01": 0.03,
-      "lipsWide": 0.65,
+      "lipsWide": 0.74,
       "mouthWide01": 0.14,
       "bridge01": 0.08,
       "edgeOn": 3.0,
       "noseTip": {
-       "by01": 0.14,
-       "wide01": 0.13,
+       "by01": 0.1,
+       "wide01": 0.18,
        "at01": -0.17,
        "tall01": 0.1
       },
       "browArch01": 0.05,
       "lipsAt": {
-       "upper": -0.355,
+       "upper": -0.365,
        "upperTall": 0.04,
-       "lower": -0.47,
+       "lower": -0.462,
        "lowerTall": 0.05,
        "lower01": 1.0,
        "line": -0.4
@@ -890,7 +890,14 @@
      "take33Note": "Take 33 (Dec 6, 2026, text before a look; gap 1 of the page's still of take 32 beside S09: `it is smooth and soft like wax, its ear is a thick ring, its neck a pale faceted stump`): its skin rougher (`stone.pitM` 0.006 to 0.011, `pitFrom01` 0.32 to 0.25, `wornM` 0.006 to 0.009); the ear longer and lower with a thinner rim and a fuller plate (`ear.tall01` 0.26 to 0.34, `mid01` -0.04 to -0.1, `rimWide01` 0.15 to 0.1, `plate01` 0.6 to 0.8, `inner01` 0.3 to 0.45); the neck darker and rounder (`neck.tone01` 0.6 to 0.4, `sides` 16 to 24, `rings` 8 to 10).",
      "take34Note": "Take 34 (Dec 6, 2026; gap 1 of the page's still of take 32 beside S09: `it has no crack and no green streak`, where S09's is `cracked over the crown`): the head's cracks, which it has had since take 19 and which neither the page nor the working look showed (they lay on the crown's front alone, turned away from the judged eye, 5 of them 0.022 m wide and 0.006 m deep), run round the crown now, over its sides too (`cracks.aroundM` 0.55, a new optional key: a crack's place across is the way round the head, and its line begins within that many metres of the face's middle to either side), more and thinner (`cracks.count` 5 to 14, `wideM` 0.022 to 0.011), deeper (`crackM` 0.006 to 0.01), reaching a little lower (`cracksOver01` 0.3 to 0.2) and dark by the maker's tone too (`carve.crack01` 0.85, a new optional key). By eye in a toned working look in the modelling program from S09's eye, narrowed to the head, beside the same cut of S09, unmarked: two dark lines run over the crown toward the eye; they are broader and softer than S09's hair cracks. No green streak: the look's moss is near black (ask 7).",
      "take39Note": "Take 39 (Dec 6, 2026; the lead's note n3047 of Dec 6, 2026, line 6: `Sharpen its lids and mouth; hair cracks, not broad bands`; by toned working looks in the modelling program from S09's eye, narrowed to the head, beside the same cut of S09, unmarked; rounds a to d). The lids: the open eyes of take 32 (`face.eyes`) are taken out; in the page they drew as two wide dark slits. The eye is shut again as in take 23, the lid a narrower bulge (`lidWide01` 0.1 to 0.09) in a deeper hollow (`socket01` 0.24 to 0.3) under a heavier brow (`brow01` 0.1 to 0.13), and the seam where the two lids meet cut deeper and thinner (`seam01` 0.12 to 0.14, `seamTall01` 0.018 to 0.014): one sharp dark line under a lit lid; S09's eye is a dark hollow under a heavy brow with a lid's edge in it. The mouth: the line between the lips deeper and thinner (`mouth01` 0.07 to 0.09, `mouthTall01` 0.014 to 0.011); the lips nearer under the nose and fuller, the lower as strong as the upper (`lipsAt.upper` -0.385 to -0.355, `line` -0.435 to -0.4, `lower` -0.485 to -0.47, `upperTall` 0.035 to 0.04, `lowerTall` 0.04 to 0.05, `lower01` 0.8 to 1.0, `lips01` 0.13 to 0.14); a stronger chin (`chin01` 0.18 to 0.24) and cheekbone (`cheek01` 0.06 to 0.1); the nose's tip a rounder ball (`noseTip.by01` 0.09 to 0.14, `wide01` 0.1 to 0.13, `tall01` 0.085 to 0.1, `noseUnder01` 0.08 to 0.1). The cracks: `cracks.wideM` 0.006 to 0.0035, on finer cells (`around` 240 to 300, `down` 220 to 260) so that a line of that width is still drawn whole: hair lines over the crown, where the lead's note names broad bands. The head's round: `square` 2.6 to 2.3 and `squareAround` 2.3 to 2.05; the crown of take 38 was flat on top and the face met the temple in an edge, where S09's head is a round dome. Round a set the head 0.05 m deeper into the wall (`centreOutM` 0.1): its ear lay on the wall, where S09's stands clear; taken back to 0.15 in round b. Round a's nose (`nose01` 0.2) was a long pointed beak and its lips (`lips01` 0.16) a stack of two shelves; b lowered both and moved the lips up; c made the lips fuller and the nose's tip round; d the rounder head, kept. It leaves its box toward the room by 0.18 m (MEASURED from the baked file), within `units.flooded.build.leavesM`. What the last working look shows beside S09, in plain words: the lids are shut with one sharp line, the mouth has one sharp line between two lips, the cracks are hair lines. Still wrong there: the face is a smooth mask with a broad flat cheek, where S09's is worn, pitted stone with a strong cheekbone and a fold from the nose to the mouth's corner; the nose is still more pointed than S09's; the pits lie on the jaw alone like a beard; the working look's lamp stands at the eye and hides more than the page will.",
-     "take40Note": "Take 40 (Dec 7, 2026; the lead's note n3047 of Dec 6, 2026, line 6; the page's still of take 39 drawn on the new look of `main` (on `95ead4b9`, film tier), held beside S09, unmarked: `a pale, smooth, grey-green waxy head, far paler than its wall, in profile, with a narrow dark stub of neck hanging under its jaw like a pouch`; then three rounds a to c of toned working looks in the modelling program from S09's eye, narrowed to the head, beside the same cut of S09). The tone, by measure, not by eye: the mean linear brightness of the head's cheek against its wall beside it is 2.5 to 1 in my still and 1.13 to 1 in S09 (boxes cut from both frames by code, nothing drawn on either); the lift that take 24 and take 26 gave the stone when the look drew it near black is too much on the new look. `tone.base` 2.4 to 1.25. The pits: `whole.stone.pitTone01` 0.55 and `pitToneFull01` 0.35, new optional keys of this script: a pit of the round's own wear is darker by the maker's tone too, by this share where it is that deep, so that the stone is read as pitted in the page's flat light, where the shallow pits alone were not seen. Round a kept take 39's field with more of it (`pitFrom01` 0.18 at `pitScaleM` 0.03): with the dark on them the pits ran together into a net of worms over the whole head; b: few, small, single pits (`pitFrom01` 0.45, `pitScaleM` 0.02, `pitM` 0.012; take 39: 0.25, 0.04, 0.011), kept. The neck: take 39's (`rM` 0.19, `in01` 0.9, `end01` 0.8, `longM` 0.06, `tone01` 0.4, 24 sides, 10 rings) hung under the jaw as a narrow dark bag. S09's neck is a short pillar nearly as broad as the head, of the head's own stone, cut off flat. Round a made it broad and pale (`rM` 0.24, `tone01` 0.75): a smooth balloon; b: `whole.neck.stone` (`wornM` 0.012 at `wornScaleM` 0.09), a new optional key: each point of the neck is set in or out by the round's wear and the head's own pits and takes the stone's tone of its own place, times `tone01` 0.6, on 48 sides and 24 rings; c: `whole.neck.cutUnderM` 0.02, a new optional key: no point of the neck lies lower than 0.02 m under the head's foot, with `longM` 0.16 so that the whole round passes the cut (`rM` 0.23, `in01` 0.95, `end01` 1.0): a short pillar with one straight edge under the jaw, kept. Each new key is taken back by removing it; without it the head is as before. It leaves its box toward the room by 0.18 m (MEASURED from the baked file), within `units.flooded.build.leavesM`. What the last working look shows beside S09, in plain words: the head stands on a short flat-cut neck; single dark pits lie over the cheek, the jaw and the crown. Still wrong there: the chin is narrow and pointed where S09's jaw is heavy and square; the head is seen nearly in profile where S09's is turned toward the eye; the nose is still more pointed; no white crust is read in the working look (the tone's patches are the page's to show); the working look's lamp stands at the eye and says nothing of the head's tone against its wall: the page's still decides."
+     "take40Note": "Take 40 (Dec 7, 2026; the lead's note n3047 of Dec 6, 2026, line 6; the page's still of take 39 drawn on the new look of `main` (on `95ead4b9`, film tier), held beside S09, unmarked: `a pale, smooth, grey-green waxy head, far paler than its wall, in profile, with a narrow dark stub of neck hanging under its jaw like a pouch`; then three rounds a to c of toned working looks in the modelling program from S09's eye, narrowed to the head, beside the same cut of S09). The tone, by measure, not by eye: the mean linear brightness of the head's cheek against its wall beside it is 2.5 to 1 in my still and 1.13 to 1 in S09 (boxes cut from both frames by code, nothing drawn on either); the lift that take 24 and take 26 gave the stone when the look drew it near black is too much on the new look. `tone.base` 2.4 to 1.25. The pits: `whole.stone.pitTone01` 0.55 and `pitToneFull01` 0.35, new optional keys of this script: a pit of the round's own wear is darker by the maker's tone too, by this share where it is that deep, so that the stone is read as pitted in the page's flat light, where the shallow pits alone were not seen. Round a kept take 39's field with more of it (`pitFrom01` 0.18 at `pitScaleM` 0.03): with the dark on them the pits ran together into a net of worms over the whole head; b: few, small, single pits (`pitFrom01` 0.45, `pitScaleM` 0.02, `pitM` 0.012; take 39: 0.25, 0.04, 0.011), kept. The neck: take 39's (`rM` 0.19, `in01` 0.9, `end01` 0.8, `longM` 0.06, `tone01` 0.4, 24 sides, 10 rings) hung under the jaw as a narrow dark bag. S09's neck is a short pillar nearly as broad as the head, of the head's own stone, cut off flat. Round a made it broad and pale (`rM` 0.24, `tone01` 0.75): a smooth balloon; b: `whole.neck.stone` (`wornM` 0.012 at `wornScaleM` 0.09), a new optional key: each point of the neck is set in or out by the round's wear and the head's own pits and takes the stone's tone of its own place, times `tone01` 0.6, on 48 sides and 24 rings; c: `whole.neck.cutUnderM` 0.02, a new optional key: no point of the neck lies lower than 0.02 m under the head's foot, with `longM` 0.16 so that the whole round passes the cut (`rM` 0.23, `in01` 0.95, `end01` 1.0): a short pillar with one straight edge under the jaw, kept. Each new key is taken back by removing it; without it the head is as before. It leaves its box toward the room by 0.18 m (MEASURED from the baked file), within `units.flooded.build.leavesM`. What the last working look shows beside S09, in plain words: the head stands on a short flat-cut neck; single dark pits lie over the cheek, the jaw and the crown. Still wrong there: the chin is narrow and pointed where S09's jaw is heavy and square; the head is seen nearly in profile where S09's is turned toward the eye; the nose is still more pointed; no white crust is read in the working look (the tone's patches are the page's to show); the working look's lamp stands at the eye and says nothing of the head's tone against its wall: the page's still decides.",
+     "meet": {
+      "withinM": 0.2,
+      "moss01": 0.55,
+      "dark01": 0.6,
+      "raggedM": 0.06,
+      "scaleM": 0.07
+     }
     },
     "endsTake21": [
      {
@@ -913,7 +920,8 @@
     "take28Note": "Take 28 (Dec 6, 2026; gap 1 of the page's still of take 27 beside S09: `a dark line runs from the root of its nose to its ear, its nose is a hooked point, its ear stands off as a small funnel where S09's is long and lies against the head, its tone is still a patchwork as of camouflage`): cracks over the crown alone (`whole.cracksOver01`), the nose shorter and rounder under its tip (`nose01` 0.48 to 0.42, `noseUnder01`), the ear longer, lower and flatter (`ear`), the tone's patches fainter with a soft edge (`tone.blotch` 0.5 to 0.35, `blotchEdge01` 0.06 to 0.25).",
     "take29Note": "Take 29 (Dec 6, 2026; gap 1 of the page's still of take 28 beside S09: `it reads as kneaded clay: dark blotches of moss and lichen break up its shape, its brow stands out like a cap's edge over a short blunt nose, its ear reads as a dark hole in a bump`; `it is near black, its eyes are empty hollows as of a mask`): the near head's moss thinner by its mask (`moss01` 0.3 to 0.1) and its tone's patches fainter (`tone.blotch` 0.35 to 0.15), its brow lower and softer (`whole.face.brow01` 0.21 to 0.14, `browTall01` 0.14), its nose longer (`nose01` 0.42 to 0.5), its ear's hollow shallower and hardly darker by the mask (`ear.holeM`, `ear.dark01`, a new optional key). The far head: paler by its tone (`tone.base` 2.4 to 3.0), less moss (`moss01` 0.4 to 0.15), shallower sockets with a fuller ball in each (`whole.face.socket01` 0.28 to 0.14, `eyes.ball01` 0.18). After a working look in the modelling program from S09's eye, narrowed to this head, beside the same cut of S09, unmarked (the first bake of these numbers showed the face washed out, in profile, over a neck like a smooth white collar): the head is turned toward S09's eye (`whole.yawDeg` 8 to 26; S09 shows it three quarters on, the eye stands 59 degrees off the wall's own way there), still held inside what `units.flooded.build.leavesM` allows; the neck is a short thick stub that runs back into the wall behind the jaw (`whole.neck`: `longM` 0.12 to -0.08, `rM` 0.16 to 0.15, `frontM` -0.06, `end01` 1.2) and no tube down the wall; the face is cut clearer where the first numbers of this take had softened it: a shorter, broader nose with a sharper underside (`nose01` 0.38, `noseWide01` 0.14, `noseUnder01` 0.05), a sharper brow (`brow01` 0.2, `browTall01` 0.09), deeper sockets with a smaller lid and a thin seam (`socket01` 0.34, `lid01` 0.2, `lidWide01` 0.1, `lidTall01` 0.05, `seam01` 0.12, `seamTall01` 0.018, `seamDown01` 0.03), a small shut mouth (`lipsWide` 0.65, a new optional key of `relief`; `mouthWide01` 0.14, `lips01` 0.1, `mouth01` 0.06, `mouthTall01` 0.022), less chin (`chin01` 0.14); the ear further forward and standing off the head (`whole.ear`: `atDeg` 103 to 90, `wideDeg` 16, `M` 0.035), so that it shows from S09's eye. Where this note's first sentences and these numbers differ, these hold.",
     "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045, point 1; gap 1 of the page's still of take 29 beside S09: `its face is smeared: the brow is one dark band straight across, the nose and the lips are soft swellings with no edge, no ear is to be read`): `whole.carve`: the carving is drawn onto the stone as old stone wears, by the look's blue mask and the maker's tone: a point that lies lower than the round about it (the mean of the cells within `down01` of the rows and `around01` of the columns) by `M` is darker by `dark01` of the mask and `shade01` of the tone, one that stands higher by `M` is paler by `pale01` of the tone. Finer cells (`whole.around`, `whole.down` 120 by 96 to 180 by 180), so that the seam of the lids and the line of the mouth have points enough. `whole.face.bridge01`, a new optional key of `relief`: how high the nose stands at its top, between the eyes (S09's nose comes out of the brow as one ridge). The tone's fine mottle is fainter (`tone.M` 0.18 to 0.1) so that it does not break up the face. A step of walk_builder's own on n3045, point 2; it is taken back by removing `carve`.",
-    "take35Note": "Take 35 (Dec 6, 2026; the lead's note n3047, his own look at the page's still of take 34 beside S09, line 6: `Sharpen its lids and mouth; hair cracks, not broad bands`). Its neck runs on into the wall (`whole.neck.through`, new); the lips where S09 has them, under the nose, a narrow mouth (`whole.face.lipsAt`, new); brow, nose sides and lips cut as planes (`whole.face.crisp01`, new); the lids' edges and the groove over them sharper (`whole.face.eyes`); the cracks half as wide and more of them (`cracks.wideM` 0.011 to 0.006, `count` 14 to 18) on finer cells (`whole.around` 180 to 240, `down` 180 to 220); the pale patches fewer and softer edged (`tone.blotch`), a crust of pale on the crown (`tone.crust`, new). To take it back: remove the new keys and set the numbers back. Tried in this take and taken back: the head lower in its box (`up01` 0.3), where S09's hangs; the room's own test caught it: the head stands out of its box toward the room, and it may do so only over the walker (the lead's note n2930, point 3; `units.flooded.build.leavesOverEyeM`), so it stays at its box's upper end. `whole.neck.behindM` 0.00005: with `through` the neck's points behind the wall's face lay up to `intoM` outside the head's box, low on the wall, and the same test caught that too; they are held on the wall's face now (0.05 mm behind it, inside what the test counts as the box), and a face of the neck is still drawn if one of its points stands before the wall."
+    "take35Note": "Take 35 (Dec 6, 2026; the lead's note n3047, his own look at the page's still of take 34 beside S09, line 6: `Sharpen its lids and mouth; hair cracks, not broad bands`). Its neck runs on into the wall (`whole.neck.through`, new); the lips where S09 has them, under the nose, a narrow mouth (`whole.face.lipsAt`, new); brow, nose sides and lips cut as planes (`whole.face.crisp01`, new); the lids' edges and the groove over them sharper (`whole.face.eyes`); the cracks half as wide and more of them (`cracks.wideM` 0.011 to 0.006, `count` 14 to 18) on finer cells (`whole.around` 180 to 240, `down` 180 to 220); the pale patches fewer and softer edged (`tone.blotch`), a crust of pale on the crown (`tone.crust`, new). To take it back: remove the new keys and set the numbers back. Tried in this take and taken back: the head lower in its box (`up01` 0.3), where S09's hangs; the room's own test caught it: the head stands out of its box toward the room, and it may do so only over the walker (the lead's note n2930, point 3; `units.flooded.build.leavesOverEyeM`), so it stays at its box's upper end. `whole.neck.behindM` 0.00005: with `through` the neck's points behind the wall's face lay up to `intoM` outside the head's box, low on the wall, and the same test caught that too; they are held on the wall's face now (0.05 mm behind it, inside what the test counts as the box), and a face of the neck is still drawn if one of its points stands before the wall.",
+    "take44Note": "Take 44, text before a look (Dec 7, 2026; S09; the deputy's note n3072: `the two right heads are darker and the near one has its neck; both still read clean and set off from the wall`; the page's still of take 42 beside S09: the near head smooth in the face with a sharp nose, no white lichen): `whole.meet` (a new optional key of this room's script): within 0.2 m of the wall's face the head's stone is darker by the maker's tone and carries the look's moss mask, most at the wall. The face: a broader, blunter nose, fuller and wider lips, a heavier brow, deeper sockets; the stone darker (`tone.base` 1.25 to 1.05) with stronger pale patches and crust (`blotch` 0.5 to 0.7, `crust.by01` 0.2 to 0.45). Take 43 had: {\"noseWide01\": 0.16, \"nose01\": 0.13, \"noseTip\": {\"by01\": 0.14, \"wide01\": 0.13, \"at01\": -0.17, \"tall01\": 0.1}, \"lips01\": 0.14, \"lipsWide\": 0.65, \"brow01\": 0.13, \"browTall01\": 0.09, \"socket01\": 0.3, \"tone.base\": 1.25, \"tone.blotch\": 0.5, \"crust\": {\"from01\": 0.1, \"over01\": 0.5, \"by01\": 0.2}}. After the first working look in the modelling program (the lips two thick slabs over a deep gap, the chin a point): `lips01` 0.16, the gap shallower (`mouth01` 0.09 to 0.06), the lips nearer each other (`lipsAt.upper` -0.355 to -0.365, `lower` -0.47 to -0.462), the chin blunter (`chin01` 0.24 to 0.18). Taken back by removing `meet` and setting those numbers back."
    },
    {
     "take23Note": "Take 23 (Dec 5, 2026; with the near head): pits wider than its cells so that they show (`pitScaleM` 0.022 to 0.05, `pitM` 0.022), the stone worn deeper (`wornM` 0.02), pits from a lower mark (`pitFrom01` 0.12). It keeps to its box (MEASURED: 0.0093 m at the most, the cells' own rounding). By eye in a working look in the modelling program beside S09, unmarked. Still wrong there: from S09's place it is a thin profile.",
@@ -1089,13 +1097,21 @@
       "cutM": 0.004
      },
      "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 2 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the far head is a small dark mottled mask with two large dark hollows for eyes, like a skull`): the fine mottle of its tone fainter and its patches' edge softer (`tone.M` 0.18 to 0.08, `blotchEdge01` 0.06 to 0.2); the pupil half as wide and the ring round it shallower (`eyes.pupilWide01` 0.07 to 0.035, `ring01` 0.1 to 0.06), so that an eye is a ball with a small dark middle and no hollow; 160 by 160 cuts (130 by 110); the near head's `carve` on it too, and its `edgeOn` 3. It keeps to its box.",
-     "take33Note": "Take 33 (Dec 6, 2026, text before a look; gap 2 of the page's still of take 31 beside S09: `the far head is a small dark mask with two wide ringed eyes that stare, like a doll's, over the water`): its eyes smaller, between lids, with no ring and a faint pupil (`eyes.wide01` 0.17 to 0.12, `open01` 0.095 to 0.055, `lid01` 0 to 0.1, `ring01` 0.06 to 0, `pupil01` 0.16 to 0.05, `rim01` 0.08 to 0.05); they stay open (the lead's note n3010, point 5). Its sockets deeper (`socket01` 0.14 to 0.22), so that the eyes lie in shade as S09's do; the near head's `carve.cutM` 0.004. It keeps to its box."
+     "take33Note": "Take 33 (Dec 6, 2026, text before a look; gap 2 of the page's still of take 31 beside S09: `the far head is a small dark mask with two wide ringed eyes that stare, like a doll's, over the water`): its eyes smaller, between lids, with no ring and a faint pupil (`eyes.wide01` 0.17 to 0.12, `open01` 0.095 to 0.055, `lid01` 0 to 0.1, `ring01` 0.06 to 0, `pupil01` 0.16 to 0.05, `rim01` 0.08 to 0.05); they stay open (the lead's note n3010, point 5). Its sockets deeper (`socket01` 0.14 to 0.22), so that the eyes lie in shade as S09's do; the near head's `carve.cutM` 0.004. It keeps to its box.",
+     "meet": {
+      "withinM": 0.16,
+      "moss01": 0.5,
+      "dark01": 0.6,
+      "raggedM": 0.05,
+      "scaleM": 0.07
+     }
     },
     "tall01": 0.9,
     "up01": -1.0,
     "take28Note": "Take 28 (Dec 6, 2026; the lead's note n3045; the page's still of take 26 beside S09, by eye: `the far head is a dark flat lump on the wall, where S09's is a round bald head that looks toward the viewer over the water, its ring under its chin`): the far head in the round too (`whole`, as the near head's), turned `yawDeg` 45 along the wall toward S09's place, wholly inside its box (the lead's note n2940: the far head keeps to its box; `outM` 0, and it has no `out`), no neck (its chin stands at the water), `tall01` 0.75 at the box's lower end (`up01` -1) so that its chin stays by its ring. The ring is the layout's solid and is not touched. To take the step back: remove `whole`, `tall01` and `up01`. Its open eyes (the lead's note n3010, point 5) keep their ball, ring, pupil and rim, each wider and shallower on the round (`whole.face.eyes`), where the relief's own numbers tore across the round's cells in the first working look.",
     "take35Note": "Take 35 (Dec 6, 2026; the lead's note n3047, line 5: `The far head is far too small beside S09's`): the far head as large as its box of the layout lets it be (`tall01` 0.75 to 0.9, `whole.wideM` 0.5 to 0.56, `frontM` 0.26 to 0.29, `backM` 0.24 to 0.27), still wholly inside that box (the lead's note n2940). Larger than that it cannot be made here: the box is the layout's (ask 10).",
-    "take40Note": "Take 40 (Dec 7, 2026; the same still of take 39 on the new look of `main` beside S09: `a pale egg-shaped mask with a tiny face`). The tone, by measure: the head against the dark wall beside it is 8.9 to 1 in my still and 6.3 to 1 in S09, and my frame is about a third as bright as S09 at the right wall's stones; `tone.base` 3.0 to 1.9. `whole.stone.pitTone01` 0.55 and `pitToneFull01` 0.35 (the same new optional keys as on the near head), on few, small, single pits (`pitFrom01` 0.45, `pitScaleM` 0.022, `pitM` 0.012; before 0.32, 0.04, 0.01): its pits are dark by the maker's tone too. By one working look in the modelling program from S09's eye beside the same cut of S09 (round e): S09's far head is a broad round dome with a heavy brow over dark hollows; mine was a narrow egg with a small face low in it. `whole.wideM` 0.56 to 0.68 (it keeps to its box: no point outside it, MEASURED from the baked file; n2940; ask 10), `whole.face.brow01` 0.14 to 0.2, `whole.face.socket01` 0.22 to 0.3. Still wrong in that look: it is a broad flat mask on the wall, its face low under a tall bare forehead, where S09's is a whole round head turned toward the room with an ear at its side, sunk to its lips; its box is 0.35 m deep."
+    "take40Note": "Take 40 (Dec 7, 2026; the same still of take 39 on the new look of `main` beside S09: `a pale egg-shaped mask with a tiny face`). The tone, by measure: the head against the dark wall beside it is 8.9 to 1 in my still and 6.3 to 1 in S09, and my frame is about a third as bright as S09 at the right wall's stones; `tone.base` 3.0 to 1.9. `whole.stone.pitTone01` 0.55 and `pitToneFull01` 0.35 (the same new optional keys as on the near head), on few, small, single pits (`pitFrom01` 0.45, `pitScaleM` 0.022, `pitM` 0.012; before 0.32, 0.04, 0.01): its pits are dark by the maker's tone too. By one working look in the modelling program from S09's eye beside the same cut of S09 (round e): S09's far head is a broad round dome with a heavy brow over dark hollows; mine was a narrow egg with a small face low in it. `whole.wideM` 0.56 to 0.68 (it keeps to its box: no point outside it, MEASURED from the baked file; n2940; ask 10), `whole.face.brow01` 0.14 to 0.2, `whole.face.socket01` 0.22 to 0.3. Still wrong in that look: it is a broad flat mask on the wall, its face low under a tall bare forehead, where S09's is a whole round head turned toward the room with an ear at its side, sunk to its lips; its box is 0.35 m deep.",
+    "take44Note": "Take 44, text before a look (Dec 7, 2026; the deputy's note n3072, as on the near head): `whole.meet`, darker and mossed within 0.16 m of the wall. Taken back by removing the key."
    },
    {
     "take41Note": "Take 41 (Dec 7, 2026; the lead's own mail of 7:05 AM MT, corrected 7:08 AM MT: `Carve the three heads only; the ray stays stopped as it stood.`; the page's still of take 40 beside S09: the back wall stands as three blank pale slabs where S09 has three tall carved heads): the left head, a ring head: its eyes are open (the lead's note n3010, point 5), its mouth is open over its ring; S09's stands under roots that run down over it from the roof. A whole head, as the right wall's two (`whole`), that looks out of the back wall into the room, its middle on the wall's face (`centreOutM`), so that half a head stands before the wall and nothing of it leaves its box (no `out`, no entry of `units.flooded.build.leavesM`: the box's depth is the most it stands out, by `held`), with a short neck of its own stone that runs down into the wall. The build's own starting numbers, by eye beside S09, unmarked. The ring is the layout's own solid and hangs where the layout hangs it (the lead's note n3043: no change).",
@@ -1187,7 +1203,7 @@
      "jawDeep01": 0.15,
      "front01": 0.5,
      "faceAt01": 0.8,
-     "reliefM": 0.2,
+     "reliefM": 0.24,
      "outM": 0.0,
      "riseM": 0.04,
      "around": 190,
@@ -1298,14 +1314,14 @@
       "around01": 0.028,
       "M": 0.006,
       "dark01": 0.7,
-      "shade01": 0.75,
-      "pale01": 0.35,
+      "shade01": 0.9,
+      "pale01": 0.45,
       "wide": {
        "down01": 0.07,
        "around01": 0.06,
        "M": 0.02,
-       "shade01": 0.6,
-       "pale01": 0.25
+       "shade01": 0.8,
+       "pale01": 0.35
       },
       "cutM": 0.004,
       "crack01": 0.85
@@ -1343,11 +1359,19 @@
        0.3,
        0.6
       ]
+     },
+     "meet": {
+      "withinM": 0.07,
+      "moss01": 0.3,
+      "dark01": 0.5,
+      "raggedM": 0.03,
+      "scaleM": 0.06
      }
     },
     "tall01": 0.98,
     "up01": 1.0,
-    "take42Note": "Take 42 (Dec 7, 2026; the deputy's note n3068 on the page's still of take 41 beside S09: `the faces are pale and glassy, flat lit, almost see-through against the dark wall; S09's are heavy worn stone, darker than the light on them, pitted, with moss running down from the eyes and roots over the first`, `the rings are thin, bright green and hang under the chin; in S09 they are thick, dull, and sit in the mouths of the first and third`, `the heads are one size and one face three times; S09's three differ`). The left head: its stone darker by the maker's tone (`tone.base` 1.6 to 1.05), more and deeper pits that are dark (`whole.stone.pitM` 0.012 to 0.02, `pitFrom01` 0.42 to 0.34, `pitTone01` 0.55 to 0.75), its carving shaded deeper (`whole.carve.shade01` 0.6 to 0.75, `wide.shade01` 0.45 to 0.6), more moss (`moss01` 0.12 to 0.3), a broader jaw (`jaw01` 0.24 to 0.15), turned a little more (`whole.yawDeg` 6 to 10). It takes nearly its box's whole height (`tall01` 0.94 to 0.98) and its mouth lies lower on its face and stands open with fuller lips (`whole.face.lipsAt`, `mouth01` 0.2 to 0.3, `mouthTall01` 0.05 to 0.07, `mouthWide01` 0.17 to 0.2, `lips01` 0.15 to 0.2), so that the layout's ring, which hangs where the layout hangs it, lies before its mouth in the judged view; the head keeps to its box (the larger, lower head waits for the word on three entries of `leavesM`). New, optional: `whole.rootsOver`: thin roots come down the wall onto its crown and run on over its stone, in its own file; taken back by removing the key. By eye, in a working look in the modelling program and in the page's still, beside S09, unmarked. After the first working look (Dec 7, 2026): the roots thicker, more and darker (`thickM` 0.006 to 0.014 becomes 0.01 to 0.022 m, `count` 7 to 9, `tone` 0.45 to 0.8 becomes 0.3 to 0.6): they were pale threads."
+    "take42Note": "Take 42 (Dec 7, 2026; the deputy's note n3068 on the page's still of take 41 beside S09: `the faces are pale and glassy, flat lit, almost see-through against the dark wall; S09's are heavy worn stone, darker than the light on them, pitted, with moss running down from the eyes and roots over the first`, `the rings are thin, bright green and hang under the chin; in S09 they are thick, dull, and sit in the mouths of the first and third`, `the heads are one size and one face three times; S09's three differ`). The left head: its stone darker by the maker's tone (`tone.base` 1.6 to 1.05), more and deeper pits that are dark (`whole.stone.pitM` 0.012 to 0.02, `pitFrom01` 0.42 to 0.34, `pitTone01` 0.55 to 0.75), its carving shaded deeper (`whole.carve.shade01` 0.6 to 0.75, `wide.shade01` 0.45 to 0.6), more moss (`moss01` 0.12 to 0.3), a broader jaw (`jaw01` 0.24 to 0.15), turned a little more (`whole.yawDeg` 6 to 10). It takes nearly its box's whole height (`tall01` 0.94 to 0.98) and its mouth lies lower on its face and stands open with fuller lips (`whole.face.lipsAt`, `mouth01` 0.2 to 0.3, `mouthTall01` 0.05 to 0.07, `mouthWide01` 0.17 to 0.2, `lips01` 0.15 to 0.2), so that the layout's ring, which hangs where the layout hangs it, lies before its mouth in the judged view; the head keeps to its box (the larger, lower head waits for the word on three entries of `leavesM`). New, optional: `whole.rootsOver`: thin roots come down the wall onto its crown and run on over its stone, in its own file; taken back by removing the key. By eye, in a working look in the modelling program and in the page's still, beside S09, unmarked. After the first working look (Dec 7, 2026): the roots thicker, more and darker (`thickM` 0.006 to 0.014 becomes 0.01 to 0.022 m, `count` 7 to 9, `tone` 0.45 to 0.8 becomes 0.3 to 0.6): they were pale threads.",
+    "take44Note": "Take 44, text before a look (Dec 7, 2026; S09; the page's still of take 42 beside S09: the three heads `stand faint and flat against their wall, with no shade under brow, nose and chin`): the carving drawn deeper by the maker's tone (`carve.shade01` 0.75 to 0.9, `pale01` 0.35 to 0.45, `carve.wide.shade01` 0.6 to 0.8, `pale01` 0.25 to 0.35), the face's relief 0.2 to 0.24 m (inside the box: what would pass it is held), and `whole.meet`: darker and a little mossed within 0.07 m of the wall, so that the head's rim falls back into it. Take 43 had: {\"shade01\": 0.75, \"pale01\": 0.35, \"wide\": {\"down01\": 0.07, \"around01\": 0.06, \"M\": 0.02, \"shade01\": 0.6, \"pale01\": 0.25}, \"reliefM\": 0.2}. Taken back by removing `meet` and setting those numbers back."
    },
    {
     "take41Note": "Take 41 (Dec 7, 2026; the lead's own mail of 7:05 AM MT, corrected 7:08 AM MT: `Carve the three heads only; the ray stays stopped as it stood.`; the page's still of take 40 beside S09: the back wall stands as three blank pale slabs where S09 has three tall carved heads): the middle head, the one with no ring: its lids are shut and its mouth is shut, as the right wall's near head; S09's has a green streak down its cheek. It rides on the far door (world/layout.json: `Rides on the far door.`): its file stands at its place with no pose, and the page moves it by its own stand-in's pose, as it moves the door's file. A whole head, as the right wall's two (`whole`), that looks out of the back wall into the room, its middle on the wall's face (`centreOutM`), so that half a head stands before the wall and nothing of it leaves its box (no `out`, no entry of `units.flooded.build.leavesM`: the box's depth is the most it stands out, by `held`), with a short neck of its own stone that runs down into the wall. The build's own starting numbers, by eye beside S09, unmarked. The ring is the layout's own solid and hangs where the layout hangs it (the lead's note n3043: no change).",
@@ -1431,7 +1455,7 @@
      "jawDeep01": 0.15,
      "front01": 0.5,
      "faceAt01": 0.8,
-     "reliefM": 0.2,
+     "reliefM": 0.24,
      "outM": 0.0,
      "riseM": 0.04,
      "around": 190,
@@ -1530,14 +1554,14 @@
       "around01": 0.028,
       "M": 0.006,
       "dark01": 0.7,
-      "shade01": 0.75,
-      "pale01": 0.35,
+      "shade01": 0.9,
+      "pale01": 0.45,
       "wide": {
        "down01": 0.07,
        "around01": 0.06,
        "M": 0.02,
-       "shade01": 0.6,
-       "pale01": 0.25
+       "shade01": 0.8,
+       "pale01": 0.35
       },
       "cutM": 0.004,
       "crack01": 0.85
@@ -1555,11 +1579,19 @@
       "ragged01": 0.8,
       "raggedM": 0.03,
       "dark01": 0.3
+     },
+     "meet": {
+      "withinM": 0.07,
+      "moss01": 0.3,
+      "dark01": 0.5,
+      "raggedM": 0.03,
+      "scaleM": 0.06
      }
     },
     "tall01": 0.94,
     "up01": 1.0,
-    "take42Note": "Take 42 (Dec 7, 2026; the deputy's note n3068 on the page's still of take 41 beside S09: `the faces are pale and glassy, flat lit, almost see-through against the dark wall; S09's are heavy worn stone, darker than the light on them, pitted, with moss running down from the eyes and roots over the first`, `the rings are thin, bright green and hang under the chin; in S09 they are thick, dull, and sit in the mouths of the first and third`, `the heads are one size and one face three times; S09's three differ`). The middle head: darker, pitted and shaded as the left one (`tone.base` 1.65 to 1.1, `moss01` 0.3 to 0.35, `jaw01` 0.26 to 0.17; `whole.stone` and `whole.carve` as the left head's). New, optional: `whole.tears`: moss runs down from one eye over the cheek, as S09's middle head has it; taken back by removing the key. Its shut lids and its small shut mouth stay, so that it is another face than its neighbours'. After the first working look (Dec 7, 2026): the band of moss wider (`tears.wide01` 0.07 to 0.1): it was hardly seen."
+    "take42Note": "Take 42 (Dec 7, 2026; the deputy's note n3068 on the page's still of take 41 beside S09: `the faces are pale and glassy, flat lit, almost see-through against the dark wall; S09's are heavy worn stone, darker than the light on them, pitted, with moss running down from the eyes and roots over the first`, `the rings are thin, bright green and hang under the chin; in S09 they are thick, dull, and sit in the mouths of the first and third`, `the heads are one size and one face three times; S09's three differ`). The middle head: darker, pitted and shaded as the left one (`tone.base` 1.65 to 1.1, `moss01` 0.3 to 0.35, `jaw01` 0.26 to 0.17; `whole.stone` and `whole.carve` as the left head's). New, optional: `whole.tears`: moss runs down from one eye over the cheek, as S09's middle head has it; taken back by removing the key. Its shut lids and its small shut mouth stay, so that it is another face than its neighbours'. After the first working look (Dec 7, 2026): the band of moss wider (`tears.wide01` 0.07 to 0.1): it was hardly seen.",
+    "take44Note": "Take 44, text before a look (Dec 7, 2026; S09; the page's still of take 42 beside S09: the three heads `stand faint and flat against their wall, with no shade under brow, nose and chin`): the carving drawn deeper by the maker's tone (`carve.shade01` 0.75 to 0.9, `pale01` 0.35 to 0.45, `carve.wide.shade01` 0.6 to 0.8, `pale01` 0.25 to 0.35), the face's relief 0.2 to 0.24 m (inside the box: what would pass it is held), and `whole.meet`: darker and a little mossed within 0.07 m of the wall, so that the head's rim falls back into it. Take 43 had: {\"shade01\": 0.75, \"pale01\": 0.35, \"wide\": {\"down01\": 0.07, \"around01\": 0.06, \"M\": 0.02, \"shade01\": 0.6, \"pale01\": 0.25}, \"reliefM\": 0.2}. Taken back by removing `meet` and setting those numbers back."
    },
    {
     "take41Note": "Take 41 (Dec 7, 2026; the lead's own mail of 7:05 AM MT, corrected 7:08 AM MT: `Carve the three heads only; the ray stays stopped as it stood.`; the page's still of take 40 beside S09: the back wall stands as three blank pale slabs where S09 has three tall carved heads): the right head, a ring head: its eyes are open (the lead's note n3010, point 5), its mouth is open over its ring; S09's is turned a little toward the room's middle. A whole head, as the right wall's two (`whole`), that looks out of the back wall into the room, its middle on the wall's face (`centreOutM`), so that half a head stands before the wall and nothing of it leaves its box (no `out`, no entry of `units.flooded.build.leavesM`: the box's depth is the most it stands out, by `held`), with a short neck of its own stone that runs down into the wall. The build's own starting numbers, by eye beside S09, unmarked. The ring is the layout's own solid and hangs where the layout hangs it (the lead's note n3043: no change).",
@@ -1651,7 +1683,7 @@
      "jawDeep01": 0.15,
      "front01": 0.5,
      "faceAt01": 0.8,
-     "reliefM": 0.2,
+     "reliefM": 0.24,
      "outM": 0.0,
      "riseM": 0.04,
      "around": 190,
@@ -1762,14 +1794,14 @@
       "around01": 0.028,
       "M": 0.006,
       "dark01": 0.7,
-      "shade01": 0.75,
-      "pale01": 0.35,
+      "shade01": 0.9,
+      "pale01": 0.45,
       "wide": {
        "down01": 0.07,
        "around01": 0.06,
        "M": 0.02,
-       "shade01": 0.6,
-       "pale01": 0.25
+       "shade01": 0.8,
+       "pale01": 0.35
       },
       "cutM": 0.004,
       "crack01": 0.85
@@ -1787,11 +1819,19 @@
       "ragged01": 0.8,
       "raggedM": 0.03,
       "dark01": 0.3
+     },
+     "meet": {
+      "withinM": 0.07,
+      "moss01": 0.3,
+      "dark01": 0.5,
+      "raggedM": 0.03,
+      "scaleM": 0.06
      }
     },
     "tall01": 0.98,
     "up01": 1.0,
-    "take42Note": "Take 42 (Dec 7, 2026; the deputy's note n3068 on the page's still of take 41 beside S09: `the faces are pale and glassy, flat lit, almost see-through against the dark wall; S09's are heavy worn stone, darker than the light on them, pitted, with moss running down from the eyes and roots over the first`, `the rings are thin, bright green and hang under the chin; in S09 they are thick, dull, and sit in the mouths of the first and third`, `the heads are one size and one face three times; S09's three differ`). The right head: darker, pitted and shaded as the left one (`tone.base` 1.7 to 1.0, `moss01` 0.2 to 0.3, `jaw01` 0.24 to 0.2), and another face than the left head's: narrower (`whole.wideM` 0.54 to 0.5), turned further toward the room's middle (`whole.yawDeg` -10 to -20), a flatter, broader nose (`whole.face.nose01` 0.34 to 0.26, `noseWide01` 0.11 to 0.16), a heavier brow (`brow01` 0.2 to 0.26, `browTall01` 0.11 to 0.14), heavier lids over narrower eyes (`eyes.open01` 0.06 to 0.045, `eyes.lid01` 0.12 to 0.2). Nearly its box's whole height and the lower open mouth as the left head's, before its ring. `whole.tears`: moss runs down from the brow beside the nose. After the first working look (Dec 7, 2026): the band of moss wider (`tears.wide01` 0.06 to 0.09): it was hardly seen."
+    "take42Note": "Take 42 (Dec 7, 2026; the deputy's note n3068 on the page's still of take 41 beside S09: `the faces are pale and glassy, flat lit, almost see-through against the dark wall; S09's are heavy worn stone, darker than the light on them, pitted, with moss running down from the eyes and roots over the first`, `the rings are thin, bright green and hang under the chin; in S09 they are thick, dull, and sit in the mouths of the first and third`, `the heads are one size and one face three times; S09's three differ`). The right head: darker, pitted and shaded as the left one (`tone.base` 1.7 to 1.0, `moss01` 0.2 to 0.3, `jaw01` 0.24 to 0.2), and another face than the left head's: narrower (`whole.wideM` 0.54 to 0.5), turned further toward the room's middle (`whole.yawDeg` -10 to -20), a flatter, broader nose (`whole.face.nose01` 0.34 to 0.26, `noseWide01` 0.11 to 0.16), a heavier brow (`brow01` 0.2 to 0.26, `browTall01` 0.11 to 0.14), heavier lids over narrower eyes (`eyes.open01` 0.06 to 0.045, `eyes.lid01` 0.12 to 0.2). Nearly its box's whole height and the lower open mouth as the left head's, before its ring. `whole.tears`: moss runs down from the brow beside the nose. After the first working look (Dec 7, 2026): the band of moss wider (`tears.wide01` 0.06 to 0.09): it was hardly seen.",
+    "take44Note": "Take 44, text before a look (Dec 7, 2026; S09; the page's still of take 42 beside S09: the three heads `stand faint and flat against their wall, with no shade under brow, nose and chin`): the carving drawn deeper by the maker's tone (`carve.shade01` 0.75 to 0.9, `pale01` 0.35 to 0.45, `carve.wide.shade01` 0.6 to 0.8, `pale01` 0.25 to 0.35), the face's relief 0.2 to 0.24 m (inside the box: what would pass it is held), and `whole.meet`: darker and a little mossed within 0.07 m of the wall, so that the head's rim falls back into it. Take 43 had: {\"shade01\": 0.75, \"pale01\": 0.35, \"wide\": {\"down01\": 0.07, \"around01\": 0.06, \"M\": 0.02, \"shade01\": 0.6, \"pale01\": 0.25}, \"reliefM\": 0.2}. Taken back by removing `meet` and setting those numbers back."
    },
    {
     "material": "Causeway head stone pitted with lichen",
