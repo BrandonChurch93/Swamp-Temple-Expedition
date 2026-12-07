@@ -14,7 +14,7 @@ import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { apartFaults, carveOwnFaults, fallenFaults, fallenRootDampFaults, fallenRootFaults, wetOf, FLOAT, USHORT, fringeBandFaults, fringeRowFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { apartFaults, backCornerGap, carveOwnFaults, fallenFaults, fallenRootDampFaults, fallenRootFaults, wetOf, FLOAT, USHORT, fringeBandFaults, fringeRowFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, roundFaults, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -69,14 +69,12 @@ describe('the fallen heads of the causeway: the table', () => {
     expect(fallenHeadSolids(sources).map((s) => s.name).sort()).toEqual(area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) !== 0).map((s) => s.name).sort());
   });
 
-  it('gives a fallen head the numbers of its standing twin where the data has them: the record of every tier names exactly the data\'s (carveOwn), each a number the data has by that name; told from a record that names none, from one that names one more, and from a head without any that names some', () => {
+  it('gives a fallen head the numbers of its standing twin where the data has them: the record of every tier names exactly the data\'s (carveOwn), each a number the data has by that name; told from a record that names none, from one that names one more, and from data that gives a head none where its record names some', () => {
     const ownOf = (name: string): string[] => Object.keys(numberOf<Record<string, unknown>[]>('fallenCarveEach')[solidOf(area, name).centre[0] < WAY ? 0 : 1]);
     const faultsOf = (table = fallen): string[] => carveOwnFaults(table, ownOf);
     expect(faultsOf()).toEqual([]);
     const bearing = names.filter((name) => ownOf(name).length > 0);
-    const plain = names.filter((name) => ownOf(name).length === 0);
     expect(bearing.length).toBeGreaterThan(0);
-    expect(plain.length).toBeGreaterThan(0);
     // variants.py lays each over the number of the same name: a name the data does not have would be laid nowhere
     for (const name of bearing) for (const key of ownOf(name)) expect(data.numbers[key], `${name}: ${key}`).toBeDefined();
     let c = fresh();
@@ -85,9 +83,8 @@ describe('the fallen heads of the causeway: the table', () => {
     c = fresh();
     c[bearing[0]].tiers[TIERS[0]].variant!.carveOwn = [...ownOf(bearing[0]), `${ownOf(bearing[0])[0]} and one more`];
     expect(has(faultsOf(c), /of the head's own, the data "/)).toBe(true);
-    c = fresh();
-    c[plain[0]].tiers[TIERS[0]].variant!.carveOwn = ownOf(bearing[0]);
-    expect(has(faultsOf(c), /gives this head none/)).toBe(true);
+    // since take 29 both heads bear numbers of their own: the same records held to data that gives the first head none
+    expect(has(carveOwnFaults(fallen, (name) => (name === bearing[0] ? [] : ownOf(name))), /gives this head none/)).toBe(true);
   });
 
   it('keeps the fringe of a fallen head that bears one: its record says the data\'s rods, a band\'s break of the data\'s share at most and the data\'s few bites; told from a record with the whole break, from one without its count of bites, from one with other rods, and from a head without a fringe that says one', () => {
@@ -239,6 +236,25 @@ describe('the fallen heads of the causeway: their files', () => {
       else expect(has(modelFaults(bytes, sha(bytes), record, box, limits(false, true)), /has no mesh of the material/), record.file).toBe(true);
       expect(has(modelFaults(bytes, sha(bytes), record, box, limits(false)), /has no mesh of the material/), record.file).toBe(true);
     }
+  });
+
+  it('has the block of a fallen head as round as the data asks: at every tier the stone stays off the back corners of its block, seen from above, by the data\'s fallenRoundEach at least, in the slab of heights the data names (take 29); told from the head that is asked nothing, held to the same number, and from a slab that holds no point', () => {
+    const each = numberOf<number[]>('fallenRoundEach');
+    const slab = numberOf<number[]>('fallenRoundSlab');
+    const leastOf = (name: string): number => each[solidOf(area, name).centre[0] < WAY ? 0 : 1];
+    const round = names.filter((name) => leastOf(name) > 0);
+    const square = names.filter((name) => !(leastOf(name) > 0));
+    expect(round.length).toBeGreaterThan(0);
+    expect(square.length).toBeGreaterThan(0);
+    const least = leastOf(round[0]);
+    for (const { name, record } of made) {
+      const gap = backCornerGap(bytesOf(record.file), STONE, slab);
+      expect(roundFaults(gap, leastOf(name)), record.file).toEqual([]);
+      // a head the data asks nothing of is the standing head's block, lying: square at the back, and told so when it is held to the round head's number
+      if (leastOf(name) > 0) continue;
+      expect(has(roundFaults(gap, least), /square where a rounded head is asked/), record.file).toBe(true);
+    }
+    expect(has(roundFaults(backCornerGap(bytesOf(made[0].record.file), STONE, [2, 3]), least), /no point in the slab/)).toBe(true);
   });
 
   it('keeps each face pale: the moss on it, by area, lies inside the data\'s fallenFaceMoss at every tier; told from a face with twice the moss, from one with half and from a file that shows no face', () => {
