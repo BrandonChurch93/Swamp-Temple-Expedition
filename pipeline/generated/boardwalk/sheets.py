@@ -91,6 +91,13 @@ def cards(material, P):
     solid = out[..., 3] >= P['solidOver'] * 255
     _, (iy, ix) = ndimage.distance_transform_edt(~solid, return_indices=True)
     out[..., :3] = out[iy, ix, :3]                              # the nearest leaf's colour under every clear pixel
+    # tone (the same two numbers as a tile's, above; the lead's word of Dec 7, 2026, 10:44 AM MT, passed on at 10:45 AM MT: "the hanging moss's
+    # sheet toward grey at the boardwalk, the crossing and the gate"): the colour keeps keepColour of each pixel's colour beside its own grey and
+    # is made gain times as bright; the alpha, the boxes and the sprigs' places are those of the picture, untouched.
+    tone = P.get('tone')
+    if tone:
+        rgb = out[..., :3].astype(np.float64) / 255; g3 = (rgb @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
+        out[..., :3] = np.round(np.clip((g3 + tone['keepColour'] * (rgb - g3)) * tone['gain'], 0, 1) * 255).astype(np.uint8)
     name = f'{material}.colour.png'
     size = save(out, name)
     return {'colour': name, 'alpha': True, 'sizePx': [w, h], 'bytes': {'colour': size}, 'from': P['from'],
