@@ -1431,3 +1431,24 @@ MEASURED on my tree (code uncommitted), `tsc` clean, the take whole: **40,642 ti
 - The murals: he stands on the layout's stop `[0.8, 0, −16.0]` for 32.9 s (1,971 ticks); the lantern goes up there; seven looks rest on the painted wall at seven places along it (z −15.09 to −17.18), 1.7 to 4.4 s each.
 - This folder's tests: 121 of 123 pass. The two red ones are the two I wrote for this mend: they ask the table for a step that names the act `light murals`, and the table's record has none (the act leaves the table where it stands). I am reading what the record does hold before I change either the test or the code. Nothing is pushed as code until they ran green.
 - Stills of the take before the lantern's change, opened unmarked: at the cut the frame holds a panel behind thin roots, the blade low right; from the stop the ring painting and the disc-and-crescent panel fill the frame. What looks wrong: the first look after the cut (tick 16,300) is a pier and bare courses from 1 m, the lantern large at lower left; one look about him (tick 18,040) is 60 % near wall; the pier `right 1` hides the right third of one look along the murals (tick 18,500).
+
+### The hall of roots' near end, mended and pushed: `3e0f0156` (in head `85a30672`, 12:22 PM MT, Dec 7)
+
+MEASURED alone on my tree, 12:14 to 12:21 PM MT: `tsc` clean; `npx vitest run src/perform` 2 of 2 files, **123 of 123** (121 and the two new ones). The whole four has not run on it. The take after it: **40,614 ticks** (kept take: 40,602), sha256 `f5e7fef5`, 77 of 77 acts, 0 set-backs; its inputs are those of the kept take up to index 15,686, so the first input that moves his feet (1,006), the first that turns him (71) and the first grip (1,765) stand. The fight on it: the lantern's act 4 times, 4 hits of 4, the spider fallen, 0 set-backs, and the same begun 80 ticks later (the test's own print).
+
+What changed, by the test's print:
+
+- The cut (tick 16,061): his feet 0.51 m from the roots that hang over the murals and 1.79 m from the near-left roots.
+- The murals: 1,971 ticks (32.9 s) on the layout's stop `[0.8, 0, −16.0]`; the lantern up there for 2.8 s; seven looks rest on the painted wall at seven places along it (z −15.31 to −17.20, 1.7 to 4.4 s each).
+- After the cut his looks go to what it laid bare (the murals), not to the nearest place of where the roots hung.
+
+Two lines that read against each other (rule 8), found as the first run of the two new tests came back red: the layout's stop for the lantern's act is 1.45 m from the painted face; the scene tells the table of `light murals` only where the lantern is within its margin of the murals' solid. The table's record has no step for the act from the stop, and had none in the kept take. I hold the light up at the stop (ask R, (a)); the test holds that it is up there for a shortest look or more, and no longer asks the table for a step.
+
+Six frames of the take `f5e7fef5`, preview tier, on `main` with batch 86, opened unmarked (three kept under `out/look/`):
+
+- Tick 17,350, the lantern's act at the stop (`perform-the-murals-lit-from-the-layouts-stop-…`): the ring painting whole in the middle of his frame, the panel with the four dots at the right, the lantern up in the lower left. **What still looks wrong:** the hand and the lantern take the left quarter of the frame and stand over the disc-and-crescent panel; a pier stands at the right edge. Beside picture 07: the picture looks down the hall at dark carved rings behind roots in shafts of gold light; his frame has pale slabs with bright orange paint in flat even light (the murals' drawing and the light are not mine).
+- Tick 16,200, the first look after the cut (`perform-first-look-after-the-cut-…`): the ring painting and the crescent panel beyond the last strands, where the frame before the mend had a pier and bare courses from 1 m. **Wrong:** the lantern, up, fills the left third; the pier fills the right third.
+- Tick 18,100, a look along the murals (`perform-a-look-along-the-murals-the-pier-mid-frame-…`): **the worst of the six: the pier `right 1` stands in the middle of his frame and the ring painting is cut by the left edge.** The place his eyes were given lies on the painted face 1 cm past the pier's far side, and my check of the line of sight stops 12 cm short of the place. Mine; I mend it next (the place and its neighbours along the face must be seen free).
+- Tick 17,560, a look along: the ring painting left, the pier over the right 40 %. The same fault, milder.
+- Tick 15,950, the cut: a pale slab behind thin strands, the blade low right. Nothing I can name.
+- Tick 17,720, a look about him, back up the corridor to the logs: a near pier over the left fifth. Nothing I can name.
