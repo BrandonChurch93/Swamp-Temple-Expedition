@@ -2876,6 +2876,7 @@ def build_torrents():
                 streak = K['streakM'] * noise.noise(Vector((u * K['streaks'] + seed, s * K['streakAlong'], seed)))   # streaks run along the flow: fast across it, slow along it
                 if RG: streak += RG['lumpM'] * s * noise.noise(Vector((u * RG['lumps'] + seed, s * RG['lumpsAlong'] + seed, 3.0)))   # and its face broken into lumps, more the farther it has fallen
                 up = max(0.0, up_m * prof + streak * min(1.0, 3 * prof)); dn = dn_m * prof
+                if K.get('underRough'): dn *= 1 + K['underRough']['gain'] * noise.noise(Vector((u * K['underRough']['across'] + seed, s * K['underRough']['along'] + seed, 21.0)))   # take 21: where the shapes give it, the body's under face swells and sinks in lumps; without the key as before
                 tw = 0.0 if not FT else min(1.0, max(0.0, max(1 - s / FT['lipS'], (s - FT['footS']) / (1 - FT['footS']), FT.get('edgeGain', 1.0) * (abs(u) - FT['edge01']) / (1 - FT['edge01']), FT['crest'] * s * streak / K['streakM'])
                                                     * (1 + FT['patch01'] * noise.noise(Vector((u * FT['patches'] + seed, s * FT['patchesAlong'], 11.0))))))   # foam at the lip, at the foot, along the torn edges and on the crests, in patches
                 for row, off in ((ta, up), (ba, -dn)):
@@ -2890,6 +2891,8 @@ def build_torrents():
             for r in range(nr):
                 ur = -1 + 2 * (r + 0.5 + tr.uniform(-TR['jitter01'], TR['jitter01'])) / nr; prof_g = max(TR['least01'], max(0.0, 1 - ur * ur) ** K['roundPower'])
                 vr = v * (1 + TR.get('faster01', 0.0) + tr.uniform(-TR['speed01'], TR['speed01'])); yr = y0 + h0 * TR['high01'] * tr.uniform(-1, 1) * prof_g; Tr = math.sqrt(2 * (yr - floor) / g); sd = tr.uniform(0, 100); rt, rb, alr, wasr = [], [], 0.0, None
+                SL = TR.get('slow'); slow = bool(SL) and tr.random() < SL['share']; ride = tr.uniform(*TR['ride01']) if TR.get('ride01') and not slow else 0.0; peel = tr.uniform(0.0, TR['peelM']) if TR.get('peelM') and not slow else 0.0   # take 21 (the deputy's note n3067: then the edges): where the shapes give them, a ribbon rides on the body's face (ride01) and peels off it as it falls (peelM), and a share of the ribbons (slow) leaves the lip slower and falls under the arc; without the keys the bytes as before
+                if slow: vr = v * tr.uniform(*SL['speed01'])
                 for i in range(n + 1):
                     s = i / n; tau = Tr * s; cx, cy = x0 + d * vr * tau, yr - 0.5 * g * tau * tau; L = math.hypot(vr, g * tau); nx, ny = d * g * tau / L, vr / L
                     if wasr: alr += math.hypot(cx - wasr[0], cy - wasr[1])
@@ -2898,7 +2901,9 @@ def build_torrents():
                     wr = half / nr * fill * (1 - TR['narrower01'] * s) * (1 + TR['uneven01'] * noise.noise(Vector((s * 3.0 + sd, 9.0, sd))))
                     GO = TR.get('gouts'); gq = 1.0 if not GO else max(GO['least01'], 1 - GO['deep01'] * min(1.0, s / GO['byS']) * min(1.0, max(0.0, 0.5 + GO['gain'] * noise.noise(Vector((s * GO['along'] + sd * 1.7, sd, 13.0))))))   # take 12: a ribbon pinched and swollen along its fall, torn into gouts (without the key as before)
                     wr *= gq
-                    thin = (1 - TR['thinner01'] * s) * prof_g * gq ** 0.5; up_m, dn_m = lerp(h0, K['upM'], s) * thin, lerp(h0, K['downM'], s) * thin; ta, ba = [], []
+                    if slow: wr *= SL.get('wider', 1.0)
+                    if ride or peel: lift = ride * lerp(h0, K['upM'], s) * prof_g + peel * s * s; cx += nx * lift; cy += ny * lift
+                    thin = (1 - TR['thinner01'] * s) * prof_g * gq ** 0.5 * (SL.get('flat01', 1.0) if slow else TR.get('flat01', 1.0)); up_m, dn_m = lerp(h0, K['upM'], s) * thin, lerp(h0, K['downM'], s) * thin; ta, ba = [], []
                     for m in range(kr + 1):
                         ul = -1 + 2 * m / kr; prof = max(0.0, 1 - ul * ul) ** 0.5; ug = ur + ul / nr; z = zc + ul * wr
                         streak = K['streakM'] * noise.noise(Vector((ug * K['streaks'] + seed, s * K['streakAlong'], seed)))
@@ -2936,6 +2941,7 @@ def build_torrents():
             lay(water, P, F, UV, [wm] * len(P), [lerp(FT['jet01'][0], FT['jet01'][1], i / steps) for i in range(steps + 1) for q in range(S)] if FT else 0.0, [tuple((rings[min(i + 1, steps)][0] - rings[max(i - 1, 0)][0]).normalized()) for i in range(steps + 1) for q in range(S)], [(ring[q][2], tot) for _, ring, tot in rings for q in range(S)]); facts['jets'] += 1
         for j in range(FO['count']):                                                                                      # foam where it lands: low rough domes on the floor
             r, h = rng.uniform(*FO['radiusM']), rng.uniform(*FO['heightM']); z = z0 + rng.uniform(-1, 1) * foot_half; x = foot_x + d * rng.uniform(-FO['alongM'], FO['alongM'])
+            if FO.get('heap'): hp = 1 + FO['heap'] * max(0.0, 1 - abs(x - foot_x) / FO['alongM']) * max(0.0, 1 - abs(z - z0) / foot_half); r *= hp; h *= hp   # take 21: where the shapes give it (foam.heap), a mound is larger the nearer it lies to the middle of the foot: a heap of foam where the fall lands; without the key as before
             x = mid - d * max(K['wayClearM'] + r * (1 + FO['rough01']), (mid - x) * d); x = face + d * max(r * 0.5, (x - face) * d); c = Vector((x, floor, z)); A, B = max(2, FO['rings'] // coarse), max(5, FO['around'] // coarse); sd = rng.uniform(0, 100)
             P, UV = [], []
             for a in range(A + 1):
@@ -2945,7 +2951,7 @@ def build_torrents():
                     rough = 1 + FO['rough01'] * noise.noise(dirv * FO['roughScale'] + Vector((sd, 0, 0))); q = c + Vector((dirv.x * r * rough, dirv.y * h * rough, dirv.z * r * rough))
                     P.append(tuple(q)); UV.append((b / B, a / A)); nearest = min(nearest, off_way(q.x, q.z))
             F = [faced(P, [a * B + b, a * B + (b + 1) % B, (a + 1) * B + (b + 1) % B, (a + 1) * B + b], (Vector(P[a * B + b]) + Vector(P[(a + 1) * B + (b + 1) % B])) / 2 - c + Vector((0, 0.01, 0))) for a in range(A) for b in range(B)]
-            lay(foam, P, F, UV, [fm] * len(P), 1.0); facts['foam'] += 1
+            lay(foam, P, F, UV, [fm] * len(P), [lerp(FO['tint01'][0], FO['tint01'][1], a / A) for a in range(A + 1) for b in range(B)] if FO.get('tint01') else 1.0); facts['foam'] += 1   # take 21: where the shapes give it (foam.tint01), a mound's share of foam runs from its foot to its top; without the key 1 all over, as before
         SP = K.get('spray')
         if SP:                                                                                                            # spray: drops thrown off the sheet as it falls, and thrown up where it lands
             def drop(c, r):
@@ -2957,7 +2963,7 @@ def build_torrents():
                 P = [tuple(c + q) for q in ((ax[1], ax[0], ax[2], -ax[0]) if (coarse > 1 or SP.get('tetra')) else (ax[1], -ax[1], ax[0], ax[2], -ax[0], -ax[2]))]
                 T3 = [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]] if (coarse > 1 or SP.get('tetra')) else [[0, 2, 3], [0, 3, 4], [0, 4, 5], [0, 5, 2], [1, 3, 2], [1, 4, 3], [1, 5, 4], [1, 2, 5]]
                 F = [faced(P, t3 + [t3[0]], Vector(P[t3[0]]) + Vector(P[t3[1]]) + Vector(P[t3[2]]) - 3 * c)[:3] for t3 in T3]
-                lay(foam, P, F, [(0.5, 0.5)] * len(P), [fm] * len(P), 1.0); nearest = min(nearest, off_way(c.x, c.z) - r); facts['drops'] = facts.get('drops', 0) + 1; return True
+                lay(foam, P, F, [(0.5, 0.5)] * len(P), [fm] * len(P), rng.uniform(*SP['tint01']) if SP.get('tint01') else 1.0); nearest = min(nearest, off_way(c.x, c.z) - r); facts['drops'] = facts.get('drops', 0) + 1; return True
             for j in range(SP['offTheSheet'] // (coarse if SP.get('tetra') else 1)):   # where the film's drops have four faces too (spray.tetra), the rough set carries half of them
                 s = rng.uniform(SP['fromS'], 1.0); u = rng.uniform(-1, 1) * SP['beside']; tau = T * s; L = math.hypot(v, g * tau); nx, ny = d * g * tau / L, v / L
                 half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; off = lerp(h0, K['upM'], s) * max(0.0, 1 - min(1.0, u * u)) ** K['roundPower'] + rng.uniform(0.02, SP['offM']) * s
