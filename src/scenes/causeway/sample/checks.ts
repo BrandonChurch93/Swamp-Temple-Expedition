@@ -1080,6 +1080,27 @@ export function fringeBandFaults(
   return faults;
 }
 
+/** Where the data's list `fringe` says how far the row of rods reaches (a share of half the head's width) and how thick a rod is (its radius, metres): bake branch, form.py. */
+const FRINGE_REACH = 1;
+const FRINGE_RADIUS = 4;
+
+/**
+ * What is wrong with the row of rods of a head that bears a fringe (take 28: the right fallen head has more and
+ * thinner rods than its standing twin, as the unit's approved picture has them): `fringe` is the data's list for
+ * that head, `rods` its count of rods, `wideM` the head's own width. The rods stand evenly across the list's
+ * reach of the width. Nothing where a rod is no thicker than the step from one rod to the next (they do not run
+ * into one another) and the gap between two is no wider than a rod (the row reads as a row, not as single bars).
+ */
+export function fringeRowFaults(name: string, fringe: number[], rods: number, wideM: number): string[] {
+  const faults: string[] = [];
+  if (rods < 2) return faults;
+  const step = (fringe[FRINGE_REACH] * wideM) / (rods - 1);
+  const thick = 2 * fringe[FRINGE_RADIUS];
+  if (thick > step) faults.push(`"${name}": ${rods} rods ${thick.toFixed(3)} m thick stand ${step.toFixed(3)} m apart: they run into one another.`);
+  if (step - thick > thick) faults.push(`"${name}": ${rods} rods ${thick.toFixed(3)} m thick stand ${step.toFixed(3)} m apart: the gap between two is wider than a rod.`);
+  return faults;
+}
+
 /**
  * What is wrong with the fallen heads of the table of the made models (`fallen`, by the head's name in the
  * layout; the lead's note n2500 of Dec 4, 2026, point 2) against the layout and the config. Nothing where:

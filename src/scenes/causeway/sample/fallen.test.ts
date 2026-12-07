@@ -14,7 +14,7 @@ import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { apartFaults, carveOwnFaults, fallenFaults, fallenRootDampFaults, fallenRootFaults, wetOf, FLOAT, USHORT, fringeBandFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { apartFaults, carveOwnFaults, fallenFaults, fallenRootDampFaults, fallenRootFaults, wetOf, FLOAT, USHORT, fringeBandFaults, fringeRowFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -115,6 +115,21 @@ describe('the fallen heads of the causeway: the table', () => {
     c = fresh();
     c[plain[0]].tiers[TIERS[0]].variant!.fringeRods = rodsOf(bearing[0]);
     expect(has(faultsOf(c), /gives this head no fringe/)).toBe(true);
+  });
+
+  it('lays the rods of a fallen head\'s fringe side by side: no rod thicker than the step to the next, no gap wider than a rod; told from the same rods as thick as the standing twin\'s and from a row of a third as many', () => {
+    const side = (name: string): number => (solidOf(area, name).centre[0] < WAY ? 0 : 1);
+    const rodsOf = (name: string): number => numberOf<number[]>('fallenFringeEach')[side(name)];
+    const fringeOf = (name: string): number[] => numberOf<{ fringe?: number[] }[]>('fallenCarveEach')[side(name)].fringe ?? numberOf<{ fringe?: number[] }>('fallenCarve').fringe ?? numberOf<number[]>('fringe');
+    const wideOf = (name: string): number => fallen[name].tiers[FULL]!.lying!.wide;
+    const bearing = names.filter((name) => rodsOf(name) > 0);
+    expect(bearing.length).toBeGreaterThan(0);
+    for (const name of bearing) expect(fringeRowFaults(name, fringeOf(name), rodsOf(name), wideOf(name)), name).toEqual([]);
+    const name = bearing[0];
+    const twin = numberOf<{ fringe: number[] }>('variantDiscCarve').fringe;
+    expect(rodsOf(name)).toBeGreaterThan(numberOf<number[]>('variantFringeEach').reduce((most, v) => Math.max(most, v), 0)); // more rods than the standing twin (take 28)
+    expect(has(fringeRowFaults(name, twin, rodsOf(name), wideOf(name)), /run into one another/)).toBe(true);
+    expect(has(fringeRowFaults(name, fringeOf(name), Math.ceil(rodsOf(name) / 3), wideOf(name)), /wider than a rod/)).toBe(true);
   });
 
   it('gives a fallen head that lies in roots few thick ones, as the unit\'s approved picture has them: its record of every tier says the data\'s fallenRootKeepThick, and a head without roots says neither (take 19); told from a record with another share, from one with another thickness, from one that says neither, from one with no root taken out, and from a head without roots that says a share', () => {
