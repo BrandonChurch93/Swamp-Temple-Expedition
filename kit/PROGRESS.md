@@ -29,8 +29,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: the deputy (below); may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 79 to 81 on `main` (`74245fb8`); 82 green (`5b016081`), its merge owed; seven page tests of the tools, past 900 s here, owed alone; the tools' asks 6 and 8 owed a word.
-- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Owed: the faults of ten report frames it opened, to their builders; the other frames, newest first.
+- Open step: batches: 79 to 82 on `main` (`9c95ea21`); the tools' seven page tests green, run alone (5:25 AM MT, Dec 7); batch 83 awaited from `tools_builder`, with asks 6, 8 and M in it.
+- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Owed: the other report frames, newest first, their faults to the builders.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -994,7 +994,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Page tests: one whole-world page open at a time (asked 10:46 PM MT, Dec 6); then its open note | `agent/core-state` `6e416730`; its mend `6c128a1f` read by the lead |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads; n3047 | `54294623` for batch 48; `7c6461d0` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 82's five lines, then its next batch by its standing note and n3048 | batches 79 to 81 `89869e67` on `main`; logs to `agent/tools-report` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 83 by its standing note, n3048 and n3049 | batches 79 to 82 `5b016081` on `main`; logs to `agent/tools-report` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3045 | `683b5761` green and offered (STATED 10:30 AM, Dec 6); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13; n3047 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
@@ -2622,6 +2622,8 @@ none
 - Dec 7, 2026, 5:15 AM MT: room: `/home/user/b55` taken off by `git worktree remove` (a check tree: test scratch, a build, packages); freed 3,330 MB. Its three unpushed trial commits stay under the local branch `lead/trial-b74-016`.
 - Dec 7, 2026, 5:15 AM MT: batch 81 `89869e67` (batches 79 to 81) merged, `74245fb8`, by the deputy: tsc 0, build 0, 27 of 34 files of the tools' tests green; seven page tests past 900 s, owed alone. n3048 to ten builders.
 - Dec 7, 2026, 5:15 AM MT: `npm run judged`: the Judged list written anew. Ten report frames opened by the deputy, none marked. A status package for the lead: `out/work/share/s0530/`.
+- Dec 7, 2026, 5:25 AM MT: compaction, the four-hundred-and-forty-third; picture check pass, 26 of 26 (5:25 AM). Read 5:25 AM by the deputy, after a read-only wait on a test log. No new notice told.
+- Dec 7, 2026, 5:26 AM MT: batch 82 `5b016081` merged 5:18 AM, `9c95ea21`: tsc 0, build 0; the tools' seven page tests green alone by 5:25 AM. n3049 to ten builders: one fault each; asks 6, 8, M yes.
 
 ## From planning (Dec 1, 2026)
 
