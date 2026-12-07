@@ -128,17 +128,45 @@ function offLine(line: readonly Vec3[], p: Vec3): number {
   return best;
 }
 
-/** The glide keeps to the layout's lines: the nose is on one of them, and no piece swings farther off it than the config's reach (the tail of an animal at the start of its line lies behind the line's first corner, straight on). */
+/** How far a point lies from a line carried straight back past its first corner, seen from above: without end where it lies ahead of that corner. */
+function offBack(line: readonly Vec3[], p: Vec3): number {
+  const a = line[0];
+  const b = line[1];
+  const span = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  const k = ((p[0] - a[0]) * (b[0] - a[0]) + (p[2] - a[2]) * (b[2] - a[2])) / span;
+  return k > 0 ? Infinity : Math.abs((p[0] - a[0]) * (b[2] - a[2]) - (p[2] - a[2]) * (b[0] - a[0])) / span;
+}
+
+/**
+ * How far short of its rest the nose of the arrival's animal is at a tick, by a sum of the test's own from the config's
+ * two numbers and the walk's timetable: `swimInM` at the tick it is afloat, its way of a tick further back for each
+ * tick before and nearer for each tick after, no further back than at the tick it comes up from, and 0 at its rest.
+ */
+function shortWanted(world: World, tick: number): number {
+  const a = arrivalOf(world);
+  const build = (creatureOf(world, ALLIGATOR) as unknown as { build: { swimInM: number; swimInMps: number } }).build;
+  const short = build.swimInM + (a.afloatTick - Math.max(tick, a.upFromTick)) * build.swimInMps * world.tickSeconds;
+  return short > 1e-9 ? short : 0;
+}
+
+/** The first tick at which the arrival's animal lies at its rest: the tick it is afloat, or the first after it at which it is no longer short of its rest. */
+function restTickOf(world: World): number {
+  let tick = arrivalOf(world).afloatTick;
+  while (shortWanted(world, tick) > 0) tick += 1;
+  return tick;
+}
+
+/** The glide keeps to the layout's lines: the nose is on one of them, or, as the animal of the arrival swims in to its rest, on the first of them carried straight back past its start; and no piece swings farther off it than the config's reach (the tail of an animal at the start of its line lies behind the line's first corner, straight on). */
 function lineFaults(run: Played, lines: Vec3[][] = layoutLines().all): string[] {
   const n = alligatorNumbers(run.world);
   const out: string[] = [];
   for (const t of run.ticks) {
     t.slot.animals.forEach((animal, i) => {
       const nose = noseOf(animal, n);
-      const off = Math.min(...lines.map((l) => offLine(l, nose)));
+      const off = Math.min(...lines.map((l) => offLine(l, nose)), t.slot.arrives === true ? offBack(lines[0], nose) : Infinity);
       if (off > 1e-6) out.push(`tick ${t.tick}: the nose of animal ${i} is ${off.toFixed(3)} m off the lines of the layout`);
       piecesOf(animal, n).forEach((piece, k) => {
-        const far = Math.min(...lines.map((l) => offLine(l, piece.p)));
+        const far = Math.min(...lines.map((l) => offLine(l, piece.p)), t.slot.arrives === true ? offBack(lines[0], piece.p) : Infinity);
         if (far > n.waveReachM + n.size[2]) out.push(`tick ${t.tick}: piece ${k + 1} of animal ${i} is ${far.toFixed(3)} m off the lines of the layout`);
       });
     });
@@ -168,9 +196,9 @@ function clockFaults(run: Played, before: AlligatorSlot): string[] {
         // It leaves one line for another only wholly under, where it is not drawn (the arrival: from the end of its crossing to its rest).
         if (a.line !== was.animals[i].line) { if (shows(a, n)) out.push(`tick ${t.tick}: animal ${i} leaves line ${was.animals[i].line} for line ${a.line} and shows`); return; }
         const step = a.alongM - was.animals[i].alongM;
-        // The animal of the arrival goes by the walk's timetable: no further in a tick than the timetable has its nose go on its line.
+        // The animal of the arrival goes by the walk's timetable: no further in a tick than the timetable has its nose go on its line; and, from the tick it comes up, no further than its swim in takes it.
         const [timedWas, timedNow] = t.slot.arrives === true ? [arrivalAt(run.world, t.tick - 1), arrivalAt(run.world, t.tick)] : [undefined, undefined];
-        const fastest = two !== undefined ? (n.lines[a.line].lengthM * boatWentM) / (two.underBoatM - two.startBoatM) : timedNow === undefined ? n.glideTickM : timedNow.where === 'line' && timedWas.where === 'line' ? timedNow.alongM - timedWas.alongM : 0;
+        const fastest = two !== undefined ? (n.lines[a.line].lengthM * boatWentM) / (two.underBoatM - two.startBoatM) : timedNow === undefined ? n.glideTickM : timedNow.where === 'line' && timedWas.where === 'line' ? timedNow.alongM - timedWas.alongM : timedNow.where === 'rest' ? n.swimInTickM : 0;
         if (step < 0 || step > fastest + 1e-9) out.push(`tick ${t.tick}: animal ${i} moves ${step.toFixed(4)} m in a tick`);
         if (a.alongM > n.lines[a.line].lengthM + 1e-9) out.push(`tick ${t.tick}: animal ${i} is past the end of its line`);
       });
@@ -182,9 +210,11 @@ function clockFaults(run: Played, before: AlligatorSlot): string[] {
 
 /**
  * The arrival (kit/addenda/009, rule 6) as the walk's timetable has it (src/walk/arrival.ts), tick by tick: the nose
- * on the line of the crossing where the timetable has it, then the middle of the body at its rest; as deep as the
- * timetable's share of its own depth under; drawn where the timetable says drawn and nowhere else; the timetable's
- * mark on the slot until it lies afloat, and not after.
+ * on the line of the crossing where the timetable has it; then on the way in, carried straight back, as far short of
+ * its rest as its swim in has it (`shortWanted`; the lead's ruling n2500, Dec 4, 2026), and the middle of the body at
+ * the layout's rest once it is no longer short; as deep as the timetable's share of its own depth under; drawn where
+ * the timetable says drawn and nowhere else; the timetable's mark on the slot until it lies afloat at its rest, and
+ * not after.
  */
 function arrivalFaults(run: Played): string[] {
   const n = alligatorNumbers(run.world);
@@ -199,10 +229,12 @@ function arrivalFaults(run: Played): string[] {
     if (at.where === 'line') {
       if (animal.line !== n.crossLine || distFlat(noseOf(animal, n), at.p) > 1e-6) out.push(`tick ${t.tick}: its nose is ${distFlat(noseOf(animal, n), at.p).toFixed(3)} m from where the timetable has it on the line of the crossing (line ${animal.line})`);
     } else {
-      const middle = onLine(n.lines[animal.line], animal.alongM - n.size[2] / 2).p;
-      if (animal.line !== 0 || distFlat(middle, at.p) > 1e-6) out.push(`tick ${t.tick}: its middle is ${distFlat(middle, at.p).toFixed(3)} m from its rest (line ${animal.line})`);
+      const short = shortWanted(run.world, t.tick);
+      const middle = onLine(n.lines[animal.line], animal.alongM + short - n.size[2] / 2).p;
+      if (animal.line !== 0 || distFlat(middle, at.p) > 1e-6) out.push(`tick ${t.tick}: its middle is ${distFlat(middle, at.p).toFixed(3)} m from where its swim in has it, ${short.toFixed(3)} m short of its rest (line ${animal.line})`);
+      if (short === 0 && animal.alongM !== n.restM) out.push(`tick ${t.tick}: it is not at its rest to the last place, and its swim in has ended`);
     }
-    if ((t.slot.arrives === true) !== t.tick < a.afloatTick) out.push(`tick ${t.tick}: the timetable's mark is ${t.slot.arrives === true ? 'on' : 'off'} the slot`);
+    if ((t.slot.arrives === true) !== t.tick < restTickOf(run.world)) out.push(`tick ${t.tick}: the timetable's mark is ${t.slot.arrives === true ? 'on' : 'off'} the slot`);
   }
   return out;
 }
@@ -234,7 +266,8 @@ function scatterFaults(run: Played): string[] {
       const k = n.escapeLines.indexOf(animal.line);
       if (k < 0) { out.push(`tick ${t.tick}: animal ${i} is on line ${animal.line}, none of the two of the escape`); return; }
       const at = table[k];
-      const deepM = at.under01 * n.underDepthM;
+      // At its rest each floats higher by the config's own number (creatures.alligator.build.escapeRestUpM), and from there under by the timetable's share.
+      const deepM = at.under01 >= 1 ? n.underDepthM : at.under01 * (n.underDepthM + n.escapeRestUpM) - n.escapeRestUpM;
       if (shows(animal, n) !== at.drawn) out.push(`tick ${t.tick}: animal ${i} ${shows(animal, n) ? 'shows' : 'does not show'}, and the timetable has it ${at.drawn ? 'drawn' : 'not drawn'}`);
       if (Math.abs(animal.deepM - deepM) > 1e-9) out.push(`tick ${t.tick}: animal ${i} lies ${animal.deepM.toFixed(4)} m deep, and the timetable has it ${deepM.toFixed(4)} m deep`);
       if (distFlat(noseOf(animal, n), at.p) > 1e-6) out.push(`tick ${t.tick}: the nose of animal ${i} is ${distFlat(noseOf(animal, n), at.p).toFixed(3)} m from where the timetable has it on its line`);
@@ -283,7 +316,7 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(() => beatOf(world, ALLIGATOR, `${ALLIGATOR_DOES.pass} not`)).toThrow(/has 0 lines in its `does`/);
   });
 
-  it('its wake crosses the water at the landing: in a walk that begins with the arrival it crosses behind the boat, goes under, is not drawn, and comes up at its rest, tick by tick as the walk\'s timetable has it; and there it stays with the table', () => {
+  it('its wake crosses the water at the landing: in a walk that begins with the arrival it crosses behind the boat, goes under, is not drawn, comes up behind its rest and swims in to it, tick by tick as the walk\'s timetable and its swim in have it; and there it stays with the table', () => {
     const world = worldWith({});
     const n = alligatorNumbers(world);
     const a = arrivalOf(world);
@@ -291,7 +324,8 @@ describe('the alligator: every line of its `does` is played, each started by the
     const from = stateAt(world, preset);
     expect(from.walker.table.at).toBe(n.states.wake);
     expect(arrivalBegins(world, { preset, table: from.walker.table })).toBe(true);
-    expect(MAX_TICKS).toBeGreaterThan(a.afloatTick);
+    const restTick = restTickOf(world);
+    expect(MAX_TICKS).toBeGreaterThan(restTick);
     const run = play(world, from, MAX_TICKS);
     const first = startSlot(world, from);
     const wake = BEATS.indexOf('wake');
@@ -306,12 +340,40 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(shown(a.underTick - 1)).toBe(true);
     for (let tick = a.underTick; tick <= a.upFromTick; tick += 1) expect(drawing.draw(run.ticks[tick - 1].slot, tick, world)).toEqual([]);
     expect(shown(a.upFromTick + 1)).toBe(true);
-    // It comes up straight, where it lies: from the tick it is under to the tick it is afloat it is at its rest.
-    for (let tick = a.underTick; tick <= a.afloatTick; tick += 1) expect(run.ticks[tick - 1].slot.animals[0]).toMatchObject({ line: 0, alongM: n.restM });
-    // Afloat at its rest at the timetable's tick, its middle at the `centre` of its solid in the layout; and there it stays for as long as the table stays.
-    const rest: AlligatorSlot = { beat: wake, animals: [{ line: 0, alongM: n.restM, deepM: 0 }] };
+    // It comes up behind its rest (the lead's ruling n2500, Dec 4, 2026): from the tick it is under to the tick it comes up from it lies still, on the way in carried back, where it comes up.
+    const build = (creatureOf(world, ALLIGATOR) as unknown as { build: { swimInM: number; swimInMps: number } }).build;
+    const upShort = build.swimInM + (a.afloatTick - a.upFromTick) * build.swimInMps * world.tickSeconds;
+    expect(build.swimInM).toBeGreaterThan(0);
+    for (let tick = a.underTick; tick <= a.upFromTick; tick += 1) {
+      const animal = run.ticks[tick - 1].slot.animals[0];
+      expect(animal.line).toBe(0);
+      expect(animal.alongM).toBeCloseTo(n.restM - upShort, 9);
+      expect(animal.wentM).toBeUndefined();
+    }
+    // From there it swims in, heading as its line heads at its rest, at the config's speed, a tick's way in every tick, until it is at its rest.
+    for (let tick = a.upFromTick + 1; tick <= restTick; tick += 1) {
+      const animal = run.ticks[tick - 1].slot.animals[0];
+      const was = run.ticks[tick - 2].slot.animals[0];
+      expect(animal.line).toBe(0);
+      expect(animal.alongM).toBeGreaterThan(was.alongM);
+      expect(animal.alongM - was.alongM).toBeLessThanOrEqual(n.swimInTickM + 1e-9);
+      expect(animal.wentM).toBeCloseTo(animal.alongM - was.alongM, 12);
+      expect(onLine(n.lines[0], animal.alongM).yawDeg).toBe(onLine(n.lines[0], n.restM).yawDeg);
+    }
+    expect(n.swimInTickM).toBeCloseTo(build.swimInMps * world.tickSeconds, 12);
+    // At the timetable's tick it is afloat, the tick of the landing's judged view, its nose is the config's metres short of its rest, and it still swims.
+    const judged = run.ticks[a.afloatTick - 1].slot;
     expect(run.ticks[a.afloatTick - 2].slot.animals[0].deepM).toBeGreaterThan(0);
-    expect(run.ticks[a.afloatTick - 1].slot).toEqual(rest);
+    expect(judged.animals[0].deepM).toBe(0);
+    expect(judged.animals[0].alongM).toBeCloseTo(n.restM - build.swimInM, 9);
+    expect(judged.animals[0].wentM).toBeGreaterThan(0);
+    expect(judged.arrives).toBe(true);
+    // Afloat at its rest when its swim in ends, its middle at the `centre` of its solid in the layout; and there it stays, still, for as long as the table stays.
+    const rest: AlligatorSlot = { beat: wake, animals: [{ line: 0, alongM: n.restM, deepM: 0 }] };
+    expect(restTick).toBeGreaterThan(a.afloatTick);
+    expect(run.ticks[restTick - 2].slot.animals[0].alongM).toBeLessThan(n.restM);
+    expect(run.ticks[restTick - 1].slot).toEqual({ ...rest, animals: [{ ...rest.animals[0], wentM: run.ticks[restTick - 1].slot.animals[0].wentM }] });
+    expect(run.ticks[restTick].slot).toEqual(rest);
     expect(run.ticks.at(-1)!.slot).toEqual(rest);
     expect(distFlat(onLine(n.lines[0], n.restM - n.size[2] / 2).p, layoutLines().centre)).toBeCloseTo(0, 9);
     expect(clockFaults(run, first)).toEqual([]);
@@ -332,12 +394,18 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(arrivalFaults(afloat).join('\n')).toMatch(new RegExp(`tick ${a.underTick}: it shows, and the timetable has it not drawn`));
     const late = { world, ticks: run.ticks.map((t, i) => (t.tick > a.upFromTick && t.tick <= a.afloatTick ? { ...t, slot: run.ticks[i - 1].slot } : t)) };
     expect(arrivalFaults(late).join('\n')).toMatch(/it does not show, and the timetable has it drawn/);
-    const marked = { world, ticks: run.ticks.map((t) => (t.tick === a.afloatTick ? { ...t, slot: { ...t.slot, arrives: true as const } } : t)) };
-    expect(arrivalFaults(marked).join('\n')).toMatch(new RegExp(`tick ${a.afloatTick}: the timetable's mark is on the slot`));
+    const marked = { world, ticks: run.ticks.map((t) => (t.tick === restTick ? { ...t, slot: { ...t.slot, arrives: true as const } } : t)) };
+    expect(arrivalFaults(marked).join('\n')).toMatch(new RegExp(`tick ${restTick}: the timetable's mark is on the slot`));
+    // Broken: the way of the days before, straight up at its rest, where it lay still at the judged view's tick; and a swim in at twice its speed.
+    const straight = { world, ticks: run.ticks.map((t) => (t.tick >= a.underTick ? { ...t, slot: { ...t.slot, animals: [{ line: 0, alongM: n.restM, deepM: t.slot.animals[0].deepM }] } } : t)) };
+    expect(arrivalFaults(straight).join('\n')).toMatch(new RegExp(`tick ${a.afloatTick}: its middle is .* m from where its swim in has it`));
+    const hasty = { world, ticks: run.ticks.map((t) => (t.tick > a.upFromTick && t.tick < restTick ? { ...t, slot: { ...t.slot, animals: [{ ...t.slot.animals[0], alongM: Math.min(n.restM, n.restM - upShort + 2 * (t.tick - a.upFromTick) * n.swimInTickM) }] } } : t)) };
+    expect(clockFaults(hasty, first).join('\n')).toMatch(/moves .* m in a tick/);
+    expect(arrivalFaults(hasty).join('\n')).toMatch(/m from where its swim in has it/);
     // Broken: a run in which the animal goes on by itself, the table standing; one in which it leaves its line; one in which it leaves one line for another and shows.
-    const onward = { world, ticks: run.ticks.map((t) => (t.tick <= a.afloatTick ? t : { ...t, slot: { beat: t.tick === a.afloatTick + 1 ? t.slot.beat + 1 : t.slot.beat, animals: t.slot.animals } })) };
+    const onward = { world, ticks: run.ticks.map((t) => (t.tick <= restTick ? t : { ...t, slot: { beat: t.tick === restTick + 1 ? t.slot.beat + 1 : t.slot.beat, animals: t.slot.animals } })) };
     expect(clockFaults(onward, first).join('\n')).toMatch(/begins and the table has not moved/);
-    const leap = { world, ticks: run.ticks.map((t) => (t.tick <= a.afloatTick ? t : { ...t, slot: { ...t.slot, animals: [{ ...t.slot.animals[0], alongM: n.lines[0].lengthM + n.size[2] }] } })) };
+    const leap = { world, ticks: run.ticks.map((t) => (t.tick <= restTick ? t : { ...t, slot: { ...t.slot, animals: [{ ...t.slot.animals[0], alongM: n.lines[0].lengthM + n.size[2] }] } })) };
     expect(clockFaults(leap, first).join('\n')).toMatch(/moves .* m in a tick/);
     const jump = { world, ticks: run.ticks.map((t) => (t.tick === a.underTick ? { ...t, slot: { ...t.slot, animals: [{ ...t.slot.animals[0], deepM: 0 }] } } : t)) };
     expect(clockFaults(jump, first).join('\n')).toMatch(/leaves line 3 for line 0 and shows/);
@@ -586,7 +654,8 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(begun.at).toBe(n.states.scatter);
     expect(begun.slot.beat).toBe(BEATS.indexOf('scatter'));
     // As the beat begins the two lie at the starts of their lines, afloat as the one at the landing lies at its rest, and stay there: no cue falls yet.
-    expect(begun.slot.animals).toEqual(n.scatterLines.map((line) => ({ line, alongM: 0, deepM: 0 })));
+    expect(n.escapeRestUpM).toBeGreaterThan(0);
+    expect(begun.slot.animals).toEqual(n.scatterLines.map((line) => ({ line, alongM: 0, deepM: -n.escapeRestUpM })));
     expect(new Set(n.scatterLines).size).toBe(2);
     expect(cuesFrom(begun, ALLIGATOR)).toEqual([]);
     // The lines of the timetable are the animal's own two, in the layout's order.
@@ -597,7 +666,7 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(off.tick).toBeGreaterThan(begun.tick);
     expect(cuesFrom(off, ALLIGATOR)).toEqual(beat.cues);
     expect(run.ticks.filter((t) => cuesFrom(t, ALLIGATOR).length > 0).map((t) => t.tick)).toEqual([off.tick]);
-    expect(run.ticks[off.tick - 2].slot.animals.every((a) => a.alongM === 0 && a.deepM === 0)).toBe(true);
+    expect(run.ticks[off.tick - 2].slot.animals.every((a) => a.alongM === 0 && a.deepM === -n.escapeRestUpM)).toBe(true);
     expect(off.slot.animals.every((a) => a.alongM > 0)).toBe(true);
     expect(scatterFaults(run)).toEqual([]);
     // Each is under before the wave's front stands at the end of its line (rule 9), by the timetable's own metres and by the run.
@@ -613,7 +682,7 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(drawing.draw(last.slot, last.tick, world)).toEqual([]);
     // In a world with no part that keeps the boat's metres no boat has gone a metre: the two stay at their rests, and the cues stay owed.
     const boatless = play(worldWith({ [FIRST_ACT]: input(scratch, into.id) }), stateAt(scratch, unitOfArea(scratch, beat.area), into.from), MAX_TICKS / 4);
-    expect(boatless.ticks.at(-1)!.slot).toEqual({ beat: BEATS.indexOf('scatter'), animals: n.scatterLines.map((line) => ({ line, alongM: 0, deepM: 0 })), owes: true });
+    expect(boatless.ticks.at(-1)!.slot).toEqual({ beat: BEATS.indexOf('scatter'), animals: n.scatterLines.map((line) => ({ line, alongM: 0, deepM: -n.escapeRestUpM })), owes: true });
     expect(boatless.ticks.flatMap((t) => cuesFrom(t, ALLIGATOR))).toEqual([]);
     // Broken: the scatter of the days before (both make off as the beat begins, at the old way's speed, and the cues fall there).
     const before = (t: ATick): ATick => (t.tick < begun.tick ? t : { ...t, events: t.tick === begun.tick ? off.events : t.tick === off.tick ? [] : t.events, slot: { beat: t.slot.beat, animals: n.scatterLines.map((line) => { const alongM = Math.min(n.lines[line].lengthM, OLD_WAY_SCATTER_MPS * world.tickSeconds * (t.tick - begun.tick + 1)); return { line, alongM, deepM: alongM < n.lines[line].lengthM ? n.eyesDepthM : n.underDepthM }; }) } });
@@ -626,7 +695,7 @@ describe('the alligator: every line of its `does` is played, each started by the
     expect(late).toMatch(/from where the timetable has it on its line/);
     const afloat = scatterFaults({ world, ticks: run.ticks.map((t) => (t.boatWasM < s.underBoatM ? t : { ...t, slot: { ...t.slot, animals: t.slot.animals.map((a) => ({ ...a, deepM: 0 })) } })) }).join('\n');
     const lower = scatterFaults({ world, ticks: run.ticks.map((t) => (t.boatWasM > s.startBoatM ? t : { ...t, slot: { ...t.slot, animals: t.slot.animals.map((a) => ({ ...a, deepM: n.eyesDepthM })) } })) }).join('\n');
-    expect(lower).toMatch(new RegExp(`tick ${begun.tick}: animal 0 lies ${n.eyesDepthM.toFixed(4)} m deep, and the timetable has it 0.0000 m deep`));
+    expect(lower).toMatch(new RegExp(`tick ${begun.tick}: animal 0 lies ${n.eyesDepthM.toFixed(4)} m deep, and the timetable has it ${(-n.escapeRestUpM).toFixed(4)} m deep`));
     expect(afloat).toMatch(/shows, and the timetable has it not drawn/);
     expect(afloat).toMatch(/shows, and the wave's front stands at the end of its line/);
     const twice = scatterFaults({ world, ticks: run.ticks.map((t) => (t.tick === off.tick + 1 ? { ...t, events: off.events } : t)) });

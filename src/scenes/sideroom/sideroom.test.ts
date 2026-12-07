@@ -7,10 +7,11 @@ import { describe, expect, it } from 'vitest';
 import type { DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
-import { areaOf, groundOf, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
+import { areaOf, groundOf, partRows, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
 import { takeReaches, takesOf } from '../logrun/takes.ts';
-import { drawing } from './draw.ts';
+import { drawing as page } from './draw.ts';
+import { greyOf, handedIn } from './made.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
@@ -18,6 +19,11 @@ const sources = readWalkSources(ROOT);
 const world = makeWorld(sources, [system]);
 const seed = sources.config.seed;
 const area = areaOf(sources, UNIT);
+/**
+ * The room's drawing as the checks that every folder shares read it: each made shape swapped for the grey stand-in
+ * of its thing, moved as the made shape is moved (./made.ts). `made.test.ts` holds the made shapes themselves.
+ */
+const drawing: typeof page = { ...page, draw: (part, tick, w) => greyOf(sources, page.draw(part, tick, w)) };
 
 describe('the side room, drawn', () => {
   it('draws every thing of the layout at its size and place', () => {
@@ -39,8 +45,14 @@ describe('the side room, drawn', () => {
   it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8'));
     const list = drawing.draw(undefined, 0, world);
-    expect(partsFaults(sources, UNIT, file, list)).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list)).not.toEqual([]);
+    // A row of a thing that the page draws as its made file names that file beside the drawing (`made.test.ts`
+    // holds those rows); the list of the layout is held with each such row read as the row it began as.
+    const asked = partRows(sources, UNIT);
+    const began = { ...file, parts: file.parts.map((row: { id: string }) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((r) => r.id === row.id) ?? row : row)) };
+    expect(partsFaults(sources, UNIT, began, list)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.slice(1) }, list)).not.toEqual([]);
+    // The broken copy: the file as it lies is no list of plain stand-ins once a row names a made file.
+    expect(handedIn.length === 0 || partsFaults(sources, UNIT, file, list).length > 0).toBe(true);
   });
 });
 

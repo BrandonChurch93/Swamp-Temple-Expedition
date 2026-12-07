@@ -13,7 +13,7 @@ import { buildOf } from '../area.ts';
 import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { areaOf, partId, thingsOf, withSink } from './blockout.ts';
 import { grey, stone } from './draw.ts';
-import { bake, handedIn, handedInBy, stoneFaults, stoneOf, withStone, type StoneBuild } from './stone.ts';
+import { bake, dressingParts, handedIn, handedInBy, stoneFaults, stoneOf, withStone, type StoneBuild } from './stone.ts';
 import { logsOf, mechanism, system, UNIT } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
@@ -33,7 +33,7 @@ const builtState = Object.keys(config.tools.parts.madeBy).find((state) => config
 interface Row { id: string; name: string; state: string; madeOf: { by: string; files: string[]; script?: { branch?: string; commit?: string; path?: string } } }
 const rows = json<{ unit: string; parts: Row[] }>(partsFile);
 /** The rows of the table that are stone: the whole of their part. A row with a piece is a log's. */
-const stoneRows = table.parts.filter((row) => row.piece === undefined);
+const stoneRows = table.parts.filter((row) => row.piece === undefined && !dressingParts.includes(row.part));
 /** Every made file that the parts file hands in, the logs' with the stone. */
 const everyHandedIn = handedInBy(rows);
 

@@ -4,7 +4,7 @@
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Pose, System, TickContext, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
-import { headingOf, quatOfYaw, turned } from '../walk/geometry.ts';
+import { headingOf, inside, quatOfYaw, turned } from '../walk/geometry.ts';
 import { readWalkSources } from '../walk/sources-node.ts';
 import { makeState, makeWorld, stepState, stillInputs } from '../walk/state.ts';
 import { wayFloor } from '../walk/testworld.ts';
@@ -28,9 +28,42 @@ export function withLetterHeight(heightM: number): WalkSources {
   return { ...sources, config: { ...sources.config, engine: { ...config.engine, wordsLetterHeightM: heightM } } as unknown as WalkSources['config'] };
 }
 
+/**
+ * Where the first point of an area's path stands on a solid of the layout that comes in along a line (`line_in`:
+ * the flat boat of the landing), the far end of that solid as it lies, on the line through the path's point along
+ * the solid's own line: the end away from the path's next point, at the path point's height. So the tests' floor
+ * lies under the whole of the deck behind the path's first point, and the walker has a floor wherever on that
+ * line the walk stands him at the start: on the path's point, or further back, abreast of the landing's camera
+ * (the lead's note n2630 of Dec 4, 2026, 8:10 PM MT; all read from world/layout.json, no place of the walk copied).
+ * Empty where the path's first point stands on no such solid.
+ */
+function deckEnd(area: WalkSources['layout']['areas'][number]): Vec3[] {
+  const first = area.path[0]?.p;
+  if (!first) return [];
+  for (const s of area.solids) {
+    const line = s.line_in;
+    if (!s.moves || !line || line.length < 2 || !s.size) continue;
+    if (!inside({ kind: 'box', centre: [s.centre[0], s.centre[1], s.centre[2]], size: [s.size[0], s.size[1], s.size[2]], turnYDeg: s.turn_y_deg ?? 0 }, first[0], first[2])) continue;
+    const [start, end] = [line[0], line[line.length - 1]];
+    const length = Math.hypot(end[0] - start[0], end[2] - start[2]);
+    if (!(length > 0)) continue;
+    const [dx, dz] = [(end[0] - start[0]) / length, (end[2] - start[2]) / length];
+    // How far along its own line the solid reaches to each side of its middle: its box seen along that line.
+    const [ax, az] = turned(1, 0, s.turn_y_deg ?? 0);
+    const [bx, bz] = turned(0, 1, s.turn_y_deg ?? 0);
+    const half = (Math.abs(ax * dx + az * dz) * s.size[0] + Math.abs(bx * dx + bz * dz) * s.size[2]) / 2;
+    const middle = (s.centre[0] - first[0]) * dx + (s.centre[2] - first[2]) * dz;
+    const next = area.path[1]?.p ?? first;
+    const ahead = (next[0] - first[0]) * dx + (next[2] - first[2]) * dz;
+    const far = ahead >= 0 ? middle - half : middle + half;
+    return [[first[0] + dx * far, first[1], first[2] + dz * far]];
+  }
+  return [];
+}
+
 /** A world of the hands: the floor along the whole path of the layout, the stand-in of the scenes first, then the hands. */
 export function handsWorld(told: Told, hands: readonly System[] = systems, from: WalkSources = sources): World {
-  const points = from.layout.areas.flatMap((a) => a.path.map((x): Vec3 => [x.p[0], x.p[1], x.p[2]]));
+  const points = from.layout.areas.flatMap((a) => [...deckEnd(a), ...a.path.map((x): Vec3 => [x.p[0], x.p[1], x.p[2]])]);
   const scenes: System<{ said: number }> = {
     name: 'test scenes',
     ground: (src) => ({ floors: wayFloor(points, src.config.walk.bodyWidthM * 6, src.config.walk.build.stepRiseM), solids: [], waters: [], places: [] }),

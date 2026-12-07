@@ -59,8 +59,8 @@
    "materials": [
     "canopy-leaf"
    ],
-   "triangles": 37829,
-   "bytes": 2700412
+   "triangles": 51238,
+   "bytes": 3104376
   },
   {
    "part": "boardwalk.fallen-branch-across-the-planks",
@@ -97,8 +97,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 260,
-   "bytes": 15780
+   "triangles": 348,
+   "bytes": 19224
   },
   {
    "part": "boardwalk.near-trunk-left-of-the-break",
@@ -106,8 +106,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 36976,
-   "bytes": 2333128
+   "triangles": 34736,
+   "bytes": 2181704
   },
   {
    "part": "boardwalk.near-trunk-right-of-the-break",
@@ -124,8 +124,8 @@
    "materials": [
     "reed"
    ],
-   "triangles": 6048,
-   "bytes": 424916
+   "triangles": 17332,
+   "bytes": 1214804
   },
   {
    "part": "boardwalk.snapped-posts-at-the-break",
@@ -144,8 +144,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 1892,
-   "bytes": 105540
+   "triangles": 2848,
+   "bytes": 150704
   },
   {
    "part": "boardwalk.trunk-boardwalk-left",
@@ -4091,7 +4091,7 @@
    ],
    "reliefM": 0.003,
    "bytes": {
-    "colour": 504403,
+    "colour": 464629,
     "normal": 570555,
     "height": 150128
    },
@@ -4329,6 +4329,11 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "broken-plank-wood": {
+    "colour": "log-cut-end.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png"
    }
   },
   "logrun-spiked-log-2.log.glb": {
@@ -4336,6 +4341,11 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "broken-plank-wood": {
+    "colour": "log-cut-end.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png"
    }
   },
   "logrun-spiked-log-3.log.glb": {
@@ -4343,6 +4353,11 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "broken-plank-wood": {
+    "colour": "log-cut-end.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png"
    }
   }
  }

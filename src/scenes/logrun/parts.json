@@ -15,7 +15,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -34,7 +34,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -53,7 +53,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -72,7 +72,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -91,7 +91,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -110,7 +110,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -129,7 +129,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -148,7 +148,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -168,7 +168,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "0f339b71",
+          "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }
@@ -188,7 +188,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "0f339b71",
+          "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }
@@ -208,8 +208,208 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "0f339b71",
+          "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
           "path": "pipeline/blender/logrun/logs.py"
+        }
+      }
+    },
+    {
+      "id": "logrun.roots-through-hole-in-the-roof",
+      "name": "Roots through: Hole in the roof",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/logrun-roots-through-hole-in-the-roof.glb",
+          "public/models/boardwalk/logrun.models.json",
+          "src/scenes/logrun/draw.ts",
+          "src/scenes/logrun/dressing.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
+      }
+    },
+    {
+      "id": "logrun.bracket-fungi-on-left-wall",
+      "name": "Bracket fungi on: Left wall",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/logrun-bracket-fungi-on-left-wall.glb",
+          "public/models/boardwalk/logrun.models.json",
+          "src/scenes/logrun/draw.ts",
+          "src/scenes/logrun/dressing.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
+      }
+    },
+    {
+      "id": "logrun.bracket-fungi-on-right-wall",
+      "name": "Bracket fungi on: Right wall",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/logrun-bracket-fungi-on-right-wall.glb",
+          "public/models/boardwalk/logrun.models.json",
+          "src/scenes/logrun/draw.ts",
+          "src/scenes/logrun/dressing.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
+      }
+    },
+    {
+      "id": "logrun.low-bracket-fungi-on-left-wall",
+      "name": "Low bracket fungi on: Left wall",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/logrun-low-bracket-fungi-on-left-wall.glb",
+          "public/models/boardwalk/logrun.models.json",
+          "src/scenes/logrun/draw.ts",
+          "src/scenes/logrun/dressing.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
+      }
+    },
+    {
+      "id": "logrun.low-bracket-fungi-on-right-wall",
+      "name": "Low bracket fungi on: Right wall",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/logrun-low-bracket-fungi-on-right-wall.glb",
+          "public/models/boardwalk/logrun.models.json",
+          "src/scenes/logrun/draw.ts",
+          "src/scenes/logrun/dressing.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
+      }
+    },
+    {
+      "id": "logrun.rootlets-under-roof-slabs-near",
+      "name": "Rootlets under: Roof slabs, near",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/logrun-rootlets-under-roof-slabs-near.glb",
+          "public/models/boardwalk/logrun.models.json",
+          "src/scenes/logrun/draw.ts",
+          "src/scenes/logrun/dressing.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
+      }
+    },
+    {
+      "id": "logrun.rootlets-under-roof-slabs-far",
+      "name": "Rootlets under: Roof slabs, far",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/logrun-rootlets-under-roof-slabs-far.glb",
+          "public/models/boardwalk/logrun.models.json",
+          "src/scenes/logrun/draw.ts",
+          "src/scenes/logrun/dressing.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
+      }
+    },
+    {
+      "id": "logrun.roots-climbing-left-wall",
+      "name": "Roots climbing: Left wall",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/logrun-roots-climbing-left-wall.glb",
+          "public/models/boardwalk/logrun.models.json",
+          "src/scenes/logrun/draw.ts",
+          "src/scenes/logrun/dressing.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
+      }
+    },
+    {
+      "id": "logrun.fallen-branch-on-the-floor-at-the-left",
+      "name": "Fallen branch on the floor at the left",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/logrun-fallen-branch-on-the-floor-at-the-left.glb",
+          "public/models/boardwalk/logrun.models.json",
+          "src/scenes/logrun/draw.ts",
+          "src/scenes/logrun/dressing.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
+      }
+    },
+    {
+      "id": "logrun.broken-wood-on-floor-slabs",
+      "name": "Broken wood on: Floor slabs",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/boardwalk/logrun-broken-wood-on-floor-slabs.glb",
+          "public/models/boardwalk/logrun.models.json",
+          "src/scenes/logrun/draw.ts",
+          "src/scenes/logrun/dressing.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "path": "pipeline/blender/logrun/stone.py"
         }
       }
     }

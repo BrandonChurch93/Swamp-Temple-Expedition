@@ -8,11 +8,13 @@
 // metres and by no clock. Outside, where the temple has gone down, the swamp stands over its rooms at the height
 // it holds. The blocks of the hall are drawn only in the escape: in the hole of the roof until their fall is set off, then falling to the floor in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
 // The block of the hall and the flat boat are drawn as their made files (./made.ts), a first built pass; the wave and the waters are grey stand-ins.
+// The torrents through the side walls of the hall (the layout's `changes` for the hall of roots) are dressing, a made file and no thing of the layout:
+// in the scene from the escape's first state on, where they stand in the layout's frame, and lower with the temple once it goes down.
 import type { DrawList, FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, standIn, thingsOf } from '../logrun/blockout.ts';
 import { goesDown, lowered, swampOver } from './sinking.ts';
-import { madeOf } from './made.ts';
+import { bake, dressingOf, madeOf } from './made.ts';
 import { begun, boatBy, boatLeftLanding, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
 /** The rising water where it stands at a slot: one sheet at its surface, over what the walk is handed as water. None where none stands. */
@@ -58,10 +60,17 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     // layout, so it is moved by what the escape has moved its stand-in from that place (into the roof's hole,
     // along its fall, down with the room). A thing the table holds no file for stays a grey stand-in.
     const places = new Map(thingsOf(world.sources, UNIT).map((thing) => [thing.part, thing.solid.centre]));
-    return greyDrawing(part, world).map((thing) => {
+    const things = greyDrawing(part, world).map((thing) => {
       if (thing.is !== 'standin') return thing;
       const [at, p] = [places.get(thing.part), thing.pose.p];
       return (at && madeOf(world.sources, thing.part, [p[0] - at[0], p[1] - at[1], p[2] - at[2]])) || thing;
     });
+    // The dressing (the torrents) has no stand-in: it is in the scene only in the escape, and goes down with its room as the blocks do.
+    const slot = part ?? mechanism.rest(world);
+    if (!begun(slot, world)) return things;
+    const down = goesDown(world);
+    const downM = slot.sink?.downM ?? 0;
+    return [...things, ...dressingOf(world.sources, downM).filter((m) => bake.dressing.some((d) => d.part === m.part && down(d.min.map((v, i) => (v + d.max[i]) / 2)))),
+      ...dressingOf(world.sources, 0).filter((m) => bake.dressing.some((d) => d.part === m.part && !down(d.min.map((v, i) => (v + d.max[i]) / 2))))];
   },
 };

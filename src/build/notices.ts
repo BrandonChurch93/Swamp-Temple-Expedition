@@ -8,8 +8,11 @@
 // (addendum 005, rule 12). The bundler writes such a file into the site as an emitted file, and names the
 // file it was made from. Those are placed with their packages the same way, so a decoder gets its entry and
 // its text, and a file that cannot be placed, or whose package has no licence file, stops the build too.
+// A package can carry another's code inside it, in a file that begins with that other's own notice (the
+// decoder of compressed models that three carries is such a file). The bundler drops those first lines, so
+// they are read from the file as installed and written under the package's entry, word for word.
 // This file runs at build time only (vite.config.ts); the page never loads it.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 export const NOTICES_FILE = 'THIRD-PARTY-NOTICES.txt';
@@ -60,6 +63,47 @@ export interface ShippedPackage {
   copyright: string | null;
   /** True when a font file of it ships, in a script or as a file of its own: its notice must hold a copyright line. */
   font: boolean;
+  /**
+   * The modules of it in the built scripts that begin with a notice of their own (a copyright line in the
+   * comment the file opens with): the module's path in the package and that comment's lines, word for word.
+   */
+  carried: { module: string; lines: string[] }[];
+}
+
+/** How much of a module's start is read for the comment it opens with. */
+const HEAD_BYTES = 4096;
+const COPYRIGHT_IN_A_LINE = /(copyright\b|\(c\)|©)/i;
+
+/**
+ * The comment a file opens with, line by line and without its marks, when it holds a copyright line; else
+ * null. Only what stands before the first line of code is read: `//` lines, or one block from the first line.
+ */
+export function ownNoticeOf(file: string): string[] | null {
+  if (!existsSync(file) || !statSync(file).isFile()) return null;
+  const buffer = Buffer.alloc(HEAD_BYTES);
+  const handle = openSync(file, 'r');
+  let got = 0;
+  try {
+    got = readSync(handle, buffer, 0, HEAD_BYTES, 0);
+  } finally {
+    closeSync(handle);
+  }
+  const head = buffer.subarray(0, got).toString('utf8').replace(/^\uFEFF/, '');
+  const lines: string[] = [];
+  if (head.startsWith('//')) {
+    for (const line of head.split(/\r?\n/)) {
+      if (!line.startsWith('//')) break;
+      lines.push(line.replace(/^\/\/+\s?/, '').trimEnd());
+    }
+  } else if (head.startsWith('/*')) {
+    const end = head.indexOf('*/');
+    if (end < 0) return null;
+    for (const line of head.slice(2, end).split(/\r?\n/)) lines.push(line.replace(/^\s*\*+\s?/, '').trimEnd());
+  }
+  const kept = lines.filter((line, i) => line !== '' || (i > 0 && i < lines.length - 1));
+  while (kept.length > 0 && kept[0] === '') kept.shift();
+  while (kept.length > 0 && kept[kept.length - 1] === '') kept.pop();
+  return kept.some((line) => COPYRIGHT_IN_A_LINE.test(line)) ? kept : null;
 }
 
 const LICENCE_NAME = /^(licen[sc]e|copying|unlicen[sc]e)([.\-_].*)?$/i;
@@ -107,7 +151,7 @@ function readPackage(dir: string, why: string): ShippedPackage {
       break;
     }
   }
-  return { installedAs, name: pkg.name ?? installedAs, version: pkg.version ?? 'unknown', licence, dir, modules: 0, bytes: 0, shipsAsFiles: [], files, copyright, font: false };
+  return { installedAs, name: pkg.name ?? installedAs, version: pkg.version ?? 'unknown', licence, dir, modules: 0, bytes: 0, shipsAsFiles: [], files, copyright, font: false, carried: [] };
 }
 
 /**
@@ -154,6 +198,12 @@ export function shippedPackages(modules: BundledModule[], options: NoticeOptions
     entry.modules += 1;
     entry.bytes += m.renderedLength;
     if (!m.id.startsWith('\0') && FONT_FILE.test(m.id.replace(/[?#].*$/, ''))) entry.font = true;
+    if (!m.id.startsWith('\0')) {
+      const file = m.id.replace(/[?#].*$/, '');
+      const module = relative(dir, resolve(file)).split(sep).join('/');
+      const lines = ownNoticeOf(file);
+      if (lines !== null && !entry.carried.some((c) => c.module === module)) entry.carried.push({ module, lines });
+    }
   }
   for (const f of files) {
     if (f.from.length === 0) {
@@ -191,6 +241,7 @@ export function shippedPackages(modules: BundledModule[], options: NoticeOptions
     }
   }
   for (const entry of found.values()) entry.shipsAsFiles.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  for (const entry of found.values()) entry.carried.sort((a, b) => (a.module < b.module ? -1 : a.module > b.module ? 1 : 0));
   return [...found.values()].sort((a, b) => (a.installedAs < b.installedAs ? -1 : a.installedAs > b.installedAs ? 1 : a.dir < b.dir ? -1 : 1));
 }
 
@@ -205,6 +256,7 @@ export function noticesText(packages: ShippedPackage[]): string {
   out.push('built, from the list of modules in the built scripts: each package\'s name, version and licence');
   out.push('field as installed, and the whole text of its licence file as installed. A package of which a');
   out.push('file ships as a file of its own (a decoder, a font) is listed the same way, with that file.');
+  out.push('A module that begins with a notice of its own is named under its package, with that notice\'s lines.');
   out.push('');
   if (packages.length === 0) out.push('No package has code in the built scripts, and none ships as a file.');
   else {
@@ -221,6 +273,10 @@ export function noticesText(packages: ShippedPackage[]): string {
     out.push(`Copyright line: ${p.copyright ?? 'none in its licence file'}`);
     out.push(`In the built scripts: ${p.modules} ${p.modules === 1 ? 'module' : 'modules'}, ${p.bytes} bytes`);
     for (const f of p.shipsAsFiles) out.push(`Ships as a file: ${f.name}, ${f.bytes} bytes`);
+    for (const c of p.carried) {
+      out.push(`Begins with a notice of its own: ${c.module}`);
+      for (const line of c.lines) out.push(`  ${line}`);
+    }
     for (const f of p.files) {
       out.push(RULE);
       out.push(`${p.installedAs} ${p.version}: ${f.name}, as installed`);

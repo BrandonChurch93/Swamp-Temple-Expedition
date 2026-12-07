@@ -9,12 +9,14 @@ import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { faultsOf } from '../../src/core/draw.ts';
 import type { Vec3 } from '../../src/walk/contract.ts';
+import { arrivalOf } from '../../src/walk/arrival.ts';
 import { makeState, makeWorld, setBackPresets, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
 import { spiderDropTicks } from '../../src/walk/timing.ts';
 import { distFlat } from '../../src/creatures/math.ts';
 import { drawing as alligatorDrawing } from '../../src/creatures/alligator/draw.ts';
 import { ALLIGATOR, BEATS, alligatorNumbers, bedUnder, onLine, type AlligatorSlot, type Animal } from '../../src/creatures/alligator/rig.ts';
+import { shortOfRestM } from '../../src/creatures/alligator/system.ts';
 import { drawing as spiderDrawing } from '../../src/creatures/spider/draw.ts';
 import { SPIDER, spiderNumbers, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { systems } from '../../src/creatures/systems.ts';
@@ -140,6 +142,10 @@ describe('the creatures in the world of every folder', () => {
         if (bedUnder(world, on.p[0], on.p[2], on.p[1] + n.liftM - n.size[1] / 2) !== null) overBed += 1;
       }
     });
+    // And every place of its swim in to its rest at the arrival (the lead's ruling n2500, Dec 4, 2026): on the way in carried straight back, from where it comes up to its rest.
+    const backM = shortOfRestM(world, arrivalOf(world).upFromTick, n);
+    expect(backM).toBeGreaterThan(0);
+    for (let alongM = n.restM - backM; alongM < n.restM; alongM += half) for (const deepM of [0, n.eyesDepthM, n.underDepthM]) animals.push({ line: 0, alongM, deepM });
     expect(overBed).toBeGreaterThan(0);
     expect(bedFaults(world, animals, limitsOf())).toEqual([]);
     expect(n.underDepthM).toBeGreaterThan(n.eyesDepthM);
@@ -147,7 +153,7 @@ describe('the creatures in the world of every folder', () => {
     expect(bedFaults(world, animals.map((a) => ({ ...a, deepM: n.underDepthM + n.size[1] })), limitsOf()).join('\n')).toMatch(/the alligator is .* mm in the bed/);
   });
 
-  it('the alligator goes into no solid the scenes hand in, at any place of its three lines (addendum 008, rules 3 and 6)', () => {
+  it('the alligator goes into no solid the scenes hand in, at any place of its three lines (addendum 008, rules 3 and 6) or of its swim in to its rest', () => {
     const n = alligatorNumbers(world);
     // Every place its system can put it at: along each line by half a piece's length, on the water, eyes up, and as far under as it goes.
     const half = n.size[2] / n.widths01.length / 2;
@@ -156,8 +162,15 @@ describe('the creatures in the world of every folder', () => {
       for (let alongM = 0; alongM <= line.lengthM; alongM += half) for (const deepM of [0, n.eyesDepthM, n.underDepthM]) animals.push({ line: i, alongM, deepM });
       for (const deepM of [0, n.eyesDepthM, n.underDepthM]) animals.push({ line: i, alongM: line.lengthM, deepM });
     });
+    // And every place of its swim in to its rest at the arrival (the lead's ruling n2500, Dec 4, 2026): on the way in carried straight back, from where it comes up to its rest.
+    const backM = shortOfRestM(world, arrivalOf(world).upFromTick, n);
+    expect(backM).toBeGreaterThan(0);
+    for (let alongM = n.restM - backM; alongM < n.restM; alongM += half) for (const deepM of [0, n.eyesDepthM, n.underDepthM]) animals.push({ line: 0, alongM, deepM });
     expect(world.ground.solids.length).toBeGreaterThan(0);
     expect(solidFaults(world, animals, limitsOf())).toEqual([]);
+    // Broken: a world with one solid more, a pillar as wide as the animal where it comes up to swim in.
+    const up = { id: 'a pillar of this test', shape: { kind: 'box' as const, centre: onLine(n.lines[0], n.restM - backM).p, size: [n.size[0], n.size[2], n.size[0]] as Vec3, turnYDeg: 0 } };
+    expect(solidFaults({ ...world, ground: { ...world.ground, solids: [...world.ground.solids, up] } }, animals.filter((a) => a.line === 0 && a.alongM < 0), limitsOf()).join('\n')).toMatch(/the alligator is .* mm inside the solid "a pillar of this test"/);
     // Broken: a world with one solid more, a pillar as wide as the animal where each line ends.
     for (const [i, line] of n.lines.entries()) {
       const pillar = { id: 'a pillar of this test', shape: { kind: 'box' as const, centre: onLine(line, line.lengthM).p, size: [n.size[0], n.size[2], n.size[0]] as Vec3, turnYDeg: 0 } };

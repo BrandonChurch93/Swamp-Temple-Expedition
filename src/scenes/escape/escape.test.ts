@@ -17,7 +17,7 @@ import { systems } from '../systems.ts';
 import { areaOf, boundsOf, follow, partRows, routeAreas, slotAt, standIn, statesOf, thingsOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing as page, risingOf } from './draw.ts';
-import { handedIn } from './made.ts';
+import { bake, handedIn } from './made.ts';
 import { sinkingOf, swamp } from './sinking.ts';
 import { alongOf, begun, boarding, boatFloor, boatLeftLanding, boatOf, comeInto, eased, EASE_PEAK, eyesAhead, fallActs, fallCues, fallCuesBetween, lengthOf, mechanism, pointAlong, reachOf, released, rising, risesAt, roomAt, roomsOf, system, travelBy, travellers, waveAt, waveCues, waveCuesBetween, waveMoments, underWater, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
 import { BY_WALKER, KIND } from '../logrun/words.ts';
@@ -264,8 +264,11 @@ describe('the escape, drawn', () => {
     const builtFaults = (rows: typeof onDisk.parts): string[] => rows.flatMap((row) => {
       const made = handedIn.find((r) => r.part === row.id);
       if (!made) return builtStates.includes(row.state) || row.madeOf.script ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
+      // A made file that is laid and drawn while its row's word waits for the lead's look (the lead's note n2630 of Dec 4, 2026,
+      // 8:10 PM MT, point 1: a row's word never changes on a builder's word): the row reads a stand-in still and names no script.
+      if (!builtStates.includes(row.state)) return row.madeOf.by === partsConfig.scriptMade || row.madeOf.script ? [`${row.id}: its word waits for the lead's look and it names a script`] : [];
       const out: string[] = [];
-      if (!builtStates.includes(row.state) || row.madeOf.by !== partsConfig.scriptMade) out.push(`${row.id}: a made file is drawn for it and its row does not read built by script`);
+      if (row.madeOf.by !== partsConfig.scriptMade) out.push(`${row.id}: a made file is drawn for it and its row does not read built by script`);
       if (!row.madeOf.script?.branch || !row.madeOf.script?.path || !/^[0-9a-f]{7,40}$/.test(row.madeOf.script?.commit ?? '')) out.push(`${row.id}: its script is not named with branch, commit and path`);
       return out;
     });
@@ -273,15 +276,21 @@ describe('the escape, drawn', () => {
     expect(builtFaults(onDisk.parts)).toEqual([]);
     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
     expect(builtFaults(onDisk.parts.map((row) => (row.id === rising.part ? { ...row, state: builtStates[0] } : row)))).not.toEqual([]);
-    const asked = partRows(sources, UNIT, [rising, swamp]) as { parts: { id: string }[] };
+    const waits = onDisk.parts.find((row) => handedIn.some((r) => r.part === row.id) && !builtStates.includes(row.state));
+    expect(waits).toBeDefined();
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === waits!.id ? { ...row, madeOf: { ...row.madeOf, script: onDisk.parts.find((r) => r.madeOf.script)!.madeOf.script } } : row)))).not.toEqual([]);
+    // The dressing (the torrents through the hall's side walls) is the escape's own too, and no thing of the layout
+    // (./made.ts): its row stands after the escape's other own parts, and it has no stand-in to be drawn at rest.
+    const own = [rising, swamp, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: rising.method }))];
+    const asked = partRows(sources, UNIT, own) as { parts: { id: string }[] };
     const file: { unit: string; parts: { id: string }[] } = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     // The list with everything of the escape in it: the first slot that has the wave in the scene.
     const list = drawing.draw({ ...at(board.carried[0]), boatM: 0 }, 0, world);
-    expect(partsFaults(sources, UNIT, file, list, [rising, swamp])).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, [rising, swamp])).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, file, list, own)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, own)).not.toEqual([]);
     // The rising water and the swamp over the sunk temple are parts of the escape's own, and a file without the row of either is caught.
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(0, -1) }, list, [rising, swamp])).not.toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.filter((row) => (row as { id: string }).id !== rising.part) }, list, [rising, swamp])).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(0, -1) }, list, own)).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.filter((row) => (row as { id: string }).id !== rising.part) }, list, own)).not.toEqual([]);
   });
 });
 

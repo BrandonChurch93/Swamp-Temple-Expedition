@@ -7,12 +7,13 @@ import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
 import { makeState } from '../../walk/state.ts';
 import { drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
-import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
+import { type Glb, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { areaOf, buildOf, partOf, pointAt, stairsOf, type UnitBuild } from '../area.ts';
 import { builtModels, modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { ownParts, stairPart, stillStandIns } from '../standins.ts';
 import { UNIT } from './system.ts';
 import { MAPS_BY_FILE, sheetsOf } from '../../world/maps.ts';
+import { builtBefore } from '../causeway/sample/head.ts';
 
 /** The table of the folder as this file reads it: the sheets of the folder by material, and the rows for one file alone. */
 type SheetRow = { colour?: string | null; normal?: string | null; height?: string | null };
@@ -45,6 +46,50 @@ function ownSheetFaults(folder: FolderTable, parts: ModelTable['parts'], there: 
       if (named.has(material) && byFile[part.file]?.[material] === undefined) out.push(`${part.file}: wears ${material} and has no row for it`);
     }
   }
+  return out;
+}
+
+/**
+ * How far the top of a thing that the layout sinks stands over the water, in metres, the least and the most: the lead's
+ * note n2620 (Dec 4, 2026, 7:54 PM MT), point 1: "The plank's top and the crowns of the pale roots break the water by
+ * 0.03 to 0.06 m, their sides under it, dark and wet at the waterline." The config holds no key for it.
+ */
+const OVER_WATER_M = [0.03, 0.06];
+
+/** A corner of a made file: its height, and how open the look reads its skin there (the third value of `COLOR_0`: 1 open, 0 deep). */
+interface Marked { y: number; open: number }
+function markedPoints(glb: Glb): Marked[] {
+  const out: Marked[] = [];
+  for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+    const at = (key: string): { p0: number; stride: number; kind: number; count: number } => {
+      const acc = glb.json.accessors[prim.attributes[key]]; const view = glb.json.bufferViews[acc.bufferView];
+      return { p0: (view.byteOffset ?? 0) + (acc.byteOffset ?? 0), stride: view.byteStride ?? 0, kind: acc.componentType, count: acc.count };
+    };
+    const pos = at('POSITION'); const col = at('COLOR_0');
+    for (let i = 0; i < pos.count; i += 1) {
+      const open = col.kind === 5126 ? glb.bin.readFloatLE(col.p0 + i * (col.stride || 16) + 8)
+        : col.kind === 5123 ? glb.bin.readUInt16LE(col.p0 + i * (col.stride || 8) + 4) / 65535 : glb.bin.readUInt8(col.p0 + i * (col.stride || 4) + 2) / 255;
+      out.push({ y: glb.bin.readFloatLE(pos.p0 + i * (pos.stride || 12) + 4), open });
+    }
+  }
+  return out;
+}
+
+/**
+ * What is wrong with a thing drawn raised out of the water's bed: its top does not stand over the water by what the
+ * lead's note gives; no point of it lies under the water; its skin is read deeper under the water than over it; or its
+ * deepest mark lies farther from the waterline than its top does.
+ */
+function waterlineFaults(points: Marked[], water: number): string[] {
+  const out: string[] = []; const slack = 1e-4;
+  const high = Math.max(...points.map((p) => p.y)); const low = Math.min(...points.map((p) => p.y));
+  if (high - water < OVER_WATER_M[0] - slack || high - water > OVER_WATER_M[1] + slack) out.push(`its top stands ${(high - water).toFixed(4)} m over the water`);
+  if (low >= water) out.push('no point of it lies under the water');
+  const mean = (list: Marked[]): number => list.reduce((sum, p) => sum + p.open, 0) / Math.max(list.length, 1);
+  const over = points.filter((p) => p.y >= water); const under = points.filter((p) => p.y < water);
+  if (over.length > 0 && under.length > 0 && mean(under) <= mean(over)) out.push(`its skin is read deeper under the water (${mean(under).toFixed(3)} open) than over it (${mean(over).toFixed(3)})`);
+  const darkest = points.reduce((a, b) => (b.open < a.open ? b : a));
+  if (Math.abs(darkest.y - water) > Math.max(high - water, 0)) out.push(`its deepest mark lies ${Math.abs(darkest.y - water).toFixed(4)} m from the waterline`);
   return out;
 }
 
@@ -137,7 +182,14 @@ describe('the built way down off the broken end', () => {
     expect(tableFaults([...parts, `${UNIT}.no-thing-of-the-layout`], ownParts(sources, UNIT), laid)).not.toEqual([]);
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
     const models = list.filter((thing) => thing.is === 'model');
-    expect(models.map((thing) => thing.part).sort()).toEqual(parts);
+    // Beside the table's things the unit draws the fallen head left of the steps, which the causeway's sample folder hands in
+    // (the lead's note n2990, Dec 5, 2026, point 5): a thing the layout lays in this area, and not one of the table's.
+    const before = builtBefore(sources).map((model) => model.part);
+    expect(before).not.toEqual([]);
+    expect(before.filter((part) => !laid.includes(part) || parts.includes(part))).toEqual([]);
+    expect(models.map((thing) => thing.part).sort()).toEqual([...parts, ...before].sort());
+    // A broken copy, the drawing without the head: the table's things alone are not what is drawn.
+    expect(models.map((thing) => thing.part).sort()).not.toEqual(parts);
     expect(models.every((thing) => thing.unit === UNIT && thing.standIn === false)).toBe(true);
     expect(standInsOf(list).filter((thing) => models.some((model) => model.part === thing.part))).toEqual([]);
     // The sheets of a file are those of the table a unit names for the file's folder (src/world/maps.ts): the other table beside this one.
@@ -228,6 +280,25 @@ describe('the built way down off the broken end', () => {
       // The broken copy: the same thing pushed aside by the width of its solid.
       const pushed = footOf(Float32Array.from(points, (v, i) => (i % 3 === 0 ? v + (solid.size ?? [])[0] : v)), solid, eyeHeightM);
       expect(pushed.middleOff, 'the copy pushed aside').toBeGreaterThan(0);
+    }
+  });
+
+  it('lets the top of each thing the layout sinks break the water, its sides under it, dark at the waterline and not all the way down, and a copy left on the bed, raised a hand or marked dark to its foot is found', () => {
+    const area = areaOf(sources, UNIT) as unknown as { water_level_y: number; solids: { name: string; centre: number[]; size?: number[] }[] };
+    const water = area.water_level_y;
+    // The things of the table whose solid of the layout lies whole under the water: the bake draws them raised, the solid stays.
+    const sunk = things.flatMap((thing) => area.solids
+      .filter((solid) => partOf(UNIT, solid.name) === thing.part && solid.size !== undefined && solid.centre[1] + solid.size[1] / 2 < water)
+      .map((solid) => ({ thing, top: solid.centre[1] + (solid.size as number[])[1] / 2 })));
+    expect(sunk.length).toBeGreaterThan(0);
+    for (const { thing, top } of sunk) {
+      const points = markedPoints(readGlb(resolve(ROOT, thing.file)));
+      expect(waterlineFaults(points, water), thing.file).toEqual([]);
+      const high = Math.max(...points.map((p) => p.y));
+      // The broken copies: the thing left where the layout's solid lies; the thing raised by the most it may stand over the water; the mark of a deep skin on every point under the water.
+      expect(waterlineFaults(points.map((p) => ({ ...p, y: p.y - (high - top) })), water), `${thing.file}: the copy left on the bed`).not.toEqual([]);
+      expect(waterlineFaults(points.map((p) => ({ ...p, y: p.y + OVER_WATER_M[1] })), water), `${thing.file}: the copy raised`).not.toEqual([]);
+      expect(waterlineFaults(points.map((p) => (p.y < water ? { ...p, open: 0 } : p)), water), `${thing.file}: the copy dark to its foot`).not.toEqual([]);
     }
   });
 

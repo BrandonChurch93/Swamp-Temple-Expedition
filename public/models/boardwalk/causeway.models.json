@@ -10,10 +10,12 @@
    "part": "causeway.thick-vines-that-close-the-way",
    "file": "causeway-thick-vines-that-close-the-way.glb",
    "materials": [
-    "swamp-trunk-bark"
+    "canopy-leaf",
+    "thick-hanging-vine-bark",
+    "vine-leaf"
    ],
-   "triangles": 16260,
-   "bytes": 1127376
+   "triangles": 58452,
+   "bytes": 5820452
   }
  ],
  "maps": {}

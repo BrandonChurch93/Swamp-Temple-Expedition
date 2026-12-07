@@ -32,8 +32,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 204,
-   "bytes": 13792
+   "triangles": 828,
+   "bytes": 38604
   },
   {
    "part": "landing.dock-post-centre-far",
@@ -42,8 +42,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 204,
-   "bytes": 13812
+   "triangles": 828,
+   "bytes": 38628
   },
   {
    "part": "landing.dock-post-far-left",
@@ -52,8 +52,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 204,
-   "bytes": 13808
+   "triangles": 828,
+   "bytes": 38608
   },
   {
    "part": "landing.dock-post-far-right",
@@ -62,8 +62,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 204,
-   "bytes": 13816
+   "triangles": 828,
+   "bytes": 38616
   },
   {
    "part": "landing.dock-post-leaning-left",
@@ -72,8 +72,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 204,
-   "bytes": 13828
+   "triangles": 828,
+   "bytes": 38632
   },
   {
    "part": "landing.dock-post-right-far",
@@ -82,8 +82,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 204,
-   "bytes": 13812
+   "triangles": 828,
+   "bytes": 38616
   },
   {
    "part": "landing.flat-boat",
@@ -106,8 +106,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 18582,
-   "bytes": 1216632
+   "triangles": 17790,
+   "bytes": 1156436
   },
   {
    "part": "landing.landing-platform-of-the-dock",
@@ -126,8 +126,8 @@
     "broken-plank-wood",
     "dock-and-boardwalk-wood"
    ],
-   "triangles": 204,
-   "bytes": 13868,
+   "triangles": 828,
+   "bytes": 38676,
    "post": {
     "along": [
      0.00222,
@@ -225,8 +225,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 21566,
-   "bytes": 1460408
+   "triangles": 21358,
+   "bytes": 1444600
   },
   {
    "part": "landing.trunk-far-right",
@@ -237,8 +237,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 20360,
-   "bytes": 1356124
+   "triangles": 23112,
+   "bytes": 1565280
   },
   {
    "part": "landing.trunk-left",
@@ -249,8 +249,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 22708,
-   "bytes": 1513944
+   "triangles": 23532,
+   "bytes": 1576568
   },
   {
    "part": "landing.trunk-left-far",
@@ -261,8 +261,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 20738,
-   "bytes": 1377488
+   "triangles": 20578,
+   "bytes": 1365328
   },
   {
    "part": "landing.trunk-right-near",
@@ -273,8 +273,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 26302,
-   "bytes": 1780496
+   "triangles": 24726,
+   "bytes": 1660716
   },
   {
    "part": "landing.trunk-right-of-the-boardwalk",
@@ -285,8 +285,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 19128,
-   "bytes": 1241704
+   "triangles": 18520,
+   "bytes": 1195496
   }
  ],
  "maps": {}
