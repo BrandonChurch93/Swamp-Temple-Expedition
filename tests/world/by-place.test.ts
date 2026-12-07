@@ -26,7 +26,7 @@ const cameraOf = (view: string): number[] => {
   if (!camera) throw new Error(`world/layout.json has no camera of ${beside} in the unit ${unit}.`);
   return camera.p;
 };
-const own = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, sunPale01: look.fog.sunPale01, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
+const own = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, sunPale01: look.fog.sunPale01, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength, sunGlow01: 1 };
 
 describe('the outside\'s air and sky by place', () => {
   it('reads a row of the fog and a row of the sky for the landing, an area of the layout that lies outside', () => {
@@ -38,7 +38,7 @@ describe('the outside\'s air and sky by place', () => {
     for (const id of ids) {
       expect(typeof layout.areas.find((a) => String(a.id) === id)?.fog_end_m).toBe('number');
       expect(look.fog.byArea[id]).toEqual({ densityPerM: raw().fog.byArea[id].densityPerM, skyScatter: raw().fog.byArea[id].skyScatter, sunScatter: raw().fog.byArea[id].sunScatter ?? raw().fog.sunScatter, sunPale01: raw().fog.byArea[id].sunPale01 ?? raw().fog.sunPale01, ambientTint: raw().fog.byArea[id].ambientTint, fromEdgeM: raw().fog.byArea[id].fromEdgeM });
-      expect(look.skySeen.byArea[id]).toEqual({ horizonColour: raw().sky.byArea[id].horizonColour, strength: raw().sky.byArea[id].strength });
+      expect(look.skySeen.byArea[id]).toEqual({ horizonColour: raw().sky.byArea[id].horizonColour, strength: raw().sky.byArea[id].strength, sunGlow01: raw().sky.byArea[id].sunGlow01 ?? 1 });
     }
   });
 
@@ -49,7 +49,7 @@ describe('the outside\'s air and sky by place', () => {
     const landing = String(layout.areas.find((a) => a.unit === config.views['landing.test'].unit)?.id);
     const fog = look.fog.byArea[landing];
     const sky = look.skySeen.byArea[landing];
-    expect(outsideAtOf(look, areas, cameraOf('landing.test'))).toEqual({ densityPerM: fog.densityPerM, skyScatter: fog.skyScatter, sunScatter: fog.sunScatter, sunPale01: fog.sunPale01, ambientTint: fog.ambientTint, horizonColour: sky.horizonColour, skyStrength: sky.strength });
+    expect(outsideAtOf(look, areas, cameraOf('landing.test'))).toEqual({ densityPerM: fog.densityPerM, skyScatter: fog.skyScatter, sunScatter: fog.sunScatter, sunPale01: fog.sunPale01, ambientTint: fog.ambientTint, horizonColour: sky.horizonColour, skyStrength: sky.strength, sunGlow01: sky.sunGlow01 });
     // The row differs from the file's own, or it would be no row: the landing's mist is lit more, and gold.
     expect(fog.skyScatter).toBeGreaterThan(look.fog.skyScatter);
     expect(fog.ambientTint[0]).toBeGreaterThan(fog.ambientTint[2]);
@@ -278,6 +278,65 @@ describe('the outside\'s air and sky by place', () => {
     // The fog's pass takes the place's number, and the file's own object untouched where the place has the file's.
     const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
     expect(source).toContain('fu.uSunColor.value.copy(vec(fogSunLight(s, at.sunScatter === look.fog.sunScatter && at.sunPale01 === look.fog.sunPale01 ? look.fog : { ...look.fog, sunScatter: at.sunScatter, sunPale01: at.sunPale01 }), on(sun)));');
+  });
+
+  it('takes the share of the glow round the sun from the place\'s row of the sky where the row names it, and the whole glow where it does not (the lead\'s note n3047, line 4, of Dec 6, 2026)', () => {
+    const id = String(layout.areas.find((a) => a.unit === config.views['landing.test'].unit)?.id);
+    const camera = cameraOf('landing.test');
+    // A row without the key has the whole glow, and so has the sky at its place: nothing moves there.
+    const without = raw();
+    delete without.sky.byArea[id].sunGlow01;
+    delete without.sky.byArea[id].sunGlow01Note;
+    const plain = readLook(without, config.look.lightGroups, areaIds);
+    expect(plain.skySeen.byArea[id].sunGlow01).toBe(1);
+    expect(outsideAtOf(plain, areas, camera).sunGlow01).toBe(1);
+    // A row with the key has its own: whole where the row is whole, halfway where the row is half in, and the
+    // whole glow outside the area.
+    const share = 1 / 4;
+    const withKey = raw();
+    withKey.sky.byArea[id].sunGlow01 = share;
+    withKey.sky.byArea[id].sunGlow01Note = 'A number of this test.';
+    const moved = readLook(withKey, config.look.lightGroups, areaIds);
+    expect(moved.skySeen.byArea[id].sunGlow01).toBe(share);
+    expect(outsideAtOf(moved, areas, camera).sunGlow01).toBeCloseTo(share, 12);
+    const b = areas.find((a) => a.id === id)!.bounds;
+    const from = moved.fog.byArea[id].fromEdgeM;
+    const mid = [(b.min[0] + b.max[0]) / 2, 0, b.min[2] + (from[0] + from[1]) / 2];
+    expect(outsideAtOf(moved, areas, mid).sunGlow01).toBeCloseTo((1 + share) / 2, 12);
+    expect(outsideAtOf(moved, areas, [0, 1e6, 1e6]).sunGlow01).toBe(1);
+    expect(outsideAtOf(moved, areas, cameraOf('boardwalk.look')).sunGlow01).toBe(1);
+    // The key says what it is, and is a share: none under 0, none over 1; none of the glow is a share too.
+    const mute = raw();
+    mute.sky.byArea[id].sunGlow01 = share;
+    delete mute.sky.byArea[id].sunGlow01Note;
+    expect(() => readLook(mute, config.look.lightGroups, areaIds)).toThrow(/sunGlow01Note/);
+    for (const bad of [-0.1, 1.1]) {
+      const off = raw();
+      off.sky.byArea[id].sunGlow01 = bad;
+      off.sky.byArea[id].sunGlow01Note = 'A number of this test.';
+      expect(() => readLook(off, config.look.lightGroups, areaIds)).toThrow(/`sunGlow01` of a row of `sky.byArea` of the look file is not a share from 0 to 1/);
+    }
+    const none = raw();
+    none.sky.byArea[id].sunGlow01 = 0;
+    none.sky.byArea[id].sunGlow01Note = 'A number of this test.';
+    expect(readLook(none, config.look.lightGroups, areaIds).skySeen.byArea[id].sunGlow01).toBe(0);
+    // The rows of the file that name it keep less than the whole glow, and the sky deep in their box has the
+    // row's number whole.
+    const named = Object.keys(look.skySeen.byArea).filter((k) => 'sunGlow01' in raw().sky.byArea[k]);
+    expect(named.length).toBeGreaterThan(0);
+    for (const k of named) {
+      expect(look.skySeen.byArea[k].sunGlow01).toBe(raw().sky.byArea[k].sunGlow01);
+      expect(look.skySeen.byArea[k].sunGlow01).toBeLessThan(1);
+      const box = areas.find((a) => a.id === k)!.bounds;
+      const deep = [(box.min[0] + box.max[0]) / 2, 0, (box.min[2] + box.max[2]) / 2];
+      expect(placeShare(box, look.fog.byArea[k].fromEdgeM, deep)).toBe(1);
+      expect(outsideAtOf(look, areas, deep).sunGlow01).toBeCloseTo(look.skySeen.byArea[k].sunGlow01, 12);
+    }
+    // The dome takes the place's share of the file's own glow, each of its three parts alike, at every picture.
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source).toContain('(du.uGlow.value as THREE.Vector3[]).forEach((glow, i) => { glow.x = look.skySeen.sunGlow[2 * i] * at.sunGlow01; });');
+    expect(source).toContain('sunGlow01: mix(at.sunGlow01, sky.sunGlow01) };');
+    expect(source).toContain('for (int i = 0; i < 3; i++) c += uSunColor * (uGlow[i].x * pow(s, uGlow[i].y));');
   });
 
   it('hands the place to the outside at every picture and lays its numbers into the fog and the dome, no number of the code', () => {

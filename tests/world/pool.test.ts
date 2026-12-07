@@ -280,6 +280,52 @@ describe('what the water lets through', () => {
     expect((new RoomWater(bent(0)(), sides, 2).over.uniforms.uTop.value as THREE.Vector2).y).toBe(0);
   });
 
+  it('lays a second pattern of those ripples over the first for an eye over a room\'s water (`water.roomRippleSecond`: a length\'s multiple, a turn, a share), so that the ripples stand in no rows and no zigzags (note n3047, line 3, beside S09); a share of 0 leaves the first alone, and the eye under the water keeps the first alone', () => {
+    const water = new RoomWater(look, sides, 2);
+    const [times, turns, share] = w.roomRippleSecond;
+    expect([...w.roomRippleSecond]).toEqual(lookFile.water.roomRippleSecond);
+    expect(lookFile.water.roomRippleSecondNote).toContain('The build\'s starting number');
+    const u = water.over.uniforms.uTop2.value as THREE.Vector4;
+    expect(u.x).toBeCloseTo(1 / times, 12);
+    expect(u.y).toBeCloseTo(Math.cos(2 * Math.PI * turns), 12);
+    expect(u.z).toBeCloseTo(Math.sin(2 * Math.PI * turns), 12);
+    expect(u.w).toBe(share);
+    // Another length, truly: no whole multiple or part of the first's, and at least a tenth off it.
+    expect(Math.abs(times - 1)).toBeGreaterThan(0.1);
+    expect(Math.abs(times - Math.round(times))).toBeGreaterThan(0.1);
+    expect(Math.abs(1 / times - Math.round(1 / times))).toBeGreaterThan(0.1);
+    // Turned, truly: its rows run along neither the first's rows nor across them nor along their diagonal.
+    const eighth = (turns * 8) - Math.round(turns * 8);
+    expect(Math.abs(eighth)).toBeGreaterThan(0.2);
+    // Both patterns are seen: neither holds under a fifth of the ripples.
+    expect(share).toBeGreaterThan(0.2);
+    expect(share).toBeLessThan(0.8);
+    // The sheet: the second pattern is read at the first's place, scaled and turned, goes out where it is finer than
+    // the picture can hold, and is turned back before it is laid over the first; then the mirror and the pool's rim use both.
+    const frag = water.over.fragmentShader;
+    expect(frag).toContain('uniform vec4 uTop2;');
+    expect(frag).toContain('vec2 q2 = uTop2.x * vec2(uTop2.y * q.x - uTop2.z * q.y, uTop2.z * q.x + uTop2.y * q.y);');
+    expect(frag).toContain('vec2 wave2 = (1.0 - smoothstep(uFade.x, uFade.y, fineLid * uTop2.x)) * vec2(cos(q2.x + sin(q2.y - beat)), cos(q2.y + sin(q2.x + beat)));');
+    expect(frag).toContain('wave = mix(wave, vec2(uTop2.y * wave2.x + uTop2.z * wave2.y, uTop2.y * wave2.y - uTop2.z * wave2.x), uTop2.w);');
+    expect(frag.indexOf('wave = mix(wave, ')).toBeGreaterThan(frag.indexOf('vec2 wave = '));
+    expect(frag.indexOf('wave = mix(wave, ')).toBeLessThan(frag.indexOf('vec2 top = uTop.x * wave;'));
+    expect(frag.indexOf('wave = mix(wave, ')).toBeLessThan(frag.indexOf('vec3 lit = vWorld + vec3(wave.x, 0.0, wave.y) * uTop.y;'));
+    // The eye under the water reads the first pattern's own line, not the laid-over one.
+    expect(frag).toContain('vec2 r = (uLid.x * (1.0 - smoothstep(uFade.x, uFade.y, fineLid))) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));');
+    const bent = (value: unknown) => {
+      const file = JSON.parse(JSON.stringify(lookFile));
+      if (value === undefined) delete file.water.roomRippleSecond;
+      else file.water.roomRippleSecond = value;
+      return () => readLook(file, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+    };
+    expect(bent(undefined)).toThrow(/roomRippleSecond/);
+    expect(bent([0, turns, share])).toThrow(/roomRippleSecond.*multiple/);
+    expect(bent([times, turns, -0.1])).toThrow(/roomRippleSecond.*share/);
+    expect(bent([times, turns, 1.5])).toThrow(/roomRippleSecond.*share/);
+    expect(bent([times, turns, 0])).not.toThrow();
+    expect((new RoomWater(bent([times, turns, 0])(), sides, 2).over.uniforms.uTop2.value as THREE.Vector4).w).toBe(0);
+  });
+
   it('draws behind what moves through a room\'s water the same V of crests as the swamp\'s water: the tick\'s wakes by the look file\'s numbers, the strongest first, and none of a mark that stands still (the lead\'s note n2940 of Dec 5, 2026, point 6: rings and wakes)', () => {
     const water = new RoomWater(look, sides, 1);
     const u = water.over.uniforms;
