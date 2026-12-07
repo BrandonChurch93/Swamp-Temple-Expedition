@@ -205,7 +205,7 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "b7d0064d",
+  "commit": "9f703bc7",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
@@ -220,8 +220,8 @@
     "sha256": "a1acc53b80951c5118c61cd0bb0ccbadd743a801cab4bd4c4910d8233d8c48c4"
    },
    "light": {
-    "bytes": 3525956,
-    "sha256": "d27d87977bcfa3f11e7d7b8f8208e417555df9b875354f028770a1fa91954c74"
+    "bytes": 3512976,
+    "sha256": "2eb035689a16e7a15136ad1f965ae379101a3fed2820be59bbb3f9ff0099eb38"
    },
    "beltHook": {
     "bytes": 90172,
@@ -250,8 +250,8 @@
     "sha256": "e9b238380735ae235065a60ede50cc92fe0f0581917c2b5d2aab3656bc564bb2"
    },
    "tool-brass.colour.png": {
-    "bytes": 56185,
-    "sha256": "fc5701a2d3f8dca75c556474922bc953ae41c7c1dac1698b08f6ec933ae8643f"
+    "bytes": 56053,
+    "sha256": "5ee4227927d3dcee1e8e61e38a99586ca1063a29da623b973a26378208862766"
    },
    "tool-copper.colour.png": {
     "bytes": 212768,
@@ -262,12 +262,12 @@
     "sha256": "a1aa16669009b10aa1e614d42ff13eade103efd2cd8e886dd3b546f9f0ba6daf"
    },
    "lantern-tin.colour.png": {
-    "bytes": 737128,
-    "sha256": "b5168b27d56f7803f2197906013c928d569f57039c3bfda8243e9a654f289c37"
+    "bytes": 755037,
+    "sha256": "0607b5438fc66ec365bf739a4bc24df619ed79bff8980b5f5182253255125d49"
    },
    "rusted-tin.colour.png": {
-    "bytes": 8370,
-    "sha256": "9833e96e5d67fcc1f76a36950991ac78ba4ed2b59d1c9689d7c4275cd6f1c3a1"
+    "bytes": 8675,
+    "sha256": "5a6ddaa01c77912fceb952ac74da76b9ebe76c14926f25d3d52b7a807dd665b6"
    },
    "post-hook-iron.colour.png": {
     "bytes": 35698,
@@ -292,7 +292,7 @@
   },
   "table": {
    "bytes": 8650,
-   "sha256": "5fbbf777f77c7971211f287768593baa4c99f97ab06fe47f6e348bca604f5994",
+   "sha256": "77cc4d38798360168bb2dd57d75f9f682ac2142d8957ca7a05022ea2e7f8995d",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -326,7 +326,7 @@
     "bytes": 605784
    },
    "lantern": {
-    "triangles": 63452,
+    "triangles": 63324,
     "boxM": [
      0.2135,
      0.152,
@@ -345,7 +345,7 @@
      "innerM": 0.028,
      "riseM": 0.084
     },
-    "bytes": 3525956
+    "bytes": 3512976
    },
    "lantern-flame": {
     "triangles": 192,
@@ -385,7 +385,7 @@
      "colour": "tool-brass.colour.png",
      "sizePx": 256,
      "bytes": {
-      "colour": 66714
+      "colour": 66542
      },
      "wornBy": [
       "machete",
@@ -422,7 +422,7 @@
      "colour": "lantern-tin.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 827310
+      "colour": 853137
      },
      "wornBy": [
       "lantern"
@@ -433,7 +433,7 @@
      "colour": "rusted-tin.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 13659
+      "colour": 14060
      },
      "wornBy": [
       "lantern"
