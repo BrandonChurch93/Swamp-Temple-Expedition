@@ -26,6 +26,8 @@ export interface Shaft {
   fromM: number;
   /** What the group's light is multiplied by in this shaft, red, green and blue: 1, 1, 1 where the look file names none. */
   tint: Triple;
+  /** What the group's light is multiplied by in this shaft's air alone (the mist it stands in), where the look file's row names one (`airTint` of `inside.shaftMistTimesByFire`); with none, `tint` holds in the air too. */
+  airTint?: Triple;
   /** The opening the light comes in by, where its place lies in one: the box's middle, its sizes, and the axis the wall or the roof is cut through. */
   opening?: { centre: Triple; size: Triple; out: number };
   /** What hangs across the opening and lets the light through in gaps (`inside.shaftSplitByFire`): `across` is a unit way across the opening's face. */
@@ -206,6 +208,7 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
       if (!(fromM > 0)) throw new Error(`The shaft "${fire.name}" starts ${fromM} m behind its opening in the look file: a light starts behind the opening it comes in by.`);
       const tint = inside.shaftTintByFire[fire.name] ?? [1, 1, 1];
       if (!tint.every((t) => t >= 0) || !tint.some((t) => t > 0)) throw new Error(`The shaft "${fire.name}" has the tint ${tint.join(', ')} in the look file: a light's share is 0 or more, and one of the three is over 0.`);
+      const airTint = inside.shaftAirTintByFire[fire.name];
       let through: Triple = p;
       // A room that stands open to the sky has the sky for its opening: its shaft is as wide as its row says (`inside.openSkyByArea`).
       let halfWidthM = inside.openSkyByArea[String(area.id)]?.shaftHalfWidthM ?? inside.shaftHalfWidthM;
@@ -240,7 +243,7 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
         else if (across[opening.out] !== 0) throw new Error(`\`inside.shaftSplitByFire.${fire.name}.across\` of the look file leaves the face of its opening: the gaps follow one another across the opening, not through it.`);
         split = { ...row, across };
       }
-      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, tint: [tint[0], tint[1], tint[2]], ...(opening ? { opening } : {}), ...(split ? { split } : {}) });
+      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, tint: [tint[0], tint[1], tint[2]], ...(airTint ? { airTint: [airTint[0], airTint[1], airTint[2]] as Triple } : {}), ...(opening ? { opening } : {}), ...(split ? { split } : {}) });
     }
   }
   for (const name of Object.keys(inside.shaftAlongByFire)) {
