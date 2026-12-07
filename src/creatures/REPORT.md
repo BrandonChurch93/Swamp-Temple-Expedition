@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:50 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:59 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:59 AM MT, Dec 7: each of the three page tests has passed alone on `58414f92`; the report for 10:55 AM MT is on the report branch (the four have not run on this commit)
+
+- MEASURED: `tests/tools/determinism.test.mjs` alone on `58414f925dc95700024449f78f1a67d7e87a725a`, 10:49:32 to 10:57:08 AM MT, 456 s, exit 0, "Tests  3 passed (3)"; the world's draw took 383 s of it. Its red alone of 10:07 AM MT (WebGL error 0x502 in the world's draw, after 161 s) did not come again; its cause is UNKNOWN, and I say so beside the head wherever I name it.
+- So on `58414f92`, each alone: `tests/core/page.test.mjs` green in 1,102 s (in the four red by its bound of time after 225 s); `tests/hands/reading.test.mjs` green in 494 s (in the four timed out after 1,800,000 ms; once alone a browser that ended); `tests/tools/determinism.test.mjs` green in 456 s (in the four a browser that ended after 1,110 s; once alone the graphics error). The head is not green whole in one run; by n3030, point C, and n2780 I count the three green alone and offer the head with exactly these words.
+- The report for the limit of 10:55 AM MT was pushed at 10:59:05 AM MT: `agent/creatures-report` `a4a45f54f5fbd0e85d3d7cd6c483a6891745f4c9`. Its `FOR THE BATCH:` line offers `58414f92` with the caveat above. New in its asks: the machine's memory under the four's page tests (about 6,350 MB in seven browser processes on 7,957 MB), with my recommendation that the page tests run one file at a time; and where the numbers of the fish of `S10` live.
+- Next: the spider's bent legs and the hind body's hang, in scratch alone, toward one unmarked pair beside `S08`.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 10:50 AM MT, Dec 7: the lay is not the cause: `tests/hands/reading.test.mjs` is green alone with it; one file is left to settle (the four have not run on this commit)
 
 - MEASURED, alone on a scratch tree, one run at a time, 4,700 to 5,400 MB of memory free before each:
