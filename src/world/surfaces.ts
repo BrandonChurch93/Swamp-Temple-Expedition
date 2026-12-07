@@ -643,6 +643,7 @@ uniform vec2 uSfCoat;
 uniform float uSfCoatMirror;
 uniform vec3 uSfHollow;
 uniform float uSfRimCone;
+uniform float uSfRimConeCoated;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
   p *= 17.0;
@@ -1111,7 +1112,9 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0) {
 // light comes from behind the shape, as the rim above catches the sun's: the same narrowness, the same reach round
 // the shape, the surface's own colour. The cone's own fall and its own edge hold (the drawer's lines read them); a
 // cone throws no shadow in this build, so none is asked. rimShare below is the same line, with the way to the cone
-// for the way to the sun; rimConeGain is the number before it.
+// for the way to the sun; rimConeGain is the number before it. Under a coat (fur) the cone's rim is the hairs': the
+// skin they stand on keeps the row's share `coated01` of it where the coat has its full length and the whole where
+// none stands (the coat's length by point, as COAT_SOFT above reads it); rimConeCoated below is the same line.
 // Deep in a hollow (an eye socket, a mouth, the gap under a root) no light glances off the face toward the eye and
 // little of the room's soft light finds its way in: the mask's blue darkens the colour (hollowDarken01, above), and
 // by these lines the mirrored light the lights have laid, the direct and the soft alike, keeps only `hollowMirror01`
@@ -1147,6 +1150,7 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0 && uSfRimCone > 0.0) {
   #if NUM_SPOT_LIGHTS > 0
     IncidentLight sfRimCone;
     float sfRimEdge = pow(1.0 - clamp(dot(geometryNormal, geometryViewDir), 0.0, 1.0), uSfRim.y);
+    sfRimEdge *= 1.0 - sfCoat * (1.0 - uSfRimConeCoated);
     for (int sfK = 0; sfK < NUM_SPOT_LIGHTS; sfK++) {
       getSpotLightInfo(spotLights[sfK], geometryPosition, sfRimCone);
       if (sfRimCone.visible) reflectedLight.directDiffuse += uSfRim.x * uSfRimCone * sfRimEdge * max(-dot(sfRimCone.direction, geometryViewDir), 0.0) * clamp((dot(geometryNormal, sfRimCone.direction) + uSfRim.w) / max(uSfRim.w, 0.0001), 0.0, 1.0) * sfRimCone.color * BRDF_Lambert(material.diffuseColor);
@@ -1159,10 +1163,15 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0 && uSfRimCone > 0.0) {
 export const rimConeLines: string = RIM_CONE;
 
 /** The share of a surface's rim that an inside cone gives: the look file's row for its name (`surfaces.rimConeByName`), and null where it has no row. */
-export const rimConeOf = (look: LookNumbers, name: string | null): { cone01: number } | null => (name !== null && Object.hasOwn(look.surfaces.rimConeByName, name) ? look.surfaces.rimConeByName[name] : null);
+export const rimConeOf = (look: LookNumbers, name: string | null): { cone01: number; coated01: number } | null => (name !== null && Object.hasOwn(look.surfaces.rimConeByName, name) ? look.surfaces.rimConeByName[name] : null);
 
 /** What a cone's light on a surface's edge is multiplied by before rimShare: the rim's gain for the surface (`rimGain` times its `rim01`) times the row's share. */
 export const rimConeGain = (rimGain: number, rim01: number, cone01: number): number => rimGain * rim01 * cone01;
+
+/** What is left of a cone's rim on skin under a coat: the whole where no coat stands, the row's share `coated01` where it has its full length (`coat` 0 to 1 by point). */
+export function rimConeCoated(coat: number, coated01: number): number {
+  return 1 - Math.min(Math.max(coat, 0), 1) * (1 - coated01);
+}
 
 /**
  * The share of the sun's light a surface's edge catches when it is seen against the sun. `normalToEye` is the
@@ -1569,6 +1578,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfCoatMirror: { value: coatMirrorOf(look, name)?.mirror01 ?? 1 },
     uSfHollow: { value: new THREE.Vector3(s.hollowMirror01, s.hollowSoft01, s.hollowDeep01) },
     uSfRimCone: { value: rimConeOf(look, name)?.cone01 ?? 0 },
+    uSfRimConeCoated: { value: rimConeOf(look, name)?.coated01 ?? 1 },
   };
   const soft = facts.soft ?? [];
   if (soft.length > 0) {
