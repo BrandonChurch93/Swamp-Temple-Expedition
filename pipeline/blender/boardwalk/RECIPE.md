@@ -50,6 +50,14 @@ python3 pipeline/blender/boardwalk/thin_far_wall.py <canopy.glb in> <canopy.glb 
 
 It leaves out, whole, each closed crown of the canopy's walls of which the layout's camera of a named view sees a triangle inside its frame nearer than that view's distance; the sheets and every other crown stay, and no point that stays is changed. The views and their distances are `thinFarWall` in `shapes.json` beside the script. Its words: `looks/canopy-far-wall-take-116.txt`.
 
+A step of its own for the hanging moss of a trunk's file as it lies (take 119, Dec 6, 2026, 6:01 PM MT; the lead's notes n3045 and n2490, point 3), with no Blender and no `bpy`:
+
+```
+python3 pipeline/blender/boardwalk/thicken_moss.py <trunk.glb in> <trunk.glb out> [<tree whose config and layout are read>]
+```
+
+It widens each tress of which the layout's camera of a named view sees a point inside its frame, and hangs more tresses from the same place, turned, shorter and fanned out below; no tress moves, and the file's other lists stay byte for byte. The views and the numbers are `thickenMoss` in `shapes.json` beside the script. Its words: `looks/crossing-moss-take-119.txt`.
+
 ## What it writes (all in `public/models/boardwalk/`)
 
 - `models.json`: the table. For each file its `part`, its `piece` where a part has more than one, its material names, its triangles and its bytes; for each kind of surface with maps, the two maps, their size, the metres one tile covers and the metres of relief.

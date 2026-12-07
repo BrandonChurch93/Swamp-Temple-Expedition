@@ -12,6 +12,20 @@
    {"view": "crossing.test", "nearerThanM": 50.0}
   ]
  },
+ "thickenMoss": {
+  "note": "thicken_moss.py beside this file (take 119, written Dec 6, 2026, 5:59 PM MT; the lead's note n3045: the worst fault of the part beside its approved picture; n2490, point 3: moss tresses on the limbs, as the crossing's picture hangs them). The hanging moss of a trunk's file as it lies, thickened with no Blender where a named view's camera sees it: each tress with a point in the frame of one of views is widened about its own middle line to widenTo of its width, and twins more tresses hang from the same place: the tress again, turned about the upright line through the middle of its top by an angle drawn from twinTurnDeg (to either side), shortened to a share drawn from twinLength, its width a share drawn from twinWide of the widened width, its lower end drawn aside by a length drawn from twinSplayM. views: names of views of config/showcase.json; a view's camera is the layout's camera of the picture that view is judged beside. judgedAlsoIn: views whose cameras the step reports on (how many of the thickened tresses stand in their frames, and where): the boardwalk's moss was made narrower for the look picture (take 47; the lead's note n2260, point 1), so what this step thickens is looked at in that view too before it is kept. Working numbers, set by eye beside the crossing's picture.",
+  "material": "hanging-moss",
+  "views": [
+   {"view": "crossing.test"}
+  ],
+  "judgedAlsoIn": ["boardwalk.look"],
+  "widenTo": 2.2,
+  "twins": 3,
+  "twinTurnDeg": [20, 160],
+  "twinLength": [0.55, 0.95],
+  "twinWide": [0.6, 1.1],
+  "twinSplayM": [0.05, 0.3]
+ },
  "trunksOfOtherUnits": {
   "note": "The lead's note n2430 (Dec 4, 2026, 7:35 AM MT), point 5: the trunks of another unit that this bake makes with its own trunk's numbers, by the names world/layout.json gives them; their files lie in this folder and their rows in that unit's table beside this one. Beginning with the trunk that stands behind the head's nose in causeway.head.",
   "crossing": ["Trunk behind the platform, left", "Trunk, crossing left", "Trunk, crossing right 1", "Trunk, crossing right 2", "Trunk, crossing left far", "Trunk, crossing right far"],

@@ -1,0 +1,38 @@
+Take 119 of the boardwalk's bake: the crossing's hanging moss, thickened where the crossing's own picture sees it
+Written Dec 6, 2026, 6:01 PM MT (clock). The lead's note n3045: the worst fault of my part beside its approved picture.
+
+TWO LINES OF THE LEAD'S NOTES, BOTH NAMED
+- n2260, point 1 (the boardwalk's moss): "narrower, thinner strands, hung where a limb is seen. The look picture's
+  fine pale strands decide." Take 47 made every tress of this bake narrower for it.
+- n2490, point 3 (the crossing's limbs): "moss tresses on the limbs, as the crossing's picture hangs them".
+My reading: each picture decides for the trunks of its own unit. So this step changes only the tresses that the
+camera of the crossing's picture sees in its frame, and it reports how many of those the camera of the look picture
+has in its frame, and where; they are looked at there too before the take is kept.
+
+WHY
+In the frame of crossing.test (the layout's camera of the crossing's picture S03) on my head 6206f61f, beside S03,
+unmarked: the moss of the two trunks in the frame reads as a few thin straight strings. The picture hangs thick,
+feathery beards and curtains from its limbs.
+
+MEASURED before the take (my scratch measure over the six laid trunk files of 6206f61f, through the layout's camera
+of S03): 234 tresses have a point in the frame: 195 of the 197 of the trunk behind the platform at the left, 16.48
+to 20.14 m from the camera, 0.7 to 2.97 m long and 0.046 to 0.235 m wide in plan; 39 of the 309 of the first right
+trunk, 13.27 to 14.19 m from the camera, 0.81 to 2.3 m long and 0.054 to 0.206 m wide. Each hangs from a point
+inside the frame. The moss of the other four trunks has no point in the frame.
+
+WHAT (thicken_moss.py and thickenMoss in shapes.json; no bpy; no sheet is made or changed, no solid moves, none is
+added; the bake's build.py is not changed, and the crossing's trunks are not baked anew: the step runs on the files
+as they lie)
+- Each tress with a point in the frame of a view named in thickenMoss.views is widened about its own middle line to
+  widenTo of its width.
+- twins more tresses hang from the same place: the tress again, turned about the upright line through the middle of
+  its top, shorter, its lower end drawn aside. A twin ends higher than its tress, so none hangs lower than before.
+- Every other list of the file (the bark, the vines, the fungi) stays byte for byte.
+- Numbers as first written: views crossing.test; judgedAlsoIn boardwalk.look; widenTo 2.2; twins 3; twinTurnDeg 20
+  to 160; twinLength 0.55 to 0.95; twinWide 0.6 to 1.1; twinSplayM 0.05 to 0.3.
+
+RUN
+Not yet: WRITTEN, NOT RUN (the script has never run; shapes.json has not been read by code since the key was added).
+
+LAID, SEEN
+Not yet.
