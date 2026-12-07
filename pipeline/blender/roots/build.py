@@ -500,7 +500,7 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
             pts, radii = np_, nr_
             bn = max(BK['ridges'][0], min(BK['ridges'][1], round(2 * math.pi * max(radii) / (BK['ridgeM'] * (BK['roughRidge'] if small else 1))))); per = 2 if small else 3; sides = bn * per
             bph = (pts[0][0] * 12.9898 + pts[0][1] * 78.233 + pts[0][2] * 37.719) % 1000.0
-            if knot: knot = {**knot, 'cord01': knot['cord01'] * BK.get('cord01Times', 1.0)}
+            if knot: knot = {**knot, 'cord01': knot['cord01'] * BK.get('cord01Times', 1.0), **({'crease01': BK['crease01'], 'creasePower': BK['creasePower'], 'least01': BK.get('knotLeast01', knot['least01'])} if BK.get('crease01') else {})}   # the gate's take 49 (the lead's note n3047, line 1): bark.crease01: the cords of a barked root part by creases (see below); absent key: bytes as before
     if knot and sides < knot['fromSides']: knot = None
     for i, p in enumerate(pts):
         p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized()
@@ -524,7 +524,9 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
             if lies: C.append(lies(p, out))                                                        # a root that lies on a skin: its own masks round the ring
             if knot:
                 w = (p + out * rr) / knot['lumpM']
-                rr *= max(knot['least01'], 1 + knot['cord01'] * math.cos(knot['cords'] * t + knot['phase'] + 2 * math.pi * knot['turnsPerM'] * along) + knot['lump01'] * noise.noise(Vector((w.x + knot['phase'], w.y, w.z))))
+                kph = knot['cords'] * t + knot['phase'] + 2 * math.pi * knot['turnsPerM'] * along; kc = math.cos(kph)
+                if knot.get('crease01'): kc = lerp(kc, 2 * abs(math.cos(kph / 2)) ** knot['creasePower'] - 1, knot['crease01'])   # take 49: between two cords the ring falls to a sharp crease (a cusp) where a cosine made a round trough: a bundle of cords, not a fluted pipe
+                rr *= max(knot['least01'], 1 + knot['cord01'] * kc + knot['lump01'] * noise.noise(Vector((w.x + knot['phase'], w.y, w.z))))
             if flat:                                                                               # the gate's take 12: a stout root lies pressed on the stone, broader than it is high
                 nf = flat['off'] - d * flat['off'].dot(d)
                 if nf.length > 1e-6:
