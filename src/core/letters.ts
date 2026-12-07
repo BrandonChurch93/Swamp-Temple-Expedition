@@ -32,6 +32,8 @@ export interface LetterNumbers {
   shadowReachLetterHeights: number;
   /** How far below its letter the shadow lies, in heights of a capital. */
   shadowDropLetterHeights: number;
+  /** How far the soft edge of the stronger shadow reaches past a letter, in heights of a capital. Left out, or under the shadow's own reach: the shadow's own. */
+  strongerReachLetterHeights?: number;
 }
 
 /** A line of letters, filled. Its middle is the middle of the line's width and of a capital's height. */
@@ -41,6 +43,8 @@ export interface LetterPicture {
   heightPx: number;
   /** Two bytes a pixel, row by row from the top: how much of the pixel a letter covers, and how much its shadow. */
   data: Uint8Array;
+  /** One byte a pixel, row by row from the top: the shadow softened as far as the stronger shadow reaches. */
+  wide: Uint8Array;
   /** The pixels a capital is high in this picture: the number asked for, or fewer for a line that would be too wide. */
   pixelsPerLetterHeight: number;
   /** The width of the line of letters alone and the size of the whole picture, in heights of a capital. */
@@ -199,7 +203,7 @@ function soften(from: Uint8Array, width: number, height: number, reach: number, 
 const SOFTEN_PASSES = 3;
 
 /** The size of the picture of a line, before it is filled: its pixels, and where the line and the first letter lie in it. */
-function frameOf(font: LetterFont, text: string, n: LetterNumbers): { perHeight: number; widthPx: number; heightPx: number; lineLetterHeights: number; leftPx: number; baselinePx: number; reachPx: number; dropPx: number } {
+function frameOf(font: LetterFont, text: string, n: LetterNumbers): { perHeight: number; widthPx: number; heightPx: number; lineLetterHeights: number; leftPx: number; baselinePx: number; reachPx: number; widePx: number; dropPx: number } {
   const lineLetterHeights = lineWidth(font, text);
   // How far the line's own letters rise above the line they stand on and hang below it, from their outlines.
   let [top, foot] = [font.capHeight, 0];
@@ -217,14 +221,17 @@ function frameOf(font: LetterFont, text: string, n: LetterNumbers): { perHeight:
   const hang = -foot / font.capHeight;
   // Above and below the middle of a capital the picture is as high as the taller of the two sides needs, so that its middle is the line's.
   const halfLetterHeights = Math.max(rise - 0.5, hang + 0.5);
-  const marginLetterHeights = n.shadowReachLetterHeights + n.shadowDropLetterHeights;
+  // The wider of the two shadows sets the margin: the stronger one reaches further than the look's own.
+  const wideLetterHeights = Math.max(n.shadowReachLetterHeights, n.strongerReachLetterHeights ?? 0);
+  const marginLetterHeights = wideLetterHeights + n.shadowDropLetterHeights;
   const wide = lineLetterHeights + 2 * marginLetterHeights;
   let perHeight = Math.max(1, Math.floor(n.pixelsPerLetterHeight));
   // Two pixels of nothing stay at each side, so that no letter touches the edge of its picture.
   if (wide * perHeight + 4 > n.maxWidthPx) perHeight = Math.max(1, Math.floor((n.maxWidthPx - 4) / wide));
   const reachPx = Math.max(0, Math.round((n.shadowReachLetterHeights * perHeight) / SOFTEN_PASSES)) * SOFTEN_PASSES;
+  const widePx = Math.max(reachPx, Math.round((wideLetterHeights * perHeight) / SOFTEN_PASSES) * SOFTEN_PASSES);
   const dropPx = Math.round(n.shadowDropLetterHeights * perHeight);
-  const marginPx = reachPx + dropPx + 2;
+  const marginPx = widePx + dropPx + 2;
   const halfWidthPx = Math.ceil((lineLetterHeights * perHeight) / 2) + marginPx;
   const halfHeightPx = Math.ceil(halfLetterHeights * perHeight) + marginPx;
   return {
@@ -235,6 +242,7 @@ function frameOf(font: LetterFont, text: string, n: LetterNumbers): { perHeight:
     leftPx: halfWidthPx - (lineLetterHeights * perHeight) / 2,
     baselinePx: halfHeightPx + perHeight / 2,
     reachPx,
+    widePx,
     dropPx,
   };
 }
@@ -259,12 +267,19 @@ export function letterPicture(font: LetterFont, text: string, n: LetterNumbers):
     }
   });
   // The shadow: the letters, a little lower, softened along the rows and along the columns.
-  let shadow: Uint8Array = new Uint8Array(letters.length);
-  for (let row = f.dropPx; row < f.heightPx; row += 1) shadow.set(letters.subarray((row - f.dropPx) * f.widthPx, (row - f.dropPx + 1) * f.widthPx), row * f.widthPx);
-  const reach = f.reachPx / SOFTEN_PASSES;
-  if (reach > 0) {
-    for (let pass = 0; pass < SOFTEN_PASSES; pass += 1) shadow = soften(soften(shadow, f.widthPx, f.heightPx, reach, true), f.widthPx, f.heightPx, reach, false);
-  }
+  const lowered = new Uint8Array(letters.length);
+  for (let row = f.dropPx; row < f.heightPx; row += 1) lowered.set(letters.subarray((row - f.dropPx) * f.widthPx, (row - f.dropPx + 1) * f.widthPx), row * f.widthPx);
+  const softened = (reachPx: number): Uint8Array => {
+    let out: Uint8Array = lowered;
+    const reach = reachPx / SOFTEN_PASSES;
+    if (reach > 0) {
+      for (let pass = 0; pass < SOFTEN_PASSES; pass += 1) out = soften(soften(out, f.widthPx, f.heightPx, reach, true), f.widthPx, f.heightPx, reach, false);
+    }
+    return out;
+  };
+  const shadow = softened(f.reachPx);
+  // The stronger shadow's own picture: the same letters softened further, so that it falls off smoothly outward.
+  const wide = f.widePx === f.reachPx ? shadow : softened(f.widePx);
   const data = new Uint8Array(2 * letters.length);
   for (let i = 0; i < letters.length; i += 1) {
     data[2 * i] = letters[i];
@@ -275,6 +290,7 @@ export function letterPicture(font: LetterFont, text: string, n: LetterNumbers):
     widthPx: f.widthPx,
     heightPx: f.heightPx,
     data,
+    wide,
     pixelsPerLetterHeight: f.perHeight,
     lineLetterHeights: f.lineLetterHeights,
     widthLetterHeights: f.widthPx / f.perHeight,

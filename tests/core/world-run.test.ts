@@ -4,13 +4,13 @@ import { describe, expect, it } from 'vitest';
 import type { FolderDrawing } from '../../src/core/draw.ts';
 import { walkSeam } from '../../src/capture/walked.ts';
 import { MODES } from '../../src/capture/interface.ts';
-import { START_PRESET } from '../../src/capture/presets.ts';
-import { checkWritten, drawAll, drawEach, DrawingRefused, gatherDrawings, gatherRigSlots, partsAtFault, partsOfSlots, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
+import { presetList, START_PRESET } from '../../src/capture/presets.ts';
+import { checkWritten, drawAll, drawEach, DrawingRefused, gatherDrawings, gatherFolders, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
 import type { System, TickInputs, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { partOf } from '../../src/scenes/area.ts';
 import { inside } from '../../src/walk/geometry.ts';
-import { floorAt, makeState, makeWorld, movingOf, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
+import { enterPresets, floorAt, makeState, makeWorld, movingOf, presetPlace, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
 import { testWorld } from '../../src/walk/testworld.ts';
 import { FAULT_PART, SMALL_RIG, smallRig, smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
@@ -268,6 +268,42 @@ describe('the seam over the walk', () => {
     expect(JSON.stringify(seam.picture(r.goTo(END)))).toBe(JSON.stringify(after));
   });
 
+  it('draws a folder\'s part held up in a still of the folder\'s own view, where its drawing knows how, and as the state has it in every other picture', () => {
+    const plain = smallWorld(units[0]) as FolderDrawing<SmallPart>;
+    // The part held up is told here by its words, which go when the box is taken, and by where its light stands.
+    const [atRest, held]: [number, number, number][] = [[0, 1, -0.3], [0, 1.5, -0.4]];
+    const holds: FolderDrawing<SmallPart> = { ...plain, heldUp: (part) => ({ ...part, taken: true }), light: (part) => (part.taken ? held : atRest) };
+    const of = walkSeam(world, [holds as FolderDrawing], { roundSides: 12, folders: { small: units[0] } });
+    const state = of.make(config.seed, START_PRESET);
+    const before = JSON.stringify(state);
+    const asState = of.picture(state);
+    const shown = of.picture(state, { shows: units[0] });
+    expect(asState.heldUp).toBeUndefined();
+    expect(asState.things.some((t) => t.is === 'words')).toBe(true);
+    expect(asState.carriedLight).toEqual(atRest);
+    expect(shown.heldUp).toEqual(['small']);
+    expect(shown.things.some((t) => t.is === 'words')).toBe(false);
+    expect(shown.carriedLight).toEqual(held);
+    // The state is not moved by it, and the picture of the state right after it is the one before it.
+    expect(JSON.stringify(state)).toBe(before);
+    expect(JSON.stringify(of.picture(state))).toBe(JSON.stringify(asState));
+    // A view of another unit, a still that sits beside a picture, a folder whose drawing has no such member and a
+    // seam that was not told where the drawings lie: each draws the part as the state has it, the same picture.
+    expect(JSON.stringify(of.picture(state, { shows: units[1] }))).toBe(JSON.stringify(asState));
+    expect(of.picture(state, { hands: true, shows: units[0] }).heldUp).toBeUndefined();
+    const without = walkSeam(world, [plain as FolderDrawing], { roundSides: 12, folders: { small: units[0] } });
+    expect(JSON.stringify(without.picture(state, { shows: units[0] }))).toBe(JSON.stringify(without.picture(state)));
+    const untold = walkSeam(world, [holds as FolderDrawing], { roundSides: 12 });
+    expect(JSON.stringify(untold.picture(state, { shows: units[0] }))).toBe(JSON.stringify(asState));
+    // Where the drawings lie is told by their place: the folder that holds a `draw.ts`, by the drawing's slot. The
+    // folder of the walker's hands and tools bears the name of a unit of the config, the one its own view names.
+    const draw = () => [];
+    expect(gatherFolders({ '../one/draw.ts': { drawing: { slot: 'a', draw } }, '../some/two/draw.ts': { drawing: { slot: 'b', draw } }, '../three/draw.ts': {} })).toEqual({ a: 'one', b: 'two' });
+    const folders = gatherFolders();
+    expect(gatherHandsSlots().length).toBeGreaterThan(0);
+    for (const slot of gatherHandsSlots()) expect(Object.keys(config.units), slot).toContain(folders[slot]);
+  });
+
   it('says a preset is built only where a folder hands in the floor it stands on, and says why where it is not', () => {
     // The small world lies where the start is: its floor is handed in, so the start is built.
     expect(seam.presetLacks(START_PRESET)).toBe(null);
@@ -302,7 +338,9 @@ describe('the seam over the walk', () => {
     // A unit with a path of its own, and the place its preset puts the walker.
     const area = real.layout.areas.find((a) => a.path.length > 0 && Object.hasOwn(real.config.units, a.unit));
     if (!area) throw new Error('world/layout.json has no area of a unit with a path');
-    const [x, y, z] = area.path[0].p;
+    // The place is the walk's own word (`presetPlace`), not a point of the path read here: the walk may stand him
+    // off the path's first point, and the raft is laid where he stands.
+    const [x, y, z] = presetPlace(real, area.unit).p;
     const none = { floors: [], solids: [], waters: [], places: [] };
     /** A raft of the test's own: no ground at all, and one floor that moves, laid `awayM` from the preset's place. */
     const raft = (awayM: number): System<Record<string, never>> => ({
@@ -317,7 +355,10 @@ describe('the seam over the walk', () => {
     expect(on.presetLacks(area.unit)).toBe(null);
     expect(on.presetBuilt(area.unit)).toBe(true);
     // The walker of that state stands on the raft's deck.
-    expect(on.make(real.config.seed, area.unit).walker.feet[1]).toBeCloseTo(y, 9);
+    const feet = on.make(real.config.seed, area.unit).walker.feet;
+    expect(feet[1]).toBeCloseTo(y, 9);
+    // And at the place the walk named: the state it makes and its word of the place are one.
+    expect([feet[0], feet[2]].map((v, i) => Math.abs(v - [x, z][i]) < 1e-9)).toEqual([true, true]);
     // The same raft lying elsewhere holds nobody up: not built, and the reason is the floor.
     const off = walkSeam(makeWorld(real, [raft(50) as System]), [], { roundSides: 12 });
     expect(off.presetBuilt(area.unit)).toBe(false);
@@ -349,6 +390,33 @@ describe('the seam over the walk', () => {
     // As the site stands, with nothing taken off, the same presets are built too.
     const whole = walkSeam(site, [], { roundSides: 12 });
     for (const { unit } of riding) expect(whole.presetLacks(unit), unit).toBe(null);
+  });
+
+  it('hands over, as presets of their own names, the states the walk starts the world in by their names: each is built, makes its state, and every view of the config that names one finds it', () => {
+    // On the site as it stands: the small world of this file has no such state.
+    const real = readWalkSources(ROOT);
+    const config = real.config;
+    const world = makeWorld(real, gatherSystems());
+    const seam = walkSeam(world, [], { roundSides: 12 });
+    const enters = enterPresets(world);
+    expect(enters.length).toBeGreaterThan(0);
+    expect((seam.enters ?? []).map((e) => e.name)).toEqual(enters.map((e) => e.name));
+    const backs = setBackPresets(world).map((b) => b.name);
+    for (const { name, row } of enters) {
+      expect(name).toBe(row.id);
+      expect(backs).not.toContain(name);
+      expect(seam.enters?.find((e) => e.name === name)?.what).toContain(row.id);
+      expect(seam.presetLacks(name), name).toBe(null);
+      const state = seam.make(config.seed, name);
+      expect(state.preset).toBe(name);
+      expect(state.walker.table.at, name).toBe(row.id);
+    }
+    // A view's state names a preset of the page's own list, which holds these last.
+    const [sample] = Object.entries(config.units as Record<string, { lookSample?: boolean }>).find(([, unit]) => unit.lookSample === true) ?? [null];
+    const known = presetList(Object.keys(config.units), sample, [...seam.setBacks, ...(seam.enters ?? [])]).map((p) => p.name);
+    for (const { name } of enters) expect(known).toContain(name);
+    const views = config.views as Record<string, { state?: { preset?: string } }>;
+    for (const [view, described] of Object.entries(views)) if (described.state?.preset !== undefined) expect(known, view).toContain(described.state.preset);
   });
 
   it('hands over the set-back points as presets, by the names the walk gives them, and each makes the state at its point', () => {

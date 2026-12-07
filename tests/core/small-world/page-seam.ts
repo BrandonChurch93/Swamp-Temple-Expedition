@@ -7,7 +7,7 @@ import type { FolderDrawing } from '../../../src/core/draw.ts';
 import { seamFrom } from '../../../src/capture/walked.ts';
 import type { WorldSeam } from '../../../src/capture/world.ts';
 import { viewCameras as readViews } from '../../../src/build/view-cameras.ts';
-import { CARRIED_WORD, FAULT_WORD, HANDS_OUT_OF, MODEL_WORD, RIG_WORD, SMALL_MODEL, SMALL_RIG, STANDS_WORD, VIEW_CAMERAS, VIEW_PLACE, VIEW_STATE, WAITS_WORD, smallModel, smallRig, smallWorld } from './small-world.ts';
+import { CARRIED_WORD, FAULT_WORD, HANDS_OUT_OF, MODEL_WORD, RIG_WORD, SMALL_MODEL, SMALL_RIG, STANDS_WORD, HOLDS_WORD, OWN_VIEW, VIEW_CAMERAS, VIEW_PLACE, VIEW_STATE, WAITS_WORD, smallModel, smallRig, smallWorld } from './small-world.ts';
 import { LOOK_WORD, smallLookOf } from './small-look.ts';
 import { smallSources, smallSystem } from './system.ts';
 
@@ -24,7 +24,7 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   const none = address.get(NO_DRAWING.key) === NO_DRAWING.value;
   // `reading` in the address adds the two lines of the reading test, at the letter size and the distance of the config.
   const reading = address.has('reading')
-    ? { letterHeightM: config.engine.wordsLetterHeightM, readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM }
+    ? { letterHeightM: config.engine.wordsLetterHeightM, readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM, ask: address.get('reading') }
     : undefined;
   // `fault=<tick>` makes the small world's list one the drawing contract refuses, from that tick on.
   const faultFrom = address.has(FAULT_WORD) ? Number(address.get(FAULT_WORD)) : null;
@@ -35,7 +35,7 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   // waits in the world. `rig=model` adds
   // no small rig and hands the seam the slot of the built model as such a rig: a rig's part may be a built model.
   const rig = address.get(RIG_WORD.key);
-  if (rig !== null && rig !== RIG_WORD.model && !none) drawings.push(smallRig(Object.keys(config.units)[0], address.get(CARRIED_WORD.key), address.has(WAITS_WORD), address.has(STANDS_WORD)) as FolderDrawing);
+  if (rig !== null && rig !== RIG_WORD.model && !none) drawings.push(smallRig(Object.keys(config.units)[0], address.get(CARRIED_WORD.key), address.has(WAITS_WORD), address.has(STANDS_WORD), address.has(HOLDS_WORD)) as FolderDrawing);
   // `model` in the address adds a built model by its file, and `far` and `dome` name the light groups it stands under.
   const model = address.get(MODEL_WORD.key);
   if (model !== null && !none) drawings.push(smallModel(Object.keys(config.units)[0], model, address.get(MODEL_WORD.piece), address.get(MODEL_WORD.node), address.get(MODEL_WORD.bones), address.get(MODEL_WORD.files), address.get(MODEL_WORD.also)) as FolderDrawing);
@@ -52,6 +52,9 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   const placed = address.get(VIEW_PLACE);
   const [placedView, px, pz, ...point] = placed === null ? [] : placed.split(':');
   const { places, placesWithout } = readViews(placed === null ? {} : { views: { [placedView]: { place: { p: [Number(px), Number(pz)], ...(point.length === 0 ? {} : { lookAt: point.map(Number) }) } } } }, null);
-  const views = address.has(VIEW_CAMERAS) || stated !== null || handsOutOf !== null || placed !== null ? { cameras, without, states, statesWithout, ...(handsOutOf === null ? {} : { handsLeftOut: [handsOutOf] }), ...(places ? { places, placesWithout } : {}) } : null;
-  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : rig === RIG_WORD.model ? [SMALL_MODEL.slot] : [], look, views, handsOutOf === null ? [] : [SMALL_RIG.slot]);
+  // `ownView` names the view that is the small rig's own: the seam is handed its unit, and told the rig's folder is that unit's.
+  const ownView = address.get(OWN_VIEW);
+  const unit = Object.keys(config.units)[0];
+  const views = address.has(VIEW_CAMERAS) || stated !== null || handsOutOf !== null || placed !== null || ownView !== null ? { cameras, without, states, statesWithout, ...(handsOutOf === null ? {} : { handsLeftOut: [handsOutOf] }), ...(ownView === null ? {} : { ownUnits: { [ownView]: unit } }), ...(places ? { places, placesWithout } : {}) } : null;
+  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : rig === RIG_WORD.model ? [SMALL_MODEL.slot] : [], look, views, handsOutOf === null ? [] : [SMALL_RIG.slot], ownView === null ? {} : { [SMALL_RIG.slot]: unit });
 }

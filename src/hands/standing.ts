@@ -4,7 +4,7 @@
 // still's tick"; kit/07-QUALITY-BAR.md, line 78: "a tool that is not held rides where `hands` says").
 // standingSlot makes, from the slot of a state, the slot of such a walker, and the drawing draws it as it draws
 // any slot (./draw.ts): his feet on the floor at x, z, his body turned to `yawDeg`, his head at walk.eyeHeightM
-// over the floor and level, each hand at rest as the walk rests it (src/capture/hand-rest.ts, handAtRest). What
+// over the floor and looking straight ahead, each hand at rest as the walk rests it (src/capture/hand-rest.ts, handAtRest). What
 // the table has in a hand is in that hand; what rides, rides on him (./places.ts, ridePose); the sheath's mouth
 // and the belt's hook are on him. A thing that waits where it is found, or lies where it was let go, is not on
 // the walker and stays where it is in the world; so do the words of the messages. The blade's swing and the

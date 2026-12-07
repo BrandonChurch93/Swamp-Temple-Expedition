@@ -1,0 +1,1674 @@
+{
+ "unit": "heart",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "parts": [
+  {
+   "part": "heart.altar-under-the-tree",
+   "file": "altar-under-the-tree.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13080,
+   "sha256": "9f5fb1f2bda4ac6aa58ae34cc01aca5523b867705f3c794642e92876a638b60d"
+  },
+  {
+   "part": "heart.chamber-paving",
+   "file": "chamber-paving.glb",
+   "materials": [
+    "leaf-litter",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 32887,
+   "bytes": 2646540,
+   "sha256": "1f101ebec6bee68abfc818bfd49e38b6b261e5af0350c6122ea12838dc79c2ff"
+  },
+  {
+   "part": "heart.chamber-wall-run-1",
+   "file": "chamber-wall-run-1.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1068,
+   "bytes": 82576,
+   "sha256": "d5da28df55cef4524c6902932ad2bd296c38a341c446b514327a2ff2707cb566"
+  },
+  {
+   "part": "heart.chamber-wall-run-10",
+   "file": "chamber-wall-run-10.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 5957,
+   "bytes": 303500,
+   "sha256": "e1c3c8f33dc9c2b17a3008d424efe2cdcbc95a2bdad5397257f4670b6bf01ba1"
+  },
+  {
+   "part": "heart.chamber-wall-run-11",
+   "file": "chamber-wall-run-11.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 5628,
+   "bytes": 286344,
+   "sha256": "75fa4ab53c09aec726452c40faad8b9c9542d0e79fdd0879080946f589758e4c"
+  },
+  {
+   "part": "heart.chamber-wall-run-12",
+   "file": "chamber-wall-run-12.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1409,
+   "bytes": 109156,
+   "sha256": "0da94f5a5541956ffc56caf79144bd940127cb3bd6539c8f4fbd07f57972f75c"
+  },
+  {
+   "part": "heart.chamber-wall-run-13",
+   "file": "chamber-wall-run-13.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1102,
+   "bytes": 85640,
+   "sha256": "ae4dd7523fe57104c980ef19441f1ef5a95f988d31e5d0f29a1e837ae8200be1"
+  },
+  {
+   "part": "heart.chamber-wall-run-14",
+   "file": "chamber-wall-run-14.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1074,
+   "bytes": 82396,
+   "sha256": "d392f26197c6d9d483e4a4339becb48d999891108e7cf3c71576c7dacb05dd5c"
+  },
+  {
+   "part": "heart.chamber-wall-run-15",
+   "file": "chamber-wall-run-15.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 7647,
+   "bytes": 365388,
+   "sha256": "15b0d66f014923a82ba789713421ad1858fcdbda18847284c457362febdcf750"
+  },
+  {
+   "part": "heart.chamber-wall-run-2",
+   "file": "chamber-wall-run-2.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1239,
+   "bytes": 94972,
+   "sha256": "22a557331a7cc6e98e22430da5694e3fbf4755d5580fa4b5dda3ad814361c364"
+  },
+  {
+   "part": "heart.chamber-wall-run-3",
+   "file": "chamber-wall-run-3.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 981,
+   "bytes": 76732,
+   "sha256": "77c00dfe493aa9bcb40a47a740b841282c09b829e8f9e619bae30f4aa62937c5"
+  },
+  {
+   "part": "heart.chamber-wall-run-4",
+   "file": "chamber-wall-run-4.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1240,
+   "bytes": 96492,
+   "sha256": "5b2f27d93d3830d5ef04ca30f3da2a421b649676d0c2d3fb0f7511e9adeed7fb"
+  },
+  {
+   "part": "heart.chamber-wall-run-5",
+   "file": "chamber-wall-run-5.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 6111,
+   "bytes": 315952,
+   "sha256": "0609a01e67f066b3437422c1152cd2adb1505d358e9d5d89983f9cd980ec0257"
+  },
+  {
+   "part": "heart.chamber-wall-run-6",
+   "file": "chamber-wall-run-6.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 5107,
+   "bytes": 258184,
+   "sha256": "0a381403f5c950436df6943cf60ad071c2ae76c52d185c0c5f07890c9cb02ddc"
+  },
+  {
+   "part": "heart.chamber-wall-run-7",
+   "file": "chamber-wall-run-7.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 6235,
+   "bytes": 324148,
+   "sha256": "bf1dd59c568405c8488f1f872bc2b8fcbe229be8b1d787d3ff79d855aa8fc709"
+  },
+  {
+   "part": "heart.chamber-wall-run-8",
+   "file": "chamber-wall-run-8.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 5962,
+   "bytes": 300952,
+   "sha256": "17a5549cb9befa58dc79ccb20010a0a3b0f304ff44fb42419249c2eb9b5c5763"
+  },
+  {
+   "part": "heart.chamber-wall-run-9",
+   "file": "chamber-wall-run-9.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 6160,
+   "bytes": 314904,
+   "sha256": "3a1d593c0eb75eb69fc04834f5b5f69ea5eb512c6dae2916926c5ada51cf69f4"
+  },
+  {
+   "part": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
+   "file": "fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 1670,
+   "bytes": 90772,
+   "sha256": "33f3e850fc996459755952657df7f17e71e29b5893ac0dd432fb996590dbd281"
+  },
+  {
+   "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
+   "file": "fallen-fragment-carved-with-ripple-rings-near-right.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 912,
+   "bytes": 39504,
+   "sha256": "cde0d24709dc9849fe54806c5630d9ff0481718010863f334920b6d90d48ef80"
+  },
+  {
+   "part": "heart.fallen-slab-carved-with-ripple-rings-near-left",
+   "file": "fallen-slab-carved-with-ripple-rings-near-left.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 2126,
+   "bytes": 83876,
+   "sha256": "6ecbfa32c3bda04825cdd02e0a0027abbe898402870bd74353af869022231244"
+  },
+  {
+   "part": "heart.ferns-on-the-paving",
+   "file": "ferns-on-the-paving.glb",
+   "materials": [
+    "fern"
+   ],
+   "triangles": 10056,
+   "bytes": 1751356,
+   "sha256": "5483165ea10ba237c6a8730633a4660e39735304a9df567c2232906af4cceede"
+  },
+  {
+   "part": "heart.fluted-pier-near-left",
+   "file": "fluted-pier-near-left.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 6866,
+   "bytes": 264616,
+   "sha256": "cf08013fc6f1103f01df0d547c2506c2dcdffc8faa83d24d4cc0306de7efb1e9"
+  },
+  {
+   "part": "heart.giant-tree-of-the-heart-root-flare",
+   "file": "giant-tree-of-the-heart-root-flare.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 672,
+   "bytes": 28024,
+   "sha256": "b0913037f2446b5a1bdf42725728ee06bca58728ceebd4067107d2a82f937eb8"
+  },
+  {
+   "part": "heart.giant-tree-of-the-heart-trunk",
+   "file": "giant-tree-of-the-heart-trunk.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 7224,
+   "bytes": 255728,
+   "sha256": "0b957f30b27eeebfda77d789079e3a1ba0ff5fdc761866fbcbb2de230883a69b"
+  },
+  {
+   "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
+   "file": "moss-on-the-chamber-wall-and-roots-down-it.glb",
+   "materials": [
+    "hanging-root-curtain",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 11816,
+   "bytes": 694712,
+   "sha256": "a233b1be54d0024819052796d9fad955a9b889e3f9c8424bf189c31afa667f7d"
+  },
+  {
+   "part": "heart.orchids-at-the-foot-of-the-tree",
+   "file": "orchids-at-the-foot-of-the-tree.glb",
+   "materials": [
+    "orchid",
+    "vine-leaf"
+   ],
+   "triangles": 9144,
+   "bytes": 792496,
+   "sha256": "db99a28be8d6d79b47e1c30c259375a4233e568d4dca2f38d394495f0d9ed06e"
+  },
+  {
+   "part": "heart.passage-landing",
+   "file": "passage-landing.glb",
+   "materials": [
+    "leaf-litter",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 320,
+   "bytes": 22800,
+   "sha256": "0b816cf2d13a55688682416bb9b4df0828186b1b584f674ce31545595ef99e1c"
+  },
+  {
+   "part": "heart.passage-roof",
+   "file": "passage-roof.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 390,
+   "bytes": 22764,
+   "sha256": "1520ee5532b4ee45e01b652c49b01668d93f471676d0094359375d309ebe59d3"
+  },
+  {
+   "part": "heart.passage-wall-left",
+   "file": "passage-wall-left.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 11770,
+   "bytes": 581080,
+   "sha256": "3caf5204f9f0eaf0883c13193acb79bdfa82bebc1d9bd7d185b2477c467122e7"
+  },
+  {
+   "part": "heart.passage-wall-right",
+   "file": "passage-wall-right.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 6220,
+   "bytes": 323216,
+   "sha256": "3d17e333cb9800046792adb1eff1b36efa143dc305504ee26beb99be3591b854"
+  },
+  {
+   "part": "heart.pier-with-roots-near-right",
+   "file": "pier-with-roots-near-right.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 444,
+   "bytes": 27164,
+   "sha256": "34d25fffe9c23c5107fcb8aa151ae722f36f0ccf163aed490ca5d7ac52d06087"
+  },
+  {
+   "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
+   "file": "roots-of-the-tree-down-its-trunk-and-over-the-altar.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 2136,
+   "bytes": 118204,
+   "sha256": "38f4efdbbc403ae81049f9bc0ff2c2dfc913f621b4fe20c43bebd386058a8492"
+  },
+  {
+   "part": "heart.roots-round-the-idol",
+   "piece": "cut",
+   "file": "roots-round-the-idol.cut.glb",
+   "materials": [
+    "cracked-grey-root-bark",
+    "cut-vine-wood",
+    "hanging-root-curtain"
+   ],
+   "triangles": 2480,
+   "bytes": 205472,
+   "sha256": "d27bd2801c31c720598c6613f15eb128895174838156195133c0902f4b8494eb",
+   "nodes": [
+    {
+     "node": "hang-00",
+     "at": {
+      "p": [
+       -0.1744,
+       0.5,
+       -46.6889
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.032,
+      "axis": [
+       -0.0809,
+       0.0,
+       0.996722
+      ],
+      "deg": 10.0,
+      "turns": 2.47
+     }
+    },
+    {
+     "node": "fall-00",
+     "at": {
+      "p": [
+       -0.4283,
+       -0.5008,
+       -46.3213
+      ],
+      "q": [
+       -0.643807,
+       0.0,
+       -0.292424,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.008,
+      "dropShare": 0.351,
+      "from": [
+       -0.4096,
+       -0.0895,
+       -46.6915
+      ],
+      "drop": [
+       -0.4096,
+       -0.5104,
+       -46.6915
+      ]
+     }
+    },
+    {
+     "node": "hang-01",
+     "at": {
+      "p": [
+       -0.1583,
+       0.5,
+       -46.6792
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.0,
+      "axis": [
+       0.330317,
+       0.0,
+       0.94387
+      ],
+      "deg": -5.95,
+      "turns": 2.32
+     }
+    },
+    {
+     "node": "fall-01",
+     "at": {
+      "p": [
+       0.188,
+       -0.2748,
+       -46.4037
+      ],
+      "q": [
+       -0.295768,
+       0.0,
+       0.642278,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.113,
+      "dropShare": 0.461,
+      "from": [
+       -0.1667,
+       -0.0713,
+       -46.677
+      ],
+      "drop": [
+       -0.1667,
+       -0.51,
+       -46.677
+      ]
+     }
+    },
+    {
+     "node": "hang-02",
+     "at": {
+      "p": [
+       -0.0739,
+       0.5,
+       -46.6654
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.072,
+      "axis": [
+       -0.414407,
+       0.0,
+       0.910092
+      ],
+      "deg": 7.82,
+      "turns": 2.18
+     }
+    },
+    {
+     "node": "fall-02",
+     "at": {
+      "p": [
+       0.1281,
+       -0.5024,
+       -46.5119
+      ],
+      "q": [
+       -0.46643,
+       0.0,
+       -0.531454,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.01,
+      "dropShare": 0.494,
+      "from": [
+       -0.348,
+       -0.0424,
+       -46.6612
+      ],
+      "drop": [
+       -0.348,
+       -0.5081,
+       -46.6612
+      ]
+     }
+    },
+    {
+     "node": "hang-03",
+     "at": {
+      "p": [
+       -0.4523,
+       0.5,
+       -46.6619
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.056,
+      "axis": [
+       -0.307472,
+       0.0,
+       0.951557
+      ],
+      "deg": 5.27,
+      "turns": 2.02
+     }
+    },
+    {
+     "node": "fall-03",
+     "at": {
+      "p": [
+       0.2033,
+       -0.4998,
+       -46.5824
+      ],
+      "q": [
+       -0.340451,
+       0.0,
+       0.619752,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.125,
+      "dropShare": 0.389,
+      "from": [
+       -0.2753,
+       -0.1,
+       -46.6604
+      ],
+      "drop": [
+       -0.2753,
+       -0.5086,
+       -46.6604
+      ]
+     }
+    },
+    {
+     "node": "hang-04",
+     "at": {
+      "p": [
+       0.2222,
+       0.5,
+       -46.6663
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.003,
+      "axis": [
+       -0.273515,
+       0.0,
+       0.961868
+      ],
+      "deg": -9.16,
+      "turns": 2.34
+     }
+    },
+    {
+     "node": "fall-04",
+     "at": {
+      "p": [
+       0.1916,
+       -0.3648,
+       -46.3264
+      ],
+      "q": [
+       -0.549113,
+       0.0,
+       -0.445505,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.137,
+      "dropShare": 0.471,
+      "from": [
+       0.0447,
+       -0.042,
+       -46.665
+      ],
+      "drop": [
+       0.0447,
+       -0.5126,
+       -46.665
+      ]
+     }
+    },
+    {
+     "node": "hang-05",
+     "at": {
+      "p": [
+       -0.1079,
+       0.5,
+       -46.7071
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.058,
+      "axis": [
+       -0.161451,
+       0.0,
+       0.986881
+      ],
+      "deg": -5.85,
+      "turns": 1.87
+     }
+    },
+    {
+     "node": "fall-05",
+     "at": {
+      "p": [
+       -0.108,
+       -0.5227,
+       -46.6086
+      ],
+      "q": [
+       0.643765,
+       0.0,
+       0.292517,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.103,
+      "dropShare": 0.403,
+      "from": [
+       -0.2441,
+       0.016,
+       -46.7056
+      ],
+      "drop": [
+       -0.2441,
+       -0.5242,
+       -46.7056
+      ]
+     }
+    },
+    {
+     "node": "hang-06",
+     "at": {
+      "p": [
+       -0.249,
+       0.5,
+       -46.6485
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.074,
+      "axis": [
+       -0.329904,
+       0.0,
+       0.944014
+      ],
+      "deg": 7.21,
+      "turns": 2.26
+     }
+    },
+    {
+     "node": "fall-06",
+     "at": {
+      "p": [
+       -0.0472,
+       -0.5198,
+       -46.3206
+      ],
+      "q": [
+       -0.68293,
+       0.0,
+       0.18332,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.169,
+      "dropShare": 0.521,
+      "from": [
+       -0.2031,
+       0.1129,
+       -46.6517
+      ],
+      "drop": [
+       -0.2031,
+       -0.5246,
+       -46.6517
+      ]
+     }
+    },
+    {
+     "node": "hang-07",
+     "at": {
+      "p": [
+       -0.1727,
+       0.5,
+       -46.6801
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.073,
+      "axis": [
+       -0.392498,
+       0.0,
+       0.919753
+      ],
+      "deg": -6.61,
+      "turns": 1.92
+     }
+    },
+    {
+     "node": "fall-07",
+     "at": {
+      "p": [
+       -0.174,
+       -0.4992,
+       -46.6631
+      ],
+      "q": [
+       0.491893,
+       0.0,
+       0.507977,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.135,
+      "dropShare": 0.504,
+      "from": [
+       -0.2572,
+       0.1167,
+       -46.6836
+      ],
+      "drop": [
+       -0.2572,
+       -0.5239,
+       -46.6836
+      ]
+     }
+    },
+    {
+     "node": "hang-08",
+     "at": {
+      "p": [
+       0.2585,
+       0.5,
+       -46.6942
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.029,
+      "axis": [
+       -0.327674,
+       0.0,
+       0.944791
+      ],
+      "deg": -5.96,
+      "turns": 2.25
+     }
+    },
+    {
+     "node": "fall-08",
+     "at": {
+      "p": [
+       -0.0097,
+       -0.5224,
+       -46.495
+      ],
+      "q": [
+       0.472091,
+       0.0,
+       -0.526431,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.173,
+      "dropShare": 0.363,
+      "from": [
+       0.194,
+       0.086,
+       -46.69
+      ],
+      "drop": [
+       0.194,
+       -0.5241,
+       -46.69
+      ]
+     }
+    },
+    {
+     "node": "hang-09",
+     "at": {
+      "p": [
+       -0.0435,
+       0.5,
+       -46.6578
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.029,
+      "axis": [
+       0.166901,
+       0.0,
+       0.985974
+      ],
+      "deg": -11.93,
+      "turns": 1.68
+     }
+    },
+    {
+     "node": "fall-09",
+     "at": {
+      "p": [
+       0.4081,
+       -0.5088,
+       -46.5359
+      ],
+      "q": [
+       0.64831,
+       0.0,
+       -0.282301,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.025,
+      "dropShare": 0.443,
+      "from": [
+       -0.1838,
+       -0.0551,
+       -46.6618
+      ],
+      "drop": [
+       -0.1838,
+       -0.5248,
+       -46.6618
+      ]
+     }
+    },
+    {
+     "node": "hang-10",
+     "at": {
+      "p": [
+       -0.3787,
+       0.5,
+       -46.6997
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.076,
+      "axis": [
+       0.090111,
+       0.0,
+       0.995932
+      ],
+      "deg": 6.86,
+      "turns": 1.85
+     }
+    },
+    {
+     "node": "fall-10",
+     "at": {
+      "p": [
+       -0.2743,
+       -0.4479,
+       -46.5436
+      ],
+      "q": [
+       -0.053229,
+       0.0,
+       -0.7051,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.034,
+      "dropShare": 0.545,
+      "from": [
+       -0.4561,
+       0.0615,
+       -46.6968
+      ],
+      "drop": [
+       -0.4561,
+       -0.5253,
+       -46.6968
+      ]
+     }
+    },
+    {
+     "node": "hang-11",
+     "at": {
+      "p": [
+       -0.0315,
+       0.5,
+       -46.7072
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.034,
+      "axis": [
+       0.080654,
+       0.0,
+       0.996742
+      ],
+      "deg": -7.87,
+      "turns": 2.02
+     }
+    },
+    {
+     "node": "fall-11",
+     "at": {
+      "p": [
+       0.0344,
+       -0.5179,
+       -46.6987
+      ],
+      "q": [
+       0.391015,
+       0.0,
+       -0.589158,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.032,
+      "dropShare": 0.4,
+      "from": [
+       0.1005,
+       0.051,
+       -46.7055
+      ],
+      "drop": [
+       0.1005,
+       -0.5233,
+       -46.7055
+      ]
+     }
+    },
+    {
+     "node": "hang-12",
+     "at": {
+      "p": [
+       -0.2336,
+       0.5,
+       -46.651
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.008,
+      "axis": [
+       0.13266,
+       0.0,
+       0.991162
+      ],
+      "deg": -9.49,
+      "turns": 2.45
+     }
+    },
+    {
+     "node": "fall-12",
+     "at": {
+      "p": [
+       -0.1409,
+       -0.5215,
+       -46.3567
+      ],
+      "q": [
+       -0.057277,
+       0.0,
+       -0.704783,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.009,
+      "dropShare": 0.383,
+      "from": [
+       -0.1144,
+       -0.0539,
+       -46.6506
+      ],
+      "drop": [
+       -0.1144,
+       -0.5244,
+       -46.6506
+      ]
+     }
+    },
+    {
+     "node": "hang-13",
+     "at": {
+      "p": [
+       -0.4027,
+       0.5,
+       -46.6632
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.007,
+      "axis": [
+       -0.352493,
+       0.0,
+       0.935814
+      ],
+      "deg": 8.35,
+      "turns": 1.8
+     }
+    },
+    {
+     "node": "fall-13",
+     "at": {
+      "p": [
+       -0.0496,
+       -0.5215,
+       -46.3417
+      ],
+      "q": [
+       -0.505051,
+       0.0,
+       -0.494898,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.04,
+      "dropShare": 0.512,
+      "from": [
+       -0.3929,
+       -0.0558,
+       -46.6656
+      ],
+      "drop": [
+       -0.3929,
+       -0.5255,
+       -46.6656
+      ]
+     }
+    },
+    {
+     "node": "hang-14",
+     "at": {
+      "p": [
+       -0.0667,
+       0.5,
+       -46.6715
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.036,
+      "axis": [
+       0.306486,
+       0.0,
+       0.951875
+      ],
+      "deg": -10.14,
+      "turns": 1.85
+     }
+    },
+    {
+     "node": "fall-14",
+     "at": {
+      "p": [
+       -0.005,
+       -0.5165,
+       -46.6058
+      ],
+      "q": [
+       -0.456582,
+       0.0,
+       -0.539938,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.127,
+      "dropShare": 0.536,
+      "from": [
+       -0.0107,
+       0.0805,
+       -46.6706
+      ],
+      "drop": [
+       -0.0107,
+       -0.5249,
+       -46.6706
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "part": "heart.roots-round-the-idol",
+   "piece": "whole",
+   "file": "roots-round-the-idol.whole.glb",
+   "materials": [
+    "cracked-grey-root-bark",
+    "hanging-root-curtain"
+   ],
+   "triangles": 2160,
+   "bytes": 106788,
+   "sha256": "aee1b28559f96400cdf78b277e6d0eb186e353814c5dd43c7a47e614e1b49967"
+  },
+  {
+   "part": "heart.roots-that-clasp-the-pier-at-the-near-right",
+   "file": "roots-that-clasp-the-pier-at-the-near-right.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 1680,
+   "bytes": 94628,
+   "sha256": "1da85417b9cc322b7564f2ab22240222a4ed4b0d47bfd94611551070abce09f4"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-1",
+   "file": "step-up-to-the-heart-1.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13088,
+   "sha256": "0fefd0be9811a028a0236430895a0ebf88097559f23bcce09ad98186195ca7cb"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-2",
+   "file": "step-up-to-the-heart-2.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13084,
+   "sha256": "7836e6e98b48e287ca5f266bbd7140ce0f42504c8122510684b22d90dbd4cf07"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-3",
+   "file": "step-up-to-the-heart-3.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13084,
+   "sha256": "73349d3d68234ee2b9fb09532e13801f061dcaad9e9aa95f2e87891d98b6afa7"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-4",
+   "file": "step-up-to-the-heart-4.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 192,
+   "bytes": 13084,
+   "sha256": "516260ab644abb738220ca6db4c5d01ad6c81ecfe750222a585ac17657862429"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-5",
+   "file": "step-up-to-the-heart-5.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 240,
+   "bytes": 15168,
+   "sha256": "efc5ad28013359871e55fb4bb87d6fc027506643164e785651d050bf8a4105eb"
+  },
+  {
+   "part": "heart.step-up-to-the-heart-6",
+   "file": "step-up-to-the-heart-6.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 240,
+   "bytes": 15168,
+   "sha256": "ece137c358de0827241361efcae3d46e5d8b59f49a89915df21d8b96eb3fe5f3"
+  },
+  {
+   "part": "heart.stepping-slabs-in-front-of-the-altar",
+   "file": "stepping-slabs-in-front-of-the-altar.glb",
+   "materials": [
+    "leaf-litter",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 975,
+   "bytes": 80308,
+   "sha256": "29241081a148004ae44b6c18304ef51898217974c2e83e2916a71e1a4e557c98"
+  },
+  {
+   "part": "heart.thick-root-across-the-altar-front",
+   "file": "thick-root-across-the-altar-front.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 1116,
+   "bytes": 52360,
+   "sha256": "b037cd81e26a86eb975737a1daaeeb76566a6001f037e0b71d4ba9d0304c335f"
+  }
+ ],
+ "held": [],
+ "maps": {},
+ "triangles": 171424,
+ "dressing": [
+  {
+   "part": "heart.ferns-on-the-paving",
+   "name": "Ferns on the paving",
+   "at": "Chamber paving",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -3.801,
+    -1.0454,
+    -50.3925
+   ],
+   "max": [
+    3.7822,
+    -0.4795,
+    -42.4226
+   ]
+  },
+  {
+   "part": "heart.orchids-at-the-foot-of-the-tree",
+   "name": "Orchids at the foot of the tree",
+   "at": "Chamber paving",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -2.4014,
+    -1.0405,
+    -50.0421
+   ],
+   "max": [
+    2.2922,
+    -0.511,
+    -45.5073
+   ]
+  },
+  {
+   "part": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
+   "name": "Fallen block carved with ripple rings before the passage wall",
+   "at": "Chamber paving",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -1.2887,
+    -1.02,
+    -44.253
+   ],
+   "max": [
+    -0.2231,
+    -0.0397,
+    -43.2053
+   ]
+  },
+  {
+   "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
+   "name": "Roots of the tree down its trunk and over the altar",
+   "at": "Giant tree of the heart, trunk",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -2.4953,
+    -1.0266,
+    -49.9856
+   ],
+   "max": [
+    2.5251,
+    3.3807,
+    -45.6499
+   ]
+  },
+  {
+   "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
+   "name": "Moss on the chamber wall and roots down it",
+   "at": "Chamber wall, run 8",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -5.4187,
+    -0.998,
+    -51.9543
+   ],
+   "max": [
+    5.2399,
+    2.3191,
+    -43.6972
+   ]
+  },
+  {
+   "part": "heart.roots-that-clasp-the-pier-at-the-near-right",
+   "name": "Roots that clasp the pier at the near right",
+   "at": "Pier with roots, near right",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    2.6988,
+    -1.0023,
+    -49.6701
+   ],
+   "max": [
+    4.6959,
+    2.2678,
+    -46.4583
+   ]
+  }
+ ],
+ "stone": {
+  "solids": 32,
+  "blocks": 600,
+  "leftOpen": [],
+  "paving": 214,
+  "endCut": 4,
+  "ruinGone": 21,
+  "litter": {
+   "pieces": 5176,
+   "leavesAtTheFeet": 0,
+   "twigs": 141,
+   "heaps": 23,
+   "leavesInHeaps": 3428,
+   "feet": []
+  },
+  "ferns": {
+   "ferns": 25,
+   "fronds": 246,
+   "notMade": 3,
+   "feet": [
+    [
+     -1.841,
+     -44.525
+    ],
+    [
+     -2.618,
+     -44.645
+    ],
+    [
+     -1.362,
+     -43.729
+    ],
+    [
+     1.95,
+     -43.662
+    ],
+    [
+     2.24,
+     -44.303
+    ],
+    [
+     3.193,
+     -44.587
+    ],
+    [
+     -2.156,
+     -49.208
+    ],
+    [
+     -2.17,
+     -46.606
+    ],
+    [
+     -2.457,
+     -48.287
+    ],
+    [
+     2.461,
+     -47.111
+    ],
+    [
+     -1.25,
+     -46.105
+    ],
+    [
+     0.666,
+     -45.919
+    ],
+    [
+     2.319,
+     -47.97
+    ],
+    [
+     1.058,
+     -49.43
+    ],
+    [
+     0.411,
+     -50.213
+    ],
+    [
+     -3.577,
+     -43.862
+    ],
+    [
+     -3.017,
+     -44.259
+    ],
+    [
+     2.356,
+     -42.919
+    ],
+    [
+     1.951,
+     -43.195
+    ],
+    [
+     1.239,
+     -46.108
+    ],
+    [
+     -1.401,
+     -45.626
+    ],
+    [
+     1.564,
+     -44.375
+    ],
+    [
+     1.544,
+     -45.508
+    ],
+    [
+     -0.81,
+     -42.845
+    ],
+    [
+     -1.298,
+     -42.937
+    ]
+   ]
+  },
+  "orchids": {
+   "orchids": 11,
+   "leaves": 75,
+   "stems": 30,
+   "blossoms": 204,
+   "notMade": 2,
+   "feet": [
+    [
+     -2.15,
+     -49.2
+    ],
+    [
+     1.93,
+     -48.477
+    ],
+    [
+     0.733,
+     -49.817
+    ],
+    [
+     -2.046,
+     -46.718
+    ],
+    [
+     1.962,
+     -46.475
+    ],
+    [
+     -1.237,
+     -45.948
+    ],
+    [
+     -1.333,
+     -46.158
+    ],
+    [
+     -0.927,
+     -45.911
+    ],
+    [
+     -0.773,
+     -45.743
+    ],
+    [
+     -1.131,
+     -46.133
+    ],
+    [
+     -1.105,
+     -45.753
+    ]
+   ]
+  },
+  "fallenBlock": {
+   "stones": 3,
+   "rings": 5,
+   "points": 841,
+   "min": [
+    -1.289,
+    -1.02,
+    -44.253
+   ],
+   "max": [
+    -0.223,
+    -0.04,
+    -43.205
+   ]
+  },
+  "tree": {
+   "sides": 56,
+   "flareRings": 7,
+   "trunkRings": 65,
+   "lying": 3,
+   "roots": {
+    "thick": 4,
+    "thin": 5,
+    "tried": 21,
+    "longestM": 5.42,
+    "forks": 5,
+    "stout": 7,
+    "gripRight": 2,
+    "gripLeft": 2
+   }
+  },
+  "wallGrowth": {
+   "walls": 11,
+   "roots": 33,
+   "pads": 638,
+   "longestM": 3.63,
+   "forks": 35
+  },
+  "claspRoots": {
+   "Pier with roots, near right": {
+    "roots": 5,
+    "longestM": 5.4,
+    "fingers": 13,
+    "strands": 4
+   }
+  },
+  "cutVines": {
+   "strands": 15,
+   "leaves": 0,
+   "nodes": 30,
+   "longestLengthM": 0.417,
+   "cutOverFloorM": [
+    0.604,
+    0.826
+   ],
+   "floorM": -0.53,
+   "part": "heart.roots-round-the-idol",
+   "lengthM": 0.45
+  }
+ }
+}

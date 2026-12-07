@@ -1,6 +1,6 @@
 // Area 7, the flooded room. Sources: kit/02-SUBJECT.md, The route (area 7), Mechanisms, Points the pictures do not settle (3, 11);
 // world/layout.json, area 7, path and solids; creatures.small; settled SP8, SP15.
-import type { AreaBuilder } from '../table.ts';
+import { WORKING_PICK, type AreaBuilder } from '../table.ts';
 
 export function flooded(b: AreaBuilder): void {
   // The rings of the layout's list, in the order of the stops of the layout's path: ring 1 is the first the path comes to.
@@ -56,7 +56,7 @@ export function flooded(b: AreaBuilder): void {
     'Ring heads and the far door', pulls,
     `a ring pulled in its turn drops its catch, and the catch holds: the count of catches that hold goes up by one. The ring runs back into its head when the hand lets go. ${rings.map((r, i) => `${ring(i)}: "${r.name}"`).join('; ')}`, order,
   );
-  const letGo = b.mechanism('Ring heads and the far door', wrong, 'a ring pulled out of its turn lets every catch go at once: the count is none again, and the next right ring is the first. The ring runs back into its head when the hand lets go. No flash, no set-back, no message', outOfTurn);
+  const letGo = b.mechanism('Ring heads and the far door', wrong, `a ring pulled out of its turn lets every catch go at once: the count is none again, and the next right ring is the first. The ring runs back into its head when the hand lets go. No flash, no set-back, no message. Its cue is heard muffled while the walker's head is under the water: by where his head is, and not by where the ring hangs (${WORKING_PICK})`, outOfTurn);
   // The far door: world/layout.json has where it is and how far it travels, and the cue's words follow it.
   const sinks = b.mechanism('Ring heads and the far door', [pulls[n - 1]], 'when the last catch holds, the far door sinks into the floor and stays down, and water sluices over its top once it is under the surface', {
     point: 'the manager\'s call on the far door, Dec 2, 2026, 10:26 PM MT, as the lead passed it on', ruled: true,

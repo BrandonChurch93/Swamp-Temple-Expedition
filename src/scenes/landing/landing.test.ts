@@ -3,14 +3,17 @@
 // the start of the walk set off once at the bow in the tick the bow meets the dock, the one flat boat (here on the way in, gone in the tick the
 // escape's folder has it at the foot of the flight, and neither place in sight from the walker's eyes at that
 // tick), and the same frame from the same tick.
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { standInsOf } from '../../core/draw.ts';
+import { standInsOf, type BuiltModel } from '../../core/draw.ts';
+import { ownParts, standInOf, stillStandIns } from '../standins.ts';
 import { buildOf, grown, partOf, shapeOf, thingOf, within } from '../area.ts';
 import { reachAt } from '../reach.ts';
 import { bottomOf, gapTo, topOf, turned } from '../../walk/geometry.ts';
 import { floorAt, makeState, presetPlace, rideIn, setBackPresets, stillInputs } from '../../walk/state.ts';
 import { step } from '../../walk/step.ts';
-import { actsIn, drawn, foundIn, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, drawn, foundIn, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, WorldState } from '../../walk/contract.ts';
 import { boatOf as waitingBoatOf, UNIT as ESCAPE } from '../escape/system.ts';
 import { allStates } from '../../walk/table.ts';
@@ -33,20 +36,58 @@ const stoodStill = (ticks: number, events: TickEvent[] = [], preset: string = UN
 const GLIDE = glideTicks(sources);
 
 describe('the landing', () => {
-  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id, once the boat has come in', () => {
-    expect(layoutFaults(UNIT, drawn(UNIT, stoodStill(GLIDE)))).toEqual([]);
-    // And in a walk made further along the way, from its first tick.
-    expect(layoutFaults(UNIT, drawn(UNIT, stateIn(UNIT, lastStateOf(UNIT))))).toEqual([]);
+  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id or as its built file, once the boat has come in', () => {
+    // Once the boat has come in, and in a walk made further along the way, from its first tick.
+    for (const state of [stoodStill(GLIDE), stateIn(UNIT, lastStateOf(UNIT))]) {
+      const list = drawn(UNIT, state);
+      // A thing of the layout that a built file stands for hands in no stand-in: its stand-in takes the file's place here,
+      // so that the one check of the layout reads the whole area (as ../crossing/crossing.test.ts does).
+      const built = list.filter((thing): thing is BuiltModel => thing.is === 'model').map((thing) => thing.part);
+      // The boat is drawn as the one made file of the flat boat (./boat.test.ts): its stand-in at its rest takes the file's place too.
+      const replaced = [...stillStandIns(sources, UNIT), standInOf(UNIT, thingOf(sources, UNIT, 'boat'))].filter((thing) => built.includes(thing.part));
+      expect(standInsOf(list).filter((thing) => built.includes(thing.part))).toEqual([]);
+      expect(layoutFaults(UNIT, [...standInsOf(list), ...replaced])).toEqual([]);
+      expect([...new Set(built)].sort()).toEqual(replaced.map((thing) => thing.part).sort());
+      // The broken copy: without the stand-ins the files stand for, the layout's check finds each of them missing.
+      expect(replaced.length).toBeGreaterThan(0);
+      // A way of steps is no thing of the layout (./models.test.ts holds its boards to its footing): the layout's check misses the rest.
+      expect(layoutFaults(UNIT, standInsOf(list)).length).toBe(replaced.filter((thing) => !ownParts(sources, UNIT).includes(thing.part)).length);
+    }
   });
 
-  it('lists in parts.json every part it draws, each a stand-in under a heading of the kit', () => {
-    expect(partsFaults(UNIT, wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s))))).toEqual([]);
+  it('lists in parts.json every part it draws under a heading of the kit: the built things as made by the script of the bake, with their files; the rest as stand-ins', () => {
+    const lists = wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)));
+    const models = lists.flatMap((list) => list.filter((t): t is BuiltModel => t.is === 'model'));
+    // The stand-ins, and every other row of the file, are held as they were: the check reads the rows of the parts no model stands for.
+    const others = partsFaults(UNIT, lists).filter((fault) => !models.some((m) => fault.startsWith(`${m.part} `) || fault.startsWith(`${m.part}:`)));
+    expect(others).toEqual([]);
+    expect(models.length).toBeGreaterThan(0);
+    const partsOf = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }).tools.parts;
+    const rows = (JSON.parse(readFileSync(resolve(ROOT, 'src', 'scenes', UNIT, partsOf.file), 'utf8')) as { parts: { id: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] }).parts;
+    for (const part of new Set(models.map((m) => m.part))) {
+      const row = rows.find((r) => r.id === part);
+      expect(row, `${part} is drawn and is not in parts.json`).toBeDefined();
+      expect(row!.madeOf.by, part).toBe(partsOf.scriptMade);
+      expect(partsOf.madeBy[row!.state], `${part}: ${row!.state}`).toContain(row!.madeOf.by);
+      expect(models.filter((m) => m.part === part).map((m) => m.file).filter((f) => !row!.madeOf.files.includes(f)), part).toEqual([]);
+      expect(row!.madeOf.files.filter((f) => !existsSync(resolve(ROOT, f))), part).toEqual([]);
+      expect(row!.madeOf.script?.branch, part).toBeTruthy();
+      expect(row!.madeOf.script?.path, part).toBeTruthy();
+      expect(row!.madeOf.script?.commit ?? '', part).toMatch(/^[0-9a-f]{7,40}$/);
+      expect(lists.flatMap((list) => standInsOf(list)).some((t) => t.part === part), `${part} is a model and a stand-in`).toBe(false);
+    }
   });
 
   it('stands the walker in the boat at the height the layout gives, and holds him from the boat to the first run', () => {
     const landed = stoodStill(GLIDE);
-    pathOf(UNIT)[0].forEach((v, i) => expect(landed.walker.feet[i]).toBeCloseTo(v, 9));
+    // His first place is the walk's to give (`presetPlace`, src/walk/state.ts; the lead's note n2630 of Dec 4, 2026, 8:10 PM MT,
+    // point 3): it is read there and held to the boat of the layout, on its floor at its rest and at the floor's height.
+    const place = presetPlace(sources, UNIT).p;
+    place.forEach((v, i) => expect(landed.walker.feet[i]).toBeCloseTo(v, 9));
     const floor = boatFloor(sources);
+    expect(within(grown(floor.shape, 1e-9), [place[0], floor.shape.centre[1], place[2]])).toBe(true);
+    expect(place[1]).toBeCloseTo(topOf(floor.shape), 9);
+    expect(within(grown(floor.shape, 1e-9), [place[0] + thingOf(sources, UNIT, 'boat').size![0], floor.shape.centre[1], place[2]])).toBe(false);
     expect(floor.shape.centre[1] + (floor.shape.kind === 'box' ? floor.shape.size[1] : 0) / 2).toBeCloseTo(pathOf(UNIT)[build.boatFloorPoint][1], 9);
     expect(pathFaults(stateIn(UNIT, lastStateOf(UNIT)), pathOf(UNIT))).toEqual([]);
   });
@@ -61,7 +102,8 @@ describe('the landing', () => {
     // A floor the config names under `noFloor` of the unit's `build` (addendum 013, rule 3; `groundOf` in ../area.ts) is no floor of the ground and is drawn as before.
     // Today the list is empty here: the landing's bed stays a floor of the walk for now (the lead's ruling of Dec 3, 2026, 9:48 PM MT), and this part runs over none.
     const off = ((build as LandingBuild & { noFloor?: string[] }).noFloor ?? []).map((name) => partOf(UNIT, name));
-    const parts = new Set(standInsOf(drawn(UNIT, makeState(world, SEED, UNIT))).map((t) => t.part));
+    // Drawn: as its stand-in, or as the built file that stands for it (./models.test.ts).
+    const parts = new Set(drawn(UNIT, makeState(world, SEED, UNIT)).flatMap((t) => (t.is === 'standin' || t.is === 'model' ? [t.part] : [])));
     for (const id of off) {
       expect(kept.has(id), id).toBe(false);
       expect(parts.has(id), id).toBe(true);
@@ -143,7 +185,12 @@ describe('the landing', () => {
   const boatThing = thingOf(sources, UNIT, 'boat');
   const boatId = partOf(UNIT, boatThing.name);
   const floorOf = (state: WorldState) => system.moving!(state.slots[UNIT] as LandingSlot, state.tick, world).floors;
-  const drawnBoat = (state: WorldState) => standInsOf(drawn(UNIT, state)).filter((t) => t.part === boatId);
+  /**
+   * The boat as it is drawn, with the middle of its box at the tick: a stand-in's pose is that middle; the made file (./draw.ts)
+   * stands in the box of the escape's waiting boat, and its pose is how far it is moved from there.
+   */
+  const drawnBoat = (state: WorldState) => drawn(UNIT, state).flatMap((t) => ((t.is === 'standin' || (t.is === 'model' && t.piece === undefined)) && t.part === boatId
+    ? [{ pose: { p: t.pose.p.map((v, i) => (t.is === 'model' ? v + waitingBoatOf(sources).solid.centre[i] : v)) } }] : []));
 
   it('glides the boat in along the layout\'s line with the walker on it: at tick 0 its floor lies at the line\'s start under him, it slows all the way, and after the config\'s time it lies where the layout has it', () => {
     const line = boatThing.line_in as number[][];
@@ -210,8 +257,9 @@ describe('the landing', () => {
   // The one flat boat (kit/addenda/009-the-layouts-seventh-pass.md, rule 12).
   const boat = partOf(UNIT, thingOf(sources, UNIT, 'boat').name);
   const waiting = waitingBoatOf(sources);
-  const here = (state: WorldState): number => standInsOf(drawn(UNIT, state)).filter((t) => t.part === boat).length;
-  const there = (state: WorldState): number => standInsOf(drawn(ESCAPE, state)).filter((t) => t.part === waiting.part).length;
+  // The boat itself is counted: what lies in it (a piece of its part, ./boat.test.ts) goes with it and is no boat.
+  const here = (state: WorldState): number => drawn(UNIT, state).filter((t) => 'part' in t && t.part === boat && !('piece' in t && t.piece !== undefined)).length;
+  const there = (state: WorldState): number => drawn(ESCAPE, state).filter((t) => 'part' in t && t.part === waiting.part).length;
   const unitOfState = new Map(allStates(world.table).map((s) => [s.id, s.unit]));
   /** The moment the boat leaves the landing, by the landing's own word: the first state of the route in which it is not here, and the state before it. */
   const trigger = (() => {

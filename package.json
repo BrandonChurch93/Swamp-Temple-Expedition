@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "vitest run",
+    "test": "vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs",
     "still": "node tools/still.mjs",
     "budget": "node tools/budget.mjs",
     "determinism": "node tools/determinism.mjs",
@@ -49,6 +49,7 @@
   },
   "devDependencies": {
     "iwer": "2.9.2",
+    "meshoptimizer": "1.1.1",
     "playwright-core": "1.65.1",
     "typescript": "7.0.2",
     "vite": "8.4.1",

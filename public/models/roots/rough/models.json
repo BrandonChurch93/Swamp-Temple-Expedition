@@ -60,9 +60,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 483,
-   "bytes": 26448,
-   "sha256": "339ad5dbdb917946cbc01639ac09a61b9219776e651909f5313ea7baa6930809"
+   "triangles": 345,
+   "bytes": 20072,
+   "sha256": "442d5b95baf9dfd4037b25f368b359526fe04f05605c77698733c36e81e9d4ec"
   },
   {
    "part": "roots.entry-wall-above-the-way-in",
@@ -70,9 +70,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1228,
-   "bytes": 75992,
-   "sha256": "7775060dffac29c2c0651c0697af9ebab956a16943c87ac464735e9a3288cbdf"
+   "triangles": 788,
+   "bytes": 56996,
+   "sha256": "9c5145ef8b3fd4e19999c0510a37be424e7adf08f081192041e6a76b1f5cda9f"
   },
   {
    "part": "roots.entry-wall-left-of-the-way-in",
@@ -80,9 +80,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1461,
-   "bytes": 92968,
-   "sha256": "47cedf68337f991a4abce7afa7d1d490ba80749b6d0873a72f3f91741c4baf0d"
+   "triangles": 957,
+   "bytes": 71132,
+   "sha256": "b2ce79973a0ded289879c56e1600b3cc9b290687479698abc9c15e624aeca967"
   },
   {
    "part": "roots.entry-wall-right-of-the-way-in",
@@ -90,9 +90,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1461,
-   "bytes": 92468,
-   "sha256": "187a2103be442dbf43240fb2144f4eb341fd7679ac7d1c819178a7f026393e20"
+   "triangles": 957,
+   "bytes": 70624,
+   "sha256": "98221cb800729990e7d642cb01ab8582d1367b79b45b3b263819e2833f3739a1"
   },
   {
    "part": "roots.far-wall-above-the-way-on",
@@ -100,9 +100,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1266,
-   "bytes": 78680,
-   "sha256": "bdd1dc8bf1fe4402ad1a842614c9dcda73dd3aee70d984ee40c8fc11284e35eb"
+   "triangles": 810,
+   "bytes": 58916,
+   "sha256": "1ebcc860f8554e0a7a788206d62f76501d3c3acf3d621df2982f37c882461e48"
   },
   {
    "part": "roots.far-wall-left-of-the-way-on",
@@ -110,9 +110,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1673,
-   "bytes": 105552,
-   "sha256": "56aad64cdbd9bc17c9c29b40744f2467051cf5a430dd466194ab630876af0e6d"
+   "triangles": 1093,
+   "bytes": 80456,
+   "sha256": "ee8c293c1f1823ccef4e6b3d9e226112a79d9030ac2e1253bb9612d22064d99b"
   },
   {
    "part": "roots.far-wall-right-of-the-way-on",
@@ -120,9 +120,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1730,
-   "bytes": 108076,
-   "sha256": "beac657f520bd6e6e0d7469e515c6d82f4bce3f70b1c53ba5b3b11d773987679"
+   "triangles": 1126,
+   "bytes": 81936,
+   "sha256": "6a08289015aaa09aba46e020bc911436b10b974ef2dfe4a9b4fc946a8d39ae7e"
   },
   {
    "part": "roots.floor-slabs",
@@ -131,9 +131,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 33263,
-   "bytes": 2497204,
-   "sha256": "4223ba1c53abf31f6d01748012881fb128dca639d30d7a113ef7f9a95f5d78b7"
+   "triangles": 37301,
+   "bytes": 2859336,
+   "sha256": "cff34206431ba802f3f0c6607d4472da393a78263ca9e3ceb6f02e7a43e3449a"
   },
   {
    "part": "roots.hanging-roots-thick-near-left",
@@ -141,9 +141,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 7296,
-   "bytes": 385756,
-   "sha256": "ab0d7629d8cc61fb017f11ac59d0fb76f567f71a4c16b3384c3bb57a6dd7d9e3"
+   "triangles": 11052,
+   "bytes": 559328,
+   "sha256": "828b25af5fa8a15b3acba5cb9608feb4aa7ec5fec823dda1c2e7449a5c7e24ad"
   },
   {
    "part": "roots.hanging-roots-thick-right-over-the-murals",
@@ -151,9 +151,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 4046,
-   "bytes": 220212,
-   "sha256": "428cfbe68bbd6bee4f6915a1cdce4deb0a3e5dc6dbf3a367ac6961432f08f744"
+   "triangles": 4473,
+   "bytes": 235212,
+   "sha256": "950a211dc6182783b7e64b8398fda54246a1db56e54da7c89532111887d3f0ad"
   },
   {
    "part": "roots.hanging-roots-thin-across-the-hall",
@@ -161,9 +161,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 3966,
-   "bytes": 244036,
-   "sha256": "2a67183a9e7be26543c72839c0ad86486f47f18db66609b5a42cbfb86272b54f"
+   "triangles": 1926,
+   "bytes": 130768,
+   "sha256": "0e60caaad5c8d6a84bf9359ceea6a053ab38116ebee51f196c1f76b7f4ee0079"
   },
   {
    "part": "roots.left-wall",
@@ -171,9 +171,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 16578,
-   "bytes": 1029644,
-   "sha256": "0078c162fbc9a88214f1daf21baa759cb45a01e3be22dd78a04b44bf2f66b9c5"
+   "triangles": 10842,
+   "bytes": 781080,
+   "sha256": "d3cf227625a500e24a4d4fed6d4100c2f5b70a3caafd586a529e449f02de5b9f"
   },
   {
    "part": "roots.loose-strands-before-the-pier",
@@ -181,9 +181,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 318,
-   "bytes": 20572,
-   "sha256": "6f33ff631ba57d70e9f0de146d1740ecdd45f159a0ce42b4f40fa42acfe96a37"
+   "triangles": 228,
+   "bytes": 15836,
+   "sha256": "13ebcb254556efbe5f569f9892c0bda9abef58550fa549f08d58cef4120f1111"
   },
   {
    "part": "roots.murals-on-the-right-wall",
@@ -202,9 +202,9 @@
    "materials": [
     "pale-fungus"
    ],
-   "triangles": 420,
-   "bytes": 23204,
-   "sha256": "cbb5b0ba772aac82e72f436636884d8adbb8abba9fa60a0be8093dc1f5dcff69"
+   "triangles": 462,
+   "bytes": 25356,
+   "sha256": "7a2c911a23d87cd11a99414dfe611a3b4fb51bfa78e4304a3d96049b471e9bd0"
   },
   {
    "part": "roots.right-wall-lower",
@@ -212,9 +212,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 11705,
-   "bytes": 739736,
-   "sha256": "55781c9e33e139ecb239eb6af8258e7dffe8433724a03d53f3712c925ab0b7bd"
+   "triangles": 7765,
+   "bytes": 569036,
+   "sha256": "8a24a1ca19352aa7ccf448e7a8056008352991834e4eea631ca81ae44807745f"
   },
   {
    "part": "roots.right-wall-upper-far",
@@ -222,9 +222,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2284,
-   "bytes": 139664,
-   "sha256": "c568ec02c11003943162df0b787d1c131438a12641cd74b14b0b758c2b048f5e"
+   "triangles": 1460,
+   "bytes": 104032,
+   "sha256": "fe71ce6e4fa0dc4afd15693d718fb423d04d133c42d6ab19246bd8a385f4da01"
   },
   {
    "part": "roots.right-wall-upper-near",
@@ -232,9 +232,59 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1068,
-   "bytes": 66732,
-   "sha256": "6b029a7cd5279b5e9cb641f0419a2e4e10b34e24848e36f3813c9ad50d9ca26a"
+   "triangles": 684,
+   "bytes": 50084,
+   "sha256": "4bb325b3a4fad2dfcfe7b849cf73cec717e2c5c9b4b5c17ede06281dc8343069"
+  },
+  {
+   "part": "roots.root-mass-down-the-left-wall-at-the-far-end",
+   "file": "root-mass-down-the-left-wall-at-the-far-end.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 4190,
+   "bytes": 207476,
+   "sha256": "10157b3a11af5bfb219f5a07fb0674529f37c5c2324790f1a9c7c87854d6b855"
+  },
+  {
+   "part": "roots.root-mass-down-the-right-wall-at-the-far-end",
+   "file": "root-mass-down-the-right-wall-at-the-far-end.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 3835,
+   "bytes": 196104,
+   "sha256": "c5a1b0f33eba42eefccaa278f84b1dc5d9327b992c1c2c2038faf786581e281c"
+  },
+  {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-left",
+   "file": "roots-from-the-vault-to-the-floor-before-the-webs-left.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 2928,
+   "bytes": 147428,
+   "sha256": "653f68c52bb53f6e2ed6730c9fc15d10eb17daea89cff6696811c9e58966e7dd"
+  },
+  {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-right",
+   "file": "roots-from-the-vault-to-the-floor-before-the-webs-right.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 2464,
+   "bytes": 128624,
+   "sha256": "d2e94fc06d542fe8c04fbb4d316f6e8b524f7edfc36e738ebc575589de00145b"
+  },
+  {
+   "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+   "file": "roots-hanging-from-the-vault-before-the-webs.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 7144,
+   "bytes": 394820,
+   "sha256": "8b0b49fb0b08249ebbb880d540b3badf1d22105fd2f2a3fd8eecf3859afadb5b"
   },
   {
    "part": "roots.roots-sprawling-over-the-floor-on-the-path",
@@ -242,9 +292,39 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 565,
-   "bytes": 31656,
-   "sha256": "5150157290e88908b4b3c8cb790c2c5d010c839735251dfb3311e7463ed07526"
+   "triangles": 395,
+   "bytes": 23748,
+   "sha256": "fb6a343b2e31c7c3c2136c5164b63535fc386fd206b7610db5a53e9113e5882a"
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets",
+   "file": "roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 2571,
+   "bytes": 138008,
+   "sha256": "4bf4604052e5ca07c196400b074a1a98340ecf9617fadbf3d21c3126f37e8093"
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-left-wall-near",
+   "file": "roots-that-grip-the-stones-of-the-left-wall-near.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 3222,
+   "bytes": 174616,
+   "sha256": "cf9dcd3df5095a3491bfdbdba63d8170a8a556c395c8d8eb786ec281def4341b"
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-right-wall",
+   "file": "roots-that-grip-the-stones-of-the-right-wall.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 6968,
+   "bytes": 365708,
+   "sha256": "bca28761695a2fcb550a0f29d0c23d0fd1c26901f02c44b66ec21a8beb37d96d"
   },
   {
    "part": "roots.roots-through-hole-in-the-roof-above-the-webs",
@@ -252,9 +332,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 857,
-   "bytes": 53788,
-   "sha256": "74509b152891ccff4a4be6638e8f2333e58420e1e7701c8206a723cf63fc78d4"
+   "triangles": 585,
+   "bytes": 40508,
+   "sha256": "3b5f78e99bd20ce5b266eccc2a281fa59cee3efca847909a58a1175765f82e8e"
   },
   {
    "part": "roots.roots-through-near-hole-in-the-roof",
@@ -262,9 +342,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 1116,
-   "bytes": 65708,
-   "sha256": "bae8ceb2c35287fb7a2f72dd54ff27752a6611b9bd7f1baa2b0798c8ab99482d"
+   "triangles": 796,
+   "bytes": 50000,
+   "sha256": "1d5ba67b05f7792ed67faabed0353198e65c4bd7bf44aca4abf3ac289d1d37a9"
   },
   {
    "part": "roots.square-pier-left-1",
@@ -392,9 +472,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 9604,
-   "bytes": 528288,
-   "sha256": "a0de047c3e6ea74636a45a548eefe2d69cd7167dbfca4456022016efb8a03d2e"
+   "triangles": 9964,
+   "bytes": 482900,
+   "sha256": "728a8076eab0053cb755b4cf0089a8f431f087d844e023db06e4d846fbc593cd"
   },
   {
    "part": "roots.strands-down-the-right-wall",
@@ -402,9 +482,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 2462,
-   "bytes": 137108,
-   "sha256": "475dc015e963efa0c2f0081f4e177e75db83524bb0011eda7e6c97f58c157608"
+   "triangles": 1710,
+   "bytes": 99108,
+   "sha256": "5169c2d0c8c19b0294a14223518e85aa6b48207841250070e66fa6074a8a8306"
   },
   {
    "part": "roots.strands-twisting-into-one-trunk-at-the-pier",
@@ -412,9 +492,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 1632,
-   "bytes": 83592,
-   "sha256": "1f040ec59b82cd41a6c47c182cdd739bd9350f188e78dd75f1f5bacf52647572"
+   "triangles": 1120,
+   "bytes": 59008,
+   "sha256": "739a855d43ae787a2d06ddd88edd5f21220817b08e0b2649485c9b22165d9f29"
   },
   {
    "part": "roots.vault-crown-entry-end",
@@ -442,9 +522,9 @@
    "materials": [
     "spider-web"
    ],
-   "triangles": 793,
-   "bytes": 45772,
-   "sha256": "f577d657d9ba128f76f17622cb34294881fed0b0825608e27d43ab763d9bd127"
+   "triangles": 781,
+   "bytes": 45140,
+   "sha256": "d88b092a0a955e15b20d7608b85317485bd1e8ea631a367ce87b58238300b75c"
   },
   {
    "part": "roots.web-sheets-on-the-left-wall",
@@ -452,9 +532,9 @@
    "materials": [
     "spider-web"
    ],
-   "triangles": 1766,
-   "bytes": 81212,
-   "sha256": "36703e70cb06f1d14f38b76438f48135dc481e9178c742b1622e638a2af02b56"
+   "triangles": 1688,
+   "bytes": 77104,
+   "sha256": "d57a15d958da2e20f8e9e9efc1334b42c83fb857664c55c88a139573c5b1f986"
   },
   {
    "part": "roots.webs-across-the-far-end",
@@ -463,28 +543,28 @@
     "leaf-litter",
     "spider-web"
    ],
-   "triangles": 4272,
-   "bytes": 189060,
-   "sha256": "aba83ac8a927c0aae036495d45cee7690a0fde3b3f727e1b7ebbb1249f5d7dd7"
+   "triangles": 4122,
+   "bytes": 181160,
+   "sha256": "0bf5e9ecbfbac6896e7d68d7668e0c32622f1ef91b57528a6df2b2fd533424ae"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 165175,
+ "triangles": 188614,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
    "name": "Strands down the left wall",
    "at": "Left wall",
    "min": [
-    -2.491,
-    -0.0028,
-    -19.0944
+    -2.4844,
+    0.0037,
+    -19.092
    ],
    "max": [
-    -1.367,
-    5.5028,
-    -16.4408
+    -1.2042,
+    5.506,
+    -16.4881
    ]
   },
   {
@@ -492,13 +572,13 @@
    "name": "Strands down the right wall",
    "at": "Right wall, lower",
    "min": [
-    1.7073,
-    -0.0024,
-    -18.6141
+    1.707,
+    0.0008,
+    -18.6177
    ],
    "max": [
-    2.4896,
-    5.5023,
+    2.4879,
+    5.503,
     -17.2251
    ]
   },
@@ -512,8 +592,8 @@
     -19.7855
    ],
    "max": [
-    2.1863,
-    5.5006,
+    2.1855,
+    5.5009,
     -19.0196
    ]
   },
@@ -524,11 +604,11 @@
    "min": [
     -2.4754,
     0.0065,
-    -21.9051
+    -21.9021
    ],
    "max": [
     -2.3613,
-    4.3033,
+    4.3031,
     -19.8026
    ]
   },
@@ -537,14 +617,89 @@
    "name": "Loose strands before the pier",
    "at": "Square pier, left 2",
    "min": [
-    -2.1,
+    -2.105,
     1.3857,
-    -19.9553
+    -19.9555
    ],
    "max": [
     -1.8613,
+    5.5022,
+    -19.0969
+   ]
+  },
+  {
+   "part": "roots.root-mass-down-the-left-wall-at-the-far-end",
+   "name": "Root mass down the left wall at the far end",
+   "at": "Left wall",
+   "min": [
+    -2.4132,
+    -0.003,
+    -26.6015
+   ],
+   "max": [
+    -1.1188,
+    5.5089,
+    -24.5206
+   ]
+  },
+  {
+   "part": "roots.root-mass-down-the-right-wall-at-the-far-end",
+   "name": "Root mass down the right wall at the far end",
+   "at": "Right wall, lower",
+   "min": [
+    1.1953,
+    -0.0053,
+    -26.5978
+   ],
+   "max": [
+    2.3971,
+    5.5036,
+    -24.5246
+   ]
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-left-wall-near",
+   "name": "Roots that grip the stones of the left wall, near",
+   "at": "Left wall",
+   "min": [
+    -2.497,
+    -0.0017,
+    -17.0966
+   ],
+   "max": [
+    -1.3378,
+    5.5039,
+    -13.0341
+   ]
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets",
+   "name": "Roots that grip the stones of the left wall, beyond the web sheets",
+   "at": "Left wall",
+   "min": [
+    -2.497,
+    -0.0055,
+    -24.1902
+   ],
+   "max": [
+    -1.1368,
+    5.5028,
+    -22.0839
+   ]
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-right-wall",
+   "name": "Roots that grip the stones of the right wall",
+   "at": "Right wall, lower",
+   "min": [
+    1.1481,
+    -0.0067,
+    -24.2739
+   ],
+   "max": [
+    2.497,
     5.5029,
-    -19.1162
+    -18.8387
    ]
   },
   {
@@ -553,7 +708,7 @@
    "at": "Hole in the roof above the webs",
    "min": [
     -1.1527,
-    4.9954,
+    4.9968,
     -27.2484
    ],
    "max": [
@@ -643,13 +798,13 @@
    "at": "Near hole in the roof",
    "min": [
     -0.3932,
-    3.3859,
-    -22.8412
+    3.3862,
+    -22.8312
    ],
    "max": [
-    0.997,
-    7.1777,
-    -21.0617
+    0.9895,
+    7.1779,
+    -21.066
    ]
   },
   {
@@ -657,14 +812,59 @@
    "name": "Roots through: Hole in the roof above the webs",
    "at": "Hole in the roof above the webs",
    "min": [
-    -0.6388,
-    5.0481,
-    -27.871
+    -0.6298,
+    5.0486,
+    -27.8702
    ],
    "max": [
-    0.5673,
-    7.1891,
-    -26.3887
+    0.5652,
+    7.1892,
+    -26.3978
+   ]
+  },
+  {
+   "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+   "name": "Roots hanging from the vault before the webs",
+   "at": "Left wall",
+   "min": [
+    -2.3658,
+    2.5949,
+    -26.6007
+   ],
+   "max": [
+    2.3287,
+    6.5633,
+    -23.4593
+   ]
+  },
+  {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-left",
+   "name": "Roots from the vault to the floor before the webs, left",
+   "at": "Left wall",
+   "min": [
+    -2.2689,
+    0.0065,
+    -26.7741
+   ],
+   "max": [
+    -1.1707,
+    5.7209,
+    -24.3865
+   ]
+  },
+  {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-right",
+   "name": "Roots from the vault to the floor before the webs, right",
+   "at": "Right wall, lower",
+   "min": [
+    1.0562,
+    0.0063,
+    -26.6838
+   ],
+   "max": [
+    2.1789,
+    5.725,
+    -24.5343
    ]
   },
   {
@@ -674,90 +874,79 @@
    "waitsFor": "pale-fungus",
    "groups": [
     {
+     "where": "the left side, on the clear stone between the feet of the roots that sprawl from the left wall",
+     "min": [
+      -1.9397,
+      -0.0015,
+      -18.7275
+     ],
+     "max": [
+      -1.627,
+      0.1723,
+      -18.4513
+     ]
+    },
+    {
+     "where": "the right side, on the clear stone before the feet of the strands down the right wall",
+     "min": [
+      1.7841,
+      -0.0143,
+      -17.9999
+     ],
+     "max": [
+      2.1229,
+      0.1016,
+      -17.6155
+     ]
+    },
+    {
      "where": "the left wall's foot, among the flares of the thick near-left trunks",
      "min": [
-      -1.8359,
-      -0.0098,
-      -15.9939
+      -2.0971,
+      -0.0128,
+      -15.9672
      ],
      "max": [
-      -1.6296,
-      0.0974,
-      -15.5015
-     ]
-    },
-    {
-     "where": "the near left, where the roots' feet end on the floor",
-     "min": [
-      -1.8817,
-      -0.0075,
-      -14.1017
-     ],
-     "max": [
-      -1.4967,
-      0.1146,
-      -13.7541
-     ]
-    },
-    {
-     "where": "the right wall's foot, at the foot of the roots that hang before the murals",
-     "min": [
-      1.623,
-      -0.0006,
-      -17.0404
-     ],
-     "max": [
-      2.1109,
-      0.0784,
-      -16.7664
-     ]
-    },
-    {
-     "where": "the near right corner, at the wall's foot",
-     "min": [
-      1.795,
-      -0.0095,
-      -14.3644
-     ],
-     "max": [
-      2.0775,
-      0.0912,
-      -14.2147
+      -1.5936,
+      0.1364,
+      -15.7669
      ]
     }
    ],
    "min": [
-    -1.8817,
-    -0.0098,
-    -17.0404
+    -2.0971,
+    -0.0143,
+    -18.7275
    ],
    "max": [
-    2.1109,
-    0.1146,
-    -13.7541
+    2.1229,
+    0.1723,
+    -15.7669
    ]
   }
  ],
  "stone": {
   "solids": 25,
-  "blocks": 1142,
+  "blocks": 1388,
   "leftOpen": [
    "Gap high in the right wall",
    "Near hole in the roof",
    "Hole in the roof above the webs"
   ],
-  "paving": 182,
+  "paving": 428,
   "roots": {
    "solids": 4,
-   "roots": 353
+   "roots": 320,
+   "trunks": 41
   },
   "wallStrands": {
-   "groups": 5,
-   "strands": 158
+   "groups": 10,
+   "strands": 299,
+   "fingers": 89
   },
   "litter": {
-   "pieces": 3968,
-   "leavesAtTheFeet": 1000,
+   "pieces": 3446,
+   "leavesAtTheFeet": 713,
    "twigs": 209,
    "heaps": 21,
    "leavesInHeaps": 2142,
@@ -893,15 +1082,34 @@
    "longestM": 3.743,
    "broughtIn": 18
   },
+  "vaultRoots": {
+   "roots": 139,
+   "notMade": 11,
+   "leastOverFloorM": 2.6,
+   "longestM": 3.9
+  },
+  "vaultRoots:Roots from the vault to the floor before the webs, left": {
+   "roots": 31,
+   "notMade": 0,
+   "leastOverFloorM": 0.008,
+   "longestM": 5.651
+  },
+  "vaultRoots:Roots from the vault to the floor before the webs, right": {
+   "roots": 31,
+   "notMade": 0,
+   "leastOverFloorM": 0.007,
+   "longestM": 5.632
+  },
   "mushrooms": {
-   "mushrooms": 10,
-   "groups": 4,
+   "mushrooms": 11,
+   "groups": 3,
    "acrossM": [
-    0.0885,
-    0.1911
+    0.0878,
+    0.1962
    ],
-   "sizes": 10,
+   "sizes": 11,
    "pointsOfOtherPartsInside": [
+    0,
     0,
     0,
     0,
@@ -916,93 +1124,102 @@
    "stand": [
     {
      "at": [
-      -1.7759,
-      -0.002,
-      -15.563
+      -1.7441,
+      -0.0015,
+      -18.535
      ],
-     "acrossM": 0.1442,
-     "tallM": 0.0727
+     "acrossM": 0.1962,
+     "tallM": 0.1394
     },
     {
      "at": [
-      -1.722,
-      -0.0098,
-      -15.7601
+      -1.7217,
+      -0.0015,
+      -18.6445
      ],
-     "acrossM": 0.1608,
-     "tallM": 0.1072
+     "acrossM": 0.1647,
+     "tallM": 0.1738
     },
     {
      "at": [
-      -1.7839,
-      -0.0098,
-      -15.9428
+      -1.8827,
+      -0.0015,
+      -18.5187
      ],
-     "acrossM": 0.1256,
-     "tallM": 0.0715
+     "acrossM": 0.1535,
+     "tallM": 0.1229
     },
     {
      "at": [
-      -1.6556,
-      -0.0075,
-      -14.0297
+      -1.8555,
+      -0.0015,
+      -18.5918
      ],
-     "acrossM": 0.1861,
-     "tallM": 0.0945
+     "acrossM": 0.0934,
+     "tallM": 0.0896
     },
     {
      "at": [
-      -1.534,
-      -0.0075,
-      -13.8079
+      -1.8274,
+      -0.0015,
+      -18.6602
      ],
-     "acrossM": 0.0885,
-     "tallM": 0.0382
+     "acrossM": 0.1384,
+     "tallM": 0.135
     },
     {
      "at": [
-      -1.7751,
-      -0.0044,
-      -13.8152
+      2.0736,
+      -0.006,
+      -17.6506
      ],
-     "acrossM": 0.1911,
-     "tallM": 0.1189
+     "acrossM": 0.0878,
+     "tallM": 0.0643
     },
     {
      "at": [
-      1.6753,
-      -0.0006,
-      -17.0066
+      2.0231,
+      -0.0042,
+      -17.9161
      ],
-     "acrossM": 0.0948,
-     "tallM": 0.0507
+     "acrossM": 0.181,
+     "tallM": 0.1058
     },
     {
      "at": [
-      2.0491,
-      -0.0006,
-      -16.8163
+      1.8709,
+      -0.0143,
+      -17.7765
      ],
-     "acrossM": 0.1097,
-     "tallM": 0.0789
+     "acrossM": 0.1214,
+     "tallM": 0.111
     },
     {
      "at": [
-      1.8578,
-      -0.0084,
-      -14.284
+      1.8288,
+      -0.0042,
+      -17.9477
      ],
-     "acrossM": 0.1327,
-     "tallM": 0.0709
+     "acrossM": 0.107,
+     "tallM": 0.0906
     },
     {
      "at": [
-      2.0077,
-      -0.0095,
-      -14.2858
+      -1.9996,
+      -0.0128,
+      -15.8566
      ],
-     "acrossM": 0.1732,
-     "tallM": 0.0999
+     "acrossM": 0.1764,
+     "tallM": 0.1371
+    },
+    {
+     "at": [
+      -1.6656,
+      -0.0051,
+      -15.9168
+     ],
+     "acrossM": 0.1279,
+     "tallM": 0.1412
     }
    ]
   }
