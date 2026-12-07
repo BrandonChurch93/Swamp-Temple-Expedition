@@ -14,7 +14,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Quality check: not reached
 - Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active. The first stays paused: only Brandon can resume it.
 - Extensions: 0
-- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2` (the planner, Dec 1, 2026); read again in Phase 0 at commit `7921650`: five files byte for byte the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E).
+- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2`; read again in Phase 0 at commit `7921650`: five files the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E); `HOUSE-RULES.md` copied again from commit `3b39dff`.
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 3:57 PM MT, from commit `947dc1b9`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout asks: addendum 017 is a draft, not in force; the causeway's water is parked and asked of Brandon (the lead, 1:31 PM); walk's owed.
 - Open step: asked of Brandon, unanswered: may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 88 on `main`; 89 is laid next.
+- Open step: batches: 89 on `main`; 90 is laid next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -268,17 +268,20 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 7, 2026, 12:50 PM MT, for the status the lead delivers next (files in `out/work/share/s1420/`): `causeway.test` and `heart.test` drawn on `main` `1808e63d` (batch 87's world) by the lead's deputy, preview tier, 1280x720 (sha256 `30ec30c1d9067669e78b6e1e371a771dfdf72522e047d688fd8255a4700dc7e5` and `ffc19e5e87ee7ac845b9ad9c675f2a62e224f66f7dfe73cc7c32859b6252dc93`), opened, unmarked; each goes beside its picture (04, 12) as a plain pair, 1874x525. Stand-ins in part. The causeway: the near heads read as carved faces under roots; the frame is turned, no water runs over the steps, the temple is small and pale, hanging roots are thin dark wires. The heart: carved rings on the walls and a ringed fallen block; hard light stripes cross the whole frame, the right pier is a pale block, no figure on the seat.
 - Dec 7, 2026, 1:25 PM MT, for the status the lead delivers next (files in `out/work/share/s1520/`): `gate.test` and `spider.test` drawn on `main` (batch 87's world, built at `92d40682` and `89e20630`) by the lead's deputy, preview tier, 1280x720 (sha256 `f648243eb0a81c1285a57dd80fb78d554743bd46b40de6f16c8c6e705f36e1a3` and `e9fd5dbd74b75a29022ea65bf743e5a0461dfef6cbbe3be561eec74d05653a4c`), opened, unmarked; each goes beside its picture (05, 08) as a plain pair, 1874x525. Stand-ins in part. The gate: tiers, door disc and vines read; the disc is a flat pale plate, the roots bright ribbed ropes, a blank pale wall behind. The spider: a wide flat dark slab with stout fur columns, no raised forelegs, no lit hair edge; the nearer pose is a trial off `main`.
 - Dec 7, 2026, 2:14 PM MT, for the status the lead delivers next (files in `out/work/share/s1620/`): `heart.test` and `flooded.test` drawn on `main` `12c4194b` (batch 88's world) by the lead's deputy, preview tier, 1280x720 (sha256 `180f6af083aaa9f35da02884be5b283067bc5357d79102be90092574dc27d849` and `8ac06d6cb9f64078d5b9209654214fdaa725bf77cceaf07c94485865247fa966`), opened, unmarked; each goes beside its picture (12, 09) as a plain pair, 1874x525. Stand-ins in part. The heart: the hard light stripes are gone, broad soft veils, the wall's rings read; the veils wash the left wall and the right pier pale, no figure on the seat. The flooded room: heads, shaft and amber water stand as in the picture; the roof is a bright net of thrown light, the heads smooth and glassy, the walls flat grey.
+- Dec 7, 2026, 2:54 PM MT, for the status the lead delivers next (files in `out/work/share/s1720/`): `escape.test` and `crossing.test` drawn on `main` `90693e26` (batch 88's world) by the lead's deputy, preview tier, 1280x720 (sha256 `6950b387c8594a9560769941e0605e6353c6bed589590d78c7b4bfcc84ce4fdb` and `9ef27a5cb8442383250d235d5254ec9850da1691cd36b1aba93bb7c18ad0a91c`), opened, unmarked; each goes beside its picture (13, 03) as a plain pair, 1874x525. Stand-ins in part. The escape: the weakest frame on the main line; the falls are pale striped sheets, the hall cold grey, the floor a smeared mirror; no warm shaft, disc or falling stones. The crossing: both heads, the fallen head, steps and posts stand in place; the right third is blank white mist with no trunks, the far temple faint.
+- Dec 7, 2026, 3:34 PM MT, for the status the lead delivers next (files in `out/work/share/s1820/`): `gate.test` and `sideroom.test` drawn on `main` `fb0722a7` (batch 89's world) by the lead's deputy, preview tier, 1280x720 (sha256 `3c13e87b240ef214ff56a45a6e1cae8fa41f63690f613879bcf9ed09a4dc1d14` and `9d0554fa0829a0c41da2d4cd242dbe8cc8fda8bdf19d9d7e902aed76592c27a7`), opened, unmarked; each goes beside its picture (05, 11) as a plain pair, 1874x525. Stand-ins in part. The gate: the banyan's roots drape over the lintel with green vines; the disc is a flat pale plate, the right tiers bright cream brick, the sky blank white. The side room: webs, a cup and a candle are new; one waxy yellow-brown tone, the jambs smooth slabs, no orange brick or moss.
+- Dec 7, 2026, 4:11 PM MT, for the status the lead delivers next (files in `out/work/share/s1920/`): `flooded.under` and `causeway.test` drawn on `main` `37c527e2` (batch 89's world) by the lead's deputy, preview tier, 1280x720 (sha256 `6d42688e4c006715bd1ab9730b56b114af9cc00199d109d82f9157d3154ba4a5` and `0a894b600a0fd9993524014a235bc39886d6c013751ee6b1f0851014bf4e1bfd`), opened, unmarked; each goes beside its picture (10, 04) as a plain pair, 1874x525. Stand-ins in part. Under the water: flat murky green; the ring, a faint ring head and pale roots show; the toppled head, the boulder and the fish do not: the murk hides the built heads (`water.roomSightM` 2.0 m; the look's, note n3076). The causeway: both near heads carved and mossed, roots over the left head; the way and steps dry, no banyan on the temple, the sky blown white.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 7, 2026, 2:14 PM MT. 49 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 40.3 of 72.0 hours used, 31.7 left (running).
+- Clock tick, Dec 7, 2026, 4:10 PM MT. 17 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 42.3 of 72.0 hours used, 29.7 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 74.2 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 68.6).
+- Build time so far, measured only (build work has no hour cap): 76.2 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 70.5).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -969,7 +972,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 2278 MB free (MEASURED Dec 7, 2:14 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 2206 MB free (MEASURED Dec 7, 4:10 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -1010,16 +1013,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `9c6c0033` on `main` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `bdb3ebe3` on `main` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 89, then note n3066 | batch 88 `fb5cbadd` on `main` |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `9c6c0033` on `main`; `889fe754` for the next batch |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `eee074e8` on `main` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 90, then note n3066 | batch 89 `f355d153` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `5f5e8693` on `main`; `cc78ba36` for the next batch |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053 to n3063: the escape, then the murals | `078812a1` on `main` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `cc78ba36` on `main` |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053 to n3063: the escape, then the murals | `22597310` on `main` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `a0ac72ed` on `main` |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider's bend, hang and held feet; the fish of `S10` | `58414f92` on `main` |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `ab610890` on `main` |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Note n3075: the flooded roof, on `agent/look-roof` | `34d6f611` on `main`; `f912cc5c` alone for the next batch |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `ab610890` on `main`; `5aa51102` for the next batch |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3075, n3076: the flooded roof, the murk | `f912cc5c` on `main`; `agent/look-roof`: four owed |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Take 39; the water is parked | `f69aef3c` on `main` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -2692,6 +2695,11 @@ none
 - Dec 7, 2026, 2:03 PM MT: `look_builder`'s turn failed 1:39 PM at the heart's lit air; the lead: that step is ended, its two commits enter no batch; n3075: the flooded roof alone, on `agent/look-roof`. Water parked; Brandon is asked.
 - Dec 7, 2026, 2:14 PM MT: the deputy drew `heart.test` and `flooded.test` on batch 88, opened each beside its picture, unmarked: the heart's stripes are gone; near's head measured for batch 89. Clock ticked 2:14 PM. Package: `out/work/share/s1620/`.
 - Dec 7, 2026, 2:19 PM MT: compaction, the four-hundred-and-fifty-second; picture check pass, 26 of 26 (2:19 PM). late, the sixth: a notes trim, package s1620's commit and mail, a build and a causeway still went first.
+- Dec 7, 2026, 2:54 PM MT: the deputy drew `causeway.test`, `sideroom.test`, `escape.test`, `hands.test`, `roots.test`, `crossing.test` on batch 88, opened each, unmarked: the escape is the weakest frame. Clock ticked 2:54 PM. Package: `out/work/share/s1720/`.
+- Dec 7, 2026, 3:25 PM MT: batch 89 `f355d153` merged: tsc 0, build 0 here; five lines green (STATED by tools); the look's `f912cc5c` alone, near's take 19, far's murals, walk's side room; `kit/shared/HOUSE-RULES.md` from `studio-workflow` `3b39dff`: six lines added, the branding rule.
+- Dec 7, 2026, 3:34 PM MT: the deputy drew `gate.test`, `sideroom.test` on batch 89 and four views on batch 88, each opened, unmarked; the look's machine silent since 2:31 PM, asked once. Clock ticked 3:34 PM. Package: `out/work/share/s1820/`.
+- Dec 7, 2026, 3:53 PM MT: compaction, the four-hundred-and-fifty-third; picture check pass, 26 of 26 (3:53 PM). late, the seventh: two seen lines, a fetch, batch 90's measures and a low mail to the lead went first.
+- Dec 7, 2026, 4:12 PM MT: the deputy drew `boardwalk.test`, `causeway.test`, `flooded.under`, `crossing.test` on batch 89, opened each, unmarked: under the water the murk hides the built heads; n3076 to the look. Clock ticked 4:10 PM. Package: `out/work/share/s1920/`.
 
 ## From planning (Dec 1, 2026)
 
