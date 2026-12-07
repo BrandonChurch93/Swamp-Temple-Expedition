@@ -24,6 +24,7 @@ import { glide, wrap } from './motion.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { apart, clearOf, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
+import { buildOf } from './numbers.ts';
 import type { PassRow } from './numbers.ts';
 import { STRIKE, carvedHeads, spiderEyes, viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
@@ -813,7 +814,11 @@ function underTick(p: Performer, r: Route): void {
  */
 interface BackLook { phase: 'wait' | 'to' | 'from' | 'done'; was: [number, number] | null; from: number; seen: number; unit: string; low: boolean }
 const BACK_SHOTS = new WeakMap<object, Map<string, { p: Vec3; line: Vec3 }[]>>();
-/** The pictures of a unit that are owed a look back (`backLookTick`): where each was taken from, and its line of sight from there to what it looks at. */
+/**
+ * The pictures of a unit that are owed a look back (`backLookTick`): where each was taken from, and its line of sight
+ * from there to what it looks at. Owed: the unit's way (world/layout.json, the path of its areas) goes by the place no
+ * further aside than a step, against the picture's line, and never along it.
+ */
 export function backShotsOf(world: Performer['world'], unit: string): { p: Vec3; line: Vec3 }[] {
   const layout = world.sources.layout as unknown as { areas: { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] }[] };
   const step = world.sources.config.walk.stepLengthM;
@@ -822,20 +827,24 @@ export function backShotsOf(world: Performer['world'], unit: string): { p: Vec3;
   let shots = kept.get(unit);
   if (shots === undefined) {
     const areas = layout.areas.filter((area) => area.unit === unit);
-    // A stretch of the unit's way that goes by the place, no further aside than a step, along the picture's line (not against it).
-    const along = (at: Vec3, line: Vec3): boolean => areas.some((area) => (area.path ?? []).some((point, k, path) => {
+    // The stretches of the unit's way that go by the place, no further aside than a step: one that goes along the
+    // picture's line (not against it), and one that goes against it, the picture looking back within the head's
+    // own turn of straight back.
+    const back = buildOf(world).headMaxYawDeg;
+    const goesBy = (at: Vec3, line: Vec3, which: 'along' | 'against'): boolean => areas.some((area) => (area.path ?? []).some((point, k, path) => {
       if (k + 1 >= path.length) return false;
       const [a, b] = [point.p, path[k + 1].p];
       const [dx, dz] = [b[0] - a[0], b[b.length - 1] - a[a.length - 1]];
       const long = dx * dx + dz * dz;
-      if (!(long > 0)) return false;
+      if (!(long > 0) || !(Math.hypot(line[0], line[2]) > 0)) return false;
       const t = Math.min(1, Math.max(0, ((at[0] - a[0]) * dx + (at[2] - a[a.length - 1]) * dz) / long));
-      return Math.hypot(a[0] + dx * t - at[0], a[a.length - 1] + dz * t - at[2]) <= step && dx * line[0] + dz * line[2] > 0;
+      if (Math.hypot(a[0] + dx * t - at[0], a[a.length - 1] + dz * t - at[2]) > step) return false;
+      return which === 'along' ? dx * line[0] + dz * line[2] > 0 : Math.abs(wrap(headingOf(line[0], line[2]) - headingOf(-dx, -dz))) <= back;
     }));
     shots = areas.flatMap((area) => area.cameras ?? [])
       .filter((camera) => Array.isArray(camera.p) && camera.p.length === 3 && Array.isArray(camera.look_at) && camera.look_at.length === 3)
       .map((camera) => { const [a, b] = [camera.p as number[], camera.look_at as number[]]; return { p: [a[0], a[1], a[2]] as Vec3, line: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as Vec3 }; })
-      .filter((shot) => !along(shot.p, shot.line));
+      .filter((shot) => goesBy(shot.p, shot.line, 'against') && !goesBy(shot.p, shot.line, 'along'));
     kept.set(unit, shots);
   }
   return shots;
