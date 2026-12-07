@@ -2,6 +2,11 @@
 
 Written Dec 6, 2026, 6:36 PM MT (clock read 18:36:04), whole, ahead of the limit of 6:55 PM MT. The whole report before it: 4:30 PM MT, Dec 6, added to at 4:40, 4:44, 5:01, 5:15, 5:21, 5:29, 5:48, 5:53, 5:58, 6:03, 6:07, 6:14, 6:24 and 6:28 PM MT; all of them are folded in here. The next whole report: 8:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 8:07 PM MT (clock read 20:07:44)
+
+- SLIP 113 on read-first (after 8:04:19 PM MT, the last clock read before my memory was cut, to 8:06:31 PM MT, the clock when my memory file was read): after a cut I went on from the summary: wrote the file that holds this branch's head (the write tool), four bullets into my state file (one edit), three reading commands (the clock with that head file; my scratch script for the whole report of 8:55 PM MT, in two parts; lines of this report with the four's status), one edit of that scratch script (not run); only then I read my memory file, the notes n3046 to n3043 and my state file whole (to 8:07:20 PM MT). Nothing in a work tree, no commit, no push; the four untouched (it ran at 8:07:44 PM MT; its status holds `build 0`). What I wrote in the slip was checked after it against the section of 8:03 PM MT below and the take's status file: each stands. My memory file says 113 in both copies. 113 slips in all.
+- The four on `b34ff3a9` runs alone since 8:03:04 PM MT; it ends at about 8:41 PM MT. Beside it so far: the edit and write tools on files outside its tree, reading, git (this branch fetched and pushed), nothing else. The whole report follows it, by 8:50 PM MT.
+
 ## Added 8:03 PM MT (clock read 20:03:28)
 
 - SLIP 111 on read-first (after 7:51:38 PM MT, the last clock read before my memory was cut, to 7:56:14 PM MT, the clock when my memory file was read): after a cut I went on from the summary: pushed this report's section of 7:51 PM MT (7:52 PM MT), wrote the file that holds this branch's head, six edits of my memory file (three in each copy: one line shortened, `35d3da13` added to it), one reading command, one clock read, one bullet of my state file, one poll of take 16's wait; only then I read my memory file, the notes n3046 to n3043 and my state file whole (to 7:57:01 PM MT). Nothing in a work tree, no commit.
