@@ -2636,6 +2636,7 @@ none
 - Dec 7, 2026, 7:01 AM MT: compaction, the four-hundred-and-forty-fourth; picture check pass, 26 of 26 (7:01 AM). Read 7:01 AM by the deputy, late: the line above. No new notice told, no blocked-turn notice.
 - Dec 7, 2026, 7:04 AM MT: batch 84's first laying red by perform's `f4eb0960` with the creatures' new rear (STATED by tools); perform out, n3055; n3054 to tools. Ten more report frames opened, none marked.
 - Dec 7, 2026, 7:04 AM MT: the lead (`/root`, 7:05 AM): before the deputy lifts a stop that waits for the lead's word, or takes a second way after a blocked turn, it mails the lead first and names it in the status.
+- Dec 7, 2026, 7:07 AM MT: n3056 to four builders (walk, hands, creatures, near): faults from their 6:55 AM frames, twenty opened by the deputy, none marked; kept as said: the skull, the stand-back, the log run's logs.
 
 ## From planning (Dec 1, 2026)
 
