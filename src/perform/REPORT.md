@@ -1272,3 +1272,11 @@ MEASURED on the scratch tree (my head `d7e548fd` with the creatures' `fa981a99`)
 - 7:57 AM MT: the four on the scratch tree (`16d3c084` with `fa981a99`) still runs, one worker, alone; nothing runs beside it. The report of 8:55 AM MT is prepared beside it.
 - 8:15 AM MT: the four on the scratch tree: 21 files passed so far (722 tests in them), none failed; its first file (`tests/core/page.test.mjs`) took 1,290 s where it took 787 s at 4:33 AM MT, so the four will end later than its 64 minutes.
 - 8:33 AM MT: the four on the scratch tree: 67 files passed so far (1,378 tests in them), none failed.
+
+### The four with the creatures' `fa981a99`: GREEN (8:56 AM MT, Dec 7)
+
+MEASURED on the scratch tree the note n3055 asks for (my head `16d3c084` with `origin/agent/creatures` at `fa981a99` merged in; never pushed), one worker, alone, 7:41:10 to 8:56:09 AM MT: `npm ci` 0; `npx tsc --noEmit` clean; `npm run build` 0; `npx vitest run` (without `tests/hands/reading.test.mjs`, as ruled) **247 of 247 files, 2,658 passed, 1 expected fail, 2 skipped**; `npm run determinism` 0; the take whole: **40,602 ticks**, 77 of the 77 acts, 0 set-backs, sha256 `39af3fd5`. The fight there, by the test's own line: the lantern's act 4 times, 4 hits of 4, fallen, 0 set-backs; begun 80 ticks later: the same (n2620, point 2). The log: `gates/batchc-16d3c084-fa981a99-one.kept.log` (ignored by git).
+
+- What it does not show: `main` took the tools' batch 84 at 8:26 AM MT (eight heads, `fa981a99` among them) and I merged it into my head at 8:33 AM MT (`b27e6228`; no file of `src/perform` in the merge). The four did not run on that merged tree. Its take and this folder's tests run now, alone (from 8:56:30 AM MT).
+- The report of the limit of 8:55 AM MT went onto `agent/perform-report` at 8:51 AM MT (the four not ended, `FOR THE BATCH: none yet`) and again at 8:56 AM MT with the green end and `FOR THE BATCH: b27e6228`.
+- A push was late: the one before this stands at 8:33 AM MT, this one after 8:56 AM MT; 23 minutes where the rule says 20 (I waited on the four's end with the text in hand).
