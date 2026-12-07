@@ -396,10 +396,15 @@ def build():
                 if cut_lo != l2 or cut_hi != h2:
                     l2, h2 = cut_lo, cut_hi; facts['endCut'] = facts.get('endCut', 0) + 1
                     faces = {**faces, 'seen': tuple(faces.get('seen', ())) + ((a_, sg),), 'unseen': tuple(f for f in faces.get('unseen', ()) if tuple(f) != (a_, sg)), 'ended': {'axis': a_, 'sgn': sg, 'roughM': EBs['roughM'], 'roughScaleM': EBs['roughScaleM']}}
-            if K.get('flutes'): faces['flute'] = {**K['flutes'], 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # the heart's fluted pier: grooves down its four faces, counted from the solid's own middle
+            FL = K.get('flutes')
+            if FL and FL.get('ends'):   # the heart's take 40: a wall whose END is seen (flutes.ends, [axis, side] each): only a stone that reaches that end of the solid is fluted; its end face is made as a face that is seen, with points across it (no `deep`); every other stone of the wall is made as before (an absent key: as before)
+                at_end = tuple((a_, sg) for a_, sg in FL['ends'] if (b_hi[a_] >= hi[a_] - 1e-6 if sg > 0 else b_lo[a_] <= lo[a_] + 1e-6))
+                if at_end: faces = {**{k: v for k, v in faces.items() if k != 'deep'}, 'seen': tuple(faces.get('seen', ())) + tuple(f for f in at_end if f not in tuple(tuple(g) for g in faces.get('seen', ()))), 'unseen': tuple(f for f in faces.get('unseen', ()) if tuple(f) not in at_end)}
+                else: FL = None
+            if FL: faces['flute'] = {**FL, **{k: v for pat, over in K.get('flutesOf', {}).items() if re.search(pat, s['name']) for k, v in over.items()}, 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # the heart's fluted pier: grooves down its four faces, counted from the solid's own middle; `flutesOf`: a solid whose name a pattern meets has its own numbers over the kind's (an absent key: as before)
             if K.get('brokenTop') and b_hi[1] >= hi[1] - 1e-6: faces['broke'] = {**K['brokenTop'], 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # and its uppermost stone broken off on a slant
             if tuple(b_lo) in gone: block(Shape(), l2, h2, rng, of=K, **faces); facts['blocks'] += 1; facts['ruinGone'] = facts.get('ruinGone', 0) + 1; continue   # left out: drawn from the seed as before and not kept
-            block(sh, l2, h2, rng, of=K, **faces); facts['blocks'] += 1
+            block(sh, l2, h2, rng, of={**K, **faces['flute']['stone']} if faces.get('flute') and faces['flute'].get('stone') else K, **faces); facts['blocks'] += 1   # flutes.stone: a fluted stone takes these numbers over its kind's (the heart's take 40, second form; an absent key: as before)
             if RU and b_lo[1] >= ruin_y - 1e-6:   # a stone kept in a course that may be broken away: its own back, the same stone deep in the joints, shut toward a stone that is kept and short of one that is left out
                 bl, bh = list(b_lo), list(b_hi); bl[thin] += ST['backM']; bh[thin] -= ST['backM']; bh[1] -= RU['backInM']
                 for at_end, end in ((b_lo[run] - 1e-3, 0), (b_hi[run] + 1e-3, 1)):
