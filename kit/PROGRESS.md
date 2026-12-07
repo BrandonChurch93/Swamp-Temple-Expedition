@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
 - Open step: the lead's machine runs commands again since 5:06 PM MT, Dec 6 (cause of the stop UNKNOWN); it is far slower than a builder's: one heavy run at a time, nothing beside it.
-- Open step: batch 55 (`129f7d09`), not merged: hands' mended test (`88d0ee95`) run here: no time-out, 2 of 3, emulator case fails (TypeError); builder asked. Engine's file passes at its builder's (STATED); being split, report 6:55 PM.
+- Open step: batch 55 (`129f7d09`), not merged: hands' mended test run here three times, 2 of 3 each (null TypeError twice, a 600 s time-out once); a fresh page being asked of its builder. Engine's file being split, report 6:55 PM.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2548,6 +2548,9 @@ none
 - Dec 6, 2026, 6:16 PM MT: compaction, the three-hundred-and-ninety-third. The check of the approved pictures passed, 26 of 26. Read late, after the 5:56 PM clock commit and the 5:58 PM status: my fault; told to Brandon at this turn's end. Lines capped.
 - Dec 6, 2026, 6:20 PM MT: compaction, the three-hundred-and-ninety-fourth. The check of the approved pictures passed, 26 of 26. Line 393, its push and the start of the hands' run went before this cut's reading, 6:19 PM, lines capped: my fault.
 - Dec 6, 2026, 6:20 PM MT: The lead's run of the hands' file of `ccc0517c` on the trial ended 6:19 PM: EXIT 1, 2 of 3, 120.4 s (MEASURED); the same `null` TypeError, emulator case; the reading ran beside its end; not merged.
+- Dec 6, 2026, 6:43 PM MT: compaction, the three-hundred-and-ninety-fifth. The check of the approved pictures passed, 26 of 26. Its reading was lost; line 394, its push and the third run's start went before it: my fault.
+- Dec 6, 2026, 6:43 PM MT: compaction, the three-hundred-and-ninety-sixth. The check of the approved pictures passed, 26 of 26. Read first at 6:41 PM, after polls of the lost reading and one small check of the machine; nothing else went before.
+- Dec 6, 2026, 6:43 PM MT: Third run of the hands' file (`ccc0517c`) ended 6:37 PM: EXIT 1, 2 of 3, 997 s (MEASURED); a 600 s time-out at 355:3, not the null; reading beside it; load about 10.
 
 ## From planning (Dec 1, 2026)
 
