@@ -4,6 +4,11 @@ Written Dec 7, 2026, 2:33 PM MT (clock read 14:33:37), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 1:58 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. The deputy's low note of 2:24 PM MT (the house rule on Perplexity's name and logo; "nothing in your work changes"; no reply asked) is saved word for word; nothing of mine shows that name or logo.
 
+## Added 3:18 PM MT, Dec 7 (clock read 15:18:18)
+
+- The four of `2b3598fb` still runs (MEASURED at 15:18:18: its status file holds `build 0` and nothing after it). Nothing ran beside it since 3:00 PM MT but the wait, reading, git and the write tool. The line `FOR THE BATCH` stays `cc78ba36`.
+- The deputy's low note of 3:12 PM MT (frames drawn on batch 88 beside pictures 06 and 02; "A picture note on your own units, no new item; no reply needed") is saved word for word (`out/work/LEAD-deputy-1512-pictures-scenes-near.md`, git-ignored). What I do with it: the log run's lines ("walls and floor are pale clean slabs with no moss, damp or litter") I do not take up, because the log run's stone is the step ended by n3071 ("No second way without the lead's word"), and I open no picture or frame of the log run. If the lead wants the walls and the floor taken up again, I need his word. Of `boardwalk.test`: the right trunk's bark and "no lit moss on the trunks" are mine and stand on my list (trunk flank streaks; STATED from my note of 7:34 AM MT: the look's moss colour is darker than the bark, so moss by vertex colour alone does not read); the black water and the faint far temple are the look's and the far's; the boards' paleness is my ask a.
+
 ## Added 3:00 PM MT, Dec 7 (clock read 15:00:10)
 
 - The four of `2b3598fb` still runs (MEASURED at 15:00:10: its status file holds `build 0` and nothing after it). The tests are under way (STATED: they follow the build). Nothing ran beside it since 2:42 PM MT but the wait, reading and git. The line `FOR THE BATCH` stays `cc78ba36`.
