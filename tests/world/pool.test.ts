@@ -218,6 +218,68 @@ describe('what the water lets through', () => {
     for (const name of Object.keys(u)) if (name !== 'uAdds') expect(water.under.uniforms[name]).toBe(u[name]);
   });
 
+  it('lets the mirror on a room\'s water waver by the top\'s own small ripples for an eye over it, by the look file\'s slope (`water.roomRippleSlope`; beside S09, whose water mirrors and ripples): the ripples an eye under the water sees, with a slope of their own; 0 leaves the long swells alone', () => {
+    const water = new RoomWater(look, sides, 2);
+    const u = water.over.uniforms;
+    expect((u.uTop.value as THREE.Vector2).toArray()).toEqual([w.roomRippleSlope, w.roomRippleShiftM]);
+    expect(w.roomRippleSlope).toBe(lookFile.water.roomRippleSlope);
+    expect(lookFile.water.roomRippleSlopeNote).toContain('The build\'s starting number');
+    // A slope that is seen and that leaves a mirror: steeper than the long swells, far gentler than what an eye under the water sees against the light.
+    expect(w.roomRippleSlope).toBeGreaterThan(w.rippleSlope);
+    expect(w.roomRippleSlope).toBeLessThan(w.underRippleSlope / 2);
+    // The normal of the sheet is the long swells' and these ripples'; the ripples are the ones of the eye under the water (one length, one beat, one wander), and go out where they are finer than the picture can hold.
+    const frag = water.over.fragmentShader;
+    expect(frag).toContain('vec2 wave = (1.0 - smoothstep(uFade.x, uFade.y, fineLid)) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));');
+    expect(frag).toContain('vec2 top = uTop.x * wave;');
+    expect(frag).toContain('vec3 n = normalize(vec3(-g.x - top.x, 1.0, -g.y - top.y));');
+    expect(frag.indexOf('vec2 top = ')).toBeGreaterThan(frag.indexOf('vec2 q = vWorld.xz * uLid.y'));
+    expect(frag.indexOf('vec2 top = ')).toBeLessThan(frag.indexOf('if (uAdds > 1.5) {'));
+    // The eye under the water keeps its own lines: its normal is made of the swells and its own ripples, not of these.
+    expect(frag).toContain('vec3 nu = normalize(vec3(-g.x - r.x, 1.0, -g.y - r.y));');
+    // The number is a share: a look file without it, or with one out of range, fails loudly; 0 is allowed.
+    const bent = (value: unknown) => {
+      const file = JSON.parse(JSON.stringify(lookFile));
+      if (value === undefined) delete file.water.roomRippleSlope;
+      else file.water.roomRippleSlope = value;
+      return () => readLook(file, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+    };
+    expect(bent(undefined)).toThrow(/roomRippleSlope/);
+    expect(bent(-0.1)).toThrow(/roomRippleSlope/);
+    expect(bent(1.5)).toThrow(/roomRippleSlope/);
+    expect(bent(0)).not.toThrow();
+    expect((new RoomWater(bent(0)(), sides, 2).over.uniforms.uTop.value as THREE.Vector2).x).toBe(0);
+  });
+
+  it('lets the rim of a shaft\'s lit pool on a room\'s water waver with those ripples (`water.roomRippleShiftM`): the shaft\'s share is read at the place the ripples shift, by a length of the look file that stays under half a ripple; 0 leaves the rim as the opening cuts it', () => {
+    const water = new RoomWater(look, sides, 2);
+    expect((water.over.uniforms.uTop.value as THREE.Vector2).y).toBe(w.roomRippleShiftM);
+    expect(w.roomRippleShiftM).toBe(lookFile.water.roomRippleShiftM);
+    expect(lookFile.water.roomRippleShiftMNote).toContain('The build\'s starting number');
+    // A shift that is seen at the pool's rim and that tears no ripple over its neighbour: over a tenth of a ripple's length, under half of it.
+    expect(w.roomRippleShiftM).toBeGreaterThan(w.underRippleEveryM / 10);
+    expect(w.roomRippleShiftM).toBeLessThan(w.underRippleEveryM / 2);
+    const frag = water.over.fragmentShader;
+    expect(frag).toContain('vec3 lit = vWorld + vec3(wave.x, 0.0, wave.y) * uTop.y;');
+    // The shaft's cut, its second cut and the glow round the pool are all read at the shifted place; how steeply the light falls, and the lamp's plain cone, are not.
+    expect(frag).toContain('float cut = beamShare(lit, uBeamFrom[i]');
+    expect(frag).toContain('* secondShare(lit, uBeamFrom[i]');
+    expect(frag).toContain('float off = beamOff(lit, uBeamFrom[i]');
+    expect(frag).not.toContain('beamShare(vWorld');
+    expect(frag).not.toContain('secondShare(vWorld');
+    expect(frag).not.toContain('beamOff(vWorld');
+    expect(frag).toContain('vec3 d = normalize(vWorld - uConeAt[i].xyz);');
+    const bent = (value: unknown) => {
+      const file = JSON.parse(JSON.stringify(lookFile));
+      if (value === undefined) delete file.water.roomRippleShiftM;
+      else file.water.roomRippleShiftM = value;
+      return () => readLook(file, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+    };
+    expect(bent(undefined)).toThrow(/roomRippleShiftM/);
+    expect(bent(-0.1)).toThrow(/roomRippleShiftM/);
+    expect(bent(0)).not.toThrow();
+    expect((new RoomWater(bent(0)(), sides, 2).over.uniforms.uTop.value as THREE.Vector2).y).toBe(0);
+  });
+
   it('draws behind what moves through a room\'s water the same V of crests as the swamp\'s water: the tick\'s wakes by the look file\'s numbers, the strongest first, and none of a mark that stands still (the lead\'s note n2940 of Dec 5, 2026, point 6: rings and wakes)', () => {
     const water = new RoomWater(look, sides, 1);
     const u = water.over.uniforms;
@@ -468,7 +530,7 @@ describe('a sample of a room that holds water', () => {
       expect(m.uniforms.uBeamFrom).toBe(u.uBeamFrom);
       expect(m.fragmentShader).toContain(BEAM_SHARE);
       expect(m.fragmentShader).toContain('float plain = smoothstep(uConeAt[i].w, uConeTo[i].w, dot(d, uConeTo[i].xyz));');
-      expect(m.fragmentShader).toContain('float cut = beamShare(vWorld, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i], uBeamSoftM, uBeamSplit[i], uBeamGap[i]) * secondShare(vWorld, uBeamFrom[i], uBeamAlong[i], uBeamHalf[i], uBeamSplit[i], uBeamGap[i], uBeamSecond[i]);');
+      expect(m.fragmentShader).toContain('float cut = beamShare(lit, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i], uBeamSoftM, uBeamSplit[i], uBeamGap[i]) * secondShare(lit, uBeamFrom[i], uBeamAlong[i], uBeamHalf[i], uBeamSplit[i], uBeamGap[i], uBeamSecond[i]);');
       expect(m.fragmentShader).toContain('light += uConeLight[i] * (uDeepSun * mix(plain, cut, uBeamOn[i]) * max(-d.y, 0.0));');
     }
     // A lamp handed in with no shaft keeps its plain round cone; a list shorter than the lamps leaves the rest round.
@@ -524,7 +586,7 @@ describe('a sample of a room that holds water', () => {
     // The share at the rim and the length are the look file's; each sheet's card works the glow out by the same lines.
     for (const m of [water.under, water.over]) {
       expect((m.uniforms.uSpread.value as THREE.Vector2).toArray()).toEqual([w.roomSiltSpread01, 1 / w.roomSiltSpreadM]);
-      expect(m.fragmentShader).toContain('float off = beamOff(vWorld, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i]);');
+      expect(m.fragmentShader).toContain('float off = beamOff(lit, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i]);');
       expect(m.fragmentShader).toContain('light += uConeLight[i] * (uDeepSun * uBeamOn[i] * uSpread.x * (1.0 - cut) * exp(-off * uSpread.y) * max(-d.y, 0.0));');
       expect(m.fragmentShader).toContain('return far * max(sqrt(max(1.0 - c * c, 0.0)) - sqrt(max(1.0 - cone.y * cone.y, 0.0)), 0.0);');
       expect(m.fragmentShader).toContain('float reach = dot(faceAt - from, faceOut) / dot(ray, faceOut);\n  vec3 hit = from + ray * reach - faceAt;\n  return length(max(vec2(abs(dot(hit, sideA)), abs(dot(hit, sideB))) - halfSize, 0.0)) / reach;');
