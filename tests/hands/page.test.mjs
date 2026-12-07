@@ -38,8 +38,11 @@ const dir = rootPath('out', 'work', 'test-hands', 'dist');
  * stretches them all alike. On the lead's machine in a slow hour the build and the two tests before it took
  * about 253 s where they take about 22 s here, eleven times as long; at that rate this test needs about 310 s
  * and fell at 240 s with no assertion failed. A bound is not a measure of the hands: it only says when a run is
- * taken to hang. In the same change that test's frames are drawn small (`setFormat`), which took it from
- * about 28 s to about 24 s here.
+ * taken to hang. The format is not set inside the session: for an hour of that day this file did so, to draw
+ * the session's frames small (about 28 s to about 24 s here). On the lead's machine the session's next frame
+ * then failed inside the emulator's own frame, with a null read where it reads the context's clear colour (the
+ * lead's note of 5:55 PM MT; a context that is lost gives null there; not seen on the builder's machine). It
+ * was taken out again, so that this test does in the session what it did before, and only the bound differs.
  */
 const TEST_MS = 600000;
 /**
@@ -367,8 +370,6 @@ describe('the hands on the built page', () => {
 ;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`);
     await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }).toString()}`, { waitUntil: 'load' });
     await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
-    // Every frame of the session is drawn small, as the one frame of the first test is: the state is all that is read.
-    await page.evaluate((format) => window.showcase.setFormat(format), small);
     const state = () => page.evaluate(() => window.showcase.state());
     const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
     const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
