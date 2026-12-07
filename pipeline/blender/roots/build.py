@@ -2952,15 +2952,15 @@ def build_torrents():
                 c.x = mid - d * max(K['wayClearM'] + r, (mid - c.x) * d); c.y = max(floor + r, c.y)
                 if (c.x - face) * d <= r: return False
                 ax = [Vector((r, 0, 0)), Vector((0, r * SP['longer'], 0)), Vector((0, 0, r))]
-                P = [tuple(c + q) for q in ((ax[1], ax[0], ax[2], -ax[0]) if coarse > 1 else (ax[1], -ax[1], ax[0], ax[2], -ax[0], -ax[2]))]
-                T3 = [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]] if coarse > 1 else [[0, 2, 3], [0, 3, 4], [0, 4, 5], [0, 5, 2], [1, 3, 2], [1, 4, 3], [1, 5, 4], [1, 2, 5]]
+                P = [tuple(c + q) for q in ((ax[1], ax[0], ax[2], -ax[0]) if (coarse > 1 or SP.get('tetra')) else (ax[1], -ax[1], ax[0], ax[2], -ax[0], -ax[2]))]
+                T3 = [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]] if (coarse > 1 or SP.get('tetra')) else [[0, 2, 3], [0, 3, 4], [0, 4, 5], [0, 5, 2], [1, 3, 2], [1, 4, 3], [1, 5, 4], [1, 2, 5]]
                 F = [faced(P, t3 + [t3[0]], Vector(P[t3[0]]) + Vector(P[t3[1]]) + Vector(P[t3[2]]) - 3 * c)[:3] for t3 in T3]
                 lay(foam, P, F, [(0.5, 0.5)] * len(P), [fm] * len(P), 1.0); nearest = min(nearest, off_way(c.x, c.z) - r); facts['drops'] = facts.get('drops', 0) + 1; return True
-            for j in range(SP['offTheSheet']):
+            for j in range(SP['offTheSheet'] // (coarse if SP.get('tetra') else 1)):   # where the film's drops have four faces too (spray.tetra), the rough set carries half of them
                 s = rng.uniform(SP['fromS'], 1.0); u = rng.uniform(-1, 1) * SP['beside']; tau = T * s; L = math.hypot(v, g * tau); nx, ny = d * g * tau / L, v / L
                 half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; off = lerp(h0, K['upM'], s) * max(0.0, 1 - min(1.0, u * u)) ** K['roundPower'] + rng.uniform(0.02, SP['offM']) * s
                 drop(Vector((x0 + d * v * tau + nx * off, y0 - 0.5 * g * tau * tau + ny * off, z0 + u * half)), rng.uniform(*SP['radiusM']))
-            for j in range(SP['atTheFoot']):
+            for j in range(SP['atTheFoot'] // (coarse if SP.get('tetra') else 1)):
                 vy, vx, vz = rng.uniform(*SP['upMps']), rng.uniform(-SP['outMps'], SP['outMps']), rng.uniform(-SP['outMps'], SP['outMps']); tau = rng.uniform(0.05, 2 * vy / g)
                 drop(Vector((foot_x + d * rng.uniform(-FO['alongM'], FO['alongM']) + vx * tau, floor + vy * tau - 0.5 * g * tau * tau, z0 + rng.uniform(-1, 1) * foot_half + vz * tau)), rng.uniform(*SP['radiusM']))
         FR = K.get('froth')
