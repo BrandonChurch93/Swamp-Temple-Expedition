@@ -26,7 +26,7 @@ import rows from './parts.json';
 export interface Made { part: string; file: string; materials: string[]; triangles: number; bytes: number; sha256: string }
 
 /** One part of the dressing as the bake built it: its id and name, the layout's solid it leaves, the id of the layout's area that solid stands in, what it keeps clear of, and its box in the layout's frame, in metres. */
-export interface Dressed { part: string; name: string; at: string; area: string; clearOf: string[]; min: number[]; max: number[] }
+export interface Dressed { part: string; name: string; at: string; area: string; clearOf: string[]; min: number[]; max: number[]; /** True for a part that stands on the walker's way and says so (the great round stone before the far arch: on a branch of its own until an addendum rules it). */ onTheWay?: boolean }
 
 /** The bake's table of the made things: the unit, a made file for each thing and for each part of the dressing, and where each part of the dressing lies. */
 export const bake: { unit: string; parts: Made[]; triangles: number; dressing: Dressed[] } = table;

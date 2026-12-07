@@ -91,6 +91,21 @@
           "src/scenes/escape/made.ts"
         ]
       }
+    },
+    {
+      "id": "escape.great-round-stone-before-the-far-arch",
+      "name": "Great round stone before the far arch",
+      "method": "Rooms that break",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "public/models/escape/made/great-round-stone-before-the-far-arch.glb",
+          "public/models/escape/made/models.json",
+          "src/scenes/escape/draw.ts",
+          "src/scenes/escape/made.ts"
+        ]
+      }
     }
   ]
 }

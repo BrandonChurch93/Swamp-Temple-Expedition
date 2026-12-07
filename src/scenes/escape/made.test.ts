@@ -7,7 +7,10 @@
 // the same things; and a made file whose row of parts.json does not name it is not handed in. The dressing (the
 // torrents through the side walls of the hall: the table names it under `dressing`) is no thing of the layout and
 // has no box there: it is held to its own rule, inside the area it names, off the walker's way out, drawn only
-// once the escape has begun and lower with the temple. Nothing here judges how the stone or the water looks.
+// once the escape has begun and lower with the temple. A part of the dressing whose row says `onTheWay` (the great round
+// stone before the far arch, with its blocks in the air: on the branch `agent/scenes-far-s13` alone, until an addendum rules
+// it) stands on the walker's way and stops no body: it is held inside its area, and the way is its one named fault.
+// Nothing here judges how the stone or the water looks.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
@@ -208,7 +211,7 @@ describe('the made things of the escape', () => {
     expect(handedInBy({ parts: [] })).toEqual([]);
   });
 
-  it('holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table\'s and inside the area it names, off the walker\'s way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught', () => {
+  it('holds the dressing (the torrents through the side walls of the hall; and the great round stone before the far arch, whose row says that it stands on the way) to its own rule: no thing of the layout, its box the table\'s and inside the area it names, off the walker\'s way out unless its row says otherwise, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught', () => {
     const folder = dirname(stone.models);
     const walk = json<{ walk: { bodyWidthM: number } }>('config', 'showcase.json').walk;
     const way = (areaOf(sources, UNIT).path as { p: number[] }[]).map((q) => q.p);
@@ -221,7 +224,14 @@ describe('the made things of the escape', () => {
       const b = squareBounds(points, undefined);
       [0, 1, 2].forEach((i) => { expect(Math.abs(b.min[i] - d.min[i]), `${d.part} min ${i}`).toBeLessThan(1e-3); expect(Math.abs(b.max[i] - d.max[i]), `${d.part} max ${i}`).toBeLessThan(1e-3); });
       const room = boundsOf(sources.layout.areas.find((a) => a.id === d.area)!);
-      expect(dressingFaults(points, room, way, walk.bodyWidthM, stone.proudM), d.part).toEqual([]);
+      // A part whose row says `onTheWay` (the great round stone before the far arch) stands on the walker's way and says so: it is held inside its area,
+      // and its one fault is the one its row names; a part whose row does not say so is held off the way.
+      const faults = dressingFaults(points, room, way, walk.bodyWidthM, stone.proudM);
+      if (d.onTheWay) {
+        expect(faults.length, d.part).toBe(1);
+        expect(faults[0], d.part).toContain("from the walker's way out");
+        expect(dressingFaults(points, room, [], walk.bodyWidthM, stone.proudM), d.part).toEqual([]);
+      } else expect(faults, d.part).toEqual([]);
       // Red on broken copies: a point on the walker's way through that area; a point a metre outside the area.
       const on = way.find((p) => p[0] >= room.min[0] && p[0] <= room.max[0] && p[2] >= room.min[2] && p[2] <= room.max[2])!;
       expect(dressingFaults([...points, [on[0], on[1] + 1, on[2]]], room, way, walk.bodyWidthM, stone.proudM)).not.toEqual([]);

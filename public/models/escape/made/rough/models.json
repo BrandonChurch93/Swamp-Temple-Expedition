@@ -25,6 +25,17 @@
    "sha256": "d93b73ad5cbe19f06094bc8b82d289563a99fdf5dfa969446c7e422052086a32"
   },
   {
+   "part": "escape.great-round-stone-before-the-far-arch",
+   "file": "great-round-stone-before-the-far-arch.glb",
+   "materials": [
+    "round-door-stone",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 2724,
+   "bytes": 110032,
+   "sha256": "3854d7a56c957d1163ea405856935600bd32864d04981d6e43b5c01199591bef"
+  },
+  {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
    "file": "torrents-through-the-side-walls-of-the-hall.glb",
    "materials": [
@@ -37,7 +48,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 50736,
+ "triangles": 53460,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -56,6 +67,26 @@
     2.7235,
     1.9019,
     -16.2267
+   ]
+  },
+  {
+   "part": "escape.great-round-stone-before-the-far-arch",
+   "name": "Great round stone before the far arch",
+   "at": "Way on behind the webs",
+   "area": "6",
+   "clearOf": [
+    "The way out through the hall"
+   ],
+   "onTheWay": true,
+   "min": [
+    -1.3082,
+    -0.0915,
+    -27.985
+   ],
+   "max": [
+    1.2458,
+    3.8277,
+    -21.0815
    ]
   }
  ],
@@ -103,6 +134,59 @@
    "drops": 3974,
    "nearestToTheWayM": 0.45,
    "clearOfTheBodyM": 0.25
+  },
+  "greatStone": {
+   "part": "escape.great-round-stone-before-the-far-arch",
+   "acrossM": 2.6,
+   "thickM": 0.5,
+   "turnDeg": 32,
+   "centre": [
+    0.0,
+    1.2,
+    -27.1
+   ],
+   "min": [
+    -1.2125,
+    -0.0915,
+    -27.985
+   ],
+   "max": [
+    1.2141,
+    2.4909,
+    -26.2209
+   ],
+   "sides": 48,
+   "rings": 25,
+   "triangles": 2400,
+   "blocks": [
+    {
+     "at": [
+      -0.9,
+      2.3,
+      -21.5
+     ],
+     "reachM": 0.434,
+     "nearestToTheWayM": 0.48
+    },
+    {
+     "at": [
+      -0.92,
+      1.6,
+      -24.6
+     ],
+     "reachM": 0.38,
+     "nearestToTheWayM": 0.616
+    },
+    {
+     "at": [
+      0.92,
+      3.5,
+      -22.2
+     ],
+     "reachM": 0.407,
+     "nearestToTheWayM": 0.573
+    }
+   ]
   },
   "boards": {
    "things": 1,
