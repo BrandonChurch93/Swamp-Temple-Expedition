@@ -1794,11 +1794,16 @@ part('world.autopilot', 'the world on the page', () => {
 
   test('autopilot with a take that is not there, or a word that is no file of the site: the page says that it is not played, and the walker stands at the start', async () => {
     const { ended } = await turnTakeOnTheSite();
-    for (const word of ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json']) {
+    const words = ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json'];
+    for (const word of words) {
       const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word, stats: '1' });
       await holdFrames(other.page);
       await other.page.evaluate(() => window.showcase.ready);
-      await framesUntil(other.page, (words) => document.getElementById('stats').textContent.includes(words), `take ${word}: not played`);
+      // The line of `?stats=1` says it on the page itself: read for the first word alone. The line is written from
+      // what info() holds of the take (src/capture/handed.ts, handedText, with a test of its own for a word that is
+      // refused), and that is asked of every word below; a page of the whole world that draws a frame pays the cost
+      // of its first frame, and one that draws none does not (the seconds stand in src/core/REPORT.md).
+      if (word === words[0]) await framesUntil(other.page, (said) => document.getElementById('stats').textContent.includes(said), `take ${word}: not played`);
       const got = await other.page.evaluate(async () => {
         await window.showcase.ready;
         window.showcase.step(0);
@@ -1882,20 +1887,16 @@ part('world.look', 'the world on the page', () => {
     expect(none.scene).not.toBe(given.scene);
     expect(none.record.scene).toBe(none.scene);
     expect(given.record.scene).toBe(given.scene);
-    // A word that is no part of the world: the look is drawn all the same, and says that the list does not hold it.
-    const unknown = await look({ part: `${part}-no-such-part`, look: '1' });
-    expect(unknown.record.scene).toBe(given.scene);
-    expect(unknown.record.part).toMatchObject({ id: `${part}-no-such-part`, inList: false });
-    expect(unknown.record.part.why).toMatch(/holds no stand-in and no built model of this part/);
-    // Counted all the same, from the same list: no pixel is a thing's that the list does not hold.
-    expect(unknown.record.part).toMatchObject({ ownPixels: 0, ofPixels });
+    // A word that is no part of the world is drawn all the same and said by the still: that is the page's own rule
+    // whatever world it draws, and the test of the look's camera below asks it on the small world, where a page does
+    // not pay the first frame of the whole world a second time.
     // The address may still ask for the test scene, which holds no part of the world.
     const other = await look({ part, look: '1', scene: 'testscene' });
     expect(other.record.scene).toBe(none.scene);
     expect(other.record.part).toMatchObject({ id: part, inList: false });
     expect(other.record.part.why).toMatch(/heavy test scene/);
     expect(other.record.part.ownPixels).toBeUndefined();
-  }, 4);
+  }, 3);
 
   test('a look of a part is of that part: with the part and the mark of a look in the address the still\'s camera is turned to the part\'s middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole', async () => {
     const view = Object.keys(CONFIG.views)[0];
@@ -1967,6 +1968,10 @@ part('world.look', 'the world on the page', () => {
     expect(none.record.look).toMatchObject({ drawn: false });
     expect(none.record.look.why).toMatch(/draws nothing of this part/);
     expect(none.record.drawnFrom).toEqual(eyes);
+    // The still says of such a word that the list does not hold it, and counts its pixels all the same, from the same list: no pixel is a thing's that the list does not hold.
+    expect(none.record.part).toMatchObject({ id: `${thing.part}-no-such-part`, inList: false, ownPixels: 0, ofPixels: none.record.width * none.record.height });
+    expect(none.record.part.why).toMatch(/holds no stand-in and no built model of this part/);
+    expect(none.record.scene).toBe(whole.record.scene);
     // A part that lies around the camera (the walker stands inside its ball): the view whole, and the record says why.
     const around = bare.things.find((t) => t.is === 'standin' && t.shape.kind === 'floor');
     const wide = await draw({ [PART_WORD]: around.part, [LOOK_WORD]: LOOK_MARK });
