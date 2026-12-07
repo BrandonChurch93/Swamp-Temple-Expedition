@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:58 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:05 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:05 PM MT, Dec 6: slip 199; trial t45d (the two jaws a step nearer, nearly one dome) kept and pushed on the bake branch (the four have not run on this commit)
+
+- Slip 199, said plainly: after a cut of my memory (about 7:03 PM MT) I went on before reading my brief again. Between the cut and the reread stand: the commit of the bake branch (`fa2abc8a`), one named fetch, the push of `agent/creatures-bake`, six runs of the bake's two lines, one line of my own state, and reads of this folder's recipe, row and tables for the lay's anchors. No push to `agent/creatures`, no mail, no picture opened, nothing laid here, nothing that moves the take. The reread was then done whole (7:05 PM MT); no note of the lead is newer than n3045.
+- Trial t45d, on the bake tree: the two jaws a step nearer each other and broader than in t45c (`jaws.atWide01` 0.11 for 0.13, `jaws.halfWide01` 0.255 for 0.235; the nineteenth take has 0.165 and 0.2). SEEN unmarked, tick 520, film tier, beside t45c from the walker's eyes and beside S08 from the scratch camera set back: nearly one furred dome with a faint parting, the fangs nearer each other; the nearest to S08 of the three by my eye. KEPT.
+- MEASURED: bake branch `agent/creatures-bake` at `fa2abc8a` (on `4c644af5`; the table alone changes, with a note); `spider.glb` 9,755,820 bytes (under the cap of 10,000,000), sha256 `28f102df0e72d5351fd062879fb806fe227d17dcdb85ea21eced258bc6bc7c26`; the thinner 2,654,312 bytes, sha256 `09d2ae0cc148afdf3e69f0f9f8bcbca7efb76a17366b5378c9cf1a60045e7f66`; 35,640 finer and 9,221 broader hairs; the lowest point 0.006 m under the floor as before; six runs of both lines wrote the same bytes.
+- Next: it is laid here as the twentieth take only if MEASURED as a drawing alone on both trees; then my four alone on that head. The two fangs' bones rest where the jaws now stand, so their rest places move with them; the lay says so.
+- This entry is text alone and does not move the performer's whole take. Newest green head by my four: `c1941e23` (the nineteenth take).
 ## 6:58 PM MT, Dec 6: trial t45b (a closer, shorter pelt on the thighs) not kept; trial t45c (the jaws as one dome with a parting) kept on the bake tree (the four have not run on this commit)
 
 - Trial t45b, on the bake tree alone, nothing committed, never laid: the thighs with about three times their hairs, each shorter (a table of numbers a part of a leg over the leg's own; absent, the bake writes the nineteenth take's bytes, MEASURED). MEASURED: 46,823 hairs for 35,167; `spider.glb` 12,663,400 bytes, over the cap of 10,000,000, so it was a look alone. SEEN beside the nineteenth take, unmarked, tick 520, film tier: from the walker's eyes the thighs stand a little closer-furred and their outline tighter; from the scratch camera set back hardly a change. Not worth three million bytes. NOT kept. What reads as made on the thighs is each hair as a hard straight spike more than their count (STATED, my eye).
