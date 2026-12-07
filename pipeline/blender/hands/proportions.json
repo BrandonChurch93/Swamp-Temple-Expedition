@@ -838,7 +838,7 @@
    "crease01": 0.3,
    "take56Note": "Hand take 56 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the lines over a finger's knuckle read as a dark band with even stripes: the band and the stripes of the sheet are laid on thinner, and the wrinkles of the shape are five where four were, finer (0.0045 where 0.0055 was), deeper (0.004 where 0.003 was) and take more of a crease's tone (0.4 where 0.25 was). The build's starting numbers.",
    "crease01Note": "Hand take 52 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): how much of a crease's tone and of its mark in the sheet a wrinkle of the shape over a knuckle takes. 0.6 stood in the code; with the darker creases of take 51 the skin over a finger's knuckle read as a dark brown band with stripes, as if painted on.",
-   "depth": 0.0035,
+   "depth": 0.0045,
    "wide": 0.0045,
    "gap": 0.0105,
    "count": 5,
@@ -846,7 +846,8 @@
    "thumb01Note": "Hand take 30: how much of the wrinkles over a knuckle, and of their tone and their mark in the sheet, the thumb's two knuckles keep. In the shut hand the thumb is bent round the grip and the skin over its knuckles is drawn smooth; whole, the wrinkles read as a dark knot there."
   },
   "tendon": {
-   "height": 0.011,
+   "height": 0.015,
+   "take71Note": "Hand take 71 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: knuckles and finger joints, creases that hold shade): seen at 4:22 AM MT, Dec 7, in the frames from his own eyes, the fist was still close to a smooth mass, its knuckles told by outline more than by shade, and takes 68 to 70 had each been a slight step with no blotch seen. So a bolder one, by numbers alone: the cords of the back of the hand higher (detail.tendon.height 0.011 to 0.015), the valleys between the root knuckles deeper (detail.knuckle.valley 0.032 to 0.038), a hollow closed in more and darker (detail.mask.hollow 0.38 to 0.5, detail.tone.hollow 0.2 to 0.28), the wrinkles across the root knuckles deeper and more of a crease (rootWrinkle.depth 0.003 to 0.0045, crease01 0.35 to 0.5), the wrinkles across the fingers' joints deeper (detail.knuckleWrinkle.depth 0.0035 to 0.0045).",
    "take69Note": "Hand take 69 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): from the walker's eyes the back of the fist was one smooth mass between the wrist and the knuckles' ridge. The cords stand higher (height 0.008 to 0.011, a share of the hand's length) and run on nearer to the knuckles before they fade (fadeFrom01: index 0.55 to 0.72, middle 0.7 to 0.82, ring 0.5 to 0.68, little 0.4 to 0.55). In the skin's shape, not in the sheet. The build's starting numbers.",
    "wide": 0.019,
    "from": [
@@ -940,7 +941,7 @@
   "mask": {
    "open": 1.0,
    "inCrease": 0.72,
-   "hollow": 0.38,
+   "hollow": 0.5,
    "take70Note": "Hand take 70 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: creases that hold shade): under the swamp's flat light the hollows between the root knuckles were 16 in 100 darker than the knuckles' domes by the mask and the tone together (read from the file), and on the fist no shade lay between the knuckles. A hollow is closed in more (detail.mask.hollow 0.25 to 0.38) and its tone is darker (detail.tone.hollow 0.12 to 0.2). The build's starting numbers.",
    "hollowAt": 0.004,
    "smoothTimes": 3,
@@ -955,7 +956,7 @@
    "height": 0.031,
    "wideAcross": 0.03,
    "wideAlong": 0.042,
-   "valley": 0.032,
+   "valley": 0.038,
    "valleyWide": 0.024,
    "take68Note": "Hand take 68 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the fist at the film's size was close to one smooth mass with no shade between its knuckles. valley 0.024 to 0.032 and valleyWide 0.021 to 0.024 (shares of the hand's length): the hollow between two root knuckles is deeper and a little wider. The build's starting numbers.",
    "valleyLong": 0.14, "valleyNote": "Hand take 39: the hollows between the knuckles are deeper (0.017 where 0.009 was) and run further back onto the hand (0.11 where 0.07 was), and the domes over the roots are a little higher (0.019 where 0.016 was), so that from the walker's eyes the shut hand reads as four fingers side by side and not as one mound.",
@@ -966,7 +967,7 @@
    "secondAcross01": 0.7,
    "thumbSecondHeight": 0.009,
    "thumbSecondWide": 0.026,
-   "rootWrinkle": {"count": 4, "gap": 0.014, "wide": 0.005, "depth": 0.003, "crease01": 0.35, "across01": 0.9, "deep01": [0.7, 1.0, 0.55, 0.85], "shift01": [0.15, 0.0, -0.2, 0.1], "note": "Hand take 56 (the same line): the knuckles at the fingers' roots were soft mounds with no wrinkle. count creases lie across each, gap apart along the finger, wide wide and depth deep (shares of the hand's length); deep01 and shift01 give each its own depth and place (a share of the depth, a share of the gap); across01 is how far across the dome they reach, in shares of its breadth; crease01 is how much of a crease's tone and mark they take. The build's starting numbers."}
+   "rootWrinkle": {"count": 4, "gap": 0.014, "wide": 0.005, "depth": 0.0045, "crease01": 0.5, "across01": 0.9, "deep01": [0.7, 1.0, 0.55, 0.85], "shift01": [0.15, 0.0, -0.2, 0.1], "note": "Hand take 56 (the same line): the knuckles at the fingers' roots were soft mounds with no wrinkle. count creases lie across each, gap apart along the finger, wide wide and depth deep (shares of the hand's length); deep01 and shift01 give each its own depth and place (a share of the depth, a share of the gap); across01 is how far across the dome they reach, in shares of its breadth; crease01 is how much of a crease's tone and mark they take. The build's starting numbers."}
   },
   "palmShape": {
    "hollow": {
@@ -1018,7 +1019,7 @@
    "note": "The skin's own tone, one number a point of the skin, in the file as the attribute named here (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a); the look multiplies it onto the surface's own colour: 1 leaves it, less is darker, more is paler). Each is a share of that colour, the builder's starting number by eye: how much darker the bottom of a crease, a hollow and the wrinkled skin over a knuckle are, how much paler the nail's plate and the palm's side are; palmFrom and palmTo are how far a point's normal leans to the palm's side where the paler skin starts and where it is whole; least and most bound the number. Take 26 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1): crease 0.38 to 0.14, since at the walker's eye the creases at the base of the thumb, across the thumb's knuckles and at the wrist read as dark strokes drawn on; the relief and the sheet darken a crease already.",
    "attribute": "_TONE",
    "crease": 0.3,
-   "hollow": 0.2,
+   "hollow": 0.28,
    "knuckle": 0.05,
    "root": 0.07,
    "palm": 0.14,
