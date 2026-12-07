@@ -20,7 +20,7 @@ import { bodyShapes } from '../creatures/reach.ts';
 import { ALLIGATOR, alligatorNumbers, noseOf, piecesOf, shows, type Animal, type AlligatorNumbers, type AlligatorSlot } from '../creatures/alligator/rig.ts';
 import { handsRead } from '../creatures/hands.ts';
 import { SPIDER, spiderNumbers, spiderPose, standing, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
-import { glide } from './motion.ts';
+import { glide, wrap } from './motion.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { apart, clearOf, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
@@ -522,7 +522,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -792,6 +792,110 @@ function underTick(p: Performer, r: Route): void {
   if (r.low.wet !== true && r.low.until !== null) return;
   r.low.wet = true;
   r.low.until = null;
+}
+
+/**
+ * The look back on his way out (references/approved, the picture of the escape inside; quality first, the lead's
+ * notes n3040 of Dec 5, 2026, point 3, and n3045, point 1: "take the worst fault you can see in your part beside
+ * its approved picture, mend it"). That picture was taken on his way through the hall as it comes down, looking
+ * back into it, against the way he flees: he went by its place with his eyes on the way out and the picture's
+ * view never stood in his frame. Now, where the way of the unit he is in passes the place a picture of that unit
+ * was taken from (world/layout.json, the unit's cameras: no further aside of his way than a step,
+ * walk.stepLengthM) and that picture looks back along his way (within the head's own turn,
+ * performer.build.headMaxYawDeg, of straight back), he turns as he comes to it and goes on backward
+ * (`WalkAsk.back`), without slowing and without standing (the lead's note n3030, point 1; what catches a walker
+ * who stops there is the water), his look along the picture's own line of sight laid through his eyes, for the
+ * shortest look (performer.build.lookSeconds) with the place in the middle of it; then he turns to his way again.
+ * The hand at his right rests low for it (the same note, point 3). Once in a unit. Not aboard, not while a creature is
+ * after him, not while both hands carry one thing, and not where another look holds his head. And only where the
+ * unit's way never goes by that place along the picture's line: where it does (a room he walks into and out of
+ * again), the picture has its look on the way in.
+ */
+interface BackLook { phase: 'wait' | 'to' | 'from' | 'done'; was: [number, number] | null; from: number; seen: number; unit: string; low: boolean }
+const BACK_SHOTS = new WeakMap<object, Map<string, { p: Vec3; line: Vec3 }[]>>();
+/** The pictures of a unit that are owed a look back (`backLookTick`): where each was taken from, and its line of sight from there to what it looks at. */
+export function backShotsOf(world: Performer['world'], unit: string): { p: Vec3; line: Vec3 }[] {
+  const layout = world.sources.layout as unknown as { areas: { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] }[] };
+  const step = world.sources.config.walk.stepLengthM;
+  let kept = BACK_SHOTS.get(layout);
+  if (kept === undefined) { kept = new Map(); BACK_SHOTS.set(layout, kept); }
+  let shots = kept.get(unit);
+  if (shots === undefined) {
+    const areas = layout.areas.filter((area) => area.unit === unit);
+    // A stretch of the unit's way that goes by the place, no further aside than a step, along the picture's line (not against it).
+    const along = (at: Vec3, line: Vec3): boolean => areas.some((area) => (area.path ?? []).some((point, k, path) => {
+      if (k + 1 >= path.length) return false;
+      const [a, b] = [point.p, path[k + 1].p];
+      const [dx, dz] = [b[0] - a[0], b[b.length - 1] - a[a.length - 1]];
+      const long = dx * dx + dz * dz;
+      if (!(long > 0)) return false;
+      const t = Math.min(1, Math.max(0, ((at[0] - a[0]) * dx + (at[2] - a[a.length - 1]) * dz) / long));
+      return Math.hypot(a[0] + dx * t - at[0], a[a.length - 1] + dz * t - at[2]) <= step && dx * line[0] + dz * line[2] > 0;
+    }));
+    shots = areas.flatMap((area) => area.cameras ?? [])
+      .filter((camera) => Array.isArray(camera.p) && camera.p.length === 3 && Array.isArray(camera.look_at) && camera.look_at.length === 3)
+      .map((camera) => { const [a, b] = [camera.p as number[], camera.look_at as number[]]; return { p: [a[0], a[1], a[2]] as Vec3, line: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as Vec3 }; })
+      .filter((shot) => !along(shot.p, shot.line));
+    kept.set(unit, shots);
+  }
+  return shots;
+}
+function backLookTick(p: Performer, r: Route): void {
+  const b = (r.back ??= { phase: 'wait', was: null, from: -1, seen: 0, unit: '', low: false });
+  const feet = p.feet;
+  const was = b.was;
+  b.was = [feet[0], feet[2]];
+  const unit = p.state.walker.table.at.split('.')[0];
+  if (b.phase === 'done' && unit !== b.unit) b.phase = 'wait';
+  if (b.phase === 'done' || was === null) return;
+  const [mx, mz] = [feet[0] - was[0], feet[2] - was[1]];
+  const moved = Math.hypot(mx, mz);
+  const up = (): void => { if (b.low && r.low !== null && r.low.until === null) r.low.until = p.state.tick; b.low = false; };
+  if (b.phase === 'wait') {
+    if (!(moved > 0) || !p.walking || p.gaze !== null) return;
+    const shots = backShotsOf(p.world, unit);
+    if (shots.length === 0 || aboard(p) !== null || afterHim(p) !== null) return;
+    if (HANDS in p.state.slots && p.world.table.tools.some((tool) => tool.hands > 1 && holders(p, tool.id).length > 0)) return;
+    const [ux, uz] = [mx / moved, mz / moved];
+    const walk = p.world.sources.config.walk;
+    const lead = 180 / p.n.bodyTurnMaxDegPerSecond + p.n.headSettleSeconds + p.n.aimEaseSeconds + p.n.lookSeconds[0] / 2;
+    for (const shot of shots) {
+      const flat = Math.hypot(shot.line[0], shot.line[2]);
+      if (!(flat > 0) || Math.abs(wrap(headingOf(shot.line[0], shot.line[2]) - headingOf(-ux, -uz))) > p.n.headMaxYawDeg) continue;
+      const ahead = (shot.p[0] - feet[0]) * ux + (shot.p[2] - feet[2]) * uz;
+      const aside = Math.abs((shot.p[0] - feet[0]) * -uz + (shot.p[2] - feet[2]) * ux);
+      if (aside > walk.stepLengthM || !(ahead > 0) || ahead > (moved / p.dt) * lead) continue;
+      b.phase = 'to';
+      b.from = p.state.tick;
+      b.unit = unit;
+      const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+      if (right !== undefined && r.low === null) { r.low = { hand: right, from: p.state.tick, until: null }; b.low = true; }
+      const line = shot.line;
+      p.gaze = (): Vec3 => { const eye = p.state.walker.head.p; return [eye[0] + line[0], eye[1] + line[1], eye[2] + line[2]]; };
+      p.backward(true);
+      return;
+    }
+    return;
+  }
+  // The look is given up where the table has him elsewhere, a creature is after him, the boat has him, or he no longer goes.
+  if (unit !== b.unit || aboard(p) !== null || afterHim(p) !== null || !p.walking) {
+    if (b.phase === 'to') p.gaze = null;
+    up();
+    p.backward(false);
+    b.phase = 'done';
+    return;
+  }
+  p.backward(true);
+  if (b.phase === 'to') {
+    const gaze = typeof p.gaze === 'function' ? p.gaze() : p.gaze;
+    if (gaze !== null && offLookDeg(p, gaze) <= p.n.idleHeadDeg) b.seen += 1;
+    const lead = 180 / p.n.bodyTurnMaxDegPerSecond + p.n.headSettleSeconds + p.n.aimEaseSeconds;
+    // The look has lasted the shortest look, or the turn to it and twice that look are over (a head the walk holds from it).
+    if (b.seen * p.dt >= p.n.lookSeconds[0] || (p.state.tick - b.from) * p.dt >= lead + 2 * p.n.lookSeconds[0]) { p.gaze = null; up(); b.phase = 'from'; }
+    return;
+  }
+  // He goes on backward until his body has come round to his way again, within half the head's own turn of it.
+  if (moved > 0 && Math.abs(wrap(headingOf(mx, mz) - p.state.walker.rig.yawDeg)) <= p.n.headMaxYawDeg / 2) { p.backward(false); b.phase = 'done'; }
 }
 
 /**
@@ -2998,7 +3102,7 @@ export function wholeRoute(p: Performer): Told {
     },
     stow: () => extra(c, { verb: STOW, thing: lightThing }),
   };
-  p.each = () => { counts(p, c.r); lanternTick(p, c.r); lowTick(p, c.r); roofTick(p, c.r); };
+  p.each = () => { counts(p, c.r); lanternTick(p, c.r); backLookTick(p, c.r); lowTick(p, c.r); roofTick(p, c.r); };
   let n = 0;
   // A take that begins later begins with what its hands hold held.
   for (const hand of HAND_NAMES) if (typeof handsOf(p).hands[hand].holds === 'string') p.grip(hand, true);
