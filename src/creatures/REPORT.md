@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:58 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:12 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:12 AM MT, Dec 7: why the skin at a raised knee is pale, read from the look's own note; a trial with the legs' skin as dark as the body's under its still (the four have not run on this commit)
+
+- READ (the look's note in `config/look.json`, `surfaces.coatByName`, data): the coat's sheen raises the light on a coated point where the skin turns from the eye, by 1 + coat x 1.5 x (1 - the cosine between normal and eye) to the power of the rim's narrowness. A hair's own points carry no coat and take none of it; bare skin of a leg seen edge-on takes up to 2.2 times the light with my coat's mask at 0.8 and up to 2.5 times at 1.0. And MEASURED in the bake's table: my tone for a leg's skin is 0.32 where the body's skin has 0.17 and the feelers' 0.18, under hairs of 0.2 at the root and 0.6 at the tip. So the skin that shows between the legs' hairs is lighter than the coat's roots to begin with, and edge-on it is raised further: the pale band at the knee.
+- The trial under its still now (the bake branch's tree, uncommitted; on top of the trial of the entry before this one): the tone of a leg's skin 0.18 for 0.32. MEASURED by the bake: 34,727 hairs, 9,518,996 bytes, the lowest point -0.006 m, all as before. The number is my own file's; no row of the look moves.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 5:58 AM MT, Dec 7: the trial with the legs' skin fully under the coat's mask and calmer long hairs seen and measured; the pale ring at the knees is still there (the four have not run on this commit)
 
 - The still ended at 5:57:03 AM MT (the scratch tree at my tip with the look's head `58a0b6d8` merged uncommitted; tick 520 of the hall's run, from the performer's eyes and from the scratch camera set back, film tier). MEASURED on my own cuts, red, green, blue of 255, the trial before it and this one: the band at the right raised knee, lightest tenth 111, 86, 64 to 88, 71, 55, mean 57, 43, 31 to 50, 38, 27; the face's mean 35, 25, 17 to 34, 24, 16; the whole frame 70, 61, 49 to 69, 60, 48.
