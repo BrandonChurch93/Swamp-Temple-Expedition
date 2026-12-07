@@ -12,7 +12,10 @@ export function roots(b: AreaBuilder): void {
   const thin = b.state('thin', 'before the thin roots across the hall');
   const webs = b.state('webs', 'before the webs at the far end');
   const cutWebs = b.state('cutWebs', 'at the cut webs, the spider whole and up in them', { at: webs });
-  const rears = b.state('rears', 'backed to the near end, the spider reared before a strike', { at: curtains });
+  // A preset of its own id starts the world here (the lead's note n3041 of Dec 5, 2026, 1:33 PM MT): the webs cut, the spider down
+  // and reared, the walker at the stop the layout's path backs him up to. The stop is read from the path, not written here.
+  const fightStop = b.stopBackedTo();
+  const rears = b.state('rears', 'backed to the near end, the spider reared before a strike', { at: curtains, ...(fightStop === undefined ? {} : { enters: fightStop }) });
   const opening = b.state('opening', 'stepped back, the strike past', { at: curtains });
   const fallen = b.state('fallen', 'the spider fallen', { at: curtains });
   const far = b.state('far', 'through the cut webs, at the way on');

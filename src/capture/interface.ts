@@ -15,7 +15,7 @@ import { finalSize, type PageConfig, type PageData } from '../core/page-config.t
 import { FrameRenderer, viewHeightDegrees, type DrawableScene } from '../core/renderer.ts';
 import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { ModelsDrawer } from '../core/models.ts';
-import { eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
+import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -33,6 +33,7 @@ import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type WorldSeam,
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
+const HELD_UP = "The still is of a view beside no picture that names its folder's own unit: what that folder hands in is drawn held up into the walker's own view, as its drawing gives it (`heldUp`), in place of how the state has it; the state is not moved (the row's own words of its camera; the lead's note n2145, point 6: what falls outside the frame is not seen).";
 const HANDS_OUT = "The still sits beside a picture and is made as the picture was made: the walker's hands, the tools and the messages are not drawn in it, and the walker's own light is (kit/04-LOOK.md, 4. The lens and camera; kit/02-SUBJECT.md, the test views).";
 const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. Not built: the hands drawn from the device between two ticks, a switch for a left-handed walker, the grade in a session.";
 
@@ -65,6 +66,8 @@ export interface StartOptions {
   page: PageData;
   build: BuildFacts;
   fail(text: string): never;
+  /** Words for the visitor that name no fault, shown on the page until `null` takes them away. Where the page gives none, they go to the console. */
+  tell?(text: string | null): void;
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
   loadStandIn(seed: number): Promise<{ scene: StandInScene; diagnostics: readonly string[] }>;
   /** The seam to the one state (./world.ts), or null where the page has none to hand over yet. */
@@ -164,9 +167,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // a thing to draw; capture and probe keep the heavy test scene unless the address asks for the world.
   const visitorMode = mode === 'live' || mode === 'autopilot';
   const seam: WorldSeam | null = o.loadWorld ? await o.loadWorld() : null;
-  // The presets: the config's units, and the set-back points by the names the state's own code gives them.
+  // The presets: the config's units, the set-back points by the names the state's own code gives them, and the
+  // states that a preset of their own name starts the world in, by those names.
   const lookSample = Object.entries(config.units).find(([, u]) => u.lookSample)?.[0] ?? null;
-  const presets: Preset[] = presetList(Object.keys(config.units), lookSample, seam ? seam.setBacks : []);
+  const presets: Preset[] = presetList(Object.keys(config.units), lookSample, seam ? [...seam.setBacks, ...(seam.enters ?? [])] : []);
   const presetAsked = nearest(params.get('preset'), presets.map((p) => p.name), START_PRESET);
   if (presetAsked.repaired) note(`preset "${params.get('preset')}" is not a preset; using "${presetAsked.value}".`);
   let preset = presetAsked.value;
@@ -195,14 +199,18 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         greyWater01: config.engine.standInGreyWater01,
         rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
-        ...(wordsOff ? {} : { words: wordsNumbers(config.engine) }),
+        ...(wordsOff ? {} : { words: wordsNumbers(config.engine, config.clock.tickHz) }),
       // The drawer's last argument: it asks the page's tier by its name each time it lays the list, and draws a thing from the file it names for that tier.
       }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
         // A model's file is a file of the site itself, read once.
         const answer = await fetch(address);
         if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
         return answer.arrayBuffer();
-      }, seam?.look?.dressModel ? (thing, object) => seam.look!.dressModel!(thing, object) : null, () => tier), seam?.look ?? null)
+      // The drawer's own last word: on a visitor's page the files are asked for a unit at a time, the nearest to the walker first (kit/02-SUBJECT.md, Progressive loading), by the box the layout gives the unit; a helper's page asks for all at once, as it waits for all.
+      }, seam?.look?.dressModel ? (thing, object) => seam.look!.dressModel!(thing, object) : null, () => tier, visitorMode ? (unit, from) => {
+        const boxes = seam?.viewCameras?.unitBoxes;
+        return boxes !== undefined && Object.hasOwn(boxes, unit) ? distanceToBox(from, boxes[unit]) : null;
+      } : null), seam?.look ?? null)
     : null;
   /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
   let run: WorldRun<unknown, unknown> | null = null;
@@ -237,7 +245,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
    */
   let stood: Standing | null = null;
   let placeLook: Vec3 | null = null;
-  const carriedLightOf = (at: readonly number[] | null | undefined, by?: 'state' | 'eyes' | 'stands'): Record<string, unknown> =>
+  /**
+   * While a still beside no picture is drawn whose view names a unit (`views.<view>.unit`): that unit. The folder
+   * of the unit hands in its part held up into the walker's own view, where its drawing knows how (`heldUp`,
+   * src/core/draw.ts; the hands' own view shows the hands). Null at every other time.
+   */
+  let shows: string | null = null;
+  const carriedLightOf = (at: readonly number[] | null | undefined, by?: 'state' | 'eyes' | 'stands', held = false): Record<string, unknown> =>
     at === undefined
       ? {}
       : {
@@ -251,11 +265,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
                   : "a walker whose eyes are at the camera, facing as the camera looks"
               : stood
                 ? "the hands' part of a walker standing at the view's place: the lantern that is seen"
-                : "the hands' part of the state",
+                : held
+                  ? "the hands' part of the state, held up into the walker's own view: the lantern that is seen"
+                  : "the hands' part of the state",
             ...(standing ? { standing, by: by ?? null } : {}),
           },
         };
-  const leaves = (): { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing } | undefined => (handsOut ? { hands: true, ...(standing ? { standing } : {}) } : stood ? { stood } : undefined);
+  const leaves = (): { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing; shows?: string } | undefined => (handsOut ? { hands: true, ...(standing ? { standing } : {}) } : stood || shows !== null ? { ...(stood ? { stood } : {}), ...(shows !== null ? { shows } : {}) } : undefined);
   /**
    * The look of the part the address named, for the still that is being drawn: where its camera stands. It starts
    * at the camera of the view, or at the walker's eyes where the view has none, and is turned and brought to the
@@ -404,12 +420,22 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const models = (scene.describe().modelsDrawn ?? null) as { lookWithout?: { file: string; why: string }[] } | null;
     return models?.lookWithout ? [...models.lookWithout] : [];
   };
-  const drawAt = (seconds: number, what: Record<string, unknown>): Record<string, unknown> => {
+  /**
+   * `gathers` is true for the frames the page draws by itself, one after the other, in the flat view of a
+   * visitor's page, and for no frame that is asked for through the interface: those frames gather over time what
+   * a frame of the film tier gathers at once (the frame renderer's `gather`, over `tiers.film.samples` frames).
+   */
+  const drawAt = (seconds: number, what: Record<string, unknown>, gathers = false): Record<string, unknown> => {
     // The world is drawn from the state at the tick the run stands at, and from nothing else.
     if (drawsWorld) showWorld();
-    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup });
+    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup, gather: gathers ? { over: config.tiers.film.samples } : null });
     lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
     // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
+    // That holds after a graphics context was lost and given back too: the first frame in it and the first in
+    // every new size after it are checked. What three.js made before the loss it deletes by the old context's
+    // handles when it is dropped later (a stand-in whose model came in, a line of words that ended, buffers of
+    // an old size); the graphics side refuses each such call, and the frame renderer lays that to no frame
+    // (its `givenBack`), so the check speaks of the frame's own calls alone.
     if (mode !== 'capture' && buffersNew) renderer!.checkGraphics();
     buffersNew = false;
     lastRecord = {
@@ -420,6 +446,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       format: format.name,
       tier,
       samples: diagnostic ? 1 : tierSamples(),
+      // Where the frame was laid into what the frames before it gathered: over how many frames the mean runs.
+      ...(gathers && !diagnostic ? { gathersOver: config.tiers.film.samples } : {}),
       diagnostic,
       seed: scene.seed,
       preset,
@@ -463,12 +491,17 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // It asks a policy object only: no headset session is started or asked for.
   const host = () => readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, config.host.xrCheck);
 
-  /** The frames the display loop of live and autopilot has drawn and handed to the display, and the size of the last one. */
-  const shown = { frames: 0, width: 0, height: 0 };
+  /**
+   * The frames the display loop of live and autopilot has drawn and handed to the display, the size of the last
+   * one, how many frames stand gathered in it (the frame renderer's `gather`; none where it does not gather),
+   * and how many times the graphics context was taken from the page while it drew by itself (`lost`).
+   */
+  const shown = { frames: 0, width: 0, height: 0, gathered: 0, lost: 0 };
   const countShown = (): void => {
     shown.frames += 1;
     shown.width = renderer!.width;
     shown.height = renderer!.height;
+    shown.gathered = renderer!.gatheredFrames;
   };
 
   // The desktop's mouse and keys, where the walker walks the world himself: in live, or where the address asks
@@ -761,7 +794,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       if (typeof on !== 'boolean') throw new Error('setWords takes true (the floating words are drawn) or false (they are not).');
       if (mode !== 'capture') throw new Error(`setWords holds in capture mode only; this page is in ${mode} mode, and the floating words are drawn.`);
       if (!drawsWorld) throw new Error('setWords turns the floating words of the world off and on; this page draws the test scene, which has none.');
-      return { words: grey!.setWords(on, wordsNumbers(config.engine)) };
+      return { words: grey!.setWords(on, wordsNumbers(config.engine, config.clock.tickHz)) };
     },
 
     /** A take is a preset, a seed and a list of inputs. Loads everything its frames need before one is drawn. */
@@ -872,12 +905,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         // A still beside no picture may name the place it is taken from (`views.<view>.place`): a walker stands
         // there, and the still is his eyes, his hands and tools and his light. Like the state, only where the page draws on request.
         const placeUnread = seam!.viewCameras?.placesWithout?.[view] ?? null;
-        if (placeUnread) throw new Error(`The place of the view "${view}" cannot be read: ${placeUnread} (views.${view}.place of the config: { ofView }, or { p: [x, z], lookAt: [x, y, z] }).`);
+        if (placeUnread) throw new Error(`The place of the view "${view}" cannot be read: ${placeUnread} (views.${view}.place of the config: { ofView }, or { p: [x, z], lookAt: [x, y, z] }, or the two by the layout's names: { pathStop: { area, stop }, lookAtSolid: { area, name } }).`);
         const place = mode === 'capture' ? seam!.viewCameras?.places?.[view] ?? null : null;
         const pageRun = run;
         viewCamera = camera;
         // A still that sits beside a picture is drawn without the walker's hands, tools and messages, and its record names them.
         handsOut = seam!.viewCameras?.handsLeftOut?.includes(view) ?? false;
+        // A still beside no picture shows the things of its view's own unit held up, where that unit's folder knows how.
+        shows = mode === 'capture' && !handsOut ? seam!.viewCameras?.ownUnits?.[view] ?? null : null;
         try {
           if (state) {
             startRun(config.seed, state.preset);
@@ -901,6 +936,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           const lookOf = lookAsked ? lookOfPart(camera) : undefined;
           if (lookOf && lookOf.camera) viewCamera = lookOf.camera;
           const feet = stood ? seam!.picture(run!.state, leaves()).stoodAt : undefined;
+          const held = shows !== null ? seam!.picture(run!.state, leaves()).heldUp : undefined;
           const where = camera
             ? `From the camera of ${camera.key} in area ${camera.area} of the layout.`
             : stood
@@ -925,10 +961,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
             ...(lookOf === undefined ? {} : { look: lookOf.says }),
             // The place the still is taken from, where the view names one: the walker who stands there, his feet, and the point he looks at.
             ...(stood ? { place: { ...place, standing: stood, feet, lookAt: placeLook } } : {}),
+            // What is drawn held up into the walker's own view in place of how the state has it, with the reason; left out where nothing is.
+            ...(held === undefined ? {} : { heldUp: { slots: held, unit: shows, why: HELD_UP } }),
             // What of the hands' folder the still does not hold, with the reason; null where the view draws them.
             handsLeftOut: handsOut ? { ...seam!.picture(run!.state, leaves()).handsLeftOut, why: HANDS_OUT } : null,
             // Where the carried light stands in the still, and how its place was found; left out where no folder hands one in.
-            ...carriedLightOf(seam!.picture(run!.state, leaves()).carriedLight, seam!.picture(run!.state, leaves()).carriedBy),
+            ...carriedLightOf(seam!.picture(run!.state, leaves()).carriedLight, seam!.picture(run!.state, leaves()).carriedBy, held !== undefined),
           });
           // What the drawer itself drew from: its camera's place and turn and the height of its view, read back from it.
           return Object.assign(record, { drawnFrom: grey!.cameraNow() });
@@ -938,6 +976,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           standing = null;
           stood = null;
           placeLook = null;
+          shows = null;
           // The page's own run stands again, at its own tick: the still of a view moves nothing of it.
           if (state) {
             run = pageRun;
@@ -1189,14 +1228,41 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   window.addEventListener('resize', afterRest(() => void fillWindow(), config.engine.windowResizeRestMs));
   // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
   const shownTimer = shownFrameTimer();
+  // The graphics context can be taken from a page for a while (a driver that starts anew, a tab laid aside on a
+  // phone or a headset). Until it is given back no call draws anything and none says so. The world then waits
+  // at its tick, so that nothing happens to a walker who sees nothing, and the page tells him. When the context
+  // is back, three.js makes its buffers anew by itself; what was gathered is forgotten, the first frame is checked
+  // as in new buffers, and the ticks go on from where they stood (`info().shown.lost` counts the times).
+  let pictureLost = false;
+  let backsSeen = renderer!.givenBacks;
   const stop = followDisplay((elapsed) => {
     // While a session runs its own frames beat the ticks and draw: the flat view rests.
     if (session) return;
+    if (renderer!.lost) {
+      if (!pictureLost) {
+        pictureLost = true;
+        shown.lost += 1;
+        const words = 'The picture is lost for a moment, and the world waits for it. If it does not come back, load the page again.';
+        if (o.tell) o.tell(words);
+        else note(words);
+      }
+      return;
+    }
+    // A context taken and given back between two frames (a tab laid aside draws none) was never met lost here:
+    // the canvas's own count says it, and it is one loss like any other, without the words.
+    if (pictureLost || renderer!.givenBacks !== backsSeen) {
+      if (!pictureLost) shown.lost += 1;
+      pictureLost = false;
+      backsSeen = renderer!.givenBacks;
+      renderer!.givenBack();
+      buffersNew = true;
+      o.tell?.(null);
+    }
     shownTimer.passed(elapsed);
     const ran = clock.follow(elapsed);
     if (ran > 0 || clock.followsRealTime) {
       try {
-        drawAt(secondsNow(), { kind: mode });
+        drawAt(secondsNow(), { kind: mode }, visitorMode);
       } catch (e) {
         // A frame the graphics side refused is never shown as if it were whole: the drawing stops and says why.
         // What was drawn last stays on the canvas under the notice; state() names the fault from here on.

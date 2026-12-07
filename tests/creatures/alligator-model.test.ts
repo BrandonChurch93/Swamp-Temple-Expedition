@@ -5,7 +5,9 @@
 // the kit's material with UVs, hung on a skeleton whose bones are the record's by name, the spine a chain on the
 // middle line of the solid of world/layout.json and exactly its length. Its sheets lie beside it, in the folder's
 // table by the material's name, as the look finds them, and are the bytes their script wrote out of a generated
-// picture that stays untouched. The bones the rig sets at a tick put the
+// picture that stays untouched. The hide wears sheets; the eye and the teeth have none and are drawn from the
+// look's rows of their names (the lead's note n3030 of Dec 5, 2026, point 1; look_builder's line of that day,
+// 11:48 AM MT: a material with no maps in the unit's table is drawn by its row alone), so the table names none for them. The bones the rig sets at a tick put the
 // file's own joints where the rig's chain has them; afloat, little of the body lies over the water, the head's top
 // and a row along the back, and no dry head and no dry back; and the drawing hands in one thing an animal, the
 // whole file with its bones. Each check is shown once failing on a broken copy of what it guards.
@@ -16,21 +18,21 @@ import { makeWorld } from '../../src/walk/state.ts';
 import { systems } from '../../src/creatures/systems.ts';
 import { faultsOf, type DrawList } from '../../src/core/draw.ts';
 import { ALLIGATOR_PARTS, drawing, modelFile } from '../../src/creatures/alligator/draw.ts';
-import { alligatorNumbers, type Animal } from '../../src/creatures/alligator/rig.ts';
+import { alligatorNumbers, drawnDeepM, restFadeM, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { skinOf, spineLengthM, type BonePose, type SpineRecord } from '../../src/creatures/alligator/skin.ts';
 import { dot, quatTimes, turned } from '../../src/creatures/math.ts';
 import record from '../../src/creatures/alligator/model.json';
 import body from '../../src/creatures/alligator/body.json';
 import { ROOT, sources } from './hall.ts';
 import sheets from '../../src/creatures/alligator/sheets.json';
-import { bent, hideFaults, modelFaults, pack, passesM, sharesOf, sheetFaults, spanOf, standing, unpack, SHEET_KINDS, WHOLE_BYTE, WHOLE_SHORT, type Gltf, type HideRecord, type ModelBar, type ModelRecord, type SheetRow } from './model.ts';
+import { bent, hideFaults, modelFaults, pack, passesM, sharesOf, sheetFaults, spanOf, standing, unpack, SHEET_KINDS, WHOLE_BYTE, WHOLE_SHORT, type Gltf, type HideRecord, type ModelBar, type ModelRecord, type SheetRow, type SpineRow } from './model.ts';
 
 const world = makeWorld(sources, systems);
 const n = alligatorNumbers(world);
 const repo = (sources.config as unknown as { repo: { hostedFileMaxMb: number; branch: string } }).repo;
 const bar: ModelBar = { unit: n.unit, size: n.size, maxMb: repo.hostedFileMaxMb, mainBranch: repo.branch };
 // The file's path is the config's, under the folder its record names.
-const kept: ModelRecord = { ...body, script: record.script, command: record.command, file: modelFile(world) };
+const kept: ModelRecord & { nose: readonly number[]; spine: readonly SpineRow[] } = { ...body, script: record.script, command: record.command, file: modelFile(world) };
 const bytes = new Uint8Array(readFileSync(resolve(ROOT, kept.file)));
 const file = unpack(bytes);
 
@@ -38,6 +40,8 @@ const file = unpack(bytes);
 const JOINT_M = 5e-4;
 /** How much of the body may lie over the water afloat, as a share of its points, and how far behind the nose the head ends, as a share of the length: the test's own. */
 const DRY_MOST_01 = 0.05;
+/** How much of the body may lie over the water at its rest in the escape, as a share of its points: the test's own. */
+const ESCAPE_DRY_MOST_01 = 0.15;
 const HEAD_01 = 0.3;
 /** How far from 1 the ways of two bones may lie that lie along each other, as the product of their two ways: the test's own. */
 const ALONG_01 = 1e-6;
@@ -116,17 +120,29 @@ describe('the sheets the built body wears', () => {
     ...(path.slice(0, path.lastIndexOf('/')) === folder ? [] : [`the table "${path}" does not lie beside the model, in "${folder}"`]),
   ];
   const made = sheets.tiles as Record<string, SheetRow>;
-  const faults = (table: unknown, record = made, reader = read) => sheetFaults(folder, table, record, body.material, repo.hostedFileMaxMb, reader);
+  /** The materials of the mesh that wear sheets: those the sheets' script made tiles for. The others wear none. */
+  const sheeted = body.material.filter((material) => material in made);
+  const bare = body.material.filter((material) => !(material in made));
+  const faults = (table: unknown, record = made, reader = read) => sheetFaults(folder, table, record, sheeted, repo.hostedFileMaxMb, reader);
+  /** What is wrong with a table that names sheets for a material no sheets were made for: the look would ask for files that are not there. */
+  const bareFaults = (table: unknown): string[] => bare.filter((material) => (table as { maps?: Record<string, unknown> }).maps?.[material] !== undefined).map((material) => `${material}: the table names sheets for it, and none were made.`);
 
-  it('lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh, each the bytes its script wrote', () => {
+  it('lie beside the file, in the table the look reads, a colour, a normal and a height sheet for each material of the mesh that wears sheets, each the bytes its script wrote, and none for a material that wears none', () => {
     expect(body.material.length).toBeGreaterThan(0);
+    // Every tile the script made is of a material of the mesh, and the mesh's first material, the hide, wears them.
+    expect(sheeted).toEqual(Object.keys(made));
+    expect(sheeted).toContain(body.material[0]);
+    expect(bareFaults(text(tablePath))).toEqual([]);
     expect(tableFaults(tablePath)).toEqual([]);
     expect(faults(text(tablePath))).toEqual([]);
   });
 
   it('fails on broken copies: no table entry, a sheet under another name, one that is missing, one changed, one that is no square of a power of two, and a generated picture that was touched', () => {
     const table = text(tablePath) as { maps: Record<string, Record<string, string>> };
-    const [material] = body.material;
+    const [material] = sheeted;
+    // A table that names sheets for a material that has none (the eye, the teeth), where the body has such a material.
+    for (const other of bare.slice(0, 1)) expect(bareFaults({ maps: { ...table.maps, [other]: table.maps[material] } }).join(' ')).toMatch(/none were made/);
+    expect(bare.length).toBe(body.material.length - sheeted.length);
     const [kind] = SHEET_KINDS;
     const name = table.maps[material][kind];
     expect(faults({ maps: {} }).join(' ')).toMatch(/names no sheets for it/);
@@ -205,6 +221,153 @@ describe('the rig on the file\'s skeleton', () => {
     // Broken: the file's plain rest for the rest pose afloat: the back lies dry.
     const flat = dry({ ...body, jointsUpM: body.jointsUpM.map(() => 0) });
     expect(flat.count / flat.all > DRY_MOST_01 || flat.high >= n.eyeM || flat.head === 0).toBe(true);
+  });
+
+  it('at its rest in the escape it floats higher by the config\'s number, its back and tail flat behind its neck: the top of the head, the ridge of the back and the crest of the tail\'s root over the water, and no more', () => {
+    const spine = body.spine.map((bone) => bone.lengthM);
+    const headEnd = body.nose[2] + HEAD_01 * n.size[2];
+    const tailFrom = body.nose[2] + spine.slice(0, spine.length / 2).reduce((sum, m) => sum + m, 0);
+    // How the body lies at its rest in the escape: floating `upM` higher, with the numbers of `m`; the float itself, as the state has it (what the drawing takes off it again stands in the test after this one).
+    const rest = (upM: number, m: typeof n): { count: number; all: number; high: number; head: number; back: number; tail: number; wide: number } => {
+      const animal: Animal = { line: n.scatterLines[0], alongM: 0, deepM: 0 - upM };
+      const points = bent(file.json, file.bin, skinOf(animal, { ...m, waveReachM: 0, escapeDrawnDownM: 0 }, body).bones);
+      const waterM = body.waterOverMiddleM - upM;
+      const over = points.filter((p) => p[1] > waterM);
+      return {
+        count: over.length, all: points.length, high: Math.max(0, ...over.map((p) => p[1] - waterM)), wide: Math.max(0, ...over.map((p) => Math.abs(p[0]))),
+        head: over.filter((p) => p[2] < headEnd).length, back: over.filter((p) => p[2] >= headEnd && p[2] < tailFrom).length, tail: over.filter((p) => p[2] >= tailFrom).length,
+      };
+    };
+    expect(n.escapeRestUpM).toBeGreaterThan(0);
+    const high = rest(n.escapeRestUpM, n);
+    console.log(`ESCAPE REST floating ${n.escapeRestUpM} m higher: ${high.count} of ${high.all} points over the water (head ${high.head}, back ${high.back}, tail ${high.tail}), the highest ${(high.high * 1000).toFixed(0)} mm, the widest ${(high.wide * 1000).toFixed(0)} mm from the middle line`);
+    expect(high.head).toBeGreaterThan(0);
+    expect(high.back).toBeGreaterThan(0);
+    expect(high.tail).toBeGreaterThan(0);
+    // No more than that: a small share of the skin, no higher than the body's own height over its middle, and nothing of the legs or the flanks' feet (all within the solid's width).
+    expect(high.count / high.all).toBeLessThan(ESCAPE_DRY_MOST_01);
+    expect(high.high).toBeLessThan(n.size[1] / 2);
+    expect(high.wide).toBeLessThan(n.size[0] / 2);
+    // As the one at the landing lies (the number at 0): the specks alone, nothing of the tail.
+    const low = rest(0, { ...n, escapeRestUpM: 0 });
+    console.log(`ESCAPE REST at 0: ${low.count} of ${low.all} points over the water (head ${low.head}, back ${low.back}, tail ${low.tail})`);
+    expect(low.tail).toBe(0);
+    expect(low.count / low.all).toBeLessThan(DRY_MOST_01);
+    // Broken: lifted as far, the back and tail left to hang as the rest pose afloat has them: the tail stays under.
+    const hung = rest(n.escapeRestUpM, { ...n, escapeRestUpM: 0 });
+    expect(hung.tail).toBe(0);
+    // Broken: lifted four times as far: more of it dry than the picture has.
+    const far = rest(4 * n.escapeRestUpM, { ...n, escapeRestUpM: 4 * n.escapeRestUpM });
+    expect(far.count / far.all >= ESCAPE_DRY_MOST_01 || far.high >= n.size[1] / 2 || far.wide >= n.size[0] / 2).toBe(true);
+  });
+
+  it('each of the two of the escape is drawn lower than it floats by the config\'s number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before', () => {
+    const headEnd = body.nose[2] + HEAD_01 * n.size[2];
+    const still = { ...n, waveReachM: 0 };
+    const none = { ...still, escapeDrawnDownM: 0 };
+    // How the body is drawn with the numbers of `m`: what of it stands over the water, the water being where the state's own depth has it.
+    const drawn = (animal: Animal, m: typeof n): { count: number; all: number; high: number; head: number; back: number } => {
+      const points = bent(file.json, file.bin, skinOf(animal, m, body).bones);
+      const waterM = body.waterOverMiddleM + drawnDeepM(animal, m);
+      const over = points.filter((p) => p[1] > waterM);
+      return { count: over.length, all: points.length, high: Math.max(0, ...over.map((p) => p[1] - waterM)), head: over.filter((p) => p[2] < headEnd).length, back: over.filter((p) => p[2] >= headEnd).length };
+    };
+    expect(n.escapeDrawnDownM).toBeGreaterThan(0);
+    expect(n.escapeDrawnDownM).toBeLessThanOrEqual(n.escapeRestUpM);
+    for (const line of n.scatterLines) {
+      const rest: Animal = { line, alongM: 0, deepM: 0 - n.escapeRestUpM };
+      // At its rest: the whole of the number, in the pose alone; the state's depth stays.
+      expect(drawnDeepM(rest, n)).toBeCloseTo(n.escapeDrawnDownM - n.escapeRestUpM, 12);
+      expect(skinOf(rest, none, body).pose.p[1] - skinOf(rest, still, body).pose.p[1]).toBeCloseTo(n.escapeDrawnDownM, 12);
+      const low = drawn(rest, still);
+      const full = drawn(rest, none);
+      console.log(`ESCAPE REST drawn ${n.escapeDrawnDownM} m lower than it floats (line ${line}): ${low.count} of ${low.all} points over the water (head ${low.head}, behind it ${low.back}), the highest ${(low.high * 1000).toFixed(0)} mm; at the float itself ${full.count} (head ${full.head}, behind it ${full.back}), the highest ${(full.high * 1000).toFixed(0)} mm`);
+      expect(low.count).toBeLessThan(full.count);
+      expect(low.high).toBeLessThan(full.high);
+      expect(low.head).toBeGreaterThan(0);
+      expect(low.back).toBeGreaterThan(0);
+      // By the share of its float it has lost it loses the number; from its gliding height down it is drawn exactly as its state has it.
+      expect(drawnDeepM({ ...rest, deepM: 0 - n.escapeRestUpM / 2 }, n)).toBeCloseTo((n.escapeDrawnDownM - n.escapeRestUpM) / 2, 12);
+      for (const deepM of [0, n.underDepthM / 2, n.underDepthM]) {
+        expect(drawnDeepM({ ...rest, deepM }, n)).toBe(deepM);
+        expect(JSON.stringify(skinOf({ ...rest, deepM }, still, body))).toBe(JSON.stringify(skinOf({ ...rest, deepM }, none, body)));
+      }
+    }
+    // The one at the landing does not read it.
+    const landing: Animal = { line: 0, alongM: n.restM, deepM: 0 };
+    expect(drawnDeepM(landing, n)).toBe(drawnDeepM(landing, { ...n, escapeDrawnDownM: 0 }));
+  });
+
+  it('at its rest at the landing it is drawn higher by the config\'s number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail\'s root over the water, and no more; no state holds the number, and past its rest it is drawn exactly as before', () => {
+    const spine = body.spine.map((bone) => bone.lengthM);
+    const headEnd = body.nose[2] + HEAD_01 * n.size[2];
+    const tailFrom = body.nose[2] + spine.slice(0, spine.length / 2).reduce((sum, m) => sum + m, 0);
+    const still = { ...n, waveReachM: 0 };
+    // How the body is drawn with the numbers of `m`: what of it stands over the water, the water being where the state's own depth has it.
+    const drawn = (animal: Animal, m: typeof n): { count: number; all: number; high: number; head: number; back: number; tail: number; wide: number } => {
+      const points = bent(file.json, file.bin, skinOf(animal, m, body).bones);
+      const waterM = body.waterOverMiddleM + drawnDeepM(animal, m);
+      const over = points.filter((p) => p[1] > waterM);
+      return {
+        count: over.length, all: points.length, high: Math.max(0, ...over.map((p) => p[1] - waterM)), wide: Math.max(0, ...over.map((p) => Math.abs(p[0]))),
+        head: over.filter((p) => p[2] < headEnd).length, back: over.filter((p) => p[2] >= headEnd && p[2] < tailFrom).length, tail: over.filter((p) => p[2] >= tailFrom).length,
+      };
+    };
+    const rest: Animal = { line: 0, alongM: n.restM, deepM: 0 };
+    const none = { ...still, restUpM: 0 };
+    expect(n.restUpM).toBeGreaterThan(0);
+    // At its rest and short of it, afloat: the whole of the number, in the pose alone; the state's depth stays 0.
+    const swims: Animal = { line: 0, alongM: n.restM - n.swimInM, deepM: 0 };
+    for (const animal of [rest, swims]) {
+      expect(drawnDeepM(animal, n)).toBe(0 - n.restUpM);
+      expect(skinOf(animal, still, body).pose.p[1] - skinOf(animal, none, body).pose.p[1]).toBeCloseTo(n.restUpM, 12);
+    }
+    const high = drawn(rest, still);
+    console.log(`LANDING REST drawn ${n.restUpM} m higher: ${high.count} of ${high.all} points over the water (head ${high.head}, back ${high.back}, tail ${high.tail}), the highest ${(high.high * 1000).toFixed(0)} mm, the widest ${(high.wide * 1000).toFixed(0)} mm from the middle line`);
+    expect(high.head).toBeGreaterThan(0);
+    expect(high.back).toBeGreaterThan(0);
+    expect(high.tail).toBeGreaterThan(0);
+    // No more than that: a small share of the skin, no higher than the body's own height over its middle, nothing of the legs or the flanks.
+    expect(high.count / high.all).toBeLessThan(ESCAPE_DRY_MOST_01);
+    expect(high.high).toBeLessThan(n.size[1] / 2);
+    expect(high.wide).toBeLessThan(n.size[0] / 2);
+    expect(drawn(swims, still).count).toBe(high.count);
+    // As it comes up from under it gains the number by the share it has come up; wholly under it has none of it.
+    expect(drawnDeepM({ ...swims, deepM: n.underDepthM / 2 }, n)).toBeCloseTo(n.underDepthM / 2 - n.restUpM / 2, 12);
+    expect(drawnDeepM({ ...swims, deepM: n.underDepthM }, n)).toBe(n.underDepthM);
+    expect(JSON.stringify(skinOf({ ...swims, deepM: n.underDepthM }, still, body))).toBe(JSON.stringify(skinOf({ ...swims, deepM: n.underDepthM }, none, body)));
+    // As it glides off it loses the number tick by tick, never faster than it slides under, and has lost it before the first corner of its line.
+    const fadeM = restFadeM(n);
+    expect(fadeM).toBeGreaterThan(0);
+    expect(n.restM + fadeM).toBeLessThanOrEqual(n.toM.wake);
+    let was = drawnDeepM(rest, n);
+    for (let alongM = n.restM + n.glideTickM; alongM <= n.restM + fadeM + 2 * n.glideTickM; alongM += n.glideTickM) {
+      const now = drawnDeepM({ ...rest, alongM }, n);
+      expect(now).toBeGreaterThan(was - 1e-12);
+      expect(now - was).toBeLessThanOrEqual(n.sinkTickM + 1e-12);
+      was = now;
+    }
+    expect(was).toBe(0);
+    // From there on, at the corner, at the pass, under after it and in the crossing, and for the two of the escape, the body is drawn exactly as with the number at 0.
+    const same: Animal[] = [
+      { line: 0, alongM: n.restM + fadeM + n.glideTickM, deepM: 0 }, { line: 0, alongM: n.toM.wake, deepM: 0 }, { line: 0, alongM: n.passAtM, deepM: 0 },
+      { line: 0, alongM: n.toM.pass, deepM: n.underDepthM }, { line: 0, alongM: n.lines[0].lengthM, deepM: n.eyesDepthM },
+      { line: n.crossLine, alongM: n.size[2], deepM: 0 }, ...n.scatterLines.map((line): Animal => ({ line, alongM: 0, deepM: 0 - n.escapeRestUpM })),
+    ];
+    for (const animal of same) expect(JSON.stringify(skinOf(animal, n, body))).toBe(JSON.stringify(skinOf(animal, { ...n, restUpM: 0 }, body)));
+    // As it lay (the number at 0): the specks alone, nothing of the tail.
+    const low = drawn(rest, none);
+    console.log(`LANDING REST at 0: ${low.count} of ${low.all} points over the water (head ${low.head}, back ${low.back}, tail ${low.tail})`);
+    expect(low.tail).toBe(0);
+    expect(low.count / low.all).toBeLessThan(DRY_MOST_01);
+    // Broken: drawn four times as far up: more of it dry than the picture has.
+    const far = drawn(rest, { ...still, restUpM: 4 * n.restUpM });
+    expect(far.count / far.all >= ESCAPE_DRY_MOST_01 || far.high >= n.size[1] / 2 || far.wide >= n.size[0] / 2).toBe(true);
+    // Broken: a number under 0, and one so large that the pass would begin with it.
+    const build = (sources.config as unknown as { creatures: { alligator: { build: Record<string, unknown> } } }).creatures.alligator.build;
+    const withUp = (restUpM: number): unknown => ({ ...sources, config: { ...sources.config, creatures: { ...(sources.config as unknown as { creatures: Record<string, unknown> }).creatures, alligator: { ...(sources.config as unknown as { creatures: { alligator: Record<string, unknown> } }).creatures.alligator, build: { ...build, restUpM } } } } });
+    expect(() => alligatorNumbers(makeWorld(withUp(-0.01) as typeof sources, systems))).toThrow(/restUpM is under 0/);
+    expect(() => alligatorNumbers(makeWorld(withUp(2) as typeof sources, systems))).toThrow(/restUpM is not lost by the first corner/);
   });
 
   it('gliding, the legs lie back along the flanks: each bone of a leg along the bone it hangs on in the file, and so laid the skin passes its solid to a side by less than half the walker\'s body', () => {

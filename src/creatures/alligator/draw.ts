@@ -4,11 +4,13 @@
 // state is all it is drawn from. An animal that has slid wholly under is not drawn. The body's surface is the look's,
 // put on by the name of the file's material; nothing here stands for a look.
 // Its wake is not drawn here (kit/03-METHOD.md, Water): each animal that goes on along its line, afloat or sinking,
-// hands the water a mark at that tick (`marks`), and the water's own surface draws the wake from it.
+// hands the water a mark at that tick (`marks`), and the water's own surface draws the wake from it. The animal at
+// its rest at the landing hands one too, where its middle lies, as it comes up there and while it lies there (the
+// lead's ruling n2483, Dec 4, 2026): one with its body's heading and the speed 0, since it lies still.
 import type { BuiltModel, DrawList, FolderDrawing, WaterMark } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import body from './body.json';
-import { ALLIGATOR, alligatorNumbers, shows, wakeOf, type AlligatorSlot } from './rig.ts';
+import { ALLIGATOR, alligatorNumbers, restMarkOf, shows, wakeOf, type AlligatorSlot } from './rig.ts';
 import { skinOf } from './skin.ts';
 
 /** The ids of the alligator's parts: the rows of ./parts.json. The first animal of the state is the big one. */
@@ -30,13 +32,16 @@ export const drawing: FolderDrawing<AlligatorSlot> = {
       return [{ is: 'model', part: ALLIGATOR_PARTS[i], unit: n.unit, standIn: false, file, pose: skin.pose, bones: skin.bones }];
     });
   },
-  /** The marks of the tick: one for each animal that went on along its line in it and is drawn, where its nose parts the water. */
+  /**
+   * The marks of the tick: one for each animal that went on along its line in it and is drawn, where its nose parts
+   * the water; and one, with the speed 0, for the animal that lies at its rest at the landing, where its middle lies.
+   */
   marks(slot, tick, world): readonly WaterMark[] {
     const n = alligatorNumbers(world);
     return slot.animals.flatMap((animal, i): WaterMark[] => {
-      const wake = wakeOf(animal, n);
-      if (wake === null) return [];
-      return [{ part: ALLIGATOR_PARTS[i], unit: n.unit, at: wake.p, bornTick: tick, strength: wake.strong01, headingDeg: wake.yawDeg, speedMps: wake.speedMps }];
+      const mark = wakeOf(animal, n) ?? restMarkOf(animal, n);
+      if (mark === null) return [];
+      return [{ part: ALLIGATOR_PARTS[i], unit: n.unit, at: mark.p, bornTick: tick, strength: mark.strong01, headingDeg: mark.yawDeg, speedMps: mark.speedMps }];
     });
   },
 };

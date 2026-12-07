@@ -14,6 +14,11 @@ export interface ViewCamera {
   lookAt: [number, number, number];
   /** The height of its view, in degrees. */
   vfovDeg: number;
+  /**
+   * How far `p` stands back from the layout's own place for that camera, in metres, on the same line of sight
+   * (`views.<view>.setBackM` of the config). Left out where the view stands at the layout's place.
+   */
+  setBackM?: number;
 }
 
 /**
@@ -57,6 +62,12 @@ export interface ViewCameras {
    * the config. Left out where there is none.
    */
   handsLeftOut?: readonly string[];
+  /**
+   * The unit of each view that sits beside no picture and names one (`views.<view>.unit`): a still of such a view
+   * shows the things of that unit's own folder held up, where the folder's drawing knows how (`heldUp`,
+   * src/core/draw.ts). Left out where there is none.
+   */
+  ownUnits?: Record<string, string>;
   /** The places of the views that name one, and for a view whose `place` cannot be read, why. Left out where there is none. */
   places?: Record<string, ViewPlace>;
   placesWithout?: Record<string, string>;
@@ -67,6 +78,17 @@ export interface ViewCameras {
    * n2205, Dec 4, 2026, 1:08 AM MT, point 4). Left out where there is none.
    */
   pairs?: Record<string, string>;
+  /**
+   * The box of each unit that an area of the layout names as its own (`areas[].unit` with `bounds`), in the
+   * world's frame, in metres; a unit of several areas has the box round them all. A visitor's page asks for the
+   * models of the unit nearest the walker first by these (src/core/models.ts). Left out where the build hands none.
+   */
+  unitBoxes?: Record<string, { min: [number, number, number]; max: [number, number, number] }>;
+}
+
+/** How far a point lies from a box, in metres: 0 inside it. */
+export function distanceToBox(p: readonly number[], box: { min: readonly number[]; max: readonly number[] }): number {
+  return Math.hypot(...[0, 1, 2].map((i) => Math.max(box.min[i] - p[i], 0, p[i] - box.max[i])));
 }
 
 /**

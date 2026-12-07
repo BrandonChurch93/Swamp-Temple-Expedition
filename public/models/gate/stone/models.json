@@ -1,0 +1,2527 @@
+{
+ "unit": "gate",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "parts": [
+  {
+   "part": "gate.door-jamb-left",
+   "file": "door-jamb-left.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 675,
+   "bytes": 33604,
+   "sha256": "8d317a3de24357f4a9a399d0ebf8b0de34b23428089523b0ac862cd90466a944"
+  },
+  {
+   "part": "gate.door-jamb-right",
+   "file": "door-jamb-right.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 1065,
+   "bytes": 56556,
+   "sha256": "59dd5440c05c8a2f0a611bf2f2ca415cbe5a3b56ea97fff97492627df56c1b7f"
+  },
+  {
+   "part": "gate.door-lintel",
+   "file": "door-lintel.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 784,
+   "bytes": 35424,
+   "sha256": "b0be5168f528ab5b70fc49b709840daf2b7f5d72155324dda657aea8757c9dea"
+  },
+  {
+   "part": "gate.ferns-on-the-steps-of-the-temple-front",
+   "file": "ferns-on-the-steps-of-the-temple-front.glb",
+   "materials": [
+    "fern"
+   ],
+   "triangles": 10220,
+   "bytes": 1779928,
+   "sha256": "9f8d73f35cb2f9a789000b900c4c95f9aebe96fe60738df1eee08cc402250972"
+  },
+  {
+   "part": "gate.forecourt-paving",
+   "file": "forecourt-paving.glb",
+   "materials": [
+    "causeway-paving",
+    "leaf-litter"
+   ],
+   "triangles": 21744,
+   "bytes": 1545736,
+   "sha256": "7498f6887b1a167f0569baab1230e6847ce19878261ed3dfc3e0bfd543d21724"
+  },
+  {
+   "part": "gate.leafy-vines-and-hanging-roots-over-the-door",
+   "piece": "cut",
+   "file": "leafy-vines-and-hanging-roots-over-the-door.cut.glb",
+   "materials": [
+    "cut-vine-wood",
+    "hanging-root-curtain",
+    "leafy-door-vines",
+    "vine-leaf"
+   ],
+   "triangles": 10132,
+   "bytes": 806480,
+   "sha256": "6899598c5bddc097dc3a8437f5259d852b9bb810264f1d737031d9d1fa9baf0b",
+   "nodes": [
+    {
+     "node": "hang-00",
+     "at": {
+      "p": [
+       -1.1822,
+       3.0,
+       0.2224
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.076,
+      "axis": [
+       -0.275807,
+       0.0,
+       0.961213
+      ],
+      "deg": 6.03,
+      "turns": 1.79
+     }
+    },
+    {
+     "node": "fall-00-a",
+     "at": {
+      "p": [
+       0.7343,
+       0.1253,
+       1.1206
+      ],
+      "q": [
+       -0.410124,
+       0.0,
+       0.576019,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.109,
+      "dropShare": 0.472,
+      "from": [
+       -1.1056,
+       1.1003,
+       0.2234
+      ],
+      "drop": [
+       -1.1056,
+       0.0252,
+       0.2234
+      ]
+     }
+    },
+    {
+     "node": "fall-00-b",
+     "at": {
+      "p": [
+       0.4927,
+       0.0452,
+       0.4154
+      ],
+      "q": [
+       0.63397,
+       0.0,
+       0.313181,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.144,
+      "dropShare": 0.388,
+      "from": [
+       -1.1843,
+       0.5463,
+       0.2314
+      ],
+      "drop": [
+       -1.1843,
+       0.0219,
+       0.2314
+      ]
+     }
+    },
+    {
+     "node": "hang-01",
+     "at": {
+      "p": [
+       -1.1874,
+       3.0,
+       0.2459
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.038,
+      "axis": [
+       0.323443,
+       0.0,
+       0.946247
+      ],
+      "deg": -10.6,
+      "turns": 1.86
+     }
+    },
+    {
+     "node": "fall-01-a",
+     "at": {
+      "p": [
+       -1.3863,
+       0.0813,
+       1.2664
+      ],
+      "q": [
+       -0.059256,
+       0.0,
+       -0.70462,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.013,
+      "dropShare": 0.519,
+      "from": [
+       -1.2034,
+       1.0903,
+       0.242
+      ],
+      "drop": [
+       -1.2034,
+       0.0249,
+       0.242
+      ]
+     }
+    },
+    {
+     "node": "fall-01-b",
+     "at": {
+      "p": [
+       -1.1753,
+       0.2039,
+       0.4642
+      ],
+      "q": [
+       -0.203561,
+       0.0,
+       -0.677173,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.03,
+      "dropShare": 0.534,
+      "from": [
+       -1.373,
+       0.3742,
+       0.2302
+      ],
+      "drop": [
+       -1.373,
+       0.0211,
+       0.2302
+      ]
+     }
+    },
+    {
+     "node": "hang-02",
+     "at": {
+      "p": [
+       -0.9959,
+       3.0,
+       0.2241
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.035,
+      "axis": [
+       0.017359,
+       0.0,
+       0.999849
+      ],
+      "deg": -6.84,
+      "turns": 1.7
+     }
+    },
+    {
+     "node": "fall-02-a",
+     "at": {
+      "p": [
+       -0.3593,
+       0.0699,
+       0.9794
+      ],
+      "q": [
+       -0.706577,
+       0.0,
+       -0.027367,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.095,
+      "dropShare": 0.489,
+      "from": [
+       -0.7454,
+       0.8921,
+       0.2566
+      ],
+      "drop": [
+       -0.7454,
+       0.0162,
+       0.2566
+      ]
+     }
+    },
+    {
+     "node": "fall-02-b",
+     "at": {
+      "p": [
+       -1.098,
+       0.1688,
+       0.5821
+      ],
+      "q": [
+       0.376107,
+       0.0,
+       -0.598785,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.036,
+      "dropShare": 0.407,
+      "from": [
+       -0.8596,
+       0.3245,
+       0.1891
+      ],
+      "drop": [
+       -0.8596,
+       0.0142,
+       0.1891
+      ]
+     }
+    },
+    {
+     "node": "hang-03",
+     "at": {
+      "p": [
+       -1.0587,
+       3.0,
+       0.2933
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.033,
+      "axis": [
+       -0.07051,
+       0.0,
+       0.997511
+      ],
+      "deg": 6.88,
+      "turns": 2.16
+     }
+    },
+    {
+     "node": "fall-03-a",
+     "at": {
+      "p": [
+       -0.1373,
+       0.0574,
+       0.4484
+      ],
+      "q": [
+       0.409642,
+       0.0,
+       0.576362,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.028,
+      "dropShare": 0.39,
+      "from": [
+       -1.0763,
+       1.0872,
+       0.3002
+      ],
+      "drop": [
+       -1.0763,
+       0.0331,
+       0.3002
+      ]
+     }
+    },
+    {
+     "node": "fall-03-b",
+     "at": {
+      "p": [
+       -1.1243,
+       0.0676,
+       0.8817
+      ],
+      "q": [
+       -0.645477,
+       0.0,
+       0.28872,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.003,
+      "dropShare": 0.434,
+      "from": [
+       -1.0129,
+       0.5293,
+       0.2839
+      ],
+      "drop": [
+       -1.0129,
+       0.0288,
+       0.2839
+      ]
+     }
+    },
+    {
+     "node": "hang-04",
+     "at": {
+      "p": [
+       -0.8066,
+       3.0,
+       0.2474
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.071,
+      "axis": [
+       -0.101665,
+       0.0,
+       0.994819
+      ],
+      "deg": -6.48,
+      "turns": 2.07
+     }
+    },
+    {
+     "node": "fall-04",
+     "at": {
+      "p": [
+       -0.6655,
+       0.1772,
+       0.2939
+      ],
+      "q": [
+       0.395124,
+       0.0,
+       -0.58641,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.16,
+      "dropShare": 0.373,
+      "from": [
+       -1.012,
+       0.7456,
+       0.248
+      ],
+      "drop": [
+       -1.012,
+       0.026,
+       0.248
+      ]
+     }
+    },
+    {
+     "node": "hang-05",
+     "at": {
+      "p": [
+       -1.281,
+       3.0,
+       0.2119
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.07,
+      "axis": [
+       -0.356156,
+       0.0,
+       0.934426
+      ],
+      "deg": 5.55,
+      "turns": 1.69
+     }
+    },
+    {
+     "node": "fall-05-a",
+     "at": {
+      "p": [
+       -0.2697,
+       0.0395,
+       0.2418
+      ],
+      "q": [
+       0.477716,
+       0.0,
+       -0.521332,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.088,
+      "dropShare": 0.425,
+      "from": [
+       -1.2853,
+       0.8534,
+       0.2094
+      ],
+      "drop": [
+       -1.2853,
+       0.0174,
+       0.2094
+      ]
+     }
+    },
+    {
+     "node": "fall-05-b",
+     "at": {
+      "p": [
+       -1.0124,
+       0.0374,
+       0.7058
+      ],
+      "q": [
+       -0.687838,
+       0.0,
+       -0.163948,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.14,
+      "dropShare": 0.394,
+      "from": [
+       -1.2266,
+       0.2968,
+       0.2049
+      ],
+      "drop": [
+       -1.2266,
+       0.0153,
+       0.2049
+      ]
+     }
+    },
+    {
+     "node": "hang-06",
+     "at": {
+      "p": [
+       -1.1932,
+       3.0,
+       0.1796
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.067,
+      "axis": [
+       -0.014531,
+       0.0,
+       0.999894
+      ],
+      "deg": -6.99,
+      "turns": 2.41
+     }
+    },
+    {
+     "node": "fall-06",
+     "at": {
+      "p": [
+       0.4917,
+       0.0773,
+       0.7338
+      ],
+      "q": [
+       -0.585274,
+       0.0,
+       -0.396806,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.086,
+      "dropShare": 0.364,
+      "from": [
+       -1.2163,
+       0.7002,
+       0.1667
+      ],
+      "drop": [
+       -1.2163,
+       0.0156,
+       0.1667
+      ]
+     }
+    },
+    {
+     "node": "hang-07",
+     "at": {
+      "p": [
+       -1.0573,
+       3.0,
+       0.3176
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.072,
+      "axis": [
+       0.151287,
+       0.0,
+       0.98849
+      ],
+      "deg": 9.45,
+      "turns": 2.3
+     }
+    },
+    {
+     "node": "fall-07-a",
+     "at": {
+      "p": [
+       -0.4662,
+       0.0526,
+       0.8369
+      ],
+      "q": [
+       0.697756,
+       0.0,
+       0.114616,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.115,
+      "dropShare": 0.54,
+      "from": [
+       -1.1135,
+       0.6585,
+       0.3279
+      ],
+      "drop": [
+       -1.1135,
+       0.0171,
+       0.3279
+      ]
+     }
+    },
+    {
+     "node": "fall-07-b",
+     "at": {
+      "p": [
+       -1.3788,
+       0.0535,
+       1.0583
+      ],
+      "q": [
+       -0.60628,
+       0.0,
+       -0.363902,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.056,
+      "dropShare": 0.465,
+      "from": [
+       -1.1887,
+       0.2548,
+       0.2747
+      ],
+      "drop": [
+       -1.1887,
+       0.0156,
+       0.2747
+      ]
+     }
+    },
+    {
+     "node": "hang-08",
+     "at": {
+      "p": [
+       -0.3774,
+       3.0,
+       0.1736
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.026,
+      "axis": [
+       0.277335,
+       0.0,
+       0.960773
+      ],
+      "deg": 9.61,
+      "turns": 2.12
+     }
+    },
+    {
+     "node": "fall-08-a",
+     "at": {
+      "p": [
+       -0.3723,
+       0.1046,
+       0.5821
+      ],
+      "q": [
+       0.034949,
+       0.0,
+       -0.706243,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.088,
+      "dropShare": 0.422,
+      "from": [
+       -0.4151,
+       1.022,
+       0.1575
+      ],
+      "drop": [
+       -0.4151,
+       0.0101,
+       0.1575
+      ]
+     }
+    },
+    {
+     "node": "fall-08-b",
+     "at": {
+      "p": [
+       -0.8027,
+       0.0301,
+       0.3439
+      ],
+      "q": [
+       0.383962,
+       0.0,
+       -0.593779,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.186,
+      "dropShare": 0.414,
+      "from": [
+       -0.4162,
+       0.6264,
+       0.1745
+      ],
+      "drop": [
+       -0.4162,
+       0.0091,
+       0.1745
+      ]
+     }
+    },
+    {
+     "node": "hang-09",
+     "at": {
+      "p": [
+       -0.2847,
+       3.0,
+       0.2184
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.022,
+      "axis": [
+       -0.348575,
+       0.0,
+       0.937281
+      ],
+      "deg": -8.99,
+      "turns": 1.84
+     }
+    },
+    {
+     "node": "fall-09",
+     "at": {
+      "p": [
+       -0.6912,
+       0.0359,
+       0.4116
+      ],
+      "q": [
+       -0.588558,
+       0.0,
+       0.391918,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.024,
+      "dropShare": 0.454,
+      "from": [
+       -0.5169,
+       1.1236,
+       0.1991
+      ],
+      "drop": [
+       -0.5169,
+       0.015,
+       0.1991
+      ]
+     }
+    },
+    {
+     "node": "hang-10",
+     "at": {
+      "p": [
+       -0.443,
+       3.0,
+       0.2313
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.076,
+      "axis": [
+       0.381077,
+       0.0,
+       0.924543
+      ],
+      "deg": 10.42,
+      "turns": 2.12
+     }
+    },
+    {
+     "node": "fall-10-a",
+     "at": {
+      "p": [
+       -1.0548,
+       0.0316,
+       0.6564
+      ],
+      "q": [
+       0.703084,
+       0.0,
+       -0.075321,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.069,
+      "dropShare": 0.403,
+      "from": [
+       -0.3142,
+       1.1562,
+       0.2402
+      ],
+      "drop": [
+       -0.3142,
+       0.0103,
+       0.2402
+      ]
+     }
+    },
+    {
+     "node": "fall-10-b",
+     "at": {
+      "p": [
+       -0.7468,
+       0.0303,
+       0.9244
+      ],
+      "q": [
+       -0.647962,
+       0.0,
+       0.283099,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.017,
+      "dropShare": 0.51,
+      "from": [
+       -0.3664,
+       0.6752,
+       0.2527
+      ],
+      "drop": [
+       -0.3664,
+       0.0091,
+       0.2527
+      ]
+     }
+    },
+    {
+     "node": "hang-11",
+     "at": {
+      "p": [
+       -0.0681,
+       3.0,
+       0.228
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.042,
+      "axis": [
+       -0.411601,
+       0.0,
+       0.911364
+      ],
+      "deg": -5.36,
+      "turns": 2.31
+     }
+    },
+    {
+     "node": "fall-11",
+     "at": {
+      "p": [
+       -0.7185,
+       0.0357,
+       0.4341
+      ],
+      "q": [
+       0.691755,
+       0.0,
+       -0.146542,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.066,
+      "dropShare": 0.378,
+      "from": [
+       0.0078,
+       0.9459,
+       0.2335
+      ],
+      "drop": [
+       0.0078,
+       0.0133,
+       0.2335
+      ]
+     }
+    },
+    {
+     "node": "hang-12",
+     "at": {
+      "p": [
+       -1.2161,
+       3.0,
+       0.2132
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.026,
+      "axis": [
+       -0.288629,
+       0.0,
+       0.957441
+      ],
+      "deg": -10.76,
+      "turns": 1.74
+     }
+    },
+    {
+     "node": "fall-12",
+     "at": {
+      "p": [
+       -0.3683,
+       0.0051,
+       0.1705
+      ],
+      "q": [
+       0.571189,
+       0.0,
+       0.416825,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.177,
+      "dropShare": 0.473,
+      "from": [
+       -1.4851,
+       1.4624,
+       0.1564
+      ],
+      "drop": [
+       -1.4851,
+       0.0024,
+       0.1564
+      ]
+     }
+    },
+    {
+     "node": "hang-13",
+     "at": {
+      "p": [
+       -1.2645,
+       3.0,
+       0.1657
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.063,
+      "axis": [
+       -0.225835,
+       0.0,
+       0.974166
+      ],
+      "deg": -8.09,
+      "turns": 1.59
+     }
+    },
+    {
+     "node": "fall-13",
+     "at": {
+      "p": [
+       -0.0163,
+       0.0221,
+       0.8038
+      ],
+      "q": [
+       -0.248806,
+       0.0,
+       -0.661888,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.085,
+      "dropShare": 0.444,
+      "from": [
+       -1.1734,
+       1.5208,
+       0.138
+      ],
+      "drop": [
+       -1.1734,
+       0.0073,
+       0.138
+      ]
+     }
+    },
+    {
+     "node": "hang-14",
+     "at": {
+      "p": [
+       -1.2533,
+       3.0,
+       0.1904
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.036,
+      "axis": [
+       -0.114464,
+       0.0,
+       0.993427
+      ],
+      "deg": 8.6,
+      "turns": 2.11
+     }
+    },
+    {
+     "node": "fall-14",
+     "at": {
+      "p": [
+       -0.2671,
+       0.0065,
+       0.7801
+      ],
+      "q": [
+       0.638962,
+       0.0,
+       -0.302865,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.005,
+      "dropShare": 0.532,
+      "from": [
+       -1.0792,
+       1.6219,
+       0.1729
+      ],
+      "drop": [
+       -1.0792,
+       0.0053,
+       0.1729
+      ]
+     }
+    },
+    {
+     "node": "hang-15",
+     "at": {
+      "p": [
+       -0.8819,
+       3.0,
+       0.3239
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.026,
+      "axis": [
+       -0.006602,
+       0.0,
+       0.999978
+      ],
+      "deg": 9.2,
+      "turns": 1.63
+     }
+    },
+    {
+     "node": "fall-15",
+     "at": {
+      "p": [
+       -0.0712,
+       0.0036,
+       0.5259
+      ],
+      "q": [
+       -0.440956,
+       0.0,
+       0.552772,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.06,
+      "dropShare": 0.51,
+      "from": [
+       -1.1896,
+       1.0822,
+       0.3183
+      ],
+      "drop": [
+       -1.1896,
+       0.003,
+       0.3183
+      ]
+     }
+    },
+    {
+     "node": "hang-16",
+     "at": {
+      "p": [
+       -0.7856,
+       3.0,
+       0.3359
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.02,
+      "axis": [
+       0.404769,
+       0.0,
+       0.914419
+      ],
+      "deg": -10.23,
+      "turns": 2.4
+     }
+    },
+    {
+     "node": "fall-16",
+     "at": {
+      "p": [
+       -0.0172,
+       0.1135,
+       1.0535
+      ],
+      "q": [
+       -0.560962,
+       0.0,
+       -0.43049,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.07,
+      "dropShare": 0.458,
+      "from": [
+       -1.0074,
+       0.8102,
+       0.3351
+      ],
+      "drop": [
+       -1.0074,
+       0.0038,
+       0.3351
+      ]
+     }
+    },
+    {
+     "node": "hang-17",
+     "at": {
+      "p": [
+       -0.7788,
+       3.0,
+       0.3248
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.046,
+      "axis": [
+       -0.242677,
+       0.0,
+       0.970107
+      ],
+      "deg": 9.75,
+      "turns": 1.6
+     }
+    },
+    {
+     "node": "fall-17",
+     "at": {
+      "p": [
+       -1.2697,
+       0.0736,
+       0.7161
+      ],
+      "q": [
+       0.300483,
+       0.0,
+       -0.640086,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.036,
+      "dropShare": 0.531,
+      "from": [
+       -0.917,
+       0.5723,
+       0.3337
+      ],
+      "drop": [
+       -0.917,
+       0.0085,
+       0.3337
+      ]
+     }
+    },
+    {
+     "node": "hang-18",
+     "at": {
+      "p": [
+       -0.7584,
+       3.0,
+       0.2676
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.007,
+      "axis": [
+       -0.116835,
+       0.0,
+       0.993151
+      ],
+      "deg": -10.68,
+      "turns": 1.53
+     }
+    },
+    {
+     "node": "fall-18",
+     "at": {
+      "p": [
+       0.0988,
+       0.0094,
+       0.4892
+      ],
+      "q": [
+       0.542603,
+       0.0,
+       -0.453411,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.137,
+      "dropShare": 0.376,
+      "from": [
+       -0.7588,
+       1.2184,
+       0.2555
+      ],
+      "drop": [
+       -0.7588,
+       0.0081,
+       0.2555
+      ]
+     }
+    },
+    {
+     "node": "hang-19",
+     "at": {
+      "p": [
+       -0.5175,
+       3.0,
+       0.2499
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.003,
+      "axis": [
+       -0.329579,
+       0.0,
+       0.944128
+      ],
+      "deg": -7.99,
+      "turns": 1.7
+     }
+    },
+    {
+     "node": "fall-19-a",
+     "at": {
+      "p": [
+       -0.622,
+       0.0517,
+       0.7958
+      ],
+      "q": [
+       0.702129,
+       0.0,
+       0.083757,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.2,
+      "dropShare": 0.452,
+      "from": [
+       -0.6741,
+       1.0275,
+       0.2191
+      ],
+      "drop": [
+       -0.6741,
+       0.0107,
+       0.2191
+      ]
+     }
+    },
+    {
+     "node": "fall-19-b",
+     "at": {
+      "p": [
+       -0.4404,
+       0.0196,
+       0.9036
+      ],
+      "q": [
+       0.112858,
+       0.0,
+       0.698042,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.129,
+      "dropShare": 0.43,
+      "from": [
+       -0.7214,
+       0.633,
+       0.2547
+      ],
+      "drop": [
+       -0.7214,
+       0.0082,
+       0.2547
+      ]
+     }
+    },
+    {
+     "node": "hang-20",
+     "at": {
+      "p": [
+       -0.3891,
+       3.0,
+       0.1987
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.055,
+      "axis": [
+       -0.314392,
+       0.0,
+       0.949293
+      ],
+      "deg": 8.47,
+      "turns": 1.53
+     }
+    },
+    {
+     "node": "fall-20-a",
+     "at": {
+      "p": [
+       -0.5076,
+       0.2123,
+       0.7823
+      ],
+      "q": [
+       0.04099,
+       0.0,
+       -0.705918,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.004,
+      "dropShare": 0.471,
+      "from": [
+       -0.5291,
+       0.9289,
+       0.2262
+      ],
+      "drop": [
+       -0.5291,
+       0.0145,
+       0.2262
+      ]
+     }
+    },
+    {
+     "node": "fall-20-b",
+     "at": {
+      "p": [
+       -0.1404,
+       0.0145,
+       0.7164
+      ],
+      "q": [
+       -0.41702,
+       0.0,
+       0.571047,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.067,
+      "dropShare": 0.436,
+      "from": [
+       -0.4984,
+       0.212,
+       0.1567
+      ],
+      "drop": [
+       -0.4984,
+       0.0098,
+       0.1567
+      ]
+     }
+    },
+    {
+     "node": "hang-21",
+     "at": {
+      "p": [
+       -0.3709,
+       3.0,
+       0.1606
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.06,
+      "axis": [
+       -0.102766,
+       0.0,
+       0.994706
+      ],
+      "deg": 6.52,
+      "turns": 2.15
+     }
+    },
+    {
+     "node": "fall-21",
+     "at": {
+      "p": [
+       -0.0022,
+       0.0565,
+       1.1814
+      ],
+      "q": [
+       0.340716,
+       0.0,
+       -0.619607,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.082,
+      "dropShare": 0.481,
+      "from": [
+       -0.4006,
+       1.5342,
+       0.1507
+      ],
+      "drop": [
+       -0.4006,
+       0.0046,
+       0.1507
+      ]
+     }
+    },
+    {
+     "node": "hang-22",
+     "at": {
+      "p": [
+       -0.3046,
+       3.0,
+       0.3111
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.047,
+      "axis": [
+       -0.014157,
+       0.0,
+       0.9999
+      ],
+      "deg": -10.33,
+      "turns": 2.35
+     }
+    },
+    {
+     "node": "fall-22",
+     "at": {
+      "p": [
+       -0.873,
+       0.0787,
+       1.2123
+      ],
+      "q": [
+       -0.167064,
+       0.0,
+       0.687088,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.128,
+      "dropShare": 0.507,
+      "from": [
+       -0.2518,
+       0.6979,
+       0.3231
+      ],
+      "drop": [
+       -0.2518,
+       0.0063,
+       0.3231
+      ]
+     }
+    },
+    {
+     "node": "hang-23",
+     "at": {
+      "p": [
+       -0.1176,
+       3.0,
+       0.2888
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.027,
+      "axis": [
+       0.149103,
+       0.0,
+       0.988822
+      ],
+      "deg": 6.63,
+      "turns": 2.08
+     }
+    },
+    {
+     "node": "fall-23",
+     "at": {
+      "p": [
+       -0.8527,
+       0.0088,
+       0.4967
+      ],
+      "q": [
+       0.63814,
+       0.0,
+       -0.304593,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.137,
+      "dropShare": 0.374,
+      "from": [
+       -0.428,
+       1.3992,
+       0.2735
+      ],
+      "drop": [
+       -0.428,
+       0.0054,
+       0.2735
+      ]
+     }
+    },
+    {
+     "node": "hang-24",
+     "at": {
+      "p": [
+       -0.0127,
+       3.0,
+       0.2721
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.079,
+      "axis": [
+       0.050006,
+       0.0,
+       0.998749
+      ],
+      "deg": 6.56,
+      "turns": 1.63
+     }
+    },
+    {
+     "node": "fall-24-a",
+     "at": {
+      "p": [
+       0.6723,
+       0.0121,
+       0.5924
+      ],
+      "q": [
+       -0.135078,
+       0.0,
+       0.694085,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.14,
+      "dropShare": 0.453,
+      "from": [
+       -0.166,
+       1.0633,
+       0.2717
+      ],
+      "drop": [
+       -0.166,
+       0.0096,
+       0.2717
+      ]
+     }
+    },
+    {
+     "node": "fall-24-b",
+     "at": {
+      "p": [
+       -1.4324,
+       0.0096,
+       0.6572
+      ],
+      "q": [
+       -0.155297,
+       0.0,
+       -0.689843,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.108,
+      "dropShare": 0.533,
+      "from": [
+       -0.1367,
+       0.4984,
+       0.2886
+      ],
+      "drop": [
+       -0.1367,
+       0.0068,
+       0.2886
+      ]
+     }
+    },
+    {
+     "node": "hang-25",
+     "at": {
+      "p": [
+       0.2228,
+       3.0,
+       0.1797
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.08,
+      "axis": [
+       -0.090888,
+       0.0,
+       0.995861
+      ],
+      "deg": -10.31,
+      "turns": 2.4
+     }
+    },
+    {
+     "node": "fall-25-a",
+     "at": {
+      "p": [
+       -0.2512,
+       0.0812,
+       1.0893
+      ],
+      "q": [
+       -0.369257,
+       0.0,
+       -0.603033,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.084,
+      "dropShare": 0.473,
+      "from": [
+       -0.0818,
+       0.9008,
+       0.1444
+      ],
+      "drop": [
+       -0.0818,
+       0.0039,
+       0.1444
+      ]
+     }
+    },
+    {
+     "node": "fall-25-b",
+     "at": {
+      "p": [
+       0.0973,
+       0.0039,
+       0.4818
+      ],
+      "q": [
+       0.63689,
+       0.0,
+       0.307198,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.138,
+      "dropShare": 0.469,
+      "from": [
+       -0.1395,
+       0.3356,
+       0.1811
+      ],
+      "drop": [
+       -0.1395,
+       0.0028,
+       0.1811
+      ]
+     }
+    },
+    {
+     "node": "hang-26",
+     "at": {
+      "p": [
+       -0.0728,
+       3.0,
+       0.2015
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.002,
+      "axis": [
+       -0.418699,
+       0.0,
+       0.908125
+      ],
+      "deg": -10.72,
+      "turns": 1.82
+     }
+    },
+    {
+     "node": "fall-26",
+     "at": {
+      "p": [
+       -0.2523,
+       0.089,
+       1.1636
+      ],
+      "q": [
+       0.247428,
+       0.0,
+       0.662404,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.179,
+      "dropShare": 0.405,
+      "from": [
+       0.244,
+       0.9159,
+       0.2362
+      ],
+      "drop": [
+       0.244,
+       0.0094,
+       0.2362
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "part": "gate.leafy-vines-and-hanging-roots-over-the-door",
+   "piece": "whole",
+   "file": "leafy-vines-and-hanging-roots-over-the-door.whole.glb",
+   "materials": [
+    "hanging-root-curtain",
+    "leafy-door-vines",
+    "vine-leaf"
+   ],
+   "triangles": 9476,
+   "bytes": 591552,
+   "sha256": "ad980a59c2ab5fd930c41ad8749b0edce605be802e997ec63d05b05eb6d0f315"
+  },
+  {
+   "part": "gate.leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front",
+   "file": "leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front.glb",
+   "materials": [
+    "hanging-root-curtain",
+    "leafy-door-vines",
+    "vine-leaf"
+   ],
+   "triangles": 37235,
+   "bytes": 2266716,
+   "sha256": "c69f2ccdaf7807bcc3c88bcad555816d7f909a27d63dbbbe6bd8ee146bb0f77c"
+  },
+  {
+   "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
+   "file": "roots-and-moss-over-the-tiers-of-the-temple-front.glb",
+   "materials": [
+    "gate-front-stone",
+    "hanging-root-curtain",
+    "pale-root-bark-of-the-temple-tree"
+   ],
+   "triangles": 172466,
+   "bytes": 8052360,
+   "sha256": "12f0161094962cda269d4321f4a38bf2a8932904147681306f5b2898bf7c4d28"
+  },
+  {
+   "part": "gate.round-stone-door",
+   "file": "round-stone-door.glb",
+   "materials": [
+    "round-door-stone"
+   ],
+   "triangles": 9856,
+   "bytes": 627352,
+   "sha256": "5e6207e5143ad6302ff6161dc2c24cec3b97027779636357e2394044bdb6d2e6"
+  },
+  {
+   "part": "gate.sill-slabs-under-the-door",
+   "file": "sill-slabs-under-the-door.glb",
+   "materials": [
+    "causeway-paving",
+    "leaf-litter"
+   ],
+   "triangles": 1816,
+   "bytes": 123676,
+   "sha256": "37b65ccec5cb7eacbbcb93d65b765bbc09df04e4fcbf6f386bee9beda5ddfbc6"
+  },
+  {
+   "part": "gate.stone-in-the-corners-of-the-round-door-opening",
+   "file": "stone-in-the-corners-of-the-round-door-opening.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 1592,
+   "bytes": 119884,
+   "sha256": "9bdf3e1e3a1a046fd153dbd44552797f770f305192c7f6f5bd9b9037e377e034"
+  },
+  {
+   "part": "gate.temple-front-base-tier-left",
+   "file": "temple-front-base-tier-left.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 11990,
+   "bytes": 512468,
+   "sha256": "2e12533ec35e695584a189dd4c8cbc8dbd53c84cebf9dbe199b0cd6d867d9e71"
+  },
+  {
+   "part": "gate.temple-front-base-tier-right",
+   "file": "temple-front-base-tier-right.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 16991,
+   "bytes": 750356,
+   "sha256": "6d11a51f5e50b3e02235b69da725ecd67ccf57187f2c1aa835b9207c29a725ad"
+  },
+  {
+   "part": "gate.temple-front-second-tier-left",
+   "file": "temple-front-second-tier-left.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 10576,
+   "bytes": 453024,
+   "sha256": "a2f7808795b1d98b10ec704597a242ab7fe17220b20aa87f039133cb78cde087"
+  },
+  {
+   "part": "gate.temple-front-second-tier-right",
+   "file": "temple-front-second-tier-right.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 9390,
+   "bytes": 395284,
+   "sha256": "482e139a391bcf800bb30653cd7fa79628c05b17c2e6f4d7472f13d55bb303b9"
+  },
+  {
+   "part": "gate.temple-front-third-tier-left",
+   "file": "temple-front-third-tier-left.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 3242,
+   "bytes": 163228,
+   "sha256": "fd0057765f09e2e05bc4aeeb3f8b8eaca8edef88de755029b990c1fdb40147e7"
+  },
+  {
+   "part": "gate.temple-front-third-tier-right",
+   "file": "temple-front-third-tier-right.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 3186,
+   "bytes": 159532,
+   "sha256": "6acbadc5434480c45a48287f0c682b2b601622081f1011f0a95eb82d0e4b4995"
+  },
+  {
+   "part": "gate.top-blocks-left",
+   "file": "top-blocks-left.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 2892,
+   "bytes": 148220,
+   "sha256": "3c6eeb1ad46cfeab1730f43380774c56c9d071e6c75ab02845acc885bd990c83"
+  },
+  {
+   "part": "gate.top-blocks-right",
+   "file": "top-blocks-right.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 2780,
+   "bytes": 143520,
+   "sha256": "ea7fa69aff949f44bd92bb0c835ed27f9a689dde7ef45ef09e1ef9d9017a77f9"
+  },
+  {
+   "part": "gate.trunk-in-the-fog-left-of-the-front",
+   "file": "trunk-in-the-fog-left-of-the-front.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 3960,
+   "bytes": 142556,
+   "sha256": "b865b7f1207e36e0ac0f0b5c980e56392e44e11dab494d432ec28a16e07efc42"
+  },
+  {
+   "part": "gate.trunk-in-the-fog-right-of-the-front",
+   "file": "trunk-in-the-fog-right-of-the-front.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 3960,
+   "bytes": 142556,
+   "sha256": "de00f18b6da43314e5f7416f6b78a58195aaca303b3124556f9b3c0f2bdfb2a8"
+  },
+  {
+   "part": "gate.wall-above-the-lintel",
+   "file": "wall-above-the-lintel.glb",
+   "materials": [
+    "gate-front-stone"
+   ],
+   "triangles": 2120,
+   "bytes": 106976,
+   "sha256": "45e04ec61a81cecd2c359f7fb334f687e0434eee7f245d6ab27ff8c84eeb5241"
+  }
+ ],
+ "held": [],
+ "maps": {},
+ "triangles": 348148,
+ "dressing": [
+  {
+   "part": "gate.ferns-on-the-steps-of-the-temple-front",
+   "name": "Ferns on the steps of the temple front",
+   "at": "Temple front, base tier, left",
+   "clearOf": [
+    "Round stone door",
+    "Leafy vines and hanging roots over the door"
+   ],
+   "min": [
+    -5.6105,
+    -0.021,
+    -2.867
+   ],
+   "max": [
+    5.7283,
+    5.6649,
+    1.8679
+   ]
+  },
+  {
+   "part": "gate.leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front",
+   "name": "Leafy vines and thin roots that hang over the left of the temple front",
+   "at": "Door lintel",
+   "clearOf": [
+    "Round stone door",
+    "Leafy vines and hanging roots over the door"
+   ],
+   "min": [
+    -5.0233,
+    0.0036,
+    -2.6946
+   ],
+   "max": [
+    3.3534,
+    5.7065,
+    0.8921
+   ]
+  },
+  {
+   "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
+   "name": "Roots and moss over the tiers of the temple front",
+   "at": "Temple front, base tier, left",
+   "clearOf": [
+    "Round stone door",
+    "Leafy vines and hanging roots over the door"
+   ],
+   "min": [
+    -5.5302,
+    -0.0199,
+    -2.6926
+   ],
+   "max": [
+    5.4995,
+    5.7249,
+    3.5794
+   ]
+  },
+  {
+   "part": "gate.stone-in-the-corners-of-the-round-door-opening",
+   "name": "Stone in the corners of the round door opening",
+   "at": "Door lintel",
+   "clearOf": [
+    "Round stone door",
+    "Leafy vines and hanging roots over the door"
+   ],
+   "min": [
+    -1.55,
+    0.0,
+    -0.52
+   ],
+   "max": [
+    1.55,
+    3.0,
+    -0.3299
+   ]
+  }
+ ],
+ "stone": {
+  "solids": 14,
+  "blocks": 295,
+  "leftOpen": [
+   "Pocket for the round door"
+  ],
+  "paving": 106,
+  "litter": {
+   "pieces": 2616,
+   "leavesAtTheFeet": 0,
+   "twigs": 88,
+   "heaps": 25,
+   "leavesInHeaps": 1197,
+   "feet": []
+  },
+  "stepFerns": {
+   "ferns": 26,
+   "fronds": 273,
+   "notMade": 0,
+   "feet": [
+    [
+     -4.354,
+     1.08,
+     -0.285
+    ],
+    [
+     -5.134,
+     1.08,
+     0.104
+    ],
+    [
+     -4.55,
+     1.08,
+     0.008
+    ],
+    [
+     -5.182,
+     1.08,
+     -0.466
+    ],
+    [
+     -3.93,
+     1.08,
+     0.169
+    ],
+    [
+     3.891,
+     1.08,
+     0.295
+    ],
+    [
+     4.515,
+     1.08,
+     -0.087
+    ],
+    [
+     3.522,
+     1.08,
+     -0.213
+    ],
+    [
+     5.219,
+     1.08,
+     -0.329
+    ],
+    [
+     -4.043,
+     2.33,
+     -0.977
+    ],
+    [
+     -3.396,
+     2.33,
+     -1.008
+    ],
+    [
+     -2.949,
+     2.33,
+     -0.752
+    ],
+    [
+     2.667,
+     2.33,
+     -0.664
+    ],
+    [
+     3.542,
+     2.33,
+     -0.764
+    ],
+    [
+     3.878,
+     2.33,
+     -1.122
+    ],
+    [
+     -3.121,
+     3.73,
+     -1.577
+    ],
+    [
+     -4.094,
+     3.73,
+     -2.254
+    ],
+    [
+     4.286,
+     3.73,
+     -2.422
+    ],
+    [
+     2.704,
+     3.73,
+     -1.321
+    ],
+    [
+     -3.553,
+     5.48,
+     -2.543
+    ],
+    [
+     3.626,
+     5.48,
+     -2.33
+    ],
+    [
+     -4.153,
+     -0.02,
+     1.437
+    ],
+    [
+     -4.312,
+     -0.02,
+     1.007
+    ],
+    [
+     -3.338,
+     -0.02,
+     1.221
+    ],
+    [
+     4.108,
+     -0.02,
+     1.036
+    ],
+    [
+     3.303,
+     -0.02,
+     1.411
+    ]
+   ]
+  },
+  "hungVines": {
+   "strands": 135,
+   "leaves": 1115,
+   "notMade": 0,
+   "longestM": 4.304,
+   "crownTufts": 98,
+   "crownLeaves": 724,
+   "crownLeftOut": 47
+  },
+  "trees": [
+   {
+    "sides": 40,
+    "rings": 50
+   },
+   {
+    "sides": 40,
+    "rings": 50
+   }
+  ],
+  "wallGrowth": {
+   "walls": 9,
+   "roots": 53,
+   "pads": 398,
+   "longestM": 4.53,
+   "forks": 29,
+   "runOn": 13,
+   "stout": 22,
+   "stoutTwigs": 290,
+   "stoutLongestM": 7.77,
+   "stoutForks": 26,
+   "stoutEnds": 33
+  },
+  "cutVines": {
+   "strands": 27,
+   "leaves": 495,
+   "nodes": 66,
+   "longestLengthM": 0.746,
+   "cutOverFloorM": [
+    1.097,
+    1.784
+   ],
+   "floorM": 0.0,
+   "part": "gate.leafy-vines-and-hanging-roots-over-the-door",
+   "lengthM": 0.8
+  },
+  "roundDoor": {
+   "part": "gate.round-stone-door",
+   "acrossM": 2.6,
+   "thickM": 0.3,
+   "surroundAcrossM": 0.85,
+   "seatAcrossM": 0.41,
+   "seatDeepM": 0.1,
+   "keyways": 4,
+   "notches": 4,
+   "sides": 224,
+   "triangles": 9856,
+   "volumeM3": 1.1925,
+   "fullCylinderM3": 1.5928
+  },
+  "doorCorners": {
+   "corners": 4,
+   "stones": 7,
+   "frontZ": -0.32,
+   "backZ": -0.52,
+   "made": [
+    "upper left",
+    "upper right",
+    "lower left",
+    "lower right"
+   ],
+   "notMade": [],
+   "lower": [
+    {
+     "side": "left",
+     "fromX": -1.17,
+     "toX": -1.5,
+     "topM": [
+      0.8,
+      0.8
+     ]
+    },
+    {
+     "side": "right",
+     "fromX": 0.35,
+     "toX": 1.15,
+     "topM": [
+      0.167,
+      0.782
+     ]
+    },
+    {
+     "side": "right",
+     "fromX": 1.17,
+     "toX": 1.5,
+     "topM": [
+      0.8,
+      0.8
+     ]
+    }
+   ],
+   "sideStones": 4
+  }
+ }
+}

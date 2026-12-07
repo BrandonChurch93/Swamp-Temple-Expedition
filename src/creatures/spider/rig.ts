@@ -97,6 +97,8 @@ export interface SpiderNumbers {
    * each of those carries it this much higher than from where it stands.
    */
   standLowerM: number;
+  /** The file of the built body, as a path under the folder the build copies into the site (./body.json, `under`). */
+  model: string;
   /** The heading up the hall, from where it lands to its place in the fight; and how far that is. */
   upHallDeg: number;
   travelM: number;
@@ -204,6 +206,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
   const travel = v3(solids[0].travel, 'the travel of the spider');
   // The body is carried lower than the layout's solid stands, by the build's own number: the low stand of its sheet.
   const standLowerM = n('standLowerM');
+  const model = typeof b.model === 'string' && b.model !== '' ? b.model : fail('creatures.spider.build.model is not a path in the config.');
   const landed: Vec3 = [webs[0], webs[1] + travel[1] - standLowerM, webs[2]];
   const fight: Vec3 = [webs[0] + travel[0], landed[1], webs[2] + travel[2]];
   const floorY = (area as unknown as { floor_y?: number }).floor_y;
@@ -241,6 +244,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
     floorY: floorY as number,
     standM,
     standLowerM,
+    model,
     upHallDeg: headingOf(fight[0] - landed[0], fight[2] - landed[2]),
     travelM: distFlat(fight, landed),
     hips: around(hipM, 0),
@@ -541,6 +545,8 @@ export interface LegPose extends LegSolved {
   foot: Vec3;
   /** True while the foot bears on the floor: it may not slide then. */
   planted: boolean;
+  /** The way the knee is held at this tick: it lies in the plane of the hip, the foot and this, on this side. */
+  pole: Vec3;
 }
 
 /** The spider as it stands at a tick. */
@@ -681,7 +687,7 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World, buckleO
     const g = inAir ? null : gaitFoot(slot.feet[leg], tick, n);
     const lift = carry.lift[leg];
     if (g && lift <= 0) {
-      legs.push({ hip, foot: g, planted: slot.feet[leg].began < 0, ...solveLeg(hip, g, n.upperM, n.lowerM, out, knee) });
+      legs.push({ hip, foot: g, planted: slot.feet[leg].began < 0, pole: out, ...solveLeg(hip, g, n.upperM, n.lowerM, out, knee) });
       continue;
     }
     // A foot in the air: where the pose asks it, moved out to its own side by `outM` of the body's own frame.
@@ -709,7 +715,7 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World, buckleO
       foot = footAt(outM);
       solved = solveLeg(hip, foot, n.upperM, n.lowerM, out, knee);
     }
-    legs.push({ hip, foot, planted: false, ...solved });
+    legs.push({ hip, foot, planted: false, pole: out, ...solved });
   }
   const fangDeg = Array.from({ length: SIDES }, (_, side) => carry.fangDeg + n.fangWorkDeg * carry.life01 * swing(n.fangWorkTicks, side * n.fangWorkApart01));
   return { p, q, yawDeg: slot.body.yawDeg, carry, legs, fangDeg, abdomenDeg };

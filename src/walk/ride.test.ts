@@ -8,10 +8,11 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import type { Shape, System, WorldState } from './contract.ts';
-import { inside, topOf } from './geometry.ts';
+import { headingOf, inside, topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, presetPlace, rideIn, setBackPresets, stepState, stillInputs } from './state.ts';
-import { flatFloor } from './testworld.ts';
+import { firstStandOf, flatFloor } from './testworld.ts';
+import type { WalkSources } from './sources.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const cfg = sources.config;
@@ -50,7 +51,8 @@ describe('the ride in: the layout\'s line', () => {
     expect(comers.length).toBe(1);
     const { area, solid } = comers[0];
     expect(solid.moves).toBe(true);
-    expect(area.path[0].p).toEqual(place.p);
+    expect(inside(boatAt(1), area.path[0].p[0], area.path[0].p[2])).toBe(true);
+    expect(place.p).toEqual(firstStandOf(area));
     expect(inside(boatAt(1), place.p[0], place.p[2])).toBe(true);
     // The line ends where the layout lays the solid.
     const end = solid.line_in![solid.line_in!.length - 1];
@@ -69,6 +71,71 @@ describe('the ride in: the layout\'s line', () => {
     expect(rideIn(sources, comers[0].area.unit)).toEqual(ride);
     const other = sources.layout.areas.find((a) => a.path.length > 0 && a !== comers[0].area)!;
     expect(rideIn(sources, other.unit)).toBeNull();
+  });
+});
+
+describe('the ride in: he stands abreast of the camera that stands over the boat', () => {
+  // The lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 2: the layout's first point of the landing's path lies
+  // ahead of the camera of the landing's picture, so the walker's eyes were ahead of it when the boat lay at its
+  // rest. He stands abreast of it now, on the line through the path's point along the boat's own line.
+  const { area, solid } = comers[0];
+  const on = area.path[0].p;
+  const [a, b] = [solid.line_in![0], solid.line_in![solid.line_in!.length - 1]];
+  const length = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  const way: [number, number] = [(b[0] - a[0]) / length, (b[2] - a[2]) / length];
+  const over = (area.cameras ?? []).filter((c) => inside(boatAt(1), c.p[0], c.p[2]));
+  /** How far a place lies ahead of another along the boat's way, and how far to its side. */
+  const ahead = (p: readonly number[], of: readonly number[]) => (p[0] - of[0]) * way[0] + (p[2] - of[2]) * way[1];
+  const aside = (p: readonly number[], of: readonly number[]) => (p[0] - of[0]) * way[1] - (p[2] - of[2]) * way[0];
+  const changed = (change: (s: WalkSources) => void): WalkSources => { const s = structuredClone(sources); change(s); return s; };
+  const areaIn = (s: WalkSources) => s.layout.areas.find((x) => x.unit === area.unit)!;
+
+  it('one camera of the area stands over the boat as it lies, and the path\'s first point lies ahead of it', () => {
+    expect(over.length).toBe(1);
+    expect(ahead(on, over[0].p)).toBeGreaterThan(cfg.walk.bodyWidthM);
+  });
+
+  it('his place is abreast of that camera, on the line through the path\'s point, on the boat, and faces the path\'s next point', () => {
+    expect(ahead(place.p, over[0].p)).toBeCloseTo(0, 9);
+    expect(aside(place.p, on)).toBeCloseTo(0, 9);
+    expect(place.p[1]).toBe(on[1]);
+    expect(inside(boatAt(1), place.p[0], place.p[2])).toBe(true);
+    const next = area.path[1].p;
+    expect(place.yawDeg).toBeCloseTo(headingOf(next[0] - place.p[0], next[2] - place.p[2]), 9);
+    expect(place.yawDeg).not.toBeCloseTo(headingOf(next[0] - on[0], next[2] - on[2]), 3);
+    // No point of the layout moved: the path's first point is where it was, and he walks over it.
+    expect(sources.layout.areas.find((x) => x.unit === area.unit)!.path[0].p).toEqual(on);
+  });
+
+  it('the walker made on the boat is carried to that place: when the boat lies at its rest his eyes are abreast of the camera', () => {
+    const world = makeWorld(sources, [boat((tick) => tick / RIDE_TICKS)]);
+    const s = still(world, makeState(world, cfg.seed, PRESET), RIDE_TICKS + cfg.clock.tickHz);
+    expect(ahead(s.walker.head.p, over[0].p)).toBeCloseTo(0, 9);
+    // A walk that stood him on the path's point would have his eyes ahead of the camera by as much as that point is.
+    expect(Math.abs(ahead(on, over[0].p))).toBeGreaterThan(1e-3);
+  });
+
+  it('where the layout has no such camera, or no such boat, he stands on the path\'s first point as before', () => {
+    const first = (s: WalkSources) => presetPlace(s, PRESET).p;
+    const point = [on[0], on[1], on[2]];
+    // No camera at all; a camera that stands off the boat; a boat that does not move; a boat with no line.
+    expect(first(changed((s) => { areaIn(s).cameras = []; }))).toEqual(point);
+    expect(first(changed((s) => { delete areaIn(s).cameras; }))).toEqual(point);
+    expect(first(changed((s) => { for (const c of areaIn(s).cameras!) c.p[0] += solid.size![0] * 2; }))).toEqual(point);
+    expect(first(changed((s) => { for (const x of areaIn(s).solids) if (x.line_in) x.moves = false; }))).toEqual(point);
+    expect(first(changed((s) => { for (const x of areaIn(s).solids) delete x.line_in; }))).toEqual(point);
+    // A line that comes in aslant: where the place abreast of the camera on it is off the boat, he stays on the point.
+    const aslant = [1, -1].map((side) => {
+      const [dx, dz] = [way[0] + side * way[1], way[1] - side * way[0]];
+      const k = ((over[0].p[0] - on[0]) * dx + (over[0].p[2] - on[2]) * dz) / (dx * dx + dz * dz);
+      return { line: [[b[0] - dx * length, b[1], b[2] - dz * length], [b[0], b[1], b[2]]], off: !inside(boatAt(1), on[0] + dx * k, on[2] + dz * k) };
+    }).filter((x) => x.off);
+    expect(aslant.length).toBeGreaterThan(0);
+    for (const x of aslant) expect(first(changed((s) => { for (const y of areaIn(s).solids) if (y.line_in) y.line_in = x.line; }))).toEqual(point);
+    // And a camera moved along the boat moves his place with it, by as much.
+    const by = cfg.walk.bodyWidthM;
+    const moved = first(changed((s) => { for (const c of areaIn(s).cameras!) { c.p[0] += way[0] * by; c.p[2] += way[1] * by; } }));
+    expect(ahead(moved, place.p)).toBeCloseTo(by, 9);
   });
 });
 
