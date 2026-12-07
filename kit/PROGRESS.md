@@ -2597,6 +2597,11 @@ none
 - Dec 6, 2026, 11:21 PM MT: compaction, the four-hundred-and-twenty-fifth; picture check pass, 26 of 26 (11:18 PM). Read 11:18 PM, first; no new notice, no blocked-turn notice.
 - Dec 6, 2026, 11:26 PM MT: compaction, the four-hundred-and-twenty-sixth; picture check pass, 26 of 26 (11:23 PM). Read 11:23 PM, first; 425's record script, started before it, ended 11:22 PM. No new notice, no blocked-turn notice.
 - Dec 6, 2026, 11:33 PM MT: compaction, the four-hundred-and-twenty-seventh; picture check pass, 26 of 26 (11:28 PM). Read 11:28 PM, this turn's first step; 426's record script, already running, ended 11:27 PM. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:38 PM MT: compaction, the four-hundred-and-twenty-eighth; picture check pass, 26 of 26 (11:37 PM). Read 11:37 PM, first; 427's record ended 11:35 PM. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:43 PM MT: compaction, the four-hundred-and-twenty-ninth; picture check pass, 26 of 26 (11:41 PM). Read 11:41 PM, first; 428's record ended 11:39 PM. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:49 PM MT: compaction, the four-hundred-and-thirtieth; picture check pass, 26 of 26 (11:46 PM). Read 11:46 PM, first. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:53 PM MT: compaction, the four-hundred-and-thirty-first; picture check pass, 26 of 26 (11:53 PM). Read 11:51 PM, first; 430's record ended 11:50 PM. No new notice, no blocked-turn notice.
+- Dec 6, 2026, 11:59 PM MT: compaction, the four-hundred-and-thirty-second; picture check pass, 26 of 26 (11:59 PM). Read 11:58 PM, first; 431's record ended 11:54 PM. No new notice, no blocked-turn notice.
 
 ## From planning (Dec 1, 2026)
 
