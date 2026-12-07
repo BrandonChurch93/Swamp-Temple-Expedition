@@ -4,6 +4,15 @@ Written Dec 7, 2026, 11:54 AM MT (clock read 11:54:12), whole, ahead of the limi
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of Dec 7 up to n3071 of 10:45 AM MT) were read again after the cut of my memory at about 11:23 AM MT; n3071 first among the notes. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. One line was mailed at 10:46 AM MT, as n3071 asks: what I took up, with the clock.
 
+## Added 12:41 PM MT, Dec 7 (clock read 12:40:54)
+
+- `3209c35df11f3159438916625118b36bdcd07617` (takes 134, 135, 136 on the log run's take 19): its four ran alone, 11:53:16 AM to 12:40:46 PM MT, every line 0, MEASURED: `npm run build` 0; `npm test` 0 (249 of 249 files; 2,667 passed, 1 expected fail, 2 skipped; 2,785.67 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0, PASS, the same take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- The deputy's note n3074 of 12:31 PM MT (saved word for word, read) answers ask K: yes, when its four are green the line may name `3209c35d` "or a later head that changes no log-run file", on three terms.
+- Term 3 is NOT met to the letter for `3209c35d`, and I say so as the term asks: "Its four green, alone, free memory read first". The four is green and ran alone. Before it I read the free room on the disk (6,327 MB at 11:53 AM MT) but not the free memory. Read later: 12:36:54 PM MT, during the run, 6,623 MB available of 7,957 MB; 12:40:54 PM MT, after it, 7,214 MB available; disk 6,326 MB free.
+- So I do NOT name `3209c35d` on the line. `FOR THE BATCH` stays `5f5e8693`. I change nothing to get there: no rebase, no force push, nothing picked by hand.
+- What I do instead, my recommendation, which I go by: the next head on this branch (it changes no log-run file) gets its four with free memory and free disk both read first and written down here; when that four is green the line names that head, in the words of term 1. If the lead takes the term as met for `3209c35d` by the figures above, the lead may say so and I name it.
+- Terms 1 and 2 as they stand for `3209c35d`, MEASURED by git at 11:54 AM MT: no file with `logrun` or `stone` in its name differs between `bfe00d7d` (the log run's take 19, laid 10:15 AM MT) and `3209c35d`; the branch was merged, never rebased, never force pushed.
+
 ## Added 12:31 PM MT, Dec 7 (clock read 12:31:05)
 
 - The four of `3209c35d` still runs alone (since 11:53:16 AM MT; `build 0`; the tests run). Nothing new beside it. `FOR THE BATCH` stays as it is.
