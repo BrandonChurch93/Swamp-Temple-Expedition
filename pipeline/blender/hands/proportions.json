@@ -174,13 +174,15 @@
     "hairNote": "Take 41 (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 3: from the walker's eyes the bare forearm read large and smooth beside the built vines): short hairs drawn into the sheet's colour, along the arm, on its back and its sides, none on the palm's side. Each lies in a cell acrossM wide and alongM long; it is wide01 of a cell wide at its foot and soft to half of that; drawn is the share of the cells that hold one; they thin out over the back of the hand between fadeAt[0] and fadeAt[1] of a hand before the wrist; share and tint as for the other marks. The colour alone: the height is not changed by them. The builder's numbers, by eye from the page's frames at the walker's eye.",
     "mottle": {
      "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The patches of paler and darker are smaller (0.032 m, was 0.045) and stand further apart (darker 0.8, 0.76, 0.74, was 0.88, 0.86, 0.85; paler 1.12, 1.1, 1.07, was 1.08, 1.07, 1.05); the flush goes from a cooler 0.93, 1.0, 1.03 to a redder 1.13, 0.93, 0.89; the small dark marks are larger and darker (markSize 0.27, markShare 0.16, markTone 0.62); along: a tint of its own that comes in from the wrist to the elbow (at, in hands, where it begins and where it is whole), so that the arm is not of one tone along its length.",
-     "sizeM": 0.032,
+     "take59Note": "Hand take 59 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1). Held up from his eyes in take 58, two broad dull grey bands crossed the forearm at his left: the patches of the ground, a neutral darker tone 0.032 wide under a cooler flush 0.11 wide, read there as smears. The patches are less than half as wide and their darker tone is a brown, not a grey (sizeM was 0.032, darker [0.8, 0.76, 0.74], paler [1.12, 1.1, 1.07]); the flush is about half as wide and weaker (sizeM was 0.11, cooler [0.93, 1.0, 1.03], redder [1.13, 0.93, 0.89]).",
+     "sizeM": 0.014,
      "from": 0.35,
      "to": 0.65,
-     "darker": [0.8, 0.76, 0.74],
-     "paler": [1.12, 1.1, 1.07]
+     "darker": [0.86, 0.77, 0.72],
+     "paler": [1.1, 1.07, 1.04]
     },
-    "flush": {"sizeM": 0.11, "from": 0.3, "to": 0.7, "cooler": [0.93, 1.0, 1.03], "redder": [1.13, 0.93, 0.89]},
+    "flush": {"sizeM": 0.06, "from": 0.3, "to": 0.7, "cooler": [0.97, 1.0, 1.01], "redder": [1.08, 0.95, 0.92]},
+    "armVein": {"share": 0.6, "tint": [0.78, 0.86, 0.9], "note": "Hand take 59 (the same line of n3047: no veins that read at this size). The veins of the forearm stood out of the skin as low ridges alone and did not read. Along each of them (the forms of detail.arm that carry vein) the skin has a soft cooler shade now, as a vein shows through it: share is how much of the tint is laid on at the vein's middle."},
     "along": {"at": [-0.15, -1.35], "share": 1.0, "tint": [0.86, 0.82, 0.8]},
     "sun": {"from": 0.1, "to": 0.8, "share": 1.0, "tint": [0.9, 0.86, 0.81]},
     "groundNote": "Hand take 44 (the same note and fault): wide, soft change in the ground itself, so that the skin is not one even tone where the light washes the marks out. flush: patches sizeM wide go from a cooler to a redder tint. sun: the skin that faces up as the hand lies in its file, palm down (the back of the hand, of the fingers and of the arm), is browner by tint, from where its normal leans up by from to where it leans up by to. The knuckles' share went from 0.4 to 0.5 with them."
@@ -1110,13 +1112,13 @@
      "height": 0.016,
      "wide": 0.05
     },
-    {"name": "a vein up the thumb's side of the forearm, its first stretch", "behind": [0.12, 0.55], "roundDeg": [166, 140], "height": 0.0055, "wide": 0.014},
-    {"name": "a vein up the thumb's side of the forearm, its second stretch", "behind": [0.55, 1.15], "roundDeg": [140, 152], "height": 0.0055, "wide": 0.014},
-    {"name": "a vein over the back of the forearm, its first stretch", "behind": [0.2, 0.6], "roundDeg": [102, 80], "height": 0.0055, "wide": 0.014},
-    {"name": "a vein over the back of the forearm, its second stretch", "behind": [0.6, 1.0], "roundDeg": [80, 106], "height": 0.0055, "wide": 0.014},
-    {"name": "a vein up the palm's side of the forearm, its first stretch", "behind": [0.14, 0.6], "roundDeg": [252, 232], "height": 0.0055, "wide": 0.014},
-    {"name": "a vein up the palm's side of the forearm, its second stretch", "behind": [0.6, 1.2], "roundDeg": [232, 246], "height": 0.0055, "wide": 0.014},
-    {"name": "a branch of the vein of the palm's side toward the thumb's side", "behind": [0.6, 0.95], "roundDeg": [232, 204], "height": 0.0055, "wide": 0.014},
+    {"name": "a vein up the thumb's side of the forearm, its first stretch", "behind": [0.12, 0.55], "roundDeg": [166, 140], "height": 0.007, "wide": 0.014, "vein": 1.0},
+    {"name": "a vein up the thumb's side of the forearm, its second stretch", "behind": [0.55, 1.15], "roundDeg": [140, 152], "height": 0.007, "wide": 0.014, "vein": 1.0},
+    {"name": "a vein over the back of the forearm, its first stretch", "behind": [0.2, 0.6], "roundDeg": [102, 80], "height": 0.007, "wide": 0.014, "vein": 1.0},
+    {"name": "a vein over the back of the forearm, its second stretch", "behind": [0.6, 1.0], "roundDeg": [80, 106], "height": 0.007, "wide": 0.014, "vein": 1.0},
+    {"name": "a vein up the palm's side of the forearm, its first stretch", "behind": [0.14, 0.6], "roundDeg": [252, 232], "height": 0.007, "wide": 0.014, "vein": 1.0},
+    {"name": "a vein up the palm's side of the forearm, its second stretch", "behind": [0.6, 1.2], "roundDeg": [232, 246], "height": 0.007, "wide": 0.014, "vein": 1.0},
+    {"name": "a branch of the vein of the palm's side toward the thumb's side", "behind": [0.6, 0.95], "roundDeg": [232, 204], "height": 0.007, "wide": 0.014, "vein": 1.0},
     {
      "name": "the bone's line down the little finger's side, from the wrist to the elbow's point",
      "behind": [

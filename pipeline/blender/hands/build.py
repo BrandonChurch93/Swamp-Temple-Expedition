@@ -315,6 +315,7 @@ def detail(hand, CH):
     A = D['arm']; behind = -co[:, 1]; al = co[:, 1] / L
     rx = co[:, 0] - m(arm_at('across', al)); rz = co[:, 2] - m(arm_at('up', al))
     r = np.hypot(rx, rz); th = np.arctan2(rz, rx); on_arm = sstep(0.0, m(A['from']), behind)
+    armVein = np.zeros(n)
     for f in A['forms']:
         s0, s1 = m(f['behind'][0]), m(f['behind'][-1]); a0, a1 = rad(f['roundDeg'][0]), rad(f['roundDeg'][-1]); mid = (a0 + a1) / 2
         tw = mid + (th - mid + math.pi) % TWO_PI - math.pi                      # the point's own place round the arm, taken on the form's side of the round
@@ -324,6 +325,8 @@ def detail(hand, CH):
         if f.get('fade01'): g = g * sstep(0.0, f['fade01'], t) * (1 - sstep(1 - f['fade01'], 1.0, t))
         g = g * on_arm; move += m(f['height']) * g
         if f.get('fold'): crease = np.maximum(crease, np.clip(f['fold'] * g, 0, 1))
+        if f.get('vein'): armVein = np.maximum(armVein, np.clip(f['vein'] * g, 0, 1))          # where a vein of the arm lies under the skin: the sheet reads it
+    TIP['armVein'] = armVein
     # the lines of the palm
     C = D['palmCrease']; under = sstep(0.0, m(0.02), -co[:, 2]) * (co[:, 1] > 0) * (co[:, 1] < m(P['palm']['end']) * 1.02)
     for line in C['lines']:
@@ -548,6 +551,7 @@ def sheet(hand, folder, pressed):
                 calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(V['fadeAt'][0]), m(V['fadeAt'][1]))), calc('SUBTRACT', 1.0, calc('MULTIPLY', under, V['lessUnder'])))),
                 step(at.outputs['Y'], m(VT['armFadeAt'][1]), m(VT['armFadeAt'][0])))
     colour = mix('MULTIPLY', calc('MULTIPLY', veinTone, VT['share']), colour, VT['tint'])
+    if 'armVein' in M and 'armVein' in pressed: colour = mix('MULTIPLY', calc('MULTIPLY', of('armVein'), M['armVein']['share']), colour, M['armVein']['tint'])          # a vein of the forearm showing through the skin
     R = M['hair']
     def hairs_of(way):          # one set of hairs: every hair of it lies at the set's turn and is as long as the set says; which are drawn and how strong each is, is the cell's own
         turned = node('ShaderNodeVectorRotate', rotation_type='Z_AXIS'); link(moved.outputs[0], turned.inputs['Vector']); turned.inputs['Angle'].default_value = math.radians(way['turnDeg'])
@@ -833,7 +837,7 @@ def main():
     if flag('normal-map', '1' if made else '0') == '1' and flag('out'):       # `--normal-map 1` or `0` on the line overrules the table, for a trial
         fine = bpy.data.objects.new('hand-fine', hand.data.copy()); bpy.context.scene.collection.objects.link(fine)
     laid = unwrap(hand)
-    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow, 'between': between, 'nail': nail, 'nailTip': TIP['nail'], 'nailMoon': TIP['moon'], 'root': TIP['root']}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
+    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow, 'between': between, 'nail': nail, 'nailTip': TIP['nail'], 'nailMoon': TIP['moon'], 'root': TIP['root'], 'armVein': TIP['armVein']}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
     thin(hand); laid['fill01'] = filled(hand.data)[0]
     made_normal = normal_map(hand, fine, flag('out')) if fine else None
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)
