@@ -1,9 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:06 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:19 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:19 PM MT, Dec 6: the spider's twenty-second take laid (the jaws' hair in long strands down to the fangs, the fangs thin crescents); its four run now (the four have not run on this commit)
+
+- Laid as a commit of its own that one revert takes back: `6e3c6087916ae68252281390effa47a211236ea1` (the lead's note n3045, point 2, by my own recommendation); my branch's tip with it is `57f771de5b42a9b1a5e14bd4d7e1850b92c4cc2b`. Bake `439aae42cc0d118466c616f3b3d7c5f0e1b8e2d9` of the bake branch, never merged.
+- What changed, in the bake's table alone: the jaws' hair twice as long (`jaws.hair.longM` 0.09 for 0.045), standing to the jaws' lower end (`jaws.hair.skipLow01` 0 for 0.1), its tips darker (`jaws.hair.tipTone` 0.7 for 1.0), the fangs thinner at the root (`jaws.fangThick01` 0.45 for 0.7). Every bone, the hips, the legs and the fangs' places as in the twenty-first take.
+- MEASURED: `spider.glb` 9,752,508 bytes (under the cap of 10,000,000), 148,681 points, 117,992 triangles, 35,632 hairs; the thin file 2,637,832 bytes, 42,785 points, 38,570 triangles, 9,158 hairs; the lowest point 0.006 m under the floor, as before; three runs of both lines wrote the same bytes.
+- A drawing alone, MEASURED on the lay before its commit, alone (9:00:28 to 9:07:25 PM MT): tsc exit 0; the near tests 53 passed in 6 files; the performer's whole take on my tree 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4`, and on the batch's tree (batch 53 with my files) 39,238 ticks, sum `1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005`, each as without it; the performer's whole test 90 passed there. It does not move the performer's whole take.
+- The built body beside S08, unmarked, tick 520 of the hall's run, film tier, from the walker's eyes and from my set-back scratch camera (STATED, my own eye). Its three largest gaps:
+- 1. The stance: the body hangs low and the legs stand in a straight V; the raised legs are straight poles where S08's bend at clear joints. That is the pose, which waits for the lead's word.
+- 2. The coat: one dark brown with no lit fringe (the look's), its hairs hard straight spikes, the thighs sparse.
+- 3. The face: the parting between the jaws is faint where S08's is deep and dark, and the jaws are wider than they are tall. The pale chips at the legs' joints are the look's (cured on its own branch, not on main yet).
+- Nothing here is called finished. The four run alone on `57f771de` since 9:08 PM MT; their ends come in the next entry.
+- This commit adds report text alone and does not move the performer's whole take.
 ## 9:06 PM MT, Dec 6: the jaws' hair in long strands and thinner fangs kept on the bake branch; slip 203 (the four have not run on this commit)
 
 - Two trials of the jaws on the bake tree, each seen as an unmarked pair beside the twenty-first take and beside my closer cut of S08's front, from the walker's eyes and from my set-back scratch camera at the same tick (STATED, my own eye):
