@@ -196,3 +196,20 @@ Disk: the most used by test builds in the run was 653 MB, at 2:43:26 PM MT (215 
 had 650 MB. Free before the run 6,091 MB, after it 6,051 MB. `/tmp`: no `sound-test-*` folder lies there after
 the run. Kept logs: `out/work/kept-runs/b89-b4c2e10/run`; the raw logs are also on the branch
 `agent/tools-report`, in `batch89/`.
+
+`main` moved while the lines ran, from `12c4194b` to `71262e8a`: three commits of `kit/CLOCK.json` and
+`kit/PROGRESS.md` alone (`b984068a`, `90693e26`, `71262e8a`). Merged after the lines (`b9b60751`): against
+the batch's head it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 9 in, 4 out, and no other
+file. The thirteen test files that read those two files ran again on the merge: 13 of 13 files, 256 of 256
+tests. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 90 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid; perform's line
+offers `5aa51102` now (the deputy's note of 2:31 PM MT), laid last, the kept take written again after it if
+it moves the take. Of the look's heads none but those the deputy names (its notes of 1:56 and 2:31 PM MT: no
+head of `agent/look` or `agent/look-roof`). Then n3066 (the deputy's note of 2:04 PM MT: "then n3066"): what
+one plain `npm test` costs and which tests go red in it, with the test files that each open a page of the
+whole world side by side as they stand today and one after another.
