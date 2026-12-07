@@ -29,8 +29,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: the lead's machine answered no command from about 8:57 to 9:01 PM MT, Dec 6, while the core page test ran (load about 13 on 2 CPUs); cause UNKNOWN; one heavy run at a time.
-- Open step: batches: 55 skipped; trial `2a143784` (main, batch 74, hands' head, addendum 016's config): build and hands' page test green; core page test overran once, runs again in ten parts (Running jobs); merge when all pass.
+- Open step: the lead's machine answered no command about 8:57 to 9:01 PM and gave no answer about 9:50 to 9:55 PM MT, Dec 6, while page tests ran (load 8 to 13 on 2 CPUs); one heavy run at a time.
+- Open step: batches: 55 skipped; trial `2a143784` (main, batch 74, hands' head, addendum 016's config): build and hands' page test green; core parts: seven green, `world.ships` red once on a lost graphics context, run again (Running jobs); merge when all pass.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -920,6 +920,7 @@ Later calls:
 - Dec 4, 2026, 2:17 PM MT, in this chat (whole: Decisions), his words to the Desert build, given here "so you have the same understanding": "I see, maybe there was a hiccup in the plan. You should be improving the graphical quality of everything across the board nonstop. The 36 hours isn't a hard budget. We can extend that at any time what I like to do is just have you run for 36 hours and then review on how good everything looks if something still need work we'll go from there as far as the king statues. They actually look really good. I'm not gonna 100% say they're approved now I'd like you to keep working on them as well as everything else. This is the part of the build where we really dial in the graphics and make everything look beautiful." Applied: look work on every area at once; the quality clock started 2:27 PM MT; at 36 hours his review, and no hour count stops the work.
 - Dec 4, 2026, 10:35 PM MT, in this chat: "I’ll get back with you about the prompt opening. Later in the build. As far as the sound, are you still waiting on my review on the audio?" Applied: answered here.
 - Dec 5, 2026, 7:28 PM MT, in this chat: "Are you blocked? Please keep working until the project is finished". Applied: answered here: not blocked, slowed by the re-readings after memory cuts; the build carries on.
+- Dec 6, 2026, 10:01 PM MT, in this chat: "Continue working for another 36 hours, updating everything until it matches the quality bar". Applied: 36 hours added to the quality clock (`kit/shared/quality-bar.md`, rule 24), the new limit 72.0 hours; the builders are told; the work goes on by rules 11 to 17.
 
 ## Blocked turns
 
@@ -978,7 +979,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Trial `2a143784` (main, batch 74, hands' head, addendum 016's config) in `/home/user/b55`, never pushed: build and hands' page test passed 7:34 PM MT, Dec 6; the core page test was stopped by its 90-minute limit 9:04 PM (first overrun); started once more in ten parts by `out/work/b74-parts.sh` 9:11 PM MT, core parts expected within about two hours, then `npm test` and tsc; state in `out/work/b74.state`.
+- Trial `2a143784` (main, batch 74, hands' head, addendum 016's config) in `/home/user/b55`, never pushed: core page test in ten parts by `out/work/b74-parts.sh` since 9:11 PM MT, Dec 6; `world.ships` red once (graphics context lost); `out/work/b74-after.sh` runs it once more, then `npm test` and tsc; expected by 1:30 AM MT, Dec 7; state in `out/work/b74.state`.
 
 ## Running agents
 
@@ -2570,6 +2571,10 @@ none
 - Dec 6, 2026, 9:05 PM MT: compaction, the four-hundred-and-seventh; picture check pass, 26 of 26 hashes equal. Read 9:04 PM, in capped parts, once the machine answered again (about 9:01 PM; load 13).
 - Dec 6, 2026, 9:11 PM MT: compaction, the four-hundred-and-eighth; picture check pass, 26 of 26 hashes equal. Read 9:10 PM, in capped parts.
 - Dec 6, 2026, 9:11 PM MT: the trial's core page test ran past its 90 minutes and was stopped (EXIT 124, 9:04 PM); started once more in ten parts 9:11 PM (AGENTS.md, Waits, Jobs; read whole 9:06 PM).
+- Dec 6, 2026, 9:57 PM MT: compaction, the four-hundred-and-ninth; picture check pass, 26 of 26. Read 9:52 PM, its answer lost to me; before it, my fault: the parts run's start, push efad1841 and the 9:12 PM status.
+- Dec 6, 2026, 9:57 PM MT: compaction, the four-hundred-and-tenth; picture check pass, 26 of 26. Read 9:55 PM in capped parts; the machine gave no answer to commands from about 9:50 to 9:55 PM (load 8 to 9).
+- Dec 6, 2026, 9:57 PM MT: the trial's core part `world.ships` failed once, 9:54 PM: 1 of 3 tests, graphics context lost on the overloaded machine; seven other parts passed; it runs once more alone after the last two.
+- Dec 6, 2026, 10:05 PM MT: Brandon, 10:01 PM MT: "Continue working for another 36 hours, updating everything until it matches the quality bar"; 36 hours added to the quality clock (quality-bar.md, rule 24); new limit 72.0 hours.
 
 ## From planning (Dec 1, 2026)
 
