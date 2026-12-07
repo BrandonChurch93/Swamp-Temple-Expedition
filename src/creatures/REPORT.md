@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:18 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:31 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:31 PM MT, Dec 7: my four on the tip with batch 88 have ended: three lines green, two page tests of the tools red by ended browsers, each owed alone (the four have not run on this commit)
+
+- My four ran alone, 2:45:09 to 3:30:09 PM MT, on `1a54c2186abb4c187f8f3e2e39be01d2bb473395` (the tip that holds main with batch 88; MEASURED): `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm run determinism` 0, "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81"; `npm test` exit 1: "Test Files  2 failed | 247 passed (249)", "Tests  2 failed | 2671 passed | 1 expected fail | 2 skipped (2676)", "Duration  2630.58s".
+- The two reds are page tests of the tools' folder, none of mine: `tests/tools/determinism.test.mjs` (the world's draw: "determinism: page.evaluate: Target crashed") and `tests/tools/preset.test.mjs` ("still: page.evaluate: Target crashed"). The kernel's own log has it ending one browser process for want of memory at 3:00:21 PM MT and one at 3:04:35 PM MT, inside the four (7,957 MB of memory, no swap; 557 MB available at 3:00 PM MT). By the lead's note n2780 an ended browser is no red and no green: both run alone now, since 3:30:45 PM MT, one after the other; both times follow.
+- Green inside this four, where the four before had them red under the same load: `tests/core/page.test.mjs` (2,131 s) and `tests/tools/seq.test.mjs` (460 s).
+- The machine answered no command of mine for some minutes before 3:00 PM MT and again before 3:08 PM MT; it answers. Free disk after the four: 2,246 MB.
+- Next: the two alone to their ends; then the rig's commit in scratch, which stays unpushed until the lead's word on the two values of the held feet stands in the record on main (read at `71262e8a42c526c43569626c1214c90533b97343`: no such line yet).
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 3:18 PM MT, Dec 7: the four still run alone on the tip with batch 88 (the four have not run on this commit)
 
 - My four run alone since 2:45:09 PM MT on `1a54c2186abb4c187f8f3e2e39be01d2bb473395`; `tsc` and the build have ended with 0, the tests run. Nothing runs beside them but text and this push.
