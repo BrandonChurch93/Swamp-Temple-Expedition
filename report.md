@@ -2,6 +2,11 @@
 
 Written Dec 6, 2026, 8:40 PM MT (clock read 20:40:31), whole, ahead of the limit of 8:55 PM MT. The whole report before it: 6:36 PM MT, Dec 6, added to at 6:51, 6:58, 7:04, 7:07, 7:13, 7:20, 7:37, 7:43, 7:51, 8:03, 8:07, 8:11, 8:14, 8:19, 8:22, 8:26 and 8:28 PM MT; all of them are folded in here. The next whole report: 10:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 9:26 PM MT (clock read 21:26:04)
+
+- SLIP 121 on read-first, mine. My memory was cut after the clock read of 21:19:43 and my context began with a summary. Before I read my saved memory file I made three calls: (1) one reading command: the filtered list of running jobs, the status file of the running four, and the first lines of three scripts (`in_view.py`, `file_in_view.py` in scratch, `thin_far_wall.py` on the bake's tree); (2) the wait loop on the four's status file; (3) one poll of that wait. All three read only; nothing was written, laid, committed or pushed by them. Then, in order: the memory file whole (clock read right after it: 21:25:45), n3046, n3045, n3044, n3043, the state file whole (21:25:54). MEASURED: the memory file and its copy now say 121, 5,993 bytes each, identical.
+- The four on `ff82008f` still runs (started 9:18:48 PM MT; its build line is 0). `FOR THE BATCH:` stays `b34ff3a9400c4bba5f61ca77eb1c2ddb2e3e3132` until it ends.
+
 ## Added 9:19 PM MT (clock read 21:19:12)
 
 - Take 120 is closed on the bake branch: `agent/scenes-near-bake` `c2c990e15ea8052c1e6f311907a59de23851868f` (pushed 9:04 PM MT): the key out, its words whole (three runs, laid as trials only, seen, taken back).
