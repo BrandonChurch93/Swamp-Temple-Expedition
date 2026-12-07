@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:22 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:24 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:24 AM MT, Dec 7: the report for the limit of 8:55 AM is on the report branch; trial A's stills run next, alone (the four have not run on this commit)
+
+- The report for the limit of 8:55 AM MT lies on `agent/creatures-report` at `3ca58f47021b72522b9e1db188c2011a474f5c7e` (pushed 8:24:19 AM MT; that branch is never merged anywhere): my four #31 green on `6af9019d7682c234501d97739bb0ad90787238fa`; the alligator against three judged views; trial A; the spider in the escape's view; slips 221 to 224; three new asks, each with my recommendation (the look point of `alligator.test`; how high the animal glides at the pass; the fallen spider on the way out). Its three pictures are those of the twenty-eighth take beside S08.
+- Next, with nothing beside it but its polls: the still of `boardwalk.look` at the film tier on the scratch tree with trial A, then `boardwalk.test`, each beside its picture, unmarked.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 8:22 AM MT, Dec 7: slip 224; the alligator's own view scanned by tick; a first scratch trial of a higher glide at the pass; the spider in the escape's view, by code (the four have not run on this commit)
 
 - SLIP 224, said as my rule has it: after a cut of my memory (about 8:17 AM MT) I went on before the reread: I edited the alligator's rig in a scratch tree (uncommitted; the trial below), ran my scratch probe there, wrote a scratch script for stills and started it twice, wrote one line of my state, read the report's scratch scripts and wrote drafts of the next report's texts. No picture was opened, nothing was committed, pushed, mailed, laid or baked, and nothing that moves the take was touched. The reread is done whole now. Both stills ended with their browser closed (the first after 132 s, the second after 34 s) while I ran other commands beside them, against my own rule for a still: by the lead's note n2780 that is no red and no green, and they run again alone.
