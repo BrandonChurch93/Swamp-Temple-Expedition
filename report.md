@@ -1,122 +1,122 @@
 # scenes_near_builder: report
 
-Written Dec 7, 2026, 10:18 AM MT (clock read 10:18:11), whole, ahead of the limit of 10:55 AM MT, by hand beside a running four (no script runs beside it). The whole report before it: 7:28 AM MT, Dec 7, added to at 7:34, 7:38, 7:55, 8:08, 8:13, 8:29, 8:35, 8:38, 8:50, 9:04, 9:25, 9:40, 9:56 and 10:13 AM MT; all of them are folded in here (the file's history on this branch holds them word for word; the long measures stand in its commits `1a340b6a` (8:08), `868320fa` (8:13), `5bcab0e9` (8:29), `90c92b61` (8:35)). What happens between now and 10:55 AM MT is added under this paragraph's next one, newest first. The next whole report: 12:55 PM MT, Dec 7. Asked by the lead's notes n3045 and n3046.
+Written Dec 7, 2026, 11:54 AM MT (clock read 11:54:12), whole, ahead of the limit of 12:45 PM MT (the deputy's note n3071: 120 minutes from 10:45 AM MT), by hand beside a running four (no script runs beside it). The whole report before it: 10:18 AM MT, Dec 7, added to at 10:34 AM MT. The report of 10:18 is folded in here, short. The addition of 10:34 is NOT carried over: it held the look's numbers for the log run's wall and the log run's stone take 20 as written, which n3071 tells me not to reopen; it stands word for word in this branch's history (commit `f4671d9a`) and I did not read it again. What happens between now and the next whole report is added under the next paragraph, newest first. The next whole report: by 1:54 PM MT, Dec 7. Asked by the lead's notes n3045 and n3046.
 
-The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19, 5:29, 6:59, 7:06 with its correction, 7:33, 8:00, 8:58 and 10:14 AM MT, Dec 7) were read again after each cut of my memory. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (ask B, confirmed by n3062): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
+The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of Dec 7 up to n3071 of 10:45 AM MT) were read again after the cut of my memory at about 11:23 AM MT; n3071 first among the notes. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. One line was mailed at 10:46 AM MT, as n3071 asks: what I took up, with the clock.
 
-## Added 10:34 AM MT, Dec 7 (clock read 10:34:16)
+## The blocked turn (n3071)
 
-- Nothing new is green or red: the four of `bfe00d7d` runs since 10:17:37 (`build 0` so far, READ 10:32). `FOR THE BATCH:` stays as it stands below.
-- Two cuts of my memory since the report of 10:18: about 10:21 (last clock read before it 10:21:15; with the saved notes 10:21:27) and about 10:31 (10:31:04; 10:31:52). Each time the saved files were read first, in order (the memory file alone, the notes, the state's two files), beside the running four. No slip: 132.
-- A CORRECTION to "The deputy's lines" below: I wrote the look's pits as `pit01` 0.7, `pitM` 0.035. That was a number carried from 7:25 AM, not read again. READ 10:34 on the merged `main` (`d46c0af3`), `config/look.json`, read only: `surfaces.pitsByName.log-run-wall-stone`: `pit01` 0.3, `pitM` 0.006, `pitDeepM` 0.001 (the look's own log says 0.7 to 0.3 at 5:42 AM). The line below is put right in place.
-- The walls (n3068), what I READ in the look's code and numbers (STATED; `src/world/surfaces.ts`, `src/world/outside.ts`, `config/look.json`, all read only), so that each thing has its owner:
-  - The small even bricks: the look's drawn courses, `surfaces.coursesByName.log-run-wall-stone` (READ 10:34): `courseM` 0.6, `blockM` 1.05, `jointM` 0.025, `jointMoss` 0.7, `wearM` 0.12, `wearDeepM` 0.06, `wearDark01` 0.55, `stain01` 0.8, `stainM` [0.22, 1.6]. They are drawn over my blocks, whatever size my blocks have: that is why takes 18 and 19 (blocks 0.7 to 1.15 m high, 0.9 to 2.3 m long) still read as small bricks. BUT the look has a rule of its own for this (`drawnCourseM`: "A shape whose file carries laid stones of its own ... gets none"): a file that bears the maker's tone, one number a point (the attribute `_TONE`), gets no drawn courses, and the look multiplies the surface's colour by that number. The walk's builder uses it already (`pipeline/blender/flooded/RECIPE.md` on `main`). So this is MINE to do, without a word of the look: see take 20 below.
-  - The gloss: the look's `wetGloss01` 0.4 times the file's wet (green of the points' colour) times what is not moss. The file's wet is mine: takes 2 to 19 wrote a wall wet almost all over (low on the wall 1.0; in a stain from 0.1 of its field on). Mine to do: see take 20. The number 0.4 itself is the look's (ask D).
-  - The pale blue-grey: the row's colour `surfaces.byName.log-run-wall-stone` `colour` [0.1, 0.105, 0.09], `darkColour` [0.035, 0.036, 0.033], `roughness01` 0.8, `sheetTint` [1, 1, 1] is dark already; the pale comes from the shafts, the fog and the gloss (the look's light), and from my wet. With `_TONE` under 1 the stone itself gets darker: mine.
-  - The moss: where it lies is mine (red of the points' colour: take 19 wrote it up to the roof, joints 0.9); its colour is the look's: `surfaces.mossColour` [0.035, 0.055, 0.015] times (0.45 + 1.1 times a fine field), `mossMask01` 0.5, `mossEdge` 0.35, the row's `moss01` 0.6, `mossMaskTimes` 2, `mossRunsByName` `run01` 0.5 (across 0.03 m, down 0.8 m). That olive is darker than the wall's own colour, so my moss reads as darker patches, not as green. NAMED TO THE LOOK (ask D, widened): a greener, lighter `mossColour` (or a moss colour of this row's own) is what makes `S06`'s green streaks; I cannot reach it from the file.
-- Take 20 of the walls, WRITTEN on the bake, NOT RUN (the four runs; it is baked, laid and drawn beside `S06` after the four's end, about 11:05): bake `853d2b69389d62d71fddd87617b1519ab158b813` (pushed 10:28:01) and `37ade30632188da2bf0ad94c73e2517208eac936` (pushed 10:33:55), `pipeline/blender/logrun/stone.py` and `stone-shapes.json`; no line of the hall's shared script changes (my file lays functions of its own over the hall's `cuts`, `block` and `to_blender`).
-  - Fewer, bigger blocks, "each a different height": four courses, joints at 0.10, 0.39 and 0.70 of the wall's 3.2 m (0.32, 0.928, 0.992, 0.96 m high); joints wider ([0.015, 0.035] m, was [0.008, 0.022]); stones stand back up to 0.10 m (was 0.07).
-  - "the ring carvings cut deep into single blocks": each ring gets a block of its own in its course, 0.95 m long (the ring is 0.85 m); cut 0.045 m deep (0.03 in takes 18 and 19). n3056 said "cut shallow into the face", n3068 "cut deep into single blocks": the newest holds (ask F names both).
-  - Darker, each stone its own shade, and no drawn bricks: `_TONE` on every point of the two walls, one tone a stone between 0.4 and 0.8 (what grows in the joints 0.6).
-  - No gloss all over: a wall is damp (`wallLowWet01` 0.25, was 1.0) and wet only where water runs and in the broad stains (`stainFrom01` 0.45, was 0.1).
-  - Its python was never run: a first error is likely; the verdict (kept or taken back, beside take 19's pair) comes in the next addition.
-- If take 20 is not enough: a sheet set of the walls' own, drawn by script (no generator), through the folder's `mapsByFile` (a maker's normal or height sheet keeps the look's made relief out; a colour sheet replaces the row's colour): a second trial, only if needed.
-- The floor (n3068: "dark and wet with broken wood, leaves and puddles"): next after the walls; more broken wood is mine (`floorWood`), the puddles' shine and the leaves' colour are the look's numbers on my masks.
+- A turn of mine failed before 10:44 AM MT (the time of the lead's word; I have no clock read of the failure itself) with the notice "Response blocked by safety filter". The step under way was the log run's stone, take 20.
+- That take is ended. It was never run, never laid, and is not on `agent/scenes-near-logrun`. Its two commits of written, unrun numbers (`853d2b69`, `37ade306`) lie only on `agent/scenes-near-bake`, which is never merged; I left them and lay nothing from them. No revert without the lead's word. My runner for it is renamed so that it cannot be started.
+- Since 10:45 AM MT I opened no picture or frame of the log run, not its script, not the look's code or numbers for that wall. MEASURED 11:54 AM MT by git: no file with `logrun` or `stone` in its name differs between `bfe00d7d` and the head now.
+- No turn was blocked since.
 
 ## Heads
 
-- `agent/scenes-near-logrun`: `bfe00d7d8c52b5d5e0f3caf5ef22e0ef9aa2c1b8` (pushed 10:17:12 AM MT; read on the remote 10:18 AM MT) = the merge of `main` at `d46c0af30cb7d37baad56ce84970019cdb6a691c` (the remote's `main` at 10:18 AM MT, read) on `09a66c48a7eaff6b4e47d830ef2957d10ee2bfa6` (the log run's take 19: thin dark stakes, flat thin shelves, the stone's moss mask up the walls). NOT GREEN YET: its four runs since 10:17:37 AM MT (`npm run build` 0; `npm test` running; the status file, read 10:18:11).
-- Under it `5f5e86937715435c4370f083840f941552d4adca` (the walls' take 18 on `main` at `5920e8e3`): GREEN by its four, every line 0 (below). Under it `0265ea87` (the floor's wood, take 17), `a2769ad8` (take 130 of the boardwalk's bark, take 15 of the logs), `c3d9e96e`, `82bca17f`, `fc0f8947`, `964fe05f`, `30c5bb9a`, `9480a246`, `ff82008f`, `b34ff3a9`: each GREEN by its four, as the reports before give them.
-- `agent/scenes-near-bake`: `7f38bf3f8b2cb380fa5eee070aeb9de8d64707e8` (pushed 9:59 AM MT; read on the remote 10:18 AM MT). It holds the log run's take 19 as laid (`a8cf7017`; the rows of the laid files name `3d733a39`, the bake's head when they were baked) and two steps of the boardwalk that are laid nowhere (`post_fungi.py`, `peel_branch.py`: tried, not kept, below). The one place for `bpy`; never merged.
-- `agent/scenes-near`: `ececbd23` (nothing is laid on it).
-- Nothing lies uncommitted in my tree. Two jobs at once at most (n3046): the tests of every four run with two workers.
+- `agent/scenes-near-logrun`: `3209c35df11f3159438916625118b36bdcd07617`, pushed 11:52 AM MT (clock 11:52:48). It is the merge of `main` `0c786f03` (2 files, both under `kit/`) on `d4fba156` (takes 135 and 136) on `7603421a` (the merge of `main` `b0a9137d` on `482a12c7`, take 134) on `bfe00d7d`.
+- `agent/scenes-near-bake` (never merged): `e603edcf0398184e321a9272b2343b5b974ff670`, pushed 11:53 AM MT. Since 10:45: `1e83f7da` (take 134's step), `a03900b8` (its pairs), `1b81a07e` (take 136's step), `ed3b4236` and `e603edcf` (words and pairs of takes 135 and 136).
+- `agent/scenes-near-report`: this commit.
 
 ## Green or red, and by which lines
 
-- `bfe00d7d`: not green yet (its four runs). Before its four, on the same tree (MEASURED 10:15 to 10:16 AM MT): `npm run parts` 0 with nothing changed; `npx tsc --noEmit -p .` 0; the small run (`src/scenes/gate src/scenes/boardwalk src/scenes/landing src/scenes/logrun tests/scenes tests/parts tests/tools/gate.test.mjs`) 32 files, 199 tests, all passed.
-- `5f5e8693`: GREEN. The four alone on it, 8:50:57 to 9:39:22 AM MT, Dec 7 (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (249 files of 249; 2,660 tests passed, 1 expected fail, 2 skipped; 2,834.32 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS: 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as before). No file was red.
-- `0265ea87`: GREEN. The four alone on it, 7:21:03 to 8:06:52 AM MT (MEASURED then; read again today from my state file): every line 0; 248 files of 248; 2,654 tests passed, 1 expected fail, 2 skipped; 2,680.99 s; determinism PASS, the same take hash.
-- The heads under it: as the reports of 7:28, 6:17, 4:27 and 2:01 AM MT, Dec 7, and 8:40 PM MT, Dec 6, give them, line by line.
+- `bfe00d7d8c52b5d5e0f3caf5ef22e0ef9aa2c1b8` (the log run's take 19, laid before the blocked turn): GREEN by its four, alone on the machine, 10:17:37 to 11:08:03 AM MT, MEASURED: `npm run build` 0; `npm test` 0 (249 of 249 files; 2,663 passed, 1 expected fail, 2 skipped; 2,962.21 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0, PASS, the same take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- `7603421a` (take 134): NOT green: its four did not run. Before its push, MEASURED: `npm run parts` 0, tsc 0, the small run 32 files, 199 tests passed.
+- `3209c35d` (takes 134, 135, 136; the head now): NOT green yet. Its four runs alone since 11:53:16 AM MT (`build 0` so far; about 50 minutes). Before its push, MEASURED after the merge: `npm run parts` 0 with a clean tree, tsc 0, the small run with `tests/tools/gate.test.mjs` 32 files, 199 tests passed.
 
 FOR THE BATCH: 5f5e86937715435c4370f083840f941552d4adca
 
-(Green by its four, above. When the four on `bfe00d7d` has ended green, this line is changed in place and an addition says so.)
+(It stays, by n3071; it is in batch 86. See ask K for the head now.)
 
-## Done since the last whole report (7:28 AM MT, Dec 7)
+## Done since 10:45 AM MT, in the order n3071 gives
 
-- The four on `0265ea87` ended green at 8:06:52 AM MT; booked and offered at 8:08 AM MT. The four on `5f5e8693` ended green at 9:39:22 AM MT; booked and offered at 9:40 AM MT.
-- n3057 (`boardwalk.test` beside `S02`; "Measure by code ... which differences are the layout's and which the build's. Change no camera."): measured by code at 8:08 AM MT (the numbers: this file's commit `1a340b6a`). In short. The layout's: where the steps, the heads and the temple stand in the frame and how small (the layout's own fit of this camera says "Does not pass" and that the picture draws them about 2.8 times larger than they stand from the deck); the frame's foot meets the deck before its end, and the layout's plank on end stands in the frame's lower middle. The build's, others': the heads dark (the causeway's), the temple small and dark (the far's, the look's light and fog). The build's, mine: the torn planks and snapped posts at the end, built beside `LOOK`, where `S02` has a whole deck end; no shelf fungi on a post. `S02` and `LOOK` read against each other there (ask G).
-- n3059 (the scratch trial of ask E, the camera of `S01` and the boat): done 8:13 to 8:35 AM MT in a scratch copy off every branch, removed afterwards; nothing committed, no file under `world/` and no line of the config changed on any branch (the numbers: commits `868320fa`, `5bcab0e9`, `90c92b61`). In short, MEASURED: now the bow stands 0.958 down the frame and the camera's fit is 23.5 px mean, 57.6 px worst. Trial 1b (camera 1.8 m back): bow at about 0.7; fit 120.3 mean, 360.4 worst; the small run 14 files, 95 tests passed; the take hash the same. Trial 2 (the boat 1.8 m forward): fit untouched; the bow slides under the platform's corner; 6 tests red in 3 files. Trial 2b (also 0.8 m left): the still cannot be drawn (the path's first point lies outside the boat); 12 tests red in 7 files. n3062: "the camera and the boat stay; your trial is read."
-- The log run's walls, take 18 (rings 0.03 m deep; courses 0.7 to 1.15 m; blocks 0.9 to 2.3 m long): baked, laid, drawn beside `S06` (8:39 to 8:47 AM MT), kept, committed `c9e95030`, `main` `5920e8e3` merged, pushed 8:50 AM MT as `5f5e8693`. n3062: "the rings read as rings now; kept."
-- n3062 ("moss up the walls, the fungi's shape and colour; the spikes read as fat cones beside `S06`'s thin dark ones"): the log run's take 19, written beside the four, run 9:39:47 to 9:41:17 AM MT (every step 0), drawn 9:41:37 to about 9:54 AM MT (build 0, `logrun.test` 0), seen beside `S06` and beside take 18's pair, unmarked (STATED, my eye): the stakes on the near log thin and dark where they were fat pale-orange cones; the shelves thin flat tan plates where they were fat cones; the moss up the walls cannot be seen in the frame. Stakes and shelves KEPT (n3068: "Kept, as you say ... Nearer `S06`."); committed `09a66c48` with its line in `ASSETS.md` and the top section of `src/scenes/REPORT-near.md`; `main` `d46c0af3` merged (12 files); checks 0; pushed 10:17 AM MT; the four started 10:17:37 AM MT.
-- Ask G's two small mends at the boardwalk's end, toward `S02` (n3062: "as you recommend"): tried, drawn, NOT kept. Take 132 (six shelf fungi on the layout's plank on end): the first run put them at and under the deck (two chips showed); the second run (bake `7f38bf3f`) put them on the plank's part over the deck: in `boardwalk.test` they read as six pale badges stuck on a board, and in `boardwalk.look` as six pale dots where `LOOK` has a bare plank: worse beside `LOOK`. Take 133 (the fallen length over the planks, less moss and less wet where it looks up): browner and less green in both views; a small step toward `S02`, a small step away from `LOOK`; not plainly nearer either. Both taken back; the pairs stay on my machine (`boardwalk-test-S02-and-takes-132b-133-trial-film.jpg`, `look-LOOK-and-takes-132b-133-trial-film.jpg`).
-- n3068, "The near log fills the left third of our frame; in `S06` it hangs smaller and further in. If that is the layout's camera or the log's place, say which by code": MEASURED 10:16 AM MT by code from `world/layout.json` (read only), through the layout's camera of `S06`: both are the layout's. The camera stands at -0.076, 0.822, -1.15, looks at 0.169, 1.214, -6.129, `vfov_deg` 39.05 (its fit: 54 px mean over 8 points, passes; its note: "Held inside the corridor, just past the round door ... Left free, the solve backs out through the doorway with a longer lens."). `Spiked log 1` lies ALONG the corridor (axis z, 1.6 m long, centre 0, 1.0, -2.4): its near end stands 0.45 m in front of the camera; its box at rest covers x 0.190 to 0.981 of the frame, 0.4 to 2.1 m off. `Spiked log 2`: x 0.412 to 0.559, 2.4 to 4.1 m off. `Spiked log 3`: x 0.434 to 0.515, 4.4 to 6.1 m off. The layout's own note on log 1: "Logs are 2.0 m apart (CHOSEN); picture 06 has them 1 to 1.5 m apart", and the camera carries offsets for this view (`Spiked log 1` -0.8, 0.2, 0; `Spiked log 3` 0.8, 0.2, 0). `S06` draws its logs across the corridor and further in. I change nothing under `world/`; an addendum could set the camera further back (through the doorway) or the logs across (ask J).
-- Disk: 6,382 MB free at 10:17 AM MT (read before the four).
+1. Take 134, the boardwalk beside `LOOK`: the bark's blotched plates on the right trunk. KEPT.
+   - MEASURED first by code: the trunk at the right edge of `boardwalk.look` is `near-trunk-right-of-the-break.glb` (bark 7.2 to 8.5 m from the camera, about 5.8 m round at the water). My first guess of the file was wrong and was put right before anything ran.
+   - Since take 130 the bark's sheet lay twice round it, so one sheet spanned about 2.9 m where its tile is 1.5 m: broad soft plates. Take 134 lays it four times round this one trunk again. The file is byte for byte the one from before take 130.
+   - Seen beside `LOOK`, unmarked: narrow upright strands where broad plates were. Nearer.
+   - Still wrong: the strands are soft and no ridge stands out of the trunk's outline; no flakes of lichen and no streaks of moss up the flank; `LOOK`'s trunk stands whole in the frame, ours is cut by its edge (the layout's). The left trunk keeps take 130 and was not judged again. UNKNOWN in `boardwalk.test`.
+2. Take 135, the hanging moss's sheet toward grey at the boardwalk, the crossing and the gate. KEPT.
+   - The card sheet keeps 0.4 of each pixel's colour beside its own grey and is 0.88 times as bright; the alpha is untouched. One sheet, the same bytes in `public/models/boardwalk/` and `public/models/gate/`. Without the new numbers the script writes the old sheet byte for byte (MEASURED).
+   - MEASURED before it, by code, on parts of the pictures where I took moss to hang (the places were my guess): ours was yellower and brighter than `LOOK`'s at the boardwalk, and no yellower than `S03`'s at the crossing. By eye the crossing's veils drew pale yellow-green. I went by the lead's word and the eye.
+   - Seen beside `LOOK`, `S03` and `S05`, unmarked: the veils draw grey-green and darker. Nearer at the boardwalk and the crossing.
+3. Take 136, the gate's moss as tufts. KEPT.
+   - At each tress four more (was one), 0.35 to 0.85 of its length, each 0.03 to 0.2 m aside of it. MEASURED: 3,410 tresses (was 1,364); 27,280 triangles (was 10,912); 2,074,900 bytes (was 830,924).
+   - Seen beside `S05`, unmarked: bunches of several strands of unlike length where single long blades hung apart. Nearer.
+   - Takes 135 and 136 were drawn in one frame at the gate, so there the two are not judged apart.
 
-## The deputy's lines: mine or another's
+Each take's words, with its pairs, lie on the bake branch under `pipeline/blender/boardwalk/looks/` and `pipeline/blender/gate/looks/`, and in the top two sections of `src/scenes/REPORT-near.md`.
 
-- n3068, the walls ("Ours are small, even, pale blue-grey bricks with a gloss; `S06`'s are a few big dark blocks, each a different height, rough, wet, with moss in the joints and down the faces, and the ring carvings cut deep into single blocks. Fewer and bigger blocks, darker, no gloss, moss by vertex colour or by the stone's own map: what of that is yours, do; what is the look's, name to it in your report with the numbers."):
-  - The look's, with the numbers (READ in `config/look.json`, read only, and `src/world/look.ts`): the small even bricks are the look's drawn courses over my blocks, `surfaces.coursesByName.log-run-wall-stone`: `courseM` 0.6, `blockM` 1.05, `jointM` 0.025, `wearM` 0.12, `wearDeepM` 0.06 (even rows 0.6 m by 1.05 m, each with the same edge that falls away); the pits, `surfaces.pitsByName`: `pit01` 0.3, `pitM` 0.006, `pitDeepM` 0.001 (READ 10:34 AM; I had written 0.7 and 0.035 here, carried from 7:25 AM and not read again: put right); the gloss, `wetGloss01` 0.4; the pale blue-grey: the row's colour `surfaces.byName.log-run-wall-stone` under the look's light. n3062 says asks D and C went to the look with a yes. Asked of the look (ask D): take `log-run-wall-stone` out of `coursesByName` or set `wearM` and `wearDeepM` to 0, set `wetGloss01` toward 0.1, darken the row.
-  - Mine: the blocks' shape under them (take 18: courses 0.7 to 1.15 m, blocks 0.9 to 2.3 m; the wall is 3.2 m high, so three to four courses), the rings, the masks (moss by vertex colour: take 19 raised it to under the roof, and it does not show). Next, written beside this four: take 20: fewer and bigger blocks, each course a different height, the rings on single blocks and deeper; and the reading of why the moss mask does not show on this row.
-- n3068, the floor ("ours pale dry tiles; `S06`'s dark and wet with broken wood, leaves and puddles catching the shafts"): the tiles' colour, paleness and dryness are the look's row (the flags' wet mask holds 0.95 already, READ; ask C); the leaves are there, 1,280 of them, and cannot be read (ask i: the look's row `leaf-litter`); puddles: the look's (a floor's wet sheen). Mine: the broken wood (take 17, twelve lengths); more of it is mine to add.
-- n3068, the near log: the layout's (above; ask J).
-- n3062 and before: as the report of 7:28 AM MT has them: the landing's boat is the layout's (ask E, closed by n3062); lantern and tool the hands builder's (ask u); the patch on the water the look's weed (ask t); the water the look's; the temple the far builder's under the look's fog; the heads the causeway's; the alligator the creatures' (ask m).
+`main`'s look was merged between the frames before and after (the bark matt and red-brown, the light warmer). What changed by that in the same frames is the look's, not these takes'.
+
+## The deputy's lines of n3071
+
+- "the step that was under way ends": done, see above.
+- "Do not reopen": kept, see above.
+- "Take up ONE different thing ... After it, in this order": the three are done, in that order.
+- "`FOR THE BATCH` stays `5f5e8693`": it stays.
+- "Your first line back": mailed 10:46 AM MT.
 
 ## Pictures (the approved picture left, our frame right, film tier, unmarked)
 
-- `p1.jpg`: `LOOK` and `boardwalk.look` with take 130 (drawn before `main` `864510f6`, `5920e8e3` and `d46c0af3` were merged). Worst fault: no temple behind the two heads and the heads dark (the far's, the look's, the causeway's); of mine: the bark's plates read blotched with pale spots on the right trunk. Seen at 10:11 AM MT in a newer frame of this view (with the two trials that were taken back, so not put here): the near trunk at the right edge stands darker, with less warm light on its bark; I changed nothing of it; UNKNOWN whose change it is.
-- `p2.jpg`: A TRIAL, on no branch: `S01` and `landing.test` of n3059's trial 1b (the layout's camera of `S01` 1.8 m back, in a scratch copy). Worst fault: the dock and its posts stand smaller and further off than `S01`'s, and the bow stands right of the middle; the water flat, the lantern small and unlit (the look's, the hands builder's).
-- `p3.jpg` (since 9:56 AM MT): `S06` and `logrun.test` with the log run's take 19 (drawn while it lay as a trial; the files are those of `09a66c48`). Worst fault: the walls and the floor are pale, even, embossed squares (the look's: asks D and C) where `S06` has a few great dark wet mossy blocks; of mine: no green shows on the walls, the blocks under the look's rows are still too many and too even, the stakes are shorter than `S06`'s; the near log fills the left third (the layout's, ask J).
+- `p1.jpg`: `LOOK` and `boardwalk.look` with takes 134 and 135 (frame of 11:48 AM MT). Worst fault: `LOOK` has heavy dark curtains of moss across the top of the frame from the near limbs; ours has none there, only thin veils in the haze of the middle distance.
+- `p2.jpg`: `S03` and `crossing.test` with take 135 (frame of 11:40 AM MT). Worst fault of mine: the veils at the upper left are flat sheets of broad blades in even rows; `S03`'s moss hangs in ragged dark wisps of unlike length.
+- `p3.jpg`: `S05` and `gate.test` with takes 135 and 136 (frame of 11:40 AM MT). Worst fault of mine: the moss at the upper left is straight stiff pale strips, lighter than the fog trunks behind them, with no limb seen above them; `S05`'s is soft, feathery, dark grey-brown against bright fog, and hangs on the right behind the gate.
 
-## Worst place by name
+## Worst place by name (outside the log run)
 
-1. The log run beside `S06`: the walls (the look's rows, gloss and colour, ask D; mine: fewer bigger blocks, moss that shows: take 20), the floor (the look's, asks C and i; mine: more broken wood), the near log's size in the frame (the layout's, ask J).
-2. The boardwalk beside `LOOK`: the light, the water's reflection, the temple, the heads are others' (ask z); of mine the bark's blotched plates on the right trunk.
-3. The gate beside `S05`: cold; pale grey smooth roots (ask y); my moss threads high up (tufts: prepared).
-4. The crossing beside `S03`: the moss's hue (my sheet: a tone of it is planned).
+1. The gate's hanging moss (`public/models/gate/hanging-moss.glb`): stiff pale strips, see `p3`.
+2. The boardwalk's top of frame beside `LOOK`: no near curtains of moss, see `p1`.
+3. The crossing's veils: even rows of broad blades, see `p2`.
+4. The boardwalk's right trunk: soft strands, no ridge in the outline, nothing up the flank.
+5. The landing beside `S01` and the break beside `S02`: not drawn or judged in this stretch; as in the report of 10:18 AM.
+
+The log run: not judged and not opened since 10:45 AM MT.
 
 ## Next
 
-- When the four on `bfe00d7d` has ended (about 11:05 AM MT): its lines booked here; green, it is offered.
-- Then the log run's walls, take 20 (n3068), prepared beside the four: fewer and bigger blocks, each a different height; the rings on single blocks, cut deeper; the moss so that it shows (after the reading). Baked, laid, checked, drawn (`logrun.test`) beside `S06`; kept only if plainly nearer.
-- Then: more broken wood on the log run's floor; the hanging moss's sheet toward grey (boardwalk, crossing, gate); the gate's moss as tufts; climbing roots at the log run's left edge.
+1. When the four of `3209c35d` ends: its lines are added here; green or red is said by which lines.
+2. The gate's moss: a darker sheet for the gate alone (the gate has its own copy of the sheet), a bend along each tress, and tufts only under a limb that the frame shows.
+3. The crossing's veils: unlike lengths and gaps, so that they hang as wisps.
+4. The boardwalk: MEASURE which near limbs stand in the top of `boardwalk.look`, then hang moss from them.
+5. The trunks' flanks: streaks of moss and flakes of lichen, a stronger try than take 131.
 
-## Asks, each with my recommendation (n3045, point 2: I go by them and say so here)
+Nothing of the log run's stone is on this list.
 
-One line each; the long form of a to x stands in this file's history (the report of 4:27 AM MT). New since 7:28 AM: G, H, I, J. Closed by the deputy: B (n3062: yes), E (n3062: the camera and the boat stay), D and C (n3062: they went to the look with a yes).
+## Asks, each with my recommendation (I go by them and say so here)
 
-- a. The deck's boards pale in `LOOK`'s frame, dark at the landing: the look sets the wood by its keys; my test's bound stays. I go by it.
-- b. The root bark grey, no sheet: the look warms its key; I change no key. (See y.)
-- d. `tests/core/page.test.mjs` red under the full suite's load on some heads, green alone: its owner may look; I change nothing.
-- e, g, h, k: DONE on my branch as recommended; each can be taken back.
+One line each; the long form of a to x stands in this branch's history (the report of 4:27 AM MT). New: K. Gone: F (it concerned take 20, ended).
+
+- a. The deck's boards pale in `LOOK`'s frame, dark at the landing: the look sets the wood by its keys; my test's bound stays.
+- b. The root bark grey, no sheet: the look warms its key; I change no key.
+- d, r. `tests/core/page.test.mjs` red under the full suite's load on some heads, green alone: its owner may look; green by n3043 e where it recurs, the file named.
 - f. Leaves on the deck: not laid until the look has darkened the boards.
-- i. The log run's 1,280 leaves cannot be read: the look's row `leaf-litter` is dark on a dark floor; the look lifts it for the log run; I add no leaves.
-- j. The fungi bright tan whatever their masks hold: the look's row `bracket-fungus` (colour 0.42, 0.33, 0.2, READ) and light. It showed again in take 132.
+- i. The log run's leaves cannot be read: the look's row; I add no leaves.
+- j. The fungi bright tan whatever their masks hold: the look's row and light.
 - l. A still once gave a black frame with exit 0: the tools let `tools/still.mjs` fail on an all-black frame.
 - m. White ribbed stripes on the water right of the deck in `boardwalk.look`: the alligator; nothing of mine stands there.
 - n. Addendum 012, rule 4 (the split plank is not laid) against n3045 with `LOOK`, which has it: take 112 stays out until ruled.
-- o. A thing along the water's surface is drawn twice (itself and a band beside it): the look's water; STATED, not measured.
-- p, q. With far crowns out (takes 116, 122, 7) parts of the crossing's, the landing's and the gate's frames are pale empty fog: kept; the fog's warmth is the look's.
-- r. `tests/core/page.test.mjs` counted 0 pixels of one built part four times inside a four, green alone each time; passed inside the last fourteen fours. Green by n3043 e where it recurs, the file named.
-- s. The boat's thwart and rope lie under the foot of `landing.test`: the layout's camera; nothing built. (Closed with E.)
+- o. A thing along the water's surface is drawn twice: the look's water; STATED, not measured.
+- p, q. With far crowns out, parts of the crossing's, the landing's and the gate's frames are pale empty fog: kept; the fog's warmth is the look's.
 - t. Red-orange speckles and yellow blotches on the landing's water: the look's weed.
 - u. Machete and lantern at the mooring post small and unlit: the hands builder's.
-- v. The lichen on the trunks reads as hard-edged grey-white paint in `landing.test`: the look softens it.
+- v. The lichen on the trunks reads as hard-edged grey-white paint: the look softens it.
 - w. The cut lengths and chips at the break (thin, few, pale): a trial on a branch of its own, not yet run.
-- x. The gate's striped wall of far trunks: 32 of the look's 260 far trunks stand in `gate.test` (MEASURED 4:35 AM): the look thins them or fogs them; my 16 fog trunks stay.
-- y. The gate's pale roots and trunk: the look has a row `gate-root-bark` and, by the far builder's report (STATED there), a table that dresses the models naming `pale-root-bark-of-the-temple-tree` in it. I rename nothing and wait for the look's head.
-- z. "the water lacks the sky's reflection" (the deputy's line for my part): the water is the look's. Recommendation: the look builder takes it.
-- A. Three lines on the logs' stakes that read against each other: the deputy's of 5:29 AM ("about ten thick wooden stakes"), of 7:06 AM ("the logs, spikes and ropes are good and stay") and n3062 of 8:58 AM ("the spikes read as fat cones beside `S06`'s thin dark ones"). I took the newest each time: take 19's thin dark stakes are laid; the ropes stay as take 15.
-- C. The log run's floor pale and dry: the flags' masks hold wet 0.95 already (READ); their colour is the look's row. Recommendation: the look darkens and wets the floor's row for the log run (n3062: gone to the look).
-- D. The log run's walls' even embossed glossy rows: the look's drawn courses, pits and gloss on `log-run-wall-stone` (numbers above). Recommendation: the look takes that row out of `coursesByName` or sets its wear to nothing, lowers `wetGloss01` and darkens the row, so that the walls' own blocks read; I change no key (n3062: gone to the look).
-- F. Two lines on the rings that read against each other: the deputy's of 7:06 AM ("the carved rings cut shallow into the face") and n3068 of 10:14 AM ("the ring carvings cut deep into single blocks"). Take 18 cut them 0.03 m deep (0.06 before) and n3062 kept it ("the rings read as rings now"). I take the newest for take 20: each set of rings on one block of its own, cut deeper than 0.03 m but not so deep that it reads as a dark blot again; it can be taken back by one commit.
-- G. `S02` against `LOOK` at the boardwalk's broken end: the torn planks stay as `LOOK` has them. The two small mends toward `S02` (fungi on the plank, a paler fallen length) were tried and not kept (above). Recommendation: leave the end as `LOOK` has it.
-- H. Two lines that read against each other: n3059 ("The trial is made in a scratch copy, off every branch") and the brief ("Nobody in the build moves a point or a solid of `world/layout.json`"). I took the newest: a scratch copy, removed afterwards; no branch's file moved.
-- I. Two of my standing rules read against each other at the cut of 9:42 AM: "after a cut the saved brief is read first, before any other step" and my own "beside a frames job nothing but the wait". I took the first: four reading commands ran beside the frames job; its lines are 0.
-- J. (new) The near log in `logrun.test` (n3068): the layout's camera of `S06` held 0.45 m before `Spiked log 1`'s near end, and the logs lying along the corridor (numbers above). Recommendation: if the frame is to match, an addendum of the lead sets the logs across the corridor as `S06` draws them, or the view's camera back through the doorway; the walk's reach and its tests rest on the logs' places (UNKNOWN what else moves). I change nothing under `world/`.
-- The crossing's line of the note of 5:29 AM (heads as black blocks, the temple a ghost, the water): nothing of it is mine.
+- x. The gate's striped wall of far trunks: the look thins or fogs them; my 16 fog trunks stay.
+- y. The gate's roots and trunk: brown in the frame of 11:40 AM MT, by `main`'s look. I rename nothing. Recommendation: closed, if the lead agrees.
+- z. "the water lacks the sky's reflection": the water is the look's.
+- A. Three lines on the logs' stakes that read against each other: I took the newest each time; take 19 is laid.
+- C, D. The log run's floor and walls: gone to the look (n3062). I change no key.
+- G. `S02` against `LOOK` at the boardwalk's broken end: leave the end as `LOOK` has it.
+- H. n3059's scratch copy against the brief's line on `world/layout.json`: I took the newest; no branch's file moved.
+- I. "the saved brief is read first" against "beside a frames job nothing but the wait": I take the first.
+- J. The near log in the log run's test view: the layout's camera and the logs' places. I change nothing under `world/`. The lead rules.
+- K. (new) `3209c35d` holds takes 134, 135 and 136 on `bfe00d7d`, and no file of take 20. Recommendation: when its four is green, the lead lets `FOR THE BATCH` name it. Until that word the line above stays as it is.
 
 ## Slips, mine
 
-- Slips on read-first: 132 in all; none since the whole report of 4:27 AM MT (the memory file and its copy say 132, 5,998 bytes each, identical: MEASURED 10:14 AM MT). Since the report of 7:28 AM my memory was cut at about 7:41 AM (last clock read before it 07:38:17; with the saved notes 07:42:56), about 8:36 AM (08:36:33; 08:36:44), about 9:00 AM (08:59:42; 09:00:27), about 9:42 AM (09:41:37; 09:42:29), about 10:21 AM (10:21:15; 10:21:27) and about 10:31 AM (10:31:04; 10:31:52); each time the saved files were read first, in order.
-- Faults since 7:28 AM, each named when it happened and put right: (1) 8:34 AM: a reading command with backticks inside its shell pattern. (2) 8:48 AM: "8:49" written a minute ahead of the clock in a line of mine. (3) 9:00:54 AM: a `python3 -c` with a redirect beside the running four (nothing of the four was touched; its lines are 0). (4) A note in the bake's commit `e175bd83` said "9:02 AM MT" ahead of the clock; put right in `3d733a39`. (5) 9:56:33 AM: "since 9:57 AM" written in this file ahead of the clock; put right to 9:56 before the push. (6) 10:14:58 AM: the lines of take 19 in `ASSETS.md` and `src/scenes/REPORT-near.md` were stamped "10:15 AM"; put right to 10:14 before the commit. (7) The first run of take 132 put the shelves where the frame could not show them: I had not read where the deck stands on the plank before I chose the heights.
+- Slips on read-first: 132 in all; none counted since the whole report of 4:27 AM MT (the memory file and its copy say 132, 5,997 bytes each, identical: MEASURED 11:27 AM MT). Since 10:18 AM MT my memory was cut at about 10:21, 10:31 and 11:23 AM MT (last clock read before the last one 11:21:43; with the saved notes 11:23:33). Each time the saved files were read first, in order.
+- A fault of form at the cut of 11:23 AM MT: I read the memory file, the note and the two state files in order but in one block of two calls, where my own rule says the memory file alone first. Not counted as a slip; the lead may count it.
+- Faults since 10:18 AM MT ((a), (b) put right; (c) still stands in that file and is put right with my next commit there):
+  - (a) "11:09 AM MT" stood in the bake's note of take 134 when the clock read 11:08:51; put right to 11:08 before the commit.
+  - (b) The first still of take 134's job failed (exit 1: its `--out` was not a file under the worktree's `out/work/`); the runner is mended and the frame was drawn again.
+  - (c) The section of take 134 in `src/scenes/REPORT-near.md` says `tests/tools/gate.test.mjs` passed "before this section's commit". It was measured only after the commit, in the run after the merge, before the push (16 passed).
+  - (d) A wait of mine was cut off at about 11:51 AM MT and the session went on without a cut of memory; the run it waited on had ended with 0.
