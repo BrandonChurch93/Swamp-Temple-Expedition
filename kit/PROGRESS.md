@@ -251,6 +251,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 6, 2026, 5:54 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
 - Dec 6, 2026, 6:49 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
 - Dec 6, 2026, 7:34 PM MT, with the status that follows the push of the commit with this line (its turn's last message): hands take 60 from the hands' branch head, opened by the lead (no grid; a working frame, the far end grey stand-ins); heart take 35, gate take 38, causeway take 25 and preview 04 unchanged, attached again, not opened this turn.
+- Dec 6, 2026, 8:51 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 7:36 PM, unchanged and attached again (hands take 60, heart take 35, gate take 38, causeway take 25, preview 04); none opened this turn, no newer frame opened.
 
 ## Clock
 
@@ -977,7 +978,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Trial `2a143784` (main, batch 74, hands' head, addendum 016's config) in `/home/user/b55` by `out/work/b74-run.sh`, since 7:31 PM MT, Dec 6: build, hands' page test, core page test, whole test, tsc; state `out/work/b74.state`; due by 11:00 PM MT.
+- Trial `2a143784` (main, batch 74, hands' head, addendum 016's config) in `/home/user/b55` by `out/work/b74-run.sh`, since 7:31 PM MT, Dec 6: build and hands' page test passed; core page test running since 7:34 PM, its limit 9:04 PM; state `out/work/b74.state`.
 
 ## Running agents
 
@@ -2563,6 +2564,7 @@ none
 - Dec 6, 2026, 7:25 PM MT: compaction, the four-hundred-and-first; picture check pass, 26 of 26 hashes equal. Read 7:24 PM, in capped parts. Before it, my fault: the 400th's line and facts read by git; no paid call, publish or picture.
 - Dec 6, 2026, 7:29 PM MT: compaction, the four-hundred-and-second; picture check pass, 26 of 26 hashes equal. Read 7:28 PM, in capped parts. Before it, my fault: the 401st's line and facts read by git; no paid call, publish or picture.
 - Dec 6, 2026, 7:33 PM MT: compaction, the four-hundred-and-third; picture check pass, 26 of 26 hashes equal. Read 7:32 PM, in capped parts. Before it, my fault: a trial tree made and its run started 7:31 PM; no paid call, publish or picture.
+- Dec 6, 2026, 8:50 PM MT: compaction, the four-hundred-and-fourth; picture check pass, 26 of 26 hashes equal. Read 8:49 PM, capped. Before it, my fault: the 7:36 PM status, clock mark, push, one picture opened; no paid call.
 
 ## From planning (Dec 1, 2026)
 
