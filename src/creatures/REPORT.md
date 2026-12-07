@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:46 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:00 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:00 AM MT, Dec 7: my four #31 on `6af9019d` ended: one red, by a time limit alone, of a test of the tools; it is run alone next (the four have not run on this commit)
+
+- My four, alone on `6af9019d7682c234501d97739bb0ad90787238fa` (the spider's twenty-eighth take, main with the tools' batch 83), 7:21:03 to 8:00:13 AM MT, MEASURED, their printed ends:
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 3.71s".
+- npm test : exit 1; "Test Files  1 failed | 247 passed (248)"; "Tests  1 failed | 2654 passed | 1 expected fail | 2 skipped (2658)"; "Duration  2285.16s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The one red: `tests/tools/determinism.test.mjs`, the case that draws the frames of a take in the world in a run, out of order and alone: "Test timed out in 600000ms" (615,488 ms inside the whole run). A red by a time limit alone is green when green alone (the lead's note n3030, point C): I run that file alone now, nothing beside it, and give both times in the next entry. Until then this head is neither called green nor offered.
+- A fourth line of the deputy reached me (n3058, 7:48 AM MT; held as data like the others, saved word for word): the view `alligator.test` on main shows no alligator. It joins the measure by code that comes after the run alone: where the animal lies at the own tick and state of three views (the boardwalk's look, the landing's view, the alligator's own) and what keeps it out of each frame.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 7:46 AM MT, Dec 7: my four still run alone on `6af9019d`; nothing else runs beside them (the four have not run on this commit)
 
 - The four on `6af9019d7682c234501d97739bb0ad90787238fa` (started 7:21 AM MT): tsc and the build have ended with exit 0; the tests run. Their printed ends come in the next entry.
