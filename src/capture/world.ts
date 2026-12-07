@@ -30,6 +30,12 @@ export interface WorldSeam<S = unknown, I = unknown> {
   presetBuilt(preset: string): boolean;
   /** The presets of the set-back points, by the names the state's own code gives them, in its order. */
   readonly setBacks: readonly { name: string; what: string }[];
+  /**
+   * The presets that start the world in a state of its own by that state's name, in its order (the lead's notes
+   * n3041 and n3043 of Dec 5, 2026: the world started at the fight, for the still beside S08). They are no
+   * set-back points. Left out where the state has none.
+   */
+  readonly enters?: readonly { name: string; what: string }[];
   /** The whole state, from a seed and a preset. */
   make(seed: number, preset: string): S;
   /** One tick: the state after it and what happened in it. It never changes the state it was given. */
@@ -53,7 +59,7 @@ export interface WorldSeam<S = unknown, I = unknown> {
    * carried light is where that folder has it on him, so that the still is lit by the lantern that is seen.
    * It throws, in words, where no floor lies under the place.
    */
-  picture(state: S, leave?: { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing }): WorldPicture;
+  picture(state: S, leave?: { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing; shows?: string }): WorldPicture;
   /** The state as plain data, for state(). */
   plain(state: S): Record<string, unknown>;
 }
@@ -99,6 +105,21 @@ const HANDS_FOLDER = /^\.\.\/hands\//;
 /** The slots of the walker's hands and tools: those whose `draw.ts` lies in the hands' folder, told by its place. */
 export function gatherHandsSlots(files: Record<string, { drawing?: FolderDrawing }> = found): string[] {
   return Object.keys(files).sort().filter((path) => HANDS_FOLDER.test(path)).flatMap((path) => (typeof files[path].drawing?.slot === 'string' ? [files[path].drawing!.slot] : []));
+}
+
+/**
+ * The folder each drawing lies in, by its slot: the name of the folder that holds its `draw.ts`, told by its
+ * place. A unit of the config and the folder that builds it bear one name; a still of a view that names the
+ * unit shows that folder's things held up (`heldUp`, src/core/draw.ts).
+ */
+export function gatherFolders(files: Record<string, { drawing?: FolderDrawing }> = found): Record<string, string> {
+  const folders: Record<string, string> = {};
+  for (const path of Object.keys(files).sort()) {
+    const slot = files[path].drawing?.slot;
+    const folder = path.split('/').at(-2);
+    if (typeof slot === 'string' && folder !== undefined && folder !== '..') folders[slot] = folder;
+  }
+  return folders;
 }
 
 /**

@@ -25,7 +25,25 @@ export interface Reading {
   letterHeightM: number;
   readDistanceM: number;
   eyeHeightM: number;
+  /** The value of the word `reading` in the address: READING_ASK.fade or READING_ASK.beside, or anything else for the two plain lines. */
+  ask?: string | null;
 }
+
+/**
+ * What the word `reading` may ask for beyond the two lines. `fade`: the upper line says how long it has stood (it
+ * comes at tick 0) and the lower one in how many ticks it is gone (at tick READING_GONE_AT). `beside`: two small
+ * things stand before the lower line: a post READING_POST_BEFORE_M before its left part, nearer than an arm, and a
+ * wall READING_WALL_BEFORE_M before its right part, further than an arm. Each number is a length along the line from
+ * the eyes to that part of the words. The drawer measures an arm along the view, and that line slants down and to the
+ * side, so the wall's number stands well over the longest arm of the config (0.9 m): at 0.95 the wall was 0.90 m
+ * before the words along the view, and the words were drawn over it.
+ */
+export const READING_ASK = { fade: 'fade', beside: 'beside' } as const;
+export const READING_GONE_AT = 120;
+export const READING_POST_BEFORE_M = 0.3;
+export const READING_WALL_BEFORE_M = 1.2;
+/** How far to the side of the line's middle the post and the wall stand at the line's own distance, in metres, and how wide and high each is seen there. */
+export const READING_BESIDE = { postX: -0.2, wallX: 0.2, wideM: 0.12, highM: 0.2 } as const;
 
 /** The sentence of the reading test: the test's own, with every letter of the alphabet in it. */
 export const READING_TEXT = 'The quick brown fox jumps over the lazy dog.';
@@ -59,10 +77,20 @@ export function smallWorld(unit: string, reading?: Reading, faultFrom: number | 
       const [up, ahead] = reading ? [READING_OFF_M, -Math.sqrt(reading.readDistanceM * reading.readDistanceM - READING_OFF_M * READING_OFF_M)] : [0, 0];
       const read: DrawList = reading
         ? [
-            { is: 'words', id: 'small.read.dark', unit, text: READING_TEXT, at: [0, reading.eyeHeightM + up, ahead], letterHeightM: reading.letterHeightM },
-            { is: 'words', id: 'small.read.bright', unit, text: READING_TEXT, at: [0, reading.eyeHeightM - up, ahead], letterHeightM: reading.letterHeightM },
+            { is: 'words', id: 'small.read.dark', unit, text: READING_TEXT, at: [0, reading.eyeHeightM + up, ahead], letterHeightM: reading.letterHeightM, ...(reading.ask === READING_ASK.fade ? { shownTicks: tick } : {}) },
+            { is: 'words', id: 'small.read.bright', unit, text: READING_TEXT, at: [0, reading.eyeHeightM - up, ahead], letterHeightM: reading.letterHeightM, ...(reading.ask === READING_ASK.fade ? { goesInTicks: Math.max(0, READING_GONE_AT - tick) } : {}) },
           ]
         : [];
+      if (reading && reading.ask === READING_ASK.beside) {
+        // Each stands on the line from the eyes to a place of the lower line, so that it covers that place in the picture; its size is the same share of its distance.
+        const before = (x: number, beforeM: number, part: string): DrawThing => {
+          const to = [x, -up, ahead];
+          const far = Math.hypot(to[0], to[1], to[2]);
+          const share = (far - beforeM) / far;
+          return { is: 'standin', part, unit, standIn: true, shape: { kind: 'box', size: [READING_BESIDE.wideM * share, READING_BESIDE.highM * share, 0.02] }, pose: { p: [to[0] * share, reading.eyeHeightM + to[1] * share, to[2] * share], q: NO_TURN } };
+        };
+        list.push(before(READING_BESIDE.postX, READING_POST_BEFORE_M, 'small.read.post'), before(READING_BESIDE.wallX, READING_WALL_BEFORE_M, 'small.read.wall'));
+      }
       // The fault a test asks for: the last thing of the list, the box, once more.
       if (faultFrom !== null && tick >= faultFrom) list.push(list[list.length - 1]);
       return part.taken ? [...list, ...read] : [...list, ...read, { is: 'words', id: 'small.take', unit, text: 'Take the box.', at: [0.8, 1.1, -3], letterHeightM: 0.06, why: 'the box was never picked up' }];
@@ -106,8 +134,10 @@ export const WAITS_WORD = 'waits';
  * A rig that moves by itself, as the tests have one: a box on the floor that turns with the tick, handed in by a
  * drawing of its own, as a creature's folder hands in its rig. It has no part in the state: the tick alone moves it.
  */
-export function smallRig(unit: string, carried: string | null = null, waits = false, stands = false): FolderDrawing<Standing | undefined> {
+export function smallRig(unit: string, carried: string | null = null, waits = false, stands = false, holds = false): FolderDrawing<Standing | undefined> {
   return {
+    // With `holds` the rig knows the contract's `heldUp`: its part held up is a place of the tests' own, its box then 2 m in front of that place and its light over it.
+    ...(holds ? { heldUp: () => HELD_AT } : {}),
     // With `stands` the rig knows the contract's `stand`: its part on a walker who stands at a place is that place, and its box is then 2 m in front of him, its light over him.
     ...(stands ? { stand: (_part: Standing | undefined, _world: World, standing: Standing) => standing } : {}),
     // With `waits` the rig says its one part is not on the walker: it waits in the world, as a tool on its post does.
@@ -132,6 +162,15 @@ export const CARRIED_AT: Vec3 = [-0.7, 1.3, -2.5];
 export const carriedOn = (standing: Standing): Vec3 => [standing.x, 1 + Math.abs(standing.yawDeg) / 360, standing.z];
 /** The word of the address by which the small rig knows the contract's `stand`, as the hands' folder does. */
 export const STANDS_WORD = 'stands';
+/** The word of the address by which the small rig knows the contract's `heldUp`, as the hands' folder does: its part held up into the walker's own view. */
+export const HOLDS_WORD = 'holds';
+/** The small rig's part held up: the tests' own numbers, away from where the state and a place have it. */
+export const HELD_AT: Standing = { x: 0.5, z: 0.25, yawDeg: 20 };
+/**
+ * The word of the address by which a test names the view that is the small rig's own, as the build names the unit
+ * of each view beside no picture, and tells the seam that the rig's folder is that unit's: `<view>`.
+ */
+export const OWN_VIEW = 'ownView';
 /** Where the rig's box is on a walker who stands at a place: 2 m in front of him, at the height it has at its own place. */
 export const rigBefore = (standing: Standing): Vec3 => [standing.x - 2 * Math.sin((standing.yawDeg * Math.PI) / 180), SMALL_RIG.at[1], standing.z - 2 * Math.cos((standing.yawDeg * Math.PI) / 180)];
 /** Where the rig's light is by the part of such a walker: over him, a metre higher than `carriedOn` has it, so that the place tells which way it was asked. */

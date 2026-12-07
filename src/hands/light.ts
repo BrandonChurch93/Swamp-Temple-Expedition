@@ -12,7 +12,7 @@
 //     state has no place for the lantern (out of reach, or used up) there is no light: null.
 //   - on a walker who stands at a place in plan (lightOn): the lantern in the hand the config gives it
 //     (hands.items.<the light>.hand), that hand at rest as the walk rests it (src/capture/hand-rest.ts,
-//     handAtRest), the head at walk.eyeHeightM over the floor there, looking level along `yawDeg`.
+//     handAtRest), the head at walk.eyeHeightM over the floor there, looking straight ahead along `yawDeg`.
 // Pure, both: the same arguments give the same place, and nothing of the state is changed. How bright the light
 // is, its colour and its reach are the look's.
 import type { Pose, Vec3, World } from '../walk/contract.ts';

@@ -1,0 +1,416 @@
+{
+ "unit": "logrun",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "vertexColour": "as the hall of roots' script writes it (pipeline/blender/roots/build.py)",
+ "note": "The files of the unit logrun that the hall of roots' script makes for it (pipeline/blender/logrun/stone.py on the bake branch), laid in this folder under the unit's name: they wear no sheet of models.json beside this table; their surfaces are the look's, by the names of their materials.",
+ "parts": [
+  {
+   "part": "logrun.beam-between-the-piers",
+   "file": "logrun-beam-between-the-piers.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 228,
+   "bytes": 13528
+  },
+  {
+   "part": "logrun.bracket-fungi-on-left-wall",
+   "file": "logrun-bracket-fungi-on-left-wall.glb",
+   "materials": [
+    "bracket-fungus"
+   ],
+   "triangles": 2380,
+   "bytes": 101600
+  },
+  {
+   "part": "logrun.bracket-fungi-on-right-wall",
+   "file": "logrun-bracket-fungi-on-right-wall.glb",
+   "materials": [
+    "bracket-fungus"
+   ],
+   "triangles": 1680,
+   "bytes": 72200
+  },
+  {
+   "part": "logrun.broken-wood-on-floor-slabs",
+   "file": "logrun-broken-wood-on-floor-slabs.glb",
+   "materials": [
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 202,
+   "bytes": 25492
+  },
+  {
+   "part": "logrun.fallen-branch-on-the-floor-at-the-left",
+   "file": "logrun-fallen-branch-on-the-floor-at-the-left.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 453,
+   "bytes": 23864
+  },
+  {
+   "part": "logrun.floor-slabs",
+   "file": "logrun-floor-slabs.glb",
+   "materials": [
+    "leaf-litter",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 15206,
+   "bytes": 1007388
+  },
+  {
+   "part": "logrun.left-wall",
+   "file": "logrun-left-wall.glb",
+   "materials": [
+    "log-run-wall-stone"
+   ],
+   "triangles": 35226,
+   "bytes": 1470196
+  },
+  {
+   "part": "logrun.low-bracket-fungi-on-left-wall",
+   "file": "logrun-low-bracket-fungi-on-left-wall.glb",
+   "materials": [
+    "bracket-fungus"
+   ],
+   "triangles": 1540,
+   "bytes": 66320
+  },
+  {
+   "part": "logrun.low-bracket-fungi-on-right-wall",
+   "file": "logrun-low-bracket-fungi-on-right-wall.glb",
+   "materials": [
+    "bracket-fungus"
+   ],
+   "triangles": 1120,
+   "bytes": 48676
+  },
+  {
+   "part": "logrun.right-wall",
+   "file": "logrun-right-wall.glb",
+   "materials": [
+    "log-run-wall-stone"
+   ],
+   "triangles": 35609,
+   "bytes": 1499268
+  },
+  {
+   "part": "logrun.roof-slabs-far",
+   "file": "logrun-roof-slabs-far.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1364,
+   "bytes": 65080
+  },
+  {
+   "part": "logrun.roof-slabs-near",
+   "file": "logrun-roof-slabs-near.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 3120,
+   "bytes": 145072
+  },
+  {
+   "part": "logrun.rootlets-under-roof-slabs-far",
+   "file": "logrun-rootlets-under-roof-slabs-far.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 342,
+   "bytes": 23304
+  },
+  {
+   "part": "logrun.rootlets-under-roof-slabs-near",
+   "file": "logrun-rootlets-under-roof-slabs-near.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 726,
+   "bytes": 47164
+  },
+  {
+   "part": "logrun.roots-climbing-left-wall",
+   "file": "logrun-roots-climbing-left-wall.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 1190,
+   "bytes": 55548
+  },
+  {
+   "part": "logrun.roots-through-hole-in-the-roof",
+   "file": "logrun-roots-through-hole-in-the-roof.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 1302,
+   "bytes": 72976
+  },
+  {
+   "part": "logrun.wall-pier-left",
+   "file": "logrun-wall-pier-left.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 462,
+   "bytes": 27028
+  },
+  {
+   "part": "logrun.wall-pier-right",
+   "file": "logrun-wall-pier-right.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 408,
+   "bytes": 23572
+  },
+  {
+   "part": "logrun.spiked-log-1",
+   "piece": "log",
+   "file": "logrun-spiked-log-1.log.glb",
+   "materials": [
+    "broken-plank-wood",
+    "cracked-grey-root-bark",
+    "lantern-tin",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 6008,
+   "bytes": 429496
+  },
+  {
+   "part": "logrun.spiked-log-1",
+   "piece": "ropes",
+   "file": "logrun-spiked-log-1.ropes.glb",
+   "materials": [
+    "cracked-grey-root-bark"
+   ],
+   "triangles": 7128,
+   "bytes": 510100,
+   "pivot": [
+    0.0,
+    3.2,
+    -2.4
+   ]
+  },
+  {
+   "part": "logrun.spiked-log-2",
+   "piece": "log",
+   "file": "logrun-spiked-log-2.log.glb",
+   "materials": [
+    "broken-plank-wood",
+    "cracked-grey-root-bark",
+    "lantern-tin",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 6008,
+   "bytes": 429496
+  },
+  {
+   "part": "logrun.spiked-log-2",
+   "piece": "ropes",
+   "file": "logrun-spiked-log-2.ropes.glb",
+   "materials": [
+    "cracked-grey-root-bark"
+   ],
+   "triangles": 7704,
+   "bytes": 551188,
+   "pivot": [
+    0.0,
+    3.2,
+    -4.4
+   ]
+  },
+  {
+   "part": "logrun.spiked-log-3",
+   "piece": "log",
+   "file": "logrun-spiked-log-3.log.glb",
+   "materials": [
+    "broken-plank-wood",
+    "cracked-grey-root-bark",
+    "lantern-tin",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 6008,
+   "bytes": 429492
+  },
+  {
+   "part": "logrun.spiked-log-3",
+   "piece": "ropes",
+   "file": "logrun-spiked-log-3.ropes.glb",
+   "materials": [
+    "cracked-grey-root-bark"
+   ],
+   "triangles": 6624,
+   "bytes": 474144,
+   "pivot": [
+    0.0,
+    3.2,
+    -6.4
+   ]
+  }
+ ],
+ "maps": {},
+ "dressing": [
+  {
+   "part": "logrun.roots-through-hole-in-the-roof",
+   "name": "Roots through: Hole in the roof",
+   "at": "Hole in the roof",
+   "min": [
+    -1.1947,
+    2.1539,
+    -9.6668
+   ],
+   "max": [
+    1.2404,
+    3.9836,
+    -7.7878
+   ]
+  },
+  {
+   "part": "logrun.bracket-fungi-on-left-wall",
+   "name": "Bracket fungi on: Left wall",
+   "at": "Left wall",
+   "min": [
+    -1.35,
+    2.2442,
+    -11.3523
+   ],
+   "max": [
+    -1.0297,
+    3.0099,
+    -2.7555
+   ]
+  },
+  {
+   "part": "logrun.bracket-fungi-on-right-wall",
+   "name": "Bracket fungi on: Right wall",
+   "at": "Right wall",
+   "min": [
+    0.9758,
+    2.2773,
+    -11.7124
+   ],
+   "max": [
+    1.35,
+    2.9966,
+    -2.168
+   ]
+  },
+  {
+   "part": "logrun.low-bracket-fungi-on-left-wall",
+   "name": "Low bracket fungi on: Left wall",
+   "at": "Left wall",
+   "min": [
+    -1.35,
+    0.6768,
+    -11.7683
+   ],
+   "max": [
+    -1.1463,
+    1.2321,
+    -5.2795
+   ]
+  },
+  {
+   "part": "logrun.low-bracket-fungi-on-right-wall",
+   "name": "Low bracket fungi on: Right wall",
+   "at": "Right wall",
+   "min": [
+    1.1387,
+    1.1554,
+    -9.8853
+   ],
+   "max": [
+    1.35,
+    1.5925,
+    -3.2824
+   ]
+  },
+  {
+   "part": "logrun.rootlets-under-roof-slabs-near",
+   "name": "Rootlets under: Roof slabs, near",
+   "at": "Roof slabs, near",
+   "min": [
+    -1.1961,
+    2.2292,
+    -7.0801
+   ],
+   "max": [
+    1.228,
+    3.2801,
+    -1.1044
+   ]
+  },
+  {
+   "part": "logrun.rootlets-under-roof-slabs-far",
+   "name": "Rootlets under: Roof slabs, far",
+   "at": "Roof slabs, far",
+   "min": [
+    -1.1419,
+    2.2014,
+    -12.3364
+   ],
+   "max": [
+    1.2088,
+    3.2801,
+    -10.2341
+   ]
+  },
+  {
+   "part": "logrun.roots-climbing-left-wall",
+   "name": "Roots climbing: Left wall",
+   "at": "Left wall",
+   "min": [
+    -1.2655,
+    -0.0736,
+    -3.709
+   ],
+   "max": [
+    -1.2011,
+    2.6337,
+    -3.2564
+   ]
+  },
+  {
+   "part": "logrun.fallen-branch-on-the-floor-at-the-left",
+   "name": "Fallen branch on the floor at the left",
+   "at": "Floor slabs",
+   "min": [
+    -1.245,
+    -0.012,
+    -5.3491
+   ],
+   "max": [
+    -0.8688,
+    0.1021,
+    -3.6484
+   ]
+  },
+  {
+   "part": "logrun.broken-wood-on-floor-slabs",
+   "name": "Broken wood on: Floor slabs",
+   "at": "Floor slabs",
+   "min": [
+    -1.1557,
+    -0.0674,
+    -11.2213
+   ],
+   "max": [
+    1.0397,
+    0.0399,
+    -1.9692
+   ]
+  }
+ ],
+ "dressingNote": "The parts of this table that are dressing and no thing of world/layout.json: no solid, no state, no cut, no stop of the body. Each has its made file among the parts above and its box here, in the layout's frame, in metres (src/scenes/logrun/dressing.ts).",
+ "pieces": {
+  "log": "log",
+  "ropes": "ropes"
+ },
+ "piecesNote": "The spiked logs of the unit and their ropes (pipeline/blender/logrun/logs.py on the bake branch): two files of each log, in the frame of world/layout.json with the log hanging at its rest; pivot: the point on the roof over the log's middle that its ropes turn about."
+}

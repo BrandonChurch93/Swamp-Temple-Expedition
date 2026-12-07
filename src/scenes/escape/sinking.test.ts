@@ -9,7 +9,8 @@ import { makeWorld } from '../../walk/state.ts';
 import { drawingOf, sources, stateIn, statesOnTheWay, walkTo, world } from '../../../tests/scenes/checks.ts';
 import * as gate from '../gate/system.ts';
 import { systems } from '../systems.ts';
-import { areaOf, boundsOf, routeAreas, type Seen, type Sink } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, routeAreas, thingsOf, type Seen, type Sink } from '../logrun/blockout.ts';
+import { bake } from './made.ts';
 import { downAt, goesDown, lowered, sinkAt, sinkingOf, sinkNext, swamp, swampHeight, swampOver } from './sinking.ts';
 import { alongOf, pointAlong, UNIT, wayOut } from './way.ts';
 
@@ -36,6 +37,20 @@ const without = (slot: Seen): Seen => { const { sink: _was, ...rest } = slot; re
 /** The things of a room that stand at a place: its stand-ins and its made files alike. A room whose things are all made files has no stand-in left to ask. */
 const placedOf = (list: DrawList): Extract<DrawList[number], { is: 'standin' | 'model' }>[] => list.flatMap((t) => (t.is === 'standin' || t.is === 'model' ? [t] : []));
 
+/** A broken drawing: everything that stands at a place, stand-in and made file alike, lower by the metres the temple is down. */
+const allDown = (list: DrawList, sink: Sink | undefined): DrawList => list.map((t) => (t.is === 'standin' || t.is === 'model' ? { ...t, pose: { ...t.pose, p: [t.pose.p[0], t.pose.p[1] - (sink?.downM ?? 0), t.pose.p[2]] } } : t));
+
+/** Where a thing of the escape stands: a stand-in at its pose; a made file of the escape, which stands at its thing's place in the layout and is moved by its pose, at that place moved by it. */
+// The dressing (the torrents) is no thing of the layout: its place is the middle of its box in the bake's table.
+const boxes = new Map<string, readonly number[]>([
+  ...thingsOf(sources, UNIT).map((thing): [string, readonly number[]] => [thing.part, thing.solid.centre]),
+  ...bake.dressing.map((d): [string, readonly number[]] => [d.part, d.min.map((v, i) => (v + d.max[i]) / 2)]),
+]);
+const placeOf = (t: { is: string; unit: string; part: string; pose: { p: readonly number[] } }): number[] => {
+  const at = t.is === 'model' && t.unit === UNIT ? boxes.get(t.part) : undefined;
+  return at ? [at[0] + t.pose.p[0], at[1] + t.pose.p[1], at[2] + t.pose.p[2]] : [...t.pose.p];
+};
+
 /** What is wrong with how a state's folders draw the temple down: each stand-in and each made file of a room lower by the metres, nothing else moved. */
 function drawnFaults(state: WorldState, of: World, draw: Draw = own): string[] {
   const faults: string[] = [];
@@ -48,7 +63,7 @@ function drawnFaults(state: WorldState, of: World, draw: Draw = own): string[] {
     if (stood.length === 0 || stood.length !== now.length) { faults.push(`${unit}: ${now.length} things drawn, ${stood.length} with the temple standing`); continue; }
     let lower = 0;
     stood.forEach((s, i) => {
-      const want = unit === UNIT && !where(s.pose.p) ? 0 : sink?.downM ?? 0;
+      const want = unit === UNIT && !where(placeOf(s)) ? 0 : sink?.downM ?? 0;
       if (want > 0) lower += 1;
       const [dx, dy, dz] = [now[i].pose.p[0] - s.pose.p[0], s.pose.p[1] - now[i].pose.p[1], now[i].pose.p[2] - s.pose.p[2]];
       if (now[i].part !== s.part || dx !== 0 || dz !== 0 || Math.abs(dy - want) > 1e-9) faults.push(`${unit}: ${s.part} is drawn ${dy} m lower, not ${want} m`);
@@ -167,7 +182,7 @@ describe('the temple going down outside the round door', () => {
     const down = { ...state, slots: Object.fromEntries(Object.entries(state.slots).map(([unit, slot]) => [unit, MINE.includes(unit) ? { ...(slot as Seen), sink: { fromM: rule.fromM, downM: settled } } : slot])) } as WorldState;
     expect(drawnFaults(down, world)).toEqual([]);
     for (const unit of rule.whole) expect(drawnFaults(down, world, (u, slot, at, of) => own(u, u === unit ? without(slot) : slot, at, of))).not.toEqual([]);
-    expect(drawnFaults(down, world, (u, slot, at, of) => (u === UNIT ? lowered(own(u, without(slot), at, of), slot.sink) : own(u, slot, at, of)))).not.toEqual([]);
+    expect(drawnFaults(down, world, (u, slot, at, of) => (u === UNIT ? allDown(own(u, without(slot), at, of), slot.sink) : own(u, slot, at, of)))).not.toEqual([]);
   });
 });
 

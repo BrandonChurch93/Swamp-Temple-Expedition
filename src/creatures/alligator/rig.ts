@@ -6,6 +6,7 @@
 // The second alligator of the escape is the same rig on a line of its own.
 import type { Quat, Vec3, World } from '../../walk/contract.ts';
 import type { LayoutSolid } from '../../walk/sources.ts';
+import { arrivalOf } from '../../walk/arrival.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
 import type { BeatRow } from '../../walk/types.ts';
 import { add, bodyTurn, distFlat, headingOf, mix3, turned } from '../math.ts';
@@ -65,6 +66,14 @@ export interface AlligatorNumbers {
   /** How far along the way in its nose lies at its rest: its middle at the layout's `centre` of its solid. */
   restM: number;
   /**
+   * The swim in of the arrival (the lead's ruling n2500, Dec 4, 2026; kit/addenda/009, rule 6: "How it comes up is
+   * the builder's"): it comes up behind its rest and swims in along the way in, carried straight back past its
+   * start. `swimInM` is how far short of its rest its nose is at the tick the walk's timetable has it afloat, the
+   * tick of the landing's judged view; `swimInTickM` how far it swims in a tick.
+   */
+  swimInM: number;
+  swimInTickM: number;
+  /**
    * The state of the table in which it leaves its rest (creatures.alligator.build.leaveRest), and where that state
    * stands along the route: from there on it glides to the first corner of the way in and waits there for the pass.
    */
@@ -101,6 +110,22 @@ export interface AlligatorNumbers {
   underAfterPassM: number;
   underDepthM: number;
   eyesDepthM: number;
+  /**
+   * How far higher than its gliding height each of the two of the escape floats at its rest (the lead's ruling n2550,
+   * Dec 4, 2026, point 4): an animal that lies so has a `deepM` under 0, and its back and tail lie flat behind its
+   * neck by that share (./skin.ts).
+   */
+  escapeRestUpM: number;
+  /**
+   * How far lower than it floats each of the two of the escape is drawn, at its rest and as it makes off (the lead's
+   * note n2710, Dec 4, 2026, point 4). The pose's alone (`drawnDeepM`): no state holds it.
+   */
+  escapeDrawnDownM: number;
+  /**
+   * How far higher than its gliding height the one at the landing is drawn while it swims in to its rest and lies
+   * there (the lead's note n2610, Dec 4, 2026, point 3). The pose's alone (`drawnDeepM`): no state holds it.
+   */
+  restUpM: number;
   /** The file of the built body, as a path under the folder the build copies into the site. */
   model: string;
 }
@@ -158,19 +183,22 @@ export function bedUnder(world: World, x: number, z: number, undersideY: number)
 /**
  * How far an animal can slide under before its underside meets the bed: the least room between the two, from its
  * underside as it lies on the water, at every piece's length along every line, the tail's length before the start
- * among them. Without end where no folder has handed in a floor under the lines.
+ * among them; and, before the start of the first of them, the way in, as far back as its tail lies where it comes
+ * up to swim in (`backM`), by the same steps on. Without end where no folder has handed in a floor under the lines.
  */
-function bedRoomM(world: World, lines: readonly WaterLine[], size: Vec3, liftM: number, pieces: number): number {
+function bedRoomM(world: World, lines: readonly WaterLine[], size: Vec3, liftM: number, pieces: number, backM: number): number {
   let room = Infinity;
   const each = size[2] / pieces;
-  for (const line of lines) {
-    for (let alongM = -size[2]; alongM <= line.lengthM; alongM += each) {
-      const on = onLine(line, alongM);
-      const undersideY = on.p[1] + liftM - size[1] / 2;
-      const bed = bedUnder(world, on.p[0], on.p[2], undersideY);
-      if (bed !== null) room = Math.min(room, undersideY - bed);
-    }
-  }
+  const at = (line: WaterLine, alongM: number): void => {
+    const on = onLine(line, alongM);
+    const undersideY = on.p[1] + liftM - size[1] / 2;
+    const bed = bedUnder(world, on.p[0], on.p[2], undersideY);
+    if (bed !== null) room = Math.min(room, undersideY - bed);
+  };
+  lines.forEach((line, i) => {
+    for (let alongM = -size[2]; alongM <= line.lengthM; alongM += each) at(line, alongM);
+    if (i === 0) for (let alongM = -size[2] - each; alongM > -size[2] - backM - each; alongM -= each) at(line, alongM);
+  });
   return room;
 }
 
@@ -229,7 +257,10 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
   if (leaveRestAt < 0) fail(`creatures.alligator.build.leaveRest names \`${leaveRest}\`, which is no state of the table.`);
   if (!(leaveRestAt > routeIndex(world, states.wake)) || leaveRestAt > routeIndex(world, states.pass)) fail(`creatures.alligator.build.leaveRest names \`${leaveRest}\`: it leaves its rest after the state of its wake (\`${states.wake}\`) and no later than the state of the pass (\`${states.pass}\`).`);
   // It slides under by the config's depth, and no deeper than the bed under its lines lets it: its underside never goes into the bed.
-  const underDepthM = Math.min(n('underDepthM'), bedRoomM(world, lines, size, liftM, widths01.length));
+  const swimInM = n('swimInM');
+  const swimInTickM = n('swimInMps') * world.tickSeconds;
+  const arrival = arrivalOf(world);
+  const underDepthM = Math.min(n('underDepthM'), bedRoomM(world, lines, size, liftM, widths01.length, Math.max(0, swimInM + (arrival.afloatTick - arrival.upFromTick) * swimInTickM - restM)));
   if (!(underDepthM > n('eyesDepthM'))) fail('the bed under its lines leaves it no room to slide under: less than creatures.alligator.build.eyesDepthM.');
   const out: AlligatorNumbers = {
     unit: creature.unit,
@@ -242,6 +273,8 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     boatUnit: (world.table.areas.find((a) => a.area === beats.scatter.area) ?? fail(`the table has no area \`${beats.scatter.area}\`, where the beat of the escape has the two.`)).unit,
     crossLine: CROSS_LINE,
     restM,
+    swimInM,
+    swimInTickM,
     leaveRest,
     leaveRestAt,
     passAtM,
@@ -263,7 +296,16 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     underAfterPassM: n('underAfterPassM'),
     underDepthM,
     eyesDepthM: n('eyesDepthM'),
+    escapeRestUpM: n('escapeRestUpM'),
+    escapeDrawnDownM: n('escapeDrawnDownM'),
+    restUpM: n('restUpM'),
   };
+  if (!(out.escapeRestUpM >= 0)) fail('creatures.alligator.build.escapeRestUpM is under 0: the two of the escape float no lower at their rests than the one at the landing.');
+  if (!(out.escapeDrawnDownM >= 0 && out.escapeDrawnDownM <= out.escapeRestUpM)) fail('creatures.alligator.build.escapeDrawnDownM is under 0 or over escapeRestUpM: the two of the escape are drawn no higher than they float and no lower than they glide.');
+  if (!(out.restUpM >= 0)) fail('creatures.alligator.build.restUpM is under 0: the one at the landing is drawn no lower at its rest than it glides.');
+  if (out.restM + restFadeM(out) > out.toM.wake) fail('creatures.alligator.build.restUpM is not lost by the first corner of its line: the pass would begin with it drawn higher than it glides.');
+  if (!(out.swimInM >= 0)) fail('creatures.alligator.build.swimInM is under 0: it swims in from behind its rest.');
+  if (!(out.swimInTickM > 0)) fail('creatures.alligator.build.swimInMps is not over 0: it would never come to its rest.');
   if (!(out.giveWayM > 0)) fail('creatures.alligator.build.giveWayM is not over 0.');
   if (!(out.giveTickM >= out.sinkTickM)) fail('creatures.alligator.build.giveWaySinkMps is under creatures.alligator.build.sinkMps: it would give way more slowly than it slides under.');
   if (!(out.stayTicks >= 0)) fail('creatures.alligator.build.giveWayStaySeconds is under 0.');
@@ -278,6 +320,34 @@ export interface PiecePose { p: Vec3; q: Quat; size: Vec3 }
 /** True where an animal shows at all: it has not slid wholly under. */
 export function shows(animal: Animal, n: AlligatorNumbers): boolean {
   return animal.deepM < n.underDepthM;
+}
+
+/** How far past its rest the one at the landing has lost what it is drawn higher there: the way it glides while it could sink that far at its own speed. */
+export function restFadeM(n: Pick<AlligatorNumbers, 'restUpM' | 'glideTickM' | 'sinkTickM'>): number {
+  return n.restUpM > 0 ? (n.restUpM / n.sinkTickM) * n.glideTickM : 0;
+}
+
+/**
+ * How deep an animal's built body is drawn (./skin.ts): as deep as its state has it, and the one of the landing
+ * higher by creatures.alligator.build.restUpM while it swims in to its rest and lies there (the lead's note n2610,
+ * Dec 4, 2026, point 3). The number is the pose's alone: the state keeps its depth. It has the whole of the number
+ * afloat, at its rest or short of it; less by the share it lies under, and none wholly under; past its rest less by
+ * what it could have sunk at its own speed on the way it has glided (`restFadeM`), and from there on it is drawn
+ * exactly as its state has it. Each of the two of the escape is drawn lower than it floats by
+ * creatures.alligator.build.escapeDrawnDownM (the lead's note n2710, Dec 4, 2026, point 4), the pose's alone as
+ * well: the whole of the number at its full float (creatures.alligator.build.escapeRestUpM), less by the share of
+ * that float it has lost, and none from its gliding height down. No clock is read.
+ */
+export function drawnDeepM(animal: Animal, n: AlligatorNumbers): number {
+  if (animal.line !== 0) {
+    if (!(n.escapeDrawnDownM > 0) || !(n.escapeRestUpM > 0) || !(animal.deepM < 0)) return animal.deepM;
+    return animal.deepM + n.escapeDrawnDownM * Math.min(1, -animal.deepM / n.escapeRestUpM);
+  }
+  if (!(n.restUpM > 0)) return animal.deepM;
+  const pastM = Math.max(0, animal.alongM - n.restM);
+  const upM = n.restUpM - (pastM / n.glideTickM) * n.sinkTickM;
+  if (!(upM > 0)) return animal.deepM;
+  return animal.deepM - upM * Math.min(1, Math.max(0, 1 - animal.deepM / n.underDepthM));
 }
 
 /**
@@ -325,6 +395,20 @@ export function wakeOf(animal: Animal, n: AlligatorNumbers): WakeMark | null {
   if (animal.wentM === undefined || !(animal.wentM > 0) || !shows(animal, n)) return null;
   const on = onLine(n.lines[animal.line], animal.alongM);
   return { p: on.p, yawDeg: on.yawDeg, speedMps: animal.wentM / n.tickSeconds, strong01: Math.min(1, Math.max(0, 1 - animal.deepM / n.underDepthM)) };
+}
+
+/**
+ * The mark of an animal at its rest at the landing (the lead's ruling n2483, Dec 4, 2026): there while it is at its
+ * rest on the way in, the first of the lines, drawn, and lay still in the tick, so while it lies there, from the
+ * tick after its swim in ends. It has the fields of a wake's mark: `p` is where its middle lies on the water, `yawDeg` the way its
+ * body heads, `speedMps` 0, since it does not go on, and `strong01` as a wake has it. None for an animal anywhere
+ * else, for one that went on along its line in the tick (`wakeOf` has that one) and for one wholly under. No clock
+ * is read.
+ */
+export function restMarkOf(animal: Animal, n: AlligatorNumbers): WakeMark | null {
+  if (animal.line !== 0 || animal.alongM !== n.restM || (animal.wentM !== undefined && animal.wentM > 0) || !shows(animal, n)) return null;
+  const on = onLine(n.lines[0], n.restM - n.size[2] / 2);
+  return { p: on.p, yawDeg: on.yawDeg, speedMps: 0, strong01: Math.min(1, Math.max(0, 1 - animal.deepM / n.underDepthM)) };
 }
 
 /** Where an animal's nose is. */

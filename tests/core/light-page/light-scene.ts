@@ -47,6 +47,12 @@ export class LightScene implements DrawableScene {
   private readonly numbers: LightSceneNumbers;
   private readonly scene = new THREE.Scene();
   private readonly boxes: THREE.Mesh[] = [];
+  /**
+   * A post that swings from side to side before the boxes, by itself and fast: from one frame of the display to
+   * the next it stands more than its own width aside. A test of what a page gathers has in it a thing that moves
+   * by itself in the world (tests/core/page.test.mjs).
+   */
+  private readonly post: THREE.Mesh;
 
   constructor(seed: number, numbers: LightSceneNumbers) {
     this.seed = seed;
@@ -64,6 +70,8 @@ export class LightScene implements DrawableScene {
       this.boxes.push(box);
       this.scene.add(box);
     });
+    this.post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.4, 0.12), new THREE.MeshBasicMaterial({ map: speckle(seed + 2 + tints.length, 64, [0.95, 0.35, 0.8]) }));
+    this.scene.add(this.post);
   }
 
   /** A pure function of the time and the seed. */
@@ -74,6 +82,7 @@ export class LightScene implements DrawableScene {
     this.boxes.forEach((box, i) => {
       box.rotation.y = seconds * 0.5 + i;
     });
+    this.post.position.set(1.6 * Math.sin(seconds * 3), 1.2, -3.5);
   }
 
   beginFrame(frame: FrameRenderer, _seconds: number, _tierSamples: number): void {

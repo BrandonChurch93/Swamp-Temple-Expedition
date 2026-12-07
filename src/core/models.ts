@@ -9,14 +9,18 @@
 // file is not read. Its `piece` is a label of the scene's own and names nothing in the file.
 //
 // A first version. It draws a model with the material its file gives it (colour, normal and the other maps
-// of glTF) under the lights of the kinds `far` and `dome`. Not built here: KTX2 maps, meshopt, skeletons and
-// actions, a material of the look's own, and the flat view's curve in a session.
+// of glTF) under the lights of the kinds `far` and `dome`. A file may hold quantized attributes
+// (KHR_mesh_quantization) and a compressed buffer (EXT_meshopt_compression): the loader is given the decoder
+// that comes with three itself (`modelLoader`, below; the lead's note n3030, point 1), so a heavy model can
+// keep its corners and still come under the host's cap. Not built here: KTX2 maps, a Draco buffer, skeletons
+// and actions, a material of the look's own, and the flat view's curve in a session.
 //
 // A thing may name a file for a tier beside its `file` (./draw.ts, `files`): the drawer is told the page's tier
 // by its name each time it lays a list, and loads and draws that tier's file (the lead's ruling of 4:21 PM MT,
 // Dec 3, 2026). The list is the same at every tier; the scene that hands it in is not told the tier.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clone as cloneWithSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
 import { rank, unrank } from './draw-order.ts';
@@ -25,6 +29,17 @@ import { PUBLIC_DIR } from './public-dir.ts';
 export { PUBLIC_DIR };
 /** The ending of a model's file: binary glTF (kit/06-ASSETS.md, Sizes and formats). */
 export const MODEL_ENDING = '.glb';
+
+/**
+ * The loader every model is read with. It decodes a compressed buffer (EXT_meshopt_compression) with the
+ * decoder that three carries (three/examples/jsm/libs/meshopt_decoder.module.js): part of the page's script,
+ * no file fetched beside it. A file without such a buffer is read as before; the decoder is not started for it.
+ */
+export function modelLoader(): GLTFLoader {
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  return loader;
+}
 
 /**
  * The least distance of a light from one place (./draw.ts, GroupLight, `leastM`; the lead's note n2160, Dec 4,
@@ -164,22 +179,35 @@ export class ModelsDrawer {
   /** The rank of each material that a placed shape wears, made again each time a list is laid. */
   private readonly worn = new Map<THREE.Material, number>();
   private lightsKey = '';
-  private readonly loader = new GLTFLoader();
+  private readonly loader = modelLoader();
   private readonly read: ModelReader;
   private readonly base: string;
   /** The name of the page's tier, asked each time a list is laid; null where the page has none to tell. */
   private readonly tierOf: (() => string) | null;
+  /** How far a unit lies from a place, where the files are asked for a unit at a time, the nearest first (the constructor's words); else null. */
+  private readonly distanceOf: ((unit: string, from: Vec3) => number | null) | null;
+  /** The place the list was last laid for: the walker's eyes. Null until a list is laid with one. */
+  private near: Vec3 | null = null;
 
   /**
    * `base` is the address the site's files are taken from (the page's own folder); `read` fetches a file's
    * bytes from an address under it. Both are handed in: the drawer names no place of its own. `tierOf` gives
    * the name of the page's tier at the time it is asked: a thing that names a file for that tier is drawn from it.
+   * `distanceOf` is for a visitor's page (kit/02-SUBJECT.md, Performance and audio in the app, Progressive
+   * loading; kit/03-METHOD.md: "Each area loads as the walker nears it"): the files are asked for a unit at a
+   * time, the unit nearest the walker's eyes first and the next one once nothing asked for is still on its way,
+   * so that what stands round the walker is there first on a slow line. It gives how far a unit lies from a
+   * place, in metres, or null for a unit it knows no place of: such a unit is as far as the nearest of its
+   * things, by their poses. Left out, every file of a list is asked for as the list is laid, which serves a
+   * helper that waits for them all. What is drawn once every file is there is the same either way: the order of
+   * the draw is the list's own (`order`, below).
    */
-  constructor(base: string, read: ModelReader, dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null = null, tierOf: (() => string) | null = null) {
+  constructor(base: string, read: ModelReader, dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null = null, tierOf: (() => string) | null = null, distanceOf: ((unit: string, from: Vec3) => number | null) | null = null) {
     this.base = base;
     this.read = read;
     this.dressOf = dressOf;
     this.tierOf = tierOf;
+    this.distanceOf = distanceOf;
     this.group.add(this.lights);
   }
 
@@ -250,9 +278,15 @@ export class ModelsDrawer {
     this.placed.delete(key);
   }
 
-  /** Lays the models of a list where the list has them. A model whose file is not loaded yet is asked for and drawn once it is. */
-  show(models: readonly BuiltModel[], lights: Lights | undefined): void {
+  /**
+   * Lays the models of a list where the list has them. A model whose file is not loaded yet is asked for and
+   * drawn once it is. `near` is the place the list is seen from, the walker's eyes: where the drawer asks for
+   * the nearest unit first (the constructor's words) it is the place that "nearest" is measured from.
+   */
+  show(models: readonly BuiltModel[], lights: Lights | undefined, near: Vec3 | null = null): void {
     this.models = models;
+    this.near = near;
+    const inWaves = this.distanceOf !== null && near !== null;
     this.without.clear();
     const seen = new Set<string>();
     for (const thing of models) {
@@ -260,13 +294,14 @@ export class ModelsDrawer {
       seen.add(key);
       // The file of the page's tier: where the tier has changed since the thing was placed, it is placed again from the new one.
       const drawn = this.fileOf(thing);
-      const file = this.load(drawn);
+      // Asked for here, or, a unit at a time, after the list is laid (`askNearest`): until then it is not there.
+      const file = inWaves ? this.files.get(drawn) : this.load(drawn);
       let placed = this.placed.get(key);
       if (placed && (placed.file !== drawn || placed.thing.node !== thing.node)) {
         this.drop(key);
         placed = undefined;
       }
-      if (!placed && file.state === 'loaded') {
+      if (!placed && file !== undefined && file.state === 'loaded') {
         // The shapes and the maps are the file's own, shared by every thing that names it; each thing has its own place.
         const root = shapesOf(file.scene!, thing.node);
         if (root === null) {
@@ -311,6 +346,44 @@ export class ModelsDrawer {
     for (const key of [...this.placed.keys()]) if (!seen.has(key)) this.drop(key);
     this.order(models);
     this.light(lights);
+    if (inWaves) this.askNearest();
+  }
+
+  /** True where a file that was asked for is still on its way. */
+  private get onItsWay(): boolean {
+    for (const entry of this.files.values()) if (entry.state === 'loading') return true;
+    return false;
+  }
+
+  /**
+   * Asks for the files of one unit: of the units of the shown list that name a file not asked for yet, the one
+   * nearest the place the list is seen from (`distanceOf`; two as near: the one the list names first). It asks
+   * for nothing while a file is still on its way, and is called again as each file it asked for comes; so the
+   * units come one after the other, in the order of their distance at the time each is asked for. Gives false
+   * where it asked for nothing.
+   */
+  private askNearest(): boolean {
+    const near = this.near;
+    if (near === null || this.distanceOf === null || this.onItsWay) return false;
+    const told = new Map<string, number | null>();
+    let unit: string | null = null;
+    let least = Infinity;
+    for (const thing of this.models) {
+      if (this.files.has(this.fileOf(thing))) continue;
+      if (!told.has(thing.unit)) told.set(thing.unit, this.distanceOf(thing.unit, near));
+      const [x, y, z] = thing.pose.p;
+      const d = told.get(thing.unit) ?? Math.hypot(x - near[0], y - near[1], z - near[2]);
+      if (unit === null || d < least) {
+        unit = thing.unit;
+        least = d;
+      }
+    }
+    if (unit === null) return false;
+    for (const thing of this.models) {
+      if (thing.unit !== unit || this.files.has(this.fileOf(thing))) continue;
+      void this.load(this.fileOf(thing)).done.then(() => void this.askNearest());
+    }
+    return true;
   }
 
   /**
@@ -378,12 +451,32 @@ export class ModelsDrawer {
 
   /** Resolves once every file the shown list names is loaded or has failed, and the list is laid again with them. */
   async settled(): Promise<void> {
-    await Promise.all(this.models.map((thing) => this.load(this.fileOf(thing)).done));
+    if (this.distanceOf === null || this.near === null) {
+      await Promise.all(this.models.map((thing) => this.load(this.fileOf(thing)).done));
+      return;
+    }
+    // A unit at a time, the nearest first: the wait is for the files on their way, then the next unit is asked for.
+    for (;;) {
+      this.askNearest();
+      const coming = this.models.map((thing) => this.files.get(this.fileOf(thing))).filter((entry) => entry !== undefined && entry.state === 'loading');
+      if (coming.length === 0) {
+        if (this.models.every((thing) => this.files.has(this.fileOf(thing)))) return;
+        // Files of another list are on their way and hold the next unit back: wait for those.
+        await Promise.all([...this.files.values()].map((entry) => entry.done));
+        continue;
+      }
+      await Promise.all(coming.map((entry) => entry!.done));
+    }
+  }
+
+  /** The state of a file of the shown list: one not asked for yet is on its way as much as one that is being read. */
+  private stateOf(file: string): Loaded['state'] {
+    return this.files.get(file)?.state ?? 'loading';
   }
 
   /** True where a file of the shown list is still on its way. */
   get loading(): boolean {
-    return this.models.some((thing) => this.load(this.fileOf(thing)).state === 'loading');
+    return this.models.some((thing) => this.stateOf(this.fileOf(thing)) === 'loading');
   }
 
   /**
@@ -411,9 +504,9 @@ export class ModelsDrawer {
     return {
       named: this.models.length,
       drawn: this.models.filter((thing) => this.placed.has(keyOf(thing))).length,
-      loading: files.filter((file) => this.load(file).state === 'loading').length,
+      loading: files.filter((file) => this.stateOf(file) === 'loading').length,
       failed: [
-        ...files.filter((file) => this.load(file).state === 'failed').map((file) => ({ file, why: this.load(file).why ?? '' })),
+        ...files.filter((file) => this.stateOf(file) === 'failed').map((file) => ({ file, why: this.files.get(file)?.why ?? '' })),
         ...[...this.without.values()].map(({ file, node, why }) => ({ file, ...(node === undefined ? {} : { node }), why })),
       ],
       lightGroups: this.lights.children.filter((child) => (child as THREE.Light).isLight).map((child) => child.name),

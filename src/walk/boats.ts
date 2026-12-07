@@ -46,8 +46,11 @@ export function waysOff(ahead: Plan): { name: string; way: Plan }[] {
   ];
 }
 
+/** The name of a list: its group, its kind and what it does. */
+const nameOf = (group: FreeList['group'], kind: FreeList['kind'], what: string): string => `${group}/${kind}/${what}`;
+
 function listOf(d: Driven, group: FreeList['group'], kind: FreeList['kind'], what: string, seed: number, preset: string, leavesAtTick?: number): FreeList {
-  return { name: `${group}/${kind}/${what}`, group, kind, gait: 'walk', seed, preset, ...(leavesAtTick === undefined ? {} : { leavesAtTick }), inputs: d.inputs, firstDownTick: d.firstDownTick, firstWetTick: d.firstWetTick, setBackTick: d.setBackTick };
+  return { name: nameOf(group, kind, what), group, kind, gait: 'walk', seed, preset, ...(leavesAtTick === undefined ? {} : { leavesAtTick }), inputs: d.inputs, firstDownTick: d.firstDownTick, firstWetTick: d.firstWetTick, setBackTick: d.setBackTick };
 }
 
 /** How far a walker comes in the ticks he presses, at any gait: a place that far off is one he presses toward for the whole of them. */
@@ -178,9 +181,17 @@ function left(world: World, ride: Ride, from: WorldState): WorldState {
   return from;
 }
 
+/**
+ * What a caller of `rideLists` and `flightLists` may hand in, to be handed every state of every list as the list
+ * is made: the list's name, and the states `playFree` hands of that list in the same world from the same state,
+ * in their order (the state it leaves the performer's list at, then the state after each tick). A caller who
+ * measures at every tick of the lists as built measures here, and need not play them again.
+ */
+export type EachMade = (name: string, state: WorldState) => void;
+
 /** A walker who leaves the performer's list on the land and has walked onto the boat: at the tick the table took the boarding. */
-function boarded(world: World, ride: Ride, site: RideSite, from: WorldState): Driven {
-  const d = new Driven(world, left(world, ride, from));
+function boarded(world: World, ride: Ride, site: RideSite, from: WorldState, watch?: (state: WorldState) => void): Driven {
+  const d = new Driven(world, left(world, ride, from), watch);
   const on = (x: Driven): boolean => ride.carried.includes(x.state.walker.table.at);
   if (!d.to(site.centre, false, on) || !on(d)) throw new Error(`The boats' lists: a walker in \`${ride.from}\` who walks to the middle of the boat does not board it (he stands in \`${d.state.walker.table.at}\` at tick ${d.state.tick}).`);
   return d;
@@ -190,15 +201,16 @@ function boarded(world: World, ride: Ride, site: RideSite, from: WorldState): Dr
  * The lists on the boat in the escape (rule 4): "lists that press off the boat on every side from the tick he
  * boards to the end of its `line`, with one that holds him in each corner for the whole ride." Each presses on
  * for the press of rule 4 once the boat lies at the end of its line. `from`: the state of the performer's list
- * they leave it at (`leavesHere`).
+ * they leave it at (`leavesHere`). `each`: handed every state of every list as it is made (EachMade).
  */
-export function rideLists(world: World, ride: Ride, from: WorldState): FreeList[] {
+export function rideLists(world: World, ride: Ride, from: WorldState, each?: EachMade): FreeList[] {
   const figures = freeFigures(world);
   const site = rideSite(world, ride);
   const first = firstUnit(world);
   const out: FreeList[] = [];
   for (const { name, way } of waysOff(site.ahead)) {
-    const d = boarded(world, ride, site, from);
+    const what = `ride/${name}`;
+    const d = boarded(world, ride, site, from, each && ((state) => each(nameOf('escape', 'press', what), state)));
     let was: readonly number[] | null = null;
     // As long as the boat goes: until its floor lies where it lay a tick before.
     const most = figures.standTicks * figures.atLeast;
@@ -209,7 +221,7 @@ export function rideLists(world: World, ride: Ride, from: WorldState): FreeList[
       return still || now === null;
     });
     pressWay(world, d, way, figures.pressTicks);
-    out.push(listOf(d, 'escape', 'press', `ride/${name}`, site.seed, first, from.tick));
+    out.push(listOf(d, 'escape', 'press', what, site.seed, first, from.tick));
   }
   return out;
 }
@@ -219,9 +231,10 @@ export function rideLists(world: World, ride: Ride, from: WorldState): FreeList[
  * boards, down to its last step." Each steps to one side of the way, a body's width clear of the boat's side,
  * goes down the flight beside the boat until something stops him, and presses on from there for the press of
  * rule 4: one of each side on down the flight, one of each side on to that side, away from the boat. None boards.
- * `from`: the state of the performer's list they leave it at (`leavesHere`).
+ * `from`: the state of the performer's list they leave it at (`leavesHere`). `each`: handed every state of every
+ * list as it is made (EachMade).
  */
-export function flightLists(world: World, ride: Ride, from: WorldState): FreeList[] {
+export function flightLists(world: World, ride: Ride, from: WorldState, each?: EachMade): FreeList[] {
   const figures = freeFigures(world);
   const site = rideSite(world, ride);
   const far = farOf(world);
@@ -237,13 +250,14 @@ export function flightLists(world: World, ride: Ride, from: WorldState): FreeLis
     const halfM = (Math.abs(side[0] * ux[0] + side[1] * ux[1]) * site.boat.size[0] + Math.abs(side[0] * uz[0] + side[1] * uz[1]) * site.boat.size[2]) / 2;
     const besideM = halfM + world.sources.config.walk.bodyWidthM;
     for (const [last, way] of [['down', down], ['side', side]] as const) {
-      const d = new Driven(world, left(world, ride, from));
+      const what = `flight/${name}/${last}`;
+      const d = new Driven(world, left(world, ride, from), each && ((state) => each(nameOf('escape', 'press', what), state)));
       const beside: Plan = [site.land[0] + side[0] * besideM, site.land[2] + side[1] * besideM];
       if (!d.to(beside, false)) throw new Error(`The boats' lists: at the head of the flight a walker does not come ${besideM} m to the ${name} of the way (he stands at x ${d.state.walker.feet[0]}, z ${d.state.walker.feet[2]}).`);
       d.to([beside[0] + down[0] * far, beside[1] + down[1] * far], false);
       pressWay(world, d, way, figures.pressTicks);
       if (ride.carried.includes(d.state.walker.table.at)) throw new Error(`The boats' lists: a walker who goes down the flight on the ${name} of the boat boards it (tick ${d.state.tick}).`);
-      out.push(listOf(d, 'escape', 'press', `flight/${name}/${last}`, site.seed, first, from.tick));
+      out.push(listOf(d, 'escape', 'press', what, site.seed, first, from.tick));
     }
   }
   return out;

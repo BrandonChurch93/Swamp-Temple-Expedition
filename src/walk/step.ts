@@ -130,13 +130,28 @@ export function hitsToFall(table: WalkTable, walker: Walker, creature: string): 
   return range.min + Math.floor(hash01(walker.seed, hashText(`walk.hits.${creature}`), walker.fight) * (range.max - range.min + 1));
 }
 
+/**
+ * Whether the dropped words of a thing wait in this state (kit/02-SUBJECT.md, The pick-up messages: "While the
+ * walker cuts within reach of a stone disc he has set down, its dropped words wait: the count of
+ * `messages.dropSeconds` starts when the cutting ends"; the lead's note n3030 of Dec 5, 2026, point 3). The table
+ * has no swing: he cuts while he stands where a row that holds the thing's words leaves from, with what that
+ * row needs in his hand. Its count stands still and its words do not show; the row itself sets the count to 0.
+ */
+export function wordsWait(table: WalkTable, walker: Walker, tool: string): boolean {
+  if (walker.tools[tool] !== 'down') return false;
+  for (const r of indexOf(table).actsFrom.get(walker.at) ?? []) {
+    if (r.holdsWords?.includes(tool) && (r.needs?.inHand ?? []).every((t) => walker.tools[t] === 'hand')) return true;
+  }
+  return false;
+}
+
 /** The ids of the pick-up messages that show in this state. */
 export function messagesShowing(table: WalkTable, walker: Walker): string[] {
   const ix = indexOf(table);
   const out: string[] = [];
   for (const t of table.tools) {
     if (walker.tools[t.id] === 'found' && ix.messages.has(`${t.id}.take`)) out.push(`${t.id}.take`);
-    if (walker.tools[t.id] === 'down' && walker.seconds[t.id] >= table.numbers.dropSeconds && ix.messages.has(`${t.id}.dropped`)) out.push(`${t.id}.dropped`);
+    if (walker.tools[t.id] === 'down' && walker.seconds[t.id] >= table.numbers.dropSeconds && ix.messages.has(`${t.id}.dropped`) && !wordsWait(table, walker, t.id)) out.push(`${t.id}.dropped`);
   }
   return out;
 }
@@ -189,7 +204,7 @@ function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepRe
     if (!(Number.isFinite(dt) && dt >= 0)) return refuse(walker, 'a wait is a number of seconds, none below zero');
     w = copyOf(walker);
     for (const t of table.tools) {
-      if (w.tools[t.id] === 'down') w.seconds[t.id] = Math.min(n.dropSeconds, w.seconds[t.id] + dt);
+      if (w.tools[t.id] === 'down' && !wordsWait(table, w, t.id)) w.seconds[t.id] = Math.min(n.dropSeconds, w.seconds[t.id] + dt);
       if (w.tools[t.id] === 'lost') {
         w.seconds[t.id] += dt;
         if (w.seconds[t.id] >= n.returnSeconds) {

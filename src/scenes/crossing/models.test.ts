@@ -7,14 +7,94 @@ import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
 import { makeState } from '../../walk/state.ts';
 import { drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
-import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
+import { type Glb, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { areaOf, buildOf, partOf, pointAt, stairsOf, type UnitBuild } from '../area.ts';
 import { builtModels, modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { ownParts, stairPart, stillStandIns } from '../standins.ts';
 import { UNIT } from './system.ts';
+import { MAPS_BY_FILE, sheetsOf } from '../../world/maps.ts';
+import { builtBefore } from '../causeway/sample/head.ts';
+
+/** The table of the folder as this file reads it: the sheets of the folder by material, and the rows for one file alone. */
+type SheetRow = { colour?: string | null; normal?: string | null; height?: string | null };
+type FolderTable = ModelTable & { [MAPS_BY_FILE]?: Record<string, Record<string, SheetRow>> };
+
+/**
+ * What is wrong with the rows a folder's table holds for the files of this unit alone: a row for a file that neither
+ * this unit's table nor another table of the folder (`others`) names, or for a material that file does not wear or the folder has no sheets for; a colour sheet
+ * that is not in the folder or is the folder's own; a relief that is not the folder's own for that material; and a
+ * file of this unit that wears a material some row names and has no row for it.
+ */
+function ownSheetFaults(folder: FolderTable, parts: ModelTable['parts'], there: (name: string) => boolean, others: string[] = []): string[] {
+  const out: string[] = []; const byFile = folder[MAPS_BY_FILE] ?? {}; const named = new Set<string>();
+  for (const [file, row] of Object.entries(byFile)) {
+    const part = parts.find((p) => p.file === file);
+    // A row for a file of another unit's table of the same folder is that unit's to hold (the log run's logs: ../logrun/logs.test.ts).
+    if (part === undefined) { if (!others.includes(file)) out.push(`${file}: no file of a table of this folder`); continue; }
+    for (const [material, sheets] of Object.entries(row)) {
+      named.add(material);
+      const common = folder.maps[material];
+      if (!part.materials.includes(material)) out.push(`${file}: does not wear ${material}`);
+      if (common === undefined) { out.push(`${file}: the folder has no sheets for ${material}`); continue; }
+      if (typeof sheets.colour !== 'string' || !there(sheets.colour)) out.push(`${file}: the colour sheet ${String(sheets.colour)} of ${material} is not in the folder`);
+      if (sheets.colour === common.colour) out.push(`${file}: the colour sheet of ${material} is the folder's own`);
+      if (sheets.normal !== common.normal || sheets.height !== common.height) out.push(`${file}: the relief of ${material} is not the folder's own`);
+    }
+  }
+  for (const part of parts) {
+    for (const material of part.materials) {
+      if (named.has(material) && byFile[part.file]?.[material] === undefined) out.push(`${part.file}: wears ${material} and has no row for it`);
+    }
+  }
+  return out;
+}
+
+/**
+ * How far the top of a thing that the layout sinks stands over the water, in metres, the least and the most: the lead's
+ * note n2620 (Dec 4, 2026, 7:54 PM MT), point 1: "The plank's top and the crowns of the pale roots break the water by
+ * 0.03 to 0.06 m, their sides under it, dark and wet at the waterline." The config holds no key for it.
+ */
+const OVER_WATER_M = [0.03, 0.06];
+
+/** A corner of a made file: its height, and how open the look reads its skin there (the third value of `COLOR_0`: 1 open, 0 deep). */
+interface Marked { y: number; open: number }
+function markedPoints(glb: Glb): Marked[] {
+  const out: Marked[] = [];
+  for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+    const at = (key: string): { p0: number; stride: number; kind: number; count: number } => {
+      const acc = glb.json.accessors[prim.attributes[key]]; const view = glb.json.bufferViews[acc.bufferView];
+      return { p0: (view.byteOffset ?? 0) + (acc.byteOffset ?? 0), stride: view.byteStride ?? 0, kind: acc.componentType, count: acc.count };
+    };
+    const pos = at('POSITION'); const col = at('COLOR_0');
+    for (let i = 0; i < pos.count; i += 1) {
+      const open = col.kind === 5126 ? glb.bin.readFloatLE(col.p0 + i * (col.stride || 16) + 8)
+        : col.kind === 5123 ? glb.bin.readUInt16LE(col.p0 + i * (col.stride || 8) + 4) / 65535 : glb.bin.readUInt8(col.p0 + i * (col.stride || 4) + 2) / 255;
+      out.push({ y: glb.bin.readFloatLE(pos.p0 + i * (pos.stride || 12) + 4), open });
+    }
+  }
+  return out;
+}
+
+/**
+ * What is wrong with a thing drawn raised out of the water's bed: its top does not stand over the water by what the
+ * lead's note gives; no point of it lies under the water; its skin is read deeper under the water than over it; or its
+ * deepest mark lies farther from the waterline than its top does.
+ */
+function waterlineFaults(points: Marked[], water: number): string[] {
+  const out: string[] = []; const slack = 1e-4;
+  const high = Math.max(...points.map((p) => p.y)); const low = Math.min(...points.map((p) => p.y));
+  if (high - water < OVER_WATER_M[0] - slack || high - water > OVER_WATER_M[1] + slack) out.push(`its top stands ${(high - water).toFixed(4)} m over the water`);
+  if (low >= water) out.push('no point of it lies under the water');
+  const mean = (list: Marked[]): number => list.reduce((sum, p) => sum + p.open, 0) / Math.max(list.length, 1);
+  const over = points.filter((p) => p.y >= water); const under = points.filter((p) => p.y < water);
+  if (over.length > 0 && under.length > 0 && mean(under) <= mean(over)) out.push(`its skin is read deeper under the water (${mean(under).toFixed(3)} open) than over it (${mean(over).toFixed(3)})`);
+  const darkest = points.reduce((a, b) => (b.open < a.open ? b : a));
+  if (Math.abs(darkest.y - water) > Math.max(high - water, 0)) out.push(`its deepest mark lies ${Math.abs(darkest.y - water).toFixed(4)} m from the waterline`);
+  return out;
+}
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
-const config = json<{ repo: { hostedFileMaxMb: number }; units: Record<string, { build?: { models?: string } } | string> }>('config', 'showcase.json');
+const config = json<{ repo: { hostedFileMaxMb: number }; look: { file: string }; units: Record<string, { build?: { models?: string } } | string> }>('config', 'showcase.json');
 const build = buildOf<UnitBuild & { models: string }>(sources, UNIT);
 const tablePath = build.models;
 const table = json<ModelTable>(tablePath);
@@ -102,17 +182,26 @@ describe('the built way down off the broken end', () => {
     expect(tableFaults([...parts, `${UNIT}.no-thing-of-the-layout`], ownParts(sources, UNIT), laid)).not.toEqual([]);
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
     const models = list.filter((thing) => thing.is === 'model');
-    expect(models.map((thing) => thing.part).sort()).toEqual(parts);
+    // Beside the table's things the unit draws the fallen head left of the steps, which the causeway's sample folder hands in
+    // (the lead's note n2990, Dec 5, 2026, point 5): a thing the layout lays in this area, and not one of the table's.
+    const before = builtBefore(sources).map((model) => model.part);
+    expect(before).not.toEqual([]);
+    expect(before.filter((part) => !laid.includes(part) || parts.includes(part))).toEqual([]);
+    expect(models.map((thing) => thing.part).sort()).toEqual([...parts, ...before].sort());
+    // A broken copy, the drawing without the head: the table's things alone are not what is drawn.
+    expect(models.map((thing) => thing.part).sort()).not.toEqual(parts);
     expect(models.every((thing) => thing.unit === UNIT && thing.standIn === false)).toBe(true);
     expect(standInsOf(list).filter((thing) => models.some((model) => model.part === thing.part))).toEqual([]);
     // The sheets of a file are those of the table a unit names for the file's folder (src/world/maps.ts): the other table beside this one.
-    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) ? [unit.build.models] : []));
+    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) && Object.keys(json<ModelTable>(unit.build.models).maps ?? {}).length > 0 ? [unit.build.models] : []));
     expect(beside.length).toBe(1);
     const sheets = Object.keys(json<ModelTable>(beside[0]).maps);
     // A material that wears no sheet (the bracket fungus: its colour is in its points) is one a part of that table wears too.
     const bare = json<ModelTable>(beside[0]).parts.flatMap((part) => part.materials).filter((name) => !sheets.includes(name));
-    const unknown = (names: string[]): string[] => names.filter((name) => !sheets.includes(name) && !bare.includes(name));
-    expect(unknown([...sheets, ...bare, 'a material of no table'])).toEqual(['a material of no table']);
+    // Or it is a surface of the look by its own name, drawn without a sheet (the pale roots under the surface, as at the landing).
+    const surfaces = Object.keys(json<{ surfaces: { byName: Record<string, unknown> } }>(config.look.file).surfaces.byName);
+    const unknown = (names: string[]): string[] => names.filter((name) => !sheets.includes(name) && !bare.includes(name) && !surfaces.includes(name));
+    expect(unknown([...sheets, ...bare, ...surfaces, 'a material of no table'])).toEqual(['a material of no table']);
     things.forEach((thing, i) => {
       const row = table.parts[i];
       expect(thing.file).toMatch(/^public\/([A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.glb$/);
@@ -192,5 +281,58 @@ describe('the built way down off the broken end', () => {
       const pushed = footOf(Float32Array.from(points, (v, i) => (i % 3 === 0 ? v + (solid.size ?? [])[0] : v)), solid, eyeHeightM);
       expect(pushed.middleOff, 'the copy pushed aside').toBeGreaterThan(0);
     }
+  });
+
+  it('lets the top of each thing the layout sinks break the water, its sides under it, dark at the waterline and not all the way down, and a copy left on the bed, raised a hand or marked dark to its foot is found', () => {
+    const area = areaOf(sources, UNIT) as unknown as { water_level_y: number; solids: { name: string; centre: number[]; size?: number[] }[] };
+    const water = area.water_level_y;
+    // The things of the table whose solid of the layout lies whole under the water: the bake draws them raised, the solid stays.
+    const sunk = things.flatMap((thing) => area.solids
+      .filter((solid) => partOf(UNIT, solid.name) === thing.part && solid.size !== undefined && solid.centre[1] + solid.size[1] / 2 < water)
+      .map((solid) => ({ thing, top: solid.centre[1] + (solid.size as number[])[1] / 2 })));
+    expect(sunk.length).toBeGreaterThan(0);
+    for (const { thing, top } of sunk) {
+      const points = markedPoints(readGlb(resolve(ROOT, thing.file)));
+      expect(waterlineFaults(points, water), thing.file).toEqual([]);
+      const high = Math.max(...points.map((p) => p.y));
+      // The broken copies: the thing left where the layout's solid lies; the thing raised by the most it may stand over the water; the mark of a deep skin on every point under the water.
+      expect(waterlineFaults(points.map((p) => ({ ...p, y: p.y - (high - top) })), water), `${thing.file}: the copy left on the bed`).not.toEqual([]);
+      expect(waterlineFaults(points.map((p) => ({ ...p, y: p.y + OVER_WATER_M[1] })), water), `${thing.file}: the copy raised`).not.toEqual([]);
+      expect(waterlineFaults(points.map((p) => (p.y < water ? { ...p, open: 0 } : p)), water), `${thing.file}: the copy dark to its foot`).not.toEqual([]);
+    }
+  });
+
+  it('names for its own files a colour sheet in the place of the folder\'s, with the folder\'s own relief, and a copy with a row lost, a sheet that is not there or another relief is found', () => {
+    // The lead's note n2480 (Dec 4, 2026, 1:21 PM MT), point 4: the bark of the crossing's trunks read orange in the frame. Their files wear a colour
+    // sheet of their own, named in the table of the folder under each file's name (`mapsByFile`, src/world/maps.ts); the material keeps its name.
+    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) && Object.keys(json<ModelTable>(unit.build.models).maps ?? {}).length > 0 ? [unit.build.models] : []));
+    const folder = json<FolderTable>(beside[0]);
+    const there = (name: string): boolean => existsSync(resolve(ROOT, modelsFolder(tablePath), name));
+    // The files of the other units' tables of this folder: a row for one of them is no fault of this unit's.
+    const others = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) ? json<ModelTable>(unit.build.models).parts.map((part) => part.file) : []));
+    expect(ownSheetFaults(folder, table.parts, there, others)).toEqual([]);
+    const rows = Object.entries(folder[MAPS_BY_FILE] ?? {}).filter(([file]) => table.parts.some((part) => part.file === file));
+    expect(rows.length).toBeGreaterThan(0);
+    for (const [file, row] of rows) {
+      for (const material of Object.keys(row)) {
+        const own = sheetsOf(folder, material, file); const common = sheetsOf(folder, material);
+        expect(own?.colour, file).not.toBe(common?.colour);
+        expect([own?.normal, own?.height], file).toEqual([common?.normal, common?.height]);
+        expect(statSync(resolve(ROOT, modelsFolder(tablePath), own?.colour ?? '')).size, file).toBeLessThanOrEqual(config.repo.hostedFileMaxMb * 1024 * 1024);
+      }
+    }
+    // The broken copies: one file's row lost, a colour sheet that is not in the folder, the folder's own colour again, a relief of another name.
+    const copy = (): FolderTable => JSON.parse(JSON.stringify(folder)) as FolderTable;
+    const [file, row] = rows[0]; const material = Object.keys(row)[0];
+    const lost = copy(); delete lost[MAPS_BY_FILE]![file];
+    expect(ownSheetFaults(lost, table.parts, there, others)).not.toEqual([]);
+    const missing = copy(); missing[MAPS_BY_FILE]![file][material].colour = `no-sheet-of-${material}.colour.png`;
+    expect(ownSheetFaults(missing, table.parts, there, others)).not.toEqual([]);
+    const same = copy(); same[MAPS_BY_FILE]![file][material].colour = folder.maps[material].colour;
+    expect(ownSheetFaults(same, table.parts, there, others)).not.toEqual([]);
+    const relief = copy(); relief[MAPS_BY_FILE]![file][material].normal = missing[MAPS_BY_FILE]![file][material].colour;
+    expect(ownSheetFaults(relief, table.parts, there, others)).not.toEqual([]);
+    const stray = copy(); stray[MAPS_BY_FILE]!['no-file-of-the-table.glb'] = row;
+    expect(ownSheetFaults(stray, table.parts, there, others)).not.toEqual([]);
   });
 });

@@ -12,7 +12,7 @@ import { turned } from '../walk/geometry.ts';
 import type { LayoutSolid } from '../walk/sources.ts';
 import { insideSolid } from './sight.ts';
 import { lineLengthM as engineLineLengthM } from '../core/words-length.ts';
-import { buildOf, letterHeightOf } from './numbers.ts';
+import { buildOf, fadeTicksOf, letterHeightOf } from './numbers.ts';
 import { foundPose, gripPoint, topOfThing } from './places.ts';
 import { before, foundRound, readPlace } from './sight.ts';
 import type { ThingPart } from './slot.ts';
@@ -35,6 +35,21 @@ export interface Message {
   showing: boolean;
   /** Why it shows, in a few plain words. */
   why: string;
+  /**
+   * For how many ticks the line has stood before this one: 0 at the tick it comes, and counted no further than
+   * the ticks the engine takes to let a line come (`engine.wordsFadeInSeconds`), so that a line that stands
+   * changes no more. A line that stands when the world is made is whole at once. A line that was going and
+   * shows again counts on from the share it had gone to. 0 while it does not show and is not going.
+   */
+  shownTicks: number;
+  /**
+   * In how many ticks from this one the line is gone, once its going has begun; null while it is not going.
+   * The words that show once at reading distance count their own time down here. Every other line goes when
+   * what it says no longer holds: from that tick it shows no longer (`showing` is false), and is drawn still,
+   * where it stood, for the ticks the engine takes to let a line go (`engine.wordsFadeOutSeconds`). The words of
+   * a thing that came back to its place go at once (kit/02-SUBJECT.md, The pick-up messages).
+   */
+  goesInTicks: number | null;
 }
 
 /** The dropped words that show once at reading distance for a walker who went far from the thing. */
@@ -126,7 +141,11 @@ export function linePoints(world: World, at: Vec3, eyes: Vec3, text: string, let
  * then the side farther from the other things to take; then the walker's right.
  */
 export function takeWords(world: World, tool: ToolRow, text: string, waiting: readonly ToolRow[], eyes: Vec3): { at: Vec3; letterHeightM: number } {
-  const b = besideOf(world, tool, text, waiting);
+  return besideWords(world, besideOf(world, tool, text, waiting), eyes);
+}
+
+/** The line of `takeWords` from what of it is kept for the world (`besideOf`) and the eyes. */
+function besideWords(world: World, b: Beside, eyes: Vec3): { at: Vec3; letterHeightM: number } {
   const share = shareAt(b, world.table.numbers.readDistanceM, eyes);
   return { at: besideAt(b.grip, (b.clearM + share * b.halfM) * b.side, eyes), letterHeightM: share * letterHeightOf(world) };
 }
@@ -210,20 +229,117 @@ function besideOf(world: World, tool: ToolRow, text: string, waiting: readonly T
  * A thing out of reach has no words. `sameTick` is true where `before` and `farBefore` were made earlier in this
  * same tick: the time of the words that show once is then counted no further.
  */
-export function wordsOf(world: World, table: Walker, things: Record<string, ThingPart>, eyes: Vec3, before: readonly Message[], farBefore: Record<string, FarWords>, sameTick = false): { messages: Message[]; far: Record<string, FarWords> } {
+export function wordsOf(world: World, table: Walker, things: Record<string, ThingPart>, eyes: Vec3, before: readonly Message[], farBefore: Record<string, FarWords>, sameTick = false, worldMade = false): { messages: Message[]; far: Record<string, FarWords> } {
+  // Made on a change only (the lead's note n2550, point 3): what the words hang on is written down as a row of
+  // plain values, and where that row is the row of the last time, value for value, the words of the last time
+  // are handed back and nothing is made. One row is kept for each of the two times a tick asks (`sameTick`).
+  const fixed = fixedOf(world);
+  const showing = messagesShowing(world.table, table);
+  const key = keyOf(world, table, things, eyes, before, farBefore, showing);
+  key.push(worldMade);
+  const kept = lastWords.get(world) ?? [null, null];
+  lastWords.set(world, kept);
+  const last = kept[sameTick ? 1 : 0];
+  if (last !== null && last.fixed === fixed && sameKey(last.key, key)) return last.words;
+  const words = wordsMade(world, table, things, eyes, before, farBefore, sameTick, worldMade);
+  kept[sameTick ? 1 : 0] = { fixed, key, words };
+  return words;
+}
+
+/** What of the words hangs on the world's table, layout and config alone: found once for a world and kept. */
+interface Fixed {
+  table: World['table'];
+  /** The rows of the table that have a thing and words, in the table's order, each with its thing and its words. */
+  rows: { row: ReturnType<typeof allMessages>[number]; tool: ToolRow; text: string }[];
+  /** Every thing with words to take it. */
+  waiting: ToolRow[];
+  shut: ReturnType<typeof shutWay>;
+  curtain: LayoutSolid | null;
+  solids: LayoutSolid[];
+  /** For each thing with words to take it, what of its line is kept (`besideOf`). */
+  beside: Map<string, Beside>;
+}
+
+const fixedBySources = new WeakMap<object, Fixed>();
+
+function fixedOf(world: World): Fixed {
+  const had = fixedBySources.get(world.sources);
+  if (had && had.table === world.table) return had;
+  const all = allMessages(world.table);
+  const rows: Fixed['rows'] = [];
+  for (const row of all) {
+    const tool = world.table.tools.find((t) => t.id === row.thing);
+    if (!tool) continue;
+    const text = textOf(world, tool.id, row.kind);
+    if (text !== null) rows.push({ row, tool, text });
+  }
+  const made: Fixed = {
+    table: world.table, rows,
+    // Every thing with words to take it, taken or not: the words of one do not move when a hand takes another.
+    waiting: world.table.tools.filter((t) => all.some((r) => r.id === `${t.id}.take`)),
+    shut: shutWay(world), curtain: shutSolid(world), solids: world.sources.layout.areas.flatMap((a) => a.solids), beside: new Map(),
+  };
+  fixedBySources.set(world.sources, made);
+  return made;
+}
+
+/** The words made last for a world, and the row of values they were made from: one for a tick's first asking, one for its second. */
+type Key = (number | string | boolean | null)[];
+interface Last { fixed: Fixed; key: Key; words: { messages: Message[]; far: Record<string, FarWords> } }
+const lastWords = new WeakMap<World, [Last | null, Last | null]>();
+
+/** How many times the words of a world were made, not handed back: for the test that holds them to a change. */
+const madeTimes = new WeakMap<World, number>();
+export function wordsMadeTimes(world: World): number { return madeTimes.get(world) ?? 0; }
+
+/**
+ * Everything `wordsMade` reads that is not the world's own, as a row of plain values: the eyes; the table's state
+ * and where it has each thing; which words the table shows; where a thing lies that is down; of each line of
+ * the tick before its id, how it floats, whether it showed, where, how high its letters were, how long it had
+ * stood and in how many ticks it goes; and the far words as they stood.
+ */
+function keyOf(world: World, table: Walker, things: Record<string, ThingPart>, eyes: Vec3, before: readonly Message[], farBefore: Record<string, FarWords>, showing: readonly string[]): Key {
+  const key: Key = [eyes[0], eyes[1], eyes[2], table.at, showing.length, ...showing];
+  for (const t of world.table.tools) {
+    const place = table.tools[t.id];
+    key.push(place);
+    const pose = place === 'down' ? things[t.id]?.pose : null;
+    if (pose) key.push(pose.p[0], pose.p[1], pose.p[2], pose.q[0], pose.q[1], pose.q[2], pose.q[3]); else key.push(null);
+  }
+  key.push(before.length);
+  for (const m of before) { key.push(m.id, m.floats, m.showing, m.letterHeightM, m.shownTicks, m.goesInTicks); if (m.at) key.push(m.at[0], m.at[1], m.at[2]); else key.push(null); }
+  const far = Object.keys(farBefore);
+  key.push(far.length);
+  for (const id of far) { const f = farBefore[id]; key.push(id, f.state, f.ticksLeft, f.at[0], f.at[1], f.at[2]); }
+  return key;
+}
+
+/** Whether two rows are the same, value for value: 0 and -0 are two values here. */
+function sameKey(a: Key, b: Key): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) if (!Object.is(a[i], b[i])) return false;
+  return true;
+}
+
+/**
+ * The words as they are made, whatever was made before: `wordsOf` asks here on a change. `worldMade` is true
+ * where there is no tick before (the world is made in this state): a line that stands then is whole at once.
+ */
+export function wordsMade(world: World, table: Walker, things: Record<string, ThingPart>, eyes: Vec3, before: readonly Message[], farBefore: Record<string, FarWords>, sameTick = false, worldMade = false): { messages: Message[]; far: Record<string, FarWords> } {
+  madeTimes.set(world, (madeTimes.get(world) ?? 0) + 1);
   const n = buildOf(world);
   const numbers = world.table.numbers;
-  const rows = allMessages(world.table);
+  const fixed = fixedOf(world);
   const showing = messagesShowing(world.table, table);
-  const shut = shutWay(world);
+  const shut = fixed.shut;
   const atShut = shut !== null && table.at === shut.from;
   // The lines of the shut way are placed when he comes within messages.readDistanceM of the solid that shuts it
   // (the lead's ruling of Dec 3, 2026, 6:46 AM MT, point 1), not when the table steps into the state before it.
   // Where the layout has no such solid, the table's state alone tells.
-  const curtain = shutSolid(world);
+  const curtain = fixed.curtain;
   const toCurtain = curtain ? nearestOn(curtain, eyes) : null;
   const within = atShut && (toCurtain === null || toCurtain.awayM <= numbers.readDistanceM);
-  const solids = world.sources.layout.areas.flatMap((a) => a.solids);
+  const solids = fixed.solids;
   const letterM = letterHeightOf(world);
   const lineStepM = letterM + n.wordsLineGapM;
   /** No line stands inside or behind a solid: the line is brought toward his eyes, a letter's height at a time, until the way to every point of it is clear. A solid he stands in is no solid here. */
@@ -294,8 +410,7 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
   const messages: Message[] = [];
   const far: Record<string, FarWords> = {};
   const was = (id: string) => before.find((m) => m.id === id);
-  // Every thing with words to take it, taken or not: the words of one do not move when a hand takes another.
-  const waiting = world.table.tools.filter((t) => rows.some((r) => r.id === `${t.id}.take`));
+  const waiting = fixed.waiting;
   // The lines that stand at reading distance are stacked, so that two never lie across each other.
   let lines = 0;
   const lineUp = (p: Vec3): Vec3 => { const at: Vec3 = [p[0], p[1] + lines * lineStepM, p[2]]; lines += 1; return at; };
@@ -331,7 +446,7 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
     // Dec 3, 2026, 6:51 AM MT: one over the other with empty rows between, in every pair): two lines of the shut way never share a row.
     const low = Math.min(...stand.map((m) => (m.at as Vec3)[1]));
     if (low < at[1]) at = [at[0], low, at[2]];
-    const probe = (p: Vec3): Message => ({ id, row: id, thing, text, floats: 'shut way', at: p, letterHeightM: heightAt(p), showing: true, why: '' });
+    const probe = (p: Vec3): Message => ({ id, row: id, thing, text, floats: 'shut way', at: p, letterHeightM: heightAt(p), showing: true, why: '', shownTicks: 0, goesInTicks: null });
     // The step between two lines is as large in his view as at reading distance: it shrinks with the nearer of the two.
     const stepTo = (m: Message, p: Vec3): number => lineStepM * Math.min(shareOf(m.at as Vec3), shareOf(p));
     for (let pass = 0; pass < numbers.readDistanceM / letterM; pass += 1) {
@@ -352,19 +467,17 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
     return atFace ? toward(stood, clear(toward(stood, at), text)) : toward(stood, clear(noNearer(toward(stood, at)), text));
   };
 
-  for (const row of rows) {
-    const tool = world.table.tools.find((t) => t.id === row.thing);
-    if (!tool) continue;
+  for (const { row, tool, text } of fixed.rows) {
     const place = table.tools[tool.id];
     const thing = things[tool.id];
     const missing = atShut && (shut as { wants: string[] }).wants.includes(tool.id) && !withWalker(place);
-    const text = textOf(world, tool.id, row.kind);
-    if (text === null) continue;
-    const base = { row: row.id, thing: tool.id, text, letterHeightM: letterHeightOf(world) };
+    const base = { row: row.id, thing: tool.id, text, letterHeightM: letterM, shownTicks: 0, goesInTicks: null };
 
     if (row.kind === 'take') {
       const shows = place === 'found';
-      const words = takeWords(world, tool, text, waiting, eyes);
+      let beside = fixed.beside.get(tool.id);
+      if (!beside) { beside = besideOf(world, tool, text, waiting); fixed.beside.set(tool.id, beside); }
+      const words = besideWords(world, beside, eyes);
       messages.push({ ...base, id: row.id, floats: 'beside', at: words.at, letterHeightM: words.letterHeightM, showing: shows, why: shows ? `the ${tool.name} waits to be taken` : `the ${tool.name} is taken` });
     } else if (row.kind === 'dropped') {
       const lies = place === 'down' && thing?.pose ? thing.pose : null;
@@ -396,7 +509,32 @@ export function wordsOf(world: World, table: Walker, things: Record<string, Thin
       messages.push({ ...base, id: row.id, floats: 'shut way', at, letterHeightM: at ? heightAt(at) : base.letterHeightM, showing: shows, why: shows ? `the way forward is shut: the ${tool.name} was never taken` : 'the walker is not at the shut way forward without it' });
     }
   }
-  return { messages: liftedApart(world, messages, eyes), far };
+  // How long each line has stood, and in how many ticks it goes (the lead's note n2550, point 1): the engine
+  // lets a line come and go softly by these two counts. A tick asked a second time counts once.
+  const fade = fadeTicksOf(world);
+  const ticked = sameTick ? 0 : 1;
+  const timed = liftedApart(world, messages, eyes).map((m): Message => {
+    const last = was(m.id);
+    if (m.showing) {
+      // A line that was going and shows again comes from where it had gone to, not from nothing.
+      const back = last && !last.showing && last.goesInTicks !== null && fade.goes > 0 ? Math.round((last.shownTicks * Math.min(last.goesInTicks, fade.goes)) / fade.goes) : 0;
+      const stood = worldMade ? fade.comes : last?.showing ? Math.min(fade.comes, last.shownTicks + ticked) : back;
+      // The words that show once: their own time, counted down.
+      return { ...m, shownTicks: stood, goesInTicks: m.floats === 'far' && far[m.thing] ? far[m.thing].ticksLeft : null };
+    }
+    // It shows no longer. Where it stood a tick ago, or was going, it goes on going, where it stood; else it is not there.
+    if (!last || last.at === null || !(last.showing || last.goesInTicks !== null)) return m;
+    // The words of a thing that came back to its place go at once: the words above a thing that lay, the same
+    // words at reading distance and at the shut way, when the thing neither lies nor is in a hand.
+    const lay = m.floats === 'above' || m.floats === 'far' || m.id.endsWith('.shutWay');
+    const place = table.tools[m.thing];
+    if (lay && place !== 'down' && place !== 'hand') return m;
+    // The tick it shows no longer is the first tick of its going, whichever asking of that tick finds it so.
+    const left = last.showing ? Math.min(last.goesInTicks ?? fade.goes, fade.goes) - 1 : (last.goesInTicks as number) - ticked;
+    if (left <= 0) return m;
+    return { ...m, at: m.at ?? last.at, letterHeightM: m.at ? m.letterHeightM : last.letterHeightM, shownTicks: last.shownTicks, goesInTicks: left };
+  });
+  return { messages: timed, far };
 }
 
 /** How two lines of words stand to each other in a walker's view, measured across his sight at the nearer of the two. */
