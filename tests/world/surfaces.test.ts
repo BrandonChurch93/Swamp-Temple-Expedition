@@ -255,8 +255,10 @@ describe('a surface of the look', () => {
     // and a leaf still: more green than blue by far.
     const weed = look.water.weedColour;
     expect(Math.max(...weed)).toBeLessThan(0.2);
-    expect(weed[0] / weed[1]).toBeLessThan(1.2);
-    expect(weed[0] / weed[1]).toBeGreaterThan(0.9);
+    // Under the low gold sun an olive of even red and green drew mustard yellow blots (seen at alligator.test and
+    // boardwalk.test beside S02, Dec 7): the leaf's own colour is green, which that sun turns olive, never yellow.
+    expect(weed[0] / weed[1]).toBeLessThan(0.85);
+    expect(weed[0] / weed[1]).toBeGreaterThan(0.6);
     expect(weed[1]).toBeGreaterThan(2 * weed[2]);
   });
 
