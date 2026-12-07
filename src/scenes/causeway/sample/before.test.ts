@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { lyingFaults, modelFaults, mossOf, moundFaults, readGlb, type MoundLimits, pointCountFaults, posedAgainst, posedReach, sheetFaults, walkedGround, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { carveOwnFaults, lyingFaults, modelFaults, mossOf, moundFaults, readGlb, type MoundLimits, pointCountFaults, posedAgainst, posedReach, sheetFaults, walkedGround, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { bedTopUnder, builtBefore, builtHeads, fallenBeforeHead, fallenBeforeMound, fallenBeforeMoundRecord, fallenBeforeRecord, fallenBeforeSolids, fallenPose, filesFaults, headTable, sampleHeadSolid, tierNames, unitBefore } from './head.ts';
 
 const BEFORE = unitBefore(sources);
@@ -125,6 +125,25 @@ describe('the fallen head of the unit before the causeway: its files', () => {
       expect(has(faults(sheets(), data.materials.stone), /names no height sheet for the stone/), name).toBe(true);
       expect(has(faults(sheets(), STONE, () => null), /does not lie at/), name).toBe(true);
     }
+  });
+
+  it('gives each head the numbers of its own that the data\'s fallenBefore names for its side in the place of this unit\'s (fallenCarveEach), and no other: the record of every tier names exactly them (carveOwn), each a number the data has by that name; told from a record that names none, from one that names one more, and from data that gives the head none', () => {
+    // a head of the unit before lies on a mound of its own height: what this unit's fallen heads take of their own may lift it off (take 6 of this head), so the data names its own
+    const each = (OWN.fallenCarveEach ?? numberOf('fallenCarveEach')) as Record<string, unknown>[];
+    const ownOf = (name: string): string[] => Object.keys(each[solidOf(area, name).centre[0] < WAY ? 0 : 1]);
+    const faultsOf = (of = table): string[] => carveOwnFaults(of, ownOf);
+    expect(faultsOf()).toEqual([]);
+    const bearing = names.filter((name) => ownOf(name).length > 0);
+    expect(bearing.length).toBeGreaterThan(0);
+    // variants.py lays each over the number of the same name: a name the data does not have would be laid nowhere
+    for (const name of bearing) for (const key of ownOf(name)) expect(data.numbers[key], `${name}: ${key}`).toBeDefined();
+    let c = structuredClone(table);
+    delete c[bearing[0]].tiers[TIERS[0]].variant!.carveOwn;
+    expect(has(faultsOf(c), /names no numbers of the head's own/)).toBe(true);
+    c = structuredClone(table);
+    c[bearing[0]].tiers[TIERS[0]].variant!.carveOwn = [...ownOf(bearing[0]), `${ownOf(bearing[0])[0]} and one more`];
+    expect(has(faultsOf(c), /of the head's own, the data "/)).toBe(true);
+    expect(has(carveOwnFaults(table, () => []), /gives this head none/)).toBe(true);
   });
 });
 

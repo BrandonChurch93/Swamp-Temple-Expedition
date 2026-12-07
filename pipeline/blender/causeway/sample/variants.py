@@ -165,6 +165,9 @@ def variant(data, seed, name, place=None, roots=None):
     if "variantRootFlare" in n:  # and the swelling toward the foot and the flattening on the stone (take 32: the sample head's roots stand rounder and thinner at the foot)
         n["rootFlare"]["v"] = list(v("variantRootFlare"))
         n["rootFlat"]["v"] = list(v("variantRootFlat"))
+    if "variantFaceKept" in n:  # an other head keeps the nose and the lips it was baked with, each number by its name (take 33: the sample head's nose stands further out with steeper sides, its lips are fuller on a narrower mouth), until it is held beside the picture with the sample head's; a head with numbers of its own for these names takes those further down, as before
+        for key, value in v("variantFaceKept").items():
+            n[key]["v"] = copy.deepcopy(value)
     if "variantRootHollowReachM" in n:  # and the reach of the shade where a root lies on the stone
         n["rootHollowReachM"]["v"] = v("variantRootHollowReachM")
     if place is not None and "variantRootHollowReachEach" in n:  # an upright other head may be shaded from as far off the stone as the sample head (take 27: the far left head); no draw is added for it
