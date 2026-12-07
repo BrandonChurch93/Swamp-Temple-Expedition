@@ -2939,6 +2939,33 @@ def build_torrents():
                 if (p[0] - face) * d > 0: nearest = min(nearest, off_way(p[0], p[2]))
             F = [faced(P, [i * S + q, i * S + (q + 1) % S, (i + 1) * S + (q + 1) % S, (i + 1) * S + q], Vector(P[i * S + q]) + Vector(P[i * S + (q + 1) % S]) - 2 * rings[i][0]) for i in range(steps) for q in range(S)]
             lay(water, P, F, UV, [wm] * len(P), [lerp(FT['jet01'][0], FT['jet01'][1], i / steps) for i in range(steps + 1) for q in range(S)] if FT else 0.0, [tuple((rings[min(i + 1, steps)][0] - rings[max(i - 1, 0)][0]).normalized()) for i in range(steps + 1) for q in range(S)], [(ring[q][2], tot) for _, ring, tot in rings for q in range(S)]); facts['jets'] += 1
+        CL = FO.get('clusters')                                                                                           # take 23: where the shapes give it (foam.clusters), foam stands in masses at the foot: each a mound (a smooth core) under many small round lumps; without the key nothing here, as before
+        for j in range(CL['count'] if CL else 0):
+            MR, MH = rng.uniform(*CL['radiusM']), rng.uniform(*CL['heightM']); z = z0 + rng.uniform(-1, 1) * foot_half * CL['spread01']; x = foot_x + d * rng.uniform(-FO['alongM'], FO['alongM']) * CL['spread01']
+            MZ = MR * rng.uniform(*CL['stretchZ']) if CL.get('stretchZ') else MR                                   # second form: a mound may be longer along the foot line than across it (clusters.stretchZ)
+            if CL.get('towardWayM'): x = foot_x + d * rng.uniform(*CL['towardWayM'])                                # and stand from the foot line toward the way (clusters.towardWayM, metres; the rule of the way's clear width below still holds it off)
+            EN = CL.get('ends')                                                                                     # and a share of the mounds stands at the two ends of the foot line, beside the fall (clusters.ends)
+            if EN and rng.uniform(0, 1) < EN['share01']: z = z0 + rng.choice((-1, 1)) * foot_half * rng.uniform(*EN['at01']); x = foot_x - d * rng.uniform(*EN['backM'])
+            reach = MR * (1 + (CL['billow']['gain01'] if CL.get('billow') else 0.0)) + CL['lumpRadiusM'][1] * (1 + FO['rough01'])
+            x = mid - d * max(K['wayClearM'] + reach, (mid - x) * d); x = face + d * max(reach * 0.5, (x - face) * d); c0 = Vector((x, floor, z))
+            def ball(c, r, h, A, B, tint, lo, rz=None, bil=None):                                  # third form: with `bil` (clusters.billow) the ball's skin swells in rounded heads with creases between them (a sum of the noise's absolute value over octaves), and the heads are paler
+                nonlocal nearest
+                sd = rng.uniform(0, 100); P, UV, TT = [], [], []
+                for a in range(A + 1):
+                    ph = lo + (math.pi / 2 - lo) * a / A
+                    for bb in range(B):
+                        th = 2 * math.pi * bb / B; dirv = Vector((math.cos(ph) * math.cos(th), math.sin(ph), math.cos(ph) * math.sin(th)))
+                        bw = sum(abs(noise.noise(dirv * bil['scale'] * 2 ** o + Vector((sd, 7.0 * o, 0)))) ** bil.get('power', 1) / 2 ** o for o in range(bil['octaves'])) if bil else 0.0   # fourth form: billow.power over 1 rounds the creases between the heads
+                        rough = 1 + FO['rough01'] * noise.noise(dirv * FO['roughScale'] + Vector((sd, 0, 0))) + (bil['gain01'] * bw if bil else 0.0); q = c + Vector((dirv.x * r * rough, dirv.y * h * rough, dirv.z * (rz or r) * rough))
+                        TT.append(min(1.0, max(0.0, lerp(tint[0], tint[1], a / A) + (bil['tintGain'] * (bw - bil['tintMid']) if bil else 0.0))))
+                        P.append(tuple(q)); UV.append((bb / B, a / A)); nearest = min(nearest, off_way(q.x, q.z))
+                F = [faced(P, [a * B + bb, a * B + (bb + 1) % B, (a + 1) * B + (bb + 1) % B, (a + 1) * B + bb], (Vector(P[a * B + bb]) + Vector(P[(a + 1) * B + (bb + 1) % B])) / 2 - c + Vector((0, 0.01, 0))) for a in range(A) for bb in range(B)]
+                lay(foam, P, F, UV, [fm] * len(P), TT); facts['foam'] += 1
+            ball(c0, MR * CL['core01'], MH * CL['core01'], max(2, CL['coreRings'] // coarse), max(5, CL['coreAround'] // coarse), CL['coreTint01'], 0.0, MZ * CL['core01'], CL.get('billow'))
+            for i in range(rng.randint(*CL['lumps']) // coarse):
+                th = rng.uniform(0, 2 * math.pi); up = rng.uniform(0, 1) ** CL['topPower']; ph = math.asin(up); r = rng.uniform(*CL['lumpRadiusM']); t0 = lerp(CL['tint01'][0], CL['tint01'][1], up)
+                c = c0 + Vector((math.cos(ph) * math.cos(th) * MR, max(r * 0.5, math.sin(ph) * MH), math.cos(ph) * math.sin(th) * MZ)) * CL['sunk01']
+                ball(c, r, r * rng.uniform(*CL['lumpHigh01']), max(3, CL['rings'] // coarse), max(5, CL['around'] // coarse), (t0, min(1.0, t0 + CL['tintUp'])), -math.pi / 2)
         for j in range(FO['count']):                                                                                      # foam where it lands: low rough domes on the floor
             r, h = rng.uniform(*FO['radiusM']), rng.uniform(*FO['heightM']); z = z0 + rng.uniform(-1, 1) * foot_half; x = foot_x + d * rng.uniform(-FO['alongM'], FO['alongM'])
             if FO.get('heap'): hp = 1 + FO['heap'] * max(0.0, 1 - abs(x - foot_x) / FO['alongM']) * max(0.0, 1 - abs(z - z0) / foot_half); r *= hp; h *= hp   # take 21: where the shapes give it (foam.heap), a mound is larger the nearer it lies to the middle of the foot: a heap of foam where the fall lands; without the key as before
