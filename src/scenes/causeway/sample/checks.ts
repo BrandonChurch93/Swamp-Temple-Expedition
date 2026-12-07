@@ -1047,6 +1047,44 @@ export function carveOwnFaults(fallen: Record<string, { tiers: Record<string, Fa
 }
 
 /**
+ * How far the stone of a head's file stands back from the back corners of its own block, seen from above
+ * (take 29: the fallen head left of the walker's way is a rounded head, as the unit's approved picture has it,
+ * where a standing head is a block with corners). Of the stone's points between `slab[0]` and `slab[1]` of the
+ * stone's height (a slab under the ears, where nothing but the block stands): the least way, in plan, from a
+ * back corner of that slab's own box (as wide as its widest point either side of the middle, as far back as
+ * its hindmost) to a point of the stone, in metres. A square block comes close to its corners, a round one
+ * stays off them. Null where the stone has no point in the slab.
+ */
+export function backCornerGap(bytes: Uint8Array, stone: string, slab: readonly number[]): number | null {
+  const glb = readGlb(bytes);
+  const points: number[][] = [];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) points.push(point);
+    }
+  }
+  const high = points.reduce((most, point) => Math.max(most, point[1]), -Infinity);
+  const inSlab = points.filter((point) => point[1] >= slab[0] * high && point[1] <= slab[1] * high);
+  if (inSlab.length === 0) return null;
+  const half = inSlab.reduce((most, point) => Math.max(most, Math.abs(point[0])), 0);
+  const back = inSlab.reduce((least, point) => Math.min(least, point[2]), Infinity);
+  return inSlab.reduce((least, point) => Math.min(least, Math.hypot(half - Math.abs(point[0]), point[2] - back)), Infinity);
+}
+
+/**
+ * What is wrong with how round a fallen head's block is (head.json, `fallenRoundEach`; take 29). `gap` is the
+ * head's `backCornerGap`, `least` what the data asks of it in metres (0: nothing is asked of this head).
+ * Nothing where the stone stays off the back corners of its block by `least` at least.
+ */
+export function roundFaults(gap: number | null, least: number): string[] {
+  if (!(least > 0)) return [];
+  if (gap === null) return ['the stone has no point in the slab where the block\'s back corners are looked for.'];
+  if (gap < least) return [`the stone comes within ${gap.toFixed(3)} m of the back corners of its block, the data asks ${least} m at least: the block is square where a rounded head is asked.`];
+  return [];
+}
+
+/**
  * What is wrong with the band of the heads that bear a fringe (the data's `fallenFringeBand` for the fallen heads,
  * take 15, and `variantFringeBand` for the upright other heads: the
  * band's break and the bites out of its lower edge are cut after the fringe is laid and bit it off whole, so
