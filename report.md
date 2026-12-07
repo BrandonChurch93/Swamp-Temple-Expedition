@@ -4,6 +4,10 @@ Written Dec 6, 2026, 10:18 PM MT (clock read 22:18:28), whole, ahead of the limi
 
 The lead's two mails of 10:07 PM and 10:12 PM MT (Brandon's 36 more hours; the correction) are saved word for word and read again. The sentence on mailing each finished take is withdrawn, so I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly. My addition of 10:10 PM MT named that sentence and n3045's line as two lines that read against each other and took a reading (one mail a take); that reading is void since the correction, and no mail was sent under it.
 
+## Added 10:37 PM MT (clock read 22:37:12)
+
+- The four on `9480a246` still runs (since 10:14:30 PM MT; `npm run build` 0, the tests running; its end is due at about 10:51 PM MT). Beside it since 10:20 PM MT: reading alone (the bake's script for the trunks, my measuring script), and waits. Nothing else changed; `FOR THE BATCH:` stays `ff82008f` until that four has ended.
+
 ## Added 10:20 PM MT (clock read 22:20:21)
 
 - The landing's frame seen again, whole and large, unmarked (the frame of 10:08 PM MT, takes 121 and 122 laid; reading only, beside the four). It mends my words on `p1.jpg` below, which I wrote from the small pair. What I see now, plainly (STATED, by eye; measured by code once the four has ended): the near mooring post stands where the picture has it, at the right of the middle; the machete is in its top, but upright and seen thin, a stick with a dark grip, where the picture's leans and shows its broad blade; the lantern hangs on the post's left, small, grey and unlit, where the picture's hangs lower on the post's right, large and lit. So "at posts further down the deck" below is wrong: both are at the near post. The layout's own note on that post: "Position read from picture 01"; the two things are the hands builder's.
