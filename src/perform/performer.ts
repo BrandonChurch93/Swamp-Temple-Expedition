@@ -100,7 +100,15 @@ export class Performer {
   /** 0 while his feet wait for his head: under a roof lower than it he does not walk on before it is down (src/perform/whole.ts, `roofTick`); 1 otherwise. */
   holdBack = 1;
   /** What his looks beside the way keep from one leg of a walk to the next: which thing comes next, the side of the water he looks to next, the trunks he has looked at. */
-  wayLooks: { turn: number; side: number; seen: Set<Shape>; heads: Set<string>; held: Set<string>; log: { tick: number; until: number; kind: 'trunk' | 'water' | 'footing' | 'head' | 'held' }[] } | null = null;
+  wayLooks: { turn: number; side: number; seen: Set<Shape>; heads: Set<string>; held: Set<string>; log: { tick: number; until: number; kind: 'trunk' | 'water' | 'footing' | 'head' | 'held' | 'picture' }[] } | null = null;
+  /**
+   * The looks where the picture of a next place looks that he owes: each until he has made it standing at the stop
+   * that picture was taken beside (src/perform/whole.ts, `lookAhead`; with one thing in both hands he does not stand
+   * for it). With each: the place the picture was taken from and what its camera looks at (world/layout.json,
+   * `cameras`). He makes such a look walking, as he passes that place with one thing in both hands, carried low
+   * (`looksOnTheWay`).
+   */
+  owedViews: { from: Vec3; at: Vec3 }[] = [];
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
   private way: [number, number][] = [];
@@ -225,6 +233,17 @@ export class Performer {
 
   /** How far below its place each hand's rest lies, in metres: the hand that carries is lowered while he glances (src/perform/whole.ts, the look back with the glance). */
   lowered: Record<HandName, number> = { main: 0, other: 0 };
+
+  /**
+   * How much of performer.build.carryLowerM lies on both hands now, 0 to 1 (the lead's note n3044 of Dec 5, 2026,
+   * Ask B: "the disc carried low behind a new key"): a man carries a heavy stone low, at arm's length, and not
+   * before his chest, where it stands in his frame at a level look (the lead's note n3030, point 3: "hands and
+   * what they carry rest low"). It rises while both hands carry one thing and falls once they do not, each within
+   * performer.build.handSettleSeconds; it falls too while `carryHigh` is asked.
+   */
+  carryLow = 0;
+  /** Asked by the one look at the thing he carries (src/perform/whole.ts, `beginHeld`): for that look he lifts it before his chest, into his view, and lowers it as the look ends. */
+  carryHigh = false;
 
   /**
    * How far each hand's rest is taken up to the place before his eyes (`raisedTo`), 0 for not at all to 1 for all
@@ -369,6 +388,8 @@ export class Performer {
     this.legFrom = [this.state.walker.feet[0], this.state.walker.feet[2]];
   }
   get walking(): boolean { return this.way.length > 0; }
+  /** He goes on along the way he was given without turning to it (`WalkAsk.back`), or turns to it again; the way and what else was asked of the walk stand. */
+  backward(on: boolean): void { if ((this.ask.back === true) !== on) this.ask = { ...this.ask, back: on }; }
   /** How many points of the way he was given he has still to come to. */
   get wayLeft(): number { return this.way.length; }
   /** True once the feet stand still. */
@@ -423,7 +444,7 @@ export class Performer {
     // One arm swings with one foot, the other with the other: half a step apart, and each a little off by its drift.
     const swing = this.n.armSwingM * amount * Math.sin(Math.PI * this.stepPhase + (side > 0 ? 0 : Math.PI) + h.drift[3](t));
     const [fx, fz] = turned(0, -1, this.headYaw / 2);
-    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - this.lowered[hand] + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
+    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - Math.max(this.lowered[hand], this.n.carryLowerM * glide(this.carryLow)) + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
     const share = this.raised[hand];
     if (share > 0) {
       // Raised: the place stands in the frame of his look, so the thing in the hand stays where it is in his view as he looks about.
@@ -516,6 +537,8 @@ export class Performer {
     const carried = this.carried();
     if (carried === null) this.holding = null;
     else if (this.holding === null || this.holding.id !== carried) this.holding = { id: carried, from: this.state.tick };
+    // Both hands go low under what they carry together, and come up where they carry nothing or he lifts it to look at it.
+    this.carryLow = toward(this.carryLow, carried !== null && !this.carryHigh ? 1 : 0, dt / n.handSettleSeconds);
 
     // A floor that moves under his feet carries what he walks to with it: the points of his way are places on that floor.
     const under = this.moving().flatMap((m) => m.moving.floors).find((f) => inside(f.shape, w.feet[0], w.feet[2]));

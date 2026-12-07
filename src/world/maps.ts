@@ -303,7 +303,7 @@ export class Sheets {
   }
 
   /** Lays on `material` the sheets that the unit's table of the model `file` names for the material's name, once they are read: the sheets lie beside the table. */
-  dress(file: string, material: THREE.MeshStandardMaterial): void {
+  dress(file: string, material: THREE.MeshStandardMaterial, named: string = material.name): void {
     const folder = folderOfModel(file);
     if (folder === null) return;
     const tableName = this.tableNameOf(file);
@@ -315,7 +315,7 @@ export class Sheets {
     const work = this.table(beside, tableName)
       .then(async (table) => {
         // The drawn file's own row first, where the table has one (`mapsByFile`); else the unit's.
-        const entry = sheetsOf(table, material.name, file);
+        const entry = sheetsOf(table, named, file);
         if (entry === null) return;
         const one = (name: string | null) => (name === null ? null : this.picture(beside + name));
         // The second set is read only for a surface whose mesh has the field: no other reads it.
