@@ -4,6 +4,10 @@ Written Dec 7, 2026, 2:01 AM MT (clock read 02:01:07), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 4:24 AM MT, Dec 7 (clock read 04:24:17)
+
+- The fresh frames on `82bca17f` are being drawn since 4:05:30 AM MT: the build 0, `crossing.test` 0, `gate.test` 0 (read 4:24:17 AM MT); `logrun.test` still draws. This push runs beside that last frame, against my own rule of nothing beside a frames job, because the lead's rule of a push every 20 minutes stands first; if that frame comes back void it is drawn again alone. Not seen yet, nothing judged.
+
 ## Added 4:04 AM MT, Dec 7 (clock read 04:04:33)
 
 - `82bca17f95b437d846eddb16151f81c1eabbf565` (take 128 of the boardwalk's lianas and main `49f9b26b`) is GREEN by its four, alone, 3:21:14 to 4:03:59 AM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (245 files of 245 passed; 2,611 tests passed, 1 expected fail, 2 skipped; 2,500.33 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes, every frame the same bytes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as before). `tests/core/page.test.mjs` passed inside it (ask r: four fours red by it, ten green now).
