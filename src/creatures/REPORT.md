@@ -1,9 +1,13 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:02 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:19 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:19 AM MT, Dec 7: my four still running alone on `ab049209` (the spider's twenty-fifth take); nothing else changed (the four have not run on this commit)
+
+- My four #28 runs alone on `ab049209b72de058583ac26d9f834ace60cce376` since 11:56 PM MT, Dec 6 (MEASURED so far: tsc exit 0, build exit 0; the tests and the determinism line have not ended). Nothing runs beside it. Its ends come in the next entry.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 12:02 AM MT, Dec 7: the spider's twenty-fifth take laid and pushed (the fangs as thin crescents under lobes pale above and dark below; `ab049209`), my four running alone on it (the four have not run on this commit)
 
 - Laid as commit `94caafe941a94bfedf018db85320e3e2936475d5` and pushed 11:55 PM MT, Dec 6, as the tip `ab049209b72de058583ac26d9f834ace60cce376` (that commit with main `fbd8c2cf` merged, the kit's text alone), on the lead's note n3045, point 2, by my own recommendation, as a commit of its own that one revert takes back. The bake is `019c48505fd92abf282185d9da2d6a83626e37a7` of the bake branch, never merged; three runs of both its lines wrote the same bytes.
