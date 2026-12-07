@@ -3018,6 +3018,64 @@ def build_torrents():
     DRESSING.append({'part': part, 'name': K['name'], 'at': K['each'][0]['wall'], 'area': str(K['area']), 'clearOf': K['clearOf']})
     return facts
 
+def build_great_stone():
+    """The escape beside S13 (the deputy's notes n3053 and n3063 of Dec 7, 2026; the lead's word of 8:59 AM MT: on the branch agent/scenes-far-s13 alone, with a pair beside S13;
+    it reaches main only by the lead's addendum): the great round stone standing before the far arch of the hall of roots, and broken blocks in the air before it. Dressing:
+    no thing of the layout, no stop of the body, nothing moves. The stone is as wide as the layout's round door (greatStone.sizeOf, read by its name) and greatStone.thickM thick,
+    turned greatStone.turnDeg about the upright so that its rim shows at the right as S13 has it; its front is carved in rounds: a raised band at the rim, a sunk field with
+    rings cut round a hub, a cup with a boss in the hub; its rim is chipped. One turning, front to back, the same corners in every band, worn smooth."""
+    K = SH['greatStone']; part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, slug(K['material'])); M, G, H, CH, WR = K['masks'], K['rings'], K['hub'], K['rimChips'], K['wear']
+    door = next(o for a in LAY['areas'] for o in a.get('solids', []) if o['name'] == K['sizeOf']); R = door['size'][0] / 2; t = K['thickM']; ch = K['chamferM']
+    room = next(a for a in LAY['areas'] if str(a['id']) == str(K['area'])); arch = next(o for o in room['openings'] if o['name'] == K['before']); floor = room['floor_y']
+    th = math.radians(K['turnDeg']); ax = Vector((math.cos(th), 0.0, math.sin(th))); up = Vector((0.0, 1.0, 0.0)); nf = Vector((-math.sin(th), 0.0, math.cos(th)))
+    c = Vector((arch['centre'][0] + K['asideM'], floor + R - K['sunkM'], arch['centre'][2] + K['inM']))
+    n = TIER.get('greatStoneSides', K['sides']); per = TIER.get('greatStonePerRing', K['perRing']); rb = R - K['bandM']
+    def depth(r):
+        if r >= rb: return 0.0
+        d = K['fieldDeepM'] * min(1.0, (rb - r) / K['slopeM'])
+        if r > H['radiusM']: d += G['deepM'] * (0.5 - 0.5 * math.cos(2 * math.pi * (r - H['radiusM']) / G['pitchM'])) ** G['power'] * min(1.0, (rb - r) / G['pitchM'])
+        else: d += H['deepM'] * math.sin(math.pi * r / H['radiusM']) ** 2
+        return d
+    deepest = K['fieldDeepM'] + max(G['deepM'], H['deepM'])
+    m = max(4, math.ceil(R / (G['pitchM'] / per))); k_rim = TIER.get('greatStoneRimSteps', K['rimSteps'])
+    # the turning's outline from the front's middle to the back's: (radius, how far before the stone's middle plane, front or rim or back)
+    prof = [((R - ch) * j / m, t / 2, 'front') for j in range(1, m + 1)] + [(R, t / 2 - ch - (t - 2 * ch) * j / k_rim, 'rim') for j in range(k_rim + 1)] + [(R - ch, -t / 2, 'back'), (R * 0.5, -t / 2, 'back')]
+    V, UV, C = [], [], []
+    def put(x, y, z, uv, col): V.append(tuple(c + ax * x + up * y + nf * z)); UV.append(uv); C.append(col)
+    def masks(sunk01, y):
+        low = max(0.0, 1 - (c.y + y - floor) / M['mossLowOverM'])
+        return (min(1.0, M['mossSunk01'] * sunk01 + M['mossLow01'] * low * low), min(1.0, M['wetLow01'] * low + M['wetSunk01'] * sunk01), 1 - M['shut01'] * sunk01)
+    for r, z, kind in prof:
+        for k in range(n):
+            a = 2 * math.pi * k / n; ca, sa = math.cos(a), math.sin(a)
+            chip = max(0.0, noise.noise(Vector((ca * R / CH['scaleM'], sa * R / CH['scaleM'], CH['seed']))) - CH['from01']) / (1 - CH['from01'])
+            if kind == 'front':
+                d = depth(r); edge = max(0.0, (r - rb) / K['bandM']) ** 2                          # toward the rim the chips bite in
+                w = WR['deepM'] * (0.5 + 0.5 * noise.noise(Vector((r * ca / WR['scaleM'] + WR['seed'], r * sa / WR['scaleM'], 0.0))))
+                rr = r - CH['inM'] * chip * edge; put(rr * ca, rr * sa, z - d - w - CH['deepM'] * chip * edge, (rr * ca / K['tileM'], rr * sa / K['tileM']), masks(min(1.0, d / deepest), rr * sa))
+            elif kind == 'rim':
+                front01 = max(0.0, 1 - (t / 2 - z) / (CH['deepM'] * 2)); w = WR['rimM'] * (0.5 + 0.5 * noise.noise(Vector((R * ca / WR['rimScaleM'], R * sa / WR['rimScaleM'], z / WR['rimScaleM'] + WR['seed']))))
+                rr = r - w - CH['inM'] * chip * front01; put(rr * ca, rr * sa, z, (a * R / K['tileM'], z / K['tileM']), masks(0.0, rr * sa))
+            else: put(r * ca, r * sa, z, (r * ca / K['tileM'], r * sa / K['tileM']), masks(0.0, r * sa))
+    rows = len(prof); F = [[i * n + k, (i + 1) * n + k, (i + 1) * n + (k + 1) % n, i * n + (k + 1) % n] for i in range(rows - 1) for k in range(n)]
+    put(0.0, 0.0, t / 2 - WR['deepM'] * 0.5, (0.0, 0.0), masks(0.0, 0.0)); F += [[len(V) - 1, k, (k + 1) % n] for k in range(n)]
+    put(0.0, 0.0, -t / 2, (0.0, 0.0), masks(0.0, 0.0)); last = (rows - 1) * n; F += [[len(V) - 1, last + (k + 1) % n, last + k] for k in range(n)]
+    sh.add(V, F, UV, C)
+    lo = [min(v[i] for v in V) for i in range(3)]; hi = [max(v[i] for v in V) for i in range(3)]
+    facts = {'part': part, 'acrossM': round(2 * R, 4), 'thickM': t, 'turnDeg': K['turnDeg'], 'centre': [round(v, 4) for v in c], 'min': [round(v, 4) for v in lo], 'max': [round(v, 4) for v in hi], 'sides': n, 'rings': rows,
+             'triangles': sum(len(f) - 2 for f in F), 'blocks': []}
+    # the broken blocks in the air: each a stone of the hall's walls, broken, turned as it falls; none over the walker's way
+    from mathutils import Euler
+    B = K['blocks']; bs = shape(part, slug(ST['wall']['material'])); body = CFG['walk']['bodyWidthM'] / 2; ALL = tuple((a, s) for a in range(3) for s in (-1, 1))
+    for i, E in enumerate(B['each']):
+        tmp = Shape(); h = [v / 2 for v in E['sizeM']]; at = Vector(E['at'])                      # built where it hangs (its masks are counted from its own height), then turned about its middle
+        block(tmp, [at[a] - h[a] for a in range(3)], [at[a] + h[a] for a in range(3)], rng_for(f'greatStone:block:{i}'), tile=B['tileM'], seen=ALL, of=B.get('of'))
+        e = Euler([math.radians(v) for v in E['turnDeg']], 'XYZ').to_matrix()
+        P = [tuple(at + e @ (Vector(v) - at)) for v in tmp.v]; reach = max((Vector(p) - at).length for p in P)
+        if min(abs(p[0]) for p in P) < body + B['clearM']: raise SystemExit(f'a block in the air stands over the way: {E}')
+        bs.add(P, tmp.f, tmp.uv, tmp.col); facts['blocks'].append({'at': E['at'], 'reachM': round(reach, 3), 'nearestToTheWayM': round(min(abs(p[0]) for p in P), 3)})
+    DRESSING.append({'part': part, 'name': K['name'], 'at': K['before'], 'area': str(K['area']), 'clearOf': K['clearOf'], 'onTheWay': K['onTheWay']})
+    return facts
 def build_set(tier):
     """One set of the unit's models (kit/06-ASSETS.md, Built assets: two sets from one source; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT):
     the same things in the same places, drawn from the same seeds; a set differs only in how its shapes are cut."""
@@ -3047,6 +3105,7 @@ def build_set(tier):
     if 'roundDoor' in SH: facts = {**facts, 'roundDoor': build_round_door()}; print('ROUND DOOR', tier, json.dumps(facts['roundDoor']))
     if 'doorCorners' in SH: facts = {**facts, 'doorCorners': build_door_corners()}; print('DOOR CORNERS', tier, json.dumps(facts['doorCorners']))
     if 'torrents' in SH: facts = {**facts, 'torrents': build_torrents()}; print('TORRENTS', tier, json.dumps(facts['torrents']))
+    if 'greatStone' in SH: facts = {**facts, 'greatStone': build_great_stone()}; print('GREAT STONE', tier, json.dumps(facts['greatStone']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
     objects, mats = to_blender()
