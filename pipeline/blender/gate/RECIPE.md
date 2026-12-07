@@ -291,3 +291,11 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The roots and moss over the tiers of the temple front, take 41 (Dec 6, 2026, 5:12 PM MT)
 
 - The lead's note n3047 of Dec 6, 2026, line 1, again ('they pour like wax and end in blunt knobs. S05's taper, fork down to hair roots, wrap the tier edges'): the great root down the right jamb stays one to about the base tier's top and parts there into more and straighter fingers that splay to the paving (take 40's limbs left it high and arced out before the tiers); the ends on the paving of the three jamb rows wander less, those of the left rows longer and thinner; the two rows of the left jamb cling to the left base tier's face as the right jamb's row clings to the right one's. On `agent/scenes-far-bake` at `480212a9`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roots and moss over the tiers of the temple front, take 42 (Dec 6, 2026, 5:36 PM MT)
+
+- The lead's note n3047 of Dec 6, 2026, line 1, again (S05's roots 'wrap the tier edges and press into the joints'): the four rows of roots over the three tiers (left and right, stout and thinner) bend closely over each tier's edge and through each inner corner (rounded over 14 passes and lifted over 3 points; 28 and 4 before), where they swept so wide that they stood off the stone as handles. No number is drawn for it: every root keeps its place along the front. On `agent/scenes-far-bake` at `d1fa0a50`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 6, 2026, 5:36 PM MT)
+
+- Take 17: the roots over the temple top begin where the stout roots of the front begin, and those bend more closely over the tiers' edges since the growth's take 42 (none of their own shapes changed). On `agent/scenes-far-bake` at `d1fa0a50`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
