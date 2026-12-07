@@ -1724,6 +1724,7 @@ def build_wall_growth():
             x = max(pv_lo[0] + r + FKp['marginM'], min(pv_hi[0] - r - FKp['marginM'], p[0])) if p[1] < foot + FKp['overFloorM'] + 2 * r else p[0]
             out.append(p if x == p[0] else [x, p[1], p[2]])
         return out
+    rgb = rng_for('wallGrowth:bunch') if R.get('bunch') else None                                             # the gate's take 50: the thin roots' bunches draw from a seed of their own (only where the key stands)
     rgo = rng_for('wallGrowth:runOn') if K.get('runOn') else None                                        # the gate's take 2: the roots that run on over a step draw from a seed of their own
     def frame_of(s2):
         """A wall's own frame: its centre, its half sizes, the way along it and the way out of its face toward the middle of the floor."""
@@ -1757,8 +1758,11 @@ def build_wall_growth():
             r = rng.uniform(*M['radiusM']); u_p = rng.uniform(-half[0] + r, half[0] - r); pad(at(u_p, top_of(u_p) - r * 0.1, -rng.uniform(0.0, M['backM'])), up, th, al, r)
         for _ in range(int(M['facePerM'] * s['size'][0] + rng.random())):                                               # on the face below the edge, fewer further down
             r = rng.uniform(*M['radiusM']) * M['face01']; d = M['downM'] * rng.random() ** M['downPower']; u_p = rng.uniform(-half[0] + r, half[0] - r); pad(at(u_p, top_of(u_p) - d, -r * 0.1), th, al, up, r)
-        for _ in range(rng.randint(*R['count'])):
+        # The gate's take 50 (seen beside S05: thin roots hung down every tier at even gaps, as a comb, where S05's hang in a few loose bunches and leave stone bare between them): where the shapes ask it (roots.bunch), each wall draws bunch.count places along its length (none: the wall keeps no thin root), and each thin root starts within bunch.spreadM of one of them and leans away from its bunch's middle by up to bunch.fanM on its way down, its own drift counted bunch.drift01 times. Shapes without the key are made as before.
+        cbs = [rgb.uniform(-half[0] + R['insideM'], half[0] - R['insideM']) for _ in range(rgb.randint(*R['bunch']['count']))] if rgb is not None else None
+        for _ in range(rng.randint(*R['count']) if cbs is None or cbs else 0):
             r0 = rng.uniform(*R['radiusM']); u0 = rng.uniform(-half[0] + R['insideM'], half[0] - R['insideM']); sv = rng.uniform(0, 1000); back = rng.uniform(*R['fromBackM']); drift = rng.uniform(-R['driftM'], R['driftM']); top = top_of(u0)
+            if cbs: BN = R['bunch']; off = rgb.uniform(-1, 1); u0 = max(-half[0] + R['insideM'], min(half[0] - R['insideM'], rgb.choice(cbs) + off * BN['spreadM'])); drift = off * BN['fanM'] + drift * BN['drift01']; top = top_of(u0)
             base = c[1] - half[1] if K.get('footOf') == 'wall' else foot                                               # a stepped front: a root ends on the step its own tier stands on, not at the floor
             end = base if rng.random() < R['toFloor01'] else base + rng.uniform(*R['endsUpM']); lift = r0 * R['proud01']; pts, radii, face = [], [], []
             on = None; tip = R['tip01']
@@ -1855,6 +1859,7 @@ def build_wall_growth():
                 sgn = 1.0 if rows[-1][0] > 0 else -1.0; wide = hi - lo - 2 * G['insideM']; a0 = ((lo + G['insideM']) if sgn > 0 else (hi - G['insideM'])) + sgn * rgs.uniform(*TT['from01']) * wide
                 drift = sgn * rgs.uniform(*TT['fanM']); fo = min(rgs.uniform(*TT['footOutM']), (far - rows[-1][1] - r0) * 0.5); ground = min(ground, far - rows[-1][1] - r0 - fo)
                 if TT.get('sag01'): sag = rgs.uniform(*TT['sag01'])                                                # take 6: between two edges it sags toward the inner corner, as a root that lies heavy; drawn only where the key stands
+                if G.get('floorSplay'): turn = sgn * abs(turn)                                                    # the gate's take 50: a root whose shapes ask it (floorSplay) turns on the floor to the side away from the door, never toward it, as a claw; no number more is drawn; shapes without the key are made as before
             corners = [(rows[0][1] - back, rows[0][2])]                                                             # the root's way in the upright plane, out and up: over each top to its edge, down each face
             for i, (a, d, top, bot, h) in enumerate(rows if not TT else []):
                 nxt = rows[i + 1][2] if i + 1 < len(rows) else bot
@@ -1877,7 +1882,7 @@ def build_wall_growth():
                     elif over is not None: a = max(lof - over, min(hif + over, a))
                     if TT and G.get('sideBow'):                                                                    # the gate's take 26: a root down a narrow wall (a door's jamb) need not stand as a pillar: on its way down it bows to the side away from the door (outM at its foot, by a power of its way) and may wind about that bowed line by room01 of the bow; never nearer the door than before; no number is drawn for it; shapes without the key are made as before
                         SBk = G['sideBow']; sb = sgn * SBk['outM'] * min(1.0, sn / total) ** SBk['power']; wr = SBk['room01'] * abs(sb); wlo = wr + (SBk.get('windRoomM', 0.0) * min(1.0, sn / SBk['windRoomOverM']) if sgn < 0 and SBk.get('windRoomM') else 0.0); whi = wr + (SBk.get('windRoomM', 0.0) * min(1.0, sn / SBk['windRoomOverM']) if sgn > 0 and SBk.get('windRoomM') else 0.0)   # the gate's take 31: on the side away from the door the root has windRoomM more room to wind in, grown in over its first windRoomOverM, so that its winding is not cut flat at the jamb's edges (it stood as a straight band); no number is drawn for it; shapes without the key are made as before
-                        a = (max(lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt) + r - wlo, min(lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt) - r + whi, araw)) if not onfloor else max(lof - (over or 0.0) - wlo, min(hif + (over or 0.0) + whi, araw))) + sb
+                        a = (max(lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt) + r - wlo, min(lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt) - r + whi, araw)) if not onfloor else max(lof - (over or 0.0) - wlo - (G['floorSplay']['awayM'] if G.get('floorSplay') and sgn < 0 else 0.0), min(hif + (over or 0.0) + whi + (G['floorSplay']['awayM'] if G.get('floorSplay') and sgn > 0 else 0.0), araw))) + sb   # take 50: on the floor a root that splays has floorSplay.awayM more room on the side away from the door
                     kink = abs(noise.noise(Vector((sv, sn / G['kinkScaleM'], 8.8)))) * G['kinkM']
                     if slant: out, y = lerp(p0[0] + lift, p1[0], tt), lerp(p0[1], p1[1], tt) + lift              # slanting down over the inner corner, from the face onto the step
                     elif flat and i == n and not last: out, y = p1[0] + lift * 0.7, p1[1] + lift * 0.7            # round the edge
