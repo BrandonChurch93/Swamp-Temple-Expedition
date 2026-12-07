@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:41 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:51 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:51 AM MT, Dec 7: trial 52 of the spider goes on: the jaws' low fringe nearly gone; the fore thighs' coat tried half as long (not laid) (the four have not run on this commit)
+
+- Trial 52, fourth and fifth try, on the bake branch's tree, nothing committed there (SEEN by me beside the twenty-fifth take and beside S08, unmarked, film tier, tick 520 of the hall's run, from the walker's eyes and from a scratch camera set back; the body's lowest point 0.006 m under the floor in both, MEASURED by the bake; the files' sizes are the twenty-fifth take's).
+- Fourth try: a jaw's bristle no longer than 0.2 of the straight way from its root to the jaw's lowest point: the pale fringe between the fangs is nearly gone and the lobes stay haired and dark toward the fangs, as S08 has them. Kept for the next take. In the same try, for finding alone, the long guard hairs' tips as dark as every hair's: the thin amber needles go dull, but the broad pale blades at both sides of the face stay: they are not the guard hairs' tone.
+- Fifth try (the guard hairs' tips as they were): the coat of a leg's thigh half as long (by the bake's table, the thigh's own numbers). From the walker's eyes the fore thighs read calmer, as brown limbs under a short coat where the twenty-fifth take has long needles over them; from the set-back camera the legs' outline is a little closer. S08's legs are velvety with a fine short coat: nearer, by my eye, but the thighs' skin now shows smooth between the hairs. The pale blades right beside the feelers stay: by their lie they are the fore body's front rim hairs, which stand out round the face as a ruff. That is the next try.
+- Nothing of this is laid; the twenty-fifth take stands on this branch. The newest head green by a whole run of my four is `ab049209b72de058583ac26d9f834ace60cce376`.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 12:41 AM MT, Dec 7: slip 210; trial 52 of the spider's face goes on (two more tries seen, none laid) (the four have not run on this commit)
 
 - Slip 210 (said here as it must be): after a cut of my memory, about 12:31 AM MT, Dec 7, I went on before reading my saved brief again. Before the reread I viewed one picture, unmarked (the face of the first try beside S08); read the jaws' hair lines of the build's script on the bake branch's tree and changed that script and its table there (not committed); wrote and PUSHED report entry 243 (report text alone); wrote one line of my state; and started the second try. No mail, no lay, nothing that moves the performer's whole take. The reread was then done whole, beside the running try (reads of text alone): the saved brief (its sum as the lead measured it), every saved note of the lead to the newest of 10:12 PM MT, Dec 6 (none later), the peers' saved lines, my state.
