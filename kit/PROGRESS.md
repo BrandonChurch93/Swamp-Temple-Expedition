@@ -19,7 +19,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 3:57 PM MT, from commit `947dc1b9`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: near's frames go to fresh reviewers.
-- Open step: owed: walk's 4c ruling; the spider's legs and coat; the heart's first stop; batches 28 to 32: look, then merge; cue list's ten readings; far's E09 to E11; Blocked turns' last three things; E15's helper.
+- Open step: owed: walk's 4c ruling; the spider's legs and coat; the heart's first stop; cue list's ten readings; far's E09 to E11; Blocked turns' last three things; E15's helper.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; `engine_builder` played that build whole on its own machine: the lead's call.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it. Owed: row 1's takes to him as one listening file.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -946,8 +946,9 @@ This chat, the lead's:
 A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that step, do not try a third way, tell the manager; the rest of the build carries on):
 
 - Closed, each by a second way, cause UNKNOWN (the notice: "This agent's turn failed: Response blocked by safety filter"): `engine_builder`, Dec 2, 2026, 9:03 PM MT (whole at `a7b09b4`); `walk_builder`, Dec 3, about 3:04 AM MT (`dea1e95f`) and 5:32 PM MT (`78de4bd`).
-- Dec 4, 2026, 1:43 AM MT: `walk_builder`. The same notice, seven minutes into note n2250 (the plan for the hull's lift at E15); nothing built; cause UNKNOWN. That step is stopped for it; no second way taken yet.
-- Dec 4, 2026, 2:31 PM MT: `scenes_far_builder`. The same notice, six minutes after its mail that named its next step: the ray and the three carved heads on the flooded room's back wall; cause UNKNOWN. Stopped for it; the second way: `walk_builder` carves the heads (n3050).
+- Dec 4, 2026, 1:43 AM MT: `walk_builder`. The same notice, seven minutes into note n2250 (the hull's lift at E15); nothing built; cause UNKNOWN. Stopped; no second way taken.
+- Dec 4, 2026, 2:31 PM MT: `scenes_far_builder`. The same notice, six minutes after its mail that named its next step: the ray and the three carved heads on the flooded room's back wall; cause UNKNOWN. Stopped; the second way: `walk_builder` carves the heads (n3050).
+- Dec 7, 2026, 10:41 AM MT: `scenes_near_builder`. The same notice, at the log run's stone, take 20; cause UNKNOWN. That step is ended (the lead, 10:44 AM MT); no second way.
 
 ## Probe results
 
@@ -1002,16 +1003,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `71a1e907` on `main`; `79950490` green (STATED), for batch 87 |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `3c56943b` on `main`; `7583a7a3` in batch 86 (STATED) |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `71a1e907` on `main`; its next head for batch 87 |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `3c56943b` on `main`; `7583a7a3` in batch 86 |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 86, then note n3066 | batch 85 `f097b391` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3062: the log run's walls | `0265ea87` on `main`; `5f5e8693` in batch 86 (STATED) |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3071: the boardwalk's bark, the moss | `0265ea87` on `main`; `5f5e8693` in batch 86 |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053 to n3063: the escape, then the murals | `a9fd9a4c` on `main`; `078812a1` for batch 87 (the lead's yes) |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `e73b42c6` on `main` |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3061, n3064: the spider's legs, the fish of `S10` | `fa981a99` on `main`; `58414f92` not green yet |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `ab610890` in batch 86 (STATED) |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3057, n3060: the hall's film pair, the flooded beam | `4c65cf6b` in batch 86; machine silent (STATED) |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `ab610890` in batch 86 |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3057, n3060: the hall's film pair, the flooded beam | `4c65cf6b` in batch 86 |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3069: the causeway; a third trial, the last | `93cd761d` on `main`; `0fe90518` for batch 87 |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -2670,6 +2671,7 @@ none
 - Dec 7, 2026, 10:18 AM MT: `look_builder`'s machine stopped answering (STATED by it; `20adb8d3` pushed 9:53 AM, its four's result UNKNOWN); it polls. `4c65cf6b` stays in batch 86.
 - Dec 7, 2026, 10:18 AM MT: engine's head `79950490` green by its five (STATED), for batch 87: `alligator.test`'s look point old [0, -1.2, 39], new [1.3, -1.35, 37.06] (`9e9d9457`), nothing else; its pair opened by the deputy: the animal stands mid-frame.
 - Dec 7, 2026, 10:18 AM MT: the deputy read the builders' reports since 9:51 AM and opened their pairs, unmarked; n3068 (walk, near), n3069 (the lead's word to tools, far, hero, creatures, engine). Clock ticked 10:17 AM. Package: `out/work/share/s1100/`.
+- Dec 7, 2026, 10:53 AM MT: compaction, the four-hundred-and-forty-ninth; picture check pass, 26 of 26 (10:53 AM). late: perform's report read, two of its pairs opened, a line in the seen file, a poll of refs went first.
 
 ## From planning (Dec 1, 2026)
 
