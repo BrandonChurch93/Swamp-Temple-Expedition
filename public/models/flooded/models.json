@@ -284,7 +284,7 @@
    ],
    "triangles": 60974,
    "bytes": 2355444,
-   "sha256": "2b97cc165e1f8463cda1f218549d67baba23d2fb5f313fd88811c08dc9de23cd"
+   "sha256": "e12ca911ff85789beec2a3a3c0dc7e0afee8bae6ff2a7eba62682f6bcccecd05"
   },
   {
    "part": "flooded.ring-right-wall-far-head-half-in-the-water",
@@ -497,9 +497,9 @@
     "fern",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 18524,
-   "bytes": 915980,
-   "sha256": "1247da1a57c5e053684696eb4857b10a5daab861bf3da3bb99c51a2d6e95620f"
+   "triangles": 90236,
+   "bytes": 3729624,
+   "sha256": "8c19ead85f3058acc277e9b55a47d30b02f3de7f305d11532c3e7bf73568bac9"
   },
   {
    "part": "flooded.sunken-plank",
@@ -554,7 +554,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 730826,
+ "triangles": 802538,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -707,10 +707,10 @@
     {
      "thing": "Sunken head, toppled, wrapped in roots",
      "cells": [
-      40,
-      70
+      190,
+      200
      ],
-     "faces": 3700
+     "faces": 38000
     },
     {
      "thing": "Sunken head, pitted, on its side",
@@ -733,13 +733,24 @@
     {
      "thing": "Carved head on the back wall, left (ring)",
      "strands": 9
-    }
-   ],
-   "wraps": [
+    },
     {
      "thing": "Sunken head, toppled, wrapped in roots",
-     "strands": 11,
-     "sides": 6
+     "strands": 3
+    }
+   ],
+   "rootsAcross": [
+    {
+     "thing": "Sunken head, toppled, wrapped in roots",
+     "strands": 7
+    }
+   ],
+   "rolled": [
+    {
+     "thing": "Sunken head, toppled, wrapped in roots",
+     "flattened": 0,
+     "underFoot": 2178,
+     "farthestOutM": 0.0
     }
    ],
    "weeds": [
