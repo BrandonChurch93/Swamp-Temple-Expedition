@@ -664,6 +664,8 @@
    "note": "Four keyways for the disc's four lugs (n2620, point 5), cut the seat's whole depth; atDeg from +x toward +y, seen from the front. Width and depth are starting numbers: they are fitted to hands_builder's lugs when its disc stands."
   },
   "surround": {
+   "acrossM": 0.85,
+   "acrossNote": "The carved surround's width: the round hole with notches of the gate's picture. Until Dec 7, 2026 the builder read it from the layout's stone disc, which the layout then sized by this pictured hole (0.85 m). The lead's addendum 016 makes that disc 0.40 m across, one size in the shallows, in his hands and in the socket: the socket is this door's seat (seat.acrossM, 0.40 m already), not this surround. Read from the disc's new size the surround would be narrower than the seat's own lip and the shape would fold. So the pictured hole keeps its width by this key, a shape number of this unit as collar.outerM is one; the baked door is byte for byte the door of before the addendum.",
    "deepM": 0.06,
    "trench": {"lipM": 0.05, "deepM": 0.22},
    "notches": {

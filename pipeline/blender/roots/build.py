@@ -2453,7 +2453,7 @@ def build_round_door():
     K = SH['roundDoor']; thing = next(s for s in AREA['solids'] if s['name'] == K['thing']); part = f'{UNIT}.{slug(thing["name"])}'; sh = shape(part, slug(K['material']))
     c = thing['centre']; R = thing['size'][0] / 2; t = thing['size'][2]; zf = c[2] + t / 2
     D = CFG['units'][UNIT]['build']['disc']; frm = CFG['units'][D['from']]['build']['things'][D['tool']]
-    hole = next(o for a in LAY['areas'] for o in a.get('solids', []) if o['name'] == frm)['size'][0] / 2      # the surround: as wide as the layout's disc, which the layout sizes by the pictured hole
+    hole = K['surround']['acrossM'] / 2 if 'acrossM' in K['surround'] else next(o for a in LAY['areas'] for o in a.get('solids', []) if o['name'] == frm)['size'][0] / 2      # the surround, the pictured hole with its notches: surround.acrossM where the shapes give it; without the key it is as wide as the layout's disc, as it was while the layout sized that disc by the pictured hole (until addendum 016 made the disc the size of the socket's seat)
     S, Y, C, B, F, M = K['seat'], K['keyways'], K['collar'], K['band'], K['field'], K['masks']; ch = K['chamferM']; eps = 1e-4
     seat = S['acrossM'] / 2 + S['playM']; d1 = K['surround']['deepM']; d2 = d1 + S['deepM']; N = K['surround']['notches']
     def notched(base, G):
