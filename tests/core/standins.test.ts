@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
-import { faultsOf, NO_TURN, standInsOf, type PlanPoint, type StandIn, type StandInShape } from '../../src/core/draw.ts';
+import { faultsOf, NO_TURN, standInsOf, type PlanPoint, type StandIn, type StandInShape, type WaterMark } from '../../src/core/draw.ts';
 import { colourOfName, STANDIN_VIEWS, StandInWorld, trianglesOf, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
 import { SMALL_COLLIDERS, SMALL_FLOOR, SMALL_PATH, smallWorld, UNREAD_WORLD } from './small-world/small-world.ts';
 
@@ -267,5 +267,53 @@ describe('the drawer of stand-ins, on the small world', () => {
     const text = readFileSync(resolve(ROOT, 'src/core/standins.ts'), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(text).not.toMatch(/Light\b|Shadow|shadowMap|Fog\b|Texture|envMap|MeshStandardMaterial|MeshPhysicalMaterial|WebGLRenderTarget/);
     expect(text).not.toMatch(/Math\.random|Date\.now|performance\.now/);
+  });
+});
+
+// What the drawer tells the gathering of frames (`takeMoved`, src/core/renderer.ts) of the marks on the water. A
+// mark is drawn by the look, in the water's own surface, and no ball tells it: while one draws, the drawer cannot
+// tell what moved. But a mark draws only where it moves (a wake) or was born before the picture's own tick (a ring
+// that spreads): the mark a walker who stands in water hands anew at every tick draws nothing (src/world/index.ts,
+// wakesOf and ringMarksOf), and a page whose walker stands in water is at rest like any other.
+describe('the drawer of stand-ins and the marks on the water, as the gathering of frames is told them', () => {
+  const mark = (bornTick: number, more: Partial<WaterMark> = {}): WaterMark => ({ part: 'small.wader', unit, at: [0, 0, 1], bornTick, strength: 1, ...more });
+  /** The same things at every tick (nothing of the list moves): only the picture's tick and its marks differ. */
+  const told = (world: StandInWorld, tick: number | undefined, marks?: readonly WaterMark[]) => {
+    world.show({ ...picture(0), ...(tick === undefined ? {} : { tick }), ...(marks === undefined ? {} : { waterMarks: marks }) });
+    return world.takeMoved();
+  };
+  const atRest = () => {
+    const world = new StandInWorld(numbers);
+    // The first picture is one nothing was told of; from the second, a picture in which nothing moves tells an empty list.
+    expect(told(world, 0)).toBeNull();
+    expect(told(world, 1)).toEqual([]);
+    return world;
+  };
+
+  it('a mark that stands, born at the picture\'s own tick, draws nothing: the drawer still tells what moved', () => {
+    const world = atRest();
+    for (const tick of [2, 3, 4]) expect(told(world, tick, [mark(tick)])).toEqual([]);
+    // A heading with no speed, or a speed with no heading, does not move either.
+    expect(told(world, 5, [mark(5, { headingDeg: 90 }), mark(5, { headingDeg: 90, speedMps: 0 }), mark(5, { speedMps: 1.2 })])).toEqual([]);
+  });
+
+  it('a ring that spreads (a mark born before the picture\'s tick) and a wake (a mark that moves) are changes no ball tells', () => {
+    const world = atRest();
+    expect(told(world, 2, [mark(2)])).toEqual([]);
+    expect(told(world, 3, [mark(3), mark(1)])).toBeNull();
+    expect(told(world, 4, [mark(4), mark(1)])).toBeNull();
+    // The ring has left the list: the water where it stood is another water than a frame before, once more.
+    expect(told(world, 5, [mark(5)])).toBeNull();
+    expect(told(world, 6, [mark(6)])).toEqual([]);
+    expect(told(world, 7, [mark(7, { headingDeg: 90, speedMps: 1.2 })])).toBeNull();
+    expect(told(world, 8)).toBeNull();
+    expect(told(world, 9)).toEqual([]);
+  });
+
+  it('a picture that names no tick cannot say how old its marks are: any mark is a change no ball tells', () => {
+    const world = atRest();
+    expect(told(world, undefined, [mark(0)])).toBeNull();
+    expect(told(world, undefined)).toBeNull();
+    expect(told(world, undefined)).toEqual([]);
   });
 });

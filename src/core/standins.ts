@@ -350,8 +350,10 @@ export class StandInWorld implements DrawableScene {
   private readonly moved = new Moved();
   /** The light of the picture shown last, as one word: a light that changed is a change no ball tells. */
   private lightOf: string | null = null;
-  /** Whether something changed since it was asked last that no ball tells: the light, or a mark on the water. */
+  /** Whether something changed since it was asked last that no ball tells: the light, or a mark on the water that draws. */
   private untold = true;
+  /** Whether a mark on the water drew in the picture shown last: the picture after it, with none, is a change too. */
+  private marksDrew = false;
   /** How many shapes were built since the start: a thing that only moves builds none. */
   private builtCount = 0;
   /** The drawer of the words that float, where the look of the words was handed in, or once they were turned on (`setWords`). */
@@ -480,17 +482,34 @@ export class StandInWorld implements DrawableScene {
       this.drop(kept);
       this.kept.delete(key);
     }
-    // What no ball tells: a light that is not the light of the picture before, and a mark on the water, which
-    // spreads or moves with the tick (./draw.ts, WaterMark) and is drawn by the look.
+    // What no ball tells: a light that is not the light of the picture before; a mark on the water that draws,
+    // which spreads or moves with the tick (./draw.ts, WaterMark) and is drawn by the look; and the picture after
+    // the last such mark, where the water it drew in lies as it lay before it.
     const light = JSON.stringify(picture.lights ?? null);
-    if (light !== this.lightOf || (picture.waterMarks?.length ?? 0) > 0) this.untold = true;
+    const marksDraw = StandInWorld.marksDraw(picture);
+    if (light !== this.lightOf || marksDraw || this.marksDrew) this.untold = true;
     this.lightOf = light;
+    this.marksDrew = marksDraw;
     this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights, picture.eyes.p);
     StandInWorld.place(this.camera, picture.eyes);
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.
     this.words?.show(picture.things.filter((t): t is Words => t.is === 'words'), picture.eyes.p);
     this.look?.setPicture?.(picture);
+  }
+
+  /**
+   * Whether a mark on the water draws in a picture: one that moves (a heading, and a speed over none: a wake), or
+   * one that stands and was born before the picture's own tick (a ring that spreads). A mark that stands and was
+   * born at the picture's tick is the thing itself where it meets the water now, and no ring has left it yet: the
+   * walk hands the mark of a walker who stands in water anew at every tick (src/walk/marks.ts), and the look draws
+   * nothing for it (src/world/index.ts, wakesOf and ringMarksOf). Such a mark is no change: a page whose walker
+   * stands still in water is at rest like any other. A picture that names no tick cannot say how old a mark is:
+   * there every mark counts as one that draws.
+   */
+  static marksDraw(picture: Pick<WorldPicture, 'waterMarks' | 'tick'>): boolean {
+    const tick = picture.tick;
+    return (picture.waterMarks ?? []).some((mark) => tick === undefined || mark.bornTick < tick || (mark.headingDeg !== undefined && (mark.speedMps ?? 0) > 0));
   }
 
   /**
