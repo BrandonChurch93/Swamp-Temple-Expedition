@@ -23,16 +23,87 @@
    "triangles": 4584,
    "bytes": 235232,
    "sha256": "d93b73ad5cbe19f06094bc8b82d289563a99fdf5dfa969446c7e422052086a32"
+  },
+  {
+   "part": "escape.torrents-through-the-side-walls-of-the-hall",
+   "file": "torrents-through-the-side-walls-of-the-hall.glb",
+   "materials": [
+    "torrent-water"
+   ],
+   "triangles": 34956,
+   "bytes": 2526164,
+   "sha256": "c920219eecd669af1e161c403c9cf0ced2dc711b9464d3ab70e63be2e9170286"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 4704,
- "dressing": [],
+ "triangles": 39660,
+ "dressing": [
+  {
+   "part": "escape.torrents-through-the-side-walls-of-the-hall",
+   "name": "Torrents through the side walls of the hall",
+   "at": "Left wall",
+   "area": "6",
+   "clearOf": [
+    "The way out through the hall"
+   ],
+   "min": [
+    -2.7343,
+    -0.0052,
+    -20.1946
+   ],
+   "max": [
+    2.933,
+    3.1799,
+    -16.1454
+   ]
+  }
+ ],
  "stone": {
   "solids": 1,
   "blocks": 1,
   "leftOpen": [],
+  "torrents": {
+   "torrents": 2,
+   "jets": 28,
+   "foam": 92,
+   "each": [
+    {
+     "wall": "Left wall",
+     "through": null,
+     "into": 1,
+     "atZ": -18.3,
+     "fromY": [
+      2.5,
+      3.0
+     ],
+     "widthM": 1.5,
+     "outMps": 2.066,
+     "fallS": 0.749,
+     "footX": -1.153,
+     "footHalfM": 1.4
+    },
+    {
+     "wall": "Right wall, lower",
+     "through": "Gap high in the right wall",
+     "into": -1,
+     "atZ": -18.05,
+     "fromY": [
+      2.5,
+      3.0
+     ],
+     "widthM": 1.0,
+     "outMps": 2.015,
+     "fallS": 0.749,
+     "footX": 1.192,
+     "footHalfM": 1.15
+    }
+   ],
+   "ribbons": 18,
+   "drops": 6957,
+   "nearestToTheWayM": 0.45,
+   "clearOfTheBodyM": 0.25
+  },
   "boards": {
    "things": 1,
    "boards": 26

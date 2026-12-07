@@ -16,6 +16,20 @@ import { Stream } from '../core/random.ts';
 import { apart, bowed, clamp, driftOf, eased, glide, less, lengthOf, plus, times, toward, wrap } from './motion.ts';
 import { buildOf, type PerformBuild } from './numbers.ts';
 
+/** By this much, in metres, a thing's circle lies further than the least gap before the thing is passed by unmeasured: far over any rounding of the sum, far under any gap that is asked. */
+const ROUND_SPARE_M = 1e-6;
+
+/** For each shape, in order: the middle (x, z) and the radius of a circle of the plan that holds it whole, its top and its bottom. */
+function roundOf(shapes: readonly Shape[]): Float64Array {
+  const out = new Float64Array(shapes.length * 5);
+  shapes.forEach((s, i) => {
+    out.set([s.centre[0], s.centre[2], s.kind === 'round' ? s.radiusM : Math.hypot(s.size[0], s.size[2]) / 2, topOf(s), bottomOf(s)], i * 5);
+  });
+  return out;
+}
+
+/** The lowering of his head takes this many times the settling of its turn (performer.build.headSettleSeconds): a body's weight goes down slower than a neck turns. */
+export const DUCK_SETTLE_TIMES = 1.6;
 export const HAND_NAMES: readonly HandName[] = ['main', 'other'];
 const RAD = Math.PI / 180;
 const TURN = Math.PI * 2;
@@ -73,6 +87,8 @@ export class Performer {
   private readonly streams: Record<string, Stream> = {};
   private readonly seed: number;
   private headYaw = 0; private headYawV = 0; private headPitch = 0; private headPitchV = 0;
+  /** The head as the last tick's inputs had it: its height, its turn and its tilt, each to the grain of the inputs. */
+  private headWas: number[] | null = null;
   private aimYaw: number; private aimPitch = 0; private easedYaw: number; private easedPitch = 0;
   private asideWas = 0;
   private turnRate = 0;
@@ -81,6 +97,8 @@ export class Performer {
   gaze: Vec3 | (() => Vec3) | null = null;
   /** A share of his pace for a while: he walks slower while he looks at a thing beside the way. 1 is his pace. */
   paceNow = 1;
+  /** 0 while his feet wait for his head: under a roof lower than it he does not walk on before it is down (src/perform/whole.ts, `roofTick`); 1 otherwise. */
+  holdBack = 1;
   /** What his looks beside the way keep from one leg of a walk to the next: which thing comes next, the side of the water he looks to next, the trunks he has looked at. */
   wayLooks: { turn: number; side: number; seen: Set<Shape>; heads: Set<string>; held: Set<string>; log: { tick: number; until: number; kind: 'trunk' | 'water' | 'footing' | 'head' | 'held' }[] } | null = null;
   /** How far the head is asked to be lowered, in metres. */
@@ -98,6 +116,14 @@ export class Performer {
   private readonly hands: Record<HandName, Hand>;
   /** The solid things of a tick, kept for that tick; and where his feet stood at the tick before. */
   private solidsTick = -1; private solidsKept: Shape[] = [];
+  /**
+   * For each of those solid things five numbers, in its order: the middle of a circle of the plan that holds it
+   * whole (x, z), that circle's radius, its top and its bottom. The gap to a thing is never less than the gap to
+   * its circle, so a thing whose circle already lies further than the least gap found is not measured: the same
+   * gap is found, sooner. The things that stand still are measured once; and the things that move, once a state.
+   */
+  private solidsRound: Float64Array = new Float64Array(0); private stillSolids: Shape[] | null = null; private stillRound: Float64Array = new Float64Array(0);
+  private movingOfState: WorldState | null = null; private movingKept: ReturnType<typeof movingOf> = [];
   private feetWas: Vec3 | null = null;
   private readonly headDrift: ((s: number) => number)[];
   private readonly paceDrift: ((s: number) => number)[];
@@ -173,7 +199,7 @@ export class Performer {
   /** True where water stands over the floor at a point of the plan. */
   wetAt(x: number, z: number): boolean {
     const floor = floorAt(this.world.ground, x, z);
-    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    const waters = [...this.world.ground.waters, ...this.moving().flatMap((m) => m.moving.waters)];
     return floor !== null && waters.some((w) => inside(w.shape, x, z) && topOf(w.shape) > floor);
   }
 
@@ -181,7 +207,7 @@ export class Performer {
   surfaceAt(x: number, z: number): number | null {
     const floor = floorAt(this.world.ground, x, z);
     if (floor === null) return null;
-    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    const waters = [...this.world.ground.waters, ...this.moving().flatMap((m) => m.moving.waters)];
     const tops = waters.filter((w) => inside(w.shape, x, z) && topOf(w.shape) > floor).map((w) => topOf(w.shape));
     return tops.length > 0 ? Math.max(...tops) : null;
   }
@@ -197,6 +223,23 @@ export class Performer {
     return id !== null && HAND_NAMES.every((name) => hands[name].holds === id) ? id : null;
   }
 
+  /** How far below its place each hand's rest lies, in metres: the hand that carries is lowered while he glances (src/perform/whole.ts, the look back with the glance). */
+  lowered: Record<HandName, number> = { main: 0, other: 0 };
+
+  /**
+   * How far each hand's rest is taken up to the place before his eyes (`raisedTo`), 0 for not at all to 1 for all
+   * the way: the hand that holds the lantern is raised where he stops to look in the dark places (src/perform/whole.ts,
+   * the lantern at his looks; the lead's note n2500 of Dec 4, 2026).
+   */
+  raised: Record<HandName, number> = { main: 0, other: 0 };
+  /** That place, in metres: to the hand's own side of the line of his look, below that line, and ahead along it. */
+  raisedTo: Vec3 = [0, 0, 0];
+  /** How near to his eyes, along the line of his look, the raised place may come where his arm does not reach it: no nearer than this, in metres. */
+  raisedNearestM = 0;
+
+  /** The hand that hangs at his left. */
+  get leftHand(): HandName { return MAIN_HAND_SIDE === 'right' ? 'other' : 'main'; }
+
   /** The alligators as the state has them at this tick; none where the state has no slot of theirs (a world played without them). */
   alligators(): AlligatorSlot['animals'] {
     return (this.state.slots[ALLIGATOR] as AlligatorSlot | undefined)?.animals ?? [];
@@ -204,7 +247,7 @@ export class Performer {
 
   /** The surface of open water at a place: water that no floor lies over; null where there is none. */
   openWaterAt(x: number, z: number): number | null {
-    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    const waters = [...this.world.ground.waters, ...this.moving().flatMap((m) => m.moving.waters)];
     const tops = waters.filter((w) => inside(w.shape, x, z)).map((w) => topOf(w.shape));
     if (tops.length === 0) return null;
     const top = Math.max(...tops);
@@ -215,19 +258,39 @@ export class Performer {
   /** The solid things as they stand at this tick. */
   solids(): Shape[] {
     if (this.solidsTick !== this.state.tick) {
-      this.solidsKept = [...this.world.ground.solids.map((s) => s.shape), ...movingOf(this.world, this.state).flatMap((m) => m.moving.shapes.filter((s) => s.solid).map((s) => s.shape))];
+      if (this.stillSolids === null) { this.stillSolids = this.world.ground.solids.map((s) => s.shape); this.stillRound = roundOf(this.stillSolids); }
+      const moved = this.moving().flatMap((m) => m.moving.shapes.filter((s) => s.solid).map((s) => s.shape));
+      this.solidsKept = [...this.stillSolids, ...moved];
+      this.solidsRound = new Float64Array(this.solidsKept.length * 5);
+      this.solidsRound.set(this.stillRound);
+      this.solidsRound.set(roundOf(moved), this.stillRound.length);
       this.solidsTick = this.state.tick;
     }
     return this.solidsKept;
   }
 
-  /** How far a point of the world is from the nearest solid thing: under 0 inside one, by as much as its nearest side is away. */
-  gapAt(at: Vec3): number {
-    let least = Infinity;
-    for (const s of this.solids()) {
-      const up = Math.max(0, at[1] - topOf(s), bottomOf(s) - at[1]);
+  /** What moves in the world at this state, as the walk reads it (src/walk/state.ts): read once for a state, however often a tick asks. */
+  private moving(): ReturnType<typeof movingOf> {
+    if (this.movingOfState !== this.state) { this.movingKept = movingOf(this.world, this.state); this.movingOfState = this.state; }
+    return this.movingKept;
+  }
+
+  /**
+   * How far a point of the world is from the nearest solid thing: under 0 inside one, by as much as its nearest side is away.
+   * With `most`, a number over 0, a gap of `most` or more is given as `most`: the asker needs no more, and the things further off are passed by.
+   */
+  gapAt(at: Vec3, most = Infinity): number {
+    let least = most;
+    const all = this.solids();
+    const round = this.solidsRound;
+    for (let i = 0; i < all.length; i += 1) {
+      const k = i * 5;
+      const up = Math.max(0, at[1] - round[k + 3], round[k + 4] - at[1]);
       if (up >= least) continue;
-      const flat = gapOrDepth(s, at[0], at[2]);
+      // Its circle further off than the least gap, and by more than any rounding: the thing itself is further still.
+      const dx = at[0] - round[k]; const dz = at[2] - round[k + 1]; const far = round[k + 2] + least + ROUND_SPARE_M;
+      if (dx * dx + dz * dz >= far * far) continue;
+      const flat = gapOrDepth(all[i], at[0], at[2]);
       least = Math.min(least, up > 0 ? Math.hypot(Math.max(0, flat), up) : flat);
     }
     return least;
@@ -235,7 +298,7 @@ export class Performer {
 
   /** The highest surface of the waters over a point of the plan, whether it stands over the floor there or under it. */
   private waterTopAt(x: number, z: number): number | null {
-    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    const waters = [...this.world.ground.waters, ...this.moving().flatMap((m) => m.moving.waters)];
     let top: number | null = null;
     for (const w of waters) if (inside(w.shape, x, z) && (top === null || topOf(w.shape) > top)) top = topOf(w.shape);
     return top;
@@ -252,7 +315,7 @@ export class Performer {
     const w = this.state.walker;
     const half = cfg.bodyWidthM / 2;
     const body = { riseM: cfg.build.stepRiseM, headM: w.head.p[1] - w.feet[1] };
-    const moving = movingOf(this.world, this.state);
+    const moving = this.moving();
     // Only what lies within his reach of this tick is read.
     const close = (s: Shape): boolean => gapTo(s, w.feet[0], w.feet[2]) <= within + half;
     const floors = [...this.world.ground.floors, ...moving.flatMap((m) => m.moving.floors)].filter((x) => close(x.shape));
@@ -360,7 +423,48 @@ export class Performer {
     // One arm swings with one foot, the other with the other: half a step apart, and each a little off by its drift.
     const swing = this.n.armSwingM * amount * Math.sin(Math.PI * this.stepPhase + (side > 0 ? 0 : Math.PI) + h.drift[3](t));
     const [fx, fz] = turned(0, -1, this.headYaw / 2);
-    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
+    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - this.lowered[hand] + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
+    const share = this.raised[hand];
+    if (share > 0) {
+      // Raised: the place stands in the frame of his look, so the thing in the hand stays where it is in his view as he looks about.
+      const [beside, below, ahead] = this.raisedTo;
+      const [ax, az] = turned(0, -1, this.headYaw);
+      const [sx, sz] = turned(1, 0, this.headYaw);
+      // The place from his eyes in a frame tilted by `tilt` degrees, `scale` of its way out.
+      // `wide`: how much of its way to the side it keeps (as much as of its way out, where nothing else is said).
+      const placeAt = (tilt: number, scale: number, wide: number = scale): Vec3 => {
+        const [c, s] = [Math.cos(tilt * RAD), Math.sin(tilt * RAD)];
+        return [scale * ax * (c * ahead + s * below) + wide * sx * side * beside, scale * (s * ahead - c * below), scale * az * (c * ahead + s * below) + wide * sz * side * beside];
+      };
+      // The shoulder the arm hangs from, from his eyes: half his body's width to the hand's side, as far down as a hand's rest.
+      const sh: Vec3 = [(sx * side * w.bodyWidthM) / 2, -this.engine().desktopHandDownM, (sz * side * w.bodyWidthM) / 2];
+      const out = (d: Vec3): boolean => Math.hypot(d[0] - sh[0], d[1] - sh[1], d[2] - sh[2]) > this.n.armReachM;
+      // No further from his shoulder than his arm reaches (performer.build.armReachM). Where the place is, it comes
+      // nearer along the line from his eyes first, so that it stays where it is in his view, but no nearer than
+      // `raisedNearestM` (a thing held nearer fills his view); where his look goes up more steeply than the arm can
+      // follow even so, the place stays behind the look: it is taken in a frame tilted less, and so stands lower
+      // in his view, and it keeps more of its way to the side, so that it stands at the corner of his view and not
+      // before the thing he looks up at (the lead's note n2590, point 2).
+      const least = ahead > 0 ? clamp(this.raisedNearestM / ahead, 0, 1) : 1;
+      let [tilt, scale, wide] = [this.headPitch, 1, 1];
+      if (out(placeAt(tilt, scale))) {
+        if (!out(placeAt(tilt, least))) {
+          let [lo, hi] = [least, 1];
+          for (let k = 0; k < 16; k += 1) { const mid = (lo + hi) / 2; if (out(placeAt(tilt, mid))) hi = mid; else lo = mid; }
+          [scale, wide] = [lo, lo];
+        } else {
+          scale = least;
+          let [lo, hi] = [Math.min(0, tilt), tilt];
+          for (let k = 0; k < 16; k += 1) { const mid = (lo + hi) / 2; if (out(placeAt(mid, scale))) hi = mid; else lo = mid; }
+          // As much more of its way to the side as the place stays behind his look (none where it follows it whole,
+          // so that the hand's place makes no leap): a place further to the side lies nearer his shoulder, never out of reach.
+          wide = scale + (1 - scale) * (tilt > lo ? clamp((tilt - lo) / tilt, 0, 1) : 0);
+          tilt = lo;
+        }
+      }
+      const d = placeAt(tilt, scale, wide);
+      for (let i = 0; i < 3; i += 1) at[i] += (head.p[i] + d[i] - at[i]) * share;
+    }
     const near = this.carriedIn(at, turnDeg, h.p[1]);
     return [at[0] * near, at[1], at[2] * near];
   }
@@ -384,11 +488,14 @@ export class Performer {
     const lead = this.n.handSettleSeconds / this.dt;
     const went: [number, number] = this.feetWas ? [feet[0] - this.feetWas[0], feet[2] - this.feetWas[2]] : [0, 0];
     // Where the place is now, and where his steps and his turn carry it half way and all the way through that time.
-    let gap = Infinity;
+    // A gap of what he keeps or more asks nothing of the hand: no gap is measured further than that, nor further
+    // than the least found so far while that is over 0. (Inside a thing each place is measured whole, as before:
+    // a gap asked for only up to a depth would pass by the very thing he is in.)
+    let gap = keeps;
     for (const share of [0, 1 / 2, 1]) {
       for (const high of [0, 1 / 2, 1]) {
         const place = this.outOfRig([at[0], at[1] + (handY - at[1]) * high, at[2]], turnDeg * (1 + lead * share));
-        gap = Math.min(gap, this.gapAt([place[0] + went[0] * lead * share, place[1], place[2] + went[1] * lead * share]));
+        gap = Math.min(gap, this.gapAt([place[0] + went[0] * lead * share, place[1], place[2] + went[1] * lead * share], gap > 0 ? gap : keeps));
       }
     }
     // The two hands carried in keep clear of each other: never nearer the middle than their own clearance asks.
@@ -411,7 +518,7 @@ export class Performer {
     else if (this.holding === null || this.holding.id !== carried) this.holding = { id: carried, from: this.state.tick };
 
     // A floor that moves under his feet carries what he walks to with it: the points of his way are places on that floor.
-    const under = movingOf(this.world, this.state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, w.feet[0], w.feet[2]));
+    const under = this.moving().flatMap((m) => m.moving.floors).find((f) => inside(f.shape, w.feet[0], w.feet[2]));
     if (under && this.carriedBy !== null && this.carriedBy.id === under.id) {
       const [dx, dz] = [under.shape.centre[0] - this.carriedBy.at[0], under.shape.centre[2] - this.carriedBy.at[1]];
       if (dx !== 0 || dz !== 0) {
@@ -555,7 +662,7 @@ export class Performer {
       const facingIt = this.ask.back === true ? 1 : clamp((100 - off) / 60, 0.15, 1);
       // No speed is held: the pace rises and falls with each step and drifts slowly.
       const pace = 1 - n.paceVary01 * (0.5 + 0.25 * Math.sin(TURN * this.stepPhase) + 0.25 * this.paceDrift[1](t));
-      top = Math.min(here, ahead) * share * facingIt * pace * this.paceNow;
+      top = Math.min(here, ahead) * share * facingIt * pace * this.paceNow * this.holdBack;
       if (this.ask.stop !== false) top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * left * n.brakeWayShare01));
       // He brakes before what stops the body, as before a point he stops at, and does not walk into it.
       if (way && way.free < brakeWay) {
@@ -575,11 +682,18 @@ export class Performer {
       move = { forward: this.round((ax * fx + az * fz) * part), right: this.round((ax * rx + az * rz) * part), run };
     }
     this.stepPhase += (this.speed * dt) / cfg.stepLengthM;
-    [this.duck, this.duckV] = eased(this.duck, this.duckV, this.duckM, n.headSettleSeconds * 1.6, dt);
+    [this.duck, this.duckV] = eased(this.duck, this.duckV, this.duckM, n.headSettleSeconds * DUCK_SETTLE_TIMES, dt);
 
     // 5. The head and the hands of this tick.
     const headPose = this.headPose();
-    const head: Pose = { p: [0, this.round(headPose.p[1]), 0], q: turnOf(this.round(this.headYaw), this.round(this.headPitch)) };
+    // A pause is never frozen. Where his look lies at the limit of his neck the drift of its tilt is taken up by the
+    // limit, and where the sway of his head then turns at a tick at which his breath turns too, the three stand
+    // alike to the grain of the inputs (`roundTo`) for one tick (the lead's note n2630, point 2: tick 7,027 of the
+    // take from the new place on the deck). The turn of his head is carried one grain on then, the way it was going.
+    const headNow = [this.round(headPose.p[1]), this.round(this.headYaw), this.round(this.headPitch)];
+    if (this.headWas !== null && this.headWas.every((v, i) => v === headNow[i])) headNow[1] = this.round(headNow[1] + (this.headYawV < 0 ? -1 : 1) / this.n.roundTo);
+    this.headWas = headNow;
+    const head: Pose = { p: [0, headNow[0], 0], q: turnOf(headNow[1], headNow[2]) };
     const hands = {} as Record<HandName, Pose>;
     for (const name of HAND_NAMES) {
       const h = this.hands[name];

@@ -13,14 +13,14 @@ import type * as THREE from 'three';
 import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
-import { InsideAir, floorsOf } from './air.ts';
+import { InsideAir, floorsOf, roomMurkOf } from './air.ts';
 import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
-import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Wake } from './outside.ts';
-import { RoomWater } from './pool.ts';
+import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Ring, type Wake } from './outside.ts';
+import { RoomWater, coneFactsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
-import { softPlacesOf } from './surfaces.ts';
+import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
 
 /** What the page hands the look at its start. */
 export interface LookFactsIn {
@@ -54,6 +54,27 @@ export function wakesOf(marks: WorldPicture['waterMarks']): Wake[] {
     const turn = ((mark.headingDeg as number) * Math.PI) / 180;
     return { x: mark.at[0], z: mark.at[2], heading: [-Math.sin(turn), -Math.cos(turn)], speedMps: mark.speedMps as number, strong01: mark.strength };
   });
+}
+
+/** A ring's mark of a tick's picture: where it started, how many ticks ago, and how strong. */
+export interface RingMark { x: number; z: number; ageTicks: number; strength: number }
+
+/**
+ * The rings of a tick's picture: of the marks on the water, those that do not move (a mark with no heading or no
+ * speed) and were born before the picture's own tick, each with its age in ticks at that tick. A mark born at the
+ * picture's own tick is the thing itself where it stands in the water now (the walk hands a standing walker's mark
+ * anew at every tick, src/walk/marks.ts, marksOf): no ring has left it yet, and one that is born this tick is seen
+ * from the next. A picture that names no tick has none: a ring without an age would start anew at every picture.
+ */
+export function ringMarksOf(marks: WorldPicture['waterMarks'], tick: number | undefined): RingMark[] {
+  if (tick === undefined) return [];
+  return (marks ?? []).filter((mark) => !(mark.headingDeg !== undefined && (mark.speedMps ?? 0) > 0) && mark.bornTick < tick)
+    .map((mark): RingMark => ({ x: mark.at[0], z: mark.at[2], ageTicks: tick - mark.bornTick, strength: mark.strength }));
+}
+
+/** Those rings as the water takes them at a time of the drawing: each was born its age before that time, at `tickHz` ticks a second. */
+export function ringsAt(marks: readonly RingMark[], seconds: number, tickHz: number): Ring[] {
+  return marks.map((mark): Ring => ({ x: mark.x, z: mark.z, bornSeconds: seconds - mark.ageTicks / tickHz, strength: mark.strength }));
 }
 
 /** Where the flame of the carried light is, by the picture of a tick: null where the picture names none. */
@@ -99,7 +120,7 @@ export interface LookOut {
 }
 
 type Box = { min: Triple; max: Triple };
-interface AreaIn { id: string; bounds: Box; outside: boolean; waterY: number | null; /** The height of the bed under its water, where the layout names one. */ bedY?: number | null }
+interface AreaIn { id: string; bounds: Box; outside: boolean; waterY: number | null; /** The height of the bed under its water, where the layout names one. */ bedY?: number | null; /** The height of its floor, where the layout names one. */ floorY?: number | null }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isTriple = (v: unknown): v is Triple => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
@@ -120,7 +141,7 @@ export function areasOf(layout: unknown): AreaIn[] {
   if (!isRecord(layout) || !Array.isArray(layout.areas)) throw new Error('world/layout.json has no list `areas`.');
   return layout.areas.map((a: unknown) => {
     if (!isRecord(a) || !isRecord(a.bounds) || !isTriple(a.bounds.min) || !isTriple(a.bounds.max)) throw new Error('An area of world/layout.json has no box `bounds`.');
-    return { id: String(a.id), bounds: { min: a.bounds.min, max: a.bounds.max }, outside: typeof a.fog_end_m === 'number', waterY: typeof a.water_level_y === 'number' ? a.water_level_y : null, bedY: typeof a.bed_y === 'number' ? a.bed_y : null };
+    return { id: String(a.id), bounds: { min: a.bounds.min, max: a.bounds.max }, outside: typeof a.fog_end_m === 'number', waterY: typeof a.water_level_y === 'number' ? a.water_level_y : null, bedY: typeof a.bed_y === 'number' ? a.bed_y : null, floorY: typeof a.floor_y === 'number' ? a.floor_y : null };
   });
 }
 
@@ -216,19 +237,24 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   // The groups the outside draws are found by their place in the config's list, as ./look.ts finds them.
   const [sun, sky, openings, lantern] = groups as string[];
   const inside = new InsideLook({ look, layout: facts.layout, openings });
-  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace) });
+  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace), rooms: roomSoftOf(facts.layout, look.inside.bounceTimesByArea, look.inside.wetFloorByArea, look.inside.bounceTintByArea), side: sidePlacesOf(facts.layout, look.surround.sideLightByPlace) });
   outside.shadowWithSample = true;
   // The rooms that stand open to the sky (`inside.openSkyByArea` of the look file): each has the sky's dome over it,
   // from its own floor up, with the outside's sun.
   const openSkies = openSkiesOf(look, areas, directionToSun, sun);
   // The water that stands in a room (./pool.ts): the room's own mirror and the water's hue on what lies under it.
-  const roomWater = new RoomWater(look, roundSides, inside.cones.length);
+  const roomWater = new RoomWater(look, roundSides, inside.cones.length, inside.shafts);
   // The air of the rooms: the mist with the shafts in it, and the dust (./air.ts). It reads the fog's own drifting noise.
   const air = new InsideAir({ look, seed, shafts: inside.shafts, floors: floorsOf(facts.layout), noise: outside.noise, openings, steps: marchStepsOf(look.fog) });
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
   const unitTables = unitTablesOf(facts.config);
   const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets, unitTables) : null;
 
+  // The fixed clock's ticks a second (`clock.tickHz` of the config, read by code): by it a ring's age in ticks is
+  // an age in seconds. A config that names none draws no ring.
+  const hz = configAt(facts.config, 'clock.tickHz');
+  const tickHz = typeof hz === 'number' && hz > 0 ? hz : null;
+  let ringMarks: RingMark[] = [];
   let area: AreaIn | null = null;
   let thingsKey = '';
   const lights: Readonly<Record<string, GroupLightOut>> = {
@@ -251,6 +277,11 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The wakes: what moves through the water leaves its mark in the tick's picture (the drawing contract's
       // `marks`), and the water's own surface draws the V behind each. A picture without the field has none.
       outside.setWakes(wakesOf(picture.waterMarks));
+      // The water of a room takes the same wakes: a mark that lies far from it fades before it reaches the room.
+      roomWater.setWakes(wakesOf(picture.waterMarks));
+      // The rings: a mark that does not move is where something met the water (the walker who stands in it); the
+      // swamp's water draws a ring from each, as old as the mark is at this picture's tick (`beginFrame`).
+      ringMarks = ringMarksOf(picture.waterMarks, picture.tick);
       area = areaAt(areas, picture.eyes.p);
       // The outside's air and sky by place: a function of where the eyes stand (`fog.byArea`, `sky.byArea`).
       outside.setPlace(outsideAtOf(look, areas, picture.eyes.p));
@@ -265,6 +296,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The one thing the tier's name changes in the look, inside as outside: how many steps the air's march takes.
       air.setSteps(marchStepsOf(look.fog, tier));
       if (!area?.outside) return;
+      // The rings are handed in before the time: the water places them at the time it is given.
+      outside.setRings(tickHz === null ? [] : ringsAt(ringMarks, seconds, tickHz));
       outside.setTime(seconds);
       outside.beginFrame(frame, seconds, tierSamples, tier);
     },
@@ -294,14 +327,24 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         if (specks) scene.group.add(specks);
         if (sky) scene.group.add(sky);
         // The water of a room belongs to the clean picture, for an eye over it: the room's mirror is drawn first,
-        // with the room's light and sky in it, and the look's own sheets lie where the drawer's sheet lay. An eye
-        // under the surface, a room without water and the view of the light are drawn as before.
-        const waterY = room ? room.waterY : null;
-        const pool = room && waterY !== null ? { bounds: room.bounds, waterY, bedY: room.bedY ?? null } : null;
-        const pooled = pool && ctx.camera.position.y > pool.waterY && scene.picture && roomWater.set(scene.picture, pool) ? pool : null;
+        // with the room's light and sky in it, and the look's own sheets lie where the drawer's sheet lay. A room
+        // without water and the view of the light are drawn as before.
+        // The room's water is the picture's own: the sheet that lies in the room at this tick, at its own height (the
+        // flooded room's at the layout's line; water that rises in a room where it stands now).
+        const pool = room && scene.picture ? wetRoomOf(scene.picture, roundSides, room, look.water.mirrorKeepUnderM) : null;
+        const stands = pool && scene.picture && roomWater.set(scene.picture, pool) ? pool : null;
+        const pooled = stands && ctx.camera.position.y > stands.waterY ? stands : null;
+        // An eye under the water's top sees that top from below, and murk where an eye in air sees mist.
+        const sunk = stands && !pooled ? stands : null;
+        // The light the lit pools of the room's water throw up on the roof and walls over it: none where no water stands.
+        setThrown(outside.thrown, stands ? thrownPoolsOf(coneFactsOf(inside), stands, look.water.roomThrow01, THROWN_POOLS) : [], look.water.roomThrowM, look.water.roomThrowEveryM, look.water.underRippleTurnsPerS * ctx.time);
+        // The glow of the room's shafts in its mist, as a wet surface mirrors it: none in the view of the light, where no mist is laid.
+        const glow = room ? air.glowOf(room.id, room.bounds, GLOW_BEAMS) : null;
+        setGlow(outside.glow, glow ? glow.beams : [], glow ? glow.mist : [0, 0, 1, 0], look.inside.wetGlow01);
         let dry = (): void => undefined;
         try {
-          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under);
+          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under, outside.thrown.uSfThrowTurned);
+          else if (sunk) dry = roomWater.beginUnder(ctx, scene.group, inside, roomMurkOf(look, openings));
           r.setRenderTarget(ctx.sceneTarget);
           r.setClearColor(0x000000, 1);
           r.clear();
@@ -314,7 +357,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           asTheyWere();
           for (const o of dark) o.visible = true;
         }
-        if (room) ctx.accumulate(air.passOf(room.id, room.bounds, ctx));
+        if (room) ctx.accumulate(air.passOf(room.id, room.bounds, ctx, sunk ? sunk.waterY : null));
         else ctx.accumulate();
         return;
       }
@@ -330,6 +373,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       });
       const group = (ctx as { lightGroup?: string | null }).lightGroup ?? null;
       outside.showAlone(ctx.diagnostic === LIGHT_VIEW ? group : null);
+      // Under the open sky no room's water throws its light up.
+      setThrown(outside.thrown, [], look.water.roomThrowM, look.water.roomThrowEveryM, 0);
+      setGlow(outside.glow, [], [0, 0, 1, 0], look.inside.wetGlow01);
       outside.setGuest(scene.group);
       try {
         outside.drawSample(ctx);

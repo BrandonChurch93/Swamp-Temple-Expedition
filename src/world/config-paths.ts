@@ -3,6 +3,7 @@
 // joined by dots. This file imports nothing and exports one constant. ./index.ts reads these and no other.
 export const configPaths: readonly string[] = [
   'seed',
+  'clock.tickHz',
   'look.lightGroups',
   'engine.standInRoundSidesCount',
   'units.boardwalk.build.models',
@@ -12,6 +13,7 @@ export const configPaths: readonly string[] = [
   'units.roots.build.models',
   'units.flooded.build.models',
   'units.alligator.build.models',
+  'units.spider.build.models',
   'units.hands.build.models',
   'units.sideroom.build.models',
 ];

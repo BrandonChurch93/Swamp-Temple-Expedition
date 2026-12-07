@@ -114,3 +114,306 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart's tree, take 5: bark of plates and furrows, arm-thick roots (Dec 4, 2026, 7:22 PM MT)
 
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `tree`, `tree.roots`) and `pipeline/blender/roots/build.py`, on the branch `agent/scenes-far-bake` at `4f8927b0`. Run as the stone is run; only the root flare, the trunk, the roots down the trunk and the table change in each set.
+
+## The tree's roots, take 6, and the roots round the idol in pieces (Dec 4, 2026, 8:16 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `tree.roots` with its `take6Note`, and `cutVines`), with the hall's script (`pipeline/blender/roots/build.py`: `tree_roots` gives the roots the surface the shapes name; `build_cut_vines` lays cut lengths on the kinds of solid the shapes name, here the floor and the altar), on `agent/scenes-far-bake` at `5c647d83`. Run as above: `blender -b --python pipeline/blender/heart/stone.py -- --out <folder>`.
+- The tree's roots: 21,544 triangles (the smaller set 4,520), thicker and further off the bark than take 5, of the surface `hanging-root-curtain`.
+- The roots round the idol: `roots-round-the-idol.whole.glb` (1,984 triangles) and `roots-round-the-idol.cut.glb` (2,272 triangles, 28 nodes: 14 stubs that swing, 14 lengths that drop and topple). The file `roots-round-the-idol.glb` of the first pass is removed.
+- The page: `src/scenes/heart/roots.ts` draws the whole file until the cut and the cut file's nodes from the tick of the cut on (`src/scenes/heart/system.ts` keeps that tick in the slot), since the row of `src/scenes/heart/parts.json` names the two files. The row's word stays stand-in until the lead has looked (note n2630, point 1).
+
+## Moss on the chamber wall's top and roots down the wall, a first pass (Dec 4, 2026, 8:27 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `wallGrowth`), with the hall's script (`pipeline/blender/roots/build.py`: `build_wall_growth` reads each wall in its own frame, so that the turned runs of the round chamber take it), on `agent/scenes-far-bake` at `89731eb7`. Run as above.
+- One file, `moss-on-the-chamber-wall-and-roots-down-it.glb`: 36,342 triangles (the smaller set 12,244); pads of moss on the top's inner edge and on the face below it, roots from the top over the edge and down the face. The two runs on each side of the way in are left bare.
+- The page draws it as dressing (`src/scenes/heart/stone.ts`, `dressingOf`). Its row reads stand-in until the lead has looked.
+
+## The tree's roots, take 7, and the wall's moss and roots, take 2 (Dec 4, 2026, 8:38 PM MT)
+
+- Shapes (`tree.roots`: 12 thick, 10 thin, `proud01` 1.5, `swayRad` 0.45, with the `take7Note`; `wallGrowth` with its `take2Note`) and one change of the script (`build_wall_growth`: a pad's own draws), on `agent/scenes-far-bake` at `e095a110`. Run as above.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 10,376 triangles (the smaller set 2,232). `moss-on-the-chamber-wall-and-roots-down-it.glb`: 29,418 triangles (the smaller set 10,632), 33 roots and 638 pads in both sets.
+- The roots round the idol, take 2 (`cutVines.kinds`, with the `take2Note`): `roots-round-the-idol.whole.glb` 2,232 triangles, `roots-round-the-idol.cut.glb` 2,552 triangles in 30 nodes.
+
+## Roots that clasp the pier at the near right, a first pass (Dec 4, 2026, 8:40 PM MT)
+
+- The shapes (`claspRoots` of `pipeline/blender/heart/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_clasp_roots`), on `agent/scenes-far-bake` at `990da5a8`. Run as above.
+- One file, `roots-that-clasp-the-pier-at-the-near-right.glb`: 5,600 triangles (the smaller set 984). The page draws it as dressing; its row reads stand-in until the lead has looked.
+
+## The tree's roots, take 8 (Dec 4, 2026, 8:44 PM MT)
+
+- Shapes (`tree.roots.fork`, `driftRadPerM` 0.3, with the `take8Note`) and the script (`tree_roots` of `pipeline/blender/roots/build.py`: a root forks on the skin; the forks draw from a seed of their own), on `agent/scenes-far-bake` at `a218f66c`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 16,098 triangles (the smaller set 3,296); 12 thick roots, 10 thin, 14 forks, the same in both sets. Every other file of the set the same bytes.
+
+## The wall's moss and roots, take 3 (Dec 4, 2026, 8:48 PM MT)
+
+- Shapes (`wallGrowth.roots.fork`, with the `take3Note`) and the script (`build_wall_growth` of `pipeline/blender/roots/build.py`: a root forks on the face; the forks draw from a seed of their own), on `agent/scenes-far-bake` at `9ceed092`.
+- `moss-on-the-chamber-wall-and-roots-down-it.glb`: 39,198 triangles (the smaller set 13,320); 33 roots, 63 forks, 638 pads, the same in both sets. Every other file of the set the same bytes.
+
+## The tree's roots, take 9 (Dec 4, 2026, 8:54 PM MT)
+
+- Shapes only (`tree.roots.thick`: `radiusM` 0.075 to 0.15, `top01` 0.42, with the `take9Note`); the script is take 8's, on `agent/scenes-far-bake` at `1b101c07`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 16,098 triangles (the smaller set 3,296); 12 thick roots, 10 thin, 14 forks, the same in both sets. Every other file of the set the same bytes.
+
+## The pier's roots, take 2, and the wall's roots, take 4 (Dec 4, 2026, 8:56 PM MT)
+
+- Shapes (`claspRoots[0].fingers` with the `take2Note`; `wallGrowth.roots.proud01` 0.7, in the `take3Note`) and the script (`build_clasp_roots` of `pipeline/blender/roots/build.py`: thin ends at the foot, from a seed of their own), on `agent/scenes-far-bake` at `28eea6ad`.
+- `roots-that-clasp-the-pier-at-the-near-right.glb`: 8,928 triangles (the smaller set 1,680); 7 roots, 18 thin ends. `moss-on-the-chamber-wall-and-roots-down-it.glb`: 39,198 triangles (the smaller set 13,320); 33 roots, 63 forks, 638 pads. The same things in both sets. Every other file of the set the same bytes.
+
+## The tree's roots, take 10 (Dec 4, 2026, 8:58 PM MT)
+
+- Shapes (`tree.roots.kinds`, `tree.roots.stout`, with the `take10Note`) and the script (`tree_roots`: the shapes may name further kinds of root), on `agent/scenes-far-bake` at `7ad0d6fd`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 18,898 triangles (the smaller set 3,824); 12 thick roots, 10 thin, 7 stout, 14 forks, the same in both sets. Every other file of the set the same bytes.
+
+## The tree, take 11 (Dec 4, 2026, 9:30 PM MT)
+
+- Shapes only (`tree.mossLow01`, `tree.mossOverM`, `tree.moss01`, `tree.mossScaleM`, `tree.mossInFurrow01`, `tree.roots.moss01`, `tree.roots.mossScaleM`, `tree.roots.material`, with the `take11Note`), on `agent/scenes-far-bake` at `5f5e02e4`.
+- `giant-tree-of-the-heart-root-flare.glb`, `giant-tree-of-the-heart-trunk.glb` and `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again with the same triangles; every other file of the set the same bytes.
+
+## The trunk's tangents rounded to 2 places (Dec 4, 2026, 10:01 PM MT)
+
+- The script rounds the tangents itself, after it has written a file that the shapes name: `roundTangents` in `pipeline/blender/heart/stone-shapes.json` (digits 2, files `giant-tree-of-the-heart-trunk`), read by `round_tangents` in `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at `8209473b` (the lead's note n2680 of Dec 4, 2026, 9:28 PM MT).
+- The number of digits: 2. The three parts of each tangent's direction are rounded to 2 places, a rounded nothing is written as +0; the hand (the fourth number) stays; the file keeps its length.
+- `giant-tree-of-the-heart-trunk.glb` in both sets made again; three bakes gave the same bytes (sha256 `59665007e4df58b8b3989471f84ed69c911316547718f2c01f6ded4d57a9e3df`; the smaller set `6be4502fa9ea19d867d47eab5dfc41d3170f8afa2a030911a607c12dbc5ac44b`); every other file of the set the same bytes as before.
+- The hall's and the gate's shapes name no file yet: their files take the rounding when each is next baked for its own work.
+
+## The trunk's bark, take 12: where the moss lies (Dec 4, 2026, 10:13 PM MT)
+
+- `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take12Note`): `mossFullToM` 2.5, `mossGoneByM` 4.2, patches of `mossScaleM` 0.55 and `mossFineScaleM` 0.22 between `mossPatchFrom01` 0.36 and `mossPatchTo01` 0.48, `mossHoles01` 0.75 over `mossHolesOverM` 0.5 from the flare's top, `mossHigh01` 0.25 fading at `mossOverM` 7.0, `mossInFurrow01` 0.15; read by `build_tree` in `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at `204b2ce9`.
+- A tree whose shapes have no `mossFullToM` is made as before: the heart's set with the old shapes and the new script gave the same bytes, 82 of 82 files.
+- `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` in both sets made again; three bakes gave the same bytes; the trunk's tangents rounded to 2 places as before.
+- The mask is measured by code from the file, by height over the paving and round the trunk; the numbers stand in the row of `ASSETS.md`.
+
+## The tree's roots, take 13: little moss on the roots (Dec 4, 2026, 10:16 PM MT)
+
+- `tree.roots.moss01` 0.3 (was 0.85) in `pipeline/blender/heart/stone-shapes.json` (see `take13Note`), on `agent/scenes-far-bake` at `a5efbbcd`; shapes only.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` in both sets made again; every other file of the set the same bytes as before.
+
+## The trunk's bark, take 14: closer rings, furrows that wander, cracks across the plates (Dec 4, 2026, 10:21 PM MT)
+
+- `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take14Note`): `trunkFineStepM` 0.1 up to `trunkFineToM` 8.0, `barkWander` 4.5, `barkBreakM` 0.55, `barkBreakWideM` 0.12, `barkBreak01` 0.8; read by `build_tree` in `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at `3d4dbed2`.
+- A tree whose shapes have neither `trunkFineToM` nor `barkBreakM` is made as before (the gate's two trunks: the same bytes by a check bake).
+- `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` in both sets made again; three bakes gave the same bytes; the trunk's tangents rounded to 2 places as before.
+
+## Openings in the tree's leaves for the light (Dec 4, 2026, 10:31 PM MT)
+
+- `lightGaps` in `pipeline/blender/heart/shapes.json` (see its note): the light's line (`from`, `along`, `halfWideM`; look_builder's numbers), `count` [8, 8], `acrossM` [0.3, 0.8], `spreadM` [-1.6, 2.0], `deepM` 0.9; read by `light_gaps` and `in_gap` in `pipeline/blender/heart/build.py`, on `agent/scenes-far-bake` at `66d78bdb`. The openings have a seed of their own; shapes without the key are made as before.
+- Both files of `public/models/heart/` made again; two bakes gave the same bytes; the table names each opening (`lightGaps.openings`: a point it passes through and its width) and how many pieces were left out.
+
+## The fallen slab's ripple rings, take 2 (Dec 4, 2026, 10:35 PM MT)
+
+- The face `^Fallen slab` in `pipeline/blender/heart/stone-shapes.json`: `rings` 5, `pitchM` 0.095, `deepM` 0.045 (see its note), on `agent/scenes-far-bake` at `7b372721`. The script is unchanged.
+- `fallen-slab-carved-with-ripple-rings-near-left.glb` in both sets made again; every other file keeps its bytes.
+
+## The tree's roots, take 15: fewer and thinner cords (Dec 4, 2026, 10:44 PM MT)
+
+- `tree.roots` in `pipeline/blender/heart/stone-shapes.json` (see `take15Note`): `thick.count` 7, `thick.radiusM` [0.05, 0.1], `thin.count` 8, `stout.count` 4, `stout.radiusM` [0.09, 0.14]; on `agent/scenes-far-bake` at `0eb67e5c`; shapes only.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` in both sets made again; every other file of the set the same bytes as before.
+
+## The trunk's bark, take 16, and the tree's foot, take 17 (Dec 4, 2026, 10:58 PM MT)
+
+- `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take16Note`, `take17Note`): `barkRibs` 18, `barkCut01` 0.17; `flarePower` 1.3, `above01` 0.74, `thinsOverM` 3.2; on `agent/scenes-far-bake` at `b673ab56`.
+- `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` and `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again in both sets; two bakes gave the same bytes.
+- The fallen slab's rings, take 3: `groove01` [0.45, 0.85] in the face `^Fallen slab`; read by `groove` in `pipeline/blender/roots/build.py`; `fallen-slab-carved-with-ripple-rings-near-left.glb` made again in both sets.
+
+## The trunk's tangents: 3 places (Dec 4, 2026, 11:06 PM MT)
+
+- `roundTangents.digits` 3 (2 before) in `pipeline/blender/heart/stone-shapes.json`, by the lead's note n2750, point 1; on `agent/scenes-far-bake` at `1b48c33a`.
+- `giant-tree-of-the-heart-trunk.glb` made again in both sets: 1,969,848 bytes before, 1,969,848 after; three bakes gave the same bytes.
+
+## The trunk, take 18 (Dec 4, 2026, 11:30 PM MT)
+
+- `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take18Note`): `ribsFadeOverM` 4.0, `trunkCut01` 0.2, `highCut01` 0.05, `wander` 1.1, `barkCut01` 0.13, `barkWander` 6.5; on `agent/scenes-far-bake` at `dd577ef1`.
+- `giant-tree-of-the-heart-trunk.glb`, `giant-tree-of-the-heart-root-flare.glb` and `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again in both sets; two bakes gave the same bytes; the trunk's tangents rounded to 3 places.
+
+## The tree's roots, take 19 (Dec 4, 2026, 11:34 PM MT)
+
+- `tree.roots` in `pipeline/blender/heart/stone-shapes.json` (see `take19Note`): `gnarl01` 0.28, `gnarlScaleM` 0.3; on `agent/scenes-far-bake` at `3527c95e`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again in both sets; two bakes gave the same bytes.
+
+## The wall's moss and roots, take 5 (Dec 4, 2026, 11:41 PM MT)
+
+- Shapes only (`wallGrowth.roots`, with the `take5Note`): `radiusM` [0.02, 0.055], `windM` 0.45, `fork` count [0, 2], `radius01` 0.5, `driftM` [0.15, 0.6], `lengthM` [0.4, 1.6]; on `agent/scenes-far-bake` at `14a620e1`.
+- `moss-on-the-chamber-wall-and-roots-down-it.glb`: 34,458 triangles (the smaller set 12,024); 33 roots, 35 forks, 638 pads, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The pier's roots, take 3 (Dec 5, 2026, 12:12 AM MT)
+
+- `build_clasp_roots` reads two more keys, each optional (shapes without them are made as before): `roundTop` (a root comes over the top's edge in a round) and `strands` (a root parts on its way down into strands that wind about it and each run out over the floor; they draw from a seed of their own). Shapes (`claspRoots`, with the `take3Note`): `count` 6, `radiusM` [0.014, 0.06], `turnRadPerM` [0.03, 0.22], `swayRad` 0.2, `strands` {"minRadiusM": 0.035, "count": [2, 3], "from01": [0.4, 0.65], "partOverM": 0.5, "spreadM": 0.11, "windScaleM": 0.45, "radius01": 0.55, "over01": 0.7, "groundM": [0.4, 1.4], "tip01": 0.25}; on `agent/scenes-far-bake` at `561436ff`.
+- `roots-that-clasp-the-pier-at-the-near-right.glb`: 12,048 triangles (the smaller set 2,248); 6 roots, 6 strands, 15 thin ends, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The pier's roots, take 4 (Dec 5, 2026, 12:47 AM MT)
+
+- Shapes only (`claspRoots`, with the `take4Note`); the script is not changed: `count` 3, `radiusM` [0.035, 0.085], `turnRadPerM` [0.12, 0.45], `swayRad` 0.3, `strands` {"minRadiusM": 0.035, "count": [2, 2], "from01": [0.45, 0.7], "partOverM": 0.5, "spreadM": 0.07, "windScaleM": 0.45, "radius01": 0.55, "over01": 0.7, "groundM": [0.4, 1.4], "tip01": 0.25}; on `agent/scenes-far-bake` at `9b8a71e7`.
+- `roots-that-clasp-the-pier-at-the-near-right.glb`: 7,488 triangles (the smaller set 1,392); 3 roots, 6 strands, 8 thin ends, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The pier's roots, take 5 (Dec 5, 2026, 1:06 AM MT)
+
+- `pipeline/blender/roots/build.py`, `build_clasp_roots`: a root may carry `knots` (`amp01`, `scaleM`): its thickness swells and narrows by that share of itself over that length along its way; without the key a root is made as before (the gate's and the hall's files keep their bytes). Shapes (`claspRoots`, with the `take5Note`): `knots` {"amp01": 0.5, "scaleM": 0.24}, `strands` {"minRadiusM": 0.035, "count": [2, 2], "from01": [0.62, 0.85], "partOverM": 0.35, "spreadM": 0.17, "windScaleM": 0.45, "radius01": 0.6, "over01": 0.7, "groundM": [0.5, 1.5], "tip01": 0.25}; on `agent/scenes-far-bake` at `a0c4e698`.
+- `roots-that-clasp-the-pier-at-the-near-right.glb`: 6,784 triangles (the smaller set 1,272); 3 roots, 6 strands, 8 thin ends, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, first flutes (Dec 5, 2026, 1:50 AM MT)
+
+- `pipeline/blender/roots/build.py`, `block`: a solid's stones may carry `flute` (from `flutes` in the solid's row of `stone.faces`: `count`, `deepM`, `marginM`, `groove01`, `moss01`, `shut01`, `leastM`): upright grooves in the four upright faces, counted from the solid's own middle; a point stands at each break of a groove's shape; without the key a stone is made as before (the gate's and the hall's files keep their bytes). Shapes: `flutes` {"count": 4, "deepM": 0.06, "marginM": 0.09, "groove01": [0.55, 0.9], "moss01": 0.5, "shut01": 0.9, "leastM": 0.012}; on `agent/scenes-far-bake` at `e72ddd73`.
+- `fluted-pier-near-left.glb`: 5,946 triangles (the smaller set 4,842); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The pier's roots, take 6 (Dec 5, 2026, 1:52 AM MT)
+
+- Shapes only (`claspRoots`, with the `take6Note`): `count` 5, `radiusM` [0.02, 0.05], `turnRadPerM` [0.2, 0.75], `swayRad` 0.5, `swayScaleM` 0.6, `strands.minRadiusM` 0.03; on `agent/scenes-far-bake` at `5fb2ed8d`.
+- `roots-that-clasp-the-pier-at-the-near-right.glb`: 8,480 triangles (the smaller set 1,592); 5 roots, 4 strands, 13 thin ends, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, flutes take 2 (Dec 5, 2026, 2:16 AM MT)
+
+- Shapes only: `flutes` {"count": 4, "deepM": 0.085, "marginM": 0.09, "groove01": [0.25, 0.75], "moss01": 0.5, "shut01": 0.9, "leastM": 0.012} (`deepM` 0.085 for 0.06, `groove01` 0.25 to 0.75 for 0.55 to 0.9), with its `take2Note`; on `agent/scenes-far-bake` at `fe3d81a6`.
+- `fluted-pier-near-left.glb`: 6,078 triangles (the smaller set 4,842); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The pier's roots, take 7 (Dec 5, 2026, 2:21 AM MT)
+
+- Shapes only (`claspRoots`, with the `take7Note`): `sunk01` 0.95, `tip01` 0.4, `groundM` [1.0, 2.4], `fingers.lengthM` [0.8, 2.0], `fingers.radius01` 0.6, `strands.groundM` [0.9, 2.0]. Bake `e01a599c` on `agent/scenes-far-bake`.
+- `roots-that-clasp-the-pier-at-the-near-right.glb`: 9,072 triangles (the smaller set 1,680); 5 roots, 4 strands, 13 thin ends, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, its stones worn and broken, take 3 (Dec 5, 2026, 2:25 AM MT)
+
+- Shapes only: in the row `^Fluted pier` of `stone.faces`, {"edgeM": [0.03, 0.07], "wearM": 0.035, "chipShare01": 0.6, "brokenShare01": 0.55} for the set's {"edgeM": [0.015, 0.045], "wearM": 0.02, "chipShare01": 0.3, "brokenShare01": 0.14}, with their `wornNote`; on `agent/scenes-far-bake` at `e11036db`.
+- `fluted-pier-near-left.glb`: 6,086 triangles (the smaller set 4,842); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, its top broken off on a slant, take 4 (Dec 5, 2026, 3:50 AM MT)
+
+- In the row `^Fluted pier` of `stone.faces`, `brokenTop` {"deepM": 0.7, "reach01": 0.88, "toward": [0.8, 0.6], "rough01": 0.3, "roughM": 0.22, "keepM": 0.06, "rowM": 0.07} with its `brokenTopNote`, read by `block` of `pipeline/blender/roots/build.py` (`broke`); on `agent/scenes-far-bake` at `c32d4f12`.
+- `fluted-pier-near-left.glb`: 7,778 triangles (the smaller set 6,682); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, its flutes, take 5 (Dec 5, 2026, 4:27 AM MT)
+
+- In the row `^Fluted pier` of `stone.faces`, `flutes` {"count": 4, "deepM": 0.11, "marginM": 0.09, "groove01": [0.45, 0.62], "moss01": 0.5, "shut01": 0.9, "leastM": 0.012} with its `take5Note`, shapes only; on `agent/scenes-far-bake` at `62c274b0`.
+- `fluted-pier-near-left.glb`: 7,646 triangles (the smaller set 6,682); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, its top broken by whole blocks, take 6 (Dec 5, 2026, 4:41 AM MT)
+
+- In the row `^Fluted pier` of `stone.faces`, `brokenTop` {"deepM": 0.7, "reach01": 0.88, "toward": [0.8, 0.6], "rough01": 0.45, "roughM": 0.22, "keepM": 0.06, "rowM": 0.07, "cellM": 0.3, "steps": 3} with its `brokenByBlocksNote`; `block(broke=)` of `pipeline/blender/roots/build.py` reads `cellM` and `steps` (absent keys: the slant as before); on `agent/scenes-far-bake` at `65c9b867`.
+- `fluted-pier-near-left.glb`: 7,646 triangles (the smaller set 6,682); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, its stones and its top, take 7 (Dec 5, 2026, 5:04 AM MT)
+
+- In the row `^Fluted pier` of `stone.faces`: edgeM [0.015, 0.035], wearM 0.02, chipShare01 0.35, brokenShare01 0.3, `brokenTop` {"deepM": 0.7, "reach01": 0.88, "toward": [0.7, 0.7], "rough01": 0.15, "roughM": 0.22, "keepM": 0.06, "rowM": 0.07, "cellM": 0.45, "steps": 1, "from01": 0.5}, with its `take7Note`; `block(broke=)` of `pipeline/blender/roots/build.py` reads the new key `from01` (absent: as before); on `agent/scenes-far-bake` at `8eb8b9d0`.
+- `fluted-pier-near-left.glb`: 7,786 triangles (the smaller set 6,866); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, its top and its flutes, take 8 (Dec 5, 2026, 6:21 AM MT)
+
+- In the row `^Fluted pier` of `stone.faces`: `brokenTop` {"deepM": 0.7, "reach01": 0.88, "toward": [1.0, 1.0], "rough01": 0.25, "roughM": 0.3, "keepM": 0.06, "rowM": 0.07, "cellM": 0.3, "steps": 2, "from01": 0.45}, `flutes` {"count": 4, "deepM": 0.07, "marginM": 0.09, "groove01": [0.62, 0.74], "moss01": 0.5, "shut01": 0.9, "leastM": 0.012}, with its `take8Note`; shapes only; on `agent/scenes-far-bake` at `b0e00937`.
+- `fluted-pier-near-left.glb`: 8,130 triangles (the smaller set 6,866); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, its courses, take 9 (Dec 5, 2026, 6:51 AM MT)
+
+- In the row `^Fluted pier` of `stone.faces`: of.proudM [-0.006, 0.0], of.jointM [0.006, 0.014], with its `take9Note`; shapes only; on `agent/scenes-far-bake` at `7559e612`.
+- `fluted-pier-near-left.glb`: 8,290 triangles (the smaller set 6,866); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## Orchids at the foot of the tree, a first pass (Dec 5, 2026, 6:57 AM MT)
+
+- The shapes (`orchids` of `pipeline/blender/heart/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_orchids`), on `agent/scenes-far-bake` at `627a1cb8`. Run as above; every other file comes out the same bytes, and the gate's and the hall's files too (the function runs only where the shapes hold the key).
+- One file, `orchids-at-the-foot-of-the-tree.glb`: 8 orchids, each a few strap leaves folded along their rib from one foot, one or two thin three-sided stems that lean out and nod, and four to seven five-petalled blossoms along each stem's upper part; 3,816 triangles. Placed as the ferns are: beside the things `orchids.places` names, on the paving's stones, off the walker's way, in no thing's box.
+- Surfaces: `vine-leaf` (leaves, stems) and `pale-fungus` (blossoms), which `main` holds; `orchids.leafMaterial` and `orchids.bloomMaterial` are the two lines to change when the look has an orchid's rows. The page draws the file as dressing; its row reads stand-in until the lead has looked.
+
+## The fluted pier, its broken top and its channels, take 10 (Dec 5, 2026, 7:03 AM MT)
+
+- In the row `^Fluted pier` of `stone.faces`: brokenTop.grainM 0.11, brokenTop.grain01 0.09, flutes.wornM 0.22, flutes.worn01 0.55, with their notes; `block` of `pipeline/blender/roots/build.py` reads them; on `agent/scenes-far-bake` at `ff1c1f5c`.
+- `fluted-pier-near-left.glb`: 8,290 triangles (the smaller set 6,866); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The look's rows laid on the made files (Dec 5, 2026, 9:13 AM MT)
+
+- The orchids' blossoms wear the look's `orchid` (they wore `pale-fungus`); their leaves and stems stay on `vine-leaf` (`orchids.bloomMaterial`, one line of data). On `agent/scenes-far-bake` at `a752d402`; run as above. 1 files of each set change, their shapes the same point for point; the others come out the same bytes.
+
+## The orchids, take 2 (Dec 5, 2026, 10:02 AM MT)
+
+- Why: in the still at `heart.test` beside S12 under the look's `orchid`, seen by the builder, they stood one stalk here and there and each blossom was a dot, where S12 has a close cluster left of the altar. A third place: five more beside the altar on its left hand toward the walker (`turn` 2.2 to 2.75 rad, `offM` 0 to 0.3), standing closer (`apartM` 0.3 to 0.2); two or three stems each, five to nine blossoms a stem, each 0.05 to 0.07 m across. 11 orchids, 50 leaves, 27 stems, 193 blossoms; 2 found no place. Data only (`orchids` of the shapes). On `agent/scenes-far-bake` at `53d57785`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The orchids, take 3 (Dec 5, 2026, 12:50 PM MT)
+
+- The orchids' leaves longer and broader, their stems taller, their blossoms larger (orchids: leaves 5 to 8, leafM 0.28 to 0.46, leafWidth01 0.11 to 0.16, stemM 0.38 to 0.6, bloomM 0.07 to 0.1), so that from heart.test the leaves show and the flowers stand over them. On `agent/scenes-far-bake` at `9eb353b6`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The passage walls fluted, take 2 (Dec 5, 2026, 1:50 PM MT)
+
+- The passage's two walls carry upright channels on the face the walker passes (ten across each wall's length, none on its ends), each course one stone along the passage with the fluted pier's tight joints, cut inside the layout's boxes; no solid moves and the camera is not changed. Why: at heart.test, S12's camera, the left passage wall fills the left third of the frame from 0.4 m as a plain dark face where S12 shows fluted stone. On `agent/scenes-far-bake` at `d56be9d8`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The passage walls fluted, take 3 (Dec 5, 2026, 2:32 PM MT)
+
+- The channels of the two fluted passage walls carry the moss mask at its full share (1.0; 0.5 before), so that the look can green them as S12's near fluted stone is mossed; shapes unchanged (the same sizes of file). On `agent/scenes-far-bake` at `fc5d151c`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## A fallen block carved with ripple rings before the passage wall, a first pass (Dec 5, 2026, 3:48 PM MT)
+
+- The shapes (`fallenBlock` of `pipeline/blender/heart/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_fallen_block`), on `agent/scenes-far-bake` at `41588cd9`. Run as above; every other file of the heart comes out the same bytes (the function runs only where the shapes hold the key).
+- One file, `fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb`: a slab whose face is a net cut with 5 rings about its middle, its outline worn, one upper corner broken off, laid back by `block.leanDeg` from upright and turned by `block.turnDeg`, its lowest point `sunkM` under the paving's top; behind it two rubble stones of the same making without rings; 10,186 triangles. Its place (`block.at`, `rubble[].at`) is given in the layout's metres; the script stops if a point of it stands nearer the walker's way than `offWayM` or in a box of `clearOf`.
+- Surface: `ripple-ring-carved-stone`. The page draws the file as dressing; its row reads stand-in until the lead has looked.
+
+## The fallen block before the passage wall, take 2 (Dec 5, 2026, 3:53 PM MT)
+
+- in the still of take 1 at heart.test beside S12, seen by the builder, the block stood upright as a pale smooth square cushion, where S12's is a dark mossed slab of broken outline that lies back and is turned in its own face: laid farther back (leanDeg 58, was 48), turned in its own face (rollDeg 17, a new key), facing a little to the left, its outline more broken, more moss and wet by its masks On `agent/scenes-far-bake` at `e1201bc0`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart's tree roots, take 20; the wall's reliefs, take 7; the wall's roots, take 6 (Dec 5, 2026, 10:52 PM MT)
+
+- fewer and thicker roots down the trunk (4 thick, 5 thin, 4 stout); each relief of ripple rings on the seven carved runs has seven rings of 0.14 m (1.96 m across), 0.05 m deep; the wall's roots run in longer, slower bends; the carved runs' tangents are rounded to three places On `agent/scenes-far-bake` at `deb91a4c`; run as above. 9 files of each set change; the others come out the same bytes.
+
+## The heart's chamber wall, its top broken away (take 21) (Dec 5, 2026, 11:53 PM MT)
+
+- The chamber wall's top is broken away: 21 stones of its upper courses are left out by a noise over the ground (the top course on every run, the course under it too on the runs without a ring relief), none left hanging and one stone of every run's top course kept; the moss and the roots on the wall's top lie on what is left. The layout's solids keep their boxes; only what is drawn of them ends lower there (S12: the wall ends in a broken line). On `agent/scenes-far-bake` at `a1d09af6`; run as above. 16 files of each set change; the others come out the same bytes.
+
+## The ferns, take 22 (12:48 AM MT, Dec 6, 2026)
+
+- One more fern, at the near foot of the fallen block before the passage wall, upright, as S12 has one there; every other fern stays where it was. Why: seen at heart.test beside S12, nothing stood before the block. On `agent/scenes-far-bake` at `a52c1d0f`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart, take 23: the tree's roots lie on the bark; the fallen block lies whole before the passage wall (3:04 AM MT, Dec 6, 2026)
+
+- the tree's roots stand their own radius off the trunk's skin (proud01 1.05; 1.5 before), so that they lie on the bark where air stood between root and bark; the fallen block and its two rubble stones lie 0.24 m further to the right (x -0.74), whole before the passage wall's end, which hid the block's left half; the fern beside the block follows it; no solid of the layout moves On `agent/scenes-far-bake` at `73145e0f`; run as above. 3 files of each set change; the others come out the same bytes.
+
+## The heart, take 24: seven stout roots at the tree's foot (3:46 AM MT, Dec 6, 2026)
+
+- the stout roots at the tree's foot are seven (four before) of 0.13 to 0.2 m radius (0.12 to 0.18), drawn last of the three kinds, so that the trunk stands on a heavier foot that pours over the altar On `agent/scenes-far-bake` at `dbaf6a6c`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roots round the idol, take 25: they lean, bow and cross, the gripping ones in the cracked grey bark (4:40 AM MT, Dec 6, 2026)
+
+- Why: seen by the builder at full size beside S12, the roots round the idol hung plumb, side by side and of one length, as a row of upright orange strips, where S12's roots grip the idol slantwise, cross each other and are of the tree's own grey bark. What: each root's foot stands to one side of its top and it bows on its way (keys `leanM` and `bowM`, inside the thing's own box); the five gripping roots now wear `Cracked grey root bark` (before: `hanging-root-curtain`), the surface that `world/inventory.json` names for the root that grips the idol; the hair roots keep `hanging-root-curtain`. The change of surface is this builder's own choice on its branch, where it can be taken back by one value in the shapes file. On `agent/scenes-far-bake` at `02cc99ed`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The roots round the idol, take 26: they wind on their way down and thin to their ends (6:55 AM MT, Dec 6, 2026)
+
+- Why: seen by the builder in the pair of take 25 beside S12, unmarked: the roots round the idol leaned and crossed, yet each was a straight stick of one thickness with a blunt end, where S12's roots wind round the idol and thin to their ends. What: each root winds on its way down (so far to each side, so many turns, from nothing at its top; drawn from the seed of take 25's lean, after it), and a gripping root thins to under half its thickness at its foot (0.45; 0.75 before). All stay inside the thing's own box of the layout; the count, the surfaces and the heights of the cuts keep their numbers. On `agent/scenes-far-bake` at `1951f888`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The ferns on the paving, take 27: one fern more before the fallen block (7:48 AM MT, Dec 6, 2026)
+
+- One fern more stands at the fallen block's near foot, to its left (0.5 m left of the block's place and 0.65 m nearer the passage; 11 to 14 fronds of 0.5 to 0.7 m). A second place to the right of the block was written with it; the guard that keeps ferns off the walker's way refused it at the bake, and its row was taken out again. 26 ferns, 253 fronds. On `agent/scenes-far-bake` at `b8d251d2`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart, take 28: the fallen block, take 4 (8:34 AM MT, Dec 6, 2026)
+
+- Why (SEEN at full size beside S12 at `heart.test`, unmarked): the block lay as a soft pillow with round shoulders and its rings as round waves, where S12's is a broken slab with straight breaks and flat lands between cut grooves. The corners are now struck off straight (`chops`: one upper corner by half, the others by 0.06 to 0.2 of the side; an absent key gives the bytes as before), the outline is squarer and less chipped, the grooves are narrower (0.3 to 0.7 of the wave, 0.12 to 0.88 before) and 0.06 m deep (0.05 before). The block's place moved 0.02 m away from the walker's way (x -0.74 to -0.76): with its corners square the first bake stood 0.011 m inside the build's own guard and was refused (MEASURED: nearest 0.4387 m, least allowed 0.45 m); the fern that stands beside the block moved with it. On `agent/scenes-far-bake` at `221d1ff1`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The heart, take 29: the fallen block, take 5 (9:21 AM MT, Dec 6, 2026)
+
+- Why (SEEN at full size beside S12 at `heart.test`, unmarked, after take 4): the block lay far back, so that this camera saw its face at a flat angle and its rings as flat ovals, with fine upright streaks in its grooves; S12's block stands steeper and shows its rings nearly round. The block is laid back by 42 degrees from upright (58 before) and the net of its face is 0.011 m (0.014 before). Its place and its rubble are as before. On `agent/scenes-far-bake` at `f0806284`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart, take 30: the fallen block, take 6 (10:08 AM MT, Dec 6, 2026)
+
+- Why (SEEN at full size beside S12 at `heart.test`, unmarked, after take 5): the block stands well, but its edges were soft and of one roundness and its lower right corner round, where S12's is a broken slab whose face meets its sides in sharp edges, with a corner broken off on a slant. The face's rim falls away by 0.006 m (0.02 before), the corners are left nearly square, and the lower right corner is struck off straight by 0.3 of the side (`chops.byCorner01`; an absent key gives the bytes as before). On `agent/scenes-far-bake` at `a3f4e79a`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The fallen block, take 7 (the heart's take 31) (11:31 AM MT, Dec 6, 2026)
+
+- The block's carved face is pitted (26 pits, 12 to 45 mm wide, 4 to 16 mm deep) and one winding crack 12 mm wide and 20 mm deep runs across it from the lower edge to the upper; the rings and the outline stay. On `agent/scenes-far-bake` at `945ffa34`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The fluted passage walls, take 4 (the heart's take 32) (12:13 PM MT, Dec 6, 2026)
+
+- The channels of the two passage walls are wider and deeper (0.1 m; groove01 0.45 to 0.62), more worn in places, and a corner or an edge is knocked off some stones at the walls' ends. On `agent/scenes-far-bake` at `f2de169b`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The heart's passage walls, their flutes' take 5 (the heart's take 33) (Dec 6, 2026, 1:06 PM MT)
+
+- Seen beside S12: the two fluted walls at the passage's mouth, 0.40 m from the camera, stood as ruled boards with straight lips. The ribs now have rows of points up each stone (flutes.rowM), their faces stand in and out by a noise of their place, each stone its own (flutes.rough), and bites are taken out of the ribs' edges (flutes.nicks); no number is drawn for it; the pier, which names none of the keys, keeps its bytes. On `agent/scenes-far-bake` at `ec1be57c`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The heart, take 34: the passage wall at the frame's left broken at its end (Dec 6, 2026, 2:07 PM MT)
+
+- The lead's note n3047 of Dec 6, 2026, line 4 ('takes less of the frame'). The left passage wall's stones above 1.3 m over its foot end short of the wall's end toward the heart: by 0.3 m there up to 0.95 m at its top, each stone a little more or less; the end face of such a stone is made and rough; what grows in the joints lies on the stone as cut; the core ends behind the break. The solid of the layout keeps its box (n2690). On `agent/scenes-far-bake` at `9c389b32`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart, take 35 (2:55 PM MT, Dec 6, 2026)
+
+- The lead's note n3047 of Dec 6, 2026, line 5 (the trunk is smooth with thin roots where S12's is furrowed and mossed, thick roots gripping the altar; the paving is flat squares where S12 has broken, tilted slabs). The trunk and its flare carry a fine bark in their shape: narrow furrows between plates that wander, run together and part, break across and stand in steps. The roots down the trunk carry the bark of the gate's roots in their shape and end in points; two new kinds of thick root come down the trunk on the altar's two sides, over its ends and onto the paving; the thick root across the altar's front carries the same bark. The chamber's paving is laid as slabs with wider joints, each a little sunk and tilted, with cracked and broken corners. The smaller set carries no bark on the trunk and the flare. On `agent/scenes-far-bake` at `04487d39`; run as above. 9 files of the full set and 6 of the smaller set change (the smaller set keeps the bytes of `giant-tree-of-the-heart-root-flare.glb`, `giant-tree-of-the-heart-trunk.glb`, `thick-root-across-the-altar-front.glb`); the others come out the same bytes.
+
+## The heart's fluted stone at the frame's left, takes 39 and 40 (Dec 6, 2026, 7:25 PM MT)
+
+- The lead's note n3047, line 4 (the pier at the frame's left reads as a stack of smooth brown tiles). MEASURED by code with a depth buffer from S12's camera: the end of the chamber wall's run 15 fills 14.1 percent of the frame at its upper left, seen through the break of the left passage wall, and showed plain joint faces; the passage wall itself fills 7.0 percent, low at the left. Take 40: the stones at that end of run 15 are fluted on their end face, four channels across the wall's thickness, with flat broad ribs, rough and nicked, and a sharper worn edge (`flutes.ends` and `flutes.stone`, new keys of the script). Take 39: the left passage wall's flutes are finer, 24 along the passage and 0.06 m deep (`flutesOf`, a new key). In the smaller set a joint face is made without the line where its worn edge begins (`tiers.rough.jointNoEdgeRow`, as in the hall of roots), which changes every wall and paving file of that set alone. On `agent/scenes-far-bake` at `683aeb06`; run as above. 2 files of the full set and 19 of the smaller set change (the 2 in both sets, and 17 wall and paving files in the smaller set alone, by its saving); the others come out the same bytes.
+
+## The heart's fluted stone at the frame's left, take 41, and the trunk's bark and moss, take 42 (Dec 6, 2026, 8:29 PM MT)
+
+- The lead's note n3047, lines 4 and 5. Take 41 (seen beside S12: the fluted end stones of the chamber wall's run 15 parted into courses by wide dark bands, where S12's flutes run through thin joints): a fluted end stone's bed joints keep 0.3 of the joint drawn for it and its chips are smaller (0.04 m), so that the flutes run on from course to course. Take 42 (MEASURED from the trunk's file: the moss mask stood over 0.5 on 89 percent of its points in the first metre over the floor, 69 in the second, 43 in the third: the smooth green column was the mask): the moss lies in patches from the flare's top on, with bark between, and the bark's furrows and plates are cut deeper (0.12 and 0.075 of the radius; 0.085 and 0.055), as S12's grey furrowed trunk has them. On `agent/scenes-far-bake` at `6dda948c`; run as above. 3 files of the full set and 2 of the smaller set change (the smaller set keeps the bytes of `giant-tree-of-the-heart-root-flare.glb`); the others come out the same bytes.

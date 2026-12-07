@@ -16,6 +16,7 @@ import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { areaOf, partOf } from '../area.ts';
 import { ROOT, drawn, sources, stateIn, wayStates } from '../../../tests/scenes/checks.ts';
 import { pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
+import { handedInPieces, pieces } from './roots.ts';
 import { bake, dressingOf, handedIn, handedInBy, stoneOf, type Made } from './stone.ts';
 import { UNIT } from './system.ts';
 import rows from './parts.json';
@@ -147,9 +148,13 @@ describe('the made stone of the heart', () => {
   it('is drawn at every state of the route: each handed-in file once, under its thing\'s part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away is not drawn; a made file whose row of parts.json does not name it is not handed in and its thing stays a grey box', () => {
     // A made file whose row is a stand-in again waits in the table and is not drawn (the roots round the idol: the lead's note n2610 of
     // Dec 4, 2026, 6:51 PM MT, point 2: the row reads built when short lengths part at the cut and pieces fall). Those are the files of rows without a script.
-    const waiting = bake.parts.filter((m) => !handedIn.includes(m));
-    expect(waiting.map((m) => m.part)).toEqual(bake.parts.filter((m) => (rows.parts.find((row) => row.id === m.part)?.madeOf as { script?: unknown } | undefined)?.script === undefined).map((m) => m.part));
-    expect(handedIn.length + waiting.length).toBe(bake.parts.length);
+    // Since the lead's note n2620 of Dec 4, 2026, 7:54 PM MT, point 3, those roots are two files, whole and cut (`./roots.ts`); they wait the same way.
+    const inPieces = handedInPieces();
+    const every: Made[] = [...bake.parts, ...pieces];
+    const waiting = every.filter((m) => !handedIn.includes(m) && !inPieces.some((p) => p.file === m.file));
+    // A file waits where its thing's row does not name it; the roots' two files are named, laid and drawn while their row's word waits (the lead's note n2630 of Dec 4, 2026, 8:10 PM MT, point 1).
+    expect(waiting.map((m) => m.file)).toEqual(every.filter((m) => !(rows.parts.find((row) => row.id === m.part)?.madeOf.files ?? []).some((f) => f.endsWith(`/${m.file}`))).map((m) => m.file));
+    expect(handedIn.length + inPieces.length + waiting.length).toBe(every.length);
     const modelsAt = (downM: number): BuiltModel[] => handedIn.map((row) => stoneOf(sources, row.part, downM)!);
     const models = modelsAt(0);
     expect(models.map((m) => m.part)).toEqual(handedIn.map((row) => row.part));
@@ -164,7 +169,7 @@ describe('the made stone of the heart', () => {
       const files = new Set(models.map((m) => m.file));
       // What the state has taken away is read from the state's own slot, not from what is drawn.
       const gone = (at.slots[UNIT] as { gone?: string[] } | undefined)?.gone ?? [];
-      for (const part of gone) if (models.some((m) => m.part === part)) taken.add(part);
+      for (const part of gone) if (models.some((m) => m.part === part) || inPieces.some((p) => p.part === part)) taken.add(part);
       expect(modelsOf(list).filter((m) => files.has(m.file)).sort(byPart), state).toEqual(modelsAt(downM).filter((m) => !gone.includes(m.part)).sort(byPart));
       expect(standInsOf(list).filter((s) => models.some((m) => m.part === s.part)).map((s) => s.part), state).toEqual([]);
       // A waiting file is drawn at no state: its thing stands as its grey box until the state takes it away.
@@ -175,7 +180,7 @@ describe('the made stone of the heart', () => {
       }
     }
     // The route takes a made thing away at some state, so that the line above is held to something.
-    expect([...taken].sort()).toEqual([...handedIn, ...waiting].map((row) => row.part).filter((part) => solidOfPart(part)?.moves === true).sort());
+    expect([...taken].sort()).toEqual([...new Set([...handedIn, ...inPieces, ...waiting].map((row) => row.part))].filter((part) => solidOfPart(part)?.moves === true).sort());
     expect(taken.size).toBeGreaterThan(0);
     expect(stoneOf(sources, `${handedIn[0].part}-of-no-thing`)).toBeUndefined();
     expect(stoneOf(sources, handedIn[0].part, 1)?.pose.p).toEqual([0, -1, 0]);
@@ -235,7 +240,9 @@ describe('the made stone of the heart', () => {
     const full = bake.parts.map((row) => `${row.part} ${row.file}`).sort();
     expect(Object.keys(stone.files).length).toBeGreaterThan(0);
     for (const [tier, path] of Object.entries(stone.files)) {
-      const small = json<{ unit: string; parts: Made[]; triangles: number }>(path);
+      const all = json<{ unit: string; parts: (Made & { piece?: string })[]; triangles: number }>(path);
+      // A thing in pieces (the roots round the idol) is `roots.test.ts`'s; the stone is every row that is the whole of its thing.
+      const small = { ...all, parts: all.parts.filter((row) => row.piece === undefined) };
       expect(small.unit, tier).toBe(UNIT);
       expect(small.parts.map((row) => `${row.part} ${row.file}`).sort(), tier).toEqual(full);
       expect(small.parts.slice(1).map((row) => `${row.part} ${row.file}`).sort(), tier).not.toEqual(full);

@@ -7,6 +7,7 @@ import type { Pose, Quat, Vec3, World } from '../walk/contract.ts';
 import { facing, headingOf, quatOfYaw, quatTimes, turned, turnedBy, yawOf } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
 import { allActs } from '../walk/table.ts';
+import { hangRiseM } from './built.ts';
 import { buildOf, type HandName } from './numbers.ts';
 
 const HALF = Math.SQRT1_2;
@@ -64,8 +65,11 @@ export function isRound(world: World, tool: ToolRow): boolean {
 
 /**
  * Where a thing waits before it is taken. The blade: stuck into the top of its solid, grip up. The light: hung
- * at the side of its solid that looks at the nearest point of the area's path, below the top. A plain thing is
- * its solid. hands.build.foundAt says which a thing is.
+ * at the side of its solid that looks at the nearest point of the area's path, below the top: the place it hangs
+ * by, its ring or the eye of its bail, stands hands.build.postHookBelowTopM under the solid's top as it did, and
+ * its body hangs under that by the bail's rise (the lead's note n3030 of Dec 5, 2026, point 2: on the post the
+ * hook keeps its place and the body hangs lower, as the landing's picture has it). A plain thing is its solid.
+ * hands.build.foundAt says which a thing is.
  */
 export function foundPose(world: World, tool: ToolRow): Pose {
   const n = buildOf(world);
@@ -83,7 +87,7 @@ export function foundPose(world: World, tool: ToolRow): Pose {
     const yaw = near === null ? 0 : headingOf(near[0] - c[0], near[2] - c[2]);
     const [fx, fz] = facing(yaw);
     const out = Math.max(size[0], size[2]) / 2 + n.postHookOutM;
-    return { p: [c[0] + fx * out, top - n.postHookBelowTopM - n.lanternBodyM[1] / 2, c[2] + fz * out], q: quatOfYaw(yaw) };
+    return { p: [c[0] + fx * out, top - n.postHookBelowTopM - hangRiseM() - n.lanternBodyM[1] / 2, c[2] + fz * out], q: quatOfYaw(yaw) };
   }
   return { p: c, q: solid.turn_y_deg === undefined ? NO_TURN : quatOfYaw(solid.turn_y_deg) };
 }
@@ -106,7 +110,7 @@ export function postHook(world: World, tool: ToolRow): PostHook | null {
   const turnYDeg = yawOf(hung.q);
   const [fx, fz] = facing(turnYDeg);
   const out = Math.max(size[0], size[2]) / 2 + n.postHookM[2] / 2;
-  const under = topOfThing(world, tool, hung);
+  const under = kindOf(world, tool.id) === 'light' && hangRiseM() > 0 ? hangsAtY(world, tool) : topOfThing(world, tool, hung);       // the hook's bar lies in the bail's eye, a rise over the lantern's top
   return { centre: [at.solid.centre[0] + fx * out, under + n.postHookM[1] / 2, at.solid.centre[2] + fz * out], size: [n.postHookM[0], n.postHookM[1], n.postHookM[2]], turnYDeg };
 }
 
@@ -168,9 +172,32 @@ export function lyingPose(world: World, tool: ToolRow, x: number, floorY: number
   return { p: [x, floorY + size[1] / 2, z], q: quatOfYaw(yawDeg) };
 }
 
-/** The point of a thing that a hand closes on: the grip of the blade, the top of the light, the middle of a plain thing. */
+/** Whether a pose is the one a thing waits at hung on its hook, where it was found. */
+function hangsWhereFound(world: World, tool: ToolRow, pose: Pose): boolean {
+  if (buildOf(world).foundAt[tool.id] !== 'hook' || !solidOf(world, tool)) return false;
+  const found = foundPose(world, tool).p;
+  return found[0] === pose.p[0] && found[1] === pose.p[1] && found[2] === pose.p[2];
+}
+
+/** How high the place stands that a thing hung on its hook hangs by: hands.build.postHookBelowTopM under the top of its solid, reckoned as it was before the bail was tall, to the last bit. */
+function hangsAtY(world: World, tool: ToolRow): number {
+  const n = buildOf(world);
+  const solid = (solidOf(world, tool) as NonNullable<ReturnType<typeof solidOf>>).solid;
+  const top = solid.centre[1] + (solid.size ?? [0, 0, 0])[1] / 2;
+  return top - n.postHookBelowTopM - n.lanternBodyM[1] / 2 + n.lanternBodyM[1] / 2;
+}
+
+/**
+ * The point of a thing that a hand closes on: the grip of the blade, the top of the light, the middle of a plain
+ * thing. A light that hangs on its hook where it was found is closed on at the place it hangs by, the bail's rise
+ * over its top: the same point of the world as before the bail was tall, since there the body hangs lower by the
+ * rise. Everywhere else the walk measures to the light's top as it did, and the drawn hand alone stands higher
+ * (./rig.ts, onRing): no tick of a take moves by the bail.
+ */
 export function gripPoint(world: World, tool: ToolRow, pose: Pose): Vec3 {
-  return kindOf(world, tool.id) === 'light' ? plus(pose.p, [0, buildOf(world).lanternBodyM[1] / 2, 0]) : [...pose.p];
+  if (kindOf(world, tool.id) !== 'light') return [...pose.p];
+  if (hangRiseM() > 0 && hangsWhereFound(world, tool, pose)) return [pose.p[0], hangsAtY(world, tool), pose.p[2]];
+  return plus(pose.p, [0, buildOf(world).lanternBodyM[1] / 2, 0]);
 }
 
 /** How far a hand is from a thing: to its grip, less half the width of a plain thing, which is wider than a hand. */

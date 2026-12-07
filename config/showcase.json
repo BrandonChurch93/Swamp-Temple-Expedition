@@ -40,8 +40,8 @@
     "desktopHandRestDownMNote": "On a desktop, how far below the eyes a hand lies that the mouse and the wheel have not moved, in metres: at the lower edge of the view, so that a walker who looks straight ahead sees both hands (the lead's ruling of 10:04 AM MT, Dec 3, 2026, which named 0.15). A key of the rest alone, by the lead's ruling of 10:52 AM MT, Dec 3, 2026: no reach starts here, and the walk, the performer's take, the set-back lists and the hands' words do not read it.",
     "desktopHandRestNearM": 0.45,
     "desktopHandRestNearMNote": "On a desktop, how far ahead of the head a hand lies that the mouse and the wheel have not moved, in metres, along the way the head looks: far enough out to be seen whole at the lower edge of the view (the lead's ruling of 10:04 AM MT, Dec 3, 2026, which named 0.45). A key of the rest alone, by the lead's ruling of 10:52 AM MT, Dec 3, 2026: no reach starts here, and the walk, the performer's take, the set-back lists and the hands' words do not read it.",
-    "desktopHandFarM": 0.75,
-    "desktopHandFarMNote": "On a desktop, the farthest the wheel reaches a hand out ahead of the walker, in metres: about the length of an arm.",
+    "desktopHandFarM": 0.9,
+    "desktopHandFarMNote": "On a desktop, the farthest the wheel reaches a hand out ahead of the walker, in metres: about the length of an arm. It stood at 0.75 until the lead's note n2670 of Dec 4, 2026, 9:08 PM MT: with the stone disc 0.40 m across, a walker at a desktop with the head up did not get the disc from the floor (tests/scenes/hands-on-desk.test.ts), and the ruling was that the test stays, the drawn arm's number stays and this reach moves. MEASURED Dec 4, 2026: that test is red at 0.87 and green at 0.88; 0.9 is that least with two hundredths to spare, a whole notch of the wheel (desktopHandWheelStepM) from desktopHandNearM. No take's sum moves by it. A line of words is drawn over what stands within this reach (src/core/words.ts).",
     "desktopHandWheelStepM": 0.05,
     "desktopHandWheelStepMNote": "On a desktop, how far one notch of the mouse wheel reaches a hand out or draws it in, in metres.",
     "windowResizeRestMs": 150,
@@ -64,16 +64,28 @@
     "wordsShadowStrength01Note": "How dark the shadow is where it is darkest, from 0 (none) to 1 (black). The starting number of the reading test: on the bright grey floor of the test world, at formats.preview and the rough tier, the letters stand 3.7 times as light as the shadow round them and only 1.2 times as light as the floor, so it is the shadow that carries them there.",
     "wordsShadowSpreadTimes": 2.4,
     "wordsShadowSpreadTimesNote": "How many times over the soft shadow is laid before it is capped at its darkest: above 1 it holds close round a thin stroke, where a soft shadow alone would be faint.",
-    "wordsStrongerShadow01": 0,
-    "wordsStrongerShadow01Note": "How far the named fallback of messages.lookFallback is in use, from 0 (the shadow of the look) to 1 (the stronger shadow): the same letters with a stronger shadow, never a card. 0 until the reading test finds a bright place where the letters cannot be read.",
+    "wordsStrongerShadow01": 1,
+    "wordsStrongerShadow01Note": "How far the named fallback of messages.lookFallback comes in where what lies behind a line is as bright as the letters themselves, from 0 (never: the shadow of the look everywhere) to 1 (the stronger shadow there): the same letters with a stronger shadow, never a card. The drawer reads the light behind a line at each place of it and lays the stronger shadow in by that light against the light of the letters: none of it before the dark, where the shadow stays the look's own. The lead's note n2540 of Dec 4, 2026 (the reading test found four bright places where the letters stood under 4.5 to 1).",
+    "wordsStrongerShadowWholeAtGround01": 0.55,
+    "wordsStrongerShadowWholeAtGround01Note": "At which ground the stronger shadow of the fallback is in whole: the light of what lies behind a line there, as a share of the letters' own light, over 0 and up to 1. From nothing behind a line up to this ground the stronger shadow comes in evenly; from this ground upward it is all that wordsStrongerShadow01 allows. At 1 it is whole only where the ground is as bright as the letters, as it stood before this key. The lead's note n2810 of Dec 5, 2026: the words reach 4.5 to 1 by their own shadow and not by a thinner mist. MEASURED by the look's builder on Dec 4, 2026, before this key, in the reading test of the pick-up messages (tests/hands/reading.test.mjs, the case machete.dropped.far, the landing's mist behind the line): the letters at 0.753, the ground at 0.312, the dark round the letters at 0.1575, so 3.872 to 1 by (letters + 0.05) / (dark + 0.05), where 4.5 needs a dark of 0.128 or under. A ground of 0.312 is 0.37 of the letters' own light (0.85), and the shadow was in by that share alone. MEASURED on Dec 5, 2026 by that test on the same tree (batch 34's first laying with the look's head of that measure, the look unchanged, the landing's mist as it stood), with this key alone changed: at 1 (as before the key) 3.872; at 0.6 the case machete.dropped.far holds and lantern.dropped.far stands at 4.43, under 4.5; at 0.55 the two stand at 4.80 and 4.61; at 0.5 at 5.08 and 4.84, and every case of the test holds on that tree; at 0.3 the test is red another way: it reads the height of a line from every pixel that differs from the frame without the words, the shadow among them, and with so much shadow over a ground of middle light the line of machete.take reads 37 pixels high past its reading place against 34 at it, where 36 is the most. MEASURED again that day by the same test with the look's newer head laid into the same tree (the sun's share in the mist by place; the ground behind the two far cases at 0.16 there, and 4.70 before this key by the look's builder): at 0.5 the test is red by that same height, machete.take 35 pixels high past its reading place against 32 at it, where 34 is the most; at 0.55 it holds, the two far cases at 6.20 and 6.19 and machete.take 33 against 32; at 0.7 it holds, 5.79 and 5.80, 30 against 32. So 0.55, the one number of those tried that holds the test under either look: the shadow is whole from a ground of about 0.47 upward and at a ground of 0.31 it is in by 0.67. That case of that test is this number's proof.",
     "wordsStrongerShadowStrength01": 1,
     "wordsStrongerShadowStrength01Note": "How dark the stronger shadow of the fallback is where it is darkest, from 0 to 1.",
-    "wordsStrongerShadowSpreadTimes": 3.5,
-    "wordsStrongerShadowSpreadTimesNote": "How many times over the stronger shadow of the fallback is laid before it is capped: it stands dark round every stroke. On the bright grey floor of the test world the letters then stand 16 times as light as the shadow round them.",
+    "wordsStrongerShadowSpreadTimes": 2.4,
+    "wordsStrongerShadowSpreadTimesNote": "How many times over the near part of the stronger shadow of the fallback is laid before it is capped: the look's own number, so that the near part is the look's shadow drawn at the stronger strength, and what makes the fallback stronger is its wide part (wordsStrongerShadowReachLetterHeights, wordsStrongerShadowSoftTimes). It stood at 12 from the lead's note n2550 to its note n2590 of Dec 4, 2026 (3.5 before): MEASURED then in the test world at the preview tier (1280 x 720, a capital about 21 pixels high, a sky of 1, 1, 1 behind the line, the letters at 0.73 on the screen), two pixels from a stroke the light stood at 0.68 with 3.5 times, 0.48 with 6, 0.16 with 8 and 0.001 with 12; at 12 the letters held 15 to 1 against the shadow round them, and three pixels out the ground stood whole again (0.74): a line drawn round each letter, which the sheet's soft dark shadow is not.",
+    "wordsStrongerShadowReachLetterHeights": 0.85,
+    "wordsStrongerShadowReachLetterHeightsNote": "How far the wide part of the stronger shadow reaches past a letter, in heights of a capital: the letters' own lowered shape, softened over this reach and laid under the near shadow where the ground behind a line is bright, so that the dark falls off little by little from the stroke outward and lies under the letters as a shadow, and is no line round them (the lead's note n2590 of Dec 4, 2026). MEASURED Dec 4, 2026 in the test world at the preview tier (1280 x 720, a capital about 21 pixels high, a sky of 1, 1, 1 behind the line at 0.80 on the screen, the letters at 0.73), with wordsStrongerShadowSoftTimes 12: the light 2, 3, 4, 5, 6, 8, 10, 12 and 15 pixels from a stroke stood at 0.03, 0.14, 0.30, 0.42, 0.52, 0.65, 0.73, 0.78 and 0.80, and the letters 9.96 times as light as what lies two pixels from them, by (letters + 0.05) / (shadow + 0.05). With 0.6 and 14 times: 12.8 to 1, a narrower dark. With 0.45 and the near part at 12 times: 15.4 to 1 and still a line. Before the dark it changes nothing (15.6 to 1 with it and without).",
+    "wordsStrongerShadowSoftTimes": 12,
+    "wordsStrongerShadowSoftTimesNote": "How many times over the wide part of the stronger shadow is laid: its dark at a place is 1 - exp(-times x how much of the softened letters lies there), so it comes to its darkest close to a stroke without a cap that would show as an edge, and thins out to nothing at wordsStrongerShadowReachLetterHeights. 12 is the number at which the letters hold 4.5 to 1 two pixels from a stroke with room to spare (9.96 to 1, MEASURED Dec 4, 2026, as that key's note has it). At 0 the stronger shadow has no wide part.",
     "wordsPictureLetterHeightPx": 96,
     "wordsPictureLetterHeightPxNote": "How many pixels high a capital is in the picture a line of letters is filled into: at film.finalResolution a letter fills that many pixels of the frame from 1 m, nearer than messages.readDistanceM, so the letters stay sharp at the film tier.",
     "wordsPictureMaxWidthPx": 4096,
     "wordsPictureMaxWidthPxNote": "The widest the picture of one line may be, in pixels; a longer line is filled smaller. The longest line of messages is 2918 pixels wide.",
+    "wordsSheetSharperSteps": 1,
+    "wordsSheetSharperStepsNote": "How many sizes sharper the letters' sheet is read where a line is drawn small. The sheet of a line is kept in smaller copies too, each half the size of the one before, and for a small line the drawer blends the two copies nearest to the line's size on the screen: a thin stroke then covers its pixel only in part, and small letters stand greyer than large ones. At 0 the read is the drawer's own, as it stood before this key, and nothing changes. Over 0 the sheet is read that many sizes nearer to the full sheet, at four places spread over the pixel, and the mean is taken: whiter, crisper letters with thinner strokes, and no flicker added as the head turns. The lead's notes n2990 and n3010 of Dec 5, 2026 (1, not 2: with one read a pixel a row of the letters' faces was lost at 2; the flicker mended first). MEASURED in the headset emulator's view, the two start messages at reading distance, the head turned 0.1 degree a frame over 12 frames: the middle of the letters 0.517 and 0.574 at 0, 0.580 and 0.612 at 1, 0.610 and 0.630 at 2; the whole light of a line changes from one frame to the next by 0.8% and 1.2% of itself at 0, by 0.3% and 1.0% at 1, by 0.3% and 1.1% at 2. With one read a pixel, as this key first stood (commit 0ed20556): 0.677 and 0.693 at 1, and 2.2% and 2.5% from frame to frame.",
+    "wordsFadeInSeconds": 0.4,
+    "wordsFadeInSecondsNote": "How long a line of floating words takes to come, in seconds, from nothing to whole, by a soft step: long enough that it does not jump into the view, short enough that it is whole before the walker has read its first word. It holds for a line whose folder says how long it has stood (Words.shownTicks of src/core/draw.ts); 0 is at once. The lead's note n2540 of Dec 4, 2026; the build's starting number.",
+    "wordsFadeOutSeconds": 0.6,
+    "wordsFadeOutSecondsNote": "How long a line of floating words takes to go, in seconds, from whole to nothing, by a soft step: a little slower than it comes, as kit/02-SUBJECT.md has the far words (\"then fade\"). It holds for a line whose folder says in how many ticks it is gone (Words.goesInTicks of src/core/draw.ts); 0 is at once. The lead's note n2540 of Dec 4, 2026; the build's starting number.",
     "headsetStickDeadZone01": 0.15,
     "headsetStickDeadZone01Note": "In a headset, the share of a controller stick's travel from its rest inside which it counts as at rest: a worn stick does not walk or turn the walker by itself, and a snap turn is armed again once the stick is back inside it.",
     "headsetSnapStick01": 0.6,
@@ -192,6 +204,8 @@
       "pending": [],
       "build": {
         "note": "The landing's own numbers (src/scenes/landing/, src/scenes/area.ts). Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "models": "public/models/boardwalk/landing.models.json",
+        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/landing/draw.ts, src/scenes/boardwalk/models.ts): the files it names, a first built pass over the things of area 1 of world/layout.json (the dock's platform and the first run, the posts, the trunks, the sunken plank and the bed; the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2), lie in the boardwalk's folder beside it, where the bake that pipeline/blender/boardwalk/RECIPE.md names writes them, and where the look finds their sheets in the boardwalk's own table by the name of the material. A path, no number. Added by the builder of src/scenes/landing/ on the lead's word of Dec 4, 2026, 2:59 PM MT (note n2510, point 2).",
         "kinds": {
           "floors": [
             "floor",
@@ -363,6 +377,24 @@
           "across01": [0.3, 0.58],
           "down01": [0.0, 0.4],
           "ragged01": 0.04
+        },
+        "workingViews": {
+          "note": "Working views of the near scenes' builder: stills he draws to look at his own work, each from a walker's eyes as `views.<view>.place` has them (src/core/view-camera.ts). None is a judged view: no still of them is kept, scored or compared by a tool, and `views` does not hold them (the lead's note n2750 of Dec 4, 2026, 11:01 PM MT, ruling 2: the view from the walker's eyes under the causeway's thick vines may become a row, the row is the near scenes' builder's, in his own unit's part of the config, as a working view; S04's test view, views.causeway.test, stays the judged one). `causeway.vines.up`: a walker who stands on the middle line of the causeway's way, 2.5 m before the thick vines that close it (world/layout.json: their solid's centre [0, 1.75, 16.4], 2.6 wide, 3.5 high, 0.4 deep), and looks up at a point in their plane 4.6 m over the paving, 1.1 m over the solid's top: at what the stems hang from. `unit`: the unit whose thing it shows; `state`: the world made anew from that preset at that tick; `place`: `p` is x and z of where he stands, `lookAt` the point he looks at; the others as in a row of `views`. tests/scenes/causeway-vines.test.ts holds where it stands against the layout's solid. Added Dec 4, 2026, 11:20 PM MT.",
+          "causeway.vines.up": {
+            "unit": "causeway",
+            "fovDegrees": "formats.captureFovDegrees",
+            "tier": "film",
+            "format": "formats.sceneStill",
+            "beside": "none",
+            "state": {
+              "preset": "causeway",
+              "tick": 0
+            },
+            "place": {
+              "p": [0.0, 18.9],
+              "lookAt": [0.0, 4.6, 16.4]
+            }
+          }
         }
       }
     },
@@ -580,6 +612,8 @@
         "cutNote": "The vines that are cut (src/scenes/cut.ts): verb and thing are the table's row; swings is how many swings of the machete cut them through; swingMps is how fast the hand with the blade moves in a swing, in metres a second; reachM is how far beyond the vines the blade still cuts, in metres; fallSeconds is how long the cut pieces fall; pieces is how many pieces the grey stand-in falls in. world/layout.json gives 5 s for the cutting. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "models": "public/models/causeway/models.json",
         "modelsNote": "The table of the unit's built models, from the root of the repo, beside the files it names (so the look finds it in their folder): today the table of the sample head alone (src/scenes/causeway/sample/head.ts): under tiers a record for each tier, written by the bake that pipeline/blender/causeway/sample/RECIPE.md names, each naming its file from the root of the repo; under maps the sheets that lie beside the files by material name for every tier alike, none, since the head's normal maps lie inside its files; under mapsByFile, since v90 (Dec 4, 2026), the height sheet of the stone beside each tier's file, by the file's last name. A path, no number. The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of the sample head (src/scenes/causeway/sample/) on the lead's word of Dec 3, 2026, 3:50 PM MT.",
+        "vinesModels": "public/models/boardwalk/causeway.models.json",
+        "vinesModelsNote": "The table of the thick vines that close the way, from the root of the repo (the lead's notes n2630, Dec 4, 2026, 8:10 PM MT, point 1, and n2660, Dec 4, 2026, 9:00 PM MT, point 3: the row causeway.thick-vines-that-close-the-way is the builder's of the near scenes): the one file it names, a first take of the vines standing whole, lies in the boardwalk's folder beside it, where the bake that pipeline/blender/boardwalk/RECIPE.md names writes both, and where the look finds the bark's sheets in the boardwalk's own table by the name of the material. No cut file yet: once the vines are cut, the grey pieces of src/scenes/standins.ts are drawn as before. A path, no number. Added by the builder of the near scenes; the unit's own table (models) stays the sample head's.",
         "sampleHead": {
           "solid": "Near left head (wrapped in roots)",
           "file": "public/models/causeway/head-wrapped-in-roots.glb",
@@ -749,6 +783,8 @@
       ],
       "pending": [],
       "build": {
+        "models": "public/models/boardwalk/logrun.models.json",
+        "modelsNote": "The table of the unit's made stone, from the root of the repo (src/scenes/logrun/stone.ts, src/scenes/boardwalk/models.ts): the files it names, a first built pass over the things of area 5 of world/layout.json that are laid as stone (the floor slabs, the two walls, the roof slabs, the two wall piers and the beam between them; the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2), lie beside it under the unit's name, where the landing's files lie; they wear no sheet, and the look dresses them by the names of their materials. The three spiked logs are not in it: they stay stand-ins, posed by the walk's state. A path, no number. Added by scenes_near_builder, whose folder src/scenes/logrun/ is from that note on, on the lead's word of Dec 4, 2026, 2:59 PM MT (note n2510, point 1: one key of the same kind as the landing's, inside the log run's own unit object).",
         "note": "The readings the six far scenes share (src/scenes/logrun/blockout.ts, takes.ts, checks.ts and walk.test.ts, read by the folders of logrun, roots, flooded, sideroom, heart and escape). Each is the build's own reading and no number of the kit or of world/layout.json, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; each stands until a picture or the manager says otherwise.",
         "reachMarginBodyWidths": 0.5,
         "reachMarginBodyWidthsNote": "How far beyond the shape of a thing a hand or a tool still reaches it, where a far scene judges a reach by its own shapes (a rope, a ring, a thing to take), in widths of the walker's body (walk.bodyWidthM): half a width, 0.2 m. No unit: a count of body widths. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
@@ -849,6 +885,8 @@
         "note": "The heart's own readings (src/scenes/heart/). Each is the build's own reading and no number of the kit or of world/layout.json, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; each stands until a picture or the manager says otherwise.",
         "altarPlaceFromShare": 0.5,
         "altarPlaceFromShareNote": "The heart has two places for the states of the table a going leads into: the last is at the altar. This is where the two are split, as a share of the way from the last point but one of the area's path in world/layout.json to its last point: half way. From there on the walker is at the altar for the table; before it he is in the room. No unit: a share from 0 to 1. The build's own reading, made a key by the lead's ruling 4 of Dec 3, 2026, 9:00 AM MT; it stands until a picture or the manager says otherwise.",
+        "rootsFallSeconds": 1.2,
+        "rootsFallSecondsNote": "The time the cut pieces of the roots round the idol take from the cut to their rest, in seconds (src/scenes/heart/roots.ts, `rootsFallTicks`): 1.2 s to begin, the number the gate's cut vines fall by (`units.gate.build.cut.fallSeconds`), so that the heart is tuned apart from the gate. It stands outside a `cut` of the heart on purpose: the performer's reading (src/perform/view.ts) takes every unit with `build.cut` for a unit of cut vines, and the heart's roots go by the walk's table at one cut, not by swings. The build's starting number (addendum 005, rule 23), named by the lead's note n2690 of Dec 4, 2026, 9:38 PM MT, point 2.",
         "stone": { "models": "public/models/heart/stone/models.json", "files": { "rough": "public/models/heart/stone/rough/models.json" }, "proudM": 0.15, "proudNote": "How far, in metres, a point of a made stone may stand out of its thing's box of world/layout.json (a block set proud of its course, a cushioned face), the box turned as the layout turns it (src/scenes/heart/stone.test.ts holds every file to this). The box stays the walk's solid and floor. The build's starting number (addendum 005, rule 23), set by the builder of the heart's stone on the lead's note n2500 of Dec 4, 2026, 2:38 PM MT." },
         "stoneNote": "The tables of the unit's made stone, each from the root of the repo and beside the files it names (src/scenes/heart/stone.ts): the things of world/layout.json that are laid as stone by script (the steps up, the passage, the chamber's wall and paving, the piers, the altar, the stepping slabs, the two fallen carved pieces), each file under its thing's own part id and inside its thing's box. Since Dec 4, 2026 the same run of the script writes the giant tree's root flare and trunk into the same table (two files of bark, no stone): they are drawn by this key, and no second key is added for them. `models` is the full set; `files` names a smaller set of the same things by the name of a tier of `tiers`. Written by pipeline/blender/heart/stone.py on the branch agent/scenes-far-bake. Paths, and one number with its own note. The build's starting number (addendum 005, rule 23), set by the builder of the heart's stone on the lead's note n2500 of Dec 4, 2026, 2:38 PM MT, a first built pass.",
         "models": "public/models/heart/models.json",
@@ -903,6 +941,10 @@
         "S08",
         "T-E"
       ],
+      "build": {
+        "models": "public/models/spider/models.json",
+        "modelsNote": "The table of the unit's built models, from the root of the repo: the sheets its built body wears, by the name of its material, beside the file of its built body, so that the look can ask for the table by the unit's name. The spider's one material has no sheets of its own, so the table names none. A path, no number. The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of src/creatures/ on the lead's note n2483 of Dec 4, 2026, 1:48 PM MT; written 1:56 PM MT."
+      },
       "pending": []
     },
     "hands": {
@@ -963,6 +1005,34 @@
         "tick": 0,
         "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `crossing` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S03). Added Dec 4, 2026, 1:13 AM MT."
       }
+    },
+    "crossing.walker": {
+      "unit": "crossing",
+      "camera": "at walk.eyeHeightM over the floor, at the walker's last stop before the steps (world/layout.json: the path point [1.2, -2.2, 23.9], the last stop of the path of area 2a), looking at the middle of the solid \"Fallen head lying in the water, left of the steps\"",
+      "fovDegrees": "formats.captureFovDegrees",
+      "tier": "film",
+      "format": "formats.sceneStill",
+      "beside": "none",
+      "state": {
+        "preset": "crossing",
+        "tick": 0,
+        "note": "The state and the tick of its pair (views.crossing.test.state; the lead's note n2205, a pair has one state and one tick): the world made anew from the preset `crossing` at tick 0, with the config's seed and no inputs. Added 3:57 PM MT, Dec 5, 2026, on the lead's note n3043 of 3:31 PM MT."
+      },
+      "place": {
+        "pathStop": {
+          "area": "2a",
+          "stop": "last"
+        },
+        "lookAtSolid": {
+          "area": "2a",
+          "name": "Fallen head lying in the water, left of the steps"
+        },
+        "note": "Read by code from world/layout.json (src/build/view-cameras.ts), so that no number of the layout stands here twice: the walker stands in plan at the last stop of the path of area 2a, his nearest standing place before the steps, his eyes at walk.eyeHeightM over the floor there, and looks at the centre of the solid named. The place and the target were named by look_builder (3:51 PM MT, Dec 5, 2026), who MEASURED 4.61 m from the eye to the target."
+      },
+      "lookTargets": [
+        "S03"
+      ],
+      "note": "The walker's still of the crossing (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT; the walker's-eyes pair beside S03, granted in n3040): what the walker sees of the fallen head from where he last stands before the steps, while crossing.test stands at the camera of S03. It stands at no picture's camera (beside is \"none\"): lookTargets names the unit's picture, read for the look of the place and of the head in it, not for the camera. His hands, his tools and his light are drawn, as in every walker's still."
     },
     "causeway.test": {
       "unit": "causeway",
@@ -1096,6 +1166,17 @@
         "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `flooded` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S09). Added Dec 4, 2026, 1:13 AM MT."
       }
     },
+    "flooded.under": {
+      "unit": "flooded",
+      "camera": "world/layout.json, the camera of S10",
+      "beside": "S10",
+      "state": {
+        "preset": "flooded",
+        "tick": 0,
+        "note": "A trial of engine_builder, not ruled (the lead's note n3030 of Dec 5, 2026, 11:45 AM MT, as tools_builder passed its point 5 on: a view at S10's camera): the world made anew from the preset `flooded` at tick 0, with the config's seed and no inputs: the same state and the same tick as views.flooded.test. To be checked beside its picture (S10). Added Dec 5, 2026, 12:58 PM MT."
+      },
+      "note": "The camera is the layout's own for S10 and stands under the water's top: the still shows the room from under the surface, whatever the walker's own head does in that state. A still beside a picture: no hands, no tools and no messages are drawn in it."
+    },
     "sideroom.test": {
       "unit": "sideroom",
       "camera": "world/layout.json, the camera of S11",
@@ -1180,9 +1261,9 @@
       "camera": "world/layout.json, the camera of S08",
       "beside": "S08",
       "state": {
-        "preset": "setback.roots.cutWebs",
-        "tick": 120,
-        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.roots.cutWebs` at tick 120, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.spider.walker.state), not the preset `roots`; which state and tick show the spider as S08 has it the lead asks of creatures_builder, and when it is named both views of the pair move to it together. To be checked beside its picture (S08). Added Dec 4, 2026, 1:13 AM MT."
+        "preset": "roots.rears",
+        "tick": 60,
+        "note": "The lead's note n3043 of Dec 5, 2026, 3:31 PM MT: the world made anew from the walk's preset `roots.rears` (the fight: the webs cut, the walker backed to the near end of the hall, the spider down and reared before its strike) at tick 60, with the config's seed and no inputs. The walk gives ticks 24 to 89 for the reared spider (walk_builder, 3:44 PM MT, Dec 5, 2026: risen by tick 24, the strike at tick 90) and the lead rules 60. The same state and the same tick as the walker's still of its pair (views.spider.walker.state). To be checked beside its picture (S08). Before it: the preset `setback.roots.cutWebs` at tick 120. Set 3:47 PM MT, Dec 5, 2026."
       },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; spider.walker is judged by every other critic."
     },
@@ -1194,9 +1275,9 @@
       "format": "formats.sceneStill",
       "beside": "none",
       "state": {
-        "preset": "setback.roots.cutWebs",
-        "tick": 120,
-        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset is the set-back point of the root hall after the webs are cut: the spider drops from tick 90 and from about tick 120 it waits in the open, on the floor of the hall, where a walker's still shows it whole. With the preset `roots` it would sit in its webs at the far end and the still would be the one of roots.walker. spider.test names no state of its own. UNKNOWN: the tick of this moment in the performer's whole take. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "preset": "roots.rears",
+        "tick": 60,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick: the state and the tick of its pair (views.spider.test.state; the lead's note n2205, a pair has one state and one tick), moved with it by the lead's note n3043 of Dec 5, 2026, 3:31 PM MT, to the walk's preset `roots.rears` at tick 60: the fight, the spider down and reared 2.5 m before the walker. Before it: the preset `setback.roots.cutWebs` at tick 120. Set 3:47 PM MT, Dec 5, 2026."
       },
       "place": {
         "ofView": "spider.test",
@@ -1563,8 +1644,8 @@
     },
     {
       "id": "layout",
-      "point": "Ruled with the World Layout and carried by world/layout.json: the heart is round, 10 m across; the temple inside is one straight line; one tree with two trunks; the route's lengths. Nothing is shortened to fit the film. The layout is final, sha256 6d406dd2f816304f6402c559871d740a14c26c7f746ed4ec363d06a6860325ab (the ninth pass, addendum 014, Dec 3, 2026, 8:27 PM MT: in the hall of roots the fire of the gap high in the right wall set at the void of the same name, its bright patch about 0.9 m long near (0.35, 0, -16.95), the slot over it no opening, the box of the roots over the floor a start by its note, no box, path point, line or camera changed; before it the eighth pass, addendum 012, Dec 3, 2026, 6:31 PM MT: the fallen branch laid where S02 has it, 1.13 m long on the deck at the broken end, no path point, line or camera changed; before it the seventh pass, addendum 009, Dec 3, 2026, 2:38 PM MT: the wave re-laid from z 0.0 on the picture's order, webs 5.0 m wide, three flooded-room path points clear of walls and carved heads, landing arrival out to z 90 with boat and wake lines, no one-decimal walk figure changed; before it the sixth pass, addendum 008, Dec 3, 2026, 5:40 AM MT: lines and solids outside the temple re-laid clear of one another, the way in 138.8 m where it read 138.9 m, no time of the walk changed; before it the fifth pass, 1:20 AM MT, Dec 2, 2026, patched to 1:33 AM MT: the spider fight at the near end of the hall, the three logs passed in one go with their set-back point on the sill, the escape as four obstacles, two alligators in the escape, and the way in 138.9 m), with nine differences.",
-      "from": "the manager's ruling (Dec 1, 2026); the rulings on the World Layout; the fifth pass is the manager's ruling (Dec 2, 2026); the sixth pass is the manager's (addendum 008, Dec 3, 2026); the seventh pass is the manager's (addendum 009, Dec 3, 2026); the eighth pass is the manager's (addendum 012, Dec 3, 2026); the ninth pass is the manager's (addendum 014, Dec 3, 2026)"
+      "point": "Ruled with the World Layout and carried by world/layout.json: the heart is round, 10 m across; the temple inside is one straight line; one tree with two trunks; the route's lengths. Nothing is shortened to fit the film. The layout is final, sha256 1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961 (the stone disc's size, addendum 016, Dec 6, 2026, 4:21 AM MT: the disc in the shallows by the steps 0.40 m across and 0.10 m thick, its middle 0.01 m lower, nothing else changed; before it the ninth pass, addendum 014, Dec 3, 2026, 8:27 PM MT: in the hall of roots the fire of the gap high in the right wall set at the void of the same name, its bright patch about 0.9 m long near (0.35, 0, -16.95), the slot over it no opening, the box of the roots over the floor a start by its note, no box, path point, line or camera changed; before it the eighth pass, addendum 012, Dec 3, 2026, 6:31 PM MT: the fallen branch laid where S02 has it, 1.13 m long on the deck at the broken end, no path point, line or camera changed; before it the seventh pass, addendum 009, Dec 3, 2026, 2:38 PM MT: the wave re-laid from z 0.0 on the picture's order, webs 5.0 m wide, three flooded-room path points clear of walls and carved heads, landing arrival out to z 90 with boat and wake lines, no one-decimal walk figure changed; before it the sixth pass, addendum 008, Dec 3, 2026, 5:40 AM MT: lines and solids outside the temple re-laid clear of one another, the way in 138.8 m where it read 138.9 m, no time of the walk changed; before it the fifth pass, 1:20 AM MT, Dec 2, 2026, patched to 1:33 AM MT: the spider fight at the near end of the hall, the three logs passed in one go with their set-back point on the sill, the escape as four obstacles, two alligators in the escape, and the way in 138.9 m), with nine differences.",
+      "from": "the manager's ruling (Dec 1, 2026); the rulings on the World Layout; the fifth pass is the manager's ruling (Dec 2, 2026); the sixth pass is the manager's (addendum 008, Dec 3, 2026); the seventh pass is the manager's (addendum 009, Dec 3, 2026); the eighth pass is the manager's (addendum 012, Dec 3, 2026); the ninth pass is the manager's (addendum 014, Dec 3, 2026); the stone disc's size is the lead's (addendum 016, Dec 6, 2026)"
     }
   ],
   "world": {
@@ -1575,12 +1656,12 @@
     },
     "layout": {
       "path": "world/layout.json",
-      "sha256": "6d406dd2f816304f6402c559871d740a14c26c7f746ed4ec363d06a6860325ab",
+      "sha256": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
       "what": "the plan of the whole route, final: sizes, positions, the walker's path, where a walker is set back to, and the camera of every scene picture",
       "differences": 9
     },
     "stillOpen": [],
-    "stillOpenNote": "Empty. The World Layout is delivered and ruled (the manager's rulings, Dec 1, 2026, its fifth pass, Dec 2, 2026, its sixth pass, Dec 3, 2026, its seventh pass, Dec 3, 2026, its eighth pass, Dec 3, 2026, and its ninth pass, Dec 3, 2026); the rulings are in settled, and world/layout.json carries the numbers.",
+    "stillOpenNote": "Empty. The World Layout is delivered and ruled (the manager's rulings, Dec 1, 2026, its fifth pass, Dec 2, 2026, its sixth pass, Dec 3, 2026, its seventh pass, Dec 3, 2026, its eighth pass, Dec 3, 2026, its ninth pass, Dec 3, 2026, and the lead's ruling on the stone disc's size, Dec 6, 2026 (addendum 016)); the rulings are in settled, and world/layout.json carries the numbers.",
     "openArt": "Closed. The one art item that was open for Brandon was the form of the idol in S12b, shown to him on Dec 1, 2026; the manager recommended keeping it. S12b is a key of the final picture set (keysPendingWords), so the form is kept as the picture shows it. A note of his at a review stop can still change it.",
     "note": "world/ holds the planning data. It changes only by addendum (kit/addenda/). The World Layout is delivered and ruled. For a size or a place, world/layout.json wins over an ESTIMATED size read off a picture (settled, SP4) and over an ESTIMATED size in world/inventory.json. world.layout.differences is the number of lines under differences in world/layout.json. A line there that reads \"look target only for\" a thing means the picture is a target for the look of that thing, and not for where it stands or how large it is. A camera whose match is weak or fails is still the view's camera. A low view is a test view whose camera stands more than 1 m below the walker's eye, which is the floor plus walk.eyeHeightM. Its test still is judged by R1 only, and its unit also has <unit>.walker in views, the walker's still, judged by every other critic. Every other test view is judged by every critic, the raised ones included. No unit is passed on a still alone (the manager's call (Dec 2, 2026)). This project has three low views: roots.test, spider.test and escape.test. In world/layout.json a camera carries the path of its picture's file."
   },
@@ -1843,8 +1924,8 @@
       "foundAtNote": "How a thing waits on the solid of world/layout.json that names it: top is stuck into its top (hands.items.machete.foundAt), hook is hung at its side toward the nearest point of the path (hands.items.lantern.foundAt). A thing not named here is the solid itself. The build's reading of the two foundAt lines, set in Phase 2 (addendum 005, rule 23).",
       "postHookBelowTopM": 0.15,
       "postHookBelowTopMNote": "How far below the top of the mooring post the top of the lantern hangs on its hook. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
-      "postHookOutM": 0.15,
-      "postHookOutMNote": "How far out from the side of the mooring post the lantern hangs on its hook. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "postHookOutM": 0.125,
+      "postHookOutMNote": "How far out from the side of the mooring post's solid the lantern hangs on its hook. MEASURED by code in the landing's approved picture (Dec 4, 2026; the lead's note n2560, point 1; no mark was drawn on it): the lantern's foot is 178 pixels broad, which at hands.build.lanternBodyM's 0.16 m gives 1,112 pixels to a metre; its middle line stands 0.056 m out of the post's edge in the rows just over the lantern and 0.080 m out of it at the foot, where the lantern's near side meets the post's edge. Taken: 0.08 m out of the post's drawn face, so that a lantern 0.16 m broad hangs close and clear of the wood. STATED by scenes_near_builder (Dec 4, 4:56 PM MT, its take 69, not on main at this writing): the post's drawn face stands 0.04 to 0.05 m outside its solid's face; this number is counted from the solid's face, so 0.045 m is added: 0.125 m. Before it was 0.15, the build's starting number. Free to tune.",
       "postHookM": [
         0.02,
         0.02,
@@ -1879,9 +1960,20 @@
       "toolModels": {
         "blade": "models/hands/machete.glb",
         "sheath": "models/hands/sheath.glb",
-        "light": "models/hands/lantern.glb"
+        "light": "models/hands/lantern.glb",
+        "beltHook": "models/hands/belt-hook.glb",
+        "postHook": "models/hands/post-hook.glb",
+        "disc": "models/hands/disc.glb",
+        "idol": "models/hands/idol.glb"
       },
-      "toolModelsNote": "The files of the built things the hands hold, each as a path under the folder the build copies into the site: the blade on its grip (hands.build.bladeThing), the sheath it rides in, and the light (hands.build.lightThing) with its flame as a node of its own. Written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's word of Dec 3, 2026, 2:50 PM MT), with their colour sheets and the folder's table beside them. Each file stands in its own frame as src/hands/things.json says it; the boxes hands.build.macheteBladeM, macheteGripM, lanternBodyM and sheathM stay what the walk measures with. The build's starting names, set in Phase 2 (addendum 005, rule 23).",
+      "toolModelsNote": "The files of the built things the hands hold, each as a path under the folder the build copies into the site: the blade on its grip (hands.build.bladeThing), the sheath it rides in, the light (hands.build.lightThing) with its flame as a node of its own, the hook on the walker's belt where the light rides (beltHook: a strap of leather with a hook of brass wire, inside the box hands.build.beltHookM, its origin the box's middle) and the hook on the mooring post where the light hangs when the walker finds it (postHook: a bar of rusted iron out of the post, inside the reach of the box hands.build.postHookM, its origin the box's middle, the bar along the file's -z) and the stone disc (disc, the key of the thing in hands.items: a round carved slab the size of its solid in world/layout.json, its origin its middle, its carved face up) and the jade idol (idol, the key of the thing in hands.items: a crouched figure, its first form, inside its solid in world/layout.json and on that solid's floor, its origin the solid's middle; a thing of hands.items that has no key here is drawn as a grey stand-in). The hooks, the disc and the idol: the lead's note n2510 of Dec 4, 2026, 2:59 PM MT, point 1; the idol's first form by note n2610 of Dec 4, 2026, 6:51 PM MT, point 5. Written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's word of Dec 3, 2026, 2:50 PM MT), with their colour sheets and the folder's table beside them. Each file stands in its own frame as src/hands/things.json says it; the boxes hands.build.macheteBladeM, macheteGripM, lanternBodyM and sheathM stay what the walk measures with. The build's starting names, set in Phase 2 (addendum 005, rule 23).",
+      "discCarry": {
+        "tipDeg": 22,
+        "beforeHandsM": 0.06
+      },
+      "discCarryNote": "How the stone disc is drawn while two hands carry it (ruled by the lead's note n2620 of Dec 4, 2026, 7:54 PM MT, points 1 to 3, and named by note n2650 of 8:52 PM MT, point 3; before that the trial key of note n2610, point 3; its size is the layout's, 0.40 by 0.10 m, and no number of it stands here). tipDeg: how far the carried disc's far edge is tipped up toward the eyes, about the line of the two hands. beforeHandsM: how far before the two hands the carried disc's middle stands, in metres: the hands hold the rim at its left and right, that far behind its middle. Drawn so only: the state's pose of the carried disc stays the middle of the two hands, flat, and the gate's fitting reads that; the hands' places are the performer's. The builder's starting numbers (addendum 005, rule 23), free to tune.",
+      "reachTrial": false,
+      "reachTrialNote": "A trial, off as it stands here (the lead's notes n2700 of Dec 4, 2026, 9:46 PM MT, point 2, and n2740 of 10:25 PM MT, points 2 and 3): whether an open, empty hand is drawn reaching to a thing that waits within taking distance of it (src/hands/rig.ts, reachOf). On, the drawn hand eases out to the thing over the outer part of the taking distance by hands.build.reachM alone, its fingers half shut round the thing as it arrives, its palm at the thing's surface. The drawing alone: off or on, the state's hand, the taking and every take are the same.",
       "gripCurl01": {
         "blade": 1,
         "light": 1,
@@ -1889,7 +1981,7 @@
       },
       "gripCurl01Note": "How far a hand is shut on a thing of each kind it holds, from 0 (open) to 1 (shut round a grip of hands.build.macheteGripM, as the hand's file has it): the grip of the blade, the ring of the light, and a plain thing that is wider than a hand and lies in it. The code of src/hands/ sets every bone of the hand between its open and its shut turn by this share at every tick (the lead's ruling of Dec 3, 2026, 9:12 AM MT). The build's starting number (addendum 005, rule 23), free to tune.",
       "lanternHoldTurnDeg": 30,
-      "lanternHoldTurnDegNote": "How far the hand that holds the lantern is turned about the ring's wire it is shut round, fingers up, in degrees, from the level of its hold: the fist stays on the ring, and the back of the hand comes to stand along the forearm that rises to it, so that the wrist is not bent sharply down as he holds the light up (the lead's note n2290, Dec 4, 2026, 2:31 AM MT, point 1: the hand on the lantern's ring). Read by src/hands/rig.ts. The build's starting number (addendum 005, rule 23), free to tune.",
+      "lanternHoldTurnDegNote": "How far the hand that holds the lantern is turned about the ring's wire it is shut round, fingers up, in degrees, from its flat hold: the fist stays on the ring, and the back of the hand comes to stand along the forearm that rises to it, so that the wrist is not bent sharply down as he holds the light up (the lead's note n2290, Dec 4, 2026, 2:31 AM MT, point 1: the hand on the lantern's ring). Read by src/hands/rig.ts. The build's starting number (addendum 005, rule 23), free to tune.",
       "arm": {
         "elbowBelowEyesM": 0.7,
         "elbowToSideM": 0.45,
@@ -2005,10 +2097,10 @@
         "legAnglesDegreesNote": "Where the four legs of a side stand around the body, in degrees from straight ahead. The build's starting number (addendum 005, rule 23), free to tune.",
         "hipRadiusM": 0.35,
         "hipRadiusMNote": "How far from the middle of the body a hip sits, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
-        "upperLegM": 0.7,
-        "upperLegMNote": "The length of the upper bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune. 0.7 since the lead's note n2155 of Dec 3, 2026, 11:55 PM MT; 0.65 before.",
-        "lowerLegM": 1.05,
-        "lowerLegMNote": "The length of the lower bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune. 1.05 since the lead's note n2155 of Dec 3, 2026, 11:55 PM MT; 0.9 before. The note names 1.0: with 1.0 and the span of 3.0 a hind leg falls 10 mm short of its foot in the strike and a fore leg 22 mm short in the stumble of a hit, so the least length that reaches every foot stands here.",
+        "upperLegM": 0.9,
+        "upperLegMNote": "The length of the upper bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune. 0.9 since the lead's note n2710 of Dec 4, 2026, 9:57 PM MT (point 1: the trial lengths go onto the rig with the thicker legs and the fur in the skin), to bring the knees down toward the back's height, as the spider's sheet has them; 0.7 before (the lead's note n2155 of Dec 3, 2026, 11:55 PM MT), 0.65 before that.",
+        "lowerLegM": 0.85,
+        "lowerLegMNote": "The length of the lower bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune. 0.85 since the lead's note n2710 of Dec 4, 2026, 9:57 PM MT (point 1), the two bones together as long as before (1.75 m); 1.05 before (the lead's note n2155 of Dec 3, 2026, 11:55 PM MT), 0.9 before that.",
         "standLowerM": 0.144,
         "standLowerMNote": "How far under the stand that world/layout.json gives its solid the body is carried on its legs, in metres: 0.144 hangs the body between its knees as the spider's sheet shows it, and the bake hangs the skin by the same number; the layout's solid is not moved; it lowers the stand alone (standing and walking). The fight's lifts (the rear, the stand-off, the strike and the flinch) stay counted from the layout's stand, as before this key, by the lead's ruling n2260 of Dec 4, 2026 (from the low stand the floor holds its abdomen as it rears and strikes). The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2160 and n2170 of Dec 4, 2026.",
         "legThickM": 0.08,
@@ -2122,7 +2214,9 @@
         "abdomenLagSeconds": 0.083,
         "abdomenLagSecondsNote": "How long after the body the abdomen starts into a change of pose, in seconds: it lies behind the body in the rise of a rear and is left behind by the knock of a hit (kit/03-METHOD.md, The creatures, point 3 of the list: follow-through). Shorter than rearRiseSeconds. It starts at the lag of the leg that lags most, which the abdomen went by before it had a number of its own. The build's starting number (addendum 005, rule 23), free to tune.",
         "abdomenOver01": 0.06,
-        "abdomenOver01Note": "How far the abdomen swings past its place when it has come to it, as a share of its way there; it swings back and comes to rest (kit/03-METHOD.md, The creatures, point 3 of the list: follow-through). It starts at the share of the raised legs, followOver01, which the abdomen went by before it had a number of its own. The build's starting number (addendum 005, rule 23), free to tune."
+        "abdomenOver01Note": "How far the abdomen swings past its place when it has come to it, as a share of its way there; it swings back and comes to rest (kit/03-METHOD.md, The creatures, point 3 of the list: follow-through). It starts at the share of the raised legs, followOver01, which the abdomen went by before it had a number of its own. The build's starting number (addendum 005, rule 23), free to tune.",
+        "model": "models/spider/spider.glb",
+        "modelNote": "The file of the spider's built body, as a path under the folder the build copies into the site: one skin over a skeleton of 28 bones, written by a Blender script on its bake branch (src/creatures/spider/model.json is its record; named by the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, as creatures.alligator.build.model has it). A text, not a number; it stands here, as a key of its own with its note, the way the build's starting number (addendum 005, rule 23) does, so that no code names the file."
       },
       "ifItGetsTheWalker": "the picture flashes and the walker is set back to the cut webs, where the fight starts ([0, 0, -25.6] in world/layout.json). The spider is whole again, back up in the webs, and drops again a beat after the walker's return: not under 1 s, set and logged by the builder. Hits landed before do not count. What was cut stays cut. The fight itself is 9.6 m back up the hall, the walker at z -16.0 and the spider at z -18.5",
       "never": [
@@ -2156,6 +2250,10 @@
         "glideSpeedMpsNote": "The speed of the glide along its line through the water (world/layout.json), in metres a second. The build's starting number (addendum 005, rule 23), free to tune.",
         "leaveRest": "boardwalk.curtain",
         "leaveRestNote": "Where the walk's table stands when the alligator of the way in leaves its rest: the name of a state of the table. As the table comes to that state (boardwalk.curtain: the walker has left the landing for the boardwalk), or stands past it, the animal glides along its line from its rest to the line's first corner at glideSpeedMps, and waits there for the pass, which begins from the corner as before; until then it lies afloat at its rest, where the arrival leaves it (kit/addenda/009, rule 6). The build's starting number (addendum 005, rule 23); the key allowed by the lead's note n2300 of Dec 4, 2026.",
+        "swimInM": 3.5,
+        "swimInMNote": "How far short of its rest the alligator's nose is, in metres along its line, at the tick the walk's timetable of the arrival has it afloat (walk.build.arrival), which is the tick of the landing's judged view: it comes up behind its rest and swims in along its line, carried straight back past its start, so that the view has it swimming, heading away, with a moving mark on the water, as picture 01 shows (kit/addenda/009, rule 6: how it comes up is the builder's; the lead's rulings n2500 and n2510 of Dec 4, 2026). The build's starting number (addendum 005, rule 23), free to tune.",
+        "swimInMps": 1.2,
+        "swimInMpsNote": "How fast the alligator swims in to its rest at the arrival, in metres a second: slower than its glide (glideSpeedMps), and so that it lies at its rest before the walker stands on the landing's platform (the lead's ruling n2510 of Dec 4, 2026). The build's starting number (addendum 005, rule 23), free to tune.",
         "widths01": [0.5, 0.8, 1, 1, 0.8, 0.5, 0.3, 0.18],
         "widths01Note": "The pieces of the grey body from the nose to the tip of the tail, each the same length, and how wide each is as a share of the width of world/layout.json. The build's starting number (addendum 005, rule 23), free to tune.",
         "waveLengthM": 3,
@@ -2172,6 +2270,12 @@
         "underDepthMNote": "How far below its gliding height it lies when it has slid under, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "eyesDepthM": 0.1,
         "eyesDepthMNote": "How far below its gliding height it lies in the crossing, where only the eyes and the tips of its back show, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
+        "escapeRestUpM": 0.04,
+        "escapeRestUpMNote": "How far higher than its gliding height each of the two alligators of the escape floats at its rest, in metres (the lead's ruling n2550 of Dec 4, 2026, 4:07 PM MT, point 4: a higher float at its rest in the escape, so that the top of the head, the ridge of the back and the tail's crest stand over the water as the escape's picture shows them, and no more than that). By the share of this number that it floats higher, its back and tail lie flat behind its neck, at the neck's height, where the rest pose afloat lets the tail hang (src/creatures/alligator/skin.ts). It keeps the float as it makes off and loses it as the walk's timetable takes it under (walk.build.scatter). At 0 the two lie as the one at the landing lies: of the skin's 13,614 points 180 over the water, the nostrils, the two eye bumps and six plate tips, which showed as three specks. At 0.04, MEASURED by tests/creatures/alligator-skin.test.ts on the body of the bake at the head it runs on: the top of the head up to 0.08 m over the water, the back up to 0.14 m, the crest of the tail's first quarter up to 0.06 m; the jaw, the legs and the rest of the tail under. The one at the landing, the pass and the crossing do not read it. The build's starting number (addendum 005, rule 23), free to tune beside picture 14.",
+        "escapeDrawnDownM": 0.02,
+        "escapeDrawnDownMNote": "How far lower than it floats each of the two alligators of the escape is drawn, at its rest and as it makes off, in metres (the lead's note n2710 of Dec 4, 2026, 9:57 PM MT, point 4: from the walker's eyes at tick 38120 each shows what the escape's picture shows of it, no more and no less; where the take shows more flank than the picture, lower; drawing alone; the key named by the lead's note n2750 of Dec 4, 2026, 11:01 PM MT, ruling 1: drawing only, 0.02, the pose alone). It is the pose's alone (src/creatures/alligator/rig.ts, drawnDeepM): the state keeps escapeRestUpM, so no tick of a take moves by it (held by tests/creatures/alligator-rest-up-take.part.ts: the performer's whole take has the same sum with this number and with 0). It has the whole of the number at its full float and less by the share of that float it has lost as the walk's timetable takes it under; from its gliding height down it is drawn exactly as its state has it. Not under 0 and not over escapeRestUpM. MEASURED Dec 4, 2026, 10:44 PM MT, by tests/creatures/alligator-model.test.ts: at 0.02, 783 of the file's 13,614 points stand over the water at its rest (430 of the head, 353 behind it), the highest 72 mm over it; at the float itself 1,663 and 139 mm; with the float at 0, 180. The build's starting number (addendum 005, rule 23), free to tune beside picture 14.",
+        "restUpM": 0.04,
+        "restUpMNote": "How far higher than its gliding height the alligator of the landing is drawn while it swims in to its rest and lies there, in metres (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 3, on its note n2590, point 2: at the distance of the landing's picture the animal read as a dark dot; the ridge of its back and the shape of its head are to stand over the water). It is the pose's alone (src/creatures/alligator/rig.ts, drawnDeepM; src/creatures/alligator/skin.ts): the state keeps its depth as before, so no tick of a take moves by it (held by tests/creatures/alligator-rest-up-take.part.ts: the performer's whole take has the same sum with this number and with 0; the lead's note n2620, point 1). By the share of this number that it is drawn higher, its back and tail lie behind its neck at the neck's height, as the two of the escape lie (escapeRestUpM). As it comes up from under it gains the number by the share it has come up; as it glides off from its rest it loses it over the first metres of its way, no faster than it slides under (sinkMps, at glideSpeedMps), and from there on, at the corner, at the pass and in the crossing, it is drawn exactly as with 0. At 0 it lies as it lay: of the skin's 13,614 points 180 over the water, the nostrils, the two eye bumps and six plate tips. At 0.04, MEASURED by tests/creatures/alligator-model.test.ts on the body of bake 0964453e: 1,663 points over the water (the head 760, the back 777, the tail's root 126), the highest 0.139 m over it; the jaw, the legs and the rest of the tail under. The build's starting number (addendum 005, rule 23), free to tune beside picture 01.",
         "sinkMps": 0.4,
         "sinkMpsNote": "How fast it slides under or comes up, in metres a second. The build's starting number (addendum 005, rule 23), free to tune.",
         "giveWayM": 3.0,
@@ -2432,7 +2536,13 @@
       "headActSeconds": 6,
       "headActSecondsNote": "The longest the table may take to have an act of the head (under the water, up again), in seconds, before the take stops and names it. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "bendBelowM": 0.8,
-      "bendBelowMNote": "A thing lower than this over his feet, in metres, has him lower his head to it (by duckM at the most). The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune."
+      "bendBelowMNote": "A thing lower than this over his feet, in metres, has him lower his head to it (by duckM at the most). The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "glanceCarryLowerM": 0.2,
+      "glanceCarryLowerMNote": "How far the hand that carries a thing is lowered while he glances at the alligators as they make off, in metres, so that the thing does not stand between his eyes and the animal. Ruled by the lead from the frames (note n2485 of Dec 4, 2026); a number of the build (addendum 005, rule 23), free to tune.",
+      "readCarryLowerM": 0.6,
+      "readCarryLowerMNote": "How far the hand at his right is lowered while he reads the journal on the slab, in metres, so that what it carries does not lie over the slab in his view (the lead's note n2650 of Dec 4, 2026, point 2). A key of its own by the lead's ruling (note n2750 of Dec 4, 2026, c). Its value is the smallest that takes the whole carried tool out of his frame from the start of his bend to the end of the reading, 0.6 m at most, measured by code on the frames of the whole take itself, with no room added (the lead's notes n2930, point 3 (2), and n2940, point 4, of Dec 5, 2026); it is measured again when the take moves, and the test of src/perform/ names a tool that stands in the frame; a number of the build (addendum 005, rule 23).",
+      "lanternLook": { "units": ["roots", "heart"], "seconds": [2.8, 3.4], "easeSeconds": 0.7, "leftM": 0.28, "belowM": -0.04, "aheadM": 0.66, "nearestM": 0.415 },
+      "lanternLookNote": "The lantern at his looks: in the areas named (`units`) he raises the lantern into the lower left of his view where he stops to look (the murals, the webs, the first sight of the heart's tree), never across what he looks at. Where the lantern rides at his belt and his left hand is free he takes it into that hand for the look and puts it back after. The flooded room is not among the areas yet: the take has no stop to look above the water there (its stop is held while his hands work). `seconds`: the least and the most it is held up; `easeSeconds`: its way up and its way down; the place of the hand, in metres: `leftM` to the left of the line of his look, `belowM` below it (under 0: above it; the lantern hangs under the hand by its ring), `aheadM` along it; `nearestM`: the nearest to his eyes it comes where his arm (`armReachM`) does not reach that place: at a look up steeper than the arm can follow the lantern stays lower in his view rather than nearer, so that it does not fill the view or crowd what he looks at. The place is as far out as his arm reaches at a look down at a wall (the hall's murals) and a little over the line of his look, so that the lantern hangs whole below it, further out and lower, its foot inside the frame (the lead's note n2550 of Dec 4, 2026, point 4). At 0.415 the fist and the lantern's top alone stand in the corner at the first sight of the heart's tree, so that the tree and not the lantern holds the view (the lead's note n2590 of Dec 4, 2026, point 2). Named by the lead (note n2500 of Dec 4, 2026, point 2); the build's starting numbers (addendum 005, rule 23), free to tune."
     }
   },
   "method": {

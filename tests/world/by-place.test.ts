@@ -26,7 +26,7 @@ const cameraOf = (view: string): number[] => {
   if (!camera) throw new Error(`world/layout.json has no camera of ${beside} in the unit ${unit}.`);
   return camera.p;
 };
-const own = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
+const own = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, sunPale01: look.fog.sunPale01, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
 
 describe('the outside\'s air and sky by place', () => {
   it('reads a row of the fog and a row of the sky for the landing, an area of the layout that lies outside', () => {
@@ -37,7 +37,7 @@ describe('the outside\'s air and sky by place', () => {
     expect(ids).toContain(String(landing?.id));
     for (const id of ids) {
       expect(typeof layout.areas.find((a) => String(a.id) === id)?.fog_end_m).toBe('number');
-      expect(look.fog.byArea[id]).toEqual({ densityPerM: raw().fog.byArea[id].densityPerM, skyScatter: raw().fog.byArea[id].skyScatter, sunScatter: raw().fog.byArea[id].sunScatter ?? raw().fog.sunScatter, ambientTint: raw().fog.byArea[id].ambientTint, fromEdgeM: raw().fog.byArea[id].fromEdgeM });
+      expect(look.fog.byArea[id]).toEqual({ densityPerM: raw().fog.byArea[id].densityPerM, skyScatter: raw().fog.byArea[id].skyScatter, sunScatter: raw().fog.byArea[id].sunScatter ?? raw().fog.sunScatter, sunPale01: raw().fog.byArea[id].sunPale01 ?? raw().fog.sunPale01, ambientTint: raw().fog.byArea[id].ambientTint, fromEdgeM: raw().fog.byArea[id].fromEdgeM });
       expect(look.skySeen.byArea[id]).toEqual({ horizonColour: raw().sky.byArea[id].horizonColour, strength: raw().sky.byArea[id].strength });
     }
   });
@@ -46,11 +46,10 @@ describe('the outside\'s air and sky by place', () => {
     // LOOK and S01 are not moved together: LOOK's camera stands at the boardwalk, just inside the landing's box.
     expect(outsideAtOf(look, areas, cameraOf('boardwalk.look'))).toEqual(own);
     expect(outsideAtOf(look, areas, cameraOf('boardwalk.test'))).toEqual(own);
-    expect(outsideAtOf(look, areas, cameraOf('crossing.test'))).toEqual(own);
     const landing = String(layout.areas.find((a) => a.unit === config.views['landing.test'].unit)?.id);
     const fog = look.fog.byArea[landing];
     const sky = look.skySeen.byArea[landing];
-    expect(outsideAtOf(look, areas, cameraOf('landing.test'))).toEqual({ densityPerM: fog.densityPerM, skyScatter: fog.skyScatter, sunScatter: fog.sunScatter, ambientTint: fog.ambientTint, horizonColour: sky.horizonColour, skyStrength: sky.strength });
+    expect(outsideAtOf(look, areas, cameraOf('landing.test'))).toEqual({ densityPerM: fog.densityPerM, skyScatter: fog.skyScatter, sunScatter: fog.sunScatter, sunPale01: fog.sunPale01, ambientTint: fog.ambientTint, horizonColour: sky.horizonColour, skyStrength: sky.strength });
     // The row differs from the file's own, or it would be no row: the landing's mist is lit more, and gold.
     expect(fog.skyScatter).toBeGreaterThan(look.fog.skyScatter);
     expect(fog.ambientTint[0]).toBeGreaterThan(fog.ambientTint[2]);
@@ -132,6 +131,62 @@ describe('the outside\'s air and sky by place', () => {
     expect(fog.fromEdgeM[1] - fog.fromEdgeM[0]).toBeGreaterThanOrEqual(2);
   });
 
+  it('gives the crossing a row of its own, gold and lit, that holds at the cameras of both its pictures and leaves the look picture and the landing as they stand (the lead\'s note n2940 of Dec 5, 2026, point 5)', () => {
+    const crossing = layout.areas.find((a) => a.unit === config.views['crossing.test'].unit);
+    const id = String(crossing?.id);
+    const fog = look.fog.byArea[id];
+    const sky = look.skySeen.byArea[id];
+    expect(fog).toBeDefined();
+    expect(sky).toBeDefined();
+    // The row differs from the file's own: more of the sky's and of the sun's light in the air, and gold.
+    expect(fog.skyScatter).toBeGreaterThan(look.fog.skyScatter);
+    expect(fog.sunScatter).toBeGreaterThan(look.fog.sunScatter);
+    // Thinner air than the file's own, so that the fallen head and the temple behind the heads keep their darks as
+    // S03 has them, and still a mist; what the thin air takes from the mist the sun's own share gives back in the
+    // rays, well over the file's own (the lead's note n3040 of Dec 5, 2026, point 3).
+    expect(fog.densityPerM).toBeLessThan(look.fog.densityPerM * 0.8);
+    expect(fog.densityPerM).toBeGreaterThan(look.fog.densityPerM * 0.3);
+    expect(fog.sunScatter).toBeGreaterThan(look.fog.sunScatter * 1.5);
+    expect(fog.ambientTint[0]).toBeGreaterThan(fog.ambientTint[1]);
+    expect(fog.ambientTint[1]).toBeGreaterThan(fog.ambientTint[2]);
+    expect(sky.horizonColour[0]).toBeGreaterThan(sky.horizonColour[1]);
+    expect(sky.horizonColour[1]).toBeGreaterThan(sky.horizonColour[2]);
+    expect(sky.strength).toBeGreaterThan(look.skySeen.strength);
+    // Both pictures of the pair are taken from inside the crossing's box (S04's camera stands before the causeway's
+    // steps), and the row holds at both, nearly whole: the pair is tuned together.
+    const share = (p: readonly number[]): number => placeShare(crossing!.bounds, fog.fromEdgeM, p);
+    for (const view of ['crossing.test', 'causeway.test']) {
+      const camera = cameraOf(view);
+      expect(share(camera), view).toBeGreaterThan(0.9);
+      const at = outsideAtOf(look, areas, camera);
+      expect(at.skyScatter, view).toBeGreaterThan(look.fog.skyScatter + 0.9 * (fog.skyScatter - look.fog.skyScatter));
+      expect(at.skyStrength, view).toBeGreaterThan(look.skySeen.strength + 0.9 * (sky.strength - look.skySeen.strength));
+      expect(at.ambientTint[0], view).toBeGreaterThan(at.ambientTint[2]);
+    }
+    // In the middle of the crossing it is whole.
+    const mid = [0, 1, 2].map((i) => (crossing!.bounds.min[i] + crossing!.bounds.max[i]) / 2);
+    expect(share(mid)).toBe(1);
+    const whole = outsideAtOf(look, areas, mid);
+    expect(whole.densityPerM).toBeCloseTo(fog.densityPerM, 12);
+    expect(whole.skyScatter).toBeCloseTo(fog.skyScatter, 12);
+    expect(whole.sunScatter).toBeCloseTo(fog.sunScatter, 12);
+    expect(whole.skyStrength).toBeCloseTo(sky.strength, 12);
+    for (let k = 0; k < 3; k += 1) {
+      expect(whole.ambientTint[k]).toBeCloseTo(fog.ambientTint[k], 12);
+      expect(whole.horizonColour[k]).toBeCloseTo(sky.horizonColour[k], 12);
+    }
+    // LOOK and the landing are not moved by it: at their cameras the air is what it is with no such row.
+    const bare = raw();
+    delete bare.fog.byArea[id];
+    delete bare.sky.byArea[id];
+    const without = readLook(bare, config.look.lightGroups, areaIds);
+    for (const view of ['boardwalk.look', 'boardwalk.test', 'landing.test']) expect(outsideAtOf(look, areas, cameraOf(view)), view).toEqual(outsideAtOf(without, areas, cameraOf(view)));
+    // And with no such row the crossing's cameras have the file's own air.
+    for (const view of ['crossing.test', 'causeway.test']) expect(outsideAtOf(without, areas, cameraOf(view)), view).toEqual(own);
+    // The row comes in over a stretch of the way, not at one step.
+    expect(fog.fromEdgeM[1] - fog.fromEdgeM[0]).toBeGreaterThanOrEqual(2);
+  });
+
   it('takes the sun\'s share in the mist from the place\'s row where the row names it, and the file\'s own where it does not (the lead\'s note n2810, point 4, of Dec 5, 2026)', () => {
     const id = String(layout.areas.find((a) => a.unit === config.views['landing.test'].unit)?.id);
     const camera = cameraOf('landing.test');
@@ -167,9 +222,62 @@ describe('the outside\'s air and sky by place', () => {
     expect(() => readLook(under, config.look.lightGroups, areaIds)).toThrow(/under 0/);
     // The fog's pass takes the place's number, and the file's own object untouched where the place has the file's.
     const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
-    expect(source).toContain('fu.uSunColor.value.copy(vec(fogSunLight(s, at.sunScatter === look.fog.sunScatter ? look.fog : { ...look.fog, sunScatter: at.sunScatter }), on(sun)));');
+    expect(source).toContain('fu.uSunColor.value.copy(vec(fogSunLight(s, at.sunScatter === look.fog.sunScatter && at.sunPale01 === look.fog.sunPale01 ? look.fog : { ...look.fog, sunScatter: at.sunScatter, sunPale01: at.sunPale01 }), on(sun)));');
     // The landing's row names it, over the file's own: the low sun stands in its mist.
     expect(look.fog.byArea[id].sunScatter).toBeGreaterThan(look.fog.sunScatter);
+  });
+
+  it('takes the paleness of the sun\'s light in the mist from the place\'s row where the row names it, and the file\'s own where it does not (the lead\'s note n3047, line 4, of Dec 6, 2026)', () => {
+    const id = String(layout.areas.find((a) => a.unit === config.views['landing.test'].unit)?.id);
+    const camera = cameraOf('landing.test');
+    // A row without the key has the file's own number, and so has the air at its place: nothing moves there.
+    const without = raw();
+    delete without.fog.byArea[id].sunPale01;
+    delete without.fog.byArea[id].sunPale01Note;
+    const plain = readLook(without, config.look.lightGroups, areaIds);
+    expect(plain.fog.byArea[id].sunPale01).toBe(plain.fog.sunPale01);
+    expect(outsideAtOf(plain, areas, camera).sunPale01).toBe(plain.fog.sunPale01);
+    // A row with the key has its own: whole where the row is whole, halfway where the row is half in, and the
+    // file's own outside the area.
+    const withKey = raw();
+    withKey.fog.byArea[id].sunPale01 = withKey.fog.sunPale01 / 4;
+    withKey.fog.byArea[id].sunPale01Note = 'A number of this test.';
+    const moved = readLook(withKey, config.look.lightGroups, areaIds);
+    expect(moved.fog.byArea[id].sunPale01).toBe(moved.fog.sunPale01 / 4);
+    // (The mix toward a row rounds in its last bit where the row is whole: near, to twelve places.)
+    expect(outsideAtOf(moved, areas, camera).sunPale01).toBeCloseTo(moved.fog.sunPale01 / 4, 12);
+    const b = areas.find((a) => a.id === id)!.bounds;
+    const from = moved.fog.byArea[id].fromEdgeM;
+    const mid = [(b.min[0] + b.max[0]) / 2, 0, b.min[2] + (from[0] + from[1]) / 2];
+    expect(outsideAtOf(moved, areas, mid).sunPale01).toBeCloseTo(moved.fog.sunPale01 * 0.625, 12);
+    expect(outsideAtOf(moved, areas, [0, 1e6, 1e6]).sunPale01).toBe(moved.fog.sunPale01);
+    expect(outsideAtOf(moved, areas, cameraOf('boardwalk.look')).sunPale01).toBe(moved.fog.sunPale01);
+    // The key says what it is, and is a share: none under 0, none over 1.
+    const mute = raw();
+    mute.fog.byArea[id].sunPale01 = mute.fog.sunPale01;
+    delete mute.fog.byArea[id].sunPale01Note;
+    expect(() => readLook(mute, config.look.lightGroups, areaIds)).toThrow(/sunPale01Note/);
+    for (const bad of [-0.1, 1.1]) {
+      const off = raw();
+      off.fog.byArea[id].sunPale01 = bad;
+      off.fog.byArea[id].sunPale01Note = 'A number of this test.';
+      expect(() => readLook(off, config.look.lightGroups, areaIds)).toThrow(/share from 0 to 1/);
+    }
+    // The rows of the file that name it stand under the file's own: their mist keeps more of the low sun's colour,
+    // and the air deep in their box has the row's number whole.
+    const named = Object.keys(look.fog.byArea).filter((k) => 'sunPale01' in raw().fog.byArea[k]);
+    expect(named.length).toBeGreaterThan(0);
+    for (const k of named) {
+      expect(look.fog.byArea[k].sunPale01).toBe(raw().fog.byArea[k].sunPale01);
+      expect(look.fog.byArea[k].sunPale01).toBeLessThan(look.fog.sunPale01);
+      const box = areas.find((a) => a.id === k)!.bounds;
+      const deep = [(box.min[0] + box.max[0]) / 2, 0, (box.min[2] + box.max[2]) / 2];
+      expect(placeShare(box, look.fog.byArea[k].fromEdgeM, deep)).toBe(1);
+      expect(outsideAtOf(look, areas, deep).sunPale01).toBeCloseTo(look.fog.byArea[k].sunPale01, 12);
+    }
+    // The fog's pass takes the place's number, and the file's own object untouched where the place has the file's.
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source).toContain('fu.uSunColor.value.copy(vec(fogSunLight(s, at.sunScatter === look.fog.sunScatter && at.sunPale01 === look.fog.sunPale01 ? look.fog : { ...look.fog, sunScatter: at.sunScatter, sunPale01: at.sunPale01 }), on(sun)));');
   });
 
   it('hands the place to the outside at every picture and lays its numbers into the fog and the dome, no number of the code', () => {

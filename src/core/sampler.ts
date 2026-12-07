@@ -67,6 +67,34 @@ export function samplesOf(count: number): Sample[] {
   return out;
 }
 
+/**
+ * The one sample of a frame of a page that draws by itself, where the frames gather over time (the frame
+ * renderer's `gather`): the sample a frame of `over` samples has at the place `turn` comes to, going round. Its
+ * place in the pixel and its own noise are that sample's; the lens and the shutter are not opened (a frame of
+ * one sample has neither), and it is the whole of its frame, so its weight is one. Over `over` frames at rest
+ * the page so takes the same places in the pixel and the same noise as one frame of that many samples.
+ * It names itself the one sample of its frame, and not the sample whose place it takes: what a scene cuts by a
+ * sample's index and count (a card's alpha, cut at another step by each sample of a frame of more) stands at
+ * another depth at each step, and the gathering takes a place whose depth has changed from the new frame alone;
+ * so each frame would show its own step by itself, and the cards would swell and thin, going round in `over`
+ * frames. As the one sample of its frame it is cut where a frame of one sample is cut, the same in every frame.
+ */
+export function gatherSample(turn: number, over: number): Sample {
+  if (!Number.isInteger(turn) || turn < 0) throw new Error(`A turn of the gathering is a whole number, 0 or more; got ${String(turn)}.`);
+  const of = samplesOf(over)[turn % over];
+  return { index: 0, count: 1, pixel: [of.pixel[0], of.pixel[1]], lens: [0, 0], shutter: 0, dither: of.dither, weight: 1 };
+}
+
+/**
+ * The share a new frame takes of the gathered picture, the rest being what was gathered before: the share at
+ * which a running mean that never ends is as even as the plain mean of `over` frames (two over one more than
+ * `over`). Of one frame the share is the whole.
+ */
+export function gatherShare(over: number): number {
+  if (!Number.isInteger(over) || over < 1) throw new Error(`Frames gather over a whole number of frames, 1 or more; got ${String(over)}.`);
+  return 2 / (over + 1);
+}
+
 export type TierName = 'rough' | 'preview' | 'film';
 export const TIER_NAMES: readonly TierName[] = ['rough', 'preview', 'film'];
 
