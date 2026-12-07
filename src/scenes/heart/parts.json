@@ -228,7 +228,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "04487d39",
+          "commit": "927ec22d",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -684,7 +684,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "04487d39",
+          "commit": "927ec22d",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
