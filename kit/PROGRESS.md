@@ -2546,6 +2546,8 @@ none
 - Dec 6, 2026, 5:54 PM MT: Note to `hands_builder`, 5:55 PM: the lead's result and the error; asked for a MEASURED run of its mended file on `129f7d09` itself, then a test-only mend or the files the batch must take; rule 18's three sentences carried.
 - Dec 6, 2026, 5:54 PM MT: Status of this turn: goes out after the push of this line as the turn's last message; clock ticked 5:54 PM MT; the five files of 3:58 PM attached again; no newer frame opened; `Decision needed:` the superseded working pictures.
 - Dec 6, 2026, 6:16 PM MT: compaction, the three-hundred-and-ninety-third. The check of the approved pictures passed, 26 of 26. Read late, after the 5:56 PM clock commit and the 5:58 PM status: my fault; told to Brandon at this turn's end. Lines capped.
+- Dec 6, 2026, 6:20 PM MT: compaction, the three-hundred-and-ninety-fourth. The check of the approved pictures passed, 26 of 26. Line 393, its push and the start of the hands' run went before this cut's reading, 6:19 PM, lines capped: my fault.
+- Dec 6, 2026, 6:20 PM MT: The lead's run of the hands' file of `ccc0517c` on the trial ended 6:19 PM: EXIT 1, 2 of 3, 120.4 s (MEASURED); the same `null` TypeError, emulator case; the reading ran beside its end; not merged.
 
 ## From planning (Dec 1, 2026)
 
