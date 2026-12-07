@@ -32,6 +32,11 @@ twins of a tress stand as a tuft about it and not all on one upright line. Witho
 wrote before, byte for byte. The step always starts from the moss as the bake wrote it (the file of the commit
 before the first narrowing), never from its own output.
 
+Take 137 (Dec 7, 2026; WRITTEN beside a running four, NOT RUN when this line is written; the worst place of my
+report of 11:54 AM MT: "the moss at the upper left is straight stiff pale strips"). `swayM`, `swayWaves` and
+`swayWave01`, if the step holds `swayM`: every tress and twin hangs aside toward its foot in a drawn direction, with a
+slow wave on it, so that it does not hang as a ruler. Without `swayM` the step writes what it wrote before.
+
   python3 pipeline/blender/gate/narrow_moss.py <hanging-moss.glb in> <hanging-moss.glb out> [<tree whose config is read>]
 """
 import json, os, random, struct, sys
@@ -90,6 +95,19 @@ def main(src, out, root):
         tan = data[pr['attributes']['TANGENT']].reshape(count, per, 4).astype(np.float64)
         lists['TANGENT'].append(np.concatenate([turned(tan[..., :3]), tan[..., 3:]], axis=-1).astype(np.float32))
         for name in ('TEXCOORD_0', 'COLOR_0'): lists[name].append(data[pr['attributes'][name]].reshape(count, per, -1))
+    if 'swayM' in STEP:                                                                                    # take 137: a tress does not hang as a ruler
+        # Its own generator, so that the draws above (the twins') stay what they were. Every row of a tress or a twin
+        # moves level, aside, in one drawn direction: nothing at its top, more toward its foot (a drift, g ** 1.5) with a
+        # slow wave on it; the length in metres is drawn from swayM for a tress 2 m long and goes with the tress's length.
+        # No row changes its height and no top moves. The normals stay the card's own (a card this narrow: STATED, not measured).
+        rs = np.random.default_rng(random.Random(f"{cfg['seed']}:gate:narrow-moss:sway").getrandbits(32))
+        for k in range(len(lists['POSITION'])):
+            a = lists['POSITION'][k].reshape(count, ROWS, 2, 3).astype(np.float64); long_k = a[:, 0, 0, 1] - a[:, -1, 0, 1]
+            amp = rs.uniform(*STEP['swayM'], size=count) * long_k / 2.0; toward = rs.uniform(0.0, 2 * np.pi, size=count)
+            waves = rs.uniform(*STEP['swayWaves'], size=count); phase = rs.uniform(0.0, 2 * np.pi, size=count)
+            off = amp[:, None] * (gs[None, :] ** 1.5 + float(STEP['swayWave01']) * gs[None, :] * np.sin(2 * np.pi * waves[:, None] * gs[None, :] + phase[:, None]))
+            a[..., 0] += (off * np.cos(toward)[:, None])[:, :, None]; a[..., 2] += (off * np.sin(toward)[:, None])[:, :, None]
+            lists['POSITION'][k] = a.reshape(count, per, 3).astype(np.float32)
     for name in names:
         i = pr['attributes'][name]; old = data[i]; new = np.concatenate(lists[name], axis=0).reshape(-1, old.shape[1]).astype(old.dtype)
         data[i] = np.ascontiguousarray(new); g['accessors'][i]['count'] = int(len(new))
