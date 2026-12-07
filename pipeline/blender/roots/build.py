@@ -1822,6 +1822,14 @@ def build_wall_growth():
         TT = G.get('taut'); lof, hif = (rows[-1][0] - rows[-1][4], rows[-1][0] + rows[-1][4]) if TT else (lo, hi)  # the gate's take 5: a taut root touches only the outer edge of each step and crosses the steps in one slant, fanning away from the door; on the floor it keeps to the lowest wall's length
         CLG = G.get('cling')                                                                                       # the gate's take 36 (seen beside S05: the great root and its limbs, having left the jamb's face, hung free in the jamb's plane before the tiers, where S05's lie on the base tier's face): beside the chain, where a solid the shapes name (cling.on) stands further back, a root's points and its limbs' points on their way down move in onto that solid's face: by how far along they stand past its edge (cling.overM), from the top of the chain's last wall down to the solid's top by a power of the way (cling.power), and out again to where they stood over cling.footM above the solid's foot, so that the root keeps its foot on the floor; no number is drawn for it; the points on the floor stay; shapes without the key are made as before
         if CLG: clg_c, clg_h2, clg_l, clg_t = frame_of(solids[CLG['on']]); clg_a = (clg_c[0] - O[0]) * Lw[0] + (clg_c[2] - O[2]) * Lw[2]; clg_out = (clg_c[0] - O[0]) * Tw[0] + (clg_c[2] - O[2]) * Tw[2] + clg_h2[2]; clg_top = clg_c[1] + clg_h2[1]; clg_bot = clg_c[1] - clg_h2[1]; clg_y0 = rows[-1][2]
+        # The gate's take 51 (seen beside S05: the great root's limbs came down as straight ropes in the air before the tiers, where S05's lie on the tiers' faces and
+        # bend over their edges): the shapes may list the solids a root's limbs and thin roots lie on (cling.limbsOn, from the top one down). A limb's point then moves in
+        # onto the face of the listed solid that stands furthest out among those that reach along to it and whose top is not under the point's foot: the stair of the
+        # tiers, each point on the face it is beside. Only a solid that stands on the floor lets the point out again over cling.footM. Above every listed solid the point
+        # goes toward the highest one as before. Where the shapes ask it (cling.ledge), a limb that steps out from one face to the next lies across the ledge between
+        # them: down the upper face, round the foot of it, out over the ledge, round its edge (a bend of ledge.bend01 of the limb's thickness) and down the lower face.
+        # No number is drawn for it; the root itself keeps cling.on; shapes without the keys are made as before.
+        CLL = [((c2[0] - O[0]) * Lw[0] + (c2[2] - O[2]) * Lw[2], h2[0], (c2[0] - O[0]) * Tw[0] + (c2[2] - O[2]) * Tw[2] + h2[2], c2[1] + h2[1], c2[1] - h2[1]) for c2, h2, l2, t2 in (frame_of(solids[n2]) for n2 in CLG['limbsOn'])] if CLG and CLG.get('limbsOn') else None
         BKs = K.get('bark') if G.get('bark') else None                                                             # the gate's take 38 (the lead's note n3047, line 1): the bark in the shape itself, for the rows that ask for it (`tube`, `bark`); rows without the key are made as before
         TW = G.get('twigs'); rgt = rng_for('wallGrowth:stout:twigs:' + G['chain'][0] + G.get('seed', '')) if TW else None   # take 38: a root forks down to hair roots: thin roots off the root and off each limb, and hair roots off those, drawn from a seed of their own, so that no root and no limb moves for them
         def sprout(base, brad, ba, bspan, bfloor, depth, cnt=None):
@@ -1840,11 +1848,57 @@ def build_wall_growth():
                     if bspan[i]: a = max(bspan[i][0] + r, min(bspan[i][1] - r, a)) if bspan[i][1] - bspan[i][0] > 2 * r else ba[i]
                     d = (Vector(base[min(i + 1, len(base) - 1)]) - Vector(base[max(i - 1, 0)])).normalized(); nf = offv - d * offv.dot(d); nf = nf.normalized() if nf.length > 1e-6 else Vector((0, 0, 0))
                     q = Vector(base[i]) + Vector((Lw[0], 0.0, Lw[2])) * (a - ba[i]) - nf * (brad[i] - r) * G['proud01'] * min(1.0, t * 6)
-                    tp.append(clung([q.x, q.y, q.z], r) if CLG and not bfloor[i] else [q.x, q.y, q.z]); tr.append(r); ta.append(a); ts.append(bspan[i]); tf.append(bfloor[i])
+                    tp.append(clung([q.x, q.y, q.z], r, True) if CLG and not bfloor[i] else [q.x, q.y, q.z]); tr.append(r); ta.append(a); ts.append(bspan[i]); tf.append(bfloor[i])
                 if depth + 1 < len(TW['count']): sprout(tp, tr, ta, ts, tf, depth + 1)
                 if every > 1: keep = sorted(set(range(0, len(tp), every)) | {len(tp) - 1}); tp = [tp[i] for i in keep]; tr = [tr[i] for i in keep]
+                tp, tr = draped(tp, tr)
                 tube(sh_s, floor_kept(tp, tr), tr, max(3, round(TW['sides'][depth] * TIER.get('treeSides01', 1))), G['tileM'], both=True, tone=False, bark=BKs); facts['stoutTwigs'] = facts.get('stoutTwigs', 0) + 1
-        def clung(q, r):
+        def clg_reach(a, s2): return max(0.0, min(1.0, (a - (s2[0] - s2[1])) / CLG['overM'], ((s2[0] + s2[1]) - a) / CLG['overM']))
+        def clg_pick(a, y, d):
+            """Take 51: of the listed solids, the one that stands furthest out among those that reach along to the point and whose top is not under its foot: (how far it reaches, the solid), or None."""
+            best = None
+            for s2 in CLL:
+                g = clg_reach(a, s2)
+                if g > 0 and y - d <= s2[3] and (best is None or s2[2] > best[1][2]): best = (g, s2)
+            return best
+        def clung_on(q, r):
+            a = (q[0] - O[0]) * Lw[0] + (q[2] - O[2]) * Lw[2]; o = (q[0] - O[0]) * Tw[0] + (q[2] - O[2]) * Tw[2]; d = r * G['proud01']; got = clg_pick(a, q[1], d); h = 1.0
+            if got is None:
+                over = [(clg_reach(a, s2), s2) for s2 in CLL]; over = [gs for gs in over if gs[0] > 0]
+                if not over: return q
+                got = max(over, key=lambda gs: gs[1][3]); h = max(0.0, (clg_y0 - q[1]) / (clg_y0 - got[1][3])) ** CLG['power'] if clg_y0 > got[1][3] else 0.0
+            g, s2 = got; dd = o - (s2[2] + d)
+            if dd <= 0: return q
+            f = 1.0
+            if s2[4] <= rows[-1][3] + 1e-6: f = max(0.0, min(1.0, (q[1] - s2[4] - r) / CLG['footM'])); f = f * f * (3 - 2 * f)
+            w = g * h * f; return [q[0] - Tw[0] * dd * w, q[1], q[2] - Tw[2] * dd * w]
+        def draped(P, R):
+            """Take 51: a limb's points and thicknesses with the way over each ledge laid in (cling.ledge); the same lists where the shapes do not ask it."""
+            LD = CLG.get('ledge') if CLL else None
+            if not LD: return P, R
+            pr = G['proud01']; ao = lambda p: ((p[0] - O[0]) * Lw[0] + (p[2] - O[2]) * Lw[2], (p[0] - O[0]) * Tw[0] + (p[2] - O[2]) * Tw[2]); op, orr = [], []; i = 0
+            while i < len(P):
+                op.append(list(P[i])); orr.append(R[i]); j = i + 1
+                if j < len(P):
+                    a0, o0 = ao(P[i]); a1, o1 = ao(P[j]); g0 = clg_pick(a0, P[i][1], R[i] * pr); g1 = clg_pick(a1, P[j][1], R[j] * pr); r = (R[i] + R[j]) / 2; rho = max(r * pr, r * LD['bend01'])
+                    if g0 and g1 and g0[1] is not g1[1] and g0[1][2] < g1[1][2] and g1[0] >= 1.0 and o1 - o0 > 2 * rho + LD['leastM']:
+                        yl = g1[1][3] + r * pr; c = rho * (1 - math.sqrt(0.5)); quarter = G['stepM'] * 0.25
+                        while len(op) > 1 and op[-1][1] < yl + rho: op.pop(); orr.pop()
+                        while j < len(P) - 1 and P[j][1] > yl - rho: j += 1
+                        last = P[j][1] > yl - rho                                                           # the limb ends on the bend: its tip is the bend's own end
+                        nodes = ([(o0, yl + rho)] if op[-1][1] - (yl + rho) > quarter else []) + [(o0 + c, yl + c), (o0 + rho, yl)]
+                        nrun = max(0, round((o1 - o0 - 2 * rho) / G['stepM']) - 1); nodes += [(lerp(o0 + rho, o1 - rho, (k + 1) / (nrun + 1)), yl) for k in range(nrun)]
+                        nodes += [(o1 - rho, yl), (o1 - c, yl - c)] + ([(o1, yl - rho)] if last or (yl - rho) - P[j][1] > quarter else [])
+                        aS, oS = ao(op[-1]); aE = ao(P[j])[0]; way2 = [(oS, op[-1][1])] + nodes + ([] if last else [(ao(P[j])[1], P[j][1])]); cum = [0.0]
+                        for p0, p1 in zip(way2, way2[1:]): cum.append(cum[-1] + math.dist(p0, p1))
+                        rS = orr[-1]
+                        for k, (o2, y2) in enumerate(nodes):
+                            t2 = cum[k + 1] / cum[-1] if cum[-1] > 0 else 1.0; a2 = lerp(aS, aE, t2); op.append([O[0] + Lw[0] * a2 + Tw[0] * o2, y2, O[2] + Lw[2] * a2 + Tw[2] * o2]); orr.append(lerp(rS, R[j], t2))
+                        if last: break
+                i = j
+            return op, orr
+        def clung(q, r, limb=False):
+            if limb and CLL: return clung_on(q, r)
             a = (q[0] - O[0]) * Lw[0] + (q[2] - O[2]) * Lw[2]; d = (q[0] - O[0]) * Tw[0] + (q[2] - O[2]) * Tw[2] - (clg_out + r * G['proud01'])
             if d <= 0: return q
             g = max(0.0, min(1.0, (a - (clg_a - clg_h2[0])) / CLG['overM'], ((clg_a + clg_h2[0]) - a) / CLG['overM']))
@@ -1930,9 +1984,10 @@ def build_wall_growth():
                     ex = AWk['overM'] * t ** (min(AWk.get('power', 1.0), pwf) if rgb is not None else AWk.get('power', 1.0)) if AWk else 0.0; slo = way[i][4][0] - (ex if AWk and sgn < 0 else 0.0); shi = way[i][4][1] + (ex if AWk and sgn > 0 else 0.0)
                     a = max(slo + r, min(shi - r, way[i][0] + da)) if shi - slo > 2 * r else way[i][0]
                     d = (Vector(fp[min(i + 1, len(fp) - 1)]) - Vector(fp[max(i - 1, 0)])).normalized(); nf = offv - d * offv.dot(d); nf = nf.normalized() if nf.length > 1e-6 else Vector((0, 0, 0))   # off the stone, as the pressed ring has it: the thinner limb lies as close to the stone as the root it left
-                    q = Vector(fp[i]) + Vector((Lw[0], 0.0, Lw[2])) * (a - way[i][0]) - nf * (fr[i] - r) * G['proud01'] * min(1.0, t * 6); cp.append(clung([q.x, q.y, q.z], r) if CLG and not way[i][3] else [q.x, q.y, q.z]); cr.append(r); ca.append(a); cs.append((slo, shi)); cf.append(way[i][3])
+                    q = Vector(fp[i]) + Vector((Lw[0], 0.0, Lw[2])) * (a - way[i][0]) - nf * (fr[i] - r) * G['proud01'] * min(1.0, t * 6); cp.append(clung([q.x, q.y, q.z], r, True) if CLG and not way[i][3] else [q.x, q.y, q.z]); cr.append(r); ca.append(a); cs.append((slo, shi)); cf.append(way[i][3])
                 if TW: sprout(cp, cr, ca, cs, cf, 0)                                                              # take 38: each limb bears thin roots, and those hair roots
                 if every > 1: keep = sorted(set(range(0, len(cp), every)) | {len(cp) - 1}); cp = [cp[i] for i in keep]; cr = [cr[i] for i in keep]
+                cp, cr = draped(cp, cr)
                 tube(sh_s, floor_kept(cp, cr), cr, max(4, sides_for(max(cr)) if FK.get('sidesByRadius') else ss), G['tileM'], both=True, tone=False, knot=knf, flat={'off': offv, 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None, bark=BKs); facts['stoutForks'] = facts.get('stoutForks', 0) + 1
             for _ in range(rge.randint(*G['ends']['count']) if rge is not None and len(lies) > 2 else 0):         # take 4: on the floor a stout root parts into thin ends that run on, spreading
                 E = G['ends']; a1, o1, r1 = lies[rge.randint(0, max(0, round(len(lies) * E['from01']) - 1))]; re = r1 * E['radius01']; length = rge.uniform(*E['lengthM']); side = rge.choice((-1, 1)) * rge.uniform(*E['spreadM']); sve = rge.uniform(0, 1000)
