@@ -205,23 +205,23 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "9f703bc7",
+  "commit": "f55496bf",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
   ],
   "files": {
    "blade": {
-    "bytes": 1063608,
-    "sha256": "a4ae642516efb20f838dd4eb1648d005b40f97e256bdddb34b896a66dc9b9885"
+    "bytes": 1063440,
+    "sha256": "5cb1e66623cc0398a033bc486a843f4ada04873b79fbabc6f41101816dfeed0a"
    },
    "sheath": {
     "bytes": 605784,
-    "sha256": "a1acc53b80951c5118c61cd0bb0ccbadd743a801cab4bd4c4910d8233d8c48c4"
+    "sha256": "c69096ef71d8fce98e1f69cdaa63c326a68875a265eb1680faf7a79517bb5862"
    },
    "light": {
-    "bytes": 3512976,
-    "sha256": "2eb035689a16e7a15136ad1f965ae379101a3fed2820be59bbb3f9ff0099eb38"
+    "bytes": 3389280,
+    "sha256": "9da1e2c7610e09b2dbc9890cfc368d72b72cae9735374ff849c83a523b752883"
    },
    "beltHook": {
     "bytes": 90172,
@@ -242,32 +242,32 @@
   },
   "sheets": {
    "machete-steel.colour.png": {
-    "bytes": 300900,
-    "sha256": "fd21d5968498c7d489ef5692fc2ef63745fda7c1eeb7a29e8fb389f75eade5e5"
+    "bytes": 300636,
+    "sha256": "e701518a719fbfa265241286c8230082062196424264138c26fdf2444a0103a1"
    },
    "tool-grip-wood.colour.png": {
-    "bytes": 370261,
-    "sha256": "e9b238380735ae235065a60ede50cc92fe0f0581917c2b5d2aab3656bc564bb2"
+    "bytes": 372945,
+    "sha256": "f55c21d44778f1bbd9b99f8d0672fd77e92ae9f252be1be51028dbb0b89abb58"
    },
    "tool-brass.colour.png": {
-    "bytes": 56053,
-    "sha256": "5ee4227927d3dcee1e8e61e38a99586ca1063a29da623b973a26378208862766"
+    "bytes": 48298,
+    "sha256": "b6518e096b9a66fe2aedbc6223510bdcb32051f2c898fae96575efd4a3478b3d"
    },
    "tool-copper.colour.png": {
-    "bytes": 212768,
-    "sha256": "ce26358e6737f4ace4495184b3850b39c4bec4d398c643b53295ea67d7e6b10d"
+    "bytes": 250395,
+    "sha256": "5b63001a15a2f885188406a95756889c7490fd0d32739fd663ed5c00a947cc9c"
    },
    "sheath-leather.colour.png": {
-    "bytes": 200962,
-    "sha256": "a1aa16669009b10aa1e614d42ff13eade103efd2cd8e886dd3b546f9f0ba6daf"
+    "bytes": 200981,
+    "sha256": "33e0d74fd90c023c0fc18838c6603f946ccd1ac814e4196af40a59165a2cb4a2"
    },
    "lantern-tin.colour.png": {
-    "bytes": 755037,
-    "sha256": "0607b5438fc66ec365bf739a4bc24df619ed79bff8980b5f5182253255125d49"
+    "bytes": 807918,
+    "sha256": "b8ea41ef1a329a874f4130bcb29e1ab56f45117d75be2c0f2ddfcfd16d1ec10a"
    },
    "rusted-tin.colour.png": {
-    "bytes": 8675,
-    "sha256": "5a6ddaa01c77912fceb952ac74da76b9ebe76c14926f25d3d52b7a807dd665b6"
+    "bytes": 8657,
+    "sha256": "9f9a5d3fe9e006f40e0a33092604e8bf634e36eeb43303f8b0109304efa8ab76"
    },
    "post-hook-iron.colour.png": {
     "bytes": 35698,
@@ -292,7 +292,7 @@
   },
   "table": {
    "bytes": 8650,
-   "sha256": "77cc4d38798360168bb2dd57d75f9f682ac2142d8957ca7a05022ea2e7f8995d",
+   "sha256": "19ecc1ac6889100156b5a709e58f1e1c7cd231f8f8bb32655654440544060ba8",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -310,7 +310,7 @@
      "tool-copper",
      "sheath-leather"
     ],
-    "bytes": 1063608
+    "bytes": 1063440
    },
    "sheath": {
     "triangles": 8432,
@@ -326,7 +326,7 @@
     "bytes": 605784
    },
    "lantern": {
-    "triangles": 63324,
+    "triangles": 62708,
     "boxM": [
      0.2135,
      0.152,
@@ -345,14 +345,14 @@
      "innerM": 0.028,
      "riseM": 0.084
     },
-    "bytes": 3512976
+    "bytes": 3389280
    },
    "lantern-flame": {
     "triangles": 192,
     "boxM": [
-     0.0152,
-     0.0152,
-     0.027
+     0.0122,
+     0.0122,
+     0.0178
     ],
     "materials": [
      "lantern-flame"
@@ -363,7 +363,7 @@
      "colour": "machete-steel.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 367198
+      "colour": 366880
      },
      "wornBy": [
       "machete"
@@ -374,7 +374,7 @@
      "colour": "tool-grip-wood.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 515867
+      "colour": 517558
      },
      "wornBy": [
       "machete"
@@ -385,7 +385,7 @@
      "colour": "tool-brass.colour.png",
      "sizePx": 256,
      "bytes": {
-      "colour": 66542
+      "colour": 57548
      },
      "wornBy": [
       "machete",
@@ -398,7 +398,7 @@
      "colour": "tool-copper.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 235385
+      "colour": 276357
      },
      "wornBy": [
       "machete",
@@ -410,7 +410,7 @@
      "colour": "sheath-leather.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 243011
+      "colour": 243121
      },
      "wornBy": [
       "machete",
@@ -422,7 +422,7 @@
      "colour": "lantern-tin.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 853137
+      "colour": 891009
      },
      "wornBy": [
       "lantern"
@@ -433,7 +433,7 @@
      "colour": "rusted-tin.colour.png",
      "sizePx": 512,
      "bytes": {
-      "colour": 14060
+      "colour": 13765
      },
      "wornBy": [
       "lantern"

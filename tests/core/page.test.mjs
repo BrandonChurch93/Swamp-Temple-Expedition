@@ -648,14 +648,29 @@ part('window', 'the page in a window', () => {
     });
     const apart = (a, b) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
     const gathered = () => page.evaluate(() => window.showcase.info().shown.gathered);
-    const frame = async () => expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    // The page is held to its ticks, for the walker turns at a tick by what the mouse moved since the tick before:
+    // a frame handed out by the time of day runs no tick where it comes sooner than a tick lasts, and the turn of
+    // the move before it would wait. Each frame is handed out so long after the one before as so many ticks last.
+    const tickMs = 1000 / CONFIG.clock.tickHz;
+    const frameAfter = async (ticks) => expect(await page.evaluate((ms) => window.frame(ms), ticks * tickMs), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const tick = () => page.evaluate(() => window.showcase.state().tick);
+    // Longer than the clock runs in one frame: it runs its most and carries nothing over. Then half a tick is
+    // carried, so that a frame of one tick runs just that one whatever the last bit of the sum says.
+    await frameAfter(2 * CONFIG.clock.maxCatchUpTicks);
+    await frameAfter(1.5);
+    const frame = async () => {
+      const at = await tick();
+      await frameAfter(1);
+      expect(await tick(), 'a frame of the page runs one tick').toBe(at + 1);
+    };
     const facing = () => page.evaluate(() => window.showcase.state().walker.rig.yawDeg);
     // The mouse is used once; then the picture gathers at rest, once round the samples of a film frame.
     const [midX, midY] = [SIZE.width / 2, SIZE.height / 2];
     await page.mouse.move(midX, midY);
     await frame();
     const from = await gathered();
-    await framesUntil(page, (n) => window.showcase.info().shown.gathered >= n, from + over);
+    for (let k = 0; k < over; k += 1) await frame();
+    expect(await gathered()).toBe(from + over);
     const faced = await facing();
     const rest = await lights();
     // A turn there and back, a frame after each move of the mouse, and one frame more: the walker faces as before.
@@ -672,7 +687,7 @@ part('window', 'the page in a window', () => {
     const turned = await lights();
     // A frame drawn alone where the walker stands now: a still asked through the interface begins the gathering anew.
     await page.evaluate((view) => window.showcase.still(view), Object.keys(CONFIG.views)[0]);
-    await frame();
+    await frameAfter(1);
     expect(await gathered()).toBe(1);
     const alone = await lights();
     expect(apart(turned, rest)).toBeLessThan(apart(alone, rest));
