@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootsOverFaults, rootReachFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootsOverFaults, rootReachFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -541,6 +541,43 @@ describe('the sample causeway head: a file for each tier', () => {
     const told = JSON.parse(JSON.stringify(common)) as typeof others;
     told[Object.keys(told)[0]].roots = { lines: 1, ease: [], thickFrom: [], bridgeM: bridgeOfOthers, hollowReachM: reach };
     expect(has(rootReachFaults(told, bridgeOfOthers, reachOfOthers, false), /count as open from/)).toBe(true);
+  });
+
+  it("lays the sample head's roots rounder and less swollen at the foot than the other heads' (take 32; S04 has that head's roots round and slender down to the water), and says so: the record of every tier says the data's rootFlare and rootFlat, and an other head that says them says what it keeps; told from a record that is silent on either, from one that says the other heads' numbers, and from data that is no swelling or no flattening", () => {
+    const list = (name: string): number[] => data.numbers[name].v as number[];
+    const [flare, flat] = [list('rootFlare'), list('rootFlat')];
+    const [flareOfOthers, flatOfOthers] = [list('variantRootFlare'), list('variantRootFlat')];
+    const said = (): Record<string, { roots?: RootsSaid }> => JSON.parse(JSON.stringify(Object.fromEntries(TIERS.map((t) => [t, headTable.tiers[t]])))) as Record<string, { roots?: RootsSaid }>;
+    expect(rootFootFaults(said(), flare, flat, true)).toEqual([]);
+    // the take's own numbers: the sample head's roots swell less toward the foot, stand higher off the stone and spread less along it than the other heads', which keep what they were baked with
+    expect(flare[1]).toBeLessThan(flareOfOthers[1]);
+    expect(flat[0]).toBeGreaterThan(flatOfOthers[0]);
+    expect(flat[1]).toBeLessThan(flatOfOthers[1]);
+    let c = said();
+    delete c[TIERS[0]].roots!.flare;
+    expect(has(rootFootFaults(c, flare, flat, true), /swell toward the foot by \[undefined\]/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots!.flat;
+    expect(has(rootFootFaults(c, flare, flat, true), /are flattened by \[undefined\]/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.flare = flareOfOthers;
+    expect(has(rootFootFaults(c, flare, flat, true), /swell toward the foot by/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.flat = flatOfOthers;
+    expect(has(rootFootFaults(c, flare, flat, true), /are flattened by/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots;
+    expect(has(rootFootFaults(c, flare, flat, true), /does not say how its roots were laid/)).toBe(true);
+    expect(has(rootFootFaults(said(), [0, flare[1]], flat, true), /is not a share of the height over 0/)).toBe(true);
+    expect(has(rootFootFaults(said(), flare, [flat[0], 0], true), /is not two shares over 0/)).toBe(true);
+    // the other heads, upright or fallen: a record baked before the take may be silent; one that speaks says the others' own
+    const others = Object.fromEntries(Object.entries({ ...(headTable.others ?? {}), ...((headTable as unknown as { fallen?: Record<string, { tiers: Record<string, unknown> }> }).fallen ?? {}) })
+      .flatMap(([name, row]) => Object.entries(row.tiers).map(([t, r]) => [`${name}, ${t}`, r as { roots?: RootsSaid }] as const)));
+    expect(Object.keys(others).length).toBeGreaterThan(0);
+    expect(rootFootFaults(others, flareOfOthers, flatOfOthers, false)).toEqual([]);
+    const told = JSON.parse(JSON.stringify(others)) as typeof others;
+    told[Object.keys(told)[0]].roots = { lines: 1, ease: [], thickFrom: [], flare, flat: flatOfOthers };
+    expect(has(rootFootFaults(told, flareOfOthers, flatOfOthers, false), /swell toward the foot by/)).toBe(true);
   });
 
   it("leaves the sample head's eyes, nose and mouth free of every root save those the data lays across the face on purpose (take 24; the lead's word on run v75): the record of every tier says which lines lie over each of the three, and each comes from rootsNotHeldOff; told from a record that is silent, from one silent on one height, and from one with a root of the list roots over an eye", () => {

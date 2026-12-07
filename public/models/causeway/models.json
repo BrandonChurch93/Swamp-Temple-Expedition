@@ -168,7 +168,7 @@
     "height": "plinth-of-the-far-left-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1613793
+     "height": 1634705
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -178,7 +178,7 @@
     "height": "plinth-of-the-far-left-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 548665
+     "height": 548857
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -188,7 +188,7 @@
     "height": "plinth-of-the-far-right-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1588421
+     "height": 1543971
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -198,7 +198,7 @@
     "height": "plinth-of-the-far-right-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 539957
+     "height": 524690
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -208,7 +208,7 @@
     "height": "plinth-of-the-near-left-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1501130
+     "height": 1529306
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -218,7 +218,7 @@
     "height": "plinth-of-the-near-left-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 512339
+     "height": 530349
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -228,7 +228,7 @@
     "height": "plinth-of-the-near-right-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1487977
+     "height": 1467800
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -238,7 +238,7 @@
     "height": "plinth-of-the-near-right-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 514469
+     "height": 510248
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -599,8 +599,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 1856344,
-   "sha256": "e9e14adef33fa6a1a46a90d15e2c7b7b026cdebb8cf38fac4af9d370430c3588",
+   "bytes": 1829372,
+   "sha256": "e32739164468b7487a00d97589d5bebf1f55e2e28f634d197b72149c644212b3",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -611,8 +611,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 8252,
-     "points": 3991
+     "triangles": 8303,
+     "points": 3984
     },
     {
      "material": "fern",
@@ -662,6 +662,14 @@
     "openLead": 0.25,
     "bridgeM": 0.12,
     "hollowReachM": 0.2,
+    "flare": [
+     0.3,
+     0.2
+    ],
+    "flat": [
+     0.85,
+     1.1
+    ],
     "over": {
      "eyeZ": [
       {
@@ -694,8 +702,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5140864,
-   "sha256": "d90cb5bc8822707624f52eb80c3b5557815a74b60b6822d140197dde024d13e9",
+   "bytes": 5110040,
+   "sha256": "4d9cdd1b960cadc3db3b52bd1363f51a5a95cc90bfd229bb0915e2193e412d6f",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -706,8 +714,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 25691,
-     "points": 12710
+     "triangles": 25741,
+     "points": 12703
     },
     {
      "material": "fern",
@@ -757,6 +765,14 @@
     "openLead": 0.25,
     "bridgeM": 0.12,
     "hollowReachM": 0.2,
+    "flare": [
+     0.3,
+     0.2
+    ],
+    "flat": [
+     0.85,
+     1.1
+    ],
     "over": {
      "eyeZ": [
       {
@@ -789,20 +805,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9204364,
-   "sha256": "a010b333b456c9598fc79c2141d40301baa4ba3302ad54e6ccf6795cfd28319b",
+   "bytes": 9102680,
+   "sha256": "dba744b5c482d8f78ea7df2f38976a37038af57bcbce09b5a0c913fa322a4cad",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 103504,
-     "points": 51752
+     "triangles": 103520,
+     "points": 51760
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 65813,
-     "points": 32771
+     "triangles": 65863,
+     "points": 32764
     },
     {
      "material": "fern",
@@ -852,6 +868,14 @@
     "openLead": 0.25,
     "bridgeM": 0.12,
     "hollowReachM": 0.2,
+    "flare": [
+     0.3,
+     0.2
+    ],
+    "flat": [
+     0.85,
+     1.1
+    ],
     "over": {
      "eyeZ": [
       {
@@ -877,12 +901,12 @@
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 105799,
-    "unseen": 10067,
-    "thinnedFrom": 3363,
-    "gone": 2295,
+    "unseen": 10062,
+    "thinnedFrom": 3286,
+    "gone": 2279,
     "turns": 2,
-    "ringKept": 5887,
-    "nearestEyePlaceM": 0.47,
+    "ringKept": 5986,
+    "nearestEyePlaceM": 0.477,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,
     "cameIntoSight": 0
@@ -3274,15 +3298,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-far-left-head.rough.glb",
-     "bytes": 565420,
-     "sha256": "0b23f9d7204bd17c8bd4aa00cf678e3e92622c8f0c1f4f91d5f1448c75d1665e",
+     "bytes": 569600,
+     "sha256": "3c059af306a4e377945310f9eeeb20b45b51b18b299bd5bfa6c2cba4993e2a2f",
      "layoutSolid": "Plinth of the far left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2661,
-       "points": 1331
+       "triangles": 2642,
+       "points": 1363
       }
      ],
      "plantFeet": [],
@@ -3328,14 +3352,30 @@
       "wide": 2.0,
       "tall": 1.1,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-far-left-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 548665,
-      "sha256": "d16f94abcebc851160926e0bcae1d0e0438a37e54e831dac61cae9a7a7535532",
+      "bytes": 548857,
+      "sha256": "001f5c068aba215d8411806aa6b63a7fb5d1444a8dfa5a41e570725be240f99a",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3343,15 +3383,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
-     "bytes": 1557144,
-     "sha256": "0a932d6ae6891a195cb5caa146b69fd019214b8a4cfa7625baef1688c28e24ab",
+     "bytes": 1605848,
+     "sha256": "ed2740b7f4522af59907f45cbd6b092ab1632c84fc27b91f29d0afc26b3dc7fe",
      "layoutSolid": "Plinth of the far left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8223,
-       "points": 4105
+       "triangles": 8191,
+       "points": 4137
       }
      ],
      "plantFeet": [],
@@ -3397,14 +3437,30 @@
       "wide": 2.0,
       "tall": 1.1,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1613793,
-      "sha256": "77911a76e6f0dc7492e8343cab461676d95439859b5ed7f1ce2588223633f8ea",
+      "bytes": 1634705,
+      "sha256": "08cb09657139e3a7624d295baeb151dcb660ab5c4df3c5e8010ad4880192f7d5",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3412,15 +3468,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
-     "bytes": 1557144,
-     "sha256": "0a932d6ae6891a195cb5caa146b69fd019214b8a4cfa7625baef1688c28e24ab",
+     "bytes": 1605848,
+     "sha256": "ed2740b7f4522af59907f45cbd6b092ab1632c84fc27b91f29d0afc26b3dc7fe",
      "layoutSolid": "Plinth of the far left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8223,
-       "points": 4105
+       "triangles": 8191,
+       "points": 4137
       }
      ],
      "plantFeet": [],
@@ -3466,14 +3522,30 @@
       "wide": 2.0,
       "tall": 1.1,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1613793,
-      "sha256": "77911a76e6f0dc7492e8343cab461676d95439859b5ed7f1ce2588223633f8ea",
+      "bytes": 1634705,
+      "sha256": "08cb09657139e3a7624d295baeb151dcb660ab5c4df3c5e8010ad4880192f7d5",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3485,15 +3557,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-far-right-head.rough.glb",
-     "bytes": 559300,
-     "sha256": "1a4bc02ec144ad4cbbf1beb4066b1da784ea429bbd1015e4d63b6fb51bb75717",
+     "bytes": 550316,
+     "sha256": "0896634dfebfd6b831563e8135ec050f05402139b26a60aeb404f7ea312bd89a",
      "layoutSolid": "Plinth of the far right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2663,
-       "points": 1351
+       "triangles": 2638,
+       "points": 1399
       }
      ],
      "plantFeet": [],
@@ -3543,14 +3615,30 @@
       "wide": 2.0,
       "tall": 1.1,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-far-right-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 539957,
-      "sha256": "d41c64b43724b4bfe4d6d900bfb070d54c40188e171553153ccc660bcbf45dae",
+      "bytes": 524690,
+      "sha256": "e11792910bbd0188448075b0ac253df93cda283911a63c3a185ab1b37cfbf298",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3558,15 +3646,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
-     "bytes": 1559228,
-     "sha256": "34ad2ba867dcba70859d4a9511d910b47f978fa488a5114a764db9e78d8cfcca",
+     "bytes": 1553664,
+     "sha256": "be3f52ac7879ad5a15cdd6ebaa343053a50c308900e5d60a696503dbd1dd4b99",
      "layoutSolid": "Plinth of the far right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8218,
-       "points": 4125
+       "triangles": 8186,
+       "points": 4173
       }
      ],
      "plantFeet": [],
@@ -3616,14 +3704,30 @@
       "wide": 2.0,
       "tall": 1.1,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1588421,
-      "sha256": "67a628be54c81aff10a1a5748aa1cafd614bbb5c956483a5a7c1b3c9cc961cec",
+      "bytes": 1543971,
+      "sha256": "f63c2175f51709fc287f69b7094e5b49756290172eb2dfc1b15ae49047a3db42",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3631,15 +3735,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
-     "bytes": 1559228,
-     "sha256": "34ad2ba867dcba70859d4a9511d910b47f978fa488a5114a764db9e78d8cfcca",
+     "bytes": 1553664,
+     "sha256": "be3f52ac7879ad5a15cdd6ebaa343053a50c308900e5d60a696503dbd1dd4b99",
      "layoutSolid": "Plinth of the far right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8218,
-       "points": 4125
+       "triangles": 8186,
+       "points": 4173
       }
      ],
      "plantFeet": [],
@@ -3689,14 +3793,30 @@
       "wide": 2.0,
       "tall": 1.1,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1588421,
-      "sha256": "67a628be54c81aff10a1a5748aa1cafd614bbb5c956483a5a7c1b3c9cc961cec",
+      "bytes": 1543971,
+      "sha256": "f63c2175f51709fc287f69b7094e5b49756290172eb2dfc1b15ae49047a3db42",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3708,15 +3828,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-near-left-head.rough.glb",
-     "bytes": 568676,
-     "sha256": "c364cb766f3fbf3762d50797f2a9f040dc42ff87d31412016b269483521fbba2",
+     "bytes": 583104,
+     "sha256": "0d7edc3cfb52d9bed30a0c350648b5997d6e1d00fc9c9fcce80194f551743250",
      "layoutSolid": "Plinth of the near left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2663,
-       "points": 1359
+       "triangles": 2666,
+       "points": 1297
       }
      ],
      "plantFeet": [],
@@ -3763,14 +3883,30 @@
       "wide": 2.0,
       "tall": 0.6,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-near-left-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 512339,
-      "sha256": "c53257d5c5a35140f262cda59442bd9d457e371d443f159a1f37fc199f474bdb",
+      "bytes": 530349,
+      "sha256": "f6569ba9dd39d88a2c573f058a4ae3da6fd097d7e00dcc93b175a2f561b0f3b1",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3778,15 +3914,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-left-head.preview.glb",
-     "bytes": 1645892,
-     "sha256": "fea4b7778fb6b3524bc1508b790edc274a465dc3c5ad7309d2546d222ec499ce",
+     "bytes": 1672884,
+     "sha256": "72a129ea67236ee09a399aa16fc0487222e6458e5e3a3a862f327d2517c33f9f",
      "layoutSolid": "Plinth of the near left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8219,
-       "points": 4133
+       "triangles": 8215,
+       "points": 4071
       }
      ],
      "plantFeet": [],
@@ -3833,14 +3969,30 @@
       "wide": 2.0,
       "tall": 0.6,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1501130,
-      "sha256": "556e33022cfaead52d5347390af0ee2d6e66d3f3678268a15b78d5436ef680ae",
+      "bytes": 1529306,
+      "sha256": "fae4e3370893043d69747b57d64cb83d379214dabbaca5745c6f55fcf1365068",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3848,15 +4000,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-left-head.preview.glb",
-     "bytes": 1645892,
-     "sha256": "fea4b7778fb6b3524bc1508b790edc274a465dc3c5ad7309d2546d222ec499ce",
+     "bytes": 1672884,
+     "sha256": "72a129ea67236ee09a399aa16fc0487222e6458e5e3a3a862f327d2517c33f9f",
      "layoutSolid": "Plinth of the near left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8219,
-       "points": 4133
+       "triangles": 8215,
+       "points": 4071
       }
      ],
      "plantFeet": [],
@@ -3903,14 +4055,30 @@
       "wide": 2.0,
       "tall": 0.6,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1501130,
-      "sha256": "556e33022cfaead52d5347390af0ee2d6e66d3f3678268a15b78d5436ef680ae",
+      "bytes": 1529306,
+      "sha256": "fae4e3370893043d69747b57d64cb83d379214dabbaca5745c6f55fcf1365068",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3922,15 +4090,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-near-right-head.rough.glb",
-     "bytes": 543296,
-     "sha256": "a5b40dc4a5d8860dc96b8cb1ca2aa46ffdf7a792c77f833987205ea3a275af75",
+     "bytes": 576708,
+     "sha256": "30a0f446ab745ee2f47c79146069f981b96b064bdf3b7342878c6bd6983a5b1e",
      "layoutSolid": "Plinth of the near right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2674,
-       "points": 1311
+       "triangles": 2620,
+       "points": 1382
       }
      ],
      "plantFeet": [],
@@ -3979,14 +4147,30 @@
       "wide": 2.0,
       "tall": 0.6,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-near-right-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 514469,
-      "sha256": "cf8735359e8b21b332f01016c57edb1ce8f6ce545a58059328e532aa7f755c1a",
+      "bytes": 510248,
+      "sha256": "30990bd4dcd36228c97f88809c7a564d46f3d46d25a46d416f4247b710f80d6b",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -3994,15 +4178,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-right-head.preview.glb",
-     "bytes": 1597880,
-     "sha256": "60deeb1f0c4ab6e0d34107e04e57cb790c308c9c9170caab51528ade33887c75",
+     "bytes": 1648556,
+     "sha256": "f477a05fd5455ba8a8cacab3e02199f2acee627d45602dbb62ffa518c4710fa7",
      "layoutSolid": "Plinth of the near right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8227,
-       "points": 4085
+       "triangles": 8170,
+       "points": 4156
       }
      ],
      "plantFeet": [],
@@ -4051,14 +4235,30 @@
       "wide": 2.0,
       "tall": 0.6,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1487977,
-      "sha256": "c1c76a5e4d2ea20dd17b1b78ec866f03d63956773b18b8cb95ea52b9b02a529f",
+      "bytes": 1467800,
+      "sha256": "6672c664b6c8c185a24db3a48799b6f9d8b887c454e6d075c4a4f77b0e9554e4",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4066,15 +4266,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-right-head.preview.glb",
-     "bytes": 1597880,
-     "sha256": "60deeb1f0c4ab6e0d34107e04e57cb790c308c9c9170caab51528ade33887c75",
+     "bytes": 1648556,
+     "sha256": "f477a05fd5455ba8a8cacab3e02199f2acee627d45602dbb62ffa518c4710fa7",
      "layoutSolid": "Plinth of the near right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8227,
-       "points": 4085
+       "triangles": 8170,
+       "points": 4156
       }
      ],
      "plantFeet": [],
@@ -4123,14 +4323,30 @@
       "wide": 2.0,
       "tall": 0.6,
       "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "ring": {
+       "at": [
+        0.5,
+        0.45,
+        8
+       ],
+       "grooveM": [
+        0.018,
+        0.02
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings), plinthRingGrooveM (how wide and how deep one ring is cut, metres) and plinthRingKept (how the kept stone held its triangles on the ring's face)."
+      }
      },
      "heightSheet": {
       "file": "public/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1487977,
-      "sha256": "c1c76a5e4d2ea20dd17b1b78ec866f03d63956773b18b8cb95ea52b9b02a529f",
+      "bytes": 1467800,
+      "sha256": "6672c664b6c8c185a24db3a48799b6f9d8b887c454e6d075c4a4f77b0e9554e4",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
