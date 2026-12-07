@@ -920,6 +920,7 @@ Later calls:
 - Dec 4, 2026, 2:17 PM MT, in this chat (whole: Decisions), his words to the Desert build, given here "so you have the same understanding": "I see, maybe there was a hiccup in the plan. You should be improving the graphical quality of everything across the board nonstop. The 36 hours isn't a hard budget. We can extend that at any time what I like to do is just have you run for 36 hours and then review on how good everything looks if something still need work we'll go from there as far as the king statues. They actually look really good. I'm not gonna 100% say they're approved now I'd like you to keep working on them as well as everything else. This is the part of the build where we really dial in the graphics and make everything look beautiful." Applied: look work on every area at once; the quality clock started 2:27 PM MT; at 36 hours his review, and no hour count stops the work.
 - Dec 4, 2026, 10:35 PM MT, in this chat: "I’ll get back with you about the prompt opening. Later in the build. As far as the sound, are you still waiting on my review on the audio?" Applied: answered here.
 - Dec 5, 2026, 7:28 PM MT, in this chat: "Are you blocked? Please keep working until the project is finished". Applied: answered here: not blocked, slowed by the re-readings after memory cuts; the build carries on.
+- Dec 6, 2026, 10:01 PM MT, in this chat: "Continue working for another 36 hours, updating everything until it matches the quality bar". Applied: 36 hours added to the quality clock (`kit/shared/quality-bar.md`, rule 24), the new limit 72.0 hours; the builders are told; the work goes on by rules 11 to 17.
 
 ## Blocked turns
 
@@ -2573,6 +2574,7 @@ none
 - Dec 6, 2026, 9:57 PM MT: compaction, the four-hundred-and-ninth; picture check pass, 26 of 26. Read 9:52 PM, its answer lost to me; before it, my fault: the parts run's start, push efad1841 and the 9:12 PM status.
 - Dec 6, 2026, 9:57 PM MT: compaction, the four-hundred-and-tenth; picture check pass, 26 of 26. Read 9:55 PM in capped parts; the machine gave no answer to commands from about 9:50 to 9:55 PM (load 8 to 9).
 - Dec 6, 2026, 9:57 PM MT: the trial's core part `world.ships` failed once, 9:54 PM: 1 of 3 tests, graphics context lost on the overloaded machine; seven other parts passed; it runs once more alone after the last two.
+- Dec 6, 2026, 10:05 PM MT: Brandon, 10:01 PM MT: "Continue working for another 36 hours, updating everything until it matches the quality bar"; 36 hours added to the quality clock (quality-bar.md, rule 24); new limit 72.0 hours.
 
 ## From planning (Dec 1, 2026)
 
