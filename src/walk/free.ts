@@ -268,8 +268,13 @@ export class Driven {
   setBackTick: number | null = null;
   private still: TickInputs;
 
-  constructor(private readonly world: World, public state: WorldState) {
+  /**
+   * `watch`, where it is given, is handed every state he stands in, as `playFree` hands them of the list his
+   * inputs make: the state he starts from, then the state after each tick, in their order.
+   */
+  constructor(private readonly world: World, public state: WorldState, private readonly watch?: (state: WorldState) => void) {
     this.still = stillInputs(world);
+    watch?.(state);
   }
 
   private step(inputs: TickInputs): void {
@@ -280,6 +285,7 @@ export class Driven {
     const wet = wetOf(this.world, this.state.walker);
     if (wet.onWayDown && this.firstDownTick === null) this.firstDownTick = this.state.tick;
     if (wet.inWater && this.firstWetTick === null) this.firstWetTick = this.state.tick;
+    this.watch?.(this.state);
   }
 
   get wet(): Wet { return wetOf(this.world, this.state.walker); }

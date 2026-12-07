@@ -12,6 +12,7 @@ import { makeState, makeWorld, presetPlace, stepState, stillInputs } from './sta
 import { placeOf } from './step.ts';
 import { gatherSystems } from './systems.ts';
 import { allActs, allStates, buildWalkTable } from './table.ts';
+import { firstStandOf } from './testworld.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const seed = sources.config.seed;
@@ -50,23 +51,32 @@ describe('where a state made by a preset stands', () => {
     }
   });
 
-  it('every other unit is made at the first point of its path, as before', () => {
+  it('every other unit is made at the first point of its path, as before; the one whose first point lies on the boat that rides in, abreast of the camera over that boat', () => {
     const units = new Set(withStop.map((s) => s.unit));
     let seen = 0;
+    const moved: string[] = [];
     for (const area of sources.layout.areas) {
       if (units.has(area.unit) || area.path.length === 0) continue;
       const made = makeState(world, seed, area.unit);
-      expect(made.walker.feet, area.unit).toEqual([area.path[0].p[0], area.path[0].p[1], area.path[0].p[2]]);
+      const first: number[] = [area.path[0].p[0], area.path[0].p[1], area.path[0].p[2]];
+      const stands = firstStandOf(area);
+      // He stands on the layout's own height there where no ground of a system lies under him (this world has none).
+      expect([made.walker.feet[0], made.walker.feet[2]], area.unit).toEqual([stands[0], stands[2]]);
+      if (stands[0] !== first[0] || stands[2] !== first[2]) moved.push(area.unit);
+      else expect(made.walker.feet, area.unit).toEqual(first);
       seen += 1;
     }
     expect(seen).toBeGreaterThan(0);
+    // One unit only stands elsewhere than on its path's first point: the one a solid of the layout rides into.
+    expect(moved).toEqual(sources.layout.areas.filter((a) => a.solids.some((s) => s.line_in !== undefined)).map((a) => a.unit));
+    expect(moved.length).toBe(1);
   });
 
-  it('a preset that is no unit still makes the walk\'s first state at the route\'s first point', () => {
+  it('a preset that is no unit still makes the walk\'s first state where the route first stands', () => {
     const first = sources.layout.areas.find((a) => a.path.length > 0)!;
     const made = makeState(world, seed, 'start');
     expect(made.walker.table.at).toBe(table.first);
-    expect(made.walker.feet).toEqual([first.path[0].p[0], first.path[0].p[1], first.path[0].p[2]]);
+    expect(made.walker.feet).toEqual(firstStandOf(first));
   });
 
   it('a stop holds only on the path of the preset\'s own unit: a preset of no unit, or of a unit with no path, stands at the route\'s first point', () => {
@@ -75,7 +85,7 @@ describe('where a state made by a preset stands', () => {
     expect(first.path[stop], 'the route\'s first area has such a stop, so the test tells the two apart').toBeDefined();
     expect(first.path[stop].p).not.toEqual(first.path[0].p);
     expect(presetPlace(sources, 'start', stop)).toEqual(presetPlace(sources, 'start'));
-    expect(presetPlace(sources, 'start', stop).p).toEqual([first.path[0].p[0], first.path[0].p[1], first.path[0].p[2]]);
+    expect(presetPlace(sources, 'start', stop).p).toEqual(firstStandOf(first));
     const bare = structuredClone(sources);
     areaOf(foot.unit, bare).path = [];
     expect(presetPlace(bare, foot.unit, stop)).toEqual(presetPlace(bare, 'start'));

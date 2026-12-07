@@ -1,6 +1,6 @@
 // Area 4, the gate. Sources: kit/02-SUBJECT.md, The route (area 4), Mechanisms, Points the pictures do not settle (4, 5);
 // world/layout.json, area 4, path; hands.items, hands.bothHandsFree; settled SP3, SP7.
-import type { AreaBuilder } from '../table.ts';
+import { WORKING_PICK, type AreaBuilder } from '../table.ts';
 
 export function gate(b: AreaBuilder): void {
   const machete = b.tool('machete');
@@ -57,7 +57,7 @@ export function gate(b: AreaBuilder): void {
   b.free('let go', {
     thing: disc, holds: [fitted], mechanism: 'Stone disc, socket and round door', kit: '| Finds, carries, fits and turns the stone disc',
     asks: 'the disc in the socket, turned some way by both hands and not yet locked',
-    what: 'the hands let go of the disc before it locks: the grinding ends, and the disc comes to rest where it was turned to',
+    what: `the hands let go of the disc before it locks: the grinding ends, and the disc comes to rest where it was turned to. A disc let go in the socket before it was turned at all gives no cue (${WORKING_PICK})`,
     cues: ['Disc comes to rest'],
   });
   b.sound(opens, 'Disc turning', 'Disc locks', 'Counterweights shift', 'Round door breaks its seal', 'Round door rolling', 'Round door stops');

@@ -3,7 +3,7 @@
 // (pixel, lens, shutter), accumulated in linear light in a half-float buffer, with the grade once after.
 // Nothing here reads a clock: the time of a frame is handed in.
 import * as THREE from 'three';
-import type { Sample } from './sampler.ts';
+import { gatherSample, gatherShare, type Sample } from './sampler.ts';
 import { seenThroughOrder, solidOrder } from './draw-order.ts';
 
 /**
@@ -59,9 +59,10 @@ export interface SampleLayer {
   /**
    * Draws it alone into the target that is bound and cleared: its plain colour (not multiplied by its cover), its
    * cover as alpha, and its own depth, the way the scene target's depth is written. What stands before it in
-   * `sceneDepth` hides it.
+   * `sceneDepth` hides it. `below` is what lies under it in the picture, as the last pass leaves it at a weight
+   * of one, with every layer further off laid over: the layer may read it and never writes it.
    */
-  draw(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, sceneDepth: THREE.DepthTexture): void;
+  draw(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, sceneDepth: THREE.DepthTexture, below: THREE.Texture): void;
 }
 
 /** A scene the frame renderer can draw: the world, or until it stands the heavy test scene. */
@@ -184,6 +185,117 @@ out vec4 outColor;
 void main() { outColor = vec4(texelFetch(tColor, ivec2(gl_FragCoord.xy), 0).rgb, 1.0); }
 `;
 
+/**
+ * Gathers a frame into what the frames before it left (`gather` of a draw): each pixel's place in the world is
+ * read from the frame's depth and looked up where the frame before saw it, so that a turn of the head moves what
+ * was gathered with the picture. What comes from before is held inside the lowest and the highest of the new
+ * frame's nine pixels round the place: a thing that moved, or a place that was hidden, leaves no trail. In linear
+ * light, before the grade.
+ * What rides with the eyes (a hand, the tool in it) does not stand in the world: while the head turns it stays at
+ * its place of the picture. So beside the picture the depth of each pixel's thing before the eyes is kept (in the
+ * fourth channel, which nothing after reads). A pixel whose thing was not where the world's way says, as deep as
+ * that way says, but was at the pixel's own place as deep as now, takes what was gathered at its own place where
+ * that lies within the new frame's nine pixels: a hand keeps its outline and a thin handle stays whole through a
+ * turn. A pixel that was at neither (a creature that moves by itself, a place that came out from behind a thing,
+ * one the frame before did not see at all) takes the new frame alone, and the gathering begins anew there: held
+ * within nine pixels of one sample each, the past of another thing still showed as a second outline behind a leg
+ * that moves.
+ * What was gathered is read between its pixels by a curve through four of them each way (the Catmull-Rom spline,
+ * in nine reads that each mix two pixels), not by a straight mix of two: read so, frame after frame while the
+ * head moves, the picture keeps its edges, where the straight mix softens it a little more with every frame. At
+ * rest a place is read at its own pixel and nothing is mixed.
+ */
+const GATHER_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tNow;
+uniform sampler2D tBefore;
+uniform sampler2D tDepth;
+uniform mat4 uBackToWorld;
+uniform mat4 uWorldToBefore;
+uniform vec2 uSize;
+uniform float uShare;
+uniform int uHas;
+out vec4 outColor;
+vec3 before(vec2 at) {
+  vec2 place = at * uSize;
+  vec2 mid = floor(place - 0.5) + 0.5;
+  vec2 f = place - mid;
+  vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+  vec2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+  vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+  vec2 w3 = f * f * (-0.5 + 0.5 * f);
+  vec2 w12 = w1 + w2;
+  vec2 t0 = (mid - 1.0) / uSize;
+  vec2 t12 = (mid + w2 / w12) / uSize;
+  vec2 t3 = (mid + 2.0) / uSize;
+  vec3 c = texture(tBefore, vec2(t0.x, t0.y)).rgb * (w0.x * w0.y)
+    + texture(tBefore, vec2(t12.x, t0.y)).rgb * (w12.x * w0.y)
+    + texture(tBefore, vec2(t3.x, t0.y)).rgb * (w3.x * w0.y)
+    + texture(tBefore, vec2(t0.x, t12.y)).rgb * (w0.x * w12.y)
+    + texture(tBefore, vec2(t12.x, t12.y)).rgb * (w12.x * w12.y)
+    + texture(tBefore, vec2(t3.x, t12.y)).rgb * (w3.x * w12.y)
+    + texture(tBefore, vec2(t0.x, t3.y)).rgb * (w0.x * w3.y)
+    + texture(tBefore, vec2(t12.x, t3.y)).rgb * (w12.x * w3.y)
+    + texture(tBefore, vec2(t3.x, t3.y)).rgb * (w3.x * w3.y);
+  return c;
+}
+// Whether what was gathered held a thing so deep before the eyes at a pixel: between the least and the most of the
+// nine depths round it. The depths are kept as half floats, eleven bits of each: so much they may be off.
+bool wasThere(ivec2 q, float deep) {
+  ivec2 last = ivec2(uSize) - 1;
+  float lo = deep;
+  float hi = deep;
+  bool first = true;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      float d = texelFetch(tBefore, clamp(q + ivec2(i, j), ivec2(0), last), 0).a;
+      lo = first ? d : min(lo, d);
+      hi = first ? d : max(hi, d);
+      first = false;
+    }
+  }
+  float off = hi / 1024.0;
+  return deep >= lo - off && deep <= hi + off;
+}
+void main() {
+  ivec2 p = ivec2(gl_FragCoord.xy);
+  vec4 now = texelFetch(tNow, p, 0);
+  vec2 uv = gl_FragCoord.xy / uSize;
+  vec4 world = uBackToWorld * vec4(uv * 2.0 - 1.0, texelFetch(tDepth, p, 0).r * 2.0 - 1.0, 1.0);
+  // How deep before the eyes the pixel's thing stands: kept beside the picture for the frame after this one.
+  float deep = 1.0 / world.w;
+  outColor = vec4(now.rgb, deep);
+  if (uHas == 0) return;
+  vec3 lo = now.rgb;
+  vec3 hi = now.rgb;
+  ivec2 last = ivec2(uSize) - 1;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec3 c = texelFetch(tNow, clamp(p + ivec2(i, j), ivec2(0), last), 0).rgb;
+      lo = min(lo, c);
+      hi = max(hi, c);
+    }
+  }
+  vec4 was = uWorldToBefore * (world / world.w);
+  vec2 at = was.w > 0.0 ? was.xy / was.w * 0.5 + 0.5 : vec2(-1.0);
+  bool seen = was.w > 0.0 && all(greaterThanEqual(at, vec2(0.0))) && all(lessThanEqual(at, vec2(1.0)));
+  // What stands in the world stood, the frame before, where its depth says, and as deep as the way there says.
+  bool stood = seen && wasThere(ivec2(at * uSize), was.w);
+  // What rides with the eyes (a hand, the tool in it) stood at this same place of the picture, as deep as now, and
+  // what was gathered of it there lies within the new frame's nine pixels (a floor keeps its depth at a pixel
+  // through a turn too, but not what is drawn on it).
+  vec3 own = stood ? now.rgb : before(uv);
+  bool rode = !stood && wasThere(p, deep) && !(any(isnan(own)) || any(isinf(own))) && all(greaterThanEqual(own, lo)) && all(lessThanEqual(own, hi));
+  // What was at neither place moved by itself in the world (a creature, a log on the water) or came out from
+  // behind a thing: what was gathered where the world's way says is of another thing. The gathering begins anew
+  // there with the new frame alone, so no second outline trails behind what moves.
+  if (!stood && !rode) return;
+  vec3 held = rode ? own : before(at);
+  if (any(isnan(held)) || any(isinf(held))) return;
+  outColor = vec4(mix(clamp(held, lo, hi), now.rgb, uShare), deep);
+}
+`;
+
 /** Lays a layer over what is under it: the layer's colour as the last pass left it, by the layer's cover. */
 const LAY_FRAG = /* glsl */ `
 precision highp float;
@@ -279,12 +391,26 @@ export class FrameRenderer {
   private readonly gradeMaterial: THREE.RawShaderMaterial;
   private readonly copyMaterial: THREE.RawShaderMaterial;
   private readonly copyAtMaterial: THREE.RawShaderMaterial;
+  private readonly gatherMaterial: THREE.RawShaderMaterial;
   private readonly layMaterial: THREE.RawShaderMaterial;
   private readonly changeMaterial: THREE.RawShaderMaterial;
   /** The buffers the layers of a sample go through, by the size of the picture: made when a layer is first laid at that size. */
   private readonly under = new Map<string, { below: THREE.WebGLRenderTarget; layer: THREE.WebGLRenderTarget; aired: THREE.WebGLRenderTarget }>();
   /** The buffers of one eye of a session, made when an eye of that size is first drawn (drawEye). */
   private eye: { width: number; height: number; scene: THREE.WebGLRenderTarget; accum: THREE.WebGLRenderTarget; final: THREE.WebGLRenderTarget } | null = null;
+  /**
+   * What the frames of a page that draws by itself have gathered (`gather` of a draw): two buffers of the picture's
+   * size, written in turn; which of them holds the newest; whether anything is gathered yet; how many frames went
+   * in; and the way from the world into the frame before. A draw without `gather` and a new size forget it.
+   * `shown` is made when a frame first has layers (the words that float): they are laid over a copy of what was
+   * gathered and are never gathered themselves, so a line of words stands as sharp as in a frame drawn alone.
+   */
+  private gathered: { into: [THREE.WebGLRenderTarget, THREE.WebGLRenderTarget]; shown: THREE.WebGLRenderTarget | null; newest: 0 | 1; has: boolean; turn: number; worldToBefore: THREE.Matrix4 } | null = null;
+  /** The times a lost graphics context was given back to this canvas, by the canvas's own word (`givenBacks`). */
+  private backs = 0;
+  /** Whether the deletes of this context are hushed (`hushDeletes`), and what was refused before one of them and is still owed to a frame's check. */
+  private hushed = false;
+  private readonly owed: number[] = [];
   /** Counts of the last frame drawn: draw calls and triangles over all its passes and samples. */
   lastFrame = { calls: 0, triangles: 0, samples: 0 };
 
@@ -314,6 +440,11 @@ export class FrameRenderer {
     }) as typeof gl.getExtension;
 
     this.renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: false, alpha: false, preserveDrawingBuffer: true });
+    // After three.js's own listener, which makes its side anew: the times are counted by the canvas's word, since
+    // a context that is lost and given back between two frames is never met lost by a frame (`givenBacks`).
+    canvas.addEventListener('webglcontextrestored', () => {
+      this.backs += 1;
+    });
     this.renderer.setPixelRatio(1);
     // The shapes of a frame are drawn in an order that the list gives, not the moment a file was read (./draw-order.ts).
     this.renderer.setOpaqueSort(solidOrder);
@@ -340,6 +471,10 @@ export class FrameRenderer {
       uSaturation: { value: 1 }, uContrast: { value: 1 }, uVignette: { value: 0 }, uPlain: { value: 0 },
     });
     this.copyMaterial = passMaterial(COPY_FRAG, { tColor: { value: null } });
+    this.gatherMaterial = passMaterial(GATHER_FRAG, {
+      tNow: { value: null }, tBefore: { value: null }, tDepth: { value: null }, uBackToWorld: { value: new THREE.Matrix4() },
+      uWorldToBefore: { value: new THREE.Matrix4() }, uSize: { value: new THREE.Vector2(1, 1) }, uShare: { value: 1 }, uHas: { value: 0 },
+    });
     this.copyAtMaterial = passMaterial(COPY_AT_FRAG, { tColor: { value: null }, uCorner: { value: new THREE.Vector2(0, 0) } });
     // Over what is under it: the colour goes in multiplied by the cover, and what is under keeps the rest.
     this.layMaterial = passMaterial(LAY_FRAG, { tColor: { value: null }, tCover: { value: null } });
@@ -367,6 +502,7 @@ export class FrameRenderer {
     for (const t of [this.sceneTarget, this.accum, this.final]) t?.dispose();
     this.sceneTarget?.depthTexture?.dispose();
     this.dropUnder();
+    this.dropGathered();
     const half = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace };
     this.sceneTarget = new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: true, stencilBuffer: false, samples: 0 });
     const depth = new THREE.DepthTexture(width, height, THREE.UnsignedIntType);
@@ -378,6 +514,110 @@ export class FrameRenderer {
       type: THREE.UnsignedByteType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
       generateMipmaps: false, colorSpace: THREE.NoColorSpace, depthBuffer: false, stencilBuffer: false, samples: 0,
     });
+  }
+
+  /** How many frames stand in what was gathered (`gather` of a draw): none where the last draw did not gather. */
+  get gatheredFrames(): number {
+    return this.gathered?.turn ?? 0;
+  }
+
+  /**
+   * True while the graphics context is taken from the page (a driver that starts anew, a tab laid aside on a
+   * phone or a headset): no call draws anything until it is given back.
+   */
+  get lost(): boolean {
+    return this.renderer.getContext().isContextLost();
+  }
+
+  /**
+   * How many times a lost graphics context was given back, counted by the canvas's own event. A frame that asks
+   * `lost` learns of a loss only while it lasts: a tab laid aside draws no frame, and its context can be taken
+   * and given back before the next one. Who draws by itself compares this count with the one it last saw.
+   */
+  get givenBacks(): number {
+    return this.backs;
+  }
+
+  /**
+   * After the graphics context was lost and given back: three.js makes every buffer anew at the next draw, and
+   * what was gathered went with the old ones, so the gathering starts anew too. The old buffers are forgotten
+   * and not deleted: three.js would delete them by the handles of the context that is gone, and the graphics
+   * side refuses such a call (MEASURED in tests/core/page.test.mjs: WebGL error 0x502 at the next check). What
+   * was refused of that kind since the context came back (a resize before the first frame drops buffers of the
+   * old size) is read away here, so that the check of the first frame speaks of that frame alone; and from here
+   * on what a delete is refused is laid to no frame (`hushDeletes`).
+   */
+  givenBack(): void {
+    this.gathered = null;
+    const gl = this.renderer.getContext();
+    const most = 64;
+    for (let n = 0; n < most && gl.getError() !== gl.NO_ERROR; n += 1);
+    this.owed.length = 0;
+    this.hushDeletes(gl);
+  }
+
+  /**
+   * From the first time a context was given back, what a delete is refused is laid to no frame. Whatever three.js
+   * made before the loss it deletes by the old context's handles whenever it is dropped later: a stand-in whose
+   * model came in, a line of words that ended, buffers of an old size. The graphics side refuses each such call
+   * (0x502), at any frame from then on, and such a refusal says nothing about what a frame shows. So each delete
+   * first reads what was refused before it, which a frame's check still owes (`checkGraphics`), and then reads
+   * away what the delete itself raised. The names are the context's own, read from it. A page that never lost
+   * its context never comes here: its deletes are the browser's, and none of this is paid.
+   */
+  private hushDeletes(gl: WebGLRenderingContext | WebGL2RenderingContext): void {
+    if (this.hushed) return;
+    this.hushed = true;
+    const most = 8;
+    const all = gl as unknown as Record<string, unknown>;
+    const names: string[] = [];
+    for (const name in gl) if (name.startsWith('delete') && typeof all[name] === 'function') names.push(name);
+    for (const name of names) {
+      const drop = (all[name] as (...given: unknown[]) => void).bind(gl);
+      all[name] = (...given: unknown[]): void => {
+        for (let e = gl.getError(); e !== gl.NO_ERROR && this.owed.length < most; e = gl.getError()) this.owed.push(e);
+        drop(...given);
+        for (let n = 0; n < most && gl.getError() !== gl.NO_ERROR; n += 1);
+      };
+    }
+  }
+
+  private dropGathered(): void {
+    if (!this.gathered) return;
+    for (const target of this.gathered.into) target.dispose();
+    this.gathered.shown?.dispose();
+    this.gathered = null;
+  }
+
+  /**
+   * Lays the frame in `now` into what was gathered and gives the buffer that holds both. `camera` stands as the
+   * frame's last sample left it, with no offset inside the pixel: at rest a place is looked up where it is.
+   */
+  private gatherInto(now: THREE.WebGLRenderTarget, depth: THREE.DepthTexture, camera: THREE.PerspectiveCamera, share: number): THREE.WebGLRenderTarget {
+    const { width, height } = this;
+    if (!this.gathered) {
+      // Read between its pixels where the head has turned: these two alone are read by a place, not by a pixel.
+      const soft = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace, depthBuffer: false, stencilBuffer: false, samples: 0 };
+      this.gathered = { into: [new THREE.WebGLRenderTarget(width, height, soft), new THREE.WebGLRenderTarget(width, height, soft)], shown: null, newest: 0, has: false, turn: 0, worldToBefore: new THREE.Matrix4() };
+    }
+    const g = this.gathered;
+    const u = this.gatherMaterial.uniforms;
+    const next: 0 | 1 = g.newest === 0 ? 1 : 0;
+    camera.updateMatrixWorld(true);
+    u.tNow.value = now.texture;
+    u.tBefore.value = g.into[g.newest].texture;
+    u.tDepth.value = depth;
+    (u.uWorldToBefore.value as THREE.Matrix4).copy(g.worldToBefore);
+    g.worldToBefore.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    (u.uBackToWorld.value as THREE.Matrix4).copy(g.worldToBefore).invert();
+    u.uSize.value.set(width, height);
+    u.uShare.value = share;
+    u.uHas.value = g.has ? 1 : 0;
+    this.pass(this.gatherMaterial, g.into[next]);
+    g.newest = next;
+    g.has = true;
+    g.turn += 1;
+    return g.into[next];
   }
 
   private dropUnder(): void {
@@ -410,14 +650,18 @@ export class FrameRenderer {
     return t;
   }
 
-  /** A sample with layers over it, into a sum (SampleContext.accumulateUnder). */
-  private sumUnder(material: THREE.RawShaderMaterial | undefined, layers: readonly SampleLayer[], o: { scene: THREE.WebGLRenderTarget; sum: THREE.WebGLRenderTarget; weight: number; width: number; height: number; camera: THREE.PerspectiveCamera }): void {
+  /**
+   * A sample with layers over it, into a sum (SampleContext.accumulateUnder). With `over`, the layers alone are
+   * laid into the sum, which holds its picture already, and what is under them is read from `over` and not from
+   * the sample: so the layers go over a picture that was gathered over frames (`gather` of a draw).
+   */
+  private sumUnder(material: THREE.RawShaderMaterial | undefined, layers: readonly SampleLayer[], o: { scene: THREE.WebGLRenderTarget; sum: THREE.WebGLRenderTarget; weight: number; width: number; height: number; camera: THREE.PerspectiveCamera; over?: THREE.WebGLRenderTarget }): void {
     const { renderer } = this;
     const last = material ?? this.addMaterial;
     if (last === this.addMaterial) this.addMaterial.uniforms.tColor.value = o.scene.texture;
     // The sample goes into the sum as it goes without layers: no byte of it hangs on a layer where none covers.
     last.uniforms.uWeight.value = o.weight;
-    this.pass(last, o.sum);
+    if (!o.over) this.pass(last, o.sum);
     if (layers.length === 0) return;
     const t = this.underOf(o.width, o.height);
     const targets = [t.below, t.layer, t.aired, o.sum];
@@ -438,7 +682,10 @@ export class FrameRenderer {
         renderer.setRenderTarget(t.below);
         renderer.setClearColor(0x000000, 0);
         renderer.clear(true, false, false);
-        this.pass(last, t.below);
+        if (o.over) {
+          this.copyMaterial.uniforms.tColor.value = o.over.texture;
+          this.pass(this.copyMaterial, t.below);
+        } else this.pass(last, t.below);
       }
       for (const layer of layers) {
         cutTo(layer.rect);
@@ -446,7 +693,7 @@ export class FrameRenderer {
         renderer.setRenderTarget(t.layer);
         renderer.setClearColor(0x000000, 0);
         renderer.clear(true, true, false);
-        layer.draw(renderer, o.camera, o.scene.depthTexture as THREE.DepthTexture);
+        layer.draw(renderer, o.camera, o.scene.depthTexture as THREE.DepthTexture, t.below.texture);
         let colour = t.layer.texture;
         if (air) {
           const borrowed = { colour: air.uniforms.tColor.value, depth: air.uniforms.tDepth.value };
@@ -496,11 +743,25 @@ export class FrameRenderer {
    * summed in linear light, then the grade once. `shutter` is how long the shutter is open, in seconds.
    * `tier` is the tier's name, handed on to the scene before the samples.
    * A diagnostic view is one sample at the pixel's middle, with no grade.
+   * `gather` is for the frames a page draws by itself, one after the other, and for no frame that is asked for:
+   * the frame is laid into what the frames before it gathered, the new one at the share of a mean over `over`
+   * frames (`gatherShare`), and a frame of one sample takes its place in the pixel and its noise from a frame of
+   * `over` samples, going round, and stays the one sample of its frame (`gatherSample`). So what one sample leaves coarse (the grain of the air's march,
+   * the edge of a cut sheet, a stair-stepped edge) evens out over the frames as it does over the samples of a
+   * tier with more. A frame drawn without it is a function of its own tick alone, as ever, and forgets what was
+   * gathered; so does a diagnostic view.
    */
-  draw(scene: DrawableScene, opts: { time: number; samples: readonly Sample[]; shutter: number; tier: string; diagnostic?: string | null; lightGroup?: string | null }): void {
+  draw(scene: DrawableScene, opts: { time: number; samples: readonly Sample[]; shutter: number; tier: string; diagnostic?: string | null; lightGroup?: string | null; gather?: { over: number } | null }): void {
     const { renderer, width, height } = this;
     const diagnostic = opts.diagnostic ?? null;
-    const samples = diagnostic ? [{ index: 0, count: 1, pixel: [0, 0] as [number, number], lens: [0, 0] as [number, number], shutter: 0, dither: 0.5, weight: 1 }] : opts.samples;
+    // Frames of one sample gather, as the live page draws them: a frame of more samples has evened out by itself.
+    const gather = diagnostic || opts.samples.length !== 1 ? null : opts.gather ?? null;
+    if (!gather) this.dropGathered();
+    const samples = diagnostic
+      ? [{ index: 0, count: 1, pixel: [0, 0] as [number, number], lens: [0, 0] as [number, number], shutter: 0, dither: 0.5, weight: 1 }]
+      : gather ? [gatherSample(this.gathered?.turn ?? 0, gather.over)] : opts.samples;
+    /** The layers of a frame that gathers, kept until the picture is gathered: they go over it after. */
+    const kept: { material: THREE.RawShaderMaterial | undefined; layers: readonly SampleLayer[] }[] = [];
     renderer.info.reset();
     renderer.setRenderTarget(this.accum);
     renderer.setClearColor(0x000000, 0);
@@ -540,14 +801,30 @@ export class FrameRenderer {
           m.uniforms.uWeight.value = sample.weight;
           this.pass(m, this.accum);
         },
-        accumulateUnder: (material, layers) => this.sumUnder(material, layers, { scene: this.sceneTarget, sum: this.accum, weight: sample.weight, width, height, camera }),
+        accumulateUnder: (material, layers) => {
+          this.sumUnder(material, gather ? [] : layers, { scene: this.sceneTarget, sum: this.accum, weight: sample.weight, width, height, camera });
+          if (gather && layers.length > 0) kept.push({ material, layers });
+        },
       };
       scene.drawSample(ctx);
       camera.clearViewOffset();
       camera.updateProjectionMatrix();
     }
 
-    this.gradeInto(this.final, this.accum, width, height, scene.grade, scene.grade.vignette, diagnostic !== null);
+    let sum = this.accum;
+    if (gather) {
+      sum = this.gatherInto(this.accum, this.sceneTarget.depthTexture as THREE.DepthTexture, scene.camera, gatherShare(gather.over));
+      if (kept.length > 0 && this.gathered) {
+        const half = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace };
+        const shown = (this.gathered.shown ??= new THREE.WebGLRenderTarget(width, height, { ...half, depthBuffer: false, stencilBuffer: false, samples: 0 }));
+        this.copyMaterial.uniforms.tColor.value = sum.texture;
+        this.pass(this.copyMaterial, shown);
+        // Over what was gathered, at the camera as it stands with no offset inside the pixel: the words of a frame drawn alone.
+        for (const { material, layers } of kept) this.sumUnder(material, layers, { scene: this.sceneTarget, sum: shown, weight: 1, width, height, camera: scene.camera, over: sum });
+        sum = shown;
+      }
+    }
+    this.gradeInto(this.final, sum, width, height, scene.grade, scene.grade.vignette, diagnostic !== null);
     this.copyMaterial.uniforms.tColor.value = this.final.texture;
     this.pass(this.copyMaterial, null);
     renderer.setRenderTarget(null);
@@ -580,6 +857,8 @@ export class FrameRenderer {
    */
   drawEye(scene: Pick<DrawableScene, 'drawSample' | 'grade'>, o: { time: number; camera: THREE.PerspectiveCamera; layer: THREE.WebGLRenderTarget; part: readonly [number, number, number, number] }): void {
     const [x, y, width, height] = o.part;
+    // An eye is no frame of the flat view: what that view gathered is of a time before the session.
+    this.dropGathered();
     if (!this.eye || this.eye.width !== width || this.eye.height !== height) {
       if (this.eye) {
         for (const t of [this.eye.scene, this.eye.accum, this.eye.final]) t.dispose();
@@ -637,7 +916,8 @@ export class FrameRenderer {
   checkGraphics(): void {
     const gl = this.renderer.getContext();
     if (gl.isContextLost()) throw new Error('The graphics context was lost while this frame was drawn: the frame is not trusted. Reload the page and draw it again.');
-    const refused: string[] = [];
+    // What was refused before a hushed delete (`hushDeletes`) is this check's to tell as well.
+    const refused: string[] = this.owed.splice(0).map((e) => `0x${e.toString(16)}`);
     for (let e = gl.getError(); e !== gl.NO_ERROR && refused.length < 8; e = gl.getError()) refused.push(`0x${e.toString(16)}`);
     if (refused.length) throw new Error(`The graphics side refused a call while this frame was drawn (WebGL error ${refused.join(', ')}): the frame is not trusted.`);
   }

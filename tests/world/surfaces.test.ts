@@ -10,8 +10,8 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { LEAST_DISTANCE_CHUNK } from '../../src/core/models.ts';
 import { readLook } from '../../src/world/look.ts';
-import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, stainUnder, waterHue, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
+import { OutsideLook, standInSurfaces, type Worn } from '../../src/world/outside.ts';
+import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, courseJointAt, courseWearAt, coursesOf, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, stainUnder, waterHue, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines, roomLines, roomSoftAt, roomSoftOf, sideLines, sidePlacesOf, sideShareAt, sunMirrorChunk, wetSunMirror, SUN_MIRROR_FROM, SUN_MIRROR_TO } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -242,6 +242,24 @@ describe('a surface of the look', () => {
     expect(post.through01).toBe(0);
   });
 
+  it('keeps the boardwalk\'s planks old and the duckweed dull: planks mossed and darker than the posts under their sheets, a weed that is olive and no lemon yellow (the lead\'s note n3044 of Dec 5: planks too clean, weed too yellow)', () => {
+    const post = look.surfaces.byName['dock-post-wood'];
+    const plank = look.surfaces.byName['dock-and-boardwalk-wood'];
+    // Moss on the planks: far more than a trace, and still under the posts' (the case above).
+    expect(plank.moss01).toBeGreaterThanOrEqual(0.3);
+    expect(plank.moss01).toBeLessThan(post.moss01);
+    // Under their sheets the planks are darker than the posts in every part, and brown: more red than blue.
+    for (let i = 0; i < 3; i += 1) expect(plank.sheetTint[i]).toBeLessThan(post.sheetTint[i]);
+    expect(plank.sheetTint[0]).toBeGreaterThan(plank.sheetTint[2]);
+    // The duckweed: dull (no part of its colour over a fifth), olive (its red no more than 1.2 times its green),
+    // and a leaf still: more green than blue by far.
+    const weed = look.water.weedColour;
+    expect(Math.max(...weed)).toBeLessThan(0.2);
+    expect(weed[0] / weed[1]).toBeLessThan(1.2);
+    expect(weed[0] / weed[1]).toBeGreaterThan(0.9);
+    expect(weed[1]).toBeGreaterThan(2 * weed[2]);
+  });
+
   it('gives the temple\'s front at the gate a surface of its own, apart from the hall\'s wall and from the round door: weathered stone with lichen and more moss, matte, no light of its own (the lead\'s notes n2590 and n2610 of Dec 4)', () => {
     const front = look.surfaces.byName['gate-front-stone'];
     const hall = look.surfaces.byName['wet-wall-block-stone'];
@@ -264,6 +282,12 @@ describe('a surface of the look', () => {
     // More moss than the door's own face, on its ledges and in its joints.
     expect(front.moss01).toBeGreaterThan(door.moss01);
     expect(front.mossMaskTimes).toBeGreaterThan(door.mossMaskTimes);
+    // Laid in courses, as S05 has the tiers: a seam between courses, each a block high (between a hand and a stride),
+    // where the door is one round slab with no seam (the lead's note n3040 of Dec 5: the gate's side light and bark; the
+    // light showed a flat face).
+    expect(front.seamM).toBeGreaterThan(0.25);
+    expect(front.seamM).toBeLessThan(1);
+    expect(door.seamM).toBe(0);
   });
 
   it('gives the escape\'s torrents a surface of their own: brown running water, glossier than any stone, streaked along the flow, nothing growing on it, foam where the files mark it (the lead\'s note n2610 of Dec 4)', () => {
@@ -272,8 +296,10 @@ describe('a surface of the look', () => {
     expect(names).toContain('torrent-water');
     expect(surfaceMaterial('torrent-water', look, facts, 'attribute').name).toBe('torrent-water');
     expect(torrent).not.toBe(wall);
-    // Water, not stone: glossy, and nothing in it gives light (only a flame and a firefly do).
-    expect(torrent.roughness01).toBeLessThan(0.3);
+    // Water, not stone: glossier than the wall it bursts from, and nothing in it gives light (only a flame and a
+    // firefly do). Restated on Dec 5, 2026, 9:30 PM MT: this line asked a roughness under 0.3; with the streaks' relief
+    // by the flow the water at 0.28 read as running metal beside S13. Torn water scatters the light: under a half.
+    expect(torrent.roughness01).toBeLessThan(0.5);
     expect(torrent.roughness01).toBeLessThan(wall.roughness01);
     expect(torrent.metal01).toBe(0);
     expect(torrent.glow).toBe(0);
@@ -281,18 +307,46 @@ describe('a surface of the look', () => {
     expect(torrent.colour[0]).toBeGreaterThan(torrent.colour[1]);
     expect(torrent.colour[1]).toBeGreaterThan(torrent.colour[2]);
     expect(Math.max(...torrent.colour)).toBeLessThan(0.4);
-    // Streaked along the flow: the grain far longer one way than the other, most of the relief in furrows.
-    expect(torrent.grainM[1] / torrent.grainM[0]).toBeGreaterThanOrEqual(4);
+    // Streaked along the flow: the grain far longer along its way (the first number, as the drawer reads the pair)
+    // than across it (the second), most of the relief in furrows. Restated on Dec 5, 2026: this line held the pair
+    // the other way round, which lay the grain across a way that runs down the fall.
+    expect(torrent.grainM[0] / torrent.grainM[1]).toBeGreaterThanOrEqual(4);
+    expect(torrent.grainM[1]).toBeLessThanOrEqual(0.1);
     expect(torrent.furrow01).toBeGreaterThan(0.5);
+    // The streaks have a relief that breaks the gloss along the flow, so that the flat faces of the shape do not
+    // read as folds of cloth. Restated on Dec 5, 2026, 9:30 PM MT: this line held the relief under a centimetre for
+    // as long as the streaks followed each face's own direction; the shapes carry the flow's way now (the grain's
+    // way 'flow'), and the streaks run down the fall on every face. Deeper than a centimetre, no deeper than five.
+    expect(torrent.reliefM).toBeGreaterThan(0.01);
+    expect(torrent.reliefM).toBeLessThanOrEqual(0.05);
     // Nothing grows on running water.
     expect(torrent.moss01).toBe(0);
     expect(torrent.lichen01).toBe(0);
     expect(torrent.mossMaskTimes).toBe(0);
     // Foam where the files mark a point: paler than the brown, near grey, and no brighter than white paper.
     const foam = torrent.colour.map((c, i) => c * torrent.secondTint[i]);
-    for (let i = 0; i < 3; i += 1) expect(foam[i]).toBeGreaterThan(2 * torrent.colour[i]);
+    // Restated on Dec 5, 2026, 9:30 PM MT: this line asked a foam over twice the brown in each number; so white a
+    // foam on nearly every point read as pale cloth beside S13. Half as bright again at the least, and the more
+    // the less red the number is: the foam is greyer than the brown.
+    for (let i = 0; i < 3; i += 1) expect(foam[i]).toBeGreaterThan(1.5 * torrent.colour[i]);
+    expect(torrent.secondTint[2]).toBeGreaterThan(torrent.secondTint[1]);
+    expect(torrent.secondTint[1]).toBeGreaterThan(torrent.secondTint[0]);
     expect(Math.min(...foam) / Math.max(...foam)).toBeGreaterThan(0.7);
     expect(Math.max(...foam)).toBeLessThanOrEqual(0.8);
+    // Torn white water with light in it (the lead's note n3030 of Dec 5, point 4d): the daylight behind it comes
+    // through it toward the eyes, though nothing is seen through it; it scatters the light and is no mirror; its
+    // brown is pale, paler than the wall it bursts from.
+    expect(torrent.through01).toBeGreaterThanOrEqual(0.3);
+    expect(torrent.through01).toBeLessThanOrEqual(0.6);
+    expect(torrent.clear01).toBe(0);
+    expect(torrent.roughness01).toBeGreaterThanOrEqual(0.2);
+    expect(Math.max(...torrent.colour)).toBeGreaterThan(0.3);
+    // Restated on 7:06 AM MT, Dec 6, 2026: this line asked each of the three parts over the wall's. The wall's face is a
+    // cool grey now (more blue than a brown of the same lightness has), so paler is said as it is seen: the mean of
+    // the three parts, and the red and the green each, over the wall's.
+    const mean = (c: readonly number[]) => (c[0] + c[1] + c[2]) / 3;
+    expect(mean(torrent.colour)).toBeGreaterThan(mean(wall.colour));
+    for (let i = 0; i < 2; i += 1) expect(torrent.colour[i]).toBeGreaterThan(wall.colour[i]);
   });
 
   it('gives the risers and side walls of the causeway\'s flight a surface of their own, apart from the deck\'s paving: the same stone darker and wetter, with fewer pale flecks, so that the deck stays pale (the lead\'s note n2620 of Dec 4)', () => {
@@ -608,6 +662,86 @@ describe('a surface of the look', () => {
     expect(door.glow).toBe(0);
     expect(door.through01).toBe(0);
     expect(door.clear01).toBe(0);
+  });
+
+  it('gives the alligator three rows by part: a dark hide that takes little of the sun\'s rim, a wet glossy eye, dull ivory teeth (the lead\'s note n3030 of Dec 5, point 4b)', () => {
+    const hide = look.surfaces.byName['alligator-hide'];
+    const eye = look.surfaces.byName['alligator-eye'];
+    const teeth = look.surfaces.byName['alligator-teeth'];
+    for (const name of ['alligator-hide', 'alligator-eye', 'alligator-teeth']) {
+      expect(names).toContain(name);
+      expect(surfaceMaterial(name, look, facts, 'attribute').name).toBe(name);
+      const row = look.surfaces.byName[name];
+      // Each moves with the animal, glows by nothing, and nothing grows on it.
+      expect(row.carried01, name).toBe(1);
+      expect(row.glow, name).toBe(0);
+      expect(row.metal01, name).toBe(0);
+      expect(row.moss01, name).toBe(0);
+      expect(row.lichen01, name).toBe(0);
+    }
+    // The hide: dark olive-brown; its sheet is not lifted over its own colour, and the low sun lays no pale band
+    // along the back (S02 has a small dark low shape at the pass).
+    expect(Math.max(...hide.colour)).toBeLessThan(0.15);
+    for (const part of hide.sheetTint) expect(part).toBeLessThanOrEqual(1);
+    for (const part of hide.sheetTint) expect(part).toBeGreaterThan(0.3);
+    expect(hide.rim01).toBeLessThanOrEqual(0.2);
+    // The eye: a dark wet ball, near a mirror, far smoother than the hide.
+    expect(eye.roughness01).toBeLessThan(0.15);
+    expect(eye.roughness01).toBeLessThan(hide.roughness01 / 2);
+    expect(Math.max(...eye.colour)).toBeLessThan(0.15);
+    expect(eye.wetGloss01).toBe(1);
+    expect(eye.rim01).toBe(0);
+    // The teeth: ivory, pale and warm (red over green over blue), and dull: rougher than the hide, no mirror.
+    expect(teeth.colour[0]).toBeGreaterThan(0.4);
+    expect(teeth.colour[0]).toBeLessThan(0.7);
+    expect(teeth.colour[0]).toBeGreaterThan(teeth.colour[1]);
+    expect(teeth.colour[1]).toBeGreaterThan(teeth.colour[2]);
+    expect(teeth.roughness01).toBeGreaterThanOrEqual(0.5);
+    expect(teeth.roughness01).toBeGreaterThan(hide.roughness01);
+    expect(teeth.rim01).toBe(0);
+  });
+
+  it('gives the roots over the gate a bark of their own: dark warm brown and wet, never the stone\'s colour, apart from the pale bark of the temple tree (the lead\'s note n3030 of Dec 5, point 4a)', () => {
+    const bark = look.surfaces.byName['gate-root-bark'];
+    const pale = look.surfaces.byName['pale-root-bark-of-the-temple-tree'];
+    const front = look.surfaces.byName['gate-front-stone'];
+    expect(names).toContain('gate-root-bark');
+    expect(surfaceMaterial('gate-root-bark', look, facts, 'attribute').name).toBe('gate-root-bark');
+    expect(bark).not.toBe(pale);
+    // Dark: darker than the pale bark and than the front's stone in each of its three parts.
+    for (let i = 0; i < 3; i += 1) {
+      expect(bark.colour[i]).toBeLessThan(pale.colour[i]);
+      expect(bark.colour[i]).toBeLessThan(front.colour[i]);
+      expect(bark.darkColour[i]).toBeLessThan(bark.colour[i]);
+    }
+    // Never the stone's colour: a brown, its red well over its blue, where the stone's three parts lie near each other.
+    const spread = (c: readonly number[]) => Math.min(...c) / Math.max(...c);
+    expect(spread(bark.colour)).toBeLessThan(0.5);
+    expect(spread(front.colour)).toBeGreaterThan(0.7);
+    expect(bark.colour[0]).toBeGreaterThan(bark.colour[1]);
+    expect(bark.colour[1]).toBeGreaterThan(bark.colour[2]);
+    // Wet: smoother than the pale bark, and still bark, far from a mirror; next to no pale lichen on it.
+    expect(bark.roughness01).toBeLessThan(pale.roughness01);
+    expect(bark.roughness01).toBeGreaterThanOrEqual(0.5);
+    expect(bark.wetGloss01).toBe(1);
+    expect(bark.lichen01).toBeLessThan(0.1);
+    expect(bark.lichen01).toBeLessThan(pale.lichen01);
+    // Bark that reads as bark from the paving before the gate: its furrows run along the root, wider and deeper than
+    // the pale bark's fine grain, and most of its relief is furrow (the lead's note n3040 of Dec 5).
+    expect(bark.grainM[0]).toBeGreaterThan(bark.grainM[1] * 4);
+    expect(bark.grainM[1]).toBeGreaterThan(pale.grainM[1] * 2);
+    expect(bark.reliefM).toBeGreaterThan(pale.reliefM * 2);
+    expect(bark.furrow01).toBeGreaterThan(pale.furrow01);
+    expect(bark.furrow01).toBeLessThanOrEqual(1);
+    // Wood: no metal, no light of its own, none through it; it stands still in the world.
+    expect(bark.metal01).toBe(0);
+    expect(bark.glow).toBe(0);
+    expect(bark.through01).toBe(0);
+    expect(bark.clear01).toBe(0);
+    expect(bark.carried01).toBe(0);
+    // The pale bark stays pale and lichened: the tree of the heart and the hall's roots are not moved by this row.
+    expect(spread(pale.colour)).toBeGreaterThan(0.7);
+    expect(pale.lichen01).toBeGreaterThan(0.3);
   });
 
   it('gives the pale mushrooms of the hall a surface of their own: pale cream beside the bracket fungus\'s tan, a little light through the cap, and no light of its own (the lead\'s note n2390 of Dec 4, 5:20 AM MT)', () => {
@@ -1090,5 +1224,851 @@ describe('the spider\'s coat of hair', () => {
     const over = read(config.look.file);
     over.surfaces.coatByName['spider-hair-and-fangs'].soft01 = 1.2;
     expect(() => readLook(over, config.look.lightGroups, areaIds)).toThrow(/soft01/);
+  });
+});
+
+describe('the courses of a wall of blocks', () => {
+  // The lead's notes n3043 (the log run beside S06: "Without it no stone there reads") and n3045, point 2: a table of
+  // the look file by the quality team's own recommendation, surfaces.coursesByName. The plank's seam is laid across the
+  // surface's normal and swirled into a moire on the carved walls (rough stills of 1:41 PM and 10:40 PM MT, Dec 5,
+  // 2026); these joints are laid by the place in the world alone.
+  type CourseRow = { courseM: number; courseMNote: string; blockM: number; blockMNote: string; jointM: number; jointMNote: string; jointMoss: number; jointMossNote: string; wearM: number; wearMNote: string; wearDeepM: number; wearDeepMNote: string; wearDark01: number; wearDark01Note: string; stain01: number; stain01Note: string; stainM: [number, number]; stainMNote: string };
+  const file = read(config.look.file).surfaces.coursesByName as Record<string, CourseRow | string>;
+  const rows = Object.keys(file).filter((k) => k !== 'note');
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('is a table of the look file, the log run\'s wall stone among its rows: blocks longer than high, a narrow joint with moss in it, each number with its note; a surface with a row has no plank\'s seam', () => {
+    expect(typeof file.note).toBe('string');
+    expect(rows).toContain('log-run-wall-stone');
+    expect(Object.keys(look.surfaces.coursesByName)).toEqual(rows);
+    for (const name of rows) {
+      const row = file[name] as CourseRow;
+      expect(names, name).toContain(name);
+      expect(look.surfaces.byName[name].seamM, name).toBe(0);
+      // A course a man's knee to his hip high (S06, by eye), a block longer than high and under three times as long.
+      expect(row.courseM, name).toBeGreaterThanOrEqual(0.45);
+      expect(row.courseM, name).toBeLessThanOrEqual(1);
+      expect(row.blockM, name).toBeGreaterThan(row.courseM);
+      expect(row.blockM, name).toBeLessThan(3 * row.courseM);
+      // A joint is a line: its dark reaches at most a twelfth of the course from its middle, and at least 1 cm.
+      expect(row.jointM, name).toBeGreaterThanOrEqual(0.01);
+      expect(row.jointM * 12, name).toBeLessThanOrEqual(row.courseM);
+      // Moss in the joint: on an upright face with no mask the joint's middle reaches the moss's edge at the mean of the
+      // field's noise (0.5), and the block's face beside it does not.
+      const own = look.surfaces.byName[name].moss01;
+      expect(0.5 + own - 1 + row.jointMoss, name).toBeGreaterThanOrEqual(look.surfaces.mossEdge);
+      expect(0.5 + own - 1, name).toBeLessThan(look.surfaces.mossEdge);
+      for (const key of ['courseM', 'blockM', 'jointM', 'jointMoss', 'wearM', 'wearDeepM', 'wearDark01', 'stain01', 'stainM'] as const) expect(row[`${key}Note`], `${name} ${key}`).toContain('The build\'s starting number');
+      expect(coursesOf(look, name)).toEqual({ courseM: row.courseM, blockM: row.blockM, jointM: row.jointM, jointMoss: row.jointMoss, wearM: row.wearM, wearDeepM: row.wearDeepM, wearDark01: row.wearDark01, stain01: row.stain01, stainM: row.stainM });
+    }
+    for (const name of names) if (!rows.includes(name)) expect(coursesOf(look, name), name).toBeNull();
+    expect(coursesOf(look, null)).toBeNull();
+  });
+
+  it('lays a joint by the place alone: a bed at each even height, an upright joint along the wall slid course by course; the normal only says which joints a face shows, so a joint over carved stone may fade and never moves', () => {
+    const row = look.surfaces.coursesByName['log-run-wall-stone'];
+    const { courseM, blockM, jointM } = row;
+    const toX: [number, number, number] = [1, 0, 0];
+    const toZ: [number, number, number] = [0, 0, 1];
+    const mid = 0.5 * blockM;
+    // A bed: whole in its middle, gone at the joint's reach, none in the middle of a block's face.
+    expect(courseJointAt([1.55, 3 * courseM, mid], toX, row, 0)).toBe(1);
+    expect(courseJointAt([1.55, 3 * courseM + jointM, mid], toX, row, 0)).toBe(0);
+    expect(courseJointAt([1.55, 3 * courseM + 0.5 * jointM, mid], toX, row, 0)).toBeCloseTo(0.5, 12);
+    expect(courseJointAt([1.55, 3.5 * courseM, mid], toX, row, 0)).toBe(0);
+    // The same bed on a face turned to z, and wherever the place lies along the wall or through it.
+    expect(courseJointAt([mid, 3 * courseM, -8], toZ, row, 0)).toBe(1);
+    for (const x of [1.5, 1.55, 1.61]) for (const z of [-7.3, -5.1, 0.4]) expect(courseJointAt([x, -2 * courseM, z], toX, row, 0.37)).toBe(1);
+    // An upright joint: on a face turned to x it lies at even places of z, on one turned to z at even places of x.
+    expect(courseJointAt([1.55, 3.5 * courseM, 4 * blockM], toX, row, 0)).toBe(1);
+    expect(courseJointAt([4 * blockM, 3.5 * courseM, mid], toZ, row, 0)).toBe(1);
+    // A face turned to x shows none of the joints across x (the wall's own thickness would cut them as rings round the carving).
+    expect(courseJointAt([4 * blockM, 3.5 * courseM, mid], toX, row, 0)).toBe(0);
+    expect(courseJointAt([mid, 3.5 * courseM, 4 * blockM], toZ, row, 0)).toBe(0);
+    // Each course is slid by its own share of a block: the upright joint moves with it, the bed does not.
+    expect(courseJointAt([1.55, 3.5 * courseM, 4 * blockM], toX, row, 0.5)).toBe(0);
+    expect(courseJointAt([1.55, 3.5 * courseM, 3.5 * blockM], toX, row, 0.5)).toBe(1);
+    expect(courseJointAt([1.55, 3 * courseM, mid], toX, row, 0.5)).toBe(1);
+    // Carved stone: the normal turns from pixel to pixel. Turned a little (a ring's flank), every joint stands whole
+    // where it stood; turned far, a joint may fade, but it is never laid anywhere else: where the plain face has no
+    // joint, no turn of the normal makes one, except the joints across the wall's own thickness on a flank turned to them.
+    const turn = (n: [number, number, number]): [number, number, number] => { const l = Math.hypot(...n); return [n[0] / l, n[1] / l, n[2] / l]; };
+    for (const flank of [turn([1, 0.3, 0.2]), turn([1, -0.35, -0.3]), turn([1, 0.1, 0.45])]) {
+      expect(courseJointAt([1.55, 3 * courseM, mid], flank, row, 0)).toBe(1);
+      expect(courseJointAt([1.55, 3.5 * courseM, 4 * blockM], flank, row, 0)).toBe(1);
+      expect(courseJointAt([1.55, 3.5 * courseM, mid], flank, row, 0)).toBe(0);
+    }
+    for (const steep of [turn([1, 1.2, 0]), turn([1, -2, 0.3])]) {
+      expect(courseJointAt([1.55, 3 * courseM, mid], steep, row, 0)).toBeLessThan(1);
+      expect(courseJointAt([1.55, 3.5 * courseM, mid], steep, row, 0)).toBe(0);
+    }
+    // A face that looks up or down (a floor, a roof, the top of a kerb) shows no joint at all.
+    for (const up of [[0, 1, 0], [0, -1, 0], turn([0.3, 1, 0.2])] as [number, number, number][]) for (const y of [3, 3.5]) expect(courseJointAt([1.55, y * courseM, 4 * blockM], up, row, 0)).toBe(0);
+  });
+
+  it('hands the row to its surface\'s shader and no course to another\'s, and the shader lays the joints by the world\'s place before the grain\'s seed, never by the grain\'s direction or across the normal', () => {
+    for (const name of names) {
+      const got = compile(surfaceMaterial(name, look, facts, 'attribute')).uniforms.uSfCourse.value as THREE.Vector4;
+      const row = coursesOf(look, name);
+      if (row) expect([got.x, got.y, got.z, got.w], name).toEqual([row.courseM, row.blockM, row.jointM, row.jointMoss]);
+      else expect([got.x, got.w], name).toEqual([0, 0]);
+    }
+    const source = readFileSync(resolve(root, 'src/world/surfaces.ts'), 'utf8');
+    const once = (line: string) => expect(source.split(line), line).toHaveLength(2);
+    once('  vec3 sfC = sfP;\n  sfP += uSfSeed;\n');
+    once('    float sfCy = sfC.y / uSfCourse.x;\n');
+    once('    vec2 sfCu = sfC.zx / uSfCourse.y + sfHash(vec3(sfRow, 5.0, 2.0));\n');
+    once('    vec2 sfTurned = smoothstep(0.55, 0.8, abs(sfN.xz));\n');
+    once('    float sfUpright = 1.0 - smoothstep(0.5, 0.8, abs(sfN.y));\n');
+    once('    sfJoint = max(1.0 - smoothstep(0.0, uSfCourse.z, sfBed), max(sfUpJoint.x, sfUpJoint.y)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfCourse.z));\n');
+    once('  sfField += uSfCourse.w * sfJoint;\n');
+    const from = source.indexOf('  if (uSfCourse.x > 0.0) {\n');
+    const block = source.slice(from, source.indexOf('\n  }\n', from));
+    expect(from).toBeGreaterThan(0);
+    expect(block).not.toMatch(/cross\(|sfG\b|sfS\b|sfP\b|vLookGrain/);
+  });
+
+  it('fails loudly on a row for a surface the look file does not have, on a surface that has a plank\'s seam, on a course or a block of no size, on a joint as wide as the block and on a joint that takes moss away', () => {
+    const broken = (change: (rows: Record<string, CourseRow>, all: { surfaces: { byName: Record<string, { seamM: number }> } }) => void) => {
+      const o = read(config.look.file);
+      change(o.surfaces.coursesByName, o);
+      return () => readLook(o, config.look.lightGroups, areaIds);
+    };
+    const first = 'log-run-wall-stone';
+    expect(broken((r) => { r['a surface that is not there'] = { ...r[first] }; })).toThrow(/coursesByName.*a surface that is not there.*no surface of that name/);
+    expect(broken((r, o) => { o.surfaces.byName[first].seamM = 0.5; })).toThrow(/coursesByName.*planks or courses, never both/);
+    expect(broken((r) => { r[first].courseM = 0; })).toThrow(/courseM/);
+    expect(broken((r) => { r[first].blockM = -1; })).toThrow(/blockM/);
+    expect(broken((r) => { r[first].jointM = 0; })).toThrow(/jointM/);
+    expect(broken((r) => { r[first].jointM = r[first].courseM / 3; })).toThrow(/jointM/);
+    expect(broken((r) => { r[first].jointMoss = -0.1; })).toThrow(/jointMoss/);
+    expect(broken(() => {})).not.toThrow();
+  });
+
+  it('wears each block round and darker toward the joints it shows and stains its face with what runs down the wall, by the row\'s own numbers: S06, S08 and S12 have rough, dark, stained blocks where a film still of 11:11 PM MT, Dec 5 showed smooth pale faces between the joints', () => {
+    for (const name of rows) {
+      const row = file[name] as CourseRow;
+      // The worn edge starts at the joint and leaves the block a face: at most a quarter of the course from each bed.
+      expect(row.wearM, name).toBeGreaterThanOrEqual(row.jointM);
+      expect(row.wearM * 4, name).toBeLessThanOrEqual(row.courseM);
+      // It falls away, and no steeper than one in two; it is darker, and never black.
+      expect(row.wearDeepM, name).toBeGreaterThan(0);
+      expect(row.wearDeepM * 2, name).toBeLessThanOrEqual(row.wearM);
+      expect(row.wearDark01, name).toBeGreaterThan(0);
+      expect(row.wearDark01, name).toBeLessThanOrEqual(0.7);
+      // Stains: they darken a face by a third at least and never to black; far longer down the wall than across, and narrower than half a block.
+      expect(row.stain01, name).toBeGreaterThanOrEqual(0.3);
+      expect(row.stain01, name).toBeLessThanOrEqual(0.8);
+      expect(row.stainM[1], name).toBeGreaterThanOrEqual(4 * row.stainM[0]);
+      expect(row.stainM[0] * 2, name).toBeLessThanOrEqual(row.blockM);
+    }
+    const row = look.surfaces.coursesByName['log-run-wall-stone'];
+    const { courseM, blockM, wearM } = row;
+    const toX: [number, number, number] = [1, 0, 0];
+    const toZ: [number, number, number] = [0, 0, 1];
+    const mid = 0.5 * blockM;
+    // Whole at a bed's middle, half way at half the wear, gone at the wear's reach and on the face.
+    expect(courseWearAt([1.55, 3 * courseM, mid], toX, row, 0)).toBe(1);
+    expect(courseWearAt([1.55, 3 * courseM + 0.5 * wearM, mid], toX, row, 0)).toBeCloseTo(0.5, 12);
+    expect(courseWearAt([1.55, 3 * courseM + wearM, mid], toX, row, 0)).toBe(0);
+    expect(courseWearAt([1.55, 3.5 * courseM, mid], toX, row, 0)).toBe(0);
+    // Wider than the joint's own dark: where the joint has gone, the wear still stands.
+    expect(courseJointAt([1.55, 3 * courseM + row.jointM, mid], toX, row, 0)).toBe(0);
+    expect(courseWearAt([1.55, 3 * courseM + row.jointM, mid], toX, row, 0)).toBeGreaterThan(0.5);
+    // At the upright joints a face shows, slid with the course, and at none it does not show.
+    expect(courseWearAt([1.55, 3.5 * courseM, 4 * blockM], toX, row, 0)).toBe(1);
+    expect(courseWearAt([4 * blockM, 3.5 * courseM, mid], toZ, row, 0)).toBe(1);
+    expect(courseWearAt([4 * blockM, 3.5 * courseM, mid], toX, row, 0)).toBe(0);
+    expect(courseWearAt([1.55, 3.5 * courseM, 4 * blockM], toX, row, 0.5)).toBe(0);
+    expect(courseWearAt([1.55, 3.5 * courseM, 3.5 * blockM], toX, row, 0.5)).toBe(1);
+    // A face that looks up or down has no worn edge.
+    for (const up of [[0, 1, 0], [0, -1, 0]] as [number, number, number][]) expect(courseWearAt([1.55, 3 * courseM, mid], up, row, 0)).toBe(0);
+    // The shader: the row's numbers, and nothing on a surface with no row.
+    for (const name of names) {
+      const u = compile(surfaceMaterial(name, look, facts, 'attribute')).uniforms;
+      const wear = u.uSfWear.value as THREE.Vector4;
+      const stain = u.uSfStain.value as THREE.Vector2;
+      const own = coursesOf(look, name);
+      if (own) expect([wear.x, wear.y, wear.z, wear.w, stain.x, stain.y], name).toEqual([own.wearM, own.wearDeepM, own.wearDark01, own.stain01, ...own.stainM]);
+      else expect([wear.y, wear.z, wear.w], name).toEqual([0, 0, 0]);
+    }
+    const source = readFileSync(resolve(root, 'src/world/surfaces.ts'), 'utf8');
+    const once = (line: string) => expect(source.split(line), line).toHaveLength(2);
+    once('  float sfWorn = 0.0;\n  float sfStained = 0.0;\n  if (uSfCourse.x > 0.0) {\n');
+    once('    float sfToJoint = min(sfBed, min(mix(uSfCourse.y, sfUp.x, sfTurned.x), mix(uSfCourse.y, sfUp.y, sfTurned.y)));\n');
+    once('    sfWorn = (1.0 - smoothstep(0.0, uSfWear.x, sfToJoint)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfWear.x));\n');
+    once('    sfStained = uSfWear.w * smoothstep(0.42, 0.58, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));\n');
+    once('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n');
+    once('  sfHm -= uSfWear.y * sfWorn * sfWorn;\n');
+    // Under the lichen and the moss, which lie over a stain; and the edge's fall is laid before the normal is bent.
+    expect(source.indexOf('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n')).toBeLessThan(source.indexOf('  float sfLichen = '));
+    expect(source.indexOf('  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);\n')).toBeGreaterThan(source.indexOf('  sfAlbedo = mix(sfAlbedo, uSfDark * 0.5, sfSeam);\n'));
+    expect(source.indexOf('  sfHm -= uSfWear.y * sfWorn * sfWorn;\n')).toBeLessThan(source.indexOf('  normal = sfBump('));
+    // The look file's reader refuses a wear narrower than the joint or wider than half the course, an edge that rises or is deeper than wide, a share out of 0 to 1 and a stain of no size.
+    const broken = (change: (r: CourseRow) => void) => {
+      const o = read(config.look.file);
+      change(o.surfaces.coursesByName['log-run-wall-stone']);
+      return () => readLook(o, config.look.lightGroups, areaIds);
+    };
+    expect(broken((r) => { r.wearM = r.jointM / 2; })).toThrow(/wearM/);
+    expect(broken((r) => { r.wearM = r.courseM; })).toThrow(/wearM/);
+    expect(broken((r) => { r.wearDeepM = -0.01; })).toThrow(/wearDeepM/);
+    expect(broken((r) => { r.wearDeepM = 2 * r.wearM; })).toThrow(/wearDeepM/);
+    expect(broken((r) => { r.wearDark01 = 1.2; })).toThrow(/wearDark01/);
+    expect(broken((r) => { r.stain01 = -0.1; })).toThrow(/stain01/);
+    expect(broken((r) => { r.stainM = [0, 1]; })).toThrow(/stainM/);
+    expect(broken(() => {})).not.toThrow();
+  });
+});
+
+describe('the daylight a room throws back, by the room', () => {
+  // The lead's note n3010 of Dec 5, 2026, point 4: a key for one room's soft light (the log run's walls), a key of
+  // its own whose default leaves every other place unmoved.
+  type Area = { id: string | number; unit?: string; fog_end_m?: number; bounds: { min: number[]; max: number[] } };
+  const layout = read(config.world.layout.path) as { areas: Area[] };
+  const file = read(config.look.file).inside.bounceTimesByArea as Record<string, { times: number; timesNote: string; easeM: number; easeMNote: string } | string>;
+  const rows = Object.keys(file).filter((k) => k !== 'note');
+  const rooms = roomSoftOf(layout, look.inside.bounceTimesByArea);
+  const logRun = layout.areas.find((a) => a.unit === 'logrun')!;
+  const mid = (a: Area): [number, number, number] => [(a.bounds.min[0] + a.bounds.max[0]) / 2, (a.bounds.min[1] + a.bounds.max[1]) / 2, (a.bounds.min[2] + a.bounds.max[2]) / 2];
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('is a table of the look file: every row a room of the inside with the box of its bounds, a number with its note and a short length with its note; the log run has a row, and its walls are lifted', () => {
+    expect(typeof file.note).toBe('string');
+    expect(Object.keys(look.inside.bounceTimesByArea)).toEqual(rows);
+    for (const [i, id] of rows.entries()) {
+      const row = file[id] as { times: number; timesNote: string; easeM: number; easeMNote: string };
+      const area = layout.areas.find((a) => String(a.id) === id)!;
+      expect(area, id).toBeDefined();
+      expect(area.fog_end_m, id).toBeUndefined();
+      expect(row.times).toBeGreaterThanOrEqual(0);
+      expect(row.timesNote).toContain('The build\'s starting number');
+      expect(row.timesNote).toMatch(/LOG \d+:\d\d [AP]M MT/);
+      expect(row.easeMNote).toContain('The build\'s starting number');
+      // The ease is a sill's length: over 0, and shorter than the room's narrowest side, so that the next room is not lit by it.
+      expect(row.easeM).toBeGreaterThan(0);
+      expect(row.easeM).toBeLessThan(Math.min(...area.bounds.max.map((n, k) => n - area.bounds.min[k])) / 4);
+      expect(rooms[i]).toEqual({ id, at: mid(area), half: area.bounds.max.map((n, k) => (n - area.bounds.min[k]) / 2), times: row.times, easeM: row.easeM });
+    }
+    // The log run: beside S06 its walls read 20.7 and 25.9 of 255 against 55.2 and 46.7 with the common share
+    // (MEASURED Dec 5, 2026): its row lifts them, and by no more than the darker wall lacks (55.2 / 20.7, rounded up).
+    const own = look.inside.bounceTimesByArea[String(logRun.id)];
+    expect(own).toBeDefined();
+    expect(own.times).toBeGreaterThan(1.5);
+    expect(own.times).toBeLessThanOrEqual(3);
+    // An id the layout lacks, an area of the outside, a number under 0 and a length that is none fail loudly.
+    const outside = layout.areas.find((a) => typeof a.fog_end_m === 'number')!;
+    expect(() => roomSoftOf(layout, { 'an area the layout lacks': { times: 2, easeM: 0.3 } })).toThrow(/names the area "an area the layout lacks"/);
+    expect(() => roomSoftOf(layout, { [String(outside.id)]: { times: 2, easeM: 0.3 } })).toThrow(/is of the outside/);
+    expect(() => roomSoftOf(layout, { [String(logRun.id)]: { times: -0.1, easeM: 0.3 } })).toThrow(/0 times its daylight or more/);
+    expect(() => roomSoftOf(layout, { [String(logRun.id)]: { times: 2, easeM: 0 } })).toThrow(/a length above 0/);
+    const raw = read(config.look.file);
+    const changed = (row: { times: number; easeM: number }, id = String(logRun.id)) => ({ ...raw, inside: { ...raw.inside, bounceTimesByArea: { note: 'a copy of the test', [id]: { ...row, timesNote: 'a copy of the test', easeMNote: 'a copy of the test' } } } });
+    expect(() => readLook(changed({ times: 2, easeM: 0.3 }, 'an area the layout lacks'), config.look.lightGroups, areaIds)).toThrow(/inside\.bounceTimesByArea.*names the area/);
+    expect(() => readLook(changed({ times: -1, easeM: 0.3 }), config.look.lightGroups, areaIds)).toThrow(/a number under 0/);
+    expect(() => readLook(changed({ times: 2, easeM: 0 }), config.look.lightGroups, areaIds)).toThrow(/an `easeM` of 0 or less/);
+    expect(readLook(changed({ times: 2, easeM: 0.3 }), config.look.lightGroups, areaIds).inside.bounceTimesByArea).toEqual({ [String(logRun.id)]: { times: 2, easeM: 0.3 } });
+    // No row: no place.
+    expect(roomSoftOf(layout, {})).toEqual([]);
+    expect(readLook({ ...raw, inside: { ...raw.inside, bounceTimesByArea: { note: 'a copy of the test' } } }, config.look.lightGroups, areaIds).inside.bounceTimesByArea).toEqual({});
+  });
+
+  it('gives what stands in the room its number, eases back to 1 over the row\'s length beyond the bounds, and leaves every other room at 1', () => {
+    const room = rooms.find((r) => r.id === String(logRun.id))!;
+    const out = (m: number): [number, number, number] => [room.at[0], room.at[1], room.at[2] + room.half[2] + m];
+    expect(roomSoftAt([room], room.at)).toBe(room.times);
+    expect(roomSoftAt([room], [room.at[0] - room.half[0], room.at[1] + room.half[1], room.at[2] - room.half[2]])).toBe(room.times);
+    expect(roomSoftAt([room], out(0))).toBe(room.times);
+    expect(roomSoftAt([room], out(room.easeM / 2))).toBeCloseTo((1 + room.times) / 2, 9);
+    expect(roomSoftAt([room], out(room.easeM))).toBe(1);
+    expect(roomSoftAt([room], out(room.easeM * 7))).toBe(1);
+    let before = room.times;
+    for (let m = 0.01; m <= room.easeM; m += 0.01) {
+      const now = roomSoftAt([room], out(m));
+      expect(Math.sign(now - before)).not.toBe(Math.sign(room.times - 1));
+      before = now;
+    }
+    // Every other area of the world: its middle, and each corner of its bounds drawn in by twice the longest ease,
+    // stand at 1 where they lie outside every row's own box and ease.
+    const reach = Math.max(...rooms.map((r) => r.easeM));
+    let others = 0;
+    for (const area of layout.areas) {
+      if (rows.includes(String(area.id))) continue;
+      const m = mid(area);
+      const points: [number, number, number][] = [m];
+      for (const sx of [0, 1]) for (const sy of [0, 1]) for (const sz of [0, 1]) {
+        const corner = [sx, sy, sz].map((side, k) => (side ? area.bounds.max[k] : area.bounds.min[k]));
+        points.push(corner.map((n, k) => n + Math.sign(m[k] - n) * 2 * reach) as [number, number, number]);
+      }
+      for (const p of points) {
+        const inARow = rooms.some((r) => [0, 1, 2].every((k) => Math.abs(p[k] - r.at[k]) <= r.half[k] + r.easeM));
+        if (inARow) continue;
+        expect(roomSoftAt(rooms, p), `area ${area.id}`).toBe(1);
+        others += 1;
+      }
+    }
+    expect(others).toBeGreaterThan(layout.areas.length);
+    // The middle of every other area stands outside every row's box: no row reaches into the heart of another room.
+    for (const area of layout.areas) if (!rows.includes(String(area.id))) expect(roomSoftAt(rooms, mid(area)), `area ${area.id}`).toBe(1);
+    expect(roomSoftAt([], room.at)).toBe(1);
+    expect(roomSoftAt([room, room], room.at)).toBeCloseTo(room.times * room.times, 9);
+  });
+
+  it('lays the number onto the soft light a surface takes, and onto no light that falls straight on it and nothing the surroundings mirror; a look with no row draws as before, letter for letter', () => {
+    const plain = surfaceMaterial(names[0], look, facts, 'attribute');
+    const placed = surfaceMaterial(names[0], look, { ...facts, rooms }, 'attribute');
+    const [a, b] = [compile(plain), compile(placed)];
+    expect(a.fragmentShader).not.toContain('LOOK_ROOMS');
+    expect(a.fragmentShader).not.toContain('sfRoom');
+    expect(Object.keys(a.uniforms).filter((k) => k.startsWith('uSfRoom'))).toEqual([]);
+    expect(plain.customProgramCacheKey()).not.toContain('rooms');
+    expect(placed.customProgramCacheKey()).toBe(`${plain.customProgramCacheKey()}-rooms${rooms.length}`);
+    expect(plain.customProgramCacheKey()).not.toBe(placed.customProgramCacheKey());
+    expect(surfaceMaterial(names[0], look, { ...facts, rooms: [] }, 'attribute').customProgramCacheKey()).toBe(plain.customProgramCacheKey());
+    expect(compile(surfaceMaterial(names[0], look, { ...facts, rooms: [] }, 'attribute')).fragmentShader).toBe(a.fragmentShader);
+    const f = b.fragmentShader;
+    expect(f).toContain(`#define LOOK_ROOMS ${rooms.length}\n`);
+    expect(f.split(roomLines).length).toBe(2);
+    expect(roomLines.match(/sfRoom \*= mix\(uSfRoomTimes\[i\]\.x, 1\.0, smoothstep\(0\.0, uSfRoomTimes\[i\]\.y, sfOff\)\);/g)).toHaveLength(1);
+    expect(roomLines.match(/float sfOff = length\(max\(abs\(vLookWorld - uSfRoomAt\[i\]\) - uSfRoomHalf\[i\], 0\.0\)\);/g)).toHaveLength(1);
+    expect(roomLines.split('    irradiance *= sfRoom;').length).toBe(2);
+    // Nothing else is multiplied by it: not what the surroundings mirror, not the light from all round of a sheet, no light that falls straight.
+    expect(roomLines.match(/\*= sfRoom/g)).toHaveLength(1);
+    expect(f).not.toMatch(/(directLight|reflectedLight|iblIrradiance|[^r]radiance)[^;\n]*sfRoom/);
+    expect(f.indexOf('#include <lights_fragment_maps>')).toBeLessThan(f.indexOf('float sfRoom = 1.0;'));
+    expect(f.indexOf('irradiance *= sfRoom;')).toBeLessThan(f.indexOf('#include <lights_fragment_end>'));
+    // With the lines out, the text is the plain one's.
+    expect(f.replace(roomLines, '').replace(/#define LOOK_ROOMS \d+\nuniform vec3 uSfRoomAt\[LOOK_ROOMS\];\nuniform vec3 uSfRoomHalf\[LOOK_ROOMS\];\nuniform vec2 uSfRoomTimes\[LOOK_ROOMS\];\n/, '')).toBe(a.fragmentShader);
+    // The numbers the lines read are the rows' own.
+    expect((b.uniforms.uSfRoomTimes.value as THREE.Vector2[]).map((v) => [v.x, v.y])).toEqual(rooms.map((r) => [r.times, r.easeM]));
+    expect((b.uniforms.uSfRoomAt.value as THREE.Vector3[]).map((v) => v.toArray())).toEqual(rooms.map((r) => r.at));
+    expect((b.uniforms.uSfRoomHalf.value as THREE.Vector3[]).map((v) => v.toArray())).toEqual(rooms.map((r) => r.half));
+  });
+});
+
+describe('what a wet surface mirrors of the sun', () => {
+  // The lead's note n3010 of Dec 5, 2026, point 4: a key for a wet surface's mirrored sun, a key of its own whose
+  // default leaves every other place unmoved.
+  const raw = read(config.look.file);
+  const withShare = (share: unknown) => readLook({ ...raw, surfaces: { ...raw.surfaces, wetSunMirror01: share } }, config.look.lightGroups, areaIds);
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+  const chunk = THREE.ShaderChunk.lights_fragment_begin;
+
+  it('is a share of the look file, 0 to 1, with its note', () => {
+    expect(look.surfaces.wetSunMirror01).toBe(raw.surfaces.wetSunMirror01);
+    expect(look.surfaces.wetSunMirror01).toBeGreaterThanOrEqual(0);
+    expect(look.surfaces.wetSunMirror01).toBeLessThanOrEqual(1);
+    expect(raw.surfaces.wetSunMirror01Note).toContain('The build\'s starting number');
+    expect(() => withShare(1.2)).toThrow(/`wetSunMirror01` of the look file is 1\.2: a share is 0 to 1/);
+    expect(() => withShare(-0.1)).toThrow(/a share is 0 to 1/);
+    expect(withShare(0.3).surfaces.wetSunMirror01).toBe(0.3);
+  });
+
+  it('at 1 lays no line: the chunk that adds the lights up is three.js\'s own, untouched, and the program is the one of a look without the key', () => {
+    const whole = surfaceMaterial(names[0], withShare(1), facts, 'attribute');
+    const f = compile(whole).fragmentShader;
+    expect(f).toContain('#include <lights_fragment_begin>');
+    expect(f).not.toContain('sfMirroredBeforeSun');
+    expect(f).not.toContain('uSfWetSun,');
+    expect(whole.customProgramCacheKey()).not.toContain('wetsun');
+    // The wet gloss is the one number it was: declared once at 0, set once where the surface is drawn, and the roughness takes it.
+    expect(f.split('float sfWetGloss = 0.0;').length).toBe(2);
+    expect(f.split('sfWetGloss = sfWet * (1.0 - sfMoss) * uSfWetOwn;').length).toBe(2);
+    expect(f.split('sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss) * uSfWetOwn);\n  sfWetGloss = sfWet * (1.0 - sfMoss) * uSfWetOwn;').length).toBe(2);
+    expect(f.indexOf('float sfWetGloss = 0.0;')).toBeLessThan(f.indexOf('if (uSfOn > 0.5'));
+  });
+
+  it('under 1 takes the sun\'s own mirrored part at the share where the surface is wet and glossy, and moves no other light', () => {
+    const less = surfaceMaterial(names[0], withShare(0.3), facts, 'attribute');
+    const whole = surfaceMaterial(names[0], withShare(1), facts, 'attribute');
+    const [a, b] = [compile(whole), compile(less)];
+    expect(less.customProgramCacheKey()).toBe(`${whole.customProgramCacheKey()}-wetsun`);
+    expect((b.uniforms.uSfWetSun as { value: number }).value).toBe(0.3);
+    const f = b.fragmentShader;
+    expect(f).not.toContain('#include <lights_fragment_begin>');
+    // The laid chunk is three.js's own with two lines more: one before the lights of one direction, one after them.
+    const laid = sunMirrorChunk();
+    expect(f.split(laid).length).toBe(2);
+    expect(f.replace(laid, '#include <lights_fragment_begin>')).toBe(a.fragmentShader);
+    const before = 'vec3 sfMirroredBeforeSun = reflectedLight.directSpecular;\n';
+    const after = 'reflectedLight.directSpecular = sfMirroredBeforeSun + (reflectedLight.directSpecular - sfMirroredBeforeSun) * mix(1.0, uSfWetSun, sfWetGloss);\n';
+    expect(laid.replace(before, '').replace(after, '')).toBe(chunk);
+    expect(laid.indexOf(before) + before.length).toBe(laid.indexOf(SUN_MIRROR_FROM));
+    expect(laid.indexOf(after) + after.length).toBe(laid.indexOf(SUN_MIRROR_TO));
+    // Between the two lines stand the lights of one direction and no others; the lights of a point and of a cone come before.
+    const between = laid.slice(laid.indexOf(SUN_MIRROR_FROM), laid.indexOf(after));
+    expect(between).toContain('getDirectionalLightInfo');
+    expect(between.match(/RE_Direct\(/g)).toHaveLength(1);
+    expect(between).not.toMatch(/getPointLightInfo|getSpotLightInfo|RE_IndirectDiffuse|RE_Direct_RectArea/);
+    const ahead = laid.slice(0, laid.indexOf(before));
+    expect(ahead).toContain('getPointLightInfo');
+    expect(ahead).toContain('getSpotLightInfo');
+    // A chunk without the two lines, or with them the other way round, is a loud failure.
+    expect(() => sunMirrorChunk('no such lines')).toThrow(/cannot be laid/);
+    expect(() => sunMirrorChunk(`${SUN_MIRROR_TO}\n${SUN_MIRROR_FROM}`)).toThrow(/cannot be laid/);
+    expect(() => sunMirrorChunk(`${SUN_MIRROR_FROM}\n${SUN_MIRROR_FROM}\n${SUN_MIRROR_TO}`)).toThrow(/cannot be laid/);
+  });
+
+  it('is whole on a dry surface and the share on one wet and glossy all through, and 1 leaves every surface whole', () => {
+    expect(wetSunMirror(0, 0.3)).toBe(1);
+    expect(wetSunMirror(1, 0.3)).toBeCloseTo(0.3, 12);
+    expect(wetSunMirror(0.5, 0.3)).toBeCloseTo(0.65, 12);
+    expect(wetSunMirror(1, 0)).toBe(0);
+    for (const wet of [0, 0.25, 0.5, 1]) expect(wetSunMirror(wet, 1)).toBe(1);
+    // The shader's line is the same mix: 1 + (share - 1) x wet.
+    for (const [wet, share] of [[0.2, 0.7], [0.9, 0.1]]) expect(wetSunMirror(wet, share)).toBeCloseTo(1 * (1 - wet) + share * wet, 12);
+  });
+});
+
+describe('the sun\'s light come round to a thing from the side, by the place', () => {
+  // The lead's note n3010 of Dec 5, 2026, point 5: a warm side light at the crossing's fallen head, "a row or a
+  // light by place, the rest of the crossing unmoved".
+  type Solid = { name: string; centre: number[]; size: number[]; turn_y_deg?: number };
+  type Area = { id: string | number; unit?: string; solids?: Solid[]; bounds: { min: number[]; max: number[] } };
+  type Row = { surface: string; surfaceNote: string; toLight: [number, number, number]; toLightNote: string; colour: [number, number, number]; colourNote: string; strength: number; strengthNote: string; shade01: number; shade01Note: string; easeM: number; easeMNote: string };
+  const layout = read(config.world.layout.path) as { areas: Area[]; sun: Record<string, { direction_to_sun: number[] }> };
+  const raw = read(config.look.file);
+  const file = raw.surround.sideLightByPlace as Record<string, Row | string>;
+  const rows = Object.keys(file).filter((k) => k !== 'note');
+  const places = sidePlacesOf(layout, look.surround.sideLightByPlace);
+  const crossing = layout.areas.find((a) => a.unit === 'crossing')!;
+  const boxed = (a: Area) => (a.solids ?? []).filter((s) => Array.isArray(s.centre) && Array.isArray(s.size));
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+  const withTable = (table: Record<string, unknown>) => readLook({ ...raw, surround: { ...raw.surround, sideLightByPlace: { note: 'a copy of the test', ...table } } }, config.look.lightGroups, areaIds);
+  const good = { surface: names[0], surfaceNote: 'a copy of the test', toLight: [1, 1, 0], toLightNote: 'a copy of the test', colour: [1, 0.6, 0.3], colourNote: 'a copy of the test', strength: 3, strengthNote: 'a copy of the test', shade01: 0.5, shade01Note: 'a copy of the test', easeM: 0.4, easeMNote: 'a copy of the test' };
+
+  it('is a table of the look file: every row a solid of the layout with its box, a way to the light, a colour, a strength, a share of shade and a short ease, each with its note; the crossing\'s fallen head has a row', () => {
+    expect(typeof file.note).toBe('string');
+    expect(Object.keys(look.surround.sideLightByPlace)).toEqual(rows);
+    const boxes = softPlacesOf(layout, Object.fromEntries(rows.map((name) => [name, 1])));
+    for (const [i, name] of rows.entries()) {
+      const row = file[name] as Row;
+      const place = places[i];
+      for (const note of [row.surfaceNote, row.toLightNote, row.colourNote, row.strengthNote, row.shade01Note, row.easeMNote]) {
+        expect(note, name).toContain('The build\'s starting number');
+        expect(note, name).toMatch(/LOG \d+:\d\d [AP]M MT/);
+      }
+      expect(names, name).toContain(row.surface);
+      expect(place.surface).toBe(row.surface);
+      expect(look.surround.sideLightByPlace[name]).toEqual({ surface: row.surface, toLight: row.toLight, colour: row.colour, strength: row.strength, shade01: row.shade01, easeM: row.easeM });
+      expect(place.name).toBe(name);
+      expect(place.at).toEqual(boxes[i].at);
+      expect(place.half).toEqual(boxes[i].half);
+      expect(place.reachM).toBe(row.easeM);
+      expect(place.shade01).toBe(row.shade01);
+      expect(Math.hypot(...place.toLight)).toBeCloseTo(1, 12);
+      const length = Math.hypot(...row.toLight);
+      place.toLight.forEach((n, k) => expect(n).toBeCloseTo(row.toLight[k] / length, 12));
+      place.light.forEach((n, k) => expect(n).toBeCloseTo(row.colour[k] * row.strength, 12));
+      // Short: the light and the shade end before the box's own largest half size beyond it.
+      expect(row.easeM).toBeGreaterThan(0);
+      expect(row.easeM).toBeLessThan(Math.max(...place.half));
+      expect(row.shade01).toBeGreaterThanOrEqual(0);
+      expect(row.shade01).toBeLessThanOrEqual(1);
+    }
+    // The crossing's fallen head: one row of the crossing's own things; its light is warm (red over green over blue), comes
+    // from above, and is not the layout's sun over again: it stands well to the side of it.
+    const inCrossing = rows.filter((name) => boxed(crossing).some((s) => s.name === name));
+    expect(inCrossing).toHaveLength(1);
+    const head = places.find((p) => p.name === inCrossing[0])!;
+    const row = look.surround.sideLightByPlace[head.name];
+    expect(row.colour[0]).toBeGreaterThan(row.colour[1]);
+    expect(row.colour[1]).toBeGreaterThan(row.colour[2]);
+    expect(row.strength).toBeGreaterThan(0);
+    expect(row.strength).toBeLessThanOrEqual(look.lightGroups[config.look.lightGroups[0]].strength);
+    expect(row.shade01).toBeLessThan(1);
+    expect(head.toLight[1]).toBeGreaterThan(0);
+    const toSun = Object.values(layout.sun)[0].direction_to_sun;
+    const sunLength = Math.hypot(...toSun);
+    expect(head.toLight.reduce((sum, n, k) => sum + (n * toSun[k]) / sunLength, 0)).toBeLessThan(Math.cos((45 * Math.PI) / 180));
+    // No row of the soft light's own table holds the same place: the shade there is this row's.
+    for (const name of rows) expect(Object.keys(look.surround.softLightByPlace)).not.toContain(name);
+    // What is wrong fails loudly: a name the layout lacks, a way of no length, a strength or a colour under 0, a share outside 0 to 1, no ease.
+    const at = head.name;
+    const plain = { surface: names[0], toLight: [1, 1, 0] as [number, number, number], colour: [1, 0.6, 0.3] as [number, number, number], strength: 3, shade01: 0.5, easeM: 0.4 };
+    expect(() => sidePlacesOf(layout, { 'a thing the layout lacks': plain })).toThrow(/`surround\.sideLightByPlace` of the look file names "a thing the layout lacks"/);
+    expect(() => sidePlacesOf(layout, { [at]: { ...plain, toLight: [0, 0, 0] } })).toThrow(/a way has a length/);
+    expect(() => sidePlacesOf(layout, { [at]: { ...plain, strength: -1 } })).toThrow(/a strength of 0 or more/);
+    expect(() => sidePlacesOf(layout, { [at]: { ...plain, colour: [1, -0.1, 0] } })).toThrow(/no part of a colour is under 0/);
+    expect(() => sidePlacesOf(layout, { [at]: { ...plain, shade01: 1.1 } })).toThrow(/a share is 0 to 1/);
+    expect(() => sidePlacesOf(layout, { [at]: { ...plain, shade01: -0.1 } })).toThrow(/a share is 0 to 1/);
+    expect(() => sidePlacesOf(layout, { [at]: { ...plain, easeM: 0 } })).toThrow(/a length above 0/);
+    expect(sidePlacesOf(layout, { [at]: plain })[0].light).toEqual([3, 1.7999999999999998, 0.8999999999999999]);
+    // The look file is read whole: a row without one of its numbers is refused, a full one is taken as it stands.
+    expect(withTable({ [at]: good }).surround.sideLightByPlace).toEqual({ [at]: plain });
+    expect(() => withTable({ [at]: { ...good, surface: 'a surface the look file lacks' } })).toThrow(/lays the light at .* on "a surface the look file lacks", and the look file has no surface of that name/);
+    for (const key of ['surface', 'toLight', 'colour', 'strength', 'shade01', 'easeM']) expect(() => withTable({ [at]: { ...good, [key]: undefined } }), key).toThrow();
+    // No row: no place.
+    expect(sidePlacesOf(layout, {})).toEqual([]);
+    expect(withTable({}).surround.sideLightByPlace).toEqual({});
+  });
+
+  it('is whole in the box, eases out to none over the row\'s length beyond it, and reaches nothing else of the crossing and no other place of the world', () => {
+    expect(places.length).toBeGreaterThan(0);
+    for (const place of places) {
+      const out = (m: number): [number, number, number] => [place.at[0] + place.half[0] + m, place.at[1], place.at[2]];
+      expect(sideShareAt(place, place.at)).toBe(1);
+      expect(sideShareAt(place, [place.at[0] - place.half[0], place.at[1] + place.half[1], place.at[2] - place.half[2]])).toBe(1);
+      expect(sideShareAt(place, out(0))).toBe(1);
+      expect(sideShareAt(place, out(place.reachM / 2))).toBeCloseTo(0.5, 9);
+      expect(sideShareAt(place, out(place.reachM))).toBe(0);
+      expect(sideShareAt(place, out(place.reachM * 9))).toBe(0);
+      let before = 1;
+      for (let m = 0.01; m <= place.reachM; m += 0.01) {
+        const now = sideShareAt(place, out(m));
+        expect(now).toBeLessThanOrEqual(before);
+        before = now;
+      }
+      // Off a corner the way is the straight one to the box, not the longest of three.
+      const d = place.reachM / 2;
+      expect(sideShareAt(place, [place.at[0] + place.half[0] + d, place.at[1] + place.half[1] + d, place.at[2] + place.half[2] + d])).toBeLessThan(sideShareAt(place, out(d)));
+    }
+    // The middle of every area of the world, and of every other thing of the layout whose own middle lies beyond the
+    // row's box and ease, takes none of it.
+    let others = 0;
+    for (const area of layout.areas) {
+      const mid = area.bounds.min.map((n, k) => (n + area.bounds.max[k]) / 2) as [number, number, number];
+      for (const place of places) {
+        if ([0, 1, 2].every((k) => Math.abs(mid[k] - place.at[k]) <= place.half[k] + place.reachM)) continue;
+        expect(sideShareAt(place, mid), `area ${area.id}`).toBe(0);
+      }
+      for (const solid of boxed(area)) {
+        if (rows.includes(solid.name)) continue;
+        const c = solid.centre as [number, number, number];
+        for (const place of places) {
+          if ([0, 1, 2].every((k) => Math.abs(c[k] - place.at[k]) <= place.half[k] + place.reachM)) continue;
+          expect(sideShareAt(place, c), solid.name).toBe(0);
+          others += 1;
+        }
+      }
+    }
+    expect(others).toBeGreaterThan(boxed(crossing).length - 1);
+    // In the crossing itself no other thing's middle lies in a row's box or its ease.
+    for (const solid of boxed(crossing)) {
+      if (rows.includes(solid.name)) continue;
+      for (const place of places) expect(sideShareAt(place, solid.centre as [number, number, number]), solid.name).toBe(0);
+    }
+  });
+
+  it('lays one more light of the sun\'s kind and the row\'s shade on a surface in the place; a look with no row draws as before, letter for letter', () => {
+    // The surface the first row names, and the rows that name it.
+    const worn = places[0].surface;
+    const mine = places.filter((p) => p.surface === worn);
+    const plain = surfaceMaterial(worn, look, facts, 'attribute');
+    const sideOn = { value: 1 };
+    const placed = surfaceMaterial(worn, look, { ...facts, side: places, sideOn }, 'attribute');
+    const [a, b] = [compile(plain), compile(placed)];
+    // Every other surface is handed the same places and takes none: its text and its program are the plain ones.
+    let others = 0;
+    for (const name of names) {
+      if (places.some((p) => p.surface === name)) continue;
+      const other = surfaceMaterial(name, look, { ...facts, side: places, sideOn }, 'attribute');
+      const bare = surfaceMaterial(name, look, facts, 'attribute');
+      expect(other.customProgramCacheKey(), name).toBe(bare.customProgramCacheKey());
+      const shader = compile(other);
+      expect(shader.fragmentShader, name).toBe(compile(bare).fragmentShader);
+      expect(Object.keys(shader.uniforms).filter((k) => k.startsWith('uSfSide')), name).toEqual([]);
+      others += 1;
+    }
+    expect(others).toBe(names.length - new Set(places.map((p) => p.surface)).size);
+    expect(others).toBeGreaterThan(0);
+    expect(a.fragmentShader).not.toContain('LOOK_SIDE_PLACES');
+    expect(a.fragmentShader).not.toContain('sfSide');
+    expect(Object.keys(a.uniforms).filter((k) => k.startsWith('uSfSide'))).toEqual([]);
+    expect(plain.customProgramCacheKey()).not.toContain('side');
+    expect(placed.customProgramCacheKey()).toBe(`${plain.customProgramCacheKey()}-side${mine.length}`);
+    const none = surfaceMaterial(worn, look, { ...facts, side: [], sideOn }, 'attribute');
+    expect(none.customProgramCacheKey()).toBe(plain.customProgramCacheKey());
+    expect(compile(none).fragmentShader).toBe(a.fragmentShader);
+    expect(Object.keys(compile(none).uniforms).filter((k) => k.startsWith('uSfSide'))).toEqual([]);
+    const f = b.fragmentShader;
+    expect(f).toContain(`#define LOOK_SIDE_PLACES ${mine.length}\n`);
+    expect(f.split(sideLines).length).toBe(2);
+    // With the lines out, the text is the plain one's.
+    const pars = /#define LOOK_SIDE_PLACES \d+\nuniform vec3 uSfSideAt\[LOOK_SIDE_PLACES\];\nuniform vec4 uSfSideHalf\[LOOK_SIDE_PLACES\];\nuniform vec3 uSfSideTo\[LOOK_SIDE_PLACES\];\nuniform vec3 uSfSideLight\[LOOK_SIDE_PLACES\];\nuniform float uSfSideShade\[LOOK_SIDE_PLACES\];\nuniform float uSfSideOn;\n/;
+    expect(f.replace(sideLines, '').replace(pars, '')).toBe(a.fragmentShader);
+    // The place: the way to the box, eased over the row's length.
+    expect(sideLines.split('float sfOff = length(max(abs(vLookWorld - uSfSideAt[i]) - uSfSideHalf[i].xyz, 0.0));').length).toBe(2);
+    expect(sideLines.split('float sfHere = 1.0 - smoothstep(0.0, uSfSideHalf[i].w, sfOff);').length).toBe(2);
+    // The light: handed to the surface once, as three.js hands it a light that falls straight, from the row's way turned
+    // into the eye's frame, in the row's light times the place's share times the sun's group; no light where that is 0.
+    expect(sideLines.match(/RE_Direct\(/g)).toHaveLength(1);
+    expect(sideLines).toContain('RE_Direct( sfSide, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );');
+    expect(sideLines).toContain('sfSide.direction = normalize((viewMatrix * vec4(uSfSideTo[i], 0.0)).xyz);');
+    expect(sideLines).toContain('sfSide.color = uSfSideLight[i] * sfIn;');
+    expect(sideLines).toContain('float sfIn = sfHere * uSfSideOn;');
+    expect(sideLines.indexOf('if (sfIn > 0.0) {')).toBeLessThan(sideLines.indexOf('RE_Direct('));
+    expect(sideLines.indexOf('if (sfIn > 0.0) {')).toBeGreaterThan(sideLines.indexOf('float sfIn = sfHere * uSfSideOn;'));
+    // The shade: the soft light from all round, mirrored and not, to the row's share in the place and whole beyond it;
+    // it does not wait for the sun's group.
+    expect(sideLines.split('float sfShade = mix(1.0, uSfSideShade[i], sfHere);').length).toBe(2);
+    expect(sideLines.match(/\*= sfShade;/g)).toHaveLength(3);
+    for (const line of ['irradiance *= sfShade;', 'iblIrradiance *= sfShade;', 'radiance *= sfShade;']) expect(sideLines).toContain(`      ${line}`);
+    expect(sideLines.indexOf('radiance *= sfShade;')).toBeLessThan(sideLines.indexOf('float sfIn'));
+    expect(sideLines).not.toMatch(/sfShade[^;\n]*uSfSideOn/);
+    // It stands where the lights that fall straight are added up and before three.js hands the soft light on.
+    expect(f.indexOf('#include <lights_fragment_maps>')).toBeLessThan(f.indexOf('IncidentLight sfSide;'));
+    expect(f.indexOf('IncidentLight sfSide;')).toBeLessThan(f.indexOf('#include <lights_fragment_end>'));
+    // The numbers the lines read are the rows' own, and the sun's group reaches it through the one number handed in.
+    expect((b.uniforms.uSfSideAt.value as THREE.Vector3[]).map((v) => v.toArray())).toEqual(mine.map((p) => p.at));
+    expect((b.uniforms.uSfSideHalf.value as THREE.Vector4[]).map((v) => v.toArray())).toEqual(mine.map((p) => [...p.half, p.reachM]));
+    expect((b.uniforms.uSfSideTo.value as THREE.Vector3[]).map((v) => v.toArray())).toEqual(mine.map((p) => p.toLight));
+    expect((b.uniforms.uSfSideLight.value as THREE.Vector3[]).map((v) => v.toArray())).toEqual(mine.map((p) => p.light));
+    expect(b.uniforms.uSfSideShade.value).toEqual(mine.map((p) => p.shade01));
+    expect(b.uniforms.uSfSideOn).toBe(sideOn);
+    expect((compile(surfaceMaterial(worn, look, { ...facts, side: places }, 'attribute')).uniforms.uSfSideOn as { value: number }).value).toBe(1);
+  });
+
+  it('is of the sun\'s group: the outside puts it out where another group is drawn alone, and hands every surface the places and that one number', () => {
+    const groups = (OutsideLook.prototype as unknown as { setGroups: (alone: string | null) => void }).setGroups;
+    const me = { facts: { look, groups: { sun: config.look.lightGroups[0], sky: config.look.lightGroups[1], lantern: config.look.lightGroups[3] } }, sideOn: { value: 7 } };
+    const stop = new Error('far enough: the number is set before the first thing of the page is touched');
+    const run = (alone: string | null) => {
+      const self = new Proxy(me, { get: (t, k) => (k in t ? (t as Record<string | symbol, unknown>)[k] : k === 'sun' || k === 'skyLight' ? {} : (() => { throw stop; })()) });
+      try { groups.call(self, alone); } catch (e) { if (e !== stop) throw e; }
+      return me.sideOn.value;
+    };
+    expect(run(null)).toBe(1);
+    expect(run(config.look.lightGroups[0])).toBe(1);
+    expect(run(config.look.lightGroups[1])).toBe(0);
+    expect(run(config.look.lightGroups[3])).toBe(0);
+    // Each of the two places where the outside makes a surface hands it the places and the one number.
+    const text = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    const makes = text.match(/surfaceMaterial\([^\n]*/g) ?? [];
+    expect(makes.length).toBeGreaterThan(0);
+    for (const line of makes) expect(line).toContain('side: this.facts.side, sideOn: this.sideOn');
+  });
+
+  it('reaches the faces of the causeway\'s two far standing heads from before them and above, pale as the haze and under the crossing\'s gold, so that they read where the sun behind them leaves them in their own shade (the lead\'s note n3045: the worst fault beside S04; the hero builder\'s measure of 6:23 PM MT, Dec 5)', () => {
+    const causeway = layout.areas.find((a) => a.unit === 'causeway')!;
+    const inCauseway = rows.filter((name) => boxed(causeway).some((s) => s.name === name));
+    // Both far heads and nothing else of the causeway: the near heads stand as S04 has them.
+    expect(inCauseway).toHaveLength(2);
+    const solids = inCauseway.map((name) => boxed(causeway).find((s) => s.name === name)!);
+    const nearest = Math.max(...boxed(causeway).filter((s) => /head/i.test(s.name) && s.size[1] > 2).map((s) => s.centre[2]));
+    for (const s of solids) expect(s.centre[2], s.name).toBeLessThan(nearest - 5);
+    expect(solids[0].centre[0] * solids[1].centre[0]).toBeLessThan(0);
+    const sun = layout.sun.on_arrival.direction_to_sun;
+    const gold = places.find((pl) => boxed(crossing).some((s) => s.name === pl.name))!;
+    for (const s of solids) {
+      const row = look.surround.sideLightByPlace[s.name];
+      const place = places.find((pl) => pl.name === s.name)!;
+      expect(row.surface, s.name).toBe((file[inCauseway[0]] as Row).surface);
+      // From before the face (toward the walker, against the sun's side of the sky) and from above; a little from
+      // the causeway's middle, so each head is lit on its inner cheek.
+      expect(place.toLight[2], s.name).toBeGreaterThan(0.5);
+      expect(place.toLight[1], s.name).toBeGreaterThan(0.2);
+      expect(place.toLight[0] * s.centre[0], s.name).toBeLessThan(0);
+      expect(place.toLight[0] * sun[0] + place.toLight[1] * sun[1] + place.toLight[2] * sun[2], s.name).toBeLessThan(0);
+      // The haze's pale light: nearly grey, a little warm, never the gold of the crossing's row; soft enough that
+      // nothing burns: under half the gold's strength; the soft light from all round stays whole.
+      expect(row.colour[0], s.name).toBeGreaterThanOrEqual(row.colour[1]);
+      expect(row.colour[1], s.name).toBeGreaterThanOrEqual(row.colour[2]);
+      expect(row.colour[2] / row.colour[0], s.name).toBeGreaterThan(0.7);
+      expect(row.strength, s.name).toBeGreaterThan(1.5);
+      expect(Math.max(...place.light), s.name).toBeLessThan(Math.max(...gold.light) / 2);
+      expect(row.shade01, s.name).toBe(1);
+      expect(row.easeM, s.name).toBeLessThanOrEqual(0.5);
+    }
+    // The two rows are one light mirrored over the causeway's middle.
+    const [a, b] = solids.map((s) => look.surround.sideLightByPlace[s.name]);
+    expect(a.toLight[0]).toBeCloseTo(-b.toLight[0], 12);
+    expect([a.toLight[1], a.toLight[2], a.strength, ...a.colour]).toEqual([b.toLight[1], b.toLight[2], b.strength, ...b.colour]);
+  });
+
+  it('rakes the log run\'s two walls with the daylight of the hole in its roof, and gives their stone a row of its own that the maker\'s moss leads: darker than the hall\'s stone, mossed where the walls\' own mask says so, with little wet gloss and no made seam (n3043: the log run beside S06; the near builder\'s measure of 10:01 PM MT, Dec 5: the walls read pale grey and dry)', () => {
+    const run = layout.areas.find((a) => a.unit === 'logrun')! as Area & { fires: { name: string; p: number[] }[]; openings: { centre: number[]; leads_to: string }[] };
+    const stone = 'log-run-wall-stone';
+    const worn = rows.filter((name) => (file[name] as Row).surface === stone);
+    // The two walls of the run and nothing else wear the row's light; each name's first solid of the layout is the run's own.
+    expect(worn).toHaveLength(2);
+    const solids = worn.map((name) => boxed(run).find((s) => s.name === name)!);
+    for (const s of solids) {
+      expect(s, 'a wall of the log run').toBeDefined();
+      expect(places.find((pl) => pl.name === s.name)!.at).toEqual(s.centre);
+    }
+    expect(solids[0].centre[0] * solids[1].centre[0]).toBeLessThan(0);
+    const hole = run.fires.find((f) => /hole in the roof/i.test(f.name))!;
+    const door = run.openings.find((o) => Number(o.leads_to) < Number(run.id))!;
+    for (const s of solids) {
+      const row = look.surround.sideLightByPlace[s.name];
+      const place = places.find((pl) => pl.name === s.name)!;
+      // From the hole: along the run from the door the walker comes by, from above, and a little out of the wall;
+      // more along the wall than out of it, so that the light rakes the face and the carving reads.
+      expect(place.toLight[2] * (hole.p[2] - door.centre[2]), s.name).toBeGreaterThan(0);
+      expect(place.toLight[1], s.name).toBeGreaterThan(0.2);
+      expect(place.toLight[0] * s.centre[0], s.name).toBeLessThan(0);
+      expect(Math.abs(place.toLight[0]), s.name).toBeLessThan(Math.abs(place.toLight[2]));
+      // The shaft's warm daylight, and soft: at 2.5 with the stone's whole wet gloss the walls read as beaten tin (10:44 PM MT, Dec 5).
+      expect(row.colour[0], s.name).toBeGreaterThanOrEqual(row.colour[1]);
+      expect(row.colour[1], s.name).toBeGreaterThan(row.colour[2]);
+      expect(row.strength, s.name).toBeGreaterThanOrEqual(0.5);
+      expect(row.strength, s.name).toBeLessThan(2);
+      expect(row.shade01, s.name).toBe(1);
+      expect(row.easeM, s.name).toBeLessThanOrEqual(0.5);
+    }
+    const [a, b] = solids.map((s) => look.surround.sideLightByPlace[s.name]);
+    expect(a.toLight[0]).toBeCloseTo(-b.toLight[0], 12);
+    expect([a.toLight[1], a.toLight[2], a.strength, ...a.colour]).toEqual([b.toLight[1], b.toLight[2], b.strength, ...b.colour]);
+    // The stone: a row of its own beside the hall's, darker in every part.
+    const wall = look.surfaces.byName[stone];
+    const hall = look.surfaces.byName['wet-wall-block-stone'];
+    expect(wall).not.toBe(hall);
+    for (let i = 0; i < 3; i += 1) expect(wall.colour[i]).toBeLessThan(hall.colour[i]);
+    // The maker's mask leads the moss on an upright face (the field of the shader's moss line at the mean of its
+    // noise, 0.5, with nothing from the face's tilt or the water): full where the mask is whole, none where it is empty.
+    const sf = look.surfaces;
+    expect(wall.mossMaskTimes).toBeGreaterThan(1);
+    expect(wall.moss01).toBeGreaterThan(hall.moss01);
+    expect(0.5 + sf.mossMask01 * wall.mossMaskTimes + wall.moss01 - 1).toBeGreaterThanOrEqual(sf.mossEdge + sf.mossSoft);
+    expect(0.5 + wall.moss01 - 1).toBeLessThan(sf.mossEdge);
+    // Wet by the maker's mask, but no mirror: under half the wet's gloss; a fine grain with a small relief.
+    expect(wall.wetGloss01).toBeLessThan(0.5);
+    for (const g of wall.grainM) expect(g).toBeLessThanOrEqual(0.2);
+    expect(wall.reliefM).toBeGreaterThan(0);
+    expect(wall.reliefM).toBeLessThanOrEqual(0.02);
+    // No made seam: the walls are carved, the normal turns over the carving, and the seam's line swirled into a moire (10:40 PM MT, Dec 5).
+    expect(wall.seamM).toBe(0);
+    expect(wall.glow).toBe(0);
+    expect(wall.metal01).toBe(0);
+  });
+
+  it('falls on the gate\'s front from the right and before it: the door, the lintel, the wall above it and the right side take it, the left side has no row and stays in shade, as S05 has it (the lead\'s note n3030 of Dec 5, point 4a)', () => {
+    const areaOf = (name: string) => layout.areas.find((a) => (a.solids ?? []).some((solid) => solid.name === name))!;
+    const door = rows.find((name) => (file[name] as Row).surface === 'round-door-stone')!;
+    expect(door).toBeDefined();
+    const gate = areaOf(door);
+    const front = rows.filter((name) => areaOf(name) === gate);
+    const stone = front.filter((name) => (file[name] as Row).surface === 'gate-front-stone');
+    // The door has one row; the stone of the front has the lintel, the wall over it and a right side, and no left one.
+    expect(front.filter((name) => (file[name] as Row).surface === 'round-door-stone')).toEqual([door]);
+    expect(stone.length).toBeGreaterThan(0);
+    expect(front.length).toBe(stone.length + 1);
+    // Two of them name the lintel: the lintel itself and the wall above it.
+    expect(stone.filter((name) => /lintel/i.test(name)).length).toBe(2);
+    expect(stone.some((name) => /, right$/.test(name))).toBe(true);
+    expect(front.some((name) => /, left$/.test(name))).toBe(false);
+    for (const name of front) {
+      const row = file[name] as Row;
+      const place = places[rows.indexOf(name)];
+      // From the right (+x), from above, and from before the front (+z, toward the walker's way in): the layout's
+      // sun stands behind the temple (its z is under 0), so this light is the one that reaches the front.
+      expect(row.toLight[0], name).toBeGreaterThan(0);
+      expect(row.toLight[1], name).toBeGreaterThan(0);
+      expect(row.toLight[2], name).toBeGreaterThan(0);
+      expect(layout.sun.on_arrival.direction_to_sun[2]).toBeLessThan(0);
+      // A front face of the box (its normal +z) takes the light; a face that looks away from it takes none.
+      expect(place.toLight[2], name).toBeGreaterThan(0.3);
+      // Warm, as the low sun: red over green over blue. No shade is laid with it: the front is dark enough.
+      expect(row.colour[0], name).toBeGreaterThan(row.colour[1]);
+      expect(row.colour[1], name).toBeGreaterThan(row.colour[2]);
+      expect(row.shade01, name).toBe(1);
+      // Weaker than the fallen head's light: the front is a wall in soft warm light, not a face in a shaft.
+      expect(row.strength, name).toBeGreaterThan(0);
+      expect(row.strength, name).toBeLessThan((file[rows[0]] as Row).strength);
+    }
+    // The courses of the front take a light less red than the door's: S05's right tier is a warm grey (78, 62, 42 of
+    // 255), the door a gold (109, 81, 50): the stone rows' blue share stands over the door row's.
+    const doorRow = file[door] as Row;
+    for (const name of stone) expect((file[name] as Row).colour[2] / (file[name] as Row).colour[0], name).toBeGreaterThan(doorRow.colour[2] / doorRow.colour[0] + 0.1);
+    // The left side of the front lies in shade: at the middle of each left solid of the gate no place of the front
+    // has any share, and none of the front's places reaches the crossing's fallen head or the other way round.
+    const left = (gate.solids ?? []).filter((solid) => /, left$/.test(solid.name) && solid.name !== door);
+    expect(left.length).toBeGreaterThan(0);
+    const boxes = softPlacesOf(layout, Object.fromEntries(left.map((solid) => [solid.name, 1])));
+    for (const box of boxes) for (const name of front) expect(sideShareAt(places[rows.indexOf(name)], box.at), `${name} at ${box.name}`).toBe(0);
+    const head = places[0];
+    for (const name of front) {
+      expect(sideShareAt(head, places[rows.indexOf(name)].at), name).toBe(0);
+      expect(sideShareAt(places[rows.indexOf(name)], head.at), name).toBe(0);
+    }
+  });
+
+  it('falls on the near wall of the way into the heart, which stands dark where S12 has its near pier: one row, pale and soft, on the wall\'s own stone (the lead\'s note n3030 of Dec 5, point 4c)', () => {
+    const areaOf = (name: string) => layout.areas.find((a) => (a.solids ?? []).some((solid) => solid.name === name))!;
+    // The room: the one area of the inside that the look file opens to the sky.
+    const open = Object.keys(look.inside.openSkyByArea);
+    expect(open.length).toBe(1);
+    const heart = layout.areas.find((a) => String(a.id) === open[0])!;
+    const mine = rows.filter((name) => areaOf(name) === heart && (file[name] as Row).surface === 'wet-wall-block-stone');
+    expect(mine.length).toBe(1);
+    const row = file[mine[0]] as Row;
+    const place = places[rows.indexOf(mine[0])];
+    // The wall's own stone, and a wall on the left of the way in (its middle left of the room's middle line).
+    expect(row.surface).toBe('wet-wall-block-stone');
+    const solid = (heart.solids ?? []).find((s) => s.name === mine[0])!;
+    expect(/wall/i.test(solid.name)).toBe(true);
+    expect(solid.centre[0]).toBeLessThan(0);
+    // From the room's middle (+x from a left wall), from above, and from before the faces the eyes see (+z).
+    expect(row.toLight[0]).toBeGreaterThan(0);
+    expect(row.toLight[1]).toBeGreaterThan(0);
+    expect(row.toLight[2]).toBeGreaterThan(0);
+    expect(place.toLight[0]).toBeGreaterThan(0.3);
+    // Pale daylight: warm by a little (red over green over blue), and far less warm than the light on the gate.
+    expect(row.colour[0]).toBeGreaterThanOrEqual(row.colour[1]);
+    expect(row.colour[1]).toBeGreaterThan(row.colour[2]);
+    const gateRow = file[rows.find((name) => (file[name] as Row).surface === 'round-door-stone')!] as Row;
+    expect(row.colour[2] / row.colour[0]).toBeGreaterThan(gateRow.colour[2] / gateRow.colour[0] + 0.2);
+    // Soft: no shade with it, and no stronger than the gate's stone takes.
+    expect(row.shade01).toBe(1);
+    expect(row.strength).toBeGreaterThan(0);
+    expect(row.strength).toBeLessThanOrEqual(4);
+    // It stays on the wall: nothing of it at the tree's trunk, the altar or either pier of the room.
+    const others = (heart.solids ?? []).filter((s) => /trunk|altar|pier/i.test(s.name));
+    expect(others.length).toBeGreaterThan(3);
+    for (const other of softPlacesOf(layout, Object.fromEntries(others.map((s) => [s.name, 1])))) expect(sideShareAt(place, other.at), other.name).toBe(0);
+  });
+
+  it('falls on the tree of the heart, trunk and root flare, which stood as a dark shape before the lit haze once the crown\'s light came down in thin rays: two rows on the tree\'s own bark, warm, from the upper right and from before it, and nothing of them on the walls (beside S12, whose tree reads among the rays)', () => {
+    const open = Object.keys(look.inside.openSkyByArea);
+    expect(open.length).toBe(1);
+    const heart = layout.areas.find((a) => String(a.id) === open[0])!;
+    const trees = (heart.solids ?? []).filter((s) => (s as unknown as { kind?: string }).kind === 'tree');
+    expect(trees.length).toBe(2);
+    const mine = rows.filter((name) => (file[name] as Row).surface === 'bark-of-the-heart-tree');
+    expect(mine.slice().sort()).toEqual(trees.map((s) => s.name).sort());
+    const wall = file[rows.find((name) => (heart.solids ?? []).some((s) => s.name === name) && (file[name] as Row).surface === 'wet-wall-block-stone')!] as Row;
+    const first = file[mine[0]] as Row;
+    for (const name of mine) {
+      const row = file[name] as Row;
+      const place = places[rows.indexOf(name)];
+      // One light for the whole tree: both rows hold the same numbers.
+      expect([row.toLight, row.colour, row.strength, row.shade01, row.easeM]).toEqual([first.toLight, first.colour, first.strength, first.shade01, first.easeM]);
+      // From the right (+x), from above, and from before the faces the eyes see (+z): the side S12's sun comes from.
+      expect(row.toLight[0]).toBeGreaterThan(0.3);
+      expect(row.toLight[1]).toBeGreaterThan(0.3);
+      expect(row.toLight[2]).toBeGreaterThan(0.3);
+      expect(place.toLight[1]).toBeGreaterThan(0.4);
+      // The gold of the late sun: red over green over blue, warmer than the pale daylight on the near wall.
+      expect(row.colour[0]).toBeGreaterThan(row.colour[1]);
+      expect(row.colour[1]).toBeGreaterThan(row.colour[2]);
+      expect(row.colour[2] / row.colour[0]).toBeLessThan(wall.colour[2] / wall.colour[0]);
+      // Soft, with no shade of its own, and no stronger than the near wall's light.
+      expect(row.shade01).toBe(1);
+      expect(row.strength).toBeGreaterThanOrEqual(2);
+      expect(row.strength).toBeLessThanOrEqual(wall.strength);
+      expect(row.easeM).toBeLessThanOrEqual(0.5);
+      // Whole at the solid's own middle; nothing of it at the room's walls, floor corners or the way in.
+      const solid = trees.find((s) => s.name === name)!;
+      expect(sideShareAt(place, solid.centre as [number, number, number])).toBe(1);
+      const b = heart.bounds as { min: number[]; max: number[] };
+      for (const at of [[b.min[0], 0, b.min[2]], [b.max[0], 0, b.min[2]], [b.min[0], 0, b.max[2]], [b.max[0], 0, b.max[2]], [b.max[0], 2, (b.min[2] + b.max[2]) / 2], [b.min[0], 2, (b.min[2] + b.max[2]) / 2]]) expect(sideShareAt(place, at as [number, number, number]), `${name} at ${at.join(', ')}`).toBe(0);
+    }
   });
 });
