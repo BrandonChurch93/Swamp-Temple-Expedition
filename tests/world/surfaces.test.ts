@@ -1959,7 +1959,15 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
     // The door has one row; the stone of the front has the lintel, the wall over it and a right side, and no left one.
     expect(front.filter((name) => (file[name] as Row).surface === 'round-door-stone')).toEqual([door]);
     expect(stone.length).toBeGreaterThan(0);
-    expect(front.length).toBe(stone.length + 1);
+    // The roots that the giant tree on the roof sends down over the front wear the gate's own bark
+    // (`surfaces.wearByUnit`), and the same warm light comes round them: the lead's note n3047 of Dec 6, 2026, line 4
+    // ("Gate: no warm light from the right ...; the roots read pale"). Until then this case held the front's rows to
+    // the door and the stone alone. The bark's rows stand at the tree, never at a left solid.
+    const bark = front.filter((name) => (file[name] as Row).surface === 'gate-root-bark');
+    expect(bark.length).toBeGreaterThan(0);
+    expect(Object.values(look.surfaces.wearByUnit[gate.unit!])).toContain('gate-root-bark');
+    for (const name of bark) expect(name).toMatch(/tree/i);
+    expect(front.length).toBe(stone.length + bark.length + 1);
     // Two of them name the lintel: the lintel itself and the wall above it.
     expect(stone.filter((name) => /lintel/i.test(name)).length).toBe(2);
     expect(stone.some((name) => /, right$/.test(name))).toBe(true);
@@ -1992,7 +2000,15 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
     const left = (gate.solids ?? []).filter((solid) => /, left$/.test(solid.name) && solid.name !== door);
     expect(left.length).toBeGreaterThan(0);
     const boxes = softPlacesOf(layout, Object.fromEntries(left.map((solid) => [solid.name, 1])));
-    for (const box of boxes) for (const name of front) expect(sideShareAt(places[rows.indexOf(name)], box.at), `${name} at ${box.name}`).toBe(0);
+    for (const box of boxes) for (const name of front.filter((name) => !bark.includes(name))) expect(sideShareAt(places[rows.indexOf(name)], box.at), `${name} at ${box.name}`).toBe(0);
+    // The bark's light falls on the bark alone, wherever its ease reaches: the left stone under the roots stays in
+    // shade. It is no stronger than the strongest light on the stone beside it: S05's lit roots are a warm tan
+    // (65, 53, 26 of 255 on the thick root), not a pale one.
+    const strongest = Math.max(...stone.map((name) => (file[name] as Row).strength));
+    for (const name of bark) {
+      expect(places[rows.indexOf(name)].surface, name).toBe('gate-root-bark');
+      expect((file[name] as Row).strength, name).toBeLessThanOrEqual(strongest);
+    }
     const head = places[0];
     for (const name of front) {
       expect(sideShareAt(head, places[rows.indexOf(name)].at), name).toBe(0);
