@@ -2610,6 +2610,7 @@ none
 - Dec 7, 2026, 1:18 AM MT: compaction, the four-hundred-and-thirty-eighth; picture check pass, 26 of 26 (1:18 AM). Read 1:15 AM. Cut before or after 1:10's steps (edits, record 437): UNKNOWN; if before, a fault. No new notice.
 - Dec 7, 2026, 1:23 AM MT: compaction, the four-hundred-and-thirty-ninth; picture check pass, 26 of 26 (1:23 AM). Read 1:20 AM. Cut before or after 1:18's steps (notes edit, tick, record 438): UNKNOWN; if before, a fault. No new notice.
 - Dec 7, 2026, 1:30 AM MT: compaction, the four-hundred-and-fortieth; picture check pass, 26 of 26 (1:30 AM). Read 1:27 AM. Cut before or after 1:23's steps: UNKNOWN; if before, a fault. No new notice.
+- Dec 7, 2026, 1:39 AM MT: compaction, the four-hundred-and-forty-first; picture check pass, 26 of 26 (1:39 AM). Read 1:33 AM, first; 440's record, running at the cut, ended 1:32 AM. No new notice, no blocked-turn notice.
 
 ## From planning (Dec 1, 2026)
 
