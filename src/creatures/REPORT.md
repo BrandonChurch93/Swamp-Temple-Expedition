@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:35 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:42 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:42 AM MT, Dec 7: the first still of the bend seen beside S08; a second scratch trial for the inner pair (the four have not run on this commit)
+
+- Scratch alone, nothing of it committed or pushed. The still of the first trial (tick 520 of the hall's test fight, film tier, a scratch camera set back, and from his eyes) lies beside S08, unmarked, on my machine. SEEN by me: the first raised pair now rises as two slanted legs with a knee and a hooked tip, where it went out and then straight up; the hind body hangs as a round ball low at the middle. Still wrong, plainly: (1) the inner raised pair hangs down beside the body as two thick dark masses and reads as standing legs, where S08's rise to a knee over the head and come back down to tips by the mouth; (2) the standing legs are columns close under the body, where S08's stand wide with knees at the back's height; (3) the hind body is a small separate ball, where S08's is as wide as the fore body; and every leg is a thicker tube than S08's.
+- Second trial, for (1): the inner pair's held tips nearer the mouth and its knee carried up and out. MEASURED by the probe at tick 520 (metres to the side, up, ahead): hip 0.33 / 1.03 / 0.06, knee 0.81 / 2.08 / 0.41 behind, tip 0.34 / 1.41 / 0.80: the knee 1.05 m over the hip, the tip 0.67 m under the knee. `tests/creatures/spider.test.ts` 32 of 32 passed on it, no bound touched. Its still is drawn next; the pair goes onto the report branch when it reads nearer.
+- (2) is not the drawing's to mend: the feet stand where the rig plants them (STATED in entry 299).
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 11:35 AM MT, Dec 7: slip 232 said; the scratch trial's still is being drawn (the four have not run on this commit)
 
 - SLIP 232, said plainly: after a cut of my memory at about 11:19 AM MT I went on before the reread of my brief. Before it I set two scratch numbers in my scratch tree, ran my probe twice and the three near tests of the spider, wrote and pushed entry 300 (report text alone), wrote one line of my state, read the free space, and started the still of the scratch trial. I opened no picture, sent no mail, ran no four, and pushed nothing that moves the performer's whole take. The reread is done whole since (the brief's sum holds; every saved note of the lead and of the peers; no later note lies there).
