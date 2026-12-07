@@ -3,6 +3,9 @@
 // exports one constant. What the walk, the hands and the scenes read is in the lists of their own folders.
 export const configPaths: readonly string[] = [
   'clock.tickHz',
+  'creatures.spider.area',
+  'creatures.spider.build.legSpanM',
+  'creatures.spider.pictures',
   'engine.desktopHandDownM',
   'engine.desktopHandNearM',
   'engine.desktopHandSideM',
@@ -13,6 +16,7 @@ export const configPaths: readonly string[] = [
   'hands.build.reachM',
   'hands.build.stowReachM',
   'hands.items',
+  'keys',
   'performer.build',
   'seed',
   'units',

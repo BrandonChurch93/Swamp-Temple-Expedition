@@ -30,7 +30,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, fightLookFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
+import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, fightLookFaults, fightStandFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
 import { backShotsOf, middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -2171,6 +2171,28 @@ describe('the first whole take', () => {
     expect(faults[0][0]).toContain('his head has not gone up with it');
     expect(faults[1]).toHaveLength(1);
     expect(faults[1][0]).toContain('he does not look it in the eyes');
+  });
+
+  it('stands back from the spider for the lantern\'s act, beside the picture of the spider (the deputy\'s note n3049 of Dec 7, 2026): at the last tick of each rear that ends in its shrinking from the light its span takes no more of his frame\'s width than from where its strike just reaches, and neither of his hands stands in his frame; at the first of them its span is as wide as in the picture', () => {
+    for (const rear of view.fight.rears.filter((r) => r.shrank)) console.info(`the whole take: the rear before the lantern from tick ${rear.tick}: at its last tick its span takes ${rear.wide.toFixed(2)} of his frame's width; his hands stand at ${rear.hands.map((hand) => `x ${hand.x.toFixed(2)}, y ${hand.y.toFixed(2)}`).join(' and ')} of his frame (1 is the edge).`);
+    expect(fightStandFaults(world, view.fight)).toEqual([]);
+  });
+
+  it('a broken copy fails, three times (copies of the take\'s record, not a second performance): a rear lit from within its strike is named; a hand that stands in his frame as it is lit is named; and a first rear lit from the stand of the later ones is named', () => {
+    const lit = view.fight.rears.map((r, k) => (r.shrank ? k : -1)).filter((k) => k >= 0);
+    expect(lit.length).toBeGreaterThan(1);
+    const near = { ...view.fight, rears: view.fight.rears.map((r, k) => (k === lit[1] ? { ...r, wide: r.wide * 1.2 } : r)) };
+    const shown = { ...view.fight, rears: view.fight.rears.map((r, k) => (k === lit[1] ? { ...r, hands: r.hands.map((hand, h) => (h === 0 ? { x: hand.x, y: -0.9, ahead: true } : hand)) } : r)) };
+    const same = { ...view.fight, rears: view.fight.rears.map((r, k) => (k === lit[0] ? { ...r, wide: view.fight.rears[lit[1]].wide } : r)) };
+    const faults = [fightStandFaults(world, near), fightStandFaults(world, shown), fightStandFaults(world, same)];
+    console.info(`the whole take, broken: ${faults.map((list) => list.join('; ')).join(' | ')}.`);
+    expect(faults[0]).toHaveLength(1);
+    expect(faults[0][0]).toContain(`the rear from tick ${view.fight.rears[lit[1]].tick}`);
+    expect(faults[0][0]).toContain('too near to read it');
+    expect(faults[1]).toHaveLength(1);
+    expect(faults[1][0]).toContain('they do not rest low');
+    expect(faults[2]).toHaveLength(1);
+    expect(faults[2][0]).toContain('he has not stood back');
   });
 
   it('stands back from the vines he cuts and has the tool in view (the lead\'s note n2180 of Dec 4, 2026, 12:51 AM MT, point 3a): each unit whose vines are cut has the passes its build asks; as each pass begins his feet stand performer.build.curtainStandBackM from the vines\' face, within performer.build.arriveWithinM; and at every tick of every pass the hand\'s own point and the grip of the blade, from end to end, stand inside the frame drawn from his head', () => {

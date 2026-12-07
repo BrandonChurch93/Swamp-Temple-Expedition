@@ -75,8 +75,37 @@ const SHRINKS: SpiderAction = 'flinch';
 /** The spider's actions in which it rears and in which it comes after him. The rig's own names. */
 const REARS: SpiderAction = 'rear';
 const COMES: SpiderAction = 'come';
-/** A rear begun where the table has the spider rear: its first tick, its length, where its eyes stand in his frame at its last tick, and whether it shrank from the light at its end. */
-export interface Reared { tick: number; ticks: number; eyes: Framed; shrank: boolean }
+/**
+ * A rear begun where the table has the spider rear: its first tick, its length, where its eyes stand in his frame at
+ * its last tick, and whether it shrank from the light at its end; and at that last tick: how much of his frame's
+ * width its span takes (`spanShare`), and where each of his hands stands in his frame.
+ */
+export interface Reared { tick: number; ticks: number; eyes: Framed; shrank: boolean; wide: number; hands: Framed[] }
+
+/**
+ * How far before the spider's place the camera of the picture of the spider would stand if it saw as wide as his
+ * frame does and showed the spider as wide as that picture does: as far as that camera stands before the place
+ * (world/layout.json: the camera of the spider's area whose picture is the first of `creatures.spider.pictures`,
+ * by `keys`), times what its width of view is of his own (`formats.captureFovDegrees`). Null where the layout has
+ * no such camera.
+ */
+export function picturedFarM(world: Pick<World, 'sources'>): number | null {
+  const config = world.sources.config as unknown as { creatures: Record<string, { area?: string; pictures?: string[] }>; keys?: Record<string, { now?: string; file?: string }> };
+  const picture = config.creatures[SPIDER]?.pictures?.[0];
+  const key = picture === undefined ? undefined : config.keys?.[picture];
+  const area = world.sources.layout.areas.find((a) => (a as { id?: string }).id === config.creatures[SPIDER]?.area) as { cameras?: { picture?: string; picture_size?: number[]; p?: number[]; vfov_deg?: number }[] } | undefined;
+  const camera = (area?.cameras ?? []).find((c) => key !== undefined && (c.picture === key.now || c.picture === key.file) && Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.picture_size) && c.picture_size.length === 2 && typeof c.vfov_deg === 'number');
+  if (!camera?.p || !camera.picture_size || camera.vfov_deg === undefined) return null;
+  const at = spiderNumbers(world as World).fight;
+  const halfWide = (Math.tan((camera.vfov_deg * Math.PI) / 360) * camera.picture_size[0]) / camera.picture_size[1];
+  return (Math.hypot(camera.p[0] - at[0], camera.p[2] - at[2]) * halfWide) / viewOf(world).halfWide;
+}
+
+/** How much of his frame's width the spider's span (`creatures.spider.build.legSpanM`) takes, seen from `farM` before its body. */
+export function spanShare(world: Pick<World, 'sources'>, farM: number): number {
+  const span = (world.sources.config as unknown as { creatures: Record<string, { build: { legSpanM: number } }> }).creatures[SPIDER].build.legSpanM;
+  return span / (2 * farM * viewOf(world).halfWide);
+}
 /** The fight as he sees it: each such rear, and of the ticks the spider comes after him, at how many its eyes stand at the middle of his frame's height. */
 export interface Fight { rears: Reared[]; come: { ticks: number; mid: number } }
 /** As near the middle of the frame's height as counts for looking a thing in the eyes: half of the middle third. */
@@ -96,6 +125,34 @@ export function fightLookFaults(watch: Fight): string[] {
   for (const rear of lit) if (!inFrame(rear.eyes, OVER)) out.push(`the rear from tick ${rear.tick}: at its last tick its eyes stand at x ${rear.eyes.x.toFixed(2)}, y ${rear.eyes.y.toFixed(2)} of his frame (1 is the edge): his head has not gone up with it`);
   if (!(watch.come.ticks > 0)) out.push('the spider never comes after him');
   else if (!(watch.come.mid * 2 > watch.come.ticks)) out.push(`as it comes after him its eyes stand at the middle of his frame's height at ${watch.come.mid} of ${watch.come.ticks} ticks: he does not look it in the eyes`);
+  return out;
+}
+
+/**
+ * Where he stands in the fight beside the picture of the spider (the deputy's note n3049 of Dec 7, 2026: "the
+ * lantern fills the lower left and the spider is too near to read; stand back so its span reads as in `S08`"). At
+ * the last tick of each rear that ends in its shrinking from the light: its span takes no more of his frame's
+ * width than from where its strike just reaches (`creatures.spider.build.strikeReachM`), and neither of his hands
+ * stands in his frame (the lantern hangs under the hand that holds it). And at the first of them its span is as
+ * wide as in the picture, within what a body's width (`walk.bodyWidthM`) nearer makes it.
+ */
+export function fightStandFaults(world: Pick<World, 'sources'>, watch: Fight): string[] {
+  const out: string[] = [];
+  const lit = watch.rears.filter((rear) => rear.shrank);
+  if (lit.length === 0) return ['the spider never rears before the lantern and shrinks from it'];
+  const most = spanShare(world, spiderNumbers(world as World).strikeReachM);
+  for (const rear of lit) {
+    if (!(rear.wide <= most)) out.push(`the rear from tick ${rear.tick}: at its last tick its span takes ${rear.wide.toFixed(2)} of his frame's width, over ${most.toFixed(2)}: he stands within its strike, too near to read it`);
+    const shown = rear.hands.filter((hand) => inFrame(hand)).length;
+    if (shown > 0) out.push(`the rear from tick ${rear.tick}: at its last tick ${shown} of his hands stand in his frame: they do not rest low`);
+  }
+  const far = picturedFarM(world);
+  if (far === null) out.push('the layout has no camera for the picture of the spider');
+  else {
+    const body = (world.sources.config as unknown as { walk: { bodyWidthM: number } }).walk.bodyWidthM;
+    const pictured = spanShare(world, far - body);
+    if (!(lit[0].wide <= pictured)) out.push(`the first rear before the lantern, from tick ${lit[0].tick}: its span takes ${lit[0].wide.toFixed(2)} of his frame's width, over the picture's ${pictured.toFixed(2)}: he has not stood back`);
+  }
   return out;
 }
 
@@ -179,10 +236,12 @@ export function viewWatch(world: World): { see: (was: WorldState, inputs: unknow
     }
     // The fight as he sees it: its rears where the table has it rear, and its coming after him.
     if (spider && spider.action === REARS && (spiderWas?.action === REARS ? fight.rears.length > 0 && fight.rears[fight.rears.length - 1].tick + fight.rears[fight.rears.length - 1].ticks === state.tick : state.walker.table.at === rearsAt)) {
-      if (spiderWas?.action !== REARS) fight.rears.push({ tick: state.tick, ticks: 0, eyes: { x: Infinity, y: Infinity, ahead: false }, shrank: false });
+      if (spiderWas?.action !== REARS) fight.rears.push({ tick: state.tick, ticks: 0, eyes: { x: Infinity, y: Infinity, ahead: false }, shrank: false, wide: Infinity, hands: [] });
       const rear = fight.rears[fight.rears.length - 1];
       rear.ticks += 1;
       rear.eyes = framed(world, state.walker.head, spiderEyes(world, spiderPose(spider, state.tick, world)));
+      rear.wide = spanShare(world, Math.hypot(state.walker.head.p[0] - spider.body.p[0], state.walker.head.p[2] - spider.body.p[2]));
+      rear.hands = HAND_NAMES.map((hand) => framed(world, state.walker.head, state.walker.hands[hand].p));
     }
     if (spider && spiderWas?.action === REARS && spider.action === SHRINKS && fight.rears.length > 0 && fight.rears[fight.rears.length - 1].tick + fight.rears[fight.rears.length - 1].ticks === state.tick) fight.rears[fight.rears.length - 1].shrank = true;
     if (spider && spider.action === COMES) {
