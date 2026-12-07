@@ -2030,21 +2030,21 @@
     "leafy-door-vines",
     "vine-leaf"
    ],
-   "triangles": 32966,
-   "bytes": 2057976,
-   "sha256": "a4ae4d79b18189263dcef8ffcba92554263aa4ae2e79f857a51507b0302bbcd3"
+   "triangles": 28289,
+   "bytes": 1800480,
+   "sha256": "614dd29adce2d292a7f876c56830432e56ee23b096b8e9120293f7805a2c4e89"
   },
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
    "file": "roots-and-moss-over-the-tiers-of-the-temple-front.glb",
    "materials": [
     "gate-front-stone",
-    "hanging-root-curtain",
-    "pale-root-bark-of-the-temple-tree"
+    "gate-root-bark",
+    "hanging-root-curtain"
    ],
-   "triangles": 143192,
-   "bytes": 6773708,
-   "sha256": "563235fb9459fb0736f2154324b30b1886638fd830ea10014b8aca5c13560af6"
+   "triangles": 143272,
+   "bytes": 6793692,
+   "sha256": "620502bfa5530d2d29772287e98944eb5319e62a267bde4bfe9f7ba3fd3b5408"
   },
   {
    "part": "gate.round-stone-door",
@@ -2190,7 +2190,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 326345,
+ "triangles": 321748,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2220,14 +2220,14 @@
     "Leafy vines and hanging roots over the door"
    ],
    "min": [
-    -5.0826,
+    -4.7169,
     0.0098,
-    -2.6769
+    -2.6779
    ],
    "max": [
-    3.0999,
+    3.4254,
     5.7065,
-    0.8994
+    0.9105
    ]
   },
   {
@@ -2240,13 +2240,13 @@
    ],
    "min": [
     -5.406,
-    -0.0403,
+    -0.03,
     -2.8272
    ],
    "max": [
-    5.4698,
+    5.4695,
     5.6772,
-    2.6866
+    2.5426
    ]
   },
   {
@@ -2422,8 +2422,8 @@
    ]
   },
   "hungVines": {
-   "strands": 112,
-   "leaves": 1101,
+   "strands": 85,
+   "leaves": 976,
    "notMade": 0,
    "longestM": 4.149,
    "crownTufts": 98,
@@ -2447,10 +2447,10 @@
    "longestM": 3.68,
    "runOn": 3,
    "forks": 20,
-   "stout": 22,
-   "stoutTwigs": 292,
+   "stout": 18,
+   "stoutTwigs": 312,
    "stoutLongestM": 7.49,
-   "stoutForks": 26,
+   "stoutForks": 28,
    "stoutEnds": 33
   },
   "cutVines": {
