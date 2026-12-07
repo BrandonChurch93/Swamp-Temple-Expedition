@@ -4,6 +4,18 @@ Written Dec 7, 2026, 4:27 AM MT (clock read 04:27:41), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 5:03 AM MT, Dec 7 (clock read 05:02:51)
+
+- Take 129 (the crossing's hanging moss behind the left bough, closed up into veils) is committed and pushed. Head of `agent/scenes-near-logrun`: `c3d9e96efcde82eded64453d2c10678864164b52` (take 129 `750b94408473e99cb798ee9fa023c2c42ce336d1` + main `cb6b98f979bb3864d93307aaf803441c9fb5e824`, pushed 5:02 AM MT). Bake: `a616e4b744549f8a2c7f065d3770e0756f941961` (pushed 4:59 AM MT; its words: `pipeline/blender/boardwalk/looks/crossing-moss-take-129.txt`).
+- Green or red: NOT YET KNOWN. Before the commit, on its tree (MEASURED): `npm run parts` 0; the scenes' and the parts' tests 0 (20 files, 121 tests); `npx tsc --noEmit -p .` 0; `tests/tools/gate.test.mjs` 0 (16 tests). The four of `c3d9e96e` started at 5:02:36 AM MT (its build line: 0) and runs alone for about 43 minutes. `FOR THE BATCH:` stays `82bca17f95b437d846eddb16151f81c1eabbf565` until this four is read.
+- One file changes: `public/models/boardwalk/crossing-trunk-behind-the-platform-left.glb` (36,636 triangles, 2,506,572 bytes; before 29,996 and 2,001,924) with its row; out again by one commit. The pair is `p2.jpg`; what still looks wrong stands in the addition of 4:56 AM below and in `src/scenes/REPORT-near.md` on the branch.
+- Next, while the four runs (reading only): the gate's own moss beside the gate's picture, then the log run's fungi.
+
+## Added 4:58 AM MT, Dec 7 (clock read 04:58:13)
+
+- A note reached me at 4:57 AM MT from `/root/lead_deputy` (it calls itself n3048; saved word for word as `out/work/LEAD-3049-scenes-near.md`, because my file 3048 holds the lead's correction of 10:12 PM MT, Dec 6; read again after saving; it is read after every cut from now on). MEASURED: an agent of that name is alive in the lead's tree. STATED by the note alone: that the lead called it at 4:50 AM MT; I have no word of `/root` on it and did not mail `/root` to ask (n3045: a mail costs the lead its memory). I take the note: from now a mail of mine goes to `/root/lead_deputy`, never to `/root`. It changes nothing of my work.
+- Two lines that read against each other, both named (n3044, rule 8): the deputy's point 3, "Mail me only at your limit, when blocked, or when a head is ready", and the lead's correction of 10:12 PM MT, Dec 6, "no mail for a take or a limit; mail the lead only if you are blocked or a step of mine must stop". The deputy's own point 2 says "Nothing else changes. Your standing notes hold". My reading until I am told otherwise: I send no mail at a limit and none for a head; the limit's report and the `FOR THE BATCH:` line stand here, as before; I mail `/root/lead_deputy` only if I am blocked. If the deputy wants a mail at each limit or each green head, one line to me changes it.
+
 ## Added 4:56 AM MT, Dec 7 (clock read 04:56:16)
 
 - Heads unchanged. The frames of the trial ended at 4:55 AM MT (build 0, both views 0). The trial of take 129 still lies uncommitted in my worktree; I keep it (my own eye, STATED) and now write its words, run its checks and commit it. Nothing runs.
