@@ -487,6 +487,8 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         # and outward at a few angles, a way of a named reach is walked in steps; a way that meets stone is shut. The blue alone knows it:
         # the moss and the wet keep the shape's own measure.
         bs = N("browShade")  # the reach in metres, the steps of a way, how dark a point with every way shut is, the lift off the skin in metres, then the angles up in degrees
+        if "browShadeStanding" in N.n and not lies and not N.j.get("stone") and not N.j.get("plinth"):
+            bs = N("browShadeStanding")  # a standing head has numbers of its own, in the same order: its eyes lie in shade under the upper lid
         reach, steps, dark, lift = float(bs[0]), int(bs[1]), float(bs[2]), float(bs[3])
         sky = way_up if lies and N.j.get("browShadeAsItLies") else np.array([0.0, 0.0, 1.0])  # a fallen head is shaded from the sky over it as it lies, where its data says so; else from its own crown, as it was carved
         flat = no - np.outer(no @ sky, sky)
