@@ -170,6 +170,10 @@ def body_hairs(sh):
             sh.out = out
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - lie * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - lie * (H['wideM'] / 2), uv), sh.point(foot + lie * (H['wideM'] / 2), uv)]
             sh.tip = H.get('guardTipTone', True) if guard else True  # a guard hair's tip may be paler than the coat's (S08: the long hairs lit at the rim)
+            if 'underTipTone' in H and math.sin(a) < 0:
+                # The underside (S08 at the rear: the animal is dark under its body, from between the fangs back): a bristle of the body's lower side
+                # is darker at its tip, down to underTipTone where the skin faces down by underFrom01 or more.
+                sh.tip = lerp(PR['tone']['hairTip'] if sh.tip is True else sh.tip, H['underTipTone'], ease(-math.sin(a) / H['underFrom01']))
             tip = sh.point(foot + (out * math.cos(lean) + lie * math.sin(lean)) * long_m, uv)
             sh.tip = False; sh.out = None
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
@@ -225,11 +229,15 @@ def jaw_hairs(sh, middle, half, row, bind, seed):
             sh.out = out
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
             sh.tip = H.get('tipTone', True)  # a jaw's hair may be darker at its tip than the body's (S08: the jaws dark under a paler fore body)
+            if 'lowTone' in H and sh.tip is not True:
+                # The jaw's underside (S08: each jaw is pale over its crown and dark toward the fang, where it hangs in its own shade): from lowFrom01 of
+                # the jaw's height down, a bristle's tip darkens to lowTone at the jaw's lowest point.
+                sh.tip = lerp(sh.tip, H['lowTone'], ease(((1 - math.cos(a)) / 2 - H['lowFrom01']) / (1 - H['lowFrom01'])))
             if H.get('partWide01', 0) > 0 and sh.tip is not True:
                 # The parting (S08: a dark groove runs down between the two jaws): a bristle that stands within partWide01 of the jaw's half width
                 # of the animal's middle plane is darker at its tip, down to partTone at the plane itself.
                 k = min(1.0, abs((middle + off).x) / (H['partWide01'] * half[0]))
-                sh.tip = H['partTone'] + (sh.tip - H['partTone']) * k * k * (3 - 2 * k)
+                sh.tip = min(sh.tip, H['partTone'] + (sh.tip - H['partTone']) * k * k * (3 - 2 * k))
             tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
             sh.tip = False; sh.out = None
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
@@ -452,6 +460,11 @@ def build():
         # The fang: a horn that hangs from the jaw's lower end and curls back to its tip, on a bone of its own.
         sh.tag = 'fang'
         root = middle - Vector((0, half[1] * (1 - JW['tip01']), 0))
+        if JW.get('fangRootOutDeg', 0) > 0:
+            # S08: each fang leaves its jaw at the jaw's lower outer side and curls in under it. The root stands fangRootOutDeg round the jaw's
+            # lower side, outward from straight under its middle.
+            out_by = math.radians(JW['fangRootOutDeg'])
+            root = middle + Vector((side * half[0] * math.sin(out_by), -half[1] * math.cos(out_by), 0)) * (1 - JW['tip01'])
         fang_thick, fang_long, _ = BUILD['fangM']
         fang_long *= JW['fangLong01']
         n = JW['fangRings']
