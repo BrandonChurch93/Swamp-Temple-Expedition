@@ -1833,3 +1833,5 @@ The two scratch trials of the roots' wider shade, laid nowhere (the tier `rough`
 8:26 PM MT, Dec 6. The four of `258c8093` (take 30 with its look) runs since 8:12:24 PM MT: `tsc` 0, build 0, the tests in hand; 2368 MB free; nothing baked, built or drawn beside it.
 
 8:45 PM MT, Dec 6. `258c809374dbcaf9848bd0acf33e984653509bd8` (take 30 with its look) is GREEN by my four alone in one run, the tree clean, MEASURED 8:12:24 to 8:44:49 PM MT, nothing baked, built, drawn or tested beside it: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,278 tests passed, 1 expected fail, 2 skipped; 1,886.54 s); `npm run determinism` 0 (PASS: 9 draws in 4 fresh browser processes); 2,365 MB free after it. It holds `main` at `eaa184dc`. Whether `hero_builder` told the tools that the head holds `3a640ac2` stays UNKNOWN.
+
+8:45 PM MT, Dec 6. The report of this limit stands on `agent/hero-report` (`942f8c7c`, written 8:45 PM MT): takes 29 and 30 green, `258c8093` offered to the batch, three pictures. Next, in scratch: the right fallen head's nose and lips from the camera of `S04`.
