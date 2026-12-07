@@ -4,6 +4,12 @@ Written Dec 7, 2026, 4:27 AM MT (clock read 04:27:41), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 5:45 AM MT, Dec 7 (clock read 05:45:28)
+
+- **`c3d9e96efcde82eded64453d2c10678864164b52` IS GREEN by its four, every line 0** (MEASURED: `out/work/near/four-c3d9e96e/four.status`: build 0, test 0, tsc 0, det 0; 5:02:36 to 5:44:33 AM MT; 245 test files of 245; 2,611 tests passed, 1 expected fail, 2 skipped; 2,453.96 s; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`). It is take 129 (the crossing's hanging moss, thickened) on main `cb6b98f9`. The line `FOR THE BATCH:` below names it now.
+- The boardwalk's trunks, MEASURED by code (`scratch/bark_measure.py`; boxes that lie on trunks, as parts of the picture; nothing drawn): middle colour (sRGB, 0 to 1) of the left trunk: ours 0.212, 0.137, 0.071; `LOOK` 0.408, 0.216, 0.094. Of the large right trunk in shade: ours 0.118, 0.102, 0.075; `LOOK`'s right trunk 0.118, 0.082, 0.059. So in shade ours is as dark as `LOOK`'s but greyer; where `LOOK`'s is lit, it is nearly twice as bright as ours (the light: the look's). The bark sheet's mean is 0.472, 0.367, 0.316 (sRGB). The masks of the four trunks above 1 m: wet 0, open 0.95 to 0.96 in the mean: they darken almost nothing. The bark's sheet lies four times round each trunk and once every 2 m up it: its strands come out narrow, which is the "thin upright lines". The trial: the sheet twice round instead of four times on the four trunks of `boardwalk.look` (furrows twice as broad), by a step on the laid files that changes nothing but that.
+- The log run's logs, take 15 of `pipeline/blender/logrun/logs.py`, baked 5:45 AM (MEASURED from its log: 20 stakes a log, before 54; the three logs' files 3,968 triangles each); not laid yet.
+
 ## Added 5:34 AM MT, Dec 7 (clock read 05:33:42)
 
 - A second note from `/root/lead_deputy` reached me (the system's line: sent 5:29 AM MST; it calls itself n3050). Saved word for word as `out/work/LEAD-3051-scenes-near.md` (the number is mine) and read again; my memory file (both copies, 5,987 bytes, identical: MEASURED) and the state file name it. Its words on my part: "Log run: each log bristles with dozens of thin needles; `S06`'s has about ten thick wooden stakes, split bark, and hangs on pale hemp rope with knots, not straight dark cable. The floor is flat and pale: `S06` has wet dark flags, leaves, splinters." and "Crossing: nearer now. The two standing heads read as black blocks with no face; the temple behind is a pale ghost with no steps; `S`'s water is brown with ripples and floating green."
@@ -98,7 +104,7 @@ The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours
 - `964fe05f`, `30c5bb9a`, `9480a246`, `ff82008f`, `b34ff3a9`: GREEN, every line 0, as the whole reports of 2:01 AM and 12:12 AM MT give them.
 - The heads under them: as the report of 8:40 PM MT, Dec 6, gives them, line by line.
 
-FOR THE BATCH: 82bca17f95b437d846eddb16151f81c1eabbf565
+FOR THE BATCH: c3d9e96efcde82eded64453d2c10678864164b52
 
 (Changed at 4:04 AM MT, Dec 7, to `82bca17f`, green by its four, every line 0. It holds all that `fc0f8947` holds, with take 128 of the boardwalk's lianas and main `49f9b26b` on it. Before it, from 1:57 AM MT, this line offered `fc0f89472b92179f785278556eb51ceac7cae195`; it is green and stands under it.)
 
