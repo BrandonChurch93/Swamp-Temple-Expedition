@@ -13,6 +13,23 @@
    {"view": "landing.test", "nearerThanM": 50.0}
   ]
  },
+ "postFungi": {
+  "note": "post_fungi.py beside this file (take 132, written Dec 7, 2026, 9:02 AM MT beside a four, NOT RUN when written; the deputy's note n3057 of Dec 7, 2026, 7:33 AM MT: '`S02`'s is a whole deck end with a root lying over it, a gap, shelf fungi on the post'). The layout's plank on end at the break stands where the picture has its post (MEASURED by code for the report of 8:08 AM MT), and no shelf grew there. file: the unit's file of shelves; on: the laid file of the layout's solid `solid`; view: the view of the config whose camera decides which face of the thing bears the shelves (the face turned toward it). count shelves, each acrossM wide (the picture's read about a hand wide: a working number, by eye; the trunks' are 0.16 to 0.38), at overFootM over the thing's foot, one after another upward; intoM: how far a shelf's root stands inside the wood; rootShare: the share of a shelf's width at whose two ends the wood must be found too; flatM: how far the wood may stand back or forth between those three places; leastStepM: two shelves nearer in height than this do not overlap along the face; draw: a number that names the draw (another number, other places); tries: draws for a place before the run stops. Dressing: no solid, no state, no cut, no stop of the body. Working numbers of the bake, set by eye beside S02.",
+  "file": "bracket-fungus.glb",
+  "material": "bracket-fungus",
+  "on": "loose-plank-standing-on-end-at-the-break.glb",
+  "solid": "Loose plank standing on end at the break",
+  "view": "boardwalk.test",
+  "count": 6,
+  "acrossM": [0.07, 0.13],
+  "overFootM": [0.12, 0.62],
+  "intoM": 0.008,
+  "rootShare": 0.7,
+  "flatM": 0.03,
+  "leastStepM": 0.05,
+  "draw": 1,
+  "tries": 400
+ },
  "mossBark": {
   "note": "Take 131 (pipeline/blender/boardwalk/moss_bark.py, a step on laid files with no Blender; written Dec 7, 2026, beside a four, NOT RUN when written; seen in take 130's frame beside `LOOK`: its trunks carry moss and lichen in streaks up their flanks, ours at the foot alone): the red of the points' colour of the trunk's own skin is raised in streaks: each at a place round the trunk drawn for it, widthOfRound of the round wide, from fromM (a height in the layout's frame) fading (fadePow) to a top drawn from topM, its red drawn from strength, wandering wanderOfRound of the round with the height (wanderPerM). A red is never lowered. files: the four trunks of the view `boardwalk.look`. Working numbers, set by eye beside `LOOK`.",
   "files": ["near-trunk-left-of-the-break.glb", "near-trunk-right-of-the-break.glb", "trunk-boardwalk-left.glb", "trunk-boardwalk-right.glb"],
