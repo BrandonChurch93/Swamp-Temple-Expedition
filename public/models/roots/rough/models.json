@@ -62,7 +62,7 @@
    ],
    "triangles": 345,
    "bytes": 20072,
-   "sha256": "442d5b95baf9dfd4037b25f368b359526fe04f05605c77698733c36e81e9d4ec"
+   "sha256": "b48af4c77d2b73f48b7b40254e69d27d4f92bd810f0cda756c53ddadb04851ca"
   },
   {
    "part": "roots.entry-wall-above-the-way-in",
@@ -183,7 +183,7 @@
    ],
    "triangles": 228,
    "bytes": 15836,
-   "sha256": "13ebcb254556efbe5f569f9892c0bda9abef58550fa549f08d58cef4120f1111"
+   "sha256": "c646158c781084e114d53868eb0443c0e89a80d63597044155448ca52d6d7686"
   },
   {
    "part": "roots.murals-on-the-right-wall",
@@ -244,7 +244,7 @@
    ],
    "triangles": 4190,
    "bytes": 207476,
-   "sha256": "10157b3a11af5bfb219f5a07fb0674529f37c5c2324790f1a9c7c87854d6b855"
+   "sha256": "54aa6b07690dd64ce03d157ade603dce6322603315cc8196a0ae00e544a157e8"
   },
   {
    "part": "roots.root-mass-down-the-right-wall-at-the-far-end",
@@ -254,7 +254,7 @@
    ],
    "triangles": 3835,
    "bytes": 196104,
-   "sha256": "c5a1b0f33eba42eefccaa278f84b1dc5d9327b992c1c2c2038faf786581e281c"
+   "sha256": "9a676bf05a77b06680a0fa0a2c69701d8e9dfad5906d84d6ac9d4999b669d104"
   },
   {
    "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-left",
@@ -304,7 +304,7 @@
    ],
    "triangles": 2571,
    "bytes": 138008,
-   "sha256": "4bf4604052e5ca07c196400b074a1a98340ecf9617fadbf3d21c3126f37e8093"
+   "sha256": "06f2061ed4c92426edfd1db7438ddc6a8a127aeaed234003d70420a21f56c7a3"
   },
   {
    "part": "roots.roots-that-grip-the-stones-of-the-left-wall-near",
@@ -314,7 +314,7 @@
    ],
    "triangles": 3222,
    "bytes": 174616,
-   "sha256": "cf9dcd3df5095a3491bfdbdba63d8170a8a556c395c8d8eb786ec281def4341b"
+   "sha256": "600e16b14cec5842d60ae9a9ff20b5ee4a3955750dd6e6decfb8c5afa8ddaf2e"
   },
   {
    "part": "roots.roots-that-grip-the-stones-of-the-right-wall",
@@ -324,7 +324,7 @@
    ],
    "triangles": 6968,
    "bytes": 365708,
-   "sha256": "bca28761695a2fcb550a0f29d0c23d0fd1c26901f02c44b66ec21a8beb37d96d"
+   "sha256": "17fac92d9596f032affacf0487e8b75568bbf6bd429fbd214a850e5d5d97cc06"
   },
   {
    "part": "roots.roots-through-hole-in-the-roof-above-the-webs",
@@ -474,7 +474,7 @@
    ],
    "triangles": 9964,
    "bytes": 482900,
-   "sha256": "728a8076eab0053cb755b4cf0089a8f431f087d844e023db06e4d846fbc593cd"
+   "sha256": "301d9c80d5afeb9ca82fe52015478f16ed0dc1c9fa3a2c986678cd5179cccaaf"
   },
   {
    "part": "roots.strands-down-the-right-wall",
@@ -484,7 +484,7 @@
    ],
    "triangles": 1710,
    "bytes": 99108,
-   "sha256": "5169c2d0c8c19b0294a14223518e85aa6b48207841250070e66fa6074a8a8306"
+   "sha256": "0ee7b55e2969c82034163a8833bcfd4e8f9069bf5fe0250125bc0a238e2c3871"
   },
   {
    "part": "roots.strands-twisting-into-one-trunk-at-the-pier",
@@ -494,7 +494,7 @@
    ],
    "triangles": 1120,
    "bytes": 59008,
-   "sha256": "739a855d43ae787a2d06ddd88edd5f21220817b08e0b2649485c9b22165d9f29"
+   "sha256": "ae2ee2468310bd4c5666468bbb3bac153b420c19b63ac24da200c854f82bc6c7"
   },
   {
    "part": "roots.vault-crown-entry-end",
