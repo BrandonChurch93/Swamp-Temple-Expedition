@@ -29,8 +29,22 @@ import { glideTicks } from './glide.mjs';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands', 'dist');
-/** How long the build, or the one test, may take in all: the file's own bound, no number of the world. */
-const TEST_MS = 240000;
+/**
+ * How long the build, or the one test, may take in all: the file's own bound, no number of the world. It stood at
+ * 240,000 ms and stands at 600,000 ms since Dec 6, 2026 (the lead's note of that day, 5:13 PM MT), as the bound of
+ * tests/hands/emulator.test.mjs beside it does. Why: on the builder's machine, alone, the test in the headset
+ * emulator took about 28 s and the whole file about 52 s; inside a whole run of the tests it took 44 s. Its
+ * seven frames of a session, drawn by the processor alone, are three quarters of that, and a slower machine
+ * stretches them all alike. On the lead's machine in a slow hour the build and the two tests before it took
+ * about 253 s where they take about 22 s here, eleven times as long; at that rate this test needs about 310 s
+ * and fell at 240 s with no assertion failed. A bound is not a measure of the hands: it only says when a run is
+ * taken to hang. The format is not set inside the session: for an hour of that day this file did so, to draw
+ * the session's frames small (about 28 s to about 24 s here). On the lead's machine the session's next frame
+ * then failed inside the emulator's own frame, with a null read where it reads the context's clear colour (the
+ * lead's note of 5:55 PM MT; a context that is lost gives null there; not seen on the builder's machine). It
+ * was taken out again, so that this test does in the session what it did before, and only the bound differs.
+ */
+const TEST_MS = 600000;
 /**
  * The page of a test that reads the state alone and never the picture is opened this many times smaller each way
  * than the preview's, and its format is set as small (`setFormat`): a frame under a look is slow where the
