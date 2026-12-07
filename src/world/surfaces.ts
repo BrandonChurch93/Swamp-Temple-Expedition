@@ -1658,3 +1658,12 @@ export function leastDecayOf(leastM: number, chunk: string = THREE.ShaderChunk[L
 export function surfaceNames(look: LookNumbers): string[] {
   return Object.keys(look.surfaces.byName);
 }
+
+/**
+ * The name of the surface a mesh is dressed in: the name its file gives its material, or the surface that the
+ * unit's row of `surfaces.wearByUnit` of the look file gives that name. `wear` is that row, or null where the
+ * unit has none; a name the row does not hold is worn as the file gives it.
+ */
+export function wornName(wear: Readonly<Record<string, string>> | null, name: string): string {
+  return wear !== null && Object.hasOwn(wear, name) ? wear[name] : name;
+}

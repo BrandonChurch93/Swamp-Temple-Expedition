@@ -137,6 +137,8 @@ export interface LookNumbers {
     coatMirrorByName: Record<string, { mirror01: number }>;
     /** `rimConeByName`: the share of a surface's rim that the light of an inside opening's cone gives where the cone stands behind the shape, by the surface's name: `cone01`, 0 to 1 of what the sun's own light would give; a surface without a row takes its rim from the sun alone, and a row wants a surface with a rim (`rim01` over 0). */
     rimConeByName: Record<string, { cone01: number }>;
+    /** `wearByUnit`: the surface that the built models of one unit wear in place of the one their files name, by the unit's name in the config and then by the name the file gives: `wears`, the name of the surface worn. It is for a place whose own bark or stone has a row here while the maker's files still name the shared one. A unit without a row, and a name without one in the unit's row, wear what the file names; the maker's sheets are still found by the file's own name. */
+    wearByUnit: Record<string, Record<string, string>>;
     /** `coursesByName`: the courses of a wall of blocks, by the surface's name: `courseM`, the height of a course; `blockM`, the length of a block along it; `jointM`, how far the dark of a joint reaches from its middle; `jointMoss`, what a joint adds to the moss's field. A surface without a row has no courses. The joints are laid by the place in the world alone, never by the turning normal, so that carved stone wears them without a swirl. */
     /** `pitsByName`: the pits and pocks in a stone's face, by the surface's name: `pit01`, how much of the face's colour a pit's middle takes away; `pitM`, the size of the pits' field in metres; `pitDeepM`, how deep a pit's middle lies. A surface with no row has none. */
     pitsByName: Record<string, { pit01: number; pitM: number; pitDeepM: number }>;
@@ -422,6 +424,21 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!(cone01 >= 0) || !(cone01 <= 1)) throw new Error('`cone01` of the look file (surfaces.rimConeByName) is not a share from 0 to 1.');
     return { cone01 };
   };
+  const wears = surfaces.child('wearByUnit');
+  const wearRow = (unit: string): Record<string, string> => {
+    const r = wears.child(unit);
+    const row: Record<string, string> = {};
+    for (const from of r.names()) {
+      const to = r.child(from).text('wears');
+      if (!byName.names().includes(from)) throw new Error(`\`surfaces.wearByUnit\` of the look file names "${from}" for the unit "${unit}", and the look file has no surface of that name (surfaces.byName).`);
+      if (!byName.names().includes(to)) throw new Error(`\`surfaces.wearByUnit\` of the look file lets "${from}" of the unit "${unit}" wear "${to}", and the look file has no surface of that name (surfaces.byName).`);
+      if (to === from) throw new Error(`\`surfaces.wearByUnit\` of the look file lets "${from}" of the unit "${unit}" wear itself: the row says nothing.`);
+      if (r.names().includes(to)) throw new Error(`\`surfaces.wearByUnit\` of the look file lets "${from}" of the unit "${unit}" wear "${to}", which the same row sends on to another surface: a surface is worn as it stands.`);
+      row[from] = to;
+    }
+    if (Object.keys(row).length === 0) throw new Error(`\`surfaces.wearByUnit\` of the look file has a row for the unit "${unit}" that names no surface: the row says nothing.`);
+    return row;
+  };
   const pits = surfaces.child('pitsByName');
   for (const name of pits.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.pitsByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
   const pitRow = (r: Reader): { pit01: number; pitM: number; pitDeepM: number } => {
@@ -588,6 +605,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       coatMirrorByName: Object.fromEntries(coatMirrors.names().map((name) => [name, coatMirrorRow(coatMirrors.child(name))])),
       coursesByName: Object.fromEntries(courses.names().map((name) => [name, courseRow(courses.child(name))])),
       rimConeByName: Object.fromEntries(rimCones.names().map((name) => [name, rimConeRow(rimCones.child(name))])),
+      wearByUnit: Object.fromEntries(wears.names().map((unit) => [unit, wearRow(unit)])),
       pitsByName: Object.fromEntries(pits.names().map((name) => [name, pitRow(pits.child(name))])),
       mossRunsByName: Object.fromEntries(runs.names().map((name) => [name, runRow(runs.child(name))])),
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
