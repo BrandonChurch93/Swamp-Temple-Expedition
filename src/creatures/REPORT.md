@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:13 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:15 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:15 AM MT, Dec 7: slip 227 said (steps after a cut of my memory before the reread); the four run on `58414f92` (the four have not run on this commit)
+
+- SLIP 227, mine. After a cut of my memory at about 9:11 AM MT I went on before the reread that my brief puts first: I wrote four lines of my state, read a script and the free space, cleared a scratch build, started the four on `58414f925dc95700024449f78f1a67d7e87a725a`, read a probe's printed lines, wrote and pushed this report's entry 289, read the report branch's text and wrote a draft of its asks in scratch. No picture was viewed, no mail went, nothing was laid or baked, and nothing that moves the take was pushed. The reread was then done whole (ended 9:15 AM MT), beside the running four, as text reads alone: the saved brief (its sum as the lead's n2170 names it), the lead's notes from n2170 to its mail of 10:12 PM MT, Dec 6 (none later), the peers' lines, the deputy's eleven lines (none after n3064) and my state.
+- Entry 289 was written before that reread from what I carried over the cut. Checked after it against the files: its numbers of the pass and of the view's state were read from the probe's own printed lines and from my state file in that step, and they stand; the words it quotes from the lead's n2300 stand word for word.
+- What I do against it: the summary I carry over a cut opens with the reread as the step before any other. It has not held again: my state file's count of slips stands at 227. I say so plainly.
+- The four run alone on `58414f92` since 9:12:15 AM MT (tsc exit 0 and build exit 0 so far); beside them only text.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 9:13 AM MT, Dec 7: the alligator of the way in is drawn higher on its glide and at the pass (a drawing alone); its stills beside `S02` and `LOOK`; where it lies in `boardwalk.test` (the four run on this tip's parent now)
 
 - LAID and pushed at 9:00:37 AM MT: commit `37bf401b5fc2d37485570b7f42a5ae5552d0c17c`, with main `3c64a189` merged (kit text alone) the tip `58414f925dc95700024449f78f1a67d7e87a725a`. Four files, all mine: `src/creatures/alligator/rig.ts`, `src/creatures/alligator/skin.ts`, `tests/creatures/alligator-model.test.ts`, `tests/creatures/alligator-skin.test.ts`. No key and no number of the config changes.
