@@ -123,8 +123,8 @@
    "note": "Starting number, STATED from the sheet by eye: the height of the middle of the eye (the lid is pale with lichen and casts no row the script finds)."
   },
   "noseWingOutM": {
-   "v": 0.2,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the wings of the nostrils stand out more (before: 0.17)."
+   "v": 0.25,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the wings of the nostrils stand out more (before: 0.17). Take 33 (Dec 7, 2026): 0.25 (before: 0.2), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "earThickM": {
    "v": 0.095,
@@ -817,27 +817,24 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "noseTipOutM": {
-   "v": 0.275,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the tip stands before the face."
+   "v": 0.36,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the tip stands before the face. Take 33 (Dec 7, 2026): 0.36 (before: 0.275), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "noseBridgeHalfM": {
-   "v": [
-    0.085,
-    0.16
-   ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. Half the width of the flat ridge: at the root, at the tip."
+   "v": [0.08, 0.15],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Half the width of the flat ridge: at the root, at the tip. Take 33 (Dec 7, 2026): [0.08, 0.15] (before: [0.085, 0.16]), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "noseSideSlope": {
-   "v": 1.25,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. How steep the nose's side planes are."
+   "v": 2.6,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How steep the nose's side planes are. Take 33 (Dec 7, 2026): 2.6 (before: 1.25), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "noseWingHalfM": {
-   "v": 0.31,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.285)."
+   "v": 0.25,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.285). Take 33 (Dec 7, 2026): 0.25 (before: 0.31), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "noseWingSideSlope": {
-   "v": 3.0,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 2.2)."
+   "v": 3.5,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 2.2). Take 33 (Dec 7, 2026): 3.5 (before: 3.0), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "noseWingTallM": {
    "v": 0.2,
@@ -912,62 +909,16 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "lipHalfM": {
-   "v": 0.385,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. Half the mouth's width."
+   "v": 0.35,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. Half the mouth's width. Take 33 (Dec 7, 2026): 0.35 (before: 0.385), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "lipTaperPower": {
    "v": 0.8,
    "note": "Starting number, STATED from the sheet by eye, held beside it."
   },
   "lipLine": {
-   "v": [
-    [
-     "mouthZ",
-     -0.062,
-     0.0
-    ],
-    [
-     "mouthZ",
-     -0.052,
-     0.085
-    ],
-    [
-     "mouthZ",
-     -0.03,
-     0.118
-    ],
-    [
-     "mouthZ",
-     -0.012,
-     0.125
-    ],
-    [
-     "mouthZ",
-     0,
-     0.078
-    ],
-    [
-     "mouthZ",
-     0.012,
-     0.115
-    ],
-    [
-     "mouthZ",
-     0.04,
-     0.085
-    ],
-    [
-     "mouthZ",
-     0.052,
-     0.06
-    ],
-    [
-     "mouthZ",
-     0.06,
-     0.0
-    ]
-   ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The lips up the middle, over the mouth's block: each [the measured cut between the lips, added to it, metres]. The hollow under the lower lip is the measured one. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the lips rise from a sharp edge to a flat, as the sheet's do (before: [[\"mouthZ\", -0.059, 0.0], [\"mouthZ\", -0.036, 0.1014], [\"mouthZ\", -0.012, 0.117], [\"mouthZ\", 0, 0.078], [\"mouthZ\", 0.014, 0.1061], [\"mouthZ\", 0.045, 0.0624], [\"mouthZ\", 0.056, 0.0234], [\"mouthZ\", 0.06, 0.0]])."
+   "v": [["mouthZ", -0.075, 0.0], ["mouthZ", -0.066, 0.06], ["mouthZ", -0.048, 0.125], ["mouthZ", -0.026, 0.155], ["mouthZ", -0.009, 0.13], ["mouthZ", 0, 0.08], ["mouthZ", 0.009, 0.115], ["mouthZ", 0.024, 0.14], ["mouthZ", 0.044, 0.115], ["mouthZ", 0.06, 0.06], ["mouthZ", 0.07, 0.0]],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The lips up the middle, over the mouth's block: each [the measured cut between the lips, added to it, metres]. The hollow under the lower lip is the measured one. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the lips rise from a sharp edge to a flat, as the sheet's do (before: [[\"mouthZ\", -0.059, 0.0], [\"mouthZ\", -0.036, 0.1014], [\"mouthZ\", -0.012, 0.117], [\"mouthZ\", 0, 0.078], [\"mouthZ\", 0.014, 0.1061], [\"mouthZ\", 0.045, 0.0624], [\"mouthZ\", 0.056, 0.0234], [\"mouthZ\", 0.06, 0.0]]). Take 33 (Dec 7, 2026): [[\"mouthZ\", -0.075, 0.0], [\"mouthZ\", -0.066, 0.06], [\"mouthZ\", -0.048, 0.125], [\"mouthZ\", -0.026, 0.155], [\"mouthZ\", -0.009, 0.13], [\"mouthZ\", 0, 0.08], [\"mouthZ\", 0.009, 0.115], [\"mouthZ\", 0.024, 0.14], [\"mouthZ\", 0.044, 0.115], [\"mouthZ\", 0.06, 0.06], [\"mouthZ\", 0.07, 0.0]] (before: [[\"mouthZ\", -0.062, 0.0], [\"mouthZ\", -0.052, 0.085], [\"mouthZ\", -0.03, 0.118], [\"mouthZ\", -0.012, 0.125], [\"mouthZ\", 0, 0.078], [\"mouthZ\", 0.012, 0.115], [\"mouthZ\", 0.04, 0.085], [\"mouthZ\", 0.052, 0.06], [\"mouthZ\", 0.06, 0.0]]), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "mouthCutM": {
    "v": [
@@ -1114,6 +1065,14 @@
    "v": [0.65, 1.25],
    "note": "Starting number. Take 32 (Dec 6, 2026). What every other head (upright or fallen) has in the place of `rootFlat`: the flattening its roots were baked with, for the same reason as `variantRootFlare`."
   },
+  "variantFaceKept": {
+   "v": {"noseTipOutM": 0.275, "noseBall": [0.24, 0.2, 0.1, 0.325, 0.5], "noseWingOutM": 0.2, "noseSideSlope": 1.25, "noseBridgeHalfM": [0.085, 0.16], "noseWingHalfM": 0.31, "noseWingSideSlope": 3.0, "lipBow": [0.11, 0.45], "lipHalfM": 0.385, "lipLine": [["mouthZ", -0.062, 0.0], ["mouthZ", -0.052, 0.085], ["mouthZ", -0.03, 0.118], ["mouthZ", -0.012, 0.125], ["mouthZ", 0, 0.078], ["mouthZ", 0.012, 0.115], ["mouthZ", 0.04, 0.085], ["mouthZ", 0.052, 0.06], ["mouthZ", 0.06, 0.0]], "cheekFold": [0.035, 0.07, 0.05, -0.03, 0.02, 0.11]},
+   "note": "Starting number. Take 33 (Dec 7, 2026). What every other head (upright or fallen) has in the place of the sample head's nose and lips, each number by its name: the numbers its face was baked with, so that its files stay byte for byte as they are until it is held beside the picture with the sample head's. Held beside the sheet `T-G` and `S04`, unmarked (STATED by eye), the sample head's nose was a low broad wedge and its mouth a wide slot between thin lips, where the sheet has a nose that stands far out with steep sides and full lips on a narrower mouth; the sample head now takes the eleven numbers the near right head carries since take 20. A head that has numbers of its own for these names (`variantDiscCarve`, `fallenCarve`, `fallenCarveEach`) takes those over these, as before."
+  },
+  "noseSeen": {
+   "v": [0.18, 0.29, 0.125, 0.2, 0.3],
+   "note": "Starting number. Take 33 (Dec 7, 2026). What the test beside the scene's code holds of the sample head's nose, on the points of each file's stone: [the least it stands before the cheeks beside it, in metres; the most it is wide half way out (half its width), in metres; the share of the stone's width either side of the middle within which its tip is looked for; the two shares of the stone's width, from the middle, between which the cheek is taken]. MEASURED by code on the `preview` files: 0.143 m out and 0.325 m half wide before the take, 0.203 m and 0.260 m with it. No bake reads this number."
+  },
   "variantRootHollowReachM": {
    "v": 0.035,
    "note": "Starting number. The other heads of the causeway and the crossing (variants.py), Dec 6, 2026, take 25: from how far off the stone's skin a root of another head counts as open (rootHollowReachM), which variants.py writes into that head's data in the place of the sample head's: the value every other head was baked with, so that its file stays as it is until that head is baked anew with the wider shade."
@@ -1197,14 +1156,8 @@
    "note": "Starting number. A root stands still where, over this many steps, it has made less than this share of their length as way (it turns on the spot under a ledge, the band's lower edge, and grows a knuckle there); it is then let go straight down for this many steps and sits on the skin again. New in v64, for the lead's point (c) of 3:06 PM MT, Dec 3. MEASURED in v64: no root stands still (the least way made by any root over these steps is 0.62 of their length), so this guard did not act there; the knuckle was a fork's joint, see rootForks."
   },
   "noseBall": {
-   "v": [
-    0.24,
-    0.2,
-    0.1,
-    0.325,
-    0.5
-   ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The swollen tip of the nose: [half across, half tall, its middle over the measured underside, how far it stands out, how blunt (less is blunter)], metres."
+   "v": [0.26, 0.22, 0.1, 0.42, 0.5],
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The swollen tip of the nose: [half across, half tall, its middle over the measured underside, how far it stands out, how blunt (less is blunter)], metres. Take 33 (Dec 7, 2026): [0.26, 0.22, 0.1, 0.42, 0.5] (before: [0.24, 0.2, 0.1, 0.325, 0.5]), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "rootSway": {
    "v": [
@@ -1255,26 +1208,16 @@
    "note": "Starting number. The cut line round the lids, where they meet the hollow: how deep and how wide, in metres (a depth of 0: no line). Since the fallen heads' take 13 (the lead's note n3030 of Dec 5, 2026, point 3: heavier lids, a deeper inner corner and a brow that overhangs, so that form alone throws the socket's shadow; reshape the eye). The standing heads keep the number that changes nothing; a fallen head takes its own from fallenCarve."
   },
   "cheekFold": {
-   "v": [
-    0.035,
-    0.07,
-    0.05,
-    -0.03,
-    0.02,
-    0.11
-   ],
-   "note": "Starting number. The fold from the nose's wing to the mouth's corner: its start beside the wing and over the nose's base, its end beside the lip's corner and under the mouth's line (four offsets in metres), its depth and its width in metres."
+   "v": [0.035, 0.07, 0.05, -0.03, 0.04, 0.14],
+   "note": "Starting number. The fold from the nose's wing to the mouth's corner: its start beside the wing and over the nose's base, its end beside the lip's corner and under the mouth's line (four offsets in metres), its depth and its width in metres. Take 33 (Dec 7, 2026): [0.035, 0.07, 0.05, -0.03, 0.04, 0.14] (before: [0.035, 0.07, 0.05, -0.03, 0.02, 0.11]), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "noseRootMeltM": {
    "v": 0.07,
    "note": "Starting number. How wide the join of the nose's root and the brows is eased, in metres."
   },
   "lipBow": {
-   "v": [
-    0.11,
-    0.45
-   ],
-   "note": "Starting number. The upper lip's two peaks: the half width of the dip between them in metres, and how much thinner the lip is in the middle (share)."
+   "v": [0.12, 0.5],
+   "note": "Starting number. The upper lip's two peaks: the half width of the dip between them in metres, and how much thinner the lip is in the middle (share). Take 33 (Dec 7, 2026): [0.12, 0.5] (before: [0.11, 0.45]), the number the near right head carries since take 20 (`variantDiscCarve`); the other heads keep the number before by `variantFaceKept`."
   },
   "chinBoss": {
    "v": [

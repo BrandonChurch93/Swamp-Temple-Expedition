@@ -763,6 +763,52 @@ export function wideAt(bytes: Uint8Array, stone: string, solid: LayoutSolid, at:
 }
 
 /**
+ * How the nose of a head's stone stands, on the file's own points (take 33): how far its tip stands before the
+ * cheeks beside it and how wide it is half way out (half its width), both in metres. The nose is looked for
+ * between `between`, two shares of the stone's height (its underside and the brow's edge); `seen` is the data's
+ * `noseSeen`, of which the third number is the share of the stone's width either side of the middle within which
+ * the tip is looked for, and the fourth and fifth the shares of the width, from the middle, between which the
+ * cheek is taken. Null where the stone has no point in one of those places.
+ */
+export function noseOf(bytes: Uint8Array, stone: string, between: readonly number[], seen: readonly number[]): { outM: number; halfWideM: number } | null {
+  const glb = readGlb(bytes);
+  const points: number[][] = [];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const p of rowsOf(glb, prim.attributes.POSITION)) points.push(p);
+    }
+  }
+  if (points.length === 0) return null;
+  const lo = [0, 1].map((k) => points.reduce((a, p) => Math.min(a, p[k]), Infinity));
+  const hi = [0, 1].map((k) => points.reduce((a, p) => Math.max(a, p[k]), -Infinity));
+  const [wide, tall, middle] = [hi[0] - lo[0], hi[1] - lo[1], (lo[0] + hi[0]) / 2];
+  const band = points.filter((p) => p[1] - lo[1] > between[0] * tall && p[1] - lo[1] < between[1] * tall);
+  const off = (p: number[]): number => Math.abs(p[0] - middle);
+  const front = (of: number[][]): number => of.reduce((a, p) => Math.max(a, p[2]), -Infinity);
+  const tip = front(band.filter((p) => off(p) < seen[2] * wide));
+  const cheek = front(band.filter((p) => off(p) > seen[3] * wide && off(p) < seen[4] * wide));
+  if (!Number.isFinite(tip) || !Number.isFinite(cheek)) return null;
+  const halfWay = band.filter((p) => off(p) < seen[4] * wide && p[2] > (tip + cheek) / 2);
+  return { outM: tip - cheek, halfWideM: halfWay.reduce((a, p) => Math.max(a, off(p)), 0) };
+}
+
+/**
+ * What is wrong with the nose of the sample head (take 33; the sheet `T-G` and `S04` have a nose that stands far
+ * out with steep sides, where the head's was a low broad wedge). Nothing where the nose of the file `name` stands
+ * at least `seen[0]` metres before the cheeks beside it and is at most `seen[1]` metres wide half way out (half
+ * its width). `seen` is the data's `noseSeen`.
+ */
+export function noseFaults(name: string, nose: { outM: number; halfWideM: number } | null, seen: readonly number[]): string[] {
+  if (seen.length < 5 || !seen.every((v) => Number.isFinite(v) && v > 0) || seen[3] >= seen[4]) return [`the data's noseSeen ${JSON.stringify(seen)} is not five numbers over 0, the fourth under the fifth.`];
+  if (nose === null) return [`the stone of ${name} has no nose to measure: no point of it where the tip or the cheek is looked for.`];
+  const faults: string[] = [];
+  if (nose.outM < seen[0]) faults.push(`the nose of ${name} stands only ${nose.outM.toFixed(3)} m before the cheeks beside it, where the data asks for ${seen[0]} m at least.`);
+  if (nose.halfWideM > seen[1]) faults.push(`the nose of ${name} is ${nose.halfWideM.toFixed(3)} m wide half way out (half its width), where the data allows ${seen[1]} m at most.`);
+  return faults;
+}
+
+/**
  * What is wrong with a head's headdress (the lead's note n2610 of Dec 4, 2026, point 5: the near right head's
  * flat disc). Nothing where a head whose record says it bears a flat disc stands at least `seen[1]` of its box's
  * width across at `seen[0]` of its height (the disc's rim), and a head without stands narrower there (its crown
