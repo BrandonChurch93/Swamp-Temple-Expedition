@@ -60,6 +60,12 @@ export interface LookNumbers {
      */
     lanternTimesByArea: Record<string, number>;
     /**
+     * `lowMistTimesByArea`: the low mist of one room, by its area's id in world/layout.json: `lowMistPerM` is taken
+     * times this number there, in the mist's pass and in the glow a wet surface mirrors. A room with no row holds
+     * the common low mist, as before the key stood.
+     */
+    lowMistTimesByArea: Record<string, number>;
+    /**
      * `bounceTimesByArea`: the daylight one room throws back (`bounce01`) on what stands in it, by its area's id in
      * world/layout.json, times this number, and the length beyond the room's bounds over which that eases back to
      * the common share. A room with no row is lit by `bounce01` alone, as before the key stood.
@@ -363,6 +369,11 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!areaIds.includes(id)) throw new Error(`\`inside.lanternTimesByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
     if (!(lampByArea.child(id).number('times') >= 0)) throw new Error(`\`inside.lanternTimesByArea\` of the look file gives the area "${id}" a number under 0: the carried light burns 0 times or more.`);
   }
+  const lowMistByArea = inside.child('lowMistTimesByArea');
+  for (const id of lowMistByArea.names()) {
+    if (!areaIds.includes(id)) throw new Error(`\`inside.lowMistTimesByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+    if (!(lowMistByArea.child(id).number('times') >= 0)) throw new Error(`\`inside.lowMistTimesByArea\` of the look file gives the area "${id}" a number under 0: a room holds 0 times the low mist or more.`);
+  }
   const bounceByArea = inside.child('bounceTimesByArea');
   for (const id of bounceByArea.names()) {
     if (!areaIds.includes(id)) throw new Error(`\`inside.bounceTimesByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
@@ -553,6 +564,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'), wetGlow01: share01(inside, 'wetGlow01'), wetGlowPatchM: over0(inside, 'wetGlowPatchM'), wetGlowDamp01: share01(inside, 'wetGlowDamp01'),
       openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
       lanternTimesByArea: Object.fromEntries(lampByArea.names().map((id) => [id, lampByArea.child(id).number('times')])),
+      lowMistTimesByArea: Object.fromEntries(lowMistByArea.names().map((id) => [id, lowMistByArea.child(id).number('times')])),
       bounceTimesByArea: Object.fromEntries(bounceByArea.names().map((id) => [id, { times: bounceByArea.child(id).number('times'), easeM: bounceByArea.child(id).number('easeM') }])),
       wetFloorByArea: Object.fromEntries(wetFloors.names().map((id) => [id, { wet01: wetFloors.child(id).number('wet01') }])),
       bounceTintByArea: Object.fromEntries(bounceTints.names().map((id) => [id, { tint: bounceTints.child(id).triple('tint') }])),
