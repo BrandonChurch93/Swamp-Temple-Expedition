@@ -1,6 +1,6 @@
 # report.md of look_builder (branch agent/look-report; never merged anywhere; rewritten at each limit)
 
-TIME: 12:29 PM MT, Dec 7, 2026 (the clock): the limit of 12:55 PM MT, Dec 7, 2026 (n3045: on git). The order of work is the deputy's n3072 (11:33 AM MT), which keeps n3065: the heart first; then the flooded room's roof and the log run's far end; the answer on the far builder's three asks on the torrent's row with the pair beside S13.
+TIME: 12:31 PM MT, Dec 7, 2026 (the clock): A MEND of the report of 12:29 PM MT (the limit of 12:55 PM MT, Dec 7, 2026; n3045: on git): slip 172 named; nothing else moved. The order of work is the deputy's n3072 (11:33 AM MT), which keeps n3065: the heart first; then the flooded room's roof and the log run's far end; the answer on the far builder's three asks on the torrent's row with the pair beside S13.
 
 HEAD: `agent/look` = `f912cc5cd1bff56ceffa53c231545fb97b734034` (pushed 12:27 PM MT; = commit `8c8108ed` + a merge of `origin/main`). `origin/main` = `29d8a88e073eb759f6475c93f0980905c0efaab1` at the time above; it is in my head.
 
@@ -56,6 +56,7 @@ MY WORST PLACE BY NAME (by my eye beside the pictures): (1) the heart beside S12
 ## Readings, slips, disk (mine)
 
 - SLIPS 169 to 171 (a step before the reread of my saved brief after a cut of my memory): 169 at about 12:05 PM MT (four calls: one read of a source file, a rough chain started, one read of the torrent's row, one poll); 170 at about 12:12 PM MT (three calls: a poll, the crowns' numbers written into my data file with one load of the reader, a poll); 171 at about 12:19 PM MT (three calls: one read of an old script, the broken copies run87, then run87b with own tests and tsc). In none was a picture opened or anything outside my folders touched; after each the brief was read again (lines 1 to 62 and from line 3035 to the end; the lines between are held by summary).
+- SLIP 172 (the same kind), at about 12:28 PM MT: six steps before the reread: my three report pictures opened (my own pairs beside S12 and S13, unmarked), one read of an old script, one read of git's heads, disk and memory, this report written, checked and pushed (`1f6316f6`). No test run, nothing outside my folders touched. Then the brief was read again, 12:30:03 to 12:30:57 PM MT.
 - A banned word of mine: the crowns' notes and comments, written at 12:14 PM MT, held the word for flat ground that rule 7 forbids, in three files; the words check caught it before the commit; it was never committed.
 - Peers' data taken onto the list, no answer sent. I opened none of the other builders' pictures.
 - Disk: 5273 MB free at 12:28 PM MT (MEASURED, df).
