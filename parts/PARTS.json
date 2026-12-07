@@ -1916,7 +1916,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "pipeline/blender/causeway/sample/mound.py",
@@ -2340,7 +2340,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -2403,7 +2403,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -2466,7 +2466,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -2529,7 +2529,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -2592,7 +2592,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -2655,7 +2655,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -2702,7 +2702,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -2749,7 +2749,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -2796,7 +2796,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -2843,7 +2843,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -2974,7 +2974,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3021,7 +3021,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3068,7 +3068,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3115,7 +3115,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3178,7 +3178,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3241,7 +3241,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3304,7 +3304,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3359,7 +3359,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3414,7 +3414,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3477,7 +3477,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3540,7 +3540,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3595,7 +3595,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3650,7 +3650,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3705,7 +3705,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3760,7 +3760,7 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3799,23 +3799,23 @@
           "files": [
             {
               "path": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-              "sha256": "dc0784d44acf35f63697fe8377391df673bd468ae45adea46039e1deb2b353da"
+              "sha256": "789d572e4f88f73b5488ae004a185a55c5a3f0da646cadd2b707e79127ee1f15"
             },
             {
               "path": "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
-              "sha256": "1305331ca7cb8343fb198abc4246d2c9c80235c962c95e26efb34121570f1b6b"
+              "sha256": "b1b681412f990be1999dd03079d47c62a0ac35086037ae2db435f7dfa207e897"
             },
             {
               "path": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-              "sha256": "3af6b815589eacf9e416acfa2b97b7eda24f8885d81a7cbd41a1e2d4cc48516b"
+              "sha256": "8dd7c5b184879ed1fa1f01c0418a481cd1618bb2935ff69cad5dee0a9377e7fd"
             },
             {
               "path": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
-              "sha256": "f8aace489a74ba05554c2dfaedd669c8a1e794e88ad875ab0104f42e76b1def2"
+              "sha256": "57a9ef2c42cdaf2bdcb8d64dc53e583cb462a92487aa33c8b679c18e3c107147"
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3854,23 +3854,23 @@
           "files": [
             {
               "path": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
-              "sha256": "0c20040a9a3c0cd16ed3d4592c47bb9109d8651c03aaeba41339b923f2b98b2f"
+              "sha256": "25f5758929e445ca7da1c2b7a556dcf2d0b48c073c1ce0ff946306d4b4ef3682"
             },
             {
               "path": "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
-              "sha256": "8f1fcd2cf0b75a512320b362f603becd929ca3aeb6bf0c1d2b15b2b98f0d13fd"
+              "sha256": "1c4d9b0d77874ba77501230d52f8494273df4f768d8d9a1887842f602b1cc182"
             },
             {
               "path": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-              "sha256": "878f4194140ad5c5f3e0ee7ce47c39d5559e4bbb6dacea1285f650c56eb0cb09"
+              "sha256": "d835ee92435a023f0b7e5747a5ae3338fbcf4967e595e856a2e9a3754ccf9e16"
             },
             {
               "path": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
-              "sha256": "2eca4befe4dd00d932ac794e53e809c565adbdf8bd7ca377f050780d6c3722a4"
+              "sha256": "40648cfa03bdc7cbf872698f7c60cfe93cddbb35c05a9989a1d2daf8ae6961c1"
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "74102db03dcc799078b917bd69ba16e87b17290ed06783e2b39195fdd48244d2"
+              "sha256": "65bfa080681df883f37222e117df4fd799807a4511b30966654019643af83706"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
@@ -3958,7 +3958,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4001,7 +4001,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4100,7 +4100,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4143,7 +4143,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4186,7 +4186,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4229,7 +4229,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4272,7 +4272,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4315,7 +4315,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4358,7 +4358,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4401,7 +4401,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4444,7 +4444,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4487,7 +4487,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4530,7 +4530,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4573,7 +4573,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4612,7 +4612,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4656,7 +4656,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4688,11 +4688,11 @@
           "files": [
             {
               "path": "public/models/gate/stone/roots-and-moss-over-the-tiers-of-the-temple-front.glb",
-              "sha256": "01f30ce33e1c584f53b3bf89620c476b567c51d6c5ed52357c632fc7bd253623"
+              "sha256": "6c42313eeceb2331ec4d3b1472bfe3b864df0f6e58e37a8bfb7bd6c1f0b4ee7c"
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4728,7 +4728,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4764,7 +4764,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4800,7 +4800,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4840,7 +4840,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "a32f8e046e9526f4cc53abecfecf0caa0246a94e37a6bfa6b546e6de6d600932"
+              "sha256": "603735c4a66da0cf57c18daf244d8c6d53bfc5a15a2df148a33fba58d1d585e2"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4879,7 +4879,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4922,7 +4922,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "6e9b7152a073be5212c31879e20c24d45b373764ce29ed713a1db8c345feec93"
+              "sha256": "4b9cdcfe2630c47e1246c48b8caec8ba7f0580f45e1579241f528e376a980e26"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4965,7 +4965,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "a32f8e046e9526f4cc53abecfecf0caa0246a94e37a6bfa6b546e6de6d600932"
+              "sha256": "603735c4a66da0cf57c18daf244d8c6d53bfc5a15a2df148a33fba58d1d585e2"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5001,7 +5001,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "a32f8e046e9526f4cc53abecfecf0caa0246a94e37a6bfa6b546e6de6d600932"
+              "sha256": "603735c4a66da0cf57c18daf244d8c6d53bfc5a15a2df148a33fba58d1d585e2"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5037,7 +5037,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "a32f8e046e9526f4cc53abecfecf0caa0246a94e37a6bfa6b546e6de6d600932"
+              "sha256": "603735c4a66da0cf57c18daf244d8c6d53bfc5a15a2df148a33fba58d1d585e2"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5060,7 +5060,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-far-bake",
-              "commit": "f403948c",
+              "commit": "683aeb06",
               "path": "pipeline/blender/gate/stone.py"
             },
             "planned": null,
@@ -5069,11 +5069,11 @@
           "files": [
             {
               "path": "public/models/gate/roots-over-the-temple-top.glb",
-              "sha256": "2a6ad5b67a3304eb4991ef0889c8d3e3fbef1aaac31b41fc567e8bdf3fa0a51f"
+              "sha256": "420b4a7b55b7280f9197f7f088a9c855f8915f9e8cda0bd52487a8936b2560af"
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "a32f8e046e9526f4cc53abecfecf0caa0246a94e37a6bfa6b546e6de6d600932"
+              "sha256": "603735c4a66da0cf57c18daf244d8c6d53bfc5a15a2df148a33fba58d1d585e2"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5109,7 +5109,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "a32f8e046e9526f4cc53abecfecf0caa0246a94e37a6bfa6b546e6de6d600932"
+              "sha256": "603735c4a66da0cf57c18daf244d8c6d53bfc5a15a2df148a33fba58d1d585e2"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5145,7 +5145,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "a32f8e046e9526f4cc53abecfecf0caa0246a94e37a6bfa6b546e6de6d600932"
+              "sha256": "603735c4a66da0cf57c18daf244d8c6d53bfc5a15a2df148a33fba58d1d585e2"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -11053,7 +11053,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11095,7 +11095,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11137,7 +11137,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11179,7 +11179,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11221,7 +11221,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11263,7 +11263,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11292,7 +11292,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-far-bake",
-              "commit": "9c389b32",
+              "commit": "683aeb06",
               "path": "pipeline/blender/heart/stone.py"
             },
             "planned": null,
@@ -11301,11 +11301,11 @@
           "files": [
             {
               "path": "public/models/heart/stone/passage-wall-left.glb",
-              "sha256": "a8c9588a9c8514deee134aab41a60458578c92e178e171de691b3046430f8d5e"
+              "sha256": "dfb3e61765cc1913875e58a64124fa086377e3cad19f8d8451e3e9503bf4fb0b"
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11347,7 +11347,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11389,7 +11389,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11431,7 +11431,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11497,7 +11497,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11539,7 +11539,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11581,7 +11581,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11623,7 +11623,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11665,7 +11665,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11707,7 +11707,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11749,7 +11749,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11791,7 +11791,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11833,7 +11833,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11875,7 +11875,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11917,7 +11917,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -11959,7 +11959,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12001,7 +12001,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12043,7 +12043,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12085,7 +12085,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12114,7 +12114,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-far-bake",
-              "commit": "a1d09af6",
+              "commit": "683aeb06",
               "path": "pipeline/blender/heart/stone.py"
             },
             "planned": null,
@@ -12123,11 +12123,11 @@
           "files": [
             {
               "path": "public/models/heart/stone/chamber-wall-run-15.glb",
-              "sha256": "af187506808fa6667725f32485489059f5022181e9b399dbb46a1aa07ce1b451"
+              "sha256": "58971790ad368d2c0cb2a50687bca268d24d786f2eb6e247ebad8d57bb1a1f87"
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12169,7 +12169,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12211,7 +12211,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12253,7 +12253,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12295,7 +12295,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12337,7 +12337,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12379,7 +12379,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12419,7 +12419,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12461,7 +12461,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12527,7 +12527,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12569,7 +12569,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12693,7 +12693,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12729,7 +12729,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12765,7 +12765,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12805,7 +12805,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12841,7 +12841,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -12877,7 +12877,7 @@
             },
             {
               "path": "public/models/heart/stone/models.json",
-              "sha256": "d9a258be8fc32bb8f145899b1f16d295ac9cd257c59e441ddf0ffc0469fc2210"
+              "sha256": "a537aa537d774d568af79b0569f5d5e029a1049a3a8dce15b6881b3f88b0dbd1"
             },
             {
               "path": "src/scenes/heart/draw.ts",
@@ -13339,7 +13339,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "2602f01d",
+              "commit": "a50342c8",
               "path": "pipeline/blender/hands/build.py"
             },
             "planned": null,
@@ -13356,19 +13356,19 @@
             },
             {
               "path": "src/hands/skin.json",
-              "sha256": "3fb043dc407c009080031c1393903e45a7685f97e2d27dd5a42a508099026fc1"
+              "sha256": "ce8b16440021f13891a4a6a2ca39dbe33667db93ec1295e38ba516d4b4ac6e8c"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "eeb05ce1315adb7a93725ea22d55b72dc0787a6dd8f8e8c66c483c6430f20af6"
+              "sha256": "a1849886c4246cbb13218be542c3f327498738049411d684d4bca19a433aaffb"
             },
             {
               "path": "public/models/hands/hand-right.glb",
-              "sha256": "19f4a768f435d1b7909327ec3bc0d6b99a5f566265b77ebfd2edbaf437509ce3"
+              "sha256": "56b25b63078b91b282b80b4296be7afc5806295cfce97779ea8c0d7e5c9716d0"
             },
             {
               "path": "public/models/hands/hand-right.rough.glb",
-              "sha256": "fd099bc760dc2f01550bca86cb65727b88d6e23986ed678feccb1bbc462bf486"
+              "sha256": "69aa3fcf9b6cb6091cc31f7d9c8f22a5a6aef0c873a295ff0030b8eb84dca5a7"
             }
           ],
           "standInSha256": {
@@ -13389,7 +13389,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "2602f01d",
+              "commit": "a50342c8",
               "path": "pipeline/blender/hands/build.py"
             },
             "planned": null,
@@ -13406,19 +13406,19 @@
             },
             {
               "path": "src/hands/skin.json",
-              "sha256": "3fb043dc407c009080031c1393903e45a7685f97e2d27dd5a42a508099026fc1"
+              "sha256": "ce8b16440021f13891a4a6a2ca39dbe33667db93ec1295e38ba516d4b4ac6e8c"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "eeb05ce1315adb7a93725ea22d55b72dc0787a6dd8f8e8c66c483c6430f20af6"
+              "sha256": "a1849886c4246cbb13218be542c3f327498738049411d684d4bca19a433aaffb"
             },
             {
               "path": "public/models/hands/hand-left.glb",
-              "sha256": "c36a854acf5a9397610881df68b013837723eb4c7091c53a3cc5e1aff6b10bc8"
+              "sha256": "55cd9b32f1c6b9488f13695884191e8d8ef958b9126af415455f661ab3e0b595"
             },
             {
               "path": "public/models/hands/hand-left.rough.glb",
-              "sha256": "88ff0984793bbd5c78fa0791fb6eb6a16323c951fea53d5742fe5cfde3cb0fa8"
+              "sha256": "d1bfa259d95d8a2bca67e254dde6a269f3b6c587ecb32852a5805ec517d8d95d"
             }
           ],
           "standInSha256": {
@@ -13460,7 +13460,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "eeb05ce1315adb7a93725ea22d55b72dc0787a6dd8f8e8c66c483c6430f20af6"
+              "sha256": "a1849886c4246cbb13218be542c3f327498738049411d684d4bca19a433aaffb"
             },
             {
               "path": "public/models/hands/machete.glb",
@@ -13507,7 +13507,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "eeb05ce1315adb7a93725ea22d55b72dc0787a6dd8f8e8c66c483c6430f20af6"
+              "sha256": "a1849886c4246cbb13218be542c3f327498738049411d684d4bca19a433aaffb"
             },
             {
               "path": "public/models/hands/sheath.glb",
@@ -13554,7 +13554,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "eeb05ce1315adb7a93725ea22d55b72dc0787a6dd8f8e8c66c483c6430f20af6"
+              "sha256": "a1849886c4246cbb13218be542c3f327498738049411d684d4bca19a433aaffb"
             },
             {
               "path": "public/models/hands/lantern.glb",
@@ -13605,7 +13605,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "eeb05ce1315adb7a93725ea22d55b72dc0787a6dd8f8e8c66c483c6430f20af6"
+              "sha256": "a1849886c4246cbb13218be542c3f327498738049411d684d4bca19a433aaffb"
             },
             {
               "path": "public/models/hands/belt-hook.glb",
@@ -13658,7 +13658,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "eeb05ce1315adb7a93725ea22d55b72dc0787a6dd8f8e8c66c483c6430f20af6"
+              "sha256": "a1849886c4246cbb13218be542c3f327498738049411d684d4bca19a433aaffb"
             },
             {
               "path": "public/models/hands/post-hook.glb",
@@ -13712,7 +13712,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "eeb05ce1315adb7a93725ea22d55b72dc0787a6dd8f8e8c66c483c6430f20af6"
+              "sha256": "a1849886c4246cbb13218be542c3f327498738049411d684d4bca19a433aaffb"
             },
             {
               "path": "public/models/hands/disc.glb",
@@ -13766,7 +13766,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "eeb05ce1315adb7a93725ea22d55b72dc0787a6dd8f8e8c66c483c6430f20af6"
+              "sha256": "a1849886c4246cbb13218be542c3f327498738049411d684d4bca19a433aaffb"
             },
             {
               "path": "public/models/hands/idol.glb",
