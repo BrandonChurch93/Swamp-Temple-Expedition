@@ -1661,28 +1661,28 @@
       "swamp-trunk-bark": {
         "note": "Swamp trunk bark: red-brown plates between deep furrows that run up the trunk.",
         "colour": [
-          0.2,
-          0.11,
-          0.06
+          0.17,
+          0.135,
+          0.105
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 6:01 AM MT, Dec 7, 2026: [0.2, 0.11, 0.06] to [0.15, 0.125, 0.1]: n3050, line 4: grey-brown, not red-brown (trial bw-C2) LOG 6:02 AM MT, Dec 7, 2026: [0.15, 0.125, 0.1] to [0.17, 0.135, 0.105]: held by my own case over the thick vines red (0.16): the trunks stay a little redder than the vines",
         "darkColour": [
-          0.025,
-          0.018,
-          0.012
+          0.05,
+          0.04,
+          0.03
         ],
-        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. LOG 6:01 AM MT, Dec 7, 2026: [0.025, 0.018, 0.012] to [0.05, 0.04, 0.03]: n3050, line 4: the furrows dark grey-brown, not black (trial bw-C2)",
         "roughness01": 0.9,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
-          0.55,
-          0.07
+          0.9,
+          0.12
         ],
-        "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres.",
-        "furrow01": 0.6,
-        "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
-        "reliefM": 0.003,
-        "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
+        "grainMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The length of its grain along and across, in metres. LOG 6:01 AM MT, Dec 7, 2026: [0.55, 0.07] to [0.9, 0.12]: n3050, line 4: broader plates between deeper furrows (trial bw-C2)",
+        "furrow01": 0.85,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0). LOG 6:01 AM MT, Dec 7, 2026: 0.6 to 0.85: n3050, line 4: furrowed bark (trial bw-C2)",
+        "reliefM": 0.012,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres. LOG 6:01 AM MT, Dec 7, 2026: 0.003 to 0.012: n3050, line 4: deeper furrows (trial bw-C2)",
         "seamM": 0,
         "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
         "moss01": 0.6,
@@ -1695,26 +1695,26 @@
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
           0.5,
-          0.42,
-          0.3
+          0.46,
+          0.4
         ],
-        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. Less red at 12:13 PM MT, Dec 4, 2026 ([0.7, 0.42, 0.26] before; the lead's notes n2440, point 4, and n2450, point 6: the limbs of the crossing's trunks read orange-red): MEASURED at boardwalk.test, rough tier, the sunlit bark of the trunk at the right: median (73,33,12) before, (58,34,15) after, where S02's trunks lie at (42,37,23) to (69,57,30); at boardwalk.look the kit's colour distance rose from 35.72 to 36.13. The red that is left comes from the sun's own colour on the bark.",
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. Less red at 12:13 PM MT, Dec 4, 2026 ([0.7, 0.42, 0.26] before; the lead's notes n2440, point 4, and n2450, point 6: the limbs of the crossing's trunks read orange-red): MEASURED at boardwalk.test, rough tier, the sunlit bark of the trunk at the right: median (73,33,12) before, (58,34,15) after, where S02's trunks lie at (42,37,23) to (69,57,30); at boardwalk.look the kit's colour distance rose from 35.72 to 36.13. The red that is left comes from the sun's own colour on the bark. LOG 6:01 AM MT, Dec 7, 2026: [0.5, 0.42, 0.3] to [0.5, 0.47, 0.42]: n3050, line 4: the makers sheet tinted greyer (trial bw-C2; right trunk 54/39/21 to 46/34/21 beside LOOK 35/28/22) LOG 6:02 AM MT, Dec 7, 2026: [0.5, 0.47, 0.42] to [0.5, 0.46, 0.4]: held by my own case under the heart trees grey (the lead note n2620): the swamp trunks sheet stays browner than the heart trees",
         "through01": 0,
         "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
         "carried01": 0,
         "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
         "mossMaskTimes": 1,
         "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
-        "rim01": 1,
-        "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none. LOG 6:01 AM MT, Dec 7, 2026: 1 to 0: the deputys note n3050, line 4 (cypress bark striped bright orange with hard rims; LOOK and S01 have grey-brown furrowed bark): by rough crops at boardwalk.look beside LOOK the bright stripes were the rim along every ridge, not the colour (trial bw-C2)",
         "clear01": 0,
         "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
         "lichenSizeTimes": 1.5,
         "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
         "lichenMore": 0.03,
         "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
-        "wetGloss01": 1,
-        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte.",
+        "wetGloss01": 0,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte. LOG 6:01 AM MT, Dec 7, 2026: 1 to 0: n3050, line 4: matt bark, no wet glints on the ridges (trial bw-C2)",
         "secondTint": [
           1,
           1,

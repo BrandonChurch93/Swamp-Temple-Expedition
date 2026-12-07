@@ -559,11 +559,41 @@ describe('a surface of the look', () => {
     expect(vine.colour[0]).toBeGreaterThan(vine.colour[1]);
     expect(vine.colour[1]).toBeGreaterThan(vine.colour[2]);
     expect(vine.colour[0] / vine.colour[2]).toBeLessThan(1.8);
-    // Less red than the trunk: red over blue well under the trunk's.
-    expect(vine.colour[0] / vine.colour[2]).toBeLessThan(0.7 * trunk.colour[0] / trunk.colour[2]);
-    expect(vine.rim01).toBeLessThan(trunk.rim01);
+    // No redder than the trunk: red over blue under the trunk's. Restated Dec 7, 2026: it read 'well under' (0.7 of
+    // the trunk's) and 'less of the sun's rim than the trunk', when the trunk's row was red-brown with a full rim; the
+    // deputy's note n3050, line 4, which is newer, has the trunks grey-brown without hard rims (the case below), so
+    // the vine's rim is held by its own bound.
+    expect(vine.colour[0] / vine.colour[2]).toBeLessThan(trunk.colour[0] / trunk.colour[2]);
+    expect(vine.rim01).toBeLessThanOrEqual(0.3);
     expect(vine.glow).toBe(0);
     expect(vine.metal01).toBe(0);
+  });
+
+  it('gives the swamp trunks a matt grey-brown bark of broad plates between deep furrows, with no rim of light along its ridges and moss on it (the deputy\'s note n3050, line 4, beside LOOK and S01: the bark drew striped bright orange with hard rims)', () => {
+    const trunk = look.surfaces.byName['swamp-trunk-bark'];
+    const greyOf = (c: readonly number[]): number => Math.min(...c) / Math.max(...c);
+    // Grey-brown: red first, and its three parts near each other, in the colour and in the tint of the maker's sheet.
+    expect(trunk.colour[0]).toBeGreaterThan(trunk.colour[1]);
+    expect(trunk.colour[1]).toBeGreaterThan(trunk.colour[2]);
+    expect(greyOf(trunk.colour)).toBeGreaterThan(0.55);
+    expect(greyOf(trunk.sheetTint)).toBeGreaterThan(0.75);
+    // Matt, and no bright line along a ridge: no rim of the sun, no wet glint.
+    expect(trunk.rim01).toBeLessThanOrEqual(0.1);
+    expect(trunk.wetGloss01).toBeLessThanOrEqual(0.1);
+    expect(trunk.roughness01).toBeGreaterThanOrEqual(0.9);
+    // Furrowed: broad plates, deep furrows that are dark and not black.
+    expect(trunk.furrow01).toBeGreaterThanOrEqual(0.8);
+    expect(trunk.grainM[1]).toBeGreaterThanOrEqual(0.1);
+    expect(trunk.grainM[0]).toBeGreaterThan(4 * trunk.grainM[1]);
+    expect(trunk.reliefM).toBeGreaterThanOrEqual(0.01);
+    for (let i = 0; i < 3; i += 1) {
+      expect(trunk.darkColour[i]).toBeLessThan(trunk.colour[i] / 2);
+      expect(trunk.darkColour[i]).toBeGreaterThan(trunk.colour[i] / 5);
+    }
+    // Moss on it, and bark: no metal, no light of its own.
+    expect(trunk.moss01).toBeGreaterThanOrEqual(0.5);
+    expect(trunk.metal01).toBe(0);
+    expect(trunk.glow).toBe(0);
   });
 
   it('gives the pull rings of the flooded room a green bronze of their own: greener than it is red or blue, dark in the hollows, dull, part metal, and no light of its own (walk_builder\'s line of Dec 5, 1:27 AM MT; the kit\'s material "Green bronze ring")', () => {
