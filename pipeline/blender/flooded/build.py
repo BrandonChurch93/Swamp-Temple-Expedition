@@ -211,19 +211,21 @@ def things():
         for name in K['things']:
             s = solids[name]; c = s['centre']; ax = max(range(3), key=lambda a: abs(s['travel'][a])); e1, e2 = [a for a in range(3) if a != ax]
             r = min(s['size']) / 2; R = max(s['size']) / 2 - r; n = K['roughAround'] if rough else K['around']; m = K['roughSides'] if rough else K['sides']
-            sh = shape(part(s), slug(K['material'])); rng = rng_for(name); off = rng.uniform(0, 1000); V, UV, M, F = [], [], [], []
+            if 'thickM' in K: R = R + r - K['thickM'] / 2; r = K['thickM'] / 2   # `thickM` (take 42, S09; optional): the ring's bar is this thick, where the layout's box gives the thinner bar of the thing the walker pulls; the ring keeps its width across (the layout's) and grows inward; a bar thicker than the box's thin side stands out of the box on its two flat sides by half the difference. No row uses it (the lead's note n3043)
+            sh = shape(part(s), slug(K['material'])); rng = rng_for(name); off = rng.uniform(0, 1000); V, UV, M, F = [], [], [], []; RT = [] if 'tone' in K else None   # `tone`, `toneM`, `toneScaleM` (take 42, S09; optional): the maker's tone of the ring's metal, a point's own by a noise of the place: dull old bronze, no fresh green; `moss01`: a little of the look's moss mask in patches
             for i in range(n):
                 a = 2 * math.pi * i / n; ca, sa = math.cos(a), math.sin(a)
                 for k in range(m):
                     b = 2 * math.pi * k / m; q = [0.0, 0.0, 0.0]; mid = [c[0], c[1], c[2]]; mid[e1] += R * ca; mid[e2] += R * sa
                     rv = r * (1.0 - K['wornShare01'] * abs(noise.noise(Vector((mid[0] / K['wornScaleM'], mid[1] / K['wornScaleM'], mid[2] / K['wornScaleM'] + off + k)))))
                     q[e1] = mid[e1] + rv * math.cos(b) * ca; q[e2] = mid[e2] + rv * math.cos(b) * sa; q[ax] = mid[ax] + rv * math.sin(b)
-                    V.append(tuple(q)); UV.append((R * a, r * b)); M.append((0.0, K['wet01'], 1.0))
+                    V.append(tuple(q)); UV.append((R * a, r * b)); M.append((clamp(K.get('moss01', 0.0) * clamp((0.5 + 0.5 * noise.noise(Vector((q[0] / 0.05, q[1] / 0.05, q[2] / 0.05 + off + 5.0))) - 0.55) / 0.15)), K['wet01'], 1.0))
+                    if RT is not None: RT.append(K['tone'] * (1.0 + K.get('toneM', 0.0) * noise.noise(Vector((q[0] / K.get('toneScaleM', 0.03), q[1] / K.get('toneScaleM', 0.03), q[2] / K.get('toneScaleM', 0.03) + off + 9.0)))))
                     i1, k1 = (i + 1) % n, (k + 1) % m; F.append([i * m + k, i1 * m + k, i1 * m + k1, i * m + k1])
             a_, b_, c_ = (V[k] for k in F[0][:3]); nrm = cross(tuple(b_[i] - a_[i] for i in range(3)), tuple(c_[i] - a_[i] for i in range(3)))
             mid = [c[0], c[1], c[2]]; mid[e1] += R
             if sum(nrm[i] * (a_[i] - mid[i]) for i in range(3)) < 0: F = [q[::-1] for q in F]
-            sh.add(V, F, UV, M); facts.setdefault('rings', []).append({'thing': name, 'acrossM': round(2 * (R + r), 4), 'thickM': round(2 * r, 4), 'flatAlong': 'xyz'[ax]})
+            sh.add(V, F, UV, M, RT); facts.setdefault('rings', []).append({'thing': name, 'acrossM': round(2 * (R + r), 4), 'thickM': round(2 * r, 4), 'flatAlong': 'xyz'[ax]})
 
     for K in T.get('frames', ()):   # a moulded frame about a doorway in a wall (S09): bands of worn blocks (as many as `wideM` names) on each jamb and over the head, each in its own wall's file, proud of the wall's face
         near, far = (solids[n] for n in K['sides']); top = solids[K['above']]; ax = min((0, 2), key=lambda a: top['size'][a]); al = 2 - ax
@@ -263,7 +265,7 @@ def things():
             f = clamp((y - over_y) / O['riseM']); return O['M'] * f * f * (3.0 - 2.0 * f)
         cv = s['centre'][av] + K.get('up01', 0.0) * (s['size'][av] / 2 - H2)   # `up01`: 1 lifts the head to its box's upper end, where it takes less than the whole length
         cell = K['roughCellM'] if rough else K['cellM']; nu, nv = max(8, round(2 * W2 / cell)), max(10, round(2 * H2 / cell)); rng = rng_for(s['name']); off = rng.uniform(0, 1000)
-        sh = shape(part(s), slug(K['material'])); V, UV, M, AT = [], [], [], []; TN = None; DS = []; CK = []; PT = []   # PT: how deep in a pit of the round's own wear each point of a whole head lies (0 to 1)   # TN: the maker's tone of each point where the head gives it point by point (`whole.carve`); DS: how far each point of a whole head stands off its plain round
+        sh = shape(part(s), slug(K['material'])); V, UV, M, AT = [], [], [], []; TN = None; DS = []; CK = []; PT = []; TR = []   # TR: how much of a run of moss from the eye lies on each point of a whole head (`whole.tears`)   # PT: how deep in a pit of the round's own wear each point of a whole head lies (0 to 1)   # TN: the maker's tone of each point where the head gives it point by point (`whole.carve`); DS: how far each point of a whole head stands off its plain round
         TO = K.get('tone')   # take 24 (S09): a wall head's stone is not of one tone: pale patches of lichen with a hard edge, and a fine mottle, as one number a point (`_TONE`), by a rule of the place for every point of the head
         CU = TO.get('crust') if TO else None   # `crust` (take 35, S09): the pale lichen is no even scatter of flecks: over the brow and the crown it grows together into a crust with ragged holes; from `from01` of the head's half height over its middle upward, across `over01`, the patches' threshold falls by `by01`
         if TO: sh.tone_at = lambda p, TO=TO, off=off, CU=CU, cv=cv, H2=H2: TO['base'] * (1.0 + TO['blotch'] * clamp((0.5 + 0.5 * noise.noise(Vector((p[0] / TO['blotchScaleM'], p[1] / TO['blotchScaleM'], p[2] / TO['blotchScaleM'] + off))) - TO['blotchFrom01'] + (CU['by01'] * clamp(((p[1] - cv) / H2 - CU['from01']) / CU['over01']) if CU else 0.0)) / TO['blotchEdge01'])) * (1.0 + TO['M'] * noise.noise(Vector((p[0] / TO['scaleM'] + 3.1, p[1] / TO['scaleM'], p[2] / TO['scaleM'] + off))))
@@ -319,7 +321,13 @@ def things():
                     V.append(tuple(q)); UV.append((a_ * ph, q[1])); AT.append((u if front > 0 else 9.0, v, False)); DS.append(feat * WH['reliefM'] + EA['M'] * ear - EA['holeM'] * hole); CK.append(crk)
                     MC = WH.get('mossCap')   # take 31 (S09): a cap of moss lies on the crown: the look's moss mask rises over `from01` of the head's height (1 at the crown, -1 at the chin) across `edge01`, its lower edge ragged by a noise of `scaleM`
                     cap = MC['by01'] * clamp((v - MC['from01'] + MC['ragged01'] * field(MC['scaleM'], 11.0)) / MC['edge01']) if MC else 0.0
-                    M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - o1) + cap), K['wet01'], o1))
+                    TE = WH.get('tears')   # `whole.tears` (take 42, S09; optional): moss runs down a wall head from its eye, as rain has carried it: a narrow band of the look's moss mask that begins at `fromV` of the head's height (the eyes lie at 0.1) at `at01` across (the eyes lie at 0.31), wanders by `wander01` as it falls, thins out over `long01` and is ragged by a noise of `raggedM`; `side` names the one eye it runs from (-1 or 1; 0: both); the stone under it is darker by the maker's tone by `dark01`
+                    tear = 0.0
+                    if TE and front > 0 and (TE.get('side', 0) == 0 or u * TE['side'] > 0):
+                        fall = TE.get('fromV', 0.1) - v
+                        tear = TE['by01'] * bell(abs(u) - TE.get('at01', 0.31) - TE['wander01'] * field(TE['scaleM'], 17.0), TE['wide01'] * (1.0 - 0.5 * clamp(fall / TE['long01']))) * clamp(fall / TE['top01']) * clamp(1.0 - fall / TE['long01']) * front * clamp(0.6 + TE['ragged01'] * field(TE['raggedM'], 23.0))
+                    TR.append(tear)
+                    M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - o1) + cap + tear), K['wet01'], o1))
             CV = WH.get('carve')   # take 30 (S09): the carving is drawn onto the stone as old stone wears: what lies lower than the round about it (the seam of the lids, the line of the mouth, under the nose and the brow, behind the ear) is darker by the blue mask and by the maker's tone, what stands higher (the nose's ridge, the lips, the lids, the ear's rim) is paler by the tone; "about it" is the mean of the cells within `down01` of the rows and `around01` of the columns, and `M` is the step that counts as a whole one
             if CV:
                 ri, rj = max(1, round(CV['down01'] * nl_)), max(1, round(CV['around01'] * nm_))
@@ -336,7 +344,7 @@ def things():
                     if CV.get('cutM'):   # `cutM` (take 32, S09): the chisel's cut: a point that stands over the mean of the round about it is set further out, one that lies under it further in, by up to this many metres, so that an edge is an edge and no swell; outward is away from the head's own middle, and no point leaves what `held` allows
                         o3 = [V[k_][a3] - c0[a3] for a3 in range(3)]; ln = math.sqrt(sum(x * x for x in o3)) or 1.0
                         V[k_] = tuple(held([V[k_][a3] + o3[a3] / ln * CV['cutM'] * clamp(dv, -1.0, 1.0) for a3 in range(3)]))
-                    M[k_] = (mk[0], mk[1], mk[2] * (1.0 - CV['dark01'] * hol)); TN.append((sh.tone_at(V[k_]) if sh.tone_at else 1.0) * (1.0 - CV['shade01'] * hol + CV['pale01'] * rid) * broad * (1.0 - CV.get('crack01', 0.0) * CK[k_]) * (1.0 - WS.get('pitTone01', 0.0) * clamp(PT[k_] / WS.get('pitToneFull01', 1.0))))   # `whole.stone.pitTone01` (take 40, S09; optional): a pit of the round's own wear is darker by the maker's tone too, by this share where it is `pitToneFull01` deep, so that the stone is read as pitted in the page's flat light, where the shallow pits alone were not seen   # `crack01` (take 34, S09): a crack is dark by the maker's tone too, so that it is read in the page's flat light
+                    M[k_] = (mk[0], mk[1], mk[2] * (1.0 - CV['dark01'] * hol)); TN.append((sh.tone_at(V[k_]) if sh.tone_at else 1.0) * (1.0 - CV['shade01'] * hol + CV['pale01'] * rid) * broad * (1.0 - CV.get('crack01', 0.0) * CK[k_]) * (1.0 - WS.get('pitTone01', 0.0) * clamp(PT[k_] / WS.get('pitToneFull01', 1.0))) * (1.0 - (WH['tears']['dark01'] * clamp(TR[k_]) if WH.get('tears') else 0.0)))   # `whole.stone.pitTone01` (take 40, S09; optional): a pit of the round's own wear is darker by the maker's tone too, by this share where it is `pitToneFull01` deep, so that the stone is read as pitted in the page's flat light, where the shallow pits alone were not seen   # `crack01` (take 34, S09): a crack is dark by the maker's tone too, so that it is read in the page's flat light
             F = []
             for i in range(nl_):
                 for j in range(nm_):
@@ -347,6 +355,26 @@ def things():
             a, b, c = (V[k] for k in F[(nl_ // 2) * nm_][:3]); nrm = cross(tuple(b[i] - a[i] for i in range(3)), tuple(c[i] - a[i] for i in range(3)))
             if sum(nrm[i] * fw_[i] for i in range(3)) < 0: F = [q[::-1] for q in F]   # wound so that it looks outward (the face of the middle row, at the nose, looks the way the head does)
             F = [q for q in F if any(sgn * (V[k][ax] - base) > 1e-6 for k in q)]   # what lies wholly in the wall is not drawn
+            RO = WH.get('rootsOver')   # `whole.rootsOver` (take 42, S09; optional): thin roots come down the wall onto a wall head's crown and run on down over its stone, as S09's first head has them: dressing in the head's own file, no thing of the layout. Each of `count` strands begins on the wall `aboveM` over the crown, takes the head at `across01` of its width (-1 to 1 across the front half), wanders by `waveU` and `driftU` as it falls and ends at `to01` of the head's height (1 the crown, -1 the chin); it lies on the head's own points, lifted by `lift01` of its thickness. Its own draw, so that no other strand moves
+            if RO:
+                rs = shape(part(s), slug(RO['material'])); rr_ = __import__('random').Random(RO['seed']); cl_ = []
+                for j_r in range(nm_):
+                    tt_ = 2 * math.pi * j_r / nm_; ph_ = tt_ - WH['front01'] * math.sin(tt_); cs_, sn_ = math.cos(ph_), math.sin(ph_)
+                    if cs_ > 0.05: cl_.append((math.copysign(abs(sn_) ** (2.0 / m_), sn_), j_r))
+                made_ = 0
+                for c_r in range(RO['count']):
+                    ua_ = rr_.uniform(*RO['across01']); ub_ = ua_ + rr_.uniform(-1.0, 1.0) * RO['driftU']; ph_ = rr_.uniform(0, 2 * math.pi); ra_ = rr_.uniform(*RO['thickM']); to_ = rr_.uniform(*RO['to01']); wv_ = rr_.uniform(*RO['waves'])
+                    rw_ = [i_r for i_r in range(1, nl_) if math.cos(math.pi * i_r / nl_) >= to_]; rw_ = rw_[::max(1, len(rw_) // (RO['roughCuts'] if rough else RO['cuts']))]
+                    rp_, rd_ = [], []
+                    for k_, i_r in enumerate(rw_):
+                        f_s = k_ / max(1, len(rw_) - 1); ut_ = clamp(ua_ + (ub_ - ua_) * f_s + RO['waveU'] * math.sin(ph_ + wv_ * 2 * math.pi * f_s), -0.97, 0.97)
+                        j_r = min(cl_, key=lambda e_: abs(e_[0] - ut_))[1]; p_ = V[i_r * nm_ + j_r]; o3_ = [p_[a3] - c0[a3] for a3 in range(3)]; ln_r = math.sqrt(sum(x_r * x_r for x_r in o3_)) or 1.0; r_s = ra_ + (RO['tipM'] - ra_) * f_s
+                        rp_.append([p_[a3] + o3_[a3] / ln_r * r_s * RO['lift01'] for a3 in range(3)]); rd_.append(r_s)
+                    if len(rp_) < 4: continue
+                    rp_ = [rp_[0]] + [[(rp_[i_r - 1][a3] + 2 * rp_[i_r][a3] + rp_[i_r + 1][a3]) / 4 for a3 in range(3)] for i_r in range(1, len(rp_) - 1)] + [rp_[-1]]   # its line evened over the head's cells
+                    tp_ = list(rp_[0]); tp_[ax] = base + sgn * ra_; tp_[1] = rp_[0][1] + RO['aboveM']
+                    taper(rs, [tuple(tp_)] + [tuple(q_r) for q_r in rp_], [ra_] + rd_, RO['roughSides'] if rough else RO['sides'], tone=rr_.uniform(*RO['tone']) if RO.get('tone') else None); made_ += 1
+                facts.setdefault('rootsOver', []).append({'thing': K['thing'], 'strands': made_})
             NK = WH.get('neck')
             if NK:   # the neck: from inside the head, under its middle, down and back into the wall, as S09's necks go; no stump under the chin
                 base_v = len(sh.v); base_f = len(sh.f); top = [c0[k] + fw_[k] * NK['frontM'] for k in range(3)]; top[1] = cv - b_ * NK['from01']
