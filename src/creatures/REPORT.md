@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:34 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:41 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:41 PM MT, Dec 6: trial 51 of the spider's face, its third try seen and kept so far; a fourth runs; slip 208 (the four have not run on this commit)
+
+- SLIP 208 (mine, said here as the brief orders): after a cut of my memory at about 11:38 PM MT, Dec 6, I went on before the reread of my saved brief and the lead's notes: I read the film file's points by code in the bake branch's tree (four reads), wrote one line of my state, started the fourth try of trial 51 there (uncommitted) and read my scratch script of the last lay, the head of its commit and the record `src/creatures/spider/body.json`. No commit, no push, no mail, no fetch, no picture viewed, nothing that moves the performer's take. The reread was then done whole (the memory file's sum as the lead checked it; every note of the lead to the newest of 10:12 PM MT, Dec 6; the peers' lines; my state) before any further step.
+- The newest head green by a whole run of my four is `4c9ffca127006afafdb2a5b25bde7971981e5265` (entry 237): it holds the spider's twenty-fourth take and the twenty-third.
+- Trial 51, third try (SEEN by me beside a closer cut of S08's front and beside the twenty-fourth take from a scratch camera set back, both unmarked, film tier, tick 520 of the hall's run): the fang at its earlier length, about half as thick, its root a little outward on the jaw's lower side; the jaws' hair paler at its tips over the crown and dark toward the fang; the body's lower side dark at its hairs' tips from low on the flank down. Nearer S08 than the twenty-fourth take by my eye: two thin crescents curling in under two lobes that are pale above and dark below, and one dark mass under the body. MEASURED by the build: the lowest point 0.006 m under the floor at the stand, as the take on my branch has it; the file's size as the twenty-fourth take's, 9,609,768 bytes (under the cap of 10,000,000).
+- What still looks wrong beside S08 in that try, by my own eye: a fan of pale tips at the foot of the parting and a pale fringe along the lobes' lower edge; no pale sheen on the lobes; the fangs read small from the set-back camera; the hairs at the outline stand as spikes.
+- The pale fan's source, MEASURED from the film file's points by code (no picture): tips of the JAWS' own hair with a tone of 0.4 to 0.75, 0.07 to 0.12 m from the animal's middle plane, rooted about half way up the jaws' inner sides, above where the darkening toward the fang begins. The fourth try (running) begins that darkening higher and makes it darker.
+- Next (STATED): the fourth try seen beside the third and beside S08; the nearer of the two committed on the bake branch, three bakes of the same bytes, the lay as the twenty-fifth take with its check, my four alone, then the report of 12:55 AM MT on the report branch.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 11:34 PM MT, Dec 6: trial 51 of the spider's face on the bake branch's tree (the fangs as thin crescents; the body dark under them), not laid (the four have not run on this commit)
 
 - The newest head green by a whole run of my four is `4c9ffca127006afafdb2a5b25bde7971981e5265` (entry 237): it holds the spider's twenty-fourth take and the twenty-third.
