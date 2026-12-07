@@ -1,12 +1,12 @@
 # report.md of look_builder (branch agent/look-report; never merged anywhere; rewritten at each limit)
 
-TIME: 12:31 PM MT, Dec 7, 2026 (the clock): A MEND of the report of 12:29 PM MT (the limit of 12:55 PM MT, Dec 7, 2026; n3045: on git): slip 172 named; nothing else moved. The order of work is the deputy's n3072 (11:33 AM MT), which keeps n3065: the heart first; then the flooded room's roof and the log run's far end; the answer on the far builder's three asks on the torrent's row with the pair beside S13.
+TIME: 1:11 PM MT, Dec 7, 2026 (the clock): A SECOND MEND of the report of 12:29 PM MT (the limit of 12:55 PM MT, Dec 7, 2026; n3045: on git): the four on the head are green; slip 172 named in the first mend. The pictures are those of 12:29 PM MT. The order of work is the deputy's n3072 (11:33 AM MT), which keeps n3065: the heart first; then the flooded room's roof and the log run's far end; the answer on the far builder's three asks on the torrent's row with the pair beside S13.
 
 HEAD: `agent/look` = `f912cc5cd1bff56ceffa53c231545fb97b734034` (pushed 12:27 PM MT; = commit `8c8108ed` + a merge of `origin/main`). `origin/main` = `29d8a88e073eb759f6475c93f0980905c0efaab1` at the time above; it is in my head.
 
-GREEN OR RED: the four have NOT run on `f912cc5c` (own tests 323 passed in 28 files and tsc clean on `8c8108ed`; the merge moved nothing in my folders). They run alone next, free memory read first (free -m at 12:28 PM MT: 4174 MB free, 7171 MB available of 7957 MB). The newest green stays `34d6f611` by n3030 C (the four alone 10:57:59 to 11:36:22 AM MT: one wall-clock red in `tests/core/page.test.mjs`, 198,984 ms; alone 78 of 78, that case 91,193 ms; no browser ended). A mend of this report follows when the four on `f912cc5c` end.
+GREEN OR RED: GREEN OUTRIGHT on `f912cc5c`. The four ran alone 12:31:59 PM to 1:10:21 PM MT (their start and done files), nothing beside them but polls: tsc 0, build 0, determinism 0, npm test 0: 249 files passed; 2670 passed, 1 expected fail, 2 skipped; 2239 s. Free memory before them (n3070, n3072; MEASURED, free -m): 4209 MB free, 7208 MB available of 7957 MB; after them 6056 MB free. NO browser ended (MEASURED: the kernel's log holds the two old lines alone, 6:32:32 and 10:28:49 AM MT), and the machine answered every poll.
 
-FOR THE BATCH: `34d6f611de517a9454ba146ba7d7972fa7eeed65` (green by n3030 C; it holds `fc745a47`, `cefafb5d`, `ad6b22f9`). `f912cc5c` is offered only once its four are green.
+FOR THE BATCH: `f912cc5cd1bff56ceffa53c231545fb97b734034` (green outright; it holds `8c8108ed` the torrent's row and the crowns, `fc745a47`, `cefafb5d`, `ad6b22f9`, and main `29d8a88e`).
 
 MY WORST PLACE BY NAME (by my eye beside the pictures): (1) the heart beside S12 (p1, p3): two flat pale-yellow veils lie between the eye and the tree and the right pier, where S12's shafts stand behind the trunk at the upper right, fan down and thin out before the ground; our sky strip is a flat green band with one soft darker mass, S12's is a light gold haze with trees in it. (2) The escape beside S13 (p2): the falls are smooth cream sheets where S13 has torn brown-ochre water with spray; the water below is glossy stripes; the far arch a flat pale column. (3) The flooded room's roof beside S09: pale cream with a white net, S09's dark with soft warm marks (not begun).
 
@@ -21,14 +21,14 @@ MY WORST PLACE BY NAME (by my eye beside the pictures): (1) the heart beside S12
 
 ## Which of my rows wait for the merge, newest first, one line each (by git, 12:28 PM MT, against `29d8a88e`)
 
-- `8c8108ed` (12:27 PM MT, Dec 7): the torrent's row (opaque, no dark veins, redder); crowns in the heart's sky. The four not run.
+- `8c8108ed` (12:27 PM MT, Dec 7): the torrent's row (opaque, no dark veins, redder); crowns in the heart's sky. In `f912cc5c` (green outright).
 - `fc745a47` (9:53 AM MT): the heart's light in a few broad soft shafts; the sky over its wall a green haze. In `34d6f611` (green by n3030 C).
 - `cefafb5d` (9:39 AM MT): a wall takes a small share of the water's thrown light (`water.roomThrowWall01`). In `34d6f611`.
 - `ad6b22f9` (9:09 AM MT): the hall's far end a thin haze; the flooded shaft thin and soft; the furrow share of the rooms' wall stone down. In `34d6f611`.
 
 ## What I did since the last report (its mend of 12:02 PM MT)
 
-- Pushes to `agent/look` (each from the push's own output): 12:03:52 `9a236246` (the record's part 81 and main), 12:17:20 `5edeb0bd` (the record's part 82), 12:27:49 `f912cc5c` (the torrent's row, the crowns, main). Gaps 13 and 10 minutes. Before them: 10:57:37 to 12:03:52, 66 minutes: the four alone, then the page file alone.
+- Pushes to `agent/look` (each from the push's own output): 12:03:52 `9a236246` (the record's part 81 and main), 12:17:20 `5edeb0bd` (the record's part 82), 12:27:49 `f912cc5c` (the torrent's row, the crowns, main). Gaps 13 and 10 minutes; then the four alone from 12:31:59 PM MT (no push beside them). Before them: 10:57:37 to 12:03:52, 66 minutes: the four alone, then the page file alone.
 - Tests of mine RESTATED, not thinned: `tests/world/surfaces.test.ts`, the torrent's case: `through01` is 0 (it read 0.3 to 0.6); new lines: `darkColour` under `colour` and over a third of it in each part; `furrow01` under 0.7 (still over 0.5); green under 0.8 of red. NEW case in `tests/world/open-sky.test.ts` for the crowns (the row equals the file; the colour green and darker than the sky's; the farther row over the nearer; the dome's numbers; four lines of the shader; the cover's sums; a row without crowns shows none; the reader refuses thirteen bad values and a missing note).
 - TWO LINES AGAINST EACH OTHER (rule 8; the newest taken): n3030 point 4d ("torn white water with light in it") against n3070 and the far builder ("`S13`'s water is opaque"): `through01` 0.
 - Broken copies `run87` A to M and `run87b`: each red, put back, same bytes. One copy (E: one clause of the reader's bounds taken out) first stayed green, by a fault of the copy: the other clauses caught the same numbers; E2 (the bounds throw nothing) is red.
@@ -36,7 +36,6 @@ MY WORST PLACE BY NAME (by my eye beside the pictures): (1) the heart beside S12
 
 ## What comes next (the part furthest from its approved picture first; each beside its picture, unmarked)
 
-- The four alone on `f912cc5c`; this report mended with their result.
 - The heart: the lit air off the way before near things and thinning toward the ground (code, a case, a broken copy); the crowns with more lumps, trunks and a lighter warm sky behind; then the film tier beside S12.
 - Then by n3072: the flooded room's roof darker and its thrown light warm; the log run's far end with n3062 line 1's rows beside S06.
 - The torrent's colour darker and less cream beside S13; the escape's arch; the spider's warm edge beside S08; the side room's slanting shaft; the boardwalk's low warm sun and gold on the water; under the room's water (rays, motes); the landing's ripples and the weed's stepped edges.
