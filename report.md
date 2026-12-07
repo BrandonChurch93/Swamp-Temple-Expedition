@@ -4,6 +4,11 @@ Written Dec 6, 2026, 10:18 PM MT (clock read 22:18:28), whole, ahead of the limi
 
 The lead's two mails of 10:07 PM and 10:12 PM MT (Brandon's 36 more hours; the correction) are saved word for word and read again. The sentence on mailing each finished take is withdrawn, so I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly. My addition of 10:10 PM MT named that sentence and n3045's line as two lines that read against each other and took a reading (one mail a take); that reading is void since the correction, and no mail was sent under it.
 
+## Added 12:06 AM MT, Dec 7 (clock read 00:06:01)
+
+- The four on `30c5bb9a` still runs (since 11:32:05 PM MT; `npm run build` 0, the tests running, 34 minutes in). Beside it since 11:48 PM MT: reading alone (the current frame of `landing.test` and my pair of S01's deck beside ours, opened again; the bake's script for a dock post) and waits. Nothing is edited, laid, committed or run. The whole report follows once the four has ended, by 12:50 AM MT.
+- SEEN in the current frame of `landing.test` (takes 123 to 125 laid), beside S01, two more faults of mine (STATED, by eye; measured after the four): thin lianas stand as round hoops beside the great trunk and one winds down its right flank as a yellow band, where S01 has no such loops; and the posts hold the bake's moss mask at 0.9 already (MEASURED from `shapes.json`, `dockPost.moss`), so their dark colour beside S01's grey-green is the look's answer to the mask, not a number of mine.
+
 ## Added 11:47 PM MT (clock read 23:47:35)
 
 - The four on `30c5bb9a` still runs (since 11:32:05 PM MT; `npm run build` 0, the tests running; its end is due at about 12:08 AM MT, Dec 7). Beside it since 11:36 PM MT: reading alone (the bake's script for a trunk's foot and its numbers; my own pair of S01's great trunk beside ours, opened again), one edit of the bake's `shapes.json` on my machine (not committed, not run), this file, my state file, and waits. `FOR THE BATCH:` stays `9480a246...` until that four has ended.
