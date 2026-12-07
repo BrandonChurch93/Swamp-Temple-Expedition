@@ -23,30 +23,30 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage step up 1 | `side-passage-step-up-1.glb` | 254 |
 | Side passage step up 2 | `side-passage-step-up-2.glb` | 456 |
 | Side passage step up 3 | `side-passage-step-up-3.glb` | 356 |
-| Side passage step up 4 | `side-passage-step-up-4.glb` | 6,268 |
-| Side passage step up 5 | `side-passage-step-up-5.glb` | 5,468 |
-| Side passage step up 6 | `side-passage-step-up-6.glb` | 8,008 |
+| Side passage step up 4 | `side-passage-step-up-4.glb` | 18,964 |
+| Side passage step up 5 | `side-passage-step-up-5.glb` | 16,956 |
+| Side passage step up 6 | `side-passage-step-up-6.glb` | 24,480 |
 | Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 428 |
-| Side passage landing | `side-passage-landing.glb` | 1,534 |
+| Side passage landing | `side-passage-landing.glb` | 4,138 |
 | Side passage wall, north | `side-passage-wall-north.glb` | 31,599 |
 | Side passage wall, south | `side-passage-wall-south.glb` | 29,865 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
-| Cell floor | `cell-floor.glb` | 6,792 |
-| Cell back wall | `cell-back-wall.glb` | 31,819 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 37,937 |
-| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,842 |
+| Cell floor | `cell-floor.glb` | 15,588 |
+| Cell back wall | `cell-back-wall.glb` | 31,831 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 37,949 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,854 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 7,692 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 30,932 |
 | Cell roof, main | `cell-roof-main.glb` | 1,668 |
 | Cell roof, edge | `cell-roof-edge.glb` | 476 |
-| Raised slab | `raised-slab.glb` | 7,084 |
+| Raised slab | `raised-slab.glb` | 16,696 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
 | Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 72,226 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 46's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 47's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -646,3 +646,15 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The weight: with the grain gone the full set is light again (the jamb right of the camera 30,932 triangles, the raised slab 7,084, the skeleton 72,226).
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 11 files new, 14 the same bytes (MEASURED; one more file came out of the bake with one tangent in 17,923 changed by 0.0001 and is set back to its bytes). 25 files. The full set 297,924 triangles and 15,354,192 bytes, the smaller set 39,777 triangles and 2,397,428 bytes.
+
+## Take 47 (Dec 7, 2026, 4:47 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `1f17c81e`; the same command as take 1.
+- On gap 3 of take 46's still beside S11 as it stands above (`a flat pale grey strip with hard edges`): by code, a ray from the judged eye through the strip met no triangle of the made set. The cell's walls stand beside the floor's edge, not on it; a wall's plain core and the floor's stand `stone.backM` inside their boxes, and the seam between the wall's lowest stones and the floor's edge was open to the empty ground behind. The same pixel has the same colour in the stills of takes 40, 43, 44, 45 and 46 (MEASURED): the fault is old and was mine.
+- `stone.foot`, a new optional key of the shared stone script (`pipeline/blender/roots/build.py`): under a solid whose name matches (`^Cell (back wall|wall,)`), a plain piece of the same stone, shut and bare as what stands behind the blocks, as wide and deep as the solid, from `topM` 0.012 under its foot down to `downM` 0.1 under it. It lies under the height of the floor's top; it is out of its wall's box by 0.1 m downward, inside `units.sideroom.build.proudM` (the room's own test measures it from the made files). Without the key a solid is as before, and no other room's bake changes.
+- Checked by code on the baked set before the hand-in: the four rays through the strip meet the wall's file now, at 0.012 m under the floor's top (MEASURED). What is seen there in the page is not known before the still: a dark ledge a few centimetres wide at the wall's foot is expected, where the lowest stones' hewn faces stand behind the floor's edge.
+- On the words of the same gap line, `the floor a patchwork of straight-edged patches`: on the cell's floor, the landing, the passage's steps and the raised slab the near cells are finer (`near.cell01` 0.12: 0.048 m in the full set; before 0.22 and, on the slab, 0.2), the hewn skin's and the pits' fields broader than a cell (`hewnScaleM` 0.22, `pitScaleM` 0.16; before 0.09 and 0.07) and the pits shallower (`pitM` 0.008; before 0.013 and, on the slab, 0.016); `toneFine` 0.06, a new optional key of the shared stone script: a kind of stone's own share of the fine mottle in the place of `stone.tone.fine` (0.2 at 0.06 m, finer than the old cells, so that it fell on single corners).
+- What the working looks in the modelling program show (never a frame of the page): the floor and the slab carry a soft, broad mottle with no straight edge; the slab reads as a smooth worn flag again, without the look's pits, which the page draws on it.
+- The skeleton is not touched in this take: the same bytes.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 12 files new, 13 the same bytes (MEASURED). 25 files. The full set 359,628 triangles and 17,660,676 bytes, the smaller set 42,611 triangles and 2,517,588 bytes.
