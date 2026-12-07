@@ -258,6 +258,37 @@ describe('the other heads of the causeway: roots of each head\'s own thickness a
     expect(has(faultsOf(table(), thickEach.slice(0, -1)), /the data has no thickness over 0/)).toBe(true);
     expect(has(faultsOf(table(), thickEach, reachEach.slice(0, -1)), /the data has no reach over 0/)).toBe(true);
   });
+
+  it('lays the roots of the far left head\'s sides and back thicker, the roots of its face as they were (take 41), every other upright head as it was baked: a head whose number of the data is not 1 and that keeps roots says that number at every tier, and a head whose number is 1 says nothing of it; told from a record with another number, from one silent on it, from a head that says a number though the data has 1 for it, and from data short by a head', () => {
+    const sample = sampleHeadSolid(sources);
+    const order = area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    const [thickEach, reachEach, sideEach, reachOfOthers] = [numberOf<number[]>('variantRootThickEach'), numberOf<number[]>('variantRootHollowReachEach'), numberOf<number[]>('variantRootSideThickEach'), numberOf('variantRootHollowReachM')];
+    expect(sideEach.length).toBe(order.length);
+    type Said = Parameters<typeof otherRootsFaults>[0];
+    const table = (): Said => JSON.parse(JSON.stringify(others)) as Said;
+    const faultsOf = (t: Said = table(), side = sideEach): string[] => otherRootsFaults(t, (head) => thickEach[order.indexOf(head)], (head) => reachEach[order.indexOf(head)], reachOfOthers, (head) => side[order.indexOf(head)]);
+    expect(faultsOf()).toEqual([]);
+    // the take's own numbers: one head at least bears thicker roots at its sides and back and says so at every tier; one at least is as it was baked and silent
+    const own = order.filter((name, at) => sideEach[at] !== 1);
+    const kept = order.filter((name, at) => sideEach[at] === 1);
+    expect(own.length).toBeGreaterThan(0);
+    expect(kept.length).toBeGreaterThan(0);
+    for (const name of own) {
+      expect(sideEach[order.indexOf(name)]).toBeGreaterThan(1);
+      for (const tier of TIERS) expect(table()[name].tiers[tier].variant?.rootSideThick).toBe(sideEach[order.indexOf(name)]);
+    }
+    for (const name of kept) for (const tier of TIERS) expect(table()[name].tiers[tier].variant?.rootSideThick).toBeUndefined();
+    let c = table();
+    c[own[0]].tiers[TIERS[0]].variant!.rootSideThick = 1;
+    expect(has(faultsOf(c), /the roots of its sides and back are thicker by 1,/)).toBe(true);
+    c = table();
+    delete c[own[0]].tiers[FULL].variant!.rootSideThick;
+    expect(has(faultsOf(c), /the roots of its sides and back are thicker by undefined,/)).toBe(true);
+    c = table();
+    c[kept[0]].tiers[TIERS[0]].variant!.rootSideThick = sideEach[order.indexOf(own[0])];
+    expect(has(faultsOf(c), /the roots of its sides and back are thicker by/)).toBe(true);
+    expect(has(faultsOf(table(), sideEach.slice(0, -1)), /the data has no thickness over 0 for the roots of this head's sides and back/)).toBe(true);
+  });
 });
 
 describe('the other heads of the causeway: the flat disc', () => {

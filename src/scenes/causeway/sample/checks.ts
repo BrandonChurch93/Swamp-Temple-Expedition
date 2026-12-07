@@ -1190,20 +1190,29 @@ export function rootReachFaults(records: Record<string, { roots?: RootsSaid }>, 
  * `roots.hollowReachM`, metres: the blue of the roots' point colour, which the look's recipe shades by). A
  * record that says either says its head's own number; and a head whose reach is not the other heads' common one
  * (`reachOfOthers`: it was baked anew for it) and that keeps roots has to say its reach at every tier. A head the
- * data has no number for is a fault. Nothing where it holds.
+ * data has no number for is a fault. Where `sideThickOf` is given (take 41, `variantRootSideThickEach`, the
+ * record's `variant.rootSideThick`: by what the roots of a head's sides and back alone are multiplied once more):
+ * a record that says it says its head's own number, and a head that keeps roots and whose number is not 1 (it was
+ * baked anew for it) has to say it at every tier. Nothing where it holds.
  */
-export function otherRootsFaults(table: Record<string, { tiers: Record<string, { variant?: { rootKeep?: number; rootThick?: number; bare?: boolean }; roots?: RootsSaid }> }>, thickOf: (head: string) => number | undefined, reachOf: (head: string) => number | undefined, reachOfOthers: number): string[] {
+export function otherRootsFaults(table: Record<string, { tiers: Record<string, { variant?: { rootKeep?: number; rootThick?: number; rootSideThick?: number; bare?: boolean }; roots?: RootsSaid }> }>, thickOf: (head: string) => number | undefined, reachOf: (head: string) => number | undefined, reachOfOthers: number, sideThickOf?: (head: string) => number | undefined): string[] {
   const faults: string[] = [];
   for (const [head, row] of Object.entries(table)) {
     const [thick, reach] = [thickOf(head), reachOf(head)];
+    const side = sideThickOf?.(head);
     if (thick === undefined || !(thick > 0)) faults.push(`"${head}": the data has no thickness over 0 for this head's roots (${String(thick)})`);
     if (reach === undefined || !(reach > 0)) faults.push(`"${head}": the data has no reach over 0 for the shade under this head's roots (${String(reach)})`);
+    if (sideThickOf !== undefined && (side === undefined || !(side > 0))) faults.push(`"${head}": the data has no thickness over 0 for the roots of this head's sides and back (${String(side)})`);
     for (const [tier, record] of Object.entries(row.tiers)) {
       const v = record.variant;
       if (v?.rootThick !== undefined && v.rootThick !== thick) faults.push(`"${head}" at ${tier}: its roots are thicker by ${String(v.rootThick)}, the data has ${String(thick)}`);
       const rooted = v?.bare !== true && (v?.rootKeep ?? 0) > 0;
       const said = record.roots?.hollowReachM;
       if (said === undefined ? rooted && reach !== reachOfOthers : said !== reach) faults.push(`"${head}" at ${tier}: its roots count as open from ${String(said)} m off the stone, the data has ${String(reach)} m for this head`);
+      if (sideThickOf !== undefined) {
+        const saidSide = v?.rootSideThick;
+        if (saidSide === undefined ? rooted && side !== 1 : saidSide !== side) faults.push(`"${head}" at ${tier}: the roots of its sides and back are thicker by ${String(saidSide)}, the data has ${String(side)} for this head`);
+      }
     }
   }
   return faults;

@@ -1066,8 +1066,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
-     "bytes": 1955128,
-     "sha256": "084e1fd3c9239ca83fb61f35db77458bbeb1927fbbea43bcd2404107ff299868",
+     "bytes": 2051604,
+     "sha256": "ac99158be5b519113ddf041b76191d0d61eaa069a74ec937e7a84511f1312f98",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1078,8 +1078,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8215,
-       "points": 3992
+       "triangles": 7974,
+       "points": 3969
       },
       {
        "material": "fern",
@@ -1135,6 +1135,7 @@
       "rootThick": 0.84,
       "trunkHighM": 0.0,
       "bandBreakM": 0.238,
+      "rootSideThick": 2.0,
       "lean": [
        1.84,
        84.1
@@ -1178,7 +1179,7 @@
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "roots": {
-      "lines": 37,
+      "lines": 50,
       "ease": [
        2,
        6,
@@ -1218,12 +1219,12 @@
         {
          "line": "0/3",
          "list": "roots",
-         "at": -0.644
+         "at": -0.643
         },
         {
          "line": "0/16",
          "list": "roots",
-         "at": -0.704
+         "at": -0.705
         },
         {
          "line": "1/2",
@@ -1254,8 +1255,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5519152,
-     "sha256": "e37a53999d21510d8265009a65dc995ebe4d7023d1ec8c461762cbdb652daee0",
+     "bytes": 5695872,
+     "sha256": "0e4c33f3e702c04df117e27aef5ab7d8e6639ea8c8d8c454366989ca4755ccb8",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1266,8 +1267,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25651,
-       "points": 12711
+       "triangles": 25412,
+       "points": 12688
       },
       {
        "material": "fern",
@@ -1323,6 +1324,7 @@
       "rootThick": 0.84,
       "trunkHighM": 0.0,
       "bandBreakM": 0.238,
+      "rootSideThick": 2.0,
       "lean": [
        1.84,
        84.1
@@ -1366,7 +1368,7 @@
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "roots": {
-      "lines": 37,
+      "lines": 50,
       "ease": [
        2,
        6,
@@ -1406,12 +1408,12 @@
         {
          "line": "0/3",
          "list": "roots",
-         "at": -0.644
+         "at": -0.643
         },
         {
          "line": "0/16",
          "list": "roots",
-         "at": -0.704
+         "at": -0.705
         },
         {
          "line": "1/2",
@@ -1442,8 +1444,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5519152,
-     "sha256": "e37a53999d21510d8265009a65dc995ebe4d7023d1ec8c461762cbdb652daee0",
+     "bytes": 5695872,
+     "sha256": "0e4c33f3e702c04df117e27aef5ab7d8e6639ea8c8d8c454366989ca4755ccb8",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1454,8 +1456,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25651,
-       "points": 12711
+       "triangles": 25412,
+       "points": 12688
       },
       {
        "material": "fern",
@@ -1511,6 +1513,7 @@
       "rootThick": 0.84,
       "trunkHighM": 0.0,
       "bandBreakM": 0.238,
+      "rootSideThick": 2.0,
       "lean": [
        1.84,
        84.1
@@ -1554,7 +1557,7 @@
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "roots": {
-      "lines": 37,
+      "lines": 50,
       "ease": [
        2,
        6,
@@ -1594,12 +1597,12 @@
         {
          "line": "0/3",
          "list": "roots",
-         "at": -0.644
+         "at": -0.643
         },
         {
          "line": "0/16",
          "list": "roots",
-         "at": -0.704
+         "at": -0.705
         },
         {
          "line": "1/2",

@@ -140,9 +140,11 @@ def variant(data, seed, name, place=None, roots=None):
             said["keptFree"] = sorted(free)
     as_baked = {key: copy.deepcopy(v(key)) for key in ("roots", "rootsNotHeldOff")}
     turn, keep, thick, side, least = v("variantRootTurnDeg"), v("variantRootKeep"), v("variantRootThick"), v("variantRootSideDeg"), v("variantRootLeastM")
-    more = 1.0
+    more, side_more = 1.0, 1.0
     if place is not None:
         keep, more = v("variantRootKeepEach")[place], v("variantRootThickEach")[place]
+        if "variantRootSideThickEach" in n:  # an upright other head may bear thicker roots at its sides and its back alone, its face as open as it was (take 41: the far left head); no draw is added for it
+            side_more = v("variantRootSideThickEach")[place]
     if roots is not None:
         keep, more = roots
     for key in ("roots", "rootsNotHeldOff"):
@@ -156,12 +158,14 @@ def variant(data, seed, name, place=None, roots=None):
                 rows[i] = None
                 gone.append(i)
                 continue
+            also = 1.0
             if abs(row[0]) >= side and abs(row[1]) >= side:  # a root of the side or the back is turned about the head; a root of the face keeps its line, so the face stays as open
                 by = (2 * draws[1] - 1) * turn
                 row[0], row[1] = round(row[0] + by, 2), round(row[1] + by, 2)
                 moved += 1
+                also = side_more  # and it alone is laid thicker where the data says so for this head
             by = thick[0] + (thick[1] - thick[0]) * draws[2]
-            row[2], row[3] = round(max(row[2] * by * more, least), 4), round(max(row[3] * by * more, least), 4)
+            row[2], row[3] = round(max(row[2] * by * more * also, least), 4), round(max(row[3] * by * more * also, least), 4)
         said[key] = {"takenOut": gone, "turned": moved}
     lo, hi = v("variantLeanDeg")
     d["lean"] = [round(float(lo + (hi - lo) * rng.random()), 2), round(float(360 * rng.random()), 1)]
@@ -197,6 +201,8 @@ def variant(data, seed, name, place=None, roots=None):
         tk[3], tk[4] = round(tk[3] * share, 3), round(tk[4] * share, 4)
         n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * v("variantBandBreakSizeEach")[place], 3)
         said.update({"place": place, "rootKeep": keep, "rootThick": more, "trunkHighM": tk[3], "bandBreakM": n["bandBreak"]["v"][2]})
+        if side_more != 1.0:  # said only where it changes a root, so that a head baked before the number stood says what it said
+            said["rootSideThick"] = side_more
         if (v("variantFlatDiscEach")[place] or v("variantFringeEach")[place]) and "variantDiscCarve" in n:  # the head that bears the disc or the fringe has numbers of its own in the place of the sample head's, each by its name in this file (as fallenCarve gives a fallen head its own)
             for key, value in v("variantDiscCarve").items():
                 n[key]["v"] = copy.deepcopy(value)
