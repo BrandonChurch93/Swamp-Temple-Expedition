@@ -225,6 +225,11 @@ def jaw_hairs(sh, middle, half, row, bind, seed):
             sh.out = out
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
             sh.tip = H.get('tipTone', True)  # a jaw's hair may be darker at its tip than the body's (S08: the jaws dark under a paler fore body)
+            if H.get('partWide01', 0) > 0 and sh.tip is not True:
+                # The parting (S08: a dark groove runs down between the two jaws): a bristle that stands within partWide01 of the jaw's half width
+                # of the animal's middle plane is darker at its tip, down to partTone at the plane itself.
+                k = min(1.0, abs((middle + off).x) / (H['partWide01'] * half[0]))
+                sh.tip = H['partTone'] + (sh.tip - H['partTone']) * k * k * (3 - 2 * k)
             tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
             sh.tip = False; sh.out = None
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
