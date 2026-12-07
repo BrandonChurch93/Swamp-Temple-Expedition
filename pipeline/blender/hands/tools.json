@@ -31,18 +31,18 @@
  "swatches": {
   "steel": {
    "colour": [
-    0.215,
-    0.24,
-    0.345
+    0.255,
+    0.245,
+    0.335
    ],
    "metal": 1.0,
    "rough": 0.45,
    "wear": [
     {
      "colour": [
-      0.085,
-      0.097,
-      0.14
+      0.1,
+      0.098,
+      0.13
      ],
      "rough": 0.5,
      "perMetre": 14.0,
@@ -53,9 +53,9 @@
     },
     {
      "colour": [
-      0.1,
-      0.115,
-      0.17
+      0.118,
+      0.116,
+      0.16
      ],
      "rough": 0.5,
      "perMetre": 6.0,
@@ -70,15 +70,15 @@
     },
     {
      "colour": [
-      0.42,
-      0.46,
+      0.5,
+      0.49,
       0.55
      ],
      "rough": 0.4,
      "perMetre": 30.0,
      "detail": 8.0,
-     "from": 0.62,
-     "to": 0.74,
+     "from": 0.6,
+     "to": 0.72,
      "note": "paler worn patches in the grey",
      "stretch": [
       1.0,
@@ -102,9 +102,9 @@
     },
     {
      "colour": [
-      0.5,
-      0.53,
-      0.6
+      0.62,
+      0.62,
+      0.66
      ],
      "rough": 0.32,
      "perMetre": 900.0,
@@ -247,9 +247,9 @@
     {
      "by": "worn",
      "colour": [
-      0.25,
-      0.28,
-      0.4
+      0.29,
+      0.285,
+      0.37
      ],
      "rough": 0.4,
      "metal": 1.0,
@@ -263,9 +263,9 @@
     {
      "by": "worn",
      "colour": [
-      0.5,
-      0.55,
-      0.66
+      0.7,
+      0.7,
+      0.75
      ],
      "rough": 0.3,
      "metal": 1.0,
@@ -276,17 +276,17 @@
       0.03,
       1.0
      ],
-     "from": 0.62,
-     "to": 0.76,
-     "scuff": 1.0,
+     "from": 0.6,
+     "to": 0.68,
+     "scuff": 0.35,
      "note": "the bright ground band along the edge, in streaks that run along the blade: thin and broken at the line where the bevel meets the flat, close in the middle of the bevel, reaching a little over the line onto the flat; between the streaks the grey bevel shows as scratches"
     },
     {
      "by": "worn",
      "colour": [
-      0.25,
-      0.25,
-      0.26
+      0.42,
+      0.41,
+      0.42
      ],
      "rough": 0.45,
      "metal": 1.0,
@@ -297,8 +297,8 @@
       0.3,
       1.0
      ],
-     "from": 0.74,
-     "to": 1.0,
+     "from": 0.8,
+     "to": 1.1,
      "scuff": 0.6,
      "note": "the band duller and a little warmer toward the very edge, in patches, as T-A has it (227 of 255 at its line, 187 and 164 at the edge)"
     },
@@ -480,7 +480,8 @@
    "note149": "Dec 7, 2026, 7:37 AM MT, beside T-A: the flat read 35 to 55 of 255 where T-A reads 108 to 130 (a blue grey), and the bright band was a soft cream ramp over 0.44 of the blade's height where T-A has a sharp pale band over a quarter of it. The bare colour 2.5 times as light and bluer (0.075, 0.078, 0.086 before); the layers written anew (what stood before: wearBefore149)",
    "note150": "Dec 7, 2026, 7:57 AM MT, beside T-A in the pair of k149 (read by code): the flat stood warm (104, 98, 90) where T-A is a blue grey (120, 123, 130), and too even: the bare colour and the grey layers bluer (0.19, 0.2, 0.23 before), the clouds darker with a firmer rim, the pale patches larger and paler, more dark stains and long scratches; more rust near the grip, on the line of the band (from 0.4) and along the edge (from 0.9); the band a cooler steel with a more ragged rim (scuff 0.2) and a duller layer toward the edge",
    "note151": "Dec 7, 2026, 9:36 AM MT, beside T-A by bands read by code (the numbers stand at the head of the recipe of k151): the bare colour lighter and bluer (0.19, 0.215, 0.275 before) and the dark clouds drawn back from the middle of the flat (the flat of T-A reads 1.4 to 1.8 times ours in linear light, the blue the most), the dark and the pale patches further apart and the fine scratches paler, so that the flat is less even (T-A: three to one between its darkest and its palest twentieth, ours two to one); the rust a tan and not an orange, a fifth as much of it, in smaller patches; the bright band in streaks along the blade over a grey bevel, duller toward the very edge; the spine side darker and pitted",
-   "note152": "Dec 7, 2026, 9:58 AM MT, beside T-A by bands read by code (the numbers stand at the head of the recipe of k152): the spine's pits a dark brown and no black, smaller, with a soft rim, a little more of them; the small pits of the whole blade browner; a dark stain beside the grip that fades along the length; the ground bevel with fewer bright streaks, a little bluer and under white, its line toward the flat straighter (scuff 0.06 and 0.3; before 0.2 and 0.5), the rust of the edge held to the outer part of the length and to the edge itself; the flat a little less blue, its dark blots darker, smaller and more, its pale patches fewer and drawn out along the blade, its fine pale scratches thinner and fewer"
+   "note152": "Dec 7, 2026, 9:58 AM MT, beside T-A by bands read by code (the numbers stand at the head of the recipe of k152): the spine's pits a dark brown and no black, smaller, with a soft rim, a little more of them; the small pits of the whole blade browner; a dark stain beside the grip that fades along the length; the ground bevel with fewer bright streaks, a little bluer and under white, its line toward the flat straighter (scuff 0.06 and 0.3; before 0.2 and 0.5), the rust of the edge held to the outer part of the length and to the edge itself; the flat a little less blue, its dark blots darker, smaller and more, its pale patches fewer and drawn out along the blade, its fine pale scratches thinner and fewer",
+   "note153": "Dec 7, 2026, 12:19 PM MT, beside T-A in the judged view hands.test, by strips read by code along the flat (the numbers stand at the head of the recipe of k153): under the open sky the steel read sky blue, short of red by about 12 of 255 where T-A is a grey with hardly a tint; so the flat, its darker clouds, its paler patches, its fine scratches and the ground band each take more red and a little less blue; the paler worn patches a little lighter and a little more of them, the fine scratches lighter, since T-A has 2.5 to 13 of 100 of its flat lighter than 150 and ours 0.3. The ground band, by cross cuts read by code (light of 255): T-A 185 to 230 over 0.15 to 0.28 of the blade's height, ours 139 to 173 over 0.12 with teeth along its inner rim where the streaks crossed the bevel's line onto the flat; so the streaks are held to the bevel (scuff 1.0 to 0.35, whole from 0.68 of the worn number), lighter, and the duller patches toward the very edge begin later (0.8) and are lighter, so the band is a bright clean line and wider"
   },
   "wood": {
    "colour": [
