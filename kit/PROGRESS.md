@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
-- Open step: layout asks owed, the lead's word: the causeway's water 0.5 m higher (hero's ask 1); the cameras of `S01` (near's E) and `S11` (walk's 2).
+- Open step: layout asks: addendum 017 is a draft, not in force; scratch trials asked (n3059): the causeway's water (hero), the cameras of `S01` (near) and `S11` (walk); then a redraft for the lead.
 - Open step: asked of Brandon, unanswered: the deputy (below); may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
 - Open step: batches: 79 to 83 on `main` (`8bbd9587`); batch 84's second laying awaited from `tools_builder` (eight heads; perform's `f4eb0960` out: red with the creatures' new rear).
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Before it lifts a stop or takes a second way after a blocked turn, it mails the lead first.
@@ -2642,6 +2642,8 @@ none
 - Dec 7, 2026, 7:36 AM MT: the deputy drew `boardwalk.test`, `flooded.under` and `crossing.test` (film) on `main`; n3057 to walk, look, near. `engine_builder`: `32a06cdd` green, for batch 85 (STATED). Clock ticked 7:34 AM. A status package: `out/work/share/s0800/`.
 - Dec 7, 2026, 7:48 AM MT: the deputy drew `alligator.test`, `roots.murals` and `causeway.head` on `main` and opened them, unmarked; n3058 to hands, creatures, far: no alligator in its own view. Package s0800 went 7:40 AM.
 - Dec 7, 2026, 7:52 AM MT: the lead (`/root`, 7:53 AM) to `walk_builder`: the deputy's notes carry its word for routine work; not for lifting a stop, a second way, a paid call, a publish or a removal.
+- Dec 7, 2026, 8:00 AM MT: the lead read the deputy's draft of addendum 017 (`out/work/drafts/`): no yes, it stays a draft, nothing under `world/` changes; n3059 asks hero, near and walk for scratch trials with numbers.
+- Dec 7, 2026, 8:03 AM MT: compaction, the four-hundred-and-forty-fifth; picture check pass, 26 of 26 (8:03 AM). Read 8:03 AM by the deputy, late: n3059 to three builders, a log line, two edits went first. No blocked-turn notice.
 
 ## From planning (Dec 1, 2026)
 
