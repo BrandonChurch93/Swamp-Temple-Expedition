@@ -448,6 +448,11 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         if N.j.get("stone") and "stoneMossHigh" in N.n:  # a stone floor or wall keeps a share of those patches: a small one where the walker treads, a larger one on a wall or a kerb
             high = high * N("stoneMossHigh")[0 if N.j.get("stoneWalked") else 1]
         moss = np.clip(up + N("mossInHollow") * (1.0 - open_) + N("mossPatch") * patch - N("mossLess") * (1.0 - co[:, 2] / H) + high, 0, 1)
+    if "faceMoss" in N.n and not lies and not N.j.get("stone"):
+        # the face of a standing head stays clear of moss, as the picture's faces are: bare carved stone, the moss on the crown, the band and the sides
+        fk = N("faceMoss")  # the share of the moss kept on the face, the face's half width in metres, from which share of the height it begins (it ends at the band's lower edge), the fade of its edge in metres
+        win = np.clip((fk[1] - np.abs(co[:, 0])) / fk[3], 0.0, 1.0) * np.clip((N("bandBottomZ") * H - co[:, 2]) / fk[3], 0.0, 1.0) * np.clip((co[:, 2] - fk[2] * H) / fk[3], 0.0, 1.0) * np.clip(-co[:, 1] / fk[3], 0.0, 1.0)
+        moss = moss * (1.0 - (1.0 - fk[0]) * win)
     # wet: streaks that run down the upright faces from the ledges, by the angle round the head
     ang = np.arctan2(co[:, 0], -co[:, 1])
     streak = np.zeros(nv)

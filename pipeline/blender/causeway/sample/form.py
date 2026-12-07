@@ -209,7 +209,8 @@ def face_planes(N, H, x, z, upto=None):
         # the lids: a rounded fold round the ball, heavy over it and lighter under it
         across = np.clip(a2 / np.maximum(a2 - a1, 1e-6), 0.0, 1.0)
         lr = N("lidRidgeM")
-        heavy = lr[1] + (lr[0] - lr[1]) * sstep((z - ez) / N("lidTurnM") + 0.5)
+        upper = sstep((z - ez) / N("lidTurnM") + 0.5)  # 1 over the eye's middle, 0 under it
+        heavy = lr[1] + (lr[0] - lr[1]) * upper
         fold = N("lidBandM") + heavy * np.sin(np.pi * across) ** N("lidRidgePower")
         # the eye leans: its upper lid lies back under the brow, its lower lid forward toward the cheek
         lean = N("lidLeanM") * np.clip((z - ez) / lo_[1], -1.0, 1.0)
@@ -221,9 +222,10 @@ def face_planes(N, H, x, z, upto=None):
         if "eyeSinkM" in N.n:  # the whole eye lies deeper in its hollow, so that the brow stands over it
             eye = eye - N("eyeSinkM")
         rel = mix(eye, rel, a1, e)
-        if "lidLine" in N.n:  # a cut line round the lids, where they meet the hollow: how deep, how wide, in metres
+        if "lidLine" in N.n:  # a cut line round the lids, where they meet the hollow: how deep, how wide, in metres; a third number, where the data gives one, is the share of the line kept under the eye's middle (0: a crease over the upper lid alone)
             ll = N("lidLine")
-            rel = rel - ll[0] * np.exp(-(a1 / ll[1]) ** 2)
+            keep = 1.0 if len(ll) < 3 else ll[2] + (1.0 - ll[2]) * upper
+            rel = rel - ll[0] * np.exp(-(a1 / ll[1]) ** 2) * keep
         # the inner corner lies deep
         cp = N("eyeCornerPit")
         qc = ((ax - (ex - lo_[0] * cp[0])) / cp[1]) ** 2 + ((z - (ez + cp[2])) / cp[1]) ** 2
