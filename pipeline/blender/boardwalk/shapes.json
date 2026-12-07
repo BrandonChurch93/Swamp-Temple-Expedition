@@ -1205,8 +1205,8 @@
    "hangsUnder": 0.0,
    "skin": {
     "moss": [
-     0.2,
-     0.55
+     0.6,
+     1.0
     ],
     "upGain": 1.0,
     "northGain": 0.4,

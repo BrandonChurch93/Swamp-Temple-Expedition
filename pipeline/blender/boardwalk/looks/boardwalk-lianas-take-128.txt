@@ -58,3 +58,23 @@ UNKNOWN
 - crossing.test, gate.test and logrun.test were not drawn again with this take.
 - How the stems read from other places on the walk: the frames judge three cameras.
 Out again by one commit on each branch.
+
+PUT RIGHT (Dec 7, 2026, 3:01 AM MT, clock). What of the words above does not hold:
+- ONE file is laid, lianas.glb. The vine curtain's two files are NOT laid: they went back to the files of fc0f8947
+  before any commit on agent/scenes-near-logrun. LAID above named three; that was written before the tests ran.
+- Why: with the three files on my tree one test was red (src/scenes/boardwalk/models.test.ts, "holds each node of a
+  file in pieces once, at the rest the table gives ..."). MEASURED by code: the vine curtain's file in pieces of this
+  bake holds two fallen lengths at other rests than the laid file and the table: fall-17-single 0.12 m apart,
+  fall-18-single 1.74 m apart (1.62 m along the walk). Cause (READ, build.py, the lengths that fall): a single bent
+  length comes to lie clear of the points of every other part near the planks' top, the lianas among them; thinner
+  single stems leave other room, so two lengths find another place. My hash of every shape's points did not look at
+  the places of the nodes and missed it.
+- curtain.sweep.skin.moss is back at [0.6, 1.0]: its change showed almost nothing in the frames (the heavy lianas'
+  tan is the sheet's colour), and its files are not laid.
+- Third run (3:01 AM MT) with the numbers as they now stand: the bake 0; lianas.glb is the laid file, byte for byte;
+  vine-curtain-across-the-boardwalk.whole.glb is the laid file, byte for byte; the file in pieces differs from the
+  laid one in the rests of those two nodes alone (every shape's points the same).
+- So from this take on the bake's vine-curtain-across-the-boardwalk.cut.glb is not the laid one, and it is not to be
+  laid: the laid file and its rows of models.json stay as they are (the rulings on the curtain's file in pieces).
+- The frames named under SEEN were drawn with the curtain's two trial files laid too. Frames of the tree as it is
+  committed are drawn after this; their numbers stand in src/scenes/REPORT-near.md on agent/scenes-near-logrun.
