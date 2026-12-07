@@ -15,7 +15,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -34,7 +34,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -53,7 +53,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -72,7 +72,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -91,7 +91,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -110,7 +110,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -129,7 +129,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -148,7 +148,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -168,7 +168,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+          "commit": "cbd9f815027f2a7ea125b0390fe5919ea778bc69",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }
@@ -188,7 +188,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+          "commit": "cbd9f815027f2a7ea125b0390fe5919ea778bc69",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }
@@ -208,7 +208,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+          "commit": "cbd9f815027f2a7ea125b0390fe5919ea778bc69",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }
@@ -228,7 +228,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -248,7 +248,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -268,7 +268,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -288,7 +288,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -308,7 +308,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -328,7 +328,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -348,7 +348,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -368,7 +368,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -388,7 +388,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -408,7 +408,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "59c4bf7a35dd71787050785d26192221e87b177c",
+          "commit": "b743624ff359acdd63b9b4ab2db46a8bc8a50fd7",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }

@@ -95,6 +95,25 @@ export function gatherShare(over: number): number {
   return 2 / (over + 1);
 }
 
+/**
+ * How many whole frames a page at rest keeps beside what it gathered, so that the picture it shows there is their
+ * plain mean, one whole round of a frame's places in the pixel, and stands still: `over` where so many frames of
+ * four half floats a pixel lie within `mostMb`; else the half of it, and the half of that, down to `least`. None
+ * where even `least` frames lie over `mostMb`, or where a half on the way is no whole number.
+ */
+export function keptFrames(width: number, height: number, over: number, least: number, mostMb: number): number {
+  for (const [name, n] of [['width', width], ['height', height], ['over', over], ['least', least]] as const) {
+    if (!Number.isInteger(n) || n < 1) throw new Error(`Frames are kept by whole numbers, 1 or more; got ${name} ${String(n)}.`);
+  }
+  if (!(mostMb >= 0)) throw new Error(`Frames are kept within so many megabytes, 0 or more; got ${String(mostMb)}.`);
+  // Four half floats a pixel: two bytes each.
+  const bytesOfOne = width * height * 4 * 2;
+  for (let n = over; Number.isInteger(n) && n >= least; n /= 2) {
+    if (n * bytesOfOne <= mostMb * 1024 * 1024) return n;
+  }
+  return 0;
+}
+
 export type TierName = 'rough' | 'preview' | 'film';
 export const TIER_NAMES: readonly TierName[] = ['rough', 'preview', 'film'];
 

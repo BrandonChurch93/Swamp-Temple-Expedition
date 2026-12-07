@@ -68,7 +68,11 @@ const FOLD_STEP_DEG = 1;
 const HAIR_M = 1e-6;
 
 const back = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];
-const quat = (q: readonly number[]): Quat => [q[0], q[1], q[2], q[3]];
+/** A turn of the record, brought to length one: the file's turns are floats of 32 bits, none of length one to the last place, and a leg's three bones laid one on the other would carry what each lacks on to the foot's tip, stretched or shrunk by it. */
+const quat = (q: readonly number[]): Quat => {
+  const long = Math.hypot(q[0], q[1], q[2], q[3]);
+  return [q[0] / long, q[1] / long, q[2] / long, q[3] / long];
+};
 
 /** The shortest turn that brings the direction `from` onto the direction `to` (both of length one). Straight against each other there is none: the turn is then half way round about an axis square to `from`, always the same one. */
 export function shortest(from: Vec3, to: Vec3): Quat {
