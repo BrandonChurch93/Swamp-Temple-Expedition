@@ -728,7 +728,25 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
     if kept and "rootTone" in N.n and N("rootTone") != 1:  # at 1 the row's colour stays whole and no row is written
         # the maker's tone of the bark (the look lays it onto the row's own colour): the picture's roots are dark wood, as dark as the stone they lie on, where the row alone drew them pale
         ta = me.attributes.new(N.j["attributes"]["tone"], "FLOAT", "POINT")
-        ta.data.foreach_set("value", np.full(len(me.vertices), N("rootTone"), np.float32))
+        tone = np.full(len(me.vertices), N("rootTone"), np.float32)
+        if "rootToneVary" in N.n:
+            # bark is not of one tone: darker where a root lies against the stone, in long patches along it, and in streaks that run with the wood
+            # (the data's rootToneVary: how much darker at the stone's skin, the patches' share and length in metres, the streaks' share and
+            # width in metres and how many times longer than wide they run, the least tone, and the name of these chances' own stream)
+            at_stone, p_share, p_len, s_share, s_wide, s_long, least, own = N("rootToneVary")
+            vr = np.random.default_rng([seed + 11, int(own)])
+            run0, _ = along_the_roots(N, lines, co, size[1])
+            wv = vr.normal(size=(6, 3))
+            wv /= np.linalg.norm(wv, axis=1)[:, None]
+            pat = np.sin(co @ wv.T * (2.0 * np.pi / p_len) + vr.uniform(0, 2 * np.pi, 6)).mean(1) / 0.35
+            ws = vr.normal(size=(6, 3))
+            ws /= np.linalg.norm(ws, axis=1)[:, None]
+            across = co - (1.0 - 1.0 / s_long) * (co * run0).sum(1)[:, None] * run0  # a point moved along the wood keeps nearly its place here: streaks
+            stk = np.sin(across @ ws.T * (2.0 * np.pi / s_wide) + vr.uniform(0, 2 * np.pi, 6)).mean(1) / 0.35
+            tone = tone * (1.0 - at_stone * (1.0 - col[:, 2])) * (1.0 + p_share * np.clip(pat, -1.0, 1.0)) * (1.0 + s_share * np.clip(stk, -1.0, 1.0))
+            tone = np.clip(tone, least, 1.0).astype(np.float32)
+            print("ROOT TONE VARY %s: least %.3f, mean %.3f, greatest %.3f" % (list(N("rootToneVary")), float(tone.min()), float(tone.mean()), float(tone.max())))
+        ta.data.foreach_set("value", tone)
         print("ROOT TONE %s at %d points" % (N("rootTone"), len(me.vertices)))
     if kept:
         # the way the wood runs at each point, for the look's grain: in the file's own space (its y up), as the file's other rows stand
