@@ -205,15 +205,15 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "b35f51c0",
+  "commit": "6dfa9b64",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
   ],
   "files": {
    "blade": {
-    "bytes": 1063280,
-    "sha256": "a5fa8a6aaa2f082b3260e12dbcf0fc32a6737fb4686979ac5b5bbca260af881f"
+    "bytes": 1063224,
+    "sha256": "24cabee6868698952b0f9083ecb3e56db01f2dfc34a8a3e33d77e480cd884409"
    },
    "sheath": {
     "bytes": 605784,
@@ -221,7 +221,7 @@
    },
    "light": {
     "bytes": 3446668,
-    "sha256": "6b7f4a14b7cef4c4ce184c36506ca386da746d88c691144fb601903b91f57ab7"
+    "sha256": "839e54a5690e538b311bd780eaae5c5a6634e4419650cdadea88df8996af88f5"
    },
    "beltHook": {
     "bytes": 90172,
@@ -242,12 +242,12 @@
   },
   "sheets": {
    "machete-steel.colour.png": {
-    "bytes": 314014,
-    "sha256": "b508de854f081e760482057a506a0bc57daf4015916185d753df39c364a40fdc"
+    "bytes": 185234,
+    "sha256": "de37074da83381c04cad815301399a71b16f1c99845da1063bb1320ca8bc9b38"
    },
    "tool-grip-wood.colour.png": {
-    "bytes": 575968,
-    "sha256": "af0c4f4ba41dd97778a01cc019b6b16527446a0e6d43bba3a89bdd51ecc3a7f1"
+    "bytes": 698400,
+    "sha256": "e23fb2662348adf60581240eef4fd69e13f2f30c423b99a07e5edb7480c48628"
    },
    "tool-brass.colour.png": {
     "bytes": 47692,
@@ -292,7 +292,7 @@
   },
   "table": {
    "bytes": 8650,
-   "sha256": "1bd010cb0fbe3d8b4b79337a8d2c6a5c82375ea078f6ebf270fcbd9f9ead63f2",
+   "sha256": "c2e61393b1ac35432d17fb9fd508906741a73d893de8f97ddc9bf8e5f16d9c32",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -301,7 +301,7 @@
     "boxM": [
      0.0335,
      0.6078,
-     0.0885
+     0.085
     ],
     "materials": [
      "machete-steel",
@@ -310,7 +310,7 @@
      "tool-copper",
      "sheath-leather"
     ],
-    "bytes": 1063280
+    "bytes": 1063224
    },
    "sheath": {
     "triangles": 8432,
@@ -363,7 +363,7 @@
      "colour": "machete-steel.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 378636
+      "colour": 246513
      },
      "wornBy": [
       "machete"
@@ -374,7 +374,7 @@
      "colour": "tool-grip-wood.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 722330
+      "colour": 824378
      },
      "wornBy": [
       "machete"

@@ -17,7 +17,7 @@
     "sheath-leather"
    ],
    "triangles": 16464,
-   "bytes": 1063280
+   "bytes": 1063224
   },
   {
    "thing": "sheath",
@@ -119,7 +119,7 @@
    "colour": "machete-steel.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 314014
+    "colour": 185234
    },
    "wornBy": [
     "machete"
@@ -130,7 +130,7 @@
    "colour": "tool-grip-wood.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 575968
+    "colour": 698400
    },
    "wornBy": [
     "machete"
