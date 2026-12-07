@@ -131,9 +131,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 40567,
-   "bytes": 2784748,
-   "sha256": "e50ca505377a815d47432e4e8721fa5a9d8c575d83b371b77579e0dd9ffc6525"
+   "triangles": 39457,
+   "bytes": 2714304,
+   "sha256": "24fc03b014912410419df783fab2db158e3bfff9be6f226433dc153313e95a7d"
   },
   {
    "part": "roots.hanging-roots-thick-near-left",
@@ -151,9 +151,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 14033,
-   "bytes": 645996,
-   "sha256": "626937e258b8ffd673c2bd7d5b0a24222d796602bd92cb5df5b4cecffb851731"
+   "triangles": 20487,
+   "bytes": 901220,
+   "sha256": "2951e44885327b812092b804df449c5d0facf6389f693bc45558fb2329446eb9"
   },
   {
    "part": "roots.hanging-roots-thin-across-the-hall",
@@ -204,7 +204,7 @@
    ],
    "triangles": 1452,
    "bytes": 63340,
-   "sha256": "3fa395f0f4ad113257c7241d03ae79163f7e078cf8eb3481429a8c6750cd22c0"
+   "sha256": "49c64b59b93ecdfcc038b8a19cfd909e23a9568d3ebab2d29dc7a2614ce873ff"
   },
   {
    "part": "roots.right-wall-lower",
@@ -472,9 +472,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 25866,
-   "bytes": 1256212,
-   "sha256": "bd40b8a599c050a3e6469d5d3abb3feb78823e94685d803564640cf06dd8be0e"
+   "triangles": 47904,
+   "bytes": 1974312,
+   "sha256": "b95aa04a90048e8c0592f23db7f2680fc94718718ed0b5ed4b0e508ae83acc1d"
   },
   {
    "part": "roots.strands-down-the-right-wall",
@@ -550,21 +550,21 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 460720,
+ "triangles": 488102,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
    "name": "Strands down the left wall",
    "at": "Left wall",
    "min": [
-    -2.4962,
-    -0.0093,
-    -19.096
+    -2.4879,
+    -0.0243,
+    -19.0918
    ],
    "max": [
-    -1.3672,
-    5.5041,
-    -16.4408
+    -1.2042,
+    5.5102,
+    -16.4674
    ]
   },
   {
@@ -876,26 +876,26 @@
     {
      "where": "the left side, on the clear stone between the feet of the roots that sprawl from the left wall",
      "min": [
-      -1.9633,
-      -0.009,
+      -1.9183,
+      -0.0204,
       -18.8391
      ],
      "max": [
       -1.6467,
-      0.1655,
-      -18.427
+      0.1733,
+      -18.4431
      ]
     },
     {
      "where": "the right side, on the clear stone before the feet of the strands down the right wall",
      "min": [
       1.8183,
-      -0.0079,
+      -0.0098,
       -17.9722
      ],
      "max": [
       2.1498,
-      0.1033,
+      0.1014,
       -17.5581
      ]
     },
@@ -903,24 +903,24 @@
      "where": "the left wall's foot, among the flares of the thick near-left trunks",
      "min": [
       -2.0971,
-      -0.0098,
+      -0.0192,
       -15.9283
      ],
      "max": [
       -1.479,
-      0.1415,
+      0.1272,
       -15.6002
      ]
     }
    ],
    "min": [
     -2.0971,
-    -0.0098,
+    -0.0204,
     -18.8391
    ],
    "max": [
     2.1498,
-    0.1655,
+    0.1733,
     -15.6002
    ]
   }
@@ -937,16 +937,16 @@
   "roots": {
    "solids": 4,
    "roots": 320,
-   "trunks": 35
+   "trunks": 41
   },
   "wallStrands": {
    "groups": 10,
-   "strands": 332,
+   "strands": 299,
    "fingers": 89
   },
   "litter": {
-   "pieces": 3968,
-   "leavesAtTheFeet": 1000,
+   "pieces": 3853,
+   "leavesAtTheFeet": 938,
    "twigs": 209,
    "heaps": 21,
    "leavesInHeaps": 2142,
@@ -1109,10 +1109,10 @@
    ],
    "sizes": 11,
    "pointsOfOtherPartsInside": [
+    1,
     0,
     0,
-    0,
-    0,
+    3,
     0,
     0,
     0,
@@ -1125,7 +1125,7 @@
     {
      "at": [
       -1.7441,
-      -0.0085,
+      -0.0204,
       -18.535
      ],
      "acrossM": 0.1962,
@@ -1134,7 +1134,7 @@
     {
      "at": [
       -1.7474,
-      -0.009,
+      -0.0012,
       -18.746
      ],
      "acrossM": 0.1647,
@@ -1143,7 +1143,7 @@
     {
      "at": [
       -1.8297,
-      -0.009,
+      -0.0012,
       -18.714
      ],
      "acrossM": 0.1535,
@@ -1151,18 +1151,18 @@
     },
     {
      "at": [
-      -1.749,
-      -0.009,
-      -18.6515
+      -1.8828,
+      -0.0204,
+      -18.5077
      ],
      "acrossM": 0.0934,
      "tallM": 0.0896
     },
     {
      "at": [
-      -1.8828,
-      -0.0085,
-      -18.5077
+      -1.8364,
+      -0.0204,
+      -18.569
      ],
      "acrossM": 0.1384,
      "tallM": 0.135
@@ -1170,7 +1170,7 @@
     {
      "at": [
       1.979,
-      -0.0079,
+      -0.0034,
       -17.8447
      ],
      "acrossM": 0.0878,
@@ -1179,7 +1179,7 @@
     {
      "at": [
       2.0736,
-      -0.0079,
+      -0.0098,
       -17.6506
      ],
      "acrossM": 0.181,
@@ -1188,7 +1188,7 @@
     {
      "at": [
       1.886,
-      -0.0079,
+      -0.0098,
       -17.6571
      ],
      "acrossM": 0.1214,
@@ -1197,7 +1197,7 @@
     {
      "at": [
       2.0231,
-      -0.0079,
+      -0.0034,
       -17.9161
      ],
      "acrossM": 0.107,
@@ -1215,7 +1215,7 @@
     {
      "at": [
       -1.5511,
-      -0.002,
+      -0.0192,
       -15.6663
      ],
      "acrossM": 0.1279,
