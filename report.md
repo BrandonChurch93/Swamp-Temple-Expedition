@@ -4,6 +4,14 @@ Written Dec 7, 2026, 4:27 AM MT (clock read 04:27:41), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 4:42 AM MT, Dec 7 (clock read 04:42:08)
+
+- Heads unchanged. Take 129 is now the crossing's hanging moss; a trial lies uncommitted in my worktree, not pushed, not judged yet. Frames of `crossing.test` and `boardwalk.look` start now (nothing runs beside them); the pair and what still looks wrong follow in the next addition.
+- MEASURED by code through the layout's camera: the thin threads at the upper left of `crossing.test` are the moss of `public/models/boardwalk/crossing-trunk-behind-the-platform-left.glb` (3,019 triangles, 16.5 to 18.9 m from the camera), mine; the gate's moss stands far behind them (575 triangles, 34.9 to 45.6 m).
+- What I tried first and took back whole: wider cards for the crossing's trunks in the bake itself. The bake's six trunk files of today differ from the laid ones in the bark too (MEASURED: other counts of points), so laying them would have changed more than the moss. Taken back before any frame; nothing of it is kept.
+- The trial as it lies: the step of take 119 (`thicken_moss.py`, no Blender) run again on the file as it was before take 119, with numbers of the crossing's own: each tress the camera of the crossing's picture sees is 2.8 times its width (before 2.2) and 8 more hang at its place (before 3), their lower ends drawn less far apart (0.02 to 0.12 m, before 0.05 to 0.3), so that the moss hangs as veils and not as fans of threads. MEASURED: 166 tresses changed, 29 before the left stone head left as they are; the file 36,636 triangles (before 29,996), 2,506,572 bytes; the other five trunk files come out byte for byte as laid. The same 166 stand in the frame of `boardwalk.look` (0.22 to 0.37 across, 0.09 to 0.31 down, 26.3 m off at the nearest): that view is drawn too.
+- My memory was cut at about 4:42 AM MT, right after the lines above were written. The first call after it was the read of my memory file, alone; then the lead's six notes with the clock (04:42:32); then my state file whole. No slip; the count stays 132.
+
 ## Added 4:35 AM MT, Dec 7 (clock read 04:35:22)
 
 - Heads unchanged: logrun `82bca17f95b437d846eddb16151f81c1eabbf565` (green, offered), bake `9b41ea39a5c1fc07356439b318add28f0be069c7`. Nothing runs. Nothing is laid or changed since 4:27 AM MT.
