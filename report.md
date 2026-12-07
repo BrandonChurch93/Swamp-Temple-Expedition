@@ -1,10 +1,10 @@
 # perform_builder: report
 
-Time: 6:52 AM MT, Dec 7, 2026 (from the clock). The report of the limit of 6:55 AM MT (note n3045, point 1; the deputy's notes n3048 and n3049). The next limit, 8:55 AM MT, stands. MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
+Time: 6:53 AM MT, Dec 7, 2026 (from the clock). The report of the limit of 6:55 AM MT (note n3045, point 1; the deputy's notes n3048 and n3049). The next limit, 8:55 AM MT, stands. MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
-- Branch `agent/perform`, head `f802dd67`, pushed between 6:40 and 6:42 AM MT, Dec 7. Since the last report (`9987e70b`), newest last:
+- Branch `agent/perform`, head `fe83f59b`, pushed 6:52 AM MT, Dec 7 (text and a look over `f802dd67`, which was pushed between 6:40 and 6:42 AM MT). Since the last report (`9987e70b`), newest last:
 - `f4eb0960`: text (the four's green end on `b034e0b5`) and `main` merged in.
 - `643b9b38`: **in the fight he stands back so that the spider's span reads as in its picture, and the lantern rests low** (the deputy's note n3049, my line), with a new test and three broken copies.
 - `6d40e46b`: **that stand is measured by the spider as it is drawn reared**, not by the plan's span: 4.65 m before its body at the first rear he lights.
@@ -108,4 +108,4 @@ FOR THE BATCH: f4eb0960 (green in the four on the tools' batch 82, one worker, a
 
 ## Disk
 
-- Free 5431 MB.
+- Free 5427 MB.
