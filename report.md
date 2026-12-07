@@ -4,6 +4,16 @@ Written Dec 7, 2026, 4:27 AM MT (clock read 04:27:41), whole, ahead of the limit
 
 The lead's two mails of 10:07 PM and 10:12 PM MT, Dec 6 (Brandon's 36 more hours; the correction) are saved word for word and were read again after each cut of my memory. I mail no take: each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 5:50 AM MT, Dec 7 (clock read 05:49:56)
+
+- A cut of my memory fell about 5:49 AM (last clock read before it 05:49:29; the clock read with the lead's notes 05:49:39). Read-first was done in order (MEMORY first and alone; the nine notes; STATE whole): no slip, the count stays 132.
+- Two trials lie UNCOMMITTED in the worktree of `agent/scenes-near-logrun` on top of `c3d9e96e`; neither is judged yet; the head offered to the batch stays `c3d9e96e`.
+- Trial A, the boardwalk's trunks (the deputy's line "trunks dark and flat where `LOOK` has deep furrowed bark lit warm"): the bark's sheet lies twice round each of the four near trunks of the view `boardwalk.look` where it lay four times, so its furrows draw twice as broad. A step on the laid files with no Blender (`pipeline/blender/boardwalk/widen_bark.py`, key `widenBark` of the bake's `shapes.json`). MEASURED from its print: rounds 4.0 to 2.0 in each file; 32,480 / 31,900 / 32,480 / 33,930 points of the trunks' own skin; each file's length unchanged; only bytes of the bark's unwrap differ. It changes no colour and no light: the darkness of the shaded side is the sheet times the look's tint and the light (measured 5:45, below).
+- Trial B, the log run's logs, take 15 (the deputy's line "about ten thick wooden stakes, split bark, … pale hemp rope with knots"): 20 stakes of wood a log (about ten on the seen side) in place of 96 thin tin needles, each thick at its foot; the ropes pale and dry with a coil of three turns high on each. MEASURED from the bake's log: log files 3,968 triangles each (282,628 / 282,624 / 282,624 B); ropes 7,896 / 8,472 / 7,392 triangles.
+- Bake `cbd9f815027f2a7ea125b0390fe5919ea778bc69` pushed 5:47 AM (both trials' code and numbers; its message says they are not yet judged).
+- With both laid, MEASURED 5:48 to 5:49 AM: `npm run parts` 0; the small run (`src/scenes/gate src/scenes/boardwalk src/scenes/landing src/scenes/logrun tests/scenes tests/parts`) 31 files, 183 tests, all passed; `npx tsc --noEmit -p .` 0; `tests/tools/gate.test.mjs` 16 passed. The four has not run on them.
+- Next, at once after this push: one frames job of the views `boardwalk.look` and `logrun.test`; each trial beside its picture (`LOOK`, `S06`), unmarked; each kept only if plainly nearer, each taken back alone if not.
+
 ## Added 5:45 AM MT, Dec 7 (clock read 05:45:28)
 
 - **`c3d9e96efcde82eded64453d2c10678864164b52` IS GREEN by its four, every line 0** (MEASURED: `out/work/near/four-c3d9e96e/four.status`: build 0, test 0, tsc 0, det 0; 5:02:36 to 5:44:33 AM MT; 245 test files of 245; 2,611 tests passed, 1 expected fail, 2 skipped; 2,453.96 s; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`). It is take 129 (the crossing's hanging moss, thickened) on main `cb6b98f9`. The line `FOR THE BATCH:` below names it now.
