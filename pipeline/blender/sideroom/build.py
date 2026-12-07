@@ -94,18 +94,19 @@ def sheet(sh, rows, mask=OPEN):
     F = [[i * nc + j, i * nc + j + 1, (i + 1) * nc + j + 1, (i + 1) * nc + j] if up else [i * nc + j, (i + 1) * nc + j, (i + 1) * nc + j + 1, i * nc + j + 1] for i in range(nr - 1) for j in range(nc - 1)]
     sh.add(V, F, [(p[0], p[2]) for p in V], [mask] * len(V))
 
-def drape(sh, v0, f0, n_, pin, on, DP, low):
-    """`folds.drape` (take 42, S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones, with folds`): the points of `sh` from `v0` on (rings of `n_`, faces from `f0` on)
-    are let fall as cloth in the modelling program's own cloth solver: held at the points `pin`, under their weight, onto the faces of `on` (the limb's bones, the seat, the wall) and onto
+def drape(sh, v0, v1, faces, n_, pin, on, DP, low):
+    """`folds.drape` (take 42, S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones, with folds`): the points of `sh` from `v0` up to `v1` (first of all rings of `n_`; `faces` are those of its faces that are cloth)
+    are let fall as cloth in the modelling program's own cloth solver: held at the points `pin` and at every point that no face holds, under their weight, onto the faces of `on` (the limb's bones, the seat, the wall) and onto
     themselves, for `frames` frames. What comes to rest is the shape; the bottom of a fold is made darker by the look's blue mask (`dark01` at a hollow `darkM` deep). No point ends under `low`.
     Returns how far the farthest point went, in metres."""
     sc = bpy.context.scene; g0 = tuple(sc.gravity); fr0 = sc.frame_current; sc.gravity = (0.0, -9.81, 0.0); made = []
     def thing(name, V, F):
         me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in V], [], F); me.update(); ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob); made.append(ob); return ob
-    start = sh.v[v0:]; ob = thing('drape', start, [[j - v0 for j in f] for f in sh.f[f0:]]); rows = len(start) // n_
+    start = sh.v[v0:v1]; ob = thing('drape', start, [[j - v0 for j in f] for f in faces]); rows = len(start) // n_; used = {j - v0 for f in faces for j in f}; pin = sorted(set(pin) | (set(range(len(start))) - used))
     def hollow(P, N):   # how far each point lies under the middle of its four neighbours two steps off, along its own outward way
         out = []
         for j, p in enumerate(P):
+            if j >= rows * n_: out.append(0.0); continue
             i, k = divmod(j, n_); nb = [P[i2 * n_ + k2 % n_] for i2, k2 in ((i - 2, k), (i + 2, k), (i, k - 2), (i, k + 2)) if 0 <= i2 < rows]
             out.append(sum((sum(q[a] for q in nb) / len(nb) - p[a]) * N[j][a] for a in range(3)))
         return out
@@ -123,7 +124,8 @@ def drape(sh, v0, f0, n_, pin, on, DP, low):
     if far > DP['farM']: raise SystemExit('the draped cloth flew %.3f m, farther than folds.drape.farM' % far)
     h = hollow(P, N)
     for j, p in enumerate(P):
-        sh.v[v0 + j] = (p[0], max(p[1], low), p[2]); sh.col[v0 + j] = (0.0, 0.0, 1.0 - DP['dark01'] * max(0.0, min(1.0, sgn * h[j] / DP['darkM'])))
+        sh.v[v0 + j] = (p[0], max(p[1], low), p[2])
+        if j < rows * n_ and j in used: sh.col[v0 + j] = (0.0, 0.0, 1.0 - DP['dark01'] * max(0.0, min(1.0, sgn * h[j] / DP['darkM'])))
     for o in made: me = o.data; bpy.data.objects.remove(o, do_unlink=True); bpy.data.meshes.remove(me)
     sc.gravity = g0; sc.frame_set(fr0); return far
 
@@ -257,6 +259,11 @@ def things():
     def pair(a, b):   # the two bones of a forearm or a shin, side by side
         d = way(a, b); u, w = frame(d); off = tuple(u[i] * K['twoBoneApartM'] for i in range(3))
         limb(tuple(a[i] - off[i] for i in range(3)), tuple(b[i] - off[i] for i in range(3)), K['boneM']); tube(bone, [tuple(a[i] + off[i] for i in range(3)), tuple(b[i] + off[i] for i in range(3))], K['thinBoneM'], n)
+    def ground(on, mid, wd_):   # what draped cloth falls onto beside the bones: the seat he sits on and the wall at his back, each a square of half the width `wd_` about `mid`
+        flat(on, [(mid[0] - wd_, seat, mid[2] - wd_), (mid[0] + wd_, seat, mid[2] - wd_), (mid[0] + wd_, seat, mid[2] + wd_), (mid[0] - wd_, seat, mid[2] + wd_)], (mid[0], seat - 1.0, mid[2]))
+        wall = [[mid[0] - wd_, seat - wd_, mid[2] - wd_], [mid[0] + wd_, seat - wd_, mid[2] + wd_], [mid[0] + wd_, seat + wd_, mid[2] + wd_], [mid[0] - wd_, seat + wd_, mid[2] - wd_]]
+        for c_w in wall: c_w[ax] = face
+        flat(on, [tuple(c_w) for c_w in wall], tuple(face - sgn if a == ax else (seat if a == 1 else mid[a]) for a in range(3)))
     L = dist(J['pelvis'], J['chest']); BD = K.get('body')
     if not BD: lathe(cloth, J['pelvis'], way(J['pelvis'], J['chest']), [(t * L, r) for t, r in K['torso']], n, smooth=True)
     else:   # take 14 (S11): the jacket is no turned tube: a body, broad across the shoulders and flat from breast to back, drawn in at the waist and to the collar
@@ -269,7 +276,7 @@ def things():
             for (t0, w0, d0), (t1, w1, d1) in zip(R_, R_[1:]):
                 if t0 <= t <= t1: f = (t - t0) / max(t1 - t0, 1e-9); return w0 + (w1 - w0) * f, d0 + (d1 - d0) * f
             return (R_[0][1], R_[0][2]) if t < R_[0][0] else (R_[-1][1], R_[-1][2])
-        FB = BD.get('folds')
+        JD = None if rough else BD.get('drape'); FB = None if JD else BD.get('folds')   # `body.drape` (take 43): the jacket is let fall as cloth, below; drawn folds are not laid on it then
         def crease(t, a):   # take 19 (S11): the jacket is no smooth sack: folds run round it, deepest where it is bunched over the hips, fainter over the chest
             if not FB: return 0.0
             w_ = FB['chest01'] + (1.0 - FB['chest01']) * (1.0 - max(0.0, min(1.0, (t - FB['waistTo01']) / max(1e-9, 1.0 - FB['waistTo01']))))
@@ -300,7 +307,7 @@ def things():
         for i, t in ((0, t0_), (cuts, t1_)):
             V.append(along(J['pelvis'], ta_, t * L)); UV.append((0.45, t * L)); c0 = len(V) - 1
             for k in range(m_): k1 = (k + 1) % m_; q = [c0, i * m_ + k1, i * m_ + k] if i == 0 else [c0, i * m_ + k, i * m_ + k1]; F_.append(q[::-1] if flip else q)
-        cloth.add(V, F_, UV, MK + [OPEN] * (len(V) - len(MK))); facts['body'] = {'sides': m_, 'cuts': cuts}
+        vb0, fb0, nV, nF = len(cloth.v), len(cloth.f), (cuts + 1) * m_, len(F_) - 2 * m_; cloth.add(V, F_, UV, MK + [OPEN] * (len(V) - len(MK))); bowl = None; facts['body'] = {'sides': m_, 'cuts': cuts}
         if hole:
             tlo, thi = t_of(min(i for i, _ in hole)), t_of(max(i for i, _ in hole) + 1); half = max(abs(wrap(math.pi + 2 * math.pi * (k + e) / m_)) for _, k in hole for e in (0, 1)); rows_, cols_ = (CG['roughRows'], CG['roughCols']) if rough else (CG['rows'], CG['cols'])
             def sunk(u, v):   # the dark inside: a bowl sunk from the opening's own edge
@@ -309,6 +316,7 @@ def things():
             Fq = [[i * nc + j, i * nc + j + 1, (i + 1) * nc + j + 1, (i + 1) * nc + j] for i in range(rows_) for j in range(cols_)]
             a_, b_, c_ = (V[k] for k in Fq[0][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3)))
             if sum(nrm[k] * bf[k] for k in range(3)) < 0: Fq = [q[::-1] for q in Fq]   # wound so that it looks out of the chest
+            bowl = (len(cloth.v), [(tlo + (thi - tlo) * i / rows_, (edge(tlo + (thi - tlo) * i / rows_) if ST8 else half) * (2 * j / cols_ - 1)) for i in range(rows_ + 1) for j in range(cols_ + 1)])
             cloth.add(V, Fq, [(q[0], q[1]) for q in V], [OPEN if i in (0, rows_) or j in (0, cols_) else HOLLOW for i in range(rows_ + 1) for j in range(cols_ + 1)])
             BR = CG.get('barrel')   # `cage.barrel` (take 39, S11; the lead's note n3047, line 2: `S11's cage is round and deep`): the cage is a barrel of its own and no stretch of the jacket's round: widest a third of the way up its ribs, drawn in to `top01` of its width at the uppermost rib, and its front stands `proudM` before the jacket's round where it is widest, so that the ribs are seen to turn back at their sides
             def swell(t): return math.sin(math.pi * (BR['low01'] + (1.0 - BR['low01']) * max(0.0, min(1.0, (t - CG['ribs']['from01']) / (CG['ribs']['to01'] - CG['ribs']['from01']))))) ** BR['round'] if BR else 0.0
@@ -331,6 +339,44 @@ def things():
                 for sd_ in 'LR':
                     sh_j = J['shoulder' + sd_]; mid_b = tuple((top_b[i] + sh_j[i]) / 2 + bf[i] * CB['bowM'] + ta_[i] * CB['riseM'] for i in range(3)); tube(bone, [top_b, mid_b, sh_j], CB['M'], 6)
             facts['cage'] = {'hole': len(hole), 'ribs': 2 * rb['count'], 'backBones': nv}
+        if JD:   # `body.drape` (take 43, S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones, with folds`): the jacket's body is let fall as cloth (`drape`, above): held at his back (from `heldFromDeg` round from the breast's middle) and at the shoulders and the collar (from `heldFrom01` of the line from pelvis to chest), its fronts free, onto a smooth skin under its own round (`skinInM`; without the key onto the bones built so far), his thighs (`thighM`), his upper arms (`armM`), the seat and the wall. Every piece sewn on it, and the dark inside's rim, go with the cloth under them
+            on = G['Shape']()
+            if JD.get('skinInM'):   # `skinInM`: the cloth falls on no single rib (a front slid between two ribs and was torn there, rounds a to c): it falls on a smooth skin that lies this far under the jacket's own round, over the open breast too, as a stiff cloth lies over a cage's ribs and not between them
+                on.add([shell(t_of(i), ang(t_of(i), k), -JD['skinInM']) for i in range(cuts + 1) for k in range(m_)], [[i * m_ + k, i * m_ + (k + 1) % m_, (i + 1) * m_ + (k + 1) % m_, (i + 1) * m_ + k] for i in range(cuts) for k in range(m_)], [(0.0, 0.0)] * ((cuts + 1) * m_))
+            else: on.add(list(bone.v), [list(f_) for f_ in bone.f], list(bone.uv))
+            for sd_ in 'LR': tube(on, [J['hip' + sd_], J['knee' + sd_]], JD['thighM'], 10)
+            if JD.get('armM'):   # his upper arms too, which are built after the jacket: no front falls into the place of a sleeve
+                for sd_ in 'LR': tube(on, [J['shoulder' + sd_], J['elbow' + sd_]], JD['armM'], 10)
+            ground(on, J['pelvis'], JD['seatWideM']); before = cloth.v[vb0:vb0 + nV]
+            pin = [i * m_ + k for i in range(cuts + 1) for k in range(m_) if t_of(i) >= JD['heldFrom01'] or abs(wrap(ang(t_of(i), k))) >= math.radians(JD['heldFromDeg'])]
+            far_ = drape(cloth, vb0, vb0 + nV, cloth.f[fb0:fb0 + nF], m_, pin, on, JD, AREA['floor_y'] + JD['clearM']); DV = [tuple(cloth.v[vb0 + j][q] - before[j][q] for q in range(3)) for j in range(nV)]
+            held_ = set(pin); worn_ = {j - vb0 for f_ in cloth.f[fb0:fb0 + nF] for j in f_}   # the points a face of the jacket holds: those in the open breast are no cloth and count for nothing
+            for _ in range(JD.get('smooth', 0)):   # `smooth`: so many times each free point's way is evened out with its four neighbours' on the grid (by `smooth01`): the solver's fine crumple goes, its folds stay, and a sewn piece that follows is not torn
+                D2 = list(DV)
+                for j in range((cuts + 1) * m_):
+                    if j in held_ or j not in worn_: continue
+                    i, k = divmod(j, m_); nb = [DV[i2 * m_ + k2 % m_] for i2, k2 in ((i - 1, k), (i + 1, k), (i, k - 1), (i, k + 1)) if 0 <= i2 <= cuts and (i2 * m_ + k2 % m_) in worn_]
+                    if not nb: continue
+                    D2[j] = tuple(DV[j][q] + JD['smooth01'] * (sum(n_[q] for n_ in nb) / len(nb) - DV[j][q]) for q in range(3))
+                DV = D2
+            if JD.get('smooth', 0):
+                for j in range(nV): cloth.v[vb0 + j] = tuple(before[j][q] + DV[j][q] for q in range(3))
+            def col_of(t, a):   # the column, with its share on to the next, that lies at the angle `a` on the ring at `t`
+                a = wrap(a)
+                if not ST8: return ((a - math.pi) / (2 * math.pi) * m_) % m_
+                e_ = edge(t); j = abs(a) / e_ * kc if abs(a) <= e_ else kc + (abs(a) - e_) / (math.pi - e_) * (m_ / 2 - kc); return (m_ // 2 + (1 if a >= 0 else -1) * j) % m_
+            def moved(t, a):   # how far the cloth went at a share of the trunk's line and an angle round it
+                x = max(0.0, min(float(cuts), (t - t0_) / (t1_ - t0_) * cuts)); i0 = min(int(x), cuts - 1); fx = x - i0; out = [0.0, 0.0, 0.0]
+                for i_, wi in ((i0, 1.0 - fx), (i0 + 1, fx)):
+                    c = col_of(t_of(i_), a); k0 = int(c) % m_; fc = c - int(c)
+                    for k_, wk in ((k0, 1.0 - fc), ((k0 + 1) % m_, fc)):
+                        for q in range(3): out[q] += wi * wk * DV[i_ * m_ + k_][q]
+                return out
+            shell0 = shell
+            def shell(t, a, proud=0.0): p_ = shell0(t, a, proud); d_ = moved(t, a); return tuple(p_[q] + d_[q] for q in range(3))
+            if bowl:
+                for j, (t, a) in enumerate(bowl[1]): d_ = moved(t, a); cloth.v[bowl[0] + j] = tuple(cloth.v[bowl[0] + j][q] + d_[q] for q in range(3))
+            facts['body']['drape'] = {'points': nV, 'held': len(pin), 'farthestM': round(far_, 4)}
         FR = BD.get('front')
         if FR:   # take 15 (S11): the open jacket's turned-back fronts, its collar and its breast pockets, each a raised piece on the body's own round
             def piece(t0, t1, a0, a1, proud, rows, cols, proud_in=None, proud_of=None):   # `proud_in`: how far it stands at `a0`, where a front is rolled back; `proud_of`: how far it stands at a share of its length and of its width
@@ -559,12 +605,9 @@ def things():
             on = G['Shape'](); RB = max(K['boneM'], K.get('twoBoneApartM', 0.0) + K.get('thinBoneM', 0.0))
             for c_a, c_b in zip(bones, bones[1:]): tube(on, [c_a, c_b], RB if c_a is not bones[0] else K['boneM'], 10)   # the limb's bones: the upper one a round, the lower two side by side as one round as wide
             for c_j in bones[:-1]: lathe(on, (c_j[0], c_j[1] - K['boneM'] * K.get('knobTimes', 1.0), c_j[2]), (0.0, 1.0, 0.0), [(K['boneM'] * K.get('knobTimes', 1.0) * (1 - math.cos(math.pi * j / 6)), K['boneM'] * K.get('knobTimes', 1.0) * math.sin(math.pi * j / 6)) for j in range(7)], 10, smooth=True)   # and the knob of each joint
-            wd_ = DP['seatWideM']; mid = bones[1]; flat(on, [(mid[0] - wd_, seat, mid[2] - wd_), (mid[0] + wd_, seat, mid[2] - wd_), (mid[0] + wd_, seat, mid[2] + wd_), (mid[0] - wd_, seat, mid[2] + wd_)], (mid[0], seat - 1.0, mid[2]))   # the seat he sits on
-            wall = [[mid[0] - wd_, seat - wd_, mid[2] - wd_], [mid[0] + wd_, seat - wd_, mid[2] + wd_], [mid[0] + wd_, seat + wd_, mid[2] + wd_], [mid[0] - wd_, seat + wd_, mid[2] - wd_]]
-            for c_w in wall: c_w[ax] = face
-            flat(on, [tuple(c_w) for c_w in wall], tuple(face - sgn if a == ax else (seat if a == 1 else mid[a]) for a in range(3)))   # and the wall at his back
+            ground(on, bones[1], DP['seatWideM'])
             held = dist(pts[0], pts[1]) + DP['heldPastM']; pin = [i * n_ + k for i, (q_, s_) in enumerate(Q) if s_ <= held for k in range(n_)]
-            far_ = drape(cloth, rings[0], f0, n_, pin, on, DP, AREA['floor_y'] + DP['clearM'])
+            far_ = drape(cloth, rings[0], len(cloth.v), cloth.f[f0:], n_, pin, on, DP, AREA['floor_y'] + DP['clearM'])
             TR = DP.get('torn')   # `drape.torn`: the cloth's end is no clean ring: past a ragged line, `M` at most from its end and of `waves` waves round it, the cloth is gone
             if TR:
                 tph = [rnd.uniform(0, 2 * math.pi) for _ in range(3)]; gone = lambda k: TR['M'] * max(0.0, min(1.0, 0.5 + 0.35 * math.sin(TR['waves'] * 2 * math.pi * k / n_ + tph[0]) + 0.25 * math.sin((2 * TR['waves'] + 1) * 2 * math.pi * k / n_ + tph[1]) + 0.2 * math.sin(7 * 2 * math.pi * k / n_ + tph[2])))
