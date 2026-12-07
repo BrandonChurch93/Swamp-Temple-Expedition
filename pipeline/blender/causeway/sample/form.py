@@ -479,17 +479,21 @@ def build(data, size, vox, upto=None, seed=0):
             long = (fr[3] + (fr[2] - fr[3]) * frng.random()) * H  # drawn whatever becomes of the rod
             if len(fr) > 11:  # over the nose the rods end higher (the sheet T-H): inside fr[11] of the middle (share of half the width) a rod keeps the share fr[12] of its length at the middle, rising to its whole length at that zone's edge
                 long = long * (fr[12] + (1.0 - fr[12]) * sstep(abs(x) / (fr[11] * W / 2)))
-            yb = g.front_y(x, zt + fr[4])
+            under = fr[15] if len(fr) > 15 and fr[15] > 0 else None  # a sixteenth number over 0: the rod hangs from under the band's lower edge (the sheet T-H: a plain band over the rods' tops), its line taken from the skin this many metres under that edge and its top cut flat at the edge; without it the rod's top lies on the band's face
+            yb = g.front_y(x, zt + fr[4]) if under is None else g.front_y(x, zt - under)
             if yb is None:
                 continue
             pts = []
             for j in range(int(fr[7]) + 1):  # the rod lies on the skin under the band, and bridges a hollow deeper than fr[6]
                 z = zt + fr[4] - (long + fr[4]) * j / int(fr[7])
-                y = g.front_y(x, z)
+                y = g.front_y(x, z) if under is None or z < zt - under else yb
                 pts.append((x, (yb if y is None else min(y, yb + fr[6])) + fr[5], z))
             lo_, hi_ = bounds(pts, fr[4])
             thin = fr[14] if len(fr) > 14 and fr[14] > 0 else 1.0  # a fifteenth number over 0: the rod is a slat, as thick front to back as this share of its width (the sheet T-H: broad flat slats); without it round
-            if len(fr) > 13 and fr[13] > 0:  # a fourteenth number over 0: the rod ends flat, a cut bar (the sheet T-H), not round
+            if under is not None:  # cut flat at the band's lower edge above and, by the fourteenth number, at its end below
+                flat = len(fr) > 13 and fr[13] > 0
+                add((lo_, hi_, lambda X, Y, Z, pts=pts, zend=zt - long, flat=flat: np.maximum(np.maximum(tube(X, Y, Z, pts, [fr[4]] * len(pts), thin), Z - zt), (zend - Z) if flat else -1e9)), fr[9], pad=fr[10])
+            elif len(fr) > 13 and fr[13] > 0:  # a fourteenth number over 0: the rod ends flat, a cut bar (the sheet T-H), not round
                 add((lo_, hi_, lambda X, Y, Z, pts=pts, zend=zt - long: np.maximum(tube(X, Y, Z, pts, [fr[4]] * len(pts), thin), zend - Z)), fr[9], pad=fr[10])
             else:
                 add((lo_, hi_, lambda X, Y, Z, pts=pts: tube(X, Y, Z, pts, [fr[4]] * len(pts), thin)), fr[9], pad=fr[10])
