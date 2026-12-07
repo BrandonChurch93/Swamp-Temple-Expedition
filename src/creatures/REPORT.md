@@ -1,9 +1,24 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:44 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:09 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:09 PM MT, Dec 6: the spider's twenty-third take laid (each hair faces as the skin at its root, so that the coat takes the light as one pelt); its four run now (the four have not run on this commit); slip 205
+
+- Laid as a commit of its own that one revert takes back: `0fda28f8fe120112fdce4e233775cc2d1bdb8d6e` (the lead's note n3045, point 2, by my own recommendation), pushed at 9:57 PM MT; it is my branch's tip before this entry. Bake `aac57fab76e718f141d45161dc5137e899d5946c` of the bake branch, never merged.
+- What changed, in the bake alone: a new number of the bake's table, `coat.hairSkinNormal01` 1 (at 0 the build writes the bytes of the twenty-second take, MEASURED): each hair's points face as the skin does at the hair's root. No point moves, no hair is added, no bone changes.
+- MEASURED: `spider.glb` 9,752,508 bytes (under the cap of 10,000,000), 148,681 points, 117,992 triangles, 35,632 hairs; the thin file 2,637,832 bytes, 42,785 points, 38,570 triangles, 9,158 hairs: each as in the twenty-second take; 41,266 different facings among the points where there were 148,205; the lowest point 0.006 m under the floor, as before; three runs of both lines wrote the same bytes.
+- One step before it was seen and not kept: the same facings laid as split ones made the file's writer split the points (214,953 points, 13,463,744 bytes, over the cap).
+- A drawing alone, MEASURED on the lay before its commit, alone (9:49:56 to 9:56:55 PM MT): tsc exit 0; the near tests 53 passed in 6 files; the performer's whole take on my tree 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4`, and on the batch's tree (batch 53 with my files) 39,238 ticks, sum `1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005`, each as without it; the performer's whole test 90 passed there. It does not move the performer's whole take.
+- The built body beside the twenty-second take and beside S08, unmarked, film tier, from the walker's eyes and from my set-back scratch camera (STATED, my own eye): the pelt shades softer and rounder and the hard glints on single hairs are gone; from set back the change is small. Its three largest gaps beside S08:
+- 1. The stance: the body hangs low and the legs stand in a straight V; the raised legs are straight poles where S08's bend at clear joints. That is the pose, which waits for the lead's word.
+- 2. The coat: one dark brown with no lit fringe (the look's); at the outline the hairs still stand as spikes, and the thighs' hairs as long hard needles.
+- 3. The face: the parting between the jaws is faint where S08's is deep and dark, and the fangs stand wide apart.
+- Slip 205 (said here as the rule asks): after a cut of my memory at about 9:49 PM MT I went on before the reread: I read four files' lines in my tree, wrote the script of the lay, laid the twenty-third take in my tree (uncommitted then), wrote a line of my notes, started the lay's check and read three of my own scratch files. No commit, no push, no mail, no fetch and no picture came before the reread; the reread was then done whole, before the check's result was read.
+- The lead's note of 10:07 PM MT, Dec 6 (Brandon's 36 more hours; each finished take mailed with its frame beside its picture, as a copy, saying what still looks wrong) is read and saved beside my brief. It reads against note n3045, point 1 (mail only if blocked); I take the newer line for a take that is laid and green by my four: one short mail a take, the pair as a copy; my report on the report branch goes on as n3045 has it.
+- Nothing here is called finished. The four run alone on `0fda28f8` since 9:57 PM MT; their ends come in the next entry.
+- This commit adds report text alone and does not move the performer's whole take.
 ## 9:44 PM MT, Dec 6: a trial on the bake tree: each hair faces as the skin at its root, so the coat takes the light as one pelt (the four have not run on this commit)
 
 - The newest green head by my four stays `57f771de5b42a9b1a5e14bd4d7e1850b92c4cc2b` (the twenty-second take); this entry is report text alone on top of it.
