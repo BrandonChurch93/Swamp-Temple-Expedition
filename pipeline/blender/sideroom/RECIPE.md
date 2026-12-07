@@ -32,8 +32,8 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage wall, south | `side-passage-wall-south.glb` | 29,865 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
 | Cell floor | `cell-floor.glb` | 6,792 |
-| Cell back wall | `cell-back-wall.glb` | 30,543 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 36,841 |
+| Cell back wall | `cell-back-wall.glb` | 31,819 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 37,937 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,842 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 7,692 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 30,932 |
@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 1,532 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 70,903 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 71,680 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 43's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 44's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -602,3 +602,16 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - Taken back by removing `body.drape` from the bake's shapes: the code then draws as take 42 did.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 file new, 24 the same bytes (MEASURED; three stone files differed from take 42's by tangents alone, within 0.0001, and keep take 42's bytes). 25 files. The full set 270,747 triangles and 14,296,640 bytes, the smaller set 38,253 triangles and 2,327,900 bytes.
+
+## Take 44 (Dec 7, 2026, 12:23 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `cc3fac73`; the same command as take 1.
+- On the lead's note n3047 of Dec 6, 2026, line 3 (`the hat is a flat disc, the wall blocks smooth pillows`) and line 1 (`S11's cloth hangs empty over the bones, with folds, a collar, pockets, torn hems`), and on the gap line of take 43's still beside S11 as it stands above (`the cell's back wall behind him is smooth pale blue-grey pillows with wide soft joints under a hard white ray`; `it reads as a blanket laid round him, not as a jacket: no collar, no lapels, no buttons, no flapped pockets, the shoulders one smooth round, the opening wide and round`); by toned working looks in the modelling program from S11's eye, whole, narrowed to the skeleton and to his trunk, one with its lamp at the eye and one with its lamp over him, beside the same cut of S11, unmarked (rounds a to e; the numbers and the rounds stand in the three `take44Note` of the bake's shapes).
+- The walls (the row `^Cell (back wall|wall, left)` of `stone.faces`): `edgeM` 0.002 to 0.006 (take 43: 0.005 to 0.012), `chipM` 0.035 and `chipShare01` 0.45 (0.025, 0.2), `near.hewnM` 0.04, `near.pitM` 0.035, `near.tone01` 0.8 (0.03, 0.028, 0.65), and `toneBlock` 0.4 to 1.15: a new optional key of the shared stone script (`pipeline/blender/roots/build.py`), a kind of stone's own range for a stone's tone; without the key a stone takes `stone.tone.block` as before, and no other room's bake changes.
+- The moss cushions in the joints (`stone.growth.radiusM` 0.02 to 0.045; before 0.03 to 0.07): in the page's still of take 43 they stood on the cell's back wall as grey drops the size of a fist. Every wall of the side room that carries a cushion is a new file by it.
+- The jacket's cut: the shoulders broader (`joints.shoulderL`, `shoulderR`, `elbowL`, `elbowR`; `body.rings` wider between 0.5 and 1.01 of the trunk), the opening narrower and of one width from waist to collar (`body.cage.halfDeg` 29, `waist01` 1.0; take 43: 48, 0.4); `body.drape.skinFrontDeg` [34, 58], a new optional key of the bake's code: near the breast's middle the skin the cloth falls on lies on the jacket's own round, so that a front lies over the outer ribs and no rib stands through it.
+- The sewn pieces: `body.front.seamTone01` 0.45, a new optional key (a piece's rim and its sides darker by the maker's tone); `tone01` of a pocket's flap and of `collar.flat`, new optional keys; the pockets nearer the opening and prouder, the turned-back fronts narrower; `body.front.buttons`, a new optional key: a low dark disc on each pocket's flap and a row down one front, laid on the body's own round.
+- What the last working look shows beside S11, in plain words: with the lamp over the wall the stones are rough and mottled with narrow dark joints, no pillow. His shoulders are broader, the cage stands in a narrower opening and each front lies over the outer ribs. Still wrong there: no pocket, no collar and no button is read from S11's eye; the pockets lie behind his upper arms, which hang before his sides; the turned-back front at his left is a bent shard. Line 1 of n3047 is not closed by this take.
+- To take it back: remove `toneBlock`, `skinFrontDeg`, `seamTone01`, `buttons` and the two `tone01`, and set the numbers above to take 43's (they stand in the three `take44Note`).
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 6 files new, 19 the same bytes (MEASURED). 25 files. The full set 273,896 triangles and 14,423,224 bytes, the smaller set 38,713 triangles and 2,350,808 bytes.

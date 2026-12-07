@@ -33,9 +33,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 5261,
-   "bytes": 309728,
-   "sha256": "56862af90c0f7a8eb4b1d39cccb71242f809aca1f94b2705d0cba397e15cc135"
+   "triangles": 5517,
+   "bytes": 321640,
+   "sha256": "2e0c1c65d052f9a28436a8052bc33ebd625ae8ac07a9af8bdd3e9773f45a7aa8"
   },
   {
    "part": "sideroom.cell-floor",
@@ -75,9 +75,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 4685,
-   "bytes": 292588,
-   "sha256": "329c1b8a878b50a00de3a835b1bdd4b5728207cb6f2270f129de86e208be32c1"
+   "triangles": 4879,
+   "bytes": 301552,
+   "sha256": "e3d5df544f009146fee41b35fbebdcd61bc594c9d46ed881d26013f61f032a4f"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -87,7 +87,7 @@
    ],
    "triangles": 2820,
    "bytes": 180972,
-   "sha256": "eb44c9a3082bd085a9a052cdfb74aefe2420067d5405e238bf6ba2fc3b97413c"
+   "sha256": "74e31ac6a053bd67dd869650fcbd514e1b666e94c8413ab3ad5a2eff308edf97"
   },
   {
    "part": "sideroom.jamb-left-of-the-camera",
@@ -239,8 +239,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 6225,
-   "bytes": 332976,
-   "sha256": "fd9f23869b2bca9a3ad9d0456949f595d26dac1ebc8ece34a30be97b786cbf6f"
+   "bytes": 332972,
+   "sha256": "fd9f8f2062b01d205b2900e3b5e3c7e7f060c283569872f5da543a4db284f856"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -249,8 +249,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 5557,
-   "bytes": 292668,
-   "sha256": "d4553dee4bdf24c3b14430be7236b4492231570eef72d52160558df19ba887e6"
+   "bytes": 292664,
+   "sha256": "0019596bf143056fabf4dd0b77e7751609051be9dc23ea32762ddb83ac9f19ac"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 5476,
-   "bytes": 358976,
-   "sha256": "8591bebb9135e8e75e6bb67d60c6cc73ebd646225642b0ce63ec7fd194fc843c"
+   "triangles": 5486,
+   "bytes": 361016,
+   "sha256": "65ce0f816778939c64b5d3c3bc553a66d805b963c668c68a970b09fdb057e579"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 38253,
+ "triangles": 38713,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -329,7 +329,7 @@
     "ribs": 8
    },
    "folds": {
-    "sleeveL": 13,
+    "sleeveL": 14,
     "trouserL": 14,
     "sleeveR": 16,
     "trouserR": 15
