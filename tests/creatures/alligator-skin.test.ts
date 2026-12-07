@@ -11,7 +11,7 @@ import type { Quat, Vec3 } from '../../src/walk/contract.ts';
 import { makeWorld } from '../../src/walk/state.ts';
 import { systems } from '../../src/creatures/systems.ts';
 import { add, bodyTurn, dist, quatTimes, sub, turned } from '../../src/creatures/math.ts';
-import { alligatorNumbers, drawnDeepM, onLine, type AlligatorNumbers, type Animal } from '../../src/creatures/alligator/rig.ts';
+import { alligatorNumbers, drawnDeepM, hangs01, onLine, type AlligatorNumbers, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { laidAlong, skinOf, spineLengthM, type Leg, type SkinPose, type SpineRecord } from '../../src/creatures/alligator/skin.ts';
 import { sources } from './hall.ts';
 
@@ -20,6 +20,8 @@ const n = alligatorNumbers(world);
 
 /** How far a joint may lie from where it is asked, in metres: the test's own, a hundredth of a millimetre. */
 const EXACT_M = 1e-5;
+// The most of the whole drop of the tail's end that one tick may take as the one of the way in leaves its rest: a number of this test's own.
+const HANG_STEP_MOST_01 = 0.05;
 /** By how much two turns may differ, each number of the four: the test's own. */
 const TURN = 1e-9;
 /** How steep the chain of this test lies afloat, the nose up, in degrees, and how far behind the nose it crosses its rest height, as a share of its length: the test's own. */
@@ -84,9 +86,11 @@ function skinFaults(animal: Animal, numbers: AlligatorNumbers, record: SpineReco
   if (faults.length > 0) return faults;
   const byBones = jointsByBones(skin, record);
   // An animal drawn higher than it glides (the two of the escape at their rests, by their state; the one of the landing at its rest and as it swims in, by its
-  // pose alone) carries the joints behind its neck toward the neck's height by the share of its own number it is drawn higher; every other lies as the rest pose afloat has it.
+  // pose alone) carries the joints behind its neck toward the neck's height by the share of its own number it is drawn higher; every other lies as the rest pose afloat has it,
+  // and so does the one of the way in once it has glided its own length past its rest, drawn higher or not: its back and tail hang again, share by share of that length, and hang whole at the pass.
   const floatM = animal.line === 0 ? numbers.restUpM : numbers.escapeRestUpM;
-  const share = floatM > 0 ? Math.min(1, Math.max(0, -drawnDeepM(animal, numbers) / floatM)) : 0;
+  const hangs = animal.line === 0 ? Math.min(1, Math.max(0, (animal.alongM - numbers.restM) / numbers.size[2])) : 0;
+  const share = floatM > 0 ? Math.min(1, Math.max(0, -drawnDeepM(animal, numbers) / floatM)) * (1 - hangs) : 0;
   const upOf = (j: number): number => (j < 2 ? record.jointsUpM[j] : record.jointsUpM[1] + (record.jointsUpM[j] - record.jointsUpM[1]) * (1 - share));
   byBones.forEach((p, j) => {
     const off = dist(p, skin.joints[j]);
@@ -175,14 +179,56 @@ describe('the alligator\'s skeleton at a tick', () => {
   });
 
   it('lowers an animal that sinks whole and bends no bone for it', () => {
-    const afloat = animals.find((a) => a.deepM === 0 && a.alongM > n.size[2])!;
+    // Afloat where its back and tail hang whole: past its own length of gliding from its rest for the one of the way in (./rig.ts, `hangs01`).
+    const afloat = animals.find((a) => a.deepM === 0 && a.alongM > n.size[2] && (a.line !== 0 || a.alongM > n.restM + n.size[2]))!;
+    expect(afloat).toBeDefined();
     const up = skinOf(afloat, n, AFLOAT);
     const under = skinOf({ ...afloat, deepM: n.underDepthM }, n, AFLOAT);
     expect(n.underDepthM).toBeGreaterThan(0);
-    expect(dist(sub(up.pose.p, under.pose.p), [0, n.underDepthM, 0])).toBeLessThan(EXACT_M);
+    // As far down as its state sinks and, for the one drawn higher afloat, what it is drawn higher besides: wholly under it is drawn as its state has it.
+    const sinksM = n.underDepthM - drawnDeepM(afloat, n);
+    expect(drawnDeepM({ ...afloat, deepM: n.underDepthM }, n)).toBe(n.underDepthM);
+    expect(sinksM).toBeGreaterThanOrEqual(n.underDepthM);
+    expect(dist(sub(up.pose.p, under.pose.p), [0, sinksM, 0])).toBeLessThan(EXACT_M);
     expect(JSON.stringify(under.bones)).toBe(JSON.stringify(up.bones));
     // Broken: an animal further along is not the same bones.
     expect(JSON.stringify(skinOf({ ...afloat, alongM: afloat.alongM + n.waveLengthM / 4 }, n, AFLOAT).bones)).not.toBe(JSON.stringify(up.bones));
+  });
+
+  it('lets the back and tail of the one of the way in hang again as it leaves its rest: share by share over its own length of gliding, never at once, and whole by the first corner', () => {
+    const at = animals.find((a) => a.line === 0 && a.deepM === 0)!;
+    expect(n.restUpM).toBeGreaterThan(0);
+    const endUp = (alongM: number, numbers: AlligatorNumbers = n): number => {
+      const joints = skinOf({ ...at, alongM }, numbers, AFLOAT).joints;
+      return joints[joints.length - 1][1];
+    };
+    expect(hangs01({ ...at, alongM: n.restM - n.glideTickM }, n)).toBe(0);
+    expect(hangs01({ ...at, alongM: n.restM }, n)).toBe(0);
+    expect(hangs01({ ...at, alongM: n.restM + n.size[2] / 2 }, n)).toBeCloseTo(1 / 2, 12);
+    expect(hangs01({ ...at, alongM: n.restM + n.size[2] + n.glideTickM }, n)).toBe(1);
+    expect(hangs01({ ...at, alongM: n.toM.wake }, n)).toBe(1);
+    expect(hangs01({ ...at, line: 1, alongM: n.restM + n.size[2] }, n)).toBe(0);
+    const carried = endUp(n.restM);
+    const hung = endUp(n.restM + n.size[2]);
+    const drop = carried - hung;
+    expect(drop).toBeGreaterThan(n.restUpM / 2);
+    // Tick by tick at its gliding speed: the tail's end never rises, and no tick takes more than a small share of the whole drop.
+    let most = 0;
+    let before = carried;
+    for (let alongM = n.restM + n.glideTickM; alongM < n.restM + n.size[2] + n.glideTickM; alongM += n.glideTickM) {
+      const up = endUp(alongM);
+      expect(up).toBeLessThanOrEqual(before + EXACT_M);
+      most = Math.max(most, before - up);
+      before = up;
+    }
+    expect(most).toBeGreaterThan(0);
+    expect(most).toBeLessThan(drop * HANG_STEP_MOST_01);
+    // From there on it hangs whole: at the first corner of its line, where the pass begins, as the rest pose afloat has it.
+    expect(Math.abs(endUp(n.toM.wake) - hung)).toBeLessThan(EXACT_M);
+    expect(skinFaults({ ...at, alongM: n.toM.wake }, n, AFLOAT, skinOf({ ...at, alongM: n.toM.wake }, n, AFLOAT))).toEqual([]);
+    // Broken: a body that lets them hang within one tick's way drops the tail's end at once.
+    const atOnce: AlligatorNumbers = { ...n, size: [n.size[0], n.size[1], n.glideTickM / 2] };
+    expect(endUp(n.restM, atOnce) - endUp(n.restM + n.glideTickM, atOnce)).toBeGreaterThan(drop * HANG_STEP_MOST_01);
   });
 
   it('lays the legs back: each bone of a leg along the bone it hangs on, by the shortest way from its rest, and a body with no legs named has none set', () => {
