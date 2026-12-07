@@ -223,20 +223,16 @@
     {
      "note": "where the hand has worn it pale and smooth",
      "colour": [
-      0.3,
-      0.25,
-      0.2
+      0.2,
+      0.165,
+      0.13
      ],
      "rough": 0.38,
      "perMetre": 14.0,
-     "from": 0.5,
-     "to": 0.62,
-     "edge": [
-      0.5,
-      0.6,
-      0.35
-     ],
-     "note145": "Dec 7, 2026, 5:16 AM MT: greyer, in larger patches and gathered on the ridges (colour 0.2, 0.14, 0.09, from 0.57 to 0.66, 24 a metre and no edge before): T-A's grip is worn pale grey toward the blade, MEASURED 148, 133, 124 of 255 there"
+     "from": 0.55,
+     "to": 0.68,
+     "note145": "Dec 7, 2026, 5:16 AM MT: greyer, in larger patches and gathered on the ridges (colour 0.2, 0.14, 0.09, from 0.57 to 0.66, 24 a metre and no edge before): T-A's grip is worn pale grey toward the blade, MEASURED 148, 133, 124 of 255 there",
+     "note146": "Dec 7, 2026, 5:26 AM MT: darker, on less of the wood and no longer gathered on the ridges (colour 0.3, 0.25, 0.2, from 0.5 to 0.62, edge 0.5, 0.6, 0.35 before): the round grip read as a ridge all over and stood bone pale over nearly its whole length"
     },
     {
      "note": "dirt",
