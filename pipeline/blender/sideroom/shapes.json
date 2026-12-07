@@ -711,7 +711,16 @@
    "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 23 beside S11: `the lantern is a plain drum where S11's is a storm lantern on its side`): `frame`: the two side tubes of a storm lantern, in the flat plane through its middle line: `path` as (share of the length from the tank's end, share of the box's half width out from the middle line), from the tank's shoulder out round the glass and in to the chimney, `r01` their radius as a share of the box's height; `handle`: the wire handle fallen over the glass, half of it as (share of the length, share of the half width, height over the middle line as a share of the box's height), the other half its mirror, `handleR01` its radius. All inside the layout's box. By eye in a working look in the modelling program beside S11, unmarked.",
    "note": "A hurricane lantern lying on its side, its length along the box's longest way: profiles as (share of the length, radius as a share of the box's height); the tank, the glass, the cap and chimney; guard wires from tank to cap.",
    "tone": 0.38,
-   "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's stills of takes 28 and 29 beside S11: `the lantern and the cans are bright orange drums, where S11's lantern is dark iron under brown rust and its cans a dull brown`; ask 7 of walk_builder's report names the surface to the look's owner): the look's `rusted-tin` draws a bright orange on the page; the maker's tone (`tone`, a new optional key; `_TONE`) darkens these things alone toward S11 with no word of the look's changed. A step of walk_builder's own, named in the report; it is taken back by removing the key."
+   "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's stills of takes 28 and 29 beside S11: `the lantern and the cans are bright orange drums, where S11's lantern is dark iron under brown rust and its cans a dull brown`; ask 7 of walk_builder's report names the surface to the look's owner): the look's `rusted-tin` draws a bright orange on the page; the maker's tone (`tone`, a new optional key; `_TONE`) darkens these things alone toward S11 with no word of the look's changed. A step of walk_builder's own, named in the report; it is taken back by removing the key.",
+   "lie": {
+    "along": "z",
+    "lengthM": 0.31,
+    "girth01": 1.3,
+    "fromM": 0.03,
+    "tankFirst": false,
+    "frameHalf01": 0.667
+   },
+   "take48Note": "Take 48 (Dec 7, 2026; the page's still of take 47 beside S11: the lantern is seen end on from the judged eye, two small ribbed drums behind the left jamb, where S11's lies across the view, large, with its glass and its guard to be read): `lie`: the lantern lies along z, across the view of S11, 0.31 m long from 0.03 m inside the box's end at the left wall, its cap toward that wall and its tank toward the room as S11 has them (`tankFirst` false), and 1.3 times as thick as the box is high, on the box's own floor. The box of world/layout.json is 0.3 m along x and 0.2 m along z and is not changed: the drawn lantern leaves it by 0.14 m toward the room and by 0.04 m upward, inside `units.sideroom.build.proudM` (0.15 m), which src/scenes/sideroom/made.test.ts holds. Two lines read against each other and are named in the report: the config's `proudNote` gives a cushion of moss and a worn face as what stands out of a box, and the lead's note n3045, point 2, says to take the choice nearest the approved picture where it can be taken back. A step of walk_builder's own; it is taken back by removing the key."
   },
   "tins": {
    "thing": "Cans, mug and candle stub",
@@ -720,8 +729,8 @@
    "cans": [
     {
      "at": [
-      0.25,
-      0.8
+      0.3,
+      0.89
      ],
      "r": 0.04,
      "h": 0.112,
@@ -746,8 +755,8 @@
    ],
    "mug": {
     "at": [
-     0.42,
-     0.52
+     0.1,
+     0.82
     ],
     "r": 0.042,
     "h": 0.09,
@@ -759,8 +768,8 @@
    "note": "Two standing cans (the far one with its lid bent up) and the tin mug with its handle, each at a share of the box's floor (x, z), with its radius and height in metres and the kit's surface name. The candle stub (take 6, Dec 5, 2026): a short stub with a spread foot and a sunk top, of the look's candle-wax, which came with the merge of agent/look at 398c6a3e.",
    "candle": {
     "at": [
-     0.74,
-     0.46
+     0.19,
+     0.955
     ],
     "r": 0.011,
     "h": 0.046,
@@ -768,7 +777,8 @@
     "material": "Candle wax"
    },
    "take23Note": "Take 23 (Dec 5, 2026; S11's cans beside the still of take 21: `the cans are plain pipes, where S11's have rings pressed into their walls`): `ribs` rings, each `ribM` deep, between the two rims of each can and of the fallen one (`things.dressing.can`); the smaller set keeps the plain wall. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
-   "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's stills of takes 28 and 29 beside S11: `the lantern and the cans are bright orange drums, where S11's lantern is dark iron under brown rust and its cans a dull brown`; ask 7 of walk_builder's report names the surface to the look's owner): the look's `rusted-tin` draws a bright orange on the page; the maker's tone (`tone`, a new optional key; `_TONE`) darkens these things alone toward S11 with no word of the look's changed. A step of walk_builder's own, named in the report; it is taken back by removing the key."
+   "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's stills of takes 28 and 29 beside S11: `the lantern and the cans are bright orange drums, where S11's lantern is dark iron under brown rust and its cans a dull brown`; ask 7 of walk_builder's report names the surface to the look's owner): the look's `rusted-tin` draws a bright orange on the page; the maker's tone (`tone`, a new optional key; `_TONE`) darkens these things alone toward S11 with no word of the look's changed. A step of walk_builder's own, named in the report; it is taken back by removing the key.",
+   "take48Note": "Take 48 (Dec 7, 2026; the page's still of take 47 beside S11: no can, mug or candle is seen from the judged eye): rays from S11's eye to the box of this thing in world/layout.json, by code, meet the right jamb or the passage's south wall everywhere but in the box's corner toward +z and -x (MEASURED: seen where the share along z is over about 0.75 at the box's -x edge, over 0.95 at half its length along x). The opened can, the mug and the candle stub stand in that corner now ([0.3, 0.89], [0.1, 0.82], [0.19, 0.955]; before [0.25, 0.8], [0.42, 0.52], [0.74, 0.46]), all inside the box; the closed can stays where it was and is seen once the walker stands in the cell. The box's own place is the layout's."
   },
   "journal": {
    "thing": "Journal on the raised slab",
@@ -784,27 +794,31 @@
    "pageProfile": [
     [
      0.02,
-     0.3
+     0.25
     ],
     [
-     0.1,
-     0.62
+     0.08,
+     0.6
     ],
     [
-     0.25,
-     0.8
+     0.2,
+     0.9
     ],
     [
-     0.55,
+     0.4,
+     1.0
+    ],
+    [
+     0.65,
+     0.9
+    ],
+    [
+     0.88,
      0.74
     ],
     [
-     0.85,
-     0.62
-    ],
-    [
      1.0,
-     0.55
+     0.62
     ]
    ],
    "note": "The journal lying open on the slab: two blocks of pages that rise from the gutter and fall to the fore edge (pageProfile: share of half the width across, share of the box's height over the cover), on a cover that shows round them. spineAlong x: the spine points at the camera of S11 and the pages open along z, from the centre of its box, by the lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 3); the layout's box is 0.35 along z, so the pages leave it on both sides. Handed in from take 4.",
@@ -856,7 +870,24 @@
     ],
     "take32Note": "Take 32 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 31 beside S11: `the journal's writing is thick dashes where S11's is fine handwriting`): thinner strokes (`strokeM` 0.0035 to 0.0022), shorter words (`wordM` [0.012, 0.04] to [0.008, 0.03], `gapM` [0.005, 0.009] to [0.004, 0.008]) and closer lines (`lineM` 0.013 to 0.011)."
    },
-   "writingNote": "Take 7: S11's pages carry lines of writing and drawings (an arched doorway on one page, two ringed rounds on the other). Thin strips of the paper's own surface liftM over the page, cut every cutM so that they follow its curve, their corners at the look's blue mask 0 (deep in a hollow), so that they stand darker than the page: no sheet is drawn and no picture is made. Lines every lineM from headM inside the page's head and foot, between margin01 (shares of half the width across), each a row of words of wordM with gaps of gapM, ending at a share lineLong01 of the width, drawn from the seed; the lines give way to the drawing between from01 and to01 of the page's height. The build's own starting numbers, by eye beside S11."
+   "writingNote": "Take 7: S11's pages carry lines of writing and drawings (an arched doorway on one page, two ringed rounds on the other). Thin strips of the paper's own surface liftM over the page, cut every cutM so that they follow its curve, their corners at the look's blue mask 0 (deep in a hollow), so that they stand darker than the page: no sheet is drawn and no picture is made. Lines every lineM from headM inside the page's head and foot, between margin01 (shares of half the width across), each a row of words of wordM with gaps of gapM, ending at a share lineLong01 of the width, drawn from the seed; the lines give way to the drawing between from01 and to01 of the page's height. The build's own starting numbers, by eye beside S11.",
+   "thickM": 0.08,
+   "age": {
+    "base": 0.8,
+    "gutter01": 0.55,
+    "gutterM": 0.03,
+    "edge01": 0.4,
+    "edgeM": 0.035,
+    "stain01": 0.35,
+    "stainScaleM": 0.07,
+    "stainFrom01": 0.5,
+    "stainEdge01": 0.25,
+    "face": 0.55,
+    "faceUnderM": 0.004,
+    "cellM": 0.012,
+    "ink": 0.3
+   },
+   "take48Note": "Take 48 (Dec 7, 2026; the judged eye of S11 beside the page's still of take 47, where the journal reads as a flat pale card): the two blocks of pages stand `thickM` 0.08 m over the slab in the place of the box's 0.05 m (0.03 m over the layout's box, inside `units.sideroom.build.proudM`; the box itself, which the walker's hands meet, is the layout's and unchanged), with a rounder `pageProfile` that rises steeply from the gutter and falls to the fore edge; `age` lays tone onto the paper (darker in the gutter, toward the three cut edges and in stains, the cut edges of the block darker than the page, the strokes at their own dark tone). The build's own starting numbers, by eye beside S11."
   },
   "bedroll": {
    "thing": "Bedroll",
@@ -945,9 +976,9 @@
      0.07
     ],
     "handL": [
-     -0.1,
-     0.405,
-     0.47
+     0.0,
+     0.34,
+     0.44
     ],
     "handR": [
      0.3,
@@ -965,34 +996,34 @@
      0.22
     ],
     "kneeL": [
-     -0.07,
+     0.07,
      0.36,
-     0.5
+     0.53
     ],
     "kneeR": [
-     0.17,
-     0.1,
-     0.68
+     0.254,
+     0.2,
+     0.635
     ],
     "ankleL": [
-     -0.04,
-     0.0,
-     0.8
+     0.376,
+     0.14,
+     0.804
     ],
     "ankleR": [
-     0.25,
-     0.0,
-     1.1
+     0.399,
+     0.14,
+     1.004
     ],
     "toeL": [
-     -0.03,
-     0.1,
-     0.86
+     0.425,
+     0.22,
+     0.875
     ],
     "toeR": [
-     0.3,
-     0.1,
-     1.17
+     0.435,
+     0.21,
+     1.081
     ]
    },
    "jointsNote": "Each joint in metres: across (toward the passage, which is his right), up from his seat, out from the wall. His back to the wall, the legs out along the floor and a little toward the passage, the left knee raised, the left hand in his lap, the right on the bedroll.",
@@ -1728,7 +1759,12 @@
    "take42Note": "Take 42 (Dec 6, 2026; S11; the lead's note n3047, line 1: `sleeves and legs are stuffed felt tubes. S11's cloth hangs empty over the bones, with folds, a collar, pockets, torn hems`; the gap line of take 41's still as it stands in the RECIPE: `his sleeves and trouser legs thick mottled lumps`). `folds.drape`, a new optional key read by the bake's code: each sleeve and each trouser leg starts as a plain round tube on its bone's line and is let fall as cloth in the modelling program's own cloth solver, held where it leaves the jacket (its rings up to `heldPastM` past the shoulder or the hip), onto the limb's own bones and joint knobs, the seat and the wall at his back, and onto itself. What comes to rest after `frames` frames is the shape. Drawn folds (`folds.creases`, `folds.limp`'s flattening, `rags`) are not laid on a draped limb; the smaller set is not draped and keeps its soft folds as before. `sides` and `stepM`: the tube's points round and along. `steps`, `massKg`, `tension`, `shear`, `bending`, `air`, `friction`, `collideSteps`: the solver's own numbers (steps a frame, a point's weight, the cloth's stiffness against stretch, shear and bend, the air's drag, the rub on the bones, the collision passes). `slack01`: the cloth is that share larger than its tube, so that it has cloth to fold. `clearM`, `selfM`: how far it keeps off the bones and off itself. `seatWideM`: half the width of the seat and the wall it falls onto. `farM`: the bake stops if a point went farther than this. `dark01`, `darkM`: the bottom of a fold darker by the look's blue mask, full at a hollow that deep. `torn` {`M`, `waves`}: past a ragged line, at most `M` from the cloth's end and of `waves` waves round it, the cloth is gone; a face on the line is cut down to three corners. The cloth is fuller on the bone, so that it has something to fold (`sleeveM` 0.05 to 0.06, `trouserM` 0.07 to 0.088). Rounds a to d by working looks in the modelling program from S11's eye, with the lamp at the eye and with it over him: a (`slack01` 0.04, `bending` 0.05, 40 frames) fell into a fine crumple, as bark; b (0, 2.0, 25 frames) smooth and tight on the bone; c (0.015, 1.0, 30 frames, the fuller cloth) long soft folds, the stretched leg nearly smooth; d (0.03, 0.4), kept. Two bakes of round d gave the skeleton's file the same bytes (MEASURED). Taken back by removing `folds.drape` and setting `sleeveM` and `trouserM` as take 41 had them: the code then draws as take 41 did.",
    "take43Note": "Take 43 (Dec 6, 2026; S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones, with folds, a collar, pockets, torn hems`; the gap line of take 42's still as it stands in the RECIPE: `his fronts are still stiff boards with hard edges, where S11's jacket hangs open off his shoulders in soft folds`). `body.drape`, a new optional key read by the bake's code: the jacket's body is let fall as cloth in the modelling program's own cloth solver, as the sleeves and the trouser legs are since take 42 (`folds.drape`; the solver's numbers mean the same). It is held at his back (from `heldFromDeg` round from the breast's middle to either side) and at the shoulders and the collar (from `heldFrom01` of the line from pelvis to chest); its two fronts are free. It falls onto a smooth skin that lies `skinInM` under the jacket's own round, over the open breast too, onto his thighs (`thighM`) and his upper arms (`armM`), the seat and the wall. `smooth` times each free point's way is evened out with its four neighbours' by `smooth01`. Every piece sewn on the jacket (the turned-back fronts, the pockets, the collar, the loose fronts below the waist) and the rim of the dark inside go with the cloth under them. The jacket's drawn folds (`body.folds`) are not laid on it while the key stands; the smaller set is not draped. Rounds a to i by working looks in the modelling program from S11's eye, with the lamp at the eye and with it over him. Rounds a to c let the cloth fall onto the ribs themselves: a (held from 115 degrees, `bending` 0.4, `slack01` 0.03, 30 frames) hung the front at the frame's left in soft waves but tore the other into ragged pieces between the ribs' ends, and the pockets were lost; b (95 degrees, 3.0, 0, 12 frames) bent the boards a little; c (110 degrees, 1.0, 0.015, 25 frames, `smooth` 2, the upper arms) was torn as a. From round g the cloth falls onto the smooth skin: g (110 degrees, `bending` 0.3, `slack01` 0.04) lay clean but with a stepped edge at one front; h (130 degrees, 0.15, 0.07, 35 frames, not evened) wrinkled, a ragged edge; i (130 degrees, 0.15, 0.05, evened once), kept: the fronts lie on the cage's sides as thin cloth, the square window with its board edges is gone, and the cage is seen whole between them. Not gained: the fronts are narrower in the frame than S11's, and a collar and breast pockets are still hardly read. Two bakes of round i gave the skeleton's file the same bytes (MEASURED). Taken back by removing `body.drape`: the code then draws as take 42 did.",
    "take44Note": "Take 44 (Dec 6, 2026; S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones, with folds, a collar, pockets, torn hems`; the gap line of take 43's still as it stands in the RECIPE: `it reads as a blanket laid round him, not as a jacket: no collar, no lapels, no buttons, no flapped pockets, the shoulders one smooth round, the opening wide and round`). The jacket's cut: his shoulders broader (`joints.shoulderL`, `shoulderR`, `elbowL`, `elbowR`; `body.rings` wider from 0.5 to 1.01 of the trunk: 0.175, 0.225, 0.245, 0.23, 0.15; take 43: 0.16, 0.19, 0.215, 0.2, 0.14), the opening narrower and of one width from waist to collar (`body.cage.halfDeg` 29, `waist01` 1.0; take 43: 48, 0.4), so that each front lies over the cage's outer ribs as S11's do; `body.drape.skinFrontDeg` [34, 58], a new optional key of the bake's code: from the breast's middle to the first angle the skin the cloth falls on lies on the jacket's own round, and sinks to `skinInM` at the second, so that no rib stands through a front. The sewn pieces: `body.front.seamTone01` 0.45, a new optional key: a piece's rim and its sides are darker by the maker's tone by this share (the look's blue mask alone darkened a seam too little to be read in the page's still of take 43); `tone01` of a pocket's flap and of `collar.flat` (0.85), new optional keys; the pockets nearer the opening and prouder (38 to 55, 37 to 56, 37 to 57, 36 to 58 degrees, `proudM` 0.007 and 0.011; take 43: 51 to 73, 50 to 74, 47 to 73, 46 to 74, 0.004 and 0.006), the turned-back fronts narrower (`lapel.toDeg` 68, `rollM` 0.005, `proudM` 0.009; take 43: 78, 0.008, 0.008), `collar.flat.proudM` 0.012 (0.008); `body.front.buttons`, a new optional key: a low dark disc on each pocket's flap (`flaps`: a share of the trunk and an angle) and a row down one front beside the opening's edge (`front01`, `edgeDeg`), each laid on the body's own round so that it goes with the cloth under it (`rM`, `proudM`, `sides`, `tone`). The build's own numbers, by toned working looks in the modelling program from S11's eye, whole, narrowed to the skeleton and to his trunk, one with its lamp at the eye and one with its lamp over him, beside the same cut of S11, unmarked (rounds a to e: a, the pieces prouder and darker at their rims on take 43's cut: none was seen, they lay round his sides behind his arms; b, the opening 34 degrees: the fronts lay over the outer ribs, but a pocket's block stood into the turned-back front; c, the shoulders broader and the opening 29 degrees; d, the pieces lower; e, the pockets clear of the turned-back fronts). What round e shows beside S11, in plain words: his shoulders are broader, the cage stands in a narrower opening and each front lies over the outer ribs; the turned-back fronts are thin strips, the one at his left a bent shard; no pocket, no collar and no button is read from S11's eye: the pockets lie behind his upper arms, which hang before his sides. Line 1 is not closed by this take. Taken back by removing `skinFrontDeg`, `seamTone01`, `buttons` and the two `tone01` and by setting the numbers above to take 43's.",
-   "take46Note": "Take 46 (Dec 7, 2026; S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones, with folds, a collar, pockets, torn hems`). Seen from the judged eye his right upper arm hung before the jacket's right front and hid its pocket: the elbow and the hand lie further out to his side (`joints.elbowR`, `joints.handR`). The four pockets are wider round the body (`body.front.pockets`, from 36 or 37 degrees to 72 to 75), the collar stands further off the cloth with longer points (`body.front.collar.flat.proudM` 0.02, `pointDeg` 26; take 45: 0.012, 20), and a flap's button lies on its flap, not under it (`body.front.buttons.onFlapM`, a new optional key of the bake's code; `rM` 0.013). Text before a look, then seen in working looks in the modelling program, never as a frame of the page: the sleeve hangs ragged at his side and a pocket's edge shows on the flank; the buttons and the collar are still not clearly read there."
+   "take46Note": "Take 46 (Dec 7, 2026; S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones, with folds, a collar, pockets, torn hems`). Seen from the judged eye his right upper arm hung before the jacket's right front and hid its pocket: the elbow and the hand lie further out to his side (`joints.elbowR`, `joints.handR`). The four pockets are wider round the body (`body.front.pockets`, from 36 or 37 degrees to 72 to 75), the collar stands further off the cloth with longer points (`body.front.collar.flat.proudM` 0.02, `pointDeg` 26; take 45: 0.012, 20), and a flap's button lies on its flap, not under it (`body.front.buttons.onFlapM`, a new optional key of the bake's code; `rM` 0.013). Text before a look, then seen in working looks in the modelling program, never as a frame of the page: the sleeve hangs ragged at his side and a pocket's edge shows on the flank; the buttons and the collar are still not clearly read there.",
+   "turn": {
+    "deg": 20,
+    "atM": 0.36
+   },
+   "take48Note": "Take 48 (Dec 7, 2026; S11 beside the page's still of take 47: from the judged eye he is seen from his side, his back a hump toward the eye and his two thighs side on, where S11's man shows his open breast to the eye; the same is said of the frame by another reader of the report's pictures). `turn`, a new optional key of the bake's code: the whole man is turned 20 degrees about the upright line through his right elbow at the wall's face, his front toward the passage, so that his right side stays at the left wall and the rest of him comes up to 0.13 m away from it. His right leg is set back by the same angle (`joints.kneeR` [0.07, 0.1, 0.68], `ankleR` [0.02, 0.0, 1.08], `toeR` [0.05, 0.1, 1.15]; take 47: [0.17, 0.1, 0.68], [0.25, 0.0, 1.1], [0.3, 0.1, 1.17]), so that it still runs along -z beside the raised slab and does not lie in it. Two lines are named in the report: the lead's note n2700, point 3 (`the skeleton seated against the left wall with his legs toward -z`), and S11, where his breast faces the eye; he still sits against the left wall with his legs toward -z, and the turn is taken back by removing the key and setting the three joints back. Text before a look. Round b (after the working look of round a: both shins ended behind the raised slab, whose top stands 0.105 m over his seat, and no foot was seen from S11's eye): both heels rest on the raised slab's corner beside the journal, as S11 has them (`joints.kneeR`, `ankleR`, `toeR`, `kneeL`, `ankleL`, `toeL`; the near leg nearly straight over the slab's edge, the far knee raised), his left hand on that thigh (`handL`). Round a had kneeR [0.07, 0.1, 0.68], ankleR [0.02, 0.0, 1.08], toeR [0.05, 0.1, 1.15], kneeL [-0.07, 0.36, 0.5], ankleL [-0.04, 0.0, 0.8], toeL [-0.03, 0.1, 0.86], handL [-0.1, 0.405, 0.47]."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
@@ -1736,9 +1772,9 @@
    "hat": {
     "on": "Bedroll",
     "at01": [
-     0.67,
+     0.843,
      1.0,
-     0.611
+     0.756
     ],
     "up": [
      0.1,
@@ -1827,7 +1863,9 @@
      "withinM": 0.099,
      "tone01": 0.4
     },
-    "take41Note": "Take 41 (Dec 6, 2026; S11; the lead's note n3047, line 3; gap 3 of the page's still of take 40 as it stands in the RECIPE: `the hat lies dark in the shade before the bedroll and is hardly found, where S11's lies lit beside his hand`): the hat 0.16 m nearer his right hand along the bedroll (`at01` 0.786 to 0.67 of the bedroll's length), where the room's light falls on the bedroll in the still. In the working look from S11's eye it lies before his right hand (round a); whether the room's light reaches it is read from the page's still. Taken back by setting `at01` as take 40 had it."
+    "take41Note": "Take 41 (Dec 6, 2026; S11; the lead's note n3047, line 3; gap 3 of the page's still of take 40 as it stands in the RECIPE: `the hat lies dark in the shade before the bedroll and is hardly found, where S11's lies lit beside his hand`): the hat 0.16 m nearer his right hand along the bedroll (`at01` 0.786 to 0.67 of the bedroll's length), where the room's light falls on the bedroll in the still. In the working look from S11's eye it lies before his right hand (round a); whether the room's light reaches it is read from the page's still. Taken back by setting `at01` as take 40 had it.",
+    "take48Note": "Take 48 (Dec 7, 2026; the page's still of take 47 beside S11: the hat is a dark dome in the shade beside the thigh, where S11's lies on the bedroll's near corner, behind the lantern, in the light): its place on the bedroll from [0.67, 1.0, 0.611] to [0.843, 1.0, 0.756], toward the passage and the left wall, and `size` 1.2, a new optional key (S11's hat is about 0.4 m across its brim, mine was 0.34 m); 0.6 m or more from the walker's way (world/layout.json, by code). By eye beside S11.",
+    "size": 1.15
    },
    "can": {
     "on": "Raised slab",

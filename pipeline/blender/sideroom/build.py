@@ -139,8 +139,13 @@ def things():
     block(shape(part(s), slug(K['material'])), lo, hi, rng_for(s['name']), seen=((1, 1),) + SIDES, unseen=((1, -1),), of={**ST['floor'], **K['of']}); facts['slab'] = 1
 
     K = T['lantern']; s = solids[K['thing']]; lo, hi = box_of(s); n = K['roughSides'] if rough else K['sides']
-    long = 0 if s['size'][0] >= s['size'][2] else 2; L = s['size'][long]; R = s['size'][1]
+    long = 0 if s['size'][0] >= s['size'][2] else 2; L = s['size'][long]; R = s['size'][1]; LI = K.get('lie')
     at = [s['centre'][0], s['centre'][1], s['centre'][2]]; at[long] = hi[long]; d = [0.0, 0.0, 0.0]; d[long] = -1.0   # the tank at the end toward the passage, as S11 has it toward the camera
+    if LI:   # `lie` (take 48, S11; optional): the lantern lies along the box's way `along` ('x' or 'z') in the place of its longest, `lengthM` long and `girth01` times the box's height thick, from `fromM` inside the box's higher end of that way, on the box's own floor; `tankFirst` false turns it end for end. The box stays the layout's; what is drawn out of it stays under `units.sideroom.build.proudM`
+        long = {'x': 0, 'z': 2}[LI['along']]; L = LI['lengthM']; R = s['size'][1] * LI['girth01']; most = max(r for key in ('profile', 'glassProfile', 'capProfile') for _, r in K[key]) * R
+        at = [s['centre'][0], lo[1] + most, s['centre'][2]]; d = [0.0, 0.0, 0.0]
+        if LI.get('tankFirst', True): at[long] = hi[long] - LI['fromM']; d[long] = -1.0
+        else: at[long] = hi[long] - LI['fromM'] - L; d[long] = 1.0
     tin = shape(part(s), slug(K['tin'])); toned(tin, K); glass = shape(part(s), slug(K['glass'])); scale = lambda pr: [(t * L, r * R) for t, r in pr]
     lathe(tin, at, d, scale(K['profile']), n); lathe(glass, at, d, scale(K['glassProfile']), n, smooth=True, closed=False); lathe(tin, at, d, scale(K['capProfile']), n)
     t0, t1 = K['profile'][-1][0] * L, K['capProfile'][1][0] * L; u, w = frame(tuple(d)); out = K['wireOut01'] * R
@@ -148,7 +153,7 @@ def things():
         a = 2 * math.pi * (k + 0.5) / K['wires']; e = tuple(math.cos(a) * u[i] + math.sin(a) * w[i] for i in range(3))
         tube(tin, [along(along(at, d, lerp_t), e, out * rr) for lerp_t, rr in ((t0, 0.86), ((t0 * 2 + t1) / 3, 1.0), ((t0 + t1 * 2) / 3, 1.0), (t1, 0.82))], K['wireR01'] * R, 4 if rough else 6)
     if 'frame' in K:   # take 25 (S11): a storm lantern's two side tubes from the tank round the glass into the chimney, and its wire handle fallen over the glass
-        Fk = K['frame']; ac = [0.0, 0.0, 0.0]; ac[2 - long] = 1.0; half = s['size'][2 - long] / 2; m = 4 if rough else Fk['sides']
+        Fk = K['frame']; ac = [0.0, 0.0, 0.0]; ac[2 - long] = 1.0; half = R * LI['frameHalf01'] if LI else s['size'][2 - long] / 2; m = 4 if rough else Fk['sides']
         P = lambda t, a, h: along(along(along(at, d, t * L), ac, a * half), (0.0, 1.0, 0.0), h * R)
         for sg in (-1, 1): tube(tin, [P(t, sg * a, 0.0) for t, a in Fk['path']], Fk['r01'] * R, m)
         tube(tin, [P(t, a, h) for t, a, h in Fk['handle']] + [P(t, -a, h) for t, a, h in reversed(Fk['handle'][:-1])], Fk['handleR01'] * R, m)
@@ -179,15 +184,35 @@ def things():
     sp = (math.sin(turn), 0.0, math.cos(turn)) if K['spineAlong'] == 'z' else (math.cos(turn), 0.0, -math.sin(turn)); ac = cross((0.0, 1.0, 0.0), sp)   # the spine's way and the way across both pages, flat on the slab
     A = K['acrossM'] / 2; S = K['tallM'] / 2; cov = K['coverM']; at = lambda a, y, z: (c[0] + ac[0] * a + sp[0] * z, lo[1] + y, c[2] + ac[2] * a + sp[2] * z)
     paper = shape(part(s), slug(K['paper'])); leather = shape(part(s), slug(K['cover'])); cuts = 2 if rough else K['cuts']
+    Hp = K.get('thickM', H)   # `thickM` (take 48, S11; optional): how high the two blocks of pages stand over the slab at the most, in metres, in the place of the box's height: S11's journal is a thick book whose pages rise in two rounds, where a block as high as the layout's box (0.05 m) reads as a flat card from the judged eye; what stands over the box stays inside `units.sideroom.build.proudM`
+    profA = [(a * A, cov + (Hp - cov) * h) for a, h in K['pageProfile']]
+    def high0(a, profA=profA):
+        a = abs(a)
+        for (a0, y0), (a1, y1) in zip(profA, profA[1:]):
+            if a0 <= a <= a1: return y0 + (y1 - y0) * (a - a0) / max(a1 - a0, 1e-9)
+        return profA[0][1] if a < profA[0][0] else profA[-1][1]
+    AG = K.get('age')
+    if AG:   # `age` (take 48, S11; optional): the paper is not one clean tone: by the maker's tone (`_TONE`) it is `base` all over, darker in the gutter (`gutter01` over `gutterM`), toward its three cut edges (`edge01` over `edgeM`) and in stains (`stain01`; `stainScaleM` wide, from `stainFrom01` of the noise, full `stainEdge01` further), and the cut edges of the block themselves stand at `face`; the writing's strokes at `ink`
+        noise, Vector = G['noise'], G['Vector']
+        def page_tone(p, c=c, lo=lo, ac=ac, sp=sp, A=A, S=S, AG=AG, high0=high0, noise=noise, Vector=Vector):   # its numbers are held here: the names are used again further down
+            dx, dz = p[0] - c[0], p[2] - c[2]; a_ = dx * ac[0] + dz * ac[2]; z_ = dx * sp[0] + dz * sp[2]
+            if p[1] - lo[1] < high0(a_) - AG['faceUnderM']: return AG['base'] * AG['face']
+            g_ = math.exp(-(abs(a_) / AG['gutterM']) ** 2); e_ = max(0.0, 1.0 - min(A - abs(a_), S - abs(z_)) / AG['edgeM'])
+            k_ = min(1.0, max(0.0, (0.5 + 0.5 * noise.noise(Vector((p[0] / AG['stainScaleM'] + 5.0, 0.0, p[2] / AG['stainScaleM']))) - AG['stainFrom01']) / AG['stainEdge01']))
+            return AG['base'] * (1.0 - AG['gutter01'] * g_) * (1.0 - AG['edge01'] * e_ * e_) * (1.0 - AG['stain01'] * k_)
+        paper.tone_at = page_tone
     for side in (-1, 1):
-        top = [(side * A * a, cov + (H - cov) * h) for a, h in K['pageProfile']]; inside = at(side * A * 0.5, cov + 0.004, 0.0)
+        top = [(side * A * a, cov + (Hp - cov) * h) for a, h in K['pageProfile']]; inside = at(side * A * 0.5, cov + 0.004, 0.0)
+        if AG and not rough:   # the page's own points stand close enough to carry the tone: the profile's own bends and points between them every `cellM`, and as many rows along the spine
+            aa = sorted({a_ * A for a_, _ in K['pageProfile']} | {profA[0][0] + (A - profA[0][0]) * i_ / max(1, round((A - profA[0][0]) / AG['cellM'])) for i_ in range(max(1, round((A - profA[0][0]) / AG['cellM'])) + 1)})
+            top = [(side * a_, high0(a_)) for a_ in aa]; cuts = max(K['cuts'], round(2 * S / AG['cellM']))
         sheet(paper, [[at(a, y, -S + 2 * S * k / cuts) for a, y in top] for k in range(cuts + 1)])
         for z in (-S, S):   # the paper's edge at head and foot, in four-cornered pieces
             for (a0, y0), (a1, y1) in zip(top, top[1:]): flat(paper, [at(a0, y0, z), at(a1, y1, z), at(a1, cov, z), at(a0, cov, z)], inside)
         flat(paper, [at(top[-1][0], top[-1][1], -S), at(top[-1][0], top[-1][1], S), at(top[-1][0], cov, S), at(top[-1][0], cov, -S)], inside)   # and its fore edge
     Wr = K.get('writing')
     if Wr:   # take 7: the writing and the drawings of S11's pages, thin strips just over the paper that stand deep by the look's blue mask
-        rng = rng_for(s['name'] + ' writing'); lift = Wr['liftM']; prof = [(a * A, cov + (H - cov) * h) for a, h in K['pageProfile']]
+        rng = rng_for(s['name'] + ' writing'); lift = Wr['liftM']; prof = [(a * A, cov + (Hp - cov) * h) for a, h in K['pageProfile']]; n_ink = len(paper.v)
         def high(a):
             a = abs(a)
             for (a0, y0), (a1, y1) in zip(prof, prof[1:]):
@@ -228,6 +253,7 @@ def things():
                 pts = [(mid_a + math.cos(math.pi * k / Wr['ringSides']) * r, hi_z + math.sin(math.pi * k / Wr['ringSides']) * r) for k in range(Wr['ringSides'] + 1)]
                 for (a0, z0), (a1, z1) in zip(pts, pts[1:]): stroke(a0, z0, a1, z1, w)
                 for share in D.get('rings01', ()): ring(mid_a, (lo_z + hi_z) / 2, r * share, w, Wr['ringSides'])
+        if AG and 'ink' in AG: paper.tone += [None] * (n_ink - len(paper.tone)) + [AG['base'] * AG['ink']] * (len(paper.v) - n_ink)   # the strokes' own tone, under the look's hollow mask
         facts['journalWriting'] = {'lines': len(zs)}
     e = K['coverOutM']; inside = at(0.0, cov / 2, 0.0); B = [(-A - e, -S - e), (A + e, -S - e), (A + e, S + e), (-A - e, S + e)]
     flat(leather, [at(a, cov, z) for a, z in B], inside)
@@ -247,7 +273,9 @@ def things():
 
     K = T['skeleton']; s = solids[K['thing']]; lo, hi = box_of(s); n = K['roughSides'] if rough else K['sides']
     wlo, whi = box_of(solids[K['against']]); ax = K['axis']; sgn = -1.0 if solids[K['against']]['centre'][ax] > s['centre'][ax] else 1.0; face = wlo[ax] if sgn < 0 else whi[ax]; seat = AREA['floor_y'] + K['seatUpM']
+    TU = K.get('turn'); tu_s, tu_c, tu_at = (math.sin(math.radians(TU['deg'])), math.cos(math.radians(TU['deg'])), TU['atM']) if TU else (0.0, 1.0, 0.0)   # `turn` (take 48, S11; optional): the whole man is turned by `deg` about the upright line that stands `atM` across from his middle, at the wall's face, his front toward the passage: the point at `atM` stays at the wall and all of him on the other side of it comes away from the wall
     def local(v, origin=True):   # (across, up, out from the wall) in the layout's frame
+        if TU: d_ = v[0] - (tu_at if origin else 0.0); v = ((tu_at if origin else 0.0) + d_ * tu_c + v[2] * tu_s, v[1], -d_ * tu_s + v[2] * tu_c)
         p = [s['centre'][0], seat, s['centre'][2]] if origin else [0.0, 0.0, 0.0]
         if origin: p[ax] = face
         p[ax] += sgn * v[2]; p[2 - ax] += v[0]; p[1] += v[1]; return tuple(p)
@@ -695,6 +723,8 @@ def things():
             rw *= 1.0 - SL['pinch01'] * tt; t -= SL['creaseM'] * tt * math.exp(-(rw / SL['creaseWideM']) ** 2)
             if r > SL['brimFromM']: k_ = (r - SL['brimFromM']) / max(1e-9, rmax - SL['brimFromM']); t += SL['brimWaveM'] * k_ * (0.5 + 0.5 * math.sin(2.0 * ang + SL['phase'])) + SL['brimCurlM'] * k_ * k_ * abs(math.sin(ang))
             hat_sh.v[i_] = tuple(hat_at[k] + t * hd[k] + ru * hu[k] + rw * hw[k] for k in range(3))
+    if K.get('size'):   # `size` (take 48, S11; optional): the whole hat this many times as large, from its own foot on the bedroll
+        for i_ in range(hat_base, len(hat_sh.v)): hat_sh.v[i_] = tuple(hat_at[k] + (hat_sh.v[i_][k] - hat_at[k]) * K['size'] for k in range(3))
     BN = K.get('band')   # `band` (take 38, S11; the lead's note n3047, line 3: `S11's hat has a crown and a curled brim`): a hat band round the crown's foot, darker than the felt by the maker's tone, so that the crown is read apart from the brim from above
     hat_tone = [K['tone'] * (BN['tone01'] if BN and BN['fromM'] - 1e-6 <= t_ <= BN['toM'] + 1e-6 and r_ <= BN['withinM'] else 1.0) for t_, r_ in hat_pre] if K.get('tone') is not None else None
     if hat_tone is not None: hat_sh.tone += [None] * (hat_base - len(hat_sh.tone)) + hat_tone   # take 31: the hat alone, darker than the bedroll it lies on (they are one surface in one file)
