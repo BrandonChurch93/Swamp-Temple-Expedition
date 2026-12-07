@@ -1,9 +1,13 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:39 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:56 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:56 AM MT, Dec 7: my four still running alone on `859be6ab` (the spider's twenty-sixth take); nothing else changed, second such entry (the four have not run on this commit)
+
+- My four #29 runs alone on `859be6ab202614f3220d7bdd026c53e22a8e9c6b` since 1:22 AM MT, Dec 7 (MEASURED so far: tsc exit 0, build exit 0; the rest has not ended). Nothing runs beside it. Its ends come in the next entry.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 1:39 AM MT, Dec 7: my four still running alone on `859be6ab` (the spider's twenty-sixth take); nothing else changed (the four have not run on this commit)
 
 - My four #29 runs alone on `859be6ab202614f3220d7bdd026c53e22a8e9c6b` since 1:22 AM MT, Dec 7 (MEASURED so far: tsc exit 0, build exit 0; the rest has not ended). Nothing runs beside it. Its ends come in the next entry.
