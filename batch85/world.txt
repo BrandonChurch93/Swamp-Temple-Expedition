@@ -1,0 +1,84 @@
+kept take: THE SAME: 40080 ticks, sum 86af753ec5dad12b42477b581ab410c332546557fd98be6e815a87344398bfa6, as tools/kept-take.json keeps it
+determinism: frames 0, 45, 90 at 1280x720, tier preview, in the world, the take of out/work/walk/whole.inputs.take.json, each frame alone in 2 fresh processes
+  process 1, in a run:      frame 0  6f6ec1422a1db88b70dcb940491a3de71f101248c384b079b7771409bf5fe2c5  105.73 s
+  process 1, in a run:      frame 45  6cae3b56fea5edd751cf929b1c9fedef0536d3bceace8c1a35e6d9d9d6d0b265  24.34 s
+  process 1, in a run:      frame 90  5043fad1f0bb1046f7ab39e3857af757c2ba9eddc2e376132ec444c0cb825d7f  53.03 s
+  process 1, out of order:  frame 90  5043fad1f0bb1046f7ab39e3857af757c2ba9eddc2e376132ec444c0cb825d7f  52.90 s
+  process 1, out of order:  frame 45  6cae3b56fea5edd751cf929b1c9fedef0536d3bceace8c1a35e6d9d9d6d0b265  23.88 s
+  process 1, out of order:  frame 0  6f6ec1422a1db88b70dcb940491a3de71f101248c384b079b7771409bf5fe2c5  48.26 s
+  process 2, alone:         frame 0  6f6ec1422a1db88b70dcb940491a3de71f101248c384b079b7771409bf5fe2c5  109.67 s
+  process 3, alone:         frame 45  6cae3b56fea5edd751cf929b1c9fedef0536d3bceace8c1a35e6d9d9d6d0b265  47.99 s
+  process 4, alone:         frame 90  5043fad1f0bb1046f7ab39e3857af757c2ba9eddc2e376132ec444c0cb825d7f  106.46 s
+  process 5, alone:         frame 0  6f6ec1422a1db88b70dcb940491a3de71f101248c384b079b7771409bf5fe2c5  104.81 s
+determinism: page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /home/user/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --force-color-profile=srgb --force-device-scale-factor=1 --hide-scrollbars --mute-audio --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows --user-data-dir=/tmp/playwright_chromiumdev_profile-wWalAs --remote-debugging-pipe --no-startup-window
+<launched> pid=14940
+[pid=14940][err] [14940:14971:1207/163206.275944:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14971:1207/163206.276061:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14971:1207/163206.276081:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14965:1207/163206.277939:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=14940][err] [14940:14965:1207/163206.278142:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14965:1207/163206.278215:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=14940][err] [14940:14965:1207/163206.278292:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=14940][err] [14940:14965:1207/163206.278354:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=14940][err] [14940:14965:1207/163206.278401:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14965:1207/163206.278441:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14965:1207/163206.316533:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14940:1207/163206.345785:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=14940][err] [14940:14965:1207/163206.346138:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14940:1207/163206.346251:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=14940][err] [14940:14965:1207/163206.346316:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14940:1207/163206.353346:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=14940][err] [14940:14965:1207/163206.358420:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=14940][err] [14940:14965:1207/163206.358604:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=14940][err] [14940:14940:1207/163206.358684:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=14940][err] [14940:14940:1207/163206.358784:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=14940][err] [14940:14965:1207/163206.358864:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14940:1207/163206.363018:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: 
+[pid=14940][err] [14940:14940:1207/163206.363206:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=14940][err] [14940:14965:1207/163206.363310:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14940:1207/163206.369121:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=14940][err] [14940:14965:1207/163206.369269:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=14940][err] [14940:14940:1207/163206.375913:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=14940][err] [14985:15024:1207/163211.365579:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163211.365798:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163211.366444:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163211.366707:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163211.366791:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163211.367170:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163212.242543:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163212.243106:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163212.244960:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163212.245804:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163212.343244:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163212.343956:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163213.575027:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163213.575824:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163213.595473:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163213.595922:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163213.805374:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163213.805836:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163215.636978:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163215.638317:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163215.705922:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163215.706561:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163215.821813:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163215.822741:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163218.474471:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163218.475381:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163218.760816:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163218.761273:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163218.762961:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163218.763299:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163222.940413:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163222.941363:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163223.561134:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163223.561568:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163223.734923:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163223.735569:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163229.436920:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163229.439560:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163229.850204:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[pid=14940][err] [14985:15024:1207/163229.850993:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
