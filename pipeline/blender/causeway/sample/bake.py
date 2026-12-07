@@ -63,6 +63,11 @@ def lighter_once(hi, target_tris, tris, name, tiny, away, N, which, factor):
     # the thinning can leave triangles of no area (seen in run head.v53: 180 in the roots): they are dissolved
     bmesh.ops.dissolve_degenerate(bm, dist=tiny, edges=bm.edges[:])
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    # a triangle whose sides are just over the length dissolved above still has no area (seen in take 37, Dec 7, 2026: one in the far left head's roots, its sides 0.000015 m): it is taken out and
+    # leaves a hole of no size, by the first bound hidden.py has for a sliver of the stone things. No file made before held such a triangle (measured over the folder's files), so none changes by it.
+    specks = [f for f in bm.faces if f.calc_area() < (2 * tiny) ** 2]
+    if specks:
+        bmesh.ops.delete(bm, geom=specks, context="FACES_ONLY")
     bm.to_mesh(me)
     bm.free()
     me.validate()
