@@ -386,10 +386,11 @@ def main():
             lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=plinth.off_the_ring(N, co, (W, H, D)), N=N, factor=N("plinthRingKept")[0])
         else:
             lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=None if a.plinth or a.stone else bake.away_from_the_walker(N, co, g.y0), N=N)
-        if a.stone:  # the lighter mesh never passes the layout's box either: the thinning moves a point a little, most where the field's cell is coarse
+        held = 0.0 if a.stone else N("plinthOutM") if a.plinth and "plinthRingKept" in N.n else None  # how far out of the layout's box the lighter mesh may stand: a floor or wall not at all; a plinth whose block is thinned hard round its ring's face by the data's plinthOutM, which the test beside the scene's code holds it to
+        if held is not None:  # the lighter mesh never passes the layout's box either: the thinning moves a point a little, most where the field's cell is coarse
             cs = np.empty(len(lo.data.vertices) * 3, np.float32)
             lo.data.vertices.foreach_get("co", cs)
-            cs = np.clip(cs.reshape(-1, 3), (-W / 2, -D / 2, 0.0), (W / 2, D / 2, H)).astype(np.float32)
+            cs = np.clip(cs.reshape(-1, 3), (-W / 2 - held, -D / 2 - held, -held), (W / 2 + held, D / 2 + held, H + held)).astype(np.float32)
             lo.data.vertices.foreach_set("co", cs.ravel())
             lo.data.update()
         if hidden_of is not None:
