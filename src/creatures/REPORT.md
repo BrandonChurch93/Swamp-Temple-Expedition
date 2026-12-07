@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:19 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:37 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:37 PM MT, Dec 6: my four green alone on the tip with the spider's twenty-first take (`b7b61027`) (the four have not run on this commit)
+
+- Green by my four #24, run alone on `b7b610279fe4945733aca54833ccb46aeb6622e0`, 8:10:22 to 8:37:07 PM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.94s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1541.83s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- A first start of these four at 8:06:58 PM MT was ended by a signal 15 seconds into its test line, with no result: no red and no green (the lead's note n2780). What sent it is UNKNOWN. I ended its leftovers, cleared its page builds and ran the four again, whole and alone; the lines above are that run's.
+- The head of this entry is that head with my report's text alone on top (entries 224 and 225); the four have not run on it. `b7b61027` is the spider's twenty-first take (the lower legs slimmer toward the foot, the foot's hair a short fuzz), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the twentieth take of `6d08c756`. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 1959 MB free after the four; I cleared the page builds the tests wrote (1,373 MB in 6 folders, each made again by a test run) and it stands at 3,327 MB.
+- Next (STATED): my report for the limit of 8:55 PM MT on `agent/creatures-report`; then worst first beside S08: the raised legs' shape, thick straight poles where S08's are slimmer with clear joints (the shape alone; the pose waits for the lead's word), the hind thigh's straight underside under the body's right side, the thighs' hairs as hard straight spikes (the build's script, on the bake branch); the alligator's head beside T-F.
 ## 8:19 PM MT, Dec 6: the spider's twenty-first take laid (the lower legs slimmer toward the foot, the foot's hair a short fuzz); my four run on it now, a first start ended by a signal; slip 201 said (the four have not run on this commit)
 
 - Laid as `b7b61027` on this branch, a commit of its own that one revert takes back (the lead's note n3045, point 2, by my own recommendation): the body of the bake branch at `8f4230e6` (never merged). What was seen beside S08 on the twentieth take from my set-back scratch camera: S08's legs taper to slender tips with a short close fuzz; mine ended as thick brushy stumps. In the bake's table the shin's radius now falls to 0.36 of the leg's thickest at the ankle (0.48 before) and the foot's part runs from 0.36 to its tip, the tip as thin as it was (0.073); a part of a leg may carry hair numbers of its own over the leg's, and on the foot's part a hair's length is 0.6 of the radius there plus 0.05 of the thickest (0.8 and 0.16 on the rest of the leg) and a round holds 0.74 of the leg's count.
