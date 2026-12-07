@@ -580,7 +580,7 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(rootFootFaults(told, flareOfOthers, flatOfOthers, false), /swell toward the foot by/)).toBe(true);
   });
 
-  it("carves the sample head's nose further out and with steeper sides, and its lips fuller on a narrower mouth, than the other heads keep for now (take 33; the sheet T-G and S04): on the points of every tier's file the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, and the data holds for the other heads each number of the face as it was; told from a copy whose nose is pressed back, from one whose nose is spread, from a file with no stone, and from data that is no five numbers", () => {
+  it("carves the sample head's nose further out and with steeper sides, and its lips fuller on a narrower mouth, than it bore before take 33 (the sheet T-G and S04): on the points of every tier's file the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, and the data keeps no number of the face back for the other heads (take 34: each takes the sample head's, where it has none of its own); told from a copy whose nose is pressed back, from one whose nose is spread, from a file with no stone, and from data that is no five numbers", () => {
     const seen = data.numbers.noseSeen.v as number[];
     const between = [heightOf('noseBaseZ'), heightOf('browEdgeZ')];
     const stone = data.materials.stone;
@@ -604,16 +604,52 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(moved((p) => (Math.abs(p[0] - middle) < seen[3] * wide && p[2] > tipFront - seen[0] / 2 ? [middle + (p[0] < middle ? -aside : aside), p[1], p[2]] : p)), /wide half way out/)).toBe(true);
     expect(has(noseFaults(TIERS[0], noseOf(fileOf(TIERS[0]), 'no-such-stone', between, seen), seen), /has no nose to measure/)).toBe(true);
     expect(has(noseFaults(TIERS[0], noseOf(fileOf(TIERS[0]), stone, between, seen), seen.slice(0, 4)), /is not five numbers/)).toBe(true);
-    // the data: each number of the face the other heads keep is named in the numbers and is not the sample head's own
-    const kept = data.numbers.variantFaceKept.v as Record<string, unknown>;
-    expect(Object.keys(kept).length).toBeGreaterThan(0);
-    for (const [name, value] of Object.entries(kept)) {
-      expect(data.numbers[name], name).toBeDefined();
-      expect(data.numbers[name].v, name).not.toEqual(value);
+    // the data (take 34): no number of the face is kept back for the other heads; a name set there again would have to be one of the numbers
+    const keptFaults = (kept: Record<string, unknown>): string[] => Object.keys(kept).map((name) => (data.numbers[name] === undefined ? `variantFaceKept names ${name}, which is no number of the data.` : `variantFaceKept keeps ${name} back for the other heads: they would not bear the sample head's.`));
+    expect(keptFaults(data.numbers.variantFaceKept.v as Record<string, unknown>)).toEqual([]);
+    expect(has(keptFaults({ noseTipOutM: 0 }), /keeps noseTipOutM back/)).toBe(true);
+    expect(has(keptFaults({ noSuchNumber: 0 }), /is no number of the data/)).toBe(true);
+  });
+
+  it("gives every other head, upright or fallen, a nose that stands out and is narrow as the sample head's (take 34; the lead's note n2620: a fallen head is the same carving as a standing one, lying): on the points of each file of every other upright head, every fallen head and the fallen head before the steps the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, in the measure of the head's own size; told from a copy whose nose is pressed back and from one whose nose is spread", () => {
+    const seen = data.numbers.noseSeen.v as number[];
+    const between = [heightOf('noseBaseZ'), heightOf('browEdgeZ')];
+    type Row = { tiers: Record<string, { file: string; meshes: { material: string }[]; lying?: { tall: number } }> };
+    const table = headTable as unknown as { others?: Record<string, Row>; fallen?: Record<string, Row>; fallenBefore?: Record<string, Row> };
+    const rows = [table.others, table.fallen, table.fallenBefore].flatMap((group) => Object.values(group ?? {}));
+    const files = [...new Map(rows.flatMap((row) => TIERS.map((t) => row.tiers[t])).map((r) => [r.file, r])).values()];
+    expect(rows.length).toBeGreaterThan(0);
+    // a fallen head is smaller than a standing one by its record's own height over the sample head's in the layout: its nose is asked for in that measure
+    const standing = solid.size?.[1] ?? Number.NaN;
+    expect(standing).toBeGreaterThan(0);
+    const seenOf = (r: { lying?: { tall: number } }): number[] => {
+      const share = r.lying === undefined ? 1 : r.lying.tall / standing;
+      return [seen[0] * share, seen[1] * share, seen[2], seen[3], seen[4]];
+    };
+    const bytesOf = (file: string): Uint8Array => new Uint8Array(readFileSync(join(ROOT, file)));
+    for (const r of files) expect(noseFaults(r.file, noseOf(bytesOf(r.file), r.meshes[0].material, between, seenOf(r)), seenOf(r)), r.file).toEqual([]);
+    // broken copies of each group's first file: its points moved, measured the same way
+    for (const group of [table.others, table.fallen, table.fallenBefore]) {
+      const r = Object.values(group ?? {})[0]?.tiers[TIERS[0]];
+      if (r === undefined) continue;
+      const [stone, asked] = [r.meshes[0].material, seenOf(r)];
+      const first = readGlb(bytesOf(r.file));
+      const points = rowsOf(first, primOf(first, stone).attributes.POSITION);
+      const [left, right] = [Math.min(...points.map((q) => q[0])), Math.max(...points.map((q) => q[0]))];
+      const [middle, wide] = [(left + right) / 2, right - left];
+      const moved = (change: (q: number[]) => number[]): string[] => {
+        const copy = readGlb(bytesOf(r.file));
+        changeRows(copy, primOf(copy, stone).attributes.POSITION, change);
+        return noseFaults(r.file, noseOf(writeGlb(copy), stone, between, asked), asked);
+      };
+      const low = Math.min(...points.map((q) => q[1]));
+      const tall = Math.max(...points.map((q) => q[1])) - low;
+      const inBand = (q: number[]): boolean => q[1] - low > between[0] * tall && q[1] - low < between[1] * tall;
+      const tipFront = Math.max(...points.filter((q) => inBand(q) && Math.abs(q[0] - middle) < asked[2] * wide).map((q) => q[2]));
+      expect(has(moved((q) => (Math.abs(q[0] - middle) < asked[2] * wide ? [q[0], q[1], Math.min(q[2], tipFront - asked[0])] : q)), /stands only/), r.file).toBe(true);
+      const aside = asked[1] + (asked[3] * wide - asked[1]) / 2;
+      expect(has(moved((q) => (Math.abs(q[0] - middle) < asked[3] * wide && inBand(q) && q[2] > tipFront - asked[0] / 2 ? [middle + (q[0] < middle ? -aside : aside), q[1], q[2]] : q)), /wide half way out/), r.file).toBe(true);
     }
-    expect(data.numbers.noseTipOutM.v as number).toBeGreaterThan(kept.noseTipOutM as number);
-    expect(data.numbers.noseSideSlope.v as number).toBeGreaterThan(kept.noseSideSlope as number);
-    expect(data.numbers.lipHalfM.v as number).toBeLessThan(kept.lipHalfM as number);
   });
 
   it("leaves the sample head's eyes, nose and mouth free of every root save those the data lays across the face on purpose (take 24; the lead's word on run v75): the record of every tier says which lines lie over each of the three, and each comes from rootsNotHeldOff; told from a record that is silent, from one silent on one height, and from one with a root of the list roots over an eye", () => {
