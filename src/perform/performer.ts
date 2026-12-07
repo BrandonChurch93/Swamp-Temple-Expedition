@@ -388,6 +388,8 @@ export class Performer {
     this.legFrom = [this.state.walker.feet[0], this.state.walker.feet[2]];
   }
   get walking(): boolean { return this.way.length > 0; }
+  /** He goes on along the way he was given without turning to it (`WalkAsk.back`), or turns to it again; the way and what else was asked of the walk stand. */
+  backward(on: boolean): void { if ((this.ask.back === true) !== on) this.ask = { ...this.ask, back: on }; }
   /** How many points of the way he was given he has still to come to. */
   get wayLeft(): number { return this.way.length; }
   /** True once the feet stand still. */
