@@ -16,17 +16,17 @@ import { UNIT as LOGRUN, type LogRunSlot } from '../scenes/logrun/system.ts';
 import { boarding } from '../scenes/escape/system.ts';
 import { sinkingOf } from '../scenes/escape/sinking.ts';
 import { buildOf as unitBuild } from '../scenes/area.ts';
-import { bodyShapes } from '../creatures/reach.ts';
+import { bodyShapes, spiderShapes } from '../creatures/reach.ts';
 import { ALLIGATOR, alligatorNumbers, noseOf, piecesOf, shows, type Animal, type AlligatorNumbers, type AlligatorSlot } from '../creatures/alligator/rig.ts';
 import { handsRead } from '../creatures/hands.ts';
 import { SPIDER, spiderNumbers, spiderPose, standing, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
-import { glide, wrap } from './motion.ts';
+import { glide, toward as easedTo, wrap } from './motion.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { apart, clearOf, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
 import { buildOf } from './numbers.ts';
 import type { PassRow } from './numbers.ts';
-import { STRIKE, carvedHeads, spiderEyes, viewOf } from './view.ts';
+import { STRIKE, carvedHeads, picturedStandM, spiderEyes, strikeInFrame, viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
 
 /** What became of the whole take: how many acts of the route were played, and, where it ended early, at which act and why. */
@@ -254,6 +254,23 @@ function overSightOf(p: Performer, area: unknown, next: unknown, point: unknown)
  * there. The look is owed only where his look on the way does not hold that end in the middle half of his frame's
  * height as he stands on the stop. Null else.
  */
+/**
+ * Where a picture's line of sight ends in its own area (`ownSightOf`, `backShotsOf`): the last point of the line
+ * from the camera through its `look_at`, read at every width of his body from the camera on, that is clear of every
+ * solid of the still world by half a width and lies within the area's bounds. Null where not even the first does.
+ */
+function lineEndIn(world: Performer['world'], min: readonly number[], max: readonly number[], from: readonly number[], to: readonly number[]): Vec3 | null {
+  const span = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+  if (!(span > 0)) return null;
+  const by = world.sources.config.walk.bodyWidthM;
+  let end: Vec3 | null = null;
+  for (let d = by; ; d += by) {
+    const q: Vec3 = [from[0] + ((to[0] - from[0]) * d) / span, from[1] + ((to[1] - from[1]) * d) / span, from[2] + ((to[2] - from[2]) * d) / span];
+    if (q.some((x, k) => x < min[k] || x > max[k]) || world.ground.solids.some((solid) => clearOf(solid.shape, q) < by / 2)) break;
+    end = q;
+  }
+  return end;
+}
 function ownSightOf(p: Performer, area: unknown, point: unknown): Vec3 | null {
   const here = area as { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number }[] } | undefined;
   const camera = (here?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
@@ -265,15 +282,7 @@ function ownSightOf(p: Performer, area: unknown, point: unknown): Vec3 | null {
   if (stops.length === 0) return null;
   const far = (other: { p: number[] }): number => Math.hypot(other.p[0] - from[0], other.p[2] - from[2]);
   if (stops.reduce((a, b) => (far(b) < far(a) ? b : a)) !== point) return null;
-  const span = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
-  if (!(span > 0)) return null;
-  const by = p.world.sources.config.walk.bodyWidthM;
-  let end: Vec3 | null = null;
-  for (let d = by; ; d += by) {
-    const q: Vec3 = [from[0] + ((to[0] - from[0]) * d) / span, from[1] + ((to[1] - from[1]) * d) / span, from[2] + ((to[2] - from[2]) * d) / span];
-    if (q.some((x, k) => x < min[k] || x > max[k]) || p.world.ground.solids.some((solid) => clearOf(solid.shape, q) < by / 2)) break;
-    end = q;
-  }
+  const end = lineEndIn(p.world, min, max, from, to);
   if (end === null) return null;
   // Owed where his look on the way does not hold it: as he stands on the stop, his head toward that end and
   // performer.build.walkLookDownDeg under the flat, the end lies outside the middle half of his frame's height.
@@ -523,7 +532,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { wary?: number; aside?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -664,6 +673,7 @@ function lanternUp(p: Performer, r: Route, where: string, seconds: number): bool
   r.up = { hand, from: p.state.tick, until: p.state.tick + Math.round((held + k.easeSeconds) / p.dt) };
   p.raisedTo = [k.leftM, k.belowM, k.aheadM];
   p.raisedNearestM = k.nearestM;
+  p.raisedLevel = false;
   return took;
 }
 
@@ -671,42 +681,86 @@ function lanternUp(p: Performer, r: Route, where: string, seconds: number): bool
 const FLINCH: SpiderAction = 'flinch';
 
 /**
+ * Where the hand at his left holds the lantern for the fight's act, from his eyes, level (`Performer.raisedLevel`):
+ * to his left, below his eyes, ahead. As high as the spider's system asks for the light to count
+ * (`creatures.spider.build.lightHeightM` over his feet, for the lantern that hangs under the hand as it hangs now),
+ * and an eighth of the lantern's height over that; on the side edge of his view (`formats.captureFovDegrees`), so
+ * that the edge cuts the lantern and no more than a tip of it stands in his frame; as far ahead as his elbow is
+ * bent at a look (`performer.build.lanternLook.nearestM`). The deputy's note n3049 of Dec 7, 2026: "the lantern
+ * fills the lower left"; the lead's note n3030, point 3: at a look that stands for an approved picture's view
+ * hands and what they carry rest low, at most a tip shows.
+ */
+function fightLight(p: Performer): Vec3 {
+  const n = spiderNumbers(p.world);
+  const k = lanternLookOf(p);
+  const slot = handsOf(p);
+  const hand = p.leftHand;
+  const hangsM = slot.light ? Math.max(0, slot.hands[hand].pose.p[1] - slot.light.at[1]) : 0;
+  const lanternM = handsBuild(p.world).lanternBodyM[1];
+  const highM = n.lightHeightM + hangsM + lanternM / 8;
+  const aheadM = k.nearestM;
+  return [aheadM * viewOf(p.world).halfWide, p.world.sources.config.walk.eyeHeightM - highM, aheadM];
+}
+
+/**
  * The lantern's act of the fight (the lead's note n2620 of Dec 4, 2026, point 2), begun: where the spider is after
  * him, the table stands where it rears (the state of `creatures.spider`'s rear) and the lantern is in the hand at
- * his left, that hand goes up to the place of his looks (`performer.build.lanternLook`), his eyes on the spider. It
- * is done on purpose, at every rear, whatever tick he comes to the fight at: until this note the act happened
- * only where the lantern at its rest chanced to hang a hair over the height the spider's system asks.
+ * his left, that hand goes to where the light counts (`fightLight`), his eyes on the spider. It is done on
+ * purpose, at every rear he holds it up to, whatever tick he comes to the fight at: until that note the act
+ * happened only where the lantern at its rest chanced to hang a hair over the height the spider's system asks.
  */
 function lightAtIt(p: Performer, r: Route): boolean {
   const n = spiderNumbers(p.world);
   const hand = p.leftHand;
   if (r.up?.fight === true) return true;
   if (afterHim(p) === null || p.state.walker.table.at !== n.states.rears || !(HANDS in p.state.slots) || handsOf(p).light?.hand !== hand || r.up !== null) return false;
-  const k = lanternLookOf(p);
   r.up = { hand, from: p.state.tick, until: Number.MAX_SAFE_INTEGER, fight: true };
-  p.raisedTo = [k.leftM, k.belowM, k.aheadM];
-  p.raisedNearestM = k.nearestM;
+  p.raisedTo = fightLight(p);
+  p.raisedNearestM = p.raisedTo[2];
+  p.raisedLevel = true;
   return true;
 }
 
 /**
- * The lantern's act of the fight, held: he stands, the lantern up, until the spider shrinks from it (the table
- * has the act then), and through its shrinking, the hand coming down; then he steps back from the rear that
- * follows. He waits no longer than the rear leaves him: once the body has risen and the light has not told, or
- * the rear has no more ticks left than a step back takes (the ease of his hand, `lanternLook.easeSeconds`, and a
- * settling of his head), the hand comes down and he steps back at once.
+ * The lantern's act of the fight, held: he stands, his eyes on the spider, and holds the lantern up to it as it
+ * rears, until it shrinks from the light (the table has the act then); the hand comes down as it shrinks.
+ *
+ * Where he stands out of the reach of its strike (`creatures.spider.build.strikeReachM`), he lets it rear first,
+ * whole in his view, and brings the light up late: the hand starts up so that it is up as the rear ends
+ * (`lanternLook.easeSeconds` before its end), and the light tells on its way. A rear too far gone for that as he
+ * comes to stand is let go by, its strike falling short of him, and the next is taken (the deputy's note n3049 of
+ * Dec 7, 2026: the reared spider is the picture's view, and it is to be read before it shrinks).
+ *
+ * Where he stands within its reach, as before: the hand goes up at once, and he waits no longer than the rear
+ * leaves him: once the body has risen and the light has not told, or the rear has no more ticks left than a step
+ * back takes (the ease of his hand and a settling of his head), the hand comes down and he steps back at once.
+ *
+ * `through`: whether he stands through its shrinking as well. True is given back where it shrank.
  */
-function lightHeld(p: Performer, r: Route, done: () => boolean): void {
-  if (!lightAtIt(p, r)) return;
+function lightHeld(p: Performer, r: Route, done: () => boolean, through = true): boolean {
   const n = spiderNumbers(p.world);
   const k = lanternLookOf(p);
   const ease = Math.max(1, Math.round(k.easeSeconds / p.dt));
   const slot = (): SpiderSlot | undefined => p.state.slots[SPIDER] as SpiderSlot | undefined;
+  const gone = (): boolean => done() || slot() === undefined || p.state.walker.table.at !== n.states.rears;
+  const clear = (): boolean => { const s = slot(); return s !== undefined && p.flatTo(s.body.p) > n.strikeReachM; };
+  const rearAt = (): number => { const s = slot(); return s !== undefined && s.action === REAR ? p.state.tick - s.since : -1; };
+  // He lets it rear whole before him first: the lantern starts up in the last ticks of the rear from which its
+  // light still tells before the strike. Only where he comes to this later than that and stands within its
+  // strike does it go up at once.
+  const round = n.rearTicks + n.strikeTicks + n.standOffTicks + n.flinchTicks + n.hurtTicks;
+  const due = (): boolean => rearAt() >= n.rearTicks - ease - Math.round(n.rearRiseTicks / 2) && rearAt() <= n.rearTicks - ease;
+  const pressed = (): boolean => !clear() && rearAt() > n.rearTicks - ease;
+  if (!p.until(() => gone() || due() || pressed(), (round + n.rearTicks) * p.dt) || gone()) return false;
+  const late = due();
+  if (!lightAtIt(p, r)) return false;
   const leastLeft = ease + Math.round(p.n.headSettleSeconds / p.dt);
   const up = (): boolean => p.raised[p.leftHand] >= 1;
   const over = (): boolean => {
     const s = slot();
-    if (s === undefined || done() || p.state.walker.table.at !== n.states.rears || s.action === FLINCH) return true;
+    if (s === undefined || gone() || s.action === FLINCH) return true;
+    // Raised in time: until the rear he held it up to is over.
+    if (late) return s.action !== REAR;
     if (s.action !== REAR) return false;
     const t = p.state.tick - s.since;
     return n.rearTicks - t <= leastLeft || (up() && t > n.rearRiseTicks + 1);
@@ -714,7 +768,8 @@ function lightHeld(p: Performer, r: Route, done: () => boolean): void {
   p.until(over, k.seconds[1] + n.rearTicks * p.dt);
   const shrank = slot()?.action === FLINCH;
   if (r.up?.fight === true) r.up.until = Math.min(r.up.until, p.state.tick + ease);
-  if (shrank) p.until(() => slot()?.action !== FLINCH || done(), n.flinchTicks * p.dt + 1);
+  if (shrank && through) p.until(() => slot()?.action !== FLINCH || done(), n.flinchTicks * p.dt + 1);
+  return shrank;
 }
 
 /** Waits, his look where it is, until a raise of the lantern that is under way is over and the hand is down (the lead's note n2610, point 2: while the lantern is up his look stays on what he raised it for). */
@@ -735,12 +790,44 @@ function lanternBack(p: Performer, r: Route, took: boolean): void {
 /** After each tick: how far the raised hand is up, eased on its way up and on its way down, never at once; it comes down early where a creature comes after him or the hand lets the light go. */
 function lanternTick(p: Performer, r: Route): void {
   const up = r.up;
-  if (up === null) return;
+  if (up === null) { fightLow(p, r); return; }
   const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
   const tick = p.state.tick;
   if (up.until > tick + ease && (handsOf(p).light?.hand !== up.hand || (afterHim(p) !== null && up.fight !== true))) up.until = tick + ease;
   p.raised[up.hand] = tick >= up.until ? 0 : Math.min(glide(Math.min(1, (tick - up.from) / ease)), glide(Math.min(1, (up.until - tick) / ease)));
   if (tick >= up.until) r.up = null;
+  fightLow(p, r);
+}
+
+/**
+ * While the lantern is held up to the spider as it rears (the lantern's act of the fight), the hand at his right
+ * rests low and the blade hangs with it (`lowTick`): that rear is the view of the picture of the spider, and at a
+ * look that stands for an approved picture's view hands and what they carry rest low (the lead's note n3030,
+ * point 3). It comes up again as the lantern starts down, eased as every lowering is.
+ *
+ * And for as long as the spider is after him the rest of each hand lies lower, by as much as the hands that carry
+ * are lowered (`performer.build.carryLowerM`), eased as a hand settles (`handSettleSeconds`): his frame stands
+ * for that picture through the whole fight, and the lantern at its rest no longer hangs a hair under the height
+ * at which its light counts, where a step's bob took it over by chance and cut a rear short before he had held
+ * it up (the deputy's note n3049 of Dec 7, 2026). A reach and a swing go where they go, as before.
+ */
+function fightLow(p: Performer, r: Route): void {
+  const held = r.up !== null && r.up.fight === true && r.up.until === Number.MAX_SAFE_INTEGER;
+  if (held && r.low === null) {
+    const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+    if (right !== undefined) r.low = { hand: right, from: p.state.tick, until: null, fight: true };
+  }
+  if (!held && r.low !== null && r.low.fight === true && r.low.until === null) r.low.until = p.state.tick;
+  const spider = p.state.slots[SPIDER] as SpiderSlot | undefined;
+  const after = spider !== undefined && !NOT_AFTER_HIM.includes(spider.action);
+  const wary = easedTo(r.wary ?? 0, after ? 1 : 0, p.dt / p.n.handSettleSeconds);
+  r.wary = wary;
+  // And while the hand at his right draws, swings or comes back, the lantern's hand hangs lower still, as low as a
+  // hand goes that is read over (`readCarryLowerM`): out of the blade's way, which ends its low stroke at his left.
+  const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+  const aside = easedTo(r.aside ?? 0, after && right !== undefined && p.handBusy(right) ? 1 : 0, p.dt / p.n.handSettleSeconds);
+  r.aside = aside;
+  for (const hand of HAND_NAMES) p.wary[hand] = p.n.carryLowerM * glide(wary) + (hand === p.leftHand ? (p.n.readCarryLowerM - p.n.carryLowerM) * glide(aside) : 0);
 }
 
 /**
@@ -812,15 +899,17 @@ function underTick(p: Performer, r: Route): void {
  * unit's way never goes by that place along the picture's line: where it does (a room he walks into and out of
  * again), the picture has its look on the way in.
  */
+/** A picture owed a look back: where it was taken from, its line of sight from there to what it looks at, and where that line ends in its own area (`lineEndIn`), null where it has no such end. */
+export interface BackShot { p: Vec3; line: Vec3; end: Vec3 | null }
 interface BackLook { phase: 'wait' | 'to' | 'from' | 'done'; was: [number, number] | null; from: number; seen: number; unit: string; low: boolean }
-const BACK_SHOTS = new WeakMap<object, Map<string, { p: Vec3; line: Vec3 }[]>>();
+const BACK_SHOTS = new WeakMap<object, Map<string, BackShot[]>>();
 /**
  * The pictures of a unit that are owed a look back (`backLookTick`): where each was taken from, and its line of sight
  * from there to what it looks at. Owed: the unit's way (world/layout.json, the path of its areas) goes by the place no
  * further aside than a step, against the picture's line, and never along it.
  */
-export function backShotsOf(world: Performer['world'], unit: string): { p: Vec3; line: Vec3 }[] {
-  const layout = world.sources.layout as unknown as { areas: { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] }[] };
+export function backShotsOf(world: Performer['world'], unit: string): BackShot[] {
+  const layout = world.sources.layout as unknown as { areas: { unit?: string; bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] }[] };
   const step = world.sources.config.walk.stepLengthM;
   let kept = BACK_SHOTS.get(layout);
   if (kept === undefined) { kept = new Map(); BACK_SHOTS.set(layout, kept); }
@@ -841,9 +930,13 @@ export function backShotsOf(world: Performer['world'], unit: string): { p: Vec3;
       if (Math.hypot(a[0] + dx * t - at[0], a[a.length - 1] + dz * t - at[2]) > step) return false;
       return which === 'along' ? dx * line[0] + dz * line[2] > 0 : Math.abs(wrap(headingOf(line[0], line[2]) - headingOf(-dx, -dz))) <= back;
     }));
-    shots = areas.flatMap((area) => area.cameras ?? [])
-      .filter((camera) => Array.isArray(camera.p) && camera.p.length === 3 && Array.isArray(camera.look_at) && camera.look_at.length === 3)
-      .map((camera) => { const [a, b] = [camera.p as number[], camera.look_at as number[]]; return { p: [a[0], a[1], a[2]] as Vec3, line: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as Vec3 }; })
+    shots = areas.flatMap((area) => (area.cameras ?? []).map((camera) => ({ camera, bounds: area.bounds })))
+      .filter(({ camera }) => Array.isArray(camera.p) && camera.p.length === 3 && Array.isArray(camera.look_at) && camera.look_at.length === 3)
+      .map(({ camera, bounds }) => {
+        const [a, b] = [camera.p as number[], camera.look_at as number[]];
+        const end = Array.isArray(bounds?.min) && Array.isArray(bounds?.max) ? lineEndIn(world, bounds.min, bounds.max, a, b) : null;
+        return { p: [a[0], a[1], a[2]] as Vec3, line: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as Vec3, end };
+      })
       .filter((shot) => goesBy(shot.p, shot.line, 'against') && !goesBy(shot.p, shot.line, 'along'));
     kept.set(unit, shots);
   }
@@ -879,8 +972,12 @@ function backLookTick(p: Performer, r: Route): void {
       b.unit = unit;
       const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
       if (right !== undefined && r.low === null) { r.low = { hand: right, from: p.state.tick, until: null }; b.low = true; }
-      const line = shot.line;
-      p.gaze = (): Vec3 => { const eye = p.state.walker.head.p; return [eye[0] + line[0], eye[1] + line[1], eye[2] + line[2]]; };
+      // He looks at what the picture looks at: where its line of sight ends in its own area. The picture's camera
+      // may stand far under his eyes (the escape inside: near the floor, looking up); its line laid through his
+      // eyes would lift his frame onto the roof, where the picture has the hall's far end at its middle. Where the
+      // line has no such end, the line itself, laid through his eyes.
+      const [line, end] = [shot.line, shot.end];
+      p.gaze = end !== null ? end : (): Vec3 => { const eye = p.state.walker.head.p; return [eye[0] + line[0], eye[1] + line[1], eye[2] + line[2]]; };
       p.backward(true);
       return;
     }
@@ -1316,9 +1413,13 @@ function aboard(p: Performer): Shape | null {
 
 /** The actions in which the spider is not after him: up in its webs, and falling or fallen. The rig's own names. */
 const NOT_AFTER_HIM: readonly SpiderAction[] = ['webs', 'fall', 'fallen'];
+/** The spider's action in which it comes after him up the hall. The rig's own name. */
+const COMES: SpiderAction = 'come';
 
 /** The actions through which his look is held where the whole strike will lie in it: the rear and the strike. The rig's own names. */
 const REAR: SpiderAction = 'rear';
+/** The spider's action in which it stands off between a strike and its next rear. The rig's own name. */
+const STANDS_OFF: SpiderAction = 'standOff';
 const STRIKES: readonly SpiderAction[] = [REAR, STRIKE];
 
 /**
@@ -1326,8 +1427,17 @@ const STRIKES: readonly SpiderAction[] = [REAR, STRIKE];
  * body and its eyes lie in his view before it strikes and through the strike (the lead's note of Dec 3, 2026,
  * 10:04 AM MT). While it rears and strikes his look is held still between its eyes as they stand reared and as
  * they will stand at the far end of the strike, each as he will see it from where his step back takes him
- * (`stepsBackM` from where he stands as the look begins): a lunge is over before a head has followed it. At
- * every other time he looks midway between its eyes as they stand and as a strike from there would bring them.
+ * (`stepsBackM` from where he stands as the look begins): a lunge is over before a head has followed it.
+ * Where it rears before the lantern he holds up to it (the table stands where it rears, and it shrinks from the
+ * light: no strike comes of that rear), his head goes up with it, to its eyes as they stand reared, by as much as
+ * the lantern is up (the cut list's line of the picture of the spider: "there it rears, and the head goes up with
+ * it"). At every other time he looks it in the eyes as they stand; where a strike from there would end lower
+ * than half way from the middle of his frame to its lower edge, as much lower as keeps it there.
+ * Where he stands so far from it that its whole strike lies in his frame while he looks it in the eyes as they
+ * stand reared (`strikeInFrame`: his far stand), he looks it in the eyes as they are drawn, tick by tick, as it
+ * rears and as it strikes: his head goes up with it as it rises, by where the rig draws its eyes at that tick, and
+ * the reared spider stands whole in his frame (the deputy's note n3055 of Dec 7, 2026: "make his head follow the
+ * spider's eyes as it is drawn reared there, not by a stored height").
  * Its eyes are `spiderEyes` of the view. Null where nothing is after him.
  */
 function afterHim(p: Performer, stepsBackM = 0): (() => Vec3) | null {
@@ -1340,18 +1450,29 @@ function afterHim(p: Performer, stepsBackM = 0): (() => Vec3) | null {
     const far = eyes(spiderPose(standing(p.world, STRIKE, 0, slot.body, slot.cameM), n.strikeOutTicks, p.world));
     const offM = p.flatTo(slot.body.p);
     if (stoodM < 0) stoodM = offM;
-    if (!STRIKES.includes(slot.action) || !(offM > 0)) {
-      const now = eyes(spiderPose(slot, p.state.tick, p.world));
-      return [(now[0] + far[0]) / 2, (now[1] + far[1]) / 2, (now[2] + far[2]) / 2];
-    }
+    const head = p.state.walker.head.p;
+    const flat = (to: Vec3, from: Vec3): number => Math.hypot(to[0] - from[0], to[2] - from[2]);
+    const riseFrom = (from: Vec3) => (to: Vec3): number => Math.atan2(to[1] - from[1], flat(to, from));
+    const half = Math.atan(viewOf(p.world).halfHigh / 2);
+    const now = eyes(spiderPose(slot, p.state.tick, p.world));
     const up = eyes(spiderPose(standing(p.world, REAR, 0, slot.body, slot.cameM), n.rearRiseTicks, p.world));
+    // Before the lantern, where the table has it rear: up to its eyes as they will stand reared, by as much as the
+    // lantern is up in the hand at his left; until it rears, its eyes as they stand no lower than half way to his
+    // frame's lower edge.
+    const lit = p.state.walker.table.at === n.states.rears && slot.action !== FLINCH && slot.action !== STRIKE ? Math.min(1, Math.max(0, p.raised[p.leftHand])) : 0;
+    const look = (base: number, over: Vec3): Vec3 => {
+      const lifted = base + (Math.atan2(up[1] - head[1], flat(over, head)) - base) * lit;
+      const aim = lit > 0 && slot.action !== REAR ? Math.min(lifted, riseFrom(head)(now) + half) : lifted;
+      return [over[0], head[1] + Math.tan(aim) * flat(over, head), over[2]];
+    };
+    if (!STRIKES.includes(slot.action) || !(offM > 0)) return look(Math.min(riseFrom(head)(now), riseFrom(head)(far) + half), now);
+    // From his far stand: its eyes as they are drawn at this tick.
+    if (strikeInFrame(p.world, riseFrom(head)(up), riseFrom(head)(far))) return now;
     // Where his head will be when the strike comes: what is left of his step back, away from it.
     const leftM = Math.max(0, stoodM + stepsBackM - offM);
-    const head = p.state.walker.head.p;
     const then: Vec3 = [head[0] + ((p.feet[0] - slot.body.p[0]) / offM) * leftM, head[1], head[2] + ((p.feet[2] - slot.body.p[2]) / offM) * leftM];
-    const rise = (to: Vec3): number => Math.atan2(to[1] - then[1], Math.hypot(to[0] - then[0], to[2] - then[2]));
-    const between: Vec3 = [(up[0] + far[0]) / 2, 0, (up[2] + far[2]) / 2];
-    return [between[0], head[1] + Math.tan((rise(up) + rise(far)) / 2) * Math.hypot(between[0] - head[0], between[2] - head[2]), between[2]];
+    const rise = riseFrom(then);
+    return look((rise(up) + rise(far)) / 2, [(up[0] + far[0]) / 2, 0, (up[2] + far[2]) / 2]);
   };
   let last = at();
   if (!last) return null;
@@ -2520,18 +2641,63 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
     const across = to * (p.n.swingLengthM / 2) * (0.85 + 0.3 * s.next());
     return [p.feet[0] + fx * ahead + rx * across, p.state.walker.head.p[1] - (to > 0 ? 0.12 : 0.6) - 0.1 * s.next(), p.feet[2] + fz * ahead + rz * across];
   };
-  // The stand-off is short: the blade is drawn back while he steps in again to where it reaches.
-  p.reach(hand, point(side), { slow: 0.8 });
+  // The stand-off is short: the blade is drawn back while he steps in again to where it reaches. Over his last
+  // steps in, where he comes from further off (the far stand of `standBack`): a hand's place is a place of the
+  // world, and one given a long way before his stand would be left behind him as he goes.
+  const drawnFromM = reachM + 2 * walks.stepLengthM;
+  const draws = (): boolean => p.flatTo(centre()) <= drawnFromM;
+  let drawn = draws();
+  if (drawn) p.reach(hand, point(side), { slow: 0.8 });
   // He steps in to where the body stands, not to where its strike has thrown it for a moment: the strike is let
   // go past first, whatever tick of it he comes at (the lead's note n2620, point 2).
   const struck = (): boolean => (p.state.slots[SPIDER] as SpiderSlot | undefined)?.action === STRIKE;
+  const stand = (offM: number): [number, number] => {
+    const to = centre();
+    const off = offM / p.flatTo(to);
+    return [to[0] + (p.feet[0] - to[0]) * off, to[2] + (p.feet[2] - to[2]) * off];
+  };
+  // From the far stand (`standBack`) he comes on at it at once, and goes no nearer than its strike reaches and a
+  // body's width (`walk.bodyWidthM`) until it stands off: the strike that answers his step back falls short
+  // before him, and he goes in from there. Where it rears again before he is in, he goes in only if the rear
+  // leaves him the time for his way, his hand's settling and a swing (a strike's time); else he keeps that
+  // distance, going back to it if he must, until it stands off again.
+  const safeM = n.strikeReachM + walks.bodyWidthM;
+  if (p.flatTo(centre()) > safeM + walks.stepLengthM) {
+    const slot = (): SpiderSlot | undefined => p.state.slots[SPIDER] as SpiderSlot | undefined;
+    const needTicks = (): number => Math.ceil((Math.max(0, p.flatTo(centre()) - reachM) / walks.walkSpeedMps + p.n.handSettleSeconds) / p.dt) + n.strikeTicks;
+    let stoodOff = false;
+    let goesIn: SpiderAction | null = null;
+    const mayGoIn = (): boolean => {
+      const now = slot();
+      if (now === undefined) return true;
+      if (now.action === STANDS_OFF) { stoodOff = true; goesIn = null; return true; }
+      if (now.action === STRIKE) { goesIn = null; return false; }
+      if (now.action !== REAR) return true;
+      if (goesIn === REAR) return true;
+      if (stoodOff && n.rearTicks - (p.state.tick - now.since) > needTicks()) { goesIn = REAR; return true; }
+      return false;
+    };
+    let goal = 0;
+    const round = n.rearTicks + n.strikeTicks + n.standOffTicks;
+    p.until(() => {
+      if (done()) return true;
+      const want = mayGoIn() ? reachM : safeM;
+      if (want !== goal) {
+        goal = want;
+        const farM = p.flatTo(centre());
+        if (want === reachM ? farM > reachM : Math.abs(farM - safeM) > walks.bodyWidthM / 2) p.walk([stand(want)], { stop: true, share: 1, look: false, back: farM < want });
+      }
+      if (!drawn && goal === reachM && draws()) { p.reach(hand, point(side), { slow: 0.8 }); drawn = true; }
+      return goal === reachM && !p.walking;
+    }, 3 * round * p.dt);
+  }
   p.until(() => done() || !struck(), n.strikeTicks * p.dt + 1);
   if (p.flatTo(centre()) > reachM) {
-    const to = centre();
-    const off = reachM / p.flatTo(to);
-    p.walk([[to[0] + (p.feet[0] - to[0]) * off, to[2] + (p.feet[2] - to[2]) * off]], { stop: true, share: 1, look: false });
+    p.walk([stand(reachM)], { stop: true, share: 1, look: false });
+    if (!drawn) { p.until(() => !p.walking || draws(), 30); p.reach(hand, point(side), { slow: 0.8 }); drawn = true; }
     p.until(() => !p.walking, 30);
   }
+  if (!drawn) p.reach(hand, point(side), { slow: 0.8 });
   halt(p);
   p.settled(hand, 2);
   while (!done()) {
@@ -2543,8 +2709,6 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
     p.until(() => done() || (!p.handBusy(hand) && p.handSpeed(hand) < 0.1), 4);
     p.until(done, 0.5 + 0.4 * s.next());
   }
-  // As the hit throws it back the lantern goes up in his other hand: it is up as the spider rears again.
-  lightAtIt(p, c.r);
   // The swing that counted is swung out before the hand comes back: a hand is not turned round in the middle of a stroke.
   p.until(() => !p.handBusy(hand) && p.handSpeed(hand) < 0.1, 4);
   p.reach(hand, null, { slow: 1.3 });
@@ -2848,28 +3012,101 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
 }
 
 /**
+ * How far before the spider's body he stands as it rears, seen from above, so that it is as wide in his frame as
+ * in the picture of the spider (the deputy's note n3049 of Dec 7, 2026: "the spider is too near to read; stand
+ * back so its span reads as in `S08`"): `picturedStandM` (src/perform/view.ts), from that picture's camera in
+ * world/layout.json and from the spider as it is drawn reared; and no further than the light of the lantern, held
+ * as `fightLight` holds it, reaches the reared body from (`creatures.spider.build.lightReachM` and the body's
+ * ball), a body's width (`walk.bodyWidthM`) kept in hand. Null where the layout has no such camera.
+ */
+function fightFarM(p: Performer): number | null {
+  const n = spiderNumbers(p.world);
+  const config = p.world.sources.config as unknown as { walk: { eyeHeightM: number; bodyWidthM: number } };
+  const asPictured = picturedStandM(p.world);
+  if (asPictured === null) return null;
+  // The light: from where the lantern hangs as he holds it, to the middle of the body as it stands reared at its place.
+  const reared = standing(p.world, REAR, 0, { p: n.fight, yawDeg: n.upHallDeg }, n.travelM);
+  const ball = spiderShapes(reared, n.rearTicks - 1, p.world).find((b) => b.verb === n.light.verb && b.thing === n.light.thing);
+  if (!ball) return asPictured;
+  const [, belowM, aheadM] = fightLight(p);
+  const highM = config.walk.eyeHeightM - belowM - handsBuild(p.world).lanternBodyM[1] / 2;
+  const reachM = n.lightReachM + ball.radiusM - config.walk.bodyWidthM;
+  const flatM = Math.sqrt(Math.max(0, reachM * reachM - (highM - (ball.centre[1] - n.fight[1])) ** 2));
+  const lit = flatM + aheadM - Math.hypot(ball.centre[0] - n.fight[0], ball.centre[2] - n.fight[2]);
+  return Math.max(n.fightGapM, Math.min(asPictured, lit));
+}
+
+/**
+ * Before the lantern's act he takes his stand, going backward, his eyes on the spider (the deputy's note n3049 of
+ * Dec 7, 2026).
+ *
+ * Where he has walked into the state going back and the table has no place yet to count his step from
+ * (`WalkerPart.stoodAt`: none until he stands), he goes on back up the hall, the lantern low, to where its span
+ * reads as in the picture of the spider (`fightFarM` before its place, on the line from its place to his in the
+ * layout). The spider comes no further than its place; where it rears and strikes as he goes, the strike falls
+ * short of him. True is given back for that stand.
+ *
+ * Where the table has such a place (he stood for a hit there), he goes back from it by less than the step the
+ * table reads: half a body's width (`walk.bodyWidthM`) short of `walk.stepLengthM`. False is given back.
+ */
+function standBack(p: Performer, back: readonly [number, number], done: () => boolean): boolean {
+  const n = spiderNumbers(p.world);
+  const walks = p.world.sources.config.walk;
+  const mark = p.state.walker.stoodAt;
+  const far = mark === undefined ? fightFarM(p) : null;
+  if (far !== null) {
+    // From where it stands: from its place while it still comes after him (it comes no further), and from where
+    // it has stopped to rear once it has (it rears where it is the fight's distance from him, and comes no more).
+    const slot = (): SpiderSlot | undefined => p.state.slots[SPIDER] as SpiderSlot | undefined;
+    const stand = (from: Vec3): [number, number] => [from[0] + back[0] * far, from[2] + back[1] * far];
+    const behind = (to: readonly [number, number]): boolean => (to[0] - p.feet[0]) * back[0] + (to[1] - p.feet[2]) * back[1] > 0;
+    let comes = slot()?.action === COMES;
+    let to = stand(comes ? n.fight : slot()?.body.p ?? n.fight);
+    if (behind(to)) p.walk([to], { stop: true, share: 1, look: false, back: true });
+    p.until(() => {
+      if (done()) return true;
+      if (comes && slot()?.action !== COMES) {
+        comes = false;
+        to = stand(slot()?.body.p ?? n.fight);
+        if (behind(to)) p.walk([to], { stop: true, share: 1, look: false, back: true });
+        else p.walk([]);
+      }
+      return !comes && !p.walking;
+    }, p.n.wayOnSeconds);
+    halt(p);
+    return true;
+  }
+  const from = mark ?? p.feet;
+  const leftM = walks.stepLengthM - walks.bodyWidthM / 2 - ((p.feet[0] - from[0]) * back[0] + (p.feet[2] - from[2]) * back[1]);
+  // He does not wait to stand there: the lantern's act (`lightHeld`) takes its tick from the rear, not from his feet.
+  if (leftM > 0) p.walk([[p.feet[0] + back[0] * leftM, p.feet[2] + back[1] * leftM]], { stop: true, share: 1, look: false, back: true });
+  return false;
+}
+
+/**
  * A step of the feet that the table reads as an act (types.ts, ActRow.step): he steps back from what he faces
  * without turning from it, the ground of one step and a little more, against the way the set-back of the
- * state faces (world/layout.json), as the walk measures it.
+ * state faces (world/layout.json), as the walk measures it. Before it, the lantern's act: he takes his stand
+ * (`standBack`) and holds the lantern up to the spider as it rears (`lightHeld`). Where that stand is the far
+ * one, he comes on at it again in the hit that follows (`hit`), as it rears and strikes short of him.
  */
 function stepBack(c: Ctx, row: ActRow, done: () => boolean): void {
   const p = c.p;
-  // The lantern goes up as he comes to a halt before it: it is up by the time the spider has reared.
-  lightAtIt(p, c.r);
-  settle(p, c.r);
-  if (done()) return;
   const setBack = allSetBacks(p.world.table).find((x) => x.obstacle.includes(row.from));
   const faces = p.world.sources.layout.areas.flatMap((a) => a.obstacles).find((o) => o.name === setBack?.id)?.faces;
   const yaw = faces && Math.hypot(faces[0], faces[2]) > 0 ? headingOf(faces[0], faces[2]) : p.state.walker.rig.yawDeg;
   const [fx, fz] = facing(yaw);
   const stepM = p.world.sources.config.walk.stepLengthM;
   const body = bodyShapes(p.state, p.world)[0];
-  if (body) p.gaze = afterHim(p, stepM) ?? body.centre;
+  if (body) p.gaze = afterHim(p) ?? body.centre;
+  const far = standBack(p, [-fx, -fz], done);
+  if (done()) return;
+  if (body) p.gaze = afterHim(p, far ? 0 : stepM) ?? body.centre;
   // First the lantern, held up to it as it rears; then the step back.
-  lightHeld(p, c.r, done);
+  lightHeld(p, c.r, done, !far);
   for (let i = 0; i < p.n.stepBackMostSteps && !done(); i += 1) {
-    const far = stepM * (p.n.stepBackStepTimes[0] + p.n.stepBackStepTimes[1] * p.stream('step').next());
-    p.walk([[p.feet[0] - fx * far, p.feet[2] - fz * far]], { share: 1, look: false, back: true });
+    const length = stepM * (p.n.stepBackStepTimes[0] + p.n.stepBackStepTimes[1] * p.stream('step').next());
+    p.walk([[p.feet[0] - fx * length, p.feet[2] - fz * length]], { share: 1, look: false, back: true });
     p.until(() => done() || !p.walking, 8);
   }
   halt(p);
