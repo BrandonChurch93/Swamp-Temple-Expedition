@@ -12,12 +12,12 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 38, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 39, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
 | Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 40,460 |
-| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 92,028 |
+| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 137,772 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
 | Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
@@ -550,5 +550,19 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The back wall's three files are the same bytes: plain stone, no head, no ray.
 - To take it back: remove `of.near` and `of.streak` from the frame; the code then draws as take 36 did.
 - 50 files. The full set 359,614 triangles and 15,519,372 bytes, the smaller set 67,436 triangles and 3,749,612 bytes. 3 files new or changed, 47 the same bytes as take 37 (MEASURED): the three files of the left wall, which hold the frame's bands. The bake again gave other bytes for the near head's file and the right wall's with no change of shape (2 tangents of 48,978 and 1 of 30,432 differ by 0.0001, no other number; MEASURED); those two stay as take 36 had them. The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1682 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 39 of `walk_builder` (Dec 6, 2026, 11:00 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `bd592dd0`; the same command as above, in that branch's tree.
+- On the lead's note n3047 of Dec 6, 2026, line 6, `Sharpen its lids and mouth; hair cracks, not broad bands`; by toned working looks in the modelling program from S09's eye, narrowed to the head, beside the same cut of S09, unmarked (rounds a to d; the numbers and the rounds stand in `take39Note` of the head in the bake's shapes).
+- The lids: `whole.face.eyes` (the open eyes of take 32) is taken out; in the page they drew as two wide dark slits. The eye is shut, a narrower lid (`lidWide01` 0.09) in a deeper hollow (`socket01` 0.3) under a heavier brow (`brow01` 0.13), the seam of the two lids cut deeper and thinner (`seam01` 0.14, `seamTall01` 0.014).
+- The mouth: its line deeper and thinner (`mouth01` 0.09, `mouthTall01` 0.011); the lips nearer under the nose and fuller, the lower as strong as the upper (`lipsAt`, `lips01` 0.14); a stronger chin (`chin01` 0.24) and cheekbone (`cheek01` 0.1); the nose's tip a rounder ball (`noseTip`).
+- The cracks: `cracks.wideM` 0.006 to 0.0035, on finer cells (`whole.around` 240 to 300, `whole.down` 220 to 260). The head's round: `whole.square` 2.6 to 2.3, `whole.squareAround` 2.3 to 2.05.
+- What the last working look shows beside S09, in plain words: the lids are shut with one sharp line, the mouth has one sharp line between two lips, the cracks are hair lines, the crown is a round dome. Still wrong there: the face is a smooth mask with a broad flat cheek, where S09's is worn, pitted stone with a strong cheekbone and a fold from the nose to the mouth's corner; the nose is more pointed than S09's; the pits lie on the jaw alone like a beard.
+- Two bakes gave the head's file the same mesh but for 2 of 72,429 tangents, within 0.0001 (MEASURED); the walls' files differ from take 38's the same way and keep take 38's bytes.
+- Passed over, not mine: the far head's size (its box is the layout's; ask 10). The back wall's three files are the same bytes: plain stone, no head, no ray.
+- To take it back: put `whole.face.eyes` back and set the numbers above to take 38's (they stand in `take39Note`); the code is unchanged.
+- 50 files. The full set 405,358 triangles and 18,027,532 bytes, the smaller set 67,456 triangles and 3,749,376 bytes. 1 file new or changed, 49 the same bytes as take 38 (MEASURED; three wall files of this bake differ from the handed-in ones by one to three tangents within 0.0001 alone and keep their handed-in bytes). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1801 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 
