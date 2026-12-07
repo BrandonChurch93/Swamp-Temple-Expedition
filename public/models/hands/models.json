@@ -47,8 +47,8 @@
     "tool-copper",
     "lantern-flame"
    ],
-   "triangles": 49656,
-   "bytes": 2527892
+   "triangles": 48856,
+   "bytes": 2491900
   },
   {
    "thing": "beltHook",
@@ -141,7 +141,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 67276
+    "colour": 67271
    },
    "wornBy": [
     "machete",
@@ -178,7 +178,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 750594
+    "colour": 751460
    },
    "wornBy": [
     "lantern"
@@ -189,7 +189,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 8023
+    "colour": 8195
    },
    "wornBy": [
     "lantern"
@@ -226,6 +226,30 @@
   }
  },
  "mapsByFile": {
+  "hand-right.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1161332,
+     "height": 660706
+    },
+    "of": "hand"
+   }
+  },
+  "hand-left.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1161332,
+     "height": 660706
+    },
+    "of": "hand"
+   }
+  },
   "belt-hook.glb": {
    "sheath-leather": {
     "of": "beltHook"
@@ -266,30 +290,6 @@
      "height": 418968
     },
     "of": "idol"
-   }
-  },
-  "hand-right.rough.glb": {
-   "walker-skin": {
-    "colour": "walker-skin.colour.rough.png",
-    "height": "walker-skin.height.rough.png",
-    "sizePx": 1024,
-    "bytes": {
-     "colour": 1161332,
-     "height": 660706
-    },
-    "of": "hand"
-   }
-  },
-  "hand-left.rough.glb": {
-   "walker-skin": {
-    "colour": "walker-skin.colour.rough.png",
-    "height": "walker-skin.height.rough.png",
-    "sizePx": 1024,
-    "bytes": {
-     "colour": 1161332,
-     "height": 660706
-    },
-    "of": "hand"
    }
   }
  }
