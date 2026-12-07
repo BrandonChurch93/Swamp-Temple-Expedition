@@ -2652,6 +2652,7 @@ none
 - Dec 7, 2026, 8:24 AM MT: the lead: 8:16 AM `walk_builder`'s commit to its bake branch was blocked by the action safety classifier (it staged the hall's script, not its own); nothing pushed. The lead ruled; the deputy lifts nothing.
 - Dec 7, 2026, 8:26 AM MT: batch 84's second laying `bfe5173e` merged: tsc 0 and build 0 here; five lines green (STATED by tools); eight heads, perform's out; `config/look.json` and `config/showcase.json` change by the look's and the creatures' heads.
 - Dec 7, 2026, 8:53 AM MT: the deputy drew eight views on batch 84 and before it, opened them, unmarked; n3061 to creatures: the fish of `S10`. Hero's and near's scratch trials read; 017 redrafted, still a draft. Clock ticked 8:52 AM. Package: `out/work/share/s0920/`.
+- Dec 7, 2026, 8:55 AM MT: compaction, the four-hundred-and-forty-sixth; picture check pass, 26 of 26 (8:55 AM). Read 8:55 AM by the deputy, late: the s0920 edit, commit `be0cdc4d` and two mails to the lead went first. No blocked-turn notice.
 
 ## From planning (Dec 1, 2026)
 
