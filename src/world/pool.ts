@@ -193,7 +193,7 @@ uniform vec4 uSee;
 uniform float uAdds;
 uniform vec4 uUnder;
 uniform vec4 uLid;
-uniform float uTop;
+uniform vec2 uTop;
 uniform vec3 uMurk;
 uniform vec4 uConeAt[${cones}];
 uniform vec4 uConeTo[${cones}];
@@ -252,7 +252,8 @@ void main() {
   vec2 q = vWorld.xz * uLid.y + uLid.w * vec2(sin(uRipple.y * vWorld.z + turn), sin(uRipple.y * vWorld.x - turn));
   float beat = uRipple.w * uLid.z;
   float fineLid = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uLid.y;
-  vec2 top = (uTop * (1.0 - smoothstep(uFade.x, uFade.y, fineLid))) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));
+  vec2 wave = (1.0 - smoothstep(uFade.x, uFade.y, fineLid)) * vec2(cos(q.x + sin(q.y + beat)), cos(q.y + sin(q.x - beat)));
+  vec2 top = uTop.x * wave;
   vec3 n = normalize(vec3(-g.x - top.x, 1.0, -g.y - top.y));
   if (uAdds > 1.5) {
     // Seen from under the surface, as the swamp's water shows it (outside.ts, waterFrag): a bright window straight
@@ -291,15 +292,18 @@ void main() {
   // (roomSiltSun01). A shaft's share is the one the air and the walls have of it (beamShare of ./air.ts: the cut by
   // its opening's own edges with their soft rim, and the gaps of what hangs across it), so the lit pool has the
   // light's own outline and streaks; a lamp handed in with no shaft keeps its plain round cone.
+  // The ripples bend the light that goes down through them, so the pool's rim wavers with them: a shaft's share is
+  // read at the place shifted by the ripples (roomRippleShiftM at their steepest), not along a ruled edge.
+  vec3 lit = vWorld + vec3(wave.x, 0.0, wave.y) * uTop.y;
   vec3 light = uSoft * uDeepSoft;
   for (int i = 0; i < ${cones}; i++) {
     vec3 d = normalize(vWorld - uConeAt[i].xyz);
     float plain = smoothstep(uConeAt[i].w, uConeTo[i].w, dot(d, uConeTo[i].xyz));
-    float cut = beamShare(vWorld, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i], uBeamSoftM, uBeamSplit[i], uBeamGap[i]) * secondShare(vWorld, uBeamFrom[i], uBeamAlong[i], uBeamHalf[i], uBeamSplit[i], uBeamGap[i], uBeamSecond[i]);
+    float cut = beamShare(lit, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i], uBeamSoftM, uBeamSplit[i], uBeamGap[i]) * secondShare(lit, uBeamFrom[i], uBeamAlong[i], uBeamHalf[i], uBeamSplit[i], uBeamGap[i], uBeamSecond[i]);
     light += uConeLight[i] * (uDeepSun * mix(plain, cut, uBeamOn[i]) * max(-d.y, 0.0));
     // Round the lit pool the silt carries the shaft's light on (roomSiltSpread01 of it at the pool's rim, dying away
     // over roomSiltSpreadM): a glow in the water round where the beam lands, and between its streaks.
-    float off = beamOff(vWorld, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i]);
+    float off = beamOff(lit, uBeamFrom[i], uBeamAlong[i], uBeamFaceAt[i], uBeamFaceOut[i], uBeamSideA[i], uBeamSideB[i], uBeamHalf[i], uBeamCone[i]);
     light += uConeLight[i] * (uDeepSun * uBeamOn[i] * uSpread.x * (1.0 - cut) * exp(-off * uSpread.y) * max(-d.y, 0.0));
   }
   // What the water gives back of it: water that stands under a roof holds silt, and the silt's own colour
@@ -442,7 +446,7 @@ export class RoomWater {
       // The top's own small ripples for an eye under it: their slope, one turn over their length and over their beat, and how far the long swells push them about.
       uLid: { value: new THREE.Vector4(w.underRippleSlope, 2 * Math.PI / w.underRippleEveryM, 2 * Math.PI * w.underRippleTurnsPerS, 2 * Math.PI * w.underRippleWanderTurns) },
       // The slope of those small ripples for an eye over the water.
-      uTop: { value: w.roomRippleSlope },
+      uTop: { value: new THREE.Vector2(w.roomRippleSlope, w.roomRippleShiftM) },
     };
     const sheet = (adds: boolean): THREE.ShaderMaterial => new THREE.ShaderMaterial({
       vertexShader: POOL_VERT, fragmentShader: poolFrag(this.cones, this.wakes), fog: false, side: THREE.DoubleSide, transparent: true, depthWrite: adds,
