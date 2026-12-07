@@ -14,7 +14,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Quality check: not reached
 - Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active. The first stays paused: only Brandon can resume it.
 - Extensions: 0
-- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2` (the planner, Dec 1, 2026); read again in Phase 0 at commit `7921650`: five files byte for byte the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E).
+- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2`; read again in Phase 0 at commit `7921650`: five files the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E); `HOUSE-RULES.md` copied again from commit `3b39dff`.
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 3:57 PM MT, from commit `947dc1b9`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout asks: addendum 017 is a draft, not in force; the causeway's water is parked and asked of Brandon (the lead, 1:31 PM); walk's owed.
 - Open step: asked of Brandon, unanswered: may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 88 on `main`; 89 is laid next.
+- Open step: batches: 89 on `main`; 90 is laid next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1011,16 +1011,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `9c6c0033` on `main` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `bdb3ebe3` on `main` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 89, then note n3066 | batch 88 `fb5cbadd` on `main` |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `9c6c0033` on `main`; `889fe754` for the next batch |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `eee074e8` on `main` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 90, then note n3066 | batch 89 `f355d153` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `5f5e8693` on `main`; `cc78ba36` for the next batch |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053 to n3063: the escape, then the murals | `078812a1` on `main` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `cc78ba36` on `main` |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053 to n3063: the escape, then the murals | `22597310` on `main` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `a0ac72ed` on `main` |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider's bend, hang and held feet; the fish of `S10` | `58414f92` on `main` |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `ab610890` on `main` |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Note n3075: the flooded roof, on `agent/look-roof` | `34d6f611` on `main`; `f912cc5c` alone for the next batch |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `ab610890` on `main`; `5aa51102` for the next batch |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Note n3075: the flooded roof, on `agent/look-roof` | `f912cc5c` on `main`; `agent/look-roof` waits for its four |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Take 39; the water is parked | `f69aef3c` on `main` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -2694,6 +2694,7 @@ none
 - Dec 7, 2026, 2:14 PM MT: the deputy drew `heart.test` and `flooded.test` on batch 88, opened each beside its picture, unmarked: the heart's stripes are gone; near's head measured for batch 89. Clock ticked 2:14 PM. Package: `out/work/share/s1620/`.
 - Dec 7, 2026, 2:19 PM MT: compaction, the four-hundred-and-fifty-second; picture check pass, 26 of 26 (2:19 PM). late, the sixth: a notes trim, package s1620's commit and mail, a build and a causeway still went first.
 - Dec 7, 2026, 2:54 PM MT: the deputy drew `causeway.test`, `sideroom.test`, `escape.test`, `hands.test`, `roots.test`, `crossing.test` on batch 88, opened each, unmarked: the escape is the weakest frame. Clock ticked 2:54 PM. Package: `out/work/share/s1720/`.
+- Dec 7, 2026, 3:25 PM MT: batch 89 `f355d153` merged: tsc 0, build 0 here; five lines green (STATED by tools); the look's `f912cc5c` alone, near's take 19, far's murals, walk's side room; `kit/shared/HOUSE-RULES.md` from `studio-workflow` `3b39dff`: six lines added, the branding rule.
 
 ## From planning (Dec 1, 2026)
 
