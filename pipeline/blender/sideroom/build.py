@@ -342,7 +342,9 @@ def things():
         if JD:   # `body.drape` (take 43, S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones, with folds`): the jacket's body is let fall as cloth (`drape`, above): held at his back (from `heldFromDeg` round from the breast's middle) and at the shoulders and the collar (from `heldFrom01` of the line from pelvis to chest), its fronts free, onto a smooth skin under its own round (`skinInM`; without the key onto the bones built so far), his thighs (`thighM`), his upper arms (`armM`), the seat and the wall. Every piece sewn on it, and the dark inside's rim, go with the cloth under them
             on = G['Shape']()
             if JD.get('skinInM'):   # `skinInM`: the cloth falls on no single rib (a front slid between two ribs and was torn there, rounds a to c): it falls on a smooth skin that lies this far under the jacket's own round, over the open breast too, as a stiff cloth lies over a cage's ribs and not between them
-                on.add([shell(t_of(i), ang(t_of(i), k), -JD['skinInM']) for i in range(cuts + 1) for k in range(m_)], [[i * m_ + k, i * m_ + (k + 1) % m_, (i + 1) * m_ + (k + 1) % m_, (i + 1) * m_ + k] for i in range(cuts) for k in range(m_)], [(0.0, 0.0)] * ((cuts + 1) * m_))
+                SF = JD.get('skinFrontDeg')   # `skinFrontDeg` (take 44, S11: its fronts lie over the cage's outer ribs): from the breast's middle to the first angle the skin lies on the jacket's own round, and from there it sinks to `skinInM` at the second, so that a front that covers ribs lies over them and no rib stands through it
+                skin_in = lambda a: JD['skinInM'] * (1.0 if not SF else max(0.0, min(1.0, (abs(math.degrees(wrap(a))) - SF[0]) / (SF[1] - SF[0]))))
+                on.add([shell(t_of(i), ang(t_of(i), k), -skin_in(ang(t_of(i), k))) for i in range(cuts + 1) for k in range(m_)], [[i * m_ + k, i * m_ + (k + 1) % m_, (i + 1) * m_ + (k + 1) % m_, (i + 1) * m_ + k] for i in range(cuts) for k in range(m_)], [(0.0, 0.0)] * ((cuts + 1) * m_))
             else: on.add(list(bone.v), [list(f_) for f_ in bone.f], list(bone.uv))
             for sd_ in 'LR': tube(on, [J['hip' + sd_], J['knee' + sd_]], JD['thighM'], 10)
             if JD.get('armM'):   # his upper arms too, which are built after the jacket: no front falls into the place of a sleeve
@@ -379,7 +381,7 @@ def things():
             facts['body']['drape'] = {'points': nV, 'held': len(pin), 'farthestM': round(far_, 4)}
         FR = BD.get('front')
         if FR:   # take 15 (S11): the open jacket's turned-back fronts, its collar and its breast pockets, each a raised piece on the body's own round
-            def piece(t0, t1, a0, a1, proud, rows, cols, proud_in=None, proud_of=None):   # `proud_in`: how far it stands at `a0`, where a front is rolled back; `proud_of`: how far it stands at a share of its length and of its width
+            def piece(t0, t1, a0, a1, proud, rows, cols, proud_in=None, proud_of=None, tone=1.0):   # `proud_in`: how far it stands at `a0`, where a front is rolled back; `proud_of`: how far it stands at a share of its length and of its width
                 A0 = a0 if callable(a0) else (lambda u, a0=a0: a0); A1 = a1 if callable(a1) else (lambda u, a1=a1: a1)
                 if FR.get('fine') and not rough: rows = max(rows, int(round(abs(t1 - t0) / (t1_ - t0_) * cuts))); cols = max(cols, int(round(abs(A1(0.5) - A0(0.5)) / (2 * math.pi) * m_ * 1.5)))   # `fine` (take 37, S11): a piece is cut as finely as the body under it, so that it follows the body's folds as sewn cloth does; with fewer cuts than the folds have waves its edge ran in a zigzag (a working look in the modelling program)   # take 37: a piece's two sides may each be a rule of the share along it (a front that runs along the opening's slanted edge)
                 P = [[shell(t0 + (t1 - t0) * i / rows, A0(i / rows) + (A1(i / rows) - A0(i / rows)) * j / cols, (proud_of(i / rows, j / cols) if proud_of else proud if proud_in is None else proud_in + (proud - proud_in) * j / cols)) for j in range(cols + 1)] for i in range(rows + 1)]
@@ -394,14 +396,16 @@ def things():
                     a, b, c = V[q[0]], V[q[1]], V[q[2]]; nr = cross(tuple(b[k] - a[k] for k in range(3)), tuple(c[k] - a[k] for k in range(3))); ce = tuple(sum(V[k_][k] for k_ in q) / len(q) for k in range(3))
                     G.append(q if sum(nr[k] * (ce[k] - mid[k]) for k in range(3)) >= 0 else q[::-1])
                 SM = 0.0 if rough else FR.get('seam01', 0.0); edge_ = (OPEN[0], OPEN[1], OPEN[2] * (1.0 - SM))   # `seam01` (take 38, S11): a sewn piece is read by its edge: the points along its rim, and its sides down to the body, stand that much deeper by the look's blue mask, a dark line round a pocket, a flap and a front as a seam's shadow draws it
-                cloth.add(V, G, [(0.5 + q[0] - mid[0], q[1]) for q in V], [edge_ if SM and (k_ >= nb or k_ // nc in (0, rows) or k_ % nc in (0, cols)) else OPEN for k_ in range(len(V))])
+                rim_ = lambda k_: k_ >= nb or k_ // nc in (0, rows) or k_ % nc in (0, cols); SE = None if rough else FR.get('seamTone01')   # `seamTone01` (take 44, S11; the lead's note n3047, line 1: `a collar, pockets`): the look's blue mask alone darkens a seam by less than half, and in the page's still of take 43 no pocket, flap or collar was read: a piece's rim and its sides are darker by the maker's tone too, by this share; `tone01` of a piece: the whole piece's own tone, as a flap or a collar is turned and catches less light
+                tn_ = (lambda q: cloth.tone_at(q) if cloth.tone_at else 1.0); T_ = [tn_(V[k_]) * tone * (1.0 - (SE if rim_(k_) else 0.0)) for k_ in range(len(V))] if (SE or tone != 1.0) else None
+                cloth.add(V, G, [(0.5 + q[0] - mid[0], q[1]) for q in V], [edge_ if SM and rim_(k_) else OPEN for k_ in range(len(V))], T_)
             rad = math.radians; lp = FR['lapel']; pieces = 0
             for sg in (1, -1):
                 if ST8 and lp.get('alongEdge'):   # take 37 (S11): the turned-back front runs along the opening's own edge, broad at the collar and to a point at its foot
                     le = lambda u, sg=sg: sg * edge(lp['from01'] + (lp['to01'] - lp['from01']) * u)
                     piece(lp['from01'], lp['to01'], le, lambda u, sg=sg: le(u) + sg * rad(lp['toDeg'] - lp['fromDeg']) * (lp['foot01'] + (1.0 - lp['foot01']) * u ** lp['taper']), lp['proudM'], 3 if rough else 12, 1 if rough else 3, proud_in=lp['rollM']); pieces += 1
                 else: piece(lp['from01'], lp['to01'], sg * rad(lp['fromDeg']), sg * rad(lp['toDeg']), lp['proudM'], 3 if rough else 8, 1 if rough else 3, proud_in=lp['rollM']); pieces += 1
-                for pk in FR['pockets']: piece(pk['from01'], pk['to01'], sg * rad(pk['fromDeg']), sg * rad(pk['toDeg']), pk['proudM'], 1 if rough else 2, 1 if rough else 3); pieces += 1
+                for pk in FR['pockets']: piece(pk['from01'], pk['to01'], sg * rad(pk['fromDeg']), sg * rad(pk['toDeg']), pk['proudM'], 1 if rough else 2, 1 if rough else 3, tone=1.0 if rough else pk.get('tone01', 1.0)); pieces += 1
                 SKT = FR.get('skirt')
                 if SKT:   # take 22 (S11): below the waist the jacket's fronts hang loose and stand off the hips, their hem in waves
                     piece(SKT['from01'], SKT['to01'], sg * rad(SKT['fromDeg']), sg * rad(SKT['toDeg']), 0.0, 2 if rough else 6, 2 if rough else 8, proud_of=lambda u, v, sg=sg: SKT['topM'] + (1.0 - u) ** SKT['fall'] * (SKT['flareM'] + SKT['waveM'] * math.sin(2 * math.pi * SKT['waves'] * v + 1.3 * sg))); pieces += 1
@@ -411,9 +415,20 @@ def things():
                 for sg in (1, -1):
                     le = lambda u, sg=sg: sg * edge(min(CG['to01'], CF['from01'] + (CF['to01'] - CF['from01']) * u))
                     def far(u, sg=sg, le=le): w_ = max(0.0, min(1.0, (u - CF['band01']) / CF['edge01'])); return (1.0 - w_) * (le(u) + sg * rad(CF['pointDeg'] * min(1.0, u / CF['band01']))) + w_ * sg * rad(co['halfDeg'])
-                    piece(CF['from01'], CF['to01'], le, far, 0.0, 3 if rough else 14, 3 if rough else 18, proud_of=lambda u, v: CF['proudM'] * (1.0 - CF['in01'] * u)); pieces += 1
+                    piece(CF['from01'], CF['to01'], le, far, 0.0, 3 if rough else 14, 3 if rough else 18, proud_of=lambda u, v: CF['proudM'] * (1.0 - CF['in01'] * u), tone=1.0 if rough else CF.get('tone01', 1.0)); pieces += 1
             else: tube(cloth, [shell(co['at01'] - co['dip01'] * abs(2 * k / kk - 1), math.pi - rad(co['halfDeg']) * (2 * k / kk - 1), co['M'] * 0.6) for k in range(kk + 1)], co['M'], 4 if rough else 8)
-            facts['jacketFront'] = {'pieces': pieces}
+            BT = None if rough else FR.get('buttons')   # `buttons` (take 44, S11): S11's jacket is read as a jacket by its dark buttons too: one on each pocket's flap and a row down one front's edge; each a low dark disc on the cloth, laid on the body's own round so that it goes with the cloth under it
+            if BT:
+                spots = [(t_, rad(BT['edgeDeg']) + edge(t_)) for t_ in BT.get('front01', ())] + [(t_, sg * rad(d_)) for sg in (1, -1) for t_, d_ in BT.get('flaps', ())]
+                for t_, a_ in spots:
+                    c_ = shell(t_, a_, 0.0); e1 = way(c_, shell(t_ + 0.01, a_, 0.0)); e2 = way(c_, shell(t_, a_ + 0.02, 0.0)); nr = unit(cross(e1, e2)); out_ = shell(t_, a_, 0.01)
+                    if sum(nr[q] * (out_[q] - c_[q]) for q in range(3)) < 0: nr = tuple(-x for x in nr)
+                    e2 = cross(nr, e1); kb = BT['sides']; ring = lambda r_, h_: [tuple(c_[q] + nr[q] * h_ + (e1[q] * math.cos(2 * math.pi * k_ / kb) + e2[q] * math.sin(2 * math.pi * k_ / kb)) * r_ for q in range(3)) for k_ in range(kb)]
+                    V = ring(BT['rM'], -0.002) + ring(BT['rM'], BT['proudM']) + ring(BT['rM'] * 0.6, BT['proudM'] * 1.15) + [tuple(c_[q] + nr[q] * BT['proudM'] * 0.8 for q in range(3))]
+                    F = [[k_, (k_ + 1) % kb, kb + (k_ + 1) % kb, kb + k_] for k_ in range(kb)] + [[kb + k_, kb + (k_ + 1) % kb, 2 * kb + (k_ + 1) % kb, 2 * kb + k_] for k_ in range(kb)] + [[2 * kb + k_, 2 * kb + (k_ + 1) % kb, 3 * kb] for k_ in range(kb)]
+                    cloth.add(V, F, [(0.5 + q[0] - c_[0], q[1]) for q in V], [OPEN] * len(V), [BT['tone']] * len(V))
+                facts['jacketFront'] = {'pieces': pieces, 'buttons': len(spots)}
+            else: facts['jacketFront'] = {'pieces': pieces}
     tube(bone, [J['chest'], J['skull']], K['neckM'], n); SK = K.get('skull')
     NK = K.get('neck')
     if NK:   # take 20 (S11): the neck is no rod: the bones of the neck stand one on another between the collar and the skull, each a round knob

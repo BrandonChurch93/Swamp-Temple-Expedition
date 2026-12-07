@@ -93,7 +93,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * ST['brokenM']
     lean = [rng.uniform(-1, 1) * lean_m for _ in range(3)]   # a face that is not true: it leans in over its length
     TN = ST.get('tone'); T = [] if TN else None   # take 24 of the flooded room, take 28 of the side room: each stone has a tone of its own, from its place alone (no draw of the stone's own numbers is used for it), and is mottled over its faces
-    if TN: own = lerp(TN['block'][0], TN['block'][1], int(hashlib.sha256(f'{c[0]:.3f} {c[1]:.3f} {c[2]:.3f}'.encode()).hexdigest()[:8], 16) / 0xffffffff)
+    if TN: TB = of.get('toneBlock', TN['block']); own = lerp(TB[0], TB[1], int(hashlib.sha256(f'{c[0]:.3f} {c[1]:.3f} {c[2]:.3f}'.encode()).hexdigest()[:8], 16) / 0xffffffff)   # `toneBlock` in a row's `of` (take 44 of the side room, S11): a kind of stone may have its own range of the stones' tones; without it the set's
     seen_faces = {(int(a_), int(g_)) for a_, g_ in seen}; NR = of.get('near'); PIT = {}   # a stone that the judged view's eye stands close to (the side room, take 27: S11's eye is half a metre from the passage's walls): finer cells, and a hewn, pitted skin, always inward
     close = bool(NR) and any(math.sqrt(sum(max(lo[i] - cam['p'][i], 0.0, cam['p'][i] - hi[i]) ** 2 for i in range(3))) <= NR['withinM'] for cam in AREA.get('cameras', ()))
     def place(q):
