@@ -4,6 +4,11 @@ Written Dec 7, 2026, 12:57 PM MT (clock read 12:57:21), whole, ahead of the limi
 
 The saved notes were read again after the cut of my memory at about 12:54 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. One line was mailed at 10:46 AM MT, as n3071 asks.
 
+## Added 2:21 PM MT, Dec 7 (clock read 14:21:51)
+
+- Take 139's first run (five more tresses at each, each 0.25 of its width) was drawn at 2:19 PM MT and seen unmarked beside `S05` and beside take 138's frame: the strands read as thin threads, no longer as blades, but faint, with less weight than `S05`'s hanks. Not plainly nearer as drawn: NOT kept as it is.
+- A second run of the same take lies in my worktree as a trial, not committed: nine more tresses at each (the width and the spread as in the first run), so that the thin threads keep the tuft's weight. MEASURED by the step: 6,820 tresses, 54,560 triangles, 4,475,540 bytes (laid on the head: 3,410; 27,280; 2,074,900). `npm run parts` 0, tsc 0, the small run 32 files, 199 tests passed, `npm run build` 0. Its frame is drawn right after this push. It is kept only if plainly nearer; its cost in triangles is twice the laid file's, said here so that it can be weighed.
+
 ## Added 2:11 PM MT, Dec 7 (clock read 14:11:18)
 
 - Take 138 is KEPT. The frame of `gate.test`, drawn again after a build (2:04 PM MT), seen unmarked beside `S05` and beside take 136's frame: the gate's moss draws grey-brown and darker than the fog behind it, where it drew pale cream-yellow and lighter than it. Nearer. MEASURED by code on the same pixels of the two frames (those that drew yellowish in take 136's frame: the moss and some roots; a mask of mine, nothing drawn): mean sRGB 0.358, 0.314, 0.243 before, 0.335, 0.294, 0.231 after; the rest of the cut 0.373, 0.357, 0.354 and 0.371, 0.356, 0.353. A small step by the numbers.
