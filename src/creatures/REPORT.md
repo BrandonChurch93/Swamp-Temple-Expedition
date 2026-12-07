@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:12 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:21 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:21 AM MT, Dec 7: the spider's bend, first scratch trial built; its still is drawn next (the four have not run on this commit)
+
+- Scratch alone, nothing of it committed or pushed. In the drawing (`src/creatures/spider/skin.ts`, with a data file of its own beside it for the numbers, each with its note): a leg that the rig holds up while the body is reared has its knee carried to a side of its pair's own and its foot's part turned at the ankle, by the share the body is pitched up and the foot is lifted; the tip stays the rig's; at the stand nothing changes. In the rig, by scratch numbers of `creatures.spider.build.rearFeetM` and my kept patch of the hang: the first pair's feet held wider and lower, the second pair's held in before the face, the hind body hung.
+- MEASURED by the probe at tick 520 of the hall's test fight (metres from the body's middle on the floor: to the side, up, ahead). First pair, left: hip 0.22 / 1.17 / 0.16, knee 0.81 / 2.26 / 0.19, ankle 1.94 / 2.85 / 0.23, tip 1.90 / 2.94 / 0.49: the thigh rises at about 62 degrees, the shin at about 28. Before: knee 1.20 / 1.93, tip 1.62 / 3.36: thigh at about 38 degrees, shin plumb. Second pair, left: hip 0.33 / 1.03, knee 1.22 / 1.91, tip 0.51 / 0.99 / 1.02 ahead: an arch beside the head, where before the knee lay 0.67 m behind the body's middle and the leg was seen end on.
+- MEASURED: `tests/creatures/spider.test.ts` 32 of 32 passed on the scratch (no bound touched). `tests/creatures/spider-skin.test.ts` 1 red of its tests: it holds "the knee on the rig's side" at every tick, which a carried, bent leg now leaves by design; that line of my own test changes with the lay (the knee on its row's side while bent), and I name it here before it does.
+- The standing legs are not mended by this: STATED in entry 299 why (the span).
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 11:12 AM MT, Dec 7: slip 231 said; the spider's legs at the rear's hold, measured in scratch (the four have not run on this commit)
 
 - SLIP 231, said plainly: after a cut of my memory (about 11:05 AM MT) I went on before the reread of my brief. Before it I wrote and pushed report entry 298 (text alone), read one shared file of my folder, wrote a probe in a scratch tree and ran it six times, laid my kept patch of the hind body's hang into that scratch tree (not committed, not pushed), and wrote two lines of my notes. No picture was opened, no mail sent, no four, no still, no bake, and nothing that moves the take was pushed. The reread was then done whole.
