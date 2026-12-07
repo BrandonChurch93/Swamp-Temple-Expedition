@@ -67,8 +67,8 @@
    "materials": [
     "log-run-wall-stone"
    ],
-   "triangles": 35226,
-   "bytes": 1470196
+   "triangles": 31843,
+   "bytes": 1287052
   },
   {
    "part": "logrun.low-bracket-fungi-on-left-wall",
@@ -94,8 +94,8 @@
    "materials": [
     "log-run-wall-stone"
    ],
-   "triangles": 35609,
-   "bytes": 1499268
+   "triangles": 31903,
+   "bytes": 1293740
   },
   {
    "part": "logrun.roof-slabs-far",
