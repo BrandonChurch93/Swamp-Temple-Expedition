@@ -789,11 +789,12 @@ part('window', 'the page in a window', () => {
    * The strand of the tests' scene in a visitor's page at rest, in a window of a size: how many frames the page
    * keeps whole there, at how many places a frame drawn alone meets the strand, how far a frame alone and the
    * page's worst frame of a round stand from the frame of the film tier there, and at how many of the places the
-   * page's bytes change within a round.
+   * page's bytes change within a round. `init`, where given, runs in the page before its own code; the page then
+   * also tells how many times the graphics side refused the kept frames and how many buffers `init` left empty.
    */
-  const strandAtRest = async (size) => {
+  const strandAtRest = async (size, init) => {
     const over = CONFIG.tiers.film.samples;
-    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, init, size, 'light');
     await holdFrames(page);
     const frame = async () => expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
     // Twice round the samples of a film frame the gathering stands; then once round, the picture of each frame.
@@ -805,7 +806,10 @@ part('window', 'the page in a window', () => {
     }
     expect(await page.evaluate(() => window.showcase.info().shown.gathered)).toBeGreaterThan(2 * over);
     const whole = await page.evaluate(() => window.showcase.info().shown.whole);
-    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    const refused = await page.evaluate(() => window.showcase.info().shown.refused);
+    const empty = await page.evaluate(() => window.__empty ?? 0);
+    // What the page says aloud where the graphics side refuses the kept frames is its one line on that.
+    expect(said.filter((line) => !line.includes('silent-world') && !line.includes('frames kept whole'))).toEqual([]);
     await done(page);
     // The same scene drawn alone, a frame of one sample and a frame of the film tier's samples: the strand and the
     // ground behind it stand still, so any frame of a capture shows them as the page's frames do.
@@ -843,7 +847,7 @@ part('window', 'the page in a window', () => {
       lone += Math.abs(light(alone, p) - light(film, p));
       worst += Math.max(...run.map((shown) => Math.abs(light(shown, p) - light(film, p))));
     }
-    return { over, whole, places, height, lone, worst, stirred };
+    return { over, whole, places, height, lone, worst, stirred, refused, empty };
   };
 
   test('a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests\' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does', async () => {
@@ -877,6 +881,35 @@ part('window', 'the page in a window', () => {
     expect(found.worst).toBeLessThan(found.lone);
     // Twice round the half: the same bytes at the strand in every frame.
     expect(found.stirred, 'places of the strand whose bytes change within a round of frames at rest').toBe(0);
+  });
+
+  test('where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark', async () => {
+    // As on a graphics side out of memory: a texture of layers (the kept frames are the page's only one in the
+    // tests' scene) gets no storage, so nothing can be drawn into it and every read of it gives nothing.
+    const noStorage = () => {
+      const P = WebGL2RenderingContext.prototype;
+      for (const name of ['texStorage3D', 'texImage3D']) {
+        const real = P[name];
+        P[name] = function (target, ...rest) {
+          if (target === this.TEXTURE_2D_ARRAY) {
+            window.__empty = (window.__empty ?? 0) + 1;
+            return undefined;
+          }
+          return real.call(this, target, ...rest);
+        };
+      }
+    };
+    const size = { width: 2 * SIZE.width, height: 2 * SIZE.height };
+    const found = await strandAtRest(size, noStorage);
+    expect(found.empty, 'buffers of layers left without storage').toBeGreaterThan(0);
+    // The page asked once for this size, was refused, and keeps none: through three rounds of frames at rest it
+    // asked no second time (how many calls one buffer of layers takes is the drawing library's own; two here).
+    expect(found.refused, 'times the graphics side refused the kept frames').toBe(1);
+    expect(found.whole, 'frames at rest kept whole').toBe(0);
+    expect(found.places, 'places where a frame alone meets the strand').toBeGreaterThan(0);
+    console.log(`The kept frames refused: ${found.places} places; a frame alone stands ${(found.lone / found.places).toFixed(2)} from the film frame there, the picture at its worst frame of a round ${(found.worst / found.places).toFixed(2)}.`);
+    // What it gathers stands nearer the film frame at the strand than a frame alone does: no place went dark.
+    expect(found.worst).toBeLessThan(found.lone);
   });
 
   test('the light scene of these tests is in their own build only: the site as it ships does not hold it', () => {

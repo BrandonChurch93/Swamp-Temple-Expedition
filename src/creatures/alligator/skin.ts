@@ -13,9 +13,14 @@
 // An animal that floats higher than its gliding height (`deepM` under 0: the two of the escape at their rests,
 // creatures.alligator.build.escapeRestUpM) carries its back and its tail flat behind its neck, by the share of
 // that number it floats higher: so the ridge of its back and the crest of its tail come over the water with the top
-// of its head, where the rest pose afloat lets the tail hang. The one of the landing is drawn so while it swims in to
-// its rest and lies there, by a number of its own that no state holds (creatures.alligator.build.restUpM; ./rig.ts,
-// `drawnDeepM`), and loses it as it glides off: from there on it is drawn exactly as its state has it.
+// of its head, where the rest pose afloat lets the tail hang. The one of the way in is drawn so wherever it is afloat
+// at its gliding height (at its rest, as it glides off and as it passes the broken end), by a number of its own that
+// no state holds (creatures.alligator.build.restUpM; ./rig.ts, `drawnDeepM`), and loses it as it slides under: in
+// the crossing and under it is drawn exactly as its state has it. As it leaves its rest it lets its back and its
+// tail hang again, over its own length of gliding (./rig.ts, `hangs01`); from there on they hang as the rest pose
+// afloat has them, so that the top of its head and the ridge of its back stand over the water and its tail lies under it (kit/07-QUALITY-BAR.md, Judged
+// views: at the tick of the stills of the broken end the alligator "has passed the deck's end"; what of it lies
+// dry there shows right of the deck from both cameras, tests/creatures/alligator-judged.test.ts).
 //
 // The legs lie back along the flanks while the body glides, as a swimming alligator holds them: each bone of a leg
 // is turned the shortest way from its rest to lie along the bone it hangs on, the upper part along the spine toward
@@ -24,7 +29,7 @@
 // animal passes him in the crossing (kit/02-SUBJECT.md: "it is seen, and it never touches the walker").
 import type { Quat, Vec3 } from '../../walk/contract.ts';
 import { add, bodyTurn, cross, len, quatAlong, quatTimes, sub, turned } from '../math.ts';
-import { drawnDeepM, onLine, type AlligatorNumbers, type Animal, type BuiltPose } from './rig.ts';
+import { drawnDeepM, hangs01, onLine, type AlligatorNumbers, type Animal, type BuiltPose } from './rig.ts';
 
 const fail = (what: string): never => { throw new Error(`The alligator's skeleton: ${what}`); };
 
@@ -94,7 +99,7 @@ export function skinOf(animal: Animal, n: AlligatorNumbers, record: SpineRecord)
   const line = n.lines[animal.line];
   const long = spineLengthM(record);
   const middle = onLine(line, animal.alongM + record.nose[2]);
-  // As deep as it is drawn: as its state has it, the one of the landing higher at its rest (creatures.alligator.build.restUpM),
+  // As deep as it is drawn: as its state has it, the one of the way in higher while it is afloat (creatures.alligator.build.restUpM),
   // and each of the two of the escape lower than it floats (creatures.alligator.build.escapeDrawnDownM).
   const deepM = drawnDeepM(animal, n);
   const pose: BuiltPose = { p: add(middle.p, [0, n.liftM - deepM, 0]), q: bodyTurn(middle.yawDeg, 0, 0) };
@@ -108,9 +113,10 @@ export function skinOf(animal: Animal, n: AlligatorNumbers, record: SpineRecord)
     return [at[0], at[2]];
   };
   // The chain: each joint lies a bone's length from the one before it, as high as the rest pose afloat has it, toward its place on the line.
-  // Floating higher than it glides, the joints behind the neck come to the neck's height by that share.
+  // Floating higher than it glides, the joints behind the neck come to the neck's height by that share; the one of the way in lets them hang again as it leaves its rest,
+  // over its own length of gliding (./rig.ts, `hangs01`): from there on, at the pass too, its back and its tail hang as the rest pose afloat has them, the tail under the water.
   const floatM = animal.line === 0 ? n.restUpM : n.escapeRestUpM;
-  const flat01 = floatM > 0 ? Math.min(1, Math.max(0, -deepM / floatM)) : 0;
+  const flat01 = floatM > 0 ? Math.min(1, Math.max(0, -deepM / floatM)) * (1 - hangs01(animal, n)) : 0;
   const upOf = (k: number): number => (flat01 === 0 || k < 2 ? record.jointsUpM[k] : record.jointsUpM[1] + (record.jointsUpM[k] - record.jointsUpM[1]) * (1 - flat01));
   const first = flat(0);
   const joints: Vec3[] = [[first[0], record.nose[1] + record.jointsUpM[0], first[1]]];
