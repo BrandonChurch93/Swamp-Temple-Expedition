@@ -96,6 +96,8 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
     if TN: TB = of.get('toneBlock', TN['block']); own = lerp(TB[0], TB[1], int(hashlib.sha256(f'{c[0]:.3f} {c[1]:.3f} {c[2]:.3f}'.encode()).hexdigest()[:8], 16) / 0xffffffff)   # `toneBlock` in a row's `of` (take 44 of the side room, S11): a kind of stone may have its own range of the stones' tones; without it the set's
     seen_faces = {(int(a_), int(g_)) for a_, g_ in seen}; NR = of.get('near'); PIT = {}   # a stone that the judged view's eye stands close to (the side room, take 27: S11's eye is half a metre from the passage's walls): finer cells, and a hewn, pitted skin, always inward
     close = bool(NR) and any(math.sqrt(sum(max(lo[i] - cam['p'][i], 0.0, cam['p'][i] - hi[i]) ** 2 for i in range(3))) <= NR['withinM'] for cam in AREA.get('cameras', ()))
+    GR = NR.get('grain') if close else None; FLECK = {}   # `grain` in a row's `of.near` (take 45 of the side room, S11: its near jamb is pitted in pits a finger wide and flecked pale, where a skin of swells 0.1 m across reads smooth from half a metre): a stone within `grain.withinM` of a judged eye takes finer cells still (`cell01`), a second, finer layer of pits (`pitM` deep, `pitScaleM` across, where the field passes `pitFrom01`, full `pitEdge01` further; darker by `shut01` of the mask's and the tone's share) and pale flecks in its tone (`fleck01` at `fleckScaleM`, from `fleckFrom01` over `fleckEdge01`)
+    if GR and not any(math.sqrt(sum(max(lo[i] - cam['p'][i], 0.0, cam['p'][i] - hi[i]) ** 2 for i in range(3))) <= GR['withinM'] for cam in AREA.get('cameras', ())): GR = None
     def place(q):
         inner = [max(-(h[i] - r), min(h[i] - r, q[i])) for i in range(3)]; d = Vector([q[i] - inner[i] for i in range(3)])
         p = Vector(inner) + (d.normalized() * r if d.length > 1e-9 else Vector((0, 0, 0)))
@@ -113,6 +115,9 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             hewn = 0.5 + 0.5 * noise.noise(Vector((w.x / s3, w.y / s3, w.z / s3 + off + 3.3)))
             pit = max(0.0, abs(noise.noise(Vector((w.x / s4 + 11.9, w.y / s4, w.z / s4 + off)))) - NR['pitFrom01']) / (1.0 - NR['pitFrom01'])
             PIT[tuple(q)] = pit + NR.get('hewnShut01', 0.0) / NR['pitShut01'] * hewn * hewn; w = w - o_ * (NR['hewnM'] * hewn + NR['pitM'] * pit)   # take 28: the hollows of the hewn skin are darker too (`hewnShut01`), so that the skin shows under a flat light
+            if GR:
+                s5 = GR['pitScaleM']; g = max(0.0, min(1.0, (abs(noise.noise(Vector((w.x / s5 + 3.1, w.y / s5 + off, w.z / s5 + 27.7)))) - GR['pitFrom01']) / GR['pitEdge01'])); s6 = GR['fleckScaleM']
+                PIT[tuple(q)] += GR['shut01'] * g; FLECK[tuple(q)] = max(0.0, min(1.0, (noise.noise(Vector((w.x / s6 + off, w.y / s6 + 51.3, w.z / s6))) - GR['fleckFrom01']) / GR['fleckEdge01'])) * (1.0 - g); w = w - o_ * GR['pitM'] * g
         n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
         if ST.get('fineM'):   # a second, finer unevenness on top of the wear: a hewn face, where the wear alone gives a smooth swell (the side room, take 25)
             s2 = ST['fineScaleM']; n2 = Vector((noise.noise(Vector((w.x / s2 + 5.3, w.y / s2, w.z / s2 + off))), noise.noise(Vector((w.x / s2 + 41.1, w.y / s2, w.z / s2 + off))), noise.noise(Vector((w.x / s2, w.y / s2 + 23.9, w.z / s2 + off)))))
@@ -147,7 +152,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         return (max(0.0, min(1.0, moss)), max(0.0, min(1.0, wet)), max(0.0, 1.0 - M['shut01'] * edge - (NR['pitShut01'] * PIT.get(tuple(q), 0.0) if close else 0.0)))
     def along(axis, a):
         if deep is not None and axis == deep[0] and a != deep[0]: return sorted([deep[1] * h[axis], deep[1] * (h[axis] - r), -deep[1] * h[axis]])
-        t = ticks(h[axis], r, TIER.get('cellM', ST['cellM']) * (NR['cell01'] if close else of.get('cell01', 1.0) if TIER.get('fineCells', True) else 1.0))   # `cell01` in a row's `of` (take 29 of the flooded room): finer cells on that kind of stone, so that the masks' runs and stains and the maker's tone, which stand at the cells' corners, draw finer than a stone; a tier that sets `fineCells` false (a smaller set) keeps its own cells
+        t = ticks(h[axis], r, TIER.get('cellM', ST['cellM']) * ((GR['cell01'] if GR and TIER.get('fineCells', True) else NR['cell01']) if close else of.get('cell01', 1.0) if TIER.get('fineCells', True) else 1.0))   # `cell01` in a row's `of` (take 29 of the flooded room): finer cells on that kind of stone, so that the masks' runs and stains and the maker's tone, which stand at the cells' corners, draw finer than a stone; a tier that sets `fineCells` false (a smaller set) keeps its own cells
         if carve and axis != carve['axis']:   # finer where the rings lie, and the same on every face that shares the edge
             reach = carve['rings'] * carve['pitchM']; a0 = max(-(h[axis] - r), carve['centre'][axis] - reach - c[axis]); a1 = min(h[axis] - r, carve['centre'][axis] + reach - c[axis])
             if a1 > a0:
@@ -169,6 +174,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                         SK = of['streak']; T[-1] *= 1.0 - SK['by01'] * max(0.0, min(1.0, (noise.noise(Vector((w[0] / SK['wideM'] + 3.3, w[1] / SK['longM'], w[2] / SK['wideM'] - 7.9))) - SK['from01']) / SK['edge01']))
                     if TN and close and NR.get('tone01'):   # `tone01` in a row's `of.near` (take 36 of the side room, S11): the hollows of the hewn, pitted skin are darker by the maker's tone too, by up to this share at the deepest, so that the skin is read in the page's flat light, where the look's blue mask alone darkens it by less than half
                         T[-1] *= 1.0 - NR['tone01'] * max(0.0, min(1.0, PIT.get(tuple(q), 0.0) * NR['pitShut01']))
+                    if TN and GR: T[-1] *= 1.0 + GR['fleck01'] * FLECK.get(tuple(q), 0.0)
             nb, nd = len(tb), len(td)
             for i in range(nb - 1):
                 for j in range(nd - 1):

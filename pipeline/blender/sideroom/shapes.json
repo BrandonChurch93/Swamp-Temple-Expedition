@@ -175,7 +175,33 @@
      ]
     ],
     "courseM": null,
-    "note": "A step is one course of one or two stones: its tread and its riser toward the flooded room are seen."
+    "note": "A step is one course of one or two stones: its tread and its riser toward the flooded room are seen.",
+    "of": {
+     "near": {
+      "withinM": 1.9,
+      "cell01": 0.22,
+      "hewnM": 0.009,
+      "hewnScaleM": 0.09,
+      "pitM": 0.013,
+      "pitScaleM": 0.07,
+      "pitFrom01": 0.2,
+      "pitShut01": 0.5,
+      "hewnShut01": 0.45,
+      "grain": {
+       "withinM": 1.6,
+       "cell01": 0.07,
+       "pitM": 0.005,
+       "pitScaleM": 0.06,
+       "pitFrom01": 0.3,
+       "pitEdge01": 0.25,
+       "shut01": 0.8,
+       "fleck01": 0.6,
+       "fleckScaleM": 0.05,
+       "fleckFrom01": 0.2,
+       "fleckEdge01": 0.25
+      }
+     }
+    }
    },
    {
     "match": "^Side passage landing",
@@ -192,7 +218,20 @@
       "pitScaleM": 0.07,
       "pitFrom01": 0.2,
       "pitShut01": 0.5,
-      "hewnShut01": 0.45
+      "hewnShut01": 0.45,
+      "grain": {
+       "withinM": 1.6,
+       "cell01": 0.07,
+       "pitM": 0.005,
+       "pitScaleM": 0.06,
+       "pitFrom01": 0.3,
+       "pitEdge01": 0.25,
+       "shut01": 0.8,
+       "fleck01": 0.6,
+       "fleckScaleM": 0.05,
+       "fleckFrom01": 0.2,
+       "fleckEdge01": 0.25
+      }
      }
     }
    },
@@ -220,15 +259,28 @@
      "near": {
       "withinM": 3.2,
       "cell01": 0.2,
-      "hewnM": 0.03,
+      "hewnM": 0.014,
       "hewnScaleM": 0.13,
-      "pitM": 0.035,
+      "pitM": 0.02,
       "pitScaleM": 0.08,
       "pitFrom01": 0.2,
       "pitShut01": 0.75,
       "hewnShut01": 0.7,
       "take28Note": "Take 28 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 27 beside S11: `the hewn, pitted skin hardly shows in the page: a few shallow dents on plain brown faces`): the page lights these stones flat, so a skin 0.009 deep gives no shade of its own. The hollows of the skin now darken the look's blue mask as the pits do (`hewnShut01` of it at the deepest), the cells are finer (`cell01` 0.3 to 0.22 of the set's cell: 0.031 m in the full set), the swells a little broader so that three cells carry one (`hewnScaleM` 0.07 to 0.09), and the pits nearer together and more of them (`pitScaleM` 0.1 to 0.07, `pitFrom01` 0.3 to 0.2). Still always inward. The full tier grows from 108,262 to 128,162 triangles by the finer cells (MEASURED). A grey working look shows the skin little changed; the darker hollows are the page's still to show.",
-      "tone01": 0.8
+      "tone01": 0.8,
+      "grain": {
+       "withinM": 1.25,
+       "cell01": 0.07,
+       "pitM": 0.005,
+       "pitScaleM": 0.06,
+       "pitFrom01": 0.3,
+       "pitEdge01": 0.25,
+       "shut01": 0.8,
+       "fleck01": 0.6,
+       "fleckScaleM": 0.05,
+       "fleckFrom01": 0.2,
+       "fleckEdge01": 0.25
+      }
      },
      "wearM": 0.007,
      "take29Note": "Take 29 (Dec 6, 2026; gap 1 of the page's still of take 28 beside S11: `the passage's wall and jamb at the left fill near half of the frame as huge smooth bulging brown shapes`): the faces' broad swell (`wearM`, 0.018 over 0.55 m) is what bulges half a metre from the eye; on the passage's two walls and the jambs it is now 0.007, so that the faces are flat as S11's hewn blocks are and the hewn, pitted skin is what is left on them. The one knocked-off corner that stood in S11's view at the left read as a round soap corner 0.24 m long (seen in a grey working look of this take): a chip on these stones is now 0.02 m deep at most (`chipM`), a nick.",
@@ -261,14 +313,27 @@
      "near": {
       "withinM": 3.2,
       "cell01": 0.2,
-      "hewnM": 0.03,
+      "hewnM": 0.014,
       "hewnScaleM": 0.13,
-      "pitM": 0.035,
+      "pitM": 0.02,
       "pitScaleM": 0.08,
       "pitFrom01": 0.2,
       "pitShut01": 0.75,
       "hewnShut01": 0.7,
-      "tone01": 0.8
+      "tone01": 0.8,
+      "grain": {
+       "withinM": 1.25,
+       "cell01": 0.07,
+       "pitM": 0.005,
+       "pitScaleM": 0.06,
+       "pitFrom01": 0.3,
+       "pitEdge01": 0.25,
+       "shut01": 0.8,
+       "fleck01": 0.6,
+       "fleckScaleM": 0.05,
+       "fleckFrom01": 0.2,
+       "fleckEdge01": 0.25
+      }
      },
      "wearM": 0.007,
      "chipM": 0.02,
@@ -355,18 +420,32 @@
      "near": {
       "withinM": 3.2,
       "cell01": 0.2,
-      "hewnM": 0.03,
+      "hewnM": 0.014,
       "hewnScaleM": 0.13,
-      "pitM": 0.035,
+      "pitM": 0.02,
       "pitScaleM": 0.08,
       "pitFrom01": 0.2,
       "pitShut01": 0.75,
       "hewnShut01": 0.7,
-      "tone01": 0.8
+      "tone01": 0.8,
+      "grain": {
+       "withinM": 1.25,
+       "cell01": 0.07,
+       "pitM": 0.005,
+       "pitScaleM": 0.06,
+       "pitFrom01": 0.3,
+       "pitEdge01": 0.25,
+       "shut01": 0.8,
+       "fleck01": 0.6,
+       "fleckScaleM": 0.05,
+       "fleckFrom01": 0.2,
+       "fleckEdge01": 0.25
+      }
      },
      "wearM": 0.007,
      "chipM": 0.02,
-     "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `smooth faceted jambs with thick black gaps`): the hollows of the hewn, pitted skin are darker by the look's blue mask (`pitShut01` 0.5 to 0.75, `hewnShut01` 0.45 to 0.6), so that the skin shows more under the page's flat light. No point moves."
+     "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `smooth faceted jambs with thick black gaps`): the hollows of the hewn, pitted skin are darker by the look's blue mask (`pitShut01` 0.5 to 0.75, `hewnShut01` 0.45 to 0.6), so that the skin shows more under the page's flat light. No point moves.",
+     "take45Note": "Take 45 (Dec 7, 2026; S11; gap 1 of the page's still of take 44 as it stands in the RECIPE: `two thirds of the frame are huge smooth tan stones with hard black gaps at either side and a smooth brown floor with a few straight joints`): `near.grain`, a new optional key of the shared stone script: a stone within `withinM` of the judged eye takes finer cells still (`cell01` of the tier's cell: 0.0098 m in the full set), a second, finer layer of pits (`pitM` deep, `pitScaleM` across, where its field passes `pitFrom01`, full `pitEdge01` further; dark by `shut01` of the blue mask's and the tone's share) and pale flecks in its tone (`fleck01` at `fleckScaleM`). On the jambs, the passage's two walls, its steps, the landing, the cell's floor and the raised slab. On the jambs and the passage's walls the broad skin is shallower with it (`near.hewnM` 0.03 to 0.014, `near.pitM` 0.035 to 0.02): in the working look of round b its hollows 0.1 m across read as melted wax beside S11's flat hewn faces. Rounds a to c by toned working looks in the modelling program from S11's eye, whole and narrowed to the left jamb and to the floor: a, the grain too faint to be seen (its fields seldom passed their thresholds); b, seen, but in square specks of one cell; c, pits and flecks two to three cells across. To take it back: remove the key `grain` from the rows and set the two numbers back."
     },
     "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped.",
     "take40Note": "Take 40 (Dec 6, 2026; S11; gap 2 of the page's still of take 39 as it stands in the RECIPE: `the passage's walls and jambs, a third of the frame, are huge smooth tan faces with dark gaps`): the hewn, pitted skin reaches every stone within 3.2 m of the judged eye (take 39: 1.1 m), on cells of 0.2 of the set's (0.15), deeper (`hewnM` 0.03, `pitM` 0.035; take 39: 0.016, 0.02; `hewnScaleM` 0.13; take 39: 0.11) and darker in its hollows (`hewnShut01` 0.7, `tone01` 0.8; take 39: 0.6, 0.55), and the stones stand less even (`proudM` -0.012 to 0.006, `edgeM` 0.004 to 0.009; take 39: -0.004 to 0.003, 0.003 to 0.006). The build's own numbers, text before a look, then seen in one working look in the modelling program from S11's eye beside S11, unmarked. Taken back by setting them as take 39 had them."
@@ -467,7 +546,20 @@
       "pitScaleM": 0.07,
       "pitFrom01": 0.2,
       "pitShut01": 0.5,
-      "hewnShut01": 0.45
+      "hewnShut01": 0.45,
+      "grain": {
+       "withinM": 1.6,
+       "cell01": 0.07,
+       "pitM": 0.005,
+       "pitScaleM": 0.06,
+       "pitFrom01": 0.3,
+       "pitEdge01": 0.25,
+       "shut01": 0.8,
+       "fleck01": 0.6,
+       "fleckScaleM": 0.05,
+       "fleckFrom01": 0.2,
+       "fleckEdge01": 0.25
+      }
      }
     },
     "note": "Take 27 (S11: `the cell's floor is of broken flags, where mine is of whole flat slabs`): two in five of the cell's flags lie cracked in two, off their middle, across their longer way; and the flags within `near.withinM` of S11's eye take the hewn, pitted skin in finer cells, as the passage's walls do. By eye in a working look in the modelling program beside S11, unmarked."
@@ -509,14 +601,41 @@
    "material": "Wet wall block stone",
    "of": {
     "edgeM": [
-     0.02,
-     0.035
+     0.008,
+     0.018
     ],
     "leanM": 0.008,
     "wearM": 0.012,
-    "chipShare01": 0.5
+    "chipShare01": 0.9,
+    "chipM": 0.05,
+    "near": {
+     "withinM": 3.0,
+     "cell01": 0.2,
+     "hewnM": 0.012,
+     "hewnScaleM": 0.09,
+     "pitM": 0.016,
+     "pitScaleM": 0.07,
+     "pitFrom01": 0.2,
+     "pitShut01": 0.6,
+     "hewnShut01": 0.5,
+     "tone01": 0.7,
+     "grain": {
+      "withinM": 1.6,
+      "cell01": 0.07,
+      "pitM": 0.005,
+      "pitScaleM": 0.06,
+      "pitFrom01": 0.3,
+      "pitEdge01": 0.25,
+      "shut01": 0.8,
+      "fleck01": 0.6,
+      "fleckScaleM": 0.05,
+      "fleckFrom01": 0.2,
+      "fleckEdge01": 0.25
+     }
+    }
    },
-   "note": "One worn stone, seen from above and from its four sides."
+   "note": "One worn stone, seen from above and from its four sides.",
+   "take45Note": "Take 45 (Dec 7, 2026; S11: the stone the journal lies on is a rough, worn flag with broken edges; mine was one smooth pillow): a hewn, pitted skin with the fine grain (`of.near`, `grain`), sharper edges (`edgeM` 0.008 to 0.018; before 0.02 to 0.035), more and deeper knocked-off corners (`chipShare01` 0.9, `chipM` 0.05; before 0.5 and the set's 0.06). The top stays inside its box: the skin is cut inward."
   },
   "lantern": {
    "thing": "Rusted lantern on its side",
