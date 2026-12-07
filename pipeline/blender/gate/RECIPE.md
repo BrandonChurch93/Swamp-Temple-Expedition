@@ -315,3 +315,11 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The roof tree's stout roots over the temple top, remade (Dec 6, 2026, 7:25 PM MT)
 
 - Take 19: the top root that leads to the thick root over the right tiers follows that root's new, thinner end (take 44 of the growth); the others as they were. On `agent/scenes-far-bake` at `683aeb06`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The gate's growth, takes 45 and 46 (Dec 6, 2026, 8:29 PM MT)
+
+- The lead's note n3047, line 1. Shapes, and one bound in the script. Take 45: the limbs of the great root down the right jamb leave it earlier and fan up to 2.2 m beside the jamb (1.0 m), and the root thins to 0.3 of its thickness at its foot; at the left jamb's foot the two thick roots' ends are thicker, longer and straighter; and every point of a stout root, a limb, an end or a twig that lies on the floor is kept inside the paving's width (MEASURED before: 122 points of the bark lay beyond the paving's side edge, in the air over the water; now none). Take 46 (MEASURED: fifteen tubes came onto the floor within 0.8 m of one another at the left jamb's foot, a wad): the thin roots of the bundle there are three (6) and end soon after they come onto the floor. On `agent/scenes-far-bake` at `137822bd`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 6, 2026, 8:29 PM MT)
+
+- Take 20: three thin top roots fewer lead down to the left jamb (the bundle there has three roots, take 46 of the growth), and the top root over the right jamb follows that root's new way (take 45); the others as they were. On `agent/scenes-far-bake` at `137822bd`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
