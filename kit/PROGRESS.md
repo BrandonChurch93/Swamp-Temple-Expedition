@@ -2697,6 +2697,7 @@ none
 - Dec 7, 2026, 2:54 PM MT: the deputy drew `causeway.test`, `sideroom.test`, `escape.test`, `hands.test`, `roots.test`, `crossing.test` on batch 88, opened each, unmarked: the escape is the weakest frame. Clock ticked 2:54 PM. Package: `out/work/share/s1720/`.
 - Dec 7, 2026, 3:25 PM MT: batch 89 `f355d153` merged: tsc 0, build 0 here; five lines green (STATED by tools); the look's `f912cc5c` alone, near's take 19, far's murals, walk's side room; `kit/shared/HOUSE-RULES.md` from `studio-workflow` `3b39dff`: six lines added, the branding rule.
 - Dec 7, 2026, 3:34 PM MT: the deputy drew `gate.test`, `sideroom.test` on batch 89 and four views on batch 88, each opened, unmarked; the look's machine silent since 2:31 PM, asked once. Clock ticked 3:34 PM. Package: `out/work/share/s1820/`.
+- Dec 7, 2026, 3:53 PM MT: compaction, the four-hundred-and-fifty-third; picture check pass, 26 of 26 (3:53 PM). late, the seventh: two seen lines, a fetch, batch 90's measures and a low mail to the lead went first.
 
 ## From planning (Dec 1, 2026)
 
