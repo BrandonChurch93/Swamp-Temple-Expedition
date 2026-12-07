@@ -254,6 +254,23 @@ function overSightOf(p: Performer, area: unknown, next: unknown, point: unknown)
  * there. The look is owed only where his look on the way does not hold that end in the middle half of his frame's
  * height as he stands on the stop. Null else.
  */
+/**
+ * Where a picture's line of sight ends in its own area (`ownSightOf`, `backShotsOf`): the last point of the line
+ * from the camera through its `look_at`, read at every width of his body from the camera on, that is clear of every
+ * solid of the still world by half a width and lies within the area's bounds. Null where not even the first does.
+ */
+function lineEndIn(world: Performer['world'], min: readonly number[], max: readonly number[], from: readonly number[], to: readonly number[]): Vec3 | null {
+  const span = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+  if (!(span > 0)) return null;
+  const by = world.sources.config.walk.bodyWidthM;
+  let end: Vec3 | null = null;
+  for (let d = by; ; d += by) {
+    const q: Vec3 = [from[0] + ((to[0] - from[0]) * d) / span, from[1] + ((to[1] - from[1]) * d) / span, from[2] + ((to[2] - from[2]) * d) / span];
+    if (q.some((x, k) => x < min[k] || x > max[k]) || world.ground.solids.some((solid) => clearOf(solid.shape, q) < by / 2)) break;
+    end = q;
+  }
+  return end;
+}
 function ownSightOf(p: Performer, area: unknown, point: unknown): Vec3 | null {
   const here = area as { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number }[] } | undefined;
   const camera = (here?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
@@ -265,15 +282,7 @@ function ownSightOf(p: Performer, area: unknown, point: unknown): Vec3 | null {
   if (stops.length === 0) return null;
   const far = (other: { p: number[] }): number => Math.hypot(other.p[0] - from[0], other.p[2] - from[2]);
   if (stops.reduce((a, b) => (far(b) < far(a) ? b : a)) !== point) return null;
-  const span = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
-  if (!(span > 0)) return null;
-  const by = p.world.sources.config.walk.bodyWidthM;
-  let end: Vec3 | null = null;
-  for (let d = by; ; d += by) {
-    const q: Vec3 = [from[0] + ((to[0] - from[0]) * d) / span, from[1] + ((to[1] - from[1]) * d) / span, from[2] + ((to[2] - from[2]) * d) / span];
-    if (q.some((x, k) => x < min[k] || x > max[k]) || p.world.ground.solids.some((solid) => clearOf(solid.shape, q) < by / 2)) break;
-    end = q;
-  }
+  const end = lineEndIn(p.world, min, max, from, to);
   if (end === null) return null;
   // Owed where his look on the way does not hold it: as he stands on the stop, his head toward that end and
   // performer.build.walkLookDownDeg under the flat, the end lies outside the middle half of his frame's height.
@@ -828,15 +837,17 @@ function underTick(p: Performer, r: Route): void {
  * unit's way never goes by that place along the picture's line: where it does (a room he walks into and out of
  * again), the picture has its look on the way in.
  */
+/** A picture owed a look back: where it was taken from, its line of sight from there to what it looks at, and where that line ends in its own area (`lineEndIn`), null where it has no such end. */
+export interface BackShot { p: Vec3; line: Vec3; end: Vec3 | null }
 interface BackLook { phase: 'wait' | 'to' | 'from' | 'done'; was: [number, number] | null; from: number; seen: number; unit: string; low: boolean }
-const BACK_SHOTS = new WeakMap<object, Map<string, { p: Vec3; line: Vec3 }[]>>();
+const BACK_SHOTS = new WeakMap<object, Map<string, BackShot[]>>();
 /**
  * The pictures of a unit that are owed a look back (`backLookTick`): where each was taken from, and its line of sight
  * from there to what it looks at. Owed: the unit's way (world/layout.json, the path of its areas) goes by the place no
  * further aside than a step, against the picture's line, and never along it.
  */
-export function backShotsOf(world: Performer['world'], unit: string): { p: Vec3; line: Vec3 }[] {
-  const layout = world.sources.layout as unknown as { areas: { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] }[] };
+export function backShotsOf(world: Performer['world'], unit: string): BackShot[] {
+  const layout = world.sources.layout as unknown as { areas: { unit?: string; bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] }[] };
   const step = world.sources.config.walk.stepLengthM;
   let kept = BACK_SHOTS.get(layout);
   if (kept === undefined) { kept = new Map(); BACK_SHOTS.set(layout, kept); }
@@ -857,9 +868,13 @@ export function backShotsOf(world: Performer['world'], unit: string): { p: Vec3;
       if (Math.hypot(a[0] + dx * t - at[0], a[a.length - 1] + dz * t - at[2]) > step) return false;
       return which === 'along' ? dx * line[0] + dz * line[2] > 0 : Math.abs(wrap(headingOf(line[0], line[2]) - headingOf(-dx, -dz))) <= back;
     }));
-    shots = areas.flatMap((area) => area.cameras ?? [])
-      .filter((camera) => Array.isArray(camera.p) && camera.p.length === 3 && Array.isArray(camera.look_at) && camera.look_at.length === 3)
-      .map((camera) => { const [a, b] = [camera.p as number[], camera.look_at as number[]]; return { p: [a[0], a[1], a[2]] as Vec3, line: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as Vec3 }; })
+    shots = areas.flatMap((area) => (area.cameras ?? []).map((camera) => ({ camera, bounds: area.bounds })))
+      .filter(({ camera }) => Array.isArray(camera.p) && camera.p.length === 3 && Array.isArray(camera.look_at) && camera.look_at.length === 3)
+      .map(({ camera, bounds }) => {
+        const [a, b] = [camera.p as number[], camera.look_at as number[]];
+        const end = Array.isArray(bounds?.min) && Array.isArray(bounds?.max) ? lineEndIn(world, bounds.min, bounds.max, a, b) : null;
+        return { p: [a[0], a[1], a[2]] as Vec3, line: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as Vec3, end };
+      })
       .filter((shot) => goesBy(shot.p, shot.line, 'against') && !goesBy(shot.p, shot.line, 'along'));
     kept.set(unit, shots);
   }
@@ -895,8 +910,12 @@ function backLookTick(p: Performer, r: Route): void {
       b.unit = unit;
       const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
       if (right !== undefined && r.low === null) { r.low = { hand: right, from: p.state.tick, until: null }; b.low = true; }
-      const line = shot.line;
-      p.gaze = (): Vec3 => { const eye = p.state.walker.head.p; return [eye[0] + line[0], eye[1] + line[1], eye[2] + line[2]]; };
+      // He looks at what the picture looks at: where its line of sight ends in its own area. The picture's camera
+      // may stand far under his eyes (the escape inside: near the floor, looking up); its line laid through his
+      // eyes would lift his frame onto the roof, where the picture has the hall's far end at its middle. Where the
+      // line has no such end, the line itself, laid through his eyes.
+      const [line, end] = [shot.line, shot.end];
+      p.gaze = end !== null ? end : (): Vec3 => { const eye = p.state.walker.head.p; return [eye[0] + line[0], eye[1] + line[1], eye[2] + line[2]]; };
       p.backward(true);
       return;
     }
