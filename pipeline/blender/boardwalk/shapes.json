@@ -88,6 +88,26 @@
   "twinWide": [0.6, 1.1],
   "twinSplayM": [0.05, 0.3]
  },
+ "hangMoss": {
+  "note": "hang_moss.py beside this file (take 141, written Dec 7, 2026, 3:55 PM MT; the lead's note n2260, point 1: moss hung where a limb is seen, the look picture decides; my worst place 1 beside LOOK: the look picture hangs tresses down from the top edge of its frame, left of the temple and right of it, and our frame's top has next to none). MEASURED before it was written, through the layout's camera of the look picture: the boardwalk's own hanging-moss.glb has 2 of 12,290 points in that frame; of the crossing's trunks that stand in it, crossing-left-far has 3 moss triangles in the frame, crossing-left 8, crossing-right-1 312, crossing-right-2 none, while their limbs cross the frame's top edge 13 to 23 m from the camera (bark in the band from 0.3 of the frame's height above its top edge to the edge: left-far across 0 to 0.4, left 0.2 to 0.4, right-1 0.55 to 0.75, right-2 0.65 to 0.9). The step takes a trunk's file as it lies and, with no Blender, hangs more tresses from the underside of its limbs where the camera of a named view sees the limb in band (down, in parts of the frame's height; below 0 is above the top edge): the places are triangles of the bark whose face looks down (normal's upright part under -underside) and that lie fromStemM or more in plan from the stem's line, at least everyM apart; at each place perPlace tresses, each one of the file's own tresses again (drawn), its top's middle at the place, turned about the upright line by an angle of its own, made lengthM long and wideM wide at its top. A tress that would end lower than lowestM over the height 0 is shortened to end there; one that the view's camera sees before a solid of a kind of thickenMoss.leftAsItIsBeforeKinds is not hung. No tress of the file moves; every other list stays byte for byte. It is run on a file once, after thicken_moss.py, never on its own output. judgedAlsoIn: the views whose cameras the step reports on.",
+  "material": "hanging-moss",
+  "bark": "swamp-trunk-bark",
+  "views": [
+   {"view": "boardwalk.look", "band": [-0.1, 0.14]}
+  ],
+  "judgedAlsoIn": ["crossing.test", "boardwalk.test"],
+  "underside": 0.3,
+  "fromStemM": 1.0,
+  "stemFootM": 1.0,
+  "everyM": 0.35,
+  "perPlace": [5, 9],
+  "lengthM": [0.8, 2.6],
+  "wideM": [0.2, 0.5],
+  "lowestM": 1.6,
+  "skin": {"wet": [0.5, 0.9], "open": [0.3, 0.5]},
+  "skinNote": "The hung tresses' own masks (COLOR_0: green wet, blue open; the file's other tresses stand at wet 0, open 1), drawn for each tress: by the surface's lines the colour is multiplied by (1 - wetDarken01 x wet) and by the mix of hollowDarken01 and 1 at open, so with the look's numbers as they stand (0.5 and 0.45) a hung tress is drawn at about 0.34 to 0.54 of the sheet's colour: moss that hangs wet in the shade under a limb. open stays at hollowDeep01 (0.3) or over it, so no light is shut out as in a hollow. Why: the first run of take 141 (everyM 0.45, perPlace 2 to 4, lengthM 0.6 to 2.2, wideM 0.1 to 0.3, no skin; 268 tresses) read in the frame beside the look picture as a few thin pale threads, almost white before the fog on the right, where the picture hangs dark grey beards.",
+  "secondRunNote": "Take 141, second run (Dec 7, 2026, 4:14 PM MT): places nearer together, more tresses at a place, longer and wider, and the skin above."
+ },
  "trunksOfOtherUnits": {
   "note": "The lead's note n2430 (Dec 4, 2026, 7:35 AM MT), point 5: the trunks of another unit that this bake makes with its own trunk's numbers, by the names world/layout.json gives them; their files lie in this folder and their rows in that unit's table beside this one. Beginning with the trunk that stands behind the head's nose in causeway.head.",
   "crossing": ["Trunk behind the platform, left", "Trunk, crossing left", "Trunk, crossing right 1", "Trunk, crossing right 2", "Trunk, crossing left far", "Trunk, crossing right far"],

@@ -1,0 +1,56 @@
+Hanging moss from the limbs that cross the top of the look picture's frame, take 141: run twice, the second run KEPT.
+Written Dec 7, 2026, 4:30 PM MT (clock read 16:30:16). The deputy's note n3071 (my list), then on down my own list: my
+worst place 1 beside LOOK, the top of the boardwalk's look frame. The lead's note n2260, point 1: "narrower, thinner
+strands, hung where a limb is seen. The look picture's fine pale strands decide."
+
+MEASURED before it, by code through the layout's camera of the look picture:
+- the boardwalk's own hanging-moss.glb has 2 of 12,290 points in that frame (it hangs z 37.8 to 53.5; the camera stands at
+  z 46 and looks toward z 41);
+- of the crossing's trunks that stand in the frame, crossing-left-far had 3 moss triangles in it, crossing-left 8,
+  crossing-right-1 312, crossing-right-2 none; the trunk behind the platform 12,200, 25 to 28 m away;
+- the limbs of those four cross the frame's top edge 13 to 23 m from the camera: left-far across 0 to 0.4, left 0.2 to 0.4,
+  right-1 0.55 to 0.75, right-2 0.65 to 0.9.
+
+What it is. A new step with no Blender, hang_moss.py beside shapes.json (numbers: hangMoss). Run on each of the four files
+as it lay at the scenes' commit 2b3598fb (after thicken_moss.py; never on its own output). It hangs more tresses from the
+underside of a limb where the look picture's camera sees the limb from 0.1 of the frame's height above its top edge to
+0.14 below it: each one of the file's own tresses again, turned, made long and wide by a draw, with masks of its own.
+No tress of the file moves; every other list of a file stays byte for byte; nothing of the layout is changed; the look's
+numbers are read, not changed.
+
+First run: everyM 0.45, perPlace [2, 4], lengthM [0.6, 2.2], wideM [0.1, 0.3], no skin.
+  MEASURED: 268 tresses hung (43, 98, 74, 53), 262 of them in the look frame; 21 not hung before a stone head's face;
+  +2,144 triangles, +162,948 B; way clear; parts 0, tsc 0, 34 files / 211 tests, build 0.
+  Seen (frames drawn 3:59 to 4:12 PM MT, beside LOOK and beside take 135's frame, unmarked): a few thin pale threads,
+  almost white before the fog on the right. Not kept as drawn.
+
+Second run (KEPT): everyM 0.35, perPlace [5, 9], lengthM [0.8, 2.6], wideM [0.2, 0.5], skin wet [0.5, 0.9], open [0.3, 0.5].
+  MEASURED: 865 tresses hung (left-far 144, left 331, right-1 211, right-2 179), 862 of them in the look frame, across
+  0 to 0.40 and 0.59 to 1.0, down 0 to 0.24; 105 not hung before a stone head's face; the same tresses in other frames:
+  crossing.test 281, boardwalk.test 628, at those frames' tops; no moss point within 0.6 m of the walker's way lower than
+  1.9 m; +6,920 triangles, +525,932 B over the four files:
+    crossing-trunk-crossing-left-far.glb  18,792 triangles, 1,241,064 B, sha256 546a29cc...
+    crossing-trunk-crossing-left.glb      20,888 triangles, 1,397,868 B, sha256 3c2e6a6d...
+    crossing-trunk-crossing-right-1.glb   23,056 triangles, 1,561,984 B, sha256 95a2b180...
+    crossing-trunk-crossing-right-2.glb   25,232 triangles, 1,669,856 B, sha256 77b27fb1...
+  parts 0, tsc 0, 34 files / 211 tests, build 0.
+  Seen (frames drawn 4:16 to 4:29 PM MT): dark grey-brown beards hang down from the top edge left of the left head and
+  right of the right pillar, before the bright fog; in the crossing's frame a group hangs from the limb at the upper right.
+
+What still reads wrong, plainly (the picture left or on top, ours right or under it):
+- The tresses are straight, even, parallel threads, like a comb; the picture's are clotted and ragged, of unlike length,
+  with wisps. That is the sheet's drawing (straight strokes), next on my list.
+- The right group hangs farther right than the picture's (ours right of the pillar, the picture's over the right head);
+  over the heads none is hung, by the rule that keeps moss from before their faces.
+- The upper left of our frame is still dark: the near trunk and the cut curtain's pieces stand before the moss there.
+- In the crossing's frame the new group at the upper right is a row of straight threads from one limb; the picture has
+  moss up the trunk's flank there.
+
+How to run it again:
+  python3 pipeline/blender/boardwalk/hang_moss.py <trunk.glb in> <trunk.glb out> <tree whose config and layout are read>
+  on each of the four files as it lies at the scenes' commit 2b3598fb, the file under its own name (its seed).
+
+Pictures beside this file (unmarked; the approved picture left or on top):
+- look-LOOK-and-take-141-film.jpg: the whole look frame of the second run beside the look picture.
+- look-top-LOOK-and-take-135-and-take-141.jpg: the top of the picture, of take 135's frame and of take 141's.
+- crossing-test-S03-and-take-141-film.jpg: the crossing's frame of the second run beside the crossing's picture.

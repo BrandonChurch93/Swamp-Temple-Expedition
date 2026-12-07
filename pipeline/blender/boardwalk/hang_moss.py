@@ -1,0 +1,183 @@
+"""More hanging moss on a trunk's file, hung from the limbs a named view's camera sees at the top of its frame (take 141).
+
+SEEN before this was written (a frame of the boardwalk's look view at film beside the look picture, unmarked): the
+look picture hangs moss down from the top edge of its frame, left of the temple and right of it; our frame's top has
+next to none. MEASURED by code through the layout's camera of that picture: the boardwalk's own hanging-moss.glb has 2
+of 12,290 points in the frame; the crossing's four trunks that stand in it have 3, 8, 312 and 0 moss triangles there,
+while their limbs cross the frame's top edge 13 to 23 m from the camera.
+
+The lead's note n2260, point 1 (the boardwalk's moss): "narrower, thinner strands, hung where a limb is seen. The look
+picture's fine pale strands decide."
+
+The step takes a trunk's file as it lies and, with no Blender:
+- finds the places: triangles of the bark (`bark`) whose face looks down (the normal's upright part under
+  -`underside`), that lie `fromStemM` or more in plan from the stem's line (the middle, in plan, of the bark's points
+  lower than `stemFootM`), and whose middle the camera of a named view sees in `band` of its frame (down, in parts of
+  the frame's height; below 0 is above the top edge) and inside its sides; of them, in a drawn order, each that is
+  `everyM` or more from every place taken before it;
+- at each place hangs a number drawn from `perPlace` of tresses: one of the file's own tresses again (drawn among
+  those that read as rows of two points), its top's middle at the place, turned about the upright line by an angle of
+  its own, made as long as a draw from `lengthM` and as wide at its top as a draw from `wideM`; with `skin`, its
+  masks (COLOR_0) are its own: green (wet) and blue (open) a draw each from `skin.wet` and `skin.open`, so that it
+  is drawn darker than the sheet, as moss that hangs wet in the shade under a limb;
+- shortens a tress that would end lower than `lowestM` to end there (one that would be shorter than the least of
+  `lengthM` is not hung), and does not hang one that the view's camera sees before a solid of the layout of a kind of
+  thickenMoss.leftAsItIsBeforeKinds (the pictures have no moss before the faces of the great stone heads).
+No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
+changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
+same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
+this file (hangMoss). It is run on a file once, after thicken_moss.py, never on its own output: it would hang the
+same tresses again. No bpy: binary glTF by hand; the reading and the writing are thicken_moss.py's.
+
+  python3 pipeline/blender/boardwalk/hang_moss.py <trunk.glb in> <trunk.glb out> [<tree whose config and layout are read>]
+"""
+import json, math, os, random, struct, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from thicken_moss import camera, seen, in_frame, boxes, pieces, KIND, WIDE  # noqa: E402
+
+SHAPES = json.load(open(os.path.join(HERE, 'shapes.json'), encoding='utf8'))
+STEP = SHAPES['hangMoss']; ROWS = SHAPES['moss']['tressRows'] + 1; SKIN = STEP.get('skin')
+
+def main(src, out, root):
+    cfg = json.load(open(os.path.join(root, 'config', 'showcase.json'), encoding='utf8'))
+    lay = json.load(open(os.path.join(root, cfg['world']['layout']['path']), encoding='utf8'))
+    b = open(src, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20 + n]); bin0 = 20 + n + 8
+    assert len(g['buffers']) == 1 and 'images' not in g, 'one buffer and no picture inside is read'
+    views = g['bufferViews']
+    def read(i):
+        a = g['accessors'][i]; v = views[a['bufferView']]; k = WIDE[a['type']]; assert v.get('byteStride') in (None, 0)
+        return np.frombuffer(b, dtype=KIND[a['componentType']], count=a['count'] * k, offset=bin0 + v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, k)
+    data = [np.array(read(i)) for i in range(len(g['accessors']))]; target = [views[a['bufferView']].get('target') for a in g['accessors']]
+    every = [(mi, pr) for mi, mesh in enumerate(g['meshes']) for pr in mesh['primitives']]
+    def one(material):
+        found = [(mi, pr) for mi, pr in every if g['materials'][pr['material']]['name'] == material]
+        assert len(found) == 1, 'one list of triangles wears ' + material
+        return found[0]
+    parent = {c: i for i, nd in enumerate(g['nodes']) for c in nd.get('children', [])}
+    def moved(mi):
+        """Where a mesh stands: the moves of its node and of the nodes over it (no turn and no scale is read)."""
+        holders = [i for i, nd in enumerate(g['nodes']) if nd.get('mesh') == mi]; assert len(holders) == 1, 'the mesh hangs in the file once'
+        move = np.zeros(3); k = holders[0]
+        while k is not None:
+            nd = g['nodes'][k]; assert 'rotation' not in nd and 'scale' not in nd and 'matrix' not in nd, 'a node is turned or scaled'
+            move += np.array(nd.get('translation', [0, 0, 0]), dtype=np.float64); k = parent.get(k)
+        return move
+    mi, pr = one(STEP['material']); names = list(pr['attributes']); assert set(names) <= {'POSITION', 'NORMAL', 'TEXCOORD_0', 'TANGENT', 'COLOR_0'}, names
+    mine = set([pr['indices']] + [pr['attributes'][k] for k in names])
+    for _, other in every:
+        if other is not pr: assert not (mine & set([other['indices']] + list(other['attributes'].values()))), 'a list of the moss is shared with another part of the file'
+    move = moved(mi)
+    I = data[pr['indices']].reshape(-1, 3).astype(np.int64); P = data[pr['attributes']['POSITION']].astype(np.float64); count = len(P)
+    of_point = pieces(I, count); of_tri = of_point[I[:, 0]]
+    # The bark, in the world.
+    bmi, bpr = one(STEP['bark']); B = data[bpr['attributes']['POSITION']].astype(np.float64) + moved(bmi); BI = data[bpr['indices']].reshape(-1, 3).astype(np.int64)
+    foot = B[B[:, 1] < STEP['stemFootM']]; assert len(foot), 'the bark has no point under stemFootM'
+    stem = np.array([np.median(foot[:, 0]), np.median(foot[:, 2])])
+    T = B[BI]; mid_t = T.mean(axis=1); nrm = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); ln = np.linalg.norm(nrm, axis=1); nrm = nrm / np.where(ln > 0, ln, 1)[:, None]
+    limb = (ln > 0) & (nrm[:, 1] < -STEP['underside']) & (np.hypot(mid_t[:, 0] - stem[0], mid_t[:, 1 + 1] - stem[1]) >= STEP['fromStemM'])
+    cams = [(row, camera(cfg, lay, row['view'])) for row in STEP['views']]
+    also = [(name, camera(cfg, lay, name)) for name in STEP.get('judgedAlsoIn', [])]
+    kinds = SHAPES['thickenMoss'].get('leftAsItIsBeforeKinds', []); shields = [(cam, boxes(lay, kinds, cam)) for _, cam in cams] if kinds else []; before = {}
+    rng = np.random.default_rng(random.Random(f"{cfg['seed']}:boardwalk:hang-moss:{os.path.basename(src)}").getrandbits(32))
+    # The tresses of the file that read as ROWS rows of two points, each row level and lower than the last: those are hung again.
+    readable = []
+    for c in np.unique(of_point):
+        v = np.nonzero(of_point == c)[0]
+        if len(v) != 2 * ROWS: continue
+        order = v[np.lexsort((v, -P[v][:, 1]))].reshape(ROWS, 2); R = P[order]
+        if np.abs(R[:, 0, 1] - R[:, 1, 1]).max() > 1e-3 or not (np.diff(R[:, 0, 1]) < 0).all(): continue
+        d0 = R[0, 1] - R[0, 0]
+        for r in range(ROWS):
+            if (R[r, 1] - R[r, 0]) @ d0 < 0: order[r] = order[r][::-1]
+        if np.linalg.norm(d0) < 1e-4 or P[order].mean(axis=1)[0, 1] - P[order].mean(axis=1)[-1, 1] < 1e-3: continue
+        readable.append((int(c), order))
+    assert readable, 'no tress of the file reads as rows of two points'
+    # The places.
+    places = []; in_band = {}
+    for row, cam in cams:
+        fx, fy, depth = seen(mid_t, cam); lo, hi = row['band']
+        ok = limb & (depth > 0.1) & (fx >= 0) & (fx <= 1) & (fy >= lo) & (fy <= hi); idx = np.nonzero(ok)[0]; in_band[row['view']] = int(len(idx))
+        for t in rng.permutation(idx):
+            at = mid_t[t]
+            if all(np.linalg.norm(at - q) >= STEP['everyM'] for q, _ in places): places.append((at, cam))
+    lists = {name: [data[pr['attributes'][name]]] for name in names}; more_tris = []; base = count
+    hung = 0; too_short = 0; long_ = []; wide_ = []; where = []; also_seen = {name: [] for name, _ in also}
+    for at, cam in places:
+        for _ in range(int(rng.integers(STEP['perPlace'][0], STEP['perPlace'][1] + 1))):
+            c, order = readable[int(rng.integers(len(readable)))]; R = P[order]; mid = R.mean(axis=1); half = (R[:, 1] - R[:, 0]) / 2
+            long0 = float(mid[0, 1] - mid[-1, 1]); wide0 = float(np.linalg.norm(half[0]) * 2)
+            deg = rng.uniform(0, 360); length = rng.uniform(*STEP['lengthM']); wide = rng.uniform(*STEP['wideM']); co = math.cos(math.radians(deg)); si = math.sin(math.radians(deg))
+            wet = rng.uniform(*SKIN['wet']) if SKIN else 0.0; open_ = rng.uniform(*SKIN['open']) if SKIN else 1.0
+            length = min(length, float(at[1]) - STEP['lowestM'])
+            if length < STEP['lengthM'][0]: too_short += 1; continue
+            def turned(a):
+                """Vectors turned about the upright line by this tress's angle."""
+                return np.stack([a[..., 0] * co + a[..., 2] * si, a[..., 1], -a[..., 0] * si + a[..., 2] * co], axis=-1)
+            rel = (mid - mid[0]) * (length / long0); m2 = at + turned(rel); h2 = turned(half) * (wide / wide0)
+            Q = np.stack([m2 - h2, m2 + h2], axis=1).reshape(-1, 3)
+            stands = None
+            for cam2, rows in shields:
+                ok, fx, fy, depth = in_frame(Q, cam2)
+                if not ok.any(): continue
+                for name, x0, x1, y0, y1, far in rows:
+                    if depth[ok].min() < far and fx[ok].max() >= x0 and fx[ok].min() <= x1 and fy[ok].max() >= y0 and fy[ok].min() <= y1: stands = name; break
+                if stands: break
+            if stands: before[stands] = before.get(stands, 0) + 1; continue
+            flat = order.reshape(-1); place = {int(p_): j for j, p_ in enumerate(flat)}; tris = I[of_tri == c]
+            lists['POSITION'].append((Q - move).astype(np.float32))
+            for name in names:
+                if name == 'POSITION': continue
+                a = data[pr['attributes'][name]][flat]
+                if name == 'NORMAL': a = turned(a.astype(np.float64)).astype(np.float32)
+                if name == 'TANGENT': a = np.concatenate([turned(a[:, :3].astype(np.float64)), a[:, 3:]], axis=-1).astype(np.float32)
+                if name == 'COLOR_0' and SKIN:
+                    # The hung tress's own masks: green wet, blue open, one draw of each for the tress (the red, the moss, and the fourth stay the file's).
+                    top_of = np.iinfo(a.dtype).max if a.dtype.kind == 'u' else 1.0; a = a.copy()
+                    a[:, 1] = np.asarray(round(wet * top_of) if a.dtype.kind == 'u' else wet, dtype=a.dtype); a[:, 2] = np.asarray(round(open_ * top_of) if a.dtype.kind == 'u' else open_, dtype=a.dtype)
+                lists[name].append(a)
+            more_tris.append(np.vectorize(place.get)(tris) + base); base += len(flat); hung += 1; long_.append(length); wide_.append(wide)
+            ok, fx, fy, depth = in_frame(Q, cam)
+            if ok.any(): where.append((float(fx[ok].min()), float(fx[ok].max()), float(fy[ok].min()), float(fy[ok].max()), float(depth[ok].min())))
+            for name, cam3 in also:
+                ok, fx, fy, depth = in_frame(Q, cam3)
+                if ok.any(): also_seen[name].append((float(fx[ok].min()), float(fx[ok].max()), float(fy[ok].min()), float(fy[ok].max()), float(depth[ok].min())))
+    def r3(x): return round(float(x), 3)
+    def three(a): return [r3(min(a)), r3(float(np.median(a))), r3(max(a))] if a else None
+    def box(rows): return {'tresses': len(rows), 'across': [r3(min(q[0] for q in rows)), r3(max(q[1] for q in rows))] if rows else None,
+                           'down': [r3(min(q[2] for q in rows)), r3(max(q[3] for q in rows))] if rows else None, 'nearestM': round(min(q[4] for q in rows), 1) if rows else None}
+    said = {'file': os.path.basename(src), 'views': STEP['views'], 'seed': cfg['seed'], 'stemAt': [r3(stem[0]), r3(stem[1])], 'barkTrianglesInBand': in_band, 'places': len(places),
+            'hung': hung, 'notHungTooShort': too_short, 'notHungBefore': before, 'tressesHungAgainFrom': len(readable), 'skin': SKIN, 'longM': three(long_), 'wideAtTopM': three(wide_),
+            'inTheFrameOfItsView': box(where), 'judgedAlsoIn': {name: box(rows) for name, rows in also_seen.items()}, 'mossTrianglesBefore': int(len(I))}
+    if not hung:
+        open(out, 'wb').write(b); said.update({'mossTrianglesNow': int(len(I)), 'bytes': len(b), 'sameBytes': True})
+        print('HANG', json.dumps(said)); return
+    for name in names:
+        i = pr['attributes'][name]; old = data[i]; new = np.concatenate(lists[name], axis=0).reshape(-1, old.shape[1]).astype(old.dtype)
+        data[i] = np.ascontiguousarray(new); g['accessors'][i]['count'] = int(len(new))
+        if name == 'POSITION': g['accessors'][i]['min'] = [float(x) for x in new.min(axis=0)]; g['accessors'][i]['max'] = [float(x) for x in new.max(axis=0)]
+    points = int(len(data[pr['attributes']['POSITION']])); assert points == base
+    I2 = np.concatenate([I] + more_tris, axis=0)
+    ia = g['accessors'][pr['indices']]; ia['componentType'] = 5123 if points <= 65535 else 5125
+    data[pr['indices']] = I2.astype(KIND[ia['componentType']]).reshape(-1, 1); ia['count'] = int(I2.size)
+    now = data[pr['attributes']['POSITION']].astype(np.float64); assert now[count:, 1].min() + move[1] >= STEP['lowestM'] - 1e-4, 'a hung tress ends lower than lowestM'
+    # The file again: every list of the file in its order, each in a stretch of its own.
+    blob = bytearray(); new_views = []
+    for i, a in enumerate(g['accessors']):
+        while len(blob) % 4: blob.append(0)
+        raw = np.ascontiguousarray(data[i]).tobytes(); view = {'buffer': 0, 'byteLength': len(raw), 'byteOffset': len(blob)}
+        if target[i] is not None: view['target'] = target[i]
+        new_views.append(view); blob.extend(raw); a['bufferView'] = i; a.pop('byteOffset', None)
+    while len(blob) % 4: blob.append(0)
+    g['bufferViews'] = new_views; g['buffers'][0]['byteLength'] = len(blob)
+    js = json.dumps(g, separators=(',', ':')).encode('utf8'); js += b' ' * (-len(js) % 4)
+    total = 12 + 8 + len(js) + 8 + len(blob)
+    open(out, 'wb').write(b'glTF' + struct.pack('<II', 2, total) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(blob)) + b'BIN\0' + bytes(blob))
+    said.update({'mossTrianglesNow': int(len(I2)), 'mossPoints': points, 'trianglesOfTheFile': sum(int(g['accessors'][p_['indices']]['count']) // 3 for _, p_ in every), 'bytes': total,
+                 'lowestHungM': r3(now[count:, 1].min() + move[1])})
+    print('HANG', json.dumps(said))
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else os.path.abspath(os.path.join(HERE, '..', '..', '..')))
