@@ -205,15 +205,15 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "74a122a6",
+  "commit": "3dc9148e",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
   ],
   "files": {
    "blade": {
-    "bytes": 1063220,
-    "sha256": "b3067b41a300f5e4988ffd42805b6756a462e20d70aedc5985b5d429366f25d6"
+    "bytes": 1063224,
+    "sha256": "318aeb8ff027d85b7d7bf5c5d7a18bd9c56282e40b546149ffab9b23ac940d27"
    },
    "sheath": {
     "bytes": 605784,
@@ -221,7 +221,7 @@
    },
    "light": {
     "bytes": 3446668,
-    "sha256": "839e54a5690e538b311bd780eaae5c5a6634e4419650cdadea88df8996af88f5"
+    "sha256": "6b7f4a14b7cef4c4ce184c36506ca386da746d88c691144fb601903b91f57ab7"
    },
    "beltHook": {
     "bytes": 90172,
@@ -242,12 +242,12 @@
   },
   "sheets": {
    "machete-steel.colour.png": {
-    "bytes": 279340,
-    "sha256": "1b6c0746bf2bdd933470105d6edd19b54d3c6e03b0d5ff17e6ed095199f61e57"
+    "bytes": 301929,
+    "sha256": "d44c0b6e0b2f701dc8862318f12d66b56dff75ac811e78c45fa2f6270b8227f7"
    },
    "tool-grip-wood.colour.png": {
-    "bytes": 698400,
-    "sha256": "e23fb2662348adf60581240eef4fd69e13f2f30c423b99a07e5edb7480c48628"
+    "bytes": 698401,
+    "sha256": "243f837241b94622e16d08785b7c83a726a5c043c894a0d1512cb32eb3a0181a"
    },
    "tool-brass.colour.png": {
     "bytes": 47692,
@@ -292,7 +292,7 @@
   },
   "table": {
    "bytes": 8650,
-   "sha256": "f452062875ed4183ec612c496bc914b5898040c3b1f75631a07892d18c9af758",
+   "sha256": "b4f5837852eeecb8c8074259ef6df4fd529f0efaefeb1018ed9a0267c30531b7",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -310,7 +310,7 @@
      "tool-copper",
      "sheath-leather"
     ],
-    "bytes": 1063220
+    "bytes": 1063224
    },
    "sheath": {
     "triangles": 8432,
@@ -363,7 +363,7 @@
      "colour": "machete-steel.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 354655
+      "colour": 366862
      },
      "wornBy": [
       "machete"
@@ -374,7 +374,7 @@
      "colour": "tool-grip-wood.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 824378
+      "colour": 824367
      },
      "wornBy": [
       "machete"
