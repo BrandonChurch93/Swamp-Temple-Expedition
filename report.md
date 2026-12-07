@@ -2,6 +2,13 @@
 
 Written Dec 6, 2026, 8:40 PM MT (clock read 20:40:31), whole, ahead of the limit of 8:55 PM MT. The whole report before it: 6:36 PM MT, Dec 6, added to at 6:51, 6:58, 7:04, 7:07, 7:13, 7:20, 7:37, 7:43, 7:51, 8:03, 8:07, 8:11, 8:14, 8:19, 8:22, 8:26 and 8:28 PM MT; all of them are folded in here. The next whole report: 10:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 8:52 PM MT (clock read 20:52:34)
+
+- Take 120 of the boardwalk's bake (the worn long edges of the deck's boards; Next, below) RAN 8:42:07 to 8:42:32 PM MT, exit 0 (MEASURED, the run's own lines). Five files came out other than they lie on my tree, besides those that always do: the boardwalk's two bends and its last run to the break, the landing's platform and its first run; triangles as before (10,024, 6,660, 10,588, 7,276, 12,360). Laid on my tree as a trial, not committed; `npm run parts` 0.
+- SEEN 8:51 PM MT, unmarked, each view's frame before beside the new one and the new one beside its approved picture (`boardwalk.look` beside `LOOK`, `landing.test` beside the landing's picture): no change that my eye can find in either view at the frame's size. STATED: 0 to 0.025 m off an edge is too little to read there. So nothing of it is kept as it is.
+- A second run, the last: the one number raised (`deck.wornEdge.deepM` 0 to 0.05 m; on my machine, not committed), baked 8:51:50 to 8:52:15 PM MT, exit 0, the same five files laid as a trial, frames under way since 8:52 PM MT. If it reads nearer the two pictures it is kept and goes to a four; if not, the trial is taken back whole, the key leaves the bake's `shapes.json` (the code stays, idle without the key), and I go on to the next fault. No third run.
+- `FOR THE BATCH:` stays `b34ff3a9400c4bba5f61ca77eb1c2ddb2e3e3132`. No slip since the whole report.
+
 ## Heads
 
 - `agent/scenes-near-logrun`: `b34ff3a9400c4bba5f61ca77eb1c2ddb2e3e3132` (pushed 8:02 PM MT): the merge of `main` at `eaa184dc5e32d528af848c2a5b15a09ead42c5df` (it brought `kit/CLOCK.json` and `kit/PROGRESS.md` only) on `2c030ebdf4a19b7da40c206a7fcece0f3ea1dbe9`, take 16 of the log run's stone laid on `35d3da13` (the bracket fungi thin, in layers). Out again by a revert of `2c030ebd`. GREEN by its four, every line 0 (below).
