@@ -1,0 +1,36 @@
+The crossing's hanging moss as ragged wisps, take 140: tried twice, NOT kept, taken back.
+Written Dec 7, 2026, 3:48 PM MT (clock read 15:48:46). The deputy's note n3071 (my list: "the hanging moss's sheet toward grey at
+the boardwalk, the crossing and the gate"), then on down my own list: my worst place 2, the crossing's veils.
+
+What it was. The step thicken_moss.py beside shapes.json (no Blender), run on the trunk's file as the bake wrote it
+(crossing-trunk-behind-the-platform-left.glb of the scenes' commit e3099cf2, never on the step's own output), with other
+numbers in the row of crossing.test under thickenMoss.views. With the numbers that stand (take 129: widenTo 2.8, twins 8,
+twinWide [0.7, 1.2], twinSplayM [0.02, 0.12]; the step's twinLength [0.55, 0.95]) the step gave the laid file back byte for
+byte (MEASURED, sha256 6ce812b7...), so the trial began from what lies.
+
+First run: widenTo 1.6, twins 10, twinLength [0.25, 1.0], twinWide [0.4, 1.1], twinSplayM [0.05, 0.35].
+  MEASURED: 1,857 tresses (1,525), 39,292 triangles (36,636), 2,708,428 B (2,506,572); a tress 0.126 m wide at its top in
+  the middle of the file (0.221); no moss point within 0.6 m of the walker's way; parts 0, tsc 0, 34 files / 211 tests, build 0.
+  Seen (frame drawn 3:27 to 3:40 PM MT, beside the crossing's picture and beside take 135's frame, unmarked): thin pale threads
+  that fan out from each place, of unlike length; the flat lower edge is gone.
+  Differs from the picture: its moss is dense dark hanks with ragged ends; ours read as pale fans of straight threads, each
+  apart, which is the fault take 129 mended. Not kept as drawn.
+
+Second run: widenTo 2.4, twins 10, twinLength [0.25, 1.0], twinWide [0.5, 1.2], twinSplayM [0.02, 0.15].
+  MEASURED: 39,292 triangles, 2,708,428 B (sha256 78b7e48e...); a tress 0.189 m wide at its top in the middle of the file;
+  way clear; parts 0, tsc 0, build 0.
+  Seen (frame drawn 3:41 to 3:48 PM MT): hanks much as take 135's, a little thinner and paler, their ends a little more unlike.
+  Differs from the picture: as before. Not plainly nearer than what lies, and paler. Not kept.
+
+Taken back: the three files in the scenes' worktree by git checkout (the trunk's file, the crossing's table, parts/PARTS.json),
+this folder's shapes.json by git checkout, the tree built again (0). Nothing of take 140 is committed on the scenes' branch.
+
+What still reads wrong at the crossing, plainly (the picture left, ours right, in the pair beside this file):
+- Ours hangs six hanks of straight parallel threads from one bough at the upper left, olive green; the picture hangs dark
+  grey-olive moss, curled and ragged, from several limbs left and right and up the trunk's flank.
+- Widths, lengths and splay of the tresses do not close that gap (this take). What would: the sheet's drawing (curled, clotted
+  strands where ours are straight strokes) and more places to hang from (limbs on the right; none of mine stands there now).
+
+Pictures beside this file (unmarked; the approved picture left):
+- crossing-moss-S03-and-take-135-and-take-140.jpg: the picture's moss, take 135's frame, take 140's second run.
+- crossing-test-S03-and-take-140-not-kept-film.jpg: the whole frame of the second run beside the picture.
