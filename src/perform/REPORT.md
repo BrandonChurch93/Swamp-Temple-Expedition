@@ -1289,3 +1289,26 @@ MEASURED on my branch as it stands (`41b3317a`'s tree: my code of `16d3c084` wit
 - The first input that moves his feet: index 1,006; the first turn 71; the first grip 1,765 (MEASURED 6:51 AM MT; nothing before the fight changed since: STATED).
 - The note n3062 (8:58 AM MT, saved word for word): ask M: (a) stays for now (he stands at 4.80 m, the light's reach; the deputy asked the creatures' builder what 4.7 m costs the fight); ask L: (a) (he stands upright); H, K: as I recommended. Nothing to change in the code for it.
 - A slip of reading, the eighth (rule 1): after my memory was cut at about 8:57 AM MT I ran two commands (the merge of `main` with its push, a line into my state file) before I read the notes again, whole, at 9:02 AM MT. Nothing in the notes read against what they did.
+
+### Looks on my tree with batch 84, each beside its picture, unmarked (9:05 to 9:35 AM MT, Dec 7)
+
+All drawn alone on my own tree (`ab610890`'s code, `main`'s batch 84 with the creatures' `fa981a99` in it, built anew), preview tier, 1280x720, take `39af3fd5` (40,602 ticks); each put beside its approved picture by a plain side-by-side, nothing drawn on either; opened and judged by eye. Plain copies under `out/look/` (`perform-*-on-batch-84-take-39af3fd5-preview-beside-NN.jpg`).
+
+The fight, beside picture 08:
+- Tick 21,798, the last ticks of the first rear he lights, from 4.80 m: the reared spider stands whole in his frame, its body at the middle, its two raised legs up into the upper corners and inside the frame, its feet near the lower edge; no hand, no lantern, no blade. Still wrong and mine: it fills more of his frame than of the picture's (the light's reach holds him at 4.80 m; ask M, (a) by n3062); he looks level from 1.65 m where the picture looks up from the floor (ask L, (a) by n3062). Not mine: a dark lump with thick straight legs where the picture has slender jointed legs with a rim of light; a flat white far end.
+- Tick 22,000, the spider coming after him: it stands low and whole in the middle of his frame, about half its width, his eyes down on it; nothing of his hands. Wrong: nothing of mine I can name; pale stand-in shapes at the lower left corner (not mine).
+- Tick 22,228, a later rear from 3.00 m: the spider fills the frame, its raised legs cut by the upper and the side edges. That is ask K ((a) stays, by n3062): the walk's table counts the light's distance from where he stood for the hit.
+- Tick 23,110, before the last cut, from 2.50 m (`fightGapM`), his eyes 30 degrees down on it: its legs fill the frame from edge to edge and are cut on three sides; its body in the upper middle. The nearest and least readable frame of the fight. The 2.50 m are the config's; with the creatures' longer legs (`fa981a99`) that distance no longer shows it whole. I change no number; named here for the creatures' builder and the deputy.
+
+The log run, beside picture 06 (held beside a look of his for the first time):
+- Tick 13,900, the stop on the sill (z -0.60), his eyes on the swinging logs, 7 degrees down: the corridor's length, three logs hanging in it, the first swung to the right and cut by the right edge, the floor over the lower half, no roof. Tick 14,040, his look where the picture looks (level, from z -0.84, 0.31 m short of the place the picture was taken from): the roof and both walls as the picture has them, the far end in the middle; but the logs hang low in his frame, the first cut by the lower edge, and at that tick its rope hangs down the middle before the far end.
+- Wrong and mine: the picture was taken from 0.82 m over the floor, at the logs' own height, so its logs hang across the middle; his eyes stand at 1.65 m, so they hang under the middle of his frame at any look that also shows the roof. He stays upright (as ruled for the spider, ask L). I changed nothing; ask N below.
+- Not mine, named: the logs are drawn hanging along the corridor and are seen end on, as discs; the picture's lie across it and are seen along their length. Their ropes are pale thick knotted strings; the picture's are thin and brown. No warm shafts from the roof's hole.
+
+The escape, beside picture 13:
+- Tick 36,490, the look back as he goes on (8 degrees up): the hall behind him, brown water bursting in along both walls as in the picture, the roots hanging, the far end in haze. The dark shape at the lower left that I named before is the fallen spider lying where it fell: no fault. Not mine: no falling blocks, no warm rays; a white far end.
+
+The gate, beside picture 05:
+- Tick 12,160, the breath 4.00 m before the door (the lead's ruling on ask B): the round door stands in the middle and fills his frame's height; ivy and roots hang before its left side. It is the near look that was ruled, not the picture's (taken 12.5 m off with a long lens; his walking look from there was shown before). Wrong: nothing of mine I can name here.
+
+Ask N (new; I go by (a)): at the log run's sill his look where picture 06 looks is level, at the end of the picture's line of sight, as in the hall of roots (ask C). (a) it stays; (b) he looks about 5 degrees further down there so the logs stand nearer the middle and the roof's band shrinks to the picture's. I recommend (a): the gain is small beside what the logs' own drawing and the light still lack.
