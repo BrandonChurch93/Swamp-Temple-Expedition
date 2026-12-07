@@ -2039,12 +2039,12 @@
    "file": "roots-and-moss-over-the-tiers-of-the-temple-front.glb",
    "materials": [
     "gate-front-stone",
-    "hanging-root-curtain",
-    "pale-root-bark-of-the-temple-tree"
+    "gate-root-bark",
+    "hanging-root-curtain"
    ],
-   "triangles": 29714,
-   "bytes": 1581964,
-   "sha256": "5ef027ea604d9b1bd5837aacbf68e630d372d2225c766a0e102f472a03ac6a76"
+   "triangles": 29152,
+   "bytes": 1570900,
+   "sha256": "89442f47213ccd9d9895ec7a42836433f203274d730b0c2eccfed45e5d18a57b"
   },
   {
    "part": "gate.round-stone-door",
@@ -2190,7 +2190,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 151462,
+ "triangles": 150900,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2240,13 +2240,13 @@
    ],
    "min": [
     -5.3315,
-    -0.0384,
+    -0.0264,
     -2.7635
    ],
    "max": [
-    5.4697,
+    5.4694,
     5.7203,
-    2.4803
+    2.5426
    ]
   },
   {
@@ -2447,11 +2447,11 @@
    "longestM": 3.56,
    "runOn": 3,
    "forks": 20,
-   "stout": 17,
-   "stoutTwigs": 314,
+   "stout": 18,
+   "stoutTwigs": 312,
    "stoutLongestM": 7.34,
    "stoutForks": 28,
-   "stoutEnds": 29
+   "stoutEnds": 33
   },
   "cutVines": {
    "strands": 27,
