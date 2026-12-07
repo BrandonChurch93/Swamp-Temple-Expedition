@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { faultsOf, NO_TURN, standInsOf, type PlanPoint, type StandIn, type StandInShape, type WaterMark } from '../../src/core/draw.ts';
+import type { LookHook } from '../../src/core/look-hook.ts';
 import { colourOfName, STANDIN_VIEWS, StandInWorld, trianglesOf, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
 import { SMALL_COLLIDERS, SMALL_FLOOR, SMALL_PATH, smallWorld, UNREAD_WORLD } from './small-world/small-world.ts';
 
@@ -315,5 +316,60 @@ describe('the drawer of stand-ins and the marks on the water, as the gathering o
     expect(told(world, undefined, [mark(0)])).toBeNull();
     expect(told(world, undefined)).toBeNull();
     expect(told(world, undefined)).toEqual([]);
+  });
+
+  // Where the look says what it draws for the marks (the hook's `marksMoved`, src/core/look-hook.ts), a ring is
+  // told by its ball like any other thing that moved, and the frame outside it is kept.
+  const hooked = (balls: (picture: WorldPicture) => readonly (readonly number[])[] | null) => {
+    const asked: (number | undefined)[] = [];
+    const hook = { marksMoved: (picture: WorldPicture) => (asked.push(picture.tick), balls(picture)) } as unknown as LookHook;
+    const world = new StandInWorld(numbers, null, hook);
+    expect(told(world, 0)).toBeNull();
+    expect(told(world, 1)).toEqual([]);
+    return { world, asked };
+  };
+  /** A look whose ring grows by a metre a tick about its mark and has left after `life` ticks; a wake is a ball of one metre where it is. */
+  const rings = (life: number) => (picture: WorldPicture) => (picture.waterMarks ?? []).flatMap((m) => {
+    const age = (picture.tick ?? 0) - m.bornTick;
+    if (m.headingDeg !== undefined) return [[m.at[0] + age * (m.speedMps ?? 0), m.at[1], m.at[2], 1]];
+    return age > 0 && age <= life ? [[m.at[0], m.at[1], m.at[2], age]] : [];
+  });
+
+  it('where the look tells what it draws for the marks, a ring is told by its ball, and once more after it has left', () => {
+    const { world, asked } = hooked(rings(9));
+    // A mark that only stands draws nothing: the look is not asked.
+    expect(told(world, 2, [mark(2)])).toEqual([]);
+    expect(asked).toEqual([]);
+    expect(told(world, 3, [mark(3), mark(1)])).toEqual([[0, 0, 1, 2]]);
+    // The ball of the picture before lies within the ball of this one: it is told once.
+    expect(told(world, 4, [mark(4), mark(1)])).toEqual([[0, 0, 1, 3]]);
+    // The mark has left the list: the water where its ring lay is told once more, and then the page is at rest.
+    expect(told(world, 5, [mark(5)])).toEqual([[0, 0, 1, 3]]);
+    expect(told(world, 6, [mark(6)])).toEqual([]);
+    expect(asked).toEqual([3, 4]);
+    // A wake moves away from where it was: the ball before is told beside the ball now.
+    expect(told(world, 7, [mark(4, { headingDeg: 90, speedMps: 3 })])).toEqual([[9, 0, 1, 1]]);
+    expect(told(world, 8, [mark(4, { headingDeg: 90, speedMps: 3 })])).toEqual([[12, 0, 1, 1], [9, 0, 1, 1]]);
+    expect(told(world, 9)).toEqual([[12, 0, 1, 1]]);
+    expect(told(world, 10)).toEqual([]);
+  });
+
+  it('a ring past the life the look gives it draws nothing, though the walk still keeps its mark: the page is at rest', () => {
+    const { world, asked } = hooked(rings(2));
+    expect(told(world, 2, [mark(1)])).toEqual([[0, 0, 1, 1]]);
+    expect(told(world, 3, [mark(1)])).toEqual([[0, 0, 1, 2]]);
+    expect(told(world, 4, [mark(1)])).toEqual([[0, 0, 1, 2]]);
+    for (const tick of [5, 6, 7]) expect(told(world, tick, [mark(1)])).toEqual([]);
+    expect(asked).toEqual([2, 3, 4, 5, 6, 7]);
+  });
+
+  it('where the look cannot say, or hands what is no ball, the marks are a change no ball tells, as without the hook', () => {
+    const answers: (readonly (readonly number[])[] | null)[] = [null, [[0, 0, 1, Number.NaN]], [[0, 0, 1]], [[0, 0, 1, -1]], [[0, 0, 1, 2]]];
+    const { world } = hooked(() => answers.shift() ?? null);
+    for (const tick of [2, 3, 4, 5]) expect(told(world, tick, [mark(1)])).toBeNull();
+    // The picture after one no ball told is not told either; the one after that is.
+    expect(told(world, 6, [mark(1)])).toBeNull();
+    expect(told(world, 7)).toEqual([[0, 0, 1, 2]]);
+    expect(told(world, 8)).toEqual([]);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { MOVED_MOST, Moved, ballOfShape, ballRound, type Ball } from './moved.ts';
+import { MOVED_MOST, Moved, ballHolds, ballOfShape, ballRound, isBall, type Ball } from './moved.ts';
 
 describe('what moved by itself', () => {
   const at = (x: number): Ball => [x, 0, 0, 1];
@@ -81,5 +81,18 @@ describe('what moved by itself', () => {
     // The box's own ball, by the largest of the shape's sizes: every corner lies within it.
     expect(ball![3]).toBeCloseTo(3 * Math.sqrt(3), 9);
     expect(ballOfShape(new THREE.Object3D())).toBeNull();
+  });
+
+  it('knows a ball that holds another whole, and four numbers that are a ball', () => {
+    expect(ballHolds([0, 0, 0, 3], [0, 0, 0, 2])).toBe(true);
+    expect(ballHolds([0, 0, 0, 3], [1, 0, 0, 2])).toBe(true);
+    expect(ballHolds([0, 0, 0, 3], [0, 1.5, 0, 2])).toBe(false);
+    expect(ballHolds([0, 0, 0, 2], [0, 0, 0, 3])).toBe(false);
+    expect(ballHolds([4, 0, 0, 1], [4, 0, 0, 1])).toBe(true);
+    expect(isBall([1, 2, 3, 0])).toBe(true);
+    expect(isBall([1, 2, 3])).toBe(false);
+    expect(isBall([1, 2, 3, -1])).toBe(false);
+    expect(isBall([1, Number.NaN, 3, 1])).toBe(false);
+    expect(isBall([1, 2, 3, Number.POSITIVE_INFINITY])).toBe(false);
   });
 });

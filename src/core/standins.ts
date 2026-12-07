@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { standInsOf, type BuiltModel, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
-import { Moved, ballOfShape, type Ball, type Stood } from './moved.ts';
+import { Moved, ballHolds, ballOfShape, isBall, type Ball, type Stood } from './moved.ts';
 import { countWhite } from './count-white.ts';
 import type { LookHook } from './look-hook.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
@@ -352,8 +352,13 @@ export class StandInWorld implements DrawableScene {
   private lightOf: string | null = null;
   /** Whether something changed since it was asked last that no ball tells: the light, or a mark on the water that draws. */
   private untold = true;
-  /** Whether a mark on the water drew in the picture shown last: the picture after it, with none, is a change too. */
-  private marksDrew = false;
+  /**
+   * What the marks on the water drew in the picture shown last, as balls (the look's `marksMoved`, ./look-hook.ts):
+   * none where no mark drew, null where one drew that no ball told. The picture after it is a change there too.
+   */
+  private marksBefore: readonly Ball[] | null = [];
+  /** The balls of the marks on the water since it was asked last: where they draw now and where they drew a picture before. */
+  private marksTold: Ball[] = [];
   /** How many shapes were built since the start: a thing that only moves builds none. */
   private builtCount = 0;
   /** The drawer of the words that float, where the look of the words was handed in, or once they were turned on (`setWords`). */
@@ -482,20 +487,31 @@ export class StandInWorld implements DrawableScene {
       this.drop(kept);
       this.kept.delete(key);
     }
-    // What no ball tells: a light that is not the light of the picture before; a mark on the water that draws,
-    // which spreads or moves with the tick (./draw.ts, WaterMark) and is drawn by the look; and the picture after
-    // the last such mark, where the water it drew in lies as it lay before it.
+    // What no ball tells: a light that is not the light of the picture before.
     const light = JSON.stringify(picture.lights ?? null);
-    const marksDraw = StandInWorld.marksDraw(picture);
-    if (light !== this.lightOf || marksDraw || this.marksDrew) this.untold = true;
+    if (light !== this.lightOf) this.untold = true;
     this.lightOf = light;
-    this.marksDrew = marksDraw;
     this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights, picture.eyes.p);
     StandInWorld.place(this.camera, picture.eyes);
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.
     this.words?.show(picture.things.filter((t): t is Words => t.is === 'words'), picture.eyes.p);
     this.look?.setPicture?.(picture);
+    // A mark on the water that draws spreads or moves with the tick (./draw.ts, WaterMark) and is drawn by the
+    // look, in the water's own surface: only the look can say where. Where it says (`marksMoved` of its hook),
+    // its balls are told with the things that moved, and the balls of the picture before once more unless a ball
+    // of this picture holds them: the water a mark drew in lies, a picture later, as it lay before it. Where the
+    // look does not say, the mark is a change no ball tells, and so is the picture after it.
+    const marksNow = StandInWorld.marksDraw(picture) ? StandInWorld.ballsOf(this.look?.marksMoved?.(picture) ?? null) : [];
+    const marksBefore = this.marksBefore;
+    if (marksNow === null || marksBefore === null) this.untold = true;
+    else this.marksTold.push(...marksNow, ...marksBefore.filter((before) => !marksNow.some((now) => ballHolds(now, before))));
+    this.marksBefore = marksNow;
+  }
+
+  /** What a look handed as the balls of its marks, where each is a ball; null where it handed none or one is no ball. */
+  private static ballsOf(handed: readonly (readonly number[])[] | null): readonly Ball[] | null {
+    return handed !== null && handed.every(isBall) ? handed : null;
   }
 
   /**
@@ -514,15 +530,18 @@ export class StandInWorld implements DrawableScene {
 
   /**
    * What moved by itself since this was asked last (the frame renderer's `takeMoved`): the stand-ins and the
-   * built models that are not where they stood, that came or that went. Null where something changed that no
-   * ball tells. What a look moves by the clock in its own passes (the water's waves, the air) is not among them.
+   * built models that are not where they stood, that came or that went, and the marks on the water where the
+   * look said what it draws for them. Null where something changed that no ball tells. What a look moves by the
+   * clock in its own passes (the water's waves, the air) is not among them.
    */
   takeMoved(): readonly Ball[] | null {
     const own = this.moved.take();
     const built = this.models?.takeMoved() ?? [];
+    const marks = this.marksTold;
+    this.marksTold = [];
     const untold = this.untold;
     this.untold = false;
-    return untold ? null : [...own, ...built];
+    return untold ? null : [...own, ...built, ...marks];
   }
 
   private drop(kept: Kept): void {
