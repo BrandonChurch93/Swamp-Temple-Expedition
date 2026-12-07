@@ -415,7 +415,10 @@ describe('npm run seq -- --blockout --walk <file> --check, on the built page', (
       expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRESET}" is not built`));
       expect(existsSync(join(folder, 'record.json'))).toBe(false);
     }
-  }, 120000);
+    // 600 s, where 120 s stood: a time limit checks the machine, not the build (the lead's note n3030, point 3).
+    // The case took 72 s among the others in the tools' lines of batch 81; in the look's four of Dec 7 it
+    // passed 120 s under the load of the whole test and was green alone, in 58 s, as the look says.
+  }, 600000);
 
   it.skipIf(!hasDist)(`refuses the whole preview of a take that enters one area only, and a file of another format name, each in words and with a code that is not 0${notRun}`, async () => {
     const { TAKE_FORMAT } = await import('../../src/walk/play.ts');

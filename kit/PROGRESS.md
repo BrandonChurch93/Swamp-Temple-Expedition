@@ -28,9 +28,9 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
-- Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: batches: 55 skipped; 74's trial unmerged (Open items); 78 is on `main`, its stone disc by addendum 016 (the lead's call, Brandon's word overturns it); `npm run build` owed here.
-- Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
+- Open step: asked of Brandon, unanswered: the deputy (below); may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
+- Open step: batches: 79 to 81 on `main` (`74245fb8`); 82 green (`5b016081`), its merge owed; seven page tests of the tools, past 900 s here, owed alone; the tools' asks 6 and 8 owed a word.
+- Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Owed: the faults of ten report frames it opened, to their builders; the other frames, newest first.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -252,16 +252,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 6, 2026, 7:34 PM MT, with the status that follows the push of the commit with this line (its turn's last message): hands take 60 from the hands' branch head, opened by the lead (no grid; a working frame, the far end grey stand-ins); heart take 35, gate take 38, causeway take 25 and preview 04 unchanged, attached again, not opened this turn.
 - Dec 6, 2026, 8:51 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 7:36 PM, unchanged and attached again (hands take 60, heart take 35, gate take 38, causeway take 25, preview 04); none opened this turn, no newer frame opened.
 - Dec 6, 2026, 10:55 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the side room's take 43 beside S11, and its skeleton beside S11, from the room's builder's mail of about 10:09 PM MT, opened by the lead 10:46 PM MT (no grid; working frames far below S11: smooth dark block walls, a cold white light patch where S11 has a warm shaft, clothes like stuffed felt, a smooth toy skull); preview 04 unchanged, attached again.
+- Dec 7, 2026, 5:15 AM MT, for the status the lead delivers next (files in `out/work/share/s0530/`): the boardwalk beside `LOOK` (the engine's report, 4:43 AM MT) and the causeway's take 35 beside `S04` (the hero builder's report, 4:02 AM MT), each opened by the lead's deputy about 5:05 AM MT, unmarked. Working frames, far below their pictures: the boardwalk in flat grey haze with dark trunks where `LOOK` has warm low light, the far heads small and dim, no alligator to be seen; the causeway with no water beside the way, flat white air and no low sun through the tree. Preview 04 unchanged, not attached again.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 4, 2026, 2:27 PM MT. 42 minutes added to the build time of Phase 2.
-- Quality clock: 0.0 of 36.0 hours used, 36.0 left (running).
-- Kept for the finished film: 18.0 hours. Free before the build team has finished: 18.0 hours.
+- Clock tick, Dec 7, 2026, 5:15 AM MT. 22 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 31.3 of 72.0 hours used, 40.7 left (running).
+- Kept for the finished film: 36.0 hours. Free before the build team has finished: 4.7 hours.
+- Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 33.9 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 28.2).
+- Build time so far, measured only (build work has no hour cap): 65.3 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 59.6).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -429,20 +431,23 @@ First numbers (Phase 0, step 14), Dec 2, 2026. All on the heavy test scene, a st
 
 ## Judged list
 
-Written from `views` of `config/showcase.json` by `npm run judged`; the rules are those of `kit/07-QUALITY-BAR.md`, Judged views. 19 stills, 14 clips and 1 view of the whole piece.
+Written from `views` of `config/showcase.json` by `npm run judged`; the rules are those of `kit/07-QUALITY-BAR.md`, Judged views. 22 stills, 14 clips and 1 view of the whole piece.
 
 Stills:
 - `landing.test` (unit `landing`): a still, beside `S01`; film tier, 2720x1530 (the file of S01), as wide as the camera of S01 in world/layout.json; judged by every critic.
 - `boardwalk.test` (unit `boardwalk`): a still, beside `S02`; film tier, 2720x1530 (the file of S02), as wide as the camera of S02 in world/layout.json; judged by every critic.
 - `boardwalk.look` (unit `boardwalk`): a still, beside `LOOK`; film tier, 2720x1530 (the file of LOOK), as wide as the camera of LOOK in world/layout.json; judged by every critic.
-- `crossing.test` (unit `crossing`): a still, beside `S03`; film tier, 2720x1530 (the file of S03), as wide as the camera of S03 in world/layout.json; judged by every critic.
+- `crossing.test` (unit `crossing`): the test still of a low view, beside `S03`; film tier, 2720x1530 (the file of S03), as wide as the camera of S03 in world/layout.json; judged by R1 only.
+- `crossing.walker` (unit `crossing`): the walker's still of a low view, beside no picture; look targets `S03`; film tier, 2720x1530 (`formats.sceneStill`), 70 degrees wide (`formats.captureFovDegrees`); judged by every critic but R1.
 - `causeway.test` (unit `causeway`): the test still of a low view, beside `S04`; film tier, 2720x1530 (the file of S04), as wide as the camera of S04 in world/layout.json; judged by R1 only.
 - `causeway.head` (unit `causeway`): the walker's still of a low view, beside no picture; look targets `S04`, `T-G`; film tier, 2720x1530 (`formats.sceneStill`), 70 degrees wide (`formats.captureFovDegrees`); judged by every critic but R1.
 - `gate.test` (unit `gate`): a still, beside `S05`; film tier, 2720x1530 (the file of S05), as wide as the camera of S05 in world/layout.json; judged by every critic.
 - `logrun.test` (unit `logrun`): a still, beside `S06`; film tier, 2480x1395 (the file of S06), as wide as the camera of S06 in world/layout.json; judged by every critic.
 - `roots.test` (unit `roots`): the test still of a low view, beside `S07`; film tier, 2720x1530 (the file of S07), as wide as the camera of S07 in world/layout.json; judged by R1 only.
 - `roots.walker` (unit `roots`): the walker's still of a low view, beside no picture; look targets `S07`, `S08`; film tier, 2720x1530 (`formats.sceneStill`), 70 degrees wide (`formats.captureFovDegrees`); judged by every critic but R1.
+- `roots.murals` (unit `roots`): the walker's still of a low view, beside no picture; look targets `S07`; film tier, 2720x1530 (`formats.sceneStill`), 70 degrees wide (`formats.captureFovDegrees`); judged by every critic but R1.
 - `flooded.test` (unit `flooded`): a still, beside `S09`; film tier, 2720x1530 (the file of S09), as wide as the camera of S09 in world/layout.json; judged by every critic.
+- `flooded.under` (unit `flooded`): a still, beside `S10`; film tier, 2720x1530 (the file of S10), as wide as the camera of S10 in world/layout.json; judged by every critic.
 - `sideroom.test` (unit `sideroom`): a still, beside `S11`; film tier, 2720x1530 (the file of S11), as wide as the camera of S11 in world/layout.json; judged by every critic.
 - `heart.test` (unit `heart`): a still, beside `S12`; film tier, 2720x1530 (the file of S12), as wide as the camera of S12 in world/layout.json; judged by every critic.
 - `escape.test` (unit `escape`): the test still of a low view, beside `S13`; film tier, 2720x1530 (the file of S13), as wide as the camera of S13 in world/layout.json; judged by R1 only.
@@ -460,7 +465,7 @@ Clips, each `quality.clipSeconds` long along the performer's path, at `formats.p
 - `gate`: 8 s, 1280x720 at 30; `T-J`, `T-C` read by R1 by compare stills.
 - `logrun`: 8 s, 1280x720 at 30.
 - `roots`: 8 s, 1280x720 at 30; `S08` read by R1 by its compare still.
-- `flooded`: 8 s, 1280x720 at 30; `S10`, `T-I` read by R1 by compare stills.
+- `flooded`: 8 s, 1280x720 at 30; `T-I` read by R1 by its compare still.
 - `sideroom`: 8 s, 1280x720 at 30.
 - `heart`: 8 s, 1280x720 at 30; `S12b`, `T-D` read by R1 by compare stills.
 - `escape`: 8 s, 1280x720 at 30; `S14` read by R1 by its compare still.
@@ -946,7 +951,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 447 MB free (MEASURED Dec 7, 1:10 AM MT), under `work.freeDiskGb`: no build here until room is made. Memory: `world.ships` overran twice here; whole-world page tests run on builders' machines; batch 74's trial stays unmerged.
+- Disk: 3,125 MB free (MEASURED Dec 7, 5:15 AM MT), under `work.freeDiskGb`. Memory: `world.ships` overran twice here; whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -989,7 +994,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Page tests: one whole-world page open at a time (asked 10:46 PM MT, Dec 6); then its open note | `agent/core-state` `6e416730`; its mend `6c128a1f` read by the lead |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads; n3047 | `54294623` for batch 48; `7c6461d0` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Its next batch by its standing note; the lead's mail that 78 is merged is owed | batch 78 `819d1264` on `main`; logs to `agent/tools-report` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 82's five lines, then its next batch by its standing note and n3048 | batches 79 to 81 `89869e67` on `main`; logs to `agent/tools-report` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3045 | `683b5761` green and offered (STATED 10:30 AM, Dec 6); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13; n3047 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
@@ -2611,6 +2616,12 @@ none
 - Dec 7, 2026, 1:23 AM MT: compaction, the four-hundred-and-thirty-ninth; picture check pass, 26 of 26 (1:23 AM). Read 1:20 AM. Cut before or after 1:18's steps (notes edit, tick, record 438): UNKNOWN; if before, a fault. No new notice.
 - Dec 7, 2026, 1:30 AM MT: compaction, the four-hundred-and-fortieth; picture check pass, 26 of 26 (1:30 AM). Read 1:27 AM. Cut before or after 1:23's steps: UNKNOWN; if before, a fault. No new notice.
 - Dec 7, 2026, 1:39 AM MT: compaction, the four-hundred-and-forty-first; picture check pass, 26 of 26 (1:39 AM). Read 1:33 AM, first; 440's record, running at the cut, ended 1:32 AM. No new notice, no blocked-turn notice.
+- Dec 7, 2026, 4:53 AM MT: faults (STATED by the lead): after the cut that followed 1:33 AM's reading, record 441, three attached files, a notes edit and the 1:45 AM status went before a new reading.
+- Dec 7, 2026, 4:53 AM MT: faults: no reading followed the later cuts while the lead held (wake-ups 2:33, 3:48, 4:48 AM); its deputy's brief went 4:51 AM before one. The deputy: the lead's call, not approved by Brandon.
+- Dec 7, 2026, 4:53 AM MT: compaction, the four-hundred-and-forty-second; picture check pass, 26 of 26 (4:53 AM). Read 4:52 AM by `lead_deputy` for the lead: a fault; the others stand in the two lines above. No new notice told.
+- Dec 7, 2026, 5:15 AM MT: room: `/home/user/b55` taken off by `git worktree remove` (a check tree: test scratch, a build, packages); freed 3,330 MB. Its three unpushed trial commits stay under the local branch `lead/trial-b74-016`.
+- Dec 7, 2026, 5:15 AM MT: batch 81 `89869e67` (batches 79 to 81) merged, `74245fb8`, by the deputy: tsc 0, build 0, 27 of 34 files of the tools' tests green; seven page tests past 900 s, owed alone. n3048 to ten builders.
+- Dec 7, 2026, 5:15 AM MT: `npm run judged`: the Judged list written anew. Ten report frames opened by the deputy, none marked. A status package for the lead: `out/work/share/s0530/`.
 
 ## From planning (Dec 1, 2026)
 
