@@ -31,6 +31,7 @@ import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
 import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, fightLookFaults, fightStandFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
+import { stayFaults, stayWatch } from './stay.ts';
 import { backShotsOf, middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -729,6 +730,8 @@ function lanternFaults(watch: ReturnType<typeof lanternWatch>, tickSeconds: numb
   return out;
 }
 const lantern = lanternWatch(world);
+/** The acts he stays after: which thing his blade goes into, where he stands for the act and the stay, and where his looks at the thing rest (./stay.ts). */
+const stays = stayWatch(world);
 
 /**
  * The lantern at rest until his look up is done (the lead's note n2650 of Dec 4, 2026, 8:52 PM MT, point 3: "From
@@ -1585,6 +1588,7 @@ beforeAll(() => {
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
     back.see(was, inputs, state);
+    { const him = lantern.performer as { gaze: Vec3 | (() => Vec3) | null; raised: Record<'main' | 'other', number> } | null; const gaze = him?.gaze ?? null; stays.see(was, inputs, state, typeof gaze === 'function' ? gaze() : gaze, him === null ? 0 : Math.max(him.raised.main, him.raised.other)); }
     watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state); boatLook.see(was, inputs, state); lantern.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
@@ -2682,6 +2686,37 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('the lantern stands in the lower left of his view for') && line.includes('not 2 to 4 s'))).toBe(true);
     expect(faults.some((line) => line.includes('his look leaves what he raised the lantern for at'))).toBe(true);
   }, NO_CLOCK);
+
+  it('does the acts he stays after at the layout\'s stops (found Dec 7, 2026: in the hall of roots the cut, the lighting of the murals and both stays, 40 s, were made at the hall\'s mouth): where one cut takes two shapes of the scene his feet stand nearest to the one that hangs over the thing of the next act; an act that leaves the table where it stands is not passed over: the light is up before his eyes, on the stop, for a shortest look or more; he stands on the stop the layout\'s way has for it for as many of the shortest looks as the stay has looks; and from there his looks at the thing, half the stay\'s looks or more, never rest twice running at one place', () => {
+    const dt = world.tickSeconds;
+    for (const cut of stays.cuts) console.info(`the whole take: tick ${cut.tick}, \`${cut.act}\` in \`${cut.at}\` took ${cut.gaps.length} shapes: ${cut.gaps.map((g) => `\`${g.part}\` ${g.gapM.toFixed(2)} m from his feet${g.over === null ? '' : `, over \`${g.over}\``}`).join('; ')}.`);
+    for (const stand of stays.stands) console.info(`the whole take: the stay after \`${stand.act}\` in \`${stand.from}\` (${stand.looks} looks): the layout\'s stop ${stand.stop === null ? 'none' : `[${stand.stop.map((v) => v.toFixed(1)).join(', ')}]`}; ${stand.ticks} ticks in the state, ${stand.onStop} of them on the stop (${(stand.onStop * dt).toFixed(1)} s), the light up there for ${(stand.up * dt).toFixed(1)} s; his look rests on the thing from there ${stand.rests.length} times: ${stand.rests.map((r) => `tick ${r.tick} for ${(r.ticks * dt).toFixed(1)} s at [${r.at.map((v) => v.toFixed(2)).join(', ')}]`).join('; ')}.`);
+    expect(stays.cuts.length).toBeGreaterThan(0);
+    expect(stays.stands.length).toBeGreaterThan(0);
+    expect(stayFaults(world, stays)).toEqual([]);
+  });
+
+  it('a broken copy fails: copies of the kept take\'s record (not second performances) are named: his feet nearest to the roots that hang over nothing (as he stood until Dec 7, 2026); the light never up on the stop; a tick too few on the layout\'s stop; and every look at the thing at the one place', () => {
+    const dt = world.tickSeconds;
+    // The cut: the reading of which shape hangs over the next thing handed to the other shape, as if he had stood by that one.
+    const wrongRoots = stays.cuts.map((cut) => { const near = [...cut.gaps].sort((a, b) => a.gapM - b.gapM)[0]; return { ...cut, gaps: cut.gaps.map((g) => ({ ...g, over: g === near ? null : near.over })) }; });
+    const cutFaults = stayFaults(world, { cuts: wrongRoots, stands: [] });
+    // The act passed over: the light never up on the stop.
+    const passedOver = stayFaults(world, { cuts: [], stands: stays.stands.map((stand) => ({ ...stand, up: 0 })) });
+    // A tick too few on the stop.
+    const short = stayFaults(world, { cuts: [], stands: stays.stands.map((stand) => ({ ...stand, onStop: Math.ceil((stand.looks * n.lookSeconds[0]) / dt) - 1 })) });
+    // Every look at the one place: where the first rested.
+    const onePlace = stayFaults(world, { cuts: [], stands: stays.stands.map((stand) => ({ ...stand, rests: stand.rests.map((rest) => ({ ...rest, at: stand.rests[0].at })) })) });
+    console.info(`the whole take's record, broken: ${[...cutFaults, ...passedOver, ...short, ...onePlace].join('; ')}`);
+    expect(cutFaults.length).toBe(stays.cuts.length);
+    expect(cutFaults.every((line) => line.includes('the blade did not go into what covers the thing of the next act'))).toBe(true);
+    expect(passedOver.length).toBe(stays.stands.length);
+    expect(passedOver.every((line) => line.includes('the light is up for 0.0 s'))).toBe(true);
+    expect(short.length).toBe(stays.stands.length);
+    expect(short.every((line) => line.includes('he stands on the layout\'s stop for it'))).toBe(true);
+    expect(onePlace.length).toBeGreaterThan(0);
+    expect(onePlace.every((line) => line.includes('rests where the look before it rested'))).toBe(true);
+  });
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {
     // The lead's ruling 5 of Dec 3, 2026, 6:38 AM MT: each touching is named by its act; a solid no act names, a hand
