@@ -4,6 +4,14 @@ Written Dec 7, 2026, 3:49 PM MT (clock read 15:49:54), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 2:37 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Four low notes of the deputy (2:24, 3:12, 3:18 and 3:45 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 4:43 PM MT, Dec 7 (clock read 16:43:10)
+
+- **A word of mine put right (fault (m)).** I wrote, of takes 140 and 141, that the moss reads as a comb of straight threads because of "the sheet's drawing (straight strokes)". That was STATED from the frames; I had not looked at the sheet. It is wrong. It stands in my words on the bake branch (`4df48279`, `01ac4815`), in the take-141 section of `src/scenes/REPORT-near.md` on `15cc9bc2`, in this report's Next 2 and in the addition of 4:40 below; I put it right in the next words I lay and leave what is pushed as it is.
+- VIEWED now, beside the four (reading alone): the gate's moss sheet. Its five sprigs are curled, tangled, ragged strands with wisps, much as the pictures' moss.
+- MEASURED by reading the bake's code (`pipeline/blender/boardwalk/build.py` on the bake branch, the lines that lay a tress): each tress is one card that wears one whole sprig across its width; the card is as wide as its length times the sprig's own shape times a draw from 0.16 to 0.3, and it narrows to a fifth of that at its lower end. So every sprig is drawn squeezed sideways to 16 to 30 % of itself, and its ragged end runs to a point. That squeezes the curls out: that is the comb. (The crossing's step widens the seen tresses 2.2 or 2.8 times; the gate's step narrows them to a quarter, which take 139 kept as thin threads.)
+- So my Next 2 changes: not a new drawing on the sheet, but the cards' width and their taper. Prepared by the edit tool on the bake's worktree, not run, not committed: the step of take 141 can keep a hung tress nearly as wide at its lower end as at its top. Take 142, after the four: the same 865 tresses with that, framed beside LOOK and `S03`; kept only if the beards read less like a comb. Then the same for the crossing's veils.
+- The four of `15cc9bc2` runs since 4:40:18 PM MT (`build 0`). `FOR THE BATCH` is unchanged (`2b3598fb`).
+
 ## Added 4:40 PM MT, Dec 7 (clock read 16:40:28)
 
 - **Take 141, second run: KEPT.** Hanging moss from the limbs that cross the top of LOOK's frame (my worst place 1). Frames `k203` (`boardwalk.look`, `crossing.test`) and `k204` (`boardwalk.test`), each built first, each 0, VIEWED unmarked beside LOOK, `S03` and `S02`, and the frames' tops cut out one over the other (LOOK, take 135, take 141).
