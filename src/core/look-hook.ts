@@ -51,6 +51,11 @@ export interface LookHook extends WorldLook {
    * say. It is asked after `setPicture`, and only for a picture in which a mark may draw (./standins.ts,
    * `marksDraw`). The drawer tells the gathering of frames these balls, and the balls of the picture before
    * once more (the water a ring has left is another water than a frame before): the frame outside them is kept.
+   * A pixel is gathered anew where the way from the eyes to its place passes through a ball (./renderer.ts,
+   * `calm`), so a ball that holds the eyes takes the whole frame: one ball round a ring that has spread from the
+   * walker's own feet past the height of his eyes keeps nothing. Small balls along the ring's band keep the
+   * water within it and the world over it; the drawer tells at most `MOVED_MOST` balls (./moved.ts) with all
+   * else that moved, and with more the whole frame is gathered anew.
    * Left out, a mark that draws is a change no ball tells, and the whole frame is gathered anew while one draws.
    */
   marksMoved?(picture: WorldPicture): readonly Ball[] | null;
