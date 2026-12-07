@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:21 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:34 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:34 PM MT, Dec 6: trial 51 of the spider's face on the bake branch's tree (the fangs as thin crescents; the body dark under them), not laid (the four have not run on this commit)
+
+- The newest head green by a whole run of my four is `4c9ffca127006afafdb2a5b25bde7971981e5265` (entry 237): it holds the spider's twenty-fourth take and the twenty-third.
+- Trial 51, in a scratch of the bake branch's tree alone, nothing committed there yet, each try beside a closer cut of S08's front, unmarked, film tier, tick 520 of the hall's run, from the walker's eyes (SEEN by me):
+  - first try: each fang's root moved round its jaw's lower outer side, the fang thinner, longer and more hooked. The fangs stood outside the lobes as tusks; S08's hang under the lobes. Not kept.
+  - second try: the root only a little outward, the fang about half as thick as in the twenty-fourth take; the jaws' hair paler at its tips over the crown and dark toward the fang; the hair of the body's lower side dark at its tips, as S08's animal is dark under its body. Nearer S08 than the twenty-fourth take by my eye: two thin crescents that curl in under two lobes, pale above and dark below. Its faults: the fangs' tips hung 0.008 m under the floor at the stand where the take on my branch has 0.006 m (MEASURED by the build), and a fan of pale tips still stands at the foot of the parting.
+  - third try (running): the fang at its earlier length, and the dark of the lower side begun higher on the body's flank.
+- What still looks wrong beside S08 in the newest try, by my own eye: the lobes carry no pale sheen as S08's do; pale tips stand in a fringe along the lobes' lower edge; the hairs at the outline stand as spikes.
+- Next (STATED): the third try seen; if it is kept, the bake branch's commit, three bakes of the same bytes, the lay as the twenty-fifth take with its check, then my four alone.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 11:21 PM MT, Dec 6: my four green alone on the tip with the spider's twenty-fourth take (`4c9ffca1`) (the four have not run on this commit)
 
 - Green by my four #27, run alone on `4c9ffca127006afafdb2a5b25bde7971981e5265`, 10:54:52 to 11:21:12 PM MT (MEASURED; logs kept aside):
