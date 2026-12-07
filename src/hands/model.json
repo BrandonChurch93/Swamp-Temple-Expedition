@@ -1,7 +1,7 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
  "branch": "agent/hands-bake",
- "commit": "b2898313",
+ "commit": "5c3dbd73",
  "scripts": [
   "pipeline/blender/hands/build.py",
   "pipeline/blender/hands/proportions.json",
@@ -21,39 +21,39 @@
  "files": {
   "handRight": {
    "bytes": 4229864,
-   "sha256": "a94c7d6e40620607b04c94d18b9ac1989e76058e6309a4ef7b7d8e662430aba6"
+   "sha256": "ba9d4c04e8333179bbd66a8d45b0c4f56eb022c71e6046f9ea34bedac76c64dc"
   },
   "handLeft": {
    "bytes": 4229864,
-   "sha256": "6b59d2faca02726cbd1d6be4689c94ea6037de84291c3643549fc8832ba69ef2"
+   "sha256": "7c6d52d2e8d74adf9abf67cac0c5c69841e4c11b94a5d02735a4c2a875827334"
   }
  },
  "lighter": {
   "rough": {
    "handRight": {
     "bytes": 1105196,
-    "sha256": "cd48d8faee82068643461775d5b3b68c48bbdbc66f4468e5c4efaff53d233ad6",
+    "sha256": "274d161882fa84454197b0e930256b1ae6355771a3bda7f42ac06778b653655b",
     "vertices": 3758,
     "triangles": 7512,
     "tone": {
      "attribute": "_TONE",
      "points": 6180,
-     "least": 0.5695122480392456,
+     "least": 0.5297867059707642,
      "most": 1.6685404777526855,
-     "mean": 1.0211004027174515
+     "mean": 1.0134118094509859
     }
    },
    "handLeft": {
     "bytes": 1105200,
-    "sha256": "eeb700b0ebbd83d73f7c8760362d68fd31178483991b569fb1d953f0c166adf8",
+    "sha256": "2819f7f0c0e664625b9d1465c5bae4f5d04633ca7bfcc9b124baeda0032bd367",
     "vertices": 3758,
     "triangles": 7512,
     "tone": {
      "attribute": "_TONE",
      "points": 6180,
-     "least": 0.5695122480392456,
+     "least": 0.5297867059707642,
      "most": 1.6685404777526855,
-     "mean": 1.0211004027174515
+     "mean": 1.0134118094509859
     }
    }
   }
@@ -62,16 +62,16 @@
   "handRight": {
    "attribute": "_TONE",
    "points": 44913,
-   "least": 0.557334303855896,
+   "least": 0.512967586517334,
    "most": 1.7000000476837158,
-   "mean": 1.0334036976448708
+   "mean": 1.028642414921423
   },
   "handLeft": {
    "attribute": "_TONE",
    "points": 44913,
-   "least": 0.557334303855896,
+   "least": 0.512967586517334,
    "most": 1.7000000476837158,
-   "mean": 1.0334036976448708
+   "mean": 1.028642414921423
   },
   "note": "The skin's own tone as each full file holds it (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a)): one float a point under the attribute named, read back out of the file's bytes by the hand-in script. 1 leaves the surface's own colour as it is, less is darker (a crease, a hollow, the wrinkled skin over a knuckle), more is paler (the nail's plate, the palm's side). The lighter files hold theirs under lighter."
  },
@@ -137,8 +137,8 @@
    "red": "moss, 0",
    "green": "wet, 0 but on the nail's plate (smoother there)",
    "blue": "open",
-   "blueLeast": 0.524196116611988,
-   "blueMean": 0.9945493637911157
+   "blueLeast": 0.4158328109072667,
+   "blueMean": 0.992713141733385
   }
  },
  "bones": [
