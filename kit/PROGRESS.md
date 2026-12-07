@@ -28,6 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
+- Open step: layout asks: addendum 017 is a draft, not in force; scratch trials asked (n3059): the causeway's water (hero), the cameras of `S01` (near) and `S11` (walk); then a redraft for the lead.
 - Open step: asked of Brandon, unanswered: the deputy (below); may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
 - Open step: batches: 79 to 83 on `main` (`8bbd9587`); batch 84's second laying awaited from `tools_builder` (eight heads; perform's `f4eb0960` out: red with the creatures' new rear).
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT: the lead's call, asked of Brandon. Before it lifts a stop or takes a second way after a blocked turn, it mails the lead first.
@@ -995,15 +996,15 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3051: the key for ask M, one commit, then its five | `agent/core-state` `32a06cdd` green by its five, for batch 85 (STATED 7:15 AM MT, Dec 7) |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3051: the key for ask M | `agent/core-state` `32a06cdd` green by its five, for batch 85 (STATED) |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3050, n3056, n3057: what is its own of `flooded.under` first | `3c56943b` in batch 84's laying (STATED by tools) |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 84 by its standing note, n3048 and n3049 | batches 79 to 83 `075a2177` on `main`; logs to `agent/tools-report` |
-| `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3045 | `683b5761` green and offered (STATED 10:30 AM, Dec 6); bake `c163ff55` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 84's second laying | batches 79 to 83 `075a2177` on `main`; logs to `agent/tools-report` |
+| `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call, none open; `73b0ca1` on `main` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3053, n3056, n3057 | `a2769ad8` in batch 84's laying; bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3050, n3053: the escape first | `8b564fb0` on `main`; `a9fd9a4c` in batch 84's laying; bake `ed923a64` |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load; n3047 | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `1dbf7509` on `main`; `cb74a921` in batch 84's laying |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3050, n3053: where the alligator lies at each view | `fa981a99` in batch 84's laying (STATED by tools) |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3049: the fight seen from further back, the lantern out of the lower left | `f4eb0960` red with creatures' `fa981a99` (STATED by tools, 7:04 AM MT, Dec 7); n3055 |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3055: green with the creatures' new rear | `f4eb0960` red with `fa981a99` (STATED by tools) |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3050, n3053: the outside's air and water | `4f3e1e71` in batch 84's laying (STATED by tools) |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Notes n3050, n3053: the causeway's water | `9d8518cc` on `main`; `93cd761d` in batch 84's laying |
 
@@ -2639,6 +2640,10 @@ none
 - Dec 7, 2026, 7:04 AM MT: the lead (`/root`, 7:05 AM): before the deputy lifts a stop that waits for the lead's word, or takes a second way after a blocked turn, it mails the lead first and names it in the status.
 - Dec 7, 2026, 7:07 AM MT: n3056 to four builders (walk, hands, creatures, near): faults from their 6:55 AM frames, twenty opened by the deputy, none marked; kept as said: the skull, the stand-back, the log run's logs.
 - Dec 7, 2026, 7:36 AM MT: the deputy drew `boardwalk.test`, `flooded.under` and `crossing.test` (film) on `main`; n3057 to walk, look, near. `engine_builder`: `32a06cdd` green, for batch 85 (STATED). Clock ticked 7:34 AM. A status package: `out/work/share/s0800/`.
+- Dec 7, 2026, 7:48 AM MT: the deputy drew `alligator.test`, `roots.murals` and `causeway.head` on `main` and opened them, unmarked; n3058 to hands, creatures, far: no alligator in its own view. Package s0800 went 7:40 AM.
+- Dec 7, 2026, 7:52 AM MT: the lead (`/root`, 7:53 AM) to `walk_builder`: the deputy's notes carry its word for routine work; not for lifting a stop, a second way, a paid call, a publish or a removal.
+- Dec 7, 2026, 8:00 AM MT: the lead read the deputy's draft of addendum 017 (`out/work/drafts/`): no yes, it stays a draft, nothing under `world/` changes; n3059 asks hero, near and walk for scratch trials with numbers.
+- Dec 7, 2026, 8:03 AM MT: compaction, the four-hundred-and-forty-fifth; picture check pass, 26 of 26 (8:03 AM). Read 8:03 AM by the deputy, late: n3059 to three builders, a log line, two edits went first. No blocked-turn notice.
 
 ## From planning (Dec 1, 2026)
 
