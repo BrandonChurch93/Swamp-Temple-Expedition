@@ -1,0 +1,30 @@
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 192 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 558 in the site, 534 written smaller (558 out of the store): 370070344 bytes before, 219150392 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6170060 bytes
+computing gzip size...
+dist/index.html                                      2.03 kB │ gzip:   0.87 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.79 kB
+dist/assets/index-fso07_tv.js                        7.83 kB │ gzip:   3.53 kB
+dist/assets/testscene-BehvCtkI.js                   28.52 kB │ gzip:  10.94 kB
+dist/assets/interface-D3aMsuUh.js                   46.20 kB │ gzip:  17.33 kB
+dist/assets/walked-BBXQX7qf.js                     205.93 kB │ gzip:  66.03 kB
+dist/assets/random-80G4Bif0.js                     599.24 kB │ gzip: 153.39 kB
+dist/assets/world-B4lNllPM.js                    1,334.30 kB │ gzip: 358.40 kB
+dist/assets/_virtual_showcase-world-DHryXP2T.js  1,358.30 kB │ gzip: 200.25 kB
+
+✓ built in 3.90s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.6s of the 3.9s build (94%).
+
+  total  %build  calls   avg   max  callback
+   1.5s     37%      1  1.5s  1.5s  plugin vite:prepare-out-dir · renderStart
+   1.2s     30%      1  1.2s  1.2s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+

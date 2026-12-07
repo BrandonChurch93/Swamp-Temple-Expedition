@@ -1,0 +1,20 @@
+kept take: THE SAME: 40080 ticks, sum 86af753ec5dad12b42477b581ab410c332546557fd98be6e815a87344398bfa6, as tools/kept-take.json keeps it
+determinism: frames 0, 45, 90 at 1280x720, tier preview, in the world, the take of out/work/walk/whole.inputs.take.json, each frame alone in 2 fresh processes
+  process 1, in a run:      frame 0  3c3f4a81bb552817f4e4e987d87a941841ccf20813311ef800e725da1d0f2b98  103.78 s
+  process 1, in a run:      frame 45  6cae3b56fea5edd751cf929b1c9fedef0536d3bceace8c1a35e6d9d9d6d0b265  24.49 s
+  process 1, in a run:      frame 90  5a95cfa7dec379a1fce095b058598f7548bae995e954228b0855a6c74342475b  52.35 s
+  process 1, out of order:  frame 90  5a95cfa7dec379a1fce095b058598f7548bae995e954228b0855a6c74342475b  53.67 s
+  process 1, out of order:  frame 45  6cae3b56fea5edd751cf929b1c9fedef0536d3bceace8c1a35e6d9d9d6d0b265  24.52 s
+  process 1, out of order:  frame 0  3c3f4a81bb552817f4e4e987d87a941841ccf20813311ef800e725da1d0f2b98  50.11 s
+  process 2, alone:         frame 0  3c3f4a81bb552817f4e4e987d87a941841ccf20813311ef800e725da1d0f2b98  109.67 s
+  process 3, alone:         frame 45  6cae3b56fea5edd751cf929b1c9fedef0536d3bceace8c1a35e6d9d9d6d0b265  50.24 s
+  process 4, alone:         frame 90  5a95cfa7dec379a1fce095b058598f7548bae995e954228b0855a6c74342475b  112.71 s
+  process 5, alone:         frame 0  3c3f4a81bb552817f4e4e987d87a941841ccf20813311ef800e725da1d0f2b98  112.61 s
+  process 6, alone:         frame 45  6cae3b56fea5edd751cf929b1c9fedef0536d3bceace8c1a35e6d9d9d6d0b265  50.35 s
+  process 7, alone:         frame 90  5a95cfa7dec379a1fce095b058598f7548bae995e954228b0855a6c74342475b  117.28 s
+  frame 0: the same bytes in all 4 draws
+  frame 45: the same bytes in all 4 draws
+  frame 90: the same bytes in all 4 draws
+determinism: PASS: 12 draws in 7 fresh browser processes, every frame the same bytes alone, in a run and out of order
+take hash bb4d5d7cb053436758c735f31f4a3ce76a9ef57a9e607acbd741270f7d44b316
+written: out/work/determinism/b84/determinism.json
