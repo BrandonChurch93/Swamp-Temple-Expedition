@@ -1859,12 +1859,15 @@ part('world.look', 'the world on the page', () => {
     const view = `${unit}.test`;
     const look = async (query) => {
       const { page } = await openAt({ mode: 'capture', tier: 'rough', ...query });
-      return page.evaluate(async (v) => {
+      const got = await page.evaluate(async (v) => {
         await window.showcase.ready;
         const record = await window.showcase.still(v);
         const info = window.showcase.info();
         return { record, scene: info.scene.name, part: info.world.part };
       }, view);
+      // One page at a time, as in the look test of the shipped site below: closed before the next is opened.
+      await done(page);
+      return got;
     };
     // As the helper opens it: capture, the part, and the mark of a look.
     const given = await look({ part, look: '1' });
@@ -2764,7 +2767,14 @@ part('world.ships', 'the world on the page', () => {
         const record = await window.showcase.still(v);
         return { record, parts: window.showcase.testscene.parts() };
       }, view);
-      return { ...got, said };
+      // One page of the whole world at a time: its lines are taken and it is closed before the next is opened.
+      // MEASURED Dec 6, 2026 on this test alone: with the three pages (bare, the part, the part's look) left open
+      // together the browser's graphics process held 3127 MB and the machine had 1849 MB left; closed one by one,
+      // 1243 MB and 4898 MB. A machine with less to give takes a context away from an older page (the browser's own
+      // console line "CONTEXT_LOST_WEBGL: loseContext: context lost"), which no line of the page calls for.
+      const lines = [...said];
+      await done(page);
+      return { ...got, said: lines };
     };
     const along = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
     const unit = (v) => v.map((x) => x / Math.hypot(...v));
