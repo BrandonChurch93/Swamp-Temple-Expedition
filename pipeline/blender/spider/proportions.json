@@ -85,6 +85,8 @@
     "attribute": "_COAT",
     "byKind": { "skin": 1.0, "leg": 0.8, "palp": 0.8, "jaw": 0.7, "eye": 0.0, "fang": 0.0, "hair": 0.0 },
     "tipBareM": 0.12,
+    "hairSkinNormal01": 1.0,
+    "hairSkinNormalNote": "How far a hair's points face as the skin under the hair faces (trial 49b on the bake branch; S08: the coat takes the light as one soft pelt, not hair by hair): 0 each hair faces as its own three sides, 1 wholly as the skin at its root (1 since trial 49b). The script lays the ways one a point, so that no point of the file is split and the file grows by no byte. At 0 the file's bytes are as before.",
     "recordNote": "How long the look draws the coat at each point of the skin: 0 none, 1 its full length. Nought on the eyes, the fangs, the bristles and the tips of the feet."
   },
   "skeleton": {

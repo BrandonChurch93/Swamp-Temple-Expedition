@@ -68,9 +68,9 @@ def fang_name(side): return f"{SK['fang']}{LG['sideNames'][SIDES.index(side)]}"
 
 class Shell:
     """The faces of the one skin, gathered in the layout's frame, each face turned away from a point inside; each point with the bones that hold it."""
-    def __init__(self): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind = [], [], [], [], [], 'skin', None; self.tips, self.tip = [], False  # tips: whether a point is a hair's tip (the tone of proportions.json)
+    def __init__(self): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind = [], [], [], [], [], 'skin', None; self.tips, self.tip = [], False; self.n, self.out = [], None  # tips: whether a point is a hair's tip (the tone of proportions.json); n: for a hair's point the way the skin faces at the hair's root (coat.hairSkinNormal01), None for a point of the skin
     def point(self, p, uv):
-        self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); self.tips.append(self.tip); return len(self.v) - 1
+        self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); self.tips.append(self.tip); self.n.append(Vector(self.out) if self.out is not None else None); return len(self.v) - 1
     def face(self, idx, inside):
         a, b, c = (self.v[i] for i in idx[:3])
         n = (b - a).cross(c - a)
@@ -167,10 +167,11 @@ def body_hairs(sh):
             if guard: long_m *= H['guardTimes']
             lean = math.radians((H.get('guardLeanDeg', H['leanDeg']) if guard else H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(97, i, j, 2)))
             uv = (UVS['bodyU01'] * ((a / TWO_PI) % 1), (z - Z_FROM) / (Z_TO - Z_FROM))
+            sh.out = out
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - lie * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - lie * (H['wideM'] / 2), uv), sh.point(foot + lie * (H['wideM'] / 2), uv)]
             sh.tip = H.get('guardTipTone', True) if guard else True  # a guard hair's tip may be paler than the coat's (S08: the long hairs lit at the rim)
             tip = sh.point(foot + (out * math.cos(lean) + lie * math.sin(lean)) * long_m, uv)
-            sh.tip = False
+            sh.tip = False; sh.out = None
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
     sh.tag = kind
 
@@ -221,10 +222,11 @@ def jaw_hairs(sh, middle, half, row, bind, seed):
             if guard: long_m *= H['guardTimes']
             lean = math.radians((H.get('guardLeanDeg', H['leanDeg']) if guard else H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(seed, i, j, 2)))
             uv = strip_uv(row, (b / TWO_PI) % 1, i / n)
+            sh.out = out
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
             sh.tip = H.get('tipTone', True)  # a jaw's hair may be darker at its tip than the body's (S08: the jaws dark under a paler fore body)
             tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
-            sh.tip = False
+            sh.tip = False; sh.out = None
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
     sh.tag = kind
 
@@ -293,10 +295,11 @@ def hairs(sh, rows, row, across, over=None, parts=1):
             tip_at = foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m
             if 'underFloorM' in H and min(tip_at.y, foot.y - wide / 2) < GROUND - H['underFloorM']: continue
             uv = strip_uv(row, (a / TWO_PI) % 1, v)
+            sh.out = out
             base = [sh.point(foot + across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot - across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot + along * (wide / 2), uv)]
             sh.tip = H.get('guardTipTone', True) if guard else True  # a guard hair's tip may be paler than the coat's (S08: the long hairs lit at the rim)
             tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
-            sh.tip = False
+            sh.tip = False; sh.out = None
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], p)
     sh.tag = kind
 
@@ -491,6 +494,23 @@ def make_objects(sh, bones):
     me.materials.append(mat)
     me.update()
     if len(me.vertices) != len(sh.v): raise RuntimeError('the mesh does not hold the points as they were built')
+    # A hair's points may face as the skin under the hair faces (coat.hairSkinNormal01 of proportions.json: 0 each hair faces as its own sides, 1 wholly as the skin
+    # at its root), so that the coat takes the light as one soft pelt and not hair by hair. The skin's own points keep the way their faces give them.
+    share = PR['coat'].get('hairSkinNormal01', 0)
+    if share > 0:
+        ways = []
+        for i, v in enumerate(me.vertices):
+            own = Vector(v.normal)
+            if sh.n[i] is not None:
+                mixed = own * (1 - share) + Vector(to_blender(sh.n[i])).normalized() * share
+                own = mixed.normalized() if mixed.length > 1e-9 else own
+            ways.append((own.x, own.y, own.z))
+        # Laid as free ways, one a point (the attribute custom_normal on the points), so that every corner at a point holds the very same way and the
+        # file's writer splits no point.
+        held = me.attributes.new('custom_normal', 'FLOAT_VECTOR', 'POINT')
+        held.data.foreach_set('vector', [value for way in ways for value in way])
+        me.update()
+        if me.normals_domain != 'POINT': raise RuntimeError(f'the ways laid on the points are not held a point: {me.normals_domain}')
     # The coat, one number a point, in an attribute of its own (coat of proportions.json), as the look reads it: a mask, not a drawing.
     me.attributes.new(PR['coat']['attribute'], 'FLOAT', 'POINT')
     coat = me.attributes[PR['coat']['attribute']]
