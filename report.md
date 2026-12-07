@@ -4,6 +4,12 @@ Written Dec 7, 2026, 2:33 PM MT (clock read 14:33:37), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 1:58 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. The deputy's low note of 2:24 PM MT (the house rule on Perplexity's name and logo; "nothing in your work changes"; no reply asked) is saved word for word; nothing of mine shows that name or logo.
 
+## Added 2:42 PM MT, Dec 7 (clock read 14:42:28)
+
+- The four of `2b3598fbbf00646a1c2064f0929d659620d68302` runs since 2:33:18 PM MT (MEASURED: its status file holds `build 0` and nothing after it yet). It ends at about 3:23 PM MT (STATED: the last one took 49 minutes). Until it is green the line `FOR THE BATCH` stays `cc78ba36`.
+- My memory was cut at about 2:37 PM MT (the last clock read before it 14:36:24; the clock read with the notes 14:42:08). Read first, in order: my memory file alone, then n3074 and n3071, then my two state files. No slip; the count stays 132.
+- Beside the four I only read, wrote with the edit and write tools outside the tree under test, and used git. No script ran. Prepared, not run: take 140, the crossing's hanging moss as ragged wisps (worst place 2). What I see in the unmarked pair of `S03` and take 135 (p2): ours hangs a few even, pale green curtains of one length from one limb at the upper left; `S03` hangs grey ragged wisps of unlike length, thinner and darker, from limbs on both sides. The numbers I mean to try stand in my state file (narrower strands, more of them, unlike lengths, a wider splay); they are laid and drawn only after the four has ended, and kept only if the frame reads plainly nearer beside `S03`.
+
 ## The blocked turn (n3071)
 
 - A turn of mine failed before 10:44 AM MT with the notice "Response blocked by safety filter". The step under way was the log run's stone, take 20.
