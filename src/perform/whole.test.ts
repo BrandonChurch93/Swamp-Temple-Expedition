@@ -30,7 +30,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { asideSpanFaults, carryFaults, carryWatch, downFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch } from './view.ts';
+import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
 import { middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -729,11 +729,11 @@ const pictured = picturedWatch(world);
  * the ticks of his walk up to the stop are kept beside it, for the pose his hand has without the lowering.
  */
 const lowLooks: { tick: number; where: string; still: boolean; head: Pose; right: Pose; left: Pose; holds: boolean }[] = [];
-function lowSee(state: WorldState, where: string, still: boolean): void {
+function lowSee(state: WorldState, where: string, still: boolean, into: typeof lowLooks = lowLooks): void {
   const w = state.walker;
   const hands = state.slots[HANDS] as HandsSlot | undefined;
   const copy = (pose: Pose): Pose => ({ p: [...pose.p] as Vec3, q: [...pose.q] as Pose['q'] });
-  lowLooks.push({ tick: state.tick, where, still, head: copy(w.head), right: copy(w.hands[pictured.right]), left: copy(w.hands[pictured.left]), holds: (hands?.hands[pictured.right].holds ?? null) !== null });
+  into.push({ tick: state.tick, where, still, head: copy(w.head), right: copy(w.hands[pictured.right]), left: copy(w.hands[pictured.left]), holds: (hands?.hands[pictured.right].holds ?? null) !== null });
 }
 /** The stops at which he has stood for the picture's look, and those he has walked on from after it: the look is his first stand with what the picture frames in the middle of his view; a tick after he walked on from it is not the look's. */
 const lowStood = new Set<object>();
@@ -775,6 +775,33 @@ function handEnds(hand: Pose): Vec3[] {
  * look begins once it is down) does a hand of his (its middle, the ends of its fingers) or what the right one
  * carries (the points of `toolPoints`) stand in his frame above the lowest tenth of the frame's height.
  */
+/**
+ * His look under the water (the lead's notes n3040 of Dec 5, 2026, point 3: quality first, and n3030, point 3): the
+ * ticks his eyes are under the water he stands in on the way in (`poolWatch`, `under`), from the first of them
+ * until the table stands at another step than it stood at then: after that a hand of his reaches for what lies
+ * in the pool, and a hand at its work is no hand at rest. Each such tick is a row of `lowLooks`, so that
+ * `lowFaults` holds it as it holds every look that stands for a picture's view. The ticks before them at which he
+ * stands in that water with his eyes over it are rows of his way up to that look (the broken copy that holds the
+ * tool as he held it on his way up reads them).
+ */
+const UNDER_WHERE = 'under the water he stands in, until the table\'s next step';
+function underLowWatch(into: typeof lowLooks = lowLooks): (state: WorldState, under: boolean) => void {
+  let step: string | null = null;
+  // His way up to that look: the ticks since he last stepped into water, kept once his eyes go under it.
+  let wade: typeof lowLooks = [];
+  return (state, under) => {
+    if (!under) {
+      if (step !== null || wayOut.has(state.walker.table.at)) return;
+      if (state.walker.waterYM === null || state.walker.waterYM === undefined) wade = [];
+      else lowSee(state, UNDER_WHERE, false, wade);
+      return;
+    }
+    if (step === null) into.push(...wade);
+    step ??= state.walker.table.at;
+    if (state.walker.table.at === step) lowSee(state, UNDER_WHERE, true, into);
+  };
+}
+const underLow = underLowWatch();
 function lowFaults(all: typeof lowLooks): string[] {
   const out: string[] = [];
   const rows = all.filter((row) => row.still);
@@ -1061,19 +1088,215 @@ function carriedFaults(places: typeof pictured.places, reads: typeof pictured.re
  * The stops beside which the picture of the NEXT place of the way was taken, read here from world/layout.json on
  * its own (the lead's note n3040 of Dec 5, 2026, 1:16 PM MT: "Ask 1 (a look up the flight before he bends for the
  * disc, 4 s): yes"): the first camera of the next area stands within this area's bounds, seen from above, and no
- * other stop of this area's way lies nearer to it. With each: where that camera looks.
+ * other stop of this area's way lies nearer to it. With each: where that camera looks. And the stops beside which
+ * the picture of the area ITSELF was taken, where its camera looks level or up (`own`, below; quality first, the
+ * lead's notes n3040, point 3, and n3045, point 1): `next` is then the stop's own unit.
  */
 const aheadStops = stopsIn.flatMap((stop) => {
   type Laid = { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[] } | undefined;
   const laid = (unit: string | undefined): Laid => world.sources.layout.areas.find((a) => a.unit === unit) as unknown as Laid;
   const next = world.table.areas[world.table.areas.findIndex((a) => a.unit === stop.unit) + 1]?.unit;
   const [min, max, from, to] = [laid(stop.unit)?.bounds?.min, laid(stop.unit)?.bounds?.max, laid(next)?.cameras?.[0]?.p, laid(next)?.cameras?.[0]?.look_at];
-  if (next === undefined || min === undefined || max === undefined || from === undefined || to === undefined) return [];
-  if (from[0] < min[0] || from[0] > max[0] || from[2] < min[2] || from[2] > max[2]) return [];
+  // The area's own picture, where its camera stands within the area's own bounds and looks level or up: the stop
+  // of the area's own way nearest that camera; what it looks at is the end of the camera's line of sight in its
+  // own area: the last point of the line, read at every width of a body from the camera on, that is clear of
+  // every solid of the still world by half a width and lies within the area's bounds.
+  const own = (): { stop: typeof stop; next: string; from: Vec3; to: Vec3; own: boolean; late: boolean }[] => {
+    const [at, on] = [laid(stop.unit)?.cameras?.[0]?.p, laid(stop.unit)?.cameras?.[0]?.look_at];
+    if (min === undefined || max === undefined || at === undefined || on === undefined) return [];
+    if (at[0] < min[0] || at[0] > max[0] || at[2] < min[2] || at[2] > max[2] || on[1] < at[1]) return [];
+    const off = (one: { at: number[] }): number => Math.hypot(one.at[0] - at[0], one.at[2] - at[2]);
+    if (stopsIn.some((one) => one.unit === stop.unit && off(one) < off(stop))) return [];
+    const [by, span] = [world.sources.config.walk.bodyWidthM, Math.hypot(on[0] - at[0], on[1] - at[1], on[2] - at[2])];
+    let end: Vec3 | null = null;
+    for (let d = by; span > 0; d += by) {
+      const q: Vec3 = [at[0] + ((on[0] - at[0]) * d) / span, at[1] + ((on[1] - at[1]) * d) / span, at[2] + ((on[2] - at[2]) * d) / span];
+      if (q.some((x, k) => x < min[k] || x > max[k]) || world.ground.solids.some((solid) => clearOf(solid.shape, q) < by / 2)) break;
+      end = q;
+    }
+    if (end === null) return [];
+    // Owed only where his look on the way (performer.build.walkLookDownDeg under the flat) does not hold that end in
+    // the middle half of his frame's height as he stands on the stop, his head toward it.
+    const up = Math.atan2(end[1] - (stop.at[1] + world.sources.config.walk.eyeHeightM), Math.hypot(end[0] - stop.at[0], end[2] - stop.at[2]));
+    if (Math.abs(Math.tan(up + (n.walkLookDownDeg * Math.PI) / 180)) <= viewOf(world).halfHigh / 2) return [];
+    return [{ stop, next: stop.unit, from: [at[0], at[1], at[2]] as Vec3, to: end, own: true, late: false }];
+  };
+  // The picture of the next place, taken inside that place over where his eyes do not come up to (`late`, below;
+  // quality first, the lead's notes n3040, point 3, and n3045, point 1): its camera stands within the next area's
+  // own bounds, higher than his standing eyes (walk.eyeHeightM) are at the nearest place of that area's own way;
+  // this is the last stop of this area's way, it stands behind that camera on its line of sight, no further from
+  // the line over the ground than a step (walk.stepLengthM), and his standing eyes are here less than half as far
+  // from the camera's height as on the next area's way. What he looks at: what the camera looks at, moved as far as
+  // his standing eyes here lie from the camera.
+  const over = (): { stop: typeof stop; next: string; from: Vec3; to: Vec3; own: boolean; late: boolean }[] => {
+    const there = world.sources.layout.areas.find((a) => a.unit === next) as unknown as { bounds?: { min?: number[]; max?: number[] }; path?: { p: number[] }[] } | undefined;
+    const [lo, hi, way] = [there?.bounds?.min, there?.bounds?.max, there?.path ?? []];
+    if (next === undefined || from === undefined || to === undefined || lo === undefined || hi === undefined) return [];
+    if (from[0] < lo[0] || from[0] > hi[0] || from[2] < lo[2] || from[2] > hi[2]) return [];
+    const mine = stopsIn.filter((one) => one.unit === stop.unit);
+    if (mine[mine.length - 1] !== stop) return [];
+    let near: { far: number; y: number } | null = null;
+    for (let k = 0; k + 1 < way.length; k += 1) {
+      const [a, b] = [way[k].p, way[k + 1].p];
+      const long = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2;
+      if (!(long > 0)) continue;
+      const share = Math.min(1, Math.max(0, ((from[0] - a[0]) * (b[0] - a[0]) + (from[2] - a[2]) * (b[2] - a[2])) / long));
+      const far = Math.hypot(a[0] + (b[0] - a[0]) * share - from[0], a[2] + (b[2] - a[2]) * share - from[2]);
+      if (near === null || far < near.far) near = { far, y: a[1] + (b[1] - a[1]) * share };
+    }
+    const walk = world.sources.config.walk;
+    const eyes = stop.at[1] + walk.eyeHeightM;
+    if (near === null || !(from[1] > near.y + walk.eyeHeightM) || !(Math.abs(eyes - from[1]) < (from[1] - near.y - walk.eyeHeightM) / 2)) return [];
+    const flat = Math.hypot(to[0] - from[0], to[2] - from[2]);
+    if (!(flat > 0)) return [];
+    const [ux, uz] = [(to[0] - from[0]) / flat, (to[2] - from[2]) / flat];
+    if (!((from[0] - stop.at[0]) * ux + (from[2] - stop.at[2]) * uz > 0) || Math.abs((from[0] - stop.at[0]) * -uz + (from[2] - stop.at[2]) * ux) > walk.stepLengthM) return [];
+    return [{ stop, next, from: [from[0], from[1], from[2]] as Vec3, to: [to[0] + stop.at[0] - from[0], to[1] + eyes - from[1], to[2] + stop.at[2] - from[2]] as Vec3, own: false, late: true }];
+  };
+  const elseOf = (): ReturnType<typeof own> => { const first = over(); return first.length > 0 ? first : own(); };
+  if (next === undefined || min === undefined || max === undefined || from === undefined || to === undefined) return elseOf();
+  if (from[0] < min[0] || from[0] > max[0] || from[2] < min[2] || from[2] > max[2]) return elseOf();
   const far = (one: { at: number[] }): number => Math.hypot(one.at[0] - from[0], one.at[2] - from[2]);
-  if (stopsIn.some((one) => one.unit === stop.unit && far(one) < far(stop))) return [];
-  return [{ stop, next, from: [from[0], from[1], from[2]] as Vec3, to: [to[0], to[1], to[2]] as Vec3 }];
+  if (stopsIn.some((one) => one.unit === stop.unit && far(one) < far(stop))) return elseOf();
+  return [{ stop, next, from: [from[0], from[1], from[2]] as Vec3, to: [to[0], to[1], to[2]] as Vec3, own: false, late: false }];
 });
+/**
+ * The places at which the way passes where the picture of its own area was taken, read here from world/layout.json
+ * on its own (quality first, the lead's notes n3040 of Dec 5, 2026, point 3, and n3045, point 1: "take the worst
+ * fault you can see in your part beside its approved picture, mend it"): the first camera of an area stands within
+ * the area's own bounds, seen from above, and looks down; no point of the area's way lies within
+ * performer.build.passWithinM of it over the ground; the nearest place of the way to it lies between two of the
+ * way's points, no further from the camera than a step (walk.stepLengthM); and the camera stood no higher than his
+ * standing eyes are there (walk.eyeHeightM). With each: that place of the way (`foot`), the camera's height, and
+ * what he looks at: the point the camera looks at, moved over the ground as far as the place lies from the camera.
+ */
+const passPlaces = world.table.areas.slice(0, -1).flatMap((area) => {
+  const laid = world.sources.layout.areas.find((a) => a.unit === area.unit) as unknown as { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] } | undefined;
+  const [min, max, from, to, path] = [laid?.bounds?.min, laid?.bounds?.max, laid?.cameras?.[0]?.p, laid?.cameras?.[0]?.look_at, laid?.path ?? []];
+  if (min === undefined || max === undefined || from === undefined || to === undefined) return [];
+  if (from[0] < min[0] || from[0] > max[0] || from[2] < min[2] || from[2] > max[2] || !(to[1] < from[1])) return [];
+  if (path.some((point) => Math.hypot(point.p[0] - from[0], point.p[2] - from[2]) <= n.passWithinM)) return [];
+  let best: { foot: Vec3; share: number; far: number } | null = null;
+  for (let k = 0; k + 1 < path.length; k += 1) {
+    const [a, b] = [path[k].p, path[k + 1].p];
+    const long = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2;
+    if (!(long > 0)) continue;
+    const share = Math.min(1, Math.max(0, ((from[0] - a[0]) * (b[0] - a[0]) + (from[2] - a[2]) * (b[2] - a[2])) / long));
+    const foot: Vec3 = [a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share, a[2] + (b[2] - a[2]) * share];
+    const far = Math.hypot(foot[0] - from[0], foot[2] - from[2]);
+    if (best === null || far < best.far) best = { foot, share, far };
+  }
+  const walk = world.sources.config.walk;
+  if (best === null || !(best.share > 0) || !(best.share < 1) || best.far > walk.stepLengthM || from[1] > best.foot[1] + walk.eyeHeightM) return [];
+  return [{ unit: area.unit, foot: best.foot, camY: from[1], to: [to[0] + best.foot[0] - from[0], to[1], to[2] + best.foot[2] - from[2]] as Vec3 }];
+});
+/** Every tick his feet stand still on such a place (performer.build.passWithinM), in its area: whether what the picture looks at from there stands in the middle half of his frame, and where his eyes stand. */
+const passRows: { tick: number; at: number; middle: boolean; eyeY: number; feetY: number }[] = [];
+const passWhere = (one: (typeof passPlaces)[number]): string => `where the way passes the place the picture of \`${one.unit}\` was taken from, [${one.foot.map((v) => Number(v.toFixed(2))).join(', ')}]`;
+function passSee(was: WorldState, state: WorldState): void {
+  const w = state.walker;
+  if (was.walker.feet[0] !== w.feet[0] || was.walker.feet[2] !== w.feet[2]) return;
+  passPlaces.forEach((one, at) => {
+    if (w.table.at.split('.')[0] !== one.unit || Math.hypot(w.feet[0] - one.foot[0], w.feet[2] - one.foot[2]) > n.passWithinM) return;
+    const middle = inFrame(framed(world, w.head, one.to), 1 / 2);
+    passRows.push({ tick: state.tick, at, middle, eyeY: w.head.p[1], feetY: w.feet[1] });
+    // The look stands for the picture's view: his hands and what they carry rest low at it (`lowFaults`).
+    if (middle) lowSee(state, passWhere(one), true);
+  });
+}
+/**
+ * What that look holds, one line for each such place: he stands on it with what the picture looks at from there in
+ * the middle half of his frame for no less than a longest look (performer.build.lookSeconds), and at those ticks
+ * his eyes stand less than half as far from the height the camera stood at as his standing eyes would there.
+ */
+function passLookFaults(places: typeof passPlaces, rows: typeof passRows, dt: number): string[] {
+  const out: string[] = [];
+  places.forEach((one, at) => {
+    const its = rows.filter((row) => row.at === at && row.middle);
+    if (its.length * dt < n.lookSeconds[1]) { out.push(`${passWhere(one)}: he stands there with what the picture looks at in the middle of his frame for ${(its.length * dt).toFixed(1)} s, not for a longest look (${n.lookSeconds[1]} s)`); return; }
+    const standing = Math.abs(one.foot[1] + world.sources.config.walk.eyeHeightM - one.camY);
+    const most = its.reduce((gap, row) => Math.max(gap, Math.abs(row.eyeY - one.camY)), 0);
+    if (standing > 0 && !(most < standing / 2)) out.push(`${passWhere(one)}: at his look his eyes stand ${most.toFixed(2)} m from the height the picture's camera stood at, not less than half of what they stand from it at his full height (${standing.toFixed(2)} m)`);
+  });
+  return out;
+}
+/**
+ * The places at which the way comes DOWN past the height the picture of its own area was taken at, read here from
+ * world/layout.json on its own (quality first, the lead's notes n3040 of Dec 5, 2026, point 3, and n3045, point 1:
+ * "take the worst fault you can see in your part beside its approved picture, mend it"): the first camera of an
+ * area stands within the area's own bounds, seen from above, and looks down; it stands higher than his standing
+ * eyes (walk.eyeHeightM) are at the nearest place of the area's way; the words of no stop of the area send his look
+ * up (`lookedUpAt`: there the picture's look is his first at that stop); and on one stretch of the area's way his standing
+ * eyes go from over the camera's height to under it, at a place behind the camera on its line of sight and no
+ * further from that line over the ground than a step (walk.stepLengthM). With each: that place of the way's line
+ * (`foot`), the camera, the way the camera looks (`line`), and how far his standing eyes are from the camera's
+ * height at the nearest place of the way (`under`).
+ */
+const downPlaces = world.table.areas.slice(0, -1).flatMap((area) => {
+  const laid = world.sources.layout.areas.find((a) => a.unit === area.unit) as unknown as { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[] }[] } | undefined;
+  const [min, max, from, to, path] = [laid?.bounds?.min, laid?.bounds?.max, laid?.cameras?.[0]?.p, laid?.cameras?.[0]?.look_at, laid?.path ?? []];
+  if (min === undefined || max === undefined || from === undefined || to === undefined) return [];
+  if (from[0] < min[0] || from[0] > max[0] || from[2] < min[2] || from[2] > max[2] || !(to[1] < from[1])) return [];
+  if (stopsIn.some((one) => one.unit === area.unit && lookedUpAt(one) !== null)) return [];
+  const walk = world.sources.config.walk;
+  let near: { far: number; y: number } | null = null;
+  for (let k = 0; k + 1 < path.length; k += 1) {
+    const [a, b] = [path[k].p, path[k + 1].p];
+    const long = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2;
+    if (!(long > 0)) continue;
+    const share = Math.min(1, Math.max(0, ((from[0] - a[0]) * (b[0] - a[0]) + (from[2] - a[2]) * (b[2] - a[2])) / long));
+    const far = Math.hypot(a[0] + (b[0] - a[0]) * share - from[0], a[2] + (b[2] - a[2]) * share - from[2]);
+    if (near === null || far < near.far) near = { far, y: a[1] + (b[1] - a[1]) * share };
+  }
+  if (near === null || !(from[1] > near.y + walk.eyeHeightM)) return [];
+  const flat = Math.hypot(to[0] - from[0], to[2] - from[2]);
+  if (!(flat > 0)) return [];
+  const [ux, uz] = [(to[0] - from[0]) / flat, (to[2] - from[2]) / flat];
+  const under = from[1] - near.y - walk.eyeHeightM;
+  return path.slice(0, -1).flatMap((point, k) => {
+    const [a, b] = [point.p, path[k + 1].p];
+    if (!(a[1] + walk.eyeHeightM > from[1]) || !(from[1] > b[1] + walk.eyeHeightM)) return [];
+    const share = (a[1] + walk.eyeHeightM - from[1]) / (a[1] - b[1]);
+    const foot: Vec3 = [a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share, a[2] + (b[2] - a[2]) * share];
+    const behind = (from[0] - foot[0]) * ux + (from[2] - foot[2]) * uz;
+    const aside = Math.abs((from[0] - foot[0]) * -uz + (from[2] - foot[2]) * ux);
+    if (!(behind > 0) || aside > walk.stepLengthM) return [];
+    return [{ unit: area.unit, foot, camY: from[1], line: [to[0] - from[0], to[1] - from[1], to[2] - from[2]] as Vec3, under, min, max }];
+  });
+});
+/** Every tick his feet stand still within a step (walk.stepLengthM) of such a place, within the area's bounds, before he has stood at a stop of the area: whether the way the picture looks, laid through his eyes, stands in the middle half of his frame, and where his eyes stand. */
+const downRows: { tick: number; at: number; middle: boolean; eyeY: number }[] = [];
+const downWhere = (one: (typeof downPlaces)[number]): string => `where the way comes down past the height the picture of \`${one.unit}\` was taken at, [${one.foot.map((v) => Number(v.toFixed(2))).join(', ')}]`;
+function downSee(was: WorldState, state: WorldState): void {
+  const w = state.walker;
+  if (was.walker.feet[0] !== w.feet[0] || was.walker.feet[2] !== w.feet[2]) return;
+  downPlaces.forEach((one, at) => {
+    if (w.feet[0] < one.min[0] || w.feet[0] > one.max[0] || w.feet[2] < one.min[2] || w.feet[2] > one.max[2]) return;
+    if (Math.hypot(w.feet[0] - one.foot[0], w.feet[2] - one.foot[2]) > world.sources.config.walk.stepLengthM) return;
+    const middle = inFrame(framed(world, w.head, [w.head.p[0] + one.line[0], w.head.p[1] + one.line[1], w.head.p[2] + one.line[2]]), 1 / 2);
+    downRows.push({ tick: state.tick, at, middle, eyeY: w.head.p[1] });
+    // The look stands for the picture's view: his hands and what they carry rest low at it (`lowFaults`).
+    if (middle) lowSee(state, downWhere(one), true);
+  });
+}
+/**
+ * What that look holds, one line for each such place: he stands there with the way the picture looks in the middle
+ * half of his frame for no less than a longest look (performer.build.lookSeconds) on end, and at those ticks his
+ * eyes stand less than half as far from the height the camera stood at as his standing eyes do at the nearest
+ * place of the area's way.
+ */
+function downLookFaults(places: typeof downPlaces, rows: typeof downRows, dt: number): string[] {
+  const out: string[] = [];
+  places.forEach((one, at) => {
+    const its = rows.filter((row) => row.at === at && row.middle);
+    let [most, run, last] = [0, 0, -2];
+    for (const row of its) { run = row.tick === last + 1 ? run + 1 : 1; last = row.tick; most = Math.max(most, run); }
+    if (most * dt < n.lookSeconds[1]) { out.push(`${downWhere(one)}: he stands there with the way the picture looks in the middle of his frame for ${(most * dt).toFixed(1)} s on end at the most, not for a longest look (${n.lookSeconds[1]} s)`); return; }
+    const gap = its.reduce((far, row) => Math.max(far, Math.abs(row.eyeY - one.camY)), 0);
+    if (!(gap < one.under / 2)) out.push(`${downWhere(one)}: at his look his eyes stand ${gap.toFixed(2)} m from the height the picture's camera stood at, not less than half of what his standing eyes stand under it where he wades (${one.under.toFixed(2)} m)`);
+  });
+  return out;
+}
 /**
  * Every tick his feet stand by such a stop: whether what that picture looks at stands in the middle half of his
  * frame, how many things he has taken up by then, his head; and, at the first of them, whether one thing lies in
@@ -1085,13 +1308,15 @@ function aheadSee(was: WorldState, state: WorldState): void {
   const w = state.walker;
   if (was.walker.feet[0] !== w.feet[0] || was.walker.feet[2] !== w.feet[2]) return;
   aheadStops.forEach((one, at) => {
-    if (Math.hypot(w.feet[0] - one.stop.at[0], w.feet[2] - one.stop.at[2]) > stopNear) return;
+    // The area's own picture: he comes to stand on the stop itself for it (performer.build.passWithinM), whatever he
+    // has taken up by it before, and what he is still to cut on his way (things of that picture) does not shut it.
+    if (Math.hypot(w.feet[0] - one.stop.at[0], w.feet[2] - one.stop.at[2]) > (one.own ? n.passWithinM : stopNear)) return;
     const first = aheadRows.find((row) => row.at === at);
     let [both, shut] = [first?.both ?? false, first?.shut ?? false];
     if (first === undefined) {
       const held = HAND_NAMES.map((name) => (state.slots[HANDS] as HandsSlot | undefined)?.hands[name].holds ?? null);
       both = held[0] !== null && held.every((id) => id === held[0]);
-      const solids = [...world.ground.solids.map((solid) => solid.shape), ...movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid).map((shape) => shape.shape))];
+      const solids = [...world.ground.solids.map((solid) => solid.shape), ...(one.own ? [] : movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid).map((shape) => shape.shape)))];
       const [by, far] = [world.sources.config.walk.bodyWidthM, Math.hypot(one.to[0] - w.head.p[0], one.to[1] - w.head.p[1], one.to[2] - w.head.p[2])];
       for (let d = by; d < far && !shut; d += by) shut = solids.some((shape) => clearOf(shape, [w.head.p[0] + ((one.to[0] - w.head.p[0]) * d) / far, w.head.p[1] + ((one.to[1] - w.head.p[1]) * d) / far, w.head.p[2] + ((one.to[2] - w.head.p[2]) * d) / far]) < by / 2);
     }
@@ -1099,24 +1324,98 @@ function aheadSee(was: WorldState, state: WorldState): void {
     const taken = view.pickUps.length;
     aheadRows.push({ tick: state.tick, at, middle, taken, both, shut, head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] } });
     // The look stands for the next picture's view: his hands and what they carry rest low at it (`lowFaults`).
-    if (middle && !both && !shut && taken === (first?.taken ?? taken)) lowSee(state, `where the picture of \`${one.next}\` looks, ${stopWhere(one.stop)}`, true);
+    if (middle && !both && (one.late || (!shut && (one.own || taken === (first?.taken ?? taken))))) lowSee(state, `where the picture of \`${one.next}\` looks, ${stopWhere(one.stop)}`, true);
   });
+}
+/**
+ * Every tick he walks with one thing in both hands no further over the ground from the place the picture of a next
+ * place was taken from than he walks in a longest look of a stop (performer.build.lookSeconds, walk.walkSpeedMps):
+ * whether the picture's line of sight stands in the middle tenth of his frame (at his look on the way, performer.build.walkLookDownDeg
+ * under the flat, it stands above that tenth). Read here on its own: what the
+ * camera looks at until his eyes are by the camera's place along that line, then the point of the line as far
+ * before him as that lay before the camera.
+ */
+const aheadWalkRows: { tick: number; at: number; middle: boolean; shut: boolean; thing: string; pitchDeg: number; z: number }[] = [];
+function aheadWalkSee(was: WorldState, state: WorldState): void {
+  const w = state.walker;
+  if (was.walker.feet[0] === w.feet[0] && was.walker.feet[2] === w.feet[2]) return;
+  const held = HAND_NAMES.map((name) => (state.slots[HANDS] as HandsSlot | undefined)?.hands[name].holds ?? null);
+  const thing = held[0];
+  if (thing === null || !held.every((id) => id === thing)) return;
+  const reach = world.sources.config.walk.walkSpeedMps * n.lookSeconds[1];
+  aheadStops.forEach((one, at) => {
+    if (Math.hypot(w.feet[0] - one.from[0], w.feet[2] - one.from[2]) > reach) return;
+    const far = Math.hypot(one.to[0] - one.from[0], one.to[1] - one.from[1], one.to[2] - one.from[2]);
+    const u = [(one.to[0] - one.from[0]) / far, (one.to[1] - one.from[1]) / far, (one.to[2] - one.from[2]) / far];
+    const t = Math.max(0, (w.head.p[0] - one.from[0]) * u[0] + (w.head.p[1] - one.from[1]) * u[1] + (w.head.p[2] - one.from[2]) * u[2]) + far;
+    const on: Vec3 = [one.from[0] + u[0] * t, one.from[1] + u[1] * t, one.from[2] + u[2] * t];
+    const [x, y, z, ww] = w.head.q;
+    // A solid between his eyes and what the picture looks at (a shut door before a camera that stands behind it):
+    // read as at the stop (`aheadSee`); at such a tick the look is not his.
+    const solids = [...world.ground.solids.map((solid) => solid.shape), ...movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid).map((shape) => shape.shape))];
+    const [by, span] = [world.sources.config.walk.bodyWidthM, Math.hypot(one.to[0] - w.head.p[0], one.to[1] - w.head.p[1], one.to[2] - w.head.p[2])];
+    let shut = false;
+    for (let d = by; d < span && !shut; d += by) shut = solids.some((shape) => clearOf(shape, [w.head.p[0] + ((one.to[0] - w.head.p[0]) * d) / span, w.head.p[1] + ((one.to[1] - w.head.p[1]) * d) / span, w.head.p[2] + ((one.to[2] - w.head.p[2]) * d) / span]) < by / 2);
+    aheadWalkRows.push({ tick: state.tick, at, middle: inFrame(framed(world, w.head, on), 9 / 10), shut, thing, pitchDeg: (Math.asin(Math.max(-1, Math.min(1, -(2 * (y * z - ww * x))))) * 180) / Math.PI, z: w.feet[2] });
+  });
+}
+/**
+ * What the look he owes to the picture of a next place holds, one line for each stop of `aheadStops` he came to
+ * with one thing in both hands (no look standing: the lead's note n3030, point 1) and past whose picture's place
+ * he then walks with it, nothing solid between his eyes and what the picture looks at (a camera behind a door
+ * that is still shut owes him nothing): as he passes that place, the picture's line of sight stands in the middle
+ * tenth of his frame for no shorter than the shortest look beside the way lasts (performer.build.wayLookSeconds) on end.
+ */
+function aheadWalkFaults(stops: typeof aheadStops, stood: typeof aheadRows, rows: typeof aheadWalkRows): string[] {
+  const out: string[] = [];
+  let passed = 0;
+  stops.forEach((one, at) => {
+    const first = stood.find((row) => row.at === at);
+    const its = rows.filter((row) => row.at === at && !row.shut);
+    if (first === undefined || !first.both || its.length === 0) return;
+    passed += 1;
+    let [run, best] = [0, 0];
+    its.forEach((row, k) => { run = row.middle ? (k > 0 && its[k - 1].middle && its[k - 1].tick === row.tick - 1 ? run + 1 : 1) : 0; best = Math.max(best, run); });
+    const need = Math.round(n.wayLookSeconds[0] / world.tickSeconds);
+    if (best < need) out.push(`as he walks past the place the picture of \`${one.next}\` was taken from with \`${its[0].thing}\` in both hands, what that picture looks at stands in the middle tenth of his frame for ${best} ticks on end at the most: under the ${need} of a shortest look beside the way, so he passes it without the look he owes`);
+  });
+  if (passed === 0) out.push('he walks past no place the picture of a next place was taken from with one thing in both hands after a stop he came to so');
+  return out;
 }
 /**
  * What the look where the next picture looks holds, one line for each stop of `aheadStops` he comes to with no
  * thing in both hands and with nothing solid before what the picture looks at: before he takes a thing up there,
  * his feet still, what that picture looks at stands in the middle half of his frame for a longest look
- * (performer.build.lookSeconds) at the least.
+ * (performer.build.lookSeconds) at the least. And at a stop beside which the picture of the area itself was taken
+ * looking up (`own`): he comes to stand on the stop, and where that picture's line of sight ends stands in the
+ * middle half of his frame for a longest look, whatever he has taken up there before.
  */
 function aheadFaults(stops: typeof aheadStops, rows: typeof aheadRows): string[] {
   const out: string[] = [];
   let free = 0;
   stops.forEach((one, at) => {
     const its = rows.filter((row) => row.at === at);
+    const need = Math.round(n.lookSeconds[1] / world.tickSeconds);
+    // The area's own picture: he is owed on the stop itself, and looks there for a longest look, his feet still.
+    if (one.own) {
+      const seen = its.filter((row) => row.middle).length;
+      if (its.length === 0) out.push(`${stopWhere(one.stop)}, beside which the picture of its own place \`${one.next}\` was taken looking up: he never comes to stand on the stop, so that picture has no look of his`);
+      else if (!its[0].both && !its[0].shut && seen < need) out.push(`${stopWhere(one.stop)}, beside which the picture of its own place \`${one.next}\` was taken looking up, where that picture's line of sight ends stands in the middle half of his frame at ${seen} of the ticks he stands on the stop: under the ${need} of a longest look`);
+      return;
+    }
+    // The picture of the next place taken over where his eyes do not come up to: the look is made last at the stop,
+    // for a longest look on end, whatever stood before it as he came.
+    if (one.late) {
+      if (its.length === 0) { out.push(`${stopWhere(one.stop)}, the last stop before \`${one.next}\`, whose picture was taken over a place his eyes do not come up to: he never stands there`); return; }
+      if (its[0].both) return;
+      let [run, most] = [0, 0];
+      its.forEach((row, k) => { run = row.middle ? (k > 0 && its[k - 1].tick === row.tick - 1 && its[k - 1].middle ? run + 1 : 1) : 0; most = Math.max(most, run); });
+      if (most < need) out.push(`${stopWhere(one.stop)}, the last stop before \`${one.next}\`, whose picture was taken over a place his eyes do not come up to: that picture's line of sight, laid through his eyes, stands in the middle half of his frame for ${most} ticks on end at the most as he stands there: under the ${need} of a longest look`);
+      return;
+    }
     if (its.length === 0 || its[0].both || its[0].shut) return;
     free += 1;
     const looks = its.filter((row) => row.middle && row.taken === its[0].taken);
-    const need = Math.round(n.lookSeconds[1] / world.tickSeconds);
     if (looks.length < need) out.push(`${stopWhere(one.stop)}, beside which the picture of \`${one.next}\` was taken, what that picture looks at stands in the middle half of his frame at ${looks.length} of the ticks he stands there before he takes a thing up: under the ${need} of a longest look, so he bends for it without a look ahead`);
   });
   if (free === 0) out.push('he comes to no stop beside which the picture of the next place was taken with a hand free and the view open');
@@ -1207,6 +1506,10 @@ beforeAll(() => {
     { const row = pictured.looks[pictured.looks.length - 1]; if (row !== undefined && row.tick === state.tick && !bentDown(row)) lowSee(state, `from the picture's place in \`${row.unit}\``, true); }
     afterCutSee(state);
     aheadSee(was, state);
+    passSee(was, state);
+    downSee(was, state);
+    underLow(state, pool.under(state));
+    aheadWalkSee(was, state);
     footSee(was, state);
     websSee(state);
     if (!wayOut.has(state.walker.table.at)) handsIn.push(state.tick, ...state.walker.hands.main.p, ...state.walker.hands.other.p);
@@ -1405,6 +1708,8 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${raised.join('; ')}; ${walked.join('; ')}`);
     expect(raised.some((line) => line.includes('it does not rest low') && line.includes('from the picture\'s place'))).toBe(true);
     expect(walked.some((line) => line.includes('it does not rest low') && line.includes('at the stop ['))).toBe(true);
+    // And under the water: as he held it as he waded up to the kerb (the lead's note n3040, point 3).
+    expect(walked.some((line) => line.includes('it does not rest low') && line.includes(UNDER_WHERE))).toBe(true);
     expect(lowFaults([])).toEqual(['no look of the take stands for a picture\'s view']);
   });
 
@@ -1476,7 +1781,7 @@ describe('the first whole take', () => {
   it('looks where the picture of the next place looks before he bends for what lies at the stop that picture was taken beside (the lead\'s note n3040: "a look up the flight before he bends for the disc"): his feet still, what that picture looks at stands in the middle half of his frame for a longest look before he takes a thing up there; not while one thing lies in both hands, nor through a solid', () => {
     aheadStops.forEach((one, at) => {
       const its = aheadRows.filter((row) => row.at === at);
-      const looks = its.filter((row) => row.middle && row.taken === its[0]?.taken);
+      const looks = its.filter((row) => row.middle && (one.own || row.taken === its[0]?.taken));
       const mid = looks[Math.floor(looks.length / 2)];
       console.log(`the whole take: ${stopWhere(one.stop)}, beside which the picture of \`${one.next}\` was taken (camera [${one.from.join(', ')}], looking at [${one.to.join(', ')}]): ${its.length === 0 ? 'he never stands there' : its[0].both ? 'one thing lies in both of his hands as he comes to it: no look' : its[0].shut ? 'a solid stands before what the picture looks at as he comes to it: no look' : `what the picture looks at in the middle half of his frame, feet still, for ${(looks.length * world.tickSeconds).toFixed(2)} s (ticks ${looks[0]?.tick} to ${looks[looks.length - 1]?.tick}) before he takes a thing up; his eyes at [${mid?.head.p.map((v) => v.toFixed(2)).join(', ')}], ${mid === undefined ? '?' : Math.hypot(mid.head.p[0] - one.from[0], mid.head.p[1] - one.from[1], mid.head.p[2] - one.from[2]).toFixed(2)} m from the picture's camera`}`);
     });
@@ -1492,6 +1797,101 @@ describe('the first whole take', () => {
     expect(blind.some((line) => line.includes('so he bends for it without a look ahead'))).toBe(true);
     expect(late.some((line) => line.includes('so he bends for it without a look ahead'))).toBe(true);
     expect(full).toEqual(['he comes to no stop beside which the picture of the next place was taken with a hand free and the view open']);
+    // And the stop beside which an area's own picture was taken looking up: a performer who never comes to stand on
+    // it is named, and one who stands on it with his eyes elsewhere is named.
+    const owns = aheadStops.flatMap((one, at) => (one.own ? [at] : []));
+    expect(owns.length).toBeGreaterThan(0);
+    const away = aheadFaults(aheadStops, aheadRows.filter((row) => !owns.includes(row.at)));
+    const down = aheadFaults(aheadStops, aheadRows.map((row) => (owns.includes(row.at) ? { ...row, middle: false } : row)));
+    console.info(`the whole take, broken: ${away.join('; ')}; ${down.join('; ')}`);
+    expect(away.filter((line) => line.includes('he never comes to stand on the stop')).length).toBe(owns.length);
+    expect(down.filter((line) => line.includes('was taken looking up, where that picture\'s line of sight ends stands in the middle half of his frame at 0 of the ticks')).length).toBe(owns.length);
+  });
+
+  it('looks as the picture of the next place looks from the last stop before it, where that picture was taken over a place his eyes do not come up to (quality first, the lead\'s notes n3040, point 3, and n3045, point 1): where the camera of the next area\'s picture stands in that area, higher than his standing eyes are on its way, and the last stop of this area stands behind it on its line of sight with his eyes nearer its height, he stands at that stop with the camera\'s line of sight, laid through his eyes, in the middle half of his frame for a longest look on end (performer.build.lookSeconds)', () => {
+    const lates = aheadStops.flatMap((one, at) => (one.late ? [{ one, at }] : []));
+    for (const { one, at } of lates) {
+      const its = aheadRows.filter((row) => row.at === at);
+      const seen = its.filter((row) => row.middle);
+      const last = seen[seen.length - 1];
+      console.log(`the whole take: ${stopWhere(one.stop)}, the last stop before \`${one.next}\`, whose picture was taken at [${one.from.join(', ')}], ${(one.from[1] - one.stop.at[1] - world.sources.config.walk.eyeHeightM).toFixed(2)} m over his standing eyes here: his feet stand there at ${its.length} ticks from tick ${its[0]?.tick ?? -1}; the camera's line of sight through his eyes, at [${one.to.map((v) => Number(v.toFixed(2))).join(', ')}], in the middle half of his frame at ${seen.length} of them, the last at tick ${last?.tick ?? -1}, his eyes there at [${last?.head.p.map((v) => v.toFixed(2)).join(', ') ?? '?'}]`);
+    }
+    expect(lates.length).toBeGreaterThan(0);
+    expect(aheadFaults(aheadStops, aheadRows).filter((line) => line.includes('whose picture was taken over a place his eyes do not come up to'))).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who climbs down without that look is named, one whose eyes come to that line only in passing, for half a longest look on end, is named, and one who never stands at the stop is named', () => {
+    const lates = aheadStops.flatMap((one, at) => (one.late ? [at] : []));
+    const blind = aheadFaults(aheadStops, aheadRows.map((row) => (lates.includes(row.at) ? { ...row, middle: false } : row)));
+    const half = Math.floor(Math.round(n.lookSeconds[1] / world.tickSeconds) / 2);
+    const passing = aheadFaults(aheadStops, aheadRows.map((row) => (lates.includes(row.at) && row.tick % half === 0 ? { ...row, middle: false } : row)));
+    const away = aheadFaults(aheadStops, aheadRows.filter((row) => !lates.includes(row.at)));
+    console.info(`the whole take, broken: ${blind.join('; ')}; ${passing.join('; ')}; ${away.join('; ')}`);
+    expect(blind.filter((line) => line.includes('for 0 ticks on end at the most')).length).toBe(lates.length);
+    expect(passing.filter((line) => line.includes('whose picture was taken over a place his eyes do not come up to') && line.includes('ticks on end at the most')).length).toBe(lates.length);
+    expect(away.filter((line) => line.includes('he never stands there')).length).toBe(lates.length);
+  });
+
+  it('stops where his way passes the place the picture of the area was taken from, and looks as that picture looks (quality first, the lead\'s notes n3040, point 3, and n3045, point 1): where the camera of an area\'s picture stands in the area itself, looks down, has no point of the way at it, and the way passes within a step of it (walk.stepLengthM) no higher than his standing eyes, he stands on that place of the way with what the picture looks at from there in the middle half of his frame for no less than a longest look (performer.build.lookSeconds), his eyes nearer the height the camera stood at than half of what they are at his full height', () => {
+    const dt = run.performer.dt;
+    passPlaces.forEach((one, at) => {
+      const [rows, its] = [passRows.filter((row) => row.at === at), passRows.filter((row) => row.at === at && row.middle)];
+      console.log(`the look ${passWhere(one)}: his feet stand there at ${rows.length} ticks from tick ${rows[0]?.tick ?? -1}; what the picture looks at from there, [${one.to.map((v) => Number(v.toFixed(2))).join(', ')}], in the middle half of his frame at ${its.length} of them (${(its.length * dt).toFixed(1)} s, ticks ${its[0]?.tick ?? -1} to ${its[its.length - 1]?.tick ?? -1}); his eyes ${its.length > 0 ? (its[Math.floor(its.length / 2)].eyeY - its[Math.floor(its.length / 2)].feetY).toFixed(2) : '?'} m over his feet, the camera ${(one.camY - one.foot[1]).toFixed(2)} m over the place`);
+    });
+    expect(passPlaces.length).toBeGreaterThan(0);
+    expect(passLookFaults(passPlaces, passRows, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who walks past the place without standing on it is named, one who stands there with his eyes elsewhere is named, and one who stands there at his full height (walk.eyeHeightM) is named for his eyes', () => {
+    const dt = run.performer.dt;
+    const past = passLookFaults(passPlaces, [], dt);
+    const away = passLookFaults(passPlaces, passRows.map((row) => ({ ...row, middle: false })), dt);
+    const tall = passLookFaults(passPlaces, passRows.map((row) => ({ ...row, eyeY: row.feetY + world.sources.config.walk.eyeHeightM })), dt);
+    console.info(`the whole take, broken: ${[...past, ...away, ...tall].join('; ')}`);
+    expect(past.some((line) => line.includes('for 0.0 s'))).toBe(true);
+    expect(away.some((line) => line.includes('for 0.0 s'))).toBe(true);
+    expect(tall.some((line) => line.includes('not less than half of what they stand from it at his full height'))).toBe(true);
+  });
+
+  it('stops where his way comes down past the height the picture of the area was taken at, and looks as that picture looks (quality first, the lead\'s notes n3040, point 3, and n3045, point 1): where the camera of an area\'s picture stands in the area itself, looks down and stands higher than his eyes are where he walks there, and his way comes down past its height behind it on its line, he stands there with the way the picture looks in the middle half of his frame for a longest look on end, his eyes less than half as far from the camera\'s height as where he walks on, his hands low (`lowFaults`)', () => {
+    const dt = run.performer.dt;
+    downPlaces.forEach((one, at) => {
+      const [rows, its] = [downRows.filter((row) => row.at === at), downRows.filter((row) => row.at === at && row.middle)];
+      const gap = its.reduce((far, row) => Math.max(far, Math.abs(row.eyeY - one.camY)), 0);
+      console.log(`the look ${downWhere(one)}: his feet stand within a step of it at ${rows.length} ticks from tick ${rows[0]?.tick ?? -1}; the way the picture looks, [${one.line.map((v) => Number(v.toFixed(2))).join(', ')}], in the middle half of his frame at ${its.length} of them (${(its.length * dt).toFixed(1)} s, ticks ${its[0]?.tick ?? -1} to ${its[its.length - 1]?.tick ?? -1}); his eyes then ${gap.toFixed(3)} m from the camera's height at the most (${one.under.toFixed(2)} m under it where he walks on).`);
+    });
+    expect(downPlaces.length).toBeGreaterThan(0);
+    expect(downLookFaults(downPlaces, downRows, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who comes down past the place without standing is named, one who stands there with his eyes elsewhere is named, and one whose eyes stand as far under the camera as where he walks on is named for his eyes', () => {
+    const dt = run.performer.dt;
+    const past = downLookFaults(downPlaces, [], dt);
+    const away = downLookFaults(downPlaces, downRows.map((row) => ({ ...row, middle: false })), dt);
+    const low = downLookFaults(downPlaces, downRows.map((row) => ({ ...row, eyeY: downPlaces[row.at].camY - downPlaces[row.at].under })), dt);
+    console.info(`the whole take, broken: ${[...past, ...away, ...low].join('; ')}`);
+    expect(past.some((line) => line.includes('for 0.0 s on end'))).toBe(true);
+    expect(away.some((line) => line.includes('for 0.0 s on end'))).toBe(true);
+    expect(low.some((line) => line.includes('not less than half of what his standing eyes stand under it'))).toBe(true);
+  });
+
+  it('makes the look he owes to the picture of the next place walking, as he passes where it was taken, where he came to its stop with one thing in both hands (quality first, the lead\'s notes n3040, point 3, and n3044: the worst place of his own area beside its approved picture; n3030, point 1: nobody stands still holding a heavy stone): the picture\'s line of sight in the middle tenth of his frame for a shortest look beside the way on end, his feet going', () => {
+    aheadStops.forEach((one, at) => {
+      const all = aheadWalkRows.filter((row) => row.at === at);
+      const its = all.filter((row) => !row.shut);
+      const looks = its.filter((row) => row.middle);
+      if (all.length > its.length) console.log(`the whole take: the place the picture of \`${one.next}\` was taken from: at ${all.length - its.length} of the ${all.length} ticks he walks by it with one thing in both hands a solid stands between his eyes and what that picture looks at; those ask no look of him.`);
+      console.log(`the whole take: the place the picture of \`${one.next}\` was taken from (camera [${one.from.join(', ')}], looking at [${one.to.join(', ')}]): ${its.length === 0 ? 'he never walks past it with one thing in both hands and nothing solid before what it looks at' : `he walks past it with \`${its[0].thing}\` in both hands at ${its.length} ticks (${its[0].tick} to ${its[its.length - 1].tick}); the picture's line of sight stands in the middle tenth of his frame at ${looks.length} of them${looks.length > 0 ? ` (ticks ${looks[0].tick} to ${looks[looks.length - 1].tick}, his feet from z ${looks[0].z.toFixed(2)} to z ${looks[looks.length - 1].z.toFixed(2)}, his head between ${Math.min(...looks.map((row) => row.pitchDeg)).toFixed(1)} and ${Math.max(...looks.map((row) => row.pitchDeg)).toFixed(1)} degrees)` : ''}`}.`);
+    });
+    expect(aheadWalkFaults(aheadStops, aheadRows, aheadWalkRows)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who walks past the place with his eyes elsewhere is named, and one who never walks past such a place with both hands full is named', () => {
+    const blind = aheadWalkFaults(aheadStops, aheadRows, aheadWalkRows.map((row) => ({ ...row, middle: false })));
+    const none = aheadWalkFaults(aheadStops, aheadRows, []);
+    console.info(`the whole take, broken: ${blind.join('; ')}; ${none.join('; ')}`);
+    expect(blind.some((line) => line.includes('so he passes it without the look he owes'))).toBe(true);
+    expect(none).toEqual(['he walks past no place the picture of a next place was taken from with one thing in both hands after a stop he came to so']);
   });
 
   it('keeps the hand at his left out of the look from where the picture of the place was taken, where it holds nothing (the gap named beside S11, the lead\'s note n2810, point 1): at the ticks he stands by that point, before his head is bent down as far as it goes, the hand, its middle and the ends of its fingers, is in his frame at no more than a tenth of them', () => {
@@ -1861,6 +2261,23 @@ describe('the first whole take', () => {
     expect(retakeFaults(view.pickUps, { ...carry, downs: [] })).toEqual(['he takes up again no thing that both of his hands set down']);
   });
 
+  it('carries the thing in both hands low (the lead\'s notes n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame\'s lower edge", and n3044, Ask B: "the disc carried low behind a new key", performer.build.carryLowerM): at every tick both hands carry it and his look is no lower than his look on the way (performer.build.walkLookDownDeg and the idle drift of his head below the flat), no point of it as the hands draw it stands in his frame', () => {
+    const room = { stepM: n.idleHandM, leastM: Infinity, tick: -1 };
+    const faults = carriedLowFaults(world, carry.drawn, room);
+    console.info(`the whole take: both hands carry a thing at ${carry.drawn.length} ticks; with performer.build.carryLowerM at ${n.carryLowerM} m, at the ticks his look is no lower than his look on the way the thing as it is drawn could rise ${Number.isFinite(room.leastM) ? `${room.leastM.toFixed(3)} m (by steps of ${n.idleHandM} m; tick ${room.tick})` : 'by no measured way'} before a point of it entered his frame.${faults.length > 0 ? ` Named: ${faults.join('; ')}` : ''}`);
+    expect(carry.drawn.length).toBeGreaterThan(0);
+    expect(faults).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who carries the thing where his hands had it before performer.build.carryLowerM, that much higher, before his chest, is named for the thing in his frame; and a take in which he carries nothing at such a look is named', () => {
+    const high = carry.drawn.map((row) => ({ ...row, pose: { p: [row.pose.p[0], row.pose.p[1] + n.carryLowerM, row.pose.p[2]] as Vec3, q: row.pose.q } }));
+    const faults = carriedLowFaults(world, high);
+    console.info(`the whole take, broken: ${faults.length} spans named; the first: ${faults[0]}`);
+    expect(faults.length).toBeGreaterThan(0);
+    expect(faults.every((line) => line.includes('carried in both hands, stands in his frame from tick'))).toBe(true);
+    expect(carriedLowFaults(world, [])).toEqual(['at no tick does he carry a thing in both hands at a look no lower than his look on the way']);
+  });
+
   it('looks at the thing he carries in its own time (the lead\'s note n2930, point 3 (5)): the look begins no sooner than he has carried it for the longest look of a stop and the longest gap between two looks, no look in turn at what stands tall is begun between the tick it is due and the tick it begins, and it is let go no later than the shortest look beside the way before his hands let the thing go', () => {
     const log = run.performer.wayLooks?.log ?? [];
     const dt = world.tickSeconds;
@@ -1883,6 +2300,15 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('it waited for a turn'))).toBe(true);
     expect(faults.some((line) => line.includes('has the middle of his view on its face for'))).toBe(true);
     expect(heldTimeFaults(world, carry, soon).some((line) => line.includes('sooner than it is due'))).toBe(true);
+  });
+
+  it('rests his right hand and what it carries low while his head is under the water (the lead\'s notes n3040 of Dec 5, 2026, point 3, and n3030, point 3): at the ticks his eyes are under the water he stands in, until the table\'s next step (then a hand of his reaches into the pool), no hand and no point of what the right hand carries stands in his frame above the lowest tenth of its height at more than a tenth of them', () => {
+    const its = lowLooks.filter((row) => row.where === UNDER_WHERE && row.still);
+    const high = its.filter((row) => [...handEnds(row.left), ...handEnds(row.right), ...(row.holds ? toolPoints(row.right) : [])].some((at) => { const f = framed(world, row.head, at); return inFrame(f) && f.y > -1 + 2 / 10; }));
+    console.info(`the whole take, under the water: his eyes are under, at the step they went under at, at ${its.length} ticks (${its[0]?.tick} to ${its[its.length - 1]?.tick}); the right hand ${its.some((row) => row.holds) ? 'holds a thing' : 'holds nothing'}; a hand or what it carries stands above the lowest tenth of his frame at ${high.length} of them${high.length === 0 ? '' : ` (${high[0].tick} to ${high[high.length - 1].tick})`}.`);
+    expect(its.length).toBeGreaterThan(Math.round(1 / world.tickSeconds));
+    expect(its.some((row) => row.holds)).toBe(true);
+    expect(lowFaults(its)).toEqual([]);
   });
 
   it('looks into the pool with his head under the water, and not long (the lead\'s note n2440, point 2, faults 1, 2, 4 and 5): his eyes are under for 12 s at most; each second shows a sunken thing; the furthest sunken thing stands in the middle third of his view before his hand closes; his head turns no faster than 103.5 degrees a second; and through the pull the ring stands within the middle third of his view, where it lay and where the scene has it', () => {
