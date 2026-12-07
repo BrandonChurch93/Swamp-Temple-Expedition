@@ -428,7 +428,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const drawAt = (seconds: number, what: Record<string, unknown>, gathers = false): Record<string, unknown> => {
     // The world is drawn from the state at the tick the run stands at, and from nothing else.
     if (drawsWorld) showWorld();
-    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup, gather: gathers ? { over: config.tiers.film.samples, least: config.tiers.preview.samples, mostMb: config.budgets.rough.textureMb } : null });
+    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup, gather: gathers ? { over: config.tiers.film.samples, least: config.tiers.preview.samples, mostMb: config.engine.windowKeptFramesMostMb } : null });
     lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
     // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
     // That holds after a graphics context was lost and given back too: the first frame in it and the first in

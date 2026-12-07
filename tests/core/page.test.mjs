@@ -862,7 +862,7 @@ part('window', 'the page in a window', () => {
 
   test('in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame\'s place in the pixel goes round that half: the strand stands still there too', async () => {
     const over = CONFIG.tiers.film.samples;
-    const most = CONFIG.budgets.rough.textureMb * 1024 * 1024;
+    const most = CONFIG.engine.windowKeptFramesMostMb * 1024 * 1024;
     // The smallest tall window, as wide as three of the tests' own, whose whole round lies over the bound: four half floats a pixel.
     const width = 3 * SIZE.width;
     const height = Math.floor(most / (8 * over * width)) + 1;

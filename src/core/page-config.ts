@@ -21,8 +21,6 @@ export interface PageConfig {
     captureFovDegrees: number;
   };
   tiers: { rough: { samples: number }; preview: { samples: number }; film: { samples: number } };
-  /** How many megabytes of pictures the rough tier is given: the frames a page at rest keeps whole lie within it (src/core/sampler.ts, keptFrames). */
-  budgets: { rough: { textureMb: number } };
   film: { fps: number; shutterDegrees: number; finalResolution: string };
   walk: { eyeHeightM: number; bodyWidthM: number; turn: { headset: string; snapDegrees: number; smoothDegreesPerSecond: number } };
   messages: { readDistanceM: number };
@@ -71,6 +69,8 @@ export interface PageConfig {
     headsetStickDeadZone01: number;
     headsetSnapStick01: number;
     headsetGripClosed01: number;
+    /** How many megabytes of whole frames a page at rest keeps (src/core/sampler.ts, keptFrames). */
+    windowKeptFramesMostMb: number;
   };
   /** The units by id, with the one fact of each that the page reads. */
   units: Record<string, { lookSample: boolean }>;
@@ -115,7 +115,6 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'tiers.rough.samples': 'number',
   'tiers.preview.samples': 'number',
   'tiers.film.samples': 'number',
-  'budgets.rough.textureMb': 'number',
   'film.fps': 'number',
   'film.shutterDegrees': 'number',
   'film.finalResolution': 'string',
@@ -168,6 +167,7 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.headsetStickDeadZone01': 'number',
   'engine.headsetSnapStick01': 'number',
   'engine.headsetGripClosed01': 'number',
+  'engine.windowKeptFramesMostMb': 'number',
 };
 
 function isRecord(v: unknown): v is Record<string, unknown> {
