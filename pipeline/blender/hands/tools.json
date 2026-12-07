@@ -394,7 +394,7 @@
      ]
     },
     {
-     "note": "rust along the tank's shoulder; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): less of it, a duller and darker brown",
+     "note": "rust along the tank's shoulder; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): less of it, a duller and darker brown; after the view of the lantern held near beside T-B on Dec 6, 2026 (the tank's top stood orange nearly whole, the picture's is grey with a few stains of rust): less",
      "colour": [
       0.2,
       0.09,
@@ -404,8 +404,8 @@
      "metal": 0.05,
      "perMetre": 34.0,
      "detail": 8.0,
-     "from": 0.5,
-     "to": 0.66,
+     "from": 0.56,
+     "to": 0.72,
      "band01": [
       0.13,
       0.16,
@@ -434,11 +434,11 @@
      ]
     },
     {
-     "note": "rust in the creases; after the view of the lantern held near beside T-B on Dec 5, 2026 (the lead's note n3045: the worst fault of my part beside its picture; the built tin stood clean with small specks, the picture's steel carries orange-brown rust where its parts meet: round the tubes' feet and heads, under the hood, round the plate): gathered in the hollows of the lantern's own shape, not on its open planes; from Dec 6, 2026 held off the wires marked bare (the ring, the guard), which lie in such a hollow whole and stood rust-orange from end to end",
+     "note": "rust in the creases; after the view of the lantern held near beside T-B on Dec 5, 2026 (the lead's note n3045: the worst fault of my part beside its picture; the built tin stood clean with small specks, the picture's steel carries orange-brown rust where its parts meet: round the tubes' feet and heads, under the hood, round the plate): gathered in the hollows of the lantern's own shape, not on its open planes; from Dec 6, 2026 held off the wires marked bare (the ring, the guard), which lie in such a hollow whole and stood rust-orange from end to end; after the same view (Dec 6, 2026) darker and less of it: the plate's rim and the tank's top read bright orange, the picture's rust is a dark red-brown and thin at those places",
      "colour": [
-      0.24,
-      0.1,
-      0.04
+      0.17,
+      0.075,
+      0.035
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -448,7 +448,7 @@
      "to": 0.84,
      "hollow": [
       0.012,
-      0.7
+      0.5
      ],
      "notOn": "worn"
     },
@@ -1641,23 +1641,23 @@
     0.268
    ],
    [
-    0.2,
+    0.16,
     0.268
    ],
    [
-    0.23,
+    0.185,
     0.276
    ],
    [
-    0.22,
+    0.175,
     0.29
    ],
    [
-    0.17,
+    0.135,
     0.303
    ],
    [
-    0.1,
+    0.08,
     0.312
    ],
    [
@@ -1765,7 +1765,9 @@
   "globeNote": "After the view of the lantern held near beside T-B (Dec 5, 2026): the globe stood as a ball; the picture's has straighter sides, widest over the middle third of its height, drawn in to the plate below and to the gallery above. Then, after the view from the lantern's own height beside T-B (Dec 6, 2026): the globe stood wider than the picture's and widest at its middle; the picture's is widest high, under its shoulder, and draws in to the plate. Then, after the view of the lantern held near beside T-B (Dec 6, 2026): the globe read as milk white where the picture's is clear. MEASURED from the file: the globe was a wall with an outer and an inner skin, each drawn from both sides, so a line of sight through it crossed four see-through faces, and at the look's 0.2 a face 59 in 100 of what lay behind was covered. With `globeWall01` 0 the globe is one skin: two faces, 36 in 100.",
   "tankNote": "After the view from the lantern's own height beside T-B (Dec 6, 2026): the tank stood as a drum with a nearly flat top; the picture's is a dome on a stepped foot, its wall short, its shoulder rounding in to the burner's collar.",
   "topKind": "rust",
-  "topNote": "After the same view: the cap stood as a flat pale disc; the picture's is a dark dome, blackened by the heat. topKind: the cap's own metal, the dark burnt tin the chimney's neck and holes have."
+  "topNote": "After the same view: the cap stood as a flat pale disc; the picture's is a dark dome, blackened by the heat. topKind: the cap's own metal, the dark burnt tin the chimney's neck and holes have.",
+  "wickKind": "tin",
+  "wickKindNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the burner's dome stood as a large bright gold boss under the flame, the brightest thing of the lantern after the flame; the picture's is a small dull pale cone, half hidden by the plate and the guard. wickKind: the swatch the dome wears (brass where the key is absent); wick: the same dome four fifths as wide, its slot's lip and its height as before, so that the flame stands where it stood."
  },
  "render": {
   "samples": 48,
