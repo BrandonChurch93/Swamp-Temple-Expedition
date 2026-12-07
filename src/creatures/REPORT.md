@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:19 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:37 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:37 PM MT, Dec 6: my four green alone on the tip with the spider's nineteenth take (`c1941e23`) (the four have not run on this commit)
+
+- Green by my four #22, run alone on `c1941e23bb401f68e94656b3f86bea5ddfdac9a4`, 6:11:38 to 6:37:17 PM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.57s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1480.18s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entries 216 and 217); the four have not run on it. `c1941e23` is the spider's nineteenth take (a leg's root hides inside the body; the legs' skin a tone nearer its hairs), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the eighteenth take of `5baca265`. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 2027 MB free after the four; I cleared the tests' page builds (1,373 MB, made again by a run): 3,396 MB free.
+- Next (STATED): my report for the limit of 6:55 PM MT on `agent/creatures-report`; then worst first beside S08 from the walker's eyes: the pale hard-edged chips of bare skin at the legs' joints, a ruff of hairs on the thigh's underside where its straight edge shows under the body, the fore body's one round dome (the build's script, on the bake branch); the alligator's head beside T-F. The legs' straight V and the low body are the pose, which waits for the lead's word.
 ## 6:19 PM MT, Dec 6: the spider's nineteenth take laid (a leg's root hides inside the body; the legs' skin a tone nearer its hairs); my four run on it now (the four have not run on this commit)
 
 - Laid as `c1941e23` on this branch, a commit of its own that one revert takes back (the lead's note n3045, point 2, by my own recommendation): the body of the bake branch at `4c644af5` (never merged). Two numbers of the bake's table, by the pairs from the walker's eyes at the rear's hold beside S08: the upper part's outline begins 0.36 and reaches 0.96 at 0.11 of its length (0.72 and 1.0 at 0.08 before), so that a leg's closed end at the hip hides inside the body; the legs' skin stands a tone nearer its hairs (0.32 for 0.18; the hairs run from 0.2 at the root to 0.6 at the tip). The tone is my own file's skin against its own hairs and makes up for nothing of the look's light.
