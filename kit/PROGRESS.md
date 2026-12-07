@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout asks: addendum 017 is a draft, not in force; hero runs one second scratch trial (the lead's yes); walk's is owed; then draft 3.
 - Open step: asked of Brandon, unanswered: may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 84 on `main`; batch 85 awaited (engine's `71a1e907`, hands' `e73b42c6`); then perform's and look's.
+- Open step: batches: 85 on `main`; batch 86 awaited: perform's `ab610890`, look's `4c65cf6b`, near's `5f5e8693`.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (the lead's reading of Brandon, 8:02 AM). It mails the lead before lifting a stop or taking a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1000,17 +1000,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064: `alligator.test`'s look point | `71a1e907` in batch 85, green by its five (STATED) |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064: `alligator.test`'s look point | `71a1e907` on `main`; `9e9d9457` no four yet |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `3c56943b` on `main`; flooded take 41 `9bcb48ad`, no four yet |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 85 | batch 84 `bfe5173e` on `main`; logs to `agent/tools-report` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 86, then note n3066 | batch 85 `f097b391` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3062: the log run's walls | `a2769ad8` on `main`; bake `c163ff55` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3062: the log run's walls | `0265ea87` on `main`; `5f5e8693` green, for batch 86 (STATED) |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053 to n3063: the escape, then the murals | `a9fd9a4c` on `main`; `80651a9d` in no batch |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `cb74a921` on `main`; `e73b42c6` for batch 85 (STATED) |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3061, n3064: the spider's legs, the fish of `S10` | `fa981a99` on `main` |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `ab610890` green on a scratch tree (STATED); next batch |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3057, n3060: the hall's film pair, the flooded beam | `4c65cf6b` green (STATED); next batch |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3063: a second trial; the roots' bark | `93cd761d` on `main` |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `e73b42c6` on `main` |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3061, n3064: the spider's legs, the fish of `S10` | `fa981a99` on `main`; machine silent (STATED) |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `ab610890` green (STATED); batch 86 |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Notes n3057, n3060: the hall's film pair, the flooded beam | `4c65cf6b` green (STATED); batch 86 |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3063: a second trial; the roots' bark | `93cd761d` on `main`; `0fe90518` green (STATED) |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2661,6 +2661,7 @@ none
 - Dec 7, 2026, 9:38 AM MT: the deputy's fault, 9:29 AM: `commit.sh`'s push met a 503 and it pushed by hand, no mail first; the action safety classifier blocked it, nothing pushed. Its reason's words: lost in the cut; the lead allows `commit.sh`'s push (9:33 AM).
 - Dec 7, 2026, 9:38 AM MT: the lead (`/root`, 9:36 AM): `creatures_builder`'s machine has not answered since about 9:22 AM (STATED); it waits and polls; its 9:35 push and report may be late, excused. No creatures batch until it mails.
 - Dec 7, 2026, 9:38 AM MT: compaction, the four-hundred-and-forty-seventh; picture check pass, 26 of 26 (9:38 AM). Read 9:31 AM by the deputy, the first step after the cut. No blocked-turn notice.
+- Dec 7, 2026, 9:52 AM MT: batch 85 `f097b391` merged: tsc 0, build 0 here; five lines green (STATED by tools; the world's line twice, a browser ended); engine's kept frames, one new key in `config/showcase.json`; near's log run floor; hands' head adds nothing.
 
 ## From planning (Dec 1, 2026)
 
