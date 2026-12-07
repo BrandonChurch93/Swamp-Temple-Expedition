@@ -1,0 +1,35 @@
+The gate's hanging moss on a darker sheet of its own, take 138
+Written Dec 7, 2026, 2:05 PM MT (clock read 14:05:32), scenes_near_builder. AFTER the run and the frame.
+
+Why: the lead's word of Dec 7, 2026, 10:44 AM MT, passed on by the deputy at 10:45 AM MT (n3071): "the hanging
+moss's sheet toward grey at the boardwalk, the crossing and the gate", and what still read wrong after takes 135 and
+136: at the gate the moss drew as pale cream strips, lighter than the fog trunks behind them, where S05's is dark
+grey-brown against bright fog.
+
+Take 138 (on agent/scenes-near-logrun, pipeline/generated/boardwalk/sheets.py and sheets.params.json; not here; plain
+Python, no Blender): a card sheet may take a tone of one unit's own (toneFor, by the unit's name; made with
+--for <unit>). The gate's own copy public/models/gate/hanging-moss.colour.png keeps 0.3 of each pixel's colour beside
+its own grey and is 0.5 times as bright (the common sheet: 0.4 and 0.88); 1,304,194 bytes (was 1,444,321). The alpha,
+the size and the sprigs' boxes are as before. The boardwalk's sheet (the crossing's veils too) is not touched.
+MEASURED: without --for the script writes the common sheet byte for byte. No new picture: the same generated picture,
+toned by rule. Nothing paid for, nothing downloaded.
+
+Seen at 2:05 PM MT, unmarked: the frame of gate.test at the film tier beside S05
+(gate-test-S05-and-moss-take-138-film.jpg), and the upper left of that frame cut out beside S05's moss and beside the
+same cut of take 136's frame (gate-moss-S05-and-take-136-and-take-138.jpg).
+- The strands draw grey-brown and darker than the fog behind them, where they drew pale cream-yellow and lighter than
+  it. Nearer S05's dark moss against bright fog. KEPT.
+- MEASURED by code on the same pixels of the two frames (those that drew yellowish in take 136's frame, the moss and
+  some of the roots; a mask of mine, nothing drawn): mean sRGB 0.358, 0.314, 0.243 before, 0.335, 0.294, 0.231 after;
+  the rest of the cut 0.373, 0.357, 0.354 and 0.371, 0.356, 0.353. A small step by the numbers; by eye the moss turns
+  from lighter than the fog to darker than it.
+
+A fault of mine with this take: the first frame (1:55 PM MT) was drawn from the build of before the take and showed
+take 136 again. Built, drawn again at 2:04 PM MT; what is said here is of the second frame.
+
+What still reads wrong, plainly:
+- Some strands' lower ends and a few whole strands still draw pale, almost white, against the fog trunk.
+- The strands are straight stiff strips, broad for moss; S05's moss is soft and feathery, in many thin threads.
+- They hang with no limb seen above most of them in this frame. They are few, and all at the upper left; S05's hang
+  on the right, behind the gate, and across the top.
+- Next: narrower strips and more of them (narrowMoss of shapes.json, here: take 139).
