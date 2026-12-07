@@ -4,6 +4,13 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 8:06:34 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, fifty-first part: the four run on `2ceb4d26`; a cut and slip 134
+
+- MEASURED: the four run alone, in the foreground, on `2ceb4d26f12af8f6bc55072e046296b4f23d9d2f` since 7:58:40 PM MT (its `start` file): `npx tsc --noEmit -p .` 0, `npm run build` 0, `npm run determinism` 0; `npm test` runs as this is written. This head (text alone on top of it) has not had the four.
+- A cut of my memory fell at about 8:00 PM MT (a summary took the place of my history). SLIP 134: five calls came before the reread of the saved brief: a search of this record with the four's status read; one line of the report's draft mended and a trio of my own made and copied (the flooded room, rough, before | now | S09); that trio opened (unmarked); a note; one poll of the four. Nothing of the repo was changed, committed, pushed or sent by them. A system context block came at about 8:05 PM MT; after it the reread came first: lines 1 to 62 and the tail from line 3035 to the end, one call at a time; lines 63 to 3034 are held by summary alone. Mine.
+- MEASURED by a search of this record: its forty-fourth part already sets right the forty-third's wrong line on `origin/agent/walk-rooms` (it holds `src/world/pool.ts`, without the lines of `05d2bfc8`).
+- STATED, for the next stretch (the order of n3047, worst first): the gate (the far air warmer at the right; the tiers after the hollow's lines), the flooded room in film and its ripples' regular pattern, the heart's gold glow and warm trunk and altar, the hall's far end in film.
+
 ## Written at 7:58:15 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, fiftieth part: the hollow's shares hold deep in the hollow alone
 
 - The fault of the forty-ninth part (the two shares bit on every face whose blue mask is under 1 and darkened the gate's tiers) is MENDED in `1c7650f1` (7:49 PM MT) and this head: a third NEW key, `surfaces.hollowDeep01` (0.3, with its note; over 0, at most 1): at blue 0 the two shares hold whole, between 0 and that number they ease out, from it up the face is open and keeps all of its light. `surfaces.hollowSoft01` 0.5 to 0.8 (7:57 PM MT, the file's LOG).
