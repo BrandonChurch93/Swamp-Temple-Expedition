@@ -262,17 +262,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 7, 2026, 9:28 AM MT, for the status the lead delivers next (files in `out/work/share/s1000/`): `heart.test` and `sideroom.test` drawn on `main` `d14fd403` (batch 84's world) by the lead's deputy, preview tier, 1280x720 (sha256 `864c72b90aa97a82d857c326481f1f01b582e735253b3616b60ada9599a07b38` and `282863bb3b221cf92ebd77279161c68b969e1819e04d2216c6378f5aabea413b`), each put beside its picture (`S12`, `S11`) by `npm run compare` and opened, unmarked: stand-ins in part. The heart: hard stripes of light cross the whole frame; the altar and the idol are not found. The side room: the man small at the upper left between two great jambs, bones and cloth one tan. Also drawn there and opened, unmarked: `escape.test` (the cream shells still stand on `main`), `gate.test`, `roots.test` (the far end a white glowing mass), `crossing.test`.
 - Dec 7, 2026, 10:00 AM MT, for the status the lead delivers next (files in `out/work/share/s1030/`): `logrun.test` drawn on `main` `a9df04f0` (batch 85's world) and `flooded.under` drawn on `main` `6cf7f723` (batch 84's world; batch 85 changes nothing of that room) by the lead's deputy, preview tier, 1280x720 (sha256 `0e922f2a9a5e80d9f253119f083bb825d8ed9505e951d260824fb12bbc18bfd8` and `6a20a9cb28f480ba572c0d661328cb08a3e6d74047e8be4af46d5736b5733cd3`), each put beside its picture (`S06`, `S10`) by `npm run compare` and opened, unmarked: stand-ins in part. The log run: logs, spikes, ropes and three warm shafts read; the walls are pale glossy embossed blocks with no moss, the floor pale and dry. Under the water: flat pale green fog, one ring before a tan dome, a bundle of sticks; no fallen faces, no fish, no rays. Also drawn and opened, unmarked: `flooded.test` (three blank plates on the back wall), `hands.test` (bare orange forearms), `alligator.test` (the animal a faint ridge at the frame's upper edge).
 - Dec 7, 2026, 10:18 AM MT, for the status the lead delivers next (files in `out/work/share/s1100/`): `hands.test` drawn on `main` `1560a309` (batch 84's world; batch 85 changes nothing of the hands) and `alligator.test` drawn on `main` `a9df04f0` (batch 85's world) by the lead's deputy, preview tier, 1280x720 (sha256 `8d247076f2cd49eb305c0f9560aab2eb46ac9b35cf6bc5c89c1c740a6acd7562` and `a19f4400e59dd0130b3eac0680db0f804b60cef6133b5b406ca62cc7baa25007`), opened, unmarked; neither view has an approved picture of its own. Stand-ins in part. The hands: bare orange forearms, a thin see-through lantern. The alligator's view: hands and lantern fill the frame, pale bars lie on the water (the look's mend is in batch 86, not on `main`), the animal a faint ridge at the upper edge; the view's new aim is on the engine's head for batch 87.
+- Dec 7, 2026, 10:55 AM MT, for the status the lead delivers next (files in `out/work/share/s1200/`): `landing.test` and `roots.murals` drawn on `main` `8367d5c2` (batch 85's world) by the lead's deputy, preview tier, 1280x720 (sha256 `b152c8f3aca03dd1fc989cc8705769cc66f4deb6786a419f4ec6baf221ec0a96` and `c2b4c1649aedb64f82eff054dba574ddae9b17213129aeff8522ed2794e5d85c`), opened, unmarked; the landing goes beside picture 01 as a plain pair, 1568x525; `roots.murals` has no approved picture of its own. Stand-ins in part. The landing: cold grey-white light where the picture has a low gold sun, no boat's bow, a post mid-frame, flat dark water. The murals, a stand-in: three clean plaques with new bright orange paint, a sun and a moon of visible square pixels, no wear, floating before a pale wall.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 7, 2026, 10:17 AM MT. 8 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 36.4 of 72.0 hours used, 35.6 left (running).
+- Clock tick, Dec 7, 2026, 10:54 AM MT. 1 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 37.0 of 72.0 hours used, 35.0 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 70.3 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 64.6).
+- Build time so far, measured only (build work has no hour cap): 70.9 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 65.2).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -962,7 +963,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 2,601 MB free (MEASURED Dec 7, 10:17 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 2,592 MB free (MEASURED Dec 7, 10:54 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2672,6 +2673,7 @@ none
 - Dec 7, 2026, 10:18 AM MT: engine's head `79950490` green by its five (STATED), for batch 87: `alligator.test`'s look point old [0, -1.2, 39], new [1.3, -1.35, 37.06] (`9e9d9457`), nothing else; its pair opened by the deputy: the animal stands mid-frame.
 - Dec 7, 2026, 10:18 AM MT: the deputy read the builders' reports since 9:51 AM and opened their pairs, unmarked; n3068 (walk, near), n3069 (the lead's word to tools, far, hero, creatures, engine). Clock ticked 10:17 AM. Package: `out/work/share/s1100/`.
 - Dec 7, 2026, 10:53 AM MT: compaction, the four-hundred-and-forty-ninth; picture check pass, 26 of 26 (10:53 AM). late: perform's report read, two of its pairs opened, a line in the seen file, a poll of refs went first.
+- Dec 7, 2026, 10:55 AM MT: the deputy read perform's report of 10:44 AM and opened its pairs, unmarked: beside picture 14 the end has no dusk, wave or boat. Clock ticked 10:54 AM. Package: `out/work/share/s1200/`.
 
 ## From planning (Dec 1, 2026)
 
