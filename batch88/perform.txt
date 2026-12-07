@@ -1,0 +1,33 @@
+perform: out/work/takes/whole.inputs.json: preset `start`, seed 1936, 1 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+perform: ended in `escape.away` at [6.229, -1.100, 50.263] after 40602 ticks: 676.70 s (11.28 min) at 60 ticks a second.
+perform: 0 set-backs, 506 cues, 205 steps of the table, 0 refused.
+perform: 77 of the 77 acts of the route come past: the whole route.
+perform: the whole take runs 11.28 min; walk.minPlayMinutes is 10: not short.
+perform: the skin of `alligator` comes within 1.580 m of the walker's body at the least, at tick 4915 (drawn at 37602 ticks).
+perform: a hand's own point inside the walk's column (round, 0.4 m across, from his feet to his head): the main hand at 720 ticks, the other at 464, in 25 runs, of 40602 ticks; a measure, no fault.
+perform:   inside the column: the other hand, ticks 7599 to 7642 (44): 0.173 m from the axis at the least, at tick 7606, 1.064 m over his feet, in `crossing.shallows`, `lantern` in the hand.
+perform:   inside the column: the other hand, ticks 7644 to 7646 (3): 0.200 m from the axis at the least, at tick 7645, 0.950 m over his feet, in `crossing.shallows`, the hand empty.
+perform:   inside the column: the main hand, ticks 9111 to 9159 (49): 0.178 m from the axis at the least, at tick 9116, 0.949 m over his feet, in `causeway.vines`, the hand empty.
+perform:   inside the column: the main hand, ticks 9489 to 9490 (2): 0.200 m from the axis at the least, at tick 9490, 0.950 m over his feet, in `causeway.open`, the hand empty.
+perform:   inside the column: the main hand, ticks 9492 to 9510 (19): 0.180 m from the axis at the least, at tick 9506, 1.045 m over his feet, in `causeway.open`, the hand empty.
+perform:   inside the column: the main hand, ticks 11750 to 11758 (9): 0.200 m from the axis at the least, at tick 11757, 0.950 m over his feet, in `gate.socket`, the hand empty.
+perform:   inside the column: the other hand, ticks 13931 to 13946 (16): 0.192 m from the axis at the least, at tick 13941, 0.946 m over his feet, in `logrun.sill`, `lantern` in the hand.
+perform:   inside the column: the main hand, ticks 20537 to 20550 (14): 0.183 m from the axis at the least, at tick 20543, 1.360 m over his feet, in `roots.webs`, `machete` in the hand.
+perform:   inside the column: the main hand, ticks 20882 to 20883 (2): 0.189 m from the axis at the least, at tick 20882, 1.521 m over his feet, in `roots.cutWebs`, `machete` in the hand.
+perform:   inside the column: the main hand, ticks 22129 to 22129 (1): 0.197 m from the axis at the least, at tick 22129, 1.386 m over his feet, in `roots.opening`, `machete` in the hand.
+perform:   inside the column: the main hand, ticks 22455 to 22461 (7): 0.082 m from the axis at the least, at tick 22458, 1.332 m over his feet, in `roots.opening`, `machete` in the hand.
+perform:   inside the column: the main hand, ticks 22784 to 22790 (7): 0.080 m from the axis at the least, at tick 22787, 1.371 m over his feet, in `roots.opening`, `machete` in the hand.
+perform:   inside the column: the main hand, ticks 23115 to 23121 (7): 0.084 m from the axis at the least, at tick 23118, 1.365 m over his feet, in `roots.opening`, `machete` in the hand.
+perform:   inside the column: the other hand, ticks 24447 to 24447 (1): 0.200 m from the axis at the least, at tick 24447, 0.950 m over his feet, in `flooded.foot`, the hand empty.
+perform:   inside the column: the other hand, ticks 24454 to 24468 (15): 0.189 m from the axis at the least, at tick 24465, 1.025 m over his feet, in `flooded.foot`, the hand empty.
+perform:   inside the column: the other hand, ticks 24805 to 25041 (237): 0.167 m from the axis at the least, at tick 24822, 0.035 m over his feet, in `flooded.under`, the hand empty.
+perform:   inside the column: the main hand, ticks 24807 to 25290 (484): 0.162 m from the axis at the least, at tick 24824, 0.041 m over his feet, in `flooded.under`, `machete` in the hand.
+perform:   inside the column: the other hand, ticks 25259 to 25310 (52): 0.140 m from the axis at the least, at tick 25305, 0.931 m over his feet, in `flooded.catch1`, the hand empty.
+perform:   inside the column: the other hand, ticks 32112 to 32177 (66): 0.176 m from the axis at the least, at tick 32118, 1.038 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the other hand, ticks 33481 to 33507 (27): 0.198 m from the axis at the least, at tick 33484, 0.996 m over his feet, in `heart.freed`, `lantern` in the hand.
+perform:   inside the column: the other hand, ticks 33509 to 33509 (1): 0.200 m from the axis at the least, at tick 33509, 0.950 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the other hand, ticks 33511 to 33512 (2): 0.200 m from the axis at the least, at tick 33512, 0.950 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the main hand, ticks 33603 to 33624 (22): 0.189 m from the axis at the least, at tick 33619, 1.022 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the main hand, ticks 37839 to 37863 (25): 0.198 m from the axis at the least, at tick 37850, 1.351 m over his feet, in `escape.logrun`, `idol` in the hand.
+perform:   inside the column: the main hand, ticks 38039 to 38110 (72): 0.134 m from the axis at the least, at tick 38061, 1.346 m over his feet, in `escape.logrun`, `idol` in the hand.
+perform: list in out/work/takes/whole.inputs.json; take in out/work/takes/whole.take.json.
