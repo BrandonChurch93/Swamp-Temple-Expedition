@@ -56,11 +56,11 @@ class Shape:
                 f = bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k])); f.material_index = i; f.smooth = True
         if closed and cap[0]: f = bm.faces.new(list(reversed(vs[0]))); f.material_index = i
         if closed and cap[1]: f = bm.faces.new(vs[-1]); f.material_index = i
-    def lathe(self, profile, kind, around, centre=Vector((0, 0, 0)), axis=None):
+    def lathe(self, profile, kind, around, centre=Vector((0, 0, 0)), axis=None, worn=None):
         """A profile of (radius, height) turned round the up axis; a point on the axis closes it."""
         rot = Matrix.Identity(3) if axis is None else axis
         rings = [[centre + rot @ Vector((r * math.cos(a), r * math.sin(a), z)) for a in [k / around * 2 * math.pi for k in range(around)]] for r, z in profile]
-        self.loft(rings, kind, True, (profile[0][0] > 0 and False, profile[-1][0] > 0 and False))
+        self.loft(rings, kind, True, (profile[0][0] > 0 and False, profile[-1][0] > 0 and False), worn=[worn] * around if worn else None)       # worn marks every point of it for the layers of wear, as a tube's does
     def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0, worn=None, taper=None, plain=False):
         """A tube along a path; its section is wide across and deep along `up` (a wire where both are one radius).
         `worn` marks every point of it for the layers of wear (0 to 1), as a loft's does. `taper`, where given, is
@@ -320,7 +320,7 @@ def lantern():
     sh.lathe(prof('tank'), 'tin', n, base); sh.lathe(prof('burner'), 'brass', n, base); sh.lathe(prof('plate'), 'tin', n, base)
     g = prof('globe'); w = N['globeWall01'] * R       # a wall of 0 is one skin: the page draws the glass see-through face by face, and every skin a line of sight crosses lays its pale cover on once more
     sh.lathe(g + [(r - w, z) for r, z in reversed(g)] + [g[0]] if w > 0 else g, 'glass', n, base)
-    sh.lathe(prof('gallery'), 'tin', n, base); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), N.get('wickKind', 'brass'), N.get('wickAround', 12), base)
+    sh.lathe(prof('gallery'), 'tin', n, base, worn=N.get('galleryMarked')); sh.lathe(prof('hood'), 'tin', n, base); sh.lathe(prof('wick'), N.get('wickKind', 'brass'), N.get('wickAround', 12), base)
     sh.lathe(prof('neck'), 'rust', n, base); sh.lathe(prof('top'), N.get('topKind', 'tin'), n, base)       # the cap stands clear of the chimney: dark between, posts round it
     Po = N['posts']
     for k in range(Po['count']):

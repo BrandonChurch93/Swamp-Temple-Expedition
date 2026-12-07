@@ -472,7 +472,7 @@
      "to": 0.78
     },
     {
-     "note": "soot on the chimney: a band of the lantern's height with both its ends, the chimney's wall between the globe's collar and the hood's rim",
+     "note": "soot on the chimney: a band of the lantern's height with both its ends, the chimney's wall between the globe's collar and the hood's rim; drawn in by the mark the chimney's points carry (lantern.galleryMarked), ragged by the layer's own noise, and not by the height alone",
      "colour": [
       0.03,
       0.027,
@@ -481,14 +481,16 @@
      "rough": 0.96,
      "metal": 0.0,
      "perMetre": 18.0,
-     "from": 0.12,
-     "to": 0.45,
+     "from": 0.7,
+     "to": 0.95,
      "band01": [
       0.615,
       0.63,
       0.735,
       0.75
-     ]
+     ],
+     "by": "worn",
+     "scuff": 0.6
     },
     {
      "note": "soot under the cap: on the posts, the cap and what stands over the hood's top",
@@ -1788,7 +1790,9 @@
   "topKind": "rust",
   "topNote": "After the same view: the cap stood as a flat pale disc; the picture's is a dark dome, blackened by the heat. topKind: the cap's own metal, the dark burnt tin the chimney's neck and holes have.",
   "wickKind": "tin",
-  "wickKindNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the burner's dome stood as a large bright gold boss under the flame, the brightest thing of the lantern after the flame; the picture's is a small dull pale cone, half hidden by the plate and the guard. wickKind: the swatch the dome wears (brass where the key is absent); wick: the same dome four fifths as wide, its slot's lip and its height as before, so that the flame stands where it stood."
+  "wickKindNote": "After the view of the lantern held near beside T-B (Dec 6, 2026): the burner's dome stood as a large bright gold boss under the flame, the brightest thing of the lantern after the flame; the picture's is a small dull pale cone, half hidden by the plate and the guard. wickKind: the swatch the dome wears (brass where the key is absent); wick: the same dome four fifths as wide, its slot's lip and its height as before, so that the flame stands where it stood.",
+  "galleryMarked": 1.0,
+  "galleryMarkedNote": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:46 PM MT): the soot of the chimney, a band of the lantern's height, lay across the two tubes and the belt's hook at the same height as a black band. galleryMarked: how far the chimney's points are marked for the layers of wear (0 to 1), as the ring's and the guard's are; the soot is drawn in by that mark inside its band, so it lies on the chimney alone, and the rust of the patches, the specks and the creases is held off it."
  },
  "render": {
   "samples": 48,
