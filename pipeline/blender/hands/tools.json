@@ -377,22 +377,23 @@
     {
      "note": "grime on the tank, from its foot to the top of its dome; after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:42 AM MT): the tank was the palest part of the lantern where the picture's is its darkest tin",
      "colour": [
-      0.13,
-      0.115,
-      0.12
+      0.15,
+      0.135,
+      0.14
      ],
      "rough": 0.7,
      "metal": 0.5,
      "perMetre": 16.0,
      "detail": 6.0,
-     "from": 0.3,
+     "from": 0.42,
      "to": 0.62,
      "band01": [
       -0.02,
       -0.01,
       0.19,
       0.23
-     ]
+     ],
+     "note144": "Dec 7, 2026, 3:52 AM MT: thinner and a little lighter (from 0.3, colour 0.13, 0.115, 0.12 before): MEASURED beside T-B the tank's wall stood at 52, 46, 39 of 255 where the picture's is 73, 69, 63"
     },
     {
      "note": "a darker, duller skin on the faces that look up (the tank's dome, the hood's skirt and top); after the view of the lantern held at the height of his eyes beside T-B (Dec 7, 2026, 1:59 AM MT): those faces stood pale and a little green under the sky's light where the picture's are as dark as the walls",
@@ -619,8 +620,8 @@
      "rough": 0.85,
      "metal": 0.3,
      "perMetre": 55.0,
-     "from": 0.6,
-     "to": 0.9,
+     "from": 0.35,
+     "to": 0.65,
      "band01": [
       0.615,
       0.63,
@@ -630,7 +631,8 @@
      "by": "worn",
      "scuff": 1.6,
      "note2": "After the view of the lantern held near beside T-B (Dec 6, 2026, 11:52 PM MT): the chimney read as one flat even black (13, 9, 5 of 255 in the frame; the picture's 42, 36, 37, a mottled dark grey with the tin showing through), and its holes hardly read against it. The soot is greyer and a thin film over the metal now, its noise finer than the chimney is tall, and the mark's number is moved further by that noise, so that about a fifth of the wall shows the tin through it.",
-     "note143": "Dec 7, 2026, 3:38 AM MT: darker (0.06, 0.055, 0.05 before): MEASURED beside T-B the chimney stood at 68, 64, 53 of 255 where the picture's is 31, 28, 29, its darkest tin"
+     "note143": "Dec 7, 2026, 3:38 AM MT: darker (0.06, 0.055, 0.05 before): MEASURED beside T-B the chimney stood at 68, 64, 53 of 255 where the picture's is 31, 28, 29, its darkest tin",
+     "note144": "Dec 7, 2026, 3:52 AM MT: more of the wall under it (from 0.6 to 0.9 before): MEASURED on the sheet the soot lay on 0.38 of the wall, and the chimney stood pale in the frame where the picture has its darkest tin"
     },
     {
      "note": "soot under the cap: on the posts, the cap and what stands over the hood's top",
