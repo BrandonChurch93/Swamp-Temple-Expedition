@@ -785,9 +785,14 @@ part('window', 'the page in a window', () => {
     expect(apart(sums.shown, sums.alone)).toBeLessThan(apart(sums.shown, sums.past));
   });
 
-  test('a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests\' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does', async () => {
+  /**
+   * The strand of the tests' scene in a visitor's page at rest, in a window of a size: how many frames the page
+   * keeps whole there, at how many places a frame drawn alone meets the strand, how far a frame alone and the
+   * page's worst frame of a round stand from the frame of the film tier there, and at how many of the places the
+   * page's bytes change within a round.
+   */
+  const strandAtRest = async (size) => {
     const over = CONFIG.tiers.film.samples;
-    const size = { width: 2 * SIZE.width, height: 2 * SIZE.height };
     const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
     await holdFrames(page);
     const frame = async () => expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
@@ -799,6 +804,7 @@ part('window', 'the page in a window', () => {
       run.push(await shownOn(page));
     }
     expect(await page.evaluate(() => window.showcase.info().shown.gathered)).toBeGreaterThan(2 * over);
+    const whole = await page.evaluate(() => window.showcase.info().shown.whole);
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
     await done(page);
     // The same scene drawn alone, a frame of one sample and a frame of the film tier's samples: the strand and the
@@ -829,18 +835,48 @@ part('window', 'the page in a window', () => {
     let places = 0;
     let worst = 0;
     let lone = 0;
+    let stirred = 0;
     for (let p = 0; p < width * height; p += 1) {
       if (!same(alone, p, alone, lightest) || !same(later, p, alone, lightest)) continue;
       places += 1;
+      if (run.some((shown) => !same(shown, p, run[0], p))) stirred += 1;
       lone += Math.abs(light(alone, p) - light(film, p));
       worst += Math.max(...run.map((shown) => Math.abs(light(shown, p) - light(film, p))));
     }
+    return { over, whole, places, height, lone, worst, stirred };
+  };
+
+  test('a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests\' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does', async () => {
+    const { over, whole, places, height, lone, worst, stirred } = await strandAtRest({ width: 2 * SIZE.width, height: 2 * SIZE.height });
+    // A picture of this size keeps one whole round of frames at rest beside what it gathers.
+    expect(whole, 'frames at rest kept whole').toBe(over);
     // The strand crosses the picture from near its top to near its foot, and a frame alone meets it in a part of the rows.
     expect(places, 'places where a frame alone meets the strand').toBeGreaterThan(0);
     expect(places).toBeLessThan(height);
     console.log(`A thing thinner than a pixel: ${places} places; a frame alone stands ${(lone / places).toFixed(2)} from the film frame there, the picture at its worst frame of a round ${(worst / places).toFixed(2)} (sum of three colours, 0 to 765).`);
     expect(lone).toBeGreaterThan(0);
     expect(worst).toBeLessThan(lone);
+    // The picture is the plain mean of the round kept whole: at the strand it has the same bytes in every frame.
+    expect(stirred, 'places of the strand whose bytes change within a round of frames at rest').toBe(0);
+  });
+
+  test('in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame\'s place in the pixel goes round that half: the strand stands still there too', async () => {
+    const over = CONFIG.tiers.film.samples;
+    const most = CONFIG.engine.windowKeptFramesMostMb * 1024 * 1024;
+    // The smallest tall window, as wide as three of the tests' own, whose whole round lies over the bound: four half floats a pixel.
+    const width = 3 * SIZE.width;
+    const height = Math.floor(most / (8 * over * width)) + 1;
+    expect(width * height).toBeLessThanOrEqual(CONFIG.formats.window.maxPixels);
+    expect(over % 2).toBe(0);
+    expect(over / 2).toBeGreaterThanOrEqual(CONFIG.tiers.preview.samples);
+    const found = await strandAtRest({ width, height });
+    expect(found.whole, 'frames at rest kept whole').toBe(over / 2);
+    expect(found.places, 'places where a frame alone meets the strand').toBeGreaterThan(0);
+    expect(found.places).toBeLessThan(height);
+    console.log(`Half a round kept (${width} x ${height}): ${found.places} places; a frame alone stands ${(found.lone / found.places).toFixed(2)} from the film frame there, the picture at its worst frame ${(found.worst / found.places).toFixed(2)}.`);
+    expect(found.worst).toBeLessThan(found.lone);
+    // Twice round the half: the same bytes at the strand in every frame.
+    expect(found.stirred, 'places of the strand whose bytes change within a round of frames at rest').toBe(0);
   });
 
   test('the light scene of these tests is in their own build only: the site as it ships does not hold it', () => {
