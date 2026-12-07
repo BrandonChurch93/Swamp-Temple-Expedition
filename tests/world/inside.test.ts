@@ -515,10 +515,14 @@ describe('the lights of the inside', () => {
     expect(b.axis).toBe(1);
     const downTheHall = [0, 1, 2].filter((k) => k !== 1 && k !== b.o.out)[0];
     expect(b.split.across[downTheHall]).toBe(0);
-    expect(b.gaps).toBeGreaterThanOrEqual(3);
-    expect(b.gaps).toBeLessThanOrEqual(6);
-    // A beam with streaks in it, not three hard wires and not the whole slab: between a third and three quarters
-    // of its light comes in, and the edges are soft over most of a gap's width.
+    // Restated at 5:26 PM MT, Dec 6, 2026 (the lead's note n3047 of Dec 6, 2026, line 2: "the light is one flat pale-gold
+    // slab ... S07 has ... one narrow shaft"): three to six thin rays one over the other read as a slab from the
+    // cameras of S07 and S08 and laid a large striped patch on the paving. The gap lets one ray through, two at
+    // most (it read: three to six).
+    expect(b.gaps).toBeGreaterThanOrEqual(1);
+    expect(b.gaps).toBeLessThanOrEqual(2);
+    // One soft shaft, not a hard wire and not the whole slab: between a third and three quarters of its light
+    // comes in, and the edges are soft over most of a ray's width.
     expect(b.passed).toBeGreaterThan(0.33);
     expect(b.passed).toBeLessThan(0.75);
     expect(b.split.softM).toBeGreaterThan(b.split.passM / 2);
