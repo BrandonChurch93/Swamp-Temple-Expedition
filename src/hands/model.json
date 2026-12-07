@@ -1,7 +1,7 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
  "branch": "agent/hands-bake",
- "commit": "62a35318",
+ "commit": "d2421e87",
  "scripts": [
   "pipeline/blender/hands/build.py",
   "pipeline/blender/hands/proportions.json",
@@ -21,11 +21,11 @@
  "files": {
   "handRight": {
    "bytes": 4215752,
-   "sha256": "a67b35cf809ae5e8ce30bf82ecf041303022009c4d2d726da741497adb620b3a"
+   "sha256": "fe2a3d7f4effeee1aa2173bf672f4eac5077567f60781e621e6d50917944807b"
   },
   "handLeft": {
    "bytes": 4215752,
-   "sha256": "e067452741176d23ce7abb9f866bfecbfb7710c6e85608c73411c9360d10cece"
+   "sha256": "1754e63fad58a9426e4f0d5c31586c4162941b90b6bfb73fd6c44b0ec36e4043"
   }
  },
  "lighter": {
@@ -166,8 +166,8 @@
   "sizePx": 2048,
   "files": {
    "colour": {
-    "bytes": 3525724,
-    "sha256": "403e36d5416950bdf5585190878980349e7a01802c43f748f2d794b32bd4f043",
+    "bytes": 3468865,
+    "sha256": "d372beb9078c2e3ccd49a45ed3373e1d7215ba5b1801480cdc60e2242d021d58",
     "file": "walker-skin.colour.png"
    },
    "height": {
@@ -181,8 +181,8 @@
     "sizePx": 1024,
     "files": {
      "colour": {
-      "bytes": 1132766,
-      "sha256": "d1927402b50439a0d375d7cee05eedacaa4b6ac943658ccbf87c5db24205dad6",
+      "bytes": 1115961,
+      "sha256": "afb54bba0b65595dfaa413b02d3b365efe59b516f7ce02ffbcb8518455b2f045",
       "file": "walker-skin.colour.rough.png"
      },
      "height": {
@@ -292,7 +292,7 @@
   },
   "table": {
    "bytes": 8650,
-   "sha256": "65ea61554b718dacb2d0c099d252d88a2534f0ec466ad3ed66c2a8489aeeadfc",
+   "sha256": "e6639c596b2d9d2750ca4ce84d5ba743d25e2a92856e76d6d72504c53cfaee63",
    "file": "public/models/hands/models.json"
   },
   "record": {
