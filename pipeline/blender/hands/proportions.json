@@ -101,6 +101,7 @@
       0.81
      ]
     },
+    "root": {"share": 0.55, "tint": [1.13, 1.06, 1.02], "note": "Hand take 58 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): the knuckles at the fingers' roots, and with them the fist's knuckles, were of one tone with the back of the hand. Over the bone's head the skin is drawn thin and is paler: the sheet's colour is multiplied by this tint, by this share, where the knuckle's dome was raised. The build's starting numbers."},
     "wrinkle": {
      "stepM": 0.003,
      "wide01": 0.2,
@@ -150,11 +151,12 @@
     },
     "hair": {
      "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The hairs are wider and longer (a cell 0.0019 m across and 0.02 m along, was 0.0013 and 0.014; wide01 0.26), more of them are drawn (the sets' shares 0.7, 0.55, 0.4, were 0.55, 0.45, 0.3), none is fainter than 0.7 of the strongest (least, was 0.5; thinnest 0.7, was 0.55), and they are darker (share 0.9, tint 0.34, 0.25, 0.2; were 0.62 and 0.5, 0.37, 0.29).",
-     "acrossM": 0.0014,
-     "alongM": 0.036,
-     "wide01": 0.23,
+     "acrossM": 0.001,
+     "alongM": 0.022,
+     "wide01": 0.3,
      "drawn": 0.85,
-     "sets": [{"turnDeg": 8, "long01": 1.0, "drawn": 0.7}, {"turnDeg": -13, "long01": 0.7, "drawn": 0.6}, {"turnDeg": 21, "long01": 0.45, "drawn": 0.5}],
+     "sets": [{"turnDeg": 8, "long01": 1.0, "drawn": 0.9}, {"turnDeg": -13, "long01": 0.7, "drawn": 0.8}, {"turnDeg": 21, "long01": 0.45, "drawn": 0.7}],
+     "take58Note": "Hand take 58 (the lead's note n3047, line 1): the hairs read as sparse dark strokes near by and hardly at all at the held frame's size. They are about three times as many now, shorter, as fine in metres, paler and laid on thinner (acrossM was 0.0014, alongM 0.036, wide01 0.23; sets: drawn was 0.7, 0.6, 0.5; share was 0.85, tint [0.38, 0.28, 0.22]). The build's starting numbers.",
      "least": 0.7,
      "thickM": 0.035,
      "thickFrom": 0.3,
@@ -166,8 +168,8 @@
       0.0,
       0.36
      ],
-     "share": 0.85,
-     "tint": [0.38, 0.28, 0.22]
+     "share": 0.7,
+     "tint": [0.47, 0.36, 0.29]
     },
     "hairNote": "Take 41 (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 3: from the walker's eyes the bare forearm read large and smooth beside the built vines): short hairs drawn into the sheet's colour, along the arm, on its back and its sides, none on the palm's side. Each lies in a cell acrossM wide and alongM long; it is wide01 of a cell wide at its foot and soft to half of that; drawn is the share of the cells that hold one; they thin out over the back of the hand between fadeAt[0] and fadeAt[1] of a hand before the wrist; share and tint as for the other marks. The colour alone: the height is not changed by them. The builder's numbers, by eye from the page's frames at the walker's eye.",
     "mottle": {
@@ -999,6 +1001,7 @@
    "crease": 0.3,
    "hollow": 0.12,
    "knuckle": 0.05,
+   "root": 0.07,
    "palm": 0.14,
    "palmFrom": 0.1,
    "palmTo": 0.7,

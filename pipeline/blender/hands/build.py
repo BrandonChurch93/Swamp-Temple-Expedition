@@ -266,10 +266,11 @@ def detail(hand, CH):
         for a0, b0 in zip(pts, pts[1:]): best = np.minimum(best, seg_dist(p2, a0, b0)[0])
         move += m(HV['height']) * bump(best, m(HV['wide'])) * top
     # the knuckles: a dome over each finger's root on the back, a valley between two, a smaller dome on the second joint
-    K = D['knuckle']; fingers = [c for k, c in CH.items() if k != 'thumb']
+    K = D['knuckle']; fingers = [c for k, c in CH.items() if k != 'thumb']; root = np.zeros(n)
     for c in fingers:
         d = p2 - np.array(c.base)[:2]; al = d @ np.array(c.dir)[:2]; ac = d @ np.array(c.side)[:2]
-        move += m(K['height']) * np.exp(-(ac / m(K['wideAcross'])) ** 2 - (al / m(K['wideAlong'])) ** 2) * top
+        dome = np.exp(-(ac / m(K['wideAcross'])) ** 2 - (al / m(K['wideAlong'])) ** 2) * top; root = np.maximum(root, dome)          # where the bone's head lies under the skin: the tone and the sheet read it
+        move += m(K['height']) * dome
         RW = K.get('rootWrinkle')          # fine creases across the knuckle at a finger's root, each of its own depth and place
         if RW:
             g = sum(RW['deep01'][i % len(RW['deep01'])] * bump(al - (i - (RW['count'] - 1) / 2 + RW['shift01'][i % len(RW['shift01'])]) * m(RW['gap']), m(RW['wide'])) for i in range(RW['count']))
@@ -277,6 +278,7 @@ def detail(hand, CH):
         rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
         near = (np.abs(a) < c.half_width(np.clip(s, 0, c.long)) * 1.3) * sstep(0.0, 0.5, u / c.half_thick(np.clip(s, 0, c.long)))
         move += m(K['secondHeight']) * bump(s - c.joints[1], m(K['secondWide'])) * near * np.exp(-(a / (c.half_width(np.clip(s, 0, c.long)) * K['secondAcross01'])) ** 2)       # a dome on the middle of the back, not a ring round the finger
+    TIP['root'] = np.clip(root, 0, 1)
     c = CH['thumb']; rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)       # the thumb's own knuckle: the bone's head on the back of its first joint
     near = (np.abs(a) < c.half_width(np.clip(s, 0, c.long)) * 1.3) * sstep(0.0, 0.5, u / c.half_thick(np.clip(s, 0, c.long)))
     move += m(K['thumbHeight']) * bump(s - c.joints[1], m(K['thumbWide'])) * bump(a, m(K['thumbWide'])) * near
@@ -360,7 +362,7 @@ def tone(hand, crease, nail, knuckle, hollow, between):
     T = P['detail']['tone']; me = hand.data; n = len(me.vertices)
     no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
     under = sstep(T['palmFrom'], T['palmTo'], -no[:, 2])
-    skin = 1 - T['crease'] * crease - T['hollow'] * hollow - T['knuckle'] * knuckle - T['between'] * between + T['palm'] * under * (1 - crease)
+    skin = 1 - T['crease'] * crease - T['hollow'] * hollow - T['knuckle'] * knuckle - T['between'] * between + T['palm'] * under * (1 - crease) + T.get('root', 0.0) * TIP.get('root', 0.0) * (1 - crease)
     value = np.clip(skin * (1 - nail) + (1 + T['nail']) * nail + T.get('nailTip', 0.0) * TIP.get('nail', 0.0) + T.get('nailMoon', 0.0) * TIP.get('moon', 0.0), T['least'], T['most'])
     att = me.attributes.new(T['attribute'], 'FLOAT', 'POINT'); att.data.foreach_set('value', value.astype(np.float32))
     return {'attribute': T['attribute'], 'least': float(value.min()), 'most': float(value.max()), 'mean': float(value.mean())}
@@ -540,6 +542,7 @@ def sheet(hand, folder, pressed):
     colour = mix('MULTIPLY', calc('MULTIPLY', hollow, M['hollow']['share']), colour, M['hollow']['tint'])
     colour = mix('MULTIPLY', calc('MULTIPLY', of('between'), M['between']['share']), colour, M['between']['tint'])          # the sides of two fingers that face each other
     colour = mix('MULTIPLY', calc('MULTIPLY', knuckle, M['knuckle']['share']), colour, M['knuckle']['tint'])
+    if 'root' in M and 'root' in pressed: colour = mix('MULTIPLY', calc('MULTIPLY', of('root'), M['root']['share']), colour, M['root']['tint'])          # the skin drawn pale over the bone of a knuckle at a finger's root
     VT = V['tone']          # in the colour a vein is a wide soft shade under the skin, and up the arm it is gone: a mask of its own; the height keeps `vein` as it was
     veinTone = calc('MULTIPLY', calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(ways.outputs['Distance'], 0.0, VT['wide01'])), step(noise(V['breakM'], 1).outputs[0], V['breakFrom'], V['breakTo'])),
                 calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(V['fadeAt'][0]), m(V['fadeAt'][1]))), calc('SUBTRACT', 1.0, calc('MULTIPLY', under, V['lessUnder'])))),
@@ -830,7 +833,7 @@ def main():
     if flag('normal-map', '1' if made else '0') == '1' and flag('out'):       # `--normal-map 1` or `0` on the line overrules the table, for a trial
         fine = bpy.data.objects.new('hand-fine', hand.data.copy()); bpy.context.scene.collection.objects.link(fine)
     laid = unwrap(hand)
-    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow, 'between': between, 'nail': nail, 'nailTip': TIP['nail'], 'nailMoon': TIP['moon']}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
+    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow, 'between': between, 'nail': nail, 'nailTip': TIP['nail'], 'nailMoon': TIP['moon'], 'root': TIP['root']}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
     thin(hand); laid['fill01'] = filled(hand.data)[0]
     made_normal = normal_map(hand, fine, flag('out')) if fine else None
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)
