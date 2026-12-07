@@ -4,6 +4,12 @@ Written Dec 7, 2026, 7:28 AM MT (clock read 07:27:56), whole, ahead of the limit
 
 The saved notes (the lead's of 10:07 and 10:12 PM MT, Dec 6; the deputy's of 4:58, 5:19, 5:29, 6:59 and 7:06 AM MT, Dec 7, the last with its correction of 7:09: `S07` reads `S06`) were read again after each cut of my memory. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head (ask B): each take stands here and on my branch with its frame beside its picture and with what still looks wrong said plainly.
 
+## Added 8:38 AM MT, Dec 7 (clock read 08:38:28): the scratch copy is removed; the walls' take 18 is laid as a trial, not committed
+
+- The scratch copy of n3059 (`ste-trial`) is removed (MEASURED 8:35 AM MT: the list of worktrees no longer holds it; the folder is gone; 5,864 MB free). Nothing of it was committed or pushed. Its logs lie in a folder that git ignores.
+- A cut of my memory at about 8:36 AM MT (the last clock read before it 08:36:33; the clock read with the notes 08:36:44): the saved brief, the notes and the state were read first, in their order. No slip; the count stays 132.
+- The log run's walls, take 18 (n3056: "great uneven blocks ... the carved rings cut shallow into the face"; bake branch `8104828c`): baked (exit 0) and laid into the worktree of `agent/scenes-near-logrun` as a TRIAL, not committed. MEASURED: only the two walls' files and their two rows moved (left wall 35,226 to 31,843 triangles, 1,470,196 to 1,287,052 bytes; right wall 35,609 to 31,903 triangles, 1,499,268 to 1,293,740 bytes); the logs' six rows and the pieces were put back by code; `npm run parts` 0; `npx tsc --noEmit -p .` 0; the small run 32 files, 199 tests, all passed. UNKNOWN until drawn: whether it reads nearer `S06`. The frame of `logrun.test` is drawn next; it is kept only if it is plainly nearer, else taken back. What it cannot mend: the even embossed glossy rows are the look's drawn courses (ask D).
+
 ## Added 8:35 AM MT, Dec 7 (clock read 08:34:33): n3059's trial ended: what else moved, the picture, my recommendation
 
 All of it in the scratch copy, nothing committed; the copy's layout and config were put back after each step (MEASURED: no changed file). The small run of tests named here is `src/scenes/landing tests/scenes tests/core/view-cameras.test.mjs tests/world/by-place.test.ts tests/world/inside.test.ts` (14 files, 95 tests; on the head as it is they pass inside its four). MEASURED:
