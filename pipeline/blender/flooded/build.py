@@ -168,7 +168,7 @@ def things():
                 fx, fz = wr.uniform(lo[0] + WD['inM'], hi[0] - WD['inM']), wr.uniform(lo[2] + WD['inM'], hi[2] - WD['inM']); nb = wr.randint(*WD['blades']); nb = max(2, nb // 2) if rough else nb; nc = WD['roughCuts'] if rough else WD['cuts']
                 for _b in range(nb):
                     an = wr.uniform(0, 2 * math.pi); r0 = wr.uniform(*WD['wideM']); ln = wr.uniform(*WD['longM']); lean = wr.uniform(0.2, 1.0) * WD['leanM']; sp = wr.uniform(0, WD['spreadM']); an2 = wr.uniform(0, 2 * math.pi); bx, bz = fx + math.cos(an2) * sp, fz + math.sin(an2) * sp; by = hi[1] + silt_high(bx, bz) - 0.01
-                    taper(ws, [(bx + math.cos(an) * lean * (i_ / nc) ** 2, min(hi[1] + G['CFG']['units'][UNIT]['build']['proudM'] - 0.005, by + ln * (i_ / nc) * (1.0 - 0.25 * i_ / nc)), bz + math.sin(an) * lean * (i_ / nc) ** 2) for i_ in range(nc + 1)], [max(0.0008, r0 * (1.0 - i_ / nc) ** 0.7) for i_ in range(nc + 1)], 3); blades += 1
+                    taper(ws, [(bx + math.cos(an) * lean * (i_ / nc) ** 2, min(hi[1] + G['CFG']['units'][UNIT]['build']['proudM'] - 0.005 - r0, by + ln * (i_ / nc) * (1.0 - 0.25 * i_ / nc)), bz + math.sin(an) * lean * (i_ / nc) ** 2) for i_ in range(nc + 1)], [max(0.0008, r0 * (1.0 - i_ / nc) ** 0.7) for i_ in range(nc + 1)], 3); blades += 1
         facts.setdefault('silts', []).append({'on': K['on'], 'cells': [nx, nz], 'blades': blades})
 
     for K in T.get('hangs', ()):   # take 16 (S09): thin roots that hang down a wall from its top, lying on its face. Dressing built into the wall's own file; none hangs lower than a wall head may stand out (over the walker), none over a head
