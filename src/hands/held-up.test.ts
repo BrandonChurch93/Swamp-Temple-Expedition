@@ -5,7 +5,8 @@
 import { describe, expect, it } from 'vitest';
 import { faultsOf, type DrawThing } from '../core/draw.ts';
 import type { Vec3 } from '../walk/contract.ts';
-import { facing } from '../walk/geometry.ts';
+import { facing, turnedBy } from '../walk/geometry.ts';
+import { configPaths } from './config-paths.ts';
 import { drawing } from './draw.ts';
 import { HELD_UP_PATHS, heldUpSlot } from './held-up.ts';
 import { lightTool } from './light.ts';
@@ -60,18 +61,23 @@ describe('the hands held up into the walker\'s own view', () => {
     expect(HAND_NAMES.filter((h) => inFrame(seen(slot, slot.hands[h].pose.p))), 'the hands in the frame at the state\'s own rest').toEqual([]);
   });
 
-  it('lie where the config\'s keys put them: each hand on its side and held out as far as a hand is reached, the lantern\'s middle half as far under the eyes as a reach starts, the blade\'s tip at the height of the eyes', () => {
+  it('lie where the config\'s keys put them: each hand on its side, the hand with the light held out as far as a hand is reached and the hand with the blade in the middle of a reach, the lantern\'s middle half as far under the eyes as a reach starts, the blade aimed at the place straight ahead of his eyes at the far end of a reach with its flat and the back of the hand toward his eyes', () => {
     const w = new Walk({ preset: view.state.preset });
-    const [sideM, reachDownM, farM] = HELD_UP_PATHS.map((p) => at(p) as number);
+    // Each key the held-up hands are placed by stands in the hands' own list of paths: the page carries no other.
+    for (const p of HELD_UP_PATHS) expect(configPaths, `the hands' list of paths names ${p}`).toContain(p);
+    const [sideM, reachDownM, farM, nearM] = HELD_UP_PATHS.map((p) => at(p) as number);
     const downM = reachDownM / 2;
+    const midM = (nearM + farM) / 2;
+    expect(midM, 'the middle of a reach lies nearer than its far end').toBeLessThan(farM);
     const up = heldUpSlot(w.world, w.hands);
     const eyesY = up.body.feet[1] + up.body.eyesUpM;
     const light = lightTool(w.world);
     const blade = w.world.table.tools.find((t) => kindOf(w.world, t.id) === 'blade');
     if (!light || !blade) throw new Error('The table has no light or no blade.');
+    const bladeHand = handsHolding(up, blade.id)[0];
     for (const h of HAND_NAMES) {
       const s = seen(up, up.hands[h].pose.p);
-      expect(s.aheadM, `${h}: ahead`).toBeCloseTo(farM, 9);
+      expect(s.aheadM, `${h}: ahead`).toBeCloseTo(h === bladeHand ? midM : farM, 9);
       expect(Math.abs(s.across * acrossTan * s.aheadM), `${h}: to its side`).toBeCloseTo(sideM, 9);
     }
     const [main, other] = HAND_NAMES.map((h) => seen(up, up.hands[h].pose.p).across);
@@ -79,9 +85,32 @@ describe('the hands held up into the walker\'s own view', () => {
     expect(eyesY - (up.things[light.id].pose as { p: Vec3 }).p[1], 'the lantern\'s middle under the eyes').toBeCloseTo(downM, 9);
     const lightHand = handsHolding(up, light.id)[0];
     expect(up.hands[lightHand].pose.p[1], 'the fist over the lantern stands higher than the hand with the blade').toBeGreaterThan(eyesY - downM);
-    const bladeHand = handsHolding(up, blade.id)[0];
     expect(eyesY - up.hands[bladeHand].pose.p[1], 'the hand with the blade under the eyes').toBeCloseTo(downM, 9);
-    expect(bladeEnds(w.world, up.things[blade.id].pose as { p: Vec3; q: [number, number, number, number] }).tip[1], 'the blade\'s tip at the height of the eyes').toBeCloseTo(eyesY, 9);
+    // The blade: from its foot through its tip it runs on to the place straight ahead of his eyes, farM out at their height.
+    const bladePose = up.things[blade.id].pose as { p: Vec3; q: [number, number, number, number] };
+    const ends = bladeEnds(w.world, bladePose);
+    const [fx, fz] = facing(up.body.yawDeg);
+    const eyes: Vec3 = [up.body.feet[0], eyesY, up.body.feet[2]];
+    const aim: Vec3 = [eyes[0] + fx * farM, eyesY, eyes[2] + fz * farM];
+    const less = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const one = (a: Vec3): Vec3 => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; };
+    const runs = one(less(ends.tip, ends.from));
+    const toAim = one(less(aim, ends.from));
+    expect(Math.hypot(...cross(runs, toAim)), 'the blade\'s line meets the place straight ahead').toBeCloseTo(0, 9);
+    expect(dot(runs, toAim), 'the blade runs toward that place, not away from it').toBeGreaterThan(0);
+    expect(ends.tip[1], 'the blade rises from the fist').toBeGreaterThan(ends.from[1]);
+    // Its flat (the thing's own x) faces his eyes as seen from the blade's middle, by the hand's outer side: no roll about its length would show more of it.
+    const middle: Vec3 = [(ends.from[0] + ends.tip[0]) / 2, (ends.from[1] + ends.tip[1]) / 2, (ends.from[2] + ends.tip[2]) / 2];
+    const toEyes = one(less(eyes, middle));
+    const outer = Math.sign(seen(up, up.hands[bladeHand].pose.p).across);
+    const flat = turnedBy([1, 0, 0], bladePose.q).map((v) => v * outer) as Vec3;
+    expect(dot(flat, runs), 'the flat is square to the blade\'s length').toBeCloseTo(0, 9);
+    expect(dot(cross(runs, flat), toEyes), 'the flat, the length and the line to his eyes lie in one plane').toBeCloseTo(0, 9);
+    expect(dot(flat, toEyes), 'the flat faces his eyes').toBeGreaterThan(0);
+    // What the deputy's note n3058 found is mended: he sees more of the flat than the blade's length hides of it.
+    expect(dot(flat, toEyes), 'the flat shows more than the length hides').toBeGreaterThan(Math.abs(dot(runs, toEyes)));
   });
 
   it('move nothing of the state: the table, the body, what rides and what waits stay; the given slot is not changed; the same slot gives the same hands; and the list drawn is whole', () => {
