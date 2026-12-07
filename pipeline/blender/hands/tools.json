@@ -568,12 +568,12 @@
   },
   "brass": {
    "colour": [
-    0.6,
-    0.45,
-    0.17
+    0.47,
+    0.35,
+    0.14
    ],
    "metal": 1.0,
-   "rough": 0.38,
+   "rough": 0.46,
    "wear": [
     {
      "note": "tarnish",
@@ -585,10 +585,11 @@
      "rough": 0.62,
      "metal": 0.7,
      "perMetre": 60.0,
-     "from": 0.42,
-     "to": 0.66
+     "from": 0.34,
+     "to": 0.6
     }
-   ]
+   ],
+   "dullNote": "After the same view: the filler cap stood a bright clean yellow; the picture's is a dull brass, dark with tarnish between its knurls. The brass is a fifth darker and less smooth and its tarnish covers more. The sheet is the machete's and the sheath's brass too: their small brass parts go duller with it."
   },
   "copper": {
    "colour": [
@@ -1476,41 +1477,41 @@
    "note": "The ring of wire the lantern hangs by, standing up from the cap, as shares of the lantern's radius: the radius of the wire's middle line and the radius of the wire. On a lantern 0.16 m across that is a ring 35 mm across outside and 28 mm inside, as the lantern's picture has it against its cap (about 0.41 of the cap's width), so that one finger passes through it (the lead's note n2390 of Dec 4, 2026, 5:20 AM MT, point 2a). Before it stood 20.8 mm outside and 14.4 mm inside, and no finger passed it. handled: how far the wire is marked for the layers of wear as a thing the hand rubs (0 to 1; swatches.tin.notOnNote)."
   },
   "tubes": {
-   "wide01": 0.2,
-   "deep01": 0.12,
-   "sides": 14,
+   "wide01": 0.11,
+   "deep01": 0.185,
+   "sides": 20,
    "path": [
     [
      0.7,
      0.165
     ],
     [
-     0.9,
+     0.88,
      0.175
     ],
     [
-     0.99,
+     0.96,
      0.215
     ],
     [
-     1.02,
+     0.985,
      0.3
     ],
     [
-     1.02,
+     0.985,
      0.6
     ],
     [
-     1.0,
+     0.965,
      0.74
     ],
     [
-     0.93,
-     0.82
+     0.9,
+     0.815
     ],
     [
-     0.74,
-     0.842
+     0.72,
+     0.838
     ],
     [
      0.42,
@@ -1518,8 +1519,9 @@
     ]
    ],
    "smooth": 6,
-   "square": 4.0,
-   "squareNote": "After the same view: the tubes read as round hoops; the picture's are broad strips with flat faces. square: how square the tube's section stands (2 an oval; higher, flatter faces and harder edges)."
+   "square": 5.0,
+   "squareNote": "After the same view: the tubes read as round hoops; the picture's are broad strips with flat faces. square: how square the tube's section stands (2 an oval; higher, flatter faces and harder edges).",
+   "stripNote": "After the view of the lantern held near beside T-B (Dec 7, 2026, 12:10 AM MT): the tubes read as fat round pipes; the picture's are broad flat strips whose face stands to the front, about 0.37 of the lantern's radius wide there (MEASURED in the picture against the tank's width) and thin from the side. Before, the section stood the other way: 0.24 of the radius seen from the front and 0.4 toward the eye. Now 0.37 from the front and 0.22 toward the eye, the faces flatter (square 5, 20 sides), the path a little inward so that the outer edges stand 1.17 radii from the middle line, as the picture's do."
   },
   "guard": {
    "wire01": 0.012,
