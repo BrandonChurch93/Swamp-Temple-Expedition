@@ -51,9 +51,9 @@ class Shape:
         if shut:
             for r in vs:
                 for v in r: v[sl] = shut
-        if worn:       # how bare each point of a ring is worn (0 to 1): the layers of wear read it by its name
-            for r in vs:
-                for v, k in zip(r, worn): v[lay] = k
+        if worn:       # how bare each point of a ring is worn: the layers of wear read it by its name; one list for every ring, or a list for each ring
+            for j, r in enumerate(vs):
+                for v, k in zip(r, worn[j] if isinstance(worn[0], (list, tuple)) else worn): v[lay] = k
         last = n if closed else n - 1
         for a, b in zip(vs, vs[1:]):
             for k in range(last):
@@ -170,6 +170,10 @@ def wear(kind):
                 g.inputs['To Min'].default_value = t0; g.inputs['To Max'].default_value = t1; link(sep.outputs['Z'], g.inputs['Value']); ends.append(g.outputs[0])
             for e in ends:
                 mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; link(mask, mu.inputs[0]); link(e, mu.inputs[1]); mask = mu.outputs[0]
+        if 'alongBlade01' in w:       # held to a stretch of the blade's length, read from its base: nothing at the first share, whole at the second (the pair turned round: whole near the grip)
+            bl = at(T['config']['blade']); gr = at(T['config']['grip']); g = nt.nodes.new('ShaderNodeMapRange')
+            g.inputs['From Min'].default_value = gr[2] / 2 + bl[2] * w['alongBlade01'][0]; g.inputs['From Max'].default_value = gr[2] / 2 + bl[2] * w['alongBlade01'][1]; link(sep.outputs['Y'], g.inputs['Value'])
+            mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; link(mask, mu.inputs[0]); link(g.outputs[0], mu.inputs[1]); mask = mu.outputs[0]
         if 'notOn' in w:       # held off the points a shape marked by this name (the lantern's ring: a wire the hand rubs holds no rust)
             an = nt.nodes.new('ShaderNodeAttribute'); an.attribute_name = w['notOn']
             off = nt.nodes.new('ShaderNodeMath'); off.operation = 'SUBTRACT'; off.inputs[0].default_value = 1.0; link(an.outputs['Fac'], off.inputs[1])
@@ -209,12 +213,12 @@ def smooth_path(pts, times):
 
 # ---- the machete ---------------------------------------------------------------------------------------------
 
-def blade_profile(B, length, height, u):
+def blade_profile(B, length, height, u, swept=True):
     """The spine's and the edge's height at a share u of the blade's length: broadest past its middle, the edge swept up to the spine at the tip."""
     top = height / 2
     if u > B['spineDropFrom01']: top -= height * B['spineDropAtTip01'] * ((u - B['spineDropFrom01']) / (1 - B['spineDropFrom01'])) ** 2
     full = height * B['bellyOfHeight01'] * (B['heightAtBase01'] + (1 - B['heightAtBase01']) * min(1.0, u / B['fullAt01']) ** 0.8)
-    if u > B['sweepFrom01']: full *= max(0.0, 1 - ((u - B['sweepFrom01']) / (1 - B['sweepFrom01'])) ** B['sweepPower'])
+    if swept and u > B['sweepFrom01']: full *= max(0.0, 1 - ((u - B['sweepFrom01']) / (1 - B['sweepFrom01'])) ** B['sweepPower'])       # swept False: the height it would have with no sweep to the tip
     return top, top - full
 
 def machete():
@@ -223,16 +227,20 @@ def machete():
     sh = Shape(); B = M['blade']; rnd = random.Random(B['seed'])
     y0 = glen / 2                                        # the blade's base: the grip's front end; the origin is the grip's middle
     nicks = [(rnd.uniform(0.12, 0.9), rnd.uniform(0.4, 1.0)) for _ in range(B['nicks'])]
-    rings = []; tang = glen * B['tangIntoGrip01']
+    rings = []; worns = []; tang = glen * B['tangIntoGrip01']
     for i in range(B['stations'] + 1):
         u = i / B['stations']; y = y0 - tang + (length + tang) * u; ub = max(0.0, (y - y0) / length)
         top, low = blade_profile(B, length, height, ub)
         for nu, deep in nicks: low += height * B['nickDeep01'] * deep * math.exp(-((ub - nu) / B['nickLong01']) ** 2)
         low = min(low, top - 1e-4)
         t = thick * B['spineOfThick01'] / 2 * (1 - (1 - B['tipThick01']) * ub ** 2); e = t * B['edge01']
-        bev = low + (top - low) * B['bevelOfHeight01']
+        whole = blade_profile(B, length, height, ub, swept=False)       # the ground band keeps toward the tip the breadth it has on the unswept blade, up to a share of the height left there: the tip is nearly all band
+        bev = low + min((whole[0] - whole[1]) * B['bevelOfHeight01'], (top - low) * B.get('bevelMostOfLocal01', B['bevelOfHeight01']))
+        ground = ub >= B.get('ricasso01', 0.0)       # before this share of the length the edge is left unground: as thick below as at the spine, and no bright band
+        if not ground: e = t
+        worns.append(B['worn'] if ground else B.get('wornUnground', B['worn']))
         rings.append([Vector((-t, y, top)), Vector((t, y, top)), Vector((t, y, bev)), Vector((e, y, low)), Vector((-e, y, low)), Vector((-t, y, bev))])
-    sh.loft(rings, 'steel', worn=B['worn'])
+    sh.loft(rings, 'steel', worn=worns)
     for r0, r1 in zip(rings, rings[1:]): sh.hard += [(r0[2], r1[2]), (r0[5], r1[5])]       # the line where the bevel meets the flat
     # the grip: two scales of wood round the tang, swelling to the butt, the butt's underside drawn down
     G = M['grip']; rings = []; half = gr[1] * G['halfThickOfBox01']
