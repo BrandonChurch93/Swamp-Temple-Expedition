@@ -158,7 +158,9 @@ twice. The times are MEASURED.
 `origin/main` moved under the batch, from `eaa184dc` to `efad1841`: `kit/CLOCK.json` and `kit/PROGRESS.md`
 alone. It was merged after the lines (`3746024b`); the thirteen test files that read those two files ran
 again on the merge, 13 of 13 files and 256 of 256 tests green. The four have not run on the merge or on this
-report's commit; over the lines' commit lie the two kit files and this report alone.
+report's commit; over the lines' commit lie the two kit files and this report alone. Before the push `main`
+moved once more, to `bc7cad51`, in the same two files alone (`git diff --numstat efad1841 bc7cad51`); it was
+merged too (`b8f0b4d9`), and the thirteen files ran again: 13 of 13 files, 256 of 256 tests.
 
 `main`'s `kit/PROGRESS.md` at `efad1841` (data) says of the lead's trial: "trial `2a143784` (main, batch 74,
 hands' head, addendum 016's config): build and hands' page test green; core page test overran once, runs
