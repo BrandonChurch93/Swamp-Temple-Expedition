@@ -29,7 +29,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: batches: 55 skipped; batch 74's trial ended unmerged (Open items). Asked of `tools_builder`, 10:46 PM MT: mend `6c128a1f` into batch 78, the whole gate on its machine; the lead reads its logs, then merges.
+- Open step: batches: 55 skipped; 74's trial unmerged (Open items); 78 is on `main`, its stone disc by addendum 016 (the lead's call, Brandon's word overturns it); `npm run build` owed here.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -946,7 +946,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 878 MB free (MEASURED Dec 6, 10:43 PM MT), under `work.freeDiskGb`. Memory: `world.ships` overran twice here (10:30 PM MT); whole-world page tests run on builders' machines; batch 74's trial stays unmerged.
+- Disk: 447 MB free (MEASURED Dec 7, 1:10 AM MT), under `work.freeDiskGb`: no build here until room is made. Memory: `world.ships` overran twice here; whole-world page tests run on builders' machines; batch 74's trial stays unmerged.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -989,7 +989,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Page tests: one whole-world page open at a time (asked 10:46 PM MT, Dec 6); then its open note | `agent/core-state` `6e416730`; its mend `6c128a1f` read by the lead |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads; n3047 | `54294623` for batch 48; `7c6461d0` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 78 with the page tests' mend; then the whole gate on its machine | batch 77 `b41d283a` in its checks (STATED 10:49 PM MT, Dec 6); logs to `agent/tools-report` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Its next batch by its standing note; the lead's mail that 78 is merged is owed | batch 78 `819d1264` on `main`; logs to `agent/tools-report` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3045 | `683b5761` green and offered (STATED 10:30 AM, Dec 6); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13; n3047 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
@@ -2606,6 +2606,11 @@ none
 - Dec 7, 2026, 12:39 AM MT: compaction, the four-hundred-and-thirty-fourth; picture check pass, 26 of 26 (12:39 AM). Fault: 433's record went before a reading in its window. Read 12:37 AM, after read-only checks. No new notice.
 - Dec 7, 2026, 12:57 AM MT: compaction, the four-hundred-and-thirty-fifth; picture check pass, 26 of 26 (12:57 AM). Read 12:52 AM after look-ups. Hook refused 78's layout; addendum 016 lets it in. No new notice.
 - Dec 7, 2026, 1:03 AM MT: compaction, the four-hundred-and-thirty-sixth; picture check pass, 26 of 26 (1:03 AM). Read 12:59 AM, first; 78's merge (12:57 AM) landed 12:59 AM. No new notice.
+- Dec 7, 2026, 1:10 AM MT: compaction, the four-hundred-and-thirty-seventh; picture check pass, 26 of 26 (1:10 AM). Read 1:08 AM; 436 ended 1:04 AM. Cut before or after 12:59's check and 436: UNKNOWN. No new notice.
+- Dec 7, 2026, 1:18 AM MT: compaction, the four-hundred-and-thirty-eighth; picture check pass, 26 of 26 (1:18 AM). Read 1:15 AM. Cut before or after 1:10's steps (edits, record 437): UNKNOWN; if before, a fault. No new notice.
+- Dec 7, 2026, 1:23 AM MT: compaction, the four-hundred-and-thirty-ninth; picture check pass, 26 of 26 (1:23 AM). Read 1:20 AM. Cut before or after 1:18's steps (notes edit, tick, record 438): UNKNOWN; if before, a fault. No new notice.
+- Dec 7, 2026, 1:30 AM MT: compaction, the four-hundred-and-fortieth; picture check pass, 26 of 26 (1:30 AM). Read 1:27 AM. Cut before or after 1:23's steps: UNKNOWN; if before, a fault. No new notice.
+- Dec 7, 2026, 1:39 AM MT: compaction, the four-hundred-and-forty-first; picture check pass, 26 of 26 (1:39 AM). Read 1:33 AM, first; 440's record, running at the cut, ended 1:32 AM. No new notice, no blocked-turn notice.
 
 ## From planning (Dec 1, 2026)
 
