@@ -29,8 +29,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: since about 3:20 PM MT, Dec 6, no command starts on the lead's machine, cause UNKNOWN; files read and edit. Each turn: one try, then the desktop's terminal. The edits since then are uncommitted.
-- Open step: batch 55 (`129f7d09`): two page tests timed out on the trial (core, 728 s; hands, 240 s); hands mended at `88d0ee95` (STATED), the lead's own run owed; engine asked 5:13 PM, no answer yet; not merged.
+- Open step: the lead's machine runs commands again since 5:06 PM MT, Dec 6 (cause of the stop UNKNOWN); it is far slower than a builder's: one heavy run at a time, nothing beside it.
+- Open step: batch 55 (`129f7d09`), not merged: hands' mended test (`88d0ee95`) run here: no time-out, 2 of 3, emulator case fails (TypeError); builder asked. Engine's file passes at its builder's (STATED); being split, report 6:55 PM.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -248,6 +248,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 6, 2026, 1:05 PM MT, with the status: four working frames from the builders' reports of 12:16 and 12:17 PM MT, opened by the lead first and sent as copies from `out/work/share/s1240/`: the gate beside S05 (the growth's take 36), the heart beside S12 (take 32), the flooded room beside S09 (take 34), the side room's skeleton beside S11 (take 37). Working frames; stand-ins are named in the files' names. With them Preview 04, the blockout walk, again.
 - Dec 6, 2026, 3:34 PM MT, with the status: four working frames from the builders' reports of 2:40 to 3:00 PM MT, opened by the lead first and sent as copies from `out/work/share/s1526/`: the heart beside S12 (take 35), the gate beside S05 (the growth's take 38), the causeway over S04 (take 25), both hands from the walker's eyes at the boardwalk (hand take 52). Working frames; stand-ins are named in the files' names. With them Preview 04, the blockout walk, again.
 - Dec 6, 2026, 5:13 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
+- Dec 6, 2026, 5:54 PM MT, with the status that follows the push of the commit with this line (its turn's last message): the five files attached at 3:58 PM, unchanged and attached again (heart take 35, gate take 38, causeway take 25, hands take 52, preview 04); none opened this turn, no newer frame opened.
 
 ## Clock
 
@@ -2535,9 +2536,18 @@ none
 - Dec 6, 2026, 5:13 PM MT: Corrected: batch 55's two failures are time-outs on the lead's machine (728 s for the engine's page test, 240 s for the hands'), so the machine may be the cause; UNKNOWN.
 - Dec 6, 2026, 5:13 PM MT: The notes to hands_builder and engine_builder were sent and delivered after the 5:12 PM lines, which named them too early; each is asked to run its test at its head and report.
 - Dec 6, 2026, 5:13 PM MT: Status of this turn: the five files of 3:58 PM attached again; no picture opened this turn; the builders' branches checked by their newest commits; the status follows the push.
-- Dec 6, 2026, 5:41 PM MT: compaction, the three-hundred-and-ninety-first. The check of the approved pictures passed, 26 of 26. Read late, after the 5:13 PM push and the 5:14 PM status: my fault, said to Brandon in that status.
-- Dec 6, 2026, 5:41 PM MT: The status marked 5:14 PM went out as that turn's last message, five files with it; this reading used the 3:14 PM capture and git's changes since, as `reading.sh` would not run.
+- Dec 6, 2026, 5:41 PM MT: compaction, the three-hundred-and-ninety-first. The check of the approved pictures passed, 26 of 26. Read late, after the 5:13 PM push and the 5:14 PM status: my fault; said to Brandon in the next status.
+- Dec 6, 2026, 5:41 PM MT: The 5:14 PM status went out as its turn's last message. This reading: Part A's rest from the 3:14 PM capture (unchanged since Dec 3); PROGRESS's parts only after that commit, my slip.
 - Dec 6, 2026, 5:41 PM MT: hands_builder, 5:37 PM (STATED): its page test alone passes at its head, 24 s; mend on `agent/hands` `88d0ee95`: bound 600 s, frames drawn small. The lead's own run on the trial comes next.
+- Dec 6, 2026, 5:45 PM MT: The hands' mended test file (`88d0ee95`) fetched alone, its blob hash equal, laid over the trial tree; the lead's run of that file alone started, bound 25 minutes; nothing heavy beside it.
+- Dec 6, 2026, 5:50 PM MT: compaction, the three-hundred-and-ninety-second. The check of the approved pictures passed, 26 of 26. Read by `reading.sh`, lines capped; Part A by nine rule lines, unchanged since Dec 3; a wait on the run's state came first.
+- Dec 6, 2026, 5:53 PM MT: The lead's run of the hands' mended page test on the trial ended 5:48 PM: EXIT 1, 2 of 3, 127 s (MEASURED); the emulator case fails: `TypeError: Cannot read properties of null (reading '0')`; not merged.
+- Dec 6, 2026, 5:53 PM MT: `engine_builder` answered 5:51 PM (STATED, its machine): the core page file passes on `129f7d09`, 69 of 69 in 792.6 s; it splits the file into shorter parts on `agent/core-state`; its report due 6:55 PM MT. Not checked by the lead.
+- Dec 6, 2026, 5:54 PM MT: Note to `hands_builder`, 5:55 PM: the lead's result and the error; asked for a MEASURED run of its mended file on `129f7d09` itself, then a test-only mend or the files the batch must take; rule 18's three sentences carried.
+- Dec 6, 2026, 5:54 PM MT: Status of this turn: goes out after the push of this line as the turn's last message; clock ticked 5:54 PM MT; the five files of 3:58 PM attached again; no newer frame opened; `Decision needed:` the superseded working pictures.
+- Dec 6, 2026, 6:16 PM MT: compaction, the three-hundred-and-ninety-third. The check of the approved pictures passed, 26 of 26. Read late, after the 5:56 PM clock commit and the 5:58 PM status: my fault; told to Brandon at this turn's end. Lines capped.
+- Dec 6, 2026, 6:20 PM MT: compaction, the three-hundred-and-ninety-fourth. The check of the approved pictures passed, 26 of 26. Line 393, its push and the start of the hands' run went before this cut's reading, 6:19 PM, lines capped: my fault.
+- Dec 6, 2026, 6:20 PM MT: The lead's run of the hands' file of `ccc0517c` on the trial ended 6:19 PM: EXIT 1, 2 of 3, 120.4 s (MEASURED); the same `null` TypeError, emulator case; the reading ran beside its end; not merged.
 
 ## From planning (Dec 1, 2026)
 
