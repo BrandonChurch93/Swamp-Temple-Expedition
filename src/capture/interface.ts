@@ -346,8 +346,6 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const windowCaps = { maxPixelRatio: config.formats.window.maxPixelRatio, maxPixels: config.formats.window.maxPixels };
   const stage = canvas!.parentElement ?? document.body;
   let buffersNew = true;
-  /** True from the moment a lost graphics context was given back until the first frame in it is drawn. */
-  let backNow = false;
   /** capture and probe: centred by the page's style, fitted inside the window, never larger than its own pixels. */
   const fitToWindow = (): void => {
     const shown = fittedSize(renderer!.width, renderer!.height, stage.clientWidth, stage.clientHeight, window.devicePixelRatio);
@@ -433,13 +431,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup, gather: gathers ? { over: config.tiers.film.samples } : null });
     lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
     // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
-    // Once a graphics context was lost and given back, the first frame in it is checked and none after it: what
-    // three.js made before the loss it deletes by the old context's handles when it is dropped later (a stand-in
-    // whose model came in, a line of words that ended, buffers of an old size), the graphics side refuses each
-    // such call, and a refusal of that kind says nothing about a frame.
-    if (mode !== 'capture' && buffersNew && (shown.lost === 0 || backNow)) renderer!.checkGraphics();
+    // That holds after a graphics context was lost and given back too: the first frame in it and the first in
+    // every new size after it are checked. What three.js made before the loss it deletes by the old context's
+    // handles when it is dropped later (a stand-in whose model came in, a line of words that ended, buffers of
+    // an old size); the graphics side refuses each such call, and the frame renderer lays that to no frame
+    // (its `givenBack`), so the check speaks of the frame's own calls alone.
+    if (mode !== 'capture' && buffersNew) renderer!.checkGraphics();
     buffersNew = false;
-    backNow = false;
     lastRecord = {
       ...what,
       seconds,
@@ -1236,6 +1234,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // is back, three.js makes its buffers anew by itself; what was gathered is forgotten, the first frame is checked
   // as in new buffers, and the ticks go on from where they stood (`info().shown.lost` counts the times).
   let pictureLost = false;
+  let backsSeen = renderer!.givenBacks;
   const stop = followDisplay((elapsed) => {
     // While a session runs its own frames beat the ticks and draw: the flat view rests.
     if (session) return;
@@ -1249,11 +1248,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       }
       return;
     }
-    if (pictureLost) {
+    // A context taken and given back between two frames (a tab laid aside draws none) was never met lost here:
+    // the canvas's own count says it, and it is one loss like any other, without the words.
+    if (pictureLost || renderer!.givenBacks !== backsSeen) {
+      if (!pictureLost) shown.lost += 1;
       pictureLost = false;
+      backsSeen = renderer!.givenBacks;
       renderer!.givenBack();
       buffersNew = true;
-      backNow = true;
       o.tell?.(null);
     }
     shownTimer.passed(elapsed);

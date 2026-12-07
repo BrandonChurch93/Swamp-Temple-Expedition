@@ -4080,6 +4080,135 @@ part('faults', 'a graphics context that is taken from the page for a while', () 
     expect(said.filter((line) => /error/i.test(line)), 'the page said no error').toEqual([]);
     await page.context().close();
   });
+
+  test('counts a context that was taken and given back between two frames, where no frame met it lost: a tab laid aside draws no frame, so the page learns of it from the canvas alone; it is one loss like any other, the window may take a new size before the next frame, and the page draws on and names no fault', async () => {
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, { width: 2 * SIZE.width, height: 2 * SIZE.height }, 'light');
+    await holdFrames(page);
+    const tickMs = 1000 / CONFIG.clock.tickHz;
+    const most = CONFIG.clock.maxCatchUpTicks;
+    const frameAfter = async (ticks) => expect(await page.evaluate((ms) => window.frame(ms), ticks * tickMs), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const now = () => page.evaluate(() => {
+      const notice = document.getElementById('notice');
+      return { tick: window.showcase.state().tick, shown: window.showcase.info().shown, notice: notice.hidden ? null : notice.textContent };
+    });
+    await frameAfter(2 * most);
+    await frameAfter(1.5);
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const before = await now();
+    expect(before.shown.lost, 'no context was lost yet').toBe(0);
+    expect(before.shown.gathered, 'the page gathers its frames').toBeGreaterThan(1);
+
+    // Taken and given back, and no frame of the page between the two.
+    await page.evaluate(() => {
+      const view = document.getElementById('view');
+      window.contextSaid = [];
+      view.addEventListener('webglcontextlost', () => window.contextSaid.push('lost'));
+      view.addEventListener('webglcontextrestored', () => window.contextSaid.push('back'));
+      window.taker = WebGL2RenderingContext.prototype.getExtension.call(view.getContext('webgl2'), 'WEBGL_lose_context');
+      window.taker.loseContext();
+    });
+    await waitOnPage(page, () => window.contextSaid.includes('lost'));
+    await page.evaluate(() => window.taker.restoreContext());
+    await waitOnPage(page, () => window.contextSaid.includes('back'));
+    const unseen = await now();
+    expect(unseen.shown.frames, 'no frame was drawn meanwhile').toBe(before.shown.frames);
+    expect(unseen.shown.lost, 'and so none has met it yet').toBe(0);
+
+    // A window of another size before the next frame: the buffers of the old size and what was gathered were made
+    // in the context that is gone.
+    const next = { width: 3 * SIZE.width, height: 3 * SIZE.height };
+    await page.setViewportSize(next);
+    await framesUntil(page, shownAt, { size: next, after: before.shown.frames });
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const on = await now();
+    expect(on.shown.lost, 'the loss no frame met is counted once').toBe(1);
+    expect([on.shown.width, on.shown.height]).toEqual([next.width, next.height]);
+    expect(on.shown.frames).toBeGreaterThan(before.shown.frames + most);
+    expect(on.tick, 'the ticks went on').toBeGreaterThan(before.tick);
+    expect(on.shown.gathered, 'the gathering goes on in the new buffers').toBeGreaterThan(1);
+    expect(on.notice, 'no words on the page').toBe(null);
+    expect(await page.evaluate(() => window.showcase.state().fault ?? null), 'state() names no fault').toBe(null);
+    expect(said.filter((line) => /error/i.test(line)), 'the page said no error').toEqual([]);
+    await page.context().close();
+  });
+
+  test('after a context was given back, a thing made before the loss may be dropped in any frame, the first one too: the graphics side refuses that delete, which says nothing about the frame, and the page draws on; a call of a frame itself that is refused still stops the drawing, and is told with its own number', async () => {
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, { width: 2 * SIZE.width, height: 2 * SIZE.height }, 'light');
+    await holdFrames(page);
+    const tickMs = 1000 / CONFIG.clock.tickHz;
+    const most = CONFIG.clock.maxCatchUpTicks;
+    const frameAfter = async (ticks) => expect(await page.evaluate((ms) => window.frame(ms), ticks * tickMs), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const now = () => page.evaluate(() => {
+      const notice = document.getElementById('notice');
+      return { tick: window.showcase.state().tick, shown: window.showcase.info().shown, notice: notice.hidden ? null : notice.textContent, dropped: window.dropped, fault: window.showcase.state().fault ?? null };
+    });
+    await frameAfter(2 * most);
+    await frameAfter(1.5);
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+
+    // Two things of the context that will be gone, as a stand-in or a line of words is one; then the loss, met by a frame.
+    await page.evaluate(() => {
+      const view = document.getElementById('view');
+      const gl = view.getContext('webgl2');
+      window.old = [gl.createTexture(), gl.createTexture()];
+      window.dropped = 0;
+      window.contextSaid = [];
+      view.addEventListener('webglcontextlost', () => window.contextSaid.push('lost'));
+      view.addEventListener('webglcontextrestored', () => window.contextSaid.push('back'));
+      window.taker = WebGL2RenderingContext.prototype.getExtension.call(gl, 'WEBGL_lose_context');
+      window.taker.loseContext();
+    });
+    await waitOnPage(page, () => window.contextSaid.includes('lost'));
+    await frameAfter(1);
+    await page.evaluate(() => window.taker.restoreContext());
+    await waitOnPage(page, () => window.contextSaid.includes('back'));
+    // At the first call that draws in the next frame the test does what three.js does when a thing is dropped: it
+    // deletes through the context, by a handle of the context that is gone; and where it is told to, it first
+    // makes a call that the graphics side refuses for its own sake (a switch that does not exist).
+    await page.evaluate(() => {
+      const gl = document.getElementById('view').getContext('webgl2');
+      window.atDraw = null;
+      for (const name of ['drawArrays', 'drawElements']) {
+        const draw = gl[name].bind(gl);
+        gl[name] = (...given) => {
+          const what = window.atDraw;
+          window.atDraw = null;
+          if (what === 'refused') gl.enable(0);
+          if (what) {
+            gl.deleteTexture(window.old.pop());
+            window.dropped += 1;
+          }
+          return draw(...given);
+        };
+      }
+      window.atDraw = 'drop';
+    });
+    await frameAfter(1);
+    const back = await now();
+    expect(back.dropped, 'the old thing was dropped while the first frame in the given-back context was drawn').toBe(1);
+    expect(back.shown.lost).toBe(1);
+    expect(back.notice, 'the page draws on and says nothing').toBe(null);
+    expect(back.fault, 'state() names no fault').toBe(null);
+    for (let i = 0; i < most; i += 1) await frameAfter(1);
+    const on = await now();
+    expect(on.shown.frames).toBe(back.shown.frames + most);
+    expect(on.fault).toBe(null);
+    expect(said.filter((line) => /error/i.test(line)), 'the page said no error').toEqual([]);
+
+    // A window of another size: its first frame is checked as ever. A call of that frame which the graphics side
+    // refuses is told, though a delete of an old thing comes after it in the same frame.
+    await page.evaluate(() => {
+      window.atDraw = 'refused';
+    });
+    const next = { width: 3 * SIZE.width, height: 3 * SIZE.height };
+    await page.setViewportSize(next);
+    await expect(framesUntil(page, shownAt, { size: next, after: on.shown.frames })).rejects.toThrow(/stopped drawing.*refused a call.*0x500/);
+    const stopped = await now();
+    expect(stopped.dropped).toBe(2);
+    expect(stopped.notice).toMatch(/stopped drawing.*0x500/);
+    expect(stopped.fault, 'state() names the fault').not.toBe(null);
+    await page.context().close();
+  });
 });
 
 part('faults', 'the page where it cannot draw', () => {
