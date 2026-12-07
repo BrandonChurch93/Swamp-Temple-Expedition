@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:21 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:28 AM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:28 AM MT, Dec 7: slip 222 said; my four run alone on `6af9019d` (the spider's twenty-eighth take with main's batch 83) (the four have not run on this commit)
+
+- Slip 222 (mine; after a cut of my memory, after 7:22 AM MT): before the reread that my brief puts first I read the asks of my report branch's `report.md` and a scratch script by code, wrote the draft of the 8:55 AM report and of this entry in scratch, ran the words' gate on them, started the wait beside the four and polled it once. No picture viewed, no push, no commit, no mail, no lay, no bake, nothing that moves the performer's whole take. The reread was then done whole (ended 7:28 AM MT), beside the running four, as text reads alone. The draft of the report was written from the notes I carried over the cut: each of its numbers is read again from my state file and the lay's own text before it goes out.
+- The four on `6af9019d7682c234501d97739bb0ad90787238fa` are under way since 7:21 AM MT (tsc and the build have ended with exit 0; the tests run); their printed ends come in the next entry and in the report of 8:55 AM MT. Beside them only this text and the report's text are written.
+- After them, in this order: by code, where the alligator lies at the ticks of the boardwalk's look and of the landing's view and what keeps it out of the frame; the legs' bend in a scratch tree alone (it moves the performer's whole take; shown on the report branch, pushed nowhere else); the coat.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 7:21 AM MT, Dec 7: the twenty-eighth take drawn on this branch's tree beside S08: it reads as the trial did; what still looks wrong, plainly; my four run on the tip (the four have not run on this commit)
 
 - The still (ended 7:20:20 AM MT): tick 520 of the hall's run, film tier, from the walker's eyes and from a scratch camera set back, drawn in a scratch tree at `c9f18f26` (the lay's commit with main's batch 83 and its look). MEASURED against the trial's still on the older commit with the look's head merged, the same two boxes, red, green, blue of 255: the band at the right raised knee, lightest tenth 71.6, 56.2, 41.9 in both; its mean 36.0, 26.6, 18.7 against 36.0, 26.6, 18.8; the face's mean 31.3, 21.8, 14.7 in both; the whole frame 66.0, 57.7, 46.4 in both. From the eyes 14,184 of the frame's 921,600 points differ, by 4 of 255 at the most. So what the trials showed is what this branch draws.
