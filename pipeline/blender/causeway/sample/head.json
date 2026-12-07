@@ -1864,6 +1864,70 @@
    "v": 0.0001,
    "note": "Starting number. How far a number of the maker's tone in a made file (attributes.tone) may stand from what the data has for it, in the test of the made files: the file holds it as a float of four bytes. New in v105 (take 37)."
   },
+  "proudTone": {
+   "v": [
+    1.0,
+    1.0,
+    0.03,
+    0.07,
+    0.25,
+    8,
+    0.15,
+    0.6,
+    0.3
+   ],
+   "note": "Starting number, STATED by eye from scratch frames beside `S04` (trials J, K and L, Dec 7, 2026, each drawn once by the page from the camera of `S04` and held beside that picture, unmarked). The stone of a standing head is paler where the carving stands proud and is worn (the nose's ridge, the lips, the lids, the brow's edge, the band's ribs) and keeps its tone on a flat and in a hollow: [the tone of the whole stone, how much paler the proudest point is, the two reaches in metres of the ring of places round a point at which the form is asked how far the air stands over the stone, the share of a reach at which a place counts as wholly free, the ways round the ring (a count), from which measure a point counts as proud, at which it counts whole, how far the slow noise of the moss breaks it (0 to 1)]. Written as the maker's tone (`attributes.tone`), one number a point of the stone's mesh, which the look lays onto its row's own colour. The near heads stood almost black and their faces shallow and clean beside the picture's (the deputy's notes n3049 and n3050 of Dec 7, 2026). A fallen head, a plinth and a stone of the way read none of it. New in v105 (take 37)."
+  },
+  "paleSpots": {
+   "v": [
+    0.12,
+    0.8,
+    0.015,
+    0.045,
+    5.0,
+    0.15,
+    0.9,
+    0.3,
+    0.1
+   ],
+   "note": "Starting number, STATED by eye from scratch frames beside `S04` (trials J, K and L, Dec 7, 2026; K's spots, strewn evenly, read as a rash and were not kept). Small pale spots on the stone of a standing head, as the white lichen on the heads of the picture (`kit/02-SUBJECT.md`, Air and surface effects by area, area 3: \"white lichen spots on the heads\"; the deputy's note n3050 of Dec 7, 2026): [the size in metres of the cells that space is cut into in the head's own metres, so that every tier has the same spots in the same places, the share of cells that hold a spot (a ball somewhere in the cell; the skin is pale where it cuts the ball), a spot's least and greatest radius in metres, the tone of a spot's middle, the share of the radius over which its edge fades, how far the fine noise moves the edge (a share of the radius), on which share of the skin spots stand at all (where the slow noise of the moss is lowest, so that they gather in places bare of moss; 1: everywhere), over which share of that noise's spread the edge of such a place fades]. Written into the maker's tone (`attributes.tone`) over `proudTone`. Its fault, said in the report: the tone is one number a point of the mesh, so a spot is a soft dot, where the picture's lichen is crisp flakes. A fallen head, a plinth and a stone of the way read none of it. New in v105 (take 37)."
+  },
+  "variantProudToneEach": {
+   "v": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.8,
+     0.6
+    ],
+    [
+     0.8,
+     0.6
+    ]
+   ],
+   "note": "Starting number, STATED, not yet held beside the picture when written. One pair for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right), as the other lists that end in Each: the first two numbers of `proudTone` in that head's place (the tone of the whole stone, how much paler the proudest point is). The near right head as the sample head; the two far heads a little darker on the whole with less gain, so that their stone stands about as dark as it stood on the whole and uneven from point to point, where it read pale, waxy and smooth beside the picture's dark, weathered heads (the deputy's note n3050 of Dec 7, 2026). How far the far air, which is the look's, and how far the stone makes them pale is UNKNOWN until a frame is drawn. New in v105 (take 37)."
+  },
+  "rootTopEnd": {
+   "v": [
+    0.8,
+    0.045,
+    0.05,
+    0.3,
+    1000003
+   ],
+   "note": "Starting number, STATED by eye from scratch frames beside `S04` (trials J, K and L, Dec 7, 2026). Thin roots that end on the plinth's top: [the share of the thin roots that do, the radius in metres under which a root counts as thin where it reaches the plinth, how far over the top such a root runs before it goes into the stone (least, most, in metres), the name of that chance's own stream (a count no fork of a root reaches, joined to the root's own name, so that no other chance of any root moves)]. Before it every root ran over the plinth's edge and down its front, where six stood side by side as a comb of legs; the picture has a few thick roots down the stone and the thin ones ending on it (the deputy's note n3050: \"even, parallel, pale smooth strands, like combed hair\"). New in v105 (take 37)."
+  },
+  "rootSlowSwell": {
+   "v": [
+    0.35,
+    0.4,
+    1.0,
+    1000019
+   ],
+   "note": "Starting number, STATED by eye from scratch frames beside `S04` (trials J, K and L, Dec 7, 2026; at 0.45 the swell began to read as the links of a chain). A root's thickness swells and thins slowly along it: [by which share of its radius, over which length in metres (least, most, by the root's own chance), the name of that chance's own stream (a count no fork of a root reaches, joined to the root's own name, so that no other chance of any root moves)]. A thin root is not thinned under the thinnest root the data allows. The picture's roots are of uneven thickness (the deputy's note n3050 of Dec 7, 2026), where ours were tubes of one width from crown to foot. New in v105 (take 37)."
+  },
   "grainRowOffSkinMost": {
    "v": 0.3,
    "note": "Starting number. The most the rows of the wood's run may stand out of the skin, as the mean over a mesh of |row · normal| (0: all in the skin; MEASURED 0.150 at the film tier and 0.174 at preview in run head.v71: a root's end and a fork stand out), in the test of the made files."
@@ -3208,7 +3272,7 @@
  "attributes": {
   "along": "_ALONG",
   "tone": "_TONE",
-  "toneNote": "The name of the row of a mesh that holds, for each point, the maker's tone: one number, which the look lays onto the colour of the mesh's own row before lichen, moss and wet (1 leaves it whole). The look's own name for it, as its shader reads it (`_tone` on the page). Written by the bake on the roots (`rootTone`) and on the stone of the unit's two fallen heads (`fallenStoneTone`); a mesh without the row is drawn as before. New in v105 (take 37).",
+  "toneNote": "The name of the row of a mesh that holds, for each point, the maker's tone: one number, which the look lays onto the colour of the mesh's own row before lichen, moss and wet (1 leaves it whole). The look's own name for it, as its shader reads it (`_tone` on the page). Written by the bake on the roots (`rootTone`), on the stone of the unit's two fallen heads (`fallenStoneTone`) and on the stone of every standing head (`proudTone`, `paleSpots`); a mesh without the row is drawn as before. New in v105 (take 37).",
   "alongNote": "The name of the row of the roots' mesh that holds, for each point, the way the wood runs there (a line of length 1 in the file's own space, its sign of no meaning): along the nearest root, upright on the trunk. Named by look_builder (its mail of Dec 3, 2026, 6:40 PM MT): the page reads it as `_along` and lays the bark's grain along it."
  },
  "heightSheet": {

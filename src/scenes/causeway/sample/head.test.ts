@@ -767,7 +767,7 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(clearFaceFaults({ inside: 0, outside: 1, insideTriangles: 1 }, 1), /is not a share under 1/)).toBe(true);
   });
 
-  it("darkens the roots of every head and the stone of the unit's two fallen heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone at every point, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, and no other mesh a tone: not a standing head's stone, not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none", () => {
+  it("darkens the roots of every head and the stone of the unit's two fallen heads and pales the proud stone of the standing heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone at every point, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, the stone of a standing head what its own record says, which the data bounds (proudTone, paleSpots and, for another head, variantProudToneEach: paler where the carving stands proud and in its pale spots, never one tone; the deputy's note n3050: near heads almost black, the face shallow and clean), and no other mesh a tone: not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a record that is silent on the stone, from one of one tone, from one paler than the data allows, from a stone not as its record says, from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none", () => {
     const row = data.attributes.tone;
     const tol = numberOf('toneRowTolerance');
     const rootTone = numberOf('rootTone');
@@ -781,19 +781,53 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(beforeTone).toEqual([1, 1]);
     const filesOf = (table: Record<string, { tiers: Record<string, { file: string }> }> | undefined): string[] => [...new Set(Object.values(table ?? {}).flatMap((head) => Object.values(head.tiers).map((r) => r.file)))];
     const read = (file: string): Uint8Array => new Uint8Array(readFileSync(join(ROOT, file)));
-    // the sample head: its roots at every tier; its stone and its leaves bear none
-    const own = [...new Set(TIERS.map((t) => headRecord(sources, t).file))];
-    for (const file of own) {
-      expect(toneFaults(read(file), roots, row, [rootTone, rootTone], tol), file).toEqual([]);
-      expect(toneFaults(read(file), stone, row, null, tol), file).toEqual([]);
-      expect(toneFaults(read(file), plant, row, null, tol), file).toEqual([]);
+    // a standing head's stone (take 37): paler where the carving stands proud and in its pale spots. The record says the least, the mean and the greatest tone its bake wrote;
+    // the data bounds them (from the tone of the whole stone to the palest of the proudest point and a spot's middle), something stands paler than the whole stone, and the file
+    // holds what its record says
+    const proud = data.numbers.proudTone.v as number[];
+    const proudEach = data.numbers.variantProudToneEach.v as number[][];
+    const spotTone = (data.numbers.paleSpots.v as number[])[4];
+    type ToneSaid = { tone?: { stone?: number[] | null } };
+    const saidFaults = (record: ToneSaid, whole: number, gain: number): string[] => {
+      const said = record.tone?.stone;
+      if (!Array.isArray(said) || said.length !== 3 || !said.every((v) => Number.isFinite(v))) return ['the record names no least, mean and greatest tone of the standing stone.'];
+      const most = Math.max(whole + gain, spotTone);
+      const faults: string[] = [];
+      if (!(said[0] <= said[1] && said[1] <= said[2])) faults.push(`the record's tones of the stone, ${JSON.stringify(said)}, do not rise from the least to the greatest.`);
+      if (said[0] < whole - tol || said[2] > most + tol) faults.push(`the record's tones of the stone run from ${said[0]} to ${said[2]}: the data bounds them by ${whole} and ${most}.`);
+      if (!(said[2] > whole + tol)) faults.push(`no point of the stone stands paler than the whole stone's ${whole}: nothing proud and no spot.`);
+      return faults;
+    };
+    const stoneFaults = (file: string, record: ToneSaid, whole: number, gain: number): string[] => {
+      const faults = saidFaults(record, whole, gain);
+      return faults.length > 0 ? faults : toneFaults(read(file), stone, row, [record.tone!.stone![0], record.tone!.stone![2]], tol);
+    };
+    expect(proud[0]).toBeGreaterThan(0);
+    expect(proud[1]).toBeGreaterThan(0);
+    expect(spotTone).toBeGreaterThan(proud[0]);
+    // the sample head: its roots and its stone at every tier; its leaves bear none
+    for (const t of TIERS) {
+      const record = headRecord(sources, t);
+      expect(toneFaults(read(record.file), roots, row, [rootTone, rootTone], tol), record.file).toEqual([]);
+      expect(stoneFaults(record.file, record as ToneSaid, proud[0], proud[1]), record.file).toEqual([]);
+      expect(toneFaults(read(record.file), plant, row, null, tol), record.file).toEqual([]);
     }
-    // every other standing head: its roots, where it has any; its stone bears none
-    const standing = filesOf(headTable.others);
-    expect(standing.length).toBeGreaterThan(0);
-    for (const file of standing) {
-      expect(toneFaults(read(file), roots, row, [rootTone, rootTone], tol, false), file).toEqual([]);
-      expect(toneFaults(read(file), stone, row, null, tol), file).toEqual([]);
+    // every other standing head: its roots, where it has any; its stone by its own two numbers, in the layout's order
+    const area = areaOf(sources, UNIT);
+    const sample = sampleHeadSolid(sources);
+    const order = area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    expect(proudEach.length).toBe(order.length);
+    const standing = Object.entries(headTable.others ?? {});
+    expect(standing.length).toBe(order.length);
+    for (const [name, head] of standing) {
+      const [whole, gain] = proudEach[order.indexOf(name)];
+      expect(whole).toBeGreaterThan(0);
+      expect(gain).toBeGreaterThan(0);
+      for (const t of TIERS) {
+        const record = head.tiers[t];
+        expect(toneFaults(read(record.file), roots, row, [rootTone, rootTone], tol, false), record.file).toEqual([]);
+        expect(stoneFaults(record.file, record as ToneSaid, whole, gain), record.file).toEqual([]);
+      }
     }
     // the unit's fallen heads: the stone from the least to the most, the roots where a head lies in roots
     const lying = filesOf(headTable.fallen);
@@ -812,7 +846,18 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(tone(broken((g) => changeRows(g, primOf(g, roots).attributes[row], (r) => r.map((v) => v * 2)))), /bear a tone outside the data's/)).toBe(true);
     expect(has(tone(broken((g) => { const a = primOf(g, roots).attributes; a[row] = a.COLOR_0; })), /is not one float a point/)).toBe(true);
     expect(has(tone(broken((g) => { g.json.materials!.find((m) => m.name === roots)!.name = 'some-other-bark'; })), /has no mesh of the material/)).toBe(true);
-    expect(has(toneFaults(broken((g) => { primOf(g, stone).attributes[row] = primOf(g, roots).attributes[row]; }), stone, row, null, tol), /names no tone for it/)).toBe(true);
+    expect(has(toneFaults(broken((g) => { primOf(g, plant).attributes[row] = primOf(g, roots).attributes[row]; }), plant, row, null, tol), /names no tone for it/)).toBe(true);
+    // the standing stone: a record that is silent, one whose stone is of one tone, one paler than the data allows, and a file whose stone is not as its record says
+    const full = headRecord(sources, FULL) as ToneSaid;
+    const fullSaid = full.tone?.stone ?? [];
+    expect(has(saidFaults({}, proud[0], proud[1]), /names no least, mean and greatest tone/)).toBe(true);
+    expect(has(saidFaults({ tone: { stone: [proud[0], proud[0], proud[0]] } }, proud[0], proud[1]), /no point of the stone stands paler/)).toBe(true);
+    expect(has(saidFaults({ tone: { stone: [fullSaid[0], fullSaid[1], Math.max(proud[0] + proud[1], spotTone) * 2] } }, proud[0], proud[1]), /the data bounds them/)).toBe(true);
+    expect(has(saidFaults({ tone: { stone: [fullSaid[2], fullSaid[1], fullSaid[0]] } }, proud[0], proud[1]), /do not rise/)).toBe(true);
+    const stoneOf = (b: Uint8Array): string[] => toneFaults(b, stone, row, [fullSaid[0], fullSaid[2]], tol);
+    expect(has(stoneOf(broken((g) => { delete primOf(g, stone).attributes[row]; })), new RegExp(`has no ${row}`))).toBe(true);
+    expect(has(stoneOf(broken((g) => changeRows(g, primOf(g, stone).attributes[row], () => [fullSaid[0]]))), /run from/)).toBe(true);
+    expect(has(stoneOf(broken((g) => changeRows(g, primOf(g, stone).attributes[row], (r) => r.map((v) => v * 2)))), /bear a tone outside the data's/)).toBe(true);
     expect(has(toneFaults(bytes, roots, row, [rootTone, rootTone / 2], tol), /is not two numbers over 0, the lesser first/)).toBe(true);
     expect(has(toneFaults(bytes, roots, row, [rootTone / 2, rootTone], tol), /run from/)).toBe(true);
     // and of a fallen head's file: the whole stone at one tone, and the stone without its row
