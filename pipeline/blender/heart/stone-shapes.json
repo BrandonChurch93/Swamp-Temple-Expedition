@@ -212,9 +212,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.05,
+      "deepM": 0.075,
       "cellM": 0.035,
-      "moss01": 0.15
+      "moss01": 0.4
      },
      "jointM": [
       0.004,
@@ -265,9 +265,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.05,
+      "deepM": 0.075,
       "cellM": 0.035,
-      "moss01": 0.15
+      "moss01": 0.4
      },
      "jointM": [
       0.004,
@@ -318,9 +318,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.05,
+      "deepM": 0.075,
       "cellM": 0.035,
-      "moss01": 0.15
+      "moss01": 0.4
      },
      "jointM": [
       0.004,
@@ -371,9 +371,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.05,
+      "deepM": 0.075,
       "cellM": 0.035,
-      "moss01": 0.15
+      "moss01": 0.4
      },
      "jointM": [
       0.004,
@@ -424,9 +424,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.05,
+      "deepM": 0.075,
       "cellM": 0.035,
-      "moss01": 0.15
+      "moss01": 0.4
      },
      "jointM": [
       0.004,
@@ -477,9 +477,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.05,
+      "deepM": 0.075,
       "cellM": 0.035,
-      "moss01": 0.15
+      "moss01": 0.4
      },
      "jointM": [
       0.004,
@@ -530,9 +530,9 @@
       ],
       "rings": 7,
       "pitchM": 0.14,
-      "deepM": 0.05,
+      "deepM": 0.075,
       "cellM": 0.035,
-      "moss01": 0.15
+      "moss01": 0.4
      },
      "jointM": [
       0.004,
@@ -659,12 +659,14 @@
       0.05
      ],
      "cap": {"highM": 0.12, "leastM": 0.1, "backM": 0.03},
-     "rings": {"face": [2, 1], "upM": 0.17, "rings": 4, "pitchM": 0.042, "deepM": 0.022, "cellM": 0.02, "moss01": 0.3},
+     "rings": {"face": [2, 1], "upM": 0.17, "rings": 4, "pitchM": 0.042, "deepM": 0.035, "cellM": 0.02, "moss01": 0.6},
      "jointM": [0.012, 0.03],
      "chipShare01": 0.55,
      "chipM": 0.08,
      "brokenShare01": 0.3,
      "brokenM": 0.14,
+     "stoneMasks": {"wallLowWet01": 0.1, "floorWet01": 0.15, "poolTimes": 1.0, "faceLow01": 0.12, "jointHigh01": 0.3, "run01": 0.2, "stainWet01": 0.15, "stainMoss01": 0.25, "shut01": 0.45},
+     "take46Note": "Take 46 of the heart (written 6:49 AM MT, Dec 7, 2026, before its bake; the deputy's note n3050 of Dec 7, 2026: 'the altar and idol cannot be found in the frame; S12 has them lit at the tree's foot, middle right. The right pillar is pale flat blocks where S12 has dark fluted stone and carved spirals on the walls'; MEASURED by code before it: the altar's corners carried the masks moss 0.45, damp 0.93, open 0.61 on the mean, so the look drew it dark, and of 45 rays from S12's camera to its front 21 reached it, 15 stopped on the thick root across its front and 8 on the fallen block): the altar's own masks over the stone's (stoneMasks: dry and open, a little moss in its joints), its rings deeper with more green in them. The layout's box is kept. The build's starting numbers; nothing here is judged.",
      "take45Note": "Take 45 of the heart (the lead's note n3047 of Dec 6, 2026, line 5: 'thick roots gripping the altar'; why: SEEN by the builder in the pair of take 44 beside S12, unmarked: the altar was one dark box of two whole stones; S12's is a low bench of several blocks under a thin top slab, its corners broken, with a relief of ripple rings in the middle of its front): the altar is laid as a body course of stones blockM wide under a cap course cap.highM high; rings: ripple rings on its front (face: axis 2, the side toward the walker), about the middle of that face, upM over its foot; more of its stones chipped and broken at a corner. The layout's box is kept: where he walks nothing moves. The build's starting numbers; nothing here is judged."
     }
    },
@@ -806,19 +808,22 @@
     "thin": 2,
     "seen": [[0, -1], [0, 1], [2, -1], [2, 1], [1, 1]],
     "unseen": [[1, -1]],
-    "courseM": [0.4, 0.62],
+    "courseM": [0.55, 0.85],
     "run": 0,
     "blockM": [0.42, 0.8],
     "of": {
-     "jointM": [0.03, 0.06],
-     "edgeM": [0.02, 0.05],
-     "wearM": 0.035,
-     "chipShare01": 0.6,
+     "jointM": [0.008, 0.02],
+     "edgeM": [0.015, 0.035],
+     "wearM": 0.025,
+     "chipShare01": 0.4,
      "chipM": 0.1,
-     "brokenShare01": 0.35,
-     "brokenM": 0.25,
-     "proudM": [-0.035, 0.02],
-     "leanM": 0.025,
+     "brokenShare01": 0.25,
+     "brokenM": 0.18,
+     "proudM": [-0.01, 0.0],
+     "leanM": 0.008,
+     "flutes": {"count": 4, "deepM": 0.08, "marginM": 0.08, "groove01": [0.55, 0.7], "moss01": 0.9, "shut01": 0.9, "leastM": 0.012, "wornM": 0.22, "worn01": 0.5},
+     "stoneMasks": {"faceLow01": 0.75, "jointHigh01": 0.6, "wallLowWet01": 0.9},
+     "take46Note": "Take 46 of the heart (written 6:49 AM MT, Dec 7, 2026, before its bake; the deputy's note n3050 of Dec 7, 2026: 'the altar and idol cannot be found in the frame; S12 has them lit at the tree's foot, middle right. The right pillar is pale flat blocks where S12 has dark fluted stone and carved spirals on the walls'; SEEN by the builder at twice the size beside S12, unmarked: take 45's pier stands as pale blocks, each split in two, between wide black joints, where S12's pier is dark stone in tall courses with flutes down its lower stone and moss on it): courses courseM high, narrow joints, the stones in line, four flutes down each face as on the pier at the near left (green and shade in them), and this pier's own masks over the stone's (stoneMasks: more moss low on its faces and in its joints, damp low down). The layout's box is kept. The build's starting numbers; nothing here is judged.",
      "take45Note": "Take 45 of the heart (why: SEEN by the builder in the pair of take 44 beside S12, unmarked; MEASURED by code which file stands there: the pier at the frame's right stood as a smooth column of whole drums, one stone to a course 0.7 to 1.0 m high; S12's is squared blocks in lower courses, one or two to a course, with deep uneven joints and broken edges): this pier's courses courseM high, each of one or two stones (blockM along x), wider and deeper joints, more stones chipped and broken, each a little more out of line. The layout's box is kept. The build's starting numbers; nothing here is judged."
     }
    },
@@ -870,7 +875,7 @@
     0.95
    ]
   },
-  "wallRings": {
+  "wallRings": {"take46Note": "Take 46 of the heart (written 6:49 AM MT, Dec 7, 2026, before its bake; the deputy's note n3050 of Dec 7, 2026: 'the altar and idol cannot be found in the frame; S12 has them lit at the tree's foot, middle right. The right pillar is pale flat blocks where S12 has dark fluted stone and carved spirals on the walls'; SEEN by the builder at twice the size beside S12, unmarked: my wall's rings are there and faint, S12's are deep with dark lines): the rings 0.075 m deep (0.05 before) with more green in their grooves (moss01 0.4; 0.15 before), in the seven runs' rows and here alike. The build's own numbers; nothing here is judged.",
    "runs": [
     5,
     6,
@@ -883,9 +888,9 @@
    "centreOverFloorM": 1.75,
    "rings": 7,
    "pitchM": 0.14,
-   "deepM": 0.05,
+   "deepM": 0.075,
    "cellM": 0.035,
-   "moss01": 0.15,
+   "moss01": 0.4,
    "note": "Take 2 of the chamber's wall (the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4a, and world/layout.json's note on the wall: 'Large ripple-ring reliefs 1.4 to 2 across on the runs behind the tree'): one relief of ripple rings on the face of each run behind the tree (runs), about the middle of the run and centreOverFloorM over the paving; rings rings of pitchM (1.7 m across), deepM deep, cut into the stones' own faces and running on over the joints. The rows of `faces` that name those runs are written from these numbers and from the layout's centres by this builder's hand-written step, and stand before the rule for every run. The build's own starting numbers, by eye beside S12; nothing here is judged. Take 2 of the rings (Dec 4, 2026, after the first pair beside S12: the rings of take 1, 0.04 m deep, read only in a few stones under the chamber's flat light): five rings of 0.17 m, 0.075 m deep. Take 3 (after take 2's pair: the grooves read near black, like drawn lines): 0.06 m deep, and less green gathered in them (moss01 0.3, from 0.6). Take 4 (after take 3's pair: less depth alone did not lighten the grooves): four rings of 0.21 m (1.68 m across), 0.05 m deep, so that each groove is wider and more open to the light. Take 5 (after take 4's pair: wider rings were no gain, the joints broke them into arcs): back to take 3's five rings of 0.17 m, 0.06 m deep. Take 6 (the lead's note n2610, point 4: the joints closed across each relief, then the near-black grooves): the stones of the seven carved runs are laid tight (`tight`: joints of 4 to 8 mm, faces within 4 mm of one plane, fine edges, no knocked-off corner and no broken edge; written into each run's row of `faces` under `of`), so that the rings run whole from stone to stone; the grooves 0.045 m deep with less green in them (moss01 0.15). Take 7 (written 10:14 PM MT, Dec 5, 2026, before its bake; why: in the still of `heart.test` beside S12, seen by the builder at full size, each relief reads as a small faint figure in the middle of its run, where S12's reliefs fill their runs nearly from edge to edge and stand as high as most of the wall, with seven and more rings): seven rings of 0.14 m (1.96 m across, under the 2 m of the layout's note; each run is 2.228 m wide), 0.05 m deep; written into wallRings and into the seven rows of `faces` alike. The build's own starting numbers; nothing here is judged.",
    "tight": {
     "jointM": [
@@ -1244,7 +1249,7 @@
   }
  },
  "orchids": {"note": "Orchids at the foot of the heart's tree, a first pass (the lead's notes n2940 of Dec 5, 2026, 6:01 AM MT, point 5, and n2990 of 6:49 AM MT, point 3: the orchids are on this builder's list; written 6:55 AM MT). S12 has them at the tree's foot, left of the altar: a few strap leaves from one foot and thin arched stems that carry pale blossoms. Made by build_orchids of pipeline/blender/roots/build.py, placed as the ferns are. Dressing: no thing of the layout, no state, no stop of the body. Metres. The build's own starting numbers, by eye beside S12; nothing here is judged.", "take2Note": "Take 2 of the orchids (written 9:29 AM MT, Dec 5, 2026, before its bake; why: in the still at heart.test beside S12 under the look's orchid, seen by the builder, they stood one stalk here and there and each blossom was a dot, where S12 has a close cluster left of the altar): a third place, five more beside the altar on its left hand toward the walker (turn 2.2 to 2.75 rad about the altar's middle, offM 0 to 0.3), standing closer (apartM 0.3 to 0.2); two or three stems each (one or two before), five to nine blossoms a stem (four to seven), each 0.05 to 0.07 m across (0.04 to 0.055). The build's own numbers, by eye; nothing here is judged.", "name": "Orchids at the foot of the tree", "leafMaterial": "Vine leaf", "bloomMaterial": "Orchid", "materialNote": "main's look holds no row for an orchid (MEASURED by code, Dec 5, 2026, 6:15 AM MT). As the lead ruled for the round door (n2940, point 3: on a surface that main holds; its own row is swapped in later, in one line of data), the leaves and stems wear the vine's leaf and the blossoms the pale fungus, the palest matte surface main holds; when the look names an orchid's leaf and blossom, leafMaterial and bloomMaterial are the two lines to change. The colour is the look's. Swapped on Dec 5, 2026 (bake a752d402; the lead's note n3010 of 9:06 AM MT, point 4; this sentence written 9:30 AM MT): the line above names the look's own row now.", "on": "Chamber paving", "clearOf": ["Idol", "Roots round the idol"], "offWayM": 0.15, "notIn": ["^Giant tree of the heart", "^Altar under the tree", "^Fluted pier", "^Pier with roots", "^Fallen ", "^Puddle", "^Thick root", "^Stepping slabs", "^Idol", "^Roots round the idol", "^Passage"], "wall": {"walls": "^Chamber wall", "marginM": 0.2}, "places": [{"by": "Giant tree of the heart, root flare", "count": 5}, {"by": "Altar under the tree", "count": 3}, {"by": "Altar under the tree", "count": 5, "turn": [2.2, 2.75], "offM": [0.0, 0.3]}], "fromThing01": [0.9, 1.15], "offM": [0.05, 0.45], "apartM": 0.2, "footClear01": 0.25, "tries": 80, "take3Note": "Take 3 of the orchids (written 12:14 PM MT, Dec 5, 2026, before its bake; the lead's note n3030 of 11:45 AM MT, point 4: the orchids; why: in the still of take 2 at heart.test beside S12 the leaves hardly show and each blossom is a small dot, where S12 has broad strap leaves at each foot and blossoms one can tell apart): more and longer, broader leaves (leaves [5, 8], was [3, 5]; leafM [0.28, 0.46], was [0.18, 0.32]; leafWidth01 [0.11, 0.16], was [0.07, 0.1]), taller stems (stemM [0.38, 0.6], was [0.3, 0.5]) and larger blossoms (bloomM [0.07, 0.1], was [0.05, 0.07]). The places and the counts as in take 2. Nothing here is judged.", "leaves": [5, 8], "leafM": [0.28, 0.46], "shortest01": 0.6, "leafWidth01": [0.11, 0.16], "leafArch01": [0.35, 0.6], "leafOut01": 0.85, "leafSegments": 6, "foldM": 0.006, "stems": [2, 3], "stemM": [0.38, 0.6], "stemRadiusM": 0.004, "stemTip01": 0.5, "lean01": [0.25, 0.5], "nod01": 0.2, "stemSegments": 7, "blooms": [5, 9], "bloomFrom01": 0.45, "bloomM": [0.07, 0.1], "petals": 5, "petalWide01": 0.3, "stalkM": 0.02, "faceUp01": 0.3, "cup01": 0.2, "backBelowM": 0.001},
- "fallenBlock": {"take6Note": "Take 6 of the fallen block (written 9:25 AM MT, Dec 6, 2026, before its bake; why: seen by the builder at full size beside S12 at heart.test, unmarked, after take 5: the block stands well now, but its edges are soft and of one roundness and its lower right corner is round; S12's is a broken slab whose face meets its sides in sharp edges, with a corner broken off on a slant). The face's rim falls away by 0.006 m (0.02 before: a rounded shoulder), the corners are left nearly square (cornerCut01 0 to 0.04; 0.05 to 0.16 before) and the lower right corner is struck off straight by 0.3 of the side (chops.byCorner01). The build's own numbers, by eye beside S12; nothing here is judged.", "take5Note": "Take 5 of the fallen block (written 8:39 AM MT, Dec 6, 2026, before its bake; why: seen by the builder at full size beside S12 at heart.test, unmarked, after take 4: the block lies far back, so that this camera sees its face at a flat angle and its rings as flat ovals, and fine upright streaks show in its grooves; S12's block stands steeper and shows its rings nearly round). The block is laid back by 42 degrees from upright (58 before); the net of its face is 0.011 m (0.014 before), for the grooves' steep sides. The build's own numbers, by eye beside S12; nothing here is judged.", "note": "A fallen block carved with ripple rings, lower left before the passage wall's far end, a first pass (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT: 'Build S12's fallen block; its row in world/inventory.json stays mine'; written 3:45 PM MT, before its bake). S12 has a block with ripple rings lying low at the left before the fluted stone; through this camera (world/layout.json, the camera of S12; MEASURED by code, out/work/heart-stone/block-place.py) the chamber's paving shows left of the middle only from z -43.2 on and from x -1.1 to the right, the passage wall standing before the rest, and the layout's own fallen slab at [-2.6, -0.5, -43.6] stands hidden behind that wall. So the block lies where the frame shows the paving at the lower left: its foot at x -1.02, z -43.3, laid back and propped on two rubble stones. Made by build_fallen_block of pipeline/blender/roots/build.py. Dressing: no thing of the layout, no state, no stop of the body; no solid of the layout is moved (n2690). Metres and degrees. The build's own starting numbers, by eye beside S12; nothing here is judged.", "name": "Fallen block carved with ripple rings before the passage wall", "material": "Ripple-ring carved stone", "on": "Chamber paving", "clearOf": ["Idol", "Roots round the idol"], "offWayM": 0.25, "take8Note": "Take 8 of the fallen block (written 1:07 AM MT, Dec 7, 2026, before its bake; MEASURED by code from the layout's camera of S12 and the baked files, nothing drawn: the block filled the frame from 0.24 to 0.50 of its width and from 0.59 of its height down, and the altar stands from 0.39 to 0.62 and from 0.66 to 0.79: the block hid the altar's left half; in S12 the block lies lower than the altar's top and beside it). The block is smaller (halfM), laid further back (leanDeg) and a little further from the way (at); its rings keep their count on the smaller face (pitchM).", "block": {"at": [-0.88, -43.6], "halfM": [0.42, 0.38, 0.12], "leanDeg": 52, "turnDeg": -12, "rollDeg": 17}, "rubble": [{"at": [-0.94, -43.98], "halfM": [0.22, 0.17, 0.14], "leanDeg": 80, "turnDeg": -25}, {"at": [-0.48, -44.02], "halfM": [0.17, 0.14, 0.11], "leanDeg": 70, "turnDeg": 40}], "rings": 5, "pitchM": 0.07, "deepM": 0.06, "groove01": [0.3, 0.7], "ringsUpM": 0.0, "cellM": 0.011, "rubbleCellM": 0.06, "tileM": 1.0, "cornerCut01": [0.0, 0.04], "brokenCorner01": 0.45, "cornerPower": 9, "chip01": 0.035, "chipTurns": 3.5, "edgeM": 0.006, "edgePower": 24, "wearM": 0.012, "wearScaleM": 0.16, "back01": 0.985, "sunkM": 0.02, "masks": {"moss01": 0.9, "grooveMoss01": 0.6, "lowMoss01": 0.7, "edgeMoss01": 0.5, "sideMoss01": 0.5, "lowOverM": 0.35, "patchM": 0.3, "wet01": 0.5, "lowWet01": 0.4, "shut01": 0.6}, "smallerCellM": 0.04, "take4Note": "The block's place moved 0.02 m away from the walker's way (x -0.74 to -0.76) with this take: with its corners left square the first bake stood 0.011 m inside offWayM and was refused by the build's own guard (MEASURED: the nearest point 0.4387 m, the least allowed 0.45 m). Take 4 of the fallen block (written 7:53 AM MT, Dec 6, 2026, before its bake; why: seen by the builder at full size beside S12 at heart.test, unmarked: the block reads as a soft cushion with round shoulders and broad soft rings, where S12's is a broken slab of straight, sharp breaks whose rings stand crisp with flat tops). chops: corners struck off straight: broken01 the share of the half sides the broken upper corner loses (it takes the place of the round cut brokenCorner01 for that corner), others01 the same for each other corner, drawn from a seed of their own, power how far into the face the break pulls the net. groove01 [0.3, 0.7] (was [0.12, 0.88]): the rings' walls steeper, their tops and floors flatter. deepM 0.06 (was 0.05). cornerPower 9 (was 5.0): what is left of the round cut keeps to the corner's own point. chip01 0.035 (was 0.06): the outline between the breaks straighter. The rubble has no chops; it takes cornerPower and chip01 with the block. The build's own numbers, by eye beside S12; nothing here is judged.", "take3Note": "Take 3 of the fallen block (written 2:27 AM MT, Dec 6, 2026, before its bake; why: in the still at heart.test beside S12, seen by the builder, the passage wall's end hides the block's left half (MEASURED from the layout: from S12's camera that wall hides what lies left of x -1.01 at z -43), where S12's block lies whole before the fluted stone): the block and its two rubble stones lie 0.24 m further to the right (at x -0.74; -0.98 before). The walker's way passes at x 0.25 there; the build keeps its own distance off the way (offWayM). No solid of the layout moves; the fern beside the block follows it.", "take2Note": "Take 2 of the fallen block (written 3:52 PM MT, Dec 5, 2026, before its bake; why: in the still of take 1 at heart.test beside S12, seen by the builder, the block stood upright as a pale smooth square cushion, where S12's is a dark mossed slab of broken outline that lies back and is turned in its own face): laid farther back (leanDeg 58, was 48), turned in its own face (rollDeg 17, new), facing a little to the left (turnDeg -12, was 14), its outline more broken (cornerCut01 [0.05, 0.16], brokenCorner01 0.45, chip01 0.06), more moss and wet by its masks. Nothing here is judged.", "chops": {"broken01": 0.5, "others01": [0.06, 0.2], "power": 4, "byCorner01": [null, 0.3, null, null]}, "pits": {"count": 26, "radiusM": [0.012, 0.045], "deepM": [0.004, 0.016]}, "crack": {"from01": [0.25, -1.0], "to01": [0.7, 1.0], "windM": 0.05, "windScaleM": 0.25, "widthM": 0.012, "deepM": 0.02}, "take7Note": "The fallen block, take 7 (seen at full size beside S12, unmarked, after take 6: my block's face was smooth between its rings; S12's is pitted and cracked): 26 small round pits over the face, 0.012 to 0.045 m in radius and 0.004 to 0.016 m deep, and one crack that wanders across it from the lower rim to the upper, 0.02 m deep; drawn from a seed of their own, so that the block's outline, rings and breaks stay."},
+ "fallenBlock": {"take9Note": "Take 9 of the fallen block (written 6:49 AM MT, Dec 7, 2026, before its bake; the deputy's note n3050 of Dec 7, 2026: 'the altar and idol cannot be found in the frame; S12 has them lit at the tree's foot, middle right. The right pillar is pale flat blocks where S12 has dark fluted stone and carved spirals on the walls'; MEASURED by code before it: of 45 rays from S12's camera to the altar's front 8 stopped on this block; S12 has its ring block at the frame's lower left, clear of the altar): the block and its two pieces of rubble stand 0.45 m further to the left (x), farther from the walker's way. The build's own numbers; nothing here is judged.", "take6Note": "Take 6 of the fallen block (written 9:25 AM MT, Dec 6, 2026, before its bake; why: seen by the builder at full size beside S12 at heart.test, unmarked, after take 5: the block stands well now, but its edges are soft and of one roundness and its lower right corner is round; S12's is a broken slab whose face meets its sides in sharp edges, with a corner broken off on a slant). The face's rim falls away by 0.006 m (0.02 before: a rounded shoulder), the corners are left nearly square (cornerCut01 0 to 0.04; 0.05 to 0.16 before) and the lower right corner is struck off straight by 0.3 of the side (chops.byCorner01). The build's own numbers, by eye beside S12; nothing here is judged.", "take5Note": "Take 5 of the fallen block (written 8:39 AM MT, Dec 6, 2026, before its bake; why: seen by the builder at full size beside S12 at heart.test, unmarked, after take 4: the block lies far back, so that this camera sees its face at a flat angle and its rings as flat ovals, and fine upright streaks show in its grooves; S12's block stands steeper and shows its rings nearly round). The block is laid back by 42 degrees from upright (58 before); the net of its face is 0.011 m (0.014 before), for the grooves' steep sides. The build's own numbers, by eye beside S12; nothing here is judged.", "note": "A fallen block carved with ripple rings, lower left before the passage wall's far end, a first pass (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT: 'Build S12's fallen block; its row in world/inventory.json stays mine'; written 3:45 PM MT, before its bake). S12 has a block with ripple rings lying low at the left before the fluted stone; through this camera (world/layout.json, the camera of S12; MEASURED by code, out/work/heart-stone/block-place.py) the chamber's paving shows left of the middle only from z -43.2 on and from x -1.1 to the right, the passage wall standing before the rest, and the layout's own fallen slab at [-2.6, -0.5, -43.6] stands hidden behind that wall. So the block lies where the frame shows the paving at the lower left: its foot at x -1.02, z -43.3, laid back and propped on two rubble stones. Made by build_fallen_block of pipeline/blender/roots/build.py. Dressing: no thing of the layout, no state, no stop of the body; no solid of the layout is moved (n2690). Metres and degrees. The build's own starting numbers, by eye beside S12; nothing here is judged.", "name": "Fallen block carved with ripple rings before the passage wall", "material": "Ripple-ring carved stone", "on": "Chamber paving", "clearOf": ["Idol", "Roots round the idol"], "offWayM": 0.25, "take8Note": "Take 8 of the fallen block (written 1:07 AM MT, Dec 7, 2026, before its bake; MEASURED by code from the layout's camera of S12 and the baked files, nothing drawn: the block filled the frame from 0.24 to 0.50 of its width and from 0.59 of its height down, and the altar stands from 0.39 to 0.62 and from 0.66 to 0.79: the block hid the altar's left half; in S12 the block lies lower than the altar's top and beside it). The block is smaller (halfM), laid further back (leanDeg) and a little further from the way (at); its rings keep their count on the smaller face (pitchM).", "block": {"at": [-1.33, -43.6], "halfM": [0.42, 0.38, 0.12], "leanDeg": 52, "turnDeg": -12, "rollDeg": 17}, "rubble": [{"at": [-1.39, -43.98], "halfM": [0.22, 0.17, 0.14], "leanDeg": 80, "turnDeg": -25}, {"at": [-0.93, -44.02], "halfM": [0.17, 0.14, 0.11], "leanDeg": 70, "turnDeg": 40}], "rings": 5, "pitchM": 0.07, "deepM": 0.06, "groove01": [0.3, 0.7], "ringsUpM": 0.0, "cellM": 0.011, "rubbleCellM": 0.06, "tileM": 1.0, "cornerCut01": [0.0, 0.04], "brokenCorner01": 0.45, "cornerPower": 9, "chip01": 0.035, "chipTurns": 3.5, "edgeM": 0.006, "edgePower": 24, "wearM": 0.012, "wearScaleM": 0.16, "back01": 0.985, "sunkM": 0.02, "masks": {"moss01": 0.9, "grooveMoss01": 0.6, "lowMoss01": 0.7, "edgeMoss01": 0.5, "sideMoss01": 0.5, "lowOverM": 0.35, "patchM": 0.3, "wet01": 0.5, "lowWet01": 0.4, "shut01": 0.6}, "smallerCellM": 0.04, "take4Note": "The block's place moved 0.02 m away from the walker's way (x -0.74 to -0.76) with this take: with its corners left square the first bake stood 0.011 m inside offWayM and was refused by the build's own guard (MEASURED: the nearest point 0.4387 m, the least allowed 0.45 m). Take 4 of the fallen block (written 7:53 AM MT, Dec 6, 2026, before its bake; why: seen by the builder at full size beside S12 at heart.test, unmarked: the block reads as a soft cushion with round shoulders and broad soft rings, where S12's is a broken slab of straight, sharp breaks whose rings stand crisp with flat tops). chops: corners struck off straight: broken01 the share of the half sides the broken upper corner loses (it takes the place of the round cut brokenCorner01 for that corner), others01 the same for each other corner, drawn from a seed of their own, power how far into the face the break pulls the net. groove01 [0.3, 0.7] (was [0.12, 0.88]): the rings' walls steeper, their tops and floors flatter. deepM 0.06 (was 0.05). cornerPower 9 (was 5.0): what is left of the round cut keeps to the corner's own point. chip01 0.035 (was 0.06): the outline between the breaks straighter. The rubble has no chops; it takes cornerPower and chip01 with the block. The build's own numbers, by eye beside S12; nothing here is judged.", "take3Note": "Take 3 of the fallen block (written 2:27 AM MT, Dec 6, 2026, before its bake; why: in the still at heart.test beside S12, seen by the builder, the passage wall's end hides the block's left half (MEASURED from the layout: from S12's camera that wall hides what lies left of x -1.01 at z -43), where S12's block lies whole before the fluted stone): the block and its two rubble stones lie 0.24 m further to the right (at x -0.74; -0.98 before). The walker's way passes at x 0.25 there; the build keeps its own distance off the way (offWayM). No solid of the layout moves; the fern beside the block follows it.", "take2Note": "Take 2 of the fallen block (written 3:52 PM MT, Dec 5, 2026, before its bake; why: in the still of take 1 at heart.test beside S12, seen by the builder, the block stood upright as a pale smooth square cushion, where S12's is a dark mossed slab of broken outline that lies back and is turned in its own face): laid farther back (leanDeg 58, was 48), turned in its own face (rollDeg 17, new), facing a little to the left (turnDeg -12, was 14), its outline more broken (cornerCut01 [0.05, 0.16], brokenCorner01 0.45, chip01 0.06), more moss and wet by its masks. Nothing here is judged.", "chops": {"broken01": 0.5, "others01": [0.06, 0.2], "power": 4, "byCorner01": [null, 0.3, null, null]}, "pits": {"count": 26, "radiusM": [0.012, 0.045], "deepM": [0.004, 0.016]}, "crack": {"from01": [0.25, -1.0], "to01": [0.7, 1.0], "windM": 0.05, "windScaleM": 0.25, "widthM": 0.012, "deepM": 0.02}, "take7Note": "The fallen block, take 7 (seen at full size beside S12, unmarked, after take 6: my block's face was smooth between its rings; S12's is pitted and cracked): 26 small round pits over the face, 0.012 to 0.045 m in radius and 0.004 to 0.016 m deep, and one crack that wanders across it from the lower rim to the upper, 0.02 m deep; drawn from a seed of their own, so that the block's outline, rings and breaks stay."},
  "ferns": {
   "note": "Take 2 of the ferns (take 1: few, small and dark in the frame; now twice as long, fuller, and 12 of them) of the heart (the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4a, and my own third gap under the heart's frames: bare ground; world/inventory.json, area 8: 'Ferns', about 10 to 12). One part of the dressing, in the look's surface `fern`: each fern a rosette of `fronds` fronds, each lengthM long at the most (the others down to shortest01 of that), arching by arch01 of its length, reaching out01 of its length outward, width01 of its length wide, cut into `segments` pairs of pointed leaflets that sweep forward (sweep01) and droop (droop01). Ferns stand beside the things `places` names (count of each, fromThing01 of the thing's half diagonal from its middle plus offM), apartM from one another, off the walker's way by offWayM and their own reach, out of every box of notIn (footClear01 of the reach from it) and inside the round of the wall less marginM. clearOf: what the walker cuts or takes, which the dressing keeps clear of. Every number is the build's own starting number, by eye beside S12; nothing here is judged. Take 3 (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: small ferns between the four that read now): a place may carry its own lengthM, fronds, segments, apartM and offM; the places after the first six are small ferns of 0.28 to 0.5 m beside the altar, the root flare, the fallen pieces, the thick root and the stepping slabs.",
   "name": "Ferns on the paving",
@@ -1496,10 +1501,12 @@
   "kinds": [
    {
     "name": "gripping roots",
+    "evenAcross": true,
+    "take46Note": "Take 46 of the heart (written 6:49 AM MT, Dec 7, 2026, before its bake; the deputy's note n3050 of Dec 7, 2026: 'the altar and idol cannot be found in the frame; S12 has them lit at the tree's foot, middle right. The right pillar is pale flat blocks where S12 has dark fluted stone and carved spirals on the walls'; MEASURED by code before it: of 25 rays from S12's camera to the idol's box 15 stopped on these roots): the gripping roots are thinner (radiusM), lean less (leanM) and stand spread over the width (evenAcross); the hair roots are thinner. Their count is kept. The build's own numbers; nothing here is judged.",
     "count": 5,
     "leanM": [
-     -0.32,
-     0.32
+     -0.2,
+     0.2
     ],
     "bowM": [
      -0.16,
@@ -1518,8 +1525,8 @@
     },
     "material": "Cracked grey root bark",
     "radiusM": [
-     0.036,
-     0.05
+     0.02,
+     0.03
     ],
     "tip01": 0.45,
     "sides": 8,
@@ -1564,8 +1571,8 @@
     },
     "material": "hanging-root-curtain",
     "radiusM": [
-     0.01,
-     0.018
+     0.008,
+     0.014
     ],
     "tip01": 0.4,
     "sides": 4,
