@@ -27,6 +27,7 @@ SIZE = at(P['config']['handSize']); L = SIZE[2]
 GRIP = at(P['config']['grip'])
 SIDE = flag('side', P['builtSide'])
 TWO_PI = math.pi * 2
+LAID = {}         # the skin before the relief and the relief's own moves, one row a point: detail() keeps them, unwrap() reads them
 TIP = {}          # the nails' pale free edges, one number a point of the fine skin: detail() makes it, tone() reads it
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 def m(share): return share * L
@@ -351,6 +352,7 @@ def detail(hand, CH):
             pts = [np.array([m(x), m(y)]) for x, y in line]; best = np.full(n, 9.0)
             for a0, b0 in zip(pts, pts[1:]): best = np.minimum(best, seg_dist(p2, a0, b0)[0])
             k = F['deep01'][j % len(F['deep01'])] * bump(best, m(F['wide'])) * up; move -= m(F['depth']) * k; crease = np.maximum(crease, np.clip(F['fold'] * k, 0, 1))
+    LAID['smooth'] = co.copy(); LAID['move'] = no * move[:, None]
     co += no * move[:, None]; me.vertices.foreach_set('co', co.ravel()); me.update()
     return np.clip(crease, 0, 1), np.clip(nail, 0, 1), np.clip(knuckle, 0, 1), np.clip(between, 0, 1)
 
@@ -441,6 +443,8 @@ def unwrap(hand):
     the hand and the forearm; the islands are then packed by their own outlines and drawn in from the rim."""
     U = P['skin']['unwrap']; me = hand.data; n = len(me.vertices)
     co = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(n, 3); was = co.copy()
+    # The skin is laid out on a share of its relief (the table's relief01; without the key on the whole of it, as before): deep folds then cut no islands of their own out of the sheet.
+    if 'relief01' in P['skin']['unwrap'] and len(LAID.get('smooth', ())) == n: co = (LAID['smooth'] + LAID['move'] * P['skin']['unwrap']['relief01']).astype(np.float32)
     y0 = m(U['fullTo']); w = y0 - m(U['lessFrom']); a = U['less']; t = np.clip(y0 - co[:, 1], 0, None)
     s = np.where(t < w, 1 - (1 - a) * t / w, a)
     back = np.where(t < w, t - (1 - a) * t * t / (2 * w), w - (1 - a) * w / 2 + a * (t - w))
