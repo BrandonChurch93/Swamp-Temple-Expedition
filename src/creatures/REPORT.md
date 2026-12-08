@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:07 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:24 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:24 AM MT, Dec 8: the four still run alone on the thirty-fourth take's head; nothing else since entry 406
+
+- The four run alone on `e9a5df030aa68ac6e842c4bdac31a08fe9042a73` since 6:32:29 AM MT, Dec 8: tsc exit 0, the build exit 0, `npm test` running. Beside them only text, pushes and waiting.
+- No new slip since entry 404. No line of the lead or of the deputy has reached me since the deputy's of 6:47 AM MT, Dec 8.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 7:07 AM MT, Dec 8: the four still run alone on the thirty-fourth take's head; nothing else since entry 405
 
 - The four run alone on `e9a5df030aa68ac6e842c4bdac31a08fe9042a73` since 6:32:29 AM MT, Dec 8: tsc exit 0, the build exit 0, `npm test` running. Beside them only text, pushes and waiting.
