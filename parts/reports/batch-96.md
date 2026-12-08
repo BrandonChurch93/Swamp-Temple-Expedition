@@ -228,3 +228,17 @@ the file stand as in batch 95 within a few seconds, and at or under batch 91's t
 the file 1,138). The file is 54 s longer than in batch 95: its cases that draw stills of the site as it
 ships are each a little longer (the look of a part 198.4 s where 183.9; the still of the landing 70.5 s
 where 61.0); why is UNKNOWN, no head was run apart. Ask 29 in `report.md` is updated with these numbers.
+
+## After the lines: `main` merged
+
+`origin/main` moved while the lines ran, by kit text alone: `b1853157` (two commits over `b27216ca`).
+Merged into the batch (`beaee046`) after the report's commit (`3404d543`): against the head the lines ran on
+it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 7 in, 4 out, and no other file. The fourteen
+test files that read those two files and the runner's own test ran again on the merge: 15 of 15 files, 267
+of 267 tests; `npx tsc --noEmit -p .` 0. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 97 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid.
