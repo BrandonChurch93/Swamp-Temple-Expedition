@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout asks: addendum 017 is a draft, not in force; the causeway's water is parked and asked of Brandon (the lead, 1:31 PM); walk's owed.
 - Open step: asked of Brandon, unanswered: may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 95 on `main`; 96 is laid next.
+- Open step: batches: 96 on `main`; 97 is laid next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -286,17 +286,20 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 2:35 AM MT, for the status the lead delivers next (files in `out/work/share/s0820/`): `flooded.under` and `spider.test` drawn on `main` `1278cce7` (batch 93's world) by the deputy, preview tier, 1280x720 (sha256 `b6c2fe7db771faf0d87ba306c2db448008388ab0a45bbb269a5dba4b7d51376f` and `db3739825646e7a56773fb013082fb7fc474841a2d6ff84d37ea877540065cba`), each beside its picture (10, 08) as a plain pair, 1874x525, unmarked. Stand-ins in part. Under the water: pale green haze, the surface drawn as bands, a bare bed; none of the picture's rays, silt, coins or fish. The spider: it fills the frame, its upper legs cut by the top edge, a dark brown mass with no face, eyes or sheen; the hall's blocks clean and dry, no webs.
 - Dec 8, 2026, 3:26 AM MT, for the status the lead delivers next (files in `out/work/share/s0921/`): `flooded.test` and `spider.test` drawn on `main` `fd2f8c4d` (batch 94) by the deputy, preview tier, 1280x720 (sha256 `be503c22a4dd8ed6cb2163219135a8e330adab7e9cb98f8c59282f2031ea0f09` and `f98349b17a88b4ead2b7bf57e9eeb5ce978eea7d91de38ae032e6138770e15e4`), each beside its picture (09, 08) as a plain pair, 1874x525, unmarked. Stand-ins in part. The flooded room: the water is a closed brown sheet now, the bed's tiles no longer show through; five heads; the roof still carries too bright a net of light; walls dry checkered blocks. The spider: the whole animal stands in the frame, forelegs raised, hair along every leg; body and head one dark mass, no eyes, no lit edge; no webs.
 - Dec 8, 2026, 4:19 AM MT, for the status the lead delivers next (files in `out/work/share/s1021/`): `landing.test` and `gate.test` drawn on `main` (batch 94; `fd2f8c4d`, `fe5a017b`) by the deputy, preview tier, 1280x720 (sha256 `0710e8a18209f6815d88f64dcf4bd1bc3cfee7e88b9f04344be0b472cde78550` and `8c4ddc2231dfa0274b03f9a7984cf1583668ff1dc3a17a9df50b312ea785e89f`), each beside its picture (01, 05) as a plain pair, 1874x525, unmarked. Stand-ins in part. The landing: hanks of moss hang lower along the top; bark, boards, posts, lantern and blade as before; black mirror water; no boat's bow or rope, no gold sun. The gate: the tree's roots wrap it as wood, vines hang with leaves, the ring door reads carved; the sky is a white wall, the door a flat tan with no moss or weathering, the courses read as stacked bricks, no wet floor.
+- Dec 8, 2026, 5:09 AM MT, for the status the lead delivers next (files in `out/work/share/s1121/`): `escape.test` and `sideroom.test` drawn on `main` `b27216ca` (batch 95) by the deputy, preview tier, 1280x720 (sha256 `3ace6684c12c31241a2a6f56e388355e984fc6b4e7436cd6da3589172e6baa07` and `5bd5e9021166040fa9e9053b723bae66f556068942d52bc3eab183c7244216c6`), each beside its picture (13, 11) as a plain pair, 1874x525, unmarked. Stand-ins in part. The escape: the falls are broken into big faceted folds, cream, and read as crumpled paper; no torn spray; a dark lobed mass at the left; no stone, no falling blocks, no shafts. The side room: the skeleton in khaki with hat, lamp, journal, cup, candle and shelf fungi; the near wall's stones are smooth swollen blocks with dark drawn outlines, the right jamb a black mass; no moss, a pale glow in place of a shaft.
+- Dec 8, 2026, 6:15 AM MT, for the status the lead delivers next (files in `out/work/share/s1221/`): `escape.test`, `gate.test`, `roots.murals` and `spider.test` drawn on `main` `4a71b6ba` (batch 96) by the deputy, preview tier, 1280x720 (sha256 `4ba0328c771cb6a30df17ddcb9919c72ed4c24ce4a04cba8b315203757c1040f`, `e9002f4adf95bc1a0def9e4647681ec661de46e0ce435aeb5edcb9bf925ce03b`, `80e8ce124221e2c5b2fa15a97fe59ab6be3523b488145e91460be1143b1f76c8`, `41a8686c9de75094b3e8e47db34bd3a9078498ad86178675794918dd5b1e9e6e`), each beside its picture (13, 05, 07, 08) as a plain pair, 1874x525, unmarked. Stand-ins in part. The escape: the falls a shade more tan, still smooth folded sheets like crumpled paper; a black hairy mass at the left; no rolling stone, no falling blocks. The gate: the new door a clean tan ringed disc, unpitted; the tiers small bricks; the sky a white wall. The murals: a close view of the right wall, ringed carvings with orange paint, toy-like discs. The spider: fills the frame, its forelegs cut at the top, the face a dark mass.
+- Dec 8, 2026, 6:48 AM MT, for the status the lead delivers next (files in `out/work/share/s1321/`): `heart.test` and `crossing.test` drawn on `main` `4a71b6ba` (batch 96) by the deputy, preview tier, 1280x720 (sha256 `edd9d82519938b27d0e3976cbb1599c11991cbba3e4bdeb2ccedc6458f82a549`, `0c4f23fd08a9dd60309c8b4d4ca85c6316c7b2e0aa86aeaa1c5c70f793d9946e`), each beside its picture (12, 03) as a plain pair, 1874x525, unmarked; with them the pair of `roots.murals` beside picture 07 from the line above. Stand-ins in part. The heart: the idol a pale scribble, the light flat yellow-green, no shafts. The crossing: the right third a blown white void, the temple a ghost.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 4:19 AM MT. 46 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 54.4 of 72.0 hours used, 17.6 left (running).
+- Clock tick, Dec 8, 2026, 6:48 AM MT. 4 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 55.8 of 72.0 hours used, 16.2 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 88.3 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 82.6).
+- Build time so far, measured only (build work has no hour cap): 89.7 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 84.0).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -989,7 +992,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1620 MB free (MEASURED Dec 8, 4:19 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1434 MB free (MEASURED Dec 8, 6:48 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -1030,16 +1033,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `e0f9a736` on `main` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `9240911f` on `main` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 96 | batch 95 `322fd372` on `main` |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `85a9b68d` on `main` |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `9240911f` on `main`; `6003aa9a` offered |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 97 | batch 96 `97f84646` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `8afc9fdc` on `main` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053 to n3063: the escape, then the murals | `c970865d` on `main` |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `e40ac41f` on `main` |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider's bend, hang and held feet; the fish of `S10` | `5e57d67b` on `main`; the hang stays out |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `5596227e` on `main`; `3bad7ce8` offered |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3084: the gate's door and front stone | `3ade03f7` on `main`; `327d6a15` offered |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `0b0656f1` on `main` |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3086, n3087: the torrents' top; the idol's roots | `53966cce` on `main` |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `d3d5024f` on `main` |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider's bend, hang and held feet; the fish of `S10` | `8046624b` on `main`; the hang stays out |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `3bad7ce8` on `main` |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3088: the round door's pits | `327d6a15` on `main` |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Take 44; the water is parked | `4cb74952` on `main` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -2746,6 +2749,13 @@ none
 - Dec 8, 2026, 3:33 AM MT: compaction, the four-hundred-and-sixtieth; picture check pass, 26 of 26 (3:33 AM). late, the thirteenth: one poll of the running wait went first; nothing was written or sent.
 - Dec 8, 2026, 4:19 AM MT: the deputy drew `gate.test`, `escape.test`, `causeway.test`, `heart.test` on batch 94, each opened unmarked: the gate's sky is a white wall. Batch 95 in its lines. Clock ticked 4:19 AM. Package: `out/work/share/s1021/`.
 - Dec 8, 2026, 4:25 AM MT: batch 95 `322fd372` merged: tsc 0, build 0; five lines green (STATED by tools); the gate's moss, the escape's falls, walk's rooms, the spider, hero, hands, engine, perform; no config change.
+- Dec 8, 2026, 4:58 AM MT: compaction, the four-hundred-and-sixty-first; picture check pass, 26 of 26 (4:58 AM). late, the fourteenth: one poll of the running wait went first; nothing was written or sent.
+- Dec 8, 2026, 5:09 AM MT: the deputy drew six views on batch 95, each opened unmarked: the escape's falls read as crumpled paper. Batch 96 in its lines. Clock ticked 5:09 AM. Package: `out/work/share/s1121/`.
+- Dec 8, 2026, 5:58 AM MT: batch 96 `97f84646` merged: tsc 0, build 0; five lines green (STATED by tools); the torrents' water colour (`torrent-water.colour` in the look's file), the gate's moss and door, the spider, engine, hands, perform.
+- Dec 8, 2026, 6:15 AM MT: the deputy drew `escape.test`, `gate.test`, `roots.murals`, `spider.test` on batch 96, each opened unmarked: the gate's new door reads clean and unpitted. Batch 97 is laid. Clock ticked 6:15 AM. Package: `out/work/share/s1221/`.
+- Dec 8, 2026, 6:16 AM MT: fault of the deputy's: the 6:15 AM tick came 66 minutes after the last and added no time; the quality clock under-reads by 1.1 hours; told to the lead, nothing changed by hand.
+- Dec 8, 2026, 6:44 AM MT: compaction, the four-hundred-and-sixty-second; picture check pass, 26 of 26 (6:44 AM). late, the fifteenth: one poll of the running wait went first; nothing was written or sent.
+- Dec 8, 2026, 6:48 AM MT: the deputy drew `heart.test`, `crossing.test` on batch 96, each opened unmarked: the heart's idol is a pale scribble in flat light. Batch 97 in its lines. Clock ticked 6:48 AM. Package: `out/work/share/s1321/`.
 
 ## From planning (Dec 1, 2026)
 
