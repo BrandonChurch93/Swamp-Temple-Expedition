@@ -2716,6 +2716,7 @@ none
 - Dec 7, 2026, 8:02 PM MT: batch 91 `f5a511b0` merged: tsc 0, build 0; five lines green (STATED by tools); the runner's change, hero's take 40, near's moss, far's torrents at the layout's lips, walk's rooms, the fish, hands.
 - Dec 7, 2026, 8:14 PM MT: the deputy drew `escape.test`, `gate.test` on batch 91, opened each beside its picture, unmarked: the escape's falls read as pale wax; the look's paler murk, a trial. Clock ticked 8:14 PM. Package: `out/work/share/s0020/`.
 - Dec 7, 2026, 9:02 PM MT: the deputy drew six more views on batch 91, opened each, unmarked: the causeway is the strongest; batch 92 in its lines. Clock ticked 9:01 PM. Package: `out/work/share/s0120/`.
+- Dec 7, 2026, 9:09 PM MT: compaction, the four-hundred-and-fifty-sixth; picture check pass, 26 of 26 (9:09 PM). on time: the reading was the first step after the cut.
 
 ## From planning (Dec 1, 2026)
 
