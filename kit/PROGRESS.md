@@ -276,17 +276,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 7, 2026, 6:39 PM MT, for the status the lead delivers next (files in `out/work/share/s2220/`): a trial that is not on `main`: the look's builder's pair of `flooded.under` beside picture 10 (film tier, its branch `agent/look-roof` at `bbce2765`, `water.roomSightM` 4.4; the report's `p1.jpg`, git blob `586ce3340b7c`, 1920x540), opened by the lead's deputy, unmarked, sent by the lead's word of 6:36 PM MT and named a trial; and `causeway.test` drawn on `main` `15968b73` (batch 90's world) by the deputy, preview tier, 1280x720 (sha256 `05ea71045183e0f0ecd9ac72dd89a3e7adaa8c591cf1a66a60ff2e48045333c9`), beside picture 04 as a plain pair, 1874x525. Stand-ins in part. The trial: walls, stepped blocks, roots and the head behind the ring are told apart; one dark full green, no light on the bed. The causeway: both near heads carved and mossed; the way dry, no banyan, the temple pale in haze.
 - Dec 7, 2026, 7:32 PM MT, for the status the lead delivers next (files in `out/work/share/s2320/`): `roots.murals` drawn on `main` `15968b73` (batch 90's world) by the deputy, preview tier, 1280x720 (sha256 `54083a95871cf5572365318e87456c9e64e1ac2df81a5a2933d3f9ad017e533e`), alone (the view has no picture), unmarked; and a frame that is the performer's builder's, not drawn by the deputy: its pair of the fight's stand-off beside picture 08 (preview tier, the take `7ee8eace` at tick 23,198 on batch 90's world, the report's `p1.jpg` on `agent/perform-report` `1d47e9d5`, git blob `7557cdbaadf7`, 1600x446), opened by the deputy, unmarked. Stand-ins in part. The murals: three slabs, the marks flat clean orange signs lying on the stone like stickers, the stone soft. The stand-off: the spider is cut on three sides and reads as columns of legs; flat brown, coarse spikes, no webs, no shafts.
 - Dec 7, 2026, 8:14 PM MT, for the status the lead delivers next (files in `out/work/share/s0020/`): `escape.test` drawn on `main` `f352d082` (batch 91's world) by the deputy, preview tier, 1280x720 (sha256 `c249626a3a4ed5fbbac2a91c3cdd019347688515ee8da6ee0ec3276b088b4183`), beside picture 13 as a plain pair, 1874x525; and a trial that is not on `main`: the look's builder's pair of `flooded.under` beside picture 10 (film tier, its branch `agent/look-roof` at `b470be3e`, `water.roomSightM` 4.4 and the paler `water.roomMurkColour`; the report's `p1.jpg` on `agent/look-report` `25c7af46`, git blob `519d8f44c929`, 1920x540), opened by the deputy, unmarked, named a trial. Stand-ins in part. The escape: two pale shells smooth as wax fill both sides, the floor water striped, no round stone, no spray; the weakest frame. The trial: at picture 10's lightness now; an even pale haze near and far, no dark near walls, no lit bed.
+- Dec 7, 2026, 9:01 PM MT, for the status the lead delivers next (files in `out/work/share/s0120/`): `roots.test` and `flooded.test` drawn on `main` `e2dc686b` (batch 91's world) by the deputy, preview tier, 1280x720 (sha256 `0dd14648dd86182a688a4a913fcf2d18876717512ee7ea37e86ebce38cd42897` and `bb417a11da9dcd0405d3adfbee7cbad73fd5564d0bb3318f669823ce81a3c153`), each beside its picture (07, 09) as a plain pair, 1874x525, unmarked. Stand-ins in part. The root hall: thick root curtains, strands down both walls, a broad shaft; the middle washes pale, the far end a blank pale door, the floor dry and clean. The flooded room: five carved heads; the water a flat bright orange slab with the paving read through it, the far right head a small plate, the walls blotched grey with no green.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 7, 2026, 8:14 PM MT. 42 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 46.3 of 72.0 hours used, 25.7 left (running).
+- Clock tick, Dec 7, 2026, 9:01 PM MT. 48 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 47.1 of 72.0 hours used, 24.9 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 80.2 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 74.6).
+- Build time so far, measured only (build work has no hour cap): 81.0 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 75.4).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -977,7 +978,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1958 MB free (MEASURED Dec 7, 8:14 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1947 MB free (MEASURED Dec 7, 9:01 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2714,6 +2715,7 @@ none
 - Dec 7, 2026, 7:32 PM MT: the deputy opened `roots.murals` on batch 90 and the performer's pair of the stand-off, unmarked: the spider is cut on three sides; batch 91 in its lines. Clock ticked 7:31 PM. Package: `out/work/share/s2320/`.
 - Dec 7, 2026, 8:02 PM MT: batch 91 `f5a511b0` merged: tsc 0, build 0; five lines green (STATED by tools); the runner's change, hero's take 40, near's moss, far's torrents at the layout's lips, walk's rooms, the fish, hands.
 - Dec 7, 2026, 8:14 PM MT: the deputy drew `escape.test`, `gate.test` on batch 91, opened each beside its picture, unmarked: the escape's falls read as pale wax; the look's paler murk, a trial. Clock ticked 8:14 PM. Package: `out/work/share/s0020/`.
+- Dec 7, 2026, 9:02 PM MT: the deputy drew six more views on batch 91, opened each, unmarked: the causeway is the strongest; batch 92 in its lines. Clock ticked 9:01 PM. Package: `out/work/share/s0120/`.
 
 ## From planning (Dec 1, 2026)
 
