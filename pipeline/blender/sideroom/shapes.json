@@ -1009,7 +1009,7 @@
     "under01": 0.6,
     "inkLiftM": 0.0014
    },
-   "take58Note": "Take 58 (Dec 8, 2026; the deputy's picture note of 1:09 AM MT, Dec 8, on `sideroom.test` beside S11: `the book lies large, flat and new`; the page's still of take 56: the pages read as two smooth swells with a clean straight edge). `leaves`: over each block of pages three loose leaves, cockled, curled at some fore corners, ragged at their edges and inside the block's own outline; the writing lies on the top leaf. Taken back by removing the key `leaves`: the bake then writes take 57's journal again, the same bytes (MEASURED before the key went in). Also: `pageProfile` flatter toward the fore edge, so that the block reads as a thick stack with a fore edge 0.06 m high where it fell to 0.04 m (take 57's: [[0.02, 0.12], [0.08, 0.5], [0.2, 0.88], [0.35, 1.0], [0.6, 0.9], [0.85, 0.68], [1.0, 0.5]])."
+   "take58Note": "Take 58 (Dec 8, 2026; the deputy's picture note of 1:09 AM MT, Dec 8, on `sideroom.test` beside S11: `the book lies large, flat and new`; the page's still of take 56: the pages read as two smooth swells with a clean straight edge). `leaves`: over each block of pages four loose leaves, cockled, curled at some fore corners, ragged at their edges and inside the block's own outline; the writing lies on the top leaf. Taken back by removing the key `leaves`: the bake then writes take 57's journal again, the same bytes (MEASURED before the key went in). Also: `pageProfile` flatter toward the fore edge, so that the block reads as a thick stack with a fore edge 0.06 m high where it fell to 0.04 m (take 57's: [[0.02, 0.12], [0.08, 0.5], [0.2, 0.88], [0.35, 1.0], [0.6, 0.9], [0.85, 0.68], [1.0, 0.5]])."
   },
   "bedroll": {
    "thing": "Bedroll",
