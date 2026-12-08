@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:09 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:26 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:26 PM MT, Dec 7: the four still run on `13f90d5b`, an hour in (not ended) (the four have not run on this commit)
+
+- The four run alone on `13f90d5b8fc52b419a485383ed43e18e75fee50c` since 8:26 PM MT. MEASURED from the run's status file at this writing: `npx tsc --noEmit -p .` exit 0, `npm run build` exit 0; `npm test` runs. Not ended. They run with the runner's file as batch 91 brought it, so my earlier times of a whole four do not bound this one. Beside them nothing but text, pushes and waiting.
+- The machine answers. MEASURED at 9:26 PM MT: 2,011 MB free on the work disk, 5,024 MB of memory free to take.
+- Main moved by its record's text alone since my last entry (read by git); nothing in it names my part.
+- This commit is report text alone; the four have not run on it. No newer head is offered until the four end. It does not move the performer's whole take.
 ## 9:09 PM MT, Dec 7: the four still run on `13f90d5b` (not ended) (the four have not run on this commit)
 
 - The four run alone on `13f90d5b8fc52b419a485383ed43e18e75fee50c` since 8:26 PM MT. MEASURED from the run's status file at this writing: `npx tsc --noEmit -p .` exit 0, `npm run build` exit 0; `npm test` runs. Not ended. Beside them nothing but text, pushes and waiting.
