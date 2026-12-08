@@ -4,6 +4,17 @@ Written Dec 8, 2026, 5:12 AM MT (clock read 05:12:39), whole, ahead of the limit
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 4:22 and 5:03 AM MT, Dec 8: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Fifteen low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09, 9:41 and 11:21 PM MT, Dec 7, and 12:58, 1:43, 2:51, 4:26 and 4:50 AM MT, Dec 8; none asks a reply, none is a new item; the last asks one line in this report, which stands under "The deputy's lines": the tone on the gate's stone is on no file of mine) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 5:35 AM MT, Dec 8 (clock read 05:35:05)
+
+**Take 152 is NOT KEPT; taken back; my worktree is clean at `aad6ba9f` again (the two right trunk files are take 151's by their sums, read 05:35:05). `FOR THE BATCH` stays `0b0656f1`.**
+
+- Frames: `boardwalk.look` and `crossing.test` at the film tier, both rc 0, ended 05:33:59 (read from the status). Seen 5:34 AM, unmarked: the two whole pairs beside the look picture and the crossing's picture; the tops of the two frames over the frames before; the left group and the right drape of `crossing.test`, take 151 beside take 152, twice the size.
+- **What is seen.** In `crossing.test`, the clean comparison (take 151's frame and this one differ by take 152 alone): the group left of the left head is a shade fuller between its strands, the right drape a shade fuller at its upper left; lengths, tone and outline as before. It can be found when the two cuts lie side by side, not otherwise. Not plainly nearer the crossing's picture.
+- In `boardwalk.look` the moss right of the right head is plainly fuller than in take 145's frame, but that frame is older than take 151, whose hanks hang from the same limbs: the gain there cannot be given to take 152 (no frame of the look view was drawn for take 151's second run; UNKNOWN which take made it).
+- **Still wrong, both frames, as before:** the hung moss is pale, thin, straight strands evenly combed; the pictures hang dark ragged clumps with holes of sky between. Longer side tresses do not make a clump. What the cuts show instead: each tress is a flat pale card of threads; a clump would need the cards darker and denser near the limb and fewer, heavier hanks, which is the sheet's and the masks' matter more than the lengths'.
+- What it cost: the frames 05:20:02 to 05:33:59, nothing else ran beside them. The bake's table goes back to take 151's row as it was; the note says not kept.
+- Next, now: main fetched and merged if it moved, the free memory and the disk read first, then the four of the head, alone, from its start.
+
 ## Added 5:19 AM MT, Dec 8 (clock read 05:19:11)
 
 **The four of `aad6ba9f` is dead: I stopped it myself at 05:15:28, seven minutes in. `aad6ba9f` has no four. `FOR THE BATCH` stays `0b0656f1`.**
