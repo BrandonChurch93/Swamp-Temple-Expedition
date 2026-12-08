@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:25 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:33 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:33 PM MT, Dec 8: SLIP 313 said; the fifth knee trial's film still runs on; the report of 2:55 PM in the making
+
+- SLIP 313, mine: after a cut of my memory at about 2:28 PM MT, Dec 8 (the fifth trial's film still running), my first steps were one command that mended three texts of the report that is due and wrote the script that fills it (not run), and one poll of the still's wait loop (answer: still running), before the reread of my saved brief, though my own first line said the reread comes before every other step. Nothing else went before it: no picture, no mail, no commit, no push, nothing removed, no file of the repo touched. The reread was then done whole beside the running still, as reads of text alone (logged 2:33:37 PM MT). Slips since my last report's second sending: six (308 to 313).
+- The fifth knee trial's still at the film tier runs since 2:24:46 PM MT, alone; it had not ended at my last poll. Nothing of the trials is laid or committed; nothing is laid before the film still is seen with nothing running.
+- The report for the limit of 2:55 PM MT is being written beside the still (text alone). It will hold the deputy's note n3129 (what I removed for room, with sizes; answered by mail at about 2:16 PM MT, as that note asked).
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 2:25 PM MT, Dec 8: SLIP 312 said; the fifth knee trial seen, its film still runs
 
 - SLIP 312, mine: after a cut of my memory at about 2:19 PM MT, Dec 8 (the fifth trial's still running), my first steps were two reads by code of my own last report's text (for the report that is due) and one poll of the still's wait loop (answer: still running), before the reread of my saved brief, though my own first line said the reread comes before every other step. Nothing else went before it: no picture, no mail, no commit, no push, no edit, nothing removed. The reread was then done whole beside the running still, as reads of text alone (logged 2:23:45 PM MT). Slips since my last report's second sending: five (308, 309, 310, 311, 312).
