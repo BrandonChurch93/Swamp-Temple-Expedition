@@ -2768,6 +2768,7 @@ none
 - Dec 8, 2026, 8:40 AM MT: the deputy drew six more views on batch 97, each opened unmarked: the landing lacks the boat's bow; a red speckle on its water. Clock ticked 8:39 AM. Package: `out/work/share/s1621/`.
 - Dec 8, 2026, 9:23 AM MT: the deputy drew `flooded.under`, `escape.test`, `heart.test` on batch 97, each opened unmarked: under the water an even green murk, a pale ring floating free. Clock ticked 9:23 AM. Package: `out/work/share/s1721/`.
 - Dec 8, 2026, 9:30 AM MT: batch 98 `b9cfabba` merged: tsc 0, build 0; five lines green (STATED by tools); the falls' top under 3.0 m, the gate front's `seamM` 0.55 to 0, walk's rooms, the spider, hero.
+- Dec 8, 2026, 9:33 AM MT: compaction, the four-hundred-and-sixty-fifth; picture check pass, 26 of 26 (9:33 AM). late, the eighteenth: batch 98's merge commit, its mail and eleven notes went first; no picture opened.
 
 ## From planning (Dec 1, 2026)
 
