@@ -3023,7 +3023,7 @@ def build_torrents():
         if E.get('through'):
             glo, ghi = box_of(solids[E['through']]); z0 = solids[E['through']]['centre'][2]; y_lo, y_hi, w0 = max(y_lo, glo[1]), min(y_hi, ghi[1]), min(w0, ghi[2] - glo[2])
         rng = rng_for('torrents:' + E['wall']); seed = rng.uniform(0, 100); v = rng.uniform(*K['outMps']); y0, h0 = (y_lo + y_hi) / 2, (y_hi - y_lo) / 2
-        x0 = face - d * K['insideM']; T = math.sqrt(2 * (y0 - floor) / g); top, bot, along, was = [], [], 0.0, None
+        x0 = face - d * K['insideM']; T = math.sqrt(2 * (y0 - floor) / g); top, bot, along, was = [], [], 0.0, None; BFQ = {}
         for i in range(n + 1):
             s = i / n; tau = T * s; cx, cy = x0 + d * v * tau, y0 - 0.5 * g * tau * tau; L = math.hypot(v, g * tau); nx, ny = d * g * tau / L, v / L   # the sheet's own up: square to its fall, out into the hall and up
             if was: along += math.hypot(cx - was[0], cy - was[1])
@@ -3036,7 +3036,7 @@ def build_torrents():
                 up = max(0.0, up_m * prof + streak * min(1.0, 3 * prof)); dn = dn_m * prof
                 if K.get('underRough'): dn *= 1 + K['underRough']['gain'] * noise.noise(Vector((u * K['underRough']['across'] + seed, s * K['underRough']['along'] + seed, 21.0)))   # take 21: where the shapes give it, the body's under face swells and sinks in lumps; without the key as before
                 FY = K.get('fray')   # take 24 (the deputy's line of Dec 7, 2026, 12:12 PM MT: clean outlines, no torn water): where the shapes give it, the body thins to tongues from fray.fromS of its fall on, in patches that run along the flow; without the key as before
-                if FY and s > FY['fromS']: fq = max(FY['least01'], 1 - ((s - FY['fromS']) / (1 - FY['fromS'])) ** FY['power'] * min(1.0, max(0.0, FY['bias'] + FY['gain'] * noise.noise(Vector((u * FY['across'] + seed, s * FY['along'] + seed, 31.0)))))); up *= fq; dn *= fq
+                if FY and s > FY['fromS']: fq = max(FY['least01'], 1 - ((s - FY['fromS']) / (1 - FY['fromS'])) ** FY['power'] * min(1.0, max(0.0, FY['bias'] + FY['gain'] * noise.noise(Vector((u * FY['across'] + seed, s * FY['along'] + seed, 31.0)))))); BFQ[(i, m)] = fq; fq = fq if FY.get('cut01') is None else max(FY['least01'], (fq - FY['cut01']) / (1 - FY['cut01'])); up *= fq; dn *= fq   # take 29: where the shapes give it (fray.cut01), the body thins to its least by the time its share falls to cut01, and has no face where all four corners of the face are at or under it (below): holes torn into the fall; without the key the bytes as before
                 tw = 0.0 if not FT else min(1.0, max(0.0, max(1 - s / FT['lipS'], (s - FT['footS']) / (1 - FT['footS']), FT.get('edgeGain', 1.0) * (abs(u) - FT['edge01']) / (1 - FT['edge01']), FT['crest'] * s * streak / K['streakM'])
                                                     * (1 + FT['patch01'] * noise.noise(Vector((u * FT['patches'] + seed, s * FT['patchesAlong'], 11.0))))))   # foam at the lip, at the foot, along the torn edges and on the crests, in patches
                 for row, off in ((ta, up), (ba, -dn)):
@@ -3078,11 +3078,12 @@ def build_torrents():
                     rt.append(ta); rb.append(ba); gqs.append(gq)
                 sheets.append((rt, rb, kr, gqs))
             facts['ribbons'] = facts.get('ribbons', 0) + nr
+        bcut = (K.get('fray') or {}).get('cut01')   # take 29: the body's own cut (fray.cut01); None without the key
         for sheet in sheets:
             g_top, g_bot, kk = sheet[:3]; cut = (TR.get('gouts') or {}).get('cut01') if TR and len(sheet) > 3 else None   # take 24: where the shapes give it (torn.gouts.cut01), a ribbon has no face where its gout is thinner than that at both ends of the face: torn into tatters; without the key every face, as before
             for grid, sign in ((g_top, 1), (g_bot, -1)):
                 P = [q[0] for line in grid for q in line]; idx = lambda i, m: i * (kk + 1) + m
-                F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(kk) if not cut or max(sheet[3][i], sheet[3][i + 1]) > cut]
+                F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(kk) if (not cut or max(sheet[3][i], sheet[3][i + 1]) > cut) and (bcut is None or len(sheet) > 3 or max(BFQ.get((i, m), 1.0), BFQ.get((i, m + 1), 1.0), BFQ.get((i + 1, m), 1.0), BFQ.get((i + 1, m + 1), 1.0)) > bcut)]
                 lay(water, P, F, [q[1] for line in grid for q in line], [wm] * len(P), [q[2] for line in grid for q in line], [q[3] for line in grid for q in line], [(q[1][0] * K['tileM'], q[1][1] * K['tileM']) for line in grid for q in line])
         facts['torrents'] += 1; foot_x, foot_half = x0 + d * v * T, w0 / 2 + K['spreadM'] / 2
         for j in range(J['count']):                                                                                       # thin jets from the same hole, beside the sheet
