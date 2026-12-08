@@ -1,0 +1,17 @@
+{
+  "note": "How the built body carries a leg that the rig holds up while the body is reared: numbers of the drawing alone. The rig's hip and the rig's tip stay where they are; the state is not read and not written. One row for each pair that the rig raises, from the front. Ways are told as [out to the leg's own side, up, ahead] of the body's heading; they need no length.",
+  "pairs": [
+    {
+      "kneeWay": [-0.4, 1, 0],
+      "curlWay": [-0.7, -0.2, 0.7],
+      "curlDeg": 50,
+      "note": "The first pair, raised over the walker: the knee is carried up and a little in, so that the thigh rises steeply and the shin goes on outward; the foot's part is turned at the ankle toward in and ahead, so that the tip curls in over the walker (picture S08)."
+    },
+    {
+      "kneeWay": [0.15, 1, 0],
+      "curlWay": [-0.6, -0.6, -0.3],
+      "curlDeg": 40,
+      "note": "The second pair, held before the face: the knee is carried straight up, so that the leg stands as an arch beside the head; the foot's part is turned in and down toward the mouth (picture S08)."
+    }
+  ]
+}

@@ -130,6 +130,9 @@ def variant(data, seed, name, place=None, roots=None):
     if "variantTrunk" in n:  # and its trunk keeps the radii and the flare it was baked with (take 38: the sample head's tree stands on a wider foot)
         for key, row in v("variantTrunk").items():
             n[key]["v"][:len(row)] = copy.deepcopy(row)
+    if "variantKept" in n:  # and whole numbers the sample head has changed since this thing was baked stand as they stood, each by its name (take 39: the eye's hollow, the pale spots)
+        for key, row in v("variantKept").items():
+            n[key]["v"] = copy.deepcopy(row)
     as_baked = {key: copy.deepcopy(v(key)) for key in ("roots", "rootsNotHeldOff")}
     turn, keep, thick, side, least = v("variantRootTurnDeg"), v("variantRootKeep"), v("variantRootThick"), v("variantRootSideDeg"), v("variantRootLeastM")
     more = 1.0

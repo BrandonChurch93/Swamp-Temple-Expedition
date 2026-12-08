@@ -1,6 +1,7 @@
 """Makes the sheets the boardwalk's models wear out of the generated pictures of this folder (RECIPE.md).
 
     python3 pipeline/generated/boardwalk/sheets.py --out <folder>
+    python3 pipeline/generated/boardwalk/sheets.py --out <folder> --only <material> --for <unit>
 
 For each material of `tiles` in sheets.params.json: `<material>.colour.png` (sRGB), `<material>.height.png` and
 `<material>.normal.png` (linear), each repeating. For each material of `cards`: `<material>.colour.png`, the
@@ -20,6 +21,7 @@ CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json'), encoding='ut
 PAR = json.load(open(os.path.join(HERE, 'sheets.params.json'), encoding='utf8'))
 CAP = CFG['repo']['hostedFileMaxMb'] * 1024 * 1024
 OUT = sys.argv[sys.argv.index('--out') + 1]
+FOR = sys.argv[sys.argv.index('--for') + 1] if '--for' in sys.argv else None   # --for <unit>: a card sheet's tone of that unit's own (toneFor), if its row holds one
 os.makedirs(OUT, exist_ok=True)
 
 def save(arr, name):
@@ -95,6 +97,9 @@ def cards(material, P):
     # sheet toward grey at the boardwalk, the crossing and the gate"): the colour keeps keepColour of each pixel's colour beside its own grey and
     # is made gain times as bright; the alpha, the boxes and the sprigs' places are those of the picture, untouched.
     tone = P.get('tone')
+    # toneFor (take 138, Dec 7, 2026): a unit that keeps its own copy of the sheet may have a tone of its own, made with --for <unit>; without
+    # --for, or for a unit the row does not name, the sheet is the one above, byte for byte.
+    if FOR and FOR in P.get('toneFor', {}): tone = P['toneFor'][FOR]
     if tone:
         rgb = out[..., :3].astype(np.float64) / 255; g3 = (rgb @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
         out[..., :3] = np.round(np.clip((g3 + tone['keepColour'] * (rgb - g3)) * tone['gain'], 0, 1) * 255).astype(np.uint8)
