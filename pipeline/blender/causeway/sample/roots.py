@@ -192,6 +192,7 @@ def lay(N, L, size, foot, seed):
     stall = N("rootStall")   # a root stands still where, over this many steps, it has made less than this share of their length; it is then let go straight down for this many steps
     te = N("rootTopEnd") if "rootTopEnd" in N.n else None  # thin roots that end on the plinth's top, where the data names it: the share of them that do, the radius under which a root counts as thin there in metres, how far over the top such a root runs before it goes into the stone (least, most, in metres), and the name of that chance's own stream (a count no fork of a root reaches), so that no other chance of any root moves
     slow = N("rootSlowSwell") if "rootSlowSwell" in N.n else None  # a root's thickness swells and thins slowly along it, where the data names it: by which share of its radius, over which length in metres (least, most, by the root's own chance), and the name of that chance's own stream (a count no fork of a root reaches), so that no other chance of any root moves
+    upright = N("rootFootUpright") if "rootFootUpright" in N.n else None  # the share of the foot's swing aside that a root keeps on the plinth's upright sides, where the data names it (without the name: the whole swing, as before)
     todo = []
     FOOT.clear()
     FOOT.update({"onPlatform": 0, "runMostM": 0.0})
@@ -306,6 +307,8 @@ def lay(N, L, size, foot, seed):
             side = np.cross(n, tdir)
             here = az(p)
             want = a_ground if on_ground else a0 + (a1 - a0) * u + sway[0] * np.sin(sway[1] + sway[2] * t)
+            if upright is not None and upright != 1.0 and on_ground and not flat_here:  # on the plinth's upright sides a root keeps this share of the foot's swing aside alone, where the data names it: with none it goes straight down the side, as a root clings; with the whole swing it crossed the side slantwise as a stick
+                want = here + ((want - here + np.pi) % (2 * np.pi) - np.pi) * upright
             for io, (lo_a, hi_a, lo_z, hi_z, air) in enumerate([] if ir == crossing else opens):  # what stays open: one eye, the nose and the mouth; the ear
                 la, ha = np.radians(lo_a - air), np.radians(hi_a + air)
                 if io not in keep:  # a root keeps to one side of each open place all its way down
@@ -375,6 +378,10 @@ def lay(N, L, size, foot, seed):
             named.append("/".join(str(k) for k in name))
             print("ROOT %2d stream %s fork-depth %d, %.3f m thick, leaves at %4.0f deg, %5.2f m long, from z %.2f to z %.2f, %s; least way made %.2f of its steps at %.2f of the height" % (
                 len(out), named[-1], depth, r_top, np.degrees(a0), step * (len(pts) - 1), pts[0][2], pts[-1][2], "into the ground" if dive >= 0 else "ENDS IN THE AIR", least[0] if least[0] < 9e8 else 1.0, least[1]))
+            low = [k for k in range(len(pts)) if pts[k][2] < 0.0]  # where the line leaves the head's own foot (z 0 is the plinth's top): the place, and the line's end, so that a foot seen in a frame can be told by its root
+            if low:
+                print("FOOT %2d stream %s: under z 0 from (%+.2f, %+.2f) on, %.3f m thick there, %.2f m of its length; ends at (%+.2f, %+.2f, %+.2f), %.3f m thick; lowest z %+.2f" % (
+                    len(out), named[-1], pts[low[0]][0], pts[low[0]][1], rad[low[0]], step * (len(pts) - 1 - low[0]), pts[-1][0], pts[-1][1], pts[-1][2], rad[-1], float(pts[:, 2].min())))
     # which roots lie over the eyes, the nose and the mouth, measured on the lines: where each crosses the height of each
     marks = (("an eye", "eyeZ", N("eyeXM"), N("lidOuterM")[0]), ("the nose", "noseBaseZ", 0.0, N("noseWingHalfM")), ("the mouth", "mouthZ", 0.0, N("lipHalfM")))
     list_of = {str(place): name for name, place in lists.items()}
