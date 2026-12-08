@@ -23,6 +23,11 @@ const BOX_SIDE = 1.2;
 const POST = { wide: 0.12, tall: 2.4, z: -3.5 };
 /** The post as the gathering of frames is told it: so many balls up its height, each round its own part of it. */
 const POST_BALLS = 8;
+/**
+ * The leaf: the length of its side and where it stands, in metres, and how much of a pixel it covers (0 to 1). A
+ * frame of one sample is cut at the half and so draws it whole; a frame of more draws it in that share of its samples.
+ */
+const LEAF = { side: 0.3, at: [-2.3, 2.0, -3.5] as const, cover: 0.6 };
 
 /** Speckled colours, from the seed alone: a shown picture of them is a picture and no flat field. */
 function speckle(seed: number, side: number, tint: [number, number, number]): THREE.DataTexture {
@@ -71,6 +76,14 @@ export class LightScene implements DrawableScene {
    * place of it is at rest.
    */
   private readonly strand: THREE.Mesh;
+  /**
+   * A leaf that stands still above the boxes on the other side, black, the darkest thing of the scene, and of a
+   * cover less than whole: each sample of a frame draws it or does not, by the sample's index and count, as the
+   * world's cards are cut (`drawSample`). A frame of the film tier so shows it at its cover; a page at rest must
+   * show it so too, and not whole as a frame of one sample does (tests/core/page.test.mjs). The post never swings
+   * before it, and behind it stands the wall, where nothing is told as moved.
+   */
+  private readonly leaf: THREE.Mesh;
 
   constructor(seed: number, numbers: LightSceneNumbers) {
     this.seed = seed;
@@ -94,6 +107,9 @@ export class LightScene implements DrawableScene {
     this.strand.position.set(2.3, 1.2, -3.5);
     this.strand.rotation.z = 0.02;
     this.scene.add(this.strand);
+    this.leaf = new THREE.Mesh(new THREE.PlaneGeometry(LEAF.side, LEAF.side), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+    this.leaf.position.set(...LEAF.at);
+    this.scene.add(this.leaf);
   }
 
   /** A pure function of the time and the seed. */
@@ -112,7 +128,7 @@ export class LightScene implements DrawableScene {
 
   /**
    * What moved by itself since this was asked last: the boxes, where they turned, each as the ball round it; the
-   * post, where it swung, as balls up its height where it stood and where it stands. The strand never moves.
+   * post, where it swung, as balls up its height where it stood and where it stands. The strand and the leaf never move.
    */
   takeMoved(): readonly Ball[] | null {
     const now = { post: this.post.position.x, turn: this.boxes[0].rotation.y };
@@ -144,6 +160,8 @@ export class LightScene implements DrawableScene {
   drawSample(ctx: SampleContext): void {
     if (ctx.diagnostic) throw new Error(`The light scene cannot draw the view "${ctx.diagnostic}".`);
     const r = ctx.frame.renderer;
+    // The leaf is cut by the sample: drawn where the sample's step of its frame lies under the leaf's cover.
+    this.leaf.visible = (ctx.sample.index + 0.5) / ctx.sample.count < LEAF.cover;
     r.setRenderTarget(ctx.sceneTarget);
     r.setClearColor(0x000000, 1);
     r.clear();
