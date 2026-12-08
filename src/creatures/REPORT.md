@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:49 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:06 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:06 AM MT, Dec 8: the tests of the four ended green on the tip with the thirty-second take; determinism runs
+
+- The four alone on `8046624b` (started 2:05:14 AM MT): tsc exit 0, the build exit 0, the tests exit 0 at 3:05:51 AM MT. MEASURED from the run's own end: "Test Files  252 passed (252)", "Tests  2719 passed | 1 expected fail | 2 skipped (2722)", "Duration  3630.20s". The determinism line runs at this writing; the head is offered only when it has ended green.
+- Two lines of the deputy reached me beside the run, saved word for word, neither a new task, no reply owed. 2:51 AM MT: batch 94 is on main (`fd2f8c4d`) with my `eeec9f7b` (the thirtieth take); that main is merged with this entry (read: batch 94 brings the look's room sight, the near and far builders' takes, the engine, the performer's `8c2dd9c1` and the kept take written anew by the tools); the running four do not hold it, my next four will. 3:00 AM MT, a picture note on `spider.test` drawn on batch 94: a gain (the whole animal in the frame, forelegs raised, hair read along every leg); still wrong: body and head one dark mass in shadow, no eyes or fangs told, no lit hair edge. The thirty-first and thirty-second takes are not in that batch; the face stays first on my list.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 2:49 AM MT, Dec 8: the report stands at its limit; the four still run
 
 - The report for the limit of 2:55 AM MT stands on `agent/creatures-report`, sent again at 2:48 AM MT with slip 275 said in it; its `FOR THE BATCH:` line stays the head offered before, since the four on my tip have not ended.
