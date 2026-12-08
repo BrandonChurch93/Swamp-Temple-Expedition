@@ -28,15 +28,15 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage step up 6 | `side-passage-step-up-6.glb` | 24,480 |
 | Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 428 |
 | Side passage landing | `side-passage-landing.glb` | 4,138 |
-| Side passage wall, north | `side-passage-wall-north.glb` | 30,534 |
-| Side passage wall, south | `side-passage-wall-south.glb` | 28,630 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 44,672 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 43,517 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
 | Cell floor | `cell-floor.glb` | 15,588 |
-| Cell back wall | `cell-back-wall.glb` | 31,831 |
+| Cell back wall | `cell-back-wall.glb` | 31,852 |
 | Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 48,429 |
-| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,854 |
-| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 8,128 |
-| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 44,596 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,896 |
+| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 10,012 |
+| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 60,844 |
 | Cell roof, main | `cell-roof-main.glb` | 1,668 |
 | Cell roof, edge | `cell-roof-edge.glb` | 476 |
 | Raised slab | `raised-slab.glb` | 19,950 |
@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 3,486 |
 
-The triangles above are take 54's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 55's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -762,3 +762,18 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take it back: set the numbers back from `take54Note` and `take54NoteJacket` in the bake's shapes.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 381,000 triangles and 19,460,408 bytes, the smaller set 45,563 triangles and 2,714,524 bytes.
+
+## Take 55 (Dec 8, 2026, 1:52 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `bf3fdd83`; the same command as take 1.
+- The deputy's picture note of 1:09 AM MT, Dec 8, on `sideroom.test` on `main` (takes 52 and 53) beside picture 11, its worst line: `the two near jambs are big smooth blocks with black drawn seams, like a cartoon's outline, and fill a third of the frame`.
+- MEASURED from `world/layout.json` by code: S11's eye stands 0.48 m from the passage's north wall and 0.52 m from its south wall, 0.87 and 0.89 m from the two jambs; these four fill the frame's left third and its right quarter. At half a metre the frame is 0.41 m high, so a stone of the set's wall (courses of 0.35 to 0.45 m) was as tall as the frame, where S11 shows three to four courses down its left edge.
+- The courses (`courseM`, `blockM` on the rows, keys that exist): the passage's two walls 0.17 to 0.23 m high of stones 0.3 to 0.5 m long (before: the set's wall, 0.35 to 0.45 by 0.5 to 0.9); the jambs 0.18 to 0.24 m (0.22 to 0.3) of stones 0.3 to 0.5 m (0.5 to 0.8).
+- The black seam, three causes, each by its number. (1) The look darkens a joint by its blue mask from the joint over the stone's worn edge (READ in the stone script and the look, neither changed), so the line drawn was the joint and two edge radii wide, 22 to 43 mm: now `jointM` 0.002 to 0.006 (0.006 to 0.011 before) and `edgeM` 0.003 to 0.007 (0.008 to 0.016), a line of 8 to 20 mm. (2) Where one stone's face stands before its neighbour's, the step shows the joint's dark face: `proudM` -0.016 to 0.008 becomes -0.004 to 0.002, and the broad hewn skin, which ends at another depth on either side of a joint, is shallower (`near.hewnM` 0.024 to 0.01 on the passage's walls, 0.014 to 0.012 on the jambs; the jambs' swells shorter, `near.hewnScaleM` 0.3 to 0.12, their pits deeper, `near.pitM` 0.012 to 0.02). (3) A knocked-off corner reaches four times its depth along the stone, so a nick 0.04 m deep rounded a stone of these courses whole: `chipM` 0.04 to 0.012, at four corners in ten (`chipShare01` 0.3 to 0.4).
+- What the working looks in the modelling program show (lamp at the eye; never a frame of the page), three rounds: round a (courses of 0.13 to 0.19 m, nicks of 0.03 m at six corners in ten) read as a heap of loose rounded stones with black wedges between them and was not kept; round b (these courses, the small nicks) read as squared stones with thinner lines, each stepped before the next; round c (the evener setting, the shallower skin) is this take: squared stones, four courses down the frame's left edge, lines about a third as wide as take 54's. Still wrong there, plainly: the faces are smooth under the lamp at the eye (their pits and grain show by the look's mask and the room's light alone, which the page's still decides); a dark line still runs unbroken round every stone, where S11's joints are broken by chips, moss and dirt; the right jamb reads as a stack of loose slabs leaning one over the other; no moss, no orange light.
+- The joints' moss is laid by the look's red mask as before and draws dark olive (the look's `mossColour`; ask 22 stands): nothing of it is changed here.
+- MEASURED from the baked files: the skeleton stands 0.713 m out of its box at most (`units.sideroom.build.leavesM` holds 0.881) and comes no nearer the walker's way than 0.406 m, as in take 54; the full set grows from 381,000 to 428,220 triangles by the smaller stones.
+- To take it back: set the numbers back from `stone.take55Note` in the bake's shapes.
+- Of the 7 files that are new, four are the stones changed (the passage's two walls, the two jambs). The other three are the cell's back wall and its two side walls, whose numbers did not change: the moss cushions in a wall's joints are drawn by the count of stones laid before that wall (READ in the stone script, its own rule since take 30), and more stones are laid before them now, so their cushions sit at other places; their triangles: back wall 31,831 to 31,852, left wall 48,429 as before, right wall 8,854 to 8,896 (MEASURED). Not meant by this take; named so that the cell's walls are not read as changed stone.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 7 files new, 18 the same bytes (MEASURED). 25 files. The full set 428,220 triangles and 21,814,276 bytes, the smaller set 59,017 triangles and 3,519,468 bytes.
