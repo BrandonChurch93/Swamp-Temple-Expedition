@@ -1187,7 +1187,12 @@ const shownLow = shownLowWatch(world);
  * stood right of the middle of his view and the blade from there up over its middle. `taken`: at the step of the
  * table at which a hand of his last comes to hold a thing on his way in (the idol), a thing in each hand, he looks
  * down at it by turns with his looks about him: at each of five such looks the hand stood in the lower right of his
- * view and the whole blade from there to its middle, its tip at the idol (SEEN at tick 33,300). A row for each
+ * view and the whole blade from there to its middle, its tip at the idol (SEEN at tick 33,300). `away`: after the
+ * last of those looks, until the hand at his right lets go of what it holds to put it away, the lantern back at
+ * his belt and the hand at his left empty, he stands looking down at the thing still: the hand came up from its
+ * low rest for that second and the whole blade stood from the lower right of his view to its middle again, its
+ * tip beside the idol, before it was put away (MEASURED Dec 8, 2026, 7:06 AM MT: ticks 33,905 to 33,980; SEEN at
+ * tick 33,940). A row for each
  * tick at which he stands, his head is lowered further than half the height of his frame, his eyes are over the
  * water and the hand at his right holds a thing: his head and both hands, as at the looks for a picture's view.
  */
@@ -1203,6 +1208,7 @@ function downLowWatch(of: typeof world) {
   });
   const foot: typeof lowLooks = [];
   const both: typeof lowLooks = [];
+  const alone: typeof lowLooks = [];
   const held: Record<string, string | null> = {};
   const last = { step: null as string | null, tick: 0 };
   return {
@@ -1210,6 +1216,8 @@ function downLowWatch(of: typeof world) {
     last,
     /** The rows at the step of the table at which a hand of his last came to hold a thing on his way in. */
     taken: (): typeof lowLooks => both.filter((row) => row.where === last.step),
+    /** The rows at that step after the last of those, the hand at his left empty: until what the hand at his right holds is put away. */
+    away: (): typeof lowLooks => { const from = both.filter((row) => row.where === last.step).pop()?.tick ?? Infinity; return alone.filter((row) => row.where === last.step && row.tick > from); },
     see(was: WorldState, _inputs: unknown, state: WorldState): void {
       const w = state.walker;
       const hands = (state.slots[HANDS] as HandsSlot | undefined)?.hands;
@@ -1224,7 +1232,7 @@ function downLowWatch(of: typeof world) {
       if (typeof w.waterYM === 'number' && w.head.p[1] <= w.waterYM) return;
       const at = feet.find((point) => Math.hypot(point.p[0] - w.feet[0], point.p[2] - w.feet[2]) <= n.passWithinM);
       if (at !== undefined) lowSee(state, `the foot of the climb down to [${at.p.join(', ')}]`, true, foot);
-      if ((hands[pictured.left].holds ?? null) !== null) lowSee(state, w.table.at, true, both);
+      if ((hands[pictured.left].holds ?? null) !== null) lowSee(state, w.table.at, true, both); else lowSee(state, w.table.at, true, alone);
     },
   };
 }
@@ -1252,6 +1260,18 @@ function downLowFaults(rows: typeof lowLooks, what: string): string[] {
   }
   if (looks === 0) out.push(`at no look of ${least} ticks or more does he stand, a thing in the hand at his right, and look down at ${what} (${rows.length} such ticks in all)`);
   return out;
+}
+/**
+ * What the watch holds against him after his last look down at the thing he takes last on his way in, a thing in
+ * each hand, until what the hand at his right holds is put away (`away`): at none of those ticks does a point of
+ * that hand or of what it carries stand in his frame above the lowest tenth of its height (the hand goes from its
+ * low rest to where the thing rides, not up between). A take with no such tick is named too.
+ */
+function awayFaults(rows: typeof lowLooks): string[] {
+  if (rows.length === 0) return ['at no tick does he stand looking down at the thing he takes last on his way in, the hand at his left empty again and a thing still in the hand at his right'];
+  const high = rows.filter((row) => [...handEnds(row.right), ...toolPoints(row.right)].some((at) => { const f = framed(world, row.head, at); return inFrame(f) && f.y > -1 + 2 / 10; }));
+  if (high.length === 0) return [];
+  return [`before he puts away what the hand at his right holds, ticks ${rows[0].tick} to ${rows[rows.length - 1].tick} (\`${rows[0].where}\`), still looking down at the thing he takes, that hand, or what it carries, stands in his frame above the lowest tenth of its height at ${high.length} of the ${rows.length} ticks, first at tick ${high[0].tick}: it comes up between its low rest and where the thing rides`];
 }
 const WATER_AT_FOOT = 'the water at the foot of a climb down';
 const THING_TAKEN = 'the thing he takes last on his way in';
@@ -3045,14 +3065,14 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('at his look down at the alligator that shows itself') && line.includes('it does not rest low'))).toBe(true);
   }, NO_CLOCK);
 
-  it('rests the hand at his right low, the blade hanging, at two more of his looks down from a stand: at the water before his feet at the foot of a climb down, and at the thing he takes last on his way in, by turns with his looks about him (the lead\'s note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame\'s lower edge")', () => {
+  it('rests the hand at his right low, the blade hanging, at two more of his looks down from a stand: at the water before his feet at the foot of a climb down, and at the thing he takes last on his way in, by turns with his looks about him, and there it stays down until what it holds is put away (the lead\'s note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame\'s lower edge")', () => {
     const spansOf = (rows: typeof lowLooks): string => { const spans: [number, number][] = []; for (const row of rows) { const last = spans[spans.length - 1]; if (last !== undefined && last[1] === row.tick - 1) last[1] = row.tick; else spans.push([row.tick, row.tick]); } return spans.map(([from, to]) => `${from} to ${to}`).join(', '); };
     const taken = downLow.taken();
-    console.info(`the whole take: he stands, a thing in the hand at his right, his look so far down that the flat lies over the upper edge of his frame: at ${WATER_AT_FOOT} at ${downLow.foot.length} ticks: ${spansOf(downLow.foot)}; at ${THING_TAKEN} (\`${downLow.last.step}\`, taken at tick ${downLow.last.tick}), a thing in each hand, at ${taken.length} ticks: ${spansOf(taken)}`);
-    expect([...downLowFaults(downLow.foot, WATER_AT_FOOT), ...downLowFaults(taken, THING_TAKEN)]).toEqual([]);
+    console.info(`the whole take: he stands, a thing in the hand at his right, his look so far down that the flat lies over the upper edge of his frame: at ${WATER_AT_FOOT} at ${downLow.foot.length} ticks: ${spansOf(downLow.foot)}; at ${THING_TAKEN} (\`${downLow.last.step}\`, taken at tick ${downLow.last.tick}), a thing in each hand, at ${taken.length} ticks: ${spansOf(taken)}; and after the last of those, the hand at his left empty, until what the hand at his right holds is put away, at ${downLow.away().length} ticks: ${spansOf(downLow.away())}`);
+    expect([...downLowFaults(downLow.foot, WATER_AT_FOOT), ...downLowFaults(taken, THING_TAKEN), ...awayFaults(downLow.away())]).toEqual([]);
   });
 
-  it('a broken copy fails: a performer whose hand at his right never goes lower than its rest is named at both: at his look down at the water at the foot of a climb down, and at the thing he takes last on his way in, the hand, or what it carries, stands in his frame, it does not rest low', () => {
+  it('a broken copy fails: a performer whose hand at his right never goes lower than its rest is named at both: at his look down at the water at the foot of a climb down, and at the thing he takes last on his way in, the hand, or what it carries, stands in his frame, it does not rest low; and before the thing in it is put away it stands there again', () => {
     class Enough extends Error {}
     const watch = downLowWatch(world);
     try {
@@ -3064,10 +3084,11 @@ describe('the first whole take', () => {
     } catch (e) {
       if (!(e instanceof Enough)) throw e;
     }
-    const faults = [...downLowFaults(watch.foot, WATER_AT_FOOT), ...downLowFaults(watch.taken(), THING_TAKEN)];
+    const faults = [...downLowFaults(watch.foot, WATER_AT_FOOT), ...downLowFaults(watch.taken(), THING_TAKEN), ...awayFaults(watch.away())];
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes(`at his look down at ${WATER_AT_FOOT}`) && line.includes('it does not rest low'))).toBe(true);
     expect(faults.some((line) => line.includes(`at his look down at ${THING_TAKEN}`) && line.includes('it does not rest low'))).toBe(true);
+    expect(faults.some((line) => line.includes('before he puts away what the hand at his right holds') && line.includes('it comes up between its low rest and where the thing rides'))).toBe(true);
   }, NO_CLOCK);
 
   it('a broken copy fails: a performer who does not know of the alligators keeps his look where it was as the two make off, and is named: the nearer of the two never stands in the middle third of his view', () => {
