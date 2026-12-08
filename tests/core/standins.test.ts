@@ -372,4 +372,67 @@ describe('the drawer of stand-ins and the marks on the water, as the gathering o
     expect(told(world, 7)).toEqual([[0, 0, 1, 2]]);
     expect(told(world, 8)).toEqual([]);
   });
+
+  it('a sheet of water that rises is told as boxes, from its face down as deep as it is: where it lay and where it lies', () => {
+    const world = new StandInWorld(numbers);
+    const rising = (y: number): WorldPicture => {
+      const base = picture(0);
+      const sheet: StandIn = { is: 'standin', part: 'small.rising', unit, standIn: true, shape: { kind: 'water', outline: [[-4, -6], [4, -6], [4, 6], [-4, 6]], depthM: 2 }, pose: { p: [10, y, -20], q: NO_TURN } };
+      return { ...base, things: [...base.things, sheet] };
+    };
+    world.show(rising(0));
+    expect(world.takeMoved()).toBeNull();
+    world.show(rising(0));
+    expect(world.takeMoved()).toEqual([]);
+    world.show(rising(0.25));
+    expect(world.takeMoved()).toEqual([[6, -2, -26, 14, 0, -14], [6, -1.75, -26, 14, 0.25, -14]]);
+    // Gone from the list: the box where it lay.
+    world.show(picture(0));
+    expect(world.takeMoved()).toEqual([[6, -1.75, -26, 14, 0.25, -14]]);
+  });
+
+  it('with no look that says where a mark draws, the water of the picture is told whole, a box round each sheet', () => {
+    const sheet = (depthM: number | null): StandIn => ({ is: 'standin', part: 'small.basin', unit, standIn: true, shape: { kind: 'water', outline: [[-4, -6], [4, -6], [4, 6], [-4, 6]], depthM }, pose: { p: [0, 0, 0], q: NO_TURN } });
+    const shown = (world: StandInWorld, tick: number, depthM: number | null, marks: readonly WaterMark[]) => {
+      const base = picture(0);
+      world.show({ ...base, things: [...base.things, sheet(depthM)], tick, waterMarks: marks });
+      return world.takeMoved();
+    };
+    // The small world's own pool, which the mark does not lie over, and the basin it lies over: every sheet is told.
+    const water = picture(0).things.filter((t): t is StandIn => t.is === 'standin' && t.shape.kind === 'water');
+    expect(water).toHaveLength(1);
+    const pools = [[-4, -1.4, -16, 4, -0.4, -10], [-4, -2, -6, 4, 0, 6]];
+    const world = new StandInWorld(numbers);
+    expect(shown(world, 0, 2, [])).toBeNull();
+    expect(shown(world, 1, 2, [])).toEqual([]);
+    // A ring that spreads over the basin: the sheets' boxes at every picture, and once more at the picture after the last.
+    expect(shown(world, 2, 2, [mark(1)])).toEqual(pools);
+    expect(shown(world, 3, 2, [mark(1)])).toEqual(pools);
+    expect(shown(world, 4, 2, [])).toEqual(pools);
+    expect(shown(world, 5, 2, [])).toEqual([]);
+    // The same picture laid three times before the gathering asks: each box once.
+    for (let k = 0; k < 2; k += 1) world.show({ ...picture(0), things: [...picture(0).things, sheet(2)], tick: 5, waterMarks: [mark(1)] });
+    expect(shown(world, 5, 2, [mark(1)])).toEqual(pools);
+    expect(shown(world, 5, 2, [])).toEqual(pools);
+    expect(shown(world, 5, 2, [])).toEqual([]);
+    // A mark that draws over no sheet: no box tells where, and the picture after it is a change too.
+    expect(shown(world, 6, 2, [mark(1, { at: [30, 0, 1] })])).toBeNull();
+    expect(shown(world, 7, 2, [])).toBeNull();
+    expect(shown(world, 8, 2, [])).toEqual([]);
+    // A sheet that names no depth is told by its face alone, where the eyes stand over it.
+    const other = new StandInWorld(numbers);
+    expect(shown(other, 0, null, [])).toBeNull();
+    expect(shown(other, 1, null, [])).toEqual([]);
+    expect(shown(other, 2, null, [mark(1)])).toEqual([pools[0], [-4, 0, -6, 4, 0, 6]]);
+    // Eyes under such a face (the small world's eyes stand at the middle of the plan): nothing tells what they see in the water.
+    const under = new StandInWorld(numbers);
+    const lifted = (tick: number, marks: readonly WaterMark[]) => {
+      const base = picture(0);
+      under.show({ ...base, things: [...base.things, { ...sheet(null), pose: { p: [0, base.eyes.p[1] + 1, 0], q: NO_TURN } }], tick, waterMarks: marks });
+      return under.takeMoved();
+    };
+    expect(lifted(0, [])).toBeNull();
+    expect(lifted(1, [])).toEqual([]);
+    expect(lifted(2, [mark(1)])).toBeNull();
+  });
 });

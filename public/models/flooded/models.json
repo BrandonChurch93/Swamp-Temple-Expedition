@@ -42,8 +42,8 @@
     "pale-root-bark-of-the-temple-tree"
    ],
    "triangles": 62884,
-   "bytes": 2487792,
-   "sha256": "5b49d9a5ee55efd189c6803f8b7489823751d5d4d21841db86e33c565989e3bd"
+   "bytes": 2489348,
+   "sha256": "77e076b157600ce85ea389f5b08d196652f4b69b54f3e90aca19715c81c8cb60"
   },
   {
    "part": "flooded.carved-head-on-the-back-wall-middle-no-ring",
@@ -53,7 +53,7 @@
    ],
    "triangles": 58896,
    "bytes": 2269356,
-   "sha256": "9a4b25f7a9cd09efc6c7bc82a9975d14aefa937eb750a8ed4497e438e6367dcb"
+   "sha256": "0592f4ff411ff59862002f89de09abccab98e248eb7061acc0ba42a2fbfaa1b4"
   },
   {
    "part": "flooded.carved-head-on-the-back-wall-right-ring",
@@ -62,8 +62,8 @@
     "causeway-head-stone-pitted-with-lichen"
    ],
    "triangles": 59756,
-   "bytes": 2285016,
-   "sha256": "803546a7dc3d601369b14b61a4853918b114132fb44e0a1c2180c025d1817baf"
+   "bytes": 2286336,
+   "sha256": "c71f94df1dc14828aa06cf30c72987710ffde9af597a5b9911e0ea40f13f3fe3"
   },
   {
    "part": "flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water",
@@ -73,7 +73,7 @@
    ],
    "triangles": 40072,
    "bytes": 1534628,
-   "sha256": "9088dee666e43ebe45ea9d9b0f665c9bc8a0cd370d26c297d5e1b231c93328b7"
+   "sha256": "23640a12630e9a25d46c1b94723fc0badd0716fc4657203b6cf19a08c083a612"
   },
   {
    "part": "flooded.carved-head-on-the-right-wall-near-no-ring",
@@ -82,8 +82,8 @@
     "causeway-head-stone-pitted-with-lichen"
    ],
    "triangles": 138732,
-   "bytes": 6052768,
-   "sha256": "3751094fd6afc2cacab067f0aaf8c72a5af1e67815144412c14835f32a51d0e5"
+   "bytes": 6047308,
+   "sha256": "b5448782e061dad8877de2d38ee7dd2f7a0590e8802c6e8115bba1a5c5f750c4"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
