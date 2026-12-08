@@ -1,9 +1,27 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:23 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:32 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:32 AM MT, Dec 8: my four green whole on `cdbe2d72` (the thirty-fifth take's head; the head I offer now); the deputy's question on `escape.test` answered by code
+
+- GREEN whole in one run. MEASURED, the four alone on `cdbe2d72b59a511eae606fa90997b5e4f7aa2cbe` (the spider's thirty-fifth take `f8bb1d17bd6b43659d232518645ec331e4aef7b9` with main `eb3910ac26bf6d408bf91a99c15d719f2c90bfd5` merged, which holds batch 97), 8:26:14 to 9:29:32 AM MT, Dec 8:
+  - `npx tsc --noEmit -p .`: exit 0.
+  - `npm run build`: exit 0.
+  - `npm test`: exit 0. "Test Files  252 passed (252)"; "Tests  2736 passed | 1 expected fail | 2 skipped (2739)"; "Duration  3732.15s".
+  - `npm run determinism`: exit 0. "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+  - Nothing ran beside them but waiting, text and pushes. No red by a time limit, by the disk, by a browser or by a signal; nothing was run again alone. It is my first four on a tree with batch 97.
+- The head I offer is now `cdbe2d72b59a511eae606fa90997b5e4f7aa2cbe`, in the place of `e9a5df030aa68ac6e842c4bdac31a08fe9042a73`. Main moved by batch 98 while this entry was written (`7af92b3c67a0665ca0fbf6626732474636672b86`; its record says merged 9:30 AM MT; read by git: it holds my `e9a5df03`, the thirty-fourth take, and the kept take written anew by the tools). So over main the offered head adds the spider's thirty-fifth take alone, a drawing alone, MEASURED not to move the performer's whole take on its own tree, and the long report's text. The offered head holds batch 97 and not batch 98: its four ran before batch 98 was on main. The report's second sending carries it on its `FOR THE BATCH:` line.
+- Batch 98 is merged into my branch with this entry (nothing runs). The four have not run on the merged tip; what my tests print for the take on it is measured next by the lay's check, alone.
+- Free on the work disk: 1,195 MB after the four and 1,531 MB after the build folder was cleared (MEASURED 9:29 AM MT): under 2 GB (n3030, point F).
+- The deputy's question of 9:03 AM MT, Dec 8 (the black bristly mass at the left of `escape.test` on main, where picture 13 has nothing), answered by code. MEASURED by a scratch probe on my tip `bc3794fd098fd5362b6716aa33ee48a1c5035475` at 9:30 AM MT, Dec 8, the state made as the view names it (preset `escape`, tick 900, no inputs), and the same numbers as my probe of Dec 7 gave (the long report's entry of 8:55 AM MT, Dec 7):
+  - It is the spider. Its action is `fallen` from the tick the state is made and still at tick 900. Its body's middle lies at [-1.40, 0.69, -18.50]: the fight's place in the hall of roots, 1.4 m to the side of the way's middle line, rolled 40 degrees onto its side, its feet drawn up over the body. From the camera of picture 13 (at [0.07, 0.28, -15.09]) that is 3.46 m ahead, 0.306 across and 0.615 down in the frame: the place the deputy names. Its highest knee stands at 1.66 m by the layout's heights, its body's middle at 0.69 m, which is why it reads as a standing mass and not as a thing lying down.
+  - What puts it there, in my own code: `make` in `src/creatures/spider/system.ts` gives the spider the action `fallen` at the fight's place in every state that is made at a place of the route after the fight (the preset `escape` is one), and the fallen pose goes aside, rolls and curls by four numbers of the config that it reads: `creatures.spider.build.fallAsideM` 1.4, `fallRollDegrees` 40, `fallCurlIn01` 0.6, `fallCurlUpM` 0.5. The performer's whole take has it at the same place on the way out, by the same code.
+  - Whose rule: the lead's note n2170 of Dec 4, point 2 ("As it falls it goes over to its side and lies beside the way, between the middle line and the piers, its legs curled in." and "It lies there still on the way out"), which rests on `kit/02-SUBJECT.md`, line 41 ("A room is the same room on the way out as on the way in, with what the walker did to it still done"); the four numbers stand by the lead's notes n2170 and n2185.
+  - Two lines that read against each other, named and not settled by me (rule 8): picture 13 shows the hall on the way out with nothing at that place; line 41 of `kit/02-SUBJECT.md` with the lead's note n2170 has the fallen spider lying there still. My recommendation: it stays, by the kit's line, and it is made to read as a fallen spider with its legs curled, low beside the way (the deputy's third point of 6:47 AM MT), in scratch first; whether a lower, tighter pose moves the performer's take is UNKNOWN until measured, and nothing that moves it is pushed. I have built nothing for it.
+- Next: the lay's check on the merged tip (does batch 98 move the printed take); the report's second sending; then the fallen spider seen from the camera of `escape.test` by a still of that view, and its curled pose in scratch alone.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 9:23 AM MT, Dec 8: the four run on the thirty-fifth take's head
 
 - The four run alone on `cdbe2d72b59a511eae606fa90997b5e4f7aa2cbe` since 8:26:14 AM MT: tsc 0 and the build 0 so far, `npm test` running. Nothing runs beside them but waiting, text and pushes. The deputy's question on `escape.test` (entry 417) is measured when they have ended.
