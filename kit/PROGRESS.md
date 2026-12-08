@@ -2728,6 +2728,7 @@ none
 - Dec 7, 2026, 11:11 PM MT: batch 93 is laid anew: its config note named a mail of the lead's that does not exist; walk's `38db6d5d` puts it right (the lead, 11:02 PM). Clock ticked 11:10 PM. Package: `out/work/share/s0420/`.
 - Dec 8, 2026, 12:01 AM MT: correction: the lead's 7:53 AM mail to walk exists ("So its yes to your asks 8 and 10 stands"; the lead, 11:19 PM); the 11:11 PM line was wrong; `38db6d5d` stands.
 - Dec 8, 2026, 12:01 AM MT: the deputy drew `landing.test`, `logrun.test`, `roots.test`, `escape.test` on batch 92, each opened unmarked: the log run's walls read clean and dry; batch 93's second laying runs. Clock ticked 12:00 AM. Package: `out/work/share/s0520/`.
+- Dec 8, 2026, 12:35 AM MT: compaction, the four-hundred-and-fifty-eighth; picture check pass, 26 of 26 (12:35 AM). late, the eleventh: the lead's 12:27 AM mail was saved and answered, two note lines and a poll went first.
 
 ## From planning (Dec 1, 2026)
 
