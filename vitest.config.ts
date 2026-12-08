@@ -1,12 +1,35 @@
 // The test runner (kit/05-ARCHITECTURE.md, Tests). Tests never wait on wall time.
 import { defineConfig } from 'vitest/config';
 
+/**
+ * The test files that open a page of the whole world in a browser, themselves or through a tool they run.
+ * Each holds some gigabytes while its page is open; two of them side by side ran the machine out of memory
+ * (the deputy's note n3066, Dec 7, 2026; MEASURED in parts/reports/n3066-page-files.md). They stand in a project of their
+ * own that runs its files one after another, after every other file has ended. A file named here that is not
+ * there falls back among the others: no file is lost by this list.
+ */
+export const pageFiles = [
+  'tests/core/page.test.mjs',
+  'tests/hands/emulator.test.mjs',
+  'tests/hands/page.test.mjs',
+  'tests/hands/reading.test.mjs',
+  'tests/tools/determinism.test.mjs',
+  'tests/tools/preset.test.mjs',
+  'tests/tools/seq.test.mjs',
+];
+
+const include = ['src/**/*.test.ts', 'tests/**/*.test.{ts,mjs}'];
+const exclude = ['planning/**', 'node_modules/**', 'dist/**', 'out/**', '.tools/**', 'audio/**'];
+const each = { environment: 'node', testTimeout: 120000, passWithNoTests: false } as const;
+
 export default defineConfig({
   test: {
-    include: ['src/**/*.test.ts', 'tests/**/*.test.{ts,mjs}'],
-    exclude: ['planning/**', 'node_modules/**', 'dist/**', 'out/**', '.tools/**', 'audio/**'],
-    environment: 'node',
-    testTimeout: 120000,
-    passWithNoTests: false,
+    include,
+    exclude,
+    ...each,
+    projects: [
+      { test: { name: 'others', include, exclude: [...exclude, ...pageFiles], ...each } },
+      { test: { name: 'pages', include: pageFiles, exclude, ...each, fileParallelism: false } },
+    ],
   },
 });
