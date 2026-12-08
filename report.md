@@ -4,6 +4,15 @@ Written Dec 8, 2026, 5:12 AM MT (clock read 05:12:39), whole, ahead of the limit
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 4:22 and 5:03 AM MT, Dec 8: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Fifteen low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09, 9:41 and 11:21 PM MT, Dec 7, and 12:58, 1:43, 2:51, 4:26 and 4:50 AM MT, Dec 8; none asks a reply, none is a new item; the last asks one line in this report, which stands under "The deputy's lines": the tone on the gate's stone is on no file of mine) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 5:38 AM MT, Dec 8 (clock read 05:38:54)
+
+**The four runs again, from its start, alone, on a new head: `9e4624326aa70e19841605b8e250830a2f317e98` (pushed 05:37:45; started 05:38:01; ends about 6:53 AM). Not green yet. `FOR THE BATCH` stays `0b0656f1`.**
+
+- The head: main `b1853157a7a3f4b439b7fe4dce9b1253ceffe9ac` merged into `aad6ba9f` (main had moved by two kit files; no conflict). It holds take 151 and nothing of take 152. After the merge, MEASURED: parts 0 with a clean tree, tsc 0, the small run 34 files / 211 tests.
+- Term 2, MEASURED 05:37:30 in its own command before the push: seven files differ from main, all mine (`ASSETS.md`, `parts/PARTS.json`, the crossing's two right trunk files, the crossing's table, the gate's `hanging-moss.glb`, `src/scenes/REPORT-near.md`); none named for the log run (none of 136 against `0b0656f1` either); no file imports bpy; nothing under `pipeline/blender/logrun`. Merged, never rebased; no force push.
+- Term 3, READ 05:37:45 before the start, nothing running: 7,208 MB of memory available, 5,016 MB of disk free. `build 0` is in (read 05:38:54); no FAIL line.
+- Bake `38860bc196dbc426220d5be3af984a23e8623361` pushed 05:38:48: words only, take 152 run once and not kept; the table's rows are take 151's again. NOT MEASURED since the keys went out: that the step writes the laid files again (a four is running; both runners are to say so before a next take).
+
 ## Added 5:35 AM MT, Dec 8 (clock read 05:35:05)
 
 **Take 152 is NOT KEPT; taken back; my worktree is clean at `aad6ba9f` again (the two right trunk files are take 151's by their sums, read 05:35:05). `FOR THE BATCH` stays `0b0656f1`.**
