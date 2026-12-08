@@ -245,6 +245,11 @@ bool calm(vec3 point) {
 }
 `;
 
+/** Whether the scene has told what moved by itself, in no more balls and boxes than the gathering's pass takes: without that no frame is at rest. */
+function toldWithin(moved: readonly (Ball | Box)[] | null): moved is readonly (Ball | Box)[] {
+  return moved !== null && moved.filter((m) => m.length === 4).length <= MOVED_MOST && moved.filter((m) => m.length === 6).length <= BOXES_MOST;
+}
+
 /**
  * A frame at rest, kept whole: its light as it was drawn, and beside it whether the pixel was at rest in it. One
  * layer of the kept frames takes it, the layer of the frame's place in the round.
@@ -752,7 +757,7 @@ export class FrameRenderer {
     // in no more balls and boxes than the pass takes.
     const balls = (moved ?? []).filter((m): m is Ball => m.length === 4);
     const boxes = (moved ?? []).filter((m): m is Box => m.length === 6);
-    const rest = g.has && moved !== null && balls.length <= MOVED_MOST && boxes.length <= BOXES_MOST && g.worldToBefore.equals(u.uWorldToBefore.value as THREE.Matrix4);
+    const rest = g.has && toldWithin(moved) && g.worldToBefore.equals(u.uWorldToBefore.value as THREE.Matrix4);
     u.uRest.value = rest ? 1 : 0;
     (u.uEyes.value as THREE.Vector3).setFromMatrixPosition(camera.matrixWorld);
     u.uMovedCount.value = rest ? balls.length : 0;
@@ -942,7 +947,8 @@ export class FrameRenderer {
    * `gather` is for the frames a page draws by itself, one after the other, and for no frame that is asked for:
    * the frame is laid into what the frames before it gathered, the new one at the share of a mean over `over`
    * frames (`gatherShare`), and a frame of one sample takes its place in the pixel and its noise from a frame of
-   * `over` samples, going round, and stays the one sample of its frame (`gatherSample`). So what one sample leaves coarse (the grain of the air's march,
+   * `over` samples, going round, and stays the one sample of its frame as the eyes move; at rest, where a round
+ * of frames is kept whole, it is cut as one of the round's samples (`gatherSample`). So what one sample leaves coarse (the grain of the air's march,
    * the edge of a cut sheet, a stair-stepped edge) evens out over the frames as it does over the samples of a
    * tier with more. A frame drawn without it is a function of its own tick alone, as ever, and forgets what was
    * gathered; so does a diagnostic view.
@@ -971,7 +977,13 @@ export class FrameRenderer {
     scene.beginFrame(this, opts.time, samples.length, opts.tier);
     // Where fewer frames are kept whole than the frames gather over, the eyes at rest go a round of just so many
     // places in the pixel, so that the kept frames are one whole round; as the eyes move, the longer round.
-    if (gather && round > 0 && round !== gather.over && this.eyesAsBefore(scene.camera)) samples = [gatherSample(this.gathered?.turn ?? 0, round)];
+    // And there, where the scene has told what moved, the frame is one of the round's samples and is cut as that
+    // one is (`gatherSample`): the plain mean of the kept round is then cut at every step, as a frame of so many
+    // samples is. Where no frame is kept whole, or the eyes move, every frame is cut as a frame of one sample.
+    if (gather && round > 0 && this.eyesAsBefore(scene.camera)) {
+      const cuts = toldWithin(moved) && this.gathered?.refused !== true;
+      if (cuts || round !== gather.over) samples = [gatherSample(this.gathered?.turn ?? 0, round, cuts)];
+    }
 
     const right = new THREE.Vector3();
     const up = new THREE.Vector3();

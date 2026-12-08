@@ -2,7 +2,7 @@
 // the room is turned over at the water's line and drawn once into a mirror, the look's two sheets lie where the
 // drawer's sheet lay for the sample, and afterwards the group stands as it stood. An eye under the surface, a
 // room without water and the view of the light are drawn as before. Nothing here draws.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as THREE from 'three';
@@ -180,9 +180,11 @@ describe('what the water lets through', () => {
     // clear amber with the floor, roots and a plank seen through it): the bed is seen, in the water's own hue.
     expect(r).toBeGreaterThan(1 / 3);
     expect(r).toBeLessThan(0.8);
-    expect(r).toBeCloseTo(Math.exp(-depth / w.roomSightM) * poolHue(w.deepColour)[0] ** (depth / w.roomSeeIntoM), 12);
+    // Restated on Dec 7, 2026 (the lead's word of 9:43 PM MT, by the deputy's mail of 9:46 PM MT): the eye over the water
+    // has a sight of its own (`water.roomSightOverM`); the bounds on what comes through stand as they stood.
+    expect(r).toBeCloseTo(Math.exp(-depth / w.roomSightOverM) * poolHue(w.deepColour)[0] ** (depth / w.roomSeeIntoM), 12);
     // The red is the hue's whole share, so the green says which length lays the hue: the room's own, not the swamp's.
-    expect(g).toBeCloseTo(Math.exp(-depth / w.roomSightM) * poolHue(w.deepColour)[1] ** (depth / w.roomSeeIntoM), 12);
+    expect(g).toBeCloseTo(Math.exp(-depth / w.roomSightOverM) * poolHue(w.deepColour)[1] ** (depth / w.roomSeeIntoM), 12);
     expect(g).toBeLessThan(r);
     expect(b).toBeLessThan(0.7 * g);
     // A room's water is clearer than the swamp's: its hue is laid once over a longer way than the swamp's hand's depth,
@@ -191,12 +193,62 @@ describe('what the water lets through', () => {
     expect(w.roomSeeIntoM).toBeLessThan(2 * depth);
     expect(w.roomSightM).toBeGreaterThan(depth);
     expect(w.roomSightM).toBeLessThan(w.murkSightM);
+    // The eye over the water sees down through the silt farther than the water is deep here too, and less far than
+    // the eye under the water's top sees along it.
+    expect(w.roomSightOverM).toBeGreaterThan(depth);
+    expect(w.roomSightOverM).toBeLessThan(w.roomSightM);
     // No water, nothing taken; deeper water, less through.
     expect(poolThrough(w, 0)).toEqual([1, 1, 1]);
     const deeper = poolThrough(w, 2 * depth);
     expect(deeper[0]).toBeLessThan(r);
     expect(deeper[1]).toBeLessThan(g);
     expect(deeper[2]).toBeLessThan(b);
+  });
+
+  it('gives the eye over a room\'s water a sight of its own (`water.roomSightOverM`, with its note): what comes through and the sheets\' fade follow it and not the sight of the eye under the water\'s top (`water.roomSightM`); the look file\'s reader refuses it at nought or without its note; and no file of the build but the pool\'s and the reader\'s names it, so no other water can move by it', () => {
+    const depth = room.waterY - room.bedY;
+    expect(typeof lookFile.water.roomSightOverM).toBe('number');
+    expect(w.roomSightOverM).toBe(lookFile.water.roomSightOverM);
+    expect(w.roomSightM).toBe(lookFile.water.roomSightM);
+    expect(w.roomSightOverM).not.toBe(w.roomSightM);
+    // Another sight for the eye under the water's top changes nothing for an eye over it.
+    const otherUnder = { ...w, roomSightM: 2 * w.roomSightM };
+    expect(poolThrough(otherUnder, depth)).toEqual(poolThrough(w, depth));
+    // Another sight for the eye over it does: twice as far, and more of the bed comes through, by the sum itself.
+    const otherOver = { ...w, roomSightOverM: 2 * w.roomSightOverM };
+    expect(poolThrough(otherOver, depth)[0]).toBeCloseTo(Math.exp(-depth / (2 * w.roomSightOverM)), 12);
+    expect(poolThrough(otherOver, depth)[0]).toBeGreaterThan(poolThrough(w, depth)[0]);
+    // The sheets read the same number.
+    const fadeOf = (water: typeof w) => (new RoomWater({ ...look, water }, sides, 2).over.uniforms.uSee.value as THREE.Vector4).y;
+    expect(fadeOf(w)).toBeCloseTo(1 / w.roomSightOverM, 9);
+    expect(fadeOf(otherUnder)).toBe(fadeOf(w));
+    expect(fadeOf(otherOver)).toBeCloseTo(1 / (2 * w.roomSightOverM), 9);
+    // The reader: a size over nought, with its note.
+    const broken = (change: (water: Record<string, unknown>) => void) => {
+      const o = read(config.look.file);
+      change(o.water);
+      return () => readLook(o, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+    };
+    expect(broken((water) => { water.roomSightOverM = 0; })).toThrow(/roomSightOverM/);
+    expect(broken((water) => { water.roomSightOverM = -1; })).toThrow(/roomSightOverM/);
+    expect(broken((water) => { delete water.roomSightOverM; })).toThrow(/roomSightOverM/);
+    expect(broken((water) => { delete water.roomSightOverMNote; })).toThrow(/roomSightOverMNote/);
+    expect(broken(() => {})).not.toThrow();
+    // Read by the pool's code alone: of every file of the build under src/ that is no test, the reader and the pool
+    // name the key and no other does: not the air (the eye under the water), not the swamp's water.
+    const named: string[] = [];
+    const walk = (folder: string) => {
+      for (const e of readdirSync(resolve(root, folder), { withFileTypes: true })) {
+        const path = `${folder}/${e.name}`;
+        if (e.isDirectory()) walk(path);
+        else if (/\.(ts|tsx|mjs|js|json)$/.test(e.name) && !/\.test\./.test(e.name) && readFileSync(resolve(root, path), 'utf8').includes('roomSightOverM')) named.push(path);
+      }
+    };
+    walk('src');
+    expect(named.sort()).toEqual(['src/world/look.ts', 'src/world/pool.ts']);
+    const pool = readFileSync(resolve(root, 'src/world/pool.ts'), 'utf8');
+    expect(pool.includes('water.roomSightM)')).toBe(false);
+    expect(pool.includes('w.roomSightM,')).toBe(false);
   });
 
   it('is laid by two sheets with the look file\'s numbers: the first multiplies what stands under it and writes no depth, the second adds the mirror and writes it; both before every other thing that lets light through', () => {
@@ -216,7 +268,7 @@ describe('what the water lets through', () => {
     expect((u.uHue.value as THREE.Vector3).toArray()).toEqual(poolHue(w.deepColour));
     expect((u.uDeep.value as THREE.Vector3).toArray()).toEqual([...w.roomSiltColour]);
     expect((u.uSee.value as THREE.Vector4).x).toBeCloseTo(1 / w.roomSeeIntoM, 9);
-    expect((u.uSee.value as THREE.Vector4).y).toBeCloseTo(1 / w.roomSightM, 9);
+    expect((u.uSee.value as THREE.Vector4).y).toBeCloseTo(1 / w.roomSightOverM, 9);
     expect((u.uSee.value as THREE.Vector4).w).toBeCloseTo(1 - w.underWindowCos ** 2, 9);
     expect((u.uRipple.value as THREE.Vector4).x).toBe(w.rippleSlope);
     // The two sheets read the same numbers: one set of uniforms but for which of the two each is.

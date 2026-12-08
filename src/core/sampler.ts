@@ -73,16 +73,24 @@ export function samplesOf(count: number): Sample[] {
  * place in the pixel and its own noise are that sample's; the lens and the shutter are not opened (a frame of
  * one sample has neither), and it is the whole of its frame, so its weight is one. Over `over` frames at rest
  * the page so takes the same places in the pixel and the same noise as one frame of that many samples.
- * It names itself the one sample of its frame, and not the sample whose place it takes: what a scene cuts by a
- * sample's index and count (a card's alpha, cut at another step by each sample of a frame of more) stands at
- * another depth at each step, and the gathering takes a place whose depth has changed from the new frame alone;
- * so each frame would show its own step by itself, and the cards would swell and thin, going round in `over`
- * frames. As the one sample of its frame it is cut where a frame of one sample is cut, the same in every frame.
+ * As the eyes move it names itself the one sample of its frame, and not the sample whose place it takes: what a
+ * scene cuts by a sample's index and count (a card's alpha, cut at another step by each sample of a frame of
+ * more) stands at another depth at each step, and the gathering takes a place whose depth has changed from the
+ * new frame alone; so each frame would show its own step by itself, and the cards would swell and thin, going
+ * round in `over` frames. As the one sample of its frame it is cut where a frame of one sample is cut, the same
+ * in every frame.
+ * At rest (`rest`), where the page keeps a whole round of frames and shows their plain mean, it names itself one
+ * of `over` samples, so that the round is cut at every step once, as one frame of that many samples is: a card
+ * then covers its share of a pixel, a thin leaf stays a thin leaf, and the page at rest shows what the frame of
+ * more samples shows. The step it takes is the slice of its own noise and not its place in the round: the slices
+ * come in a mixed order, so frames in a row are cut high and low by turns, and what is gathered before the round
+ * is whole does not swell and thin with it.
  */
-export function gatherSample(turn: number, over: number): Sample {
+export function gatherSample(turn: number, over: number, rest = false): Sample {
   if (!Number.isInteger(turn) || turn < 0) throw new Error(`A turn of the gathering is a whole number, 0 or more; got ${String(turn)}.`);
   const of = samplesOf(over)[turn % over];
-  return { index: 0, count: 1, pixel: [of.pixel[0], of.pixel[1]], lens: [0, 0], shutter: 0, dither: of.dither, weight: 1 };
+  const step = rest ? Math.min(of.count - 1, Math.floor(of.dither * of.count)) : 0;
+  return { index: step, count: rest ? of.count : 1, pixel: [of.pixel[0], of.pixel[1]], lens: [0, 0], shutter: 0, dither: of.dither, weight: 1 };
 }
 
 /**
