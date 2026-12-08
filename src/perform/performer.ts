@@ -111,7 +111,7 @@ export class Performer {
    * `cameras`). He makes such a look walking, as he passes that place with one thing in both hands, carried low
    * (`looksOnTheWay`).
    */
-  owedViews: { from: Vec3; at: Vec3 }[] = [];
+  owedViews: { from: Vec3; at: Vec3; climbs?: true }[] = [];
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
   private way: [number, number][] = [];

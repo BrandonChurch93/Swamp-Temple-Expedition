@@ -559,6 +559,70 @@ function comesUpFaults(rows: { tick: number; at: string; mid: boolean }[]): stri
 }
 const comesUp = comesUpWatch(world);
 /**
+ * The watch of a picture he climbs to (world/layout.json, read here on its own): a picture of an area that was taken
+ * inside the area before it, seen from above, from a place more than a step (walk.stepLengthM) over where his eyes
+ * stand at the stop of that area nearest to it. The picture of the causeway steps is one: taken over the crossing's
+ * water, 1.5 m over his eyes in the shallows. His eyes come to that camera's height only on his way up past it. A
+ * row for each tick at which his feet move the way the picture looks, his eyes stand before the camera along its
+ * line of sight, no further than what it looks at, and no further under or over the camera's height than a step:
+ * whether the point of that line as far before him as `look_at` lay before the camera stands in the middle quarter
+ * of the frame drawn from his head.
+ */
+function climbLookWatch(of: typeof world) {
+  type Shot = { p: number[]; look_at: number[] };
+  type Area = { unit?: string; bounds?: { min: number[]; max: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number }[] };
+  const walk = of.sources.config.walk;
+  const areas = of.table.areas.map((area) => (of.sources.layout.areas as unknown as Area[]).find((a) => a.unit === area.unit));
+  const shots: Shot[] = [];
+  for (let k = 1; k < areas.length; k += 1) {
+    const [before, here] = [areas[k - 1], areas[k]];
+    const shot = (here?.cameras ?? []).find((c): c is Shot => Array.isArray(c.p) && Array.isArray(c.look_at));
+    const stops = (before?.path ?? []).filter((point) => (point.stop_s ?? 0) > 0);
+    if (shot === undefined || before?.bounds === undefined || stops.length === 0) continue;
+    const [min, max] = [before.bounds.min, before.bounds.max];
+    if (shot.p[0] < min[0] || shot.p[0] > max[0] || shot.p[2] < min[2] || shot.p[2] > max[2]) continue;
+    const far = (point: { p: number[] }): number => Math.hypot(point.p[0] - shot.p[0], point.p[2] - shot.p[2]);
+    const nearest = stops.reduce((x, y) => (far(y) < far(x) ? y : x));
+    if (shot.p[1] - (nearest.p[1] + walk.eyeHeightM) > walk.stepLengthM) shots.push(shot);
+  }
+  const rows: { tick: number; shot: number; mid: boolean }[] = [];
+  return {
+    shots,
+    rows,
+    see(was: WorldState, _inputs: unknown, state: WorldState): void {
+      const w = state.walker;
+      const moved = [w.feet[0] - was.walker.feet[0], w.feet[2] - was.walker.feet[2]];
+      shots.forEach((shot, k) => {
+        const far = Math.hypot(shot.look_at[0] - shot.p[0], shot.look_at[1] - shot.p[1], shot.look_at[2] - shot.p[2]);
+        const u = [(shot.look_at[0] - shot.p[0]) / far, (shot.look_at[1] - shot.p[1]) / far, (shot.look_at[2] - shot.p[2]) / far];
+        const t = (w.head.p[0] - shot.p[0]) * u[0] + (w.head.p[1] - shot.p[1]) * u[1] + (w.head.p[2] - shot.p[2]) * u[2];
+        if (!(moved[0] * u[0] + moved[1] * u[2] > 0) || !(t > 0) || t > far || Math.abs(w.head.p[1] - shot.p[1]) > walk.stepLengthM) return;
+        const at: Vec3 = [shot.p[0] + u[0] * (t + far), shot.p[1] + u[1] * (t + far), shot.p[2] + u[2] * (t + far)];
+        rows.push({ tick: state.tick, shot: k, mid: inFrame(framed(of, w.head, at), 3 / 4) });
+      });
+    },
+  };
+}
+/**
+ * What that watch holds against him, one line for each such picture: on his way up past the height it was taken at,
+ * for a least look or longer (performer.build.lookSeconds, the first), the picture's line of sight stands in the
+ * middle quarter of his view at more than half of those ticks. A walker whose eyes stay on the steps before his feet
+ * comes past the one place his eyes are as high as the picture's camera and never looks where it looks.
+ */
+function climbLookFaults(watch: { shots: unknown[]; rows: { tick: number; shot: number; mid: boolean }[] }): string[] {
+  const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
+  const out: string[] = [];
+  if (watch.shots.length === 0) out.push('world/layout.json has no picture taken from more than a step over his eyes at the stop beside it');
+  watch.shots.forEach((_shot, k) => {
+    const its = watch.rows.filter((row) => row.shot === k);
+    const mid = its.filter((row) => row.mid);
+    if (its.length < least) out.push(`picture ${k} of those he climbs to: his eyes pass the height it was taken at, before its camera and going its way, at ${its.length} ticks: under the ${least} ticks of a least look`);
+    else if (!(mid.length > its.length / 2)) out.push(`picture ${k} of those he climbs to: his eyes pass the height it was taken at at ${its.length} ticks from tick ${its[0].tick}, and the picture's line of sight stands in the middle quarter of his view at ${mid.length} of them: not at more than half`);
+  });
+  return out;
+}
+const climbLook = climbLookWatch(world);
+/**
  * His looks on the boat (the lead's notes n2620 of Dec 4, 2026, point 3, and n2750, ruling b: "The rest only. S01's
  * look is owed at the boat's rest; the take's start keeps its look ahead along the boat's way"). The way the picture
  * of the first area looks is read here from world/layout.json on its own (from the `p` of the area's camera to its
@@ -1669,7 +1733,7 @@ beforeAll(() => {
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
     back.see(was, inputs, state);
     { const him = lantern.performer as { gaze: Vec3 | (() => Vec3) | null; raised: Record<'main' | 'other', number> } | null; const gaze = him?.gaze ?? null; stays.see(was, inputs, state, typeof gaze === 'function' ? gaze() : gaze, him === null ? 0 : Math.max(him.raised.main, him.raised.other)); }
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state); comesUp.see(was, inputs, state); boatLook.see(was, inputs, state); lantern.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state); comesUp.see(was, inputs, state); climbLook.see(was, inputs, state); boatLook.see(was, inputs, state); lantern.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
       const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
@@ -2638,6 +2702,29 @@ describe('the first whole take', () => {
     console.info(`the whole take: a thing he carries lies over the middle of its body at ${floats.filter((row) => row.over.length > 0).length} of those ${floats.length} ticks before it begins to go under, and at ${off.filter((row) => row.over.length > 0).length} of the ${off.length} it makes off; as it goes under (${sinking.length} ticks) that middle stands in the middle third of his view at ${sinking.filter((row) => row.mid).length}, the last of them tick ${sinking.filter((row) => row.mid).pop()?.tick}.`);
     expect(glanceFaults(glance)).toEqual([]);
   });
+
+  it('looks where the picture of the causeway steps looks as he climbs past the height it was taken at, the disc in both hands (world/layout.json: that picture was taken 1.5 m over his eyes in the shallows; the deputy\'s note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it"): the picture\'s line of sight stands in the middle quarter of his view at more than half of the ticks of that climb', () => {
+    console.info(`the whole take: ${climbLook.shots.length} picture(s) taken from more than a step over his eyes at the stop beside it; ${climbLook.shots.map((_shot, k) => { const its = climbLook.rows.filter((row) => row.shot === k); const mid = its.filter((row) => row.mid); return `picture ${k}: his eyes pass its height, before its camera and going its way, at ${its.length} ticks${its.length > 0 ? ` (${its[0].tick} to ${its[its.length - 1].tick})` : ''}, its line of sight in the middle quarter of his view at ${mid.length}${mid.length > 0 ? ` (${mid[0].tick} to ${mid[mid.length - 1].tick})` : ''}`; }).join('; ')}`);
+    expect(climbLookFaults(climbLook)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer who owes no picture a look on his way keeps his eyes on the steps before his feet as he climbs, and is named: the picture\'s line of sight stands in the middle quarter of his view at too few ticks', () => {
+    class Enough extends Error {}
+    const watch = climbLookWatch(world);
+    // Until a longest look after the last tick of the kept take at which his eyes pass such a height.
+    const last = (climbLook.rows[climbLook.rows.length - 1]?.tick ?? 0) + Math.round(n.lookSeconds[1] / world.tickSeconds);
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (state.tick > last) throw new Enough();
+      }, (performer) => { Object.defineProperty(performer, 'owedViews', { get: () => [], set: () => undefined }); });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = climbLookFaults(watch);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('picture 0 of those he climbs to') && line.includes('not at more than half'))).toBe(true);
+  }, NO_CLOCK);
 
   it('turns to the alligator that comes up on the water behind his back as he stands to put his tools away at the crossing (config/showcase.json, the big alligator: "its eyes shine once more in the crossing, off to one side"): where one glides nearer while he stands, for twice a least look or longer, its nose stands in the middle third of his view for a least look at the least', () => {
     const places = [...new Set(comesUp.rows.map((row) => row.at))];

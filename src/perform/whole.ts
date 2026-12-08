@@ -1103,6 +1103,20 @@ function clearTo(p: Performer, to: Vec3): boolean {
   return true;
 }
 
+/**
+ * True where his eyes stand under the place a picture was taken from by more than a step is long (walk.stepLengthM);
+ * with `side` −1, where they stand over it by more than that.
+ * The picture of the causeway steps was taken over the crossing's water, 1.5 m over his eyes as he stands in the
+ * shallows beside it (`aheadSightOf`): his standing look from there goes up at the flight's face, and the paved way
+ * the picture shows lies over his head. His eyes come up to that camera's height only as he climbs the flight, a
+ * thing in both hands; there he makes the picture's look walking, along its own line (`looksOnTheWay`, the look of
+ * the kind `picture`). Quality first (the lead's note n3045, point 1, and the deputy's n3048, point 2: "Take the
+ * worst fault you can see in your part beside its picture, mend it").
+ */
+function underOf(p: Performer, from: readonly number[], side: 1 | -1 = 1): boolean {
+  return side * (from[1] - p.state.walker.head.p[1]) > p.world.sources.config.walk.stepLengthM;
+}
+
 /** True where the look of `lookAhead` is still his to make at a stop: the layout gives it one, he has not made it, and no thing lies in both of his hands. */
 function aheadDue(p: Performer, r: Route, i: number): boolean {
   if (r.aheads[i] === null || r.aheadSeen[i]) return false;
@@ -1129,8 +1143,9 @@ function lookAhead(p: Performer, r: Route, i: number): void {
   if (!open) { if (due && (r.firsts[i] === null || r.framed[i]) && r.low !== null && r.low.until === null) r.low.until = p.state.tick; return; }
   const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
   if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
-  // Made standing, it is owed no longer on the walk past the place the picture was taken from (`looksOnTheWay`, the look of the kind `picture`).
-  p.owedViews = p.owedViews.filter((view) => view.at !== to);
+  // Made standing, it is owed no longer on the walk past the place the picture was taken from (`looksOnTheWay`, the look of the kind `picture`):
+  // but for one he makes from far under its camera (`underOf`), which he still owes on his way up past it.
+  p.owedViews = p.owedViews.flatMap((view) => (view.at !== to ? [view] : underOf(p, view.from) ? [{ ...view, climbs: true as const }] : []));
   p.gaze = to;
   p.wait(lowLeft(p, r) + p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
   p.gaze = null;
@@ -1763,6 +1778,10 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
   const kept = (p.wayLooks ??= { turn: Math.floor(3 * s.next()), side: s.next() < 0.5 ? 1 : -1, seen: new Set<Shape>(), heads: new Set<string>(), held: new Set<string>(), log: [] });
   let was: Vec3 = [...p.feet];
   let heading: [number, number] | null = null;
+  // How fast his feet go over the ground at this tick, in metres a second.
+  let pace = 0;
+  // Of a picture's look he climbs to (`underOf`): the place its camera stood at, while the look lasts.
+  let climb: Vec3 | null = null;
   let mine: Vec3 | (() => Vec3) | null = null;
   // Of a look aside (at a trunk, at the water): the point, the trunk itself, the tick it began at, and whether it is one he turned to from a look cut short.
   let aside: { at: Vec3; own: Shape | null; from: number; second: boolean } | null = null;
@@ -1860,6 +1879,7 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     if (mine !== null && p.gaze === mine) p.gaze = null;
     mine = null;
     aside = null;
+    climb = null;
     p.paceNow = 1;
     p.carryHigh = false;
   };
@@ -1955,11 +1975,13 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     const seconds = n.lookSeconds[1];
     const reach = walk.walkSpeedMps * seconds;
     for (let k = 0; k < p.owedViews.length; k += 1) {
-      const { from, at: on } = p.owedViews[k];
+      const { from, at: on, climbs } = p.owedViews[k];
       const d: [number, number] = [from[0] - p.feet[0], from[2] - p.feet[2]];
       const along = d[0] * h[0] + d[1] * h[1];
       if (Math.hypot(d[0], d[1]) > reach) { if (along < 0) { p.owedViews.splice(k, 1); k -= 1; } continue; }
       if (along > walk.walkSpeedMps * (n.aimEaseSeconds + n.headSettleSeconds)) continue;
+      // Where he climbs to the height the picture was taken at, it waits until his eyes are no further under the camera's than a step is long (`underOf`).
+      if (underOf(p, from)) continue;
       const far = apart(from, on);
       if (!(far > 0)) continue;
       const u: Vec3 = [(on[0] - from[0]) / far, (on[1] - from[1]) / far, (on[2] - from[2]) / far];
@@ -1968,13 +1990,19 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
         const t = Math.max(0, (eyes[0] - from[0]) * u[0] + (eyes[1] - from[1]) * u[1] + (eyes[2] - from[2]) * u[2]) + far;
         return [from[0] + u[0] * t, from[1] + u[1] * t, from[2] + u[2] * t];
       };
-      if (farTo(to) - standM < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0]) || !clearTo(p, at())) continue;
+      // The one he climbs to (`underOf`): the legs of a flight are short and he climbs them slower than he walks, so
+      // what is left of the leg is read at his own pace, and it must hold his head's way to the look and a least
+      // look; it lasts while his eyes pass the camera's height, from a step under it to a step over it, or to the leg's end.
+      const left = climbs === true && pace > 0 ? (farTo(to) - standM) / pace : 0;
+      if (climbs === true ? left < n.aimEaseSeconds + n.headSettleSeconds + n.lookSeconds[0] : farTo(to) - standM < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0])) continue;
+      if (!clearTo(p, at())) continue;
       p.owedViews.splice(k, 1);
       mine = at;
       p.gaze = at;
       aside = null;
       p.paceNow = between(n.wayLookAsidePaceTimes);
-      until = tick + ticksOf(seconds);
+      until = climbs === true ? Infinity : tick + ticksOf(seconds);
+      climb = climbs === true ? from : null;
       kept.log.push({ tick, until: -1, kind: 'picture' });
       return true;
     }
@@ -1984,6 +2012,7 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     const feet = p.feet;
     const moved = Math.hypot(feet[0] - was[0], feet[2] - was[2]);
     if (moved > p.n.arriveWithinM * p.dt) heading = [(feet[0] - was[0]) / moved, (feet[2] - was[2]) / moved];
+    pace = moved / p.dt;
     was = [...feet];
     const tick = p.state.tick;
     if (mine !== null) {
@@ -1992,7 +2021,7 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
       // as the shortest look does (the low end of wayLookFootingSeconds), he turns to the next thing in turn, once;
       // later than that the look ends early.
       const faced = aside !== null && filled(aside.at, aside.own) === Infinity;
-      if (tick < until && p.gaze === mine && !faced) return;
+      if (tick < until && p.gaze === mine && !faced && !(climb !== null && underOf(p, climb, -1))) return;
       const turns = faced && aside !== null && !aside.second && heading !== null && p.walking && (tick - aside.from) * p.dt < n.wayLookFootingSeconds[0];
       const left = (until - tick) * p.dt;
       end();
