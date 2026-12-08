@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:33 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:45 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:45 PM MT, Dec 8: the fifth knee trial seen at the film tier: the striped cuff is gone there too; not laid yet
+
+- The fifth knee trial's still at the film tier ran alone 2:24:46 to 2:44:14 PM MT (build 0, still 0; after it my working tree differed in 0 files; the build folder cleared, which a build makes again). SEEN with nothing running, unmarked: the fight at the rear's hold (tick 520 of the hall's run), from the walker's eyes and from the scratch camera set back, each beside picture 08, and one raised elbow and one standing knee cut close from the same frame, the thirty-sixth take's film still beside the fifth trial's.
+- What it shows: at the film tier the thirty-sixth take has a fan of pale quills at the elbow and at the knee (the striped cuff); in the fifth trial the fan is gone at the knee (a dark tuft of short fine hairs) and at the elbow a dark tufted band with a few short paler hairs is left. A gain at the film tier as at the preview tier.
+- Still wrong, its three largest gaps beside picture 08: (1) no hair's edge is lit: one mid-brown shape before a pale hall (the look's, asked of it by the deputy); (2) the legs: each joint a near-black band, the pelt in coarse streaks, one thickness from thigh to foot, the forelegs a straight V with one kink where the picture's arch; (3) the body one wide furred mass under the lobes, the hind body round and low.
+- Next: the fifth trial is laid as the thirty-seventh take (the body's files alone, a drawing alone), after a lay check that the performer's whole take does not move; then the four. Nothing of it is committed yet.
+- Main moved again and is merged with this entry (`06225445`: the kit's record and clock alone). Read before the merge; nothing ran beside it. Main moved five times since my last report's second sending (`3a627478`, `f3526c10`, `c341a59c`, `21c509fe`, `06225445`).
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 2:33 PM MT, Dec 8: SLIP 313 said; the fifth knee trial's film still runs on; the report of 2:55 PM in the making
 
 - SLIP 313, mine: after a cut of my memory at about 2:28 PM MT, Dec 8 (the fifth trial's film still running), my first steps were one command that mended three texts of the report that is due and wrote the script that fills it (not run), and one poll of the still's wait loop (answer: still running), before the reread of my saved brief, though my own first line said the reread comes before every other step. Nothing else went before it: no picture, no mail, no commit, no push, nothing removed, no file of the repo touched. The reread was then done whole beside the running still, as reads of text alone (logged 2:33:37 PM MT). Slips since my last report's second sending: six (308 to 313).
