@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:50 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:00 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:00 AM MT, Dec 8: the head and the legs' long hairs, third and fourth trial (scratch, nothing laid)
+
+- Trial t66c (over t66b: the legs' long hairs finer, laid nearer the limb and their tips nearly the coat's tone, `legs.hair.guardTipTone` 0.75 for 1.2, `guardWide01` 0.35 for 0.45, `guardLeanDeg` 80 for 76; the jaws' hair darker at its tip, `jaws.hair.tipTone` 0.9 for 1.8) was baked and drawn in scratch at the fight's rear (tick 520, preview tier), ended 10:58 AM MT; the tree was put back with no file differing.
+- SEEN by my own eye, one scratch cut of three heads side by side (picture 08, t66b, t66c), the pairs beside picture 08 and one enlarged cut of my own frame, all unmarked: the lobes are a little darker and calmer. The pale thorns on the raised thighs stand as before, so they are not the tone of a tip: a hair that stands off the limb turns a whole side to the carried light and reads pale, while the coat that lies along the limb stays dark. The eyes on the lobes' caps read as pale knuckles, too large beside the picture's small dark knot.
+- Trial t66d (over t66c: no long hairs on the legs at all, `legs.hair.guardShare01` 0 for 0.15; the eyes smaller, the sizes in `eyes.jawRows` 1.0, 0.75, 0.6, 0.6 for 1.6, 1.2, 0.9, 0.9; a smaller point of shine, `eyes.glint.deg` 18 for 32) is baked (MEASURED by its print: the film tier's file 9,640,936 bytes with 35,135 hairs, the thinner 3,971,160 with 14,605) and is being drawn in scratch as this entry is written. Nothing is laid on this branch yet.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 10:50 AM MT, Dec 8: slip 300 said; the head's second trial seen beside picture 08 (scratch, nothing laid)
 
 - SLIP 300, said plainly: after a cut of my memory, with the scratch trial t66b being drawn, I went on before the reread of my saved brief: I wrote one line into my own state file, opened the trial's wait in the same command and asked it once whether it had ended. Nothing else: no picture, no mail, no git, no code read, no edit of any tree, nothing that moves the take. The reread was then done whole, beside the running trial, as reads of text alone.
