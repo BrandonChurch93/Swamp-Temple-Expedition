@@ -517,13 +517,7 @@
      0.034,
      0.12
     ],
-    [
-     62,
-     88,
-     0.03,
-     0.02,
-     0.2
-    ],
+    null,
     null,
     [
      -32,
@@ -546,13 +540,7 @@
      0.016,
      0.18
     ],
-    [
-     112,
-     92,
-     0.028,
-     0.02,
-     0.2
-    ],
+    null,
     [
      126,
      150,
@@ -582,13 +570,7 @@
      0.3
     ],
     null,
-    [
-     80,
-     50,
-     0.012,
-     0.011,
-     0.4
-    ],
+    null,
     [
      -126,
      -118,
@@ -597,13 +579,7 @@
      0.3
     ],
     null,
-    [
-     146,
-     118,
-     0.013,
-     0.011,
-     0.35
-    ],
+    null,
     [
      -46,
      -44,
@@ -613,13 +589,7 @@
     ],
     null,
     null,
-    [
-     142,
-     136,
-     0.016,
-     0.012,
-     0.25
-    ],
+    null,
     [
      -100,
      -108,
@@ -641,20 +611,8 @@
      0.011,
      0.28
     ],
-    [
-     164,
-     108,
-     0.018,
-     0.013,
-     0.25
-    ],
-    [
-     30,
-     74,
-     0.016,
-     0.012,
-     0.2
-    ],
+    null,
+    null,
     [
      100,
      150,
@@ -663,7 +621,7 @@
      0.2
     ]
    ],
-   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v72 every radius is 0.62 of what it was, none under the thinnest there was (0.011 m): from the candidate camera in the page the roots read as thick fingers beside the sheet and `S04`, where they are slender cords; MEASURED on the sheet by code (pale ridges that run on over rows, the stone's 1064 rows taken as the layout's height): middle 0.012 to 0.015 m across, nine in ten under 0.03 m, the widest 0.068 m, and the window sheet.rootWindow on the thick root is 0.08 m wide (before: [[52, 56, 0.065, 0.045, 0.12], [108, 114, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v77 (the lead on v75, 9:48 PM MT, Dec 3: thin roots fork as an even net across eyes and mouth; fewer roots, thick main roots that frame an open face, eyes, nose and mouth left free) the thick root that slanted over the brow to the side of the nose runs down the far temple and frames the face there, and the thin one beside it is gone (before: [[52, 56, 0.04, 0.028, 0.12], [108, 114, 0.031, 0.022, 0.16], [42, 66, 0.026, 0.019, 0.18], [12, -24, 0.037, 0.025, 0.14], [-22, -44, 0.019, 0.012, 0.2], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [92, 104, 0.019, 0.014, 0.18], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v82 for the lead's note n2150, point 4(c), the near side's bundle (few roots of unlike thickness, as T-G has): the first root thicker (before: [52, 56, 0.04, 0.028, 0.12]), the third thinner (before: [42, 66, 0.026, 0.019, 0.18]), the second and the seventh taken out (before: [108, 114, 0.031, 0.022, 0.16] and [92, 104, 0.019, 0.014, 0.18]). A place that reads null is a root taken out: its place stays empty so that every other root keeps its place and with it its chance stream. Since v87 for the lead's note n2290, point 3 (the near side's bundle, few roots of unlike thickness): the two empty places of the list are filled, a root of middle thickness between the thick one down the temple and the ear, and a thinner one behind the ear, so that the side the walker passes carries a thick, a middle and thin roots beside each other as T-G's does; each root has a chance stream of its own, so the others lie as before (before: both null). Since v93 the third root runs down the temple between the first and the second: it left the trunk at 42 degrees and reached the foot at 66, so it crossed the first, thick root at half the head's height, at the eye's outer corner, and the two lay there as a knot (the lead's note n2450, point 4, Dec 4, 2026) (before: [[52, 56, 0.058, 0.04, 0.12], [68, 76, 0.03, 0.02, 0.16], [42, 66, 0.018, 0.013, 0.18], [-32, -48, 0.037, 0.025, 0.14], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v95 for the lead's note n2480, point 3 (thinner and more roots; from the ruled close place the roots read few, thick and smooth beside T-G's many thin ones), STATED by eye from T-G and S04 held beside the page's frame, unmarked. Thinner: eight roots' radii are about 0.75 of what they were and the thickest is 0.04 m at the trunk, 0.08 m across, the width of the window sheet.rootWindow on the sheet's thick root; the thin ones stay. More: eleven thin roots are added at the list's end (radii 0.012 to 0.016 m, inside the widths measured on the sheet), each with a chance stream of its own, so every root before them lies as it lay. MEASURED before the bake, from the roots' lines laid by the bake's own code (no picture): 38 lines on the head (v94: 27), 98 on the ground alone (v94: 77); as many of their points in the open face and the open ear as in v94 (95 and 10); the nearest new root passes the near eye 0.71 m from the middle line, outside its outer corner. A twelfth, from the brow toward the temple, ran over the near eye's outer part and is left out; one aimed from 168 to -176 degrees ran the long way round over the ear and the face and is given as -172 to -178 (before: [[52, 56, 0.058, 0.04, 0.12], [68, 76, 0.03, 0.02, 0.16], [62, 68, 0.018, 0.013, 0.18], [-32, -48, 0.037, 0.025, 0.14], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v98 (take 23, the sample head beside `S04` from that picture's camera) the first root leaves the trunk at 20 degrees in the place of 52: it slants over the brow band, stone above the eyes, to the temple and comes down beside the face, as the picture's main root slants over its head's band; and the third and the eighteenth root are taken out (a `null` keeps every other root's place and stream): seven lines hung side by side between the face and the ear as a curtain, where the picture has two or three (STATED by eye) and shows the stone (before: [[52, 56, 0.04, 0.028, 0.12], [68, 76, 0.024, 0.017, 0.16], [62, 68, 0.018, 0.013, 0.18], [-32, -48, 0.028, 0.02, 0.14], [-72, -84, 0.032, 0.023, 0.15], [-112, -128, 0.022, 0.016, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.034, 0.024, 0.14], [176, 158, 0.025, 0.018, 0.16], [-152, -168, 0.028, 0.02, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25], [30, 64, 0.014, 0.011, 0.25], [-126, -118, 0.013, 0.011, 0.3], [102, 110, 0.015, 0.012, 0.22, 0.3], [134, 150, 0.012, 0.011, 0.3], [-46, -44, 0.015, 0.012, 0.25], [74, 66, 0.013, 0.011, 0.28], [116, 122, 0.014, 0.011, 0.28], [142, 136, 0.016, 0.012, 0.25], [-100, -108, 0.014, 0.011, 0.3], [-146, -150, 0.013, 0.011, 0.3], [-172, -178, 0.014, 0.011, 0.28]]). This reads against the lead's word on run v95 (thinner and more roots) and with the lead's word on run v75 (fewer roots); both stand in `REPORT.md`. Since v105 (take 37) the sample head's roots on the side the camera of `S04` sees are fewer, of more uneven thickness, and cross each other: the deputy's note n3050 of Dec 7, 2026 (STATED by it: \"even, parallel, pale smooth strands, like combed hair; `S04`'s are few, dark brown, of uneven thickness, crossing and clinging\"), and a scratch frame beside `S04` (trial H). Three thin roots are taken out (their places stand empty, so every other root keeps its chance stream), two thick roots are thicker, and four roots reach the foot far from where they leave the trunk, so that they slant across their neighbours. No root is laid over an eye, the nose or the mouth: the open places of `rootsOpen` hold them off as before. Before, by place in the list counted from 0: 0: [20, 56, 0.04, 0.028, 0.12]; 1: [68, 76, 0.024, 0.017, 0.16]; 4: [-72, -84, 0.032, 0.023, 0.15]; 6: [108, 114, 0.022, 0.015, 0.2]; 7: [124, 132, 0.034, 0.024, 0.14]; 11: [150, 142, 0.011, 0.011, 0.25]; 12: [30, 64, 0.014, 0.011, 0.25]; 14: [102, 110, 0.015, 0.012, 0.22, 0.3]; 15: [134, 150, 0.012, 0.011, 0.3]; 18: [116, 122, 0.014, 0.011, 0.28]. Every other head keeps the entries it was baked with (`variantRootLists`). Since v106 (take 38; scratch trial M of Dec 7, 2026, one frame from the camera of `S04` held beside it, unmarked) three thin roots more stand at the end of the list, each reaching the foot far from where it leaves the trunk, so that it slants across its neighbours on the side and behind the ear (the deputy's note n3050: `S04`'s roots are \"crossing and clinging\"): [164, 108, 0.018, 0.013, 0.25], [30, 74, 0.016, 0.012, 0.2], [100, 150, 0.02, 0.014, 0.2]. None is laid over an eye, the nose or the mouth. Every other head keeps the count it was baked with (`variantRootCount`). In the same run (v106, baked twice; Dec 7, 2026) the first root leaves the trunk at 26 degrees and reaches the foot at 58 (before: 20 and 56): on the trunk's wider foot the first bake of v106 laid it across the height of the eyes 0.767 m from the middle, within the left eye's outer lid by its own thickness (the record's `over`, at all three tiers; my own test of the free face found it), where v105 had it outside; the lead's word leaves eyes, nose and mouth free of every root of this list. Moved, it lies outside again (the records' `over`)."
+   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v72 every radius is 0.62 of what it was, none under the thinnest there was (0.011 m): from the candidate camera in the page the roots read as thick fingers beside the sheet and `S04`, where they are slender cords; MEASURED on the sheet by code (pale ridges that run on over rows, the stone's 1064 rows taken as the layout's height): middle 0.012 to 0.015 m across, nine in ten under 0.03 m, the widest 0.068 m, and the window sheet.rootWindow on the thick root is 0.08 m wide (before: [[52, 56, 0.065, 0.045, 0.12], [108, 114, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v77 (the lead on v75, 9:48 PM MT, Dec 3: thin roots fork as an even net across eyes and mouth; fewer roots, thick main roots that frame an open face, eyes, nose and mouth left free) the thick root that slanted over the brow to the side of the nose runs down the far temple and frames the face there, and the thin one beside it is gone (before: [[52, 56, 0.04, 0.028, 0.12], [108, 114, 0.031, 0.022, 0.16], [42, 66, 0.026, 0.019, 0.18], [12, -24, 0.037, 0.025, 0.14], [-22, -44, 0.019, 0.012, 0.2], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [92, 104, 0.019, 0.014, 0.18], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v82 for the lead's note n2150, point 4(c), the near side's bundle (few roots of unlike thickness, as T-G has): the first root thicker (before: [52, 56, 0.04, 0.028, 0.12]), the third thinner (before: [42, 66, 0.026, 0.019, 0.18]), the second and the seventh taken out (before: [108, 114, 0.031, 0.022, 0.16] and [92, 104, 0.019, 0.014, 0.18]). A place that reads null is a root taken out: its place stays empty so that every other root keeps its place and with it its chance stream. Since v87 for the lead's note n2290, point 3 (the near side's bundle, few roots of unlike thickness): the two empty places of the list are filled, a root of middle thickness between the thick one down the temple and the ear, and a thinner one behind the ear, so that the side the walker passes carries a thick, a middle and thin roots beside each other as T-G's does; each root has a chance stream of its own, so the others lie as before (before: both null). Since v93 the third root runs down the temple between the first and the second: it left the trunk at 42 degrees and reached the foot at 66, so it crossed the first, thick root at half the head's height, at the eye's outer corner, and the two lay there as a knot (the lead's note n2450, point 4, Dec 4, 2026) (before: [[52, 56, 0.058, 0.04, 0.12], [68, 76, 0.03, 0.02, 0.16], [42, 66, 0.018, 0.013, 0.18], [-32, -48, 0.037, 0.025, 0.14], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v95 for the lead's note n2480, point 3 (thinner and more roots; from the ruled close place the roots read few, thick and smooth beside T-G's many thin ones), STATED by eye from T-G and S04 held beside the page's frame, unmarked. Thinner: eight roots' radii are about 0.75 of what they were and the thickest is 0.04 m at the trunk, 0.08 m across, the width of the window sheet.rootWindow on the sheet's thick root; the thin ones stay. More: eleven thin roots are added at the list's end (radii 0.012 to 0.016 m, inside the widths measured on the sheet), each with a chance stream of its own, so every root before them lies as it lay. MEASURED before the bake, from the roots' lines laid by the bake's own code (no picture): 38 lines on the head (v94: 27), 98 on the ground alone (v94: 77); as many of their points in the open face and the open ear as in v94 (95 and 10); the nearest new root passes the near eye 0.71 m from the middle line, outside its outer corner. A twelfth, from the brow toward the temple, ran over the near eye's outer part and is left out; one aimed from 168 to -176 degrees ran the long way round over the ear and the face and is given as -172 to -178 (before: [[52, 56, 0.058, 0.04, 0.12], [68, 76, 0.03, 0.02, 0.16], [62, 68, 0.018, 0.013, 0.18], [-32, -48, 0.037, 0.025, 0.14], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v98 (take 23, the sample head beside `S04` from that picture's camera) the first root leaves the trunk at 20 degrees in the place of 52: it slants over the brow band, stone above the eyes, to the temple and comes down beside the face, as the picture's main root slants over its head's band; and the third and the eighteenth root are taken out (a `null` keeps every other root's place and stream): seven lines hung side by side between the face and the ear as a curtain, where the picture has two or three (STATED by eye) and shows the stone (before: [[52, 56, 0.04, 0.028, 0.12], [68, 76, 0.024, 0.017, 0.16], [62, 68, 0.018, 0.013, 0.18], [-32, -48, 0.028, 0.02, 0.14], [-72, -84, 0.032, 0.023, 0.15], [-112, -128, 0.022, 0.016, 0.18], [108, 114, 0.022, 0.015, 0.2], [124, 132, 0.034, 0.024, 0.14], [176, 158, 0.025, 0.018, 0.16], [-152, -168, 0.028, 0.02, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25], [30, 64, 0.014, 0.011, 0.25], [-126, -118, 0.013, 0.011, 0.3], [102, 110, 0.015, 0.012, 0.22, 0.3], [134, 150, 0.012, 0.011, 0.3], [-46, -44, 0.015, 0.012, 0.25], [74, 66, 0.013, 0.011, 0.28], [116, 122, 0.014, 0.011, 0.28], [142, 136, 0.016, 0.012, 0.25], [-100, -108, 0.014, 0.011, 0.3], [-146, -150, 0.013, 0.011, 0.3], [-172, -178, 0.014, 0.011, 0.28]]). This reads against the lead's word on run v95 (thinner and more roots) and with the lead's word on run v75 (fewer roots); both stand in `REPORT.md`. Since v105 (take 37) the sample head's roots on the side the camera of `S04` sees are fewer, of more uneven thickness, and cross each other: the deputy's note n3050 of Dec 7, 2026 (STATED by it: \"even, parallel, pale smooth strands, like combed hair; `S04`'s are few, dark brown, of uneven thickness, crossing and clinging\"), and a scratch frame beside `S04` (trial H). Three thin roots are taken out (their places stand empty, so every other root keeps its chance stream), two thick roots are thicker, and four roots reach the foot far from where they leave the trunk, so that they slant across their neighbours. No root is laid over an eye, the nose or the mouth: the open places of `rootsOpen` hold them off as before. Before, by place in the list counted from 0: 0: [20, 56, 0.04, 0.028, 0.12]; 1: [68, 76, 0.024, 0.017, 0.16]; 4: [-72, -84, 0.032, 0.023, 0.15]; 6: [108, 114, 0.022, 0.015, 0.2]; 7: [124, 132, 0.034, 0.024, 0.14]; 11: [150, 142, 0.011, 0.011, 0.25]; 12: [30, 64, 0.014, 0.011, 0.25]; 14: [102, 110, 0.015, 0.012, 0.22, 0.3]; 15: [134, 150, 0.012, 0.011, 0.3]; 18: [116, 122, 0.014, 0.011, 0.28]. Every other head keeps the entries it was baked with (`variantRootLists`). Since v106 (take 38; scratch trial M of Dec 7, 2026, one frame from the camera of `S04` held beside it, unmarked) three thin roots more stand at the end of the list, each reaching the foot far from where it leaves the trunk, so that it slants across its neighbours on the side and behind the ear (the deputy's note n3050: `S04`'s roots are \"crossing and clinging\"): [164, 108, 0.018, 0.013, 0.25], [30, 74, 0.016, 0.012, 0.2], [100, 150, 0.02, 0.014, 0.2]. None is laid over an eye, the nose or the mouth. Every other head keeps the count it was baked with (`variantRootCount`). In the same run (v106, baked twice; Dec 7, 2026) the first root leaves the trunk at 26 degrees and reaches the foot at 58 (before: 20 and 56): on the trunk's wider foot the first bake of v106 laid it across the height of the eyes 0.767 m from the middle, within the left eye's outer lid by its own thickness (the record's `over`, at all three tiers; my own test of the free face found it), where v105 had it outside; the lead's word leaves eyes, nose and mouth free of every root of this list. Moved, it lies outside again (the records' `over`). Since v107 (take 39, Dec 7, 2026; scratch trials N and O, each the head baked once at `preview` with numbers changed in memory alone, drawn once by the page from the camera of `S04` and held beside take 38 and the picture, unmarked): seven roots are taken out of the list on the head's left, the side toward the way that the camera of `S04` sees, and their places stay empty (entries 1, 6, 12, 15, 19, 23 and 24; as they stood: {\"1\": [62, 88, 0.03, 0.02, 0.2], \"6\": [112, 92, 0.028, 0.02, 0.2], \"12\": [80, 50, 0.012, 0.011, 0.4], \"15\": [146, 118, 0.013, 0.011, 0.35], \"19\": [142, 136, 0.016, 0.012, 0.25], \"23\": [164, 108, 0.018, 0.013, 0.25], \"24\": [30, 74, 0.016, 0.012, 0.2]}). In take 38 they hung as a dense curtain of like strands down that side and hid the eye and the cheek there; the lead's words: fewer roots, thick main roots that frame an open face. Trial N took out the four thin ones alone and the curtain stood as before: the thick ones made it. What stays on that side: the thick first root down the temple, the two behind the ear (entries 7 and 8) and the slanting one of take 38 (entry 25). Every other head keeps the entries it was baked with (`variantRootLists`, `variantRootCount`)."
   },
   "rootAngleJitterDeg": {
    "v": 5,
@@ -766,8 +724,8 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The height at which the eye's hollow has run out into the cheek."
   },
   "socketDepthM": {
-   "v": 0.33,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the eye deeper under the brow (before: 0.17). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.195). Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): STATED by eye from a scratch bake at the tier preview, laid nowhere, drawn once by the page from the camera of S04 and held beside that picture and beside the sheet T-G, unmarked: from that camera the near left head's eye read as a shallow slit between two thin lines, where the picture's and the sheet's eye is a large open almond, a full ball between heavy lids, deep under the brow. The hollow deeper under the brow's edge (before: 0.27). The fallen heads keep their own (`fallenCarve`)."
+   "v": 0.4,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the eye deeper under the brow (before: 0.17). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.195). Take 35 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): STATED by eye from a scratch bake at the tier preview, laid nowhere, drawn once by the page from the camera of S04 and held beside that picture and beside the sheet T-G, unmarked: from that camera the near left head's eye read as a shallow slit between two thin lines, where the picture's and the sheet's eye is a large open almond, a full ball between heavy lids, deep under the brow. The hollow deeper under the brow's edge (before: 0.27). The fallen heads keep their own (`fallenCarve`). Since v107 (take 39, Dec 7, 2026; trials N and O; the deputy's note of 12:54 PM MT, Dec 7, on its own still of take 37, taken as a second pair of eyes: \"eye sockets shallow\"): 0.4 (before: 0.33), STATED by eye from those frames: the eye stands a little deeper in the brow's shade from the camera of `S04`. Every other standing head keeps 0.33 until it is baked anew (`variantKept`)."
   },
   "socketInnerSlope": {
    "v": 1.2,
@@ -1172,6 +1130,13 @@
       0.014,
       0.011,
       0.28
+     ],
+     "19": [
+      142,
+      136,
+      0.016,
+      0.012,
+      0.25
      ]
     },
     "rootsNotHeldOff": {
@@ -1193,7 +1158,7 @@
      ]
     }
    },
-   "note": "Starting number. What every other head has in the place of entries of the lists `roots`, `rootsNotHeldOff` and `rootsOpen` that the sample head has changed since that head was baked: each list by its name, each entry by its place in the list (counted from 0), as it stood. `variants.py` lays them back before it draws, so that every other head, plinth and stone thing draws what it drew and its files stay as they are, until that head's roots are held beside the picture with the sample head's. New in v98. Since v105 (take 37) the entries 1, 4, 6, 7, 11, 12, 14, 15 and 18 of `roots` stand here too, as they stood before the sample head's roots were laid anew for the camera of `S04`."
+   "note": "Starting number. What every other head has in the place of entries of the lists `roots`, `rootsNotHeldOff` and `rootsOpen` that the sample head has changed since that head was baked: each list by its name, each entry by its place in the list (counted from 0), as it stood. `variants.py` lays them back before it draws, so that every other head, plinth and stone thing draws what it drew and its files stay as they are, until that head's roots are held beside the picture with the sample head's. New in v98. Since v105 (take 37) the entries 1, 4, 6, 7, 11, 12, 14, 15 and 18 of `roots` stand here too, as they stood before the sample head's roots were laid anew for the camera of `S04`. Since v107 (take 39) entry 19 of `roots` stands here too, as it stood: the sample head has taken it out; the entries 1, 6, 12 and 15, which it has taken out as well, stood here already."
   },
   "noseBallFall": {
    "v": 10.0,
@@ -1916,15 +1881,15 @@
    "v": [
     0.12,
     0.8,
-    0.015,
-    0.045,
-    5.0,
-    0.15,
-    0.9,
+    0.02,
+    0.05,
+    9.0,
+    0.05,
+    0.6,
     0.3,
     0.1
    ],
-   "note": "Starting number, STATED by eye from scratch frames beside `S04` (trials J, K and L, Dec 7, 2026; K's spots, strewn evenly, read as a rash and were not kept). Small pale spots on the stone of a standing head, as the white lichen on the heads of the picture (`kit/02-SUBJECT.md`, Air and surface effects by area, area 3: \"white lichen spots on the heads\"; the deputy's note n3050 of Dec 7, 2026): [the size in metres of the cells that space is cut into in the head's own metres, so that every tier has the same spots in the same places, the share of cells that hold a spot (a ball somewhere in the cell; the skin is pale where it cuts the ball), a spot's least and greatest radius in metres, the tone of a spot's middle, the share of the radius over which its edge fades, how far the fine noise moves the edge (a share of the radius), on which share of the skin spots stand at all (where the slow noise of the moss is lowest, so that they gather in places bare of moss; 1: everywhere), over which share of that noise's spread the edge of such a place fades]. Written into the maker's tone (`attributes.tone`) over `proudTone`. Its fault, said in the report: the tone is one number a point of the mesh, so a spot is a soft dot, where the picture's lichen is crisp flakes. A fallen head, a plinth and a stone of the way read none of it. New in v105 (take 37)."
+   "note": "Starting number, STATED by eye from scratch frames beside `S04` (trials J, K and L, Dec 7, 2026; K's spots, strewn evenly, read as a rash and were not kept). Small pale spots on the stone of a standing head, as the white lichen on the heads of the picture (`kit/02-SUBJECT.md`, Air and surface effects by area, area 3: \"white lichen spots on the heads\"; the deputy's note n3050 of Dec 7, 2026): [the size in metres of the cells that space is cut into in the head's own metres, so that every tier has the same spots in the same places, the share of cells that hold a spot (a ball somewhere in the cell; the skin is pale where it cuts the ball), a spot's least and greatest radius in metres, the tone of a spot's middle, the share of the radius over which its edge fades, how far the fine noise moves the edge (a share of the radius), on which share of the skin spots stand at all (where the slow noise of the moss is lowest, so that they gather in places bare of moss; 1: everywhere), over which share of that noise's spread the edge of such a place fades]. Written into the maker's tone (`attributes.tone`) over `proudTone`. Its fault, said in the report: the tone is one number a point of the mesh, so a spot is a soft dot, where the picture's lichen is crisp flakes. A fallen head, a plinth and a stone of the way read none of it. New in v105 (take 37). Since v107 (take 39, Dec 7, 2026; the deputy's note of 12:54 PM MT, Dec 7, on its own still of take 37: \"no pale lichen read at this size\"): [0.12, 0.8, 0.02, 0.05, 9.0, 0.05, 0.6, 0.3, 0.1] (before: [0.12, 0.8, 0.015, 0.045, 5.0, 0.15, 0.9, 0.3, 0.1]): a spot a little larger, its middle paler, its edge harder and less moved by the fine noise. Trial N ([0.16, 0.8, 0.03, 0.085, 8.0, 0.1, 0.9, 0.4, 0.1]) read as large soft white blots on the cheek and was not kept (the deputy's note n3049: stone that reads as blotches); trial O's, these, read as small pale flecks from the camera of `S04`. Still a soft dot where the picture has crisp flakes. Every other standing head keeps the spots it was baked with until it is baked anew (`variantKept`)."
   },
   "variantProudToneEach": {
    "v": [
@@ -2188,6 +2153,23 @@
     "roots": 23
    },
    "note": "Starting number. How many entries of a list of roots every other head, plinth and stone thing draws from, counted from the list's start, each list by its name: the entries the sample head has gained at a list's end since that head was baked are not that head's (`variants.py` cuts the list to this count before it draws, after `variantRootLists` has laid the changed entries back). New in v106 (take 38)."
+  },
+  "variantKept": {
+   "v": {
+    "socketDepthM": 0.33,
+    "paleSpots": [
+     0.12,
+     0.8,
+     0.015,
+     0.045,
+     5.0,
+     0.15,
+     0.9,
+     0.3,
+     0.1
+    ]
+   },
+   "note": "Starting number, here numbers by their names. What every other head, plinth and stone thing has in the place of whole numbers of this file that the sample head has changed since that thing was baked, each by its name, as it stood: `variants.py` lays them back before it draws, as `variantRootLists` does for the roots and `variantTrunk` for the tree, so that an other thing's files change by nothing but what is named for it, until that head is held beside the picture with the sample head's value. New in v107 (take 39): the depth of the eye's hollow and the pale spots."
   },
   "variantBandBreakSizeEach": {
    "v": [
