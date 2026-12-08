@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:32 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:43 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:43 AM MT, Dec 8: the head, first trial seen beside picture 08 (scratch, nothing laid)
+
+- Trial t66a, on the bake branch's tree, uncommitted, baked 10:35 AM MT and drawn in scratch at the fight's rear (tick 520, preview tier) from the walker's eyes and from the scratch camera set back. Its numbers over my thirty-fifth take: the jaws narrower and nearer each other (`jaws.atWide01` 0.09 for 0.105, `jaws.halfWide01` 0.125 for 0.2), no bristle over a jaw's upper fifth (`jaws.hair.skipHigh01` 0.2 for 0.05), the jaws' skin darker and without the coat (`tone.byKind.jaw` 0.09 for 0.13, `coat.byKind.jaw` 0 for 0.7), the eyes smaller with a duller shine (`eyes.radiusWide01` 0.018 for 0.024, `eyes.glint.tone` 2.0 for 2.8), the fangs thinner (`jaws.fangThick01` 0.35 for 0.5). MEASURED by the bake's own print: the film tier's file 9,211,932 bytes with 33,485 hairs, the thinner 3,823,296 with 13,994; the lowest point 0.006 m under the floor, as before.
+- SEEN by my own eye, the pairs beside picture 08 and one scratch cut of the three heads side by side, all unmarked: the head now stands as two tall lobes side by side with a parting, where the thirty-fifth take had one wide dome with a row of pale beads; the fangs are thin dark crescents; each lobe ends above in a dark bare cap with small dark eyes. That is nearer picture 08. Its three largest gaps: (1) the lobes' hair is a brush of thick pale-tipped spikes with a spiked outline, where the picture has brushed velvet; (2) the legs' longer hairs read as pale thorns, where the picture's legs are smooth velvet with a fine lit fuzz at the edge; (3) no edge is lit: how strongly the light from behind rims a hair is the look's row for this surface, not a number of mine.
+- A second trial for gap (1), t66b (the jaws' bristles finer, shorter and closer set: `jaws.hair.wideM` 0.006 for 0.011, `longM` 0.07 for 0.12, `stepM` 0.013 for 0.016), is baked (MEASURED by its print: 9,609,992 bytes, 35,016 hairs; the thinner 3,960,996, 14,563) and is being drawn in scratch as this entry is written. Nothing is laid on this branch yet.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 10:32 AM MT, Dec 8: slip 299 said; the head's trial is prepared, nothing baked yet
 
 - Slip 299 (about 10:29 to 10:31 AM MT, Dec 8, by my state file's lines before and after; the four calls printed no clock; nothing running): after a cut of my memory I went on before the reread with four reads of text: the notes of the jaws and the eyes in the bake's numbers on the bake branch's tree, the rows of this surface in the look's file (the rim, the coat, the cone's rim), the lines of the look's drawer that lay the cone's rim (read only), and four functions of the bake's script. No picture was made or opened, no mail sent, nothing committed or pushed, no tree edited, nothing that moves the take. The reread was then done whole, with nothing running, and ended by 10:32 AM MT. My state file's count of slips stands at 299.
