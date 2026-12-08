@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:40 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:49 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:49 PM MT, Dec 8: slip 319 said; main's spider frame is drawn again from the take alone
+
+- A slip of mine, said plainly (slip 319): after a cut of my memory at about 4:40 PM MT I went on before the reread of my brief, which comes first. Five commands came before it: one that wrote the take alone to a scratch file, renamed the wrong still and its numbers (neither opened) and started the still again; the writing and the push of entry 467 (report text alone); two wait loops and one poll. No picture was viewed or made, no mail sent, nothing deleted, no tracked file edited, nothing that moves the take. The reread was then done whole, as reads of text alone beside the running still.
+- The scratch draw (the deputy's notes n3168 and n3174): main's spider frame at the stand-off's first tick (tick 21,996, frame 10,998) is being drawn again at the film tier, this time from the take alone. Nothing of it is committed; my working tree stands apart at main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace` for it and is put back after.
+- Main moved once since entry 467, to `8b0f58c987cddcf6f434bc69c18d1ef658abd186`: its record and its clock file alone (read before the merge); it is merged into this push and moves nothing of mine. The scratch draw stays on `f0da25b3`, whose drawn files the newer main does not change.
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 4:40 PM MT, Dec 8: the scratch draw: the stand-off's first tick found by code; my first still of it was wrong and is drawn again
 
 - MEASURED on main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, my working tree set apart at it, nothing committed: the build ends 0; the performer's whole take is made anew (41,026 ticks, 515 cues). The stand-off's first tick, by code: the first cue `C13` with the spider as its sender falls at tick 21,996 (the spider's body at z -19.81). A frame of the take stands for two ticks, so that tick is frame 10,998.
