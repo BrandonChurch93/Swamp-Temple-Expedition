@@ -888,23 +888,23 @@
     ],
     [
      0.2,
-     0.88
+     0.86
     ],
     [
      0.35,
-     1.0
+     0.97
     ],
     [
      0.6,
-     0.9
+     0.95
     ],
     [
      0.85,
-     0.68
+     0.86
     ],
     [
      1.0,
-     0.5
+     0.74
     ]
    ],
    "note": "The journal lying open on the slab: two blocks of pages that rise from the gutter and fall to the fore edge (pageProfile: share of half the width across, share of the box's height over the cover), on a cover that shows round them. spineAlong x: the spine points at the camera of S11 and the pages open along z, from the centre of its box, by the lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 3); the layout's box is 0.35 along z, so the pages leave it on both sides. Handed in from take 4.",
@@ -974,7 +974,42 @@
     "ink": 0.3
    },
    "take48Note": "Take 48 (Dec 7, 2026; the judged eye of S11 beside the page's still of take 47, where the journal reads as a flat pale card): the two blocks of pages stand `thickM` 0.08 m over the slab in the place of the box's 0.05 m (0.03 m over the layout's box, inside `units.sideroom.build.proudM`; the box itself, which the walker's hands meet, is the layout's and unchanged), with a rounder `pageProfile` that rises steeply from the gutter and falls to the fore edge; `age` lays tone onto the paper (darker in the gutter, toward the three cut edges and in stains, the cut edges of the block darker than the page, the strokes at their own dark tone). The build's own starting numbers, by eye beside S11.",
-   "take49Note": "Take 49 (Dec 7, 2026; the deputy's note n3065 on the side room beside S11: `the book is clean and pale`, where S11's pages are yellowed, foxed and brown toward their edges): `age.base` 0.8 to 0.7, `edge01` 0.4 to 0.65 over `edgeM` 0.035 to 0.05, `stain01` 0.35 to 0.5. Numbers only; text before a look."
+   "take49Note": "Take 49 (Dec 7, 2026; the deputy's note n3065 on the side room beside S11: `the book is clean and pale`, where S11's pages are yellowed, foxed and brown toward their edges): `age.base` 0.8 to 0.7, `edge01` 0.4 to 0.65 over `edgeM` 0.035 to 0.05, `stain01` 0.35 to 0.5. Numbers only; text before a look.",
+   "leaves": {
+    "count": 4,
+    "fromGutterM": 0.012,
+    "cellM": 0.01,
+    "liftM": [
+     0.0008,
+     0.002
+    ],
+    "cockleM": 0.0045,
+    "cockleScaleM": 0.07,
+    "cockleOverM": 0.06,
+    "curlM": [
+     0.004,
+     0.013
+    ],
+    "curlOverM": 0.07,
+    "curlShare01": 0.75,
+    "inM": [
+     0.0,
+     0.014
+    ],
+    "raggedM": 0.012,
+    "raggedScaleM": 0.03,
+    "keepM": 0.004,
+    "tone01": [
+     0.9,
+     1.05
+    ],
+    "edgeDark01": 0.65,
+    "edgeM": 0.02,
+    "underM": 0.0004,
+    "under01": 0.6,
+    "inkLiftM": 0.0014
+   },
+   "take58Note": "Take 58 (Dec 8, 2026; the deputy's picture note of 1:09 AM MT, Dec 8, on `sideroom.test` beside S11: `the book lies large, flat and new`; the page's still of take 56: the pages read as two smooth swells with a clean straight edge). `leaves`: over each block of pages three loose leaves, cockled, curled at some fore corners, ragged at their edges and inside the block's own outline; the writing lies on the top leaf. Taken back by removing the key `leaves`: the bake then writes take 57's journal again, the same bytes (MEASURED before the key went in). Also: `pageProfile` flatter toward the fore edge, so that the block reads as a thick stack with a fore edge 0.06 m high where it fell to 0.04 m (take 57's: [[0.02, 0.12], [0.08, 0.5], [0.2, 0.88], [0.35, 1.0], [0.6, 0.9], [0.85, 0.68], [1.0, 0.5]])."
   },
   "bedroll": {
    "thing": "Bedroll",
