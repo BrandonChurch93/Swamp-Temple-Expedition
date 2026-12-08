@@ -511,7 +511,12 @@ export class StandInWorld implements DrawableScene {
     const marksNow = handed === null ? this.sheetsOf(picture) : StandInWorld.ballsOf(handed);
     const marksBefore = this.marksBefore;
     if (marksNow === null || marksBefore === null) this.untold = true;
-    else this.marksTold.push(...marksNow, ...marksBefore.filter((before) => !marksNow.some((now) => roundHolds(now, before))));
+    else {
+      // Told once each: a picture laid again before the gathering asks (a page that reads its state) tells nothing twice.
+      for (const round of [...marksNow, ...marksBefore.filter((before) => !marksNow.some((now) => roundHolds(now, before)))]) {
+        if (!this.marksTold.some((told) => roundHolds(told, round))) this.marksTold.push(round);
+      }
+    }
     this.marksBefore = marksNow;
   }
 

@@ -410,6 +410,11 @@ describe('the drawer of stand-ins and the marks on the water, as the gathering o
     expect(shown(world, 3, 2, [mark(1)])).toEqual(pools);
     expect(shown(world, 4, 2, [])).toEqual(pools);
     expect(shown(world, 5, 2, [])).toEqual([]);
+    // The same picture laid three times before the gathering asks: each box once.
+    for (let k = 0; k < 2; k += 1) world.show({ ...picture(0), things: [...picture(0).things, sheet(2)], tick: 5, waterMarks: [mark(1)] });
+    expect(shown(world, 5, 2, [mark(1)])).toEqual(pools);
+    expect(shown(world, 5, 2, [])).toEqual(pools);
+    expect(shown(world, 5, 2, [])).toEqual([]);
     // A mark that draws over no sheet: no box tells where, and the picture after it is a change too.
     expect(shown(world, 6, 2, [mark(1, { at: [30, 0, 1] })])).toBeNull();
     expect(shown(world, 7, 2, [])).toBeNull();
