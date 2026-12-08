@@ -189,12 +189,13 @@ The test holds 252 files, one more than batch 92: the look's `tests/world/room-r
 2,642 tests passed in the 251 where batch 92 had 2,635 in 250, seven more: that file's five,
 `tests/world/thrown.test.ts` 11 where 10, hero's `src/scenes/causeway/sample/stone.test.ts` 10 where 9; no
 file lost a test. The file alone holds 79 tests, as batch 92, and is green whole. The cases that were red
-under load or after a time limit in the builders' own runs on these heads (three files in hero's four, by
-its line, STATED) are green here at their first run. With the runner's change, the 245 files without a
+under load or after a time limit in the builders' own runs (three files in hero's four on `bdcc4f72`, take
+43, which its head `4a0af35c` holds; that head's own four green outright: by its report, STATED) are green
+here at their first run. With the runner's change, the 245 files without a
 browser ran on two workers until 11:30:04 PM MT and the six other page files one after another until
 12:00:10 AM MT: of 824 readings of the watcher under the whole test, none saw a browser under two workers;
-one browser or none was alive in 814 of them (two in 8, three in 2, four in 1, at the change from one file
-to the next); the least memory available under that line, 3,901 MB. The performer's whole take does not
+by the count of browsers alive (825 readings of the same log) one or none was alive in 814 (two in 8, three
+in 2, four in 1, at the change from one file to the next); the least memory available under that line, 3,901 MB. The performer's whole take does not
 move: 40,648 ticks, sum `ca112b477799c44d345bc1b4ef6a75529fd221989a606daf88f3647bf5a2f837`, THE SAME after
 the four lines, as `tools/kept-take.json` keeps it since batch 92. The world's drawn sum differs from batch
 92's, as it does in every batch whose models, look or take change. MEASURED.
