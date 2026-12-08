@@ -120,7 +120,10 @@ const waitOnPage = (page, ask, arg) => page.waitForFunction(ask, arg, { polling:
 // that the page or the emulator asks for waits in a list, and `window.frame()` runs that list once, as the display
 // would. Nothing is in flight when the emulator is changed, so the one frame asked after a change is a frame that
 // holds the change. A test waits for that frame itself, never for a time, and draws no frame that it does not read.
-const handOutFrames = (page) => page.evaluate(() => {
+// The list is laid once a page. A page of the whole world is opened with `framesHeld` as its first script (see
+// `holdFrames`), and a second laying there would drop the ask that already waits.
+const framesHeld = () => {
+  if (window.framesWaiting) return;
   const waiting = new Map();
   let handle = Number.MAX_SAFE_INTEGER;
   window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
@@ -137,7 +140,8 @@ const handOutFrames = (page) => page.evaluate(() => {
     return asked.length;
   };
   window.framesWaiting = () => waiting.size;
-});
+};
+const handOutFrames = (page) => page.evaluate(framesHeld);
 // The emulator's next frame, read by the page: asked of the page and counted by the page. The device says how many
 // frames of the session it has read; the frame asked here is one more.
 const seenOn = async (page) => {
@@ -163,6 +167,14 @@ const eyesOn = (page) => page.evaluate(() => {
 // So the test of such a page holds the display's frames as soon as the page is open and hands out the frames it
 // reads. That the page asks the display for its next frame by itself is not lost with it: that ask is the frame
 // that waits in the list, and the last line here holds it.
+// On the site as it ships "as soon as the page is open" can be too late: a frame the page asked of the display before
+// the list was laid is still drawn after it, and where the world's models are in by then it is a frame of the whole
+// world. MEASURED Dec 8, 2026 on batch 92 (autopilot, tier rough, 320 x 180, one page after another): the list laid
+// at once after the open, 5 frames drawn before the models were in and the page done with in 4.9 to 5.4 s; laid 15 s
+// after the open, 19.1 and 11.4 s of waiting to lay it and 30.7 and 38.4 s more behind the frame after it; laid by
+// the page's first script, one frame and 3.6 to 4.5 s. So a page of the site as it ships that is to be held is opened
+// with `framesHeld` as its first script (`openAt(query, framesHeld)`): no frame is drawn that the test does not hand
+// out, on a quick machine and on a slow one alike.
 const holdFrames = async (page) => {
   await handOutFrames(page);
   // Where no frame comes to wait, the line below says so, and not the wait's own words.
@@ -552,7 +564,7 @@ part('window', 'the page in a window', () => {
 
   test('the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize', async () => {
     const size = { width: 800, height: 600 };
-    const { page, said } = await openAt({}, undefined, size, 'shipped');
+    const { page, said } = await openAt({}, framesHeld, size, 'shipped');
     await holdFrames(page);
     const { first } = await fillsItsWindow(page, size, { held: true });
     // The folders the repo holds are the repo's to say: the page names the drawings it gathered, and stands on the scene that follows from them.
@@ -1929,7 +1941,7 @@ part('world.autopilot', 'the world on the page', () => {
   };
   /** Opens the site in autopilot with a file as its take, steps it past the take's end and says what the page holds. */
   const idAndEndOf = async (file, ticks) => {
-    const opened = await openAt({ mode: 'autopilot', tier: 'rough', take: file });
+    const opened = await openAt({ mode: 'autopilot', tier: 'rough', take: file }, framesHeld);
     // The clock is stepped by the test here: no frame of the display is read, and none is handed out.
     await holdFrames(opened.page);
     const answer = await opened.page.evaluate(async (t) => {
@@ -1948,7 +1960,7 @@ part('world.autopilot', 'the world on the page', () => {
   test('autopilot plays a take that is handed in as a file of the site named in the address: it ends in the state and at the tick that `npm run walk` gives for its inputs, and holds there; the page makes no take', async () => {
     const take = await turnTakeOnTheSite();
     const { ticks, ended, tickHz } = take;
-    const { page, said } = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test.take.json', stats: '1' });
+    const { page, said } = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test.take.json', stats: '1' }, framesHeld);
     await holdFrames(page);
     await page.evaluate(() => window.showcase.ready);
     // Played in real time to its end, in whole ticks, frame after frame as the display would hand them out. The line of `?stats=1` says the take and its end, on the page itself.
@@ -1979,7 +1991,7 @@ part('world.autopilot', 'the world on the page', () => {
     const { ended } = await turnTakeOnTheSite();
     const words = ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json'];
     for (const word of words) {
-      const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word, stats: '1' });
+      const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word, stats: '1' }, framesHeld);
       await holdFrames(other.page);
       await other.page.evaluate(() => window.showcase.ready);
       // The line of `?stats=1` says it on the page itself: read for the first word alone. The line is written from
@@ -2025,7 +2037,7 @@ part('world.autopilot', 'the world on the page', () => {
     expect(cut.autopilot.fault).toMatch(/is not played: it is packed with gzip and cannot be unpacked/);
     expect(cut.id).toBeNull();
     // A file of the site that holds no take is said too.
-    const empty = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test-none.json' });
+    const empty = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test-none.json' }, framesHeld);
     await holdFrames(empty.page);
     const none = await empty.page.evaluate(async () => (await window.showcase.ready).world.autopilot);
     expect(none.loaded).toBe(false);
