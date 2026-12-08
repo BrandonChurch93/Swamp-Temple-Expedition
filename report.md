@@ -1,10 +1,10 @@
 # perform_builder: report
 
-Time: 12:19 AM MT, Dec 8, 2026 (from the clock). The report of the limit of 12:55 AM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067, its words of 7:19 and 9:41 PM MT and its picture note of 11:16 PM MT, Dec 7). The next limit: 2:55 AM MT. MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
+Time: 12:37 AM MT, Dec 8, 2026 (from the clock). The report of the limit of 12:55 AM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067, its words of 7:19 and 9:41 PM MT and its picture note of 11:16 PM MT, Dec 7). The next limit: 2:55 AM MT. MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
-- Branch `agent/perform`, head `26910a11`, pushed 12:17 AM MT, Dec 8. Since the last report (10:45 PM MT, Dec 7): the whole four on `25c2d0fa` ended green and that head is offered (below); then **two more mends at picture 04, both answering the deputy's picture note of 11:16 PM MT, each held beside the picture and written below with what is still wrong: (1) `49b2009c`: his standing look is made from under the place the picture was taken from, so both great near heads stand in his frame (p1); (2) `8da9b99f`: he comes by the foot of the flight and climbs on the way's own line, so the way runs up the middle of his frame to the door (p2).** The head holds `main` at `5d3f20bd` (kit text over batch 92).
+- Branch `agent/perform`, head `5596227e`, pushed 12:37 AM MT, Dec 8. Since the last report (10:45 PM MT, Dec 7): the whole four on `25c2d0fa` ended green and that head is offered (below); then **two more mends at picture 04, both answering the deputy's picture note of 11:16 PM MT, each held beside the picture and written below with what is still wrong: (1) `49b2009c`: his standing look is made from under the place the picture was taken from, so both great near heads stand in his frame (p1); (2) `8da9b99f`: he comes by the foot of the flight and climbs on the way's own line, so the way runs up the middle of his frame to the door (p2).** The head holds `main` at `5d3f20bd` (kit text over batch 92).
 
 ## Green or red, and by which lines
 
@@ -37,6 +37,7 @@ Time: 12:19 AM MT, Dec 8, 2026 (from the clock). The report of the limit of 12:5
 ## Carried from the last report, unchanged
 
 - The alligator's turn at the crossing (`bc825be3`, ask T) and picture 04's look on the climb (`25c2d0fa`) are in the head the four ended green on. No animal can be made out in the frame he turns to (the creatures': two eyes of 9 cm, no shine); the turn stays under ask T.
+- **The deputy's question of 12:36 AM MT (its note names itself 12:44 AM): "Which frame proves the turn?" None of mine does.** I hold a measure, not a picture (`gates/gator-2026.log`: the animal's nose within the middle third of his frame for 85 ticks, 7,563 to 7,647). Once the four has ended I draw his frame at the tick the animal is nearest inside it and say plainly whether it can be made out; the next report carries that frame, and the one frame of mine in which an alligator is in view (the boardwalk's end, tick 4,800: its back in the middle of his frame).
 - Picture 06, the log run, is off my list: I looked at it on batch 84 and it is answered (asks N and L). A lowered head at the sill stands as ask V, not built.
 
 ## Every picture's look beside its picture (carried from the last report: take `37e4ecbf`, preview tier, unmarked pairs opened 7:39 to 8:21 PM MT; on the head's take the looks up to the crossing stand on the same ticks, those from the flight on about 386 ticks later: my reckoning, not measured look by look; row 04 is new)
@@ -76,7 +77,7 @@ The ticks at which he holds each look are MEASURED (`gates/hold-2008.log`, `gate
 ## What comes next
 
 1. The four on `26910a11` ends at about 1:30 AM MT. Green: the `FOR THE BATCH` line names the newest head, one short mail to the deputy. Red by my lines: mended first.
-2. Then the next worst fault of my part beside its picture, by the table below: the pier's fifth at the near-side look along the murals; the lantern over the disc-and-crescent panel at the act (ask R); his hands at the look down at the crossing's foot.
+2. First the frame the deputy asked for (12:36 AM MT): his frame at the tick the alligator is nearest inside it at the crossing, and whether it can be made out. Then the next worst fault of my part beside its picture, by the table below: the pier's fifth at the near-side look along the murals; the lantern over the disc-and-crescent panel at the act (ask R); his hands at the look down at the crossing's foot.
 3. Picture 04 stays two looks of his (ask U): I go by (a).
 4. Nothing changes at the fight (the deputy's words of 7:19 and 11:16 PM MT). Asks O, P, Q, R, T, U, V stand with my recommendations; I go by (a) in each until a word comes.
 
@@ -174,4 +175,4 @@ FOR THE BATCH: 8c2dd9c1 (unchanged since 11:31 PM MT, Dec 7: its code is `25c2d0
 
 ## Disk
 
-- Free 4688 MB.
+- Free 3664 MB.
