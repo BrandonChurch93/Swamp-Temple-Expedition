@@ -2885,6 +2885,47 @@
     "note": "As the back ledge's kerb.",
     "overFootM": 0.05,
     "take50Note": "As the back ledge's kerb (take 50)."
+   },
+   {
+    "on": "Left wall, near part",
+    "seed": 79,
+    "count": 12,
+    "along01": [
+     0.12,
+     0.64
+    ],
+    "clearOf": [],
+    "material": "Pale root bark of the temple tree",
+    "thickM": [
+     0.012,
+     0.03
+    ],
+    "tipM": 0.004,
+    "long01": [
+     0.8,
+     1.0
+    ],
+    "bendsPerM": [
+     0.6,
+     1.8
+    ],
+    "swingM": 0.16,
+    "standM": 0.012,
+    "lift01": 0.8,
+    "topM": 0.02,
+    "clearM": 0.08,
+    "sides": 5,
+    "roughSides": 3,
+    "cuts": 36,
+    "roughCuts": 12,
+    "clumps": 4,
+    "clumpM": 0.14,
+    "tone": [
+     0.4,
+     0.75
+    ],
+    "overFootM": 0.1,
+    "take50Note": "Take 50 (Dec 8, 2026; S10; the deputy's picture note of 4:47 AM MT, Dec 8, on `flooded.under` of `main` beside S10: `walls and kerbs still plain flat blocks without moss or roots`). A second row on the near part of the left wall, of the keys the script reads already: 12 roots in 4 bunches that hang from the wall's top down its face through the water to 0.1 m over the wall's own foot (`overFootM`, as on the kerbs since take 41), along the part of the wall that stands over the deep pool alone (`along01` 0.12 to 0.64: from 0.35 m before the pool's far kerb to 0.3 m before the landing's), where the walker does not go: the pool with its kerb is the layout's `walk_keep_out`, and the layout's way passes 2 m off this wall (MEASURED from world/layout.json by code). S10's left wall carries such roots under the water. They lie on the wall's face, inside `units.flooded.build.proudM`. The first row on this wall is unchanged. Taken back by removing this row."
    }
   ],
   "silts": [
