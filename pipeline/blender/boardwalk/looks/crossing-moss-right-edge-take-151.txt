@@ -1,0 +1,42 @@
+Take 151: the crossing's hung moss let down as a drape at the right edge of the frame of crossing.test. KEPT as its second run.
+Dec 8, 2026. First run 4:32 AM MT, frames 4:35 to 4:49 AM MT (crossing.test and boardwalk.look); second run 4:51 AM MT,
+frame 4:54 to 5:01 AM MT (crossing.test) (film tier, 1360x765, built first, each 0); each seen beside the crossing's
+picture and against take 145's frame, unmarked.
+
+Files beside this one:
+- crossing-test-S03-and-take-151-film.jpg: the crossing's picture left, our frame of crossing.test right (second run).
+- crossing-right-edge-S03-and-take-145-and-take-151-two-runs.jpg: the right third of the frame's upper four fifths,
+  four pictures side by side: the crossing's picture, take 145, take 151's first run, its second run.
+
+Why: the deputy's note of Dec 8, 2026, 1:43 AM MT, on crossing.test beside the crossing's picture: "the right side a
+white blank with no near trunks".
+
+MEASURED before it (4:30 AM MT), by code through the layout's camera of crossing.test (out/work/near/scratch/
+bole_in_frame.py, not on a branch): the right near trunk 1's bole stands at 1.08 to 1.43 of the frame's width, 8.3 to
+10.6 m away; trunk 2's at 1.67 and beyond. Both boles are outside the frame. That is the layout's matter (my ask Q; the
+deputy, Dec 7, 9:09 PM MT: "Move nothing"): no bole of mine is built in their place and nothing of world/layout.json
+changes. Trunk 1's limbs cross the frame's top at its right (bark 2 to 4 m up, from 0.64 of the width on, from 0.31 of
+the frame's height above its top edge to 0.17 under it); the moss hung from them ended at 0.28 of the frame's height.
+
+What is laid: a fourth row of hangMoss.views in shapes.json, read by hang_moss.py (no bpy; run on each file as it lay
+before any hung moss, never on its own output): view crossing.test, places kept to 0.78 to 1.0 of the frame's width,
+0.35 m apart among themselves, a generator of its own, hanks 1.4 to 3.2 m, the row's own sideShare 0.6 to 0.95, ending
+no lower than 0.3 m (the water stands at -1.2), ragged cut; for the files of the two right near trunks alone. Two small
+changes of the step go with it: the camera of a row with `own` shields that row's tresses alone (so a row that brings a
+view of its own leaves the other rows' tresses byte for byte), and a row may say its own sideShare.
+
+MEASURED: before the row stood both runners wrote the laid files byte for byte (four of four, seven of seven). With it
+the crossing's two left files and the landing's seven come out as laid. Right 1: 26 new places, 397 -> 634 hung
+tresses, 24,544 -> 26,440 triangles, 1,675,072 -> 1,819,172 B; in the frame of crossing.test 241 -> 444 tresses,
+reaching down to 0.47 of its height (0.28 before). Right 2: 6 new places, 278 -> 321 tresses, 26,024 -> 26,368
+triangles, 1,730,048 -> 1,756,192 B. No point of the moss within 0.6 m of any area's way (scratch/moss_way_clear.py).
+
+SEEN. First run (places 0.5 m apart, hanks 1.8 to 4.2 m, the bunch's own short sides, ending no lower than 0.0 m):
+fuller at the upper right, a few hanks reach half way down the frame, but each long hank ends as one thin pale thread
+hanging in the white air. Not plainly nearer; taken back. Second run: a full drape with body from the limb down to
+nearly half the frame's height, darker in its middle, no single threads. Plainly nearer the crossing's picture at the
+upper right. KEPT.
+
+Still reads wrong, plainly: the lower right of the frame stays a blank of haze where the picture has two great dark
+boles down to the water (the boles' place is the layout's, the haze the look's); the drape hangs straight and evenly
+combed, and is paler than the picture's dark drapes on its trunks; the far trunk behind it is a pale ghost (the look's).

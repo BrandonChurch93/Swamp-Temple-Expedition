@@ -56,6 +56,15 @@ Take 147 (written Dec 7, 2026, 10:47 PM MT, beside a four; NOT RUN when this is 
 hung tress's middle line (it leans the way its bunch leans and waves across that way); its draws come from a
 generator of their own, so the places, bunches, lengths and widths stay as they are without the key, and without the
 key no draw is made and no point moves (to be MEASURED before anything is laid). See curlNote in shapes.json.
+Take 151 (written Dec 8, 2026, 4:32 AM MT; run 4:32 and 4:51 AM MT; KEPT as its second run, see rightEdgeNote in
+shapes.json): a row with `own` may bring a view of its
+own (the crossing's own picture, for the right edge of its frame). Its camera then shields its own tresses alone
+(no moss before a great stone head as that camera sees it), and they are shielded by the other rows' cameras as
+before; the tresses of the other rows are not asked about the new camera, so they stay byte for byte (MEASURED
+4:32 AM MT before the row stood: both runners SAME, four of four and seven of seven; with the row the crossing's
+two left files and the landing's seven come out as laid).
+Such a row may also say its own `sideShare` (take 151's second run): how long a bunch's side tresses are, as a share
+of its middle; with high shares a long hank keeps body down its length and does not end as one thread.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
@@ -114,7 +123,7 @@ def main(src, out, root):
     # A view's row with `files` holds for the files it names alone (take 144); a row without it holds for every file.
     cams = [(row, camera(cfg, lay, row['view'])) for row in STEP['views'] if 'files' not in row or os.path.basename(src) in row['files']]
     also = [(name, camera(cfg, lay, name)) for name in STEP.get('judgedAlsoIn', [])]
-    kinds = SHAPES['thickenMoss'].get('leftAsItIsBeforeKinds', []); shields = [(cam, boxes(lay, kinds, cam)) for _, cam in cams] if kinds else []; before = {}
+    kinds = SHAPES['thickenMoss'].get('leftAsItIsBeforeKinds', []); shields = [(cam, boxes(lay, kinds, cam), row) for row, cam in cams] if kinds else []; before = {}
     rng = np.random.default_rng(random.Random(f"{cfg['seed']}:boardwalk:hang-moss:{os.path.basename(src)}").getrandbits(32))
     # The tresses of the file that read as ROWS rows of two points, each row level and lower than the last: those are hung again.
     readable = []
@@ -166,8 +175,9 @@ def main(src, out, root):
             wet = rng.uniform(*SKIN['wet']) if SKIN else 0.0; open_ = rng.uniform(*SKIN['open']) if SKIN else 1.0
             hang_at = at; least = STEP['lengthM'][0]
             if BUNCH:
+                # (take 151, second run) A row may say its own sideShare in place of bunch.sideShare.
                 # The first tress of the place is the bunch's long middle; each other hangs a little aside of it, is a share of it long and narrower with it.
-                share = 1.0 if j == 0 else rng.uniform(*BUNCH['sideShare']); aside = 0.0 if j == 0 else rng.uniform(0, BUNCH['asideM']); way = rng.uniform(0, 2 * math.pi)
+                share = 1.0 if j == 0 else rng.uniform(*of_row.get('sideShare', BUNCH['sideShare'])); aside = 0.0 if j == 0 else rng.uniform(0, BUNCH['asideM']); way = rng.uniform(0, 2 * math.pi)
                 length = long_b * share; wide = wide * share ** 0.5; least = BUNCH['shortestM']
                 if j >= n_own:
                     # A tress of the crown: its own short length, wider than a draw of wideM, close to the place; with skin, wetter and less open than the rest, so darker.
@@ -196,7 +206,9 @@ def main(src, out, root):
                 was = np.linalg.norm(half, axis=1) / np.linalg.norm(half[0]); h2 = h2 * ((1 - (1 - TIP) * GS ** 1.5) / np.where(was > 1e-6, was, 1.0))[:, None]
             Q = np.stack([m2 - h2, m2 + h2], axis=1).reshape(-1, 3)
             stands = None
-            for cam2, rows in shields:
+            for cam2, rows, of_cam in shields:
+                # (take 151) The camera of a row with `own` shields that row's tresses alone: a row that brings a view of its own leaves what the other rows hang byte for byte.
+                if of_cam.get('own') and of_cam is not of_row: continue
                 ok, fx, fy, depth = in_frame(Q, cam2)
                 if not ok.any(): continue
                 for name, x0, x1, y0, y1, far in rows:
