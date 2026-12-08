@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:20 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:28 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:28 AM MT, Dec 8: the lay's check on the tip with batch 95: green, and the printed take moved with main's batch 95; slip 281
+
+- GREEN. MEASURED, the lay's check alone on `a9e92f5e71b122c0f12daaebd1643d68c8cba361` (this branch with main's batch 95 merged; over the head that ran its four it holds this report's text and merges of main alone), 5:20:02 to 5:27:01 AM: tsc exit 0; the near tests "Test Files  6 passed (6)", "Tests  54 passed (54)"; the whole-take test "Tests  23 passed (23)"; the performer's whole test "Tests  118 passed (118)" (115 on batch 94).
+- The printed take MOVED, by main's batch 95 and not by a commit of mine: 41034 ticks, sum `924aab8abe3abfd3306c77070212cb64bf96d841022690021c9dab0d56f126c2` (on batch 94: 40814 ticks, sum `709587a3906a332b3a054dbd70de80ad7a4a39ef0b5e226f255a7b7977a04d44`). Batch 95 brought the performer's head `5596227e` and the kept take's file written anew; between the head that ran its four and the checked tip nothing of the spider's or the alligator's files differs but this report (read by git). The spider's five strikes now fall at ticks 21966, 22294, 22737, 23067 and 23396, each with its body and its eyes in the frame at all 30 ticks. The new count and sum are the base for my later lay checks.
+- The head offered stays `20864d40ed3a68b81da64ccf22422dc11915c9eb` (green by its four, entry 396); it holds batch 94 and not batch 95. The four have not run on a tip with batch 95.
+- SLIP 281, said plainly: after a cut of my memory at about 5:22 AM, beside the running lay's check, I went on before the reread of my brief: I wrote one line of my state and began the wait on the check with one poll. No picture was opened, no mail sent, nothing was committed or pushed, nothing that moves the take went out. The reread is done whole since, beside the running check, as reads of text alone. With it the slips since my last report are six; the report's second sending says so.
+- Now: the report's second sending for the limit of 4:55 AM; then the raised forelegs' second bend and curled tip, as a drawing alone.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 5:20 AM MT, Dec 8: the four GREEN whole on the thirty-third take's head; it is the head offered now
 
 - GREEN whole in one run. MEASURED, the four alone on `20864d40ed3a68b81da64ccf22422dc11915c9eb` (the thirty-third take `5b402f5f` with one entry of this report over it; it holds main's batch 94), 4:17:56 to 5:19:15 AM: tsc exit 0; the build exit 0; the tests exit 0, "Test Files  252 passed (252)", "Tests  2727 passed | 1 expected fail | 2 skipped (2730)", "Duration  3612.54s"; determinism exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. Nothing ran beside them but waiting, text and pushes.
