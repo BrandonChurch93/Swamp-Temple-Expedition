@@ -444,4 +444,65 @@ describe('the light a room\'s lit water throws up', () => {
     expect(sky).toBeGreaterThan(0);
     expect(page.slice(sky, page.indexOf('outside.drawSample(ctx)', sky))).toContain('setThrown(outside.thrown, [], look.water.roomThrowM, look.water.roomThrowEveryM, 0);');
   });
+
+  it('takes the water\'s colour: three shares of the look file, each from 0 to 1 and one over 0, warm in the file (the water is brown); the pool\'s light is the shaft\'s times the share times the colour, and the page hands the file\'s colour on', () => {
+    const tint = w.roomThrowTint;
+    expect(tint).toEqual(lookFile.water.roomThrowTint);
+    expect(typeof lookFile.water.roomThrowTintNote).toBe('string');
+    expect(tint).toHaveLength(3);
+    // The light comes up out of brown water: the most of the red is left, less of the green, least of the blue; and it is a colour, not a second share: its largest part is whole.
+    expect(tint[0]).toBeGreaterThan(tint[1]);
+    expect(tint[1]).toBeGreaterThan(tint[2]);
+    expect(tint[2]).toBeGreaterThan(0);
+    expect(Math.max(...tint)).toBe(1);
+    const bent = (value: unknown) => {
+      const file = JSON.parse(JSON.stringify(lookFile));
+      file.water.roomThrowTint = value;
+      return () => readLook(file, config.look.lightGroups, ids);
+    };
+    expect(bent([1, -0.1, 0.5])).toThrow(/roomThrowTint/);
+    expect(bent([1, 1.1, 0.5])).toThrow(/roomThrowTint/);
+    expect(bent([0, 0, 0])).toThrow(/roomThrowTint/);
+    expect(bent([1, 0.5])).toThrow();
+    expect(bent([1, 1, 1])).not.toThrow();
+    expect(bent([0, 0, 1])).not.toThrow();
+    const gone = JSON.parse(JSON.stringify(lookFile));
+    delete gone.water.roomThrowTint;
+    expect(() => readLook(gone, config.look.lightGroups, ids)).toThrow(/roomThrowTint/);
+    const noNote = JSON.parse(JSON.stringify(lookFile));
+    delete noNote.water.roomThrowTintNote;
+    expect(() => readLook(noNote, config.look.lightGroups, ids)).toThrow(/roomThrowTintNote/);
+    // The pool: the shaft's light times the share, part by part times the colour; without a colour, the shaft's own.
+    expect(thrownPoolsOf([down], room, 0.25, 2, [1, 0.5, 0.2])[0].light).toEqual([1, 0.25, 0.05]);
+    expect(thrownPoolsOf([down], room, 0.25, 2, [1, 1, 1])).toEqual(thrownPoolsOf([down], room, 0.25, 2));
+    expect(thrownPoolsOf([down], room, 0.25, 2, [0, 0, 1])[0].light).toEqual([0, 0, 0.25]);
+    // The page: the same room drawn with the file's colour and with none: each part of the thrown light is the uncoloured one times the file's share of it.
+    const thrownBy = (file: unknown): THREE.Vector3 => {
+      const hook = makeLook({ config, layout, inventory: null, lookFile: file }, null);
+      const model = new THREE.Group().add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ name: surfaceNames(look)[0] })));
+      hook.dressModel(null, model);
+      const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      ((model.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).onBeforeCompile(shader as never, null as never);
+      const eyes = [mid[0], room.waterY + 1, mid[2]];
+      const picture = pictureOf([sheetAt('room.water', mid[0], room.waterY, mid[2])], eyes);
+      hook.setPicture(picture);
+      const camera = new THREE.PerspectiveCamera();
+      camera.position.set(eyes[0], eyes[1], eyes[2]);
+      const group = new THREE.Scene();
+      const sheet = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial());
+      sheet.userData = { standIn: true, part: 'room.water', unit: 'a unit', piece: null };
+      group.add(sheet);
+      const quiet = { clippingPlanes: [], setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined, render: () => undefined };
+      hook.drawSample({ frame: { renderer: quiet }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 3, width: 64, height: 36, diagnostic: null, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext, { group, camera, picture });
+      return (shader.uniforms.uSfThrowLight.value as THREE.Vector3[])[0].clone();
+    };
+    const plain = JSON.parse(JSON.stringify(lookFile));
+    plain.water.roomThrowTint = [1, 1, 1];
+    const white = thrownBy(plain);
+    const coloured = thrownBy(lookFile);
+    expect(white.x + white.y + white.z).toBeGreaterThan(0);
+    expect(coloured.x).toBeCloseTo(white.x * tint[0], 9);
+    expect(coloured.y).toBeCloseTo(white.y * tint[1], 9);
+    expect(coloured.z).toBeCloseTo(white.z * tint[2], 9);
+  });
 });
