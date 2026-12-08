@@ -14,7 +14,7 @@ import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { apartFaults, backCornerGap, carveOwnFaults, fallenFaults, fallenRootDampFaults, fallenRootFaults, wetOf, FLOAT, USHORT, fringeBandFaults, fringeRowFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, roundFaults, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { apartFaults, backCornerGap, carveOwnFaults, crownCutFaults, fallenFaults, fallenRootDampFaults, fallenRootFaults, wetOf, FLOAT, USHORT, fringeBandFaults, fringeRowFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, roundFaults, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -258,6 +258,26 @@ describe('the fallen heads of the causeway: their files', () => {
       expect(has(roundFaults(backCornerGap(bytesOf(file), data.materials.stone, slab), least), /square where a rounded head is asked/), file).toBe(true);
     }
     expect(has(roundFaults(backCornerGap(bytesOf(made[0].record.file), STONE, [2, 3]), least), /no point in the slab/)).toBe(true);
+  });
+
+  it('cuts bands round the crown of a fallen head where the data names them for its side (crownCuts in fallenCarveEach, take 40; S04\'s fallen heads bear cut bands across band and crown, the deputy\'s note n3050): in every file of such a head the stone stands narrower in each cut than beside it, by half the cut\'s depth at least; the sample head\'s own list is empty; told from the head that bears none held to the other\'s cuts, from cuts looked for between the data\'s, from cuts that lie too close, and from numbers that are no cut', () => {
+    const cutsOf = (name: string): number[][] => numberOf<{ crownCuts?: number[][] }[]>('fallenCarveEach')[solidOf(area, name).centre[0] < WAY ? 0 : 1].crownCuts ?? [];
+    expect(numberOf<number[][]>('crownCuts')).toEqual([]);
+    const cut = names.filter((name) => cutsOf(name).length > 0);
+    expect(cut.length).toBeGreaterThan(0);
+    for (const { name, record } of made) expect(crownCutFaults(bytesOf(record.file), STONE, cutsOf(name)), record.file).toEqual([]);
+    const cuts = cutsOf(cut[0]);
+    const [bearing, plain] = [made.find(({ name }) => name === cut[0])!, made.find(({ name }) => cutsOf(name).length === 0)];
+    // a head the data cuts no band into is told when it is held to the other head's cuts
+    expect(plain).toBeDefined();
+    expect(has(crownCutFaults(bytesOf(plain!.record.file), STONE, cuts), /no band is cut round the crown/)).toBe(true);
+    // the cut head itself, looked at where no cut lies: cuts sought midway between each two of the data's, on the stone that stands between them
+    expect(cuts.length).toBeGreaterThan(1);
+    const between = cuts.slice(1).map(([at, wide, deep], i) => [(at + cuts[i][0]) / 2, wide, deep]);
+    expect(has(crownCutFaults(bytesOf(bearing.record.file), STONE, between), /no band is cut round the crown/)).toBe(true);
+    expect(has(crownCutFaults(bytesOf(bearing.record.file), STONE, [cuts[0], between[0]]), /no uncut stone stands between them/)).toBe(true);
+    expect(has(crownCutFaults(bytesOf(bearing.record.file), STONE, [[cuts[0][0], 0, cuts[0][2]]]), /are not three numbers over 0 each/)).toBe(true);
+    expect(has(crownCutFaults(bytesOf(bearing.record.file), 'some-other-stone', cuts), /has no mesh of the material/)).toBe(true);
   });
 
   it('keeps each face pale: the moss on it, by area, lies inside the data\'s fallenFaceMoss at every tier; told from a face with twice the moss, from one with half and from a file that shows no face', () => {
