@@ -584,10 +584,29 @@ def things():
         facts.setdefault('heads', []).append({'thing': K['thing'], 'cells': [nu, nv], 'faces': len(F)})
     return facts
 
+def algae():
+    """Green under the room's water (the lead's own mail of 4:48 PM MT, Dec 7, 2026, on S10's mossed walls: `the moss mask raised in patches, one optional key in your own shapes.json; no point moves, no new surface`): on the laid stone of the solids that a row of `things.algae.rows` names, the look's moss mask (the vertex colour's red, src/core/draw.ts) is raised in patches at every point that lies under the layout's water level and, where the row says so, `belowTopM` under the solid's own top (a ledge's top is walked on and stays as laid). The hall's stone script is not read differently: this runs on what it has laid, before anything is written. Without the key nothing changes, to the same bytes."""
+    SH, AREA, UNIT = G['SH'], G['AREA'], G['UNIT']; slug, noise, Vector = G['slug'], G['noise'], G['Vector']
+    K = (SH.get('things') or {}).get('algae')
+    if not K: return None
+    re_ = __import__('re'); water = AREA['water_level_y']; sc = K['scaleM']; seen = raised = 0
+    for s in AREA['solids']:
+        row = next((r for r in K['rows'] if re_.search(r['match'], s['name'])), None)
+        if not row: continue
+        under = min(water, s['centre'][1] + s['size'][1] / 2 - row.get('belowTopM', 0.0))
+        for x in G['PARTS'].get(f"{UNIT}.{slug(s['name'])}", {}).values():
+            for i, q in enumerate(x.v):
+                if q[1] >= under: continue
+                seen += 1; n = 0.5 + 0.5 * noise.noise(Vector((q[0] / sc + K['seed'], q[1] / sc, q[2] / sc)))
+                m = K['by01'] * row.get('share01', 1.0) * clamp((n - K['from01']) / K['edge01'])
+                if m > x.col[i][0]: x.col[i] = (m, x.col[i][1], x.col[i][2]); raised += 1
+    return {'pointsUnderWater': seen, 'pointsRaised': raised}
+
 laid_stone = G['build']
 def build():
-    facts = laid_stone(); made = things()
+    facts = laid_stone(); green = algae(); made = things()
     if made: facts['things'] = made
+    if green: facts.setdefault('things', {})['algae'] = green
     return facts
 G['build'] = build
 exec(compile('\n' * HEAD.count('\n') + MARK + TAIL, HALLS, 'exec'), G)   # the hall's sets: the smaller ones, then the full one, each with its table
