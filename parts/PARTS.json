@@ -4840,7 +4840,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4965,7 +4965,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4997,11 +4997,11 @@
           "files": [
             {
               "path": "public/models/gate/hanging-moss.glb",
-              "sha256": "1cfa20852c9baeb545fd82d114a3cc078ac45300897dc103221934fb1ce72a40"
+              "sha256": "4e7c3397d18c0ee31382c55f919eb9954557c16826390b51aaf67c98bc69f0ab"
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5037,7 +5037,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5073,7 +5073,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5105,11 +5105,11 @@
           "files": [
             {
               "path": "public/models/gate/thin-bare-limbs.glb",
-              "sha256": "4b78600b760240eb70eff74a1b1de263a0dfc434e37a0d7c2694066e17193887"
+              "sha256": "0f605d9a777b68caccf5448d21e09b60ef82396808a19eb09b6d9d82d11bb1ca"
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5145,7 +5145,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
