@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:32 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:41 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:41 AM MT, Dec 8: slip 293 said; my tests' take on the tip with batch 98
+
+- SLIP 293, said plainly. After a cut of my memory (about 9:31 AM MT, Dec 8, nothing running) I went on before the reread that my brief puts first, from about 9:31 to 9:33 AM MT by the commands' own clock prints: I read lines of my own system's code, of the config and of the kit for the deputy's question, wrote the answer's text and entry 419, read what main brought (batch 98), pushed entry 419 with its merge of main (it does not name this slip), saved the deputy's line of 9:32 AM MT, brought my working tree to the tip, wrote two lines of my state file, started the check below, changed the scratch script of my report's second sending and read the check's file once. No picture opened, no mail, nothing that moves the take, nothing committed but text and the merge of main. The reread was then done whole, beside the running check, as reads of text alone. My state file's count of slips stands at 293.
+- MEASURED on my tip `f9e3ddcb1f2c7776968b903c3fec8fe94ac5b653` (entry 419; it holds main `7af92b3c67a0665ca0fbf6626732474636672b86` with batch 98, and the thirty-fifth take), alone, 9:32:55 to 9:40:41 AM MT, Dec 8, by my scratch check: `npx tsc --noEmit -p .` exit 0; my near tests green (6 files, 54 tests); `tests/creatures/whole-take.test.ts` green (23 tests), and it prints 41036 ticks, sum `6a6042fcceed36b4cf8b4c987c945e762a28967ebb5418fe831f4a994e8296e9`; `src/perform/whole.test.ts` green (122 tests); the spider strikes at ticks 21966, 22294, 22737, 23067 and 23396, its body and its eyes in the frame at all 30 ticks of each, as before.
+- What that says: on the tree with batch 97 the same test printed 41036 ticks and the sum `afffdce1f49f403ed63d7b16899820bf6a3e5e2bce4328778121010aca11bd14`, with the thirty-fifth take and without it. So the printed sum moved with batch 98, by work of other folders that the batch brought, at the same length; no commit of mine lies between the two but text. Whether the thirty-fifth take moves the take on batch 98's own tree is UNKNOWN by a pair of runs there: it changes the drawing's files alone, and it was MEASURED not to move it on batch 97's tree.
+- The four have not run on this tip. The head I offer stays `cdbe2d72b59a511eae606fa90997b5e4f7aa2cbe` (green by its four, entry 419), which holds batch 97 and not batch 98.
+- Next: my report's second sending; then the fallen spider seen from the camera of `escape.test`, its curled pose in scratch alone.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 9:32 AM MT, Dec 8: my four green whole on `cdbe2d72` (the thirty-fifth take's head; the head I offer now); the deputy's question on `escape.test` answered by code
 
 - GREEN whole in one run. MEASURED, the four alone on `cdbe2d72b59a511eae606fa90997b5e4f7aa2cbe` (the spider's thirty-fifth take `f8bb1d17bd6b43659d232518645ec331e4aef7b9` with main `eb3910ac26bf6d408bf91a99c15d719f2c90bfd5` merged, which holds batch 97), 8:26:14 to 9:29:32 AM MT, Dec 8:
