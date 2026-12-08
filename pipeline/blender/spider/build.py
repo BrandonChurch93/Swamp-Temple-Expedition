@@ -68,7 +68,7 @@ def fang_name(side): return f"{SK['fang']}{LG['sideNames'][SIDES.index(side)]}"
 
 class Shell:
     """The faces of the one skin, gathered in the layout's frame, each face turned away from a point inside; each point with the bones that hold it."""
-    def __init__(self): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind = [], [], [], [], [], 'skin', None; self.tips, self.tip = [], False; self.n, self.out = [], None  # tips: whether a point is a hair's tip (the tone of proportions.json); n: for a hair's point the way the skin faces at the hair's root (coat.hairSkinNormal01), None for a point of the skin
+    def __init__(self): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind = [], [], [], [], [], 'skin', None; self.tips, self.tip = [], False; self.n, self.out = [], None; self.joint = {}  # tips: whether a point is a hair's tip (the tone of proportions.json); n: for a hair's point the way the skin faces at the hair's root (coat.hairSkinNormal01), None for a point of the skin
     def point(self, p, uv):
         self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); self.tips.append(self.tip); self.n.append(Vector(self.out) if self.out is not None else None); return len(self.v) - 1
     def face(self, idx, inside):
@@ -258,6 +258,9 @@ def tube(sh, rows, around, row, across):
         upv = sidev.cross(along).normalized()
         sh.bind = bind
         rings.append([sh.point(p + (sidev * math.cos(TWO_PI * j / around) + upv * math.sin(TWO_PI * j / around)) * radius, strip_uv(row, j / around, v)) for j in range(around + 1)])
+        # A ring that two bones hold is a joint's (tone.jointSkin): its skin is darker, so that skin bared where the joint opens reads as a crease in the coat.
+        if len(bind) > 1 and PR.get('tone', {}).get('jointSkin') is not None:
+            for idx in rings[-1]: sh.joint[idx] = PR['tone']['jointSkin']
     for i, (ra, rb) in enumerate(zip(rings, rings[1:])):
         inside = (rows[i][0] + rows[i + 1][0]) / 2
         for j in range(around): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], inside)
@@ -287,31 +290,56 @@ def hairs(sh, rows, row, across, over=None, parts=1):
         H = dict(H0, **by[min(int(v * parts), parts - 1)]) if by else H0
         # A part's count to a round as a share of the leg's own (around01), so that the thinner coat's fewer hairs stay fewer there too.
         if 'around01' in H: H = dict(H, around=max(3, round(H0['around'] * H['around01'])))
+        # At a joint (a ring held by two bones) the coat may carry numbers of its own over its part's (legs.hair.atJoint).
+        if len(bind) > 1 and 'atJoint' in H0: H = dict(H, **H0['atJoint'])
         along = (rows[min(i + 1, len(rows) - 1)][0] - rows[max(i - 1, 0)][0]).normalized()
         q, radius_q, v_q, _ = rows[i + 1]
+        along_q = (rows[min(i + 2, len(rows) - 1)][0] - rows[i][0]).normalized()
         for m in range(H['between'] + 1):
             k = m / (H['between'] + 1)
-            rounds.append((lerp(p, q, k), lerp(radius, radius_q, k), lerp(v, v_q, k), bind, along, H))
-    for i, (p, radius, v, bind, along, H) in enumerate(rounds):
-        sidev = (across - along * across.dot(along)).normalized()
-        upv = sidev.cross(along).normalized()
+            rounds.append((lerp(p, q, k), lerp(radius, radius_q, k), lerp(v, v_q, k), bind, along, H, (p, radius, q, radius_q, along_q, k)))
+    for i, (p, radius, v, bind, along_round, H, ring) in enumerate(rounds):
+        sidev = (across - along_round * across.dot(along_round)).normalized()
+        upv = sidev.cross(along_round).normalized()
         sh.bind = bind
         for j in range(H['around']):
             a = TWO_PI * (j + (i % 2) / 2 + (chance(row, i, j, 0) - 0.5) * H['stray01']) / H['around']
-            out = sidev * math.cos(a) + upv * math.sin(a)
-            across_it = along.cross(out)
-            foot = p + out * (radius * (1 - H['sunk01']))
+            out_round = sidev * math.cos(a) + upv * math.sin(a)
+            foot0 = p + out_round * (radius * (1 - H['sunk01']))
             long_m = (H['longRadii'] * radius + H['longThick01'] * thick) * (1 - H['differ01'] * chance(row, i, j, 1))
             lean = math.radians(H['leanDeg'] * (1 - H.get('leanDiffer01', H['differ01']) * chance(row, i, j, 2)))
             # A guard hair: one in so many stands longer than the rest, where its tip then still stands over the floor.
             lean_guard = math.radians(H.get('guardLeanDeg', H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(row, i, j, 2)))
-            guard = chance(row, i, j, 3) < H.get('guardShare01', 0) and (foot + (out * math.cos(lean_guard) + along * math.sin(lean_guard)) * long_m * H['guardTimes']).y > GROUND
+            guard = chance(row, i, j, 3) < H.get('guardShare01', 0) and (foot0 + (out_round * math.cos(lean_guard) + along_round * math.sin(lean_guard)) * long_m * H['guardTimes']).y > GROUND
             if guard: long_m, lean = long_m * H['guardTimes'], lean_guard
             # A guard hair is finer than the coat's (legs.hair.guardWide01 of the coat's breadth): a wisp over the fur, not a thorn.
             wide = H['wideRadii'] * radius * (H.get('guardWide01', 1.0) if guard else 1.0)
+            # Where a bristle stands. First on the skin itself (legs.hair.onSkin): a round between two rings stands on the skin that runs between
+            # them, each bristle on the line from its place on the ring before to its place on the ring after, and leans as the skin there runs;
+            # round a bend the skin's outer side is drawn out long, and rounds laid by the limb's middle line crowd by the ring before and leave
+            # the bend's crown bare. Its root lies under the skin by sunk01 of the radius, but by no more than sunkRise01 of how far its own tip
+            # stands out from its root (legs.hair.sunkRise01): a short bristle that lies along the limb would else lie under the skin from root
+            # to tip. A bristle that would so stand too far into the floor stands as it stood before these two keys, so that none is lost by them.
+            stands = []
+            if H.get('onSkin') or 'sunkRise01' in H:
+                out, along, on_skin = out_round, along_round, p + out_round * radius
+                if H.get('onSkin'):
+                    p_i, radius_i, p_q, radius_q, along_q, k = ring
+                    side_q = (across - along_q * across.dot(along_q)).normalized()
+                    out_q = side_q * math.cos(a) + side_q.cross(along_q).normalized() * math.sin(a)
+                    on_skin = lerp(p_i + out_round * radius_i, p_q + out_q * radius_q, k)
+                    out = lerp(out_round, out_q, k).normalized()
+                    along = lerp(along_round, along_q, k)
+                    along = (along - out * along.dot(out)).normalized()
+                sunk = radius * H['sunk01']
+                if 'sunkRise01' in H: sunk = min(sunk, H['sunkRise01'] * long_m * math.cos(lean))
+                stands.append((on_skin - out * sunk, out, along))
+            stands.append((foot0, out_round, along_round))
             # No hair into the floor (legs.hair.underFloorM): one whose tip or root would stand lower than that under the floor at the stand is left out.
-            tip_at = foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m
-            if 'underFloorM' in H and min(tip_at.y, foot.y - wide / 2) < GROUND - H['underFloorM']: continue
+            stand = next((s for s in stands if not ('underFloorM' in H and min((s[0] + (s[1] * math.cos(lean) + s[2] * math.sin(lean)) * long_m).y, s[0].y - wide / 2) < GROUND - H['underFloorM'])), None)
+            if stand is None: continue
+            foot, out, along = stand
+            across_it = along.cross(out)
             uv = strip_uv(row, (a / TWO_PI) % 1, v)
             sh.out = out
             base = [sh.point(foot + across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot - across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot + along * (wide / 2), uv)]
@@ -542,7 +570,7 @@ def make_objects(sh, bones):
     if PR.get('tone'):
         me.attributes.new(PR['tone']['attribute'], 'FLOAT', 'POINT')
         tone = me.attributes[PR['tone']['attribute']]
-        for i in range(len(sh.v)): tone.data[i].value = tone_of(sh.t[i], sh.tips[i])
+        for i in range(len(sh.v)): tone.data[i].value = sh.joint.get(i, tone_of(sh.t[i], sh.tips[i]))
     skin_ob = bpy.data.objects.new(UNIT, me)
     bpy.context.scene.collection.objects.link(skin_ob)
     arm = bpy.data.armatures.new(SK['name'])
