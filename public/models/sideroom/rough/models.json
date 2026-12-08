@@ -95,9 +95,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 696,
-   "bytes": 39196,
-   "sha256": "a26621f6aa2b4d6205d6e3271fc847a3700ab60ad7330d0d0f99c3325c37f43f"
+   "triangles": 960,
+   "bytes": 56380,
+   "sha256": "ee3c5e3e1de37ac7e28072e295491ae3c32ece4385daef7c460d96e2705dc955"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -105,9 +105,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1740,
-   "bytes": 83272,
-   "sha256": "eae7310b0448fb2dcb2b63c8b4ae7d80d4544f504c160ff88dba1d90ddbdf23f"
+   "triangles": 4080,
+   "bytes": 215340,
+   "sha256": "73e6e214c876de6eaef3d5086f7cbfc7e52249e99809ceae4dc30a368aba2937"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -261,17 +261,17 @@
     "spider-web"
    ],
    "triangles": 5502,
-   "bytes": 360752,
-   "sha256": "fd4c00b4ca69775726df83d3b42cb8382df61ee38cec4619dfb510f11ff5adb4"
+   "bytes": 360692,
+   "sha256": "567fa51ce16d2be055e360880d8b866a3f47e1fa7ad0dd0c9eeeb5f646908627"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 42959,
+ "triangles": 45563,
  "dressing": [],
  "stone": {
   "solids": 19,
-  "blocks": 224,
+  "blocks": 247,
   "leftOpen": [
    "Opening in the cell roof"
   ],
