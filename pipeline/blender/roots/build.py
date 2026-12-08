@@ -2361,8 +2361,12 @@ def build_cut_vines():
     rgl = rng_for('cutVines:lean') if any(kd.get('leanM') for kd in K['kinds']) else None                          # the heart's take 25: strands that lean and bow draw from a seed of their own; shapes without the key are made as before
     rng = rng_for('cutVines'); F, S = K['fall'], K['swing']; rest_lo = (lo[0] + F['restInM'], lo[2] + F['restInM']); rest_hi = (hi[0] + F['restBesideM'], hi[2] + F['restOutM'])
     facts = {'strands': 0, 'leaves': 0, 'nodes': 0, 'longestLengthM': 0.0, 'cutOverFloorM': [None, None], 'floorM': None}
-    def disc(sh, at, r, sides, up):
-        """The bare wood of a cut end: a small round face, a hair off the end it lies on."""
+    def disc(sh, at, r, sides, up, d=None):
+        """The bare wood of a cut end: a small round face, a hair off the end it lies on. With `d` (take 48: the way's own direction at the cut) the face lies across the way, where the old one lay flat as a floor."""
+        if d is not None:
+            nrm = d * -up; u = nrm.cross(Vector((0, 1, 0))); u = (u if u.length > 1e-6 else nrm.cross(Vector((1, 0, 0)))).normalized(); v = nrm.cross(u); c = Vector(at) + nrm * K['cutFaceOffM']
+            ring = [c + (u * math.cos(2 * math.pi * i / sides) + v * math.sin(2 * math.pi * i / sides)) * r for i in range(sides)]
+            sh.add([tuple(c)] + [tuple(q) for q in ring], [[0, 1 + i, 1 + (i + 1) % sides] for i in range(sides)], [(0.5, 0.5)] + [(0.5 + 0.5 * math.cos(2 * math.pi * i / sides), 0.5 + 0.5 * math.sin(2 * math.pi * i / sides)) for i in range(sides)]); return
         c = (at[0], at[1] + up * K['cutFaceOffM'], at[2]); ring = [(c[0] + r * math.cos(2 * math.pi * i / sides), c[1], c[2] + r * math.sin(2 * math.pi * i / sides)) for i in range(sides)]
         sh.add([c] + ring, [[0, 1 + (i + 1) % sides, 1 + i] if up > 0 else [0, 1 + i, 1 + (i + 1) % sides] for i in range(sides)], [(0.5, 0.5)] + [(0.5 + 0.5 * math.cos(2 * math.pi * i / sides), 0.5 + 0.5 * math.sin(2 * math.pi * i / sides)) for i in range(sides)])
     k = 0
@@ -2386,10 +2390,27 @@ def build_cut_vines():
                     pts = [(max(lo[0] + r0, min(hi[0] - r0, p[0] + sg * fk * o)), p[1], p[2]) for o, p in zip(offs, pts)]
                 else: pts = [(max(lo[0] + r0, min(hi[0] - r0, p[0] + ln * (i / m - 0.5) + bw * math.sin(math.pi * i / m) + (ca * min(1.0, (pts[0][1] - p[1]) / cu['fromM']) * math.sin(2 * math.pi * ct * i / m + cp) if cu else 0.0))), p[1], p[2]) for i, p in enumerate(pts)]
             if kind.get('ways'):                                                                           # the heart's take 47 (the deputy's note n3087: thin strips that hang free before the idol, where 12b's figure is clasped by a few great roots): a kind that names `ways` lays each of its roots on a way of its own inside the thing's box, from one share of the box's width and height to another, sagging on its way, at its own depth and thickness; it runs down all its length, so that it parts at the cut as every strand does; the numbers drawn above stay drawn; kinds without the key are made as before
-                wy = kind['ways'][_]; r0 = wy['radiusM']; top, foot = (lerp(lo[1] + r0, hi[1] - r0, s) for s in wy['y01']); xa, xb = (lerp(lo[0] + r0, hi[0] - r0, s) for s in wy['x01']); z = lerp(lo[2] + r0, hi[2] - r0, wy['deep01']); x = (xa + xb) / 2; floor = floor_at(x, z)
-                assert len(kind['ways']) == kind['count'] and top > foot and wy['sagM'] * math.pi < top - foot, 'a way runs down all its length, and a kind has a way for each of its roots'
-                m = max(6, round(math.hypot(xb - xa, top - foot) / K['stepM']))
-                pts = [(max(lo[0] + r0, min(hi[0] - r0, xa + (xb - xa) * (i / m) + wy['bowM'] * math.sin(math.pi * i / m))), top - (top - foot) * (i / m) - wy['sagM'] * math.sin(math.pi * i / m), z) for i in range(m + 1)]; radii = [r0 * lerp(1.0, wy['tip01'], i / m) for i in range(m + 1)]
+                wy = kind['ways'][_]; r0 = wy['radiusM']; assert len(kind['ways']) == kind['count'], 'a kind has a way for each of its roots'
+                if wy.get('via'):                                                                          # the heart's take 48 (seen beside 12b from the walker's eye: the straight way of take 47 passed under the idol, even as a pipe, its ends flat in the open): a way through places of its own (`via`: across, up and deep in the box, each 0 to 1), a curve through them laid in steps of stepM; it may start and end at the box's foot, so that its ends look down, away from his eye. A way without the key is laid as take 47 laid it
+                    P = [Vector((lerp(lo[0] + r0, hi[0] - r0, s[0]), lerp(lo[1] + r0, hi[1] - r0, s[1]), lerp(lo[2] + r0, hi[2] - r0, s[2]))) for s in wy['via']]; assert len(P) >= 3, 'a way through three places at the least'
+                    E = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]; N = 60 * (len(P) - 1); fine = []
+                    for u in range(N + 1):
+                        s = u * (len(P) - 1) / N; i = min(int(s), len(P) - 2); t = s - i; a, b_, c, d = E[i], E[i + 1], E[i + 2], E[i + 3]
+                        fine.append((b_ * 2 + (c - a) * t + (a * 2 - b_ * 5 + c * 4 - d) * t * t + (b_ * 3 - a - c * 3 + d) * t * t * t) * 0.5)
+                    cum = [0.0]
+                    for a, b_ in zip(fine, fine[1:]): cum.append(cum[-1] + (b_ - a).length)
+                    m = max(6, round(cum[-1] / K['stepM'])); pts = []; j = 0
+                    for i in range(m + 1):
+                        at = cum[-1] * i / m
+                        while j < N - 1 and cum[j + 1] < at: j += 1
+                        q = fine[j].lerp(fine[j + 1], (at - cum[j]) / max(1e-12, cum[j + 1] - cum[j])); pts.append((max(lo[0] + r0, min(hi[0] - r0, q.x)), max(lo[1] + r0, min(hi[1] - r0, q.y)), max(lo[2] + r0, min(hi[2] - r0, q.z))))
+                    x, z = pts[0][0], pts[0][2]; top, foot = max(p[1] for p in pts), min(p[1] for p in pts); floor = floor_at(x, z)
+                else:
+                    top, foot = (lerp(lo[1] + r0, hi[1] - r0, s) for s in wy['y01']); xa, xb = (lerp(lo[0] + r0, hi[0] - r0, s) for s in wy['x01']); z = lerp(lo[2] + r0, hi[2] - r0, wy['deep01']); x = (xa + xb) / 2; floor = floor_at(x, z)
+                    assert top > foot and wy['sagM'] * math.pi < top - foot, 'a way runs down all its length'
+                    m = max(6, round(math.hypot(xb - xa, top - foot) / K['stepM']))
+                    pts = [(max(lo[0] + r0, min(hi[0] - r0, xa + (xb - xa) * (i / m) + wy['bowM'] * math.sin(math.pi * i / m))), top - (top - foot) * (i / m) - wy['sagM'] * math.sin(math.pi * i / m), z) for i in range(m + 1)]
+                radii = [r0 * lerp(1.0, wy['tip01'], i / m) for i in range(m + 1)]
             masks = (rng.uniform(*kind['moss01']), rng.uniform(*kind['wet01']), OPEN[2]); lies = lambda p, out, masks=masks: masks
             leaves = []                                                                                    # each leaf by the point of the strand it grows from: the same leaf in both files
             if L:
@@ -2407,9 +2428,11 @@ def build_cut_vines():
             for _i, V, Fc, UV in leaves: shape(whole, slug(L['material'])).add(V, Fc, UV)
             # The same strand in pieces: where the blade goes through it, and the lengths below.
             want = floor + rng.uniform(*K['cutOverFloorM']); ic = max(2, min(m - 2, next((i for i, q in enumerate(pts) if q[1] <= want), m - 2)))
+            wy = kind['ways'][_] if kind.get('ways') else None; dc = None
+            if wy and wy.get('cutAt01') is not None: ic = max(2, min(m - 2, round(m * wy['cutAt01']))); dc = (Vector(pts[ic + 1]) - Vector(pts[ic - 1])).normalized()   # take 48: a way may name where the blade goes through it (a share of its length; the draw before it is kept, so that every other root is made as before), and its bare wood lies across the way there
             name = f'hang-{k:02d}'; key = f'{cut}@{name}'; pv = Vector(pts[0]); a = rng.uniform(-S['axisTurnDeg'], S['axisTurnDeg']) * math.pi / 180
             NODES[key] = {'node': name, 'p': pv, 'q': Quaternion((1, 0, 0, 0)), 'pivot': pv, 'moves': {'kind': 'swing', 'startShare': round(rng.uniform(*S['startShare01']), 3), 'axis': [round(math.sin(a), 6), 0.0, round(math.cos(a), 6)], 'deg': round(rng.uniform(*S['deg']) * rng.choice((-1, 1)), 2), 'turns': round(rng.uniform(*S['turns']), 2)}}
-            tube(shape(key, mat), pts[:ic + 1], radii[:ic + 1], kind['sides'], K['tileM'], both=bool(kind.get('ways')), tone=False, lies=lies); disc(shape(key, slug(K['cutMaterial'])), pts[ic], radii[ic], kind['sides'], -1)
+            tube(shape(key, mat), pts[:ic + 1], radii[:ic + 1], kind['sides'], K['tileM'], both=bool(kind.get('ways')), tone=False, lies=lies); disc(shape(key, slug(K['cutMaterial'])), pts[ic], radii[ic], kind['sides'], -1, dc)
             for i, V, Fc, UV in leaves:
                 if i < ic: shape(key, slug(L['material'])).add(V, Fc, UV)
             below = sum((Vector(pts[i + 1]) - Vector(pts[i])).length for i in range(ic, m)); count = max(1, math.ceil(below / F['lengthM'])); ends = [ic + round((m - ic) * j / count) for j in range(count + 1)]
@@ -2425,7 +2448,7 @@ def build_cut_vines():
                 NODES[key] = {'node': name, 'p': Vector((rx, floor_at(rx, rz) + lift, rz)), 'q': Quaternion((s45, d.z * s45, 0, -d.x * s45)), 'pivot': ft,
                               'moves': {'kind': 'fall', 'startShare': round(rng.uniform(*F['startShare01']), 3), 'dropShare': round(rng.uniform(*F['dropShare01']), 3), 'from': [round(v, 4) for v in ft], 'drop': [round(ft.x, 4), round(floor + rad[-1], 4), round(ft.z, 4)]}}
                 tube(shape(key, mat), sub, rad, kind['sides'], K['tileM'], both=True, tone=False, lies=lies)
-                if j == 0: disc(shape(key, slug(K['cutMaterial'])), sub[0], rad[0], kind['sides'], 1)
+                if j == 0: disc(shape(key, slug(K['cutMaterial'])), sub[0], rad[0], kind['sides'], 1, dc)
                 for i, V, Fc, UV in leaves:
                     if a0 <= i < a1 or (j == count - 1 and i == a1): shape(key, slug(L['material'])).add(V, Fc, UV)
                 facts['nodes'] += 1; facts['longestLengthM'] = max(facts['longestLengthM'], round(length, 3))
