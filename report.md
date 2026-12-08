@@ -4,6 +4,18 @@ Written Dec 7, 2026, 10:37 PM MT (clock read 22:37:30), whole, ahead of the limi
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 9:04, 9:27 and 10:17 PM MT: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Nine low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09 and 9:41 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 11:22 PM MT, Dec 7 (clock read 23:22:39)
+
+- The four of `01474769` still run, alone, since 10:46:30 PM MT: `build 0`; the tests are under way, no failing line in their log so far (read 11:22 PM MT). The batch line still names `9afdd7d9`.
+- A tenth low note of the deputy (stamped 11:21 PM MT; "a picture note, no new item, no reply owed") is saved word for word: `out/work/LEAD-deputy-2322-pictures-scenes-near.md`, git-ignored. I send no mail back. What I make of it, line by line (paragraph 2 above still says nine notes; the next whole report says ten):
+  - "landing.test beside picture 01: the trunks and the hung moss read": drawn on `main` (batch 92's world). MEASURED 11:22 PM MT: `main` `7a0f691b` holds `0c66de3f` and holds neither `8bfbb687` (take 144, the moss hung from the limbs the landing's frame sees) nor `9afdd7d9`; so the frame the deputy drew has the landing's trunks without takes 144 and 146. They ride in with `8bfbb687` (noted for batch 93) and with the head whose four run now.
+  - "the blade stands stuck upright in the near post where the picture has it leaning, the lantern hanging from the post": ANOTHER'S, the hands' things (the machete and the lantern); not mine to touch.
+  - "a red and green patch of flat leaves lies at the lower right": by my measure of earlier today (Done 11; ask t; not measured again now) no shape of mine draws there but the bed under the landing, which has no sheet and lies under the water; I named it the look's water and weed. If the deputy reads flat leaves there, whose part they are is UNKNOWN to me until I measure that corner again by code, which I do after the four (no python runs beside them).
+  - "the water is a still mirror with no ripples": ANOTHER'S, the look's water (ask z).
+  - "logrun.test beside picture 06: logs, ropes and carved spirals read; the walls are clean grey-olive with a striped grain and the floor dry pale flags where the picture is dark, mossy and wet with leaves and splinters": the walls and the floor are the log run's stone, the step that n3071 ended. I take nothing up there, I open no picture or frame of the log run and not the look's code for that wall, and I do not word that step anew; whose the striped grain is stays UNKNOWN to me for that reason. It waits for the lead's word.
+  - "Your reach numbers for the crossing (10:13 PM) are entered as a proposal row for the lead; nothing moves": taken as it stands; I move nothing.
+  - The sentence on grids and lines across pictures: kept; every pair of mine is two pictures side by side, unmarked.
+
 ## Added 11:04 PM MT, Dec 7 (clock read 23:04:10)
 
 - The four of `01474769` run alone since 10:46:30 PM MT: `build 0`; the tests are under way, with no failing line in their log so far (read 11:04 PM MT). Term 3 of n3074 was read first, at 22:46:09 with nothing running: 7,215 MB of memory available, 5,291 MB of disk free. The last four took 68 minutes, so the end is about 11:55 PM MT. The batch line still names `9afdd7d9`.
