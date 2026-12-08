@@ -219,3 +219,19 @@ All green, inside their limits; no case was loosened, skipped or changed by the 
 stand as in batch 96. The file is 51 s longer than in batch 96: an emulator run on the site as it ships
 79.8 s where 59.4, the still of the landing 76.8 s where 70.5, the look of a part 202.5 s where 198.4; why
 is UNKNOWN, no head was run apart. Ask 29 in `report.md` is updated with these numbers.
+
+## After the lines: `main` merged
+
+`origin/main` moved while the lines ran, by kit text alone: `d9ebf46b` (six commits over `4a71b6ba`).
+Merged into the batch (`9a078c6a`) after the report's commit (`bd88bb53`): against the head the lines ran on
+it brings `kit/CLOCK.json` 10 in, 6 out and `kit/PROGRESS.md` 13 in, 4 out, and no other file. The fourteen
+test files that read those two files and the runner's own test ran again on the merge: 15 of 15 files, 267
+of 267 tests; `npx tsc --noEmit -p .` 0. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 98 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid (the deputy's
+note of 6:34 AM MT, Dec 8, names the look's `601da01e` on `agent/look-roof`, far's `e59eda9b` and perform's
+`a9faf863`, each by its own line).
