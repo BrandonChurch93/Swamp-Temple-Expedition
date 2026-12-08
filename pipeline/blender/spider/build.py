@@ -400,7 +400,9 @@ def hairs(sh, rows, row, across, over=None, parts=1):
             uv = strip_uv(row, (a / TWO_PI) % 1, v)
             sh.out = out
             base = [sh.point(foot + across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot - across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot + along * (wide / 2), uv)]
-            sh.tip = H.get('guardTipTone', True) if guard else True  # a guard hair's tip may be paler than the coat's (S08: the long hairs lit at the rim)
+            if 'rootTone' in H:  # a joint's coat may be paler at its roots too (legs.hair.atJoint.rootTone): a band of paler fur, not pale spines over a dark coat
+                for b in base: sh.joint[b] = H['rootTone']
+            sh.tip = H.get('guardTipTone', True) if guard else H.get('tipTone', True)  # a guard hair's tip may be paler than the coat's (S08: the long hairs lit at the rim); so may a joint's coat (legs.hair.atJoint.tipTone)
             tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
             sh.tip = False; sh.out = None
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], p)
