@@ -3210,6 +3210,80 @@ function faceSeen(p: Performer, to: Vec3): boolean {
 }
 
 /**
+ * The most of his frame's height a thing stands in at his look from close by, where a picture was taken close to
+ * it: the lead's word of 9:52 AM MT, Dec 8, 2026 (the deputy's note n3099: "BUILD the bend, 0.33 to 0.42 of frame
+ * height, and no step past 0.42 without the lead's word"). The config has no key for it (named in the report).
+ */
+export const CLOSE_SHARE_MOST = 0.42;
+
+/**
+ * The height of the eyes of the picture taken close to a thing: of the cameras of the unit he stands in
+ * (world/layout.json, `cameras`), the one nearest to the thing's middle, where it stands nearer to it than his own
+ * eyes do. Null where the unit has no such picture.
+ */
+function closeViewOf(p: Performer, shape: Shape): { eyeY: number } | null {
+  const unit = p.state.walker.table.at.split('.')[0];
+  const areas = p.world.sources.layout.areas as unknown as { unit?: string; cameras?: { p?: number[] }[] }[];
+  let best: { eyeY: number; far: number } | null = null;
+  for (const area of areas) if (area.unit === unit) for (const camera of area.cameras ?? []) {
+    if (!Array.isArray(camera.p) || camera.p.length !== 3) continue;
+    const far = apart(camera.p as unknown as Vec3, shape.centre);
+    if (best === null || far < best.far) best = { eyeY: camera.p[1] as number, far };
+  }
+  return best !== null && best.far < apart(p.state.walker.head.p, shape.centre) ? { eyeY: best.eyeY } : null;
+}
+
+/** The smallest box of the unit he stands in that a place lies within (world/layout.json, `solids`): the thing that stands there, as the layout has it. */
+function boxAbout(p: Performer, at: Vec3): Shape | undefined {
+  const unit = p.state.walker.table.at.split('.')[0];
+  const areas = p.world.sources.layout.areas as unknown as { unit?: string; solids?: { shape?: string; centre?: number[]; size?: number[]; turn_y_deg?: number }[] }[];
+  let best: { centre: number[]; size: number[] } | null = null;
+  for (const area of areas) if (area.unit === unit) for (const solid of area.solids ?? []) {
+    const { centre, size } = solid;
+    if (solid.shape !== 'box' || (solid.turn_y_deg ?? 0) !== 0 || !Array.isArray(centre) || centre.length !== 3 || !Array.isArray(size) || size.length !== 3) continue;
+    if (![0, 1, 2].every((k) => Math.abs(at[k] - centre[k]) <= size[k] / 2)) continue;
+    if (best === null || size[0] * size[1] * size[2] < best.size[0] * best.size[1] * best.size[2]) best = { centre, size };
+  }
+  return best === null ? undefined : { kind: 'box', centre: [best.centre[0], best.centre[1], best.centre[2]], size: [best.size[0], best.size[1], best.size[2]], turnYDeg: 0 };
+}
+
+/**
+ * How much of his frame's height a standing thing takes, from its foot to its top on its middle line, seen from
+ * `eye` with the look going to `at`, tipped up by `tip` (radians): as a flat frame shows it.
+ */
+function highIn(p: Performer, shape: Shape, eye: Vec3, at: Vec3, tip: number): number {
+  const flat = Math.hypot(at[0] - eye[0], at[2] - eye[2]) || 1;
+  const pitch = Math.atan2(at[1] - eye[1], flat) + tip;
+  const [hx, hz] = [(at[0] - eye[0]) / flat, (at[2] - eye[2]) / flat];
+  const ahead = [hx * Math.cos(pitch), Math.sin(pitch), hz * Math.cos(pitch)];
+  const up = [-hx * Math.sin(pitch), Math.cos(pitch), -hz * Math.sin(pitch)];
+  const half = (shape.kind === 'box' ? shape.size[1] : shape.heightM) / 2;
+  const y = (h: number): number => {
+    const d = [shape.centre[0] - eye[0], shape.centre[1] + h - eye[1], shape.centre[2] - eye[2]];
+    return (d[0] * up[0] + d[1] * up[1] + d[2] * up[2]) / Math.max(1e-6, d[0] * ahead[0] + d[1] * ahead[1] + d[2] * ahead[2]);
+  };
+  return (y(half) - y(-half)) / (2 * viewOf(p.world).halfHigh);
+}
+
+/**
+ * How far he bends his head down for a look from close by at a thing a picture was taken close to: down to the
+ * height of that picture's eyes, as at a look from a picture's place (`viewFirst`), no further than a head goes
+ * (engine.desktopLoweredHeadM), and no further than leaves the thing within `CLOSE_SHARE_MOST` of his frame's
+ * height, however his head drifts about its aim (performer.build.idleHeadDeg).
+ */
+function closeLowerM(p: Performer, shape: Shape, at: Vec3, eyeY: number): number {
+  const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number } };
+  const most = Math.min(Math.max(0, p.feet[1] + cfg.walk.eyeHeightM - eyeY), cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM);
+  const head = p.state.walker.head.p;
+  const drift = (p.n.idleHeadDeg * Math.PI) / 180;
+  const share = (lower: number): number => Math.max(...[-drift, 0, drift].map((tip) => highIn(p, shape, [head[0], p.feet[1] + cfg.walk.eyeHeightM - lower, head[2]], at, tip)));
+  if (share(most) <= CLOSE_SHARE_MOST) return most;
+  let [low, high] = [0, most];
+  for (let k = 0; k < 24; k += 1) { const mid = (low + high) / 2; if (share(mid) <= CLOSE_SHARE_MOST) low = mid; else high = mid; }
+  return low;
+}
+
+/**
  * More time at what already stands (kit/03-METHOD.md, The performer, the named fallback of the length of the
  * play): he stands and looks, at the thing and about him by turns, each look as far and as long as the seed
  * draws. He is not slowed, nothing is added, and the pause is never frozen: the head, the breath and the hands go on.
@@ -3273,6 +3347,25 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
     return;
   }
   let took = false;
+  // The thing he stays at, where a picture was taken close to it (the idol, the roots cut; references/approved,
+  // the picture of the idol, close): he steps up to it as near as the place lets him and bends to it, so that it
+  // stands larger in his frame than from where the cut left him, and no larger than `CLOSE_SHARE_MOST`. At a
+  // metre from it, standing, it took a third of his frame's height where the picture has it at more than half
+  // (MEASURED Dec 8, 2026, 8:46 AM MT, tick 33,300: 0.332; the picture's camera of the layout: 0.568).
+  // The thing itself: the first thing of the acts ahead that lies in the world to be taken (a thing of the
+  // table's that no hand holds and that rides nowhere on him), where it lies by him: no further from his feet than
+  // a step and an arm's reach (as `underViewOf` reads it). Its box is the layout's: the smallest box of the unit
+  // he stands in that its grip lies within (world/layout.json, `solids`).
+  const lying = shape === undefined ? undefined : (c.ahead ?? []).find((a) => a.thing !== undefined && p.world.table.tools.some((t) => t.id === a.thing) && holders(p, a.thing).length === 0 && handsOf(p).rides[a.thing] === undefined && handsOf(p).things[a.thing]?.pose !== undefined)?.thing;
+  const grip = lying === undefined ? null : gripOf(p, lying);
+  const nearby = grip === null || p.flatTo(grip) > p.world.sources.config.walk.stepLengthM + p.n.armReachM ? undefined : boxAbout(p, grip);
+  const close = nearby === undefined ? null : closeViewOf(p, nearby);
+  // He steps up to it as he does to take it (`pickUp`): to where it is an arm's stand-off from him, or as near as the place lets him.
+  if (close !== null && grip !== null && p.flatTo(grip) > p.n.standOffM) {
+    p.gaze = grip;
+    p.walk([[grip[0] + ((p.feet[0] - grip[0]) / p.flatTo(grip)) * p.n.standOffM, grip[2] + ((p.feet[2] - grip[2]) / p.flatTo(grip)) * p.n.standOffM]]);
+    p.arrive(p.n.comeSeconds);
+  }
   // A thing that still stands after the act (`still`: the murals, lit) and has a long side: his looks at it go along
   // it, to one side of its middle and to the other, as far as the seed draws and no further than his eyes see it
   // free (a pier of the hall stands before the murals' near end). Its middle he has looked at as he lit it.
@@ -3335,8 +3428,11 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       const steep = Math.atan2(eye[1] - at[1], Math.hypot(at[0] - eye[0], at[2] - eye[2])) > (p.n.walkLookDownDeg * Math.PI) / 180;
       const rightHand = HAND_NAMES.find((hand) => hand !== p.leftHand);
       if (steep && rightHand !== undefined) askLow(p, c.r, rightHand);
+      // The look from close by: his head goes down to the picture's height and stays there while he stays; with
+      // his head lowered his hands stand higher in his view, so the hand at his right rests low (`viewFirst`).
+      if (close !== null && nearby !== undefined) { at = [nearby.centre[0], nearby.centre[1], nearby.centre[2]]; p.duckM = closeLowerM(p, nearby, at, close.eyeY); if (rightHand !== undefined) askLow(p, c.r, rightHand); }
       lookAt(p, at, times);
-      if (i === 0) { lanternDown(p, c.r); p.duckM = 0; }
+      if (i === 0) { lanternDown(p, c.r); if (close === null) p.duckM = 0; }
     }
     else {
       const [least, most] = p.n.lookSeconds;
@@ -3356,6 +3452,8 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
   // The hand at his right comes up again as he turns from it.
   // The hand stays down where what it holds is put away next (`goesAwayNext`).
   if (c.r.low !== null && c.r.low.until === null && !goesAwayNext(c)) c.r.low.until = p.state.tick;
+  // He rises from the look from close by as he turns from the thing.
+  if (close !== null) p.duckM = 0;
   lanternBack(p, c.r, took);
 }
 
