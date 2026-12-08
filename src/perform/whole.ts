@@ -28,6 +28,7 @@ import { buildOf } from './numbers.ts';
 import type { PassRow } from './numbers.ts';
 import { STRIKE, carvedHeads, picturedStandM, spiderEyes, strikeInFrame, viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
+import { meet } from './stay.ts';
 
 /** What became of the whole take: how many acts of the route were played, and, where it ended early, at which act and why. */
 /** A stop of the way in as the take held it: its point, the seconds the layout gives it, and the seconds he held of it by his own count. */
@@ -532,7 +533,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { wary?: number; aside?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { actedAt?: number[]; wary?: number; aside?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -1393,7 +1394,7 @@ function ridesOn(p: Performer): void {
 }
 
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
-interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[]; opened?: string }
+interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[]; opened?: string; stays?: boolean; still?: boolean; bared?: Shape }
 
 const [STOW, HOLD] = HAND_VERBS;
 
@@ -2426,13 +2427,70 @@ function freeHand(c: Ctx): HandName {
   return hand;
 }
 
+/**
+ * The shape of the scene an act of the outline is done at. Where the scene hands in more than one for the one act
+ * (the hall of roots: the thick roots at the near left and the thick roots at the right, over the murals; the
+ * table takes one cut for both), he takes the one that hangs over the thing the next act of the outline is at
+ * (world/layout.json, the stop of area 6: "Cut the hanging roots on the right"; the settled point SP8: "Cutting
+ * them uncovers the murals"), and where none does, the nearest to his feet, as before. He went to the nearest,
+ * the left ones, and the roots over the murals fell with no blade near them (MEASURED Dec 7, 2026, 11:39 AM MT).
+ */
+function thingFor(c: Ctx, act: Input, ahead: readonly Input[] | undefined = c.ahead): SceneReach | undefined {
+  const all = shapesFor(c.p, act);
+  if (all.length < 2) return all[0];
+  const next = (ahead ?? []).find((a) => a.thing !== undefined);
+  const over = next === undefined ? undefined : shapesFor(c.p, next)[0]?.shape;
+  return (over === undefined ? undefined : all.find((x) => meet(x.shape, over))) ?? all[0];
+}
+
+/**
+ * Where he stays after an act at a thing (performer.build.stays), the act and the stay are made from the stop the
+ * layout's way has for them: the next point of the way with a stop, where it lies in the place the table stands
+ * in, so that the table does not go on as he walks to it (world/layout.json, area 6: "Cut the hanging roots on the
+ * right (6 s)" at 0, 0, -14.6; "Hold the lantern up to the murals (5 s)" at 0.8, 0, -16.0). The stop he stands by
+ * is stood out first. He made the cut, the lighting and both stays, 40 s in all, from where the table first
+ * turned, at the hall's mouth, 2.8 m from the painted wall and at a flat angle to it, with plain walls in his
+ * frame (MEASURED Dec 7, 2026, 11:39 AM MT). Says whether he stands on such a stop now.
+ */
+function toActStop(c: Ctx): boolean {
+  const { p, r } = c;
+  if (c.stays !== true || afterHim(p) !== null || aboard(p) !== null) return false;
+  const here = p.state.walker.table.at;
+  const places = p.world.ground.places.filter((x) => x.state === here).map((x) => x.shape);
+  const within = (at: readonly number[]): boolean => places.some((s) => inside(s, at[0], at[2]));
+  // From the point he was coming to, or has come to, on: the first stop he has not done an act from.
+  const acted = (r.actedAt ??= []);
+  const first = Math.max(0, r.next - 1);
+  let stop = -1;
+  for (let i = first; i < r.points.length && within(r.points[i]) && stop < 0; i += 1) if (r.stops[i] > 0 && !acted.includes(i)) stop = i;
+  if (stop < 0) return false;
+  // The stop he stands by is stood out before he leaves it for a further one.
+  if (stop > first) standOut(p, r, first, false);
+  const at = r.points[stop];
+  if (p.flatTo(at) > p.n.passWithinM) {
+    p.gaze = null;
+    p.walk(stop > first ? r.points.slice(r.next, stop + 1) : [at], { stop: true });
+    r.goal = at;
+    p.until(() => !p.walking, p.n.comeSeconds);
+  }
+  r.next = Math.max(r.next, stop + 1);
+  acted.push(stop);
+  halt(p);
+  return true;
+}
+
 /** An act done with a tool in the hand at a thing of a scene: the blade swings into it, the light is held up to it. */
 function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
   const p = c.p;
   const hand = inHand(c, tool);
-  const found = shapesFor(p, act)[0];
+  const found = thingFor(c, act);
   if (!found) throw new Missed('the scene hands in nothing to reach for it');
-  approach(p, found.shape, 0.5, done);
+  // An act that leaves the table where it stands (the murals lit) is not done before he has come to the thing: the
+  // table has "the act" from the first tick, and his coming ended on it at once.
+  const stands = c.still === true;
+  const atStop = toActStop(c);
+  // The light is held up from the stop the layout has for it; the blade goes on to the thing.
+  if (!atStop || handsOf(p).blade?.hand === hand) approach(p, found.shape, 0.5, stands ? () => false : done);
   const away = backsAway(p, c.r, found.shape);
   const over = waitsOver(p, found.shape);
   if (over) {
@@ -2451,7 +2509,8 @@ function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
     }
   }
   const s = p.stream('tool');
-  const at = pointIn(p, found.shape, 0.1);
+  // A thing that stands after the act (the murals) is looked at in its middle; one that is cut, where the blade goes in.
+  const at = stands ? onFace(p, found.shape, 0, 0) : pointIn(p, found.shape, 0.1);
   // What waits over it holds his look: he sees it strain as he cuts.
   lookAt(p, over ?? at, 0.6);
   if (handsOf(p).blade?.hand === hand) {
@@ -2470,11 +2529,22 @@ function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
       p.wait(0.3 + 0.3 * s.next());
     }
   } else {
-    const up = pointIn(p, found.shape, 0.12);
-    p.reach(hand, up, { slow: 1.7 });
-    p.settled(hand, 8);
-    lookAround(p, 2);
-    lookAt(p, at, 1);
+    // The light held up to a thing that stands (the murals), from the layout's stop: into the lower left of his
+    // view and never across what he looks at (the lead's note n2500, point 1; `lanternUp`), his eyes on the middle
+    // of the thing until the hand is down again. The hand went out toward the thing itself, and the fist with the
+    // lantern stood over the lower third of the painted panel in the middle of his frame (SEEN Dec 7, 2026, 11:56 AM MT).
+    const took = stands && atStop ? lanternUp(p, c.r, `light ${p.state.walker.table.at}`, p.n.lookSeconds[1]) : false;
+    if (stands && atStop && c.r.up !== null) {
+      p.gaze = at;
+      lanternDown(p, c.r);
+      lanternBack(p, c.r, took);
+    } else {
+      const up = pointIn(p, found.shape, 0.12);
+      p.reach(hand, up, { slow: 1.7 });
+      p.settled(hand, 8);
+      lookAround(p, 2);
+      lookAt(p, at, 1);
+    }
   }
   if (!done()) throw new Missed('the tool came to it and the table does not have the act');
   p.reach(hand, null, { slow: 1.3, bow: bowToHim(p, hand, null, s) });
@@ -2947,6 +3017,35 @@ function stopSecondsHere(p: Performer, at: Vec3 | null = null): number {
 }
 
 /**
+ * A place on the face a standing thing turns to him: `f` of the half of its long side from its middle (-1 to 1),
+ * `g` of its half height over its middle. A thing that is no box that stands square, and so has no long side, gives
+ * the nearest place of it, as `pointIn` does.
+ */
+function onFace(p: Performer, shape: Shape, f: number, g: number): Vec3 {
+  const near = pointIn(p, shape, 0.1);
+  if (shape.kind !== 'box' || shape.turnYDeg !== 0) return near;
+  const y = shape.centre[1] + (g * shape.size[1]) / 2;
+  return shape.size[2] >= shape.size[0] ? [near[0], y, shape.centre[2] + (f * shape.size[2]) / 2] : [shape.centre[0] + (f * shape.size[0]) / 2, y, near[2]];
+}
+
+/**
+ * Whether nothing of the still world stands on the line from his eyes to a place on a thing's face: read every
+ * twentieth of a metre, up to the place itself (it lies a tenth of a metre before the thing's own solid). The
+ * reading stopped 0.12 m short of the place, and a place 1 cm past the far side of a pier passed: the pier stood
+ * in the middle of his frame (SEEN Dec 7, 2026, 12:33 PM MT, tick 18,100).
+ */
+function faceSeen(p: Performer, to: Vec3): boolean {
+  const from = p.state.walker.head.p;
+  const far = apart(from, to);
+  for (let d = p.world.sources.config.walk.bodyWidthM; d <= far; d += 0.05) {
+    const k = d / far;
+    const q: Vec3 = [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k, from[2] + (to[2] - from[2]) * k];
+    if (p.world.ground.solids.some((solid) => clearOf(solid.shape, q) < 0.02)) return false;
+  }
+  return true;
+}
+
+/**
  * More time at what already stands (kit/03-METHOD.md, The performer, the named fallback of the length of the
  * play): he stands and looks, at the thing and about him by turns, each look as far and as long as the seed
  * draws. He is not slowed, nothing is added, and the pause is never frozen: the head, the breath and the hands go on.
@@ -2992,9 +3091,51 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
     return;
   }
   let took = false;
+  // A thing that still stands after the act (`still`: the murals, lit) and has a long side: his looks at it go along
+  // it, to one side of its middle and to the other, as far as the seed draws and no further than his eyes see it
+  // free (a pier of the hall stands before the murals' near end). Its middle he has looked at as he lit it.
+  // Every look went to the one place of it nearest his feet, a third of a metre under his eyes, so that the same
+  // metre of the painted wall stood in his frame six times and its upper band never (MEASURED Dec 7, 2026, 11:49 AM MT).
+  // After an act that took its thing from over another (`bared`: the roots cut from over the murals) his looks go
+  // the same way to what it laid bare, the first to its middle where his eyes see it free: his first look after the
+  // cut went to the nearest place of where the roots had hung, a pier of the hall and bare courses a metre from his
+  // eyes (SEEN Dec 7, 2026, 12:05 PM MT, tick 16,300).
+  const face = c.still === true ? shape : c.bared;
+  const wide = face !== undefined;
+  // A place of the face is free for a look where his eyes see it and the face a body's width to either side of it:
+  // a look at a place just clear of the pier had the pier over the right 40 % of his frame (SEEN at tick 17,560).
+  const halfLong = face !== undefined && face.kind === 'box' ? Math.max(face.size[0], face.size[2]) / 2 : 1;
+  const beside = p.world.sources.config.walk.bodyWidthM / halfLong;
+  const free = (f: number, g: number): boolean => face !== undefined && [f - beside, f, f + beside].every((x) => faceSeen(p, onFace(p, face, Math.max(-1, Math.min(1, x)), g)));
+  let side = wide && p.stream('along').next() < 0.5 ? 1 : -1;
+  // The places of the face open to a look, read once from where he stands: every tenth of its half length to
+  // either side of its middle that is free, as far as the strip he looks at lies within the face. Each is looked at
+  // once, and none next to the one before: drawn anew and halved toward the middle until free, three of his seven
+  // looks at the murals rested within 6 cm of one another, in what the pier leaves free of their near side
+  // (MEASURED Dec 7, 2026, 12:43 PM MT; SEEN 12:58 PM MT).
+  const open: number[] = [];
+  if (wide) for (let k = 1; k * 0.1 <= 1 - 2 * beside; k += 1) for (const to of [k * 0.1, -k * 0.1]) if (free(to, 0)) open.push(to);
+  // Its middle he has looked at as he lit it.
+  let last: number | null = c.still === true ? 0 : null;
   for (let i = 0; i < looks; i += 1) {
     if (shape !== undefined && i % 2 === 0) {
-      const at = pointIn(p, shape, 0.1);
+      let at = pointIn(p, shape, 0.1);
+      if (wide) {
+        const s = p.stream('along');
+        let f = side * (0.25 + 0.6 * s.next());
+        const g = 0.5 * (s.next() - 0.5);
+        side = -side;
+        const was = last;
+        const apartFromLast = open.filter((x) => was === null || Math.abs(x - was) > 0.15);
+        const from = apartFromLast.length > 0 ? apartFromLast : open;
+        if (c.still !== true && i === 0 && free(0, 0)) f = 0;
+        else if (from.length > 0) {
+          f = from[Math.min(from.length - 1, Math.floor(s.next() * from.length))];
+          open.splice(open.indexOf(f), 1);
+        } else for (let n = 0; n < 3 && !free(f, g); n += 1) f /= 2;
+        last = f;
+        at = onFace(p, face, f, g);
+      }
       // The first look, the lantern up (n2610, point 2): he bends to a thing that lies low, as he does to reach it
       // (the journal on its slab), and his look stays on it until the hand is down again.
       // Not while he reads (the lead's note n2930, point 3 (1)): over a thing that lies low and that his hands take
@@ -3286,7 +3427,9 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
   const gap = unitBuild<GateBuild>(p.world.sources, GATE).shut;
   if (gap.verb === act.verb && gap.thing === thing) { squeeze(c, done, run); return; }
   settle(p, r);
-  if (done()) return;
+  // What the table already has is not played again; an act that leaves the table as it stands (`still`: the murals
+  // lit) is not one of those: the table "has" it before he has lifted a hand, and he passed it over.
+  if (done() && c.still !== true) return;
   if (tool !== undefined && atLogs(p, act)) { cutRope(c, act, tool, done); return; }
   if (act.verb === 'take' && p.state.walker.table.tools[thing] === 'found') {
     // Where the thing lies by a stop beside which the picture of the next place was taken: the look where that
@@ -3378,10 +3521,18 @@ export function wholeRoute(p: Performer): Told {
       const done = (): boolean => { const now = step(table, c.want, act); return now.ok && same(now.walker); };
       const after = acts[n + 1];
       const linger = lingers.stays.find((x) => x.from === c.want.at && x.act === nameOf(act));
-      const seen = linger !== undefined && act.thing !== undefined ? shapesFor(p, act)[0]?.shape : undefined;
       const row = rowOf(p, act);
       c.after = after;
       c.ahead = acts.slice(n + 1);
+      c.stays = linger !== undefined;
+      // An act at a thing that leaves the table as it stands: the same place, the same tools, nothing else changed.
+      c.still = act.thing !== undefined && JSON.stringify(next.walker) === JSON.stringify(c.want);
+      const seen = linger !== undefined && act.thing !== undefined ? thingFor(c, act)?.shape : undefined;
+      // What the act lays bare: the thing of the next act at a thing, where the thing of this act stands over it and
+      // the act takes it away (the roots cut from over the murals).
+      const under = c.still || seen === undefined ? undefined : c.ahead?.find((a) => a.thing !== undefined);
+      const bared = under === undefined ? undefined : shapesFor(p, under)[0]?.shape;
+      c.bared = bared !== undefined && seen !== undefined && meet(seen, bared) ? bared : undefined;
       // First the look from where the picture of the place was taken, where the way has such a point in the area he is in.
       viewFirst(p, c.r);
       // Where he stays over a thing that lies low and that his hands take without a tool (the journal on its slab), the
