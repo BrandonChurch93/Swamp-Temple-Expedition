@@ -81,9 +81,9 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 1546,
-   "bytes": 66900,
-   "sha256": "464fbfd8641b55bf52fe14eb0b81d63afa7b4fb6e167f94c9883f6ed56614b8d"
+   "triangles": 1562,
+   "bytes": 67476,
+   "sha256": "8f9d85b9d51c3ad4bb8d08a40367a832c328253dd7b0c8b1564997b2b91b631b"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -303,8 +303,8 @@
     "green-bronze-ring"
    ],
    "triangles": 168,
-   "bytes": 9800,
-   "sha256": "97ac82daf7a7de1e618dd382b113b3398d9cfd240bbb032b5c5ffdfc824063cd"
+   "bytes": 10448,
+   "sha256": "6d9fa7ed456eeaa29fd10adfeb8f95a47251e06b2e975df7a8b5af23bc3aa8e9"
   },
   {
    "part": "flooded.roof-slabs-back-left-edge",
@@ -554,7 +554,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 81326,
+ "triangles": 81342,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -670,7 +670,7 @@
       36,
       24
      ],
-     "faces": 787
+     "faces": 795
     },
     {
      "thing": "Carved head on the right wall, far (ring half in the water)",
