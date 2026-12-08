@@ -190,7 +190,7 @@ describe('the made shapes of the flooded room', () => {
           for (const p of glb.points) {
             lowestM = Math.min(lowestM, p[1] - area.floor_y);
             // A point under the room's water that is no nearer the walker's way than its box's own face is the foot of
-            // a head that stands in the water (ask 10, a trial on the lead's own mail of 7:53 AM MT, Dec 7: below its box,
+            // a head that stands in the water (ask 10, a trial on the lead's own mail of 11:02 PM MT, Dec 7: below its box,
             // under the water alone): it is no point that left its box toward the room, and the line below still holds
             // it to the ledge's clear width.
             const sunk = p[1] < waterY && p[0] >= solid.centre[0] - (solid.size?.[0] ?? 0) / 2 - 1e-4;
