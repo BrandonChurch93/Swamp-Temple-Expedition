@@ -10,7 +10,7 @@ import { facing, quatOfYaw, topOf, yawOf } from '../walk/geometry.ts';
 import { makeWorld, presetPlace } from '../walk/state.ts';
 import { flatFloor } from '../walk/testworld.ts';
 import { START_PRESET } from '../capture/presets.ts';
-import { Performer } from './performer.ts';
+import { outOfStep, Performer } from './performer.ts';
 import { floorUnder, OPEN_M, opensTo, openTurn, ridesIn, thingsToSee, type Thing } from './route.ts';
 import { motionOf, motionWatch, reachFaults, type Played } from './checks.ts';
 import { viewOf } from './view.ts';
@@ -125,6 +125,35 @@ describe('each check fails on a broken copy', () => {
     const start = asPlayed.inputs[0].hands;
     const inStep = motionOf(world, broken((x) => ({ ...x, hands: { main: x.hands.main, other: { p: [start.other.p[0] + x.hands.main.p[0] - start.main.p[0], start.other.p[1] + x.hands.main.p[1] - start.main.p[1], start.other.p[2] + x.hands.main.p[2] - start.main.p[2]], q: x.hands.other.q } } }), 120), 200);
     expect(some(inStep.faults, 'the two hands move in step')).toBe(true);
+  });
+
+  it('hands that the rounding makes alike are carried out of step: where both creep one grain of the inputs a tick the same way, tick after tick, the other is carried a grain on at every second such tick; a broken copy that passes them on as they come is named', () => {
+    // Both hands one grain on along x at each of eight ticks, as two hands at rest by his sides may drift.
+    const grain = 1 / n.roundTo;
+    const [from, ticks] = [30, 8];
+    const start = asPlayed.inputs[from].hands;
+    const crept = (at: Vec3, k: number): Vec3 => [Math.round((at[0] + k * grain) * n.roundTo) / n.roundTo, at[1], at[2]];
+    const creeping = broken((x, i) => (i > from && i <= from + ticks ? { ...x, hands: { main: { p: crept(start.main.p, i - from), q: x.hands.main.q }, other: { p: crept(start.other.p, i - from), q: x.hands.other.q } } } : x), from + ticks + 1);
+    // The broken copy: passed on as they come.
+    const asTheyCome = motionOf(world, creeping, 200);
+    console.info(`hands creeping alike, passed on as they come: ${asTheyCome.faults.filter((line) => line.includes('in step')).join('; ')}`);
+    expect(some(asTheyCome.faults, 'the two hands move in step')).toBe(true);
+    // The same through the performer's own carrying on.
+    let was: { main: Vec3; other: Vec3 } | null = null;
+    let alike = false;
+    let carried = 0;
+    const kept = { ...creeping, inputs: creeping.inputs.map((x) => {
+      const out = outOfStep(was, alike, { main: x.hands.main.p, other: x.hands.other.p }, n.roundTo);
+      if (out.other[1] !== x.hands.other.p[1]) carried += 1;
+      alike = out.alike;
+      was = { main: [...x.hands.main.p], other: [...out.other] };
+      return { ...x, hands: { main: x.hands.main, other: { p: out.other, q: x.hands.other.q } } };
+    }) };
+    const carriedOn = motionOf(world, kept, 200);
+    console.info(`hands creeping alike, through the performer's carrying on: the other hand carried a grain on at ${carried} of the ${ticks} ticks; in step: ${carriedOn.faults.filter((line) => line.includes('in step')).length}`);
+    expect(some(carriedOn.faults, 'the two hands move in step')).toBe(false);
+    expect(carried).toBeGreaterThan(0);
+    expect(carried).toBeLessThanOrEqual(ticks / 2);
   });
 
   it('no two reaches are alike and none is straight', () => {
