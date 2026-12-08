@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { FLOAT, USHORT, modelFaults, pointCountFaults, readGlb, writeGlb, sheetFaults, standingFaults, stoneFaceFaults, stoneFaces, stoneFaults, stoneOwnFaults, stoneRowFaults, stoneRowKey, stonesDue, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
+import { FLOAT, USHORT, modelFaults, pointCountFaults, readGlb, writeGlb, sheetFaults, standingFaults, stoneFaceFaults, stoneFaces, stoneFaults, stoneOwnFaults, stoneRowFaults, stoneRowKey, stoneToneFaults, stonesDue, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, stone, stoneKeys, stoneRecord, stoneSolids, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -240,6 +240,42 @@ describe('the stone floors and walls of the causeway: their places', () => {
     expect(has(stoneOwnFaults(withOwn(own.slice(1)), kinds.kinds), /entries; the config counts/)).toBe(true);
     expect(has(stoneOwnFaults(withOwn(own.map((entry, i) => (i === at ? { ...entry, 'no such number': 1 } : entry))), kinds.kinds), /the data file has no such number/)).toBe(true);
     expect(has(stoneOwnFaults(withOwn(own.map((entry, i) => (i === at ? { ...entry, [listed]: 1 } : entry))), kinds.kinds), /not of the common number's make/)).toBe(true);
+  });
+
+  it('bears on each thing the maker\'s tone a slab where the data file names one for its kind, and no such row where it names none; told from a file without the row, a file with one tone on every point, a tone under the darkest the data can give, a file that bears the row against data that names none, and a list that is not six numbers', () => {
+    // take 43: the flags of the way of S04 stand one darker, one paler, with dark joints; the common number leaves the row's colour whole, a kind has its own
+    const row = (data as unknown as { attributes: { tone: string } }).attributes.tone;
+    const tol = numberOf('toneRowTolerance');
+    const whole = numberOf<number[]>('stoneSlabTone');
+    const own = numberOf<Record<string, unknown>[]>('stoneOwnEach');
+    const toneOf = (name: string): number[] => (own[kinds.kinds.indexOf(solidOf(area, name).kind)].stoneSlabTone as number[] | undefined) ?? whole;
+    const plain = (tone: number[]): boolean => tone[0] === 1 && tone[1] === 1 && tone[2] === 1 && tone[4] === 1 && tone[5] === 0;
+    expect(plain(whole)).toBe(true);
+    for (const { name, record } of made) expect(stoneToneFaults(bytesOf(record.file), stoneOf(name), row, toneOf(name), tol), record.file).toEqual([]);
+    const toned = made.find((m) => !plain(toneOf(m.name)));
+    const bare = made.find((m) => plain(toneOf(m.name)));
+    expect(toned, 'a stone thing with a tone a slab').toBeDefined();
+    expect(bare, 'a stone thing without').toBeDefined();
+    const [b, material, tone] = [bytesOf(toned!.record.file), stoneOf(toned!.name), toneOf(toned!.name)];
+    const faults = (bytes: Uint8Array, list: unknown = tone): string[] => stoneToneFaults(bytes, material, row, list, tol);
+    const changed = (change: (rows: DataView, count: number) => void, drop = false): Uint8Array => {
+      const glb = readGlb(b);
+      const copy = { json: JSON.parse(JSON.stringify(glb.json)) as typeof glb.json, bin: new Uint8Array(glb.bin) };
+      const prim = copy.json.meshes![0].primitives[0];
+      const accessor = copy.json.accessors![prim.attributes[row]];
+      const view = copy.json.bufferViews![accessor.bufferView];
+      expect(view.byteStride ?? 4).toBe(4);
+      change(new DataView(copy.bin.buffer, copy.bin.byteOffset + (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0)), accessor.count);
+      if (drop) delete prim.attributes[row];
+      return writeGlb(copy);
+    };
+    expect(has(faults(changed(() => undefined, true)), new RegExp(`has no ${row}`))).toBe(true);
+    expect(has(faults(changed((rows, count) => { for (let i = 0; i < count; i += 1) rows.setFloat32(i * 4, tone[1], true); })), /the slabs do not differ/)).toBe(true);
+    expect(has(faults(changed((rows) => rows.setFloat32(0, Math.min(tone[0] * tone[2], tone[4]) * (1 - tone[5]) / 2, true))), /bear a tone outside the data's/)).toBe(true);
+    expect(has(faults(b, whole), /the data names no tone for it/)).toBe(true);
+    expect(has(stoneToneFaults(bytesOf(bare!.record.file), stoneOf(bare!.name), row, tone, tol), new RegExp(`has no ${row}`))).toBe(true);
+    expect(has(faults(b, tone.slice(1)), /is not six numbers/)).toBe(true);
+    expect(has(faults(b, [tone[1], tone[0], ...tone.slice(2)]), /does not run from a least/)).toBe(true);
   });
 
   it('wears on each thing the row the data file names for its kind, and on a wall that lies against a floor of another row the row of that floor; told from a list one entry short, an entry that names no row, a list that gives the floors one row, and a reach that takes no wall in', () => {
