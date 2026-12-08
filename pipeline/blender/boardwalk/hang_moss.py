@@ -65,6 +65,9 @@ before; the tresses of the other rows are not asked about the new camera, so the
 two left files and the landing's seven come out as laid).
 Such a row may also say its own `sideShare` (take 151's second run): how long a bunch's side tresses are, as a share
 of its middle; with high shares a long hank keeps body down its length and does not end as one thread.
+Take 152, AS IT STANDS (Dec 8, 2026, 5:38 AM MT): RUN ONCE, NOT KEPT. The step's lines read `sideShare` and
+`raggedCut` from the row of a place whether or not the row says `own`, so the first row may say them too; it said
+them for one run and does not say them now. No line of the step changed for it. See bodyNote in shapes.json.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
