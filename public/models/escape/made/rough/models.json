@@ -32,7 +32,7 @@
    ],
    "triangles": 48204,
    "bytes": 3076736,
-   "sha256": "f57261dfa3814c7e0be90ce86d24c91c4b9111948a22fa5e142ac5f72a56a750"
+   "sha256": "5874be847901d985fb1a7d4098202fdd2280f0ab8128e0e5041668cd6b8401a3"
   }
  ],
  "held": [],
@@ -54,7 +54,7 @@
    ],
    "max": [
     2.7,
-    3.0889,
+    2.9859,
     -16.1033
    ]
   }
@@ -101,6 +101,12 @@
    ],
    "ribbons": 20,
    "drops": 6577,
+   "top": {
+    "wasM": 3.089,
+    "isM": 2.986,
+    "pointsBroughtDown": 274,
+    "floorY": 0
+   },
    "nearestToTheWayM": 0.45,
    "clearOfTheBodyM": 0.25
   },
