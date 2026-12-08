@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:44 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:51 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:51 PM MT, Dec 8: the knees' coat, first trial seen in scratch; a second runs
+
+- The first trial of entry 449 (scratch alone, nothing committed): its still of the fight at tick 520, preview tier, ran alone 1:43:06 to 1:50:04 PM MT, Dec 8 (the build exit 0, the still exit 0; after it my working tree differed in 0 files).
+- SEEN, the thirty-sixth take beside the trial, unmarked, the same frames cut alike by code, and the trial beside picture 08: the pale striped bristles at the legs' joints are gone. Each joint now wears a short dark fringe on a dark ring; at the two raised knees a darker cap still tells the joint as a band. Picture 08 has a soft paler hair there. So the stripes are mended and the tone is on the wrong side: too dark where the picture is pale.
+- A second trial runs alone since 1:50:59 PM, scratch alone: the same shorter hairs at a joint, their tips and roots near one tone and paler than the coat between the joints (`legs.hair.atJoint.tipTone` 0.85 and `rootTone` 0.55, where the leg's coat has 0.6 and 0.2), the ring's skin at 0.2 (`tone.jointSkin`): an even paler band with little contrast from root to tip, so that no stripe stands. What it shows comes in the next entry.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 1:44 PM MT, Dec 8: slip 309 said; a trial of the knees' coat under way in scratch
 
 - SLIP 309 (mine, logged in my state file at 1:44:22 PM MT, Dec 8): after a cut of my memory at about 1:41 PM, with nothing running, I went on before the reread of my brief and notes, though the summary's first line named the reread as the first step. Done before it: the two film pairs of the thirty-sixth take viewed beside picture 08, unmarked; entry 448 written, committed and pushed (1:41:55 PM, report text alone); a named fetch and my working tree brought to that tip; three lines of my state file; the bake's numbers and two of my scratch scripts read; the bake tree's numbers edited, uncommitted; one trial bake run; a scratch still started. No mail, nothing deleted, nothing committed but entry 448, nothing that moves the performer's whole take. The reread was then done whole, as reads of text alone beside the running still: no later note of the lead; the deputy's newest is n3121 of 1:09 PM. Entry 448's words were checked again against the two pairs and stand.
