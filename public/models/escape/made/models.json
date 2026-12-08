@@ -30,14 +30,14 @@
    "materials": [
     "torrent-water"
    ],
-   "triangles": 81368,
-   "bytes": 4553052,
-   "sha256": "3fd0e4c506d51dbd14ade9695ca1acc322ed15c127fca326764413a7f9ccb1ca"
+   "triangles": 153356,
+   "bytes": 9463840,
+   "sha256": "f1f185cad1d4755ebe8763a035b31369ef5d04b796435fa0d29134b531606635"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 90416,
+ "triangles": 162404,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -48,14 +48,14 @@
     "The way out through the hall"
    ],
    "min": [
-    -2.7989,
-    -0.0615,
-    -20.3098
+    -2.7297,
+    -0.0045,
+    -20.2281
    ],
    "max": [
-    2.933,
-    3.2094,
-    -16.1454
+    2.7235,
+    3.2164,
+    -15.8848
    ]
   }
  ],
@@ -65,8 +65,8 @@
   "leftOpen": [],
   "torrents": {
    "torrents": 2,
-   "jets": 28,
-   "foam": 92,
+   "jets": 44,
+   "foam": 56,
    "each": [
     {
      "wall": "Left wall",
@@ -81,7 +81,7 @@
      "outMps": 2.066,
      "fallS": 0.749,
      "footX": -1.153,
-     "footHalfM": 1.4
+     "footHalfM": 1.55
     },
     {
      "wall": "Right wall, lower",
@@ -96,11 +96,11 @@
      "outMps": 2.015,
      "fallS": 0.749,
      "footX": 1.192,
-     "footHalfM": 1.15
+     "footHalfM": 1.3
     }
    ],
-   "ribbons": 18,
-   "drops": 6957,
+   "ribbons": 60,
+   "drops": 11599,
    "nearestToTheWayM": 0.45,
    "clearOfTheBodyM": 0.25
   },
