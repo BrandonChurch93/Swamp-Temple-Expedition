@@ -179,6 +179,16 @@ export function restedOn(p: Performer): Thing[] {
 }
 
 /**
+ * The thing of the place his next look about him goes to from where he stands now (`thingsToSee`: the first that no
+ * look about him has rested on yet), or null. It draws nothing and marks nothing: who plays the look may ask first,
+ * to have his hands rest low for a look that goes down to a thing (./whole.ts, the stays).
+ */
+export function thingAside(p: Performer): Thing | null {
+  const seen = lookedAt.get(p);
+  return thingsToSee(stillThings(p.world), p.solids().map((shape) => ({ shape })), p.state.walker.head.p, p.state.walker.rig.yawDeg, p.feet[1], p.n.headMaxPitchDeg, viewOf(p.world)).find((t) => seen?.has(t) !== true) ?? null;
+}
+
+/**
  * Where a look about him goes: to a thing of the place that stands in his sight and that no look about him has
  * rested on yet (`thingsToSee`), on its middle; else to a point to one side of the way he faces, a little up or
  * down, as far off and as far round as the stream draws, and where that look would end on a wall from near, as far
@@ -189,10 +199,13 @@ function aside(p: Performer, s: { next(): number }, side: number): Vec3 {
   const far = 6 + 10 * s.next();
   const rise = 0.35 * s.next() - 0.12;
   const eye = p.state.walker.head.p;
-  const seen = lookedAt.get(p) ?? new Set<Thing>();
-  lookedAt.set(p, seen);
-  const thing = thingsToSee(stillThings(p.world), p.solids().map((shape) => ({ shape })), eye, p.state.walker.rig.yawDeg, p.feet[1], p.n.headMaxPitchDeg, viewOf(p.world)).find((t) => !seen.has(t));
-  if (thing) { seen.add(thing); return [thing.centre[0], thing.centre[1], thing.centre[2]]; }
+  const thing = thingAside(p);
+  if (thing) {
+    const seen = lookedAt.get(p) ?? new Set<Thing>();
+    lookedAt.set(p, seen);
+    seen.add(thing);
+    return [thing.centre[0], thing.centre[1], thing.centre[2]];
+  }
   const yaw = p.state.walker.rig.yawDeg + openTurn(p.world.ground.solids, eye, p.state.walker.rig.yawDeg, side, turn, rise);
   const [fx, fz] = facing(yaw);
   return [eye[0] + fx * far, eye[1] + far * rise, eye[2] + fz * far];
