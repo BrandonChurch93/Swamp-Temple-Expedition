@@ -27,7 +27,7 @@ import { apart, clearOf, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, ty
 import { buildOf } from './numbers.ts';
 import type { PassRow } from './numbers.ts';
 import { STRIKE, carvedHeads, picturedStandM, spiderEyes, strikeInFrame, viewOf } from './view.ts';
-import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
+import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing, thingAside } from './route.ts';
 import { meet } from './stay.ts';
 
 /** What became of the whole take: how many acts of the route were played, and, where it ended early, at which act and why. */
@@ -3145,7 +3145,20 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       lookAt(p, at, times);
       if (i === 0) { lanternDown(p, c.r); p.duckM = 0; }
     }
-    else { const [least, most] = p.n.lookSeconds; lookAround(p, 1); p.wait((least + (most - least) * p.stream('stay').next()) * (times - 1)); }
+    else {
+      const [least, most] = p.n.lookSeconds;
+      // A look about him that goes down to a thing of the place (./route.ts, `thingAside`): his hands and what they
+      // carry rest low for it, as at a picture's look (n3030, point 3), so that the blade does not stand before the
+      // thing (MEASURED Dec 7, 2026, 5:48 PM MT, tick 3,900: the blade up to a third of his frame's height before
+      // the break of the boardwalk); the hand comes up as the look ends, where this look asked it down.
+      const thing = thingAside(p);
+      const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+      const down = thing !== null && thing.centre[1] < p.state.walker.head.p[1] && right !== undefined && c.r.low === null;
+      if (down) c.r.low = { hand: right, from: p.state.tick, until: null };
+      lookAround(p, 1);
+      p.wait((least + (most - least) * p.stream('stay').next()) * (times - 1));
+      if (down && c.r.low !== null && c.r.low.until === null) c.r.low.until = p.state.tick;
+    }
   }
   // The hand at his right comes up again as he turns from it.
   if (c.r.low !== null && c.r.low.until === null) c.r.low.until = p.state.tick;
