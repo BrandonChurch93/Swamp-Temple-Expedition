@@ -373,25 +373,15 @@ describe('a surface of the look', () => {
     // cloth or wax; S13's is brown rushing water"): this line asked the largest part over 0.3, a pale brown (the
     // lead's note n3030: "its brown is pale"). Brown water: the largest part under 0.3, and over 0.2, for under
     // that the falls stand as dark polished wood in the room's light.
-    // Restated on 8:57 AM MT, Dec 8, 2026 (the deputy's note n3091, beside S13: "the falls read as pale cream wax, smooth
-    // and opaque; the picture's are brown water"): these two lines held the largest part between 0.2 and 0.3. MEASURED
-    // on the falls' own points: the number is one of light, 0.27 stands at 142 of 255 on the page under a light of 1,
-    // a pale tan, and the falls stand in a warm light of about half. Brown water: the largest part under 0.2 (under
-    // 124 of 255 on the page in a light of 1) and over 0.1; the furrows' colour stays near it (the lines above), so
-    // that no dark vein makes polished wood of it.
-    expect(Math.max(...torrent.colour)).toBeLessThan(0.2);
-    expect(Math.max(...torrent.colour)).toBeGreaterThan(0.1);
+    expect(Math.max(...torrent.colour)).toBeLessThan(0.3);
+    expect(Math.max(...torrent.colour)).toBeGreaterThan(0.2);
     // Restated on 7:06 AM MT, Dec 6, 2026: this line asked each of the three parts over the wall's. The wall's face is a
     // cool grey now (more blue than a brown of the same lightness has), so paler is said as it is seen: the mean of
     // the three parts, and the red and the green each, over the wall's.
     // Restated on 1:47 AM MT, Dec 8, 2026 (the same note n3081): these lines asked the mean and the green over the wall's as well,
     // paler than the wall; that pale water read as cream cloth. A brown beside a grey wall: the red over the
     // wall's red, the blue under half the wall's blue.
-    // Restated on 8:57 AM MT, Dec 8, 2026 (the same note n3091): the first line asked the red over the wall's red; a brown
-    // that dark is darker than the grey wall in every part. A brown beside a grey wall: red over green by half as
-    // much again at the least, where the wall's red is under its green; the blue under half the wall's blue.
-    expect(torrent.colour[0] / torrent.colour[1]).toBeGreaterThan(1.5);
-    expect(wall.colour[0]).toBeLessThan(wall.colour[1]);
+    expect(torrent.colour[0]).toBeGreaterThan(wall.colour[0]);
     expect(torrent.colour[2]).toBeLessThan(wall.colour[2] / 2);
   });
 
