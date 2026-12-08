@@ -458,6 +458,8 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         fk = N("faceMoss")  # the share of the moss kept on the face, the face's half width in metres, from which share of the height it begins (it ends at the band's lower edge), the fade of its edge in metres
         win = np.clip((fk[1] - np.abs(co[:, 0])) / fk[3], 0.0, 1.0) * np.clip((N("bandBottomZ") * H - co[:, 2]) / fk[3], 0.0, 1.0) * np.clip((co[:, 2] - fk[2] * H) / fk[3], 0.0, 1.0) * np.clip(-co[:, 1] / fk[3], 0.0, 1.0)
         moss = moss * (1.0 - (1.0 - fk[0]) * win)
+    if "mossShare" in N.n:  # the share of all its moss a thing keeps (variants.py, take 42: the far heads, whose stone in the picture is grey and nearly bare of green); without the name, all of it
+        moss = moss * N("mossShare")
     # wet: streaks that run down the upright faces from the ledges, by the angle round the head
     ang = np.arctan2(co[:, 0], -co[:, 1])
     streak = np.zeros(nv)
