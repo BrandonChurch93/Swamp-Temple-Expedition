@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:52 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:09 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:09 PM MT, Dec 7: the four still run on `13f90d5b` (not ended) (the four have not run on this commit)
+
+- The four run alone on `13f90d5b8fc52b419a485383ed43e18e75fee50c` since 8:26 PM MT. MEASURED from the run's status file at this writing: `npx tsc --noEmit -p .` exit 0, `npm run build` exit 0; `npm test` runs. Not ended. Beside them nothing but text, pushes and waiting.
+- The machine answers. MEASURED at 9:09 PM MT: 1,675 MB free on the work disk with the tests' own builds of the page lying there, 4,266 MB of memory free to take.
+- When they end: each red page test alone if there is one, then a second sending of the report with the result.
+- This commit is report text alone; the four have not run on it. No newer head is offered until the four end. It does not move the performer's whole take.
 ## 8:52 PM MT, Dec 7: the report for 8:55 PM is on the report branch; the four run on `13f90d5b` (not ended) (the four have not run on this commit)
 
 - The report for the limit of 8:55 PM MT went onto `agent/creatures-report` at 8:37 PM MT (`0002f9ab95df8a20e40b2a17021bc2fc4981cc6d`), with three unmarked pictures: the fight after the lay of the knee's coat beside picture 08, the raised knee before and after, and the fish's school beside picture 10. Its batch line reads none: the four had not ended. It names slips 250 to 260.
