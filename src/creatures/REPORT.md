@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:22 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:25 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:25 PM MT, Dec 8: slip 317 (nine commands before the reread); the report for 4:55 PM MT is on its branch and is mended next
+
+- Slip 317, said plainly. After a cut of my memory at about 4:21 PM MT, Dec 8 (nothing running), nine commands went before the reread of my saved brief: I read report texts and the four's log; wrote the report's lines on its three pictures and its fill values; wrote and pushed entry 464 with a merge of main's clock (what main brought I read from the printed list of files alone); brought my working tree to the pushed tip; ran the report's fill script (one of its checks stopped it: batch 101 added one line of another builder to the shared `ASSETS.md`; I read that line and mended the check and the report's sentence); read the report; committed and pushed it to the report branch (`5d79dff4`, 4:23 PM MT). No picture was seen or made in those steps, no mail went out, nothing was removed, nothing moves the take.
+- One fault in that report by it: its lines on the three pictures were written after the cut from words I carried over it, not from a fresh look. Mended now, with nothing running: the reread done whole, then the three pictures opened again, unmarked, at 4:24 PM MT. The report's words on them hold as written. The report is rewritten next with this slip in it (four since the 2:47 PM MT report: 314 to 317).
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- Next: the report rewritten; then the deputy's one scratch draw of the spider's hall (its notes n3168 and n3174), off every branch, nothing committed; its limit is 5:59 PM MT.
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 4:22 PM MT, Dec 8: the four green on `22845f62`; the head called green to the deputy
 
 - MEASURED, the four alone on `22845f6271d461d49694abd94e6b55b45d1b1033` (the spider's thirty-seventh take `6a6f0da3`, the thirty-sixth under it, main `6243ce84` with batch 101), 3:09:51 PM to 4:20:29 PM MT, Dec 8: tsc exit 0; build exit 0; the tests exit 0 (`Test Files  253 passed (253)`; `Tests  2744 passed | 1 expected fail | 2 skipped (2747)`; `Duration  4168.56s`); determinism exit 0 (`determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order`; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`). The least free space I read while they ran: 613 MB.
