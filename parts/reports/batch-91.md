@@ -175,3 +175,50 @@ The times of the slow tests in this run (seconds; beside them the run of batch 9
 | `src/walk/walk.test.ts` | 58.8 | 56.7 |
 | `tests/core/site.test.mjs` | 49.2 | 47.8 |
 | `src/hands/arm.test.ts` | 45.1 | 42.0 |
+
+## Where it stands
+
+GREEN: the five lines ran on `edbefc52e073334ba335f0568a71eee9a89a5b4b` from 6:32:06 PM to 7:57:57 PM MT, Dec
+7, each with exit 0, and the tree stood unchanged after the four and after the fifth (`status: 0 changed`).
+No line ran twice; no test went red by a time limit; no browser ended; the kernel ended no process (count 4
+before and after; the fourth was ended in n3066's first run, before the change). The world's line drew its
+12 draws in 7 fresh browser processes at the first run (take hash
+`316a1218b28adb96d78cc81585fbdede73b7a132f996f2b172ae957e1d034267`); the lowest memory available under it,
+3,046 MB (7:49:23 PM MT). That commit holds `main` `e01bdc12`, as `main` stood when the lines began. MEASURED.
+
+The test holds 251 files where batch 90 had 249: the creatures' `tests/creatures/fish.test.ts` (8 tests) and
+the tools' `tests/tools/runner.test.mjs` (3) are new. 2,618 tests passed in the 250 where batch 90 had 2,606
+in 248, twelve more: those eleven and hero's `src/scenes/causeway/sample/fallen.test.ts`, 18 where 17; no
+file lost a test. The file alone holds 79 tests, as batch 90, and is green whole. The page tests that were
+red under load in the builders' own fours on these heads (`tests/core/page.test.mjs`,
+`tests/tools/determinism.test.mjs`, `tests/hands/reading.test.mjs`, `tests/hands/page.test.mjs`; by far's
+and the hands' lines, STATED) are green here at their first run. The performer's whole take does
+not move: 40,634 ticks, sum `981d2796b4d3b65295a9054b6ab36e6a1dea1bf294b73d8264a982b7cac77e8c` after the
+laying and THE SAME after the four lines, as `tools/kept-take.json` keeps it. The world's drawn sum differs
+from batch 90's, as it does in every batch whose models, look or take change. MEASURED.
+
+The deputy's terms, each MEASURED by git on the head the lines ran on. The look: of `74b4d9ba`, `8eee8a07`
+and the merge `99d2b448` none is an ancestor of the batch. Near: the log run's stone take 20's commits
+`853d2b69` and `37ade306` are no ancestors and `pipeline/blender/logrun/stone.py` is absent. Far: `beb6ea99`
+is no ancestor. Two heads are the deputy's to measure before the merge and are named in `report.md`: near's
+`15cc9bc2` (ask 27) and far's `21aab26a` with the escape's torrents' take 26 (ask 26, two lines named). If it
+rules against one, the batch is laid afresh without it on a new branch. The runner's change is one commit,
+`b5b5646e`; if it is to go, it is taken back alone.
+
+To watch: `tests/core/page.test.mjs`, alone, took 996 s in batch 90 and 1,138 s in this run, the longest
+since batch 87 (1,277 s); its longest case stands in the run's file.
+
+## After the lines: `main` merged
+
+`origin/main` moved while the lines ran, by kit text alone: `0f2b768e` (three commits over `e01bdc12`).
+Merged into the batch (`1894b2db`) after the report's commit (`ff37c76a`): against the head the lines ran on
+it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 9 in, 4 out, and no other file. The fourteen
+test files that read those two files and the runner's own test ran again on the merge: 15 of 15 files, 267
+of 267 tests; `npx tsc --noEmit -p .` 0. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 92 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid; of the look's
+heads none but those the deputy names.
