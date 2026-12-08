@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:43 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:52 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:52 PM MT, Dec 7: slip 256 said; trial 55 seen beside picture 08, the band at the raised knee still reads; trial 56 is being drawn (the four have not run on this commit)
+
+- Slip 256, mine (about 7:47 PM MT, Dec 7, while I waited on the still of trial 55): after a cut of my memory I made one poll of the still's wait loop before the reread that my brief puts first. Nothing else went before it: no picture opened, no mail, no commit, no push, no edit. The reread was then done whole. It is logged in my state file and goes into the report of 8:55 PM MT with slips 250 to 255.
+- Trial 55 SEEN (tick 520 of the hall's run, film tier, my scratch camera set back, beside picture 08 and beside the same frame before the trial, unmarked): nearly the same frame. The pale band across each raised knee is a little narrower and a little darker; it still reads. The trial closes the bare crown at the standing knee in the clay looks; in the fight's frame its gain is small.
+- MEASURED by code on the laid file: the skin at that knee carries the tone 0.18 and the coat's number 1.0, as the rest of the leg's skin. So the band is not pale by its own numbers: it is skin drawn out bare where the knee opens, and no hair shades it, while the coat beside it stands in its own shade.
+- Trial 56, in scratch on the bake tree, uncommitted: trial 55 and, with it, the skin of the rings that two bones hold darker (a new number of the bake's own data, `tone.jointSkin` 0.08 with its note), so that bared skin at a joint reads as a dark crease in the coat. Baked at 7:51 PM MT: the same hairs, points and bytes as trial 55 (34,729 hairs, 9,519,520 bytes; the thinner file 8,920 hairs, 2,582,028 bytes), the tone's range unchanged (0.06 to 1.5). Its still (preview and film) is under way; laid on my branch only if it reads nearer picture 08.
+- This commit is report text alone; the four have not run on it nor on `2fb4ce05`; the head offered stays `2e5707ea`. It does not move the performer's whole take.
 ## 7:43 PM MT, Dec 7: the still of trial 55: the preview tier is drawn, the film tier is under way (the four have not run on this commit)
 
 - The still of the knee's trial 55 (tick 520 of the hall's run, my scratch camera set back; my tree at `765eecb7` with the two model files and the body's record of trial 55 laid uncommitted): the preview tier ended at 7:28 PM MT; the film tier is being drawn. I have opened neither yet: both are judged together beside picture 08 when the film tier ends.
