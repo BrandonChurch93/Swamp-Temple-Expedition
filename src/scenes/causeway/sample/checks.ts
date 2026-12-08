@@ -2268,6 +2268,40 @@ export function stoneOwnFaults(numbers: Record<string, { v?: unknown }>, kinds: 
 }
 
 /**
+ * The maker's tone on the stone of a floor or a wall (take 43; head.json, `stoneSlabTone`, the common number or
+ * the kind's own of `stoneOwnEach`): the flags of the way of `S04` stand one darker, one paler, with dark joints,
+ * where one tone on every point drew the way as one even pale sheet. What is wrong with it on the mesh of
+ * `material` in one file. `slabTone` is the data's list for the thing's kind: a slab's least tone and its
+ * greatest, the tone at a joint's middle as a share of the slab's, the reach of that in metres, the tone of the
+ * courses under the top, and how far the slow noise moves the tone (a share). Where every tone stands at 1 and
+ * the cloud at 0 the mesh carries no such row. Else it carries one, no point darker than the darkest the list can
+ * give (the lesser of a joint's middle on the darkest slab and the courses under the top, clouded down) and none
+ * paler than the palest (the greater of the palest slab and the courses under the top, clouded up), and its
+ * darkest and palest point lie at least half the run between a slab's least and greatest tone apart: the slabs
+ * differ.
+ */
+export function stoneToneFaults(bytes: Uint8Array, material: string, row: string, slabTone: unknown, tolerance: number): string[] {
+  if (!Array.isArray(slabTone) || slabTone.length !== 6 || !slabTone.every((v) => typeof v === 'number' && Number.isFinite(v) && v >= 0)) return [`the data's tone of the slabs for "${material}", ${JSON.stringify(slabTone)}, is not six numbers, none under 0.`];
+  const [slabLeast, slabMost, joint, reachM, under, cloud] = slabTone as number[];
+  if (!(slabLeast <= slabMost) || !(slabLeast > 0) || !(under > 0) || !(joint > 0 && joint <= 1) || !(reachM > 0) || !(cloud < 1)) return [`the data's tone of the slabs for "${material}", ${JSON.stringify(slabTone)}, does not run from a least over 0 to a greatest, with a joint's share over 0 and at most 1, a reach over 0, a tone under the top over 0 and a cloud under 1.`];
+  if (slabLeast === 1 && slabMost === 1 && joint === 1 && under === 1 && cloud === 0) return toneFaults(bytes, material, row, null, tolerance);
+  const bounds = [Math.min(slabLeast * joint, under) * (1 - cloud), Math.max(slabMost, under) * (1 + cloud)];
+  const faults = toneFaults(bytes, material, row, bounds, tolerance, true, false);
+  if (faults.length > 0) return faults;
+  const glb = readGlb(bytes);
+  let [least, most] = [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material || prim.attributes[row] === undefined) continue;
+      for (const r of rowsOf(glb, prim.attributes[row])) { least = Math.min(least, r[0]); most = Math.max(most, r[0]); }
+    }
+  }
+  const apart = (slabMost - slabLeast) / 2;
+  if (!(most - least >= apart)) faults.push(`the tones of "${material}" run from ${least.toFixed(4)} to ${most.toFixed(4)}: the data has its slabs' own tones ${slabLeast} to ${slabMost} apart, and half of that is not reached: the slabs do not differ.`);
+  return faults;
+}
+
+/**
  * Which row of the look a stone floor or wall wears, as the bake's data file has it (head.json, `stoneRowEach`
  * and `stoneAgainstM`; variants.py, stone_row, reads the same): the key under the data file's `materials` that
  * the thing's kind has. A thing that is no floor takes the row of the first floor, in the layout's order, whose
