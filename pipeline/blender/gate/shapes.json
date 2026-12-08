@@ -233,6 +233,23 @@
   ],
   "clearOfRoomsM": 0.5
  },
+ "highLimbs": {
+  "note": "Take 158, WRITTEN, NOT RUN (reword as it stands after the run). Limbs high on a trunk in the fog at the right of the view gate.test, with hanging moss: Picture 05 hangs large soft grey moss from a bough high at its upper right, behind the gate, and no limb of this unit stood above 7.7 m there (MEASURED by code on the laid files, Dec 8, 2026). build.py, high_limbs: the trunk is the one of the trunks in the fog nearest the view's eye whose middle line stands inside hostFrameX (shares of the frame's width) at the height the view shows at a limb's frameY (share of the frame's height from its top; frameYWithin: how near the middle line must come to it). acrossFrame: -1 the limb goes to the frame's left, 1 to its right; towardEyeRad: turned toward the eye by this angle; lengthM, riseM, droopM, radiusM as the thin limbs have them; mossFromOfLength, tresses, mossLengthM, clumpEveryM: its moss, hung by the same tress as the thin limbs' (endAboveWaterM of moss holds for it too). The limbs go into the part of the thin limbs and their moss into the part of the hanging moss, after every other shape. The moss is laid by join_moss.py beside this file: the new tresses alone are narrowed by narrow_moss.py with the numbers of narrowMoss and joined to the moss as it lies, so that no tress that lay before changes.",
+  "material": "swamp-trunk-bark",
+  "view": "gate.test",
+  "hostFrameX": [0.8, 0.97],
+  "frameYWithin": 0.01,
+  "limbs": [
+   {"frameY": 0.07, "acrossFrame": -1, "towardEyeRad": 0.3, "lengthM": 4.5, "riseM": 0.5, "droopM": 1.0, "radiusM": [0.13, 0.03], "mossFromOfLength": 0.1, "tresses": [3, 6], "mossLengthM": [1.6, 3.8], "clumpEveryM": [0.25, 0.5]},
+   {"frameY": 0.15, "acrossFrame": 1, "towardEyeRad": 0.5, "lengthM": 3.2, "riseM": 0.3, "droopM": 0.8, "radiusM": [0.1, 0.025], "mossFromOfLength": 0.15, "tresses": [3, 5], "mossLengthM": [1.2, 3.0], "clumpEveryM": [0.3, 0.6]}
+  ],
+  "steps": 14,
+  "around": 6,
+  "uvTileM": 1.0,
+  "twigs": [2, 3],
+  "twigLengthM": [0.6, 1.4],
+  "clearOfRoomsM": 0.5
+ },
  "moss": {
   "note": "Hanging moss on the limbs: cards that wear the tresses of the boardwalk's moss sheet (pipeline/generated/boardwalk), as the boardwalk's own moss does. endAboveWaterM: no tress ends lower than this over the water line, so that none hangs into the walker's way on the forecourt.",
   "material": "hanging-moss",

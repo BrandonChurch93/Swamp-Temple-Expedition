@@ -277,6 +277,8 @@ def roof_tree():
     print('ROOF TREE FORK', json.dumps({'firstSplitM': round(yf, 3), 'overFootM': round(yf - foot, 3), 'shoulderClosedM': round(yf + T['shoulderM'], 3), 'limbsPartedFromM': clear, 'limbRootsM': round(yf - T['limbRootUnderForkM'], 3)}))
     print('ROOF TREE', json.dumps({'mossTresses': tresses, 'footM': foot, 'forkM': yf, 'topM': yt, 'leavesFromM': yl, 'crownRadiusM': R, 'flanges': N, 'limbs': count, 'sprays': len(ends), 'leafPieces': pieces}))
 
+FOG_AXES = {}  # (x, z) of a trunk in the fog, as fog_trunks returns it -> the points of its middle line from the bed to its top
+
 def fog_trunks():
     """More trunks in the fog than the two rows of the layout: beside and behind the temple, off every room and off the water the walker can reach."""
     F = G['fogTrunks']; sh = B.shape(part_of('fogTrunks'), F['material']); rng = rng_for('fog trunks'); b = AREA['bounds']; made = []
@@ -294,6 +296,7 @@ def fog_trunks():
             pts.append(Vector((x + math.cos(la) * lean * q * q + 0.25 * nz(kk, y * 0.15, 0), y, z + math.sin(la) * lean * q * q + 0.25 * nz(0, y * 0.15, kk))))
             rad.append(R * (F['aboveFootOfWidth'] + (1 - F['aboveFootOfWidth']) * math.exp(-max(y - WATER_Y, 0) / F['footHeightM'])) * (1 + F['footFlare'] * math.exp(-max(y - BED_Y, 0) / 0.8)))
         B.tube(sh, pts, rad, segs=F['around'], tile=F['uvTileM'], lump=F['lump'], moss=0.2)
+        FOG_AXES[(x, z)] = [Vector(q_) for q_ in pts]  # the middle line as it was swept, kept for high_limbs (take 158); no draw of the generator is added
     if len(made) < F['count']: raise SystemExit(f"only {len(made)} of {F['count']} trunks in the fog found a place")
     print('FOG TRUNKS', [(round(x, 1), round(z, 1), round(R, 2)) for x, z, R in made])
     return made
@@ -378,6 +381,57 @@ def limbs_and_moss(extra):
                 i = min(n, int(run / ln * n)); base = pts[i]; r = rng_for(f'moss:{round(x, 2)}:{round(z, 2)}:{li}:{round(run, 3)}')
                 for ti in range(r.randint(*M['tresses'])): tress(msh, cards, r, base, rad[i], base.y - WATER_Y - M['endAboveWaterM'], M['lengthM'])
                 run += r.uniform(*M['clumpEveryM'])
+
+def eye_of(name):
+    """The layout's camera of the picture the named view is judged beside: where it stands, ahead, right, up, and the tangents of half its angles across and up."""
+    view = CFG['views'][name]; va = [a for a in LAY['areas'] if a.get('unit') == view['unit']][0]; c = [c for c in va['cameras'] if c['picture'] == CFG['keys'][view['beside']]['now']][0]
+    p = Vector(c['p']); f = (Vector(c['look_at']) - p).normalized(); r = f.cross(Vector((0, 1, 0))).normalized(); u = r.cross(f)
+    th = math.tan(math.radians(c['vfov_deg']) / 2); return p, f, r, u, th * c['picture_size'][0] / c['picture_size'][1], th
+
+def high_limbs(extra):
+    """Take 158: limbs high on a trunk in the fog beside the temple, with hanging moss (Picture 05 hangs large soft grey moss from a bough high at its
+    upper right, behind the gate; no limb of this unit stood above 7.7 m there: MEASURED by code on the laid files, Dec 8, 2026). They go into the two
+    parts that hold the thin limbs and their moss, after everything else, so that every other shape keeps its place in its file. The trunk is chosen by
+    code: of the trunks in the fog, the one nearest the eye of the named view whose middle line, at the height that view shows at the named share of its
+    frame's height, stands inside the named stretch of the frame's width. A limb leaves that point of the middle line and goes across the frame (to the
+    left with -1, to the right with 1), turned toward the eye by an angle, rising a little and then drooping, as the thin limbs do; moss hangs from it as
+    from them, by the same tress, no lower than the moss of the other limbs may end. Every number stands in shapes.json (highLimbs); the camera is the
+    layout's. It moves no point and no solid of world/layout.json; a limb that would reach into a room stops the bake."""
+    Hl, M = G['highLimbs'], G['moss']; lsh = B.shape(part_of('limbs'), Hl['material']); msh = B.shape(part_of('moss'), M['material']); cards = moss_cards()
+    eye, f, r, u, tw, th = eye_of(Hl['view']); flat = Vector((f.x, 0, f.z)).normalized()
+    def frame(w):
+        c = Vector(w) - eye; z = c.dot(f)
+        return ((c.dot(r) / z / tw + 1) / 2, (1 - c.dot(u) / z / th) / 2, z) if z > 0.05 else (None, None, z)
+    def axis(key, fine=24):
+        a = FOG_AXES[key]; return [a[i] + (a[i + 1] - a[i]) * (k / fine) for i in range(len(a) - 1) for k in range(fine)] + [a[-1]]
+    made = []; tresses = 0
+    for k, L in enumerate(Hl['limbs']):
+        found = []; seen = []
+        for x, z, R in extra:
+            line = [(w, frame(w)) for w in axis((x, z))]; line = [t for t in line if t[1][0] is not None]
+            if not line: continue
+            w, fr = min(line, key=lambda t: abs(t[1][1] - L['frameY'])); seen.append((round(x, 1), round(z, 1), round(fr[0], 3), round(fr[1], 3), round(fr[2], 1), round(w.y, 2)))
+            if abs(fr[1] - L['frameY']) <= Hl['frameYWithin'] and Hl['hostFrameX'][0] <= fr[0] <= Hl['hostFrameX'][1]: found.append((fr[2], x, z, R, w, fr))
+        if not found: raise SystemExit(f"high limb {k}: no trunk in the fog stands in the frame's stretch {Hl['hostFrameX']} at the frame's height {L['frameY']} of {Hl['view']}; x, z, frame X, frame Y, depth, height of each at its nearest: {seen}")
+        found.sort(key=lambda t: t[0]); depth, x, z, R, root, fr = found[0]
+        rng = rng_for(f'high limb:{k}'); ln = L['lengthM']; n = Hl['steps']; kk = rng.random() * 99
+        d = r * (L['acrossFrame'] * math.cos(L['towardEyeRad'])) - flat * math.sin(L['towardEyeRad']); d = Vector((d.x, 0, d.z)).normalized()
+        pts = [Vector((root.x + d.x * ln * q + 0.3 * nz(kk, q * 3, 0) * q, root.y + L['riseM'] * math.sin(math.pi * min(q * 1.4, 1) / 2) - L['droopM'] * q * q + 0.15 * nz(kk, q * 5, 4) * q, root.z + d.z * ln * q + 0.3 * nz(0, q * 3, kk) * q)) for q in [i / n for i in range(n + 1)]]
+        rad = [L['radiusM'][0] + (L['radiusM'][1] - L['radiusM'][0]) * (i / n) ** 0.7 for i in range(n + 1)]
+        if any(in_a_room(q_.x, q_.y, q_.z, Hl['clearOfRoomsM']) for q_ in pts): raise SystemExit(f'high limb {k} would reach into a room: it is not built')
+        B.tube(lsh, pts, rad, segs=Hl['around'], tile=Hl['uvTileM'], lump=0.15, moss=0.3)
+        for ti in range(rng.randint(*Hl['twigs'])):
+            j = rng.randint(n // 3, n - 2); ta = math.atan2(d.z, d.x) + rng.uniform(0.5, 1.1) * rng.choice((-1, 1)); tl = rng.uniform(*Hl['twigLengthM'])
+            B.tube(lsh, [pts[j] + Vector((math.cos(ta) * tl * q, (0.25 * q - 0.5 * q * q) * tl, math.sin(ta) * tl * q)) for q in (0, 0.25, 0.5, 0.75, 1)], [rad[j] * 0.6 * (1 - 0.7 * q) for q in (0, 0.25, 0.5, 0.75, 1)], segs=5, tile=Hl['uvTileM'])
+        own = 0; run = ln * L['mossFromOfLength']
+        while run < ln:
+            i = min(n, int(run / ln * n)); base = pts[i]; rm = rng_for(f'high moss:{k}:{round(run, 3)}')
+            for ti in range(rm.randint(*L['tresses'])): own += tress(msh, cards, rm, base, rad[i], base.y - WATER_Y - M['endAboveWaterM'], L['mossLengthM'])
+            run += rm.uniform(*L['clumpEveryM'])
+        tresses += own; tip = frame(pts[-1])
+        made.append({'trunk': [round(x, 1), round(z, 1), round(R, 2)], 'depthM': round(depth, 1), 'rootM': [round(v, 2) for v in root], 'rootInFrame': [round(fr[0], 3), round(fr[1], 3)],
+                     'tipM': [round(v, 2) for v in pts[-1]], 'tipInFrame': [round(tip[0], 3), round(tip[1], 3)] if tip[0] is not None else None, 'lengthM': ln, 'tresses': own})
+    print('HIGH LIMBS', json.dumps({'view': Hl['view'], 'tresses': tresses, 'limbs': made}))
 
 def far_canopy():
     """A far canopy: leaf masses behind and beside the temple, beyond what the walker reaches, over or off every room."""
@@ -504,6 +558,7 @@ def working_look(mats, png, view):
 
 if flag('with-boardwalk'): B.build()
 roots(); roof_tree(); extra = fog_trunks(); limbs_and_moss(extra); fog_rows(extra); far_canopy()
+if G.get('highLimbs'): high_limbs(extra)  # take 158: last, so that the shapes before it keep their places in their files
 objects, mats = B.to_blender()
 if flag('out'):
     for row in export(objects, flag('out')): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
