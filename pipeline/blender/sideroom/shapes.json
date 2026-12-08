@@ -443,8 +443,8 @@
       0.004
      ],
      "edgeM": [
-      0.002,
-      0.006
+      0.005,
+      0.012
      ],
      "wearM": 0.008,
      "chipM": 0.035,
@@ -463,8 +463,8 @@
       "tone01": 0.8
      },
      "toneBlock": [
-      0.4,
-      1.15
+      0.6,
+      1.7
      ],
      "take44Note": "Take 44 (Dec 6, 2026; S11; the lead's note n3047, line 3: `the hat is a flat disc, the wall blocks smooth pillows`; the gap line of take 43's still as it stands in the RECIPE: `the cell's back wall behind him is smooth pale blue-grey pillows with wide soft joints under a hard white ray`): the cell's back wall and the wall he sits against are cut sharper at their edges (`edgeM` 0.002 to 0.006; take 43: 0.005 to 0.012), chipped at more corners (`chipM` 0.035, `chipShare01` 0.45; take 43: 0.025, 0.2), their hewn skin deeper and darker in its hollows (`near.hewnM` 0.04, `near.pitM` 0.035, `near.tone01` 0.8; take 43: 0.03, 0.028, 0.65), and no two stones of one tone (`toneBlock` 0.4 to 1.15, a new optional key of the shared stone script: a kind of stone's own range for a stone's tone over `stone.tone.block`, here 0.6 to 1.45). The build's own numbers, text before a look, then seen in working looks in the modelling program with the lamp over the wall (rounds a to e): the faces are rough and mottled, the joints narrow dark lines, no pillow; what the page makes of it under its ray is read from the still. Taken back by removing `toneBlock` and setting the numbers to take 43's.",
      "streak": {
@@ -473,7 +473,8 @@
       "longM": 2.0,
       "from01": 0.18,
       "edge01": 0.25
-     }
+     },
+     "take57Note": "Take 57 (Dec 8, 2026; S11; the page's still of take 56 beside S11, gap 2 as it stands in the RECIPE: `the back wall is still flat: thin straight dark joints on dark even faces, where S11's blocks are paler grey, each of its own tone, with worn rounded edges that catch the light`): on the cell's back wall and the wall he sits against a stone's own tone ranges wider and paler (`toneBlock` 0.4 to 1.15 becomes 0.6 to 1.7) and the arrises are worn rounder (`edgeM` 0.002 to 0.006 becomes 0.005 to 0.012; take 43 had 0.005 to 0.012 with a hewn skin of 0.03 m and read as `smooth pillows`; the skin is 0.04 m deep and pitted since take 44). Numbers of keys the stone script reads already; no key is new. Taken back by these two numbers."
     },
     "take37Note": "Take 37 (Dec 6, 2026; gap 2 of the page's still of take 35 beside S11: `the back wall flat pale grey stones under a hard white ray`, where S11's stones are `rough, pitted and mossed, each of its own tone`): a row of its own for the cell's back wall and the wall he sits against, before the row of the cell's walls (the first row that finds a name holds), with that row's courses and `of.near` on them: a hewn, pitted skin cut inward into the seen faces, its hollows dark by the look's blue mask and by the maker's tone (`tone01` 0.65), on cells 0.2 of the set's (0.028 m in the full set). The first working look in the modelling program, on cells 0.45 of the set's, showed no skin at all; finer cells and a deeper skin since (`hewnM` 0.02, `pitM` 0.028). The stones' edges rounder and their joints wider (`edgeM` 0.004 to 0.009 before, 0.01 to 0.022 now; `jointM` 0.005 to 0.011 before, 0.008 to 0.016 now), toward S11's worn stones in dark joints; every stone stays inside its own box. The stones are laid as before. The cell's third wall keeps its plain faces. By eye in toned working looks in the modelling program from S11's eye, unmarked: the two walls read as worn, mottled stones now; no moss is seen on them (the look's moss is near black, ask 7)."
    },

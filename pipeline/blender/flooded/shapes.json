@@ -763,7 +763,7 @@
     "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 24 beside S09: `the head is still a dark shape whose brow sits on it like a cap, its eyes not to be read`; held beside S09 in a grey working look: `the eyes are slits under a sharp ridge, the cheeks flat, the ear a small flap, where S09's head has heavy lids over round eyes, cheekbones, and long ears whose lobes hang to the jaw`): the brow lower and taller, a swell and no edge (`brow01` 0.26 to 0.19, `browTall01` 0.07 to 0.1, a new optional key); the shut lids rounder and fuller over the ball (`lid01` 0.13 to 0.2, `lidWide01` 0.12 to 0.14, `lidTall01` 0.06 to 0.075), their seam a little deeper (`seam01` 0.07 to 0.09); cheekbones (`cheek01` 0.05 to 0.1, a new optional key); the ears longer and lower, and broad and low so that they lie against the head and stand off it like no fin (`earTall01` 0.2 to 0.27, `earMid01` 0.02 to -0.04, `earWide01` 0.065 to 0.1, new optional keys; `ear01` 0.3 to 0.24). A key that a head does not name keeps the number the script had, so no other head changes.",
     "earWide01": 0.1,
     "whole": {
-     "yawDeg": 18,
+     "yawDeg": 32,
      "centreOutM": 0.15,
      "alongM": 0.0,
      "wideM": 0.54,
@@ -912,7 +912,8 @@
       "ragged01": 0.8,
       "raggedM": 0.03,
       "dark01": 0.3
-     }
+     },
+     "take49Note": "Take 49, text before a look (Dec 8, 2026; S09; the page's still of take 48, drawn on `28932b17`, the head cut out and held beside the same cut of S09, unmarked: `the near head is in profile, looking along the wall, over a flat grey bib of a neck, where S09's is turned three quarters to the eye`). MEASURED from `world/layout.json` by code: S09's eye stands 63 degrees off the wall's normal at this head, so a head turned 18 degrees is seen 45 degrees off its front. `yawDeg` 18 to 32 (it stood at 26 in take 29, whose still read as three quarters on, and went to 18 in take 30 by working looks alone). The number alone; no key is new. What stands out of the box is measured from the baked file against `units.flooded.build.leavesM` before the hand-in. Taken back by setting `yawDeg` to 18."
     },
     "endsTake21": [
      {
@@ -2476,10 +2477,14 @@
     "roughAround": 14,
     "sides": 10,
     "roughSides": 6,
-    "wornShare01": 0.14,
+    "wornShare01": 0.28,
     "wornScaleM": 0.03,
     "wet01": 0.5,
-    "note": "Take 5 (the lead's note n2930, point 6): the four pull rings, each of the layout's width and thickness (0.3 across, 0.05 thick), hanging upright as T-I's ring hangs in the mouth, its flat toward the way the layout pulls it. Each is one file, built where the layout has the ring at rest; the page moves it by what the stand-in is moved, as it moves the far door's block. The look's green bronze (`green-bronze-ring`). The heads of the back wall that two of them hang before are not built: that step is stopped."
+    "note": "Take 5 (the lead's note n2930, point 6): the four pull rings, each of the layout's width and thickness (0.3 across, 0.05 thick), hanging upright as T-I's ring hangs in the mouth, its flat toward the way the layout pulls it. Each is one file, built where the layout has the ring at rest; the page moves it by what the stand-in is moved, as it moves the far door's block. The look's green bronze (`green-bronze-ring`). The heads of the back wall that two of them hang before are not built: that step is stopped.",
+    "tone": 0.45,
+    "toneM": 0.5,
+    "toneScaleM": 0.045,
+    "take49Note": "Take 49 (Dec 8, 2026; S10; the deputy's picture note of 4:47 AM MT, Dec 8, on `flooded.under` of `main` beside S10: `The jade ring: large, smooth and one even green`, where `S10 has a worn, stained ring`): the pool's ring dull and stained by the maker's tone as the three over the water are since take 42 (`tone` 0.45, `toneM` 0.5, `toneScaleM` 0.045 m: optional keys the script holds; new on this row) and worn deeper along its bar (`wornShare01` 0.14 to 0.28). No moss mask on it: green under the room's water is the lead's to allow (its mail of 4:48 PM MT, Dec 7: `Anything beyond this: ask me first`). The ring's place, its box and its bar's thickness stay the layout's; what holds it is not changed here (named in the report). Taken back by removing the three keys and setting `wornShare01` to 0.14."
    }
   ],
   "frames": [
