@@ -362,9 +362,10 @@ export function coneFactsOf(lights: PoolLights): ConeFact[] {
  * The lit pools of a room's water (`water.roomThrow01`): each shaft whose middle line comes down on the water's top
  * within the room's ground plan makes one, at that point, and the pool throws the share of the shaft's light up. A
  * shaft that starts under the water's top, runs up or along, lands outside the room or has no light makes none.
- * At most `most` pools, in the shafts' own order.
+ * At most `most` pools, in the shafts' own order. The light goes down into the water and comes up out of it, and
+ * takes the water's colour on the way: the three shares of `tint` (`water.roomThrowTint`); left out, the shaft's own.
  */
-export function thrownPoolsOf(cones: readonly ConeFact[], room: WetRoom, share01: number, most: number): ThrownPool[] {
+export function thrownPoolsOf(cones: readonly ConeFact[], room: WetRoom, share01: number, most: number, tint: readonly [number, number, number] = [1, 1, 1]): ThrownPool[] {
   const pools: ThrownPool[] = [];
   const { min, max } = room.bounds;
   for (const cone of cones) {
@@ -375,7 +376,7 @@ export function thrownPoolsOf(cones: readonly ConeFact[], room: WetRoom, share01
     const x = cone.at[0] + cone.to[0] * way;
     const z = cone.at[2] + cone.to[2] * way;
     if (x < min[0] || x > max[0] || z < min[2] || z > max[2]) continue;
-    pools.push({ at: [x, room.waterY, z], light: [cone.light[0] * share01, cone.light[1] * share01, cone.light[2] * share01] });
+    pools.push({ at: [x, room.waterY, z], light: [cone.light[0] * share01 * tint[0], cone.light[1] * share01 * tint[1], cone.light[2] * share01 * tint[2]] });
   }
   return pools;
 }

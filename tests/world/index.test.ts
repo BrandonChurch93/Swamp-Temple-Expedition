@@ -28,7 +28,7 @@ const areas = areasOf(layout);
 const soft = softPlacesOf(layout, look.surround.softLightByPlace);
 // The rooms that throw back their daylight by a number of their own, as the page hands them to every surface.
 // As the world itself makes them (src/world/index.ts): the rooms' daylight with the rooms' wet floors.
-const rooms = roomSoftOf(layout, look.inside.bounceTimesByArea, look.inside.wetFloorByArea, look.inside.bounceTintByArea);
+const rooms = roomSoftOf(layout, look.inside.bounceTimesByArea, look.inside.wetFloorByArea, look.inside.bounceTintByArea, look.inside.bounceRoofByArea);
 const middle = (a: { bounds: { min: readonly number[]; max: readonly number[] } }) => [0, 1, 2].map((i) => (a.bounds.min[i] + a.bounds.max[i]) / 2);
 const outsideArea = areas.find((a) => a.outside)!;
 const insideArea = areas.find((a) => !a.outside && areaAt(areas, middle(a))?.id === a.id)!;
