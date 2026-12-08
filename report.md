@@ -4,6 +4,12 @@ Written Dec 7, 2026, 10:37 PM MT (clock read 22:37:30), whole, ahead of the limi
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 9:04, 9:27 and 10:17 PM MT: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Nine low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09 and 9:41 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 11:04 PM MT, Dec 7 (clock read 23:04:10)
+
+- The four of `01474769` run alone since 10:46:30 PM MT: `build 0`; the tests are under way, with no failing line in their log so far (read 11:04 PM MT). Term 3 of n3074 was read first, at 22:46:09 with nothing running: 7,215 MB of memory available, 5,291 MB of disk free. The last four took 68 minutes, so the end is about 11:55 PM MT. The batch line still names `9afdd7d9`.
+- Beside the four, by the edit tool and git alone (no python, no node): take 147 is WRITTEN, NOT RUN, on the bake branch: `00ad857209773d626458b549f0b53891cbc8b59a`, pushed 10:48 PM MT (clock 22:48:13). It is my Next 2 (what is left of the bunches' body: a curl): the step `hang_moss.py` would read a key `bunch.curl` and bend each hung tress's middle line (it leans the way its bunch leans and waves across that way), where every tress now hangs as a plumb straight strip. The key does not stand in `shapes.json` yet (`curlNote` holds the numbers to try); the python was never run, so nothing of it is MEASURED. Before anything is laid, both runners must say SAME without the key.
+- SEEN again beside the four, for my Next 4 (the pair of `S05` and `gate.test` with take 139, unmarked; nothing new drawn): `S05` hangs soft grey moss at the upper right behind the gate and faintly at the upper left; ours hangs a few pale hanks at the upper left alone and none at the right. Which limbs stand at the right of that frame is to be measured by code after the four.
+
 ## Added 10:45 PM MT, Dec 7 (clock read 22:45:21)
 
 Take 146 (its second run) is committed and pushed; it is on a head now, and that head's four start right after this push. The batch line does not move: it names `9afdd7d9` until the new head's four end green.
