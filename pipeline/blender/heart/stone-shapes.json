@@ -1501,7 +1501,8 @@
   "kinds": [
    {
     "name": "gripping roots",
-    "along": {"turnDeg": 30},
+    "along": {"turnDeg": 181},
+    "take58Note": "Take 58 of the heart (written 9:02 AM MT, Dec 8, before its bake). Seen in take 57's pair before the cut, beside picture 12b, unmarked: four or five pale rough bands ring the great root's arch, one wherever the way named is taken anew (take 54). One change: turnDeg 181: the way is taken once, where the root starts, and held to its end, so that no seam can stand anywhere; where a root turns across that way the look's grain lies across it.",
     "ownTone": {"root01": [0.32, 0.5], "furrow01": 0.6, "along01": 0.3, "alongGain": 0.8, "alongScaleM": 0.5, "plain": 0.4},
     "take55Note": "Take 55 of the heart (written 8:37 AM MT, Dec 8, before its bake; the deputy's note n3087: 12b has 'a few great cracked roots, grey with moss on their tops'). Seen in take 54's pairs beside picture 12b, unmarked: the roots round the idol stand pale cream and smooth as bone, the hair roots bright orange. MEASURED from the built files (takes 46 to 54): these roots carry no maker's tone (`_TONE`), so the look draws them at the row's own colour. One change: each kind names a tone of its own (`ownTone`, the keys of wallGrowth.rootTone): a number for the whole root from the place it starts at, darker in the bed of a bark furrow and in places along its length; the hair roots darker than the gripping roots.",
     "take54Note": "Take 54 of the heart (written 8:24 AM MT, Dec 8, before its bake). Seen in take 53's pairs beside picture 12b, unmarked: with a way of its own at every ring the specks went and fine bands lay across the roots instead, like a rope's lay. Read alone (src/world/surfaces.ts): the grain's long way is the world's place times the direction named, so a direction that turns from ring to ring makes it race. One change: `along` is {turnDeg}: the way named is held over a stretch of the root and taken anew only where the root has turned by more than turnDeg from it; within a stretch the grain runs evenly, within turnDeg of the root's own way.",
@@ -1568,7 +1569,7 @@
    },
    {
     "name": "hair roots",
-    "along": {"turnDeg": 30},
+    "along": {"turnDeg": 181},
     "take56Note": "Take 56 of the heart (written 8:45 AM MT, Dec 8, before its bake; the layout's own words for these: thin hair roots). Seen in take 55's pairs beside picture 12b, unmarked: the hair roots stand as thick angular sticks that kink two or three times each, with a rough band at every kink (the smaller set keeps every third point of a root, so a winding of 1.5 to 4.5 cm to each side becomes sharp bends). One change: they are thinner (0.66 to 0.9 cm in radius, from 0.8 to 1.4; not under the smaller set's 0.65 cm, below which it lays two strands into one) and wind 0.4 to 1.2 cm to each side.",
     "ownTone": {"root01": [0.2, 0.32], "furrow01": 0.5, "along01": 0.3, "alongGain": 0.8, "alongScaleM": 0.3, "plain": 0.26},
     "count": 10,
