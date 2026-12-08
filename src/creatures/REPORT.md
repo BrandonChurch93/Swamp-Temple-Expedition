@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:34 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:45 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:45 AM MT, Dec 8: the spider's face, trials 62b and 62c on the bake's tree alone
+
+- Two further trials of the face, on the bake's tree alone, uncommitted, nothing laid on this branch. STATED by my eye, each from the scratch camera set back and from the walker's eyes at tick 520 of the fight, preview tier, beside picture 08 and beside the thirty-first take, unmarked.
+- 62b (the eyes lower on the jaws' front and larger, a wide pale point on each, the jaws' brushed hair paler): from the scratch camera a row of four eyes now reads near the top of the face, where picture 08 has its knot; but each reads as a white bead on a bare dark band, more as teeth than as eyes. From the walker's eyes the row sits on the jaws' upper rim, since he sees the reared animal's jaws from below.
+- 62c (the pale point narrow and dimmer, the bare band smaller, the jaws' hair paler still): the eyes are lost again from the scratch camera, dark on dark; the jaws' lobes read a little warmer, and still do not part from the body by tone.
+- What it shows: in the hall's dim light a dark eye reads only by its pale point; its size lies between the two trials. Next trial: a point of middle size, the eight eyes drawn closer into one knot.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 1:34 AM MT, Dec 8: the spider's face, trial 62 on the bake's tree alone; slip 272
 
 - The face, a first trial (62a), on the bake's tree alone, uncommitted, nothing laid on this branch. MEASURED from the bake's own files: the knot of eyes stood on the top of the fore body behind the two jaws, so from the walker's eyes in the fight it was hidden by them. In the trial each eye stands on the jaws' upper front, found by a line from the jaws' middle height; no bristle of the jaws runs through an eye, and the bristles round the knot carry a paler tip. MEASURED from the trial's bake record: the film file has 34,422 hairs and 9,457,236 bytes (under the 10,000,000), the thinner file 14,334 hairs and 3,907,256 bytes.
