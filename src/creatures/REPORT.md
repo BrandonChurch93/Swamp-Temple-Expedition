@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:07 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:17 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:17 AM MT, Dec 8: the thirty-third take is laid (slimmer legs, the joints' hair a little paler; a drawing alone); slip 279
+
+- Laid and pushed as `5b402f5f`: the two files of the built body from the bake branch at `fdbb5063`, with the record, the model's table, the parts' table, the recipe and the row. MEASURED from the bake's own log and the record: film file 9,520,444 bytes, 34,672 hairs; thinner file 3,934,988 bytes, 14,456 hairs; the box of the build's rest across from -1.418 to 1.421 m (it was -1.454 to 1.462) and up to 1.156 m (1.207); the lowest hair 0.006 m under the floor, as it was.
+- It does not move the performer's whole take. MEASURED by the lay's check with the files on the tree, 4:08 to 4:14 AM: tsc clean; my near tests 54 passed; the whole take's test 23 passed and prints 40814 ticks, sum `709587a3906a332b3a054dbd70de80ad7a4a39ef0b5e226f255a7b7977a04d44`, as on this tip before the lay; the performer's whole test 115 passed. The four have not run on it.
+- STATED by my eye (the thirty-second take left, the thirty-third right, tick 520 of the hall's run, preview tier, scratch camera set back, unmarked): the legs read as slender jointed limbs where they stood as thick fur columns; the paler joints are hardly told at that tier.
+- What still reads wrong, plainly, worst first: the raised forelegs are straight rods in a V where the picture's bend twice and curl at the tip; the feelers are two stubby tubes over the head; body and head are one dark mass with no lit hair edge (the edge's light is the look's part); the eyes are small pale dots.
+- SLIP 279, said plainly: after a cut of my memory at about 4:13 AM I went on before the reread of my brief, for about two minutes: I polled the lay's check (it had ended green), wrote the lay's message, committed and pushed the lay, wrote one line of my state and made the three copies for the report. No picture was opened, no mail sent, nothing that moves the take went out. The commit's message carried numbers I had not read again from the files; I have read them since against the bake's numbers, its script, its log and the record, and they hold. The reread is done whole since.
+- Next: the four on this tip (it holds batch 94), alone; the report of 4:55 AM beside them; then the raised forelegs' bend.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 4:07 AM MT, Dec 8: trial 63e kept and committed on the bake branch; slip 278
 
 - Trial 63e (the legs' thickest radius 2.2 times the config's leg thickness for 3.0; the joints' hair tip 1.1 and root 0.45 where the leg's coat has 0.6 and 0.2) was drawn at the fight, tick 520 of the hall's run, preview tier, from the scratch camera set back and from the walker's eyes, beside picture 08, unmarked. STATED from the pairs: it reads as trial 63c did: slender jointed limbs, the standing legs' arches told; nearer the picture than the thirty-second take.
