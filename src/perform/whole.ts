@@ -533,7 +533,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { actedAt?: number[]; wary?: number; aside?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -1575,6 +1575,25 @@ function onward(p: Performer, r: Route, done: () => boolean, run: boolean, secon
 }
 
 /**
+ * The point of the way he was walking to when the table went on (`go`: a going ends where the state changes, and
+ * that is at the edge of the state's place, before its point), where he is still to make a picture's look walking,
+ * along the picture's own line, on the climb ahead (`underOf`, `lookAhead`: a view of `Performer.owedViews` that
+ * `climbs`), and the point lies before him still (going by it he does not turn back). He comes by that point and
+ * keeps to the way's own line from it (`WalkAsk.onLine`): the picture of the causeway steps was taken over the
+ * middle of the way, and from the disc's stop he went slantwise up the flight, 0.4 m beside its foot, so that the
+ * paved way ran from his lower left to the door (the deputy's picture note of Dec 7, 2026, 11:16 PM MT: "the way
+ * runs off to the left of the frame where the picture has it centred on the door"). -1 else.
+ */
+function unpassedOf(p: Performer, r: Route): number {
+  const k = r.unpassed;
+  r.unpassed = undefined;
+  if (k === undefined || k !== r.next - 1 || r.next >= r.points.length || !p.owedViews.some((view) => view.climbs === true)) return -1;
+  const [at, on] = [r.points[k], r.points[r.next]];
+  if (p.flatTo(at) <= p.n.passWithinM) return -1;
+  return (at[0] - p.feet[0]) * (on[0] - at[0]) + (at[2] - p.feet[2]) * (on[2] - at[2]) > 0 ? k : -1;
+}
+
+/**
  * A going: where the table's state has a place and the way has a point in it, he walks the way to that point;
  * where his feet stand in the place already he waits for the table; else he walks on until the state changes.
  * He stops at the point where an act of the hands follows, and walks through where another going does.
@@ -1582,6 +1601,8 @@ function onward(p: Performer, r: Route, done: () => boolean, run: boolean, secon
 function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): void {
   // The stop of the point he has come to, or was coming to, is stood out before he goes on.
   standOut(p, r, r.next - 1, run);
+  // A point he was still walking to, where a picture's look on the climb ahead asks for the way's own line (`unpassedOf`).
+  let unpassed = unpassedOf(p, r);
   const from = p.state.walker.table.at;
   const changed = (): boolean => p.state.walker.table.at !== from;
   const row = rowOf(p, act);
@@ -1610,7 +1631,8 @@ function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): 
     if (!(r.stops[i] > 0) || r.stops[i] - stoodBy(p, r, i) <= 0 || after !== null) continue;
     // Where his way to that stop passes the place the picture of the area was taken from, he stops there first for that picture's look (`passLook`).
     if (passLook(p, r, i, run, changed)) return;
-    p.walk(r.points.slice(r.next, i + 1), { stop: true, run });
+    p.walk(r.points.slice(unpassed >= 0 ? unpassed : r.next, i + 1), { stop: true, run, ...(unpassed >= 0 ? { onLine: true } : {}) });
+    unpassed = -1;
     r.goal = r.points[i];
     r.next = i + 1;
     // Where the stop's first look is the picture's and his way to it climbs past the height the picture's camera
@@ -1634,7 +1656,7 @@ function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): 
   if (changed()) return;
   // Where the way on passes the place the picture of the area was taken from, he stops there for that picture's look (`passLook`).
   if (after === null && passLook(p, r, target, run, changed)) return;
-  p.walk(r.points.slice(r.next, target + 1), { stop: !goesOn, run, ...wary(p, after, r.points[target]) });
+  p.walk(r.points.slice(unpassed >= 0 ? unpassed : r.next, target + 1), { stop: !goesOn, run, ...wary(p, after, r.points[target]), ...(unpassed >= 0 ? { onLine: true } : {}) });
   r.goal = r.points[target];
   r.next = target + 1;
   // Unhurried and with nothing after him, he looks at what stands beside the way as he goes.
@@ -1642,6 +1664,8 @@ function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): 
   const came = p.until(() => { looks?.look(); return changed() || !p.walking; }, p.n.wayOnSeconds);
   looks?.end();
   if (!came) throw new Missed('he did not come to the place of the state');
+  // The table went on before he came to the point: the next going knows of it (`unpassedOf`).
+  if (changed() && p.walking && p.flatTo(r.points[target]) > p.n.passWithinM) r.unpassed = target;
   if (!changed()) onward(p, r, changed, run, p.n.comeSeconds, after);
 }
 

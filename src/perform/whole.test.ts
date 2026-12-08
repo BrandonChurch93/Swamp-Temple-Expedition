@@ -566,7 +566,8 @@ const comesUp = comesUpWatch(world);
  * row for each tick at which his feet move the way the picture looks, his eyes stand before the camera along its
  * line of sight, no further than what it looks at, and no further under or over the camera's height than a step:
  * whether the point of that line as far before him as `look_at` lay before the camera stands in the middle quarter
- * of the frame drawn from his head.
+ * of the frame drawn from his head; how far his eyes stand beside that line over the ground (`offM`), and how far
+ * under or over the camera's height (`upM`).
  */
 function climbLookWatch(of: typeof world) {
   type Shot = { p: number[]; look_at: number[] };
@@ -585,7 +586,7 @@ function climbLookWatch(of: typeof world) {
     const nearest = stops.reduce((x, y) => (far(y) < far(x) ? y : x));
     if (shot.p[1] - (nearest.p[1] + walk.eyeHeightM) > walk.stepLengthM) shots.push(shot);
   }
-  const rows: { tick: number; shot: number; mid: boolean }[] = [];
+  const rows: { tick: number; shot: number; mid: boolean; offM: number; upM: number }[] = [];
   return {
     shots,
     rows,
@@ -598,7 +599,9 @@ function climbLookWatch(of: typeof world) {
         const t = (w.head.p[0] - shot.p[0]) * u[0] + (w.head.p[1] - shot.p[1]) * u[1] + (w.head.p[2] - shot.p[2]) * u[2];
         if (!(moved[0] * u[0] + moved[1] * u[2] > 0) || !(t > 0) || t > far || Math.abs(w.head.p[1] - shot.p[1]) > walk.stepLengthM) return;
         const at: Vec3 = [shot.p[0] + u[0] * (t + far), shot.p[1] + u[1] * (t + far), shot.p[2] + u[2] * (t + far)];
-        rows.push({ tick: state.tick, shot: k, mid: inFrame(framed(of, w.head, at), 3 / 4) });
+        const flat = Math.hypot(u[0], u[2]);
+        const offM = flat > 0 ? Math.abs((w.head.p[0] - shot.p[0]) * u[2] - (w.head.p[2] - shot.p[2]) * u[0]) / flat : 0;
+        rows.push({ tick: state.tick, shot: k, mid: inFrame(framed(of, w.head, at), 3 / 4), offM, upM: Math.abs(w.head.p[1] - shot.p[1]) });
       });
     },
   };
@@ -607,9 +610,14 @@ function climbLookWatch(of: typeof world) {
  * What that watch holds against him, one line for each such picture: on his way up past the height it was taken at,
  * for a least look or longer (performer.build.lookSeconds, the first), the picture's line of sight stands in the
  * middle quarter of his view at more than half of those ticks. A walker whose eyes stay on the steps before his feet
- * comes past the one place his eyes are as high as the picture's camera and never looks where it looks.
+ * comes past the one place his eyes are as high as the picture's camera and never looks where it looks. And at the
+ * tick of that look at which his eyes stand nearest the height the picture was taken at, they stand no further
+ * beside the picture's line of sight, over the ground, than half his own width (walk.bodyWidthM): a walker who
+ * climbs slantwise, beside the middle of the way the picture looks along, sees that way run aslant through his
+ * view (the deputy's picture note of Dec 7, 2026, 11:16 PM MT: "the way runs off to the left of the frame where
+ * the picture has it centred on the door").
  */
-function climbLookFaults(watch: { shots: unknown[]; rows: { tick: number; shot: number; mid: boolean }[] }): string[] {
+function climbLookFaults(watch: { shots: unknown[]; rows: { tick: number; shot: number; mid: boolean; offM: number; upM: number }[] }): string[] {
   const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
   const out: string[] = [];
   if (watch.shots.length === 0) out.push('world/layout.json has no picture taken from more than a step over his eyes at the stop beside it');
@@ -618,6 +626,11 @@ function climbLookFaults(watch: { shots: unknown[]; rows: { tick: number; shot: 
     const mid = its.filter((row) => row.mid);
     if (its.length < least) out.push(`picture ${k} of those he climbs to: his eyes pass the height it was taken at, before its camera and going its way, at ${its.length} ticks: under the ${least} ticks of a least look`);
     else if (!(mid.length > its.length / 2)) out.push(`picture ${k} of those he climbs to: his eyes pass the height it was taken at at ${its.length} ticks from tick ${its[0].tick}, and the picture's line of sight stands in the middle quarter of his view at ${mid.length} of them: not at more than half`);
+    else {
+      const high = mid.reduce((x, y) => (y.upM < x.upM ? y : x));
+      const half = world.sources.config.walk.bodyWidthM / 2;
+      if (high.offM > half) out.push(`picture ${k} of those he climbs to: at tick ${high.tick}, his eyes ${high.upM.toFixed(2)} m from the height it was taken at, they stand ${high.offM.toFixed(2)} m beside the picture's line of sight over the ground: more than half his own width (${half.toFixed(2)} m), so the way it looks along runs aslant through his view`);
+    }
   });
   return out;
 }
@@ -2805,6 +2818,27 @@ describe('the first whole take', () => {
     const faults = climbLookFaults(watch);
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes('picture 0 of those he climbs to') && line.includes('not at more than half'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('a second broken copy fails: a performer who goes straight for the end of a way he is given to keep to (he cuts its corner at the foot of the flight) climbs slantwise beside the middle of the way the picture looks along, and is named: his eyes stand more than half his own width beside the picture\'s line of sight (the deputy\'s picture note of Dec 7, 2026, 11:16 PM MT: "the way runs off to the left of the frame where the picture has it centred on the door")', () => {
+    class Enough extends Error {}
+    const watch = climbLookWatch(world);
+    const last = (climbLook.rows[climbLook.rows.length - 1]?.tick ?? 0) + Math.round(n.lookSeconds[1] / world.tickSeconds);
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (state.tick > last) throw new Enough();
+      }, (performer) => {
+        const walk = performer.walk.bind(performer);
+        performer.walk = (points, ask = {}) => (ask.onLine === true ? walk(points.slice(-1), { ...ask, onLine: false }) : walk(points, ask));
+      });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const high = climbLook.rows.filter((row) => row.mid).reduce((x, y) => (y.upM < x.upM ? y : x));
+    const faults = climbLookFaults(watch);
+    console.info(`the whole take: at tick ${high.tick}, his eyes ${high.upM.toFixed(2)} m from the height the picture was taken at, they stand ${high.offM.toFixed(2)} m beside its line of sight; broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('picture 0 of those he climbs to') && line.includes('beside the picture\'s line of sight') && line.includes('runs aslant'))).toBe(true);
   }, NO_CLOCK);
 
   it('makes his standing look for the picture of the causeway steps from under the place it was taken from, a step and a half aside of the stop at which he finds the disc (world/layout.json: from the stop a third of the near right head is in his frame, from under the camera both near heads stand as in the picture; the deputy\'s note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it"), and then comes to the stop', () => {
