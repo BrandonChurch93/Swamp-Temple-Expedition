@@ -1880,13 +1880,14 @@
    },
    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S11: `the skeleton's jacket and trousers are a lumpy pale sack with thick soft limbs, where S11's is a jacket over thin limbs`): the jacket narrower across the shoulders and the chest (`body.rings`: half its width at the shoulders 0.19 to 0.162 on a trunk 0.36 m long), the sleeves and the trouser legs thinner (`sleeveM` 0.05 to 0.042, `trouserM` 0.058 to 0.05). The joints stay where they were; nothing comes nearer to the walker's way.",
    "boneStain": {
-    "base": 0.4,
-    "dark": 0.3,
-    "scaleM": 0.045,
-    "from01": 0.42,
-    "edge01": 0.12,
+    "base": 0.6,
+    "dark": 0.4,
+    "scaleM": 0.03,
+    "from01": 0.5,
+    "edge01": 0.25,
     "seed": 3
    },
+   "nearSkeletonTake1Note": "The near builder's first take of the skeleton (Dec 8, 2026; the deputy's note n3163 for the lead, item 2: `the skeleton (cloth and skull)`; the page's still of `sideroom.test` on main beside S11, held near, unmarked: `the skull is a smooth olive-brown ball of the cloth's own colour, where S11's is a pale yellowed ivory mottled brown, plainly paler than the jacket; his cloth is one lumpy mottled felt, where S11's is a dull olive with creases`). The maker's tone alone; no point moves. The bones: with `from01` 0.42 and `edge01` 0.12 more than half of every bone lay wholly inside a stain, at 0.4 x 0.3 = 0.12 of the look's bone, so that the bone drew as dark as the cloth. Now `base` 0.6, `dark` 0.4, and the stains begin later, fade in more slowly and are finer (`from01` 0.5, `edge01` 0.25, `scaleM` 0.03 m): pale bone with a finer brown mottle. The cloth: a fold's bottom and a sewn edge darker (`fold01` 0.6 to 0.75), the fine run of stains a little stronger (`fine.dark` 0.95 to 0.88). Take 60 had: boneStain {base 0.4, dark 0.3, scaleM 0.045, from01 0.42, edge01 0.12}, clothStain.fold01 0.6, clothStain.fine.dark 0.95. No key new to the bake's code.",
    "clothStain": {
     "base": 0.52,
     "dark": 0.85,
@@ -1894,14 +1895,14 @@
     "from01": 0.55,
     "edge01": 0.3,
     "seed": 11,
-    "fold01": 0.6,
+    "fold01": 0.75,
     "low": {
      "overM": 0.3,
      "dark": 0.8
     },
     "fine": {
      "scaleM": 0.018,
-     "dark": 0.95,
+     "dark": 0.88,
      "from01": 0.5,
      "edge01": 0.25,
      "seed": 5
