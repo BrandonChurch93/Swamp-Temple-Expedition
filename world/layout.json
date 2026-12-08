@@ -1561,7 +1561,7 @@
     ]
    },
    "fog_end_m": 35,
-   "water_level_y": -1.2,
+   "water_level_y": -0.3,
    "bed_y": -2.2,
    "note": "Length CHOSEN: 16 m from the forecourt edge (z 4) to the top of the flight (z 20). Ratios MEASURED in the pictures give 12 m (03), about 20 m (04) and about 23 m (02). The inventory had 25 m against under 8 m. Deck 1.2 above the water (CHOSEN; inventory 1.0 and 1.2). Escape: run back along it with the temple sinking behind; the water rises over the deck.",
    "solids": [
@@ -1761,13 +1761,13 @@
      "shape": "box",
      "centre": [
       -5.2,
-      -1.21,
-      12.875
+      -0.31,
+      12.0
      ],
      "size": [
       7.6,
       0.02,
-      17.75
+      16.0
      ],
      "turn_y_deg": 0,
      "moves": false,
@@ -1780,13 +1780,13 @@
      "shape": "box",
      "centre": [
       5.2,
-      -1.21,
-      12.875
+      -0.31,
+      12.0
      ],
      "size": [
       7.6,
       0.02,
-      17.75
+      16.0
      ],
      "turn_y_deg": 0,
      "moves": false,
@@ -2027,12 +2027,12 @@
      "shape": "box",
      "centre": [
       -4.3,
-      -1.65,
+      -1.45,
       5.5
      ],
      "size": [
       2.0,
-      1.1,
+      1.5,
       2.0
      ],
      "turn_y_deg": 0,
@@ -2046,12 +2046,12 @@
      "shape": "box",
      "centre": [
       4.3,
-      -1.65,
+      -1.45,
       5.5
      ],
      "size": [
       2.0,
-      1.1,
+      1.5,
       2.0
      ],
      "turn_y_deg": 0,
@@ -2065,7 +2065,7 @@
      "shape": "box",
      "centre": [
       -4.3,
-      0.15,
+      0.55,
       5.5
      ],
      "size": [
@@ -2084,7 +2084,7 @@
      "shape": "box",
      "centre": [
       4.3,
-      0.15,
+      0.55,
       5.5
      ],
      "size": [
@@ -2103,7 +2103,7 @@
      "shape": "box",
      "centre": [
       -6.0,
-      -1.4,
+      -0.5,
       6.55
      ],
      "size": [
@@ -2122,7 +2122,7 @@
      "shape": "box",
      "centre": [
       6.0,
-      -1.4,
+      -0.5,
       6.79
      ],
      "size": [
@@ -2153,6 +2153,82 @@
      "moves": true,
      "basis": "CHOSEN",
      "note": "The outline has them closing the way; pictures show vines at the sides only. Place CHOSEN: where the paved way leaves the head platform. Cut by the walker; pieces fall up to 3.5 m."
+    },
+    {
+     "name": "Sill wall of the causeway water, left",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      -7.0,
+      -1.1,
+      19.8
+     ],
+     "size": [
+      4.0,
+      2.2,
+      0.4
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "TRIAL n3130, scratch only: the head platform's front carried outward to the water's outer edge."
+    },
+    {
+     "name": "Swamp water below the sill, left",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      -5.2,
+      -1.21,
+      20.875
+     ],
+     "size": [
+      7.6,
+      0.02,
+      1.75
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "TRIAL n3130, scratch only: the water at the crossing's height between the sill and where the causeway's sheets ended."
+    },
+    {
+     "name": "Sill wall of the causeway water, right",
+     "kind": "wall",
+     "shape": "box",
+     "centre": [
+      7.0,
+      -1.1,
+      19.8
+     ],
+     "size": [
+      4.0,
+      2.2,
+      0.4
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "TRIAL n3130, scratch only: the head platform's front carried outward to the water's outer edge."
+    },
+    {
+     "name": "Swamp water below the sill, right",
+     "kind": "water",
+     "shape": "box",
+     "centre": [
+      5.2,
+      -1.21,
+      20.875
+     ],
+     "size": [
+      7.6,
+      0.02,
+      1.75
+     ],
+     "turn_y_deg": 0,
+     "moves": false,
+     "basis": "CHOSEN",
+     "note": "TRIAL n3130, scratch only: the water at the crossing's height between the sill and where the causeway's sheets ended."
     }
    ],
    "openings": [

@@ -163,46 +163,6 @@
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
   },
-  "plinth-of-the-far-left-head.preview.glb": {
-   "causeway-head-stone-pitted-with-lichen": {
-    "height": "plinth-of-the-far-left-head.preview.stone-height.png",
-    "sizePx": 2048,
-    "bytes": {
-     "height": 1603719
-    },
-    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
-   }
-  },
-  "plinth-of-the-far-left-head.rough.glb": {
-   "causeway-head-stone-pitted-with-lichen": {
-    "height": "plinth-of-the-far-left-head.rough.stone-height.png",
-    "sizePx": 1024,
-    "bytes": {
-     "height": 540948
-    },
-    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
-   }
-  },
-  "plinth-of-the-far-right-head.preview.glb": {
-   "causeway-head-stone-pitted-with-lichen": {
-    "height": "plinth-of-the-far-right-head.preview.stone-height.png",
-    "sizePx": 2048,
-    "bytes": {
-     "height": 1565514
-    },
-    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
-   }
-  },
-  "plinth-of-the-far-right-head.rough.glb": {
-   "causeway-head-stone-pitted-with-lichen": {
-    "height": "plinth-of-the-far-right-head.rough.stone-height.png",
-    "sizePx": 1024,
-    "bytes": {
-     "height": 529469
-    },
-    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
-   }
-  },
   "plinth-of-the-near-left-head.preview.glb": {
    "causeway-head-stone-pitted-with-lichen": {
     "height": "plinth-of-the-near-left-head.preview.stone-height.png",
@@ -239,6 +199,46 @@
     "sizePx": 1024,
     "bytes": {
      "height": 532664
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-far-left-head.rough.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-far-left-head.rough.stone-height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "height": 542381
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-far-left-head.preview.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-far-left-head.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1610674
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-far-right-head.rough.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-far-right-head.rough.stone-height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "height": 528620
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-far-right-head.preview.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-far-right-head.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1591577
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -589,6 +589,46 @@
     "sizePx": 1024,
     "bytes": {
      "height": 475317
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "sill-wall-of-the-causeway-water-left.rough.glb": {
+   "mossy-kerb-stone": {
+    "height": "sill-wall-of-the-causeway-water-left.rough.stone-height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "height": 530256
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "sill-wall-of-the-causeway-water-left.preview.glb": {
+   "mossy-kerb-stone": {
+    "height": "sill-wall-of-the-causeway-water-left.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1652560
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "sill-wall-of-the-causeway-water-right.rough.glb": {
+   "mossy-kerb-stone": {
+    "height": "sill-wall-of-the-causeway-water-right.rough.stone-height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "height": 526937
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "sill-wall-of-the-causeway-water-right.preview.glb": {
+   "mossy-kerb-stone": {
+    "height": "sill-wall-of-the-causeway-water-right.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1629558
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -4532,686 +4572,6 @@
  },
  "fallenBeforeMoundsNote": "The mounds of silt and broken stone that the fallen heads of the unit before this one rest on (the data's fallenBeforeMound; the lead's note n3010 of Dec 5, 2026, point 3), by the heads' names in world/layout.json: one record each, written by mound.py, its one file drawn at every tier. The record's mound says how high its flat top stands over the bed and how far its plan reaches; the scene sets it on the bed under the head's box (src/scenes/causeway/sample/head.ts, fallenBeforeMound).",
  "plinths": {
-  "Plinth of the far left head": {
-   "tiers": {
-    "rough": {
-     "tier": "rough",
-     "file": "public/models/causeway/plinth-of-the-far-left-head.rough.glb",
-     "bytes": 563092,
-     "sha256": "6b4ded103728d7184be4f3ca4df0d3b1a590fef81a5d125683f760878862e6d6",
-     "layoutSolid": "Plinth of the far left head",
-     "sheetKey": "T-G",
-     "meshes": [
-      {
-       "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2667,
-       "points": 1349
-      }
-     ],
-     "plantFeet": [],
-     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
-     "mapSize": 1024,
-     "voxelM": 0.007,
-     "seed": 41273,
-     "boxMin": [
-      -1.0,
-      -1.0,
-      0.0
-     ],
-     "boxMax": [
-      1.0,
-      1.0,
-      1.1
-     ],
-     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
-     "blender": "4.5.17 LTS",
-     "variant": {
-      "head": "Plinth of the far left head",
-      "seedAdd": 39337,
-      "roots": {
-       "takenOut": [
-        3,
-        4,
-        20,
-        22
-       ],
-       "turned": 16
-      },
-      "rootsNotHeldOff": {
-       "takenOut": [],
-       "turned": 2
-      },
-      "bandBreakAt": -0.03,
-      "chipCount": 14,
-      "keptTriangles": 100000,
-      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
-      "plinth": true
-     },
-     "plinth": {
-      "wide": 2.0,
-      "tall": 1.1,
-      "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
-      "dark": {
-       "attribute": "_TONE",
-       "tone": [
-        0.5,
-        0.7
-       ],
-       "wet": [
-        0.5,
-        0.25
-       ],
-       "stone": [
-        0.30000001192092896,
-        0.6587088172638482,
-        0.949999988079071
-       ],
-       "ring": [
-        0.95,
-        0.3,
-        0.15,
-        0.6
-       ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
-      },
-      "ring": {
-       "at": [
-        0.5,
-        0.48,
-        8
-       ],
-       "grooveM": [
-        0.016,
-        0.04
-       ],
-       "kept": [
-        100.0,
-        2.0
-       ],
-       "stray": 0.04,
-       "wound": 0,
-       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
-      }
-     },
-     "heightSheet": {
-      "file": "public/models/causeway/plinth-of-the-far-left-head.rough.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
-      "sizePx": 1024,
-      "bytes": 540948,
-      "sha256": "c2a86cbdb8b99802600da8a942a8b33f9d1a55b294375742e49cc331a76b8a6a",
-      "depthM": 0.03,
-      "pitShadeUnder": 0.0
-     }
-    },
-    "preview": {
-     "tier": "preview",
-     "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
-     "bytes": 1587304,
-     "sha256": "80c098838be8e46f184924825e89a8e4e298735f3219af977aa7d511e922e17f",
-     "layoutSolid": "Plinth of the far left head",
-     "sheetKey": "T-G",
-     "meshes": [
-      {
-       "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8215,
-       "points": 4123
-      }
-     ],
-     "plantFeet": [],
-     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
-     "mapSize": 2048,
-     "voxelM": 0.007,
-     "seed": 41273,
-     "boxMin": [
-      -1.0,
-      -1.0,
-      0.0
-     ],
-     "boxMax": [
-      1.0,
-      1.0,
-      1.1
-     ],
-     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
-     "blender": "4.5.17 LTS",
-     "variant": {
-      "head": "Plinth of the far left head",
-      "seedAdd": 39337,
-      "roots": {
-       "takenOut": [
-        3,
-        4,
-        20,
-        22
-       ],
-       "turned": 16
-      },
-      "rootsNotHeldOff": {
-       "takenOut": [],
-       "turned": 2
-      },
-      "bandBreakAt": -0.03,
-      "chipCount": 14,
-      "keptTriangles": 100000,
-      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
-      "plinth": true
-     },
-     "plinth": {
-      "wide": 2.0,
-      "tall": 1.1,
-      "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
-      "dark": {
-       "attribute": "_TONE",
-       "tone": [
-        0.5,
-        0.7
-       ],
-       "wet": [
-        0.5,
-        0.25
-       ],
-       "stone": [
-        0.30000001192092896,
-        0.6386085493037751,
-        0.949999988079071
-       ],
-       "ring": [
-        0.95,
-        0.3,
-        0.15,
-        0.6
-       ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
-      },
-      "ring": {
-       "at": [
-        0.5,
-        0.48,
-        8
-       ],
-       "grooveM": [
-        0.016,
-        0.04
-       ],
-       "kept": [
-        100.0,
-        2.0
-       ],
-       "stray": 0.04,
-       "wound": 0,
-       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
-      }
-     },
-     "heightSheet": {
-      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
-      "sizePx": 2048,
-      "bytes": 1603719,
-      "sha256": "bc2ced8572f88553f0154999daa262d78a568daa76ac13f7ac08afd80f03f757",
-      "depthM": 0.03,
-      "pitShadeUnder": 0.0
-     }
-    },
-    "film": {
-     "tier": "preview",
-     "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
-     "bytes": 1587304,
-     "sha256": "80c098838be8e46f184924825e89a8e4e298735f3219af977aa7d511e922e17f",
-     "layoutSolid": "Plinth of the far left head",
-     "sheetKey": "T-G",
-     "meshes": [
-      {
-       "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8215,
-       "points": 4123
-      }
-     ],
-     "plantFeet": [],
-     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
-     "mapSize": 2048,
-     "voxelM": 0.007,
-     "seed": 41273,
-     "boxMin": [
-      -1.0,
-      -1.0,
-      0.0
-     ],
-     "boxMax": [
-      1.0,
-      1.0,
-      1.1
-     ],
-     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
-     "blender": "4.5.17 LTS",
-     "variant": {
-      "head": "Plinth of the far left head",
-      "seedAdd": 39337,
-      "roots": {
-       "takenOut": [
-        3,
-        4,
-        20,
-        22
-       ],
-       "turned": 16
-      },
-      "rootsNotHeldOff": {
-       "takenOut": [],
-       "turned": 2
-      },
-      "bandBreakAt": -0.03,
-      "chipCount": 14,
-      "keptTriangles": 100000,
-      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
-      "plinth": true
-     },
-     "plinth": {
-      "wide": 2.0,
-      "tall": 1.1,
-      "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
-      "dark": {
-       "attribute": "_TONE",
-       "tone": [
-        0.5,
-        0.7
-       ],
-       "wet": [
-        0.5,
-        0.25
-       ],
-       "stone": [
-        0.30000001192092896,
-        0.6386085493037751,
-        0.949999988079071
-       ],
-       "ring": [
-        0.95,
-        0.3,
-        0.15,
-        0.6
-       ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
-      },
-      "ring": {
-       "at": [
-        0.5,
-        0.48,
-        8
-       ],
-       "grooveM": [
-        0.016,
-        0.04
-       ],
-       "kept": [
-        100.0,
-        2.0
-       ],
-       "stray": 0.04,
-       "wound": 0,
-       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
-      }
-     },
-     "heightSheet": {
-      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
-      "sizePx": 2048,
-      "bytes": 1603719,
-      "sha256": "bc2ced8572f88553f0154999daa262d78a568daa76ac13f7ac08afd80f03f757",
-      "depthM": 0.03,
-      "pitShadeUnder": 0.0
-     }
-    }
-   }
-  },
-  "Plinth of the far right head": {
-   "tiers": {
-    "rough": {
-     "tier": "rough",
-     "file": "public/models/causeway/plinth-of-the-far-right-head.rough.glb",
-     "bytes": 552056,
-     "sha256": "fc583269a9967fcb73366bba50b29d6b3247b95c5857191d2cd955a8a7bb4248",
-     "layoutSolid": "Plinth of the far right head",
-     "sheetKey": "T-G",
-     "meshes": [
-      {
-       "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2669,
-       "points": 1359
-      }
-     ],
-     "plantFeet": [],
-     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
-     "mapSize": 1024,
-     "voxelM": 0.007,
-     "seed": 65698,
-     "boxMin": [
-      -1.0,
-      -1.0,
-      0.0
-     ],
-     "boxMax": [
-      1.0,
-      1.0,
-      1.1
-     ],
-     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
-     "blender": "4.5.17 LTS",
-     "variant": {
-      "head": "Plinth of the far right head",
-      "seedAdd": 63762,
-      "roots": {
-       "takenOut": [
-        2,
-        4,
-        6,
-        12,
-        14
-       ],
-       "turned": 15
-      },
-      "rootsNotHeldOff": {
-       "takenOut": [
-        3,
-        4
-       ],
-       "turned": 1
-      },
-      "bandBreakAt": -0.442,
-      "chipCount": 13,
-      "keptTriangles": 100000,
-      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
-      "plinth": true
-     },
-     "plinth": {
-      "wide": 2.0,
-      "tall": 1.1,
-      "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
-      "dark": {
-       "attribute": "_TONE",
-       "tone": [
-        0.5,
-        0.7
-       ],
-       "wet": [
-        0.5,
-        0.25
-       ],
-       "stone": [
-        0.30000001192092896,
-        0.6770543743515856,
-        0.949999988079071
-       ],
-       "ring": [
-        0.95,
-        0.3,
-        0.15,
-        0.6
-       ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
-      },
-      "ring": {
-       "at": [
-        0.5,
-        0.48,
-        8
-       ],
-       "grooveM": [
-        0.016,
-        0.04
-       ],
-       "kept": [
-        100.0,
-        2.0
-       ],
-       "stray": 0.04,
-       "wound": 0,
-       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
-      }
-     },
-     "heightSheet": {
-      "file": "public/models/causeway/plinth-of-the-far-right-head.rough.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
-      "sizePx": 1024,
-      "bytes": 529469,
-      "sha256": "e19d43204125811046ad9643173dfbee2fb5e8d52776f6736ca4a35284af2603",
-      "depthM": 0.03,
-      "pitShadeUnder": 0.0
-     }
-    },
-    "preview": {
-     "tier": "preview",
-     "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
-     "bytes": 1592248,
-     "sha256": "dcae6b84c88e3fb765f5a9831de45871bf4d4a69566dd4483962b8c48b7c4adc",
-     "layoutSolid": "Plinth of the far right head",
-     "sheetKey": "T-G",
-     "meshes": [
-      {
-       "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8217,
-       "points": 4133
-      }
-     ],
-     "plantFeet": [],
-     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
-     "mapSize": 2048,
-     "voxelM": 0.007,
-     "seed": 65698,
-     "boxMin": [
-      -1.0,
-      -1.0,
-      0.0
-     ],
-     "boxMax": [
-      1.0,
-      1.0,
-      1.1
-     ],
-     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
-     "blender": "4.5.17 LTS",
-     "variant": {
-      "head": "Plinth of the far right head",
-      "seedAdd": 63762,
-      "roots": {
-       "takenOut": [
-        2,
-        4,
-        6,
-        12,
-        14
-       ],
-       "turned": 15
-      },
-      "rootsNotHeldOff": {
-       "takenOut": [
-        3,
-        4
-       ],
-       "turned": 1
-      },
-      "bandBreakAt": -0.442,
-      "chipCount": 13,
-      "keptTriangles": 100000,
-      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
-      "plinth": true
-     },
-     "plinth": {
-      "wide": 2.0,
-      "tall": 1.1,
-      "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
-      "dark": {
-       "attribute": "_TONE",
-       "tone": [
-        0.5,
-        0.7
-       ],
-       "wet": [
-        0.5,
-        0.25
-       ],
-       "stone": [
-        0.30000001192092896,
-        0.6452017586512171,
-        0.949999988079071
-       ],
-       "ring": [
-        0.95,
-        0.3,
-        0.15,
-        0.6
-       ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
-      },
-      "ring": {
-       "at": [
-        0.5,
-        0.48,
-        8
-       ],
-       "grooveM": [
-        0.016,
-        0.04
-       ],
-       "kept": [
-        100.0,
-        2.0
-       ],
-       "stray": 0.04,
-       "wound": 0,
-       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
-      }
-     },
-     "heightSheet": {
-      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
-      "sizePx": 2048,
-      "bytes": 1565514,
-      "sha256": "50b9d58f767eaaadcdc4f0993c416aa522e36d56b40c965a337aff494ba52a2f",
-      "depthM": 0.03,
-      "pitShadeUnder": 0.0
-     }
-    },
-    "film": {
-     "tier": "preview",
-     "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
-     "bytes": 1592248,
-     "sha256": "dcae6b84c88e3fb765f5a9831de45871bf4d4a69566dd4483962b8c48b7c4adc",
-     "layoutSolid": "Plinth of the far right head",
-     "sheetKey": "T-G",
-     "meshes": [
-      {
-       "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8217,
-       "points": 4133
-      }
-     ],
-     "plantFeet": [],
-     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
-     "mapSize": 2048,
-     "voxelM": 0.007,
-     "seed": 65698,
-     "boxMin": [
-      -1.0,
-      -1.0,
-      0.0
-     ],
-     "boxMax": [
-      1.0,
-      1.0,
-      1.1
-     ],
-     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
-     "blender": "4.5.17 LTS",
-     "variant": {
-      "head": "Plinth of the far right head",
-      "seedAdd": 63762,
-      "roots": {
-       "takenOut": [
-        2,
-        4,
-        6,
-        12,
-        14
-       ],
-       "turned": 15
-      },
-      "rootsNotHeldOff": {
-       "takenOut": [
-        3,
-        4
-       ],
-       "turned": 1
-      },
-      "bandBreakAt": -0.442,
-      "chipCount": 13,
-      "keptTriangles": 100000,
-      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
-      "plinth": true
-     },
-     "plinth": {
-      "wide": 2.0,
-      "tall": 1.1,
-      "deep": 2.0,
-      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
-      "dark": {
-       "attribute": "_TONE",
-       "tone": [
-        0.5,
-        0.7
-       ],
-       "wet": [
-        0.5,
-        0.25
-       ],
-       "stone": [
-        0.30000001192092896,
-        0.6452017586512171,
-        0.949999988079071
-       ],
-       "ring": [
-        0.95,
-        0.3,
-        0.15,
-        0.6
-       ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
-      },
-      "ring": {
-       "at": [
-        0.5,
-        0.48,
-        8
-       ],
-       "grooveM": [
-        0.016,
-        0.04
-       ],
-       "kept": [
-        100.0,
-        2.0
-       ],
-       "stray": 0.04,
-       "wound": 0,
-       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
-      }
-     },
-     "heightSheet": {
-      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
-      "sizePx": 2048,
-      "bytes": 1565514,
-      "sha256": "50b9d58f767eaaadcdc4f0993c416aa522e36d56b40c965a337aff494ba52a2f",
-      "depthM": 0.03,
-      "pitShadeUnder": 0.0
-     }
-    }
-   }
-  },
   "Plinth of the near left head": {
    "tiers": {
     "rough": {
@@ -5886,6 +5246,686 @@
       "sizePx": 2048,
       "bytes": 1493610,
       "sha256": "89da376f50aa1041ba7dba840648b78d105ff10b28f04afc5623c255b9e91bb2",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    }
+   }
+  },
+  "Plinth of the far left head": {
+   "tiers": {
+    "rough": {
+     "tier": "rough",
+     "file": "public/models/causeway/plinth-of-the-far-left-head.rough.glb",
+     "bytes": 552392,
+     "sha256": "3267cd3eee7ecab690c5f4809e99bc9b4380625addb4046f1700f386b7a7f3ea",
+     "layoutSolid": "Plinth of the far left head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 2664,
+       "points": 1379
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 1024,
+     "voxelM": 0.007,
+     "seed": 41273,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.5
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far left head",
+      "seedAdd": 39337,
+      "roots": {
+       "takenOut": [
+        3,
+        4,
+        20,
+        22
+       ],
+       "turned": 16
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.03,
+      "chipCount": 14,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.5,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "dark": {
+       "attribute": "_TONE",
+       "tone": [
+        0.5,
+        0.7
+       ],
+       "wet": [
+        0.5,
+        0.25
+       ],
+       "stone": [
+        0.30000001192092896,
+        0.7008400855999082,
+        0.949999988079071
+       ],
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
+      },
+      "ring": {
+       "at": [
+        0.5,
+        0.48,
+        8
+       ],
+       "grooveM": [
+        0.016,
+        0.04
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "stray": 0.04,
+       "wound": 0,
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
+      }
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-left-head.rough.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 1024,
+      "bytes": 542381,
+      "sha256": "30e6d32ec64059ce879f341ac7396a47463e557b25b4c8a358d5297d572dc94f",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "preview": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
+     "bytes": 1545652,
+     "sha256": "bcb29d1e02695b033eda65fa24e26c94c78c8290c795fb72589db03a73157056",
+     "layoutSolid": "Plinth of the far left head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8214,
+       "points": 4153
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 41273,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.5
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far left head",
+      "seedAdd": 39337,
+      "roots": {
+       "takenOut": [
+        3,
+        4,
+        20,
+        22
+       ],
+       "turned": 16
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.03,
+      "chipCount": 14,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.5,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "dark": {
+       "attribute": "_TONE",
+       "tone": [
+        0.5,
+        0.7
+       ],
+       "wet": [
+        0.5,
+        0.25
+       ],
+       "stone": [
+        0.30000001192092896,
+        0.7109086662976393,
+        0.949999988079071
+       ],
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
+      },
+      "ring": {
+       "at": [
+        0.5,
+        0.48,
+        8
+       ],
+       "grooveM": [
+        0.016,
+        0.04
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "stray": 0.04,
+       "wound": 0,
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
+      }
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1610674,
+      "sha256": "5a3e0c24aa6b8a2531e678923be947ab2c8ac74d185ccc5f7e4c270a385e347b",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "film": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
+     "bytes": 1545652,
+     "sha256": "bcb29d1e02695b033eda65fa24e26c94c78c8290c795fb72589db03a73157056",
+     "layoutSolid": "Plinth of the far left head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8214,
+       "points": 4153
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 41273,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.5
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far left head",
+      "seedAdd": 39337,
+      "roots": {
+       "takenOut": [
+        3,
+        4,
+        20,
+        22
+       ],
+       "turned": 16
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.03,
+      "chipCount": 14,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.5,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "dark": {
+       "attribute": "_TONE",
+       "tone": [
+        0.5,
+        0.7
+       ],
+       "wet": [
+        0.5,
+        0.25
+       ],
+       "stone": [
+        0.30000001192092896,
+        0.7109086662976393,
+        0.949999988079071
+       ],
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
+      },
+      "ring": {
+       "at": [
+        0.5,
+        0.48,
+        8
+       ],
+       "grooveM": [
+        0.016,
+        0.04
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "stray": 0.04,
+       "wound": 0,
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
+      }
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1610674,
+      "sha256": "5a3e0c24aa6b8a2531e678923be947ab2c8ac74d185ccc5f7e4c270a385e347b",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    }
+   }
+  },
+  "Plinth of the far right head": {
+   "tiers": {
+    "rough": {
+     "tier": "rough",
+     "file": "public/models/causeway/plinth-of-the-far-right-head.rough.glb",
+     "bytes": 548984,
+     "sha256": "0695ccef9bb2ee2132da80aed0f0d503fd2397bcfa6f763d0ede4ee06b297efa",
+     "layoutSolid": "Plinth of the far right head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 2678,
+       "points": 1333
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 1024,
+     "voxelM": 0.007,
+     "seed": 65698,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.5
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far right head",
+      "seedAdd": 63762,
+      "roots": {
+       "takenOut": [
+        2,
+        4,
+        6,
+        12,
+        14
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3,
+        4
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.442,
+      "chipCount": 13,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.5,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "dark": {
+       "attribute": "_TONE",
+       "tone": [
+        0.5,
+        0.7
+       ],
+       "wet": [
+        0.5,
+        0.25
+       ],
+       "stone": [
+        0.30000001192092896,
+        0.6980702984585736,
+        0.949999988079071
+       ],
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
+      },
+      "ring": {
+       "at": [
+        0.5,
+        0.48,
+        8
+       ],
+       "grooveM": [
+        0.016,
+        0.04
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "stray": 0.04,
+       "wound": 0,
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
+      }
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-right-head.rough.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 1024,
+      "bytes": 528620,
+      "sha256": "c5e10db37e20c066b83f0055d20dfb91b6c8b05bdad5f7e75b8c28242db8cbda",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "preview": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
+     "bytes": 1577024,
+     "sha256": "43235514ad43fb07e44a90a86f272f822d7ad935beff2633713646a0776c3009",
+     "layoutSolid": "Plinth of the far right head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8226,
+       "points": 4107
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 65698,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.5
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far right head",
+      "seedAdd": 63762,
+      "roots": {
+       "takenOut": [
+        2,
+        4,
+        6,
+        12,
+        14
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3,
+        4
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.442,
+      "chipCount": 13,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.5,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "dark": {
+       "attribute": "_TONE",
+       "tone": [
+        0.5,
+        0.7
+       ],
+       "wet": [
+        0.5,
+        0.25
+       ],
+       "stone": [
+        0.30000001192092896,
+        0.7128353626775136,
+        0.949999988079071
+       ],
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
+      },
+      "ring": {
+       "at": [
+        0.5,
+        0.48,
+        8
+       ],
+       "grooveM": [
+        0.016,
+        0.04
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "stray": 0.04,
+       "wound": 0,
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
+      }
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1591577,
+      "sha256": "e02f95d9a0fb68c407d21f80dfe1535416c51598b99387c2f5ac662a0101d6f4",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "film": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
+     "bytes": 1577024,
+     "sha256": "43235514ad43fb07e44a90a86f272f822d7ad935beff2633713646a0776c3009",
+     "layoutSolid": "Plinth of the far right head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8226,
+       "points": 4107
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 65698,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.5
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far right head",
+      "seedAdd": 63762,
+      "roots": {
+       "takenOut": [
+        2,
+        4,
+        6,
+        12,
+        14
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3,
+        4
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.442,
+      "chipCount": 13,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.5,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres.",
+      "dark": {
+       "attribute": "_TONE",
+       "tone": [
+        0.5,
+        0.7
+       ],
+       "wet": [
+        0.5,
+        0.25
+       ],
+       "stone": [
+        0.30000001192092896,
+        0.7128353626775136,
+        0.949999988079071
+       ],
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
+      },
+      "ring": {
+       "at": [
+        0.5,
+        0.48,
+        8
+       ],
+       "grooveM": [
+        0.016,
+        0.04
+       ],
+       "kept": [
+        100.0,
+        2.0
+       ],
+       "stray": 0.04,
+       "wound": 0,
+       "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
+      }
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1591577,
+      "sha256": "e02f95d9a0fb68c407d21f80dfe1535416c51598b99387c2f5ac662a0101d6f4",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -9980,6 +10020,488 @@
       "sizePx": 2048,
       "bytes": 1393344,
       "sha256": "d6185326f36b9d69b5370b52f42cd6b1b7b3c93f7bee933c38b87b34c75e69ab",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    }
+   }
+  },
+  "Sill wall of the causeway water, left": {
+   "tiers": {
+    "rough": {
+     "tier": "rough",
+     "file": "public/models/causeway/sill-wall-of-the-causeway-water-left.rough.glb",
+     "bytes": 616112,
+     "sha256": "11cedc49f334336866854c0a6304943c507e645c220ab1e2a2f486c1027838d4",
+     "layoutSolid": "Sill wall of the causeway water, left",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "mossy-kerb-stone",
+       "triangles": 3481,
+       "points": 1733
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 1024,
+     "voxelM": 0.007,
+     "seed": 31640,
+     "boxMin": [
+      -2.0,
+      -0.2,
+      -0.0
+     ],
+     "boxMax": [
+      2.0,
+      0.2,
+      2.2
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Sill wall of the causeway water, left",
+      "seedAdd": 29704,
+      "roots": {
+       "takenOut": [
+        4,
+        8,
+        14,
+        15,
+        18,
+        20
+       ],
+       "turned": 13
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.293,
+      "chipCount": 18,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "stone": true,
+      "stoneOwn": [
+       "stoneJointDepthM",
+       "stoneJointEdgeM",
+       "stoneMossTop",
+       "stoneSlabDropM",
+       "stoneSlabM",
+       "stoneSlabTone"
+      ]
+     },
+     "stone": {
+      "wide": 4.0,
+      "tall": 2.2,
+      "deep": 0.4,
+      "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/sill-wall-of-the-causeway-water-left.rough.stone-height.png",
+      "material": "mossy-kerb-stone",
+      "sizePx": 1024,
+      "bytes": 530256,
+      "sha256": "589a67df5834f83a7cca278f42928849e530ae84f09d11a99277f7f29c132670",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "preview": {
+     "tier": "preview",
+     "file": "public/models/causeway/sill-wall-of-the-causeway-water-left.preview.glb",
+     "bytes": 1693304,
+     "sha256": "9618afb96884ce0acaf51775d78575c87f2768ab3a56ebcb34846edc0cf51169",
+     "layoutSolid": "Sill wall of the causeway water, left",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "mossy-kerb-stone",
+       "triangles": 10316,
+       "points": 5230
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 31640,
+     "boxMin": [
+      -2.0,
+      -0.2,
+      -0.0
+     ],
+     "boxMax": [
+      2.0,
+      0.2,
+      2.2
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Sill wall of the causeway water, left",
+      "seedAdd": 29704,
+      "roots": {
+       "takenOut": [
+        4,
+        8,
+        14,
+        15,
+        18,
+        20
+       ],
+       "turned": 13
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.293,
+      "chipCount": 18,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "stone": true,
+      "stoneOwn": [
+       "stoneJointDepthM",
+       "stoneJointEdgeM",
+       "stoneMossTop",
+       "stoneSlabDropM",
+       "stoneSlabM",
+       "stoneSlabTone"
+      ]
+     },
+     "stone": {
+      "wide": 4.0,
+      "tall": 2.2,
+      "deep": 0.4,
+      "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/sill-wall-of-the-causeway-water-left.preview.stone-height.png",
+      "material": "mossy-kerb-stone",
+      "sizePx": 2048,
+      "bytes": 1652560,
+      "sha256": "4f1f78dcf75b572cbe9cfca2b49e1ad18f893faba46c5e1ebfb03cc80698effd",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "film": {
+     "tier": "preview",
+     "file": "public/models/causeway/sill-wall-of-the-causeway-water-left.preview.glb",
+     "bytes": 1693304,
+     "sha256": "9618afb96884ce0acaf51775d78575c87f2768ab3a56ebcb34846edc0cf51169",
+     "layoutSolid": "Sill wall of the causeway water, left",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "mossy-kerb-stone",
+       "triangles": 10316,
+       "points": 5230
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 31640,
+     "boxMin": [
+      -2.0,
+      -0.2,
+      -0.0
+     ],
+     "boxMax": [
+      2.0,
+      0.2,
+      2.2
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Sill wall of the causeway water, left",
+      "seedAdd": 29704,
+      "roots": {
+       "takenOut": [
+        4,
+        8,
+        14,
+        15,
+        18,
+        20
+       ],
+       "turned": 13
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.293,
+      "chipCount": 18,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "stone": true,
+      "stoneOwn": [
+       "stoneJointDepthM",
+       "stoneJointEdgeM",
+       "stoneMossTop",
+       "stoneSlabDropM",
+       "stoneSlabM",
+       "stoneSlabTone"
+      ]
+     },
+     "stone": {
+      "wide": 4.0,
+      "tall": 2.2,
+      "deep": 0.4,
+      "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/sill-wall-of-the-causeway-water-left.preview.stone-height.png",
+      "material": "mossy-kerb-stone",
+      "sizePx": 2048,
+      "bytes": 1652560,
+      "sha256": "4f1f78dcf75b572cbe9cfca2b49e1ad18f893faba46c5e1ebfb03cc80698effd",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    }
+   }
+  },
+  "Sill wall of the causeway water, right": {
+   "tiers": {
+    "rough": {
+     "tier": "rough",
+     "file": "public/models/causeway/sill-wall-of-the-causeway-water-right.rough.glb",
+     "bytes": 619220,
+     "sha256": "383a6bc8b93d65f2b70fa29cfad058223614f023723eb0c3598e5572299348a2",
+     "layoutSolid": "Sill wall of the causeway water, right",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "mossy-kerb-stone",
+       "triangles": 3568,
+       "points": 1829
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 1024,
+     "voxelM": 0.007,
+     "seed": 98525,
+     "boxMin": [
+      -2.0,
+      -0.2,
+      -0.0
+     ],
+     "boxMax": [
+      2.0,
+      0.2,
+      2.2
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Sill wall of the causeway water, right",
+      "seedAdd": 96589,
+      "roots": {
+       "takenOut": [
+        1,
+        7,
+        15,
+        19
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.398,
+      "chipCount": 14,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "stone": true,
+      "stoneOwn": [
+       "stoneJointDepthM",
+       "stoneJointEdgeM",
+       "stoneMossTop",
+       "stoneSlabDropM",
+       "stoneSlabM",
+       "stoneSlabTone"
+      ]
+     },
+     "stone": {
+      "wide": 4.0,
+      "tall": 2.2,
+      "deep": 0.4,
+      "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/sill-wall-of-the-causeway-water-right.rough.stone-height.png",
+      "material": "mossy-kerb-stone",
+      "sizePx": 1024,
+      "bytes": 526937,
+      "sha256": "a4fe9e279e5861fb194e1987f434eb5f6f4504feb44d5983956b89a748fd2bc7",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "preview": {
+     "tier": "preview",
+     "file": "public/models/causeway/sill-wall-of-the-causeway-water-right.preview.glb",
+     "bytes": 1738748,
+     "sha256": "3fa76492aae42a967bb4854be62e0dbfff3d6dbcb41cb4aaeada4db6adcdd708",
+     "layoutSolid": "Sill wall of the causeway water, right",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "mossy-kerb-stone",
+       "triangles": 10397,
+       "points": 5339
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 98525,
+     "boxMin": [
+      -2.0,
+      -0.2,
+      -0.0
+     ],
+     "boxMax": [
+      2.0,
+      0.2,
+      2.2
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Sill wall of the causeway water, right",
+      "seedAdd": 96589,
+      "roots": {
+       "takenOut": [
+        1,
+        7,
+        15,
+        19
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.398,
+      "chipCount": 14,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "stone": true,
+      "stoneOwn": [
+       "stoneJointDepthM",
+       "stoneJointEdgeM",
+       "stoneMossTop",
+       "stoneSlabDropM",
+       "stoneSlabM",
+       "stoneSlabTone"
+      ]
+     },
+     "stone": {
+      "wide": 4.0,
+      "tall": 2.2,
+      "deep": 0.4,
+      "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/sill-wall-of-the-causeway-water-right.preview.stone-height.png",
+      "material": "mossy-kerb-stone",
+      "sizePx": 2048,
+      "bytes": 1629558,
+      "sha256": "fd83f3fe8374be7e2ac6c3b553f21782d8c1478db4c7bafcb89f1dcb0f5ccda9",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "film": {
+     "tier": "preview",
+     "file": "public/models/causeway/sill-wall-of-the-causeway-water-right.preview.glb",
+     "bytes": 1738748,
+     "sha256": "3fa76492aae42a967bb4854be62e0dbfff3d6dbcb41cb4aaeada4db6adcdd708",
+     "layoutSolid": "Sill wall of the causeway water, right",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "mossy-kerb-stone",
+       "triangles": 10397,
+       "points": 5339
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 98525,
+     "boxMin": [
+      -2.0,
+      -0.2,
+      -0.0
+     ],
+     "boxMax": [
+      2.0,
+      0.2,
+      2.2
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Sill wall of the causeway water, right",
+      "seedAdd": 96589,
+      "roots": {
+       "takenOut": [
+        1,
+        7,
+        15,
+        19
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.398,
+      "chipCount": 14,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "stone": true,
+      "stoneOwn": [
+       "stoneJointDepthM",
+       "stoneJointEdgeM",
+       "stoneMossTop",
+       "stoneSlabDropM",
+       "stoneSlabM",
+       "stoneSlabTone"
+      ]
+     },
+     "stone": {
+      "wide": 4.0,
+      "tall": 2.2,
+      "deep": 0.4,
+      "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/sill-wall-of-the-causeway-water-right.preview.stone-height.png",
+      "material": "mossy-kerb-stone",
+      "sizePx": 2048,
+      "bytes": 1629558,
+      "sha256": "fd83f3fe8374be7e2ac6c3b553f21782d8c1478db4c7bafcb89f1dcb0f5ccda9",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
