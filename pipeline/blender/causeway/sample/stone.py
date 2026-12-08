@@ -59,6 +59,7 @@ def build(N, size, vox, seed=0, walked=False):
     while ends[-1] < L / 2 - hi_s:
         ends.append(ends[-1] + rng.uniform(lo_s, hi_s))
     ends.append(L / 2)
+    g.slabs, g.slabs_along_x, g.slabs_from_z = [], long_x, H - course  # each slab of the top by its plan (from, to along the long side; from, to across it), for the bake's tone a slab (bake.py, stoneSlabTone); no number of the seed is drawn for it
     for a in ends[1:-1]:
         cut(g, *lohi(a - width, a + width, -S / 2 - m, S / 2 + m, H - course, H + m),
             lambda X, Y, Z, F, a=a: np.minimum(width / 2 - np.abs(along(X, Y) - a), F + depth), soft)
@@ -69,6 +70,7 @@ def build(N, size, vox, seed=0, walked=False):
             cut(g, *lohi(a0, a1, c - width, c + width, H - course, H + m),
                 lambda X, Y, Z, F, c=c: np.minimum(width / 2 - np.abs(across(X, Y) - c), F + depth), soft)
         for c0, c1 in zip(cuts[:-1], cuts[1:]):  # each slab has sunk a little, by the seed
+            g.slabs.append((float(a0), float(a1), float(c0), float(c1)))
             drop = rng.uniform(0.0, N("stoneSlabDropM"))
             cut(g, *lohi(a0, a1, c0, c1, H - 2 * drop - vox, H + m), lambda X, Y, Z, F, drop=drop: Z - (H - drop), soft)
     if walked:  # where feet went, along the middle of the width, the top is worn hollow

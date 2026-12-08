@@ -399,6 +399,26 @@ def fine_hollow(N, lo, height_name):
     return out
 
 
+def slab_of(g, co):
+    """For each point of a stone floor or wall (stone.py keeps each slab of its top by its plan): which slab of the top it stands in (-1 on the courses
+    under the top), and how far it stands from that slab's nearest joint, in metres (the rim of the whole thing is no joint)."""
+    nv = len(co)
+    which, edge = np.full(nv, -1, dtype=np.int64), np.full(nv, np.inf)
+    al, ac = (co[:, 0], co[:, 1]) if g.slabs_along_x else (co[:, 1], co[:, 0])
+    a_min, a_max = min(s_[0] for s_ in g.slabs), max(s_[1] for s_ in g.slabs)
+    c_min, c_max = min(s_[2] for s_ in g.slabs), max(s_[3] for s_ in g.slabs)
+    top_course = co[:, 2] >= g.slabs_from_z
+    for k, (a0, a1, c0, c1) in enumerate(g.slabs):
+        lo_a = a0 if a0 > a_min else -np.inf
+        hi_a = a1 if a1 < a_max else np.inf
+        lo_c = c0 if c0 > c_min else -np.inf
+        hi_c = c1 if c1 < c_max else np.inf
+        inside = top_course & (al >= lo_a) & (al < hi_a) & (ac >= lo_c) & (ac < hi_c)
+        which[inside] = k
+        edge[inside] = np.minimum(np.minimum(al[inside] - lo_a, hi_a - al[inside]), np.minimum(ac[inside] - lo_c, hi_c - ac[inside]))
+    return which, edge
+
+
 def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
     """Moss (red), wet (green), hollow measure (blue, 1 open) at every corner point: from the shape, and for the blue also from the
     pits and cracks of the fine surface (fine_hollow), which the shape's field does not hold."""
@@ -482,7 +502,13 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
     else:
         wet = np.clip((N("wetBase") + streak + drips) * upright + N("wetInHollow") * (1.0 - open_), 0, 1)
     if N.j.get("stone"):  # water stands and runs on the top of a stone floor or wall
-        wet = np.clip(wet + N("stoneWetTop") * np.clip(no[:, 2], 0.0, 1.0), 0, 1)
+        top_wet = np.full(nv, float(N("stoneWetTop")))
+        if "stoneSlabWet" in N.n and getattr(g, "slabs", None) and any(float(v) != 1.0 for v in N("stoneSlabWet")):  # each slab of the top keeps a share of that wet of its own: one flag of the approved picture's way stands dark under water, the next half dry
+            sw = N("stoneSlabWet")  # a slab's least share of the top's wet, and its greatest
+            which_w, _ = slab_of(g, co)
+            shares = np.random.default_rng(seed + 19).uniform(float(sw[0]), float(sw[1]), len(g.slabs))
+            top_wet = np.where(which_w >= 0, top_wet * shares[np.clip(which_w, 0, None)], top_wet)
+        wet = np.clip(wet + top_wet * np.clip(no[:, 2], 0.0, 1.0), 0, 1)
         if "stoneWetUpright" in N.n:  # and runs down its upright faces: the risers of S04 are wet
             wet = np.clip(wet + N("stoneWetUpright") * upright, 0, 1)
     marks = fine_hollow(N, lo, height_name) if height_name and "pitShade" in N.n else np.zeros(nv)  # the moss and the wet keep the shape's own measure; the blue alone knows the marks
@@ -524,6 +550,18 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         ft = N("fallenStoneTone")  # the tone at the lowest point as the head lies, and at its highest
         if ft[0] != 1 or ft[1] != 1:  # where both stand at 1 the row's colour stays whole and no row is written
             tone = ft[0] + (ft[1] - ft[0]) * hu
+    if N.j.get("stone") and "stoneSlabTone" in N.n and getattr(g, "slabs", None) and (any(float(v) != 1.0 for k, v in enumerate(N("stoneSlabTone")) if k not in (3, 5)) or float(N("stoneSlabTone")[5]) != 0.0):
+        # (where every tone of the data stands at 1 and the cloud at 0, the row's colour stays whole and no tone is written: the file is what it was before these lines)
+        # a stone floor or wall: each slab of its top has a tone of its own, as the flags of the approved picture's way stand one darker, one paler; darker toward its joints, where
+        # the wet and the dirt lie; the courses under the top keep one tone; and the slow noise of the moss clouds all of it a little. The tones come from a seed of their own, so
+        # that the shape stays what it was before the tone.
+        st = N("stoneSlabTone")  # a slab's least tone and its greatest, the tone at a joint's middle as a share of the slab's, the reach of that in metres from the joint's middle, the tone of the courses under the top, how far the slow noise moves the tone (a share)
+        t_lo, t_hi, t_joint, reach, t_under, cloud = (float(v) for v in st)
+        which_t, edge_t = slab_of(g, co)
+        tones = np.random.default_rng(seed + 17).uniform(t_lo, t_hi, len(g.slabs))
+        tone = np.where(which_t >= 0, tones[np.clip(which_t, 0, None)] * (1.0 - (1.0 - t_joint) * np.clip(1.0 - edge_t / reach, 0.0, 1.0)), t_under)
+        tone = tone * (1.0 + cloud * np.clip(patch, -1.0, 1.0))
+        said["slabs"] = len(g.slabs)
     if not lies and "proudTone" in N.n and not N.j.get("stone") and not N.j.get("plinth"):
         # a standing head: paler where the carving stands proud and is worn (the nose's ridge, the lips, the lids, the brow's edge, the band's ribs), as the faces of the approved
         # picture are; a flat face and a hollow keep the tone of the whole. Proud is measured on the form's own field, so every tier says the same: round the point, in the plane
