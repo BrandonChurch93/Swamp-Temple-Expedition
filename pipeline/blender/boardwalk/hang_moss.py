@@ -76,7 +76,9 @@ place of bunch.asideM) and `wideM` (in place of the step's wideM, for a bunch's 
 step's), so that one row may hang fewer, heavier bunches. Without those keys in a row no draw changes and the step
 writes the laid files byte for byte (MEASURED for the landing's seven in the run of take 154; for the crossing's
 four to be MEASURED before the next take: `hang_moss.sh` must say SAME). See heavyNote in shapes.json.
-Take 156 (written Dec 8, 2026, 11:32 AM MT; NOT RUN when this is written): a body of its own for a bunch. What takes
+Take 156 (written Dec 8, 2026, 11:32 AM MT; RUN ONCE 11:34 to 11:35 AM MT, Dec 8, without an error; framed and seen;
+NOT KEPT, taken back: the key is out of shapes.json again; these lines of code stay, and without the key both runners
+say SAME, MEASURED 11:53 AM MT): a body of its own for a bunch. What takes
 152 and 154 taught: longer side tresses and more of the same thin card do not make a clump; a clump wants a mass. With
 `bunch.mass`, at a place of a row that says `"mass": true`, after the bunch's own tresses and its crown a number drawn
 from `mass.count` of wide dark cards hang crossed about the bunch's middle line (the first at an angle of its own, the
@@ -87,7 +89,7 @@ the tress's narrowing: `mass.outline` says how wide each of its rows is as a sha
 widest a quarter down, to a point at the foot: a hank, not a board); with `skin`, its masks are a draw each from
 `mass.wet` and `mass.open`. Every draw for it comes from a generator of its own (the config's seed, the file's name
 and `mass`), so without the key, or with no row that says `mass`, no draw is made and the step writes the laid files
-byte for byte (to be MEASURED before anything is laid: both runners must say SAME). See massNote in shapes.json.
+byte for byte (MEASURED 11:33 AM MT before the key stood, and again after it went out). See massNote in shapes.json.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
