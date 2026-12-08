@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:09 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:16 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:16 PM MT, Dec 8: slip 315; the four run alone on the head with the thirty-seventh take and batch 101
+
+- Slip 315, mine (about 3:09 to 3:15 PM MT, Dec 8, nothing running at its start): after a cut of my memory I went on before the reread of my saved brief, in six commands: I read the last four's first line and a listing, wrote a line of my state file and started the four on `22845f62`; started the wait on them; copied the last report's texts into a new scratch folder and wrote the script that fills the next report (not run); read those texts; read two sections of my last report by code; polled the wait once. No picture seen or made, no mail, no commit, no push, nothing removed, no file of the repo touched, nothing that moves the take. The reread was then done whole, beside the running four, as reads of text alone. Slips since my report of 2:55 PM MT: two (314, 315).
+- The four run alone since 3:09:51 PM MT on `22845f6271d461d49694abd94e6b55b45d1b1033` (the thirty-seventh take `6a6f0da3`, entry 458, main with batch 101). MEASURED so far from their status: tsc exit 0, build exit 0; the tests run now. Nothing runs beside them but waiting, text and pushes. Free on the work disk before them 1,679 MB, at 3:15:53 PM MT 1,328 MB.
+- Entry 458 names one move of main. There were two before its push: after batch 101 (`d9250b19`) main moved again to `6243ce84`, the kit's record and clock alone, read before its merge; the pushed tip `22845f62` holds both.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 3:09 PM MT, Dec 8: the thirty-seventh take laid (one coat through a leg's joints); the take does not move; batch 101 merged; the four begin
 
 - Laid as commit `6a6f0da3`: the thirty-seventh take of the spider's built body, the two files of the bake branch at `1f6a8532` with their record, the recipe and the row of `ASSETS.md`. Numbers of the bake's `proportions.json` alone: the hairs of a ring that two bones hold are half as long and near the thigh's tone, so that one coat runs through a leg's joints and the cuff of long pale hairs is gone. `spider.glb` 9,634,952 bytes, the thinner file 3,970,192; no hair added or left out; every bone as before.
