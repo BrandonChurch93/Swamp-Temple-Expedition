@@ -4,6 +4,19 @@ Written Dec 7, 2026, 4:56 PM MT (clock read 16:56:22), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 3:52 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Four low notes of the deputy (2:24, 3:12, 3:18 and 3:45 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 5:14 PM MT, Dec 7 (clock read 17:14:24)
+
+- My memory was cut at about 5:15 PM MT, right after this addition was written and before its push (last clock read before it 17:14:24; with the saved notes 17:16:10). The saved files were read first, in order, the memory file alone first, beside the four (reading alone). No slip; 132 stands. This bullet was added at clock 17:16:26.
+- The four of `15cc9bc2` still runs, alone (`build 0`; the tests under way since 4:40 PM MT). Beside it since the whole report: the wait, and the write and edit tools on this report and on my saved notes. `FOR THE BATCH` is unchanged (`2b3598fb`).
+- A fifth low note of the deputy came at 5:11 PM MT (a picture note on `landing.test` at batch 90 beside picture 01, and a line on `hands.test`; "no new item"; "Take what is yours into your own list in your own order; name in your report what belongs to another"). Saved word for word under `out/work/`, git-ignored. Line by line, and by what each is said (I run no code beside the four, so what needs measuring is marked):
+  - "no moss in the trees": MINE. It goes onto my list after take 142: the step of take 141 hangs moss from limbs that the camera of `landing.test` sees (the lead's note n2260, point 1, took the landing's moss out of that frame's top because it hung from limbs outside the frame; hung from limbs that are seen, it keeps to that note).
+  - "a garish red-orange and green blotched patch at the lower right under the walk's edge": my ask t names it as the look's weed on the water; that is STATED, not measured. To be MEASURED by code after the four: whether any shape of mine stands in that corner of the frame. If one does, it is mine and I mend it; if none, it is the look's.
+  - "the water dark and flat with no ripple or glint": the look's (ask z).
+  - "no boat's bow in the foreground": the layout's camera and boat (ask E).
+  - "the blade thin and upright rather than leaning in the post": the hands builder's (ask u; MEASURED by reading at 3:18 PM MT: my folder draws neither blade nor lantern).
+  - "blank white fog at the right": asks p, q: with the far crowns out that part of the frame is empty fog; the fog is the look's. Moss hung from seen limbs may break it a little; no more is mine there.
+  - "In hands.test the far left trunks are flat pale slabs with a flat orange foot": UNKNOWN whose until measured. To be MEASURED by code after the four: which files stand at the far left of `hands.test` (mine if they are the landing's trunk files; the far's or the look's if they are fog trunks).
+
 ## The blocked turn (n3071)
 
 - A turn of mine failed before 10:44 AM MT with the notice "Response blocked by safety filter". The step under way was the log run's stone, take 20.
