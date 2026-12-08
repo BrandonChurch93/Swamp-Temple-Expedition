@@ -271,17 +271,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 7, 2026, 2:54 PM MT, for the status the lead delivers next (files in `out/work/share/s1720/`): `escape.test` and `crossing.test` drawn on `main` `90693e26` (batch 88's world) by the lead's deputy, preview tier, 1280x720 (sha256 `6950b387c8594a9560769941e0605e6353c6bed589590d78c7b4bfcc84ce4fdb` and `9ef27a5cb8442383250d235d5254ec9850da1691cd36b1aba93bb7c18ad0a91c`), opened, unmarked; each goes beside its picture (13, 03) as a plain pair, 1874x525. Stand-ins in part. The escape: the weakest frame on the main line; the falls are pale striped sheets, the hall cold grey, the floor a smeared mirror; no warm shaft, disc or falling stones. The crossing: both heads, the fallen head, steps and posts stand in place; the right third is blank white mist with no trunks, the far temple faint.
 - Dec 7, 2026, 3:34 PM MT, for the status the lead delivers next (files in `out/work/share/s1820/`): `gate.test` and `sideroom.test` drawn on `main` `fb0722a7` (batch 89's world) by the lead's deputy, preview tier, 1280x720 (sha256 `3c13e87b240ef214ff56a45a6e1cae8fa41f63690f613879bcf9ed09a4dc1d14` and `9d0554fa0829a0c41da2d4cd242dbe8cc8fda8bdf19d9d7e902aed76592c27a7`), opened, unmarked; each goes beside its picture (05, 11) as a plain pair, 1874x525. Stand-ins in part. The gate: the banyan's roots drape over the lintel with green vines; the disc is a flat pale plate, the right tiers bright cream brick, the sky blank white. The side room: webs, a cup and a candle are new; one waxy yellow-brown tone, the jambs smooth slabs, no orange brick or moss.
 - Dec 7, 2026, 4:11 PM MT, for the status the lead delivers next (files in `out/work/share/s1920/`): `flooded.under` and `causeway.test` drawn on `main` `37c527e2` (batch 89's world) by the lead's deputy, preview tier, 1280x720 (sha256 `6d42688e4c006715bd1ab9730b56b114af9cc00199d109d82f9157d3154ba4a5` and `0a894b600a0fd9993524014a235bc39886d6c013751ee6b1f0851014bf4e1bfd`), opened, unmarked; each goes beside its picture (10, 04) as a plain pair, 1874x525. Stand-ins in part. Under the water: flat murky green; the ring, a faint ring head and pale roots show; the toppled head, the boulder and the fish do not: the murk hides the built heads (`water.roomSightM` 2.0 m; the look's, note n3076). The causeway: both near heads carved and mossed, roots over the left head; the way and steps dry, no banyan on the temple, the sky blown white.
+- Dec 7, 2026, 5:02 PM MT, for the status the lead delivers next (files in `out/work/share/s2020/`): `spider.test` and `gate.test` drawn on `main` `49c8473e` (batch 90's world) by the lead's deputy, preview tier, 1280x720 (sha256 `67f5f7e072f372a7ee666c9c38c8de6f0358b8a50242e7c0cb031eab7df5ab9a` and `d8f9e3cbb6a9eebbfd6c65fa84ce41b17be2d6797794c94df7f70ad1957806e4`), opened, unmarked; each goes beside its picture (08, 05) as a plain pair, 1874x525. Stand-ins in part. The spider: the legs bend with the knees up and the front pair raised, as in the picture; the animal reads as one flat dark brown shape, no rim light, no face, no webs; roots sandy and grainy. The gate: thin grey moss hangs at the upper left; the disc is still a flat pale plate; the right tiers cream brick, the sky blank white.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 7, 2026, 4:10 PM MT. 17 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 42.3 of 72.0 hours used, 29.7 left (running).
+- Clock tick, Dec 7, 2026, 5:02 PM MT. 5 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 43.1 of 72.0 hours used, 28.9 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 76.2 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 70.5).
+- Build time so far, measured only (build work has no hour cap): 77.0 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 71.4).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -972,7 +973,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 2206 MB free (MEASURED Dec 7, 4:10 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 2140 MB free (MEASURED Dec 7, 5:02 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2702,6 +2703,7 @@ none
 - Dec 7, 2026, 4:12 PM MT: the deputy drew `boardwalk.test`, `causeway.test`, `flooded.under`, `crossing.test` on batch 89, opened each, unmarked: under the water the murk hides the built heads; n3076 to the look. Clock ticked 4:10 PM. Package: `out/work/share/s1920/`.
 - Dec 7, 2026, 4:42 PM MT: batch 90 `1b47e922` merged: tsc 0, build 0 here; five lines green (STATED by tools, none twice); hero's take 39, the gate's moss, the spider's drawn bend, hands' takes, engine's rest in water, perform's murals looks; no config change.
 - Dec 7, 2026, 4:57 PM MT: compaction, the four-hundred-and-fifty-fourth; picture check pass, 26 of 26 (4:56 PM). late, the eighth: a line in the seen file and a `spider.test` still went first.
+- Dec 7, 2026, 5:02 PM MT: the deputy drew `spider.test`, `causeway.test`, `gate.test`, `hands.test` on batch 90, opened each, unmarked: the spider bends as drawn but reads flat and dark. Clock ticked 5:02 PM. Package: `out/work/share/s2020/`.
 
 ## From planning (Dec 1, 2026)
 
