@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:29 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:46 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:46 AM MT, Dec 8: the four still run on the thirty-third take's tip
+
+- The four run alone on `20864d40ed3a68b81da64ccf22422dc11915c9eb` since 4:17:56 AM. MEASURED from their own status file at 4:46 AM: tsc exit 0, the build exit 0; the tests run; no end yet. Nothing else runs beside them, and no picture is opened beside them.
+- Since the last entry: nothing built; the wait alone. This branch's tip holds main's batch 95 since 4:29 AM; the four that run are on the tip as it stood before that merge.
+- Next, when they have ended: their printed ends here and in the report's second sending; the lay's check on the merged tip (does the printed take move with batch 95?); then the raised forelegs' second bend and curled tip, a drawing alone, in the skin's file with its numbers in the bend's data file.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 4:29 AM MT, Dec 8: the four run on the tip with the thirty-third take; the report's first sending is out; main's batch 95 merged; slip 280
 
 - The four run alone on `20864d40ed3a68b81da64ccf22422dc11915c9eb` (the thirty-third take with one entry of this report over it; it holds main's batch 94) since 4:17:56 AM. MEASURED so far from their own status file: tsc exit 0, the build exit 0; the tests run. Nothing else runs beside them.
