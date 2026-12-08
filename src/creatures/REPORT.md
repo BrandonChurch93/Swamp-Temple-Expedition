@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:17 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:25 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:25 PM MT, Dec 8: SLIP 312 said; the fifth knee trial seen, its film still runs
+
+- SLIP 312, mine: after a cut of my memory at about 2:19 PM MT, Dec 8 (the fifth trial's still running), my first steps were two reads by code of my own last report's text (for the report that is due) and one poll of the still's wait loop (answer: still running), before the reread of my saved brief, though my own first line said the reread comes before every other step. Nothing else went before it: no picture, no mail, no commit, no push, no edit, nothing removed. The reread was then done whole beside the running still, as reads of text alone (logged 2:23:45 PM MT). Slips since my last report's second sending: five (308, 309, 310, 311, 312).
+- The fifth knee trial (scratch alone, uncommitted): as the fourth (the hairs on each joint's ring wear the tone and length of the leg's own pelt), with the ring's skin back at the thirty-sixth take's dark tone. Its still ran alone 2:16:55 to 2:24:01 PM MT (after it my working tree differed in 0 files). SEEN with nothing running, unmarked, one raised elbow and one standing knee cut close from the same frame (the fight, tick 520, preview tier, from the walker's eyes), the thirty-sixth take, the fourth trial and the fifth side by side, and the fifth from the scratch camera set back beside picture 08: the fourth trial's gain is kept (at the standing knee no fan of pale quills, one dark pelt over the knee; at the raised elbow a few short brown hairs) and the pale grey bare patch in the elbow's fold is gone. Still wrong: at the raised elbow the ring's skin shows as a narrow near-black band; set back, the legs are straight dark poles of one thickness, the forelegs a straight V where picture 08's arch at the elbow, no hair edge is lit, the body is one mass and the hind body hangs low.
+- The fifth trial's still at the film tier runs since 2:24:46 PM MT (about 19 minutes), alone. Nothing is laid before it is seen; nothing of the trials is committed.
+- Main moved again and is merged with this entry (`21c509fe`: the kit's record and clock alone, one line of the record). Read before the merge; the merge is made in a second tree while the film still runs in my working tree. Main moved four times since my last report's second sending (`3a627478`, `f3526c10`, `c341a59c`, `21c509fe`).
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 2:17 PM MT, Dec 8: SLIP 311 said; the deputy's question on what I removed answered; the fourth knee trial seen, the fifth runs
 
 - SLIP 311, mine: after a cut of my memory at about 2:08 PM MT, Dec 8 (the fourth trial's still running), my first step was one poll of its wait loop (answer: still running), before the reread of my saved brief, though my own first line said not even one poll comes before it. Nothing else went before the reread. The reread was then done whole beside the running still, as reads of text alone (logged 2:12:40 PM MT). Slips since my last report's second sending: four (308, 309, 310, 311).
