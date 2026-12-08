@@ -390,4 +390,34 @@ describe('the drawer of stand-ins and the marks on the water, as the gathering o
     world.show(picture(0));
     expect(world.takeMoved()).toEqual([[6, -1.75, -26, 14, 0.25, -14]]);
   });
+
+  it('with no look that says where a mark draws, the water of the picture is told whole, a box round each sheet', () => {
+    const sheet = (depthM: number | null): StandIn => ({ is: 'standin', part: 'small.basin', unit, standIn: true, shape: { kind: 'water', outline: [[-4, -6], [4, -6], [4, 6], [-4, 6]], depthM }, pose: { p: [0, 0, 0], q: NO_TURN } });
+    const shown = (world: StandInWorld, tick: number, depthM: number | null, marks: readonly WaterMark[]) => {
+      const base = picture(0);
+      world.show({ ...base, things: [...base.things, sheet(depthM)], tick, waterMarks: marks });
+      return world.takeMoved();
+    };
+    // The small world's own pool, which the mark does not lie over, and the basin it lies over: every sheet is told.
+    const water = picture(0).things.filter((t): t is StandIn => t.is === 'standin' && t.shape.kind === 'water');
+    expect(water).toHaveLength(1);
+    const pools = [[-4, -1.4, -16, 4, -0.4, -10], [-4, -2, -6, 4, 0, 6]];
+    const world = new StandInWorld(numbers);
+    expect(shown(world, 0, 2, [])).toBeNull();
+    expect(shown(world, 1, 2, [])).toEqual([]);
+    // A ring that spreads over the basin: the sheets' boxes at every picture, and once more at the picture after the last.
+    expect(shown(world, 2, 2, [mark(1)])).toEqual(pools);
+    expect(shown(world, 3, 2, [mark(1)])).toEqual(pools);
+    expect(shown(world, 4, 2, [])).toEqual(pools);
+    expect(shown(world, 5, 2, [])).toEqual([]);
+    // A mark that draws over no sheet: no box tells where, and the picture after it is a change too.
+    expect(shown(world, 6, 2, [mark(1, { at: [30, 0, 1] })])).toBeNull();
+    expect(shown(world, 7, 2, [])).toBeNull();
+    expect(shown(world, 8, 2, [])).toEqual([]);
+    // A sheet that names no depth: no box round it. (The sheet built anew is told as a thing that came, by its ball.)
+    const other = new StandInWorld(numbers);
+    expect(shown(other, 0, null, [])).toBeNull();
+    expect(shown(other, 1, null, [])).toEqual([]);
+    expect(shown(other, 2, null, [mark(1)])).toBeNull();
+  });
 });

@@ -71,6 +71,14 @@ export class Moved {
 export const ballHolds = (outer: Ball, inner: Ball): boolean =>
   Math.hypot(inner[0] - outer[0], inner[1] - outer[1], inner[2] - outer[2]) + inner[3] <= outer[3];
 
+/** Whether one box holds another whole. */
+export const boxHolds = (outer: Box, inner: Box): boolean =>
+  inner[0] >= outer[0] && inner[1] >= outer[1] && inner[2] >= outer[2] && inner[3] <= outer[3] && inner[4] <= outer[4] && inner[5] <= outer[5];
+
+/** Whether one ball or box holds another whole. A ball and a box are not asked of each other: they hold each other never. */
+export const roundHolds = (outer: Ball | Box, inner: Ball | Box): boolean =>
+  outer.length === 4 ? inner.length === 4 && ballHolds(outer, inner) : inner.length === 6 && boxHolds(outer, inner);
+
 /** Whether six numbers are a box: each one finite, and no high side under its low side. */
 export const isBox = (box: readonly number[]): box is Box =>
   box.length === 6 && box.every((n) => Number.isFinite(n)) && box[3] >= box[0] && box[4] >= box[1] && box[5] >= box[2];

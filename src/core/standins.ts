@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { standInsOf, type BuiltModel, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
-import { Moved, ballHolds, ballOfShape, boxOfShape, isBall, type Ball, type Box, type Stood } from './moved.ts';
+import { Moved, ballOfShape, boxOfShape, isBall, roundHolds, type Ball, type Box, type Stood } from './moved.ts';
 import { countWhite } from './count-white.ts';
 import type { LookHook } from './look-hook.ts';
 import { WordsDrawer, type WordsNumbers } from './words.ts';
@@ -356,9 +356,9 @@ export class StandInWorld implements DrawableScene {
    * What the marks on the water drew in the picture shown last, as balls (the look's `marksMoved`, ./look-hook.ts):
    * none where no mark drew, null where one drew that no ball told. The picture after it is a change there too.
    */
-  private marksBefore: readonly Ball[] | null = [];
+  private marksBefore: readonly (Ball | Box)[] | null = [];
   /** The balls of the marks on the water since it was asked last: where they draw now and where they drew a picture before. */
-  private marksTold: Ball[] = [];
+  private marksTold: (Ball | Box)[] = [];
   /** How many shapes were built since the start: a thing that only moves builds none. */
   private builtCount = 0;
   /** The drawer of the words that float, where the look of the words was handed in, or once they were turned on (`setWords`). */
@@ -504,12 +504,34 @@ export class StandInWorld implements DrawableScene {
     // look, in the water's own surface: only the look can say where. Where it says (`marksMoved` of its hook),
     // its balls are told with the things that moved, and the balls of the picture before once more unless a ball
     // of this picture holds them: the water a mark drew in lies, a picture later, as it lay before it. Where the
-    // look does not say, the mark is a change no ball tells, and so is the picture after it.
-    const marksNow = StandInWorld.marksDraw(picture) ? StandInWorld.ballsOf(this.look?.marksMoved?.(picture) ?? null) : [];
+    // look does not say, the water of the picture is told whole, a box round each sheet (sheetsOf): what stands
+    // over the water is at rest while a ring spreads on it. Where that cannot be told either, the mark is a
+    // change nothing tells, and so is the picture after it.
+    const handed = StandInWorld.marksDraw(picture) ? this.look?.marksMoved?.(picture) ?? null : [];
+    const marksNow = handed === null ? this.sheetsOf(picture) : StandInWorld.ballsOf(handed);
     const marksBefore = this.marksBefore;
     if (marksNow === null || marksBefore === null) this.untold = true;
-    else this.marksTold.push(...marksNow, ...marksBefore.filter((before) => !marksNow.some((now) => ballHolds(now, before))));
+    else this.marksTold.push(...marksNow, ...marksBefore.filter((before) => !marksNow.some((now) => roundHolds(now, before))));
     this.marksBefore = marksNow;
+  }
+
+  /**
+   * The water a look draws the picture's marks in, where the look does not say where it draws them: a box round
+   * every sheet of water the drawer holds, from its face down as deep as it is. Null where a sheet names no depth
+   * or a mark that draws lies over no sheet in plan: then no box tells where it draws.
+   */
+  private sheetsOf(picture: Pick<WorldPicture, 'waterMarks' | 'tick'>): readonly Box[] | null {
+    const boxes: Box[] = [];
+    for (const kept of this.kept.values()) {
+      if (kept.thing.shape.kind !== 'water') continue;
+      const deep = kept.thing.shape.depthM;
+      kept.mesh.updateMatrixWorld();
+      const box = deep === null ? null : boxOfShape(kept.mesh, deep);
+      if (box === null) return null;
+      boxes.push(box);
+    }
+    const over = (mark: WaterMark): boolean => boxes.some((b) => mark.at[0] >= b[0] && mark.at[0] <= b[3] && mark.at[2] >= b[2] && mark.at[2] <= b[5]);
+    return (picture.waterMarks ?? []).every((mark) => !StandInWorld.draws(mark, picture.tick) || over(mark)) ? boxes : null;
   }
 
   /** What a look handed as the balls of its marks, where each is a ball; null where it handed none or one is no ball. */
@@ -527,8 +549,12 @@ export class StandInWorld implements DrawableScene {
    * there every mark counts as one that draws.
    */
   static marksDraw(picture: Pick<WorldPicture, 'waterMarks' | 'tick'>): boolean {
-    const tick = picture.tick;
-    return (picture.waterMarks ?? []).some((mark) => tick === undefined || mark.bornTick < tick || (mark.headingDeg !== undefined && (mark.speedMps ?? 0) > 0));
+    return (picture.waterMarks ?? []).some((mark) => StandInWorld.draws(mark, picture.tick));
+  }
+
+  /** Whether one mark draws at a tick (marksDraw). */
+  private static draws(mark: WaterMark, tick: number | undefined): boolean {
+    return tick === undefined || mark.bornTick < tick || (mark.headingDeg !== undefined && (mark.speedMps ?? 0) > 0);
   }
 
   /**
