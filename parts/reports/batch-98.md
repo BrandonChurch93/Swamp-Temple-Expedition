@@ -259,3 +259,17 @@ this run beside batches 97, 96, 95 and 94, in seconds, by the cases' own times i
 
 All green, inside their limits; no case was loosened, skipped or changed by the tools. The three cases
 stand as in batch 97; the file is 63 s shorter. Ask 29 in `report.md` is updated with these numbers.
+
+## After the lines: `main` merged
+
+`origin/main` moved while the lines ran, by kit text alone: `658e72af` (six commits over `8b427728`).
+Merged into the batch (`01d45097`) after the report's commit (`3b3196d0`): against the head the lines ran on
+it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 12 in, 5 out, and no other file. The fourteen
+test files that read those two files and the runner's own test ran again on the merge: 15 of 15 files, 267
+of 267 tests; `npx tsc --noEmit -p .` 0. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 99 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid.
