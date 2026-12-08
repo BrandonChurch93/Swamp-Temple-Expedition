@@ -1,6 +1,6 @@
 # creatures_builder: report
 
-Written 6:13 PM MT, Dec 7, 2026 (clock), for the limit of 6:55 PM MT (the lead's note n3045). No mail goes with it.
+Written 6:16 PM MT, Dec 7, 2026 (clock), for the limit of 6:55 PM MT (the lead's note n3045). No mail goes with it.
 
 ## Read first
 
@@ -11,11 +11,11 @@ Written 6:13 PM MT, Dec 7, 2026 (clock), for the limit of 6:55 PM MT (the lead's
 - One line has reached me since my last report: from `/root/lead_deputy` at 5:03 PM MT, a picture note on `spider.test` on main at batch 90 beside picture 08 (under Since my last report, with what is mine of it and what is the look's and the room's). None from the lead (`/root`); its newest stays that of 9:36 AM MT.
 - The machine was silent for about a quarter of an hour inside my four (shortly after 4:57 PM MT to about 5:11 PM MT). I sent the deputy one low line in that silence; it held a wrong word on time (that a push was late: it was not), corrected in one line at 5:12 PM MT and in entry 331.
 - NOT done since the last report: the scratch trial of the standing legs' spread, the fallen spider in `escape.test`. No new picture was drawn: `p1.jpg`, `p2.jpg` and `p3.jpg` are those of my last report. The time went to the fish, my four on the tip and its two reds alone.
-- Five slips of mine since the last report (244 to 248, below): each time steps taken after a cut of my memory before the reread. Nothing that moves the take went out in any; in one of them (244) the last report itself went out before the reread; no picture was opened in any.
+- Six slips of mine since the last report (244 to 249, below): each time steps taken after a cut of my memory before the reread. Nothing that moves the take went out in any. In two of them a report itself went out before the reread: the last report in 244, and the first sending of this one in 249 (6:13 PM MT; this is its second sending, with slip 249 named and nothing else of substance changed). In 249 I opened one picture before the reread, my own unmarked copy of the approved picture 10; in the other five none.
 
 ## Head
 
-- `agent/creatures`, pushed tip `8637c7b08b84a02f4930bf288080755f5980752a` (main `e01bdc12a5136b938ef1dd4bccf7a2ac64c878e4` in). It holds the fish (`c7b967739cd1b52bb0857f3316e2a94326473bee`, new since my last report), the lay `478a510005d3e90e9ff216231705dd0a5e604ce9` (the built spider bends a raised leg; a drawing alone) on the lay `37bf401b5fc2d37485570b7f42a5ae5552d0c17c` (the alligator of the way in drawn higher afloat) and the spider's twenty-eighth take (`ac4489576bfb282c010c3f774c57f7689ad95cc2`), main's batches up to 90 (`49c8473e79689790d2aea2582dc55bcb9ac74cb4`, merged into my branch at 4:49 PM MT), and the long report's text (entries 263 to 336).
+- `agent/creatures`, pushed tip `5a30aa3dc5161af4a5411fe620a6d77332f6e9ef` (main `e01bdc12a5136b938ef1dd4bccf7a2ac64c878e4` in). It holds the fish (`c7b967739cd1b52bb0857f3316e2a94326473bee`, new since my last report), the lay `478a510005d3e90e9ff216231705dd0a5e604ce9` (the built spider bends a raised leg; a drawing alone) on the lay `37bf401b5fc2d37485570b7f42a5ae5552d0c17c` (the alligator of the way in drawn higher afloat) and the spider's twenty-eighth take (`ac4489576bfb282c010c3f774c57f7689ad95cc2`), main's batches up to 90 (`49c8473e79689790d2aea2582dc55bcb9ac74cb4`, merged into my branch at 4:49 PM MT), and the long report's text (entries 263 to 337).
 - `agent/creatures-bake` `67b2378324fc47f1cf5cf69dbce6557e522b3475` (never merged; the only place of `bpy`).
 
 ## Green or red, and by which lines
@@ -47,7 +47,7 @@ FOR THE BATCH: `2e5707eacf4d9405c7a7a802230927571167eb4b` (new since my last rep
 - A line of the deputy, sent 5:03 PM MT: a picture note on `spider.test` on main at batch 90 beside picture 08 (STATED by it): the drawn bend reads well, knees up and the front pair raised; weak beside the picture: one dark brown shape with a dotted coat, no light on the hairs' edges, no sheen on the body, no face (eyes, fangs), no webs in the room. What is mine of it: the coat and the face's shapes (What comes next, point 1). Not mine, named: the light on the hairs' edges and the body's sheen are the look's rows for `spider-hair-and-fangs`; the webs are the room's.
 - Main's record of 5:56 and 5:57 PM MT (read by git at `e01bdc12a5136b938ef1dd4bccf7a2ac64c878e4`; STATED there by the deputy, not SEEN by me): it drew `alligator.test` on batch 90 and names in it "a ridged back with a wet sheen under brown water, reeds": the animal stands in its own judged view now, where the deputy's n3058 found none. And: "the whole `npm test` runs builders' machines out of memory: n3077 to the tools".
 - NOT done since the last report: the scratch trial of the standing legs' spread, the fallen spider in `escape.test`. No new picture was drawn.
-- The long report's entries 326 to 336.
+- The long report's entries 326 to 337.
 
 ## Pictures (unmarked)
 
@@ -124,18 +124,19 @@ The alligator at the pass beside `S02`, its three largest gaps, STATED by my own
 
 ## Slips (mine)
 
-Five since the last report, each a run of steps after a cut of my memory before the reread that my brief puts first; all are logged in my state file and said in the long report (entries 326, 327, 328, 330 and 334).
+Six since the last report, each a run of steps after a cut of my memory before the reread that my brief puts first; all are logged in my state file and said in the long report (entries 326, 327, 328, 330, 334 and 337).
 - Slip 244 (about 4:21 PM MT, Dec 7): before the reread I mended the script that fills the report, filled it again, copied the report into the report's tree, committed and pushed it to `agent/creatures-report`, wrote one line of my state, fetched my branches by name and brought my work tree to the tip, and ran five reads of the kit, the config, the layout and code for the fish. No picture opened, no mail, nothing pushed to `agent/creatures`, no edit in the repo. The last report itself went out inside this slip and so did not name it.
 - Slip 245 (about 4:28 PM MT, Dec 7): before the reread I ran five reads of code for the fish, wrote the fish's data file into my work tree (uncommitted then) and one line of my state. No picture opened, no mail, no commit, no push.
 - Slip 246 (about 4:37 PM MT, Dec 7): before the reread I wrote the fish's test file into my work tree (uncommitted then), changed one place of the fish's shape file, ran three reads of code and read the clock. No picture opened, no mail, no commit, no push.
 - Slip 247 (about 4:49 PM MT, Dec 7, right after the push of the merge of main): before the reread I wrote three lines of my state, read main's record by git, my script for the four and the free disk and memory, started the four, wrote and pushed entry 329 of the long report, started the wait on the four and read my report's fill script. No picture opened, no mail, no code changed. I read entry 329 again after the reread: each line of it holds.
 - Slip 248 (about 5:40 PM MT, Dec 7, right after the four ended): before the reread I listed and sized scratch folders, started the run of the two red files alone, wrote three lines of my state, wrote and pushed entry 333 of the long report, read one line count of the four's log, started the wait on the run, wrote two parts of this report's text and read the last report's asks. No picture opened, no mail, no code changed. I read entry 333 again after the reread: each line of it holds.
-In each the reread was then done whole (in 247 and 248 beside a running check, as reads of text alone). Nothing that moves the take went out in any of the five, and no picture was opened in any.
-What I do against it: the summary I carry over a cut opens with the reread as the step before any other, with the list of what counts as a step, and names the last slips as exactly this failure. It has still not held: my state file's count of slips stands at 248, nine of them today since 2:43 PM MT. I say so plainly, and I have no cure to offer that I have not already tried.
+- Slip 249 (about 6:12 PM MT, Dec 7, right after the push of entry 336): before the reread I wrote one line of my state (it went astray into a file outside the repo, a command with no work folder set; moved into my state file and the stray file removed, after the reread), fetched my branches by name and brought my work tree to the tip, wrote seven parts of this report's text, ran one read of the fish's test, ran the script that fills this report three times, read the kernel's log, mended four parts of the text, committed this report and pushed it to `agent/creatures-report` (`5c9ffecbcfcff26db7f6fa1ff16c55babe31966a`, 6:13:43 PM MT), wrote a second line of my state, listed my work folder, read the fish's code, and opened one picture: my own copy of the approved picture 10 (unmarked; a copy of the file under `references/approved/`). No mail, nothing pushed to `agent/creatures`, no code changed. The first sending of this report went out inside this slip and so named five slips; I read it again after the reread and its other lines hold.
+In each the reread was then done whole (in 247 and 248 beside a running check, as reads of text alone). Nothing that moves the take went out in any of the six. No picture was opened in five of them; in 249 the one named.
+What I do against it: the summary I carry over a cut opens with the reread as the step before any other, with the list of what counts as a step, and names the last slips as exactly this failure. It has still not held: my state file's count of slips stands at 249, ten of them today since 2:43 PM MT. I say so plainly, and I have no cure to offer that I have not already tried.
 
 ## Machine
 
-- Free on the work disk: 2,137 MB. After the four it stood at 1,483 MB (5:40 PM MT), under 2 GB; inside them at 1,139 MB (5:29 PM MT). I cleared nothing: when the run of the two files alone ended it stood over 2 GB again, the page tests' own builds (654 MB) being gone with it.
+- Free on the work disk: 2,136 MB. After the four it stood at 1,483 MB (5:40 PM MT), under 2 GB; inside them at 1,139 MB (5:29 PM MT). I cleared nothing: when the run of the two files alone ended it stood over 2 GB again, the page tests' own builds (654 MB) being gone with it.
 - The machine answered no command from shortly after 4:57 PM MT to about 5:11 PM MT, inside the four's page tests (about fifteen polls, commands and one read of a file timed out); it has answered since. Its memory: 7,957 MB, no swap; the kernel's own log names three browser processes ended out of memory inside the four (5:07:20, 5:08:58 and 5:12:47 PM MT, MEASURED).
 - I fetch main and my own three branches by name alone.
-- The long report: `src/creatures/REPORT.md` on `agent/creatures`, entries 22 to 336.
+- The long report: `src/creatures/REPORT.md` on `agent/creatures`, entries 22 to 337.
