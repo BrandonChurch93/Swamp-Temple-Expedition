@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:02 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:15 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:15 PM MT, Dec 7: the deputy's picture note on the thirtieth take is read; the four still run
+
+- A line from the deputy reached me (its stamp 11:13 PM MT; low, a picture note, no new item, no reply owed), saved word for word beside my notes. In my own words: it opened `p1.jpg` of my report of 10:32 PM MT beside picture 08, unmarked. A gain: the coat is finer, with a soft fringe. Still wrong, worst first: one dark brown shape with no light on its edges (the look's part, which the deputy names to the look); the front legs spread wide and low where the picture's are raised and arched; no webs. The hang stays out.
+- What I take from it into my own list: the raised front legs' shape (raised higher and arched, with the face) comes first after the four, in scratch, with a pair beside picture 08. The hang stays out, as my reports have it.
+- The four run alone on `eeec9f7b0b11959ec977b19b93a1f3aae903dabf` since 10:26 PM MT: the tests are under way at this writing, with no result yet. MEASURED at this writing: 1,888 MB free on the work disk, 5,281 MB of memory free to take. Beside them: text, pushes and waiting alone.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 11:02 PM MT, Dec 7: the four still run on the thirtieth take
 
 - The four run alone on `eeec9f7b0b11959ec977b19b93a1f3aae903dabf` since 10:26 PM MT: tsc and the build ended with exit 0; the tests are under way at this writing, with no result yet. MEASURED at this writing: 1,889 MB free on the work disk, 4,753 MB of memory free to take. Beside them: text, pushes and waiting alone.
