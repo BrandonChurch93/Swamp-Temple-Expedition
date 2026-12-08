@@ -2042,9 +2042,9 @@
     "gate-root-bark",
     "hanging-root-curtain"
    ],
-   "triangles": 29152,
-   "bytes": 1662360,
-   "sha256": "0d59d9e8890322fca8a6c73c646d70e695b10857a5fef3b44fa461d3a17e0272"
+   "triangles": 20362,
+   "bytes": 1147616,
+   "sha256": "771594c48f187b04adc5e6149ebc5ef123bff47f9eabd77d8cd3aa94ea338f77"
   },
   {
    "part": "gate.round-stone-door",
@@ -2190,7 +2190,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 152692,
+ "triangles": 143902,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2240,13 +2240,13 @@
    ],
    "min": [
     -5.3315,
-    -0.0209,
-    -2.7635
+    -0.0286,
+    -2.7756
    ],
    "max": [
-    5.4694,
-    5.7203,
-    2.5426
+    5.4356,
+    5.7272,
+    2.4803
    ]
   },
   {
@@ -2442,16 +2442,16 @@
   ],
   "wallGrowth": {
    "walls": 9,
-   "roots": 19,
-   "pads": 186,
-   "longestM": 3.56,
-   "runOn": 3,
-   "forks": 20,
-   "stout": 18,
-   "stoutTwigs": 312,
-   "stoutLongestM": 7.34,
-   "stoutForks": 28,
-   "stoutEnds": 33
+   "roots": 8,
+   "pads": 189,
+   "longestM": 3.64,
+   "runOn": 2,
+   "forks": 5,
+   "stout": 10,
+   "stoutTwigs": 197,
+   "stoutLongestM": 7.14,
+   "stoutForks": 19,
+   "stoutEnds": 24
   },
   "cutVines": {
    "strands": 27,
