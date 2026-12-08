@@ -4,6 +4,12 @@ Written Dec 7, 2026, 7:37 PM MT (clock read 19:37:42), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 6:53 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Five low notes of the deputy (2:24, 3:12, 3:18, 3:45 and 5:11 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 7:39 PM MT, Dec 7 (clock read 19:39:46)
+
+- A fault of mine, (t), beside the four of `8bfbb687`, said at once: at about 7:39 PM MT, in a command that read the bake's step and its numbers for the next take, I typed `python3 --version` with its output thrown away. It started the interpreter for an instant and did nothing else; no file was read or written by it. My rule for a four is: no python at all beside it. It is the same fault as (g) of 12:59 PM MT.
+- What follows from it, my recommendation: the four still counts as alone (an interpreter that starts and ends at once, about three minutes after the four's start), and if it ends green the batch line names `8bfbb687` with this fault named in the bracket under the line. If the deputy or the lead reads it otherwise, the line stays at `0c66de3f` and I run the four of `8bfbb687` again, alone; I do not run it again unasked, since it costs fifty minutes in which nothing else may run.
+- The four runs (`build 0`; MEASURED 7:39 PM MT). `FOR THE BATCH` is unchanged (`0c66de3f`).
+
 ## Added 7:36 PM MT, Dec 7 (clock read 19:36:25)
 
 - Take 144 (moss in the landing's trees) is KEPT. Its frame of `landing.test` (film tier, built first, 0) was laid beside `S01` and beside my pair of this morning, unmarked; `p1.jpg` here is that pair. Seen: where the frame had bare limbs across its top, grey hanks of unlike length now hang at the upper left, between the two red trunks in the middle, and pale in the fog at the upper right; `S01` hangs its moss at the upper left and a little right of the middle. Nearer.
@@ -232,4 +238,5 @@ One line each; the long form of a to x stands in this branch's history (the repo
   - (q) A time written before the clock was read, in my own state file (not on a branch): a line headed "6:32 PM" when the next read said 18:31:22. Put right at once.
   - (r) A time read in the wrong zone: I wrote that another's commit `5845dc9d` was made "4:35 PM MT"; `git log` had printed it in UTC (16:35), and it was made 9:35:27 AM MT. Found at 7:21 PM MT when I read it again with the zone set; put right where it stood (the section on the three terms, ask P). It bears on term 1 only in the head's favour (the two pictures are older than 10:41 AM MT). From now on a commit's time is read with `TZ=America/Boise`.
   - (s) At 7:32 PM MT an edit of take 144's words file and the command that staged that file went out in one block. The edit's result came first and I checked that the staged file holds the edit; no harm, but my rule is one after the other.
+  - (t) At about 7:39 PM MT `python3 --version`, its output thrown away, typed in a reading command beside the four of `8bfbb687`. It did nothing; it should not have been typed. The same fault as (g). See the addition of 7:39 PM MT for what I recommend follows.
   - Beside the frames job of 3:41 to 3:48 PM MT the deputy's note of 3:45 PM MT arrived; I saved it only after the job had ended, since nothing is written beside a frames job.
