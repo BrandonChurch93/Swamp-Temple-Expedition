@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:29 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:34 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:34 PM MT, Dec 7: slip 265 said (steps before the reread after a cut); the report is sent again with the green four
+
+- Slip 265, mine: my memory was cut at about 11:30 PM MT, right after entry 366, and I went on before the reread that my brief puts first, for about 3 minutes (11:30 to 11:33 PM MT): I wrote one text of the report, ran its fill and pushed the second sending of the report for 10:55 PM MT on `agent/creatures-report` (`997aeac0a188924c77e8d7f4a894c3c9327c748b`, 11:31 PM MT); wrote one line of my state; read the spider's own code (`src/creatures/spider/bend.json`, `skin.ts`) and four of my scratch scripts; read my report's asks by script; and opened one picture, my own scratch pair of the thirtieth take beside picture 08, unmarked. No mail, no code of the repo changed, nothing pushed to `agent/creatures`, nothing that moves the take. The reread is done whole now. My state file's count stands at 265.
+- The second sending is checked again after the reread against my state file: its `FOR THE BATCH:` line offers `eeec9f7b0b11959ec977b19b93a1f3aae903dabf`, green whole in one run by the four (entry 366); it holds.
+- Next, in scratch, worst first beside picture 08: the two raised front pairs, which stand wide and low where the picture's are raised and arched (the deputy's picture note of 11:13 PM MT names it too), with the face; nothing that moves the take is pushed.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 11:29 PM MT, Dec 7: the four are green whole in one run on the spider's thirtieth take
 
 - GREEN whole in one run. MEASURED, the four alone on `eeec9f7b0b11959ec977b19b93a1f3aae903dabf` (the spider's thirtieth take on main `7a0f691b1db4defc825b00c790f5e0e974e9ceea`, which holds batch 92), 10:26:15 to 11:29:01 PM MT, nothing beside them but text, pushes and waiting: `npx tsc --noEmit -p .` exit 0, no output; `npm run build` exit 0; `npm test` exit 0: "Test Files  251 passed (251)", "Tests  2712 passed | 1 expected fail | 2 skipped (2715)", "Duration  3702.06s"; `npm run determinism` exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
