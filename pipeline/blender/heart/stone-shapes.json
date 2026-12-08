@@ -1502,8 +1502,14 @@
    {
     "name": "gripping roots",
     "evenAcross": true,
+    "take47Note": "Take 47 of the heart (written 6:29 AM MT, Dec 8, 2026, before its bake; the deputy's note n3087 of Dec 8, 2026, its eyes on the performer's frame of his look at the idol beside picture 12b: 'A small pale blocky idol stands behind flat grey and orange strips, rough as sandpaper, that hang free before big pale green-tan lobes like melted wax. 12b has a jade figure, seated, clasped by a few great cracked roots, grey with moss on their tops, bark behind'; the layout's own note on the thing: 'a thick cracked root across the knees in picture 12b'): three gripping roots in place of five, each on a way of its own inside the thing's box (ways: x01 and y01 are the shares of the box's width and height its top and its foot stand at, sagM how far it sags between them, bowM how far it bows to one side, deep01 its share of the box's depth, radiusM its thickness's half, tip01 its foot's share of that), with more sides. The first runs from high at the left across the idol's knees to low at the right, 0.11 m thick; one runs down each side of the idol. radiusM, leanM, bowM and curl of the kind are still drawn and no longer shape these roots. The hair roots keep their numbers; their places are drawn anew, since fewer roots are drawn before them. The box, the surfaces and the cut heights keep their numbers. Taken back by removing `ways` and this note and setting count 5, sides 8. The build's own numbers; nothing here is judged.",
+    "ways": [
+     {"is": "the great root across the idol's knees, from high at the left to low at the right", "x01": [0.0, 1.0], "y01": [0.9, 0.0], "sagM": 0.07, "bowM": 0.0, "deep01": 1.0, "radiusM": 0.055, "tip01": 0.75},
+     {"is": "a root down the idol's left side", "x01": [0.12, 0.02], "y01": [1.0, 0.0], "sagM": 0.0, "bowM": 0.05, "deep01": 0.0, "radiusM": 0.04, "tip01": 0.6},
+     {"is": "a thinner root down its right side", "x01": [0.93, 1.0], "y01": [1.0, 0.1], "sagM": 0.0, "bowM": -0.04, "deep01": 0.2, "radiusM": 0.032, "tip01": 0.55}
+    ],
     "take46Note": "Take 46 of the heart (written 6:49 AM MT, Dec 7, 2026, before its bake; the deputy's note n3050 of Dec 7, 2026: 'the altar and idol cannot be found in the frame; S12 has them lit at the tree's foot, middle right. The right pillar is pale flat blocks where S12 has dark fluted stone and carved spirals on the walls'; MEASURED by code before it: of 25 rays from S12's camera to the idol's box 15 stopped on these roots): the gripping roots are thinner (radiusM), lean less (leanM) and stand spread over the width (evenAcross); the hair roots are thinner. Their count is kept. The build's own numbers; nothing here is judged.",
-    "count": 5,
+    "count": 3,
     "leanM": [
      -0.2,
      0.2
@@ -1529,7 +1535,7 @@
      0.03
     ],
     "tip01": 0.45,
-    "sides": 8,
+    "sides": 14,
     "across01": [
      0,
      1
