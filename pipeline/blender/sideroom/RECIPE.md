@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 19,950 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 65,418 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 65,274 |
 | Bedroll | `bedroll.glb` | 2,500 |
-| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 24,940 |
+| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 26,332 |
 
-The triangles above are take 58's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 59's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -820,3 +820,16 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take it back: remove the key `leaves` from `things.journal` and set `pageProfile` back from `take58Note`; the bake then writes take 57's journal again (with take 57's profile and no key it wrote the same bytes, MEASURED before the key went in).
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 447,372 triangles and 22,574,696 bytes, the smaller set 58,683 triangles and 3,506,012 bytes.
+
+## Take 59 (Dec 8, 2026, 8:27 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `309039df`; the same command as take 1.
+- The deputy's note n3050 on the skeleton beside S11: `legs straight out, jacket open; yours slumps sideways with one huge raised thigh`; its note n3056: `No arm bones and no hand rest on the thigh`. The page's still of take 58 beside S11 (this RECIPE, its gap line): his left knee stands as high as his chest, a lump of cloth beside it, with the hand dark at its top.
+- Numbers of `things.skeleton.joints` alone (`take59Note` holds take 58's five rows): `kneeL` [0.07, 0.44, 0.5] to [0.019, 0.27, 0.647], `ankleL` [0.299, 0.14, 0.727] to [0.189, 0.14, 1.032], `toeL` [0.348, 0.22, 0.798] to [0.238, 0.22, 1.103], `handL` [0.05, 0.525, 0.49] to [0.008, 0.337, 0.604], `elbowL` [-0.1, 0.27, 0.4] to [-0.12, 0.25, 0.4] (metres in his own frame: across, up from the seat, out from the wall). The thigh stays 0.476 m and the shin 0.44 m long. The knee stands 0.27 m over the seat where it stood 0.44 m; the left foot lies on the raised slab 0.2 m from the right one; the left hand lies on the thigh at the knee. MEASURED from the made file: 0.783 m out of his box at the most, inside `leavesM` 0.881 m; 0.406 m from the walker's way at the nearest.
+- The journal, after the deputy's picture note of 1:09 AM MT, Dec 8 (`the book lies large, flat and new`) and the page's still of takes 57 and 58 beside S11 (`the face toward the eye is one smooth tan band with no leaf to be told in it`, `the paper is tan where S11's is pale cream with brown edges`). A new optional key, `things.journal.edges`, read by `pipeline/blender/sideroom/build.py` alone: the fore edge of each block leans by `leanM` 0.016 m with its foot on the block's own outline, and `lines` 8 thin dark strokes (`strokeM` 0.0016 m, `liftM` 0.0006 m over the face, `tone` 0.5, `jitter01` 0.3, a wave of `waveM` 0.0008 m over `waveScaleM` 0.05 m) lie on each of the three cut faces of a block. Taken back by removing the key. Not in the smaller set.
+- The journal, numbers alone: `thickM` 0.08 to 0.062 m (a lower book); `leaves.inM` [0.0, 0.014] to [0.006, 0.02] (no leaf hangs far past the leaning edge); paler paper by the maker's tone: `age.base` 0.62 to 0.85, `age.face` 0.55 to 0.6, `age.stain01` 0.65 to 0.5, `age.ink` 0.3 to 0.22 (the writing as dark as it was). MEASURED from the made file: its outline from above is inside what it was; 0.048 m out of its box at the most, upward, inside `units.sideroom.build.proudM`.
+- The hat: `things.dressing.hat.tone` 0.55 to 0.38, after the page's still of takes 57 and 58 beside S11 (`the hat has the floor's colour`). The number alone.
+- The floor, after the deputy's picture note of 8:03 AM MT, Dec 8, on `sideroom.test` of `main` (take 56) beside S11: `The floor: flat pale slabs; S11's is wet, dark, littered`. `of.toneBlock` [0.5, 1.0] on `^Cell floor`, `^Side passage landing` and `^Side passage step up` (the set's range is 0.6 to 1.45): the flags are darker by the maker's tone and none is paler than the sheet. Two lines that read against each other, named: that note calls S11's floor `wet`; `world/inventory.json`, area 7a, calls the cell `dry block stone with moss in the joints`. The inventory holds for the wet mask, which stays as it was; the tone alone is darker. No litter is added in this take. Taken back by removing the key from the three rows.
+- Seen in a working look in the modelling program, never as a frame of the page (the made files under the maker's tone alone, from S11's eye, beside S11, unmarked; kept outside the repo): his left leg lies out beside the right with the knee a little raised and the hand on it, as S11's man has it; the cloth of the thigh is still thick and lumped at the knee; the book's fore edges show their leaves as thin lines and the book is lower; the hat is no darker there than his cloth; the flags of the floor are dark beside the pale raised slab. What the page makes of it is read from the page's still, which follows with its gap line.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 11 files new, 14 the same bytes (MEASURED). 25 files. The full set 448,620 triangles and 22,767,296 bytes, the smaller set 58,693 triangles and 3,506,492 bytes.

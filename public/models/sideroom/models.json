@@ -12,7 +12,7 @@
    ],
    "triangles": 2500,
    "bytes": 99344,
-   "sha256": "7ad42168ca7ccb2579aa15089ef93fc41698ffc723160ff6912f1c2cbb4b73ec"
+   "sha256": "0d8c1200710c9d85621bbdbfa28fb84701d51af9af3112b4627e94dddafe2fdb"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -45,7 +45,7 @@
    ],
    "triangles": 15588,
    "bytes": 640052,
-   "sha256": "9fb6e59f2086a2616962b9fbb4d6406166672c34218c90d17a6606f8944bf1b5"
+   "sha256": "bd6e12e7401c35e4b9aa0f75638546002a866572364312a0989457947ecd18d5"
   },
   {
    "part": "sideroom.cell-roof-edge",
@@ -116,9 +116,9 @@
     "journal-leather",
     "journal-paper"
    ],
-   "triangles": 24940,
-   "bytes": 1071000,
-   "sha256": "eb04b3a21c000d6e4647ef1c154ebe815a4f483b6dee873dd699c4a1266a85fe"
+   "triangles": 26332,
+   "bytes": 1266556,
+   "sha256": "6dc50847f7a788bd8c048b780f20824cc9ec7813d18e549a10499d8f08148b25"
   },
   {
    "part": "sideroom.raised-slab",
@@ -160,7 +160,7 @@
    ],
    "triangles": 4138,
    "bytes": 168464,
-   "sha256": "f70901c0eaa9f41b589cfe5422ae3bac4df60381535c870dff8c4b7849177652"
+   "sha256": "44e92482c9922b1199dd934fcb7a17dccc39cf524fdacfbd473b155d16a9077e"
   },
   {
    "part": "sideroom.side-passage-roof",
@@ -180,7 +180,7 @@
    ],
    "triangles": 254,
    "bytes": 14940,
-   "sha256": "bb239b7dad7f5c3c313051007058eb7babed38e0759c1aa1d15ba82111000981"
+   "sha256": "6c4abcbe3aceb1d6f63a378019898990a9bc505e3fa667a64b66f353c996c172"
   },
   {
    "part": "sideroom.side-passage-step-up-2",
@@ -190,7 +190,7 @@
    ],
    "triangles": 456,
    "bytes": 24916,
-   "sha256": "80670ef512a75b20756fc9d4222da6b98110f92e2c2ac5613ce8585061b98ad2"
+   "sha256": "359e78a167cd2a5b30a7bd1761a801ce8819f8eb870572b3f3e8cbea647c5412"
   },
   {
    "part": "sideroom.side-passage-step-up-3",
@@ -200,7 +200,7 @@
    ],
    "triangles": 356,
    "bytes": 19160,
-   "sha256": "da0f263ba6363550a44f90df07e2a857461a6dc830a4ad30fa1cd984a7723120"
+   "sha256": "fe3ecf26e5eb3a2fb652f7f2e0f38c3b3a23d8b9911140c7c3e44bba18fd38fa"
   },
   {
    "part": "sideroom.side-passage-step-up-4",
@@ -210,7 +210,7 @@
    ],
    "triangles": 18964,
    "bytes": 723036,
-   "sha256": "8f71b3e762b2b290407a27a9647791774f742b1f108365f4711db09b3a42b2e4"
+   "sha256": "2a9a5aad29dad1dc5a313a7cf1342d0e44804f2e1c72e6b631602c9f95265ab1"
   },
   {
    "part": "sideroom.side-passage-step-up-5",
@@ -220,7 +220,7 @@
    ],
    "triangles": 16956,
    "bytes": 637904,
-   "sha256": "7712cb7fde6bda17ff96b7b5dfdac1d0aa28c3e8aced7a15c820ff19c713a99a"
+   "sha256": "a88cd27a4b4f040684a3734095efce8e3392e97379765f051cccfddce11c7f8e"
   },
   {
    "part": "sideroom.side-passage-step-up-6",
@@ -230,7 +230,7 @@
    ],
    "triangles": 24480,
    "bytes": 929716,
-   "sha256": "81f963cb878d91277a6a3d2c5acee61998cda5aa89024bebb2422aaa82bde53a"
+   "sha256": "54f97b6d64a6f7b92fb3e67287b8b3f8e5fcca5a1b4849ad715841f109544b91"
   },
   {
    "part": "sideroom.side-passage-wall-north",
@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 65418,
-   "bytes": 4326044,
-   "sha256": "523969a7868a4e6b631184bacc36a0ef5845458e27d70cc51ddd17e4cce0a1bf"
+   "triangles": 65274,
+   "bytes": 4323088,
+   "sha256": "4e1abf8f97eb46c517c406d67d6da43d3cba0bae9eecb8716f52dccf98392f3a"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 447372,
+ "triangles": 448620,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -287,6 +287,10 @@
     "mug": 1,
     "candle": 1,
     "sides": 16
+   },
+   "journalEdges": {
+    "lines": 48,
+    "leanM": 0.016
    },
    "journalLeaves": {
     "leaves": 8,
@@ -313,7 +317,7 @@
     "drape": {
      "points": 1968,
      "held": 848,
-     "farthestM": 0.0799
+     "farthestM": 0.0972
     }
    },
    "cage": {
@@ -339,21 +343,21 @@
     "ribs": 8
    },
    "folds": {
-    "sleeveL": 55,
+    "sleeveL": 53,
     "trouserL": 67,
     "sleeveR": 63,
     "trouserR": 64
    },
    "drape": {
     "sleeveL": {
-     "points": 1925,
+     "points": 1853,
      "held": 576,
-     "farthestM": 0.067
+     "farthestM": 0.0866
     },
     "trouserL": {
      "points": 2356,
      "held": 396,
-     "farthestM": 0.0801
+     "farthestM": 0.1377
     },
     "sleeveR": {
      "points": 2213,
