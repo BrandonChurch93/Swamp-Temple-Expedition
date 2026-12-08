@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:49 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:53 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:53 AM MT, Dec 8: slip 304 (entry 435 was written and pushed after a cut of my memory, before the reread); the lay's seven files by name
+
+- Slip 304 (mine; about 11:49 to 11:52 AM MT, Dec 8, the four running alone on `6e09575f`): after a cut of my memory I went on before the reread of my saved brief: I wrote entry 435 and its message, read the first line of the four's status, committed and pushed entry 435 (report text alone, 11:49:39 AM MT), wrote one line of my state file, read the sections of my last report's text, opened the four's wait, and read lines of my state file, of the lay check's log and of the last report's texts. No picture, no mail, no read of code, my working tree untouched, nothing that moves the take. The reread was then done whole, beside the running four, as reads of text alone: my saved brief (its sum as the lead's n2170 names it), every note of the lead from n2170 on, the peers' lines, every line of the deputy up to 11:15 AM MT, Dec 8 (no later one), and my state's newest lines. It is the seventh since my last report.
+- Entry 435 read again after the reread, against git and the check's log: it stands. Made exact here: the lay `344d7a01` holds these seven files (MEASURED by git): `public/models/spider/spider.glb` (9,541,352 to 9,634,956 bytes), `public/models/spider/spider.rough.glb` (3,943,572 to 3,970,192 bytes), `src/creatures/spider/body.json`, `src/creatures/spider/model.json`, `src/creatures/spider/parts.json`, `pipeline/blender/spider/RECIPE.md` and one row of `ASSETS.md`. The lay check's printed ends (MEASURED, its log): near 6 files, 54 passed; my whole-take test 23 passed; the performer's test 122 passed.
+- The four run alone on `6e09575f` since 11:48:56 AM MT; nothing beside them but waiting, text and pushes. Until they end green the head I offer stays `cdbe2d72`.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 11:49 AM MT, Dec 8: the thirty-sixth take of the spider's built body laid (the head as two dark lobes, smaller dark eyes, the thighs as pelt); the four run on it
 
 - Laid at 11:48 AM MT, Dec 8, commit `344d7a017cba755823c328a500707442b84ec5b9`, pushed 11:48:39 AM MT in the tip `6e09575fa17bf913a6a030ad74942146e52849ea` (with it two merges: the pushed tip that held entry 434, and main `ffb80f04`, which brought `kit/CLOCK.json` alone). Seven files: the two files of the body from the bake branch at `6da60a0c`, their record, the recipe, the two data files that name the take, and the row of `ASSETS.md`. `spider.glb` 9,634,956 bytes, the thinner file 3,970,192 bytes: under 10,000,000.
