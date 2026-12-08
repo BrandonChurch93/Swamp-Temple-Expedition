@@ -86,7 +86,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/landing-bed-under-the-landing.glb",
-              "sha256": "6c9c3f5bd00dc7c2618d47c17bccf3ba24a64dedd19163e61416d566bd3a07c9"
+              "sha256": "c7ff3ecd967547d6189bae6b999b6ab3728b8cfc94071423eb4f1e4e53fc0c2d"
             },
             {
               "path": "public/models/boardwalk/landing.models.json",
