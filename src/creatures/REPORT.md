@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:02 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:04 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:04 PM MT, Dec 8: the four run again alone since 12:03:00 PM MT, on `93a57149`
+
+- MEASURED: the four were started again, alone, at 12:03:00 PM MT, Dec 8, on `93a57149404ad692fdfa5eb0325d4957ccdf5e95` (the thirty-sixth take of the spider's body with entries 435 to 438 of this report and main `843e2660` merged, which holds batch 99). Free on the work disk before them: 2,000 MB; memory free: 7,088 MB. At 12:04:12 PM MT `npx tsc --noEmit -p .` and `npm run build` had ended with exit 0 and 1,656 MB were free. They take about 65 minutes.
+- Beside them I write my report for the limit of 12:55 PM MT. It goes out with the four still running and with the head I offered before (`cdbe2d72`); a second sending follows when they end.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 12:02 PM MT, Dec 8: slip 305 (the reread came after the room was made and entry 437 was pushed); three lines of entry 437 set right; main `843e2660` merged
 
 - SLIP 305 (mine): after my memory was cut at about 11:57 AM MT, Dec 8, with the disk full, I went on before the reread, though my own first line said the reread comes first, before even a look at the free space. Before it I read the free space, the clock and the four's status; removed the site's build folder; wrote two lines of my state; copied the four's logs aside; deleted 753 files of the build's cache of packed models; removed the tests' builds under `out/work/test-site`; removed old trial bakes on the bake's tree and old scratch stills of the knee; read the ends of two logs; and wrote and pushed entry 437 (12:00:21 PM MT, report text alone). No picture was opened, no mail sent, no code changed, nothing that moves the take. The reread was then done whole, with nothing running. Logged in my state.
