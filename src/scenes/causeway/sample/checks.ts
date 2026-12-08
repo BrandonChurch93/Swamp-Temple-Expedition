@@ -571,6 +571,60 @@ export function toneUnevenFaults(bytes: Uint8Array, material: string, row: strin
   return faults;
 }
 
+/** What a record says of the flakes of pale lichen its bake laid (take 45; the data's `lichenFlakes`). */
+export type FlakesSaid = { found?: number[]; laid?: number[]; triangles?: number };
+
+/**
+ * The pale spots of a head as flakes (take 45): thin crusts of the stone's own mesh on the kept skin, each a fan of
+ * triangles round a middle that bears the flake's whole tone and no moss and no wet. `S04`'s heads bear white lichen
+ * in crisp flakes; a paler tone at the skin's own points drew angular shards on a coarse tier. What is wrong with
+ * them in one file, beside what its record says: the record names how many the fine mesh bears (`found`: the large
+ * ones, the small ones about them) and how many of each this tier laid (`laid`), none more than found and a large
+ * one at least; and the mesh of `material` holds a point for the middle of each laid flake: one whose tone under
+ * the name `row` is at least `least` (the tone of the darkest flake by the data) within `tolerance`, bare of moss
+ * and dry. With `sliver`: none of the flakes' triangles, which the bake lays last on the mesh and the record
+ * counts, is a sliver, three points nearly in one line: its least height (twice its area over its longest edge) is
+ * `leastM` (the data's `lichenFlakeSliverM`) less `slackM` (what the file's shorter numbers may take) at least. The
+ * first bake of take 45 left ten such in one file, one of them without area.
+ */
+export function flakeFaults(bytes: Uint8Array, material: string, row: string, said: FlakesSaid | undefined, least: number, tolerance: number, sliver?: { leastM: number; slackM: number }): string[] {
+  const whole = (v: unknown): v is number[] => Array.isArray(v) && v.length === 2 && v.every((n) => Number.isInteger(n) && n >= 0);
+  if (!said || !whole(said.found) || !whole(said.laid)) return ['the record names no flakes found and laid, the large ones and the small ones.'];
+  const faults: string[] = [];
+  if (said.laid.some((n, k) => n > said.found![k])) faults.push(`the record names ${JSON.stringify(said.laid)} flakes laid of ${JSON.stringify(said.found)} found.`);
+  if (!(said.laid[0] > 0)) faults.push('the record names no large flake laid.');
+  if (!(Number.isInteger(said.triangles) && (said.triangles as number) >= said.laid[0] + said.laid[1])) faults.push(`the record names ${said.triangles} triangles for its flakes: under one a flake.`);
+  const glb = readGlb(bytes);
+  let [middles, found] = [0, false];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      found = true;
+      if (prim.attributes[row] === undefined || prim.attributes.COLOR_0 === undefined) { faults.push(`the mesh of "${material}" has no ${row} or no COLOR_0: no flake can be told on it.`); continue; }
+      const tones = rowsOf(glb, prim.attributes[row]);
+      const colours = rowsOf(glb, prim.attributes.COLOR_0);
+      for (let k = 0; k < tones.length; k += 1) if (tones[k][0] >= least - tolerance && colours[k][0] <= tolerance && colours[k][1] <= tolerance) middles += 1;
+      if (sliver && Number.isInteger(said.triangles)) {
+        const pos = rowsOf(glb, prim.attributes.POSITION);
+        const corners = cornersOf(glb, prim.indices ?? -1);
+        let thin = 0;
+        for (let i = Math.max(corners.length - 3 * (said.triangles as number), 0); i + 2 < corners.length; i += 3) {
+          const [p, q, r] = [pos[corners[i]], pos[corners[i + 1]], pos[corners[i + 2]]];
+          const u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]];
+          const v = [r[0] - p[0], r[1] - p[1], r[2] - p[2]];
+          const twice = Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]);
+          const longest = Math.max(Math.hypot(u[0], u[1], u[2]), Math.hypot(v[0], v[1], v[2]), Math.hypot(v[0] - u[0], v[1] - u[1], v[2] - u[2]));
+          if (!(twice >= (sliver.leastM - sliver.slackM) * longest)) thin += 1;
+        }
+        if (thin > 0) faults.push(`${thin} of the flakes' triangles on the mesh of "${material}" are slivers: under ${sliver.leastM} m high.`);
+      }
+    }
+  }
+  if (!found) faults.push(`the file has no mesh of the material "${material}".`);
+  else if (middles < said.laid[0] + said.laid[1]) faults.push(`the mesh of "${material}" has ${middles} points of a flake's whole tone, bare of moss and dry: its record names ${said.laid[0] + said.laid[1]} flakes laid.`);
+  return faults;
+}
+
 /**
  * The count of points a model file holds for the mesh of `material`, held under `under`: with fewer a triangle names its three points in two
  * bytes each, and the file says so (the data file's `stonePointsUnder`; the bake stops at that count).
@@ -657,10 +711,12 @@ export function groundText(
  * heaviest tier alone was thinned so; the bake read the table of the walk's ground that lies beside the data
  * file (`committed`, with its sha256 `committedSha256`), and that table is what the walk makes of the layout
  * today (`today`); no triangle in sight moved, none of the ring round them moved and none came into sight;
- * what went lay inside the ring; and the stone of the file has the triangles that were left.
+ * what went lay inside the ring; and the stone of the file has the triangles that were left, with those of the
+ * flakes of lichen where the record names any (take 45: the bake lays them on the kept skin after the thinning,
+ * so that no flake is thinned away or cut by it).
  */
 export function unseenFaults(
-  table: { tiers: Record<string, (TierRecord & { unseen?: UnseenRecord }) | undefined> },
+  table: { tiers: Record<string, (TierRecord & { unseen?: UnseenRecord; flakes?: FlakesSaid }) | undefined> },
   full: string, stone: string, committed: string, committedSha256: string, today: string,
 ): string[] {
   const faults: string[] = [];
@@ -678,7 +734,10 @@ export function unseenFaults(
   if (!(u.gone > 0 && u.gone <= u.thinnedFrom && u.ringKept > 0 && u.thinnedFrom + u.ringKept <= u.unseen && u.unseen < u.trianglesBefore)) faults.push(`the counts do not hold: ${u.gone} went of ${u.thinnedFrom} thinned inside a ring of ${u.ringKept}, ${u.unseen} unseen of ${u.trianglesBefore}.`);
   if (!(u.nearestEyePlaceM > 0)) faults.push('the nearest eye place to a thinned triangle is not said.');
   const left = table.tiers[full]?.meshes.find((m) => m.material === stone)?.triangles;
-  if (left !== u.trianglesBefore - u.gone) faults.push(`the stone has ${left} triangles, the thinning left ${u.trianglesBefore - u.gone}.`);
+  const flakes = table.tiers[full]?.flakes?.triangles;
+  if (flakes !== undefined && !(Number.isInteger(flakes) && flakes >= 0)) faults.push(`the record names ${flakes} triangles for its flakes: no whole count.`);
+  const laid = Number.isInteger(flakes) ? (flakes as number) : 0;
+  if (left !== u.trianglesBefore - u.gone + laid) faults.push(`the stone has ${left} triangles, the thinning left ${u.trianglesBefore - u.gone}${laid > 0 ? ` and the flakes laid after it are ${laid}` : ''}.`);
   return faults;
 }
 
