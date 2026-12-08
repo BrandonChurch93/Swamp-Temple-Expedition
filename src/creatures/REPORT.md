@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:29 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:40 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:40 PM MT, Dec 7: the four on `2e5707ea` ended: three lines green, `npm test` red by two page tests; each runs alone now (the four have not run on this commit)
+
+- MEASURED, the four alone on `2e5707eacf4d9405c7a7a802230927571167eb4b` (the fish's commit `c7b96773` with main's batch 90 in), 4:49:46 to 5:39:33 PM MT: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81"; `npm test` exit 1: "Test Files  2 failed | 248 passed (250)", "Tests  3 failed | 2688 passed | 1 expected fail | 2 skipped (2694)", "Duration  2921.99s". Every file of my folders is among the 248 that passed, the fish's test among them.
+- The two red files, each a page drawn in a browser, neither in my folders:
+  - `tests/tools/determinism.test.mjs`, 2 tests of 3, the world's draw: "determinism: page.evaluate: Target crashed", the browser ended (the file 1,183 s).
+  - `tests/core/page.test.mjs`, 1 test of 79, the autopilot that plays a take handed in as a file: "the page said what was waited for within the 1 frames handed to it", a limit of time (the file 2,352 s).
+- By n2780 a red by an ended browser is no red and no green, and by n3030, point C, a red by a limit of time alone that is green alone counts as green with both times given. Both files run alone on the same head since 5:40 PM MT, one after the other, nothing beside them but text and a push. Their ends come in the next entry; until then the head is not offered.
+- The machine inside this four: silent from shortly after 4:57 PM MT to about 5:11 PM MT; the kernel's log names browser processes ended for want of memory. Free on the work disk after the four: 1,483 MB, under 2 GB (MEASURED 5:40 PM MT); of what a command makes again the largest is the tests' own two builds of the page (654 MB), which the files that run alone now read; I clear it after them if the disk still stands under 2 GB, and say so.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 5:29 PM MT, Dec 7: the four still run on `2e5707ea` (the four have not run on this commit)
 
 - The four run alone on `2e5707eacf4d9405c7a7a802230927571167eb4b` since 4:49 PM MT: tsc and build ended clean; `npm test` runs, its page tests now. The machine has answered every command since 5:11 PM MT.
