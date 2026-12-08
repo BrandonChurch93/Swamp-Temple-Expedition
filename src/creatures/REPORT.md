@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:54 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:11 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:11 AM MT, Dec 8: the four still run on the thirty-first take's head
+
+- The four run alone on `5e57d67b03dceb64eef27c48de5202502d38e2fe` since 12:17:38 AM MT (the type check and the build exit 0; the tests under way at this writing). Beside them: waiting and text alone.
+- A line of the deputy reached me (its stamp 12:57 AM MT; saved word for word in my notes), no new task: batch 93 is on main with my `13f90d5b`; main is merged before my next four; batch 94 is laid from the lines that begin FOR THE BATCH; the look's builder is stopped and gets no line from me.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 12:54 AM MT, Dec 8: the four still run on the thirty-first take's head
 
 - The four run alone on `5e57d67b03dceb64eef27c48de5202502d38e2fe` since 12:17:38 AM MT (the type check and the build exit 0; the tests under way at this writing). Beside them: waiting and text alone.
