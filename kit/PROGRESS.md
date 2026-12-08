@@ -287,12 +287,13 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 3:26 AM MT, for the status the lead delivers next (files in `out/work/share/s0921/`): `flooded.test` and `spider.test` drawn on `main` `fd2f8c4d` (batch 94) by the deputy, preview tier, 1280x720 (sha256 `be503c22a4dd8ed6cb2163219135a8e330adab7e9cb98f8c59282f2031ea0f09` and `f98349b17a88b4ead2b7bf57e9eeb5ce978eea7d91de38ae032e6138770e15e4`), each beside its picture (09, 08) as a plain pair, 1874x525, unmarked. Stand-ins in part. The flooded room: the water is a closed brown sheet now, the bed's tiles no longer show through; five heads; the roof still carries too bright a net of light; walls dry checkered blocks. The spider: the whole animal stands in the frame, forelegs raised, hair along every leg; body and head one dark mass, no eyes, no lit edge; no webs.
 - Dec 8, 2026, 4:19 AM MT, for the status the lead delivers next (files in `out/work/share/s1021/`): `landing.test` and `gate.test` drawn on `main` (batch 94; `fd2f8c4d`, `fe5a017b`) by the deputy, preview tier, 1280x720 (sha256 `0710e8a18209f6815d88f64dcf4bd1bc3cfee7e88b9f04344be0b472cde78550` and `8c4ddc2231dfa0274b03f9a7984cf1583668ff1dc3a17a9df50b312ea785e89f`), each beside its picture (01, 05) as a plain pair, 1874x525, unmarked. Stand-ins in part. The landing: hanks of moss hang lower along the top; bark, boards, posts, lantern and blade as before; black mirror water; no boat's bow or rope, no gold sun. The gate: the tree's roots wrap it as wood, vines hang with leaves, the ring door reads carved; the sky is a white wall, the door a flat tan with no moss or weathering, the courses read as stacked bricks, no wet floor.
 - Dec 8, 2026, 5:09 AM MT, for the status the lead delivers next (files in `out/work/share/s1121/`): `escape.test` and `sideroom.test` drawn on `main` `b27216ca` (batch 95) by the deputy, preview tier, 1280x720 (sha256 `3ace6684c12c31241a2a6f56e388355e984fc6b4e7436cd6da3589172e6baa07` and `5bd5e9021166040fa9e9053b723bae66f556068942d52bc3eab183c7244216c6`), each beside its picture (13, 11) as a plain pair, 1874x525, unmarked. Stand-ins in part. The escape: the falls are broken into big faceted folds, cream, and read as crumpled paper; no torn spray; a dark lobed mass at the left; no stone, no falling blocks, no shafts. The side room: the skeleton in khaki with hat, lamp, journal, cup, candle and shelf fungi; the near wall's stones are smooth swollen blocks with dark drawn outlines, the right jamb a black mass; no moss, a pale glow in place of a shaft.
+- Dec 8, 2026, 6:15 AM MT, for the status the lead delivers next (files in `out/work/share/s1221/`): `escape.test`, `gate.test`, `roots.murals` and `spider.test` drawn on `main` `4a71b6ba` (batch 96) by the deputy, preview tier, 1280x720 (sha256 `4ba0328c771cb6a30df17ddcb9919c72ed4c24ce4a04cba8b315203757c1040f`, `e9002f4adf95bc1a0def9e4647681ec661de46e0ce435aeb5edcb9bf925ce03b`, `80e8ce124221e2c5b2fa15a97fe59ab6be3523b488145e91460be1143b1f76c8`, `41a8686c9de75094b3e8e47db34bd3a9078498ad86178675794918dd5b1e9e6e`), each beside its picture (13, 05, 07, 08) as a plain pair, 1874x525, unmarked. Stand-ins in part. The escape: the falls a shade more tan, still smooth folded sheets like crumpled paper; a black hairy mass at the left; no rolling stone, no falling blocks. The gate: the new door a clean tan ringed disc, unpitted; the tiers small bricks; the sky a white wall. The murals: a close view of the right wall, ringed carvings with orange paint, toy-like discs. The spider: fills the frame, its forelegs cut at the top, the face a dark mass.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 5:09 AM MT. 12 minutes added to the build time of Phase 2, and to the quality clock.
+- Clock tick, Dec 8, 2026, 6:15 AM MT. No time added: a gap of 66 minutes, longer than a working task leaves (60 minutes).
 - Quality clock: 55.2 of 72.0 hours used, 16.8 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
@@ -990,7 +991,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1497 MB free (MEASURED Dec 8, 5:09 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1450 MB free (MEASURED Dec 8, 6:15 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2750,6 +2751,8 @@ none
 - Dec 8, 2026, 4:58 AM MT: compaction, the four-hundred-and-sixty-first; picture check pass, 26 of 26 (4:58 AM). late, the fourteenth: one poll of the running wait went first; nothing was written or sent.
 - Dec 8, 2026, 5:09 AM MT: the deputy drew six views on batch 95, each opened unmarked: the escape's falls read as crumpled paper. Batch 96 in its lines. Clock ticked 5:09 AM. Package: `out/work/share/s1121/`.
 - Dec 8, 2026, 5:58 AM MT: batch 96 `97f84646` merged: tsc 0, build 0; five lines green (STATED by tools); the torrents' water colour (`torrent-water.colour` in the look's file), the gate's moss and door, the spider, engine, hands, perform.
+- Dec 8, 2026, 6:15 AM MT: the deputy drew `escape.test`, `gate.test`, `roots.murals`, `spider.test` on batch 96, each opened unmarked: the gate's new door reads clean and unpitted. Batch 97 is laid. Clock ticked 6:15 AM. Package: `out/work/share/s1221/`.
+- Dec 8, 2026, 6:16 AM MT: fault of the deputy's: the 6:15 AM tick came 66 minutes after the last and added no time; the quality clock under-reads by 1.1 hours; told to the lead, nothing changed by hand.
 
 ## From planning (Dec 1, 2026)
 
