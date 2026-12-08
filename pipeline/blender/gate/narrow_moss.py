@@ -49,14 +49,15 @@ by draws from `wet` and `open`. Its draws come from a generator of their own, af
 and twins stay where they hang; a crown card ends higher than its tress, so none hangs lower than the bake let a tress
 hang. Without the key the step writes what it wrote before, byte for byte (MEASURED before the key was written).
 
-Take 149 (Dec 8, 2026; WRITTEN 1:13 AM MT beside a four, NOT RUN when this line is written; its python was never
-run: a first error may come). Why: with take 148 each hank has a dark clump at its top, but under it the hank still
+Take 149 (Dec 8, 2026; written 1:13 AM MT beside a four; run 2:25 AM MT after it, without an error; KEPT).
+Why: with take 148 each hank has a dark clump at its top, but under it the hank still
 ends in a long fan of thin pale threads, where S05's moss is short, dark and ragged all the way down. `tail`, if the
 step holds it: every tress of the bake and its twins come up toward the tress's top by one share drawn from
 `longShare` (no top moves, every row stays where it is across, so none hangs lower than before), and every such card
 gets one draw from `open` for the blue of its vertex colour (less open draws darker; wet stays as baked, dry, so
 nothing shines). Its draws come from a generator of their own, after every other draw; the crown's cards are not
-touched (their length is a share of the tress as baked). Without the key the step writes what it wrote before.
+touched (their length is a share of the tress as baked). Without the key the step writes what it wrote before,
+byte for byte (MEASURED 2:24 AM MT, before the key stood in the table).
 
   python3 pipeline/blender/gate/narrow_moss.py <hanging-moss.glb in> <hanging-moss.glb out> [<tree whose config is read>]
 """
