@@ -1,9 +1,13 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:06 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:23 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:23 AM MT, Dec 8: the four run on the thirty-fifth take's head
+
+- The four run alone on `cdbe2d72b59a511eae606fa90997b5e4f7aa2cbe` since 8:26:14 AM MT: tsc 0 and the build 0 so far, `npm test` running. Nothing runs beside them but waiting, text and pushes. The deputy's question on `escape.test` (entry 417) is measured when they have ended.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 9:06 AM MT, Dec 8: a question of the deputy on `escape.test` received; the four run on the thirty-fifth take's head
 
 - A line of the deputy reached me at 9:03 AM MT (a question, no new task, no limit; the answer is owed in my next report): in `escape.test` on main with batch 97 (the preset of the escape, tick 900, the camera of picture 13) a black bristly mass with legs stands at the left of the frame on the left torrent, where picture 13 has nothing; I am to say by code whether it is the spider, where that preset puts it and in what state, and whose rule puts it there, and to build nothing for it. Saved word for word outside the repo. Not measured yet: nothing is run beside the four. It is measured by a probe when they have ended, and the answer goes into my report.
