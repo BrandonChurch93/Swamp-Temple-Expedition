@@ -4,6 +4,11 @@ Written Dec 7, 2026, 6:32 PM MT (clock read 18:32:03), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 6:27 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Five low notes of the deputy (2:24, 3:12, 3:18, 3:45 and 5:11 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 6:48 PM MT, Dec 7 (clock read 18:48:13)
+
+- The four of `0c66de3f` still runs, alone (`build 0`; the tests under way since 6:31 PM MT). Beside it since the whole report: the wait, reading, and the edit and write tools outside the tree under test. `FOR THE BATCH` is unchanged (`15cc9bc2`).
+- Prepared beside it for Next 2 (moss in the landing's trees), WRITTEN, NOT RUN, not committed: in the bake's worktree the step of takes 141 and 143 lets a view's row name its files, and a row for `landing.test` names the landing's seven trunk files, so that the crossing's four files come out as take 143 wrote them (to be MEASURED before anything is laid). MEASURED by reading the files' own lists of names: each of the seven has bark and hanging moss of its own, which is what the step needs. SEEN again, unmarked, in my pair of this morning (`S01` beside `landing.test`): `S01` hangs pale grey moss from the limbs at its upper left and a little right of the middle; our frame has limbs across its top with next to nothing hanging from them.
+
 ## The blocked turn (n3071)
 
 - A turn of mine failed before 10:44 AM MT with the notice "Response blocked by safety filter". The step under way was the log run's stone, take 20.
