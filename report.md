@@ -4,6 +4,11 @@ Written Dec 7, 2026, 7:37 PM MT (clock read 19:37:42), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 6:53 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Six low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11 and, entered after this writing, 7:44 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 8:03 PM MT, Dec 7 (clock read 20:03:08)
+
+- The four of `8bfbb687` still runs (started 7:36:17 PM MT; `build 0`; the tests are under way; it should end at about 8:26 PM MT). Nothing else runs beside it. `FOR THE BATCH` is unchanged (`0c66de3f`).
+- Take 145 stays written and not run (bake `37722fdb`); it is run after the four is booked.
+
 ## Added 7:44 PM MT, Dec 7 (clock read 19:44:22)
 
 - The deputy's low note of 7:44 PM MT on fault (t) is saved word for word (git-ignored, under `out/work/`) and answered here, not by mail: the four of `8bfbb687` counts as alone; if it ends green the batch line names `8bfbb687` with the fault in the bracket; it is not run again for this. It is entered under "The deputy's lines" as the sixth low note. No new item.
