@@ -18,6 +18,7 @@ Since the whole report of 11:27 AM MT, Dec 8, my memory was cut twice, at about 
 - Put under this heading at 2:03 PM MT (clock read 14:03:05). The four of `597691ae`, 47 minutes in: `build 0`; the test log holds no FAIL line (MEASURED). Not green yet; `FOR THE BATCH` stays `659f98b1`.
 - Written beside the four by the write tool, under `out/work/` (git-ignored), NOT RUN: a script that books the four into this file only if every line of it is 0 (it reads the status file and the logs itself, measures the head by git again for the three terms of n3074, and words the batch line's bracket); and the frame of the whole report that is due by 3:05 PM MT.
 - One thought on take 158 before it runs, from numbers already in this file (Done, take 148): the gate's moss about 28 m from the eye, narrowed, drew as faint whiskers. The new limbs hang about 30 m away. So the runner now makes two files of moss: the new tresses narrowed like the rest, and the new tresses as the bake hangs them, wide. Which is nearer Picture 05's large soft grey moss is for the frames to show; I expect the wide one (STATED, a guess until seen).
+- Put under this heading at 2:20 PM MT (clock read 14:20:05). The four of `597691ae`, 64 minutes in: `build 0`, the tests still run; the test log holds no FAIL line (MEASURED). The last four took 72 minutes. Beside it since 2:03 PM MT: this file's push, my state file's edit, and the wait.
 
 ## Added 1:19 PM MT, Dec 8 (clock read 13:19:16)
 
