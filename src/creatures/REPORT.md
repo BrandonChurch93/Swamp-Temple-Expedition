@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:40 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:43 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:43 PM MT, Dec 7: slip 248 said; the two page tests still run alone on `2e5707ea` (the four have not run on this commit)
+
+- SLIP 248, said here as my brief asks. My memory was cut about 5:40 PM MT, right after the four ended. Before the reread that my brief puts first I: listed and sized scratch folders; started the run of the two red files alone (5:40 PM MT); wrote three lines of my state; wrote and pushed entry 333 of this report; read one count from the four's log; started the wait on the run; wrote two parts of the next report's text; read the last report's asks. No picture opened, no mail, no code changed, nothing that moves the performer's whole take. The reread was then done whole, beside the run, as reads of text alone: my saved brief (its sum checked), every note of the lead from n2170 on, the peers' lines, the deputy's lines to 5:03 PM MT, my state's newest lines. I read entry 333 again after it: each line of it holds.
+- It is the ninth such slip today since 2:43 PM MT (240 to 248). The summary I carry over a cut opens with the reread as the step before any other; it has again not held, and I have no cure to offer that I have not already tried.
+- The run alone: `tests/tools/determinism.test.mjs` since 5:40 PM MT on `2e5707eacf4d9405c7a7a802230927571167eb4b`, then `tests/core/page.test.mjs`. Not ended. Free on the work disk: 1,483 MB (MEASURED 5:43 PM MT); nothing cleared yet, since the largest scratch a command makes again is read by this run.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 5:40 PM MT, Dec 7: the four on `2e5707ea` ended: three lines green, `npm test` red by two page tests; each runs alone now (the four have not run on this commit)
 
 - MEASURED, the four alone on `2e5707eacf4d9405c7a7a802230927571167eb4b` (the fish's commit `c7b96773` with main's batch 90 in), 4:49:46 to 5:39:33 PM MT: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81"; `npm test` exit 1: "Test Files  2 failed | 248 passed (250)", "Tests  3 failed | 2688 passed | 1 expected fail | 2 skipped (2694)", "Duration  2921.99s". Every file of my folders is among the 248 that passed, the fish's test among them.
