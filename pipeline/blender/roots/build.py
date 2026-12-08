@@ -480,7 +480,7 @@ def knot_for(rng):
     K = SH['roots']['knots']
     return {'cords': rng.choice(K['cords']), 'cord01': rng.uniform(*K['cord01']), 'turnsPerM': rng.uniform(*K['turnsPerM']) * rng.choice((-1, 1)), 'phase': rng.uniform(0, 2 * math.pi), 'lump01': K['lump01'], 'lumpM': K['lumpM'], 'fromSides': K['fromSides'], 'least01': K['least01']}
 
-def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None, flat=None, bark=None, shade=None, rtone=False):
+def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None, flat=None, bark=None, shade=None, rtone=False, way=False):
     """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`).
     With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy.
     With `flat` the ring is pressed against what the root lies on: thinner the way `off` looks (off the stone), wider across, its underside where a round root's was.
@@ -494,8 +494,10 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
     out where a noise of the place passes bark.burlFrom. No number is drawn for it: a root's bark follows from where it starts. A smaller set lays longer steps and
     two points to a plate. A call without it is made as before.
     With `shade` (the hall's take 55) each corner's third mask (how open the skin lies) is what shade(p, out, bw, kc) gives for the ring's middle, the corner's way out of it,
-    its bark's share of the radius and its place between two cords (None where the root has no cords); the tip takes its last ring's mean. A call without it is made as before."""
-    V, F, UV, C, along = [], [], [], [], 0.0
+    its bark's share of the radius and its place between two cords (None where the root has no cords); the tip takes its last ring's mean. A call without it is made as before.
+    With `way` (the heart's take 53) every point of the root says which way the root runs there (the file's own attribute `_ALONG`, in the layout's frame): the look lays a
+    surface's grain along it. Without it the grain follows the tangents of the root's map, which run round the root (MEASURED from the built files). A call without it is made as before."""
+    V, F, UV, C, along = [], [], [], [], 0.0; AW = []
     T = SH['roots'].get('tone') if tone else None
     RT = (SH.get('wallGrowth') or {}).get('rootTone') if (not lies or rtone) else None   # (the heart's take 49: with `rtone` a root that passes `lies` carries it too: the tree's roots down its trunk)   # the gate, take 58: each root a tone of its own (the maker's tone, `_TONE`): a number for the whole root from the place it starts at, darker in the bed of a bark furrow and in places along its length. No seed draws for it. A unit without the key: as before
     TNs = []
@@ -540,6 +542,7 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
             if i and (pu - d * pu.dot(d)).length > 1e-6: u = (pu - d * pu.dot(d)).normalized(); v = d.cross(u)
             pu = u
         if i: along += (p - Vector(pts[i - 1])).length
+        if way: AW += [tuple(d)] * sides
         if not lies and not shade: C += [masks_at(p)] * sides
         if shade: mk = masks_at(p)
         for k in range(sides):
@@ -571,9 +574,13 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
             a, b = i * sides + k, i * sides + (k + 1) % sides; F.append([a, b, b + sides, a + sides])
     V.append(tuple(pts[-1])); UV.append((0.5, along / tile)); C.append(masks_at(Vector(pts[-1])) if not shade else (*masks_at(Vector(pts[-1]))[:2], sum(c[2] for c in C[-sides:]) / sides)); tip = len(V) - 1; last = (len(pts) - 1) * sides
     F += [[last + (k + 1) % sides, last + k, tip] for k in range(sides)]
+    if way: AW.append(AW[-1])
+    if way and both: AW.append(AW[0])
     if both: V.append(tuple(pts[0])); UV.append((0.5, 0.0)); C.append(masks_at(Vector(pts[0])) if not shade else (*masks_at(Vector(pts[0]))[:2], sum(c[2] for c in C[:sides]) / sides)); F += [[k, (k + 1) % sides, len(V) - 1] for k in range(sides)]
     if RT:   # take 58: the tone of each point of this root after those the shape held before it (a point that was no tube's: the plain tone)
         had = getattr(sh, 'tone', None) or []; sh.tone = had + [RT['plain']] * (len(sh.v) - len(had)) + TNs + [rt0] * (len(V) - len(TNs))
+    if way: assert len(AW) == len(V), (len(AW), len(V))
+    if way or sh.along: sh.along = sh.along + [(0.0, -1.0, 0.0)] * (len(sh.v) - len(sh.along)) + (AW if way else [(0.0, -1.0, 0.0)] * len(V))   # take 53: a point of the shape that says nothing: down
     sh.add(V, F, UV, C)
 
 def hung(s):
@@ -2431,7 +2438,7 @@ def build_cut_vines():
                         if L.get('clump') and (noise.noise(Vector((seedv + 17.3, pts[i][1] / L['clump']['scaleM'], 5.7))) + 1) / 2 >= lerp(L['clump']['top01'], L['clump']['foot01'], i / m): continue   # the gate's cut vines, take 4 (seen beside S05: every strand wore leaves evenly from top to foot, a curtain of beads; S05's vines bear their leaves in bunches, thickest under the lintel, with bare lengths between and below): a leaf is kept where a noise along the strand passes, more toward the top (clump.top01) than toward the foot (clump.foot01); every number is drawn as before, so that no strand, no cut and no other leaf moves; kinds without the key are made as before
                         leaves.append((i, V, [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]], [(0.5, 0.0), (0.0, L['widestAt01']), (0.5, 1.0), (1.0, L['widestAt01'])] * 2))
             # The whole strand.
-            tube(shape(whole, mat), pts, radii, kind['sides'], kind.get('tileM', K['tileM']), both=bool(kind.get('ways')), tone=False, lies=lies, bark=BKk)   # a root on a way of its own starts in the open: closed at its start too
+            tube(shape(whole, mat), pts, radii, kind['sides'], kind.get('tileM', K['tileM']), both=bool(kind.get('ways')), tone=False, lies=lies, bark=BKk, way=bool(kind.get('along')))   # a root on a way of its own starts in the open: closed at its start too
             for _i, V, Fc, UV in leaves: shape(whole, slug(L['material'])).add(V, Fc, UV)
             # The same strand in pieces: where the blade goes through it, and the lengths below.
             want = floor + rng.uniform(*K['cutOverFloorM']); ic = max(2, min(m - 2, next((i for i, q in enumerate(pts) if q[1] <= want), m - 2)))
@@ -2439,7 +2446,7 @@ def build_cut_vines():
             if wy and wy.get('cutAt01') is not None: ic = max(2, min(m - 2, round(m * wy['cutAt01']))); dc = (Vector(pts[ic + 1]) - Vector(pts[ic - 1])).normalized()   # take 48: a way may name where the blade goes through it (a share of its length; the draw before it is kept, so that every other root is made as before), and its bare wood lies across the way there
             name = f'hang-{k:02d}'; key = f'{cut}@{name}'; pv = Vector(pts[0]); a = rng.uniform(-S['axisTurnDeg'], S['axisTurnDeg']) * math.pi / 180
             NODES[key] = {'node': name, 'p': pv, 'q': Quaternion((1, 0, 0, 0)), 'pivot': pv, 'moves': {'kind': 'swing', 'startShare': round(rng.uniform(*S['startShare01']), 3), 'axis': [round(math.sin(a), 6), 0.0, round(math.cos(a), 6)], 'deg': round(rng.uniform(*S['deg']) * rng.choice((-1, 1)), 2), 'turns': round(rng.uniform(*S['turns']), 2)}}
-            tube(shape(key, mat), pts[:ic + 1], radii[:ic + 1], kind['sides'], kind.get('tileM', K['tileM']), both=bool(kind.get('ways')), tone=False, lies=lies, bark={**BKk, 'tipM': BKk['tornM'], 'tipLeast01': BKk['tornLeast01']} if BKk else None); disc(shape(key, slug(K['cutMaterial'])), pts[ic], radii[ic] * (BKk['tornLeast01'] ** BKk['tipPower'] if BKk else 1.0), kind['sides'], -1, dc)
+            tube(shape(key, mat), pts[:ic + 1], radii[:ic + 1], kind['sides'], kind.get('tileM', K['tileM']), both=bool(kind.get('ways')), tone=False, lies=lies, bark={**BKk, 'tipM': BKk['tornM'], 'tipLeast01': BKk['tornLeast01']} if BKk else None, way=bool(kind.get('along'))); disc(shape(key, slug(K['cutMaterial'])), pts[ic], radii[ic] * (BKk['tornLeast01'] ** BKk['tipPower'] if BKk else 1.0), kind['sides'], -1, dc)
             for i, V, Fc, UV in leaves:
                 if i < ic: shape(key, slug(L['material'])).add(V, Fc, UV)
             below = sum((Vector(pts[i + 1]) - Vector(pts[i])).length for i in range(ic, m)); count = max(1, math.ceil(below / F['lengthM'])); ends = [ic + round((m - ic) * j / count) for j in range(count + 1)]
@@ -2454,7 +2461,7 @@ def build_cut_vines():
                 lift = max(0.0, max((Vector(q) - ft).dot(d) for q in sub)) + max(rad) + (K['leafLiftM'] if L else 0.0); s45 = math.sqrt(0.5)
                 NODES[key] = {'node': name, 'p': Vector((rx, floor_at(rx, rz) + lift, rz)), 'q': Quaternion((s45, d.z * s45, 0, -d.x * s45)), 'pivot': ft,
                               'moves': {'kind': 'fall', 'startShare': round(rng.uniform(*F['startShare01']), 3), 'dropShare': round(rng.uniform(*F['dropShare01']), 3), 'from': [round(v, 4) for v in ft], 'drop': [round(ft.x, 4), round(floor + rad[-1], 4), round(ft.z, 4)]}}
-                tube(shape(key, mat), sub, rad, kind['sides'], kind.get('tileM', K['tileM']), both=True, tone=False, lies=lies, bark={**BKk, 'tipM': BKk['tipM'] if j == count - 1 else None} if BKk else None)
+                tube(shape(key, mat), sub, rad, kind['sides'], kind.get('tileM', K['tileM']), both=True, tone=False, lies=lies, bark={**BKk, 'tipM': BKk['tipM'] if j == count - 1 else None} if BKk else None, way=bool(kind.get('along')))
                 if j == 0: disc(shape(key, slug(K['cutMaterial'])), sub[0], rad[0], kind['sides'], 1, dc)
                 for i, V, Fc, UV in leaves:
                     if a0 <= i < a1 or (j == count - 1 and i == a1): shape(key, slug(L['material'])).add(V, Fc, UV)

@@ -1501,6 +1501,8 @@
   "kinds": [
    {
     "name": "gripping roots",
+    "along": true,
+    "take53Note": "Take 53 of the heart (written 8:15 AM MT, Dec 8, before its bake; the deputy's note n3087: the roots round the idol 'rough as sandpaper'). MEASURED by code from the built files (takes 46 to 52): the tangents of these roots run round the root (their share along the root's way 0.06 to 0.09 of 1), and the look lays a surface's grain along the tangents where a file names no way of its own (src/world/surfaces.ts, grainFrom, read alone): so the grain turned once round each thin root and stood as specks. One change: with `along` every point of these roots says which way the root runs (`_ALONG`), whole and cut alike. A kind without the key is made as before.",
     "take52Note": "Take 52 of the heart (written 7:59 AM MT, Dec 8, before its bake; the deputy's note n3087: the roots round the idol 'rough as sandpaper'; MEASURED by code from the built files of take 50: along the gripping roots the surface's map moves 4.07 lengths a metre, along the tree's roots down the trunk 1.23, along the thick root across the altar 1.66: the grain lies three times as close on the idol's roots, which the eye is nearest to). A trial, one change: the gripping roots have a map length of their own, tileM 0.8 m (the thing's 0.25 m before; the hair roots keep it), so that the grain is as wide on them as on the tree's roots.",
     "tileM": 0.8,
     "take51BackNote": "Take 51 is taken back (7:59 AM MT, Dec 8): seen beside picture 12b, unmarked, before and after the cut, the tree's bark on these roots was pale tan where the grey was, as speckled and flat: not plainly nearer. The name is the inventory's again.",
@@ -1563,6 +1565,7 @@
    },
    {
     "name": "hair roots",
+    "along": true,
     "count": 10,
     "leanM": [
      -0.14,
