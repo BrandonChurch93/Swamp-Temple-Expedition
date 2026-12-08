@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:20 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:22 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:22 PM MT, Dec 8: the four green on `22845f62`; the head called green to the deputy
+
+- MEASURED, the four alone on `22845f6271d461d49694abd94e6b55b45d1b1033` (the spider's thirty-seventh take `6a6f0da3`, the thirty-sixth under it, main `6243ce84` with batch 101), 3:09:51 PM to 4:20:29 PM MT, Dec 8: tsc exit 0; build exit 0; the tests exit 0 (`Test Files  253 passed (253)`; `Tests  2744 passed | 1 expected fail | 2 skipped (2747)`; `Duration  4168.56s`); determinism exit 0 (`determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order`; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`). The least free space I read while they ran: 613 MB.
+- At 4:21 PM MT I called that head green to the deputy by mail, for batch 102 (its line of 3:02 PM MT asks it before 4:30 PM MT). My report for 4:55 PM MT offers it in its FOR THE BATCH line.
+- Over that head this tip holds the long report's text and merges of main's record and clock alone; the four have not run on this tip. Neither take moves the performer's whole take (MEASURED at the lay, entry 458; in the four my folder's test of the whole take passed, 23 tests).
+- After the four, with nothing running: my working tree brought to the pushed tip; the build folder cleared (336 MB, a build makes it again); free now 1668 MB.
+- Next: the report for 4:55 PM MT; then the deputy's one scratch draw of the spider's hall (its notes n3168 and n3174), off every branch, nothing committed.
+- This entry's commit is report text alone. It does not move the performer's whole take.
+- Main moved once more before this push, to `f0da25b328aec2620491e62eb4e41ad4ebcbaace`: the kit's clock alone (one file, MEASURED by git, read before the merge). It is merged over this entry; the offered head `22845f62` does not hold it.
 ## 4:20 PM MT, Dec 8: the four run on; the deputy's note n3174 read
 
 - The four run alone since 3:09:51 PM MT on `22845f6271d461d49694abd94e6b55b45d1b1033`. MEASURED from their status at 4:20:14 PM MT: tsc exit 0, build exit 0, the tests exit 0 (ended 4:19:29 PM MT); the determinism line runs. I have not yet read the tests' printed end. Nothing runs beside them but waiting, text and pushes.
