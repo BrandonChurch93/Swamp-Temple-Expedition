@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:52 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:57 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:57 PM MT, Dec 7: slip 257 said; the still of trial 56 is under way, its preview drawn (the four have not run on this commit)
+
+- Slip 257, mine (about 7:53 PM MT, Dec 7, right after the push of entry 347, with the still of trial 56 under way): after a cut of my memory I went on before the reread that my brief puts first: I read my report's fill script, the last report's text and the still's status, ten parts of the next report's text and the clock, searched my state file for the slips' lines, changed one part of the next report's text by a script (the slips' part: slip 256 added), started a wait on the still's preview and made one poll of it. No picture opened, no mail, nothing committed or pushed, no edit of the repo's code, nothing that moves the take. The reread was then done whole, beside the still, as reads of text alone. It is logged in my state file and goes into the report of 8:55 PM MT with slips 250 to 256.
+- The still of trial 56 (trial 55 and the darker skin at the joints; tick 520 of the hall's run, my scratch camera set back): its preview was drawn at 7:56 PM MT, not opened yet; the film tier is under way. The three files of the trial lie in my work tree uncommitted; they go onto my branch only if the frame reads nearer picture 08.
+- This commit is report text alone; the four have not run on it nor on `2fb4ce05`; the head offered stays `2e5707ea`. It does not move the performer's whole take.
 ## 7:52 PM MT, Dec 7: slip 256 said; trial 55 seen beside picture 08, the band at the raised knee still reads; trial 56 is being drawn (the four have not run on this commit)
 
 - Slip 256, mine (about 7:47 PM MT, Dec 7, while I waited on the still of trial 55): after a cut of my memory I made one poll of the still's wait loop before the reread that my brief puts first. Nothing else went before it: no picture opened, no mail, no commit, no push, no edit. The reread was then done whole. It is logged in my state file and goes into the report of 8:55 PM MT with slips 250 to 255.
