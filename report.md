@@ -1,16 +1,16 @@
 # perform_builder: report
 
-Time: 2:15 AM MT, Dec 8, 2026 (from the clock). The report of the limit of 2:55 AM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067, its picture notes of 11:16 PM MT, Dec 7, and 12:36 AM MT, Dec 8, and its words of 12:58 AM MT). The next limit: 4:55 AM MT. MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
+Time: 3:28 AM MT, Dec 8, 2026 (from the clock). The report of the limit of 2:55 AM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067, its picture notes of 11:16 PM MT, Dec 7, and 12:36 AM MT, Dec 8, and its words of 12:58 AM MT). The next limit: 4:55 AM MT. MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
-- Branch `agent/perform`, head `0977bbfb`, pushed 2:09 AM MT, Dec 8. Since the last report (12:19 AM MT): **the whole four on `26910a11` ended GREEN at 1:31 AM MT and `5596227e` is offered (below, mailed to the deputy 1:32 AM MT)**; `main`'s batch 93 merged (`14d26a2a`, the deputy's words of 12:58 AM MT) and my folder's lines run on it; **the deputy's question on the alligator's turn answered with the frame it asked for (p1, p2); and one new mend, found in the frame I drew for that answer: his hand and the blade no longer stand across the alligator as he looks down at it from the boardwalk's end (`d0e6452e`, p3).** The head holds `main` at `d1a23246` (kit text over batch 93).
+- Branch `agent/perform`, head `3bad7ce8`, pushed 2:16 AM MT, Dec 8. Since the last report (12:19 AM MT): **the whole four on `0977bbfb` (batch 93 and the new mend) ended GREEN at 3:28 AM MT and `3bad7ce8` is offered (below, mailed to the deputy)**; before it, **the whole four on `26910a11` ended GREEN at 1:31 AM MT and `5596227e` is offered (below, mailed to the deputy 1:32 AM MT)**; `main`'s batch 93 merged (`14d26a2a`, the deputy's words of 12:58 AM MT) and my folder's lines run on it; **the deputy's question on the alligator's turn answered with the frame it asked for (p1, p2); and one new mend, found in the frame I drew for that answer: his hand and the blade no longer stand across the alligator as he looks down at it from the boardwalk's end (`d0e6452e`, p3).** The head holds `main` at `d1a23246` (kit text over batch 93).
 
 ## Green or red, and by which lines
 
-- **Neither green nor red on the head: the whole four runs on `0977bbfb` (batch 93 and the new mend) since 2:12 AM MT, alone, one worker; it has not ended** (about 73 minutes; log `gates/batchc-0977bbfb-one.log`). The head named above is that commit or text over it.
-- My folder's lines on the head's code, run alone, 2:00 to 2:07 AM MT (MEASURED, `gates/vt-shown2.log`): build 0, `tsc` clean, `npx vitest run src/perform` **143 of 143**; the take whole, 41,036 ticks, `a409ade4`.
-- The last whole four that ended: **GREEN on `26910a11`** (both mends at picture 04; `main` as of `9efea471`, kit text over batch 92), alone, one worker, 12:17 to 1:31 AM MT (MEASURED, `gates/four-26910a11-green-0131.log`): build 0; `npx vitest run` without `tests/hands/reading.test.mjs` (left out as ruled): 250 of 250 files, 2,719 passed, 1 expected fail, 2 skipped; determinism 0. **Batch 93 and the mend of this report have no whole four behind them yet.**
+- **GREEN on the head's code: the whole four on `0977bbfb`** (batch 93 with `main` as of `d1a23246`, and the new mend `d0e6452e`), alone, one worker, 2:12 to 3:28 AM MT (MEASURED, `gates/four-0977bbfb-green-0328.log`): build 0; `tsc` clean; `npx vitest run` without `tests/hands/reading.test.mjs` (left out as ruled): **251 of 251 files, 2,728 passed, 1 expected fail, 2 skipped**; determinism 0; the take whole, 41,036 ticks, `a409ade4`. The head named above is that commit with `src/perform/REPORT.md` text over it (`3bad7ce8`); no code since.
+- The new test's two printed lines, out of that log: "the whole take: he stands, a thing in the hand at his right, and looks down at an alligator that shows itself, its nose in the middle third of his view, at 393 ticks: 4670 to 4891, 4942 to 5112"; its broken copy: "the whole take, broken: at his look down at the alligator that shows itself, ticks 4670 to 4891 (`boardwalk.end`), the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height at 135 of the 156 ticks judged, first at tick 4757: it does not rest low".
+- **Not in that four: batch 94** (`main` `fd2f8c4d`, the deputy's words of 2:51 AM MT, which reached me at 3:25 AM). It is merged next, my folder's lines run on the merge, and the next four runs on it.
 - No red of mine known on the head. One red of my own stood for seven minutes on my machine only, unpushed, and is mended (above).
 
 ## The take (its count of ticks and the first tick that moves)
@@ -78,7 +78,7 @@ The ticks at which he holds each look are MEASURED (`gates/hold-2008.log`, `gate
 
 ## What comes next
 
-1. The four on `0977bbfb` (batch 93 and the new mend) ends at about 3:26 AM MT. Green: the `FOR THE BATCH` line names it, one short mail to the deputy, the broken copy's printed line copied out of its log. Red by my lines: mended first.
+1. Batch 94 (`main` `fd2f8c4d`) merged into my branch, my folder's lines run on the merge, pushed. Then one more frame of the crossing, 50 ticks before the one shown as p1, to see whether the dark lump of p2 moves with the animal.
 2. Then the next worst fault of my part beside its picture, first looked for at every other look down of his (the same fault may stand there: the crossing's foot, the disc in the shallows, the pool's kerb), by a measure of hand and blade in his frame over the whole take; then, by the table below: the pier's fifth at the near-side look along the murals; the lantern over the disc-and-crescent panel at the act (ask R).
 3. The table of every picture's look is to be drawn anew on batch 93 (the world's light has changed): one pair at a time between fours, the furthest from its picture first.
 4. Nothing changes at the fight (the deputy's words of 7:19 and 11:16 PM MT, Dec 7). Asks O, P, Q, R, T, U, V, W stand with my recommendations; I go by (a) in each until a word comes.
@@ -109,7 +109,7 @@ The ticks at which he holds each look are MEASURED (`gates/hold-2008.log`, `gate
 - V (I go by (a): nothing built). At the log run's sill (picture 06, taken 0.82 m over the floor, at the logs' height; his eyes stand 0.83 m over it and see the logs from above: MEASURED from the layout, `gates/logrun06-2257.log`): (a) he stays upright, as answered at the spider (ask L) and with ask N; (b) he lowers his head to the camera's height for one longest look along the picture's line and rises to pick his moment (as on the landing of the side room). I recommend (a) and go by it: both like asks were answered so. Say (b) and I build it.
 - W (new; I go by (a): nothing built). At his look down at the alligator from the boardwalk's end the lantern's cap and bail fill the lower left corner of his frame and the hand that holds it stands at the left edge (p3, right half): (a) it stays: the lantern's place is the lower left, not across what he looks at (n2500, point 1), and it is not across the animal; (b) the hand with the lantern goes down for that look as the hand at his right now does, and the corner is clear. I recommend (a) and go by it; say (b) and I build it.
 
-FOR THE BATCH: 5596227e (unchanged since 1:31 AM MT: its code is `26910a11`, whole four green on it; over it only `src/perform/REPORT.md` text and `main`'s kit text as of `9efea471`). Batch 93's merge and the mend of this report (`d0e6452e`, head `0977bbfb`) are NOT offered yet: their whole four runs since 2:12 AM MT.
+FOR THE BATCH: 3bad7ce8 (its code is `0977bbfb`: the whole four green on it, 2:12 to 3:28 AM MT, on batch 93; over it only `src/perform/REPORT.md` text). It holds both mends at picture 04 (`49b2009c`, `8da9b99f`; batch 94 took `8c2dd9c1`, which holds neither) and the hand low at his look down at the alligator (`d0e6452e`). Not yet merged with batch 94.
 
 ## Open points, carried
 
@@ -176,7 +176,8 @@ FOR THE BATCH: 5596227e (unchanged since 1:31 AM MT: its code is `26910a11`, who
 - Slip 17 (10:21 PM MT, Dec 7, from the clock): after my memory was cut at about 10:19 PM I read four of my own scratch files by script (the stills' records and the take's page; nothing run beside the four, nothing written, nothing pushed) before I read the saved notes again; read whole at 10:21 PM, four commands late. No note was missed.
 - Slip 18 (10:50 PM MT, Dec 7, from the clock): after my memory was cut at about 10:45 PM I pushed a text commit with `main`'s kit text (`f8ac8587`), pushed the report again and polled the four before I read the saved notes again; read whole at 10:50 PM, six commands late. No note was missed; nothing ran beside the four.
 - Slip 19 (12:42 AM MT, Dec 8, from the clock): after my memory was cut at about 12:38 AM I polled the running four once (a read of its state; nothing run beside it, nothing written, nothing pushed) before I read the saved notes again; read whole at 12:42 AM, one command late. No note was missed.
+- Slip 20 (2:18 AM MT, Dec 8, from the clock): after my memory was cut at about 2:15 AM I wrote the mend's lines into `src/perform/REPORT.md`, committed and pushed that text (`3bad7ce8`, by the gate) and polled the running four once before I read the saved notes again; read whole at 2:17 AM, four commands late. No note was missed; nothing ran beside the four but text and git.
 
 ## Disk
 
-- Free 4712 MB.
+- Free 4732 MB.
