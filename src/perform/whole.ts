@@ -3134,7 +3134,8 @@ function sunken(p: Performer): Vec3[] {
  * on a floor as deep as that point's: the place under that camera, what the picture looks at, and the point of
  * the way with its place in the way's list. Null else.
  */
-interface UnderView { place: Vec3; to: Vec3; kerb: Vec3; last: number }
+/** `down`: the tick at which his head set out down, once it has (`headAct`). */
+interface UnderView { place: Vec3; to: Vec3; kerb: Vec3; last: number; down?: number }
 
 /** The angle between the way his head looks and the way a point lies from his eyes, in degrees. */
 function offLookDeg(p: Performer, at: Vec3): number {
@@ -3233,20 +3234,38 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       // is the picture's own, at what it looks at, the shortest look; then he wades the step to the point at the
       // kerb, his eyes on the furthest sunken thing; and at the kerb the nearest ones, the ring last, as before.
       // The picture's look and the wade take the place of as many looks as they last, so that he is under no longer.
+      // The picture's look begins once his head rests (the deputy's note n3048 of Dec 7, 2026, point 2: "Take the
+      // worst fault you can see in your part beside its picture, mend it"): it began as the table had his head
+      // under, while the head still sank and his look still came round to the picture's line as his eyes went
+      // down, so that he looked as the picture looks for a third of a second of the look's 1.1 and was off to
+      // the kerb (MEASURED Dec 8, 2026, 9:19 AM MT: his eyes still and his look on the picture's line at 23 ticks,
+      // 25,099 to 25,121). He waits until the head has come down (the time a lowered head takes to rest, from
+      // the tick it set out) and his look rests on what the picture looks at, a shortest look at most; then the
+      // shortest look.
       p.gaze = view.to;
+      const began = p.state.tick;
+      const rests = (view.down ?? began) + Math.ceil((p.n.headSettleSeconds * DUCK_SETTLE_TIMES) / p.dt);
+      p.until(() => p.state.tick >= rests && offLookDeg(p, view.to) <= p.n.idleHeadDeg, least);
       p.wait(least);
       p.gaze = sunk[0] as Vec3;
-      const from = p.state.tick;
       c.r.goal = view.kerb;
       p.walk([view.kerb], { stop: true, look: false });
       c.r.next = Math.max(c.r.next, view.last + 1);
       p.arrive(p.n.comeSeconds);
       halt(p);
-      const waded = Math.max(1, Math.ceil(((p.state.tick - from) * p.dt) / least));
-      const stood = (from + Math.round((waded * least) / p.dt)) - p.state.tick;
-      if (stood > 0) p.wait(stood * p.dt);
+      // He is under no longer for it: the wait, the picture's look and the wade come out of the time of his
+      // looks (`count` shortest looks from the tick the first began). The whole looks that are left go to the
+      // nearest things at the kerb, the ring last, after what is left over of a look, his eyes still on the
+      // furthest thing; where no whole look is left, what is left over goes to the nearest of all, the ring,
+      // which the grip looks at next.
+      const each = Math.round(least / p.dt);
+      const left = count * each - (p.state.tick - began);
+      const whole = Math.max(0, Math.floor(left / each));
+      const over = Math.max(0, left - whole * each);
       const near = sunken(p);
-      for (const at of near.slice(near.length - Math.max(1, count - 1 - waded))) { p.gaze = at; p.wait(least); }
+      if (whole === 0 && near.length > 0) p.gaze = near[near.length - 1] as Vec3;
+      if (over > 0) p.wait(over * p.dt);
+      if (whole > 0) for (const at of near.slice(near.length - Math.min(whole, near.length))) { p.gaze = at; p.wait(least); }
       return;
     }
     const seen = count <= 1 ? sunk.slice(-1) : count >= sunk.length ? sunk : [sunk[0] as Vec3, ...sunk.slice(sunk.length - (count - 1))];
@@ -3487,7 +3506,7 @@ function headAct(c: Ctx, row: ActRow, done: () => boolean): void {
   halt(p);
   // He turns to the pool as the picture looks at it before his head goes down, so that his eyes go under looking so.
   const under = c.r.under ?? null;
-  if (under !== null) { p.gaze = under.to; p.until(() => left() || offLookDeg(p, under.to) <= p.n.idleHeadDeg, p.n.comeSeconds); }
+  if (under !== null) { p.gaze = under.to; p.until(() => left() || offLookDeg(p, under.to) <= p.n.idleHeadDeg, p.n.comeSeconds); under.down = p.state.tick; }
   p.duckM = cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM;
   if (!p.until(done, p.n.headActSeconds)) throw new Missed('he put his head under the water and the table does not have it');
 }
