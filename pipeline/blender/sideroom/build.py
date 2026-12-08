@@ -194,7 +194,9 @@ def things():
     A = K['acrossM'] / 2; S = K['tallM'] / 2; cov = K['coverM']; at = lambda a, y, z: (c[0] + ac[0] * a + sp[0] * z, lo[1] + y, c[2] + ac[2] * a + sp[2] * z)
     paper = shape(part(s), slug(K['paper'])); leather = shape(part(s), slug(K['cover'])); cuts = 2 if rough else K['cuts']
     Hp = K.get('thickM', H)   # `thickM` (take 48, S11; optional): how high the two blocks of pages stand over the slab at the most, in metres, in the place of the box's height: S11's journal is a thick book whose pages rise in two rounds, where a block as high as the layout's box (0.05 m) reads as a flat card from the judged eye; what stands over the box stays inside `units.sideroom.build.proudM`
-    profA = [(a * A, cov + (Hp - cov) * h) for a, h in K['pageProfile']]
+    ED = K.get('edges') if not rough else None   # `edges` (take 59, S11; optional; the deputy's picture note of 1:09 AM MT, Dec 8: `the book lies large, flat and new`, where S11's book shows its cut edges as a stack of single leaves): the fore edge of each block of pages leans, its top `leanM` nearer the gutter than its foot, which stays on the block's own outline, as the leaves of a book that lies open fan out; and on the three cut faces of each block lie `lines` thin dark lines (`strokeM` high, `liftM` proud of the face, `tone` of the face's own tone, under the look's hollow mask, each moved by up to `jitter01` of the step between two of them, drawn from the seed): on the head and the foot they follow the leaves' own curve, on the fore edge they run straight, waved by up to `waveM`. The lines stand `liftM` out of the faces and inside the cover's outline, so nothing of the book comes nearer the walker's way. Not in the smaller set. Taken back by removing the key.
+    At = A - (ED.get('leanM', 0.0) if ED else 0.0)   # half the width of the pages' top; A where nothing leans
+    profA = [(a * At, cov + (Hp - cov) * h) for a, h in K['pageProfile']]
     def high0(a, profA=profA):
         a = abs(a)
         for (a0, y0), (a1, y1) in zip(profA, profA[1:]):
@@ -211,14 +213,34 @@ def things():
             return AG['base'] * (1.0 - AG['gutter01'] * g_) * (1.0 - AG['edge01'] * e_ * e_) * (1.0 - AG['stain01'] * k_)
         paper.tone_at = page_tone
     for side in (-1, 1):
-        top = [(side * A * a, cov + (Hp - cov) * h) for a, h in K['pageProfile']]; inside = at(side * A * 0.5, cov + 0.004, 0.0)
+        top = [(side * At * a, cov + (Hp - cov) * h) for a, h in K['pageProfile']]; inside = at(side * A * 0.5, cov + 0.004, 0.0)
         if AG and not rough:   # the page's own points stand close enough to carry the tone: the profile's own bends and points between them every `cellM`, and as many rows along the spine
-            aa = sorted({a_ * A for a_, _ in K['pageProfile']} | {profA[0][0] + (A - profA[0][0]) * i_ / max(1, round((A - profA[0][0]) / AG['cellM'])) for i_ in range(max(1, round((A - profA[0][0]) / AG['cellM'])) + 1)})
+            aa = sorted({a_ * At for a_, _ in K['pageProfile']} | {profA[0][0] + (At - profA[0][0]) * i_ / max(1, round((At - profA[0][0]) / AG['cellM'])) for i_ in range(max(1, round((At - profA[0][0]) / AG['cellM'])) + 1)})
             top = [(side * a_, high0(a_)) for a_ in aa]; cuts = max(K['cuts'], round(2 * S / AG['cellM']))
         sheet(paper, [[at(a, y, -S + 2 * S * k / cuts) for a, y in top] for k in range(cuts + 1)])
         for z in (-S, S):   # the paper's edge at head and foot, in four-cornered pieces
             for (a0, y0), (a1, y1) in zip(top, top[1:]): flat(paper, [at(a0, y0, z), at(a1, y1, z), at(a1, cov, z), at(a0, cov, z)], inside)
-        flat(paper, [at(top[-1][0], top[-1][1], -S), at(top[-1][0], top[-1][1], S), at(top[-1][0], cov, S), at(top[-1][0], cov, -S)], inside)   # and its fore edge
+        fore = side * A if At < A else top[-1][0]   # the fore edge's foot: on the block's own outline
+        flat(paper, [at(top[-1][0], top[-1][1], -S), at(top[-1][0], top[-1][1], S), at(fore, cov, S), at(fore, cov, -S)], inside)   # and its fore edge
+        if ED:
+            if At < A:
+                for z in (-S, S): flat(paper, [at(top[-1][0], top[-1][1], z), at(fore, cov, z), at(top[-1][0], cov, z)], inside)   # the head's and the foot's corner under the leaning fore edge
+            erng = rng_for(s['name'] + ' edges ' + str(side)); n_l = ED['lines']; w_ = ED['strokeM'] / 2; lf = ED['liftM']; n_e = len(paper.v); yt = top[-1][1]; ln = A - At
+            for k_ in range(n_l):
+                sh_ = min(0.96, max(0.04, (k_ + 1 + erng.uniform(-1, 1) * ED['jitter01']) / (n_l + 1)))   # the line's share of the block's height over the cover
+                run = [(a_, cov + (y_ - cov) * sh_) for a_, y_ in top] + ([(side * (A - ln * sh_), cov + (yt - cov) * sh_)] if At < A else [])   # along the head and the foot: the leaf's own curve, out to the leaning fore edge
+                for z, out in ((-S, -1), (S, 1)):
+                    for (a0, y0), (a1, y1) in zip(run, run[1:]):
+                        if abs(a1 - a0) < 1e-6: continue
+                        flat(paper, [at(a0, max(cov + 0.0002, y0 - w_), z + out * lf), at(a1, max(cov + 0.0002, y1 - w_), z + out * lf), at(a1, max(cov + 0.0004, y1 + w_), z + out * lf), at(a0, max(cov + 0.0004, y0 + w_), z + out * lf)], inside, mask=HOLLOW)
+                la = math.hypot(ln, yt - cov); da, dy = -ln / la, (yt - cov) / la; na_, ny_ = (yt - cov) / la, ln / la   # along the fore edge's face, upward, and out of it
+                ca, cy = A - ln * sh_, cov + (yt - cov) * sh_; o_ = erng.uniform(0, 100); cut = max(1, round(2 * S / ED['waveScaleM']))
+                wave = lambda z_: ED['waveM'] * math.sin(o_ + z_ / ED['waveScaleM'] * 2.4) * math.sin(o_ * 1.7 + z_ / ED['waveScaleM'] * 1.1)
+                for i_ in range(cut):
+                    z0, z1 = -S + 2 * S * i_ / cut, -S + 2 * S * (i_ + 1) / cut
+                    flat(paper, [at(side * (ca + da * (wave(z_) + sg * w_) + na_ * lf), max(cov + 0.0002, cy + dy * (wave(z_) + sg * w_) + ny_ * lf), z_) for z_, sg in ((z0, -1), (z1, -1), (z1, 1), (z0, 1))], inside, mask=HOLLOW)
+            paper.tone += [None] * (n_e - len(paper.tone)) + [(AG['base'] * AG['face'] if AG else 1.0) * ED['tone']] * (len(paper.v) - n_e)   # the lines' own tone
+            facts.setdefault('journalEdges', {'lines': 0, 'leanM': round(A - At, 4)})['lines'] += 3 * n_l
     LV = K.get('leaves') if not rough else None; leaf_over = None   # `leaves` (take 58, S11; optional; the deputy's picture note of 1:09 AM MT, Dec 8: `the book lies large, flat and new`, where S11's pages are single leaves, cockled, curled at their corners and ragged at their edges): over each block of pages lie `count` loose leaves, each a sheet of its own on the one under it. A leaf lies `liftM` over the one under it, swells by `cockleM` in waves `cockleScaleM` wide (from nothing at the gutter to full `cockleOverM` from it), and rises at its two fore corners by up to `curlM` over the last `curlOverM` of the page; its three free edges stand `inM` inside the block's own outline and are ragged by up to `raggedM` more (`raggedScaleM` wide), so no leaf reaches past the block: nothing of the book comes nearer the walker's way. A leaf is `tone01` of the page's tone, darker toward its own edges (`edgeDark01` over `edgeM`), and has an under side (`under01` of its tone). The writing lies on the top leaf (`inkLiftM` over it), whose edges keep clear of the writing's field. Not in the smaller set. Taken back by removing the key.
     if LV:
         noise, Vector = G['noise'], G['Vector']; lrng = rng_for(s['name'] + ' leaves'); a_in = profA[0][0] + LV['fromGutterM']; step_ = lambda x: max(0.0, min(1.0, x)) ** 2 * (3 - 2 * max(0.0, min(1.0, x)))
@@ -254,7 +276,7 @@ def things():
         facts['journalLeaves'] = {'leaves': 2 * LV['count'], 'overM': round(max(over[sd](a_in + (A - a_in) * i_ / 20, -S + 2 * S * j_ / 20) for sd in (-1, 1) for i_ in range(21) for j_ in range(21)), 4)}
     Wr = K.get('writing')
     if Wr:   # take 7: the writing and the drawings of S11's pages, thin strips just over the paper that stand deep by the look's blue mask
-        rng = rng_for(s['name'] + ' writing'); lift = Wr['liftM']; prof = [(a * A, cov + (Hp - cov) * h) for a, h in K['pageProfile']]; n_ink = len(paper.v)
+        rng = rng_for(s['name'] + ' writing'); lift = Wr['liftM']; prof = [(a * At, cov + (Hp - cov) * h) for a, h in K['pageProfile']]; n_ink = len(paper.v)
         def high(a):
             a = abs(a)
             for (a0, y0), (a1, y1) in zip(prof, prof[1:]):
