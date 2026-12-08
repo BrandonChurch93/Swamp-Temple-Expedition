@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:59 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:06 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:06 PM MT, Dec 8: SLIP 310 said; entry 451's line on the second trial taken back in part; the third trial seen
+
+- SLIP 310, mine: after a cut of my memory at about 1:58 PM MT, Dec 8 (nothing running), I went on before the reread of my saved brief, though my own first line said the reread comes first. Before it I changed two numbers of the bake in scratch (uncommitted), baked the third trial and started its still, wrote two lines of my state, wrote and pushed entry 451 with a merge of main (1:59:12 PM MT; report text alone), read parts of my last report by code and sent one poll. No picture was opened or made, no mail, nothing removed, nothing that moves the take. The reread was then done whole beside the running still, as reads of text alone (logged 2:04:55 PM MT). Slips since my last report's second sending: three (308, 309, 310).
+- TAKEN BACK in part, entry 451's line "no stripe stands at a joint". It was written from words carried over that cut, without the pictures open again. Opened again now with nothing running, unmarked: one raised elbow and one standing knee of the same frame (the fight, tick 520, preview tier, from the walker's eyes), cut close from the thirty-sixth take and the three trials side by side. SEEN: pale quills still stand at every joint in all four. At the raised elbow the first and second trials have fewer and shorter ones, and the second's are a little softer: a small gain. At the standing knee the fan of pale quills is hardly changed by any trial. The rest of entry 451 stands.
+- The third trial (the skin running through each joint on a longer curve; scratch alone): its still ran alone 1:58:33 to 2:05:24 PM MT, Dec 8 (the build exit 0, the still exit 0; after it my working tree differed in 0 files). SEEN beside the second trial and beside picture 08, unmarked: the ring at the elbow is a little smoother; the knee is still a kink of two straight tubes where picture 08's legs arch; from the scratch camera set back no gain is read. It is not laid.
+- What I take from the three: at the preview tier the cuff is the thinner coat's few large pale quills at the joint, and the numbers I moved hardly reach them. Next, with nothing running: find by code which hairs of the thinner file those are, mend them there, and judge the film tier before any lay. Nothing of the trials is committed.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 1:59 PM MT, Dec 8: the knees' coat, second trial seen in scratch; a third (the knee's curve) runs
 
 - The second trial of entry 450 (scratch alone, nothing committed): its still of the fight at tick 520, preview tier, ran alone 1:50:59 to 1:57:46 PM MT, Dec 8 (the build exit 0, the still exit 0; after it my working tree differed in 0 files).
