@@ -590,6 +590,17 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         pl = N("plinthTone")  # the tone at the plinth's foot, and at its top
         if float(pl[0]) != 1 or float(pl[1]) != 1:  # where both stand at 1 the row's colour stays whole and no row is written
             tone = float(pl[0]) + (float(pl[1]) - float(pl[0])) * np.clip(co[:, 2] / H, 0.0, 1.0)
+            if "plinthRingTone" in N.n and getattr(g, "unringed", None) is not None:
+                # the round face that bears the carved rings: the stone between the rings keeps a tone of its own, paler than the plinth's, and a groove's floor a darker one, as the
+                # near left plinth of the approved picture has pale worn ridges between dark troughs. How deep a point lies is measured on the skin as it was before the rings were cut.
+                rt = N("plinthRingTone")  # the tone of the stone between the rings, the tone of a groove's floor, and the two shares of the groove's depth between which the one goes over into the other
+                zc, r_out = g.ring
+                gw, gd = N("plinthRingGrooveM")
+                deep = np.clip(-sample_field(g, co, g.unringed) / gd, 0.0, 1.0)  # 0 on the skin between the rings, 1 on a groove's floor
+                k = np.clip((deep - float(rt[2])) / max(float(rt[3]) - float(rt[2]), 1e-9), 0.0, 1.0)
+                on = (co[:, 1] < 0.0) & (np.sqrt(co[:, 0] ** 2 + (co[:, 2] - zc) ** 2) < r_out + gw / 2)
+                tone = np.where(on, float(rt[0]) + (float(rt[1]) - float(rt[0])) * k, tone)
+                said["ringTonePoints"] = int(on.sum())
     if not lies and "proudTone" in N.n and not N.j.get("stone") and not N.j.get("plinth"):
         # a standing head: paler where the carving stands proud and is worn (the nose's ridge, the lips, the lids, the brow's edge, the band's ribs), as the faces of the approved
         # picture are; a flat face and a hollow keep the tone of the whole. Proud is measured on the form's own field, so every tier says the same: round the point, in the plane

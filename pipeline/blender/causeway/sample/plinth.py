@@ -83,6 +83,7 @@ def build(N, size, vox, seed=0):
         # cut the face flat and took the ring with it (found Dec 8, 2026, by code on the near right plinth's kept stone: the right half
         # of its round face lay on the box's own plane, 551 points against 4,088 on the left half)
         g.F = np.maximum(g.F, sharp)
+        g.unringed, g.ring = g.F.copy(), (float(zc), float(radii[-1]))  # the skin before the rings are cut, and the round face's middle height and outermost ring: the bake tells the stone between the rings from a groove's floor by them (the data's plinthRingTone)
         turn = N("plinthRingSpiral") if "plinthRingSpiral" in N.n else 0  # where the data names it: the carving is one line wound outward round the middle (1 or -1: which way it winds), closed by the outermost ring, as S04 has the near plinth; without it, rings round one middle as before
         if turn:
             wound = rho * count / R - turn * np.arctan2(Z - zc, X) / (2.0 * np.pi)  # how many turns out a point lies, less its own angle: whole numbers on the line
