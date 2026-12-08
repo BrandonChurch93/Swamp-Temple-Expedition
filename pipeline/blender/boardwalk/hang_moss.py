@@ -90,6 +90,11 @@ widest a quarter down, to a point at the foot: a hank, not a board); with `skin`
 `mass.wet` and `mass.open`. Every draw for it comes from a generator of its own (the config's seed, the file's name
 and `mass`), so without the key, or with no row that says `mass`, no draw is made and the step writes the laid files
 byte for byte (MEASURED 11:33 AM MT before the key stood, and again after it went out). See massNote in shapes.json.
+Take 157, the hanging's part (written Dec 8, 2026, 12:24 PM MT; NOT RUN when this is written): a row may say its own
+`skin` (wet and open, in place of the step's, for a bunch's own tresses; the crown's keep the crown's). Without the
+key in a row no draw changes (the draws stay two for a tress) and the step writes the laid files byte for byte (to be
+MEASURED in the run: the landing's seven and the crossing's two left files must come out SAME). See drapeNote in
+shapes.json.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
@@ -205,7 +210,8 @@ def main(src, out, root):
             c, order = readable[int(rng.integers(len(readable)))]; R = P[order]; mid = R.mean(axis=1); half = (R[:, 1] - R[:, 0]) / 2
             long0 = float(mid[0, 1] - mid[-1, 1]); wide0 = float(np.linalg.norm(half[0]) * 2)
             deg = rng.uniform(0, 360); length = rng.uniform(*STEP['lengthM']); wide = rng.uniform(*(of_row.get('wideM', STEP['wideM']) if BUNCH else STEP['wideM'])); co = math.cos(math.radians(deg)); si = math.sin(math.radians(deg))
-            wet = rng.uniform(*SKIN['wet']) if SKIN else 0.0; open_ = rng.uniform(*SKIN['open']) if SKIN else 1.0
+            skin = of_row.get('skin', SKIN) if SKIN else None  # (take 157) a row may say its own skin in place of the step's; the draws stay two, so no other draw changes
+            wet = rng.uniform(*skin['wet']) if SKIN else 0.0; open_ = rng.uniform(*skin['open']) if SKIN else 1.0
             hang_at = at; least = STEP['lengthM'][0]
             if BUNCH:
                 # (take 151, second run) A row may say its own sideShare in place of bunch.sideShare.
