@@ -2729,10 +2729,10 @@
     "clearOf": [],
     "material": "Pale root bark of the temple tree",
     "thickM": [
-     0.006,
-     0.016
+     0.012,
+     0.032
     ],
-    "tipM": 0.002,
+    "tipM": 0.004,
     "long01": [
      0.5,
      1.0
@@ -2753,11 +2753,12 @@
     "clumps": 2,
     "clumpM": 0.1,
     "tone": [
-     0.3,
-     0.6
+     0.4,
+     0.75
     ],
     "note": "Take 41 (S10): thin roots hang down the kerbs' faces under the water, as S10's walls have them. Dressing in the kerb's own file, on the pool's side, where the walker does not go.",
-    "overFootM": 0.05
+    "overFootM": 0.05,
+    "take50Note": "Take 50 (Dec 8, 2026; S10; the deputy's picture note of 4:47 AM MT, Dec 8, on `flooded.under` of `main` beside S10: `walls and kerbs still plain flat blocks without moss or roots`; the page's still of take 49: no root is read on a kerb's face). The roots down the kerbs' faces under the water are thicker (`thickM` 0.006 to 0.016 becomes 0.012 to 0.032 m, `tipM` 0.002 to 0.004), as S10's are a thumb to a wrist thick, and of the tone the roots down the walls over the water have (`tone` 0.3 to 0.6 becomes 0.4 to 0.75). Numbers of keys the script reads already; their count, their places and their length stay. They hang on the pool's side of the kerb, where the walker does not go. Taken back by these three numbers."
    },
    {
     "on": "Kerb along the right ledge",
@@ -2770,10 +2771,10 @@
     "clearOf": [],
     "material": "Pale root bark of the temple tree",
     "thickM": [
-     0.006,
-     0.016
+     0.012,
+     0.032
     ],
-    "tipM": 0.002,
+    "tipM": 0.004,
     "long01": [
      0.5,
      1.0
@@ -2794,11 +2795,12 @@
     "clumps": 2,
     "clumpM": 0.1,
     "tone": [
-     0.3,
-     0.6
+     0.4,
+     0.75
     ],
     "note": "As the back ledge's kerb.",
-    "overFootM": 0.05
+    "overFootM": 0.05,
+    "take50Note": "As the back ledge's kerb (take 50)."
    },
    {
     "on": "Kerb along the widened left end, front",
@@ -2811,10 +2813,10 @@
     "clearOf": [],
     "material": "Pale root bark of the temple tree",
     "thickM": [
-     0.006,
-     0.016
+     0.012,
+     0.032
     ],
-    "tipM": 0.002,
+    "tipM": 0.004,
     "long01": [
      0.5,
      1.0
@@ -2835,11 +2837,12 @@
     "clumps": 2,
     "clumpM": 0.1,
     "tone": [
-     0.3,
-     0.6
+     0.4,
+     0.75
     ],
     "note": "As the back ledge's kerb.",
-    "overFootM": 0.05
+    "overFootM": 0.05,
+    "take50Note": "As the back ledge's kerb (take 50)."
    },
    {
     "on": "Kerb along the widened left end, side",
@@ -2852,10 +2855,10 @@
     "clearOf": [],
     "material": "Pale root bark of the temple tree",
     "thickM": [
-     0.006,
-     0.016
+     0.012,
+     0.032
     ],
-    "tipM": 0.002,
+    "tipM": 0.004,
     "long01": [
      0.5,
      1.0
@@ -2876,11 +2879,12 @@
     "clumps": 2,
     "clumpM": 0.1,
     "tone": [
-     0.3,
-     0.6
+     0.4,
+     0.75
     ],
     "note": "As the back ledge's kerb.",
-    "overFootM": 0.05
+    "overFootM": 0.05,
+    "take50Note": "As the back ledge's kerb (take 50)."
    }
   ],
   "silts": [
