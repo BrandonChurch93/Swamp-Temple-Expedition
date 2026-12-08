@@ -1,0 +1,38 @@
+Take 144: hanging moss from the limbs seen at the top of landing.test (the landing's trees). KEPT.
+Dec 7, 2026. Laid 7:23 PM MT, frame done 7:31 PM MT (film tier, 1360x765, built first, 0), seen 7:32 PM MT beside
+the landing's picture and beside my pair of this morning (take 128), unmarked.
+
+Files beside this one:
+- landing-test-S01-and-take-144-film.jpg: the landing's picture left, our frame of landing.test right.
+- landing-top-S01-over-take-144.jpg: the top of the frame (down 0 to 0.42): the landing's picture over our frame.
+
+Why. The deputy's note of 5:11 PM MT, Dec 7, on landing.test beside the landing's picture: "no moss in the trees".
+The lead's note n2260, point 1: moss is "hung where a limb is seen".
+
+What was done. hang_moss.py (no bpy), the step of takes 141 and 143: a row of hangMoss.views may now carry a list
+`files`; such a row holds for those files alone, and a row without the list holds for every file as before. A second
+row names landing.test, the band -0.1 to 0.18 down its frame and the landing's seven trunk files. The bunches are take
+143's, unchanged. The step was run once on each of the seven files as it lies on the scenes branch at 0c66de3f, never
+on its own output.
+
+MEASURED:
+- With the new row the crossing's four trunk files come out byte for byte as take 143 laid them.
+- 618 tresses hung: far left 34, far right 212, left far 21, left 237, right of the boardwalk 95, the giant trunk
+  beside the dock 19; right near 0 (19 places too short to hang from; its file comes out the same bytes and is not
+  laid). 589 of them stand in landing.test's frame: across 0.0 to 0.42, 0.40 to 0.57 and 0.61 to 0.87, in the top
+  fifth; the nearest 8.6 m from the camera. None stands in crossing.test or boardwalk.test.
+- Six files laid, 4,944 triangles more in all (17,758; 21,096; 17,994; 21,716; 15,408; 14,390 triangles a file).
+- No point of the moss lower than 2.2 m over the way comes within 0.6 m of the way.
+- After laying: npm run parts 0, tsc 0, the small run 34 files / 211 tests passed, npm run build 0.
+
+Seen. Where the frame of this morning had bare limbs across its top, grey hanks of unlike length now hang at the
+upper left, between the two red trunks in the middle, and pale in the fog at the upper right. The landing's picture
+hangs its moss at the upper left and a little right of the middle: ours now has moss in both places. Nearer.
+
+Still wrong beside the picture, plainly:
+- Ours hangs from the frame's top edge alone, like a fringe let down from above. The picture's moss drapes from side
+  limbs at many heights, down to the middle of the frame, and clings to the trunks' flanks.
+- Every tress hangs plumb and straight; the picture's is wispy and tangled, thick at the limb.
+- The middle group reads grey-green and rather dark against the pale fog; the picture's is a soft grey-brown.
+- The group at the upper right is all but lost in the white fog there (the fog is the look's).
+- Not of this take and not mine: the water, the boat's bow, the blade, the patch at the lower right (see the report).

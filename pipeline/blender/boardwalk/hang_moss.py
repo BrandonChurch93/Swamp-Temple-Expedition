@@ -29,6 +29,8 @@ place is the bunch's long middle, its length one draw from `bunch.longM` raised 
 short, a few long); every other tress of the place hangs up to `bunch.asideM` aside of it, is a share from
 `bunch.sideShare` of the middle long and narrower by that share's root, and may be as short as `bunch.shortestM`.
 `bunch.perPlace`, where it stands, is the number of tresses of a bunch in place of `perPlace`.
+A view's row may name `files` (take 144): it then holds for those files alone, so a view added for the landing's
+trunks leaves the crossing's files as they were written.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
@@ -84,7 +86,8 @@ def main(src, out, root):
     stem = np.array([np.median(foot[:, 0]), np.median(foot[:, 2])])
     T = B[BI]; mid_t = T.mean(axis=1); nrm = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); ln = np.linalg.norm(nrm, axis=1); nrm = nrm / np.where(ln > 0, ln, 1)[:, None]
     limb = (ln > 0) & (nrm[:, 1] < -STEP['underside']) & (np.hypot(mid_t[:, 0] - stem[0], mid_t[:, 1 + 1] - stem[1]) >= STEP['fromStemM'])
-    cams = [(row, camera(cfg, lay, row['view'])) for row in STEP['views']]
+    # A view's row with `files` holds for the files it names alone (take 144); a row without it holds for every file.
+    cams = [(row, camera(cfg, lay, row['view'])) for row in STEP['views'] if 'files' not in row or os.path.basename(src) in row['files']]
     also = [(name, camera(cfg, lay, name)) for name in STEP.get('judgedAlsoIn', [])]
     kinds = SHAPES['thickenMoss'].get('leftAsItIsBeforeKinds', []); shields = [(cam, boxes(lay, kinds, cam)) for _, cam in cams] if kinds else []; before = {}
     rng = np.random.default_rng(random.Random(f"{cfg['seed']}:boardwalk:hang-moss:{os.path.basename(src)}").getrandbits(32))

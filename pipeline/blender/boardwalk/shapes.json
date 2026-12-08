@@ -93,8 +93,10 @@
   "material": "hanging-moss",
   "bark": "swamp-trunk-bark",
   "views": [
-   {"view": "boardwalk.look", "band": [-0.1, 0.14]}
+   {"view": "boardwalk.look", "band": [-0.1, 0.14]},
+   {"view": "landing.test", "band": [-0.1, 0.18], "files": ["landing-trunk-far-left.glb", "landing-trunk-far-right.glb", "landing-trunk-left-far.glb", "landing-trunk-left.glb", "landing-trunk-right-near.glb", "landing-trunk-right-of-the-boardwalk.glb", "landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb"]}
   ],
+  "viewsNote": "Take 144 (Dec 7, 2026; WRITTEN beside a four, NOT RUN when this note is written): the row of landing.test names its files, so it holds for the landing's seven trunk files alone and the crossing's four files come out as take 143 wrote them (to be MEASURED before anything is laid: the runner of the crossing must say SAME four times). Why: the deputy's note of 5:11 PM MT, landing.test beside picture 01: \"no moss in the trees\"; the lead's note n2260, point 1: moss is \"hung where a limb is seen\".",
   "judgedAlsoIn": ["crossing.test", "boardwalk.test"],
   "underside": 0.3,
   "fromStemM": 1.0,
