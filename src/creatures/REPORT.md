@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:42 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:53 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:53 PM MT, Dec 7: the whole take as batch 92 leaves it, read on my tip; a trial of the preview tier's thinner coat begun in scratch (the four have not run on this commit)
+
+- MEASURED by my near checks on the tip `703fad97f63c010a0e7a70d6115e869d415f27af` (main `71d729f2` with batch 92 in; my tree clean), 9:42:59 to 9:49:11 PM MT: `npx tsc --noEmit -p .` exit 0; the six near files of the spider 54 tests passed; `tests/creatures/whole-take.test.ts` 23 passed; `src/perform/whole.test.ts` 111 passed. The whole take now has 40648 ticks and the sum `b4a4bb9808cd60528751e293800b776e488a482b00570181520a4d277a524b09` (40634 and `e38b8978…` on batch 91). Batch 92 moved it, by the performer's own files (`src/perform/route.ts`, `src/perform/whole.ts`; `tools/kept-take.json` reads 40648 ticks there); nothing of mine is in that change. Every lay of mine from here is measured against the new count and sum.
+- The head offered for the batch stays `13f90d5b8fc52b419a485383ed43e18e75fee50c` (green whole in one run on batch 91; entry 355). The four have not run on a tip with batch 92.
+- Begun, in scratch alone: the thinner coat that the rough and the preview tier draw (8,920 hairs, each 1.8 times as broad as the film's), which reads as dots in a preview frame (the deputy's note of 5:03 PM MT). The trial stands more and slimmer hairs in that file (14,454; 1.45 times as broad) and times a rough frame with it, with the file as laid and with no hair at all: by the lead's note n2710, point 2, the coat may cost a rough frame no more than a tenth. A preview frame of it goes beside picture 08. Nothing of it is laid yet.
+- This commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 9:42 PM MT, Dec 7: the report sent again with the four's result; main's batch 92 merged in (the four have not run on this commit)
 
 - The report for the limit of 8:55 PM MT went a second time onto `agent/creatures-report` at 9:41 PM MT (`097eeba3096bc60a11a102086fb53a7e1d78e0b8`) with the four's result; its batch line names `13f90d5b8fc52b419a485383ed43e18e75fee50c`, green whole in one run (entry 355).
