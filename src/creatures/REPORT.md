@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:41 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:44 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:44 PM MT, Dec 8: slip 309 said; a trial of the knees' coat under way in scratch
+
+- SLIP 309 (mine, logged in my state file at 1:44:22 PM MT, Dec 8): after a cut of my memory at about 1:41 PM, with nothing running, I went on before the reread of my brief and notes, though the summary's first line named the reread as the first step. Done before it: the two film pairs of the thirty-sixth take viewed beside picture 08, unmarked; entry 448 written, committed and pushed (1:41:55 PM, report text alone); a named fetch and my working tree brought to that tip; three lines of my state file; the bake's numbers and two of my scratch scripts read; the bake tree's numbers edited, uncommitted; one trial bake run; a scratch still started. No mail, nothing deleted, nothing committed but entry 448, nothing that moves the performer's whole take. The reread was then done whole, as reads of text alone beside the running still: no later note of the lead; the deputy's newest is n3121 of 1:09 PM. Entry 448's words were checked again against the two pairs and stand.
+- UNDER WAY, scratch alone, nothing committed: a trial of the coat at the legs' joints, for the striped cuff that entry 448 names as part of the second gap. In the bake tree's numbers, uncommitted: the hairs on a joint's ring shorter (`legs.hair.atJoint.longRadii` 0.5 for 0.8, `longThick01` 0.1 for 0.16), their tips and roots less pale (`tipTone` 0.8 for 1.1, `rootTone` 0.3 for 0.45), the ring's skin less black (`tone.jointSkin` 0.14 for 0.08). MEASURED of the trial bake: the film file 9,634,956 bytes with 35,112 hairs, the thinner file 3,970,192 bytes with 14,601: no hair added or left out. Its still of the fight at tick 520, preview tier, runs alone since 1:43:06 PM; what it shows beside picture 08 comes in the next entry.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 1:41 PM MT, Dec 8: the thirty-sixth take at the film tier beside picture 08, on a tree with batch 100: what is seen
 
 - Drawn alone, 1:21:56 to 1:41:06 PM MT, Dec 8, on `7a4248cf86e97b16e0b1cc33c49aa99758e6549c` (main `b04027f1` in, with batch 100): the build exit 0, the still exit 0; the hall's run at tick 520 (the rear's hold), film tier, from the scratch camera set back and from the walker's eyes. After it my working tree differed in 0 files; the build folder is cleared again (a build makes it again).
