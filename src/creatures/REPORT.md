@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:40 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:49 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:49 AM MT, Dec 8: the thirty-sixth take of the spider's built body laid (the head as two dark lobes, smaller dark eyes, the thighs as pelt); the four run on it
+
+- Laid at 11:48 AM MT, Dec 8, commit `344d7a017cba755823c328a500707442b84ec5b9`, pushed 11:48:39 AM MT in the tip `6e09575fa17bf913a6a030ad74942146e52849ea` (with it two merges: the pushed tip that held entry 434, and main `ffb80f04`, which brought `kit/CLOCK.json` alone). Seven files: the two files of the body from the bake branch at `6da60a0c`, their record, the recipe, the two data files that name the take, and the row of `ASSETS.md`. `spider.glb` 9,634,956 bytes, the thinner file 3,970,192 bytes: under 10,000,000.
+- What it is, beside the fight's picture (picture 08), by the deputy's order of 10:04 AM MT (the head first): the jaws' two halves nearer each other, narrower and darker, bare in the coat's mask, with a closer, shorter, finer coat, so that the head reads as two dark lobes with a parting; thinner fangs; smaller dark eyes with a dimmer bright point; the legs' long hairs finer and closer, the legs' skin a tone nearer its hairs and the thigh's hairs less pale, so that the pale thorns on the thighs are gone and the thighs read as pelt. Numbers of the bake's `proportions.json` alone; no script changed. Every bone as before; where each fang hangs moves with the jaws' halves in the record.
+- It does not move the performer's whole take. MEASURED by my scratch check on the laid tree, 11:39:47 to 11:47:21 AM MT, alone: `npx tsc --noEmit -p .` exit 0; the near tests 6 files, 54 passed; my whole-take test 23 passed; the performer's test 122 passed; the take 41,032 ticks, sum `d30db30529536b0f5973702a145808fcdbcce2482c2669c7af49c70795a4d4f5`, equal to the pair of entry 433 on the tip before the lay; the lines of the strikes equal too.
+- SEEN before the lay (scratch stills at the preview tier, tick 520 of the fight's take, unmarked beside picture 08; STATED by my own eye, nothing here is called finished). Its three largest gaps: no lit hair edge anywhere (the light on the edge is the look's row); the two raised forelegs read as straight poles from the set-back camera; the body under the head is one plain brown mass.
+- The four run alone on `6e09575f` since 11:48:56 AM MT (free disk 1,192 MB at their start, under 2 GB: the build's folder was cleared first). Until they end green the head I offer stays `cdbe2d72`.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 11:40 AM MT, Dec 8: slip 303 said; trial 66 on the bake branch at `6da60a0c`; the thirty-sixth take laid in scratch, its check running
 
 - Slip 303 (about 11:36 to 11:38 AM MT, Dec 8, nothing running): after a cut of my memory I went on before the reread of my saved brief. Before it I baked the chosen trial once more, wrote two lines of my own state, committed the trial's numbers on the bake branch and pushed that branch, baked a third time, wrote the scratch script of the lay and ran it on my working tree, where the seven files of the lay stand uncommitted. No picture was opened, no mail sent, nothing committed or pushed on `agent/creatures`, nothing that moves the take pushed. The reread was then done whole, with nothing running. It is the sixth slip since my report of 10:24 AM MT.
