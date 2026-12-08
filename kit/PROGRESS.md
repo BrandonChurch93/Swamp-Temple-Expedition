@@ -274,17 +274,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 7, 2026, 5:02 PM MT, for the status the lead delivers next (files in `out/work/share/s2020/`): `spider.test` and `gate.test` drawn on `main` `49c8473e` (batch 90's world) by the lead's deputy, preview tier, 1280x720 (sha256 `67f5f7e072f372a7ee666c9c38c8de6f0358b8a50242e7c0cb031eab7df5ab9a` and `d8f9e3cbb6a9eebbfd6c65fa84ce41b17be2d6797794c94df7f70ad1957806e4`), opened, unmarked; each goes beside its picture (08, 05) as a plain pair, 1874x525. Stand-ins in part. The spider: the legs bend with the knees up and the front pair raised, as in the picture; the animal reads as one flat dark brown shape, no rim light, no face, no webs; roots sandy and grainy. The gate: thin grey moss hangs at the upper left; the disc is still a flat pale plate; the right tiers cream brick, the sky blank white.
 - Dec 7, 2026, 5:56 PM MT, for the status the lead delivers next (files in `out/work/share/s2120/`): `landing.test` and `alligator.test` drawn on `main` `15968b73` (batch 90's world) by the lead's deputy, preview tier, 1280x720 (sha256 `e9652a88c094ed3a9c5fb3da31c4ec6f9b446888f372c34983236b59d56dca10` and `1009dd6dd2c0ab179b2fecfc686fb7daf2d81bc0a27296a340fe1af81a6d7bd3`), opened, unmarked; the landing goes beside its picture (01) as a plain pair, 1874x525, the alligator alone (no picture). Stand-ins in part. The landing: red bark and the walk's posts read well; the water dark and flat, no boat's bow, the blade thin and upright, a garish red and green patch at the lower right, blank white fog at the right. The alligator: a ridged back with a wet sheen under brown water, reeds; the weed in blocky bright flakes, the blade flat silver.
 - Dec 7, 2026, 6:39 PM MT, for the status the lead delivers next (files in `out/work/share/s2220/`): a trial that is not on `main`: the look's builder's pair of `flooded.under` beside picture 10 (film tier, its branch `agent/look-roof` at `bbce2765`, `water.roomSightM` 4.4; the report's `p1.jpg`, git blob `586ce3340b7c`, 1920x540), opened by the lead's deputy, unmarked, sent by the lead's word of 6:36 PM MT and named a trial; and `causeway.test` drawn on `main` `15968b73` (batch 90's world) by the deputy, preview tier, 1280x720 (sha256 `05ea71045183e0f0ecd9ac72dd89a3e7adaa8c591cf1a66a60ff2e48045333c9`), beside picture 04 as a plain pair, 1874x525. Stand-ins in part. The trial: walls, stepped blocks, roots and the head behind the ring are told apart; one dark full green, no light on the bed. The causeway: both near heads carved and mossed; the way dry, no banyan, the temple pale in haze.
+- Dec 7, 2026, 7:32 PM MT, for the status the lead delivers next (files in `out/work/share/s2320/`): `roots.murals` drawn on `main` `15968b73` (batch 90's world) by the deputy, preview tier, 1280x720 (sha256 `54083a95871cf5572365318e87456c9e64e1ac2df81a5a2933d3f9ad017e533e`), alone (the view has no picture), unmarked; and a frame that is the performer's builder's, not drawn by the deputy: its pair of the fight's stand-off beside picture 08 (preview tier, the take `7ee8eace` at tick 23,198 on batch 90's world, the report's `p1.jpg` on `agent/perform-report` `1d47e9d5`, git blob `7557cdbaadf7`, 1600x446), opened by the deputy, unmarked. Stand-ins in part. The murals: three slabs, the marks flat clean orange signs lying on the stone like stickers, the stone soft. The stand-off: the spider is cut on three sides and reads as columns of legs; flat brown, coarse spikes, no webs, no shafts.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 7, 2026, 6:39 PM MT. 43 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 44.8 of 72.0 hours used, 27.2 left (running).
+- Clock tick, Dec 7, 2026, 7:31 PM MT. 27 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 45.6 of 72.0 hours used, 26.4 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 78.7 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 73.0).
+- Build time so far, measured only (build work has no hour cap): 79.5 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 73.9).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -975,7 +976,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 2052 MB free (MEASURED Dec 7, 6:39 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 2048 MB free (MEASURED Dec 7, 7:31 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2708,6 +2709,8 @@ none
 - Dec 7, 2026, 5:02 PM MT: the deputy drew `spider.test`, `causeway.test`, `gate.test`, `hands.test` on batch 90, opened each, unmarked: the spider bends as drawn but reads flat and dark. Clock ticked 5:02 PM. Package: `out/work/share/s2020/`.
 - Dec 7, 2026, 5:57 PM MT: the deputy drew `roots.murals`, `alligator.test`, `landing.test` on batch 90, opened each, unmarked; the whole `npm test` runs builders' machines out of memory: n3077 to the tools. Clock ticked 5:56 PM. Package: `out/work/share/s2120/`.
 - Dec 7, 2026, 6:40 PM MT: the tools' cap (n3077): seven page files run one after another, 66 minutes whole, green; batch 91 in its lines; the look's sight number 4.4, a trial. Clock ticked 6:39 PM. Package: `out/work/share/s2220/`.
+- Dec 7, 2026, 7:05 PM MT: compaction, the four-hundred-and-fifty-fifth; picture check pass, 26 of 26 (7:05 PM). late, the ninth: engine's report read, a low mail to it, two note lines and a wait went first.
+- Dec 7, 2026, 7:32 PM MT: the deputy opened `roots.murals` on batch 90 and the performer's pair of the stand-off, unmarked: the spider is cut on three sides; batch 91 in its lines. Clock ticked 7:31 PM. Package: `out/work/share/s2320/`.
 
 ## From planning (Dec 1, 2026)
 
