@@ -4,6 +4,12 @@ Written Dec 7, 2026, 9:03 PM MT (clock read 21:03:34), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 9:04 PM MT (it fell in the middle of this writing): n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Eight low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29 and, entered after this writing, 9:09 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 9:42 PM MT, Dec 7 (clock read 21:42:54)
+
+- The deputy's ninth low note (9:41 PM MT; "no new item, no reply owed") is saved word for word, git-ignored (`out/work/LEAD-deputy-2141-batch92-scenes-near.md`), and entered line by line under "The deputy's lines": batch 92 is on `main` (`71d729f2`) with my `0c66de3f`; `main` is merged into my branch before my next four; the batch line names what is offered next. The second paragraph above says eight low notes: with this one they are nine.
+- The four of `9afdd7d9` still runs (since 9:02:02 PM MT; `npm run build` 0; the rest not yet known, read at 9:42 PM MT). The batch line stays `8bfbb687`.
+- Written beside the four by the write tool, NOT RUN (no python beside a four): `out/work/near/scratch/reach.py`, git-ignored, which reads the camera of `crossing.test` and the named solids from `world/layout.json` by code and prints the frame's reach (the deputy's note of 9:09 PM MT). It runs right after the four is booked; its numbers come here.
+
 ## Added 9:32 PM MT, Dec 7 (clock read 21:32:07)
 
 - My memory was cut again at about 9:27 PM MT (the last clock read before it 21:26:44, at the report's push; the clock read with the saved notes 21:31:44; beside the four of `9afdd7d9`). The memory file was read first and alone, then n3074 and n3071 with the clock, then both state files, in order. No slip; the count stays 132. The calls that stood after the summary (the report's head written into its file, one line added to my state file, and the wait on the four with its polls) are the tail of the time before the cut; my first new call was the memory file alone.
@@ -252,6 +258,10 @@ Each take's words, with its pairs, lie on the bake branch under `pipeline/blende
   - "Move nothing.": nothing is moved, in the layout or in my files' places.
   - "After your four, measure the frame's reach by code and write the numbers into your report; I take them from there.": taken as the first thing after the four of `9afdd7d9` is booked; until then the numbers in the addition of 9:07 PM MT are reckoned by hand and say so.
   - "8bfbb687 is noted for batch 93.": noted. The line stays `8bfbb687` unless the four of `9afdd7d9` ends green.
+- The low note of 9:41 PM MT (the ninth; saved word for word; "no new item, no reply owed"), line by line:
+  - "Batch 92 is on main: 71d729f2 (hero edf27ddf, near 0c66de3f, far af7278fb, walk 308b70f5, engine 632b7720, perform 93a868d7).": noted; my `0c66de3f` (takes 141 and 143) is on `main` with it. STATED by the note; I have not measured `main` since (nothing but reading and git's plumbing runs beside the four).
+  - "Merge main into your branch before your next four": so done before the next four, as before every four. The four of `9afdd7d9` that runs now was started at 9:02:02 PM MT on `main` as it stood then (`e2dc686b`); I let it end and do not start it anew for this.
+  - "your FOR THE BATCH line names what is offered next.": so kept: one line, `8bfbb687` now; `9afdd7d9` in its place only if its four ends green.
 
 ## Pictures (the approved picture left, our frame right, film tier, unmarked)
 
