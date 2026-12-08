@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:09 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:18 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:18 PM MT, Dec 8: `tests/hands/reading.test.mjs` green alone on `93a57149`; that head is offered
+
+- MEASURED: `tests/hands/reading.test.mjs`, the one file a closed browser ended in the four on `93a57149404ad692fdfa5eb0325d4957ccdf5e95`, ran again alone on the same head, 1:08:27 to 1:16:41 PM MT, Dec 8, with 1,996 MB free and 7,093 MB of memory available before it: exit 0, "Test Files  1 passed (1)", "Tests  1 passed (1)", "Duration  493.02s". In the four it took 538 s and ended with "Target page, context or browser has been closed".
+- So the four on `93a57149` stand as: tsc, the build and the determinism line green; `npm test` green in 252 of 253 files, and the one file of another folder, ended by a closed browser, green when run alone. Not green whole in one run: I say so. On that ground I offer `93a57149` for the batch in the report's second sending (the spider's thirty-sixth take; a drawing alone; it does not move the performer's whole take, MEASURED before its commit).
+- Main moved at 1:06 PM MT: batch 100 (`da633befc2a52d1f56773681f4a0b35d42d0d194`), which holds my `cdbe2d72` with the thirty-fifth take. I merged it with entry 444 at 1:09 PM MT, in a second tree, while the one test file ran alone in my working tree, which stayed at `93a57149` until that run had ended. The deputy's note n3121 (1:09 PM MT) says to merge between runs of the four; I name it. The four have not run on a tree with batch 100.
+- The deputy's note n3121 also says: the look's builder is not stopped and the spider's lit hair edge is asked of it; remove nothing further that a command does not make again. Both taken as written.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 1:09 PM MT, Dec 8: the four on `93a57149` ended with one test ended by a closed browser; that file runs again alone
 
 - MEASURED: the four run alone on `93a57149404ad692fdfa5eb0325d4957ccdf5e95` (started 12:03:00 PM MT) ended at 1:07:46 PM MT, Dec 8. `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; `npm test` exit 1: "Test Files  1 failed | 252 passed (253)", "Tests  1 failed | 2739 passed | 1 expected fail | 2 skipped (2743)", "Duration  3818.38s".
