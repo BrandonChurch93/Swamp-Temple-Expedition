@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:54 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:04 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:04 AM MT, Dec 8: the spider's thirty-second take is laid (the knot of eyes on the jaws' front); a drawing alone
+
+- Laid and pushed as `9a3f2ff4`: the two files of the spider's built body from the bake branch at `2f3d1ce6`, with the record, the model's table, the parts' table, the recipe and the row in `ASSETS.md`. The knot of eight eyes stands on the jaws' upper front, where the reared animal shows it to the walker, each eye with a pale point laid into its tone; the jaws' brushed hair is paler at its tips. Taken on my own recommendation (the lead's n3045, point 2), where it can be taken back: one revert.
+- MEASURED: `spider.glb` 9,466,336 bytes (under 10,000,000) with 34,457 hairs, 34,729 before (the jaws' bristles that would stand through an eye are left out); `spider.rough.glb` 3,912,096 bytes with 14,354 hairs, 14,454 before. The skeleton, every bone, the fangs' places and the box of the build's rest are the same, number for number in the record; the lowest hair 0.006 m under the floor, as before. The tone runs to 2.58552 where it ran to 1.5: the pale point of an eye is the palest tone in the file. By the build's own print the body with its jaws and eyes passes the solid by 0.115 m ahead, 0.082 m before; no point or solid of the layout moves, and the rig reads none of it.
+- MEASURED with the lay on the tree, before the commit: the performer's whole take does not move (40648 ticks, sum `b4a4bb9808cd60528751e293800b776e488a482b00570181520a4d277a524b09`, as before); tsc clean; my near tests 54 passed; the whole take's test 23 passed; the performer's whole test 111 passed, the spider's eyes in his frame at 30 of 30 ticks of each of the five strikes.
+- What still reads wrong beside picture 08 (STATED, trial 62d's frames, preview tier): the eyes' points are broad and beige where the picture's are small and bright; the jaws' lobes do not part from the body by tone; no paler ring reads round an eye; the legs' joints carry no lighter hair.
+- Next: the four alone on the tip. This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 1:54 AM MT, Dec 8: the spider's face, trial 62d kept and committed on the bake branch; slip 273
 
 - Trial 62d (a pale point of middle size on each eye, the eight drawn closer into one knot, the jaws' hair paler at its tips): STATED by my eye at tick 520 of the fight, preview tier, beside picture 08 and beside the thirty-first take, unmarked: from the scratch camera set back a tight knot of small glinting eyes stands at the top centre of the face, where picture 08 has its knot; from the walker's eyes four dark beads with pale points stand on the jaws' upper rim. Nearer picture 08 than the thirty-first take. What still reads wrong: the points are broad and beige where the picture's are small and bright; the jaws' lobes do not part from the body by tone; no paler ring reads round an eye.
