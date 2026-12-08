@@ -24,6 +24,18 @@ def cut(g, lo, hi, out, soft):
     g.F[s] = form.smax(part, np.broadcast_to(out(X, Y, Z, part), part.shape).astype(np.float32), soft)
 
 
+def off(way, t):
+    """How far a joint of a top stands off its straight line at t along it (build, stray): numbers on a lattice along
+    the joint, eased between; nothing where the joint has no way of its own."""
+    if way is None:
+        return 0.0
+    u = (np.asarray(t, np.float64) - way[0]) / way[1]
+    i = np.clip(np.floor(u).astype(int), 0, len(way[2]) - 2)
+    f = np.clip(u - i, 0.0, 1.0)
+    f = f * f * (3.0 - 2.0 * f)
+    return way[2][i] * (1.0 - f) + way[2][i + 1] * f
+
+
 def build(N, size, vox, seed=0, walked=False):
     """size: the layout's box of the thing (wide, tall, deep), in metres; its foot at z 0, its middle on the axis.
     walked: the walker treads its top (a floor of the walk), so the top is worn hollow along the middle of its width."""
@@ -54,25 +66,53 @@ def build(N, size, vox, seed=0, walked=False):
     def across(X, Y):
         return Y if long_x else X
 
+    # a joint of the top may stray from its straight line, as the flags of the approved picture's way are of uneven outline: how far at most, in metres, and over what length it
+    # turns, in metres. Where the data names none, or names 0, every joint is straight and the field is what it was before these lines. Its numbers come from a seed of its own.
+    amp_w, cell_w = (float(v) for v in N("stoneJointWander")) if "stoneJointWander" in N.n else (0.0, 1.0)
+    rng_w = np.random.default_rng(seed + 23)
+
+    def stray(length):
+        """The way of one joint that runs `length` metres: where its lattice begins, its step, its numbers; none where the data names no straying."""
+        if amp_w <= 0.0:
+            return None
+        return (-length / 2 - m, cell_w, amp_w * rng_w.uniform(-1.0, 1.0, int(np.ceil((length + 2 * m) / cell_w)) + 2))
+
+    def between(X, Y, lo, w_lo, hi, w_hi, of_along):
+        """Above zero between two joints that may stray: `lo` and `hi` along the long side (of_along) or across it."""
+        p, t = (along(X, Y), across(X, Y)) if of_along else (across(X, Y), along(X, Y))
+        return np.minimum(p - (lo + off(w_lo, t)), (hi + off(w_hi, t)) - p)
+
     # the top: rows of slabs across the long side, each row cut into slabs of its own; every joint runs down the faces of the top course
     ends = [-L / 2]
     while ends[-1] < L / 2 - hi_s:
         ends.append(ends[-1] + rng.uniform(lo_s, hi_s))
     ends.append(L / 2)
+    ways_a = [None] + [stray(S) for _ in ends[1:-1]] + [None]  # the rim of the thing is no joint and strays nowhere
+    g.slab_ways = []  # beside each slab's plan the ways of its four joints (from, to along the long side; from, to across it), for the bake
     g.slabs, g.slabs_along_x, g.slabs_from_z = [], long_x, H - course  # each slab of the top by its plan (from, to along the long side; from, to across it), for the bake's tone a slab (bake.py, stoneSlabTone); no number of the seed is drawn for it
-    for a in ends[1:-1]:
-        cut(g, *lohi(a - width, a + width, -S / 2 - m, S / 2 + m, H - course, H + m),
-            lambda X, Y, Z, F, a=a: np.minimum(width / 2 - np.abs(along(X, Y) - a), F + depth), soft)
-    for a0, a1 in zip(ends[:-1], ends[1:]):
+    for a, wa in zip(ends[1:-1], ways_a[1:-1]):
+        cut(g, *lohi(a - width - amp_w, a + width + amp_w, -S / 2 - m, S / 2 + m, H - course, H + m),
+            lambda X, Y, Z, F, a=a, wa=wa: np.minimum(width / 2 - np.abs(along(X, Y) - a - off(wa, across(X, Y))), F + depth), soft)
+    for a0, a1, w0, w1 in zip(ends[:-1], ends[1:], ways_a[:-1], ways_a[1:]):
         n = max(1, int(round(S / rng.uniform(lo_s, hi_s))))
         cuts = [-S / 2] + list((np.arange(1, n) + rng.uniform(-N("cutShift"), N("cutShift"), n - 1)) / n * S - S / 2) + [S / 2]
-        for c in cuts[1:-1]:
-            cut(g, *lohi(a0, a1, c - width, c + width, H - course, H + m),
-                lambda X, Y, Z, F, c=c: np.minimum(width / 2 - np.abs(across(X, Y) - c), F + depth), soft)
-        for c0, c1 in zip(cuts[:-1], cuts[1:]):  # each slab has sunk a little, by the seed
+        ways_c = [None] + [stray(L) for _ in cuts[1:-1]] + [None]
+        for c, wc in zip(cuts[1:-1], ways_c[1:-1]):
+            if wc is None:
+                cut(g, *lohi(a0, a1, c - width, c + width, H - course, H + m),
+                    lambda X, Y, Z, F, c=c: np.minimum(width / 2 - np.abs(across(X, Y) - c), F + depth), soft)
+            else:  # a joint that strays ends in the row's own two joints, which stray too
+                cut(g, *lohi(a0 - amp_w, a1 + amp_w, c - width - amp_w, c + width + amp_w, H - course, H + m),
+                    lambda X, Y, Z, F, c=c, wc=wc: np.minimum(np.minimum(width / 2 - np.abs(across(X, Y) - c - off(wc, along(X, Y))), F + depth), between(X, Y, a0, w0, a1, w1, True) + width / 2), soft)
+        for c0, c1, v0, v1 in zip(cuts[:-1], cuts[1:], ways_c[:-1], ways_c[1:]):  # each slab has sunk a little, by the seed
             g.slabs.append((float(a0), float(a1), float(c0), float(c1)))
+            g.slab_ways.append((w0, w1, v0, v1))
             drop = rng.uniform(0.0, N("stoneSlabDropM"))
-            cut(g, *lohi(a0, a1, c0, c1, H - 2 * drop - vox, H + m), lambda X, Y, Z, F, drop=drop: Z - (H - drop), soft)
+            if amp_w <= 0.0:
+                cut(g, *lohi(a0, a1, c0, c1, H - 2 * drop - vox, H + m), lambda X, Y, Z, F, drop=drop: Z - (H - drop), soft)
+            else:  # within its own four joints as they stray
+                cut(g, *lohi(a0 - amp_w, a1 + amp_w, c0 - amp_w, c1 + amp_w, H - 2 * drop - vox, H + m),
+                    lambda X, Y, Z, F, drop=drop, c0=c0, c1=c1, v0=v0, v1=v1: np.minimum(Z - (H - drop), np.minimum(between(X, Y, a0, w0, a1, w1, True), between(X, Y, c0, v0, c1, v1, False))), soft)
     if walked:  # where feet went, along the middle of the width, the top is worn hollow
         reach = W * N("stoneTreadShare")
         g.F = np.maximum(g.F, (Z - (H - N("stoneTreadWornM") * np.exp(-(X / reach) ** 2))).astype(np.float32))

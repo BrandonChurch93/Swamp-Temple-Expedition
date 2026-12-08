@@ -402,20 +402,24 @@ def fine_hollow(N, lo, height_name):
 def slab_of(g, co):
     """For each point of a stone floor or wall (stone.py keeps each slab of its top by its plan): which slab of the top it stands in (-1 on the courses
     under the top), and how far it stands from that slab's nearest joint, in metres (the rim of the whole thing is no joint)."""
+    import stone  # a joint may stray from its straight line (stone.py, off): the slab's bounds stray with it
     nv = len(co)
     which, edge = np.full(nv, -1, dtype=np.int64), np.full(nv, np.inf)
     al, ac = (co[:, 0], co[:, 1]) if g.slabs_along_x else (co[:, 1], co[:, 0])
+    ways = getattr(g, "slab_ways", None) or [(None, None, None, None)] * len(g.slabs)
     a_min, a_max = min(s_[0] for s_ in g.slabs), max(s_[1] for s_ in g.slabs)
     c_min, c_max = min(s_[2] for s_ in g.slabs), max(s_[3] for s_ in g.slabs)
     top_course = co[:, 2] >= g.slabs_from_z
     for k, (a0, a1, c0, c1) in enumerate(g.slabs):
-        lo_a = a0 if a0 > a_min else -np.inf
-        hi_a = a1 if a1 < a_max else np.inf
-        lo_c = c0 if c0 > c_min else -np.inf
-        hi_c = c1 if c1 < c_max else np.inf
+        w0, w1, v0, v1 = ways[k]
+        lo_a = a0 + stone.off(w0, ac) if a0 > a_min else np.full(nv, -np.inf)
+        hi_a = a1 + stone.off(w1, ac) if a1 < a_max else np.full(nv, np.inf)
+        lo_c = c0 + stone.off(v0, al) if c0 > c_min else np.full(nv, -np.inf)
+        hi_c = c1 + stone.off(v1, al) if c1 < c_max else np.full(nv, np.inf)
+        lo_a, hi_a, lo_c, hi_c = (np.broadcast_to(v, (nv,)) for v in (lo_a, hi_a, lo_c, hi_c))
         inside = top_course & (al >= lo_a) & (al < hi_a) & (ac >= lo_c) & (ac < hi_c)
         which[inside] = k
-        edge[inside] = np.minimum(np.minimum(al[inside] - lo_a, hi_a - al[inside]), np.minimum(ac[inside] - lo_c, hi_c - ac[inside]))
+        edge[inside] = np.minimum(np.minimum(al[inside] - lo_a[inside], hi_a[inside] - al[inside]), np.minimum(ac[inside] - lo_c[inside], hi_c[inside] - ac[inside]))
     return which, edge
 
 
@@ -473,6 +477,12 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         if N.j.get("stone") and "stoneMossHigh" in N.n:  # a stone floor or wall keeps a share of those patches: a small one where the walker treads, a larger one on a wall or a kerb
             high = high * N("stoneMossHigh")[0 if N.j.get("stoneWalked") else 1]
         moss = np.clip(up + N("mossInHollow") * (1.0 - open_) + N("mossPatch") * patch - N("mossLess") * (1.0 - co[:, 2] / H) + high, 0, 1)
+    if N.j.get("stone") and "stoneJointMoss" in N.n and getattr(g, "slabs", None) and float(N("stoneJointMoss")[0]) != 0.0:
+        # moss and silt lie in the joints of a top, as in the joints of the approved picture's way: how much at a joint's middle, its reach in metres from the joint's middle, and how far the
+        # slow noise of the moss breaks the line (0: an even line; 1: none where that noise is lowest). Where the data names none, or names 0, the moss is what it was before these lines.
+        jm = N("stoneJointMoss")
+        _, edge_m = slab_of(g, co)
+        moss = np.clip(moss + float(jm[0]) * np.clip(1.0 - edge_m / float(jm[1]), 0.0, 1.0) * np.clip(1.0 - float(jm[2]) * (1.0 - np.clip(patch, -1.0, 1.0)), 0.0, 1.0), 0, 1)
     if "faceMoss" in N.n and not lies and not N.j.get("stone") and not N.j.get("plinth"):
         # the face of a standing head (no lying head, no stone of the way, no plinth) stays clear of moss, as the picture's faces are: bare carved stone, the moss on the crown, the band and the sides
         fk = N("faceMoss")  # the share of the moss kept on the face, the face's half width in metres, from which share of the height it begins (it ends at the band's lower edge), the fade of its edge in metres
