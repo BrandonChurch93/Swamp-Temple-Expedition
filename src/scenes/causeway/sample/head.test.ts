@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, toneUnevenFaults, toneSaidFaults, flakeFaults, type FlakesSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootEndFaults, rootFootReachFaults, plinthsDue, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, toneUnevenFaults, toneSaidFaults, flakeFaults, type FlakesSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -506,6 +506,69 @@ describe('the sample causeway head: a file for each tier', () => {
     // an other head whose record speaks of the turn says the others' own: told from one that says the sample head's
     told[Object.keys(told)[0]].roots = { lines: 1, ease: list('variantRootEase'), thickFrom: list('variantRootThickFrom'), openLead: lead };
     expect(has(rootEaseFaults(told, list('variantRootEase'), list('variantRootThickFrom'), false, leadOfOthers), /were turned aside over/)).toBe(true);
+  });
+
+  it("ends the feet of an upright head's roots where the plinth meets the platform (take 48; the deputy's picture note of 6:18 AM MT, Dec 8, 2026, on take 46 beside S04: the feet ran over the plinth's edge and down onto the sunlit paving and ended like long toes; they end in the joints, not on the open paving): the record of every tier of every upright head that bears roots says its feet as the data has them (rootFoot, rootGroundTaperM) and a longest run over the platform that ends where the data ends it, and in every such file no root stands further out of the plinth's box under the head's foot than the data's rootFootOutM; told from a record that is silent, from one laid by other numbers, from a run past the data's, from counts that are none, from a file whose root lies out on the paving, whose roots do not come down, without roots, and from data that is no run", () => {
+    const list = (name: string): number[] => data.numbers[name].v as number[];
+    const [at, taper, step, out] = [list('rootFoot'), numberOf('rootGroundTaperM'), numberOf('rootStepM'), numberOf('rootFootOutM')];
+    type Said = { roots?: RootsSaid; file: string };
+    // every upright head: the sample head's tiers and the other upright heads' (a head that bears no roots says none and is left alone)
+    const heads: { key: string; name: string; record: Said }[] = [
+      ...TIERS.map((t) => ({ key: `the sample head, ${t}`, name: solid.name, record: headTable.tiers[t] as unknown as Said })),
+      ...Object.entries(headTable.others ?? {}).flatMap(([name, entry]) => Object.entries(entry.tiers).map(([t, r]) => ({ key: `${name}, ${t}`, name, record: r as unknown as Said }))),
+    ];
+    const upright = (): Record<string, Said> => JSON.parse(JSON.stringify(Object.fromEntries(heads.map((h) => [h.key, h.record])))) as Record<string, Said>;
+    expect(rootEndFaults(upright(), at, taper, step)).toEqual([]);
+    const bearing = heads.filter((h) => h.record.roots !== undefined);
+    expect(bearing.length).toBeGreaterThan(TIERS.length);
+    expect(new Set(bearing.map((h) => h.name)).size).toBeGreaterThan(1);
+    // the take's own numbers: a run ends inside the room a foot has beside the plinth, and every upright head's feet are laid by the same numbers (no other head keeps its own)
+    expect(at[0] + step).toBeLessThan(out);
+    const keptWhole = Object.keys((data.numbers as unknown as Record<string, { v: Record<string, unknown> }>).variantKept.v);
+    expect(keptWhole).not.toContain('rootFoot');
+    expect(keptWhole).not.toContain('rootGroundTaperM');
+    const first = bearing[0].key;
+    const withFoot = (change: (f: NonNullable<RootsSaid['foot']>) => void): Record<string, Said> => {
+      const c = upright();
+      change(c[first].roots!.foot!);
+      return c;
+    };
+    const c = upright();
+    delete c[first].roots!.foot;
+    expect(has(rootEndFaults(c, at, taper, step), /does not say how its roots' feet were laid/)).toBe(true);
+    expect(has(rootEndFaults(withFoot((f) => { f.at[0] += 0.25; }), at, taper, step), /its roots' feet were laid by/)).toBe(true);
+    expect(has(rootEndFaults(withFoot((f) => { f.groundTaperM *= 2; }), at, taper, step), /thin to their ends over/)).toBe(true);
+    expect(has(rootEndFaults(withFoot((f) => { f.runMostM = at[0] + 2 * step; }), at, taper, step), /over the platform before it went in/)).toBe(true);
+    expect(has(rootEndFaults(withFoot((f) => { f.onPlatform = 0.5; }), at, taper, step), /no whole count from 0 to its lines/)).toBe(true);
+    expect(has(rootEndFaults(withFoot((f) => { f.onPlatform = 0; }), at, taper, step), /do not go together/)).toBe(true);
+    expect(has(rootEndFaults(upright(), [-0.1, at[1]], taper, step), /does not begin with a run of 0 m or more/)).toBe(true);
+    expect(has(rootEndFaults(upright(), at, 0, step), /no length over 0/)).toBe(true);
+    expect(has(rootEndFaults(upright(), at, taper, 0), /is not over 0/)).toBe(true);
+    // the files: under the head's foot stands its plinth (the thing of the layout it stands on); no root lies further out of that box than the room the data gives a foot
+    const area = areaOf(sources, UNIT);
+    const stands = plinthsDue(area.solids, solid.name);
+    const halfOf = (name: string): [number, number] => {
+      const head = area.solids.find((s) => s.name === name)!;
+      const under = stands.find((s) => s.centre[0] === head.centre[0] && s.centre[2] === head.centre[2])!;
+      return [under.size![0] / 2, under.size![2] / 2];
+    };
+    const roots = data.materials.roots;
+    const files = new Map(bearing.map((h) => [h.record.file, h.name]));
+    expect(files.size).toBeGreaterThanOrEqual(TIERS.length);
+    for (const [file, name] of files) {
+      const b = new Uint8Array(readFileSync(join(ROOT, file)));
+      const half = halfOf(name);
+      expect(rootFootReachFaults(b, roots, half, out), file).toEqual([]);
+      // told from the same roots over a plinth narrower by that room: they lie out on the paving then
+      expect(has(rootFootReachFaults(b, roots, [half[0] - out, half[1] - out], out), /lies on the open paving/), file).toBe(true);
+    }
+    // broken copies of the sample head's heaviest file: a root pushed out over the paving, the roots lifted off the plinth, a file without roots
+    const half = halfOf(solid.name);
+    expect(has(rootFootReachFaults(broken((g) => changeRows(g, primOf(g, roots).attributes.POSITION, (r) => (r[1] < 0 ? [r[0] * 1.5, r[1], r[2]] : r))), roots, half, out), /lies on the open paving/)).toBe(true);
+    expect(has(rootFootReachFaults(broken((g) => changeRows(g, primOf(g, roots).attributes.POSITION, (r) => [r[0], Math.abs(r[1]), r[2]])), roots, half, out), /no root comes down the plinth/)).toBe(true);
+    expect(has(rootFootReachFaults(broken((g) => { g.json.materials!.find((m) => m.name === roots)!.name = 'some-other-bark'; }), roots, half, out), /has no mesh of the material/)).toBe(true);
+    expect(has(rootFootReachFaults(bytes, roots, half, 0), /is not over 0/)).toBe(true);
+    expect(has(rootFootReachFaults(bytes, roots, [0, half[1]], out), /are not over 0/)).toBe(true);
   });
 
   it("shades the sample head's roots where they lie on the stone from further off than the other heads' (take 25), and says so: the record of every tier says the data's rootBridgeM and rootHollowReachM, and an other head that says them says what it keeps; told from a record that is silent on either, from one that says the other heads' numbers, and from data that is not over 0", () => {
