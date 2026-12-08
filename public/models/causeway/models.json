@@ -248,7 +248,7 @@
     "height": "causeway-deck-paved-way.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1635603
+     "height": 1700816
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -258,7 +258,7 @@
     "height": "causeway-deck-paved-way.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1814323
+     "height": 1805432
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -268,7 +268,7 @@
     "height": "causeway-deck-paved-way.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 309978
+     "height": 306517
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -5336,15 +5336,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/causeway-deck-paved-way.rough.glb",
-     "bytes": 421636,
-     "sha256": "d736cbb27d1b09825f082b76eda25f63a52adf856aed2d447c923f7be866bf03",
+     "bytes": 420300,
+     "sha256": "fd9f4c50c9b82f8e7914f93cee4f1ce92008d8143144e640f9b77ef638d451a6",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 4472,
-       "points": 2826
+       "triangles": 4542,
+       "points": 2897
       }
      ],
      "plantFeet": [],
@@ -5391,7 +5391,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneJointMoss",
+       "stoneJointWander",
        "stoneJointWidthM",
+       "stoneMossTop",
        "stoneSlabDropM",
        "stoneSlabM",
        "stoneSlabTone",
@@ -5409,8 +5412,8 @@
       "file": "public/models/causeway/causeway-deck-paved-way.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 309978,
-      "sha256": "8e3bf95e3a224769d62f57b2e2f71083480abc9f04a6b1c240179242ec423fca",
+      "bytes": 306517,
+      "sha256": "8e0dc189730f212c2b8d4de4fd298f9b809625a6878d4e04e32617fcb3981f7a",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5418,15 +5421,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/causeway-deck-paved-way.preview.glb",
-     "bytes": 1922048,
-     "sha256": "93c2918f90adcff39fa0caade08ed702b86f13fa189575fc237d08cf85d92956",
+     "bytes": 1889524,
+     "sha256": "c9b0ec44f9c24f4b781528e8c8b495ac4bbf2ca2562c4d86d62b5daa63c378ed",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 12477,
-       "points": 7297
+       "triangles": 12296,
+       "points": 7146
       }
      ],
      "plantFeet": [],
@@ -5473,7 +5476,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneJointMoss",
+       "stoneJointWander",
        "stoneJointWidthM",
+       "stoneMossTop",
        "stoneSlabDropM",
        "stoneSlabM",
        "stoneSlabTone",
@@ -5491,8 +5497,8 @@
       "file": "public/models/causeway/causeway-deck-paved-way.preview.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 2048,
-      "bytes": 1814323,
-      "sha256": "eeada5cba2f71e940907aaa5f1984a2cb13ab4b4a7db3cbcfe2f0e74f00c2abd",
+      "bytes": 1805432,
+      "sha256": "94e6250428c134afafaac684120205f5039095497a344e66a090d0d2e50726e1",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5500,15 +5506,15 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/causeway-deck-paved-way.glb",
-     "bytes": 2672244,
-     "sha256": "5c13f05c8b4dab0f33f8b7b74396e03b4bbacde382fe04ac4ff223bd75e9f074",
+     "bytes": 2706976,
+     "sha256": "d9630558fafe40293955ee6af3fafd659051f9043d711b2f863346eaa4f90745",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 34329,
-       "points": 18870
+       "triangles": 34468,
+       "points": 18991
       }
      ],
      "plantFeet": [],
@@ -5555,7 +5561,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneJointMoss",
+       "stoneJointWander",
        "stoneJointWidthM",
+       "stoneMossTop",
        "stoneSlabDropM",
        "stoneSlabM",
        "stoneSlabTone",
@@ -5573,8 +5582,8 @@
       "file": "public/models/causeway/causeway-deck-paved-way.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 2048,
-      "bytes": 1635603,
-      "sha256": "f3227966272733b27e89a596ff80385618cad0c1017b3819149511f2929cca74",
+      "bytes": 1700816,
+      "sha256": "60ff35935a71d60ad1a2f07bd29212167182ae2e3b0caf84c1429437d13726d8",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
