@@ -1445,8 +1445,8 @@
      "lapel": {
       "from01": 0.3,
       "to01": 0.99,
-      "fromDeg": 60,
-      "toDeg": 80,
+      "fromDeg": 52,
+      "toDeg": 72,
       "rollM": 0.008,
       "proudM": 0.014,
       "alongEdge": true,
@@ -1457,30 +1457,30 @@
       {
        "from01": 0.46,
        "to01": 0.7,
-       "fromDeg": 54,
-       "toDeg": 84,
+       "fromDeg": 46,
+       "toDeg": 76,
        "proudM": 0.012
       },
       {
        "from01": 0.66,
        "to01": 0.745,
-       "fromDeg": 53,
-       "toDeg": 85,
+       "fromDeg": 45,
+       "toDeg": 77,
        "proudM": 0.017,
        "tone01": 0.75
       },
       {
        "from01": 0.08,
        "to01": 0.26,
-       "fromDeg": 57,
-       "toDeg": 87,
+       "fromDeg": 49,
+       "toDeg": 79,
        "proudM": 0.012
       },
       {
        "from01": 0.23,
        "to01": 0.3,
-       "fromDeg": 56,
-       "toDeg": 88,
+       "fromDeg": 48,
+       "toDeg": 80,
        "proudM": 0.017,
        "tone01": 0.75
       }
@@ -1505,8 +1505,8 @@
      "skirt": {
       "from01": -0.08,
       "to01": 0.36,
-      "fromDeg": 52,
-      "toDeg": 100,
+      "fromDeg": 44,
+      "toDeg": 92,
       "topM": 0.012,
       "flareM": 0.065,
       "waveM": 0.02,
@@ -1528,11 +1528,11 @@
       "flaps": [
        [
         0.695,
-        69.0
+        61.0
        ],
        [
         0.262,
-        72.0
+        64.0
        ]
       ],
       "rM": 0.016,
@@ -1546,9 +1546,9 @@
     "cage": {
      "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; gap 3 of the still of take 26 beside S11: `his cloth is closed over him, where S11's jacket hangs open`): the jacket stands open wider and lower (`halfDeg` 45 to 60, `from01` 0.34 to 0.24: the bones of his back show under the ribs), its turned-back fronts, pockets and skirts moved out with the opening's edge (`front.lapel` 60 to 76 degrees, the pockets 15 degrees farther round, `front.skirt.fromDeg` 45). By eye in a working look in the modelling program beside S11, unmarked.",
      "note": "Take 17 (S11; gap 2 of take 16: `the ribs are a ladder of bars on a trunk where S11 has an open cage with the spine behind it`): the jacket's faces over the chest are left out, between `from01` and `to01` of the line from pelvis to chest and within `halfDeg` to each side of the front; inside lies a dark bowl `deepM` deep (`bowl`: the power its fall is raised to; the look's blue mask shuts its skin), the bones of the back before it (`spineBackM` behind the jacket's front, each `spineM` in radius, one every `spinePitchM`), the ribs round from the back to the breastbone (`ribs`: `inM` inside the jacket's round, no wider than `halfWideM`; `frontDeg` where a rib meets the breastbone, `freeDeg` where the lowest ends free, `backDeg` where it is lost in the jacket; `droopM` how far it falls on its way round), and the breastbone (`breast`: from and to; `breastM`). The ribs, the breastbone and the dark of `face` are not built while this key stands. The build's own starting numbers, by eye beside S11, unmarked.",
-     "from01": 0.14,
+     "from01": 0.18,
      "to01": 1.07,
-     "halfDeg": 40,
+     "halfDeg": 32,
      "rows": 10,
      "cols": 10,
      "roughRows": 4,
@@ -1580,7 +1580,7 @@
        1.25
       ]
      },
-     "waist01": 1.2,
+     "waist01": 1.15,
      "straight": true,
      "barrel": {
       "proudM": 0.045,
@@ -1635,8 +1635,8 @@
      "smooth01": 0.5,
      "skinInM": 0.012,
      "skinFrontDeg": [
-      52,
-      70
+      44,
+      62
      ],
      "crumple": {
       "M": 0.007,
@@ -1792,26 +1792,26 @@
     "seed": 3
    },
    "clothStain": {
-    "base": 0.34,
-    "dark": 0.75,
+    "base": 0.52,
+    "dark": 0.85,
     "scaleM": 0.3,
     "from01": 0.55,
     "edge01": 0.3,
     "seed": 11,
-    "fold01": 0.55,
+    "fold01": 0.6,
     "low": {
      "overM": 0.3,
-     "dark": 0.7
+     "dark": 0.8
     },
     "fine": {
      "scaleM": 0.018,
-     "dark": 0.92,
+     "dark": 0.95,
      "from01": 0.5,
      "edge01": 0.25,
      "seed": 5
     },
     "dust": {
-     "pale": 1.25,
+     "pale": 1.15,
      "from01": 0.55
     }
    },
@@ -1859,7 +1859,9 @@
    "take49NoteCloth": "Take 49, the clothes (Dec 7, 2026; the deputy's note n3072, 11:33 AM MT, on take 48 beside S11, its first line: `His clothes are one flat glowing ochre without folds, seams or dirt; S11's are a dull olive jacket and trousers with creases and dust`): `clothStain` takes four optional keys of the bake's code, each taken back by removing it: `fold01` 0.65 (the cloth's own tone falls by that share at the bottom of a fold and along a sewn edge, where the look's blue mask is shut, so that folds and seams are read under the ray's flat light too), `low` (dirt from the floor up: down to 0.6 of the tone at the floor, none 0.3 m above it), `fine` (a second, finer run of stains 0.018 m wide), `dust` (paler by 1.45 where the cloth looks up: shoulders, thighs, the sleeves' tops); the broad stains darker and wider (`dark` 0.75 to 0.45, `from01` 0.6 to 0.55) and smaller (`scaleM` 0.22 to 0.14 m). The cloth's colour itself (`Khaki cloth`) is the look's. Text before a look. The jacket's body: `body.drape.crumple` (optional key of the bake's code, taken back by removing it): creases across the body after its fall, up to 0.01 m deep, 0.09 m apart up the trunk and 0.25 m long round it, their bottoms shut in the look's blue mask. A fold's bottom shut further in the look's blue mask (`body.drape.dark01` and `folds.drape.dark01` 0.5 to 0.75).",
    "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11, gap 1 as it stands in the RECIPE: `his cloth: a dark blotched shag with ragged sleeves and no collar, pocket, button or crease that is read, the lap one dark lump, where S11's is an even dull olive, creased`). Take 49 went too far: the broad stains were strong and small and read as blots, not as dirt. The cloth's tone is evened: the broad stains weaker and larger (`clothStain.dark` 0.45 to 0.75, `scaleM` 0.14 to 0.3 m), the fine run fainter (`fine.dark` 0.82 to 0.92), the dirt from the floor lighter (`low.dark` 0.6 to 0.7), the dust less pale (`dust.pale` 1.45 to 1.25), the fold's fall a little less (`fold01` 0.65 to 0.55), the base a little up (`base` 0.32 to 0.34); the jacket's creases fewer, longer and shallower (`body.drape.crumple` M 0.01 to 0.007, `alongM` 0.09 to 0.13, `acrossM` 0.25 to 0.35, `dark01` 0.7 to 0.5). Take 49 had `clothStain` {base: 0.32, dark: 0.45, scaleM: 0.14, from01: 0.55, edge01: 0.3, seed: 11, fold01: 0.65, low: {overM: 0.3, dark: 0.6}, fine: {scaleM: 0.018, dark: 0.82, from01: 0.5, edge01: 0.25, seed: 5}, dust: {pale: 1.45, from01: 0.55}} and `crumple` {M: 0.01, alongM: 0.09, acrossM: 0.25, sharp: 2.0, dark01: 0.7, easeCells: 3, seed: 2}.",
    "take50NoteBones": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11: `his ribs a flat pale ladder`, `the lap one dark lump with the left hand lost in it`; the deputy's picture note of 2:31 PM MT on take 48: `the torso reads as a solid mannequin`): his left hand lies on top of the raised knee's cloth, not in it (`joints.handL` [0.04, 0.49, 0.45] to [0.05, 0.525, 0.49]); the bones a little darker with deeper stains (`boneStain.base` 0.46 to 0.4, `dark` 0.35 to 0.3; their colour is the look's); the cage rounder to the front (`body.cage.barrel.proudM` 0.03 to 0.045 m). Taken back by setting the numbers back.",
-   "take51Note": "Take 51, text before a look (Dec 7, 2026; the working look of take 50 beside S11: `the jacket is shut round the cage as a tube, where S11's hangs open off the shoulders with the spine and the pelvis seen under the ribs`; the deputy's picture note of 2:31 PM MT: `the torso reads as a solid mannequin`): the jacket stands open wider and falls apart toward the waist (`body.cage.halfDeg` 29 to 40 degrees at the collar, `waist01` 1.0 to 1.2: 48 degrees at the waist, where the cage, `halfWideM` wide, about fills it; the opening begins lower, `from01` 0.24 to 0.14), so that the cage is seen round and the spine under it; the pockets, their flaps' buttons, the skirt and the skin under the fronts are moved round with the opening's edge. The skull is larger (`skull.radiusM` 0.082 to 0.092 m, `upM` 0.105 to 0.113 m; the working look of take 50 beside S11: `the skull is small over the shoulders, where S11's is as broad as half the cage`). Take 50 had: {\"cage.halfDeg\": 29, \"cage.waist01\": 1.0, \"cage.from01\": 0.24, \"drape.skinFrontDeg\": [34, 58], \"pockets\": [[37, 72], [36, 73], [37, 74], [36, 75]], \"skirt.fromDeg\": 24, \"buttons.flaps\": [[0.695, 54.5], [0.262, 55.5]]}. Taken back by setting those numbers back."
+   "take51Note": "Take 51, text before a look (Dec 7, 2026; the working look of take 50 beside S11: `the jacket is shut round the cage as a tube, where S11's hangs open off the shoulders with the spine and the pelvis seen under the ribs`; the deputy's picture note of 2:31 PM MT: `the torso reads as a solid mannequin`): the jacket stands open wider and falls apart toward the waist (`body.cage.halfDeg` 29 to 40 degrees at the collar, `waist01` 1.0 to 1.2: 48 degrees at the waist, where the cage, `halfWideM` wide, about fills it; the opening begins lower, `from01` 0.24 to 0.14), so that the cage is seen round and the spine under it; the pockets, their flaps' buttons, the skirt and the skin under the fronts are moved round with the opening's edge. The skull is larger (`skull.radiusM` 0.082 to 0.092 m, `upM` 0.105 to 0.113 m; the working look of take 50 beside S11: `the skull is small over the shoulders, where S11's is as broad as half the cage`). Take 50 had: {\"cage.halfDeg\": 29, \"cage.waist01\": 1.0, \"cage.from01\": 0.24, \"drape.skinFrontDeg\": [34, 58], \"pockets\": [[37, 72], [36, 73], [37, 74], [36, 75]], \"skirt.fromDeg\": 24, \"buttons.flaps\": [[0.695, 54.5], [0.262, 55.5]]}. Taken back by setting those numbers back.",
+   "take54Note": "Take 54, text before a look (Dec 7, 2026; S11; the deputy's picture note of 10:02 PM MT on `sideroom.test` of `main` beside picture 11: `wears only scraps (the picture: jacket and trousers)`; the page's still of takes 52 and 53 beside S11, gap 1 as it stands in the RECIPE: `the jacket is a dark blotched shell round the cage`, `the sleeves and the trouser legs are dark mottled lumps with ragged ends`). The maker's tone of his cloth alone; no point moves. Outside the patch of light his cloth drew near black, so that what is cloth was not read as a jacket and trousers at all: the look's `khaki-cloth` is 0.2, 0.185, 0.1 (READ) and the cloth's tone stood at 0.34 of it before its stains. The cloth is lighter and evener: `clothStain.base` 0.34 to 0.52; the broad stains fainter (`dark` 0.75 to 0.85), the fine run fainter (`fine.dark` 0.92 to 0.95), the dirt from the floor lighter (`low.dark` 0.7 to 0.8), the dust less pale on the lighter cloth (`dust.pale` 1.25 to 1.15); a fold's bottom and a sewn edge a little darker against it (`fold01` 0.55 to 0.6), so that seams, pockets and folds are drawn on the cloth. Take 48's cloth, at a tone near 1, read `one flat glowing ochre` in the ray (the deputy's note n3072); this stands at half of that. Take 53 had: {\"base\": 0.34, \"dark\": 0.75, \"fold01\": 0.55, \"low.dark\": 0.7, \"fine.dark\": 0.92, \"dust.pale\": 1.25}. Taken back by setting those numbers back.",
+   "take54NoteJacket": "Take 54, the jacket's fronts (Dec 8, 2026; S11; the deputy's picture note of 10:02 PM MT: `wears only scraps (the picture: jacket and trousers)`; the page's still of takes 52 and 53: the cage fills his chest from side to side and the jacket is a rim round it, where S11's fronts cover the outer thirds of his chest with their pockets toward the eye): the opening is narrower (`body.cage.halfDeg` 40 to 32 degrees at the collar, `waist01` 1.2 to 1.15: 37 degrees at the waist; it begins a little higher, `from01` 0.14 to 0.18), half way back to take 50's, which read as a tube; the turned-back fronts, the four pockets, their flaps' buttons, the skirt and the skin under the fronts are moved 8 degrees in with the opening's edge. Take 53 had: {\"cage.halfDeg\": 40, \"cage.waist01\": 1.2, \"cage.from01\": 0.14, \"lapel\": [60, 80], \"pockets\": [[54, 84], [53, 85], [57, 87], [56, 88]], \"skirt\": [52, 100], \"buttons.flaps\": [[0.695, 69.0], [0.262, 72.0]], \"drape.skinFrontDeg\": [52, 70]}. Taken back by setting those numbers back."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
