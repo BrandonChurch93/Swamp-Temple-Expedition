@@ -195,6 +195,52 @@ def ball(sh, middle, half, rings, around, row, bind):
     for ra, rb in zip(rows, rows[1:]):
         for j in range(around): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], middle)
 
+def eye_places():
+    """Where the eyes stand, each with its radius and the way it looks: [(middle, radius, out)]. With eyes.onJaws (S08 and the fight from the walker's eyes:
+    the reared animal shows him its jaws, and the fore body's top is turned away from him) the knot stands on the jaws' upper front: each eye where a line
+    from the jaws' middle height, upDeg over straight ahead, leaves the two jaws' lumps, sunk into the lump by sunk01 of its radius. Without it, as before:
+    small bumps in two rows on the fore body's top."""
+    if not EY.get('onJaws'):
+        places = []
+        for across, along in EY['rows']:
+            z = EY['atLong01'] * LONG + along * LONG
+            half, mid, over, _ = body_section(z)
+            x = across * WIDE
+            places.append((Vector((x, mid + over * math.sqrt(max(0.0, 1 - (x / half) ** 2)), z)), EY['radiusWide01'] * WIDE, Vector((0, 1, 0))))
+        return places
+    middles = [Vector((side * JW['atWide01'] * WIDE, JW['atTall01'] * TALL, JW['atLong01'] * LONG)) for side in SIDES]
+    half = Vector((JW['halfWide01'] * WIDE, JW['halfTall01'] * TALL, JW['halfLong01'] * LONG))
+    places = []
+    for across, up_deg, size in EY['jawRows']:
+        radius = EY['radiusWide01'] * WIDE * size
+        way = Vector((0, math.sin(math.radians(up_deg)), -math.cos(math.radians(up_deg))))
+        start = Vector((across * WIDE, middles[0].y, middles[0].z))
+        far = None
+        for m in middles:
+            p = Vector(((start.x - m.x) / half.x, (start.y - m.y) / half.y, (start.z - m.z) / half.z))
+            q = Vector((way.x / half.x, way.y / half.y, way.z / half.z))
+            a, b, c = q.dot(q), 2 * p.dot(q), p.dot(p) - 1
+            if b * b - 4 * a * c >= 0: far = max(far if far is not None else -1e9, (-b + math.sqrt(b * b - 4 * a * c)) / (2 * a))
+        assert far is not None, 'an eye stands beside both jaws'
+        places.append((start + way * (far - radius * EY['sunk01']), radius, way))
+    return places
+
+EYES = eye_places() if EY.get('onJaws') else []  # set before the jaws' hair is stood: a bristle keeps off an eye
+
+def eye_balls(sh, row):
+    """The eyes: each a small ball, dark, with a pale point where it would send the light back (eyes.glint: the one surface of the file is dull, so an
+    eye's shine is laid into its tone, toward glint.way, pale within glint.deg of it)."""
+    G = EY.get('glint')
+    for middle, radius, _ in eye_places():
+        first = len(sh.v)
+        ball(sh, middle, (radius,) * 3, EY['rings'], EY['around'], row, {BODY: 1.0})
+        if not G: continue
+        to = Vector(G['way']).normalized()
+        edge = math.cos(math.radians(G['deg']))
+        for i in range(first, len(sh.v)):
+            k = (sh.v[i] - middle).normalized().dot(to)
+            if k > edge: sh.joint[i] = lerp(PR['tone']['byKind']['eye'], G['tone'], ease((k - edge) / (1 - edge)))
+
 def jaw_hairs(sh, middle, half, row, bind, seed):
     """The hair of a jaw (jaws.hair; S08: the two jaws are dark and shaggy over the fangs): bristles over the lump of a jaw, each a thin spike of three sides
     that leans down toward the fang, as the body's are. Stood by measure: a round every stepM down the jaw, a bristle every stepM round it. None over the
@@ -230,6 +276,13 @@ def jaw_hairs(sh, middle, half, row, bind, seed):
                 # that point and stands off the jaw's round lower end no more (jaws.hair.lowReachNote).
                 long_m = min(long_m, H['lowReach01'] * (off + Vector((0, half[1], 0))).length)
             lean = math.radians((H.get('guardLeanDeg', H['leanDeg']) if guard else H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(seed, i, j, 2)))
+            run = (out * math.cos(lean) + along * math.sin(lean)) * long_m
+            near = None  # how near the bristle's run, from its root to its tip, passes an eye's middle, in that eye's radii
+            for at, r, _ in EYES:
+                t = max(0.0, min(1.0, (at - foot).dot(run) / run.dot(run)))
+                d = (foot + run * t - at).length / r
+                near = d if near is None else min(near, d)
+            if near is not None and near < EY['bareRadii']: continue  # the eyes stand bare in the jaws' hair (eyes.bareRadii)
             uv = strip_uv(row, (b / TWO_PI) % 1, i / n)
             sh.out = out
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
@@ -243,7 +296,11 @@ def jaw_hairs(sh, middle, half, row, bind, seed):
                 # of the animal's middle plane is darker at its tip, down to partTone at the plane itself.
                 k = min(1.0, abs((middle + off).x) / (H['partWide01'] * half[0]))
                 sh.tip = min(sh.tip, H['partTone'] + (sh.tip - H['partTone']) * k * k * (3 - 2 * k))
-            tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
+            if near is not None and EY.get('ringRadii') and sh.tip is not True and near < EY['ringRadii']:
+                # The ring (eyes.ringTone): a dark eye is not read in dark hair, so the bristles round the knot are paler at their tips, eased back to
+                # the jaw's own tone at ringRadii of an eye's radius from its middle.
+                sh.tip = lerp(EY['ringTone'], sh.tip, ease((near - EY['bareRadii']) / (EY['ringRadii'] - EY['bareRadii'])))
+            tip = sh.point(foot + run, uv)
             sh.tip = False; sh.out = None
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
     sh.tag = kind
@@ -515,12 +572,7 @@ def build():
         tube(sh, rows, LG['around'], row, across_fang); row += 1
         bones.append((fang_name(side), root, rows[-1][0], BODY))
     sh.tag = 'eye'
-    for across, along in EY['rows']:
-        z = EY['atLong01'] * LONG + along * LONG
-        half, mid, over, _ = body_section(z)
-        x = across * WIDE
-        y = mid + over * math.sqrt(max(0.0, 1 - (x / half) ** 2))
-        ball(sh, (x, y, z), (EY['radiusWide01'] * WIDE,) * 3, EY['rings'], EY['around'], row, {BODY: 1.0})
+    eye_balls(sh, row)
     return sh, bones
 
 def to_blender(p): return (p[0], -p[2], p[1])
