@@ -1502,6 +1502,8 @@
    {
     "name": "gripping roots",
     "along": {"turnDeg": 30},
+    "ownTone": {"root01": [0.32, 0.5], "furrow01": 0.6, "along01": 0.3, "alongGain": 0.8, "alongScaleM": 0.5, "plain": 0.4},
+    "take55Note": "Take 55 of the heart (written 8:37 AM MT, Dec 8, before its bake; the deputy's note n3087: 12b has 'a few great cracked roots, grey with moss on their tops'). Seen in take 54's pairs beside picture 12b, unmarked: the roots round the idol stand pale cream and smooth as bone, the hair roots bright orange. MEASURED from the built files (takes 46 to 54): these roots carry no maker's tone (`_TONE`), so the look draws them at the row's own colour. One change: each kind names a tone of its own (`ownTone`, the keys of wallGrowth.rootTone): a number for the whole root from the place it starts at, darker in the bed of a bark furrow and in places along its length; the hair roots darker than the gripping roots.",
     "take54Note": "Take 54 of the heart (written 8:24 AM MT, Dec 8, before its bake). Seen in take 53's pairs beside picture 12b, unmarked: with a way of its own at every ring the specks went and fine bands lay across the roots instead, like a rope's lay. Read alone (src/world/surfaces.ts): the grain's long way is the world's place times the direction named, so a direction that turns from ring to ring makes it race. One change: `along` is {turnDeg}: the way named is held over a stretch of the root and taken anew only where the root has turned by more than turnDeg from it; within a stretch the grain runs evenly, within turnDeg of the root's own way.",
     "take53Note": "Take 53 of the heart (written 8:15 AM MT, Dec 8, before its bake; the deputy's note n3087: the roots round the idol 'rough as sandpaper'). MEASURED by code from the built files (takes 46 to 52): the tangents of these roots run round the root (their share along the root's way 0.06 to 0.09 of 1), and the look lays a surface's grain along the tangents where a file names no way of its own (src/world/surfaces.ts, grainFrom, read alone): so the grain turned once round each thin root and stood as specks. One change: with `along` every point of these roots says which way the root runs (`_ALONG`), whole and cut alike. A kind without the key is made as before.",
     "take52Note": "Take 52 of the heart (written 7:59 AM MT, Dec 8, before its bake; the deputy's note n3087: the roots round the idol 'rough as sandpaper'; MEASURED by code from the built files of take 50: along the gripping roots the surface's map moves 4.07 lengths a metre, along the tree's roots down the trunk 1.23, along the thick root across the altar 1.66: the grain lies three times as close on the idol's roots, which the eye is nearest to). A trial, one change: the gripping roots have a map length of their own, tileM 0.8 m (the thing's 0.25 m before; the hair roots keep it), so that the grain is as wide on them as on the tree's roots.",
@@ -1567,6 +1569,7 @@
    {
     "name": "hair roots",
     "along": {"turnDeg": 30},
+    "ownTone": {"root01": [0.2, 0.32], "furrow01": 0.5, "along01": 0.3, "alongGain": 0.8, "alongScaleM": 0.3, "plain": 0.26},
     "count": 10,
     "leanM": [
      -0.14,

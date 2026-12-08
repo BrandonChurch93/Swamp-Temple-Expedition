@@ -499,7 +499,7 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
     surface's grain along it. Without it the grain follows the tangents of the root's map, which run round the root (MEASURED from the built files). A call without it is made as before."""
     V, F, UV, C, along = [], [], [], [], 0.0; AW = []
     T = SH['roots'].get('tone') if tone else None
-    RT = (SH.get('wallGrowth') or {}).get('rootTone') if (not lies or rtone) else None   # (the heart's take 49: with `rtone` a root that passes `lies` carries it too: the tree's roots down its trunk)   # the gate, take 58: each root a tone of its own (the maker's tone, `_TONE`): a number for the whole root from the place it starts at, darker in the bed of a bark furrow and in places along its length. No seed draws for it. A unit without the key: as before
+    RT = rtone if isinstance(rtone, dict) else (SH.get('wallGrowth') or {}).get('rootTone') if (not lies or rtone) else None   # (the heart's take 55: `rtone` may be a tone of the kind's own, with the keys of wallGrowth.rootTone)   # (the heart's take 49: with `rtone` a root that passes `lies` carries it too: the tree's roots down its trunk)   # the gate, take 58: each root a tone of its own (the maker's tone, `_TONE`): a number for the whole root from the place it starts at, darker in the bed of a bark furrow and in places along its length. No seed draws for it. A unit without the key: as before
     TNs = []
     if RT: hq = math.sin(pts[0][0] * 12.9898 + pts[0][1] * 78.233 + pts[0][2] * 37.719) * 43758.5453; rt0 = lerp(RT['root01'][0], RT['root01'][1], hq - math.floor(hq))
     if T:
@@ -2440,7 +2440,7 @@ def build_cut_vines():
                         if L.get('clump') and (noise.noise(Vector((seedv + 17.3, pts[i][1] / L['clump']['scaleM'], 5.7))) + 1) / 2 >= lerp(L['clump']['top01'], L['clump']['foot01'], i / m): continue   # the gate's cut vines, take 4 (seen beside S05: every strand wore leaves evenly from top to foot, a curtain of beads; S05's vines bear their leaves in bunches, thickest under the lintel, with bare lengths between and below): a leaf is kept where a noise along the strand passes, more toward the top (clump.top01) than toward the foot (clump.foot01); every number is drawn as before, so that no strand, no cut and no other leaf moves; kinds without the key are made as before
                         leaves.append((i, V, [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]], [(0.5, 0.0), (0.0, L['widestAt01']), (0.5, 1.0), (1.0, L['widestAt01'])] * 2))
             # The whole strand.
-            tube(shape(whole, mat), pts, radii, kind['sides'], kind.get('tileM', K['tileM']), both=bool(kind.get('ways')), tone=False, lies=lies, bark=BKk, way=kind.get('along') or False)   # a root on a way of its own starts in the open: closed at its start too
+            tube(shape(whole, mat), pts, radii, kind['sides'], kind.get('tileM', K['tileM']), both=bool(kind.get('ways')), tone=False, lies=lies, bark=BKk, way=kind.get('along') or False, rtone=kind.get('ownTone') or False)   # a root on a way of its own starts in the open: closed at its start too
             for _i, V, Fc, UV in leaves: shape(whole, slug(L['material'])).add(V, Fc, UV)
             # The same strand in pieces: where the blade goes through it, and the lengths below.
             want = floor + rng.uniform(*K['cutOverFloorM']); ic = max(2, min(m - 2, next((i for i, q in enumerate(pts) if q[1] <= want), m - 2)))
@@ -2448,7 +2448,7 @@ def build_cut_vines():
             if wy and wy.get('cutAt01') is not None: ic = max(2, min(m - 2, round(m * wy['cutAt01']))); dc = (Vector(pts[ic + 1]) - Vector(pts[ic - 1])).normalized()   # take 48: a way may name where the blade goes through it (a share of its length; the draw before it is kept, so that every other root is made as before), and its bare wood lies across the way there
             name = f'hang-{k:02d}'; key = f'{cut}@{name}'; pv = Vector(pts[0]); a = rng.uniform(-S['axisTurnDeg'], S['axisTurnDeg']) * math.pi / 180
             NODES[key] = {'node': name, 'p': pv, 'q': Quaternion((1, 0, 0, 0)), 'pivot': pv, 'moves': {'kind': 'swing', 'startShare': round(rng.uniform(*S['startShare01']), 3), 'axis': [round(math.sin(a), 6), 0.0, round(math.cos(a), 6)], 'deg': round(rng.uniform(*S['deg']) * rng.choice((-1, 1)), 2), 'turns': round(rng.uniform(*S['turns']), 2)}}
-            tube(shape(key, mat), pts[:ic + 1], radii[:ic + 1], kind['sides'], kind.get('tileM', K['tileM']), both=bool(kind.get('ways')), tone=False, lies=lies, bark={**BKk, 'tipM': BKk['tornM'], 'tipLeast01': BKk['tornLeast01']} if BKk else None, way=kind.get('along') or False); disc(shape(key, slug(K['cutMaterial'])), pts[ic], radii[ic] * (BKk['tornLeast01'] ** BKk['tipPower'] if BKk else 1.0), kind['sides'], -1, dc)
+            tube(shape(key, mat), pts[:ic + 1], radii[:ic + 1], kind['sides'], kind.get('tileM', K['tileM']), both=bool(kind.get('ways')), tone=False, lies=lies, bark={**BKk, 'tipM': BKk['tornM'], 'tipLeast01': BKk['tornLeast01']} if BKk else None, way=kind.get('along') or False, rtone=kind.get('ownTone') or False); disc(shape(key, slug(K['cutMaterial'])), pts[ic], radii[ic] * (BKk['tornLeast01'] ** BKk['tipPower'] if BKk else 1.0), kind['sides'], -1, dc)
             for i, V, Fc, UV in leaves:
                 if i < ic: shape(key, slug(L['material'])).add(V, Fc, UV)
             below = sum((Vector(pts[i + 1]) - Vector(pts[i])).length for i in range(ic, m)); count = max(1, math.ceil(below / F['lengthM'])); ends = [ic + round((m - ic) * j / count) for j in range(count + 1)]
@@ -2463,7 +2463,7 @@ def build_cut_vines():
                 lift = max(0.0, max((Vector(q) - ft).dot(d) for q in sub)) + max(rad) + (K['leafLiftM'] if L else 0.0); s45 = math.sqrt(0.5)
                 NODES[key] = {'node': name, 'p': Vector((rx, floor_at(rx, rz) + lift, rz)), 'q': Quaternion((s45, d.z * s45, 0, -d.x * s45)), 'pivot': ft,
                               'moves': {'kind': 'fall', 'startShare': round(rng.uniform(*F['startShare01']), 3), 'dropShare': round(rng.uniform(*F['dropShare01']), 3), 'from': [round(v, 4) for v in ft], 'drop': [round(ft.x, 4), round(floor + rad[-1], 4), round(ft.z, 4)]}}
-                tube(shape(key, mat), sub, rad, kind['sides'], kind.get('tileM', K['tileM']), both=True, tone=False, lies=lies, bark={**BKk, 'tipM': BKk['tipM'] if j == count - 1 else None} if BKk else None, way=kind.get('along') or False)
+                tube(shape(key, mat), sub, rad, kind['sides'], kind.get('tileM', K['tileM']), both=True, tone=False, lies=lies, bark={**BKk, 'tipM': BKk['tipM'] if j == count - 1 else None} if BKk else None, way=kind.get('along') or False, rtone=kind.get('ownTone') or False)
                 if j == 0: disc(shape(key, slug(K['cutMaterial'])), sub[0], rad[0], kind['sides'], 1, dc)
                 for i, V, Fc, UV in leaves:
                     if a0 <= i < a1 or (j == count - 1 and i == a1): shape(key, slug(L['material'])).add(V, Fc, UV)
