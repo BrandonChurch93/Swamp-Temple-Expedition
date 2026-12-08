@@ -522,6 +522,22 @@ function passLook(p: Performer, r: Route, target: number, run: boolean, changed:
 }
 
 /**
+ * Whether the hand that is asked down stays down past the end of this act: the outline's next act puts away what
+ * that hand holds. The hand then goes from its low rest straight to where the thing rides (`play`, the act of
+ * putting away, lets it go as the hand sets out), not up between the two. Before, the look at the thing let the
+ * hand go as it ended, and the hand came up to its rest while the lantern went back to his belt: at the idol, the
+ * roots cut, the whole blade stood from the lower right of his view to its middle, its tip beside the idol, for a
+ * second before it was put away (MEASURED Dec 8, 2026, 7:06 AM MT: ticks 33,905 to 33,980; SEEN at tick 33,940).
+ * Not a hand that is down for a creature or under the water: those have their own ends.
+ */
+function goesAwayNext(c: Ctx): boolean {
+  const low = c.r.low;
+  const next = (c.ahead ?? [])[0];
+  if (low === null || low.until !== null || low.fight === true || low.wet === true) return false;
+  return next !== undefined && next.verb === STOW && next.thing !== undefined && holders(c.p, next.thing).includes(low.hand);
+}
+
+/**
  * Asks the hand at his right down (`Route.low`) for a look, also where it is on its way up from a look before: it
  * turns round from where it is, at the share of its way that `lowTick` gives it at this tick, with no leap. Before,
  * a look that asked while the hand came up from another was not heard, and the hand stood up through that look
@@ -3319,7 +3335,8 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
     }
   }
   // The hand at his right comes up again as he turns from it.
-  if (c.r.low !== null && c.r.low.until === null) c.r.low.until = p.state.tick;
+  // The hand stays down where what it holds is put away next (`goesAwayNext`).
+  if (c.r.low !== null && c.r.low.until === null && !goesAwayNext(c)) c.r.low.until = p.state.tick;
   lanternBack(p, c.r, took);
 }
 
@@ -3620,7 +3637,8 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
     pickUp(p, thing);
     return;
   }
-  if (act.verb === STOW) { stow(p, thing); return; }
+  // A hand that stayed down for it (`goesAwayNext`) is let go as it sets out to where the thing rides.
+  if (act.verb === STOW) { if (r.low !== null && r.low.until === null && r.low.fight !== true && r.low.wet !== true && holders(p, thing).includes(r.low.hand)) r.low.until = p.state.tick; stow(p, thing); return; }
   if (act.verb === HOLD) { hold(p, thing); return; }
   if (act.verb === HAND_VERBS[2]) { toCutStand(c); setDown(p, thing); return; }
   if (act.verb === HAND_VERBS[3]) {
@@ -3724,7 +3742,7 @@ export function wholeRoute(p: Performer): Told {
       const waits = opensFor(p, acts.slice(n + 1));
       if (waits !== null) c.opened = waits;
       else if (linger !== undefined) stay(c, linger.looks, lingers.times, seen, reads);
-      if (c.r.low !== null && c.r.low.until === null) c.r.low.until = p.state.tick;
+      if (c.r.low !== null && c.r.low.until === null && !goesAwayNext(c)) c.r.low.until = p.state.tick;
       c.r.hands = false;
     } catch (fault) {
       if (!(fault instanceof Missed)) throw fault;
