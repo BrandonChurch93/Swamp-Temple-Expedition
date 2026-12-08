@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { modelFaults, plinthDampFaults, plinthDarkFaults, plinthFaults, plinthRingFaults, plinthsDue, pointCountFaults, readGlb, sheetFaults, standingFaults, toneFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type PlinthDark, type PlinthRecord } from './checks.ts';
+import { modelFaults, plinthDampFaults, plinthDarkFaults, plinthFaults, plinthRingFaults, plinthsDue, pointCountFaults, readGlb, sheetFaults, standingFaults, toneFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type PlinthDark, type PlinthRecord, type PlinthRingTone } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, plinth, plinthRecord, plinthSolids, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -93,13 +93,13 @@ describe('the plinths of the causeway: the table', () => {
 });
 
 describe('the plinths of the causeway: the carved ring', () => {
-  it("has the ring on every plinth as the data has it (take 32; the layout's note on the near left plinth: carved with ripple rings): rings, or since take 49 the turns of one wound line, that leave stone between them and stay on the front, and the record of every tier says how they were cut, how far a ring strays and whether the carving is one wound line; told from a record that is silent, from one cut by other numbers, from rings too wide for their count, from a ring larger than the front, and from data that is no ring", () => {
+  it("has the ring on every plinth as the data has it (take 32; the layout's note on the near left plinth: carved with ripple rings): eight rings or more round one middle (take 49 alone had the turns of one wound line), that leave stone between them and stay on the front, and the record of every tier says how they were cut, how far a ring strays and whether the carving is one wound line; told from a record that is silent, from one cut by other numbers, from rings too wide for their count, from a ring larger than the front, and from data that is no ring", () => {
     const [ring, groove, kept] = [numberOf<number[]>('plinthRing'), numberOf<number[]>('plinthRingGrooveM'), numberOf<number[]>('plinthRingKept')];
     const [stray, wound] = [numberOf<number>('plinthRingStray'), numberOf<number>('plinthRingSpiral')];
     expect(plinthRingFaults(fresh(), ring, groove, kept, stray, wound)).toEqual([]);
-    // the take's own numbers (take 49): one line wound outward in five turns or more, where take 32 had eight rings round one middle (my reading of S04 then: eight or nine fine even rings; my reading now, beside the trials: one wound line of about six turns; both named in REPORT.md)
-    expect(wound).not.toBe(0);
-    expect(ring[2]).toBeGreaterThanOrEqual(5);
+    // the take's own numbers (take 50, by the lead's ruling of 1:25 PM MT, Dec 8, 2026, passed on in note n3124): rings round one middle, eight or more, as the layout's note names them (ripple rings) and as take 32 had them; take 49 alone wound them into one line of five turns or more, by my reading of S04 then, which the ruling does not share (both named in REPORT.md). A faint reading is mended by the groove, not by the motif.
+    expect(wound).toBe(0);
+    expect(ring[2]).toBeGreaterThanOrEqual(8);
     const first = names[0];
     const lightest = TIERS.find((t) => plinths[first].tiers[t].tier === t)!;
     const withRing = (change: (r: { at: number[]; grooveM: number[]; kept: number[]; stray?: number; wound?: number }) => void): ReturnType<typeof fresh> => {
@@ -134,19 +134,24 @@ describe('the plinths of the causeway: the carved ring', () => {
 });
 
 describe('the plinths of the causeway: dark and damp', () => {
-  it("has every plinth darker than its row and damp on its upright faces as the data has it (take 48; the plinth under the near left head of S04 is dark wet stone, darkest at the water, where a plinth in its row's own colour stood as pale as the head on it): the record of every tier says the data's plinthTone and plinthWet and the tones its bake wrote, and every file bears them, each point's tone the data's at its height, darkest at the foot, no upright face drier than the data's wet at its height; told from a record that is silent, from one darkened or wetted by other numbers or under another name, from tones the data does not bound, from a file without the row, of one tone, with dry sides, of another material, and from data that is no tone", () => {
+  it("has every plinth darker than its row and damp on its upright faces as the data has it (take 48; the plinth under the near left head of S04 is dark wet stone, darkest at the water, where a plinth in its row's own colour stood as pale as the head on it): the record of every tier says the data's plinthTone and plinthWet and the tones its bake wrote, and every file bears them; since take 50 the carved rings bear tones of their own, the stone between them pale and a groove's floor dark (the rings made to read by the groove, by the lead's ruling of 1:25 PM MT, Dec 8, 2026), said by every record and borne by every file, each point's tone the data's at its height, darkest at the foot, no upright face drier than the data's wet at its height; told from a record that is silent, from one darkened or wetted by other numbers or under another name, from tones the data does not bound, from a file without the row, of one tone, with dry sides, of another material, and from data that is no tone", () => {
     const [tone, wet, test] = [numberOf<number[]>('plinthTone'), numberOf<number[]>('plinthWet'), numberOf<number[]>('plinthDarkTest')];
     const row = data.attributes.tone;
     const tol = numberOf('toneRowTolerance');
     const [uprightMost, toneTol, wetTol] = test;
     const stone = data.materials.stone;
-    expect(plinthDarkFaults(fresh(), tone, wet, row, tol)).toEqual([]);
+    const ringTone = numberOf<number[]>('plinthRingTone');
+    const ringOf = (wide: number, t: readonly number[] = ringTone): PlinthRingTone => ({ at: numberOf<number[]>('plinthRing'), grooveM: numberOf<number[]>('plinthRingGrooveM'), stray: numberOf<number>('plinthRingStray'), tone: t, wide });
+    expect(plinthDarkFaults(fresh(), tone, wet, row, tol, ringTone)).toEqual([]);
+    // the take's own numbers of the rings: the stone between them paler than the plinth anywhere, a groove's floor darker
+    expect(ringTone[0]).toBeGreaterThan(tone[1]);
+    expect(ringTone[1]).toBeLessThan(tone[0]);
     // the take's own numbers: darker than the row's own colour, darkest at the foot; damp, most at the foot
     expect(tone[0]).toBeLessThan(tone[1]);
     expect(tone[1]).toBeLessThan(1);
     expect(wet[0]).toBeGreaterThan(wet[1]);
     expect(wet[1]).toBeGreaterThan(0);
-    const damp = (b: Uint8Array, tall: number, t = tone, w = wet): string[] => plinthDampFaults(b, stone, row, t, w, tall, uprightMost, toneTol, wetTol);
+    const damp = (b: Uint8Array, tall: number, t = tone, w = wet, ring: PlinthRingTone | null = null): string[] => plinthDampFaults(b, stone, row, t, w, tall, uprightMost, toneTol, wetTol, ring);
     expect(made.length).toBeGreaterThanOrEqual(names.length);
     for (const { record } of made) {
       const b = bytesOf(record.file);
@@ -154,10 +159,15 @@ describe('the plinths of the causeway: dark and damp', () => {
       const tall = record.plinth!.tall;
       // the file bears the least and the greatest tone its record says, and each point the data's at its height
       expect(toneFaults(b, stone, row, [said[0], said[2]], tol), record.file).toEqual([]);
-      expect(damp(b, tall), record.file).toEqual([]);
+      const wide = record.plinth!.wide;
+      expect(damp(b, tall, tone, wet, ringOf(wide)), record.file).toEqual([]);
+      // told from a test that knows of no tones of the rings (the pale stone between them is then off the tone at its height), and from data that has the rings paler or darker than the file bears them
+      expect(has(damp(b, tall), /bear a tone that is not the data's at their height/), record.file).toBe(true);
+      expect(has(damp(b, tall, tone, wet, ringOf(wide, [ringTone[0] + 2 * toneTol, ringTone[1], ringTone[2], ringTone[3]])), /bears the tone of the stone between the rings/), record.file).toBe(true);
+      expect(has(damp(b, tall, tone, wet, ringOf(wide, [ringTone[0], ringTone[1] - 2 * toneTol, ringTone[2], ringTone[3]])), /bears the tone of a groove's floor/), record.file).toBe(true);
       // told from data that has the plinth palest at its foot, and from data that has it wet through
-      expect(has(damp(b, tall, [tone[1], tone[0]]), /bear a tone that is not the data's at their height/), record.file).toBe(true);
-      expect(has(damp(b, tall, tone, [1, 1]), /are drier than the data's wet at their height/), record.file).toBe(true);
+      expect(has(damp(b, tall, [tone[1], tone[0]], wet, ringOf(wide)), /bear a tone that is not the data's at their height/), record.file).toBe(true);
+      expect(has(damp(b, tall, tone, [1, 1], ringOf(wide)), /are drier than the data's wet at their height/), record.file).toBe(true);
     }
     // broken copies of the table
     const first = names[0];
@@ -170,13 +180,17 @@ describe('the plinths of the causeway: dark and damp', () => {
       c[first].tiers[lightest] = { ...c[first].tiers[lightest], plinth: { ...p, dark: d } };
       return c;
     };
-    const faults = (c: ReturnType<typeof fresh>): string[] => plinthDarkFaults(c, tone, wet, row, tol);
+    const faults = (c: ReturnType<typeof fresh>): string[] => plinthDarkFaults(c, tone, wet, row, tol, ringTone);
     const c = fresh();
     c[first].tiers[lightest] = { ...c[first].tiers[lightest], plinth: { ...c[first].tiers[lightest].plinth!, dark: undefined } };
     expect(has(faults(c), /does not say how its stone was darkened/)).toBe(true);
     expect(has(faults(withDark((d) => { d.tone = [tone[0], 1]; })), /its stone was darkened by/)).toBe(true);
     expect(has(faults(withDark((d) => { d.wet = [0, 0]; })), /its upright faces were wetted by/)).toBe(true);
     expect(has(faults(withDark((d) => { d.attribute = 'COLOR_0'; })), /its tone stands under/)).toBe(true);
+    expect(has(faults(withDark((d) => { d.ring = null; })), /its carved rings were toned by/)).toBe(true);
+    expect(has(faults(withDark((d) => { d.ring = [ringTone[1], ringTone[0], ringTone[2], ringTone[3]]; })), /its carved rings were toned by/)).toBe(true);
+    expect(has(plinthDarkFaults(fresh(), tone, wet, row, tol, [ringTone[1], ringTone[0], ringTone[2], ringTone[3]]), /are not a tone of the stone between the rings over a tone of a groove's floor/)).toBe(true);
+    expect(has(plinthDarkFaults(fresh(), tone, wet, row, tol), /the data has them from/)).toBe(true);
     expect(has(faults(withDark((d) => { d.stone = null; })), /names no least, mean and greatest tone of its stone that rise/)).toBe(true);
     expect(has(faults(withDark((d) => { d.stone = [d.stone![2], d.stone![1], d.stone![0]]; })), /names no least, mean and greatest tone of its stone that rise/)).toBe(true);
     expect(has(faults(withDark((d) => { d.stone = [d.stone![0], d.stone![1], 1]; })), /the data has them from/)).toBe(true);
@@ -210,6 +224,7 @@ describe('the plinths of the causeway: dark and damp', () => {
     expect(has(damp(broken((g) => { delete primOf(g).attributes[row]; }), tall), new RegExp(`has no ${row}`))).toBe(true);
     expect(has(toneFaults(broken((g) => { delete primOf(g).attributes[row]; }), stone, row, tone, tol), new RegExp(`has no ${row}`))).toBe(true);
     expect(has(damp(broken((g) => setEach(g, primOf(g).attributes[row], 0, tone[1])), tall), /bear a tone that is not the data's at their height/)).toBe(true);
+    expect(has(damp(broken((g) => setEach(g, primOf(g).attributes[row], 0, tone[1])), tall, tone, wet, ringOf(record.plinth!.wide)), /bears the tone of the stone between the rings/)).toBe(true);
     expect(has(toneFaults(broken((g) => setEach(g, primOf(g).attributes[row], 0, tone[1])), stone, row, tone, tol), /run from/)).toBe(true);
     expect(has(damp(broken((g) => setEach(g, primOf(g).attributes.COLOR_0, 1, 0)), tall), /are drier than the data's wet at their height/)).toBe(true);
     expect(has(damp(broken((g) => setEach(g, primOf(g).attributes.NORMAL, 1, 1)), tall), /no point of .* stands on an upright face/)).toBe(true);

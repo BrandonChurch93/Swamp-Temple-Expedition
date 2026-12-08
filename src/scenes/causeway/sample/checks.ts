@@ -1112,7 +1112,7 @@ export interface EyeSaid { socketDepthM: number; lidOuterM: number[]; lidInnerM:
  * `rootGroundTaperM` as the bake had them, how many lines ran on over the platform before they went into it, and the
  * longest such run in metres, as the bake measured them along each line.
  */
-export interface RootFootSaid { at: number[]; groundTaperM: number; onPlatform: number; runMostM: number; upright?: number | null }
+export interface RootFootSaid { at: number[]; groundTaperM: number; onPlatform: number; runMostM: number; upright?: number | null; diveKeep?: number | null }
 
 /**
  * Where the roots' feet end, as the records say it (take 48; the deputy's picture note of 6:18 AM MT, Dec 8, 2026, on
@@ -1164,6 +1164,31 @@ export function rootUprightFaults(sample: Record<string, { roots?: RootsSaid }>,
       if (!r.roots?.foot) continue;
       const said = r.roots.foot.upright ?? 1;
       if (said !== want) faults.push(`"${name}": its roots kept ${String(said)} of the foot's swing on the plinth's upright sides, the data has ${String(want)} for ${whose}`);
+    }
+  }
+  return faults;
+}
+
+/**
+ * How a root's end goes into the stone, as the records say it (take 50; scratch trials V1 and V2 of Dec 8, 2026,
+ * by the bake's own lines: a thick root of the sample head went under the near left plinth's top 0.042 m thick and
+ * ended 0.041 m thick, a blunt stub in the sun on the plinth's edge from the camera of `S04`; thinned over its
+ * dive it ends as a point). What is wrong. Nothing where: the data's `rootDiveKeep` (the share of its thickness
+ * a root of the sample head keeps at the end of its dive) and the share kept for the other heads are over 0 and
+ * at most 1; every record of the sample head that says its roots' feet says the data's share; and every such
+ * record of an other head says the share kept for it, where a record that names none was baked before the
+ * number stood and kept the whole thickness (1). A record without roots says nothing and is left alone.
+ */
+export function rootDiveKeepFaults(sample: Record<string, { roots?: RootsSaid }>, others: Record<string, { roots?: RootsSaid }>, keep: number, keptKeep: number): string[] {
+  const faults: string[] = [];
+  if (!(Number.isFinite(keep) && keep > 0 && keep <= 1)) faults.push(`the data keeps ${String(keep)} of a root's thickness at the end of its dive: no share over 0 and up to 1`);
+  if (!(Number.isFinite(keptKeep) && keptKeep > 0 && keptKeep <= 1)) faults.push(`the data keeps ${String(keptKeep)} of a root's thickness at the end of its dive for the other heads: no share over 0 and up to 1`);
+  if (faults.length > 0) return faults;
+  for (const [records, want, whose] of [[sample, keep, 'the sample head'], [others, keptKeep, 'an other head']] as const) {
+    for (const [name, r] of Object.entries(records)) {
+      if (!r.roots?.foot) continue;
+      const said = r.roots.foot.diveKeep ?? 1;
+      if (said !== want) faults.push(`"${name}": its roots kept ${String(said)} of their thickness at the end of the dive, the data has ${String(want)} for ${whose}`);
     }
   }
   return faults;
@@ -2279,7 +2304,9 @@ export function othersFaults(
 /** The ring carved on a plinth's front as a bake cut it: the data's `plinthRing`, `plinthRingGrooveM` and `plinthRingKept`. */
 export interface PlinthRing { at: number[]; grooveM: number[]; kept: number[]; stray?: number; wound?: number }
 /** A plinth's stone as its bake darkened it (take 48): under which name the file bears the maker's tone, the data's `plinthTone` and `plinthWet` as the bake had them, and the least, the mean and the greatest tone it wrote. */
-export interface PlinthDark { attribute?: string; tone?: number[] | null; wet?: number[] | null; stone?: number[] | null }
+export interface PlinthDark { attribute?: string; tone?: number[] | null; wet?: number[] | null; stone?: number[] | null; ring?: number[] | null }
+/** The carved rings' own tones on a plinth's front, for the test of a file (take 50): the data's `plinthRing`, `plinthRingGrooveM`, `plinthRingStray` and `plinthRingTone`, and the plinth's width. */
+export interface PlinthRingTone { at: readonly number[]; grooveM: readonly number[]; stray: number; tone: readonly number[]; wide: number }
 export interface PlinthRecord extends TierRecord {
   plinth?: { wide: number; tall: number; deep: number; ring?: PlinthRing; dark?: PlinthDark };
   stone?: { wide: number; tall: number; deep: number };
@@ -2303,9 +2330,9 @@ export function plinthsDue(solids: readonly LayoutSolid[], sampleName: string): 
  * 0; `plinthRingKept` is a factor of 1 or more and a multiple over 0; on every plinth of the table the ring
  * stays on the front (its middle's height less its radius is 0 or more, plus its radius the plinth's height
  * at most) and the rings leave stone between them (the radius divided by the count is more than a ring's
- * width); and the record of every tier says the three as the data has them. Since take 49 (the carving as one
- * line wound outward round the middle, as the near left plinth of `S04` has it by my eye, where rings round one
- * middle stood; the layout's note names the motif "ripple rings") also: the data's `plinthRingStray` is a part
+ * width); and the record of every tier says the three as the data has them. Since take 49 (which wound the carving
+ * into one line by my reading of `S04` then; take 50 has rings round one middle again, by the lead's ruling of
+ * 1:25 PM MT, Dec 8, 2026: the layout's note names the motif "ripple rings") also: the data's `plinthRingStray` is a part
  * of a ring's radius from 0 on, so small that two neighbouring rings cannot cross (under 1 in twice the count
  * and 1); `plinthRingSpiral` is 1 or -1 (one wound line, and which way it winds) or 0 (rings); and the record of
  * every tier says both as the data has them.
@@ -2346,14 +2373,20 @@ export function plinthRingFaults(plinths: Record<string, { tiers: Record<string,
  * upright face at the foot and at the top); and the record of every tier of every plinth says its dark: the file's
  * row of the tone under the data's name for it, the two lists as the data has them, and a least, a mean and a
  * greatest tone that rise and lie between the lesser and the greater of the data's two within `tolerance`.
+ * Since take 50 (the rings made to read by the groove: the stone between the rings pale, a groove's floor dark, as the
+ * near left plinth of `S04` has pale worn ridges between dark troughs), where `ringTone` is given: it is the tone of
+ * the stone between the rings and the tone of a groove's floor, each over 0 and up to 1, the first the greater, and
+ * two shares of a groove's depth that rise, from 0 to 1; the record says it as the data has it; and the least and the
+ * greatest tone of the stone may reach as far as the ring's two as well.
  */
-export function plinthDarkFaults(plinths: Record<string, { tiers: Record<string, PlinthRecord | undefined> }>, tone: readonly number[], wet: readonly number[], row: string, tolerance: number): string[] {
+export function plinthDarkFaults(plinths: Record<string, { tiers: Record<string, PlinthRecord | undefined> }>, tone: readonly number[], wet: readonly number[], row: string, tolerance: number, ringTone: readonly number[] | null = null): string[] {
   const faults: string[] = [];
   if (!(tone.length === 2 && tone.every((v) => Number.isFinite(v) && v > 0 && v <= 1))) faults.push(`the data's tone of a plinth, [${tone.join(', ')}], is not two numbers over 0 and up to 1`);
+  if (ringTone !== null && !(ringTone.length === 4 && ringTone.every((v) => Number.isFinite(v)) && ringTone[1] > 0 && ringTone[0] > ringTone[1] && ringTone[0] <= 1 && ringTone[2] >= 0 && ringTone[3] > ringTone[2] && ringTone[3] <= 1)) faults.push(`the data's tones of a plinth's carved rings, [${ringTone.join(', ')}], are not a tone of the stone between the rings over a tone of a groove's floor, both over 0 and up to 1, and two shares of the groove's depth that rise`);
   if (!(wet.length === 2 && wet.every((v) => Number.isFinite(v) && v >= 0 && v <= 1))) faults.push(`the data's wet of a plinth's upright faces, [${wet.join(', ')}], is not two shares from 0 to 1`);
   if (faults.length > 0) return faults;
   const same = (a: readonly number[] | null | undefined, b: readonly number[]): boolean => Array.isArray(a) && a.length === b.length && a.every((v, i) => v === b[i]);
-  const [least, most] = [Math.min(...tone), Math.max(...tone)];
+  const [least, most] = [Math.min(...tone, ...(ringTone ?? []).slice(0, 2)), Math.max(...tone, ...(ringTone ?? []).slice(0, 2))];
   for (const [name, entry] of Object.entries(plinths)) {
     for (const [tier, r] of Object.entries(entry.tiers)) {
       if (!r?.plinth) continue;
@@ -2362,6 +2395,7 @@ export function plinthDarkFaults(plinths: Record<string, { tiers: Record<string,
       if (said.attribute !== row) faults.push(`"${name}", ${tier}: its tone stands under "${String(said.attribute)}", the data names the row "${row}"`);
       if (!same(said.tone, tone)) faults.push(`"${name}", ${tier}: its stone was darkened by [${String(said.tone)}], the data has [${tone.join(', ')}]`);
       if (!same(said.wet, wet)) faults.push(`"${name}", ${tier}: its upright faces were wetted by [${String(said.wet)}], the data has [${wet.join(', ')}]`);
+      if (ringTone !== null && !same(said.ring, ringTone)) faults.push(`"${name}", ${tier}: its carved rings were toned by [${String(said.ring)}], the data has [${ringTone.join(', ')}]`);
       const s = said.stone;
       if (!(Array.isArray(s) && s.length === 3 && s.every((v) => Number.isFinite(v)) && s[0] <= s[1] && s[1] <= s[2])) faults.push(`"${name}", ${tier}: the record names no least, mean and greatest tone of its stone that rise: ${JSON.stringify(s ?? null)}`);
       else if (s[0] < least - tolerance || s[2] > most + tolerance) faults.push(`"${name}", ${tier}: its stone's tones run from ${String(s[0])} to ${String(s[2])}, the data has them from ${String(least)} to ${String(most)}`);
@@ -2377,15 +2411,20 @@ export function plinthDarkFaults(plinths: Record<string, { tiers: Record<string,
  * `toneTolerance` from the data's at its height (`tone`: at the foot and at the top, straight between); or a point
  * on an upright face (its normal's upward part no more than `uprightMost`) is drier than the data's wet at its height
  * (`wet`: at the foot and at the top, straight between; the green of the point colour) by more than `wetTolerance`.
- * A face may be wetter: the top's own wet and the stone's hollows add to it.
+ * A face may be wetter: the top's own wet and the stone's hollows add to it. Since take 50, where `ring` is given
+ * (the carved rings' own tones): a point of the front that lies within the outermost ring (its radius with the
+ * rings' stray and a groove's width added) may bear, in place of the tone at its height, any tone from a groove's
+ * floor to the stone between the rings; and it is wrong if no such point bears the pale tone of the stone between
+ * the rings, or none the dark tone of a groove's floor: the rings would then read by their shadow alone, faint.
  */
-export function plinthDampFaults(bytes: Uint8Array, material: string, row: string, tone: readonly number[], wet: readonly number[], tall: number, uprightMost: number, toneTolerance: number, wetTolerance: number): string[] {
+export function plinthDampFaults(bytes: Uint8Array, material: string, row: string, tone: readonly number[], wet: readonly number[], tall: number, uprightMost: number, toneTolerance: number, wetTolerance: number, ring: PlinthRingTone | null = null): string[] {
   if (!(tall > 0)) return [`the plinth's height, ${String(tall)} m, is not over 0.`];
   if (!(uprightMost > 0 && uprightMost < 1 && toneTolerance > 0 && wetTolerance > 0)) return [`the data's measures for the test of a plinth's dark, ${String(uprightMost)}, ${String(toneTolerance)} and ${String(wetTolerance)}, are not a share between 0 and 1 and two numbers over 0.`];
   const glb = readGlb(bytes);
   const faults: string[] = [];
   let found = false;
-  let [points, offTone, upright, dry] = [0, 0, 0, 0];
+  let [points, offTone, upright, dry, pale, dark] = [0, 0, 0, 0, 0, 0];
+  const [ringY, ringR] = ring === null ? [0, 0] : [ring.at[0] * tall, ring.at[1] * Math.min(ring.wide, tall) * (1 + ring.stray) + ring.grooveM[0]];
   for (const mesh of glb.json.meshes ?? []) {
     for (const prim of mesh.primitives) {
       if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
@@ -2398,7 +2437,11 @@ export function plinthDampFaults(bytes: Uint8Array, material: string, row: strin
       for (let i = 0; i < at.length; i += 1) {
         const h = Math.min(Math.max(at[i][1] / tall, 0), 1);
         points += 1;
-        if (Math.abs(tones[i][0] - (tone[0] + (tone[1] - tone[0]) * h)) > toneTolerance) offTone += 1;
+        const carved = ring !== null && at[i][2] > 0 && Math.hypot(at[i][0], at[i][1] - ringY) < ringR && tones[i][0] >= ring.tone[1] - toneTolerance && tones[i][0] <= ring.tone[0] + toneTolerance;
+        if (carved && ring !== null) {
+          if (tones[i][0] >= ring.tone[0] - toneTolerance) pale += 1;
+          if (tones[i][0] <= ring.tone[1] + toneTolerance) dark += 1;
+        } else if (Math.abs(tones[i][0] - (tone[0] + (tone[1] - tone[0]) * h)) > toneTolerance) offTone += 1;
         if (Math.abs(normals[i][1]) > uprightMost) continue;
         upright += 1;
         if (colours[i][1] < wet[0] + (wet[1] - wet[0]) * h - wetTolerance) dry += 1;
@@ -2408,6 +2451,8 @@ export function plinthDampFaults(bytes: Uint8Array, material: string, row: strin
   if (!found) return [`the file has no mesh of the material "${material}".`];
   if (faults.length > 0) return faults;
   if (offTone > 0) faults.push(`${offTone} of ${points} points of "${material}" bear a tone that is not the data's at their height (${String(tone[0])} at the foot, ${String(tone[1])} at the top).`);
+  if (ring !== null && pale === 0) faults.push(`no point of "${material}" within the carved rings bears the tone of the stone between the rings (${String(ring.tone[0])}): the rings read by their shadow alone.`);
+  if (ring !== null && dark === 0) faults.push(`no point of "${material}" within the carved rings bears the tone of a groove's floor (${String(ring.tone[1])}): the rings read by their shadow alone.`);
   if (upright === 0) faults.push(`no point of "${material}" stands on an upright face: the plinth's wet cannot be read.`);
   if (dry > 0) faults.push(`${dry} of ${upright} points on the upright faces of "${material}" are drier than the data's wet at their height (${String(wet[0])} at the foot, ${String(wet[1])} at the top).`);
   return faults;

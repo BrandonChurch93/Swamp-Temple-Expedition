@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootEndFaults, rootUprightFaults, rootFootReachFaults, plinthsDue, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, toneUnevenFaults, toneSaidFaults, flakeFaults, type FlakesSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootEndFaults, rootUprightFaults, rootDiveKeepFaults, rootFootReachFaults, plinthsDue, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, toneUnevenFaults, toneSaidFaults, flakeFaults, type FlakesSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -571,7 +571,7 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(rootFootReachFaults(bytes, roots, [0, half[1]], out), /are not over 0/)).toBe(true);
   });
 
-  it("takes a root of the sample head straight down a plinth's upright side (take 49; scratch trials T2 and T3 of Dec 8, 2026, by the bake's own lines: the old main root crossed the near left plinth's front slantwise and read from the camera of S04 as a thin stick leaning on it): the record of every tier of the sample head says the share of the foot's swing the data keeps there (rootFootUpright), every other upright head's record the share kept for it (variantKept; a record baked before the number stood names none and kept the whole swing); told from a sample record that says another share or none, from an other head's record that says the sample head's, and from data that is no share", () => {
+  it("takes a root of the sample head down a plinth's upright side with less swing aside than the other heads keep (take 49: straight down; since take 50 a third of the swing, each root a little aslant by its own chance; scratch trials T2 and T3 of Dec 8, 2026, by the bake's own lines: the old main root crossed the near left plinth's front slantwise and read from the camera of S04 as a thin stick leaning on it): the record of every tier of the sample head says the share of the foot's swing the data keeps there (rootFootUpright), every other upright head's record the share kept for it (variantKept; a record baked before the number stood names none and kept the whole swing); told from a sample record that says another share or none, from an other head's record that says the sample head's, and from data that is no share", () => {
     const kept = (data.numbers as unknown as Record<string, { v: Record<string, unknown> }>).variantKept.v;
     const [share, keptShare] = [numberOf('rootFootUpright'), kept.rootFootUpright as number];
     type Said = { roots?: RootsSaid };
@@ -596,6 +596,32 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(rootUprightFaults(ofSample(), o, share, keptShare), /for an other head/)).toBe(true);
     expect(has(rootUprightFaults(ofSample(), ofOthers(), 1.5, keptShare), /no share from 0 to 1/)).toBe(true);
     expect(has(rootUprightFaults(ofSample(), ofOthers(), share, -0.5), /for the other heads: no share from 0 to 1/)).toBe(true);
+  });
+
+  it("thins a root of the sample head to a point as it goes into the stone (take 50; scratch trials V1 and V2 of Dec 8, 2026, by the bake's own lines: a thick root went under the near left plinth's top and ended as thick as it came, a blunt stub in the sun on the plinth's edge from the camera of S04): the record of every tier of the sample head says the share of its thickness the data keeps at the end of a root's dive (rootDiveKeep), every other upright head's record the share kept for it (variantKept; a record baked before the number stood names none and kept the whole thickness); told from a sample record that says another share or none, from an other head's record that says the sample head's, and from data that is no share", () => {
+    const kept = (data.numbers as unknown as Record<string, { v: Record<string, unknown> }>).variantKept.v;
+    const [share, keptShare] = [numberOf('rootDiveKeep'), kept.rootDiveKeep as number];
+    type Said = { roots?: RootsSaid };
+    const copy = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
+    const ofSample = (): Record<string, Said> => copy(Object.fromEntries(TIERS.map((t) => [`the sample head, ${t}`, headTable.tiers[t] as unknown as Said])));
+    const ofOthers = (): Record<string, Said> => copy(Object.fromEntries(Object.entries(headTable.others ?? {}).flatMap(([name, entry]) => Object.entries(entry.tiers).map(([t, r]) => [`${name}, ${t}`, r as unknown as Said]))));
+    expect(rootDiveKeepFaults(ofSample(), ofOthers(), share, keptShare)).toEqual([]);
+    // the take's own numbers: the sample head's roots end thinner than the other heads', which keep what they were baked with
+    expect(share).toBeLessThan(keptShare);
+    expect(Object.values(ofSample()).filter((r) => r.roots?.foot !== undefined).length).toBe(TIERS.length);
+    const first = `the sample head, ${TIERS[0]}`;
+    let c = ofSample();
+    c[first].roots!.foot!.diveKeep = keptShare;
+    expect(has(rootDiveKeepFaults(c, ofOthers(), share, keptShare), /of their thickness at the end of the dive, the data has .* for the sample head/)).toBe(true);
+    c = ofSample();
+    delete c[first].roots!.foot!.diveKeep;
+    expect(has(rootDiveKeepFaults(c, ofOthers(), share, keptShare), /for the sample head/)).toBe(true);
+    const o = ofOthers();
+    const bearing = Object.keys(o).find((k) => o[k].roots?.foot !== undefined)!;
+    o[bearing].roots!.foot!.diveKeep = share;
+    expect(has(rootDiveKeepFaults(ofSample(), o, share, keptShare), /for an other head/)).toBe(true);
+    expect(has(rootDiveKeepFaults(ofSample(), ofOthers(), 0, keptShare), /no share over 0 and up to 1/)).toBe(true);
+    expect(has(rootDiveKeepFaults(ofSample(), ofOthers(), share, 1.5), /for the other heads: no share over 0 and up to 1/)).toBe(true);
   });
 
   it("shades the sample head's roots where they lie on the stone from further off than the other heads' (take 25), and says so: the record of every tier says the data's rootBridgeM and rootHollowReachM, and an other head that says them says what it keeps; told from a record that is silent on either, from one that says the other heads' numbers, and from data that is not over 0", () => {

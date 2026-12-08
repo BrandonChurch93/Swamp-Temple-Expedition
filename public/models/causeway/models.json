@@ -168,7 +168,7 @@
     "height": "plinth-of-the-far-left-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1594091
+     "height": 1603719
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -178,7 +178,7 @@
     "height": "plinth-of-the-far-left-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 541191
+     "height": 540948
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -188,7 +188,7 @@
     "height": "plinth-of-the-far-right-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1594582
+     "height": 1565514
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -198,7 +198,7 @@
     "height": "plinth-of-the-far-right-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 532239
+     "height": 529469
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -208,7 +208,7 @@
     "height": "plinth-of-the-near-left-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1430690
+     "height": 1532398
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -218,7 +218,7 @@
     "height": "plinth-of-the-near-left-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 496507
+     "height": 541528
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -228,7 +228,7 @@
     "height": "plinth-of-the-near-right-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1476959
+     "height": 1493610
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -238,7 +238,7 @@
     "height": "plinth-of-the-near-right-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 517406
+     "height": 532664
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -599,8 +599,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2049468,
-   "sha256": "b07d5b39a7b6d01e80ad9c53cdc969f700dab2ab78c64bd372ed10866d3f243e",
+   "bytes": 2058964,
+   "sha256": "960a8c345d4e3786387726f35e6aebba42b1f2c9b5703094f5d8810c7ef9fff1",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -611,8 +611,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 8121,
-     "points": 4125
+     "triangles": 8042,
+     "points": 4449
     },
     {
      "material": "fern",
@@ -622,8 +622,8 @@
    ],
    "plantFeet": [
     [
-     0.7982,
-     -0.6268,
+     0.7341,
+     -0.5649,
      0.923
     ],
     [
@@ -680,8 +680,8 @@
     ],
     "roots": 0.8,
     "rootsRun": [
-     0.20000000298023224,
-     0.48261532187461853,
+     0.10000000149011612,
+     0.415475994348526,
      1.0
     ],
     "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone; take 47: darker toward the feet of an upright head's roots where the data has a rootFootTone), and as rootsRun the least, the mean and the greatest tone the bake wrote on the bark of this file; null where the file's mesh carries none."
@@ -700,7 +700,7 @@
     "note": "The pale spots of this head as flakes of white lichen (the data's lichenFlakes): found: how many the fine mesh bears, the large ones and the small ones about them, the same at every tier of a head; laid: how many of each keep a triangle on this tier's kept skin (a flake drawn in to nothing at an edge of the stone or a seam of the sheet is left out); triangles: what they add to the stone's mesh, taken from the count the stone is thinned to; meanEdgeM: the mean edge of the kept skin the flakes were cut by, in metres."
    },
    "roots": {
-    "lines": 34,
+    "lines": 36,
     "ease": [
      24,
      6,
@@ -753,7 +753,7 @@
     },
     "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). An upright head says as well how its roots' feet were laid (foot): the data's rootFoot (at) and rootGroundTaperM as this bake had them, how many lines ran on over the platform before they went into it (onPlatform) and the longest such run in metres (runMostM), as the bake measured them along each line.",
     "foot": {
-     "onPlatform": 8,
+     "onPlatform": 19,
      "runMostM": 0.07,
      "at": [
       0.05,
@@ -764,7 +764,8 @@
       0.85
      ],
      "groundTaperM": 0.8,
-     "upright": 0.0
+     "upright": 0.3,
+     "diveKeep": 0.25
     }
    },
    "heightSheet": {
@@ -780,8 +781,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5549572,
-   "sha256": "7073c7469fa4b33624f7a3989b124f51a07cb038ab7866228680e408438b63c2",
+   "bytes": 5614556,
+   "sha256": "e85a0374a6f2def3a7084118dbf00b23bb46094344a0d9dce0cae8ebdbd9fde8",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -792,8 +793,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 25560,
-     "points": 12844
+     "triangles": 25484,
+     "points": 13168
     },
     {
      "material": "fern",
@@ -803,8 +804,8 @@
    ],
    "plantFeet": [
     [
-     0.7993,
-     -0.6279,
+     0.7349,
+     -0.5657,
      0.923
     ],
     [
@@ -861,8 +862,8 @@
     ],
     "roots": 0.8,
     "rootsRun": [
-     0.20000000298023224,
-     0.4978022873401642,
+     0.10000000149011612,
+     0.4484114944934845,
      1.0
     ],
     "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone; take 47: darker toward the feet of an upright head's roots where the data has a rootFootTone), and as rootsRun the least, the mean and the greatest tone the bake wrote on the bark of this file; null where the file's mesh carries none."
@@ -881,7 +882,7 @@
     "note": "The pale spots of this head as flakes of white lichen (the data's lichenFlakes): found: how many the fine mesh bears, the large ones and the small ones about them, the same at every tier of a head; laid: how many of each keep a triangle on this tier's kept skin (a flake drawn in to nothing at an edge of the stone or a seam of the sheet is left out); triangles: what they add to the stone's mesh, taken from the count the stone is thinned to; meanEdgeM: the mean edge of the kept skin the flakes were cut by, in metres."
    },
    "roots": {
-    "lines": 34,
+    "lines": 36,
     "ease": [
      24,
      6,
@@ -934,7 +935,7 @@
     },
     "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). An upright head says as well how its roots' feet were laid (foot): the data's rootFoot (at) and rootGroundTaperM as this bake had them, how many lines ran on over the platform before they went into it (onPlatform) and the longest such run in metres (runMostM), as the bake measured them along each line.",
     "foot": {
-     "onPlatform": 8,
+     "onPlatform": 19,
      "runMostM": 0.07,
      "at": [
       0.05,
@@ -945,7 +946,8 @@
       0.85
      ],
      "groundTaperM": 0.8,
-     "upright": 0.0
+     "upright": 0.3,
+     "diveKeep": 0.25
     }
    },
    "heightSheet": {
@@ -961,20 +963,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9692576,
-   "sha256": "2b777533377b0944654d6b1bd6ca910540a1801e49ae52646b0082ffffff5589",
+   "bytes": 9715224,
+   "sha256": "35f8a876da1a4c8ccb27f6bc0fdd00d1be7468965d904db20658ef915d3931d3",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 96790,
-     "points": 50266
+     "triangles": 97394,
+     "points": 50567
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 65680,
-     "points": 32905
+     "triangles": 65617,
+     "points": 33229
     },
     {
      "material": "fern",
@@ -984,8 +986,8 @@
    ],
    "plantFeet": [
     [
-     0.8003,
-     -0.6289,
+     0.7347,
+     -0.5655,
      0.923
     ],
     [
@@ -1037,13 +1039,13 @@
     "attribute": "_TONE",
     "stone": [
      1.0,
-     1.581756591796875,
+     1.5818002223968506,
      7.488036155700684
     ],
     "roots": 0.8,
     "rootsRun": [
-     0.20000000298023224,
-     0.531914472579956,
+     0.10000000149011612,
+     0.4951619505882263,
      1.0
     ],
     "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone; take 47: darker toward the feet of an upright head's roots where the data has a rootFootTone), and as rootsRun the least, the mean and the greatest tone the bake wrote on the bark of this file; null where the file's mesh carries none."
@@ -1057,12 +1059,12 @@
      121,
      304
     ],
-    "triangles": 3878,
+    "triangles": 3882,
     "meanEdgeM": 0.021498771324928202,
     "note": "The pale spots of this head as flakes of white lichen (the data's lichenFlakes): found: how many the fine mesh bears, the large ones and the small ones about them, the same at every tier of a head; laid: how many of each keep a triangle on this tier's kept skin (a flake drawn in to nothing at an edge of the stone or a seam of the sheet is left out); triangles: what they add to the stone's mesh, taken from the count the stone is thinned to; meanEdgeM: the mean edge of the kept skin the flakes were cut by, in metres."
    },
    "roots": {
-    "lines": 34,
+    "lines": 36,
     "ease": [
      24,
      6,
@@ -1115,7 +1117,7 @@
     },
     "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); the long ridges of a root as its skin was shaped (rootRidges), how much a root's thickness swells and thins along it (rootLump) and the bark baked into the roots' normal map (bark), each as the data had it at this bake; and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle). An upright head says as well how its roots' feet were laid (foot): the data's rootFoot (at) and rootGroundTaperM as this bake had them, how many lines ran on over the platform before they went into it (onPlatform) and the longest such run in metres (runMostM), as the bake measured them along each line.",
     "foot": {
-     "onPlatform": 8,
+     "onPlatform": 19,
      "runMostM": 0.07,
      "at": [
       0.05,
@@ -1126,7 +1128,8 @@
       0.85
      ],
      "groundTaperM": 0.8,
-     "upright": 0.0
+     "upright": 0.3,
+     "diveKeep": 0.25
     }
    },
    "unseen": {
@@ -1135,12 +1138,12 @@
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 99119,
-    "unseen": 15479,
-    "thinnedFrom": 8274,
-    "gone": 6207,
+    "unseen": 14349,
+    "thinnedFrom": 7476,
+    "gone": 5607,
     "turns": 1,
-    "ringKept": 6545,
-    "nearestEyePlaceM": 0.434,
+    "ringKept": 6319,
+    "nearestEyePlaceM": 0.435,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,
     "cameIntoSight": 0
@@ -4534,15 +4537,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-far-left-head.rough.glb",
-     "bytes": 557788,
-     "sha256": "9c759b17667d60fce1381ed35d4a30e30dd980eb64bcdf991ca9a7581d4c19ed",
+     "bytes": 563092,
+     "sha256": "6b4ded103728d7184be4f3ca4df0d3b1a590fef81a5d125683f760878862e6d6",
      "layoutSolid": "Plinth of the far left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2666,
-       "points": 1355
+       "triangles": 2667,
+       "points": 1349
       }
      ],
      "plantFeet": [],
@@ -4600,28 +4603,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.5976052444481516,
-        0.7
+        0.30000001192092896,
+        0.6587088172638482,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -4629,8 +4638,8 @@
       "file": "public/models/causeway/plinth-of-the-far-left-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 541191,
-      "sha256": "73d788d1b21d43a8fc8b0f735620073386fea711f97cee378ef7fb26f7928e4e",
+      "bytes": 540948,
+      "sha256": "c2a86cbdb8b99802600da8a942a8b33f9d1a55b294375742e49cc331a76b8a6a",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4638,15 +4647,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
-     "bytes": 1578068,
-     "sha256": "35f133b0ceaddf6ebcdcce05f4a4b46607a7608d45b934652dcf12866c077ad9",
+     "bytes": 1587304,
+     "sha256": "80c098838be8e46f184924825e89a8e4e298735f3219af977aa7d511e922e17f",
      "layoutSolid": "Plinth of the far left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8214,
-       "points": 4129
+       "triangles": 8215,
+       "points": 4123
       }
      ],
      "plantFeet": [],
@@ -4704,28 +4713,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.60065413692646,
-        0.7
+        0.30000001192092896,
+        0.6386085493037751,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -4733,8 +4748,8 @@
       "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1594091,
-      "sha256": "0a05c1fc8c013de3776b5a02583dc8a6ab7746dd7610d13225289fc931dd1637",
+      "bytes": 1603719,
+      "sha256": "bc2ced8572f88553f0154999daa262d78a568daa76ac13f7ac08afd80f03f757",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4742,15 +4757,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
-     "bytes": 1578068,
-     "sha256": "35f133b0ceaddf6ebcdcce05f4a4b46607a7608d45b934652dcf12866c077ad9",
+     "bytes": 1587304,
+     "sha256": "80c098838be8e46f184924825e89a8e4e298735f3219af977aa7d511e922e17f",
      "layoutSolid": "Plinth of the far left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8214,
-       "points": 4129
+       "triangles": 8215,
+       "points": 4123
       }
      ],
      "plantFeet": [],
@@ -4808,28 +4823,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.60065413692646,
-        0.7
+        0.30000001192092896,
+        0.6386085493037751,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -4837,8 +4858,8 @@
       "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1594091,
-      "sha256": "0a05c1fc8c013de3776b5a02583dc8a6ab7746dd7610d13225289fc931dd1637",
+      "bytes": 1603719,
+      "sha256": "bc2ced8572f88553f0154999daa262d78a568daa76ac13f7ac08afd80f03f757",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4850,15 +4871,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-far-right-head.rough.glb",
-     "bytes": 553488,
-     "sha256": "88de0f5067c1412b46cdce1be8e2e7ee58a35540cb56bc7afbb65646efcec28f",
+     "bytes": 552056,
+     "sha256": "fc583269a9967fcb73366bba50b29d6b3247b95c5857191d2cd955a8a7bb4248",
      "layoutSolid": "Plinth of the far right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2667,
-       "points": 1351
+       "triangles": 2669,
+       "points": 1359
       }
      ],
      "plantFeet": [],
@@ -4920,28 +4941,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.598196079708994,
-        0.6999412351276455
+        0.30000001192092896,
+        0.6770543743515856,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -4949,8 +4976,8 @@
       "file": "public/models/causeway/plinth-of-the-far-right-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 532239,
-      "sha256": "79b54c19257091d0d9be096fe4c769b927324446328d849cf1bd4b99122cb32d",
+      "bytes": 529469,
+      "sha256": "e19d43204125811046ad9643173dfbee2fb5e8d52776f6736ca4a35284af2603",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -4958,15 +4985,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
-     "bytes": 1631532,
-     "sha256": "d02bf4487c5f3a896db418bd8051ab6ea996631c90e8ba158b337956cf8c865a",
+     "bytes": 1592248,
+     "sha256": "dcae6b84c88e3fb765f5a9831de45871bf4d4a69566dd4483962b8c48b7c4adc",
      "layoutSolid": "Plinth of the far right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8216,
-       "points": 4125
+       "triangles": 8217,
+       "points": 4133
       }
      ],
      "plantFeet": [],
@@ -5028,28 +5055,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.5989873957953257,
-        0.7
+        0.30000001192092896,
+        0.6452017586512171,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -5057,8 +5090,8 @@
       "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1594582,
-      "sha256": "49af3f4d92554a6be827f23aa8b8bc4d5337be2f73ed87457ddb1b5636bce864",
+      "bytes": 1565514,
+      "sha256": "50b9d58f767eaaadcdc4f0993c416aa522e36d56b40c965a337aff494ba52a2f",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5066,15 +5099,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
-     "bytes": 1631532,
-     "sha256": "d02bf4487c5f3a896db418bd8051ab6ea996631c90e8ba158b337956cf8c865a",
+     "bytes": 1592248,
+     "sha256": "dcae6b84c88e3fb765f5a9831de45871bf4d4a69566dd4483962b8c48b7c4adc",
      "layoutSolid": "Plinth of the far right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8216,
-       "points": 4125
+       "triangles": 8217,
+       "points": 4133
       }
      ],
      "plantFeet": [],
@@ -5136,28 +5169,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.5989873957953257,
-        0.7
+        0.30000001192092896,
+        0.6452017586512171,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -5165,8 +5204,8 @@
       "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1594582,
-      "sha256": "49af3f4d92554a6be827f23aa8b8bc4d5337be2f73ed87457ddb1b5636bce864",
+      "bytes": 1565514,
+      "sha256": "50b9d58f767eaaadcdc4f0993c416aa522e36d56b40c965a337aff494ba52a2f",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5178,15 +5217,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-near-left-head.rough.glb",
-     "bytes": 565272,
-     "sha256": "ee39dec4d12ab4154768cc5829e9e5c2e336278d3c48f62377ba987be0efd792",
+     "bytes": 604076,
+     "sha256": "b4e7b3621631643fcac10dd63690f4eb4ee7a9d742f4fabfeb477eb84bd27165",
      "layoutSolid": "Plinth of the near left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2677,
-       "points": 1335
+       "triangles": 2673,
+       "points": 1325
       }
      ],
      "plantFeet": [],
@@ -5245,28 +5284,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.5971384549571134,
-        0.6990047516388721
+        0.30000001192092896,
+        0.5199400265414956,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -5274,8 +5319,8 @@
       "file": "public/models/causeway/plinth-of-the-near-left-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 496507,
-      "sha256": "24c9620d736cd12c90f21baae69fc0d7ad6862db94c794ea896c060b1ed0fac6",
+      "bytes": 541528,
+      "sha256": "a8b4ff2424fcf15e98245d23733f6d9b07b9ee582edc7f1c5847636496a40b54",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5283,15 +5328,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-left-head.preview.glb",
-     "bytes": 1691280,
-     "sha256": "5de11f98ff5198184caa81cd269f629cac323732f757f2615d28b1de0a68e0f0",
+     "bytes": 1715404,
+     "sha256": "d2c299ed1807dd0af7b00383cb3a27239e95930ec9dcc2d4920c4f82698a41b3",
      "layoutSolid": "Plinth of the near left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8225,
-       "points": 4109
+       "triangles": 8221,
+       "points": 4099
       }
      ],
      "plantFeet": [],
@@ -5350,28 +5395,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.5994761701974504,
-        0.7
+        0.30000001192092896,
+        0.474409628687639,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -5379,8 +5430,8 @@
       "file": "public/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1430690,
-      "sha256": "44bac29edb5ae5a1b0567a2747357cd1b8169fedeac365a066fc562ee29c1fea",
+      "bytes": 1532398,
+      "sha256": "e4937961266e84affca916811b3826ccbac9d2ace998e58d23cac040861e1c13",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5388,15 +5439,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-left-head.preview.glb",
-     "bytes": 1691280,
-     "sha256": "5de11f98ff5198184caa81cd269f629cac323732f757f2615d28b1de0a68e0f0",
+     "bytes": 1715404,
+     "sha256": "d2c299ed1807dd0af7b00383cb3a27239e95930ec9dcc2d4920c4f82698a41b3",
      "layoutSolid": "Plinth of the near left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8225,
-       "points": 4109
+       "triangles": 8221,
+       "points": 4099
       }
      ],
      "plantFeet": [],
@@ -5455,28 +5506,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.5994761701974504,
-        0.7
+        0.30000001192092896,
+        0.474409628687639,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -5484,8 +5541,8 @@
       "file": "public/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1430690,
-      "sha256": "44bac29edb5ae5a1b0567a2747357cd1b8169fedeac365a066fc562ee29c1fea",
+      "bytes": 1532398,
+      "sha256": "e4937961266e84affca916811b3826ccbac9d2ace998e58d23cac040861e1c13",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5497,15 +5554,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-near-right-head.rough.glb",
-     "bytes": 575168,
-     "sha256": "ee7ec64bf2b2d299c2a46e5b258ddc1235bbf9a908901bf3aa44c1f75343a739",
+     "bytes": 597048,
+     "sha256": "c2828625ad8e5c6e9cacf732c77f82907fd8026b10d39f6ad7a00fea616dcde2",
      "layoutSolid": "Plinth of the near right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2681,
-       "points": 1307
+       "triangles": 2679,
+       "points": 1333
       }
      ],
      "plantFeet": [],
@@ -5566,28 +5623,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.5970776118742619,
-        0.7
+        0.30000001192092896,
+        0.5170354585274447,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -5595,8 +5658,8 @@
       "file": "public/models/causeway/plinth-of-the-near-right-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 517406,
-      "sha256": "ffeccb080995e1552df3f49f78760fef5ab4aaffc878ed7f36dce1575b195fcc",
+      "bytes": 532664,
+      "sha256": "000841ebfd7e45fa0c225e7a432d1c1d993ca74c37e5dc38c9b26450bdafd322",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5604,15 +5667,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-right-head.preview.glb",
-     "bytes": 1671516,
-     "sha256": "35878b0bf6f415a9765f01b893d4f6396a2a85bf649817f74b124f72e8332d86",
+     "bytes": 1641980,
+     "sha256": "c3ad1edf72fa814bb4aaa68784c583d9fa4c07fd8b648c4cfb9d50d35fe7f14f",
      "layoutSolid": "Plinth of the near right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8230,
-       "points": 4081
+       "triangles": 8224,
+       "points": 4107
       }
      ],
      "plantFeet": [],
@@ -5673,28 +5736,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.5971218725479237,
-        0.7
+        0.30000001192092896,
+        0.4693288808777251,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -5702,8 +5771,8 @@
       "file": "public/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1476959,
-      "sha256": "e913b600f2b423ab1006cb4a1740c98f8234631b1a8a2eaa7c0a125a341e127d",
+      "bytes": 1493610,
+      "sha256": "89da376f50aa1041ba7dba840648b78d105ff10b28f04afc5623c255b9e91bb2",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5711,15 +5780,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-right-head.preview.glb",
-     "bytes": 1671516,
-     "sha256": "35878b0bf6f415a9765f01b893d4f6396a2a85bf649817f74b124f72e8332d86",
+     "bytes": 1641980,
+     "sha256": "c3ad1edf72fa814bb4aaa68784c583d9fa4c07fd8b648c4cfb9d50d35fe7f14f",
      "layoutSolid": "Plinth of the near right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8230,
-       "points": 4081
+       "triangles": 8224,
+       "points": 4107
       }
      ],
      "plantFeet": [],
@@ -5780,28 +5849,34 @@
         0.25
        ],
        "stone": [
-        0.5,
-        0.5971218725479237,
-        0.7
+        0.30000001192092896,
+        0.4693288808777251,
+        0.949999988079071
        ],
-       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; null where the data names none."
+       "ring": [
+        0.95,
+        0.3,
+        0.15,
+        0.6
+       ],
+       "note": "The plinth's stone as this bake darkened it: the data's plinthTone (the maker's tone at the plinth's foot and at its top, which the look lays onto the row's own colour), plinthWet (the wet added on an upright face at the foot and at the top: the green of the point colour) and, as stone, the least, the mean and the greatest tone the bake wrote into this file; as ring (take 50), the data's plinthRingTone: the tone of the stone between the carved rings, the tone of a groove's floor, and the two shares of a groove's depth between which the one goes over into the other; null where the data names none."
       },
       "ring": {
        "at": [
         0.5,
-        0.45,
-        6
+        0.48,
+        8
        ],
        "grooveM": [
-        0.018,
-        0.03
+        0.016,
+        0.04
        ],
        "kept": [
         100.0,
         2.0
        ],
        "stray": 0.04,
-       "wound": 1,
+       "wound": 0,
        "note": "The ring carved on the plinth's front as this bake cut it: the data's plinthRing (its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of width and height, the count of rings or of the wound line's turns), plinthRingGrooveM (how wide and how deep one ring is cut, metres), plinthRingKept (how the kept stone held its triangles on the ring's face), plinthRingStray (how far a ring's radius strays, as a part of it) and plinthRingSpiral (take 49: 1 or -1 where the carving is one line wound outward round the middle and closed by the outermost ring, and which way it winds; 0 where it is rings round one middle)."
       }
      },
@@ -5809,8 +5884,8 @@
       "file": "public/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1476959,
-      "sha256": "e913b600f2b423ab1006cb4a1740c98f8234631b1a8a2eaa7c0a125a341e127d",
+      "bytes": 1493610,
+      "sha256": "89da376f50aa1041ba7dba840648b78d105ff10b28f04afc5623c255b9e91bb2",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
