@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:14 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:25 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:25 PM MT, Dec 7: the knee's coat, trial 55 baked in scratch: the thigh by the knee and the knee's crown are covered in the clay looks; its film still of the fight is being drawn (the four have not run on this commit)
+
+- Seen in my scratch clay looks since entry 343 (unmarked; none pushed):
+  - The lump in the knee (trial d) gave nothing: the cleft of the opened knee stayed as dark. Dropped.
+  - At the stand the knee's crown is bare too. Cause, read in the bake's script: a round of hairs between two rings was laid by the limb's middle line with the ring before it; round the knee's bend the skin's outer side is drawn out long, so the rounds crowded by the ring before and left the crown bare.
+  - A fuller, more upright tuft at the knee (trial f) read as a thorny ruff round a bare crown. Dropped.
+  - Trial g: each round between two rings stands on the skin that runs between them and leans as that skin runs; the roots' sink held as in entry 343; at the knee the leg's longer hairs where the thigh's are short. SEEN: the crown is covered at the stand; with the knee opened the thigh wears its coat up to the joint, and the cleft is narrower and crossed by hairs, though still dark from under.
+- Trial 55 is trial g, baked on the bake tree (not committed there yet). MEASURED from the bake's own lines: the film file holds 34,729 hairs (34,727 before: two that the floor's rule left out before now pass it; none is lost), 145,101 points, 115,283 triangles, 9,519,520 bytes packed (under 10,000,000); the thinner file 8,920 hairs as before, 2,582,028 bytes. The animal's lowest point stands 0.006 m under the floor as before (the record's lowest y is -0.46194 m, before -0.46197 m: no hair lies further under the floor). The 28 bones, the fangs' places and the stand's height are the same numbers.
+- The two files lie in my tree uncommitted for one look: the fight's still at tick 520, preview and film, beside picture 08. If it reads nearer than the still of entry 341, the bake is committed, the take laid as a commit of its own with its lay check (drawing alone; the take's sum measured), and the pair goes to the report branch with its three gaps. If not, the files go back.
+- This commit is report text alone; the four have not run on it nor on `2fb4ce05`; the head offered stays `2e5707ea`. It does not move the performer's whole take.
 ## 7:14 PM MT, Dec 7: slip 254 said; the knee's pale bare band has two causes, seen in clay looks of the opened knee; a first mend of the thigh's coat reads in scratch (the four have not run on this commit)
 
 - SLIP 254 (mine; about 7:10 PM MT, Dec 7, a few minutes after entry 342 was pushed). After a cut of my memory I went on before the reread that my brief puts first. What I did before it: polled the scratch clay render that ran; opened two pictures (my own scratch clay looks of the opened knee, unmarked); read two functions of the bake's script; changed the scratch copy of the bake's script and of its shares by a script (a trial: a haired lump in the knee; two more scratch views); wrote one scratch script and started with it a second clay render (four small frames). No mail, nothing committed or pushed, no code of the repo changed, nothing that moves the take.
