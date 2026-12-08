@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:40 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:57 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:57 PM MT, Dec 7: the fight's still at the preview and the film tier beside picture 08, seen; three gaps named (the four have not run on this commit)
+
+- The scratch still ended at 6:57 PM MT (my pushed tip `03983d1f`, the rear's hold of the hall's run, a scratch camera set back behind the walker's eyes, not a view of the build; preview tier drawn 6:39 PM MT, film tier 6:57 PM MT; 2,134 MB free at its start). Both pairs lie in my work folder, unmarked; the film pair goes to the report branch at the next limit.
+- SEEN by my eye, the two tiers side by side with picture 08. Preview tier: the coat is pale specks on a dark skin, each hair seen alone; that is the dotted coat the deputy's note of 5:03 PM MT names. Film tier: the same shape wears a closer, shaggy coat and reads as fur. So the dots are the thinner coat of the preview and rough tiers (MEASURED by the file's record: 8,920 hairs, each 1.8 times as broad, against 34,727 at the film tier), not the film's.
+- The three largest gaps at the film tier beside picture 08. (1) Light: mine is one dark brown shape against the bright end of the hall; in the picture every edge of the legs and body wears a gold fringe from the shaft behind, and the front is warm-lit. The fringe's light and the body's sheen are the look's rows for `spider-hair-and-fangs`; what is mine of it is how pale the hairs' tips are. (2) The legs: mine are thick shaggy columns of one width, and each raised leg shows a pale bare band at its knee; the picture's are slender, taper to thin feet and are haired across the joints. (3) The face and the two bodies: no eye reads in mine and the fangs are two small dark hooks; the picture has heavy haired jaws before a paler fore body, and a large round hind body that catches the light.
+- Not mine, named: no webs hang in my frame's room (the room's); the light on the hairs' edges and the sheen (the look's).
+- Next, on the bake branch, as trials with a still each: the bare band at the raised knees closed with hair; the thinner coat made to read as fur (more, slimmer hairs within its size); heavier jaws and eyes that read from the front. The file stays under 10,000,000 bytes and every hair of the film coat is kept.
+- This commit is report text alone; the four have not run on it nor on `2fb4ce05`; the head offered stays `2e5707ea`. It does not move the performer's whole take.
 ## 6:40 PM MT, Dec 7: slip 252 said; a still of the fight at two tiers is being drawn for the spider's coat and face (the four have not run on this commit)
 
 - SLIP 252 (mine; about 6:34 PM MT, Dec 7, right after entry 339 was pushed). After a cut of my memory I went on before the reread that my brief puts first. What I did before it: read the head of a scratch script of mine, an older still's status, the free space and the free memory; wrote one scratch script (it builds the tree as it stands and draws the fight at each tier named); read the tree's state; started that still (6:35 PM MT); wrote one line of my state; read the last report's fill script and two listings; wrote the slips' text for the next report and ran the words' gate on it (0); read the still's status twice and the clock three times; waited on the still with one poll. No picture opened, no mail, nothing committed or pushed, no code of the repo changed, nothing that moves the take.
