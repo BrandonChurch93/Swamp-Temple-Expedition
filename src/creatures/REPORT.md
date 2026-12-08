@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:16 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:35 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:35 AM MT, Dec 8: the joints' paler hair, two trials in scratch beside picture 08
+
+- The worst fault taken first, from the deputy's picture note of 12:36 AM MT and my own pair: beside picture 08 the legs' joints are not told; the coat is one tone from hip to foot. Two trials on the bake branch's tree, nothing committed, each baked (film and thinner) and drawn in a scratch tree at the fight, tick 520 of the hall's run, preview tier, from the scratch camera set back and from the walker's eyes, beside picture 08 and beside the thirty-second take, unmarked.
+- Trial 63a (the coat's hair at a joint paler at its tips alone): STATED from the pair: a few pale stiff spines at the knees, no band; hardly a change.
+- Trial 63b (the joint's hair paler at its roots too): STATED from the pair: from the set-back camera each knee and ankle now wears a tuft of paler tan hair and the joints are told; it reads as coarse pale streaks, harsher than the picture's soft paler fuzz, and the feelers' ends stand striped. A film-tier frame of 63b is being drawn at this writing; the softer step comes after it.
+- Both files of each trial keep their sizes (9,466,336 and 3,912,096 bytes) and their counts of hairs: tone alone.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 3:16 AM MT, Dec 8: the four green whole on the tip with the thirty-second take; the report's second sending offers it; with batch 94 the printed take moves by main; slip 276
 
 - The four alone on `8046624b` (2:05:14 to 3:06:46 AM MT) are green whole. MEASURED from the run's own ends: tsc exit 0; the build exit 0; "Test Files  252 passed (252)", "Tests  2719 passed | 1 expected fail | 2 skipped (2722)", "Duration  3630.20s"; determinism PASS at 3:06:46 AM MT, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. The report's second sending went out at 3:09 AM MT on the report branch (`8c059e01`); its `FOR THE BATCH:` line offers `8046624bb076f49b843bac2765e1c5b6c10bd1d0` (it holds batch 93 with the thirty-first and thirty-second takes over main's thirtieth).
