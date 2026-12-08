@@ -4,6 +4,10 @@ Written Dec 8, 2026, 5:12 AM MT (clock read 05:12:39), whole, ahead of the limit
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 4:22 and 5:03 AM MT, Dec 8: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Fifteen low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09, 9:41 and 11:21 PM MT, Dec 7, and 12:58, 1:43, 2:51, 4:26 and 4:50 AM MT, Dec 8; none asks a reply, none is a new item; the last asks one line in this report, which stands under "The deputy's lines": the tone on the gate's stone is on no file of mine) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 6:34 AM MT, Dec 8 (clock read 06:34:13)
+
+The four of `9e462432` run alone since 5:38:01 AM MT, 56 minutes in: `build 0` in its status file; in the tests' log no FAIL line and 640 passed lines, last written 6:26:18 AM MT (MEASURED 06:34:13; the green four before this one stood the same way at this point, its log quiet for some minutes while the slow files ran). Not green yet; the line `FOR THE BATCH` is unchanged (`0b0656f1`, green). Beside the four I only read, wrote words outside its worktree and used git. Nothing else is new.
+
 ## Added 6:17 AM MT, Dec 8 (clock read 06:17:01)
 
 The four of `9e462432` run alone since 5:38:01 AM MT, 39 minutes in: `build 0` in its status file; in the tests' log no FAIL line and 636 passed lines, last written 6:16:10 AM MT (MEASURED 06:17:01). Not green yet; the line `FOR THE BATCH` is unchanged (`0b0656f1`, green). Beside the four I only read, wrote words outside its worktree and used git.
