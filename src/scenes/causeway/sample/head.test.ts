@@ -488,6 +488,17 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(keptFaults(kept)).toEqual([]);
     expect(has(keptFaults({ roots: { '1': (data.numbers.roots.v as unknown as unknown[])[1] } }), /kept for the other heads as the sample head has it/)).toBe(true);
     expect(has(keptFaults({ roots: { '999': [0] } }), /has no entry 999/)).toBe(true);
+    // and of whole numbers (variantKept, take 39): each names a number of the data that the sample head has changed since; one that keeps what the sample head has keeps nothing
+    const keptWhole = (data.numbers as unknown as Record<string, { v: unknown }>).variantKept.v as Record<string, unknown>;
+    const keptWholeFaults = (of: Record<string, unknown>): string[] => Object.entries(of).flatMap(([name, was]) => {
+      const now = (data.numbers as unknown as Record<string, { v: unknown } | undefined>)[name]?.v;
+      if (now === undefined) return [`the data has no number ${name}`];
+      return JSON.stringify(now) === JSON.stringify(was) ? [`${name}: kept for the other heads as the sample head has it`] : [];
+    });
+    expect(Object.keys(keptWhole).length).toBeGreaterThan(0);
+    expect(keptWholeFaults(keptWhole)).toEqual([]);
+    expect(has(keptWholeFaults({ socketDepthM: data.numbers.socketDepthM.v }), /kept for the other heads as the sample head has it/)).toBe(true);
+    expect(has(keptWholeFaults({ noSuchNumber: 1 }), /the data has no number noSuchNumber/)).toBe(true);
     expect(list('variantRootThickFrom')[1]).toBe(1);
     const told = JSON.parse(JSON.stringify(others)) as typeof others;
     told[Object.keys(told)[0]].roots = { lines: 1, ease, thickFrom: thick };
@@ -712,7 +723,11 @@ describe('the sample causeway head: a file for each tier', () => {
     const [upright, fallen] = [recordsOf(table.others), recordsOf(table.fallen, table.fallenBefore)];
     expect(Object.keys(upright).length).toBeGreaterThan(0);
     expect(Object.keys(fallen).length).toBeGreaterThan(0);
-    expect(eyeFaults(upright, standing)).toEqual([]);
+    // take 39: the sample head's hollow lies deeper; every other standing head says the hollow it was baked with, the data's own with what `variantKept` keeps laid over it, until it is baked anew
+    const keptNumbers = ('variantKept' in data.numbers ? (data.numbers as unknown as Record<string, { v: unknown }>).variantKept.v : {}) as Record<string, unknown>;
+    const asBaked = eyeOf(keptNumbers);
+    expect(eyeFaults(upright, asBaked)).toEqual([]);
+    if (asBaked.socketDepthM !== standing.socketDepthM) expect(has(eyeFaults(upright, standing), /its eye's hollow is/)).toBe(true);
     expect(eyeFaults(fallen, lying)).toEqual([]);
     // the take's own: a line is cut round the standing heads' lids, and the ball stands over half as tall as its lids: an open eye, no slit
     expect(standing.lidLine[0]).toBeGreaterThan(0);

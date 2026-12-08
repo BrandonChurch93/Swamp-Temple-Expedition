@@ -11,6 +11,7 @@
 // Every member beside `lights` is the look's to leave out: the drawer does that step itself where it is.
 import type * as THREE from 'three';
 import type { BuiltModel, WorldLook } from './draw.ts';
+import type { Ball } from './moved.ts';
 import type { FrameRenderer, GradeNumbers, SampleContext } from './renderer.ts';
 import type { WorldPicture } from './standins.ts';
 
@@ -42,6 +43,17 @@ export interface LookHook extends WorldLook {
   readonly grade?: GradeNumbers;
   /** The picture of the tick, before each frame: the same one the drawer lays out. */
   setPicture?(picture: WorldPicture): void;
+  /**
+   * What the look draws for the marks on the water of a picture (`picture.waterMarks`), as balls: for each ring
+   * or wake it draws at the picture's tick, a ball of four numbers (x, y, z and a radius, in metres of the world)
+   * that holds all of it as it lies at that tick, by the look's own numbers; an empty list where it draws nothing
+   * for them (a ring past the life the look gives it, though the walk still keeps its mark). Null where it cannot
+   * say. It is asked after `setPicture`, and only for a picture in which a mark may draw (./standins.ts,
+   * `marksDraw`). The drawer tells the gathering of frames these balls, and the balls of the picture before
+   * once more (the water a ring has left is another water than a frame before): the frame outside them is kept.
+   * Left out, a mark that draws is a change no ball tells, and the whole frame is gathered anew while one draws.
+   */
+  marksMoved?(picture: WorldPicture): readonly Ball[] | null;
   /**
    * Once a frame, before its samples (shadow maps and the like). `tier` is the name of the tier the frame is
    * drawn at, as `tiers` of the config has it: in the flat view the page's tier, in a session of a device the
