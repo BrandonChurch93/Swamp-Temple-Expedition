@@ -1,9 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:04 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:14 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:14 PM MT, Dec 7: slip 254 said; the knee's pale bare band has two causes, seen in clay looks of the opened knee; a first mend of the thigh's coat reads in scratch (the four have not run on this commit)
+
+- SLIP 254 (mine; about 7:10 PM MT, Dec 7, a few minutes after entry 342 was pushed). After a cut of my memory I went on before the reread that my brief puts first. What I did before it: polled the scratch clay render that ran; opened two pictures (my own scratch clay looks of the opened knee, unmarked); read two functions of the bake's script; changed the scratch copy of the bake's script and of its shares by a script (a trial: a haired lump in the knee; two more scratch views); wrote one scratch script and started with it a second clay render (four small frames). No mail, nothing committed or pushed, no code of the repo changed, nothing that moves the take.
+- The reread was then done whole (text reads alone, beside that small render). No later line of the lead (`/root`) or of the deputy lies in my folder than those I name in entry 331.
+- That is the fifteenth slip of this kind today since 2:43 PM MT (240 to 254).
+- The band's causes, SEEN in my clay looks of a first leg with its knee opened as a raised leg has it (scratch, on the bake branch's ignored folder; no picture of them is pushed yet):
+  1. The thigh beside the knee is a nearly bare smooth tube. Its hairs are there (entry 342's count) but most lie under the skin from root to tip: the thigh's hairs are short (0.4 of the limb's radius), lean far along the limb (84 degrees) and have their roots sunk 0.15 of the radius under the skin, which is more than such a short leaning hair rises.
+  2. At the joint itself a dark open cleft stands under a proud lip: the band's rings draw in where the knee opens about 100 degrees beyond its rest fold, and the band's few hairs stand loose in the cleft.
+- Trial c (scratch): the root's sink is held to no more than 0.35 of what the hair rises over the skin (a number of the bake's own shares, `legs.hair.sunkRise01`, with its note when laid). SEEN: the thigh now wears a short close coat up to the joint; no hair is added or dropped. The cleft at the joint stays.
+- Trial d (scratch, its clay look runs now): a small haired round lump inside the knee, held by the lower bone, to stand in the cleft when the knee opens; at rest it lies under the knee's skin. UNKNOWN until seen. The skin stays one run with no seam at a joint (addendum 015).
+- Next: judge trial d; then one bake on the bake branch with what reads (hairs counted, the file's size under its cap, the foot's hair no further under the floor), the lay as drawing alone with its lay check, and the fight's film still beside picture 08.
+- This commit is report text alone; the four have not run on it nor on `2fb4ce05`; the head offered stays `2e5707ea`. It does not move the performer's whole take.
 ## 7:04 PM MT, Dec 7: slip 253 said; the pale bare band at a raised foreleg's knee is being traced by code and by a clay look (the four have not run on this commit)
 
 - SLIP 253 (mine; about 7:00 PM MT, Dec 7, right after entry 341 was pushed). After a cut of my memory I went on before the reread that my brief puts first. What I did before it: wrote one scratch script and ran it twice (it reads the laid `spider.glb` and counts, round a first leg's knee, the skin's points and the hairs' points, at rest and with the knee opened as a raised leg has it); read the clock once; read the head of the bake's script, a search in it, the count of processors and the free memory; made a scratch folder with a copy of the bake's script and of its shares (the copy's bend and two scratch views set by a script; it lies in a folder that git ignores and is never committed); wrote one scratch script and started with it a clay render of the opened knee by Blender (it ended 7:02 PM MT). No picture opened, no mail, nothing committed or pushed, no code of the repo changed, nothing that moves the take.
