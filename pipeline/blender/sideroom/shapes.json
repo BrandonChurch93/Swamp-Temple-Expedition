@@ -218,24 +218,24 @@
     "note": "Its middle lies on the area's middle line: the side that looks away is named.",
     "of": {
      "jointM": [
-      0.006,
-      0.011
+      0.002,
+      0.006
      ],
      "proudM": [
-      -0.016,
-      0.008
+      -0.004,
+      0.002
      ],
      "edgeM": [
-      0.008,
-      0.016
+      0.003,
+      0.007
      ],
      "leanM": 0.003,
-     "chipShare01": 0.3,
+     "chipShare01": 0.4,
      "brokenShare01": 0,
      "near": {
       "withinM": 3.2,
       "cell01": 0.2,
-      "hewnM": 0.024,
+      "hewnM": 0.01,
       "hewnScaleM": 0.16,
       "pitM": 0.028,
       "pitScaleM": 0.08,
@@ -247,13 +247,21 @@
      },
      "wearM": 0.007,
      "take29Note": "Take 29 (Dec 6, 2026; gap 1 of the page's still of take 28 beside S11: `the passage's wall and jamb at the left fill near half of the frame as huge smooth bulging brown shapes`): the faces' broad swell (`wearM`, 0.018 over 0.55 m) is what bulges half a metre from the eye; on the passage's two walls and the jambs it is now 0.007, so that the faces are flat as S11's hewn blocks are and the hewn, pitted skin is what is left on them. The one knocked-off corner that stood in S11's view at the left read as a round soap corner 0.24 m long (seen in a grey working look of this take): a chip on these stones is now 0.02 m deep at most (`chipM`), a nick.",
-     "chipM": 0.04,
+     "chipM": 0.012,
      "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `smooth faceted jambs with thick black gaps`): the hollows of the hewn, pitted skin are darker by the look's blue mask (`pitShut01` 0.5 to 0.75, `hewnShut01` 0.45 to 0.6), so that the skin shows more under the page's flat light. No point moves.",
      "take49Note": "Take 49 (Dec 7, 2026; the deputy's note n3072, 11:33 AM MT, on take 48 beside S11, its second line: `The near jambs left and right are smooth flat tan-orange slabs without block joints, chips or moss`): the joints wider (`jointM` 0.003 to 0.006 becomes 0.006 to 0.011) with rounder arrises, so that a joint is read by its shade and not as a black gap (`edgeM` 0.004 to 0.009 becomes 0.008 to 0.016), three corners in ten knocked off (`chipShare01` 0.04 to 0.3, `chipM` 0.02 to 0.04), the stones set a little more unevenly (`proudM` -0.012 to 0.006 becomes -0.016 to 0.008). Numbers of keys the stone script holds already; no line of that script is changed. The moss is laid by the look's red mask as before; its colour is the look's. Text before a look."
     },
     "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped.",
     "take40Note": "Take 40 (Dec 6, 2026; S11; gap 2 of the page's still of take 39 as it stands in the RECIPE: `the passage's walls and jambs, a third of the frame, are huge smooth tan faces with dark gaps`): the hewn, pitted skin reaches every stone within 3.2 m of the judged eye (take 39: 1.1 m), on cells of 0.2 of the set's (0.15), deeper (`hewnM` 0.03, `pitM` 0.035; take 39: 0.016, 0.02; `hewnScaleM` 0.13; take 39: 0.11) and darker in its hollows (`hewnShut01` 0.7, `tone01` 0.8; take 39: 0.6, 0.55), and the stones stand less even (`proudM` -0.012 to 0.006, `edgeM` 0.004 to 0.009; take 39: -0.004 to 0.003, 0.003 to 0.006). The build's own numbers, text before a look, then seen in one working look in the modelling program from S11's eye beside S11, unmarked. Taken back by setting them as take 39 had them.",
-    "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11, gap 2 as it stands in the RECIPE: `the near jamb: a pale smooth mottled face with a few dark joints, where S11's is rough sandy blocks lit orange with moss at their feet`): the hewn skin near the judged eye deeper and broader (`of.near.hewnM` 0.014 to 0.024, `hewnScaleM` 0.13 to 0.16 m), its pits deeper (`pitM` 0.02 to 0.028), its hollows shut further in the look's blue mask (`hewnShut01` 0.35 to 0.5, `pitShut01` 0.4 to 0.55). Numbers of keys the stone script holds already; no line of that script is changed."
+    "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11, gap 2 as it stands in the RECIPE: `the near jamb: a pale smooth mottled face with a few dark joints, where S11's is rough sandy blocks lit orange with moss at their feet`): the hewn skin near the judged eye deeper and broader (`of.near.hewnM` 0.014 to 0.024, `hewnScaleM` 0.13 to 0.16 m), its pits deeper (`pitM` 0.02 to 0.028), its hollows shut further in the look's blue mask (`hewnShut01` 0.35 to 0.5, `pitShut01` 0.4 to 0.55). Numbers of keys the stone script holds already; no line of that script is changed.",
+    "courseM": [
+     0.17,
+     0.23
+    ],
+    "blockM": [
+     0.3,
+     0.5
+    ]
    },
    {
     "match": "^Side passage wall, north",
@@ -261,24 +269,24 @@
     "away": 1,
     "of": {
      "jointM": [
-      0.006,
-      0.011
+      0.002,
+      0.006
      ],
      "proudM": [
-      -0.016,
-      0.008
+      -0.004,
+      0.002
      ],
      "edgeM": [
-      0.008,
-      0.016
+      0.003,
+      0.007
      ],
      "leanM": 0.003,
-     "chipShare01": 0.3,
+     "chipShare01": 0.4,
      "brokenShare01": 0,
      "near": {
       "withinM": 3.2,
       "cell01": 0.2,
-      "hewnM": 0.024,
+      "hewnM": 0.01,
       "hewnScaleM": 0.16,
       "pitM": 0.028,
       "pitScaleM": 0.08,
@@ -288,13 +296,21 @@
       "tone01": 0.8
      },
      "wearM": 0.007,
-     "chipM": 0.04,
+     "chipM": 0.012,
      "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `smooth faceted jambs with thick black gaps`): the hollows of the hewn, pitted skin are darker by the look's blue mask (`pitShut01` 0.5 to 0.75, `hewnShut01` 0.45 to 0.6), so that the skin shows more under the page's flat light. No point moves.",
      "take49Note": "Take 49 (Dec 7, 2026; the deputy's note n3072, 11:33 AM MT, on take 48 beside S11, its second line: `The near jambs left and right are smooth flat tan-orange slabs without block joints, chips or moss`): the joints wider (`jointM` 0.003 to 0.006 becomes 0.006 to 0.011) with rounder arrises, so that a joint is read by its shade and not as a black gap (`edgeM` 0.004 to 0.009 becomes 0.008 to 0.016), three corners in ten knocked off (`chipShare01` 0.04 to 0.3, `chipM` 0.02 to 0.04), the stones set a little more unevenly (`proudM` -0.012 to 0.006 becomes -0.016 to 0.008). Numbers of keys the stone script holds already; no line of that script is changed. The moss is laid by the look's red mask as before; its colour is the look's. Text before a look."
     },
     "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped.",
     "take40Note": "Take 40 (Dec 6, 2026; S11; gap 2 of the page's still of take 39 as it stands in the RECIPE: `the passage's walls and jambs, a third of the frame, are huge smooth tan faces with dark gaps`): the hewn, pitted skin reaches every stone within 3.2 m of the judged eye (take 39: 1.1 m), on cells of 0.2 of the set's (0.15), deeper (`hewnM` 0.03, `pitM` 0.035; take 39: 0.016, 0.02; `hewnScaleM` 0.13; take 39: 0.11) and darker in its hollows (`hewnShut01` 0.7, `tone01` 0.8; take 39: 0.6, 0.55), and the stones stand less even (`proudM` -0.012 to 0.006, `edgeM` 0.004 to 0.009; take 39: -0.004 to 0.003, 0.003 to 0.006). The build's own numbers, text before a look, then seen in one working look in the modelling program from S11's eye beside S11, unmarked. Taken back by setting them as take 39 had them.",
-    "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11, gap 2 as it stands in the RECIPE: `the near jamb: a pale smooth mottled face with a few dark joints, where S11's is rough sandy blocks lit orange with moss at their feet`): the hewn skin near the judged eye deeper and broader (`of.near.hewnM` 0.014 to 0.024, `hewnScaleM` 0.13 to 0.16 m), its pits deeper (`pitM` 0.02 to 0.028), its hollows shut further in the look's blue mask (`hewnShut01` 0.35 to 0.5, `pitShut01` 0.4 to 0.55). Numbers of keys the stone script holds already; no line of that script is changed."
+    "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11, gap 2 as it stands in the RECIPE: `the near jamb: a pale smooth mottled face with a few dark joints, where S11's is rough sandy blocks lit orange with moss at their feet`): the hewn skin near the judged eye deeper and broader (`of.near.hewnM` 0.014 to 0.024, `hewnScaleM` 0.13 to 0.16 m), its pits deeper (`pitM` 0.02 to 0.028), its hollows shut further in the look's blue mask (`hewnShut01` 0.35 to 0.5, `pitShut01` 0.4 to 0.55). Numbers of keys the stone script holds already; no line of that script is changed.",
+    "courseM": [
+     0.17,
+     0.23
+    ],
+    "blockM": [
+     0.3,
+     0.5
+    ]
    },
    {
     "match": "passage roof|^Cell roof",
@@ -357,26 +373,26 @@
     "note": "A jamb stands free at the cell's mouth: its four sides are seen, and its top under the roof.",
     "of": {
      "jointM": [
-      0.006,
-      0.011
+      0.002,
+      0.006
      ],
      "proudM": [
-      -0.016,
-      0.008
+      -0.004,
+      0.002
      ],
      "edgeM": [
-      0.008,
-      0.016
+      0.003,
+      0.007
      ],
      "leanM": 0.003,
-     "chipShare01": 0.3,
+     "chipShare01": 0.4,
      "brokenShare01": 0,
      "near": {
       "withinM": 3.2,
       "cell01": 0.2,
-      "hewnM": 0.014,
-      "hewnScaleM": 0.3,
-      "pitM": 0.012,
+      "hewnM": 0.012,
+      "hewnScaleM": 0.12,
+      "pitM": 0.02,
       "pitScaleM": 0.045,
       "pitFrom01": 0.35,
       "pitShut01": 0.55,
@@ -384,7 +400,7 @@
       "tone01": 0.8
      },
      "wearM": 0.007,
-     "chipM": 0.04,
+     "chipM": 0.012,
      "take34Note": "Take 34 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 33 beside S11 as it stands in the RECIPE: `smooth faceted jambs with thick black gaps`): the hollows of the hewn, pitted skin are darker by the look's blue mask (`pitShut01` 0.5 to 0.75, `hewnShut01` 0.45 to 0.6), so that the skin shows more under the page's flat light. No point moves.",
      "take45Note": "Take 45 (Dec 7, 2026; S11; gap 1 of the page's still of take 44 as it stands in the RECIPE: `two thirds of the frame are huge smooth tan stones with hard black gaps at either side and a smooth brown floor with a few straight joints`): `near.grain`, a new optional key of the shared stone script: a stone within `withinM` of the judged eye takes finer cells still (`cell01` of the tier's cell: 0.0098 m in the full set), a second, finer layer of pits (`pitM` deep, `pitScaleM` across, where its field passes `pitFrom01`, full `pitEdge01` further; dark by `shut01` of the blue mask's and the tone's share) and pale flecks in its tone (`fleck01` at `fleckScaleM`). On the jambs, the passage's two walls, its steps, the landing, the cell's floor and the raised slab. On the jambs and the passage's walls the broad skin is shallower with it (`near.hewnM` 0.03 to 0.014, `near.pitM` 0.035 to 0.02): in the working look of round b its hollows 0.1 m across read as melted wax beside S11's flat hewn faces. Rounds a to c by toned working looks in the modelling program from S11's eye, whole and narrowed to the left jamb and to the floor: a, the grain too faint to be seen (its fields seldom passed their thresholds); b, seen, but in square specks of one cell; c, pits and flecks two to three cells across. To take it back: remove the key `grain` from the rows and set the two numbers back.",
      "take46Note": "Take 46 (Dec 7, 2026; S11; the page's two stills of take 45, the full set at the film tier and the small set at the rough tier, held side by side): the fine grain of take 45 (`near.grain`) is taken out of every kind of stone and of the raised slab again. The small set carries no grain and shows the same dark, hard-edged blots on the near stones: those are the pits the look draws by the place in the world (`config/look.json`, `surfaces.pitsByName`, read, not changed), not the bake's. What the grain and the deeper near skin added in the page was wavy dark smudges on the jambs and a lumpy, blotched mottle on the floor and the slab, further from S11's flat sandy jamb and flat worn flags than the small set's flat faces; and the still took 1,090 s where take 44's took 449 s (MEASURED). The shared stone script keeps the key `near.grain` as an optional one; no row of this room names it now. With it the dark of the bake's own hollows is taken back, so that the look's pits are not drawn twice (`near.hewnShut01` 0.35 and `near.pitShut01` 0.4 on the jambs and the passage's walls, before 0.7 and 0.75; 0.25 and 0.3 on the floors and steps, before 0.45 and 0.5).",
@@ -396,13 +412,13 @@
     "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11, gap 2 as it stands in the RECIPE: `the near jamb: a pale smooth mottled face with a few dark joints, where S11's is rough sandy blocks lit orange with moss at their feet`): the hewn skin near the judged eye deeper and broader (`of.near.hewnM` 0.014 to 0.024, `hewnScaleM` 0.13 to 0.16 m), its pits deeper (`pitM` 0.02 to 0.028), its hollows shut further in the look's blue mask (`hewnShut01` 0.35 to 0.5, `pitShut01` 0.4 to 0.55). Numbers of keys the stone script holds already; no line of that script is changed.",
     "take51Note": "Take 51 (Dec 7, 2026; the page's still of take 50 beside S11, gap 1: the near jambs read as bulging boulders stamped all over with pits of one size, where S11's are flat-faced square blocks with a fine weathered grain and thin joints): numbers of `of.near` alone: the hewn swell lower and broader (`hewnM` 0.024 to 0.014, `hewnScaleM` 0.16 to 0.3), the pits shallower, finer and fewer (`pitM` 0.028 to 0.012, `pitScaleM` 0.08 to 0.045, `pitFrom01` 0.2 to 0.35). The courses stay the kind's: counted in the still, the lit face shows four, as S11's. No key is new.",
     "courseM": [
-     0.22,
-     0.3
+     0.18,
+     0.24
     ],
     "run": 2,
     "blockM": [
-     0.5,
-     0.8
+     0.3,
+     0.5
     ],
     "take53Note": "Take 53 (Dec 7, 2026; the page's still of take 51 beside S11, gap 3: `the left jamb's lit face is two tall slabs where S11's shows four courses of worn orange blocks`; numbers of this row alone, by keys the stone script reads from a row already): the jambs' courses are lower (`courseM` 0.22 to 0.3 m, near the cell walls' 0.24 to 0.3; the kind's own 0.4 to 0.62 m gave two stones in the frame's height), and the broad jamb right of the camera is laid of two or three blocks a course along its length (`run` 2, `blockM` 0.5 to 0.8 m), no longer one slab 1.7 m long; the narrow jamb left of the camera, 0.2 m that way, stays one stone a course. No box moves. Taken back by removing the three keys from this row."
    },
@@ -543,7 +559,8 @@
    "downM": 0.1,
    "topM": 0.012,
    "note": "Take 47 (Dec 7, 2026; the page's still of take 46, gap 3 as it stands in the RECIPE: `a flat pale grey strip with hard edges`): under the foot of each of the cell's three walls a plain piece of the same stone, shut and bare as what stands behind the blocks. The walls stand beside the floor's edge, not on it; their cores and the floor's stand `backM` inside their boxes, and the seam between a wall's lowest stones and the floor's edge was open: from the judged eye the page's background was seen through it at the foot of the wall the skeleton leans on (by code: a ray through the strip met no triangle of the made set; the same pixel had the same colour in the stills of takes 40, 43, 44, 45 and 46). `downM` stays under `units.sideroom.build.proudM` (read by the room's test, not copied): the piece is out of its wall's box by `downM`, downward, under the height of the floor's top. No thing is added to the layout, no solid moves, no way is made narrower."
-  }
+  },
+  "take55Note": "Take 55 (Dec 8, 2026; S11; the deputy's picture note of 1:09 AM MT on `sideroom.test` on `main`, takes 52 and 53, its worst line: `the two near jambs are big smooth blocks with black drawn seams, like a cartoon's outline, and fill a third of the frame`). MEASURED from world/layout.json by code: S11's eye stands 0.48 m from the passage's north wall and 0.52 m from its south wall, 0.87 and 0.89 m from the two jambs, and these four fill the frame's left third and its right quarter; at half a metre the frame is 0.41 m high, so a stone of the set's wall (courses of 0.35 to 0.45 m) is as tall as the frame, where S11 shows three to four courses down its left edge. So the passage's two walls are laid in courses of 0.17 to 0.23 m of stones 0.3 to 0.5 m long (`courseM` and `blockM` on their rows, keys that exist; before: the set's wall, 0.35 to 0.45 by 0.5 to 0.9), the jambs in courses of 0.18 to 0.24 m (0.22 to 0.3 before) of stones 0.3 to 0.5 m (0.5 to 0.8). The black seam, three causes, each by its number. (1) A joint's dark is laid by the look's blue mask from the joint over the stone's worn edge, so the line drawn was the joint and two edge radii wide, 22 to 43 mm; now the joint is 2 to 6 mm (`jointM`, 6 to 11 before) and the edge 3 to 7 mm (`edgeM`, 8 to 16 before): a line of 8 to 20 mm. (2) Where one stone's face stands before its neighbour's, the step shows the joint's face, which is dark by the same mask: the stones are set evener (`proudM` -0.016 to 0.008 becomes -0.004 to 0.002) and the broad hewn skin, which is cut into each stone's seen face by its own field and so ends at another depth on either side of a joint, is shallower (`near.hewnM` 0.024 to 0.01 on the passage's walls, 0.014 to 0.012 on the jambs); the pits and the fine grain stay as deep as they were or deeper (`near.pitM` 0.012 to 0.02 on the jambs), in shorter swells there (`near.hewnScaleM` 0.3 to 0.12). (3) A knocked-off corner reaches four times its depth along the stone (the stone script's own rule): at 0.04 m deep it rounded a stone of these courses whole, to a pillow with a black wedge at its corner; now 0.012 m at four corners in ten (`chipM` 0.04 to 0.012, `chipShare01` 0.3 to 0.4). Three rounds of working looks in the modelling program from S11's eye (lamp at the eye; never a frame of the page): round a (courses of 0.13 to 0.19 m, `chipM` 0.03 at six corners in ten) read as a heap of loose rounded stones with black wedges, not kept; round b (these courses, the small nicks) read as squared stones with thinner lines, stepped one before the other; round c (the evener setting, the shallower skin) is this take. Numbers alone; no stone leaves its box, no way is narrower. Take 54 had: {\"^Side passage wall, south\": {\"courseM\": null, \"blockM\": null, \"jointM\": [0.006, 0.011], \"edgeM\": [0.008, 0.016], \"chipShare01\": 0.3, \"chipM\": 0.04, \"proudM\": [-0.016, 0.008], \"near.hewnM\": 0.024}, \"^Side passage wall, north\": {\"courseM\": null, \"blockM\": null, \"jointM\": [0.006, 0.011], \"edgeM\": [0.008, 0.016], \"chipShare01\": 0.3, \"chipM\": 0.04, \"proudM\": [-0.016, 0.008], \"near.hewnM\": 0.024}, \"^Jamb\": {\"courseM\": [0.22, 0.3], \"blockM\": [0.5, 0.8], \"jointM\": [0.006, 0.011], \"edgeM\": [0.008, 0.016], \"chipShare01\": 0.3, \"chipM\": 0.04, \"proudM\": [-0.016, 0.008], \"near.hewnM\": 0.014, \"near.hewnScaleM\": 0.3, \"near.pitM\": 0.012}}. Taken back by setting those numbers back (a `courseM` or `blockM` of null there: remove the key)."
  },
  "things": {
   "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
