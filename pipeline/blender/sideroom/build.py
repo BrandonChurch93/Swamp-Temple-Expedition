@@ -219,6 +219,39 @@ def things():
         for z in (-S, S):   # the paper's edge at head and foot, in four-cornered pieces
             for (a0, y0), (a1, y1) in zip(top, top[1:]): flat(paper, [at(a0, y0, z), at(a1, y1, z), at(a1, cov, z), at(a0, cov, z)], inside)
         flat(paper, [at(top[-1][0], top[-1][1], -S), at(top[-1][0], top[-1][1], S), at(top[-1][0], cov, S), at(top[-1][0], cov, -S)], inside)   # and its fore edge
+    LV = K.get('leaves') if not rough else None; leaf_over = None   # `leaves` (take 58, S11; optional; the deputy's picture note of 1:09 AM MT, Dec 8: `the book lies large, flat and new`, where S11's pages are single leaves, cockled, curled at their corners and ragged at their edges): over each block of pages lie `count` loose leaves, each a sheet of its own on the one under it. A leaf lies `liftM` over the one under it, swells by `cockleM` in waves `cockleScaleM` wide (from nothing at the gutter to full `cockleOverM` from it), and rises at its two fore corners by up to `curlM` over the last `curlOverM` of the page; its three free edges stand `inM` inside the block's own outline and are ragged by up to `raggedM` more (`raggedScaleM` wide), so no leaf reaches past the block: nothing of the book comes nearer the walker's way. A leaf is `tone01` of the page's tone, darker toward its own edges (`edgeDark01` over `edgeM`), and has an under side (`under01` of its tone). The writing lies on the top leaf (`inkLiftM` over it), whose edges keep clear of the writing's field. Not in the smaller set. Taken back by removing the key.
+    if LV:
+        noise, Vector = G['noise'], G['Vector']; lrng = rng_for(s['name'] + ' leaves'); a_in = profA[0][0] + LV['fromGutterM']; step_ = lambda x: max(0.0, min(1.0, x)) ** 2 * (3 - 2 * max(0.0, min(1.0, x)))
+        base_tone = (lambda q: paper.tone_at(q) if paper.tone_at else 1.0); Wk = K.get('writing'); keep_a = (Wk['margin01'][1] * A + LV['keepM']) if Wk else a_in; keep_z = (S - Wk['headM'] + LV['keepM']) if Wk else 0.0
+        over = {}
+        for side in (-1, 1):
+            under_f = (lambda a_, z_: 0.0); na = max(2, round((A - a_in) / LV['cellM'])); nz = max(2, round(2 * S / LV['cellM']))
+            for i_ in range(LV['count']):
+                top_leaf = i_ == LV['count'] - 1; o_ = lrng.uniform(0, 1000); lift_ = lrng.uniform(*LV['liftM']); ins = [lrng.uniform(*LV['inM']) for _ in range(3)]; curls = [lrng.uniform(*LV['curlM']) if lrng.random() < LV['curlShare01'] else 0.0 for _ in range(2)]
+                def rise(a_, z_, under_f=under_f, lift_=lift_, o_=o_, curls=curls):   # how high this leaf lies over the block's own top at a place: the leaf under it, its own lift, its cockle and its corners' curl; never under the leaf beneath
+                    ck = LV['cockleM'] * (0.5 + 0.5 * noise.noise(Vector((a_ / LV['cockleScaleM'] + o_, z_ / LV['cockleScaleM'], o_ * 0.37)))) * step_((a_ - a_in) / LV['cockleOverM'])
+                    ta = step_((a_ - (A - LV['curlOverM'])) / LV['curlOverM']); tz = step_((abs(z_) - (S - LV['curlOverM'])) / LV['curlOverM'])
+                    return under_f(a_, z_) + lift_ + ck + curls[0 if z_ < 0 else 1] * (ta * tz) ** 2
+                rag = lambda w_, k_: LV['raggedM'] * (0.5 + 0.5 * noise.noise(Vector((w_ / LV['raggedScaleM'] + o_ + 31.0 * k_, o_ * 0.11, 7.0 * k_))))
+                def edge_a(z_):   # the leaf's fore edge at a place along the spine, and its foot and head edges at a place across
+                    e_ = A - ins[0] - rag(z_, 1); return max(e_, keep_a) if top_leaf else e_
+                def edge_z(a_, end):
+                    e_ = S - ins[1 if end < 0 else 2] - rag(a_, 2 if end < 0 else 3); return end * (max(e_, keep_z) if top_leaf else e_)
+                V, UV, TN, EG = [], [], [], []
+                for kz in range(nz + 1):
+                    for ka in range(na + 1):
+                        u_, v_ = ka / na, kz / nz; z0_ = -S + 2 * S * v_; a_ = a_in + (edge_a(z0_) - a_in) * u_; zl, zh = edge_z(a_, -1), edge_z(a_, 1); z_ = zl + (zh - zl) * v_
+                        q = at(side * a_, high0(a_) + rise(a_, z_), z_); d_ = min((1 - u_) * (edge_a(z0_) - a_in), v_ * (zh - zl), (1 - v_) * (zh - zl)); e_ = max(0.0, 1.0 - d_ / LV['edgeM'])
+                        V.append(q); UV.append((q[0], q[2])); TN.append(base_tone(q) * LV['tone01'][0 if not top_leaf else 1] * (1.0 - LV['edgeDark01'] * e_ * e_))
+                nc = na + 1; a0_, b0_, c0_ = V[0], V[1], V[nc]; up_ = cross(tuple(b0_[k] - a0_[k] for k in range(3)), tuple(c0_[k] - a0_[k] for k in range(3)))[1] > 0
+                F = [[r_ * nc + j_, r_ * nc + j_ + 1, (r_ + 1) * nc + j_ + 1, (r_ + 1) * nc + j_] for r_ in range(nz) for j_ in range(na)]
+                paper.add(V, F if up_ else [f_[::-1] for f_ in F], UV, [OPEN] * len(V), TN)
+                Vu = [(q[0], q[1] - LV['underM'], q[2]) for q in V]   # its under side, a hair lower, looking down
+                paper.add(Vu, [f_[::-1] for f_ in F] if up_ else F, UV, [OPEN] * len(V), [t_ * LV['under01'] for t_ in TN])
+                under_f = rise
+            over[side] = under_f
+        leaf_over = lambda a_, z_: over[1 if a_ >= 0 else -1](abs(a_), z_) if abs(a_) >= a_in else 0.0
+        facts['journalLeaves'] = {'leaves': 2 * LV['count'], 'overM': round(max(over[sd](a_in + (A - a_in) * i_ / 20, -S + 2 * S * j_ / 20) for sd in (-1, 1) for i_ in range(21) for j_ in range(21)), 4)}
     Wr = K.get('writing')
     if Wr:   # take 7: the writing and the drawings of S11's pages, thin strips just over the paper that stand deep by the look's blue mask
         rng = rng_for(s['name'] + ' writing'); lift = Wr['liftM']; prof = [(a * A, cov + (Hp - cov) * h) for a, h in K['pageProfile']]; n_ink = len(paper.v)
@@ -227,11 +260,11 @@ def things():
             for (a0, y0), (a1, y1) in zip(prof, prof[1:]):
                 if a0 <= a <= a1: return y0 + (y1 - y0) * (a - a0) / max(a1 - a0, 1e-9)
             return prof[0][1] if a < prof[0][0] else prof[-1][1]
-        on = lambda a, z: at(a, high(a) + lift, z); under = lambda a, z: at(a, 0.0, z)
+        on = (lambda a, z: at(a, high(a) + leaf_over(a, z) + LV['inkLiftM'], z)) if leaf_over else (lambda a, z: at(a, high(a) + lift, z)); under = lambda a, z: at(a, 0.0, z)   # with `leaves` the writing lies on the top leaf
         def stroke(a0, z0, a1, z1, w):   # one straight stroke over the page, cut where the page's profile bends
             la = math.hypot(a1 - a0, z1 - z0)
             if la < 1e-9: return
-            n = max(1, int(la / Wr['cutM'] + 0.5)); fs = {k / n for k in range(n + 1)}
+            n = max(1, int(la / (LV['cellM'] if leaf_over else Wr['cutM']) + 0.5)); fs = {k / n for k in range(n + 1)}   # on a cockled leaf a stroke is cut as fine as the leaf's own cells
             if abs(a1 - a0) > 1e-9: fs |= {f for f in ((sg * pa_ - a0) / (a1 - a0) for sg in (-1, 1) for pa_, _ in prof) if 0.0 < f < 1.0}   # and where the page's profile bends, so that no stroke cuts under the paper
             fs = sorted(fs); pa, pz = -(z1 - z0) / la * w / 2, (a1 - a0) / la * w / 2
             for f0, f1 in zip(fs, fs[1:]):
