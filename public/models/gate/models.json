@@ -31,8 +31,8 @@
    "materials": [
     "hanging-moss"
    ],
-   "triangles": 27280,
-   "bytes": 2074900
+   "triangles": 54560,
+   "bytes": 4475540
   },
   {
    "part": "gate.more-trunks-in-the-fog",
@@ -80,7 +80,7 @@
     1254
    ],
    "bytes": {
-    "colour": 1444321
+    "colour": 1304194
    },
    "from": "hanging-moss.generated.png",
    "cards": [
