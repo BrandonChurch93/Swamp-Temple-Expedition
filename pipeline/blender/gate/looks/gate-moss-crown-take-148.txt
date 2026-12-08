@@ -1,0 +1,44 @@
+Take 148: the gate's hanging moss gets a body: a crown of short wide darker cards at the top of each tress.
+KEPT as its second run.
+Dec 8, 2026. First run 12:41 AM MT, frame 12:45 to 12:52 AM MT; second run 12:53 AM MT, frame 12:55 to 1:03 AM MT
+(gate.test alone, film tier, 1360x765, built first, each 0); each seen beside the gate's picture and against the
+frame of take 139 (2:29 PM MT, Dec 7), unmarked. These words written 1:04 AM MT.
+
+Files beside this one:
+- gate-test-S05-and-moss-take-148-film.jpg: the gate's picture left, our frame of gate.test right (second run).
+- gate-upper-left-S05-and-take-139-and-take-148.jpg: the upper left of the frame (0 to 0.45 across, 0 to 0.6 down),
+  three side by side: the gate's picture, take 139's frame, take 148's second run.
+- gate-upper-left-near-take-139-and-take-148-two-runs.jpg: nearer (0 to 0.2 across, 0 to 0.42 down), three side by
+  side: take 139's frame, take 148's first run, its second run.
+
+MEASURED before it (12:36 to 12:44 AM MT), by code through the layout's camera of gate.test, on the moss file of
+take 139: the view holds moss at the upper left (0 to 0.20 across, 0.02 to 0.39 down, about 14 m away, 2,196
+triangles), one hank at 0.65 to 0.70 across (16.4 m away), threads at the right edge (0.90 to 1.00 across, 11.8 m
+away), and 7,920 triangles at the upper right behind the gate (0.80 to 0.90 across, 0.18 to 0.52 down, about 28 m
+away, 2.8 to 7.6 m high), which read as faint whiskers. A tress is 0.058 m wide at its top in the middle of them
+(0.23 as baked; narrowed to a quarter by take 138's step) and 0.012 m at its foot, 0.41 to 3.0 m long, and stood at
+the sheet's full colour.
+
+What was done. narrow_moss.py (no bpy; it starts from the bake's moss file, never from its own output) reads a key
+crown of narrowMoss: per baked tress 2 to 4 cards from a generator of its own, 0.2 to 0.45 of the tress's length,
+3.5 times the narrowed width and at most 0.4 m wide at the top, at most 0.08 m aside, turned anywhere in a half
+turn; their vertex colour says dry (wet 0 to 0.05) and less open (0 to 0.3), which the surface draws at about 0.44 to
+0.62 of the sheet's colour with the look's numbers as they stand (read only; nothing of the look is changed).
+
+MEASURED: without the key the step writes take 139's file byte for byte. With it: 2,050 crown cards; 54,560 ->
+70,960 triangles; 4,475,540 -> 5,820,344 bytes (the hosted limit is 10 MB a file); lowest point 2.6 m and highest
+9.426 m, both unchanged; no tress of take 139 moves.
+
+Seen. First run (cards wet 0.5 to 0.9, open 0.3 to 0.6): each hank at the upper left has a dark feathery clump at
+its top, nearer the picture's dark narrow clumps; but bright white streaks stand in three of the clumps, like strips
+of tin (my reading, not measured: a wet card shines where it faces the light). Not kept. Second run (dry): the
+clumps stand dark and feathery without a streak, the pale threads trail below them; the far moss at the upper right
+shows as two small dark smudges where it was whiskers. Plainly nearer the picture at the upper left; kept.
+
+Still wrong, plainly. Under each clump the hank still ends in a long fan of thin pale threads; the picture's moss is
+short, dark and ragged all the way down. The hanks are few and hang from one limb. At the upper right the picture
+hangs grey clumps from the very top of the frame on warm haze; ours stands lower (its highest draws 0.18 down the
+frame), small and far. The flat dark bar there is one of my sixteen fog trunks, darkened by the light and fog, which
+are the look's (my ask x); the flat pale columns behind are the look's far trunks.
+
+Not drawn for this take: boardwalk.look, crossing.test, landing.test (no file of theirs changes).

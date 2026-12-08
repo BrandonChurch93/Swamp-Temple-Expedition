@@ -37,6 +37,18 @@ report of 11:54 AM MT: "the moss at the upper left is straight stiff pale strips
 `swayWave01`, if the step holds `swayM`: every tress and twin hangs aside toward its foot in a drawn direction, with a
 slow wave on it, so that it does not hang as a ruler. Without `swayM` the step writes what it wrote before.
 
+Take 148 (Dec 8, 2026; written 12:41 AM MT; run twice, framed twice in gate.test, KEPT as its second run, 1:03 AM MT). Why: take 147 of the boardwalk's moss
+(the hanks bent, run twice, not kept) taught that the hung moss reads wrong by its body, not by its line: each tress
+is one thin card of threads with air between; and MEASURED on the gate's file: a tress is 0.058 m wide at its top in
+the middle of them, 0.012 m at its foot, and every one stands at the sheet's full colour (wet 0, open 1). S05's moss
+is a soft grey tuft, thick and dark where it leaves what bears it. `crown`, if the step holds it: at each tress of the
+bake a number drawn from `count` of short wide cards: its top at the tress's top, aside of it by up to `asideM` in a
+drawn direction, turned about the upright line by a drawn angle, as long as a share drawn from `longShare` of the
+tress, `wideTimes` as wide as the narrowed tress (no wider at its top than `widestM`), wetter and less open (darker)
+by draws from `wet` and `open`. Its draws come from a generator of their own, after every other draw, so the tresses
+and twins stay where they hang; a crown card ends higher than its tress, so none hangs lower than the bake let a tress
+hang. Without the key the step writes what it wrote before, byte for byte (MEASURED before the key was written).
+
   python3 pipeline/blender/gate/narrow_moss.py <hanging-moss.glb in> <hanging-moss.glb out> [<tree whose config is read>]
 """
 import json, os, random, struct, sys
@@ -108,12 +120,41 @@ def main(src, out, root):
             off = amp[:, None] * (gs[None, :] ** 1.5 + float(STEP['swayWave01']) * gs[None, :] * np.sin(2 * np.pi * waves[:, None] * gs[None, :] + phase[:, None]))
             a[..., 0] += (off * np.cos(toward)[:, None])[:, :, None]; a[..., 2] += (off * np.sin(toward)[:, None])[:, :, None]
             lists['POSITION'][k] = a.reshape(count, per, 3).astype(np.float32)
+    crown_cards = 0
+    if 'crown' in STEP:                                                                                    # take 148: body where a tress leaves what bears it
+        cr = STEP['crown']; rc = np.random.default_rng(random.Random(f"{cfg['seed']}:gate:narrow-moss:crown").getrandbits(32))
+        many = rc.integers(int(cr['count'][0]), int(cr['count'][1]) + 1, size=count)
+        nrm0 = data[pr['attributes']['NORMAL']].reshape(count, per, 3).astype(np.float64); tan0 = data[pr['attributes']['TANGENT']].reshape(count, per, 4).astype(np.float64)
+        uv0 = data[pr['attributes']['TEXCOORD_0']].reshape(count, per, -1); col0 = data[pr['attributes']['COLOR_0']].reshape(count, per, -1)
+        ca = g['accessors'][pr['attributes']['COLOR_0']]; full = {5123: 65535.0, 5121: 255.0, 5126: 1.0}[ca['componentType']]
+        wide_now = np.linalg.norm(half2[:, 0], axis=1) * 2 * float(cr['wideTimes']); fit = np.minimum(1.0, float(cr['widestM']) / np.maximum(wide_now, 1e-9)) * float(cr['wideTimes'])
+        for k in range(int(cr['count'][1])):
+            on = many > k
+            deg = rc.uniform(0.0, 180.0, size=count); share = rc.uniform(*cr['longShare'], size=count); away = rc.uniform(0.0, float(cr['asideM']), size=count); toward = rc.uniform(0.0, 2 * np.pi, size=count)
+            wet = rc.uniform(*cr['wet'], size=count); open_ = rc.uniform(*cr['open'], size=count)
+            if not on.any(): continue
+            c = np.cos(np.radians(deg)); s = np.sin(np.radians(deg))
+            def turned(v):
+                """Vectors of every tress, turned about the upright line by that tress's angle."""
+                x = v[..., 0] * c[:, None] + v[..., 2] * s[:, None]; z = -v[..., 0] * s[:, None] + v[..., 2] * c[:, None]
+                return np.stack([x, v[..., 1], z], axis=-1)
+            top = mid[:, :1] + np.stack([away * np.cos(toward), np.zeros(count), away * np.sin(toward)], axis=-1)[:, None, :]
+            m2 = top + turned((mid - mid[:, :1]) * share[:, None, None]); h2 = turned(half2) * fit[:, None, None]
+            lists['POSITION'].append(np.stack([m2 - h2, m2 + h2], axis=2).reshape(count, per, 3)[on].astype(np.float32))
+            lists['NORMAL'].append(turned(nrm0)[on].astype(np.float32))
+            lists['TANGENT'].append(np.concatenate([turned(tan0[..., :3]), tan0[..., 3:]], axis=-1)[on].astype(np.float32))
+            lists['TEXCOORD_0'].append(uv0[on])
+            col = np.array(col0); col[..., 1] = np.round(wet * full).astype(col.dtype)[:, None] if full > 1 else wet[:, None]; col[..., 2] = np.round(open_ * full).astype(col.dtype)[:, None] if full > 1 else open_[:, None]
+            lists['COLOR_0'].append(col[on]); crown_cards += int(on.sum())
     for name in names:
         i = pr['attributes'][name]; old = data[i]; new = np.concatenate(lists[name], axis=0).reshape(-1, old.shape[1]).astype(old.dtype)
         data[i] = np.ascontiguousarray(new); g['accessors'][i]['count'] = int(len(new))
         if name == 'POSITION': g['accessors'][i]['min'] = [float(v) for v in new.min(axis=0)]; g['accessors'][i]['max'] = [float(v) for v in new.max(axis=0)]
     points = int(len(data[pr['attributes']['POSITION']]))
     I2 = np.concatenate([I + k * len(P) for k in range(twins + 1)], axis=0)
+    if crown_cards:                                                                                        # a crown card is a tress's own list of points: the first tress's triangles, moved to its place in the file
+        own = I[(I // per)[:, 0] == 0] % per; assert len(own) == (ROWS - 1) * 2
+        I2 = np.concatenate([I2, ((twins + 1) * len(P) + np.arange(crown_cards)[:, None, None] * per + own[None]).reshape(-1, 3)], axis=0)
     ia = g['accessors'][pr['indices']]; ia['componentType'] = 5123 if points <= 65535 else 5125
     data[pr['indices']] = I2.astype(KIND[ia['componentType']]).reshape(-1, 1); ia['count'] = int(I2.size)
     # The file again: every list of the file in its order, each in a stretch of its own.
@@ -131,7 +172,8 @@ def main(src, out, root):
     now = data[pr['attributes']['POSITION']].astype(np.float64)
     def r3(v): return round(float(v), 3)
     print('NARROW', json.dumps({'narrowTo': narrow, 'tip01': tip, 'twins': twins, 'twinTurnDeg': STEP['twinTurnDeg'], 'twinLength': STEP['twinLength'], 'twinSplayM': STEP.get('twinSplayM'), 'seed': cfg['seed'],
-                                'tressesBefore': count, 'tressesNow': count * (twins + 1), 'trianglesBefore': int(len(I)), 'trianglesNow': int(len(I2)), 'points': points, 'bytes': total,
+                                'crown': STEP.get('crown'), 'crownCards': crown_cards,
+                                'tressesBefore': count, 'tressesNow': count * (twins + 1) + crown_cards, 'trianglesBefore': int(len(I)), 'trianglesNow': int(len(I2)), 'points': points, 'bytes': total,
                                 'wideAtTopBeforeM': [r3(wide_before.min()), r3(np.median(wide_before)), r3(wide_before.max())],
                                 'wideAtTopNowM': [r3(wide_before.min() * narrow), r3(np.median(wide_before) * narrow), r3(wide_before.max() * narrow)],
                                 'wideAtFootNowM': [r3(wide_before.min() * taper[-1]), r3(np.median(wide_before) * taper[-1]), r3(wide_before.max() * taper[-1])],
