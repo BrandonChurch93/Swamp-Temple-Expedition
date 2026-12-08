@@ -1,7 +1,7 @@
 // The hands held up into the walker's own view (./held-up.ts): in the frame of the hands' own view of the config
-// both hands, the lantern with its flame and the blade's tip stand inside the picture; the table and the walker
-// are as the state has them; nothing of the given slot is changed. Each test here fails on a broken copy of what
-// it guards.
+// both hands, the lantern whole with its flame and the blade's tip stand inside the picture, and the elbow of the
+// arm with the light stands outside it; the table and the walker are as the state has them; nothing of the given
+// slot is changed. Each test here fails on a broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
 import { faultsOf, type DrawThing } from '../core/draw.ts';
 import type { Vec3 } from '../walk/contract.ts';
@@ -10,8 +10,9 @@ import { configPaths } from './config-paths.ts';
 import { drawing } from './draw.ts';
 import { HELD_UP_PATHS, heldUpSlot } from './held-up.ts';
 import { lightTool } from './light.ts';
-import { HAND_NAMES } from './numbers.ts';
+import { HAND_NAMES, buildOf } from './numbers.ts';
 import { bladeEnds, kindOf } from './places.ts';
+import { elbowAt } from './rig.ts';
 import { handsHolding } from './slot.ts';
 import { Walk, sources } from './testing.ts';
 
@@ -36,7 +37,7 @@ function seen(slot: { body: { feet: Vec3; yawDeg: number; eyesUpM: number } }, p
 const inFrame = (s: { aheadM: number; across: number; up: number }): boolean => s.aheadM > 0 && Math.abs(s.across) < 1 && Math.abs(s.up) < 1;
 
 describe('the hands held up into the walker\'s own view', () => {
-  it(`stand inside the frame of ${viewId}: both hands, the lantern's middle and its flame, and the blade's tip; at the state's own rest they do not`, () => {
+  it(`stand inside the frame of ${viewId}: both hands, the lantern from its top to its bottom with its flame, and the blade's tip, the elbow of the arm with the light outside it; at the state's own rest they do not`, () => {
     const w = new Walk({ preset: view.state.preset });
     const slot = w.hands;
     const light = lightTool(w.world);
@@ -52,6 +53,16 @@ describe('the hands held up into the walker\'s own view', () => {
     if (!lantern || !flame) throw new Error('The held-up slot has no lantern or no flame.');
     expect(inFrame(seen(up, lantern.p)), 'the lantern\'s middle').toBe(true);
     expect(inFrame(seen(up, flame)), 'the flame').toBe(true);
+    // The lantern stands whole in the picture, not its middle alone: its body's top and its bottom.
+    const halfUpM = buildOf(w.world).lanternBodyM[1] / 2;
+    for (const [name, upM] of [['top', halfUpM], ['bottom', -halfUpM]] as const) {
+      const s = seen(up, [lantern.p[0], lantern.p[1] + upM, lantern.p[2]]);
+      expect(inFrame(s), `the lantern's ${name}: ${JSON.stringify(s)}`).toBe(true);
+    }
+    // The arm with the light comes in from his side as a forearm: its elbow stands outside the picture.
+    const lightHand = handsHolding(up, light.id)[0];
+    const elbow = seen(up, elbowAt(w.world, up, lightHand));
+    expect(inFrame(elbow), `the elbow of the arm with the light: ${JSON.stringify(elbow)}`).toBe(false);
     const bladePose = up.things[blade.id].pose;
     if (!bladePose) throw new Error('The held-up slot has no blade.');
     const ends = bladeEnds(w.world, bladePose);
@@ -61,7 +72,7 @@ describe('the hands held up into the walker\'s own view', () => {
     expect(HAND_NAMES.filter((h) => inFrame(seen(slot, slot.hands[h].pose.p))), 'the hands in the frame at the state\'s own rest').toEqual([]);
   });
 
-  it('lie where the config\'s keys put them: each hand on its side, the hand with the light held out as far as a hand is reached and the hand with the blade in the middle of a reach, the lantern\'s middle half as far under the eyes as a reach starts, the blade aimed at the place straight ahead of his eyes at the far end of a reach with its flat and the back of the hand toward his eyes', () => {
+  it('lie where the config\'s keys put them: each hand on its side, the hand with the blade in the middle of a reach and the hand with the light a quarter of the way from there to the far end of a reach, the lantern\'s middle half as far under the eyes as the hand with the blade, the blade aimed at the place straight ahead of his eyes at the far end of a reach with its flat and the back of the hand toward his eyes', () => {
     const w = new Walk({ preset: view.state.preset });
     // Each key the held-up hands are placed by stands in the hands' own list of paths: the page carries no other.
     for (const p of HELD_UP_PATHS) expect(configPaths, `the hands' list of paths names ${p}`).toContain(p);
@@ -69,6 +80,7 @@ describe('the hands held up into the walker\'s own view', () => {
     const downM = reachDownM / 2;
     const midM = (nearM + farM) / 2;
     expect(midM, 'the middle of a reach lies nearer than its far end').toBeLessThan(farM);
+    const lightM = midM + (farM - midM) / 4;
     const up = heldUpSlot(w.world, w.hands);
     const eyesY = up.body.feet[1] + up.body.eyesUpM;
     const light = lightTool(w.world);
@@ -77,12 +89,12 @@ describe('the hands held up into the walker\'s own view', () => {
     const bladeHand = handsHolding(up, blade.id)[0];
     for (const h of HAND_NAMES) {
       const s = seen(up, up.hands[h].pose.p);
-      expect(s.aheadM, `${h}: ahead`).toBeCloseTo(h === bladeHand ? midM : farM, 9);
+      expect(s.aheadM, `${h}: ahead`).toBeCloseTo(h === bladeHand ? midM : lightM, 9);
       expect(Math.abs(s.across * acrossTan * s.aheadM), `${h}: to its side`).toBeCloseTo(sideM, 9);
     }
     const [main, other] = HAND_NAMES.map((h) => seen(up, up.hands[h].pose.p).across);
     expect(Math.sign(main)).toBe(-Math.sign(other));
-    expect(eyesY - (up.things[light.id].pose as { p: Vec3 }).p[1], 'the lantern\'s middle under the eyes').toBeCloseTo(downM, 9);
+    expect(eyesY - (up.things[light.id].pose as { p: Vec3 }).p[1], 'the lantern\'s middle under the eyes').toBeCloseTo(downM / 2, 9);
     const lightHand = handsHolding(up, light.id)[0];
     expect(up.hands[lightHand].pose.p[1], 'the fist over the lantern stands higher than the hand with the blade').toBeGreaterThan(eyesY - downM);
     expect(eyesY - up.hands[bladeHand].pose.p[1], 'the hand with the blade under the eyes').toBeCloseTo(downM, 9);
