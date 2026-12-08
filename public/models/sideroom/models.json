@@ -95,9 +95,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 7340,
-   "bytes": 302404,
-   "sha256": "4faf6effdd8b7daf5ed7e64a34e16d80d4cdd585952b1f7ab94e6146e78ec2dc"
+   "triangles": 8128,
+   "bytes": 346432,
+   "sha256": "1884a52f0292ed1bf1b96442294363db32e619bd830721d087d7ed15cb427f39"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -105,9 +105,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 29526,
-   "bytes": 1139216,
-   "sha256": "9ae08cebf4c7ec331c2939a88e26631f7aaa21b9e1ceafaec22fe4b2ffa61131"
+   "triangles": 44596,
+   "bytes": 1813264,
+   "sha256": "eaf9442b287de233561cd9808667e6d64d10dea9af826e495243b1c08d7b298a"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -260,18 +260,18 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 70986,
-   "bytes": 4538620,
-   "sha256": "585e50aeef250a6f9b1ed742f0384b8161b318eb08edf9e9d811523e62de5692"
+   "triangles": 65318,
+   "bytes": 4323644,
+   "sha256": "5bac6dc592f3f62a84c3c2a0ef89bc14e3e6137fefa90fbad292cd6a0a9821ac"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 370710,
+ "triangles": 380900,
  "dressing": [],
  "stone": {
   "solids": 19,
-  "blocks": 224,
+  "blocks": 247,
   "leftOpen": [
    "Opening in the cell roof"
   ],
@@ -335,31 +335,31 @@
     "ribs": 8
    },
    "folds": {
-    "sleeveL": 73,
-    "trouserL": 88,
-    "sleeveR": 84,
-    "trouserR": 84
+    "sleeveL": 55,
+    "trouserL": 67,
+    "sleeveR": 63,
+    "trouserR": 64
    },
    "drape": {
     "sleeveL": {
-     "points": 2560,
-     "held": 792,
-     "farthestM": 0.0702
+     "points": 1925,
+     "held": 576,
+     "farthestM": 0.067
     },
     "trouserL": {
-     "points": 3102,
-     "held": 504,
-     "farthestM": 0.1045
+     "points": 2356,
+     "held": 396,
+     "farthestM": 0.0801
     },
     "sleeveR": {
-     "points": 2958,
-     "held": 900,
-     "farthestM": 0.0906
+     "points": 2213,
+     "held": 648,
+     "farthestM": 0.0833
     },
     "trouserR": {
-     "points": 2960,
-     "held": 504,
-     "farthestM": 0.1484
+     "points": 2250,
+     "held": 396,
+     "farthestM": 0.1477
     }
    },
    "hands": {
