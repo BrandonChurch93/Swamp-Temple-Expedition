@@ -237,7 +237,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   // The groups the outside draws are found by their place in the config's list, as ./look.ts finds them.
   const [sun, sky, openings, lantern] = groups as string[];
   const inside = new InsideLook({ look, layout: facts.layout, openings });
-  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace), rooms: roomSoftOf(facts.layout, look.inside.bounceTimesByArea, look.inside.wetFloorByArea, look.inside.bounceTintByArea), side: sidePlacesOf(facts.layout, look.surround.sideLightByPlace) });
+  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace), rooms: roomSoftOf(facts.layout, look.inside.bounceTimesByArea, look.inside.wetFloorByArea, look.inside.bounceTintByArea, look.inside.bounceRoofByArea), side: sidePlacesOf(facts.layout, look.surround.sideLightByPlace) });
   outside.shadowWithSample = true;
   // The rooms that stand open to the sky (`inside.openSkyByArea` of the look file): each has the sky's dome over it,
   // from its own floor up, with the outside's sun.
@@ -337,7 +337,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         // An eye under the water's top sees that top from below, and murk where an eye in air sees mist.
         const sunk = stands && !pooled ? stands : null;
         // The light the lit pools of the room's water throw up on the roof and walls over it: none where no water stands.
-        setThrown(outside.thrown, stands ? thrownPoolsOf(coneFactsOf(inside), stands, look.water.roomThrow01, THROWN_POOLS) : [], look.water.roomThrowM, look.water.roomThrowEveryM, look.water.underRippleTurnsPerS * ctx.time, look.water.roomThrowWall01);
+        setThrown(outside.thrown, stands ? thrownPoolsOf(coneFactsOf(inside), stands, look.water.roomThrow01, THROWN_POOLS, look.water.roomThrowTint) : [], look.water.roomThrowM, look.water.roomThrowEveryM, look.water.underRippleTurnsPerS * ctx.time, look.water.roomThrowWall01);
         // The glow of the room's shafts in its mist, as a wet surface mirrors it: none in the view of the light, where no mist is laid.
         const glow = room ? air.glowOf(room.id, room.bounds, GLOW_BEAMS) : null;
         setGlow(outside.glow, glow ? glow.beams : [], glow ? glow.mist : [0, 0, 1, 0], look.inside.wetGlow01);
