@@ -1,7 +1,7 @@
 // The surfaces of the look (src/world/surfaces.ts) and the runs of stand-ins that wear them (src/world/outside.ts,
 // standInSurfaces): a surface is found by the name of its material in the look file and by no other, the grain of a
 // thing runs where its shape says, and the grain's place in the world comes from the seed alone.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -366,13 +366,50 @@ describe('a surface of the look', () => {
     expect(torrent.colour[1]).toBeLessThan(0.8 * torrent.colour[0]);
     expect(torrent.clear01).toBe(0);
     expect(torrent.roughness01).toBeGreaterThanOrEqual(0.2);
-    expect(Math.max(...torrent.colour)).toBeGreaterThan(0.3);
+    // Restated on 1:47 AM MT, Dec 8, 2026 (the deputy's note n3081, beside S13: "each fall is a broad pale cream sheet, like draped
+    // cloth or wax; S13's is brown rushing water"): this line asked the largest part over 0.3, a pale brown (the
+    // lead's note n3030: "its brown is pale"). Brown water: the largest part under 0.3, and over 0.2, for under
+    // that the falls stand as dark polished wood in the room's light.
+    expect(Math.max(...torrent.colour)).toBeLessThan(0.3);
+    expect(Math.max(...torrent.colour)).toBeGreaterThan(0.2);
     // Restated on 7:06 AM MT, Dec 6, 2026: this line asked each of the three parts over the wall's. The wall's face is a
     // cool grey now (more blue than a brown of the same lightness has), so paler is said as it is seen: the mean of
     // the three parts, and the red and the green each, over the wall's.
-    const mean = (c: readonly number[]) => (c[0] + c[1] + c[2]) / 3;
-    expect(mean(torrent.colour)).toBeGreaterThan(mean(wall.colour));
-    for (let i = 0; i < 2; i += 1) expect(torrent.colour[i]).toBeGreaterThan(wall.colour[i]);
+    // Restated on 1:47 AM MT, Dec 8, 2026 (the same note n3081): these lines asked the mean and the green over the wall's as well,
+    // paler than the wall; that pale water read as cream cloth. A brown beside a grey wall: the red over the
+    // wall's red, the blue under half the wall's blue.
+    expect(torrent.colour[0]).toBeGreaterThan(wall.colour[0]);
+    expect(torrent.colour[2]).toBeLessThan(wall.colour[2] / 2);
+  });
+
+  it('keeps the torrents\' row to the things that wear its name: no file of the build names it, and a look read with another row for the torrents differs in that one row alone, so that the swamp\'s water and a room\'s water read the same numbers as before (the deputy\'s note n3081 of Dec 8)', () => {
+    // A surface is found by the name of its material and by no other way: no file of the build under src/ that is
+    // no test names the torrents' row.
+    const named: string[] = [];
+    const walk = (folder: string) => {
+      for (const e of readdirSync(resolve(root, folder), { withFileTypes: true })) {
+        const path = `${folder}/${e.name}`;
+        if (e.isDirectory()) walk(path);
+        else if (/\.(ts|tsx|mjs|js|json)$/.test(e.name) && !/\.test\./.test(e.name) && readFileSync(resolve(root, path), 'utf8').includes('torrent-water')) named.push(path);
+      }
+    };
+    walk('src');
+    expect(named).toEqual([]);
+    // Another row for the torrents: every number of the look but that row's own is what it was, the water's among
+    // them (the swamp's, a room's) and every other surface's.
+    const file = read(config.look.file);
+    const row = file.surfaces.byName['torrent-water'];
+    row.colour = [row.colour[0] / 2, row.colour[1] / 2, row.colour[2] / 2];
+    row.darkColour = [row.darkColour[0] / 2, row.darkColour[1] / 2, row.darkColour[2] / 2];
+    const other = readLook(file, config.look.lightGroups, areaIds);
+    expect(other.surfaces.byName['torrent-water'].colour).not.toEqual(look.surfaces.byName['torrent-water'].colour);
+    expect(other.water).toEqual(look.water);
+    const without = (l: typeof look) => {
+      const { 'torrent-water': _own, ...rest } = l.surfaces.byName;
+      return { ...l, surfaces: { ...l.surfaces, byName: rest } };
+    };
+    expect(without(other)).toEqual(without(look));
+    expect(Object.keys(other.surfaces.byName)).toEqual(Object.keys(look.surfaces.byName));
   });
 
   it('gives the risers and side walls of the causeway\'s flight a surface of their own, apart from the deck\'s paving: the same stone darker and wetter, with fewer pale flecks, so that the deck stays pale (the lead\'s note n2620 of Dec 4)', () => {
