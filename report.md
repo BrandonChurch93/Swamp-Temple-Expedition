@@ -4,6 +4,11 @@ Written Dec 7, 2026, 9:03 PM MT (clock read 21:03:34), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 9:04 PM MT (it fell in the middle of this writing): n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Eight low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29 and, entered after this writing, 9:09 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 9:26 PM MT, Dec 7 (clock read 21:26:24)
+
+- The four of `9afdd7d9` still runs (since 9:02:02 PM MT; `npm run build` 0; `npm test` under way, not yet known; it ends at about 9:52 PM MT). Beside it since 9:10 PM MT: the wait alone. The batch line stays `8bfbb687`.
+- Nothing new to see or to measure until it ends. Then, in this order: its lines here; the reach of `crossing.test`'s frame measured by code (the deputy's note of 9:09 PM MT); take 146's step proved to change no byte; the landing's lower limbs measured.
+
 ## Added 9:10 PM MT, Dec 7 (clock read 21:10:25)
 
 - The deputy's eighth low note (9:09 PM MT, on ask Q; no new item) is saved word for word, git-ignored, and entered line by line under "The deputy's lines": the layout matter goes to the lead as a proposal only; I move nothing and run no trial of it; after the four I measure the frame's reach by code and write the numbers here. "8bfbb687 is noted for batch 93."
