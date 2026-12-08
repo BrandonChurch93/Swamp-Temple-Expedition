@@ -2477,14 +2477,15 @@
     "roughAround": 14,
     "sides": 10,
     "roughSides": 6,
-    "wornShare01": 0.28,
+    "wornShare01": 0.34,
     "wornScaleM": 0.03,
     "wet01": 0.5,
     "note": "Take 5 (the lead's note n2930, point 6): the four pull rings, each of the layout's width and thickness (0.3 across, 0.05 thick), hanging upright as T-I's ring hangs in the mouth, its flat toward the way the layout pulls it. Each is one file, built where the layout has the ring at rest; the page moves it by what the stand-in is moved, as it moves the far door's block. The look's green bronze (`green-bronze-ring`). The heads of the back wall that two of them hang before are not built: that step is stopped.",
-    "tone": 0.45,
-    "toneM": 0.5,
-    "toneScaleM": 0.045,
-    "take49Note": "Take 49 (Dec 8, 2026; S10; the deputy's picture note of 4:47 AM MT, Dec 8, on `flooded.under` of `main` beside S10: `The jade ring: large, smooth and one even green`, where `S10 has a worn, stained ring`): the pool's ring dull and stained by the maker's tone as the three over the water are since take 42 (`tone` 0.45, `toneM` 0.5, `toneScaleM` 0.045 m: optional keys the script holds; new on this row) and worn deeper along its bar (`wornShare01` 0.14 to 0.28). No moss mask on it: green under the room's water is the lead's to allow (its mail of 4:48 PM MT, Dec 7: `Anything beyond this: ask me first`). The ring's place, its box and its bar's thickness stay the layout's; what holds it is not changed here (named in the report). Taken back by removing the three keys and setting `wornShare01` to 0.14."
+    "tone": 0.68,
+    "toneM": 0.6,
+    "toneScaleM": 0.035,
+    "take49Note": "Take 49 (Dec 8, 2026; S10; the deputy's picture note of 4:47 AM MT, Dec 8, on `flooded.under` of `main` beside S10: `The jade ring: large, smooth and one even green`, where `S10 has a worn, stained ring`): the pool's ring dull and stained by the maker's tone as the three over the water are since take 42 (`tone` 0.45, `toneM` 0.5, `toneScaleM` 0.045 m: optional keys the script holds; new on this row) and worn deeper along its bar (`wornShare01` 0.14 to 0.28). No moss mask on it: green under the room's water is the lead's to allow (its mail of 4:48 PM MT, Dec 7: `Anything beyond this: ask me first`). The ring's place, its box and its bar's thickness stay the layout's; what holds it is not changed here (named in the report). Taken back by removing the three keys and setting `wornShare01` to 0.14.",
+    "take50Note": "Take 50 (Dec 8, 2026; S10; the page's still of `flooded.under` with take 49 beside S10: the ring is `an olive bronze with faint darker stains along its bar`, `still smooth`, `and it is now less green than S10's, a green patina with paler worn patches`): paler in the mean and more unlike from place to place by the maker's tone (`tone` 0.45 to 0.68, `toneM` 0.5 to 0.6, in patches `toneScaleM` 0.045 to 0.035 m across), so that pale worn patches stand beside dark stains, and worn a little deeper along its bar (`wornShare01` 0.28 to 0.34). Numbers alone; the ring's place, its box and its bar's thickness stay the layout's. Taken back by setting the four numbers to take 49's."
    }
   ],
   "frames": [
