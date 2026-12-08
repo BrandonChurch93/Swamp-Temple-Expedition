@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:46 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:03 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:03 AM MT, Dec 8: the four still run on the thirty-third take's tip (45 minutes in)
+
+- The four run alone on `20864d40ed3a68b81da64ccf22422dc11915c9eb` since 4:17:56 AM. MEASURED from their own status file at 5:03 AM: tsc exit 0, the build exit 0; the tests run; no end yet. The last four took about an hour whole. Nothing else runs beside them, and no picture is opened beside them.
+- Since the last entry: nothing built; the wait alone. The report's limit of 4:55 AM has passed with the first sending on the report branch since 4:22 AM; the second sending follows the four's end.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 4:46 AM MT, Dec 8: the four still run on the thirty-third take's tip
 
 - The four run alone on `20864d40ed3a68b81da64ccf22422dc11915c9eb` since 4:17:56 AM. MEASURED from their own status file at 4:46 AM: tsc exit 0, the build exit 0; the tests run; no end yet. Nothing else runs beside them, and no picture is opened beside them.
