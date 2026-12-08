@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:33 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:40 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:40 PM MT, Dec 7: slip 252 said; a still of the fight at two tiers is being drawn for the spider's coat and face (the four have not run on this commit)
+
+- SLIP 252 (mine; about 6:34 PM MT, Dec 7, right after entry 339 was pushed). After a cut of my memory I went on before the reread that my brief puts first. What I did before it: read the head of a scratch script of mine, an older still's status, the free space and the free memory; wrote one scratch script (it builds the tree as it stands and draws the fight at each tier named); read the tree's state; started that still (6:35 PM MT); wrote one line of my state; read the last report's fill script and two listings; wrote the slips' text for the next report and ran the words' gate on it (0); read the still's status twice and the clock three times; waited on the still with one poll. No picture opened, no mail, nothing committed or pushed, no code of the repo changed, nothing that moves the take.
+- The reread was then done whole, beside the still (text reads alone). No later line of the lead (`/root`) or of the deputy lies in my folder than those I name in entry 331.
+- That is the thirteenth slip of this kind today since 2:43 PM MT (240 to 252). Said plainly: the summary I carry opens with the reread as the step before any other, and I began the next step all the same.
+- What runs: a scratch still of the fight (the rear's hold, the hall's run) on my pushed tip, once at the preview tier and once at the film tier, each beside picture 08, unmarked. Why both: the deputy's picture note of 5:03 PM MT names a dotted coat on main's `spider.test`, drawn at the preview tier; by my file's record the preview and the rough tier draw the thinner coat (fewer, broader hairs) and the film tier the whole one. Whether the dots are the thinner coat alone is UNKNOWN until I have seen both frames; I say what I see in the next entry.
+- Next: the three largest gaps of the coat and the face beside picture 08, named from those frames; then one bake trial on the bake branch for the worst of them.
+- This commit is report text alone; the four have not run on it nor on `2fb4ce05`; the head offered stays `2e5707ea`. It does not move the performer's whole take.
 ## 6:33 PM MT, Dec 7: slip 251 said; the fish's mend is committed (`2fb4ce05`), a second scratch look beside picture 10 (the four have not run on this commit)
 
 - SLIP 251 (mine; about 6:24 PM MT, Dec 7, with the fish's mend lying uncommitted in my tree). After a cut of my memory I went on before the reread that my brief puts first. What I did before it: changed four values and one note of the fish's own data file by two scratch scripts; wrote the scratch model file and the schools again; drew two scratch frames (two seeds); made two unmarked pairs and opened one picture, a pair (my copy of the approved picture 10's school beside my scratch draw); read the free space and the free memory; ran the fish's test (8 passed); one grep, one check of the data file's form, the words' gate (0), one read of the tree's state, two clock reads; started the lay check (6:25 PM MT); wrote one line of my state; waited on the check with one poll; wrote the commit's words. No mail, nothing committed or pushed before the reread, nothing that moves the take.
