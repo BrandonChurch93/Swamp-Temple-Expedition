@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:01 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:14 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:14 AM MT, Dec 8: the longer foot's part is dropped (my own skeleton test's bound); the raised legs' new rows drawn on the thirty-third take's body and kept for a lay
+
+- DROPPED, MEASURED: on the scratch tree with the longer foot's part (`legs.footLong01` 0.34, trials 64a to 64c) my own test `tests/creatures/spider-skin.test.ts` is red in its case of the fight: 185 faults, the built knee up to 0.81 m from the rig's knee at the ticks where the spider is hurt and its body is thrown low over its feet; the test's own bound is 0.3 m. The bound is not widened (the bake's own note of trial 26 named this very cost). The scratch trees are put back: the bake tree holds 0.18 again, uncommitted nothing.
+- KEPT for a lay, still scratch as I write: the same two rows drawn on the thirty-third take's body as it lies on my branch (trial 64d, preview tier, tick 520 of the hall's run). MEASURED by the scratch probe at the rear's hold (tick 521): the first pair's knee stands open 143 degrees and its ankle 172, so the lower leg runs straight on from one elbow; the second pair's knee 53 degrees and its ankle 67, its ankle 2.15 m and its tip 1.87 m over the floor, both inside the forelegs' thighs.
+- SEEN by me, unmarked beside S08 and beside the thirty-third take's own pair: the forelegs now rise to one elbow and run straight to a blunt end at the frame's upper corners, where the thirty-third take had a small kink and an upturned end; the second pair stands as two slim short arches between the forelegs over the head, their ends hooked in, where the thirty-third take had two stumps pointing out. Still wrong, plainly: S08's inner arches are larger and more open, and its forelegs stouter; mine spring close together from the body's top; body and head are still one dark mass, no eyes told, no lit hair edge. UNKNOWN: whether the second pair's thigh, laid back over the body where the forelegs hide it, passes through the body's back; not yet looked at from the side.
+- The lay is `src/creatures/spider/bend.json` alone: numbers of the drawing, no bake, no file changed. Before its push the lay's check runs twice, on the tip as it is (it runs now: main's batch 96 moved the take, 41,036 ticks in the kept take) and with the rows laid, to show that the performer's whole take does not move.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 6:01 AM MT, Dec 8: trial 64b of the raised legs' bend drawn, in scratch: the forelegs read nearer S08, the second pair is hidden; slip 284
 
 - Still scratch alone, nothing laid, nothing on the bake branch: trial 64b (the longer foot's part of trial 64a with new rows for both raised pairs, uncommitted in my working tree) was drawn once at the preview tier, tick 520 of the hall's run. MEASURED by the scratch probe at the rear's hold (tick 521): the first pair's thigh stands about 15 degrees out of upright to a knee open 144 degrees, and the lower leg runs straight on (ankle 171 degrees) about 53 degrees out of upright to the tip.
