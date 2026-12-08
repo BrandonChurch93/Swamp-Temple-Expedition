@@ -2891,8 +2891,8 @@
     "seed": 79,
     "count": 12,
     "along01": [
-     0.12,
-     0.64
+     0.07,
+     0.36
     ],
     "clearOf": [],
     "material": "Pale root bark of the temple tree",
@@ -2918,14 +2918,14 @@
     "roughSides": 3,
     "cuts": 36,
     "roughCuts": 12,
-    "clumps": 4,
+    "clumps": 3,
     "clumpM": 0.14,
     "tone": [
      0.4,
      0.75
     ],
     "overFootM": 0.1,
-    "take50Note": "Take 50 (Dec 8, 2026; S10; the deputy's picture note of 4:47 AM MT, Dec 8, on `flooded.under` of `main` beside S10: `walls and kerbs still plain flat blocks without moss or roots`). A second row on the near part of the left wall, of the keys the script reads already: 12 roots in 4 bunches that hang from the wall's top down its face through the water to 0.1 m over the wall's own foot (`overFootM`, as on the kerbs since take 41), along the part of the wall that stands over the deep pool alone (`along01` 0.12 to 0.64: from 0.35 m before the pool's far kerb to 0.3 m before the landing's), where the walker does not go: the pool with its kerb is the layout's `walk_keep_out`, and the layout's way passes 2 m off this wall (MEASURED from world/layout.json by code). S10's left wall carries such roots under the water. They lie on the wall's face, inside `units.flooded.build.proudM`. The first row on this wall is unchanged. Taken back by removing this row."
+    "take50Note": "Take 50 (Dec 8, 2026; S10; the deputy's picture note of 4:47 AM MT, Dec 8, on `flooded.under` of `main` beside S10: `walls and kerbs still plain flat blocks without moss or roots`). A second row on the near part of the left wall, of the keys the script reads already: 12 roots in 3 bunches that hang from the wall's top down its face through the water to 0.1 m over the wall's own foot (`overFootM`, as on the kerbs since take 41), along the far third of the part of the wall that stands over the deep pool (`along01` 0.07 to 0.36: the stretch of this wall that S10's eye sees, MEASURED from the layout's camera by code; no point of a root comes nearer than 0.13 m to the side doorway's jamb, and the layout's way through that doorway passes 0.74 m from the nearest of them, MEASURED outside the modelling program from the row's numbers), where the walker does not go: the pool with its kerb is the layout's `walk_keep_out`, and the layout's way along the ledges passes 2.4 m off them (MEASURED from world/layout.json by code). S10's left wall carries such roots under the water. They lie on the wall's face, inside `units.flooded.build.proudM`. The first row on this wall is unchanged. Taken back by removing this row."
    }
   ],
   "silts": [
