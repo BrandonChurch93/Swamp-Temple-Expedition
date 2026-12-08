@@ -493,6 +493,9 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
     its bark's share of the radius and its place between two cords (None where the root has no cords); the tip takes its last ring's mean. A call without it is made as before."""
     V, F, UV, C, along = [], [], [], [], 0.0
     T = SH['roots'].get('tone') if tone else None
+    RT = (SH.get('wallGrowth') or {}).get('rootTone') if not lies else None   # the gate, take 58: each root a tone of its own (the maker's tone, `_TONE`): a number for the whole root from the place it starts at, darker in the bed of a bark furrow and in places along its length. No seed draws for it. A unit without the key: as before
+    TNs = []
+    if RT: hq = math.sin(pts[0][0] * 12.9898 + pts[0][1] * 78.233 + pts[0][2] * 37.719) * 43758.5453; rt0 = lerp(RT['root01'][0], RT['root01'][1], hq - math.floor(hq))
     if T:
         q = Vector(pts[0]) / T['rootScaleM']; damp = lerp(T['wet01'][0], T['wet01'][1], max(0.0, min(1.0, 0.5 + T['spread'] * noise.noise(Vector((q.x, q.y + 53.9, q.z))))))
     def masks_at(p):
@@ -544,6 +547,7 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
                 if bm == 0: bw = 1 - BK['deep01'] * max(0.0, min(1.0, 0.5 + BK['furrowFade'] * noise.noise(Vector((bph + bj * 3.17, along / BK['fadeScaleM'], 5.5)))))
                 else: bw = 1 + BK['plate01'] * (min(BK['plateSteps'] - 1, math.floor(max(0.0, min(0.999, noise.noise(Vector((bph + bj * 5.71, along / BK['plateM'], 9.9))) * BK['plateGain'] * 0.5 + 0.5)) * BK['plateSteps'])) / max(1, BK['plateSteps'] - 1) - 0.5)
             out = u * math.cos(t) + v * math.sin(t); rr = radii[i] * bw
+            if RT: TNs.append(rt0 * (1 - RT['furrow01'] * (max(0.0, min(1.0, (1 - bw) / BK['deep01'])) if BK and BK['deep01'] > 0 else 0.0)) * (1 - RT['along01'] * max(0.0, min(1.0, 0.5 + RT['alongGain'] * noise.noise(Vector((p.x / RT['alongScaleM'] + 4.7, p.y / RT['alongScaleM'], p.z / RT['alongScaleM'] + 11.3)))))))
             if BK:
                 w3 = (p + out * radii[i]) / BK['burlM']; rr *= 1 + BK['burl01'] * max(0.0, noise.noise(Vector((w3.x + bph, w3.y, w3.z))) - BK['burlFrom']) / (1 - BK['burlFrom'])
             if lies: C.append(lies(p, out))                                                        # a root that lies on a skin: its own masks round the ring
@@ -564,6 +568,8 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
     V.append(tuple(pts[-1])); UV.append((0.5, along / tile)); C.append(masks_at(Vector(pts[-1])) if not shade else (*masks_at(Vector(pts[-1]))[:2], sum(c[2] for c in C[-sides:]) / sides)); tip = len(V) - 1; last = (len(pts) - 1) * sides
     F += [[last + (k + 1) % sides, last + k, tip] for k in range(sides)]
     if both: V.append(tuple(pts[0])); UV.append((0.5, 0.0)); C.append(masks_at(Vector(pts[0])) if not shade else (*masks_at(Vector(pts[0]))[:2], sum(c[2] for c in C[:sides]) / sides)); F += [[k, (k + 1) % sides, len(V) - 1] for k in range(sides)]
+    if RT:   # take 58: the tone of each point of this root after those the shape held before it (a point that was no tube's: the plain tone)
+        had = getattr(sh, 'tone', None) or []; sh.tone = had + [RT['plain']] * (len(sh.v) - len(had)) + TNs + [rt0] * (len(V) - len(TNs))
     sh.add(V, F, UV, C)
 
 def hung(s):
@@ -2731,6 +2737,7 @@ def to_blender():
                 tint = me.attributes.new('_TINT', 'FLOAT', 'POINT')
                 for vi, tv in enumerate(sh.tint): tint.data[vi].value = tv
             if getattr(sh, 'tone', None):   # the maker's tone, one number a point, as the file's own attribute `_TONE` (the look lays it onto the surface's own colour and draws no courses of its own on such a shape); a shape that gives none has none, as before
+                if len(sh.tone) < len(sh.v) and (SH.get('wallGrowth') or {}).get('rootTone'): sh.tone = sh.tone + [SH['wallGrowth']['rootTone']['plain']] * (len(sh.v) - len(sh.tone))   # take 58: points laid after the shape's last root: the plain tone
                 if len(sh.tone) != len(sh.v): raise SystemExit(f'{part}:{mat}: a tone for {len(sh.tone)} of {len(sh.v)} points')
                 tn = me.attributes.new('_TONE', 'FLOAT', 'POINT')
                 for vi, tv in enumerate(sh.tone): tn.data[vi].value = tv
