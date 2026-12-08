@@ -24,7 +24,7 @@ const showcase = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 
 const build = showcase.units[UNIT].build;
 const surfaces = Object.keys((JSON.parse(readFileSync(resolve(ROOT, showcase.look.file), 'utf8')) as { surfaces: { byName: Record<string, unknown> } }).surfaces.byName);
 const layout = JSON.parse(readFileSync(resolve(ROOT, showcase.world.layout.path), 'utf8')) as {
-  eye_height_m: number; areas: { unit?: string; floor_y: number; ledge: { clear_past_right_wall_heads_m: number }; walk_keep_out: { max: number[] }[] }[];
+  eye_height_m: number; areas: { unit?: string; floor_y: number; water_level_y: number; ledge: { clear_past_right_wall_heads_m: number }; walk_keep_out: { max: number[] }[] }[];
 };
 const area = layout.areas.find((a) => a.unit === UNIT)!;
 const tablePath = showcase.units[UNIT].build.models;
@@ -175,7 +175,7 @@ describe('the made shapes of the flooded room', () => {
     // from the keep-out line of the pool to the face of a wall head (`ledge.clear_past_right_wall_heads_m`).
     const things = thingsOf(sources, UNIT);
     const keepOutX = Math.max(...area.walk_keep_out.map((k) => k.max[0]));
-    const faults = (overEyeM: number, clearM: number, towardTheRoomM = 0): { faults: string[]; lowestOutM: number; lowestM: number } => {
+    const faults = (overEyeM: number, clearM: number, towardTheRoomM = 0, waterY = area.water_level_y): { faults: string[]; lowestOutM: number; lowestM: number } => {
       const out: string[] = [];
       let lowestOutM = Infinity;
       let lowestM = Infinity;
@@ -189,7 +189,12 @@ describe('the made shapes of the flooded room', () => {
           let narrow = 0;
           for (const p of glb.points) {
             lowestM = Math.min(lowestM, p[1] - area.floor_y);
-            if (outOf({ min: p, max: p }, solid) > 1e-4) lowestOutM = Math.min(lowestOutM, p[1] - area.floor_y);
+            // A point under the room's water that is no nearer the walker's way than its box's own face is the foot of
+            // a head that stands in the water (ask 10, a trial on the lead's own mail of 11:02 PM MT, Dec 7: below its box,
+            // under the water alone): it is no point that left its box toward the room, and the line below still holds
+            // it to the ledge's clear width.
+            const sunk = p[1] < waterY && p[0] >= solid.centre[0] - (solid.size?.[0] ?? 0) / 2 - 1e-4;
+            if (!sunk && outOf({ min: p, max: p }, solid) > 1e-4) lowestOutM = Math.min(lowestOutM, p[1] - area.floor_y);
             if (p[1] < walkerY) narrow = Math.max(narrow, clearM - (p[0] - towardTheRoomM - keepOutX));
           }
           if (narrow > 1e-4) out.push(`${dir}/${row.file}: below ${overEyeM} m over the walker's eye it leaves the ledge ${narrow.toFixed(3)} m less than its clear width`);
@@ -201,6 +206,9 @@ describe('the made shapes of the flooded room', () => {
     const held = faults(build.leavesOverEyeM, clearM);
     expect(held.faults).toEqual([]);
     expect(held.lowestOutM).toBeGreaterThanOrEqual(layout.eye_height_m + build.leavesOverEyeM);
+    // The broken copy of the water's line: with the room's water taken to stand at its floor, the far head's foot is a
+    // point that left its box at a height a walker has, and it is caught.
+    expect(faults(build.leavesOverEyeM, clearM, 0, area.floor_y).lowestOutM).toBeLessThan(layout.eye_height_m + build.leavesOverEyeM);
     // The broken copies: the height lifted over the head's top, where the file stands out; the file built as far
     // toward the room at every height as it may stand out of its box. Where every such file lies wholly over the
     // height at which it may leave its box (the near head since take 40: its neck is cut off flat over it), the second

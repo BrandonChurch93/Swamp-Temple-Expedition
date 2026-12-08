@@ -51,8 +51,10 @@ function schoolFaults(school: readonly FishOf[], of: SchoolNumbers): string[] {
     if (Math.abs(fish.yawDegrees) > of.yawSpreadDegrees || Math.abs(fish.riseDegrees) > of.pitchSpreadDegrees) faults.push(`fish ${i} heads further off the school's way than the spread.`);
     if (fish.phase01 < 0 || fish.phase01 >= 1) faults.push(`fish ${i} has no phase.`);
     for (let j = 0; j < i; j += 1) {
-      const apart = Math.hypot(fish.at[0] - school[j].at[0], fish.at[1] - school[j].at[1], fish.at[2] - school[j].at[2]);
-      if (apart < of.apartLengths * of.lengthMostM) faults.push(`fish ${i} lies ${apart.toFixed(3)} m from fish ${j}.`);
+      // Clear of one another: the three distances of the middles, across, up and along, each in its own least.
+      const [across, up, along] = [fish.at[0] - school[j].at[0], fish.at[1] - school[j].at[1], fish.at[2] - school[j].at[2]];
+      const clear = Math.hypot(across / (of.apartAcrossLengths * of.lengthMostM), up / (of.apartAcrossLengths * of.lengthMostM), along / (of.apartLengths * of.lengthMostM));
+      if (clear < 1 - TINY) faults.push(`fish ${i} lies ${Math.hypot(across, up, along).toFixed(3)} m from fish ${j}.`);
     }
   });
   return faults;
@@ -167,7 +169,7 @@ describe('the small fish: the numbers', () => {
     // Each number of the school is spoken of by a note of its group, by its own name or by its group's.
     const noteOf: Record<keyof SchoolNumbers, string> = {
       countLeast: 'countNote', countMost: 'countNote', lengthLeastM: 'lengthNote', lengthMostM: 'lengthNote', sizes: 'sizesNote', longM: 'roomNote', wideM: 'roomNote', highM: 'roomNote',
-      apartLengths: 'apartNote', tries: 'triesNote', yawSpreadDegrees: 'spreadNote', pitchSpreadDegrees: 'spreadNote', swayDegrees: 'swayNote', swayHz: 'swayNote',
+      apartLengths: 'apartNote', apartAcrossLengths: 'apartNote', tries: 'triesNote', yawSpreadDegrees: 'spreadNote', pitchSpreadDegrees: 'spreadNote', swayDegrees: 'swayNote', swayHz: 'swayNote',
     };
     const school = data.school as unknown as Record<string, unknown>;
     expect(Object.keys(school).filter((key) => !key.endsWith('Note')).sort()).toEqual(Object.keys(noteOf).sort());
@@ -217,7 +219,7 @@ describe('the small fish: the school by seed', () => {
     const many = Array.from({ length: numbers.countMost + 1 }, (_, i) => ({ ...school[i % school.length], index: i }));
     expect(schoolFaults(many, numbers).join(' ')).toMatch(new RegExp(`${numbers.countMost + 1} fish`));
     // Broken: a school laid with one place offered a fish and no word on how near two may lie has fish in one another for some seed.
-    const loose = { ...numbers, tries: 1, apartLengths: TINY };
+    const loose = { ...numbers, tries: 1, apartLengths: TINY, apartAcrossLengths: TINY };
     expect(SEEDS.some((seed) => schoolFaults(schoolOf(seed, loose), numbers).some((line) => /lies/.test(line)))).toBe(true);
     // And a room too small for the school stops by the number's name.
     expect(() => schoolOf(SEEDS[0], { ...numbers, longM: 0.1, wideM: 0.1, highM: 0.1 })).toThrow(/apartLengths/);
