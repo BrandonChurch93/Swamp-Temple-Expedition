@@ -1,0 +1,15 @@
+start 23:12:52 fd6f04f1dec71abf02c651d7f366181d7c9d2013
+build 0 23:12:56
+oom-before 4
+test-others 0 00:00:10
+oom-after-others 4
+test-page 0 00:22:31
+oom-after-page 4
+tsc 0 00:22:33
+determinism 0 00:23:28
+four-done 00:23:28 fd6f04f1dec71abf02c651d7f366181d7c9d2013 status: 0 changed
+perform 0 00:24:24
+walk 0 00:24:52
+take 0 00:24:53
+world 0 00:41:51
+done 00:41:51 fd6f04f1dec71abf02c651d7f366181d7c9d2013 status: 0 changed
