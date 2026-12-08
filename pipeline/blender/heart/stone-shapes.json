@@ -1569,6 +1569,7 @@
    {
     "name": "hair roots",
     "along": {"turnDeg": 30},
+    "take56Note": "Take 56 of the heart (written 8:45 AM MT, Dec 8, before its bake; the layout's own words for these: thin hair roots). Seen in take 55's pairs beside picture 12b, unmarked: the hair roots stand as thick angular sticks that kink two or three times each, with a rough band at every kink (the smaller set keeps every third point of a root, so a winding of 1.5 to 4.5 cm to each side becomes sharp bends). One change: they are thinner (0.66 to 0.9 cm in radius, from 0.8 to 1.4; not under the smaller set's 0.65 cm, below which it lays two strands into one) and wind 0.4 to 1.2 cm to each side.",
     "ownTone": {"root01": [0.2, 0.32], "furrow01": 0.5, "along01": 0.3, "alongGain": 0.8, "alongScaleM": 0.3, "plain": 0.26},
     "count": 10,
     "leanM": [
@@ -1581,8 +1582,8 @@
     ],
     "curl": {
      "ampM": [
-      0.015,
-      0.045
+      0.004,
+      0.012
      ],
      "turns": [
       1.0,
@@ -1592,8 +1593,8 @@
     },
     "material": "hanging-root-curtain",
     "radiusM": [
-     0.008,
-     0.014
+     0.0066,
+     0.009
     ],
     "tip01": 0.4,
     "sides": 4,
