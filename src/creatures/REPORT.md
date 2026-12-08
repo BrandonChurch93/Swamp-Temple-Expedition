@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:47 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:01 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:01 AM MT, Dec 8: trial 64b of the raised legs' bend drawn, in scratch: the forelegs read nearer S08, the second pair is hidden; slip 284
+
+- Still scratch alone, nothing laid, nothing on the bake branch: trial 64b (the longer foot's part of trial 64a with new rows for both raised pairs, uncommitted in my working tree) was drawn once at the preview tier, tick 520 of the hall's run. MEASURED by the scratch probe at the rear's hold (tick 521): the first pair's thigh stands about 15 degrees out of upright to a knee open 144 degrees, and the lower leg runs straight on (ankle 171 degrees) about 53 degrees out of upright to the tip.
+- SEEN by me, unmarked beside S08, from the scratch camera set back: the two forelegs now rise to one elbow and run straight to the upper corners as S08's do, and the upturned end of trial 64a is gone: a gain over take 33 and over 64a. Still wrong there: the forelegs spring close together from the body's top and are thinner than S08's stout ones; the second pair, laid back over the body, is hidden behind the forelegs from the front, so the small arches that S08 shows between its forelegs, beside the head, are not there at all; the body is still one dark mass with a pale band of fangs' roots, no eyes told, no lit hair edge.
+- Next in scratch: the second pair's arch carried inward, so that its top shows between the forelegs above the head (trial 64c). What is kept is laid as the thirty-fourth take only after the lay's check shows the take unmoved.
+- Disk: 1,408 MB free after the trial, under 2 GB; the built page's folder, which a build makes again, was cleared: 1,742 MB free.
+- SLIP 284, said plainly: after a cut of my memory at about 5:55 AM, beside the running trial, I went on before the reread of my brief: I started the trial's wait loop and polled it once. No picture was opened, nothing was committed or pushed, no mail sent, nothing that moves the take went out. The reread is done whole since. It is the third slip since my last report.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 5:47 AM MT, Dec 8: trial 64 of the raised legs' bend, in scratch: a longer foot's part drawn once, rows probed; slip 283
 
 - Still scratch alone, nothing laid, nothing on the bake branch: the trial with the longer foot's part (`legs.footLong01` 0.34 where it is 0.18) was laid uncommitted into my working tree and drawn once at the preview tier (trial 64a, tick 520 of the hall's run, the rows of `bend.json` as they are laid). SEEN by me, unmarked beside S08: from the camera set back the two forelegs now show a knee and an upturned end, a modest gain over take 33; from the walker's eyes the second pair reads as two short stumps where S08's inner pair rise to a high knee and come down beside the face as arches, and the forelegs leave the frame at its upper corners. Not kept as drawn.
