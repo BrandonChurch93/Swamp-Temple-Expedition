@@ -1,8 +1,8 @@
 # Report of scenes_near_builder (the limit of 120 minutes)
 
-Written Dec 7, 2026, 6:32 PM MT (clock read 18:32:03), whole, ahead of the limit of 6:56 PM MT, beside the four of `0c66de3f` (the write tool alone; nothing else runs). The whole report before it: 4:56 PM MT, Dec 7, added to at 5:14, 5:29, 5:32, 5:47, 6:00, 6:07 and 6:11 PM MT. All of that is folded in here, short. Nothing of the log run's stone take 20 is carried or reopened (the deputy's note n3071). What happens between now and the next whole report is added under the next paragraph, newest first. The next whole report: by 8:32 PM MT, Dec 7. Asked by the lead's notes n3045 and n3046.
+Written Dec 7, 2026, 7:37 PM MT (clock read 19:37:42), whole, ahead of the limit of 8:32 PM MT, beside the four of `8bfbb687` (the edit tool alone; nothing else runs). The whole report before it: 6:32 PM MT, Dec 7, added to at 6:48, 7:02, 7:21, 7:25 and 7:36 PM MT. Every section below is brought up to this minute; the five additions are folded into the sections and still stand, as they were written, under their own headings right below the next paragraph (older than this writing; where a section and an addition differ, the section holds). Nothing of the log run's stone take 20 is carried or reopened (the deputy's note n3071). What happens between now and the next whole report is added under the next paragraph, newest first. The next whole report: by 9:37 PM MT, Dec 7. Asked by the lead's notes n3045 and n3046.
 
-The saved notes were read again after the cut of my memory at about 6:27 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Five low notes of the deputy (2:24, 3:12, 3:18, 3:45 and 5:11 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
+The saved notes were read again after the cut of my memory at about 6:53 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Five low notes of the deputy (2:24, 3:12, 3:18, 3:45 and 5:11 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
 ## Added 7:36 PM MT, Dec 7 (clock read 19:36:25)
 
@@ -45,7 +45,9 @@ The saved notes were read again after the cut of my memory at about 6:27 PM MT: 
 
 ## The batch line and n3074's three terms
 
-The line names `15cc9bc2119f2d9b606835dd7c2e5f67aee68fd6` since 5:29 PM MT, when its four ended green. n3074: "or a later head that changes no log-run file". It is not in `main` yet (MEASURED by git at 6:31 PM MT: `origin/main` is `e01bdc12`; `2b3598fb`, named before it, is in `main`; `15cc9bc2` is not). A later head, `0c66de3f` (take 143 on `main` `e01bdc12`), is in its four as this is written. The line moves to it only if that four is green.
+AS IT STANDS AT 7:37 PM MT: the line names `0c66de3fb3c804cd0df05fbf34fdceb42fa04a34` (take 143) since 7:21 PM MT, when its four ended green; its bracket under the line says what rides in and how each term stands, with the one open point (ask P). A later head, `8bfbb687` (take 144 on `main` `0f2b768e`), is in its four as this is written; the line moves to it only if that four is green. The terms on `8bfbb687`: term 1, on top of `0c66de3f` it would carry take 144 (`8b6a0d43`, 7:34 PM MT: six trunk files of the landing, their table, `parts/PARTS.json` by `npm run parts`, words in `ASSETS.md` and `src/scenes/REPORT-near.md`) and one merge of `main` (`0f2b768e`, two files, none mine); term 2, MEASURED 7:35 PM MT before the push, read: fifteen files differ from `main`, all mine, none named for the log run; none named for the log run differs from `0c66de3f`; against `3209c35d` the same two pictures of `main` (ask P); no `bpy`; no rebase, no force push, nothing picked by hand; term 3, read FIRST at 7:36:12 PM MT with nothing else running, before the four started at 7:36:17: `free -m`: 7,957 MB in all, 754 used, 4,290 free, 3,205 buffers and cache, 7,202 MB available, no swap; `df -m`: 5,741 MB free of 25,189 MB. What follows in this section is the history of the line, as written at 6:32 PM MT.
+
+The line named `15cc9bc2119f2d9b606835dd7c2e5f67aee68fd6` from 5:29 PM MT, when its four ended green. n3074: "or a later head that changes no log-run file". It is not in `main` yet (MEASURED by git at 6:31 PM MT: `origin/main` is `e01bdc12`; `2b3598fb`, named before it, is in `main`; `15cc9bc2` is not). A later head, `0c66de3f` (take 143 on `main` `e01bdc12`), is in its four as this is written. The line moves to it only if that four is green.
 
 - Term 1, what rides in on `15cc9bc2`, MEASURED by git:
   - the log run's take 19: commit `09a66c48`, made 10:15:17 AM MT, merged with `main` as `bfe00d7d` at 10:15:24 and pushed 10:17:12 AM MT; before the stopped step;
@@ -67,8 +69,9 @@ The line names `15cc9bc2119f2d9b606835dd7c2e5f67aee68fd6` since 5:29 PM MT, when
 
 ## Heads
 
-- `agent/scenes-near-logrun`: `0c66de3fb3c804cd0df05fbf34fdceb42fa04a34`, pushed 6:30 PM MT (clock 18:30:21). The merge of `main` `e01bdc12` (79 files; of my places only `ASSETS.md` and `parts/PARTS.json`, merged by git) on `947c2c82` (take 143) on `15cc9bc2`. My worktree is clean at it. After the merge, MEASURED: `npm run parts` 0 and the tree clean, tsc 0, the small run 34 files and 211 tests passed. Its four runs since 6:30:49 PM MT (`build 0`); it ends at about 7:19 PM MT.
-- `agent/scenes-near-bake` (never merged): `b8cea067a681fcb5e6f5056eb1625b2e5b9e22ae`, pushed 6:26 PM MT (clock 18:26:30): the step of take 143 (bunches), its numbers, its words and three pairs. Under it `d13360e6` (5:47 PM MT): the words and pairs of take 142, not kept.
+- `agent/scenes-near-logrun`: `8bfbb6879c0e585cba04f5b9d860c6669c359bf7`, pushed 7:36 PM MT (clock 19:36:07). The merge of `main` `0f2b768e` (two files, none mine) on `8b6a0d43` (take 144) on `0c66de3f`. My worktree is clean at it. After the merge, MEASURED: `npm run parts` 0 and the tree clean, tsc 0, the small run 34 files and 211 tests passed. Its four runs since 7:36:17 PM MT (`build 0`); it ends at about 8:26 PM MT.
+- Under it `0c66de3fb3c804cd0df05fbf34fdceb42fa04a34` (pushed 6:30 PM MT; the merge of `main` `e01bdc12` on `947c2c82`, take 143, on `15cc9bc2`): green, on the batch line.
+- `agent/scenes-near-bake` (never merged): `de11c8025fe1d13053e451d64cf4d8565ac620a6`, pushed 7:33 PM MT (clock 19:33:10): the step of take 144 (a view's row may name its files; a row for `landing.test`), its words and two pairs. Under it `b8cea067` (6:26 PM MT): take 143's step, words and pairs.
 - `agent/scenes-near-report`: this commit.
 
 ## Green or red, and by which lines
@@ -79,6 +82,7 @@ The line names `15cc9bc2119f2d9b606835dd7c2e5f67aee68fd6` since 5:29 PM MT, when
 - `2b3598fbbf00646a1c2064f0929d659620d68302` (takes 138, 139): GREEN by its four, alone, 2:33:18 to 3:23:01 PM MT, every line 0: test 249 of 249 files; 2,672 passed, 1 expected fail, 2 skipped; determinism PASS, the same take hash.
 - `15cc9bc2119f2d9b606835dd7c2e5f67aee68fd6` (take 141): GREEN by its four, alone, 4:40:18 to 5:28:32 PM MT, every line 0, MEASURED from its status file and logs: `npm run build` 0; `npm test` 0 (249 of 249 files; 2,673 passed, 1 expected fail, 2 skipped; 2,827.95 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0, PASS, the same take hash.
 - `0c66de3fb3c804cd0df05fbf34fdceb42fa04a34` (the head, take 143): GREEN by its four, alone, 6:30:49 to 7:20:13 PM MT, every line 0, MEASURED from its status file and logs at 7:20 PM MT: `npm run build` 0; `npm test` 0 (249 of 249 files; 2,683 passed, 1 expected fail, 2 skipped; 2,888.24 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0, PASS ("9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"), the same take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- `8bfbb6879c0e585cba04f5b9d860c6669c359bf7` (the head, take 144): NOT YET KNOWN. Its four runs, alone, since 7:36:17 PM MT; `build 0` so far. Its lines come as an addition.
 
 FOR THE BATCH: 0c66de3fb3c804cd0df05fbf34fdceb42fa04a34
 
@@ -113,6 +117,13 @@ FOR THE BATCH: 0c66de3fb3c804cd0df05fbf34fdceb42fa04a34
     - Said plainly: the gain is small. The moss is thinner in mass than take 141's, and the group right of the right pillar is fainter and paler than take 141's, where both pictures hang dark, heavy clumps. I kept it because the even comb was the fault I named worst and it is gone at the left. Take 141's files lie under it at `15cc9bc2` if the lead reads it the other way.
     - NOT drawn for this take: `boardwalk.test` (UNKNOWN there).
     - The wrong word on "the sheet's drawing" in the take-141 section of `src/scenes/REPORT-near.md` is put right in the same commit.
+    - Its head `0c66de3f` is green (6:30:49 to 7:20:13 PM MT) and on the batch line since 7:21 PM MT.
+13. **Take 144, moss hung from the limbs seen in the landing's frame (the deputy's note of 5:11 PM MT: "no moss in the trees"). KEPT (frame of 7:31 PM MT, seen 7:32 PM MT).**
+    - What it is: the step of takes 141 and 143 lets a view's row name its files; a second row names `landing.test`, the band -0.1 to 0.18 down its frame and the landing's seven trunk files. The bunches are take 143's, unchanged. Run once on each file as it lay at `0c66de3f`.
+    - MEASURED: with the new row the crossing's four files come out byte for byte as take 143 laid them. 618 tresses hung (far left 34, far right 212, left far 21, left 237, right of the boardwalk 95, the giant trunk 19; right near none, its file unchanged); 589 of them in `landing.test`'s frame, across 0.0 to 0.42, 0.40 to 0.57 and 0.61 to 0.87, in the top fifth, the nearest 8.6 m from the camera; none in `crossing.test` or `boardwalk.test`. Six files laid, 4,944 triangles more. No moss point lower than 2.2 m over the way within 0.6 m of it. Before the commit: parts 0, tsc 0, the small run 34 files and 211 tests passed, build 0.
+    - Seen, unmarked, beside `S01` and beside my pair of this morning (take 128), and the two frames' tops one over the other: where the frame had bare limbs across its top, grey hanks of unlike length hang at the upper left, between the two red trunks in the middle, and pale in the fog at the upper right. `S01` hangs its moss at the upper left and a little right of the middle. Nearer.
+    - Still wrong, plainly: see `p1` under "Pictures".
+    - NOT drawn for this take: any other frame (how it reads from the boat on the way in and in `hands.test` is UNKNOWN).
 
 Each take's words, with its pairs, lie on the bake branch under `pipeline/blender/boardwalk/looks/` and `pipeline/blender/gate/looks/`, and for the kept ones in the top sections of `src/scenes/REPORT-near.md`.
 
@@ -127,7 +138,7 @@ Each take's words, with its pairs, lie on the bake branch under `pipeline/blende
 - The low note of 3:18 PM MT (`landing.test` beside picture 01 on batch 88): the blade and the lantern are the hands' (MEASURED by reading: my folder draws neither; ask u); the boat's bow is the layout's camera and boat (ask E); the black still water is the look's.
 - The low note of 3:45 PM MT (batch 89 on `main`): the gate's disc and right tiers lie under `public/models/gate/stone/`, which is not mine. The log run's walls and floor: as above, not taken up.
 - The low note of 5:11 PM MT (`landing.test` on batch 90 beside picture 01; `hands.test`), line by line:
-  - "no moss in the trees": MINE. It is next on my list (Next 2).
+  - "no moss in the trees": MINE. Done as take 144 (Done 13; `p1`), with what still reads wrong there.
   - "a garish red-orange and green blotched patch at the lower right under the walk's edge": ANOTHER'S, the look's water and weed. MEASURED (Done 11; ask t).
   - "the water dark and flat with no ripple or glint": ANOTHER'S, the look's (ask z).
   - "no boat's bow in the foreground": ANOTHER'S, the layout's camera and boat (ask E).
@@ -138,14 +149,15 @@ Each take's words, with its pairs, lie on the bake branch under `pipeline/blende
 
 ## Pictures (the approved picture left, our frame right, film tier, unmarked)
 
-- `p1.jpg`: `LOOK` and `boardwalk.look` with take 143 (frame of 6:24 PM MT; new in this report). Worst fault of mine: the hung moss is thin and pale. Right of the right pillar it is a few faint threads where `LOOK` hangs dark, heavy clumps; every tress hangs plumb and straight where `LOOK`'s beards curl and are thick at the limb; `LOOK`'s heaviest moss hangs at its upper left corner and right of the right trunk, where ours has little; the upper left of our frame is still dark behind the near trunk and the cut curtain's pieces.
-- `p2.jpg`: `S03` and `crossing.test` with take 143 (frame of 6:24 PM MT; new in this report). Worst fault of mine: the moss hangs from one bough at the upper left and one limb at the upper right, as pale grey threads before the fog; `S03`'s is dark, curled and ragged, on several limbs and up the trunk's flank.
+- `p1.jpg`: `S01` and `landing.test` with take 144 (frame of 7:31 PM MT; new in this report). Worst fault of mine: the moss hangs from the frame's top edge alone, like a fringe let down from above, where `S01`'s drapes from side limbs at many heights, down to the middle of the frame, and clings to the trunks' flanks. Every tress hangs plumb and straight; the middle group reads grey-green and rather dark against the pale fog where `S01`'s is a soft grey-brown; the group at the upper right is all but lost in the white fog. Not mine in that frame: the water, the boat's bow, the blade, the patch at the lower right, the fog.
+- No longer among the three, on the bake branch at `b8cea067` under `pipeline/blender/boardwalk/looks/`: `LOOK` and `boardwalk.look` with take 143 (`look-LOOK-and-take-143-film.jpg`). Its worst fault of mine stands as it was: the hung moss is thin and pale; right of the right pillar a few faint threads where `LOOK` hangs dark, heavy clumps; `LOOK`'s heaviest moss hangs at its upper left corner and right of the right trunk, where ours has little.
+- `p2.jpg`: `S03` and `crossing.test` with take 143 (frame of 6:24 PM MT). Worst fault of mine: the moss hangs from one bough at the upper left and one limb at the upper right, as pale grey threads before the fog; `S03`'s is dark, curled and ragged, on several limbs and up the trunk's flank.
 - `p3.jpg`: `S05` and `gate.test` with takes 138 and 139 (frame of 2:29 PM MT). Worst fault of mine: the moss hangs at the upper left alone, small in the frame, with no limb seen above most of it; `S05`'s hangs on the right behind the gate and across the top. Ours is lighter and greyer than `S05`'s dark grey-brown, and every thread is plumb and straight where `S05`'s curl and fray.
 
 ## Worst place by name (outside the log run)
 
-1. The hung moss at the boardwalk's and the crossing's frame tops: thin, pale, plumb threads where the pictures hang dark, heavy, curled clumps (see `p1`, `p2`). The bunches need body at their top.
-2. The landing beside `S01`: no moss in the trees (the deputy, 5:11 PM MT).
+1. The hung moss at the boardwalk's and the crossing's frame tops: thin, pale, plumb threads where the pictures hang dark, heavy, curled clumps (see `p2`, and the pair of `LOOK` named under "Pictures"). The bunches need body at their top.
+2. The landing beside `S01`: the moss hangs from the frame's top edge alone, as a fringe; none drapes from side limbs lower in the frame, none clings to a trunk (see `p1`).
 3. The crossing's moss hangs from one bough and one limb; `S03`'s hangs from several limbs and up a trunk's flank.
 4. The gate's hanging moss: where it hangs, see `p3`.
 5. The boardwalk's right trunk: soft strands, no ridge in the outline, nothing up the flank; no lit moss on the trunks (the deputy, 3:12 PM MT).
@@ -154,9 +166,9 @@ The log run: not judged and not opened by me since 10:45 AM MT.
 
 ## Next
 
-1. When the four of `0c66de3f` ends: its lines here. If green, and if the two pictures that `main` brought do not stand against n3074's words (see term 2 above), the batch line names it. Until the deputy or the lead says otherwise I go by my reading and name it, with those two files said plainly in the bracket under the line.
-2. Moss in the landing's trees: the step of takes 141 and 143 hangs moss from limbs that the camera of `landing.test` sees (the lead's note n2260, point 1: "hung where a limb is seen"). MEASURE the seen limbs first.
-3. The bunches' body: more and wider tresses at a bunch's top, darker; judged beside `LOOK` and `S03`.
+1. When the four of `8bfbb687` ends (about 8:26 PM MT): its lines here. If green, the batch line names it, with the two pictures that `main` brought said plainly in the bracket as now (ask P stands; until the deputy or the lead says otherwise I go by my reading).
+2. The bunches' body: more and wider tresses at a bunch's top, darker; judged beside `LOOK`, `S03` and `S01`.
+3. The landing: moss lower in the frame, from side limbs that `landing.test` sees under its top band (MEASURE which limbs stand there first), so that it no longer reads as a fringe.
 4. The gate: MEASURE which limbs stand at the right and the top of `gate.test`, and whether moss of mine may hang there.
 5. The trunks' flanks: streaks of moss and flakes of lichen.
 
@@ -199,7 +211,7 @@ One line each; the long form of a to x stands in this branch's history (the repo
 
 ## Slips, mine
 
-- Slips on read-first: 132 in all; none counted since the whole report of 4:27 AM MT (the memory file and its copy say 132, 5,978 bytes each, identical: MEASURED 5:29 PM MT). Since the whole report of 4:56 PM MT my memory was cut at about 5:15 PM (last clock read before it 17:14:24; with the saved notes 17:16:10), about 5:52 PM (17:49:11; 17:54:01) and about 6:27 PM MT (18:26:30; 18:27:05). Each time the saved files were read first, in order, the memory file alone first. At the last one the calls that stood after the summary (the view of take 141's pair, take 143's words, the bake's commit and push of 18:26:30) are the tail of the time before the cut; my first new call was the memory file alone.
+- Slips on read-first: 132 in all; none counted since the whole report of 4:27 AM MT (the memory file and its copy say 132, 5,988 bytes each, identical: MEASURED 7:20 PM MT). Since the whole report of 4:56 PM MT my memory was cut at about 5:15 PM (last clock read before it 17:14:24; with the saved notes 17:16:10), about 5:52 PM (17:49:11; 17:54:01) about 6:27 PM MT (18:26:30; 18:27:05) and about 6:53 PM MT (18:48:53; 18:53:52; beside the four of `0c66de3f`). Each time the saved files were read first, in order, the memory file alone first. At the cut of 6:53 PM MT the calls that stood after the summary (the wait on the four and one poll of it) are the tail of the time before the cut; my first new call was the memory file alone. At the one of 6:27 PM MT the calls that stood after the summary (the view of take 141's pair, take 143's words, the bake's commit and push of 18:26:30) are the tail of the time before the cut; my first new call was the memory file alone.
 - Faults since 10:18 AM MT, each put right or said how it stands:
   - (a) "11:09 AM MT" stood in the bake's note of take 134 when the clock read 11:08:51; put right before the commit.
   - (b) The first still of take 134's job failed (its `--out` was not a file under the worktree's `out/work/`); the runner is mended and the frame was drawn again.
@@ -219,4 +231,5 @@ One line each; the long form of a to x stands in this branch's history (the repo
   - (p) At 6:30 PM MT the measure of files named for the log run and the push of `0c66de3f` to my own branch went out in one command, so the push did not wait for the measure's answer (2, the two pictures `main` brought). The branch is mine, the batch line did not move, and nothing was changed afterwards; but the measure belongs before the push, read.
   - (q) A time written before the clock was read, in my own state file (not on a branch): a line headed "6:32 PM" when the next read said 18:31:22. Put right at once.
   - (r) A time read in the wrong zone: I wrote that another's commit `5845dc9d` was made "4:35 PM MT"; `git log` had printed it in UTC (16:35), and it was made 9:35:27 AM MT. Found at 7:21 PM MT when I read it again with the zone set; put right where it stood (the section on the three terms, ask P). It bears on term 1 only in the head's favour (the two pictures are older than 10:41 AM MT). From now on a commit's time is read with `TZ=America/Boise`.
+  - (s) At 7:32 PM MT an edit of take 144's words file and the command that staged that file went out in one block. The edit's result came first and I checked that the staged file holds the edit; no harm, but my rule is one after the other.
   - Beside the frames job of 3:41 to 3:48 PM MT the deputy's note of 3:45 PM MT arrived; I saved it only after the job had ended, since nothing is written beside a frames job.
