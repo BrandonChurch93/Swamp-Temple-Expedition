@@ -22,7 +22,8 @@
 // thigh and the shin do not reach the ankle so found (a leg stretched far), the foot's part is laid over further, by
 // the least share that lets them reach: at the whole share the leg is the rig's, its ankle on the rig's lower leg.
 import type { Quat, Vec3, World } from '../../walk/contract.ts';
-import { add, cross, dist, dot, len, mix3, quatAbout, quatTimes, scale, solveLeg, sub, turned, unit } from '../math.ts';
+import { add, bodyTurn, cross, dist, dot, len, mix3, quatAbout, quatTimes, scale, solveLeg, sub, turned, unit } from '../math.ts';
+import bendOf from './bend.json';
 import { PAIRS, SIDES, floorUnder, type SpiderNumbers, type SpiderPose } from './rig.ts';
 
 const fail = (what: string): never => { throw new Error(`The spider's skeleton: ${what}`); };
@@ -43,7 +44,13 @@ export interface SpiderRecord { bones: readonly RestBone[]; body: string; abdome
 export interface BonePose { q: Quat }
 
 /** A leg of the built body at a tick, in the world: its hip, the knee found anew, the ankle, the tip, the share by which the foot's part is laid over toward the rig's straight lower leg (nought: the bake's rule whole), and how much of that share the foot's lift asks. */
-export interface BuiltLeg { hip: Vec3; knee: Vec3; ankle: Vec3; tip: Vec3; over01: number; lift01: number }
+export interface BuiltLeg { hip: Vec3; knee: Vec3; ankle: Vec3; tip: Vec3; over01: number; lift01: number; bend01: number }
+
+/** How a leg carried by a reared body is bent (./bend.json), in the world: the side its knee is carried to, the way its tip curls, by how many degrees the foot's part is turned at the ankle, and the share of all that at this tick (nought: the leg as it is without). */
+export interface LegBend { kneeWay: Vec3; curlWay: Vec3; curlDeg: number; share01: number }
+
+/** A row of ./bend.json: the ways as [out to the leg's own side, up, ahead] of the body's heading. */
+export interface BendRow { kneeWay: readonly number[]; curlWay: readonly number[]; curlDeg: number }
 
 /** A fang of the built body at a tick, in the world: its joint, its tip, and by how many degrees it is folded back under the body. */
 export interface BuiltFang { head: Vec3; tail: Vec3; foldDeg: number }
@@ -96,7 +103,7 @@ export function legLengths(record: SpiderRecord, leg: number): { thighM: number;
  * stands, `kneeOfRig`, `tip` and `pole` the rig's, `middle` the middle of the body (toward it the foot leans where
  * the hip stands straight over the tip), `liftM` how high the tip is over the floor under it.
  */
-export function builtLeg(hip: Vec3, kneeOfRig: Vec3, tip: Vec3, pole: Vec3, middle: Vec3, liftM: number, lengths: { thighM: number; shinM: number; footM: number }, rule: FootRule): BuiltLeg {
+export function builtLeg(hip: Vec3, kneeOfRig: Vec3, tip: Vec3, pole: Vec3, middle: Vec3, liftM: number, lengths: { thighM: number; shinM: number; footM: number }, rule: FootRule, bend?: LegBend): BuiltLeg {
   const { thighM, shinM, footM } = lengths;
   const flat = (to: Vec3): Vec3 => [to[0] - tip[0], 0, to[2] - tip[2]];
   let inward = flat(hip);
@@ -128,14 +135,48 @@ export function builtLeg(hip: Vec3, kneeOfRig: Vec3, tip: Vec3, pole: Vec3, midd
   const held = unit(across(pole), UP);
   const toward = mix3(held, unit(across(sub(kneeOfRig, hip)), held), over01);
   const knee = solveLeg(hip, ankle, thighM, shinM, len(toward) < NO_WAY ? pole : toward).knee;
-  return { hip, knee, ankle, tip, over01, lift01 };
+  if (!bend || bend.share01 <= 0) return { hip, knee, ankle, tip, over01, lift01, bend01: 0 };
+  // A leg carried by a reared body: the foot's part is turned at the ankle away from the straight leg, so that the
+  // tip curls toward the row's way, by as much of the row's degrees as the share asks and the thigh and the shin
+  // still reach; the knee goes over from where it was to the side the row carries it to. The tip stays the rig's.
+  const up = unit(sub(ankle, tip), straight);
+  const against = scale(bend.curlWay, -1);
+  const aside = sub(against, scale(up, dot(against, up)));
+  let bentAnkle = ankle;
+  let bend01 = 0;
+  if (len(aside) >= NO_WAY) {
+    const to = unit(aside, up);
+    const ankleBy = (share: number): Vec3 => {
+      const a = (bend.curlDeg * share * Math.PI) / 180;
+      return add(tip, scale(add(scale(up, Math.cos(a)), scale(to, Math.sin(a))), footM));
+    };
+    bend01 = bend.share01;
+    if (!reaches(ankleBy(bend01))) {
+      let free = 0;
+      let held = bend01;
+      for (let i = 0; i < OVER_HALVINGS; i += 1) {
+        const share = (free + held) / 2;
+        if (reaches(ankleBy(share))) free = share;
+        else held = share;
+      }
+      bend01 = free;
+    }
+    bentAnkle = ankleBy(bend01);
+  }
+  const bentLine = unit(sub(bentAnkle, hip), [0, -1, 0]);
+  const acrossBent = (way: Vec3): Vec3 => sub(way, scale(bentLine, dot(way, bentLine)));
+  const was = unit(acrossBent(sub(knee, hip)), held);
+  const carried = unit(acrossBent(bend.kneeWay), was);
+  const side = mix3(was, carried, bend.share01);
+  const bentKnee = solveLeg(hip, bentAnkle, thighM, shinM, len(side) < NO_WAY ? carried : side).knee;
+  return { hip, knee: bentKnee, ankle: bentAnkle, tip, over01, lift01, bend01 };
 }
 
 /**
  * The skeleton at a pose of the rig. Every bone of the record but the body's is set: the abdomen, the two fangs,
  * and the three bones of each of the eight legs.
  */
-export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRecord, world: World): SpiderSkin {
+export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRecord, world: World, bends: readonly BendRow[] = bendOf.pairs): SpiderSkin {
   const byName = new Map<string, RestBone>();
   for (const bone of record.bones) {
     if (!NAME.test(bone.name)) fail(`the bone "${bone.name}" has a name the page's drawer does not keep: letters, digits, _ and - only.`);
@@ -205,10 +246,17 @@ export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRec
   // The legs: each bone is carried by the bone it hangs on and then turned the shortest way onto its own way.
   const into = (at: Vec3): Vec3 => turned(intoBody, sub(at, pose.p));
   const legs: BuiltLeg[] = [];
+  const heading = bodyTurn(pose.yawDeg, 0, 0);
+  const reared01 = n.rearPitchDeg <= 0 ? 0 : Math.min(1, Math.max(0, pose.carry.pitchDeg / n.rearPitchDeg));
   record.legs.forEach((names, leg) => {
     const hip = add(pose.p, turned(pose.q, [names.hip[0], names.hip[1], names.hip[2]]));
     const tip = pose.legs[leg].tip;
-    const built = builtLeg(hip, pose.legs[leg].knee, tip, pose.legs[leg].pole, pose.p, tip[1] - floorUnder(world, n, tip[0], tip[2]), legLengths(record, leg), record.foot);
+    // A leg the rig holds up while the body is reared is bent by its pair's row: by the share the body is pitched up of its reared pitch, and the share the foot is lifted to where it is held.
+    const row = bends[leg % PAIRS];
+    const side = leg < PAIRS ? -1 : 1;
+    const way = (w: readonly number[]): Vec3 => turned(heading, [side * w[0], w[1], -w[2]]);
+    const bend = row === undefined || reared01 <= 0 ? undefined : { kneeWay: way(row.kneeWay), curlWay: way(row.curlWay), curlDeg: row.curlDeg, share01: reared01 * Math.min(1, Math.max(0, pose.carry.lift[leg])) };
+    const built = builtLeg(hip, pose.legs[leg].knee, tip, pose.legs[leg].pole, pose.p, tip[1] - floorUnder(world, n, tip[0], tip[2]), legLengths(record, leg), record.foot, bend);
     legs.push(built);
     const joints = [built.hip, built.knee, built.ankle, built.tip].map(into);
     let before = bodyRest;
