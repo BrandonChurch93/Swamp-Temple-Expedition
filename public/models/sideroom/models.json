@@ -116,9 +116,9 @@
     "journal-leather",
     "journal-paper"
    ],
-   "triangles": 3512,
-   "bytes": 220008,
-   "sha256": "511d3b07d7608efebc3a366114df236dff0bc526853826713ec38dcc9d368d9e"
+   "triangles": 24940,
+   "bytes": 1071000,
+   "sha256": "eb04b3a21c000d6e4647ef1c154ebe815a4f483b6dee873dd699c4a1266a85fe"
   },
   {
    "part": "sideroom.raised-slab",
@@ -267,7 +267,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 425944,
+ "triangles": 447372,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -287,6 +287,10 @@
     "mug": 1,
     "candle": 1,
     "sides": 16
+   },
+   "journalLeaves": {
+    "leaves": 8,
+    "overM": 0.0544
    },
    "journalWriting": {
     "lines": 25

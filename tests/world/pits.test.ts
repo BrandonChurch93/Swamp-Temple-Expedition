@@ -65,6 +65,51 @@ describe('the pits in a stone\'s face', () => {
     expect(broken(() => {})).not.toThrow();
   });
 
+  it('have a row for the round door (the lead\'s word of 5:25 AM, Dec 8, 2026, passed on in the deputy\'s note n3088; ask 18): fine pits for the eye that stands before the door, each number with a note that says who, when and why, and the row moves the door\'s stone alone', () => {
+    const door = 'round-door-stone';
+    expect(rows).toContain(door);
+    const row = file[door];
+    for (const key of ['pit01', 'pitM', 'pitDeepM'] as const) {
+      for (const said of ['the quality team', 'Dec 8, 2026', 'ask 18', 'the lead\'s word of 5:25 AM', 'Picture 05']) expect(row[`${key}Note`], `${key}Note: ${said}`).toContain(said);
+    }
+    // The walker stands before this door to cut the vines and fit the disc: its pits are no coarser and no darker
+    // than the pits of the walls he passes at an arm's length (the deputy's note n3050: a wide field stands near
+    // the eye as dark blots of two to three centimetres).
+    const others = rows.filter((name) => name !== door);
+    expect(others.length).toBeGreaterThan(0);
+    expect(row.pitM).toBeLessThanOrEqual(Math.max(...others.map((name) => file[name].pitM)));
+    expect(row.pit01).toBeLessThanOrEqual(Math.max(...others.map((name) => file[name].pit01)));
+    // The row is the door's alone: a look read without it, and a look read with another row for the door, differ
+    // from the look in that one row; the water's numbers (the swamp's, a room's), the air's, the light's and every
+    // other surface's are what they were.
+    expect(pitsOf(look, door)).toEqual({ pit01: row.pit01, pitM: row.pitM, pitDeepM: row.pitDeepM });
+    const bareFile = read(config.look.file);
+    delete bareFile.surfaces.pitsByName[door];
+    const bare = readLook(bareFile, config.look.lightGroups, areaIds);
+    expect(pitsOf(bare, door)).toBeNull();
+    const otherFile = read(config.look.file);
+    otherFile.surfaces.pitsByName[door] = { ...row, pit01: row.pit01 / 2, pitM: row.pitM * 2, pitDeepM: row.pitDeepM / 2 };
+    const other = readLook(otherFile, config.look.lightGroups, areaIds);
+    expect(pitsOf(other, door)).toEqual({ pit01: row.pit01 / 2, pitM: row.pitM * 2, pitDeepM: row.pitDeepM / 2 });
+    const without = (l: typeof look) => {
+      const { [door]: _own, ...rest } = l.surfaces.pitsByName;
+      return { ...l, surfaces: { ...l.surfaces, pitsByName: rest } };
+    };
+    for (const read2 of [bare, other]) {
+      expect(read2.water).toEqual(look.water);
+      expect(without(read2)).toEqual(without(look));
+    }
+    // And in the drawer: every other surface is handed the same pits with the row and without it.
+    const pitOf = (l: typeof look, name: string) => {
+      const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      surfaceMaterial(name, l, facts, 'attribute').onBeforeCompile(shader as never, null as never);
+      return (shader.uniforms.uSfPit.value as THREE.Vector3).toArray();
+    };
+    for (const name of names) if (name !== door) expect(pitOf(bare, name), name).toEqual(pitOf(look, name));
+    expect(pitOf(bare, door)[0]).toBe(0);
+    expect(pitOf(look, door)).toEqual([row.pit01, row.pitM, row.pitDeepM]);
+  });
+
   it('lie scattered in the face: most of a face has none, a pit\'s middle is whole, and the same place has the same pit at any size of the field', () => {
     const pitM = file[rows[0]].pitM;
     let none = 0;
