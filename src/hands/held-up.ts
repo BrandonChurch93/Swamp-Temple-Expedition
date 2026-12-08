@@ -29,6 +29,15 @@
 //   across his view more than along it, and leaves the picture by its side edge as a forearm of its own breadth;
 //   its far end stays out of his view, which is what the lead's point asked of it. The state's own slots state
 //   no such point, so no tick of a take moves.
+// - That hand lies along its own arm. As a reach leaves a hand (fingers straight ahead, palm down) it stood over
+//   his eyes on an arm that rises to it from his side, so he saw it from under: the heel of the palm as one lump
+//   and the fingertips in a row under it, with the wrist bent by 36 degrees (the deputy's line of Dec 7, 2026,
+//   11:13 PM MT: "the left fist on the bail reads as a foot with toes"). Here the hand is turned about the
+//   upright to the heading of the line from the point its arm runs toward to its wrist, and tilted, fingers up,
+//   by the rise of that line less the turn the ring already gives the hand in its grip
+//   (hands.build.lanternHoldTurnDeg, ./rig.ts): he then sees the fist from its thumb's side, shut over the wire,
+//   on a straight wrist. The wrist moves as the hand turns, so the turn is taken twice. The lantern hangs from
+//   the same point and turns about its upright with the hand (./places.ts, heldPose).
 // - The hand with the blade is held nearer: in the middle of a reach, half way between where a reach starts
 //   (engine.desktopHandNearM) and where it ends (engine.desktopHandFarM). The blade is aimed from the fist at the
 //   place straight ahead of his eyes at the far end of a reach, so that it rises up and inward across the view,
@@ -41,10 +50,11 @@
 // Pure: the slot it is given is not changed, and the same arguments give the same slot. No key of the config is
 // added for it. Which still or view draws it is the engine's and the lead's to say; the state is never moved by it.
 import type { Pose, Quat, Vec3, World } from '../walk/contract.ts';
-import { quatOfYaw, turnedBy } from '../walk/geometry.ts';
-import { handHeld, lookOf, type HandRestKeys } from '../capture/hand-rest.ts';
+import { headingOf, quatOfYaw, turnedBy } from '../walk/geometry.ts';
+import { handHeld, lookOf, turnOf, type HandRestKeys } from '../capture/hand-rest.ts';
 import { HAND_NAMES, buildOf } from './numbers.ts';
 import { bladeEnds, heldPose, kindOf, onBody } from './places.ts';
+import { skinPose } from './rig.ts';
 import { handsHolding, type HandsSlot } from './slot.ts';
 
 /** The keys of `engine` that the held-up hands are placed by, as paths from the top of the config (./config-paths.ts names the same). */
@@ -57,6 +67,8 @@ const along = (a: Vec3, d: Vec3, m: number): Vec3 => [a[0] + d[0] * m, a[1] + d[
 const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const lengthOf = (a: Vec3): number => Math.hypot(a[0], a[1], a[2]);
+/** A degree, in radians (as src/walk/geometry.ts has it). */
+const RAD = Math.PI / 180;
 
 /** The turn that carries a thing's own right, up and back (x, y, z) onto three given directions, each of length one and square to the others, right-handed. */
 function turnOfAxes(x: Vec3, y: Vec3, z: Vec3): Quat {
@@ -149,5 +161,22 @@ export function heldUpSlot(world: World, slot: HandsSlot): HandsSlot {
     things[tool.id] = { ...thing, pose: thing.place === 'hand' && held.length > 0 ? heldPose(world, tool, held.map((h) => hands[h].pose)) : copy(thing.pose) };
   }
   const rides = Object.fromEntries(Object.entries(slot.rides).map(([id, p]) => [id, [p[0], p[1], p[2]]])) as HandsSlot['rides'];
-  return { hands, things, body, rides, blade: null, light: null, messages: slot.messages, far: slot.far };
+  const up: HandsSlot = { hands, things, body, rides, blade: null, light: null, messages: slot.messages, far: slot.far };
+  for (const tool of world.table.tools) {
+    const held = handsHolding(slot, tool.id);
+    const to = held.length === 1 ? hands[held[0]].armTo : undefined;
+    if (!to || slot.things[tool.id]?.place !== 'hand' || kindOf(world, tool.id) !== 'light') continue;
+    // The hand with the light lies along its own arm: turned to the line from the point its arm runs toward to its
+    // wrist, less the turn the ring gives it in its grip. Twice, because the wrist moves as the hand turns.
+    const pose = hands[held[0]].pose;
+    const lie = (): void => {
+      const way = minus(skinPose(world, up, held[0]).p as unknown as Vec3, to);
+      const riseDeg = Math.atan2(way[1], Math.hypot(way[0], way[2])) / RAD;
+      pose.q = turnOf(headingOf(way[0], way[2]), riseDeg - buildOf(world).lanternHoldTurnDeg);
+      things[tool.id] = { ...things[tool.id], pose: heldPose(world, tool, [pose]) };
+    };
+    lie();
+    lie();
+  }
+  return up;
 }
