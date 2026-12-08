@@ -3214,6 +3214,16 @@ def build_torrents():
                 F = [faced(P, [i * S + q, i * S + (q + 1) % S, (i + 1) * S + (q + 1) % S, (i + 1) * S + q], Vector(P[i * S + q]) + Vector(P[i * S + (q + 1) % S]) - 2 * rings[i][0]) for i in range(steps) for q in range(S)]
                 lay(foam, P, F, UV, [fm] * len(P), 1.0); facts['splashes'] = facts.get('splashes', 0) + 1
         facts['each'].append({'wall': E['wall'], 'through': E.get('through'), 'into': d, 'atZ': round(z0, 3), 'fromY': [round(y_lo, 3), round(y_hi, 3)], 'widthM': round(w0, 3), 'outMps': round(v, 3), 'fallS': round(T, 3), 'footX': round(foot_x, 3), 'footHalfM': round(foot_half, 3)})
+    TOPY = K.get('topYM')   # take 30 (the deputy's note n3086 of Dec 8, 2026: the torrents' top at 3.000 m or under, in both sets): where the shapes give it, no point of the torrents stands higher over the hall's floor than atM less underM: a point higher than kneeM under that is brought down smoothly toward it (never cut flat), and the bake stops if one is left over it; without the key the bytes as before
+    if TOPY:
+        cap = floor + TOPY['atM'] - TOPY['underM']; knee = cap - TOPY['kneeM']; was_top, now_top, moved = floor, floor, 0
+        for sh in {id(water): water, id(foam): foam}.values():
+            for i, q in enumerate(sh.v):
+                was_top = max(was_top, q[1])
+                if q[1] > knee: y = knee + (cap - knee) * (1 - math.exp(-(q[1] - knee) / (cap - knee))); sh.v[i] = (q[0], y, q[2]); moved += 1
+                now_top = max(now_top, sh.v[i][1])
+        assert now_top <= cap, (now_top, cap)
+        facts['top'] = {'wasM': round(was_top - floor, 3), 'isM': round(now_top - floor, 3), 'pointsBroughtDown': moved, 'floorY': round(floor, 3)}
     facts['nearestToTheWayM'] = round(nearest, 3); facts['clearOfTheBodyM'] = round(nearest - body, 3)
     DRESSING.append({'part': part, 'name': K['name'], 'at': K['each'][0]['wall'], 'area': str(K['area']), 'clearOf': K['clearOf']})
     return facts
