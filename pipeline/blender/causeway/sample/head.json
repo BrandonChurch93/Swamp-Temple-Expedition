@@ -1361,13 +1361,13 @@
   "rootFoot": {
    "v": [
     0.3,
-    1.0,
+    0.5,
     50,
     0.0,
     1,
     0.85
    ],
-   "note": "Starting number. The feet of the roots: how far a root runs on over the platform in metres before it goes into it, the share of the thickness its end has, how far it swings aside at the foot in degrees, and how likely it forks on the plinth. Since v66 the roots are thinner at their ends and fork more often on the plinth (the lead's eye on v63 beside the sheet, 3:50 PM MT, Dec 3) (before: [0.3, 0.9, 30, 0.35]). Since v82 for the lead's note n2150, point 4(c), the plinth's net: every root forks where it reaches the plinth, the forks swing wider and thin less toward their ends; a fifth number, how deep forks of forks go on the plinth, and a sixth, the share of its root's thickness a fork there keeps (without them the numbers of `rootForks` hold) (before: [0.3, 0.6, 30, 0.6]). Since v96 (Dec 6, 2026) no root forks on the plinth and a root's end there is as thick as the root is on the head: from the camera of `S04` the net read as a pale curtain over the plinth's face and hid its carved ring, where `S04` and the sheet `T-G` have few thick roots over the plinth with the stone open between them. This undoes the plinth's net of n2150, point 4(c), by my own recommendation (ask 8 of my reports of Dec 5 and 6, unruled; n3045, point 2), on this branch, where it can be taken back: the numbers before bring the net back with a bake (before: [0.3, 0.7, 50, 1.0, 3, 0.85])."
+   "note": "Starting number. The feet of the roots: how far a root runs on over the platform in metres before it goes into it, the share of the thickness its end has, how far it swings aside at the foot in degrees, and how likely it forks on the plinth. Since v66 the roots are thinner at their ends and fork more often on the plinth (the lead's eye on v63 beside the sheet, 3:50 PM MT, Dec 3) (before: [0.3, 0.9, 30, 0.35]). Since v82 for the lead's note n2150, point 4(c), the plinth's net: every root forks where it reaches the plinth, the forks swing wider and thin less toward their ends; a fifth number, how deep forks of forks go on the plinth, and a sixth, the share of its root's thickness a fork there keeps (without them the numbers of `rootForks` hold) (before: [0.3, 0.6, 30, 0.6]). Since v96 (Dec 6, 2026) no root forks on the plinth and a root's end there is as thick as the root is on the head: from the camera of `S04` the net read as a pale curtain over the plinth's face and hid its carved ring, where `S04` and the sheet `T-G` have few thick roots over the plinth with the stone open between them. This undoes the plinth's net of n2150, point 4(c), by my own recommendation (ask 8 of my reports of Dec 5 and 6, unruled; n3045, point 2), on this branch, where it can be taken back: the numbers before bring the net back with a bake (before: [0.3, 0.7, 50, 1.0, 3, 0.85]). Since v110 (take 47, Dec 8, 2026; scratch trial S1, the near left head alone at the `preview` tier in the page's own frame from the camera of `S04`, held beside take 46's frame and beside that picture, unmarked) a root's end is half as thick as the root is on the head (before: 1.0): with take 46's thicker roots the feet ran out over the plinth's edge and onto the paving as thick smooth tubes that ended like long toes, where `S04`'s roots there are thinner than on the face; STATED by eye from the trial: the feet thin toward their ends and read as roots."
   },
   "rootFlare": {
    "v": [0.3, 0.2],
@@ -1862,6 +1862,18 @@
   "grainRowUnitTolerance": {
    "v": 0.0001,
    "note": "Starting number. How far from 1 the length of a row of the wood's run (attributes.along) may be, in the test of the made files."
+  },
+  "rootFootTone": {
+   "v": [
+    0.55,
+    0.25,
+    0.5
+   ],
+   "note": "Starting number. The feet of an upright head's roots darker (new in v110, take 47, Dec 8, 2026): the share of the bark's tone taken off at the lowest, the height over the head's foot in metres from which that begins, and over how many metres downward it grows to the whole share; a lying head's roots have no such feet. Why: the bake darkens bark by its nearness to the head's stone alone (`rootToneVary`), so the feet that run out over the plinth, far from the head's skin, bore the palest tones, and in take 46 they stood in full sun as pale smooth tubes (the fault note n3049 names); `S04`'s roots there stand in the plinth's shade and are no paler than on the face. Set by one scratch trial (S1, Dec 8, 2026, the near left head alone at the `preview` tier in the page's own frame from the camera of `S04`, held beside take 46's frame and beside that picture, unmarked): STATED by eye, the feet stand dark brown and no longer as pale tubes; MEASURED from that bake's own line: 2,931 of 12,898 points of the bark darker by it, 828 of them by the whole share."
+  },
+  "rootToneMeanTolerance": {
+   "v": 0.002,
+   "note": "Starting number. How far the mean of the maker's tone on a made file's bark, taken over the places of its mesh, each once, may stand from the mean its record says the bake laid (`tone.rootsRun`), in the test of the made files (new with take 47, Dec 8, 2026). A file holds a point of the bake several times where its sheet is cut, so the mean is taken over places and not over the file's points; MEASURED on six files of take 46: taken so, the file's mean and the bake's own printed mean are the same to three decimals, and taken over the file's points they differ by up to 0.018."
   },
   "toneRowTolerance": {
    "v": 0.0001,
