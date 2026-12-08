@@ -240,3 +240,20 @@ this run beside batches 99, 98, 97 and 96, in seconds, by the cases' own times i
 All green, inside their limits; no case was loosened, skipped or changed by the tools. The three cases
 are each a little shorter than in batch 99 (the third by 5.1 s); the file is 50 s shorter. Ask 29 in
 `report.md` is updated with these numbers.
+
+## After the lines: `main` merged
+
+`origin/main` moved while the lines ran, by kit text alone: `51ba5b01` (five commits over `fa905bcc`).
+Merged into the batch (`b2d49f04`) after the report's commit (`7ef700a4`): against the head the lines ran on
+it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 7 in, 4 out, and no other file. The fourteen
+test files that read those two files and the runner's own test ran again on the merge: 15 of 15 files, 267
+of 267 tests; `npx tsc --noEmit -p .` 0. The four have not run on the merge. The check whether `main` lay
+under the head was made as a step of its own, before any push. MEASURED, 1:04 PM MT.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 101 on this head, by the deputy's note n3117 (12:47 PM MT, Dec 8): perform's `5356f122`, the
+falls' `5a15fa94` of `agent/scenes-far-falls` (never `agent/scenes-far` or `64608453`), the look's
+`165a1437` of `agent/look-roof`, and the others' `FOR THE BATCH:` lines as they stand when it is laid.
