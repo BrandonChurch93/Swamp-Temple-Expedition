@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:23 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:28 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:28 AM MT, Dec 8: slip 298 said; my report for 10:55 AM MT is up; the head beside picture 08 begun
+
+- Slip 298 (from about 10:25 AM MT, Dec 8; the commands' own clock prints read 10:25:34 and 10:26:21 AM, the later calls printed no clock; nothing running): after a cut of my memory I went on before the reread. I read text of the bake's script and its numbers on the bake branch's tree and the spider's numbers of the config, read five of my scratch scripts, searched my state file, made one scratch picture (three unmarked cuts side by side: the animal of picture 08, and my thirty-fifth take's stills from the scratch camera set back and from the walker's eyes) and opened it, and read the bake tree's status and the free space. No mail was sent, nothing committed or pushed, no tree edited, nothing that moves the take. The reread was then done whole, with nothing running, and ended by 10:28 AM MT. My state file's count of slips stands at 298.
+- My report for 10:55 AM MT is on the report branch since 10:24 AM MT (head `0bc64c7989dd`, MEASURED by git at its push). The deputy's question of 9:03 AM MT on `escape.test` is answered again at its top.
+- The head, by the deputy's order of 10:04 AM MT (the lit hair edge and the head first). SEEN by my own eye in that scratch picture, unmarked: in picture 08 the head is two tall smooth dark lobes side by side with a parting between them, their upper rim lit, two thin dark fangs under them, the fore body's underside warm brown where the legs' roots meet, and every leg rimmed with pale lit hair. In my thirty-fifth take the front is one bristled dome with a row of small pale dots at its top edge, the fangs stand small and low on a round belly, no lobe is told apart from the body, and no rim is lit.
+- What is mine of it and what is not, STATED: the lobes' shape, their tone and how smooth they lie, the fangs' size and place, the eyes, and the hairs' tone toward their tips are numbers of my bake. How strongly the light from behind rims a hair is the look's row for this surface; I change none of it and name it in my next report.
+- Next: one trial on the bake branch's tree for the head (the lobes taller and darker with a closer coat so that they part from the body, the fangs longer and set under the lobes, the pale dots of the eyes smaller), baked, drawn in scratch at the fight's rear (tick 520, preview tier) and held beside picture 08, unmarked. The drawing alone; before any lay it is MEASURED that the performer's whole take does not move.
+- The disk: 1398 MB free now, under 2 GB.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 10:23 AM MT, Dec 8: slip 297 said; the scratch trial of the fallen spider's curl seen, worse, not kept; the rig as it is, printed afresh
 
 - Slip 297 (10:19:45 to 10:21:49 AM MT, Dec 8, by the commands' own clock prints; nothing running): after a cut of my memory I went on before the reread. I read lines of my last report's text, mended four texts of my next report and wrote a fifth and its scratch script, copied three scratch pictures beside them, opened one of them (the pair beside picture 13, unmarked), ran a named fetch in my scratch tree for these entries and ran that script twice as a test (a report text written in my scratch folder, not sent). No mail was sent, nothing committed or pushed, nothing that moves the take. The reread was then done whole, with nothing running. In those mends I wrote three things without the print before me; each is now held against the print (below) or marked as carried. My state file's count of slips stands at 297.
