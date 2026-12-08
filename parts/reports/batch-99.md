@@ -242,4 +242,10 @@ By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy
 on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
 the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
 
+`origin/main` moved once more at about 11:07 AM MT, by one commit of kit text: `ffd6e273` (`kit/CLOCK.json` 3
+in, 3 out, over `2df7c0cc`, and no other file). Merged into the batch too (`a3ddebb2`); the same fifteen
+files ran again on it: 15 of 15 files, 267 of 267 tests; `npx tsc --noEmit -p .` 0. Said plainly: the head
+`258138ac` was pushed in the same step that read `main` as moved, before this merge; the merge and the
+kit's readers followed at once. MEASURED.
+
 Next: batch 100 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid.
