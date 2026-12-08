@@ -373,6 +373,7 @@ def main():
         import bake
         t = time.time()
         kept = N("keptTriangles")
+        flake_rows = None  # the flakes of pale lichen a head bears, where its data lays the spots so
         if a.plinth:  # a plinth is a plain block: a share of a head's stone
             kept = int(round(kept * N("plinthKeptShare")))
         if a.stone:  # so is a floor or a wall
@@ -385,6 +386,14 @@ def main():
         elif a.plinth and "plinthRingKept" in N.n:  # a plinth whose data says so keeps its triangles on the carved ring's face: the rest of the block is thinned first
             lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=plinth.off_the_ring(N, co, (W, H, D)), N=N, factor=N("plinthRingKept")[0])
         else:
+            if not a.plinth and not a.stone and bake.flakes_named(N) and "paleSpots" in N.n and (not a.lying or N.j.get("lyingSpots")):
+                # the pale spots as flakes of their own (lichenFlakes): found on the fine mesh, and their triangles taken from the stone's count, so that the file is no heavier for them
+                t_f = time.time()
+                flake_rows = bake.flake_set(N, g, ob, seed)
+                flake_edge = bake.flake_edge(ob, kept)
+                room = bake.flake_room(N, flake_rows, flake_edge)
+                kept = max(1, kept - room)
+                print("FLAKES found %d on the fine mesh (the small ones beside them counted in), of %d triangles and %d points at a mean edge of %.4f m; %d triangles kept back for them, the stone thinned to %d, in %.1fs" % (len(flake_rows), bake.flake_triangles(N, flake_rows, flake_edge), bake.flake_points(N, flake_rows, flake_edge), flake_edge, room, kept, time.time() - t_f))
             lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=None if a.plinth or a.stone else bake.away_from_the_walker(N, co, g.y0), N=N)
         held = 0.0 if a.stone else N("plinthOutM") if a.plinth and "plinthRingKept" in N.n else None  # how far out of the layout's box the lighter mesh may stand: a floor or wall not at all; a plinth whose block is thinned hard round its ring's face by the data's plinthOutM, which the test beside the scene's code holds it to
         if held is not None:  # the lighter mesh never passes the layout's box either: the thinning moves a point a little, most where the field's cell is coarse
@@ -413,6 +422,10 @@ def main():
             print("ROOTS %d lines, triangles %d in %.1fs (a fallen head: the roots end at its foot, the break)" % (nroots, len(rt.data.polygons), time.time() - t))
             root_lines = nroots
             parts = [lo, rt]
+        if a.lying and flake_rows is not None:  # a fallen head that bears spots
+            skin["flakes"] = bake.lay_flakes(N, lo, flake_rows, seed, flake_edge)
+            skin["tone"] = skin["flakes"].pop("tone")
+            print("FLAKES", skin["flakes"], "tone", skin["tone"])
         if not a.lying and not a.plinth and not a.stone:
             bare = bool(N.j.get("standingBare"))  # a standing head the data leaves plain (variants.py, variantBareEach): the stone alone with its lean; no root is laid on it and no fern set
             foot = footing(a.repo, solid, body_width(a.repo))
@@ -432,6 +445,10 @@ def main():
                     said, unseen_facts = unseen.thin(N, a.repo, solid, lo, [rt], a.floors)
                     print("UNSEEN " + said)
                 parts = [lo, rt, fn]
+            if flake_rows is not None:  # after the ferns are set and what no eye sees is thinned: the flakes go onto the kept skin as it then stands
+                skin["flakes"] = bake.lay_flakes(N, lo, flake_rows, seed, flake_edge)
+                skin["tone"] = skin["flakes"].pop("tone")
+                print("FLAKES", skin["flakes"], "tone", skin["tone"])
             lean = N.j.get("lean")  # a variant's lean (variants.py): [degrees, toward which direction about the head's axis in degrees]
             if lean:
                 import math
@@ -488,6 +505,8 @@ def main():
                 if skin.get("tone") is not None or (root_lines is not None and "rootTone" in N.n and N("rootTone") != 1):  # the maker's tone as this bake wrote it into the file (take 37)
                     rec["tone"] = {"attribute": N.j["attributes"]["tone"], "stone": skin.get("tone"), "roots": float(N("rootTone")) if (root_lines is not None and "rootTone" in N.n and N("rootTone") != 1) else None,
                                    "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."}
+            if skin.get("flakes"):  # the pale spots as flakes (take 45)
+                rec["flakes"] = dict(skin["flakes"], note="The pale spots of this head as flakes of white lichen (the data's lichenFlakes): found: how many the fine mesh bears, the large ones and the small ones about them, the same at every tier of a head; laid: how many of each keep a triangle on this tier's kept skin (a flake drawn in to nothing at an edge of the stone or a seam of the sheet is left out); triangles: what they add to the stone's mesh, taken from the count the stone is thinned to; meanEdgeM: the mean edge of the kept skin the flakes were cut by, in metres.")
             if a.lying:
                 rec["lying"] = {"tall": H, "wide": W, "deep": D, "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."}
             if a.plinth:

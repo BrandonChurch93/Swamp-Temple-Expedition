@@ -604,7 +604,8 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         proud = proud * proud * (3.0 - 2.0 * proud)
         tone = base + gain * proud * (1.0 - broken * np.clip(patch, 0.0, 1.0))
         said["pointsProud"] = int((proud > 0.5).sum())
-    if (not lies or N.j.get("lyingSpots")) and "paleSpots" in N.n and not N.j.get("stone") and not N.j.get("plinth"):
+    if (not lies or N.j.get("lyingSpots")) and "paleSpots" in N.n and not N.j.get("stone") and not N.j.get("plinth") and not flakes_named(N):
+        # (where the data names flakes, lichenFlakes, the spots are laid as thin crusts of their own after this, lay_flakes, and no point of the skin is paled for a spot)
         # a standing head, and a fallen head whose data says so (lyingSpots, written by variants.py with that head's own numbers): a scatter of small pale spots, as the white lichen on the faces of the approved picture. Space is cut into cells in the head's own metres (so every tier
         # has the same spots in the same places); a cell holds one spot at most, a ball somewhere in it, and the skin is pale where it cuts the ball, the edge broken by the fine noise.
         ps = N("paleSpots")  # a cell's size in metres, the share of cells that hold a spot, a spot's least and greatest radius in metres, the tone of a spot's middle, the share of the radius over which its edge fades, how far the fine noise moves the edge (a share of the radius), on which share of the skin spots stand at all (where the slow noise of the moss is lowest, so that they gather in places bare of moss; 1: everywhere), and over which share of that noise's spread the edge of such a place fades
@@ -638,6 +639,239 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         ta.data.foreach_set("value", np.asarray(tone, dtype=np.float32))
         said["tone"] = [float(tone.min()), float(tone.mean()), float(tone.max())]
     return said
+
+
+def cell_number(i, salt, seed):
+    """A number from 0 to 1 for each cell of space (rows of three whole numbers over 0), the same at every tier: the numbers the pale spots are strewn by."""
+    x = (i[:, 0].astype(np.uint64) * np.uint64(73856093)) ^ (i[:, 1].astype(np.uint64) * np.uint64(19349663)) ^ (i[:, 2].astype(np.uint64) * np.uint64(83492791)) ^ np.uint64((seed * 2654435761 + salt * 40503) % (1 << 32))
+    x = ((x ^ (x >> np.uint64(13))) * np.uint64(1274126177)) & np.uint64(0xFFFFFFFF)
+    x = x ^ (x >> np.uint64(16))
+    return (x & np.uint64(0xFFFFFF)).astype(np.float64) / float(1 << 24)
+
+
+def flakes_named(N):
+    """Whether the data lays the pale spots of a head as flakes: thin crusts of their own on the skin, in the place of a paler tone at the skin's own points."""
+    return "lichenFlakes" in N.n and bool(N("lichenFlakes")) and "lichenFlakeFan" in N.n and "lichenFlakeSmall" in N.n
+
+
+def flake_edge(hi, kept):
+    """The length of an edge the kept skin will have in the mean, in metres, before it is thinned: from the fine mesh's area and the count of triangles it is thinned to (even-sided triangles)."""
+    area = np.empty(len(hi.data.polygons), np.float32)
+    hi.data.polygons.foreach_get("area", area)
+    return math.sqrt(4.0 * float(area.sum()) / (math.sqrt(3.0) * max(float(kept), 1.0)))
+
+
+def flake_fan(N, radius, is_small, edge):
+    """How a flake is cut: the points round it and its rings, by its own size beside the kept skin's mean edge, so that no tier is named and a flake is cut as finely as the
+    stone it lies on (lichenFlakeFan: [how many of the skin's mean edges one side of the rim is long, the least and the most points round a flake, the least and the most
+    round a small one, over how many mean edges of radius a flake has a second ring, how much of the flake's tone its rim bears from 0, the stone's own under it, to 1])."""
+    side, p0, p1, q0, q1, second, _ = N("lichenFlakeFan")
+    points = int(round(2.0 * math.pi * radius / max(float(side) * edge, 1e-9)))
+    if is_small:
+        return int(min(max(points, int(q0)), int(q1))), 1
+    return int(min(max(points, int(p0)), int(p1))), 2 if radius > float(second) * edge else 1
+
+
+def across(out):
+    """Two ways across the skin at a place, square to the way out of the stone there and to each other."""
+    t1 = np.cross(out, [0.0, 0.0, 1.0])
+    if np.linalg.norm(t1) < 1e-6:
+        t1 = np.cross(out, [1.0, 0.0, 0.0])
+    t1 = t1 / np.linalg.norm(t1)
+    return t1, np.cross(out, t1)
+
+
+def flake_set(N, g, hi, seed):
+    """The flakes of white lichen a head bears, found on the fine mesh before it is thinned, so that every tier lays the same ones and their triangles are counted before the
+    stone's: space is cut into cells in the head's own metres (paleSpots, as the spots at the skin's points were); a cell holds one ball at most; where the ball cuts the skin a
+    flake lies, as wide as the cut, at the place of the skin nearest the ball's middle. Flakes stand only on the share of the skin where the slow noise of the moss is lowest
+    (bare of moss), their edge there broken by the fine noise. Round a flake lie a few small ones (lichenFlakeSmall), as the picture's lichen stands in clusters with specks about
+    them. Returns rows of [the cell, the place, the way out of the stone there, the radius on the skin, a number of its own for what is drawn by lot, whether it is a small one,
+    its tone as a share of a spot's]."""
+    from form import noise3
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    cell, share, r0, r1, _, _, _, skin_share, place_fade = (float(v) for v in N("paleSpots"))
+    fl = N("lichenFlakes")
+    least, graze, tone0 = float(fl[2]), float(fl[4]), float(fl[7])  # under this measure of how bare the skin is at its place (0 to 1) a flake is left out; under this share of a spot's least radius too; the darkest flake's tone as a share of a spot's
+    most, d0, d1, s0, s1 = (float(v) for v in N("lichenFlakeSmall"))  # the small ones round a flake: how many at most, how far from its middle (least and greatest, in its radii), how large (least and greatest, a share of its radius)
+    co = points_of(hi).astype(np.float64)
+    first, last = np.floor((co.min(0) - r1) / cell).astype(np.int64), np.floor((co.max(0) + r1) / cell).astype(np.int64)
+    i = np.stack(np.meshgrid(*[np.arange(a, b + 1) for a, b in zip(first, last)], indexing="ij"), -1).reshape(-1, 3) + (1 << 20)  # every index over 0
+    middle = np.stack([i[:, k] - (1 << 20) + cell_number(i, k + 1, seed) for k in range(3)], axis=1) * cell
+    r = np.where(cell_number(i, 4, seed) < share, r0 + (r1 - r0) * cell_number(i, 5, seed) ** 2, 0.0)  # more small than large
+    # the slow noise of the moss and the fine noise that breaks its edge, as skin_colour draws them (the same seeds, each the first draw of its own)
+    nz = noise3(g.F.shape, N("mossPatchM") / g.vox, np.random.default_rng(seed + 1))
+    mb = N("mossBreak")
+    fine = noise3(g.F.shape, mb[0] / g.vox, np.random.default_rng(seed + 11))
+
+    def broken(p):
+        q = np.clip(((p - g.lo[None, :]) / g.vox).round().astype(int), 0, np.array(g.n) - 1)
+        return nz[q[:, 0], q[:, 1], q[:, 2]] + mb[1] * fine[q[:, 0], q[:, 1], q[:, 2]]
+
+    over = broken(co)
+    at, spread = float(np.quantile(over, skin_share)), max(place_fade * float(over.std()), 1e-9)
+    tree = BVHTree.FromObject(hi, bpy.context.evaluated_depsgraph_get())
+
+    def lot(k, salt):
+        return float(cell_number(i[k][None, :], salt, seed)[0])
+
+    rows = []
+    for k in np.nonzero(r > 0)[0]:
+        place, out, _, far = tree.find_nearest(Vector(middle[k]), float(r[k]))
+        if place is None:
+            continue
+        place = np.array(place, dtype=np.float64)
+        bare = 1.0 if skin_share >= 1.0 else float(np.clip((at - broken(place[None, :])[0]) / spread, 0.0, 1.0))
+        on_skin = math.sqrt(max(float(r[k]) ** 2 - far * far, 0.0)) * math.sqrt(bare)
+        if bare < least or on_skin < r0 * graze:  # a ball that only grazes the skin leaves no flake
+            continue
+        out = np.array(out, dtype=np.float64)
+        rows.append((i[k], place, out, on_skin, 100, False, tone0 + (1.0 - tone0) * lot(k, 8)))
+        t1, t2 = across(out)
+        for c in range(int(lot(k, 7) * (most + 1))):
+            ang, far_c = 2.0 * math.pi * lot(k, 30 + 4 * c), on_skin * (d0 + (d1 - d0) * lot(k, 31 + 4 * c))
+            got = tree.find_nearest(Vector(place + (t1 * math.cos(ang) + t2 * math.sin(ang)) * far_c), on_skin)
+            if got[0] is None:
+                continue
+            rows.append((i[k], np.array(got[0], dtype=np.float64), np.array(got[1], dtype=np.float64), on_skin * (s0 + (s1 - s0) * lot(k, 32 + 4 * c)), 200 + 100 * c, True, tone0 + (1.0 - tone0) * lot(k, 33 + 4 * c)))
+    return rows
+
+
+def flake_triangles(N, rows, edge):
+    fans = [flake_fan(N, row[3], row[5], edge) for row in rows]
+    return sum(points * (2 * rings - 1) for points, rings in fans)
+
+
+def flake_points(N, rows, edge):
+    fans = [flake_fan(N, row[3], row[5], edge) for row in rows]
+    return sum(points * rings + 1 for points, rings in fans)
+
+
+def flake_room(N, rows, edge):
+    """How many triangles of the stone are kept back for the flakes: as many as the flakes have; at the heaviest tier, where the stone's points stand near the most that two
+    bytes name (stonePointsUnder), as many as their points take by the data's number, where that is more (a flake is an open fan: more points a triangle than the closed skin)."""
+    room = flake_triangles(N, rows, edge)
+    if N.j.get("tierTriangles") is None:
+        room = max(room, int(math.ceil(float(N("lichenFlakes")[9]) * flake_points(N, rows, edge))))
+    return room
+
+
+def lay_flakes(N, lo, rows, seed, edge):
+    """The flakes of flake_set laid on the kept mesh as thin crusts of the stone's own mesh and row: each a fan of triangles round its middle, its rim uneven, every point
+    set on the kept skin nearest it and lifted off it by a hair (lichenFlakes: the lift in metres, how far a rim point's radius strays as a share), so that a flake keeps its
+    outline at every tier, however long the edges of the thinned stone under it are. A flake's points take the place on the height sheet of the skin under them, the
+    skin's own measure of how open it lies, no moss, no wet, and the tone of a spot's middle (paleSpots) by the flake's own share."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    from mathutils.interpolate import poly_3d_calc
+    lift, ragged = float(N("lichenFlakes")[0]), float(N("lichenFlakes")[1])
+    turned = math.cos(math.radians(float(N("lichenFlakes")[3])))  # a rim point whose skin is turned further than this from the skin at the flake's middle (degrees) is drawn in toward the middle: a flake does not fold round an edge
+    draw_in, tries = float(N("lichenFlakes")[5]), int(N("lichenFlakes")[6])  # by which share its reach shrinks each time, and how often at most
+    seam = float(N("lichenFlakes")[8])  # a rim point whose place on the sheet lies further from the middle's than this many times its reach on the skin (by the sheet's scale at the middle) lies over a seam of the sheet: drawn in likewise, so that no triangle of a flake spans two islands
+    rim = float(N("lichenFlakeFan")[6])
+    spot_tone = float(N("paleSpots")[4])
+    me = lo.data
+    tone_name = N.j["attributes"]["tone"]
+    if tone_name not in me.attributes:  # a stone that bears no tone yet gets the row, whole (1) at every point
+        ta = me.attributes.new(tone_name, "FLOAT", "POINT")
+        ta.data.foreach_set("value", np.ones(len(me.vertices), dtype=np.float32))
+    tree = BVHTree.FromObject(lo, bpy.context.evaluated_depsgraph_get())
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    bm.faces.ensure_lookup_table()
+    col, ton, uvl = bm.verts.layers.float_color["Color"], bm.verts.layers.float[tone_name], bm.loops.layers.uv.active
+    faces_before = len(bm.faces)
+    skin_faces = list(bm.faces)  # the kept skin's own triangles, as the tree numbers them
+    new_faces, new_points = [], []  # for each flake: its triangles, its points
+
+    def on_skin(p):
+        """The kept skin nearest p: the place, the way out of the stone there, the sheet's place, the open measure of the skin under it, the sheet's scale there (its lengths a metre of skin) and the skin's own moss, wet and tone."""
+        place, out, f, _ = tree.find_nearest(Vector(p))
+        face = skin_faces[f]
+        w = poly_3d_calc([v.co for v in face.verts], place)
+        uv = sum((l[uvl].uv * wk for l, wk in zip(face.loops, w)), Vector((0.0, 0.0)))
+        open_ = sum(v[col][2] * wk for v, wk in zip(face.verts, w))
+        moss, wet = (sum(v[col][c] * wk for v, wk in zip(face.verts, w)) for c in (0, 1))
+        own = sum(v[ton] * wk for v, wk in zip(face.verts, w))  # the stone's own tone there
+        return place, out, uv, open_, math.sqrt(max(sheet_area(face), 0.0) / max(face.calc_area(), 1e-18)), (moss, wet, own)
+
+    def sheet_area(face):
+        a, b, c = (l[uvl].uv for l in face.loops)
+        return abs((b - a).cross(c - a)) / 2.0
+
+    for cell_i, middle, way_out, radius, salt, is_small, tone_share in rows:
+        mine, mine_points = [], []
+        new_faces.append(mine)
+        new_points.append(mine_points)
+        points, rings = flake_fan(N, radius, is_small, edge)
+        tone = 1.0 + (spot_tone - 1.0) * tone_share
+
+        def new_point(place, out, uv, open_, under, share=1.0):
+            """A point of the flake: at share 1 the flake's own tone, bare of moss and dry; under it, toward 0, the skin's own moss, wet and tone show through (the rim)."""
+            v = bm.verts.new(place + out * lift)
+            v[col] = (under[0] * (1.0 - share), under[1] * (1.0 - share), open_, 1.0)
+            v[ton] = under[2] + (tone - under[2]) * share
+            mine_points.append(v)
+            return v, uv
+
+        place, out, uv, open_, scale, under = on_skin(middle)
+        out_np = np.array(out)
+        t1, t2 = across(out_np)
+        centre = new_point(place, out, uv, open_, under)
+        turn = 2.0 * math.pi * float(cell_number(cell_i[None, :], salt, seed)[0])
+        ring_points = [[] for _ in range(rings)]
+        for k in range(points):
+            ang = turn + 2.0 * math.pi * k / points
+            reach = radius * (1.0 + ragged * (2.0 * float(cell_number(cell_i[None, :], salt + 1 + k, seed)[0]) - 1.0))
+            way = t1 * math.cos(ang) + t2 * math.sin(ang)
+            for ring in range(rings):
+                far = reach * (ring + 1) / rings
+                for _ in range(tries):
+                    got = on_skin(np.array(place) + way * far)
+                    if np.dot(np.array(got[1]), out_np) >= turned and (got[2] - uv).length <= seam * far * scale:
+                        break
+                    far *= draw_in
+                else:
+                    got = (place, out, uv, open_, scale, under)  # no place found: the point falls on the middle, and its triangles, of no area, are taken out below
+                ring_points[ring].append(new_point(got[0], got[1], got[2], got[3], got[5], rim if ring == rings - 1 else 1.0))
+        for k in range(points):
+            n = (k + 1) % points
+            corners = [(centre, ring_points[0][k], ring_points[0][n])]
+            for ring in range(1, rings):
+                a0, a1, b0, b1 = ring_points[ring - 1][k], ring_points[ring - 1][n], ring_points[ring][k], ring_points[ring][n]
+                corners += [(a0, b0, b1), (a0, b1, a1)]
+            for tri in corners:
+                f = bm.faces.new([c[0] for c in tri])
+                f.smooth = True
+                f.material_index = 0
+                for l, c in zip(f.loops, tri):
+                    l[uvl].uv = c[1]
+                mine.append(f)
+    tiny = float(N("meshNoAreaM"))
+    laid, gone, loose = [0, 0], [], []  # the flakes laid, large and small: those that keep a triangle
+    for row, mine, mine_points in zip(rows, new_faces, new_points):
+        flat = [f for f in mine if f.calc_area() < tiny * tiny]  # a flake drawn in to nothing leaves no triangle of no area (meshNoAreaM)
+        gone += flat
+        if len(flat) < len(mine):
+            laid[1 if row[5] else 0] += 1
+        held = {v for f in mine if f not in flat for v in f.verts}
+        loose += [v for v in mine_points if v not in held]  # and no point that no triangle names
+    if gone:
+        bmesh.ops.delete(bm, geom=gone, context="FACES")
+    loose = [v for v in loose if v.is_valid]  # what the removal of the triangles left standing
+    if loose:
+        bmesh.ops.delete(bm, geom=loose, context="VERTS")
+    added = len(bm.faces) - faces_before
+    bm.to_mesh(me)
+    bm.free()
+    me.validate()
+    me.color_attributes.active_color = me.color_attributes["Color"]
+    me.color_attributes.render_color_index = me.color_attributes.find("Color")
+    tone = np.empty(len(me.vertices), np.float32)
+    me.attributes[tone_name].data.foreach_get("value", tone)
+    return {"found": [sum(1 for row in rows if not row[5]), sum(1 for row in rows if row[5])], "laid": laid, "triangles": added, "meanEdgeM": edge, "tone": [float(tone.min()), float(tone.mean()), float(tone.max())]}
 
 
 def bark_material(N, name="bark-detail"):
