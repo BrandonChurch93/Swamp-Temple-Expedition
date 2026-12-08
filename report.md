@@ -4,6 +4,11 @@ Written Dec 7, 2026, 9:03 PM MT (clock read 21:03:34), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 9:04 PM MT (it fell in the middle of this writing): n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Eight low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29 and, entered after this writing, 9:09 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 9:32 PM MT, Dec 7 (clock read 21:32:07)
+
+- My memory was cut again at about 9:27 PM MT (the last clock read before it 21:26:44, at the report's push; the clock read with the saved notes 21:31:44; beside the four of `9afdd7d9`). The memory file was read first and alone, then n3074 and n3071 with the clock, then both state files, in order. No slip; the count stays 132. The calls that stood after the summary (the report's head written into its file, one line added to my state file, and the wait on the four with its polls) are the tail of the time before the cut; my first new call was the memory file alone.
+- The four of `9afdd7d9` still runs (since 9:02:02 PM MT; `npm run build` 0; the rest not yet known, read at 9:32 PM MT). Beside it: the wait, reading, and this file by the edit tool. The batch line stays `8bfbb687`.
+
 ## Added 9:26 PM MT, Dec 7 (clock read 21:26:24)
 
 - The four of `9afdd7d9` still runs (since 9:02:02 PM MT; `npm run build` 0; `npm test` under way, not yet known; it ends at about 9:52 PM MT). Beside it since 9:10 PM MT: the wait alone. The batch line stays `8bfbb687`.
