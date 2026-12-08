@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 53 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 31 of `walk_builder`'s takes 1 to 48, which read `stand-in`: a row's word changes on the lead's word only. 4 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 53 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 31 of `walk_builder`'s takes 1 to 49, which read `stand-in`: a row's word changes on the lead's word only. 4 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -20,7 +20,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Carved head on the back wall, middle (no ring) | `carved-head-on-the-back-wall-middle-no-ring.glb` | 58,896 |
 | Carved head on the back wall, right (ring) | `carved-head-on-the-back-wall-right-ring.glb` | 59,756 |
 | Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 39,652 |
-| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 138,732 |
+| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 139,848 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 13,884 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 41,310 |
 | Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 3,336 |
@@ -706,5 +706,18 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The turn of the near head toward the eye (S09's is turned three quarters; mine stands in profile) is not in this take: a turn may leave the box by more than the config's entry allows and is measured first.
 - To take it back: set the numbers back as `take48Note` of each head names them and remove `whole.tears` from the near head.
 - 53 files. The full set 802,118 triangles and 34,622,748 bytes, the smaller set 81,326 triangles and 4,478,472 bytes. 2 files new or changed, 51 the same bytes as take 47 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1810 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`; the far head of the right wall 0.191 m below its box, under the room's water alone and no nearer the walker's way than its box's own face (the third entry of `leavesM`, on trial). The back wall's middle and right head stand 0.0001 m out of their boxes at most: inside them; the left head's roots stand 0.122 m over its box at the wall (`proudM` 0.15), the head itself inside it. The silt and its weed stand 0.142 m over the pool's floors' boxes at most (`proudM` 0.15); the boulder 0.0000 m and the pool's ring head 0.0000 m out of theirs. The toppled head with its roots and weed stands 0.0021 m out of its box at most.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 49 of `walk_builder` (Dec 8, 2026, 4:57 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `82ccf4ef`; the same command as above, in that branch's tree.
+- The page's still of take 48 beside S09, gap 1 (this RECIPE, `The gaps beside the picture`): `the near head is in profile, looking along the wall, over a flat grey bib of a neck, where S09's is turned three quarters to the eye`.
+- MEASURED from `world/layout.json` by code: S09's eye stands 63 degrees off the wall's normal at this head, so a head turned 18 degrees is seen 45 degrees off its front, with its nose on its outline. `things.heads[0].whole.yawDeg` 18 to 32 (`take49Note`): seen 31 degrees off its front. It stood at 26 in take 29, whose still read as three quarters on, and went to 18 in take 30 by working looks alone. The number alone: the script is unchanged, no key is new.
+- The pool's ring, after the deputy's picture note of 4:47 AM MT, Dec 8, on `flooded.under` of `main` beside S10 (`The jade ring: large, smooth and one even green`, where `S10 has a worn, stained ring`). `things.rings[1]` (its own row) takes the maker's tone as the three rings over the water have it since take 42: `tone` 0.45, `toneM` 0.5 over `toneScaleM` 0.045 m, so that a point of the bar is darker or paler by its place; and `wornShare01` 0.14 to 0.28, the bar thinner in places, inward alone. No moss mask on it: green under the room's water beyond the kerbs' patches is the lead's to allow (its mail of 4:48 PM MT, Dec 7: `Anything beyond this: ask me first`). Its green is the material's, which the look draws; its size is the layout's (0.3 m across).
+- What holds the ring is not changed here. MEASURED from the layout and the made files: the ring is a solid of its own (`Ring under the surface`, centre 0.2, -1.87, -33.4), drawn upright with its flat toward the way the layout pulls it; the head's box ends 0.03 m under the ring's centre (the box's note: `The ring hangs at its brow on the near side`), and the head's mouth stands about 0.4 m under the ring. So the ring's lowest part meets the head's brow and nothing drawn holds it; S10's ring is held in the mouth. The two read against each other; they are named in the report, with an ask.
+- What the working look in the modelling program shows (lamp at the eye, toned by the maker's tone; never a frame of the page), from S09's eye: the near head shows both eyes, its nose inside its outline and its far cheek, near three quarters on; under its chin the neck still reads as a flat cut block. The pool's ring is in no working look: whether it reads as dull and stained under the water, the page's still of `flooded.under` decides; it is not drawn yet.
+- Not in this take: the near head's neck (`a flat grey bib`), the white patches' sharp edges, the run's colour (the look's: ask 22).
+- To take it back: set `things.heads[0].whole.yawDeg` to 18; remove `tone`, `toneM` and `toneScaleM` from `things.rings[1]` and set its `wornShare01` to 0.14.
+- 53 files. The full set 803,234 triangles and 34,673,000 bytes, the smaller set 81,342 triangles and 4,479,696 bytes. 2 files new or changed, 51 the same bytes as take 48 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1557 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`; the far head of the right wall 0.191 m below its box, under the room's water alone and no nearer the walker's way than its box's own face (the third entry of `leavesM`, on trial). The back wall's middle and right head stand 0.0001 m out of their boxes at most: inside them; the left head's roots stand 0.122 m over its box at the wall (`proudM` 0.15), the head itself inside it. The silt and its weed stand 0.142 m over the pool's floors' boxes at most (`proudM` 0.15); the boulder 0.0000 m and the pool's ring head 0.0000 m out of theirs. The toppled head with its roots and weed stands 0.0021 m out of its box at most.
 - Every row of these takes stays `stand-in` and names its made files.
 
