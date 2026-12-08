@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:25 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:26 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:26 PM MT, Dec 7: slip 255 said; the still of trial 55 is being drawn (the four have not run on this commit)
+
+- Slip 255, mine (about 7:23 PM MT, Dec 7, right after the knee's trial g was chosen): after a cut of my memory I went on before the reread that my brief puts first. Before it I wrote a scratch script and ran it (it laid trial 55 on the bake tree's script and its numbers, uncommitted), read the change's size, ran the words' gate and a parse check, wrote the bake's scratch script, read the free disk and memory, started the bake and waited on it, read an earlier lay's commit, two scratch scripts and listings, laid three files uncommitted in my tree by a script (the two model files and the body's record), read the tree's state, started the still, wrote and pushed entry 344 (report text alone), wrote three lines of my state, read the last report's fill script and texts, and read the clock several times. No picture opened, no mail, no code committed, nothing that moves the take went out. The reread was then done whole, beside the running still, as reads of text alone. It is logged in my state file and goes into the report of 8:55 PM MT with slips 250 to 254.
+- What entry 344 says stands: read again after the reread, its numbers are those of the bake's own lines.
+- The still of trial 55 (tick 520, preview and film, beside picture 08) is under way; nothing else runs beside it.
+- This commit is report text alone; the four have not run on it nor on `2fb4ce05`; the head offered stays `2e5707ea`. It does not move the performer's whole take.
 ## 7:25 PM MT, Dec 7: the knee's coat, trial 55 baked in scratch: the thigh by the knee and the knee's crown are covered in the clay looks; its film still of the fight is being drawn (the four have not run on this commit)
 
 - Seen in my scratch clay looks since entry 343 (unmarked; none pushed):
