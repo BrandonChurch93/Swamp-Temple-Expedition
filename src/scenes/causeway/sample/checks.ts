@@ -1292,6 +1292,51 @@ export function backCornerGap(bytes: Uint8Array, stone: string, slab: readonly n
 }
 
 /**
+ * What is wrong with the bands cut round a head's crown (head.json, `crownCuts`, take 40; the fallen heads of
+ * `S04` bear cut bands across band and crown, the deputy's note n3050). `cuts` are the data's for this head:
+ * for each, where in the head's height it lies (a share of the stone's highest point), how wide and how deep
+ * in metres. The check reads the stone's widest point in the middle quarter of each cut and in the stone
+ * beside it, half a cut's width below and above: inside, the stone stands narrower than beside by half the
+ * cut's depth at least. Cuts must lie apart so that the stone beside one is uncut. Nothing where each cut
+ * shows in the file.
+ */
+export function crownCutFaults(bytes: Uint8Array, stone: string, cuts: readonly (readonly number[])[]): string[] {
+  if (!cuts.every((c) => c.length === 3 && c.every((v) => Number.isFinite(v) && v > 0) && c[0] < 1)) return [`the data's crown cuts, ${JSON.stringify(cuts)}, are not three numbers over 0 each, the first a share of the height.`];
+  if (cuts.length === 0) return [];
+  const glb = readGlb(bytes);
+  const points: number[][] = [];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) points.push(point);
+    }
+  }
+  if (points.length === 0) return [`the file has no mesh of the material "${stone}".`];
+  const high = points.reduce((most, point) => Math.max(most, point[1]), -Infinity);
+  const faults: string[] = [];
+  const sorted = [...cuts].sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < sorted.length; i += 1) {
+    const [a, b] = [sorted[i - 1], sorted[i]];
+    if ((b[0] - a[0]) * high < a[1] + b[1]) faults.push(`the crown cuts at ${a[0]} and ${b[0]} of the height lie ${((b[0] - a[0]) * high).toFixed(3)} m apart, under their widths together: no uncut stone stands between them.`);
+  }
+  if (faults.length > 0) return faults;
+  const widest = (from: number, to: number): number | null => {
+    let most: number | null = null;
+    for (const point of points) if (point[1] >= from && point[1] <= to && (most === null || Math.abs(point[0]) > most)) most = Math.abs(point[0]);
+    return most;
+  };
+  for (const [at, wide, deep] of cuts) {
+    const y = at * high;
+    const inside = widest(y - wide / 8, y + wide / 8);
+    const beside = [widest(y - wide, y - wide / 2), widest(y + wide / 2, y + wide)].filter((v): v is number => v !== null);
+    if (inside === null || beside.length === 0) { faults.push(`the stone has no point in or beside the crown cut at ${at} of its height.`); continue; }
+    const drop = beside.reduce((sum, v) => sum + v, 0) / beside.length - inside;
+    if (drop < deep / 2) faults.push(`at ${at} of its height the stone stands ${drop.toFixed(3)} m narrower than beside it, the data cuts ${deep} m there: no band is cut round the crown.`);
+  }
+  return faults;
+}
+
+/**
  * What is wrong with how round a fallen head's block is (head.json, `fallenRoundEach`; take 29). `gap` is the
  * head's `backCornerGap`, `least` what the data asks of it in metres (0: nothing is asked of this head).
  * Nothing where the stone stays off the back corners of its block by `least` at least.

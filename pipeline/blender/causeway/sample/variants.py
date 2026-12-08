@@ -131,8 +131,13 @@ def variant(data, seed, name, place=None, roots=None):
         for key, row in v("variantTrunk").items():
             n[key]["v"][:len(row)] = copy.deepcopy(row)
     if "variantKept" in n:  # and whole numbers the sample head has changed since this thing was baked stand as they stood, each by its name (take 39: the eye's hollow, the pale spots)
+        free = v("variantKeptFreeEach")[place] if place is not None and "variantKeptFreeEach" in n else []  # an upright other head that has been held beside the picture with the sample head's value of a name takes it (take 40: the near right head's eye and spots)
         for key, row in v("variantKept").items():
+            if key in free:
+                continue
             n[key]["v"] = copy.deepcopy(row)
+        if free:
+            said["keptFree"] = sorted(free)
     as_baked = {key: copy.deepcopy(v(key)) for key in ("roots", "rootsNotHeldOff")}
     turn, keep, thick, side, least = v("variantRootTurnDeg"), v("variantRootKeep"), v("variantRootThick"), v("variantRootSideDeg"), v("variantRootLeastM")
     more = 1.0
@@ -274,6 +279,9 @@ def main():
             for key, value in n["fallenCarveEach"]["v"][side].items():
                 n[key]["v"] = copy.deepcopy(value)
             said["carveOwn"] = sorted(n["fallenCarveEach"]["v"][side])
+        if "fallenPaleSpotsEach" in n and n["fallenPaleSpotsEach"]["v"][side]:  # a fallen head with pale lichen spots of its own (take 40), in the place of the standing heads' numbers; the bake lays spots on a lying head only where its data says so
+            n["paleSpots"]["v"] = list(n["fallenPaleSpotsEach"]["v"][side])
+            d["lyingSpots"] = said["lyingSpots"] = True
         if "fallenRootsEach" in n and n["fallenRootsEach"]["v"][side]:  # a fallen head in a net of roots: the trunk broken off to a knot on the crown, the roots as this head's own chance stream drew them
             d["lyingRoots"] = said["lyingRoots"] = True
             tk = n["trunk"]["v"]
