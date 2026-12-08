@@ -399,7 +399,10 @@ def main():
         if held is not None:  # the lighter mesh never passes the layout's box either: the thinning moves a point a little, most where the field's cell is coarse
             cs = np.empty(len(lo.data.vertices) * 3, np.float32)
             lo.data.vertices.foreach_get("co", cs)
-            cs = np.clip(cs.reshape(-1, 3), (-W / 2 - held, -D / 2 - held, -held), (W / 2 + held, D / 2 + held, H + held)).astype(np.float32)
+            low, high = np.array((-W / 2 - held, -D / 2 - held, -held)), np.array((W / 2 + held, D / 2 + held, H + held))
+            cs = np.clip(cs.reshape(-1, 3), low, high).astype(np.float32)
+            # the nearest 32-bit number to a bound may lie a hair past it (found Dec 8, 2026, on the near left plinth's top: the test beside the scene's code read it as out of the box); such a point is set one step inside
+            cs = np.where(cs.astype(np.float64) > high, np.nextafter(cs, np.float32(-np.inf)), np.where(cs.astype(np.float64) < low, np.nextafter(cs, np.float32(np.inf)), cs)).astype(np.float32)
             lo.data.vertices.foreach_set("co", cs.ravel())
             lo.data.update()
         if hidden_of is not None:
