@@ -4,6 +4,12 @@ Written Dec 7, 2026, 7:37 PM MT (clock read 19:37:42), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 6:53 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Seven low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11 and, entered after this writing, 7:44 and 8:29 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 8:48 PM MT, Dec 7 (clock read 20:48:22)
+
+- Take 145's first two frames are drawn (`boardwalk.look` and `crossing.test`, 8:34 to 8:47 PM MT, both 0, on a tree built first). Seen so far, STATED from the top of `boardwalk.look` laid over `LOOK`'s top and take 143's, unmarked: each bunch now has a short darker tuft where it leaves the limb, at the upper left and at the right; that is nearer `LOOK`, whose hanks are dark and thick at the limb. Still wrong: under the tuft the tresses are the same pale, thin, plumb streaks as in take 143, where `LOOK`'s have a ragged dark body all the way down; against the fog they stay faint.
+- No verdict yet: `crossing.test` beside `S03` and `landing.test` beside `S01` are looked at first. The frame of `landing.test` is drawn next, right after this push; nothing runs beside it.
+- The batch line is unchanged: `8bfbb687`.
+
 ## Added 8:33 PM MT, Dec 7 (clock read 20:33:17)
 
 - A cut of my memory at about 8:31 PM MT (last clock read before it 20:31:32; clock read with the notes 20:31:42): the memory file was read first and alone, then n3074 and n3071, then both state files, in order. No slip; the count stays 132.
