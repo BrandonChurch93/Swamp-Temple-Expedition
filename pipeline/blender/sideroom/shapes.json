@@ -957,7 +957,7 @@
     "take32Note": "Take 32 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 31 beside S11: `the journal's writing is thick dashes where S11's is fine handwriting`): thinner strokes (`strokeM` 0.0035 to 0.0022), shorter words (`wordM` [0.012, 0.04] to [0.008, 0.03], `gapM` [0.005, 0.009] to [0.004, 0.008]) and closer lines (`lineM` 0.013 to 0.011)."
    },
    "writingNote": "Take 7: S11's pages carry lines of writing and drawings (an arched doorway on one page, two ringed rounds on the other). Thin strips of the paper's own surface liftM over the page, cut every cutM so that they follow its curve, their corners at the look's blue mask 0 (deep in a hollow), so that they stand darker than the page: no sheet is drawn and no picture is made. Lines every lineM from headM inside the page's head and foot, between margin01 (shares of half the width across), each a row of words of wordM with gaps of gapM, ending at a share lineLong01 of the width, drawn from the seed; the lines give way to the drawing between from01 and to01 of the page's height. The build's own starting numbers, by eye beside S11.",
-   "thickM": 0.08,
+   "thickM": 0.062,
    "age": {
     "base": 0.85,
     "gutter01": 0.65,
@@ -1020,7 +1020,7 @@
     "waveM": 0.0008,
     "waveScaleM": 0.05
    },
-   "take59Note": "Take 59 (Dec 8, 2026; the page's still of takes 57 and 58 beside S11: the leaves read as stepped, ragged edges, and `the face toward the eye is one smooth tan band with no leaf to be told in it`, `the paper is tan where S11's is pale cream with brown edges`). `edges`: the fore edge of each block leans by `leanM` 0.016 m, its foot on the block's own outline, and 8 thin dark lines lie on each of the three cut faces, on the head and the foot along the leaves' own curve. Taken back by removing the key `edges`. With it the leaves stand a little further inside the block's outline (`leaves.inM` [0.0, 0.014] to [0.006, 0.02]), so that none hangs far past the leaning edge. Paler paper by the maker's tone: `age.base` 0.62 to 0.85, the cut faces `age.face` 0.55 to 0.6, the stains weaker (`age.stain01` 0.65 to 0.5), the writing kept as dark as it was (`age.ink` 0.3 to 0.22)."
+   "take59Note": "Take 59 (Dec 8, 2026; the page's still of takes 57 and 58 beside S11: the leaves read as stepped, ragged edges, and `the face toward the eye is one smooth tan band with no leaf to be told in it`, `the paper is tan where S11's is pale cream with brown edges`). `edges`: the fore edge of each block leans by `leanM` 0.016 m, its foot on the block's own outline, and 8 thin dark lines lie on each of the three cut faces, on the head and the foot along the leaves' own curve. Taken back by removing the key `edges`. With it the leaves stand a little further inside the block's outline (`leaves.inM` [0.0, 0.014] to [0.006, 0.02]), so that none hangs far past the leaning edge. The blocks of pages are thinner (`thickM` 0.08 to 0.062 m: a fore edge about 0.045 m high where it stood 0.06 m; S11's book lies low on its slab, its fore edge two fingers high). Paler paper by the maker's tone: `age.base` 0.62 to 0.85, the cut faces `age.face` 0.55 to 0.6, the stains weaker (`age.stain01` 0.65 to 0.5), the writing kept as dark as it was (`age.ink` 0.3 to 0.22)."
   },
   "bedroll": {
    "thing": "Bedroll",
