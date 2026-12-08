@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:17 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:33 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:33 AM MT, Dec 8: the four still run on the tip with the thirty-second take
+
+- The four run alone on `8046624b` since 2:05:14 AM MT: tsc and the build ended with exit 0; the tests run and have not ended at this writing. Beside them: text, pushes and waiting alone. Their result goes into the report's second sending for the limit of 2:55 AM MT and into the next entry here.
+- Nothing new is built since entry 383; the texts of that second sending are being written beside the run.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 2:17 AM MT, Dec 8: the report for 2:55 AM is out (first sending); the four still run; slip 275
 
 - The report for the limit of 2:55 AM MT is on `agent/creatures-report` as a first sending, pushed 2:11:03 AM MT: its text with three new pictures of the spider's face (trial 62d, laid as the thirty-second take), each beside picture 08 or beside the take before it, unmarked, with what still reads wrong said under each. Its `FOR THE BATCH:` line stays the head offered before; a second sending follows when the four have ended.
