@@ -89,6 +89,9 @@ export class Performer {
   private headYaw = 0; private headYawV = 0; private headPitch = 0; private headPitchV = 0;
   /** The head as the last tick's inputs had it: its height, its turn and its tilt, each to the grain of the inputs. */
   private headWas: number[] | null = null;
+  /** The two hands as the last tick's inputs had them, and whether they moved alike then (`outOfStep`). */
+  private handsWas: { main: Vec3; other: Vec3 } | null = null;
+  private alikeWas = false;
   private aimYaw: number; private aimPitch = 0; private easedYaw: number; private easedPitch = 0;
   private asideWas = 0;
   private turnRate = 0;
@@ -757,6 +760,11 @@ export class Performer {
       }
       hands[name] = { p: [this.round(h.p[0]), this.round(h.p[1]), this.round(h.p[2])], q: turnOf(this.round(h.yawDeg), this.round(h.pitchDeg)) };
     }
+    // The two hands are never in step (`outOfStep`): alike by the rounding for a second tick, the other is carried a grain on.
+    const stepped2 = outOfStep(this.handsWas, this.alikeWas, { main: hands.main.p, other: hands.other.p }, n.roundTo);
+    hands.other.p = stepped2.other;
+    this.alikeWas = stepped2.alike;
+    this.handsWas = { main: [...hands.main.p], other: [...hands.other.p] };
     const inputs: TickInputs = { head, hands: { main: hands.main, other: hands.other }, grip: { main: this.hands.main.closed, other: this.hands.other.closed }, move, turnDeg };
     const stepped = stepState(this.world, this.state, inputs);
     this.feetWas = this.state.walker.feet;
@@ -795,6 +803,25 @@ export class Performer {
 
   /** How far a point is from the feet, seen from above. */
   flatTo(p: readonly number[]): number { return Math.hypot(p[0] - this.feet[0], (p.length > 2 ? p[2] : p[1]) - this.feet[2]); }
+}
+
+/**
+ * The two hands are never in step (src/perform/checks.ts: they do not move alike, tick after tick). Where both lie
+ * at rest by his sides they drift a grain of the inputs (`roundTo`) a tick, each its own way, and the rounding makes
+ * the two moves alike for a tick now and then; at a second such tick in a row the other hand is carried one grain
+ * on along its height, the way it was going (as his head is where the rounding freezes it: the lead's note n2630 of
+ * Dec 4, 2026, point 2). `was`: the hands of the tick before, as its inputs had them; `alikeWas`: whether they moved
+ * alike then. Gives the other hand's place for this tick, and whether the two move alike at it.
+ */
+export function outOfStep(was: { main: Vec3; other: Vec3 } | null, alikeWas: boolean, now: { main: Vec3; other: Vec3 }, roundTo: number): { other: Vec3; alike: boolean } {
+  if (was === null) return { other: now.other, alike: false };
+  const half = 0.5 / roundTo;
+  const moved = (hand: 'main' | 'other', at: Vec3): Vec3 => [at[0] - was[hand][0], at[1] - was[hand][1], at[2] - was[hand][2]];
+  const [main, other] = [moved('main', now.main), moved('other', now.other)];
+  const alike = Math.hypot(main[0], main[1], main[2]) > half && Math.hypot(main[0] - other[0], main[1] - other[1], main[2] - other[2]) < half;
+  if (!alike || !alikeWas) return { other: now.other, alike };
+  const on = Math.round((now.other[1] + (other[1] < 0 ? -1 : 1) / roundTo) * roundTo) / roundTo + 0;
+  return { other: [now.other[0], on, now.other[2]], alike: false };
 }
 
 /** How far a point is from a solid shape: 0 inside it, the gap beside it, the height above or below it. */

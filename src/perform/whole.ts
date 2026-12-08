@@ -17,7 +17,7 @@ import { boarding } from '../scenes/escape/system.ts';
 import { sinkingOf } from '../scenes/escape/sinking.ts';
 import { buildOf as unitBuild } from '../scenes/area.ts';
 import { bodyShapes, spiderShapes } from '../creatures/reach.ts';
-import { ALLIGATOR, alligatorNumbers, noseOf, piecesOf, shows, type Animal, type AlligatorNumbers, type AlligatorSlot } from '../creatures/alligator/rig.ts';
+import { alligatorNumbers, noseOf, piecesOf, shows, type Animal, type AlligatorNumbers } from '../creatures/alligator/rig.ts';
 import { handsRead } from '../creatures/hands.ts';
 import { SPIDER, spiderNumbers, spiderPose, standing, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
 import { glide, toward as easedTo, wrap } from './motion.ts';
@@ -1050,15 +1050,15 @@ const stoodBy = (p: Performer, r: Route, i: number): number => r.held[i] * p.dt;
 
 /** An alligator that shows on the water within the fog of the place he stands in: where its nose is, tick by tick; null where none shows. */
 function showsItself(p: Performer): (() => Vec3) | null {
-  const slot = p.state.slots[ALLIGATOR] as AlligatorSlot | undefined;
-  if (!slot) return null;
+  const slot = { animals: p.alligators() };
+  if (slot.animals.length === 0) return null;
   const n = alligatorNumbers(p.world);
   const fog = p.world.sources.layout.areas.map((a) => a as unknown as { bounds?: { min: number[]; max: number[] }; fog_end_m?: number }).find((a) => a.bounds !== undefined && a.fog_end_m !== undefined && p.feet[0] >= a.bounds.min[0] && p.feet[0] <= a.bounds.max[0] && p.feet[2] >= a.bounds.min[2] && p.feet[2] <= a.bounds.max[2])?.fog_end_m;
   if (fog === undefined) return null;
   let seen = -1;
   slot.animals.forEach((animal, k) => { if (shows(animal, n) && apart(noseOf(animal, n), p.feet) <= fog && (seen < 0 || apart(noseOf(animal, n), p.feet) < apart(noseOf(slot.animals[seen], n), p.feet))) seen = k; });
   if (seen < 0) return null;
-  return () => { const now = (p.state.slots[ALLIGATOR] as AlligatorSlot).animals[seen]; return now ? noseOf(now, n) : p.state.walker.head.p; };
+  return () => { const now = p.alligators()[seen]; return now ? noseOf(now, n) : p.state.walker.head.p; };
 }
 
 /**
@@ -1643,15 +1643,28 @@ function handTo(p: Performer, hand: HandName, at: Vec3 | (() => Vec3), withinM: 
   if (!p.until(() => !p.handBusy(hand) && apart(p.handAt(hand), where()) <= withinM && p.handSpeed(hand) < 0.15, 8)) throw new Missed(`the ${hand} hand did not come within ${withinM.toFixed(2)} m of where it reached`);
 }
 
-/** Puts a thing away where it rides: the hand goes to the place and opens there. */
+/**
+ * Puts a thing away where it rides: the hand goes to the place and opens there. An alligator that shows itself on
+ * the water of the place he stands in as he does it has his eyes, wherever it lies, and his body comes round after
+ * his head (`showsItself`; config/showcase.json, the big alligator: "its eyes shine once more in the crossing, off
+ * to one side": it comes up behind his back there as he stands to put his tools away, and a walker who looked on
+ * at the steps before him never saw it). His look is his own again once the thing rides.
+ */
 function stow(p: Performer, thing: string): void {
   const hand = handsOf(p).hands.main.holds === thing ? 'main' : 'other';
   const ride = (): Vec3 => handsOf(p).rides[thing];
   if (!ride()) throw new Missed(`\`${thing}\` rides nowhere`);
+  const was = p.gaze;
+  // It may come up while his hand is on its way: asked again at each step of the putting away.
+  const turn = (): void => { if (was !== null) return; const it = showsItself(p); if (it !== null) p.gaze = it; };
+  turn();
   handTo(p, hand, ride, handsBuild(p.world).stowReachM * p.n.gripWithin01, 1.2);
+  turn();
   p.grip(hand, false);
   p.wait(0.3 + 0.2 * p.stream('stow').next());
+  turn();
   p.reach(hand, null);
+  p.gaze = was;
 }
 
 /** Draws a thing from where it rides: the hand goes there, closes, and lifts it out. */

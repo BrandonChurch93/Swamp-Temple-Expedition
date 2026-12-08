@@ -504,6 +504,61 @@ function glanceFaults(watch: ReturnType<typeof glanceWatch>): string[] {
 }
 const glance = glanceWatch(world);
 /**
+ * The watch of an alligator that comes up where he stands (config/showcase.json, the big alligator: "its eyes shine
+ * once more in the crossing, off to one side"). Before the boat carries him: each tick at which an alligator of the
+ * state shows on the water and glides nearer to him along its line (it is further along it than at the tick before,
+ * and its nose nearer to his feet), no further from his feet than the fog of the place he stands in reaches, while
+ * his feet stand where they stood at the tick before: one that glides away from him far off, as the one whose wake
+ * crosses the water at the landing does, is no row. With it: the state the table stands at, and whether the animal's nose stands within the middle
+ * third of the frame drawn from his head.
+ */
+function comesUpWatch(of: typeof world) {
+  type Row = { tick: number; at: string; mid: boolean };
+  const rows: Row[] = [];
+  const numbers = alligatorNumbers(of);
+  const carried = boarding(of.sources, of.table).carried;
+  const areas = of.sources.layout.areas as unknown as { bounds?: { min: number[]; max: number[] }; fog_end_m?: number }[];
+  const along = new Map<number, number>();
+  const off = new Map<number, number>();
+  return {
+    rows,
+    see(was: WorldState, _inputs: unknown, state: WorldState): void {
+      const w = state.walker;
+      const fog = areas.find((a) => a.bounds !== undefined && a.fog_end_m !== undefined && w.feet[0] >= a.bounds.min[0] && w.feet[0] <= a.bounds.max[0] && w.feet[2] >= a.bounds.min[2] && w.feet[2] <= a.bounds.max[2])?.fog_end_m;
+      const stands = was.walker.feet[0] === w.feet[0] && was.walker.feet[2] === w.feet[2];
+      ((state.slots[ALLIGATOR] as AlligatorSlot | undefined)?.animals ?? []).forEach((animal, k) => {
+        const [before, farBefore] = [along.get(k), off.get(k)];
+        const nose = noseOf(animal, numbers);
+        const far = Math.hypot(nose[0] - w.feet[0], nose[2] - w.feet[2]);
+        along.set(k, animal.alongM);
+        off.set(k, far);
+        if (carried.includes(w.table.at) || fog === undefined || !stands || before === undefined || farBefore === undefined || !(animal.alongM > before) || !(far < farBefore) || !shows(animal, numbers) || far > fog) return;
+        const f = framed(of, w.head, nose);
+        rows.push({ tick: state.tick, at: w.table.at, mid: inFrame(f) && Math.abs(f.x) <= 1 / 3 && Math.abs(f.y) <= 1 / 3 });
+      });
+    },
+  };
+}
+/**
+ * What that watch holds against him, one line for each state of the table: where an alligator glides nearer on the
+ * water while he stands, for twice a least look or longer (performer.build.lookSeconds, the first), its nose stands
+ * in the middle third of his view for a least look at the least. A walker who stands with his back to it sees
+ * nothing of it, and nor does the one who watches through his eyes.
+ */
+function comesUpFaults(rows: { tick: number; at: string; mid: boolean }[]): string[] {
+  const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
+  const out: string[] = [];
+  const long = [...new Set(rows.map((row) => row.at))].filter((at) => rows.filter((row) => row.at === at).length >= 2 * least);
+  if (long.length === 0) out.push('no alligator glides nearer on the water of a place he stands in for twice a least look');
+  for (const at of long) {
+    const its = rows.filter((row) => row.at === at);
+    const mid = its.filter((row) => row.mid);
+    if (mid.length < least) out.push(`at \`${at}\` an alligator glides nearer on the water, within the fog's reach, at ${its.length} ticks at which he stands, from tick ${its[0].tick}, and its nose stands in the middle third of his view at ${mid.length} of them: under the ${least} ticks of a least look`);
+  }
+  return out;
+}
+const comesUp = comesUpWatch(world);
+/**
  * His looks on the boat (the lead's notes n2620 of Dec 4, 2026, point 3, and n2750, ruling b: "The rest only. S01's
  * look is owed at the boat's rest; the take's start keeps its look ahead along the boat's way"). The way the picture
  * of the first area looks is read here from world/layout.json on its own (from the `p` of the area's camera to its
@@ -1614,7 +1669,7 @@ beforeAll(() => {
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
     back.see(was, inputs, state);
     { const him = lantern.performer as { gaze: Vec3 | (() => Vec3) | null; raised: Record<'main' | 'other', number> } | null; const gaze = him?.gaze ?? null; stays.see(was, inputs, state, typeof gaze === 'function' ? gaze() : gaze, him === null ? 0 : Math.max(him.raised.main, him.raised.other)); }
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state); boatLook.see(was, inputs, state); lantern.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state); comesUp.see(was, inputs, state); boatLook.see(was, inputs, state); lantern.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
       const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
@@ -2583,6 +2638,32 @@ describe('the first whole take', () => {
     console.info(`the whole take: a thing he carries lies over the middle of its body at ${floats.filter((row) => row.over.length > 0).length} of those ${floats.length} ticks before it begins to go under, and at ${off.filter((row) => row.over.length > 0).length} of the ${off.length} it makes off; as it goes under (${sinking.length} ticks) that middle stands in the middle third of his view at ${sinking.filter((row) => row.mid).length}, the last of them tick ${sinking.filter((row) => row.mid).pop()?.tick}.`);
     expect(glanceFaults(glance)).toEqual([]);
   });
+
+  it('turns to the alligator that comes up on the water behind his back as he stands to put his tools away at the crossing (config/showcase.json, the big alligator: "its eyes shine once more in the crossing, off to one side"): where one glides nearer while he stands, for twice a least look or longer, its nose stands in the middle third of his view for a least look at the least', () => {
+    const places = [...new Set(comesUp.rows.map((row) => row.at))];
+    console.info(`the whole take: an alligator glides nearer on the water of the place he stands in, within the fog's reach, while he stands: ${places.map((at) => { const its = comesUp.rows.filter((row) => row.at === at); const mid = its.filter((row) => row.mid); return `\`${at}\` ${its.length} ticks from ${its[0].tick} to ${its[its.length - 1].tick}, its nose in the middle third of his view at ${mid.length}${mid.length > 0 ? ` (${mid[0].tick} to ${mid[mid.length - 1].tick})` : ''}`; }).join('; ')}.`);
+    expect(comesUpFaults(comesUp.rows)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer who does not know of the alligators looks on at what lies before him as one comes up behind his back, and is named: its nose stands in the middle third of his view at too few ticks', () => {
+    class Enough extends Error {}
+    const watch = comesUpWatch(world);
+    // Until the table has left the state at which the last of them came up in the kept take.
+    const at = comesUp.rows[comesUp.rows.length - 1]?.at;
+    let stood = false;
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (state.walker.table.at === at) stood = true;
+        else if (stood) throw new Enough();
+      }, (performer) => { performer.alligators = () => []; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = comesUpFaults(watch.rows);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes(`\`${at}\``) && line.includes('at 0 of them') && line.includes('ticks of a least look'))).toBe(true);
+  }, NO_CLOCK);
 
   it('a broken copy fails: a performer who does not know of the alligators keeps his look where it was as the two make off, and is named: the nearer of the two never stands in the middle third of his view', () => {
     class Enough extends Error {}
