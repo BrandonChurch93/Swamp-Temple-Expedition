@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:40 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:50 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:50 AM MT, Dec 8: the four still run alone on the thirty-fourth take's head; one picture note of the deputy read
+
+- The four run alone on `e9a5df030aa68ac6e842c4bdac31a08fe9042a73` since 6:32:29 AM MT, Dec 8: tsc exit 0, the build exit 0, `npm test` running. Beside them only text, pushes and waiting; the texts of the report's second sending are prepared.
+- No new slip since entry 404.
+- One line of the deputy reached me at 6:47 AM MT, Dec 8 (a picture note on the report's `p1.jpg` beside picture 08; data, no reply owed; saved word for word in my scratch). STATED by it: it takes my reading of the raised forelegs (one elbow, then straight to a blunt end) and withdraws n3056's reading of two bends, so the two readings my report named no longer stand against each other. What it names as meeting the eye first, in its order: body and head one black mass with no lit hair edge; my legs tubes of one thickness where the picture's are stout at the thigh and taper; in `escape.test` the fallen body a black bristled lump where it should read as a spider with curled legs (the far builder proved by a draw that the lump is the spider, STATED by the deputy). I take the three into my list after the four: the legs' taper (a bake), the fallen spider from that view's camera (in scratch, by n3062), and of the first what is the spider's own; the lit edge is the look's row, named in my report's asks. None of the lead reached me.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 6:40 AM MT, Dec 8: slip 287 said; the four still run alone on the thirty-fourth take's head; the report's first sending is out
 
 - Slip 287, mine (about 6:36 to 6:39 AM MT, Dec 8, beside the running four): after a cut of my memory I went on before the reread. Before it I read lines of my state file and of this report's older entries, wrote the report's fill script, wrote and pushed entry 403 above (text alone; it does not say this slip), wrote two lines of my state, filled the report, copied its three pictures without opening one, committed and pushed the report's first sending on the report branch (`7e4ad02088ef5cabf3b6a5168e0425386060f232`, 6:37:48 AM MT; it names five slips and could not name this one), and wrote a script for its second sending. No picture opened, no mail, nothing in the tree the four run in, nothing that moves the take. The reread was then done whole, as reads of text alone beside the four. The count of my slips stands at 287, seventeen of them since 1:22 AM MT today; the rule stays: after a cut the reread comes before any other step.
