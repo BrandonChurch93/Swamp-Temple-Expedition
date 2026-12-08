@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { MOVED_MOST, Moved, ballHolds, ballOfShape, ballRound, isBall, type Ball } from './moved.ts';
+import { BOXES_MOST, BOX_FURTHER, MOVED_MOST, Moved, ballHolds, ballOfShape, ballRound, boxOfShape, isBall, isBox, wayMeetsBox, type Ball, type Box } from './moved.ts';
 
 describe('what moved by itself', () => {
   const at = (x: number): Ball => [x, 0, 0, 1];
@@ -94,5 +94,58 @@ describe('what moved by itself', () => {
     expect(isBall([1, 2, 3, -1])).toBe(false);
     expect(isBall([1, Number.NaN, 3, 1])).toBe(false);
     expect(isBall([1, 2, 3, Number.POSITIVE_INFINITY])).toBe(false);
+  });
+
+  it('keeps the boxes of sheets beside the balls, and one more of them than the gathering takes at most', () => {
+    const moved = new Moved();
+    const sheet = (y: number): Box => [-5, y - 1, -5, 5, y, 5];
+    const first = moved.tell(null, [0], 'w', () => sheet(0));
+    moved.tell(null, [0], 'a', () => [0, 0, 0, 1]);
+    expect(moved.take()).toEqual([[0, 0, 0, 1], sheet(0)]);
+    // A sheet that rose: the box where it lay and the box where it lies.
+    const second = moved.tell(first, [0.5], 'w', () => sheet(0.5));
+    expect(moved.take()).toEqual([sheet(0), sheet(0.5)]);
+    moved.gone(second);
+    expect(moved.take()).toEqual([sheet(0.5)]);
+    for (let k = 0; k < 3 * BOXES_MOST; k += 1) moved.tell(null, [k], 'w', () => sheet(k));
+    expect(moved.take()).toHaveLength(BOXES_MOST + 1);
+  });
+
+  it('finds the box round a flat sheet where it lies, let down as deep as the water under it', () => {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array([2, 0, -3, 6, 0, -3, 6, 0, 3, 2, 0, -3, 6, 0, 3, 2, 0, 3]), 3));
+    const sheet = new THREE.Mesh(geometry);
+    sheet.position.set(10, 1.5, -20);
+    sheet.updateMatrixWorld();
+    expect(boxOfShape(sheet, 2)).toEqual([12, -0.5, -23, 16, 1.5, -17]);
+    expect(boxOfShape(new THREE.Object3D(), 2)).toBeNull();
+    expect(boxOfShape(sheet, Number.NaN)).toBeNull();
+    expect(isBox([0, 0, 0, 1, 0, 1])).toBe(true);
+    expect(isBox([0, 0, 0, 1, -1, 1])).toBe(false);
+    expect(isBox([0, 0, 0, 1])).toBe(false);
+  });
+
+  it('counts a point as moved by a box only where the way from the eyes to it goes through the box', () => {
+    // Water from 1 m under the floor's height up to it, 10 m each way; the eyes stand over it.
+    const water: Box = [-10, -1, -10, 10, 0, 10];
+    const eyes = [0, 1.6, 0];
+    // The water's own face, and the bed seen through it.
+    expect(wayMeetsBox(eyes, [3, 0, -4], water)).toBe(true);
+    expect(wayMeetsBox(eyes, [3, -1, -4], water)).toBe(true);
+    // A wall over the water, a roof, and a wall far off on the far side: the way does not touch the water.
+    expect(wayMeetsBox(eyes, [3, 0.5, -4], water)).toBe(false);
+    expect(wayMeetsBox(eyes, [0, 6, 0], water)).toBe(false);
+    expect(wayMeetsBox(eyes, [0, 1.6, -30], water)).toBe(false);
+    // Straight down, where the way runs along no side.
+    expect(wayMeetsBox(eyes, [0, -0.5, 0], water)).toBe(true);
+    // A point read a little before the face still counts, by the share the way is asked further; one well over it does not.
+    const before = 1 / (1 + BOX_FURTHER / 2);
+    expect(wayMeetsBox(eyes, [3 * before, 1.6 - 1.6 * before, -4 * before], water)).toBe(true);
+    expect(wayMeetsBox(eyes, [3 * 0.9, 1.6 - 1.6 * 0.9, -4 * 0.9], water)).toBe(false);
+    // Eyes in the water: every way begins in it.
+    expect(wayMeetsBox([0, -0.5, 0], [0, 6, 0], water)).toBe(true);
+    // Water beside the way, and water behind the eyes.
+    expect(wayMeetsBox(eyes, [20, 0, 0], [-10, -1, 5, 10, 0, 10])).toBe(false);
+    expect(wayMeetsBox(eyes, [0, -1, -4], [-10, -1, 5, 10, 0, 10])).toBe(false);
   });
 });
