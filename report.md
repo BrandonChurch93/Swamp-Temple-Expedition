@@ -4,6 +4,11 @@ Written Dec 7, 2026, 6:32 PM MT (clock read 18:32:03), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 6:27 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Five low notes of the deputy (2:24, 3:12, 3:18, 3:45 and 5:11 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 7:02 PM MT, Dec 7 (clock read 19:02:09)
+
+- The four of `0c66de3f` still runs, alone (`build 0`; the tests under way since 6:31 PM MT; MEASURED from its status file at 7:02 PM MT). Its end is expected at about 7:19 PM MT. Beside it since 6:48 PM MT: the wait and reading, nothing else. `FOR THE BATCH` is unchanged (`15cc9bc2`).
+- A cut of my memory at about 6:53 PM MT (the last clock read before it 18:48:53; the clock read with the notes 18:53:52): the memory file was read first and alone, then n3074 and n3071, then the two state files, in order. No slip; the count stays 132.
+
 ## Added 6:48 PM MT, Dec 7 (clock read 18:48:13)
 
 - The four of `0c66de3f` still runs, alone (`build 0`; the tests under way since 6:31 PM MT). Beside it since the whole report: the wait, reading, and the edit and write tools outside the tree under test. `FOR THE BATCH` is unchanged (`15cc9bc2`).
