@@ -44,9 +44,9 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
 | Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 65,418 |
 | Bedroll | `bedroll.glb` | 2,500 |
-| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 3,512 |
+| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 24,940 |
 
-The triangles above are take 57's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 58's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -806,3 +806,15 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take it back: set the two numbers back from that row's `take57Note`.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 2 files new, 23 the same bytes (MEASURED). 25 files. The full set 425,944 triangles and 21,723,704 bytes, the smaller set 58,683 triangles and 3,506,012 bytes.
+
+## Take 58 (Dec 8, 2026, 6:17 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `47749360`; the same command as take 1.
+- The deputy's picture note of 1:09 AM MT, Dec 8, on `sideroom.test` beside S11: `the book lies large, flat and new`. The page's still of take 56 (this RECIPE, its gap line): the book is brown at its edges and stained, and still two smooth swells. S11's is a thick book whose fore edge shows single leaves, the top ones cockled, curled and ragged.
+- A new optional key, `things.journal.leaves`, read by `pipeline/blender/sideroom/build.py` alone: `count` 4 on each block, `cellM` 0.01, `liftM` 0.0008 to 0.002, `cockleM` 0.0045 over waves `cockleScaleM` 0.07 wide, `curlM` 0.004 to 0.013 on `curlShare01` 0.75 of the fore corners over the last `curlOverM` 0.07, `inM` 0.0 to 0.014 and `raggedM` 0.012 (`raggedScaleM` 0.03) inside the block's outline, `tone01` 0.9 to 1.05 of the page's tone, darker by `edgeDark01` 0.65 over `edgeM` 0.02 at a leaf's own edge, an under side at `under01` 0.6, the writing `inkLiftM` 0.0014 over the top leaf (metres; all in the key). Each leaf is a sheet of its own with an under side, on the leaf under it; its three free edges stand inside the block's outline, so the book's outline from above is the block's as before. Not in the smaller set.
+- `pageProfile`, numbers alone: the last three of its seven rows go from 0.9, 0.68 and 0.5 of the block's height to 0.95, 0.86 and 0.74, and the fourth from 1.0 to 0.97, so the block reads as a thick stack with a fore edge 0.06 m high where it fell to 0.04 m. Take 57's rows stand in `take58Note`.
+- What the working look in the modelling program shows (lamp at the eye, toned by the maker's tone; it draws no mask and none of the look's light; never a frame of the page): the edges of the leaves stand ragged and stepped one inside the other at the fore edges and at head and foot, darker at their rims; the tops are cockled; the blocks' fore edges stand as dark faces under them. Still wrong, plainly: the two blocks still swell like pillows where S11's pages lie nearly flat and sag; the fore edge is one plain face, not a stack of leaves' lines; the book lies square to the slab where S11's is turned; from S11's eye in the whole frame the leaves are small. Whether it reads under the look's light, the page's still decides; it is not drawn yet.
+- MEASURED from the made file: the journal's file has 24,940 triangles where it had 3,512 (the full set; the smaller set has no leaves and takes the new `pageProfile` alone, 848 triangles as before); the book's bounds in plan are the same; its top stands 0.055 m over its box (0.031 m before; the top leaves' cockle and the higher fore edge); in plan it stands 0.048 m out of it, as before; both inside `units.sideroom.build.proudM`. The layout's way meets the book's edge in plan as it did (0.001 m before, 0.000 m now, flat: a leaf's point lies inside the outline where the way touches it). Before the key went in the bake wrote take 57's 25 files again, the same bytes but for the last digits of one to three tangents in three files of stone, which were set to the bytes in place.
+- To take it back: remove the key `leaves` from `things.journal` and set `pageProfile` back from `take58Note`; the bake then writes take 57's journal again (with take 57's profile and no key it wrote the same bytes, MEASURED before the key went in).
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 447,372 triangles and 22,574,696 bytes, the smaller set 58,683 triangles and 3,506,012 bytes.
