@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:12 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:29 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:29 PM MT, Dec 7: the four still run on `2e5707ea` (the four have not run on this commit)
+
+- The four run alone on `2e5707eacf4d9405c7a7a802230927571167eb4b` since 4:49 PM MT: tsc and build ended clean; `npm test` runs, its page tests now. The machine has answered every command since 5:11 PM MT.
+- MEASURED at 5:29 PM MT, inside the four: 1,139 MB free on the work disk, under 2 GB; 4,439 MB of memory available. I clear nothing beside the running four, since what could be cleared is what it writes and reads; I read the free space again when it has ended (n3030, point F).
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 5:12 PM MT, Dec 7: the machine was silent inside the four, and one line of mine to the deputy said too much (the four have not run on this commit)
 
 - The machine answered no command from shortly after 4:57 PM MT to about 5:11 PM MT (MEASURED by my clock's readings before and after): about fifteen polls, commands and one read of a file timed out, inside the page tests of my four. It answers again. The four go on: `npm test` runs on `2e5707ea`.
