@@ -283,17 +283,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 12:01 AM MT, for the status the lead delivers next (files in `out/work/share/s0520/`): `landing.test` and `logrun.test` drawn on `main` `135e7eca` (batch 92's world) by the deputy, preview tier, 1280x720 (sha256 `a4d6a4a88fd28c9f4914e807959fbe8146f2b1605dd32a143849bc65c9a29896` and `ec659cba21b8a84467122b213fd91a64488e062fc57f0391bb5666aa8d1552e0`), each beside its picture (01, 06) as a plain pair, 1874x525, unmarked. Stand-ins in part. The landing: trunks, hung moss, posts and lantern read; the blade stands stuck upright in the post, the water is a still mirror, no boat's bow, white haze. The log run: logs, ropes and carved spirals read; the walls are clean and dry where the picture is dark, mossy and wet.
 - Dec 8, 2026, 12:56 AM MT, for the status the lead delivers next (files in `out/work/share/s0620/`): `gate.test` and `flooded.test` drawn on `main` `f589073d` (batch 93's world) by the deputy, preview tier, 1280x720 (sha256 `8c4ddc2231dfa0274b03f9a7984cf1583668ff1dc3a17a9df50b312ea785e89f` and `87abdc0b0788881295ee4fb9fe51679477a65a05598c00ca35fc3e73e3f4cfce`), each beside its picture (05, 09) as a plain pair, 1874x525, unmarked. Stand-ins in part. The gate: thick roots over the lintel, ivy, the round door with its notched hole; the disc reads as wood, the sky is a white blank. The flooded room: five heads, the far right one in the water to its lips; the roof's thrown light is a bright yellow net, far stronger than the picture's; the water an orange sheet with the bed's tiles showing, no roots, no slab.
 - Dec 8, 2026, 1:40 AM MT, for the status the lead delivers next (files in `out/work/share/s0720/`): `causeway.test` and `heart.test` drawn on `main` `1278cce7` (batch 93's world) by the deputy, preview tier, 1280x720 (sha256 `e1a72022e465d1eac67c45d34d44b5f57fa774305b2860f4c5adc6418de70fc6` and `8e05d596d4d4aa60ecda86ac0787366bfca2b5e3caa5e4732eb3e9d1b80d1ad4`), each beside its picture (04, 12) as a plain pair, 1874x525, unmarked. Stand-ins in part. The causeway: the strongest view; the paved way's slabs differ in tone and their joints stray; no water at the steps (parked), a pale blank sky. The heart: the tree over its plinth, spiral walls, the fallen stone, ferns and flowers; the walls are flat planes with drawn spirals, the sky a flat pale green, the idol hardly reads.
+- Dec 8, 2026, 2:35 AM MT, for the status the lead delivers next (files in `out/work/share/s0820/`): `flooded.under` and `spider.test` drawn on `main` `1278cce7` (batch 93's world) by the deputy, preview tier, 1280x720 (sha256 `b6c2fe7db771faf0d87ba306c2db448008388ab0a45bbb269a5dba4b7d51376f` and `db3739825646e7a56773fb013082fb7fc474841a2d6ff84d37ea877540065cba`), each beside its picture (10, 08) as a plain pair, 1874x525, unmarked. Stand-ins in part. Under the water: pale green haze, the surface drawn as bands, a bare bed; none of the picture's rays, silt, coins or fish. The spider: it fills the frame, its upper legs cut by the top edge, a dark brown mass with no face, eyes or sheen; the hall's blocks clean and dry, no webs.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 1:40 AM MT. 1 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 51.8 of 72.0 hours used, 20.2 left (running).
+- Clock tick, Dec 8, 2026, 2:35 AM MT. 55 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 52.7 of 72.0 hours used, 19.3 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 85.7 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 80.0).
+- Build time so far, measured only (build work has no hour cap): 86.6 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 80.9).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -986,7 +987,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1666 MB free (MEASURED Dec 8, 1:40 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1651 MB free (MEASURED Dec 8, 2:35 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2737,6 +2738,7 @@ none
 - Dec 8, 2026, 12:56 AM MT: the deputy drew `gate.test`, `flooded.test` on batch 93, each opened unmarked: the room's roof carries too bright a net of light; batch 94 is laid. Clock ticked 12:56 AM. Package: `out/work/share/s0620/`.
 - Dec 8, 2026, 1:39 AM MT: compaction, the four-hundred-and-fifty-ninth; picture check pass, 26 of 26 (1:39 AM). late, the twelfth: seen lines and a note line were written, a wait and two stills begun first.
 - Dec 8, 2026, 1:40 AM MT: the look's helper works on by Partner's word (1:11 AM), the room's water colour aside. The deputy drew seven views on batch 93, each opened unmarked. Clock ticked 1:40 AM. Package: `out/work/share/s0720/`.
+- Dec 8, 2026, 2:35 AM MT: the deputy drew every view on batch 93, each opened unmarked: the escape's falls still read as cream wax. Batch 94 in its lines. Clock ticked 2:35 AM. Package: `out/work/share/s0820/`.
 
 ## From planning (Dec 1, 2026)
 
