@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:53 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:00 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:00 PM MT, Dec 8: the four on `6e09575f` ended by a full disk, which is no red and no green; room made; they run again alone
+
+- MEASURED: at 11:57:47 AM MT, Dec 8, the work disk had 0 MB free. The four that ran alone on `6e09575f` since 11:48:56 AM MT ended at 11:56:59 AM MT without their last line: `npx tsc --noEmit -p .` exit 0, `npm run build` exit 0, `npm test` exit 1 with its print cut off in the middle of a line, `npm run determinism` exit 228 with "npm error nospc ENOSPC: no space left on device, write". No process of the run was left. By the lead's note n2780 that is no red and no green: room is made, and they run again alone. The logs are kept aside in my scratch folder.
+- What filled it (MEASURED by the folders' sizes): the four began with 1,192 MB free; the build wrote the site's folder (336 MB) and the page tests wrote their own builds under `out/work/test-site` (846 MB when the disk was full). Under it lay the build's cache of packed models in `node_modules/.cache` (967 MB in 1,595 files): every scratch trial of a body adds its packed files there, and my six trials of this morning had grown it.
+- Room made, by n3030, point F (each is scratch that a command makes again): the site's build folder; the tests' builds under `out/work/test-site`; 753 files of the packed models' cache that no build had read in 26 hours (390 MB; the files of the tree as it stands are kept); the bakes of old trials on the bake's tree (241 MB); the scratch stills of old trials of the knee in my scratch folder. Free at 12:00:00 PM MT: 2,001 MB.
+- No file of the repo changed by it; nothing was pushed in that time but entry 436. The texts of my next report that I was writing as the disk filled were cut off empty and are written again.
+- The four run again alone, on the tip that holds this entry. Until they end green the head I offer stays `cdbe2d72`.
+- This entry's commit is report text alone; the four have not run on it yet. It does not move the performer's whole take.
 ## 11:53 AM MT, Dec 8: slip 304 (entry 435 was written and pushed after a cut of my memory, before the reread); the lay's seven files by name
 
 - Slip 304 (mine; about 11:49 to 11:52 AM MT, Dec 8, the four running alone on `6e09575f`): after a cut of my memory I went on before the reread of my saved brief: I wrote entry 435 and its message, read the first line of the four's status, committed and pushed entry 435 (report text alone, 11:49:39 AM MT), wrote one line of my state file, read the sections of my last report's text, opened the four's wait, and read lines of my state file, of the lay check's log and of the last report's texts. No picture, no mail, no read of code, my working tree untouched, nothing that moves the take. The reread was then done whole, beside the running four, as reads of text alone: my saved brief (its sum as the lead's n2170 names it), every note of the lead from n2170 on, the peers' lines, every line of the deputy up to 11:15 AM MT, Dec 8 (no later one), and my state's newest lines. It is the seventh since my last report.
