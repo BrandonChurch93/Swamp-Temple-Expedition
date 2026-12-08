@@ -18,6 +18,17 @@
 // - That hand is lifted by the lantern's own hang under a hand (./places.ts, heldPose), so that the lantern's
 //   middle, not the fist over it, is what lies under the eyes, and half as far under them as the other hand:
 //   nearer, a lantern lower than that would leave the picture by its lower edge. Fist and lantern stand whole.
+// - That hand's arm is held out past the drawn arm's reach, so it is drawn straight (./rig.ts, elbowAt), and along
+//   the line to the point behind him (the lead's note n2140, point 5) it ran from the fist almost straight at his
+//   eyes: 38 degrees off his line of sight, 0.42 m from his eyes where it left the picture, so that it filled the
+//   picture's lower left as one swollen slab (the deputy's line of Dec 8, 2026, 1:57 AM MT: "a long stretched tube
+//   ... from the lower left edge to the lantern's bail"). This slot states the point that arm runs toward instead
+//   (./slot.ts, `armTo`): at his shoulder's height, out to that hand's side by the shoulder's own distance and an
+//   upper arm's length (hands.build.arm: an upper arm held flat, straight out to the side), and as far ahead of
+//   his middle as that fist is held out past where a reach starts. The arm then runs down and out to his side,
+//   across his view more than along it, and leaves the picture by its side edge as a forearm of its own breadth;
+//   its far end stays out of his view, which is what the lead's point asked of it. The state's own slots state
+//   no such point, so no tick of a take moves.
 // - The hand with the blade is held nearer: in the middle of a reach, half way between where a reach starts
 //   (engine.desktopHandNearM) and where it ends (engine.desktopHandFarM). The blade is aimed from the fist at the
 //   place straight ahead of his eyes at the far end of a reach, so that it rises up and inward across the view,
@@ -32,8 +43,8 @@
 import type { Pose, Quat, Vec3, World } from '../walk/contract.ts';
 import { quatOfYaw, turnedBy } from '../walk/geometry.ts';
 import { handHeld, lookOf, type HandRestKeys } from '../capture/hand-rest.ts';
-import { HAND_NAMES } from './numbers.ts';
-import { bladeEnds, heldPose, kindOf } from './places.ts';
+import { HAND_NAMES, buildOf } from './numbers.ts';
+import { bladeEnds, heldPose, kindOf, onBody } from './places.ts';
 import { handsHolding, type HandsSlot } from './slot.ts';
 
 /** The keys of `engine` that the held-up hands are placed by, as paths from the top of the config (./config-paths.ts names the same). */
@@ -67,7 +78,7 @@ function turnOfAxes(x: Vec3, y: Vec3, z: Vec3): Quat {
 }
 
 /** The numbers of those keys as the engine's sum of a reach takes them, the hand half as far under the eyes, how far out a hand is held, how far the hand with the blade (the middle of a reach) and how far the hand with the light (a quarter of the way from there to the far end); a key the config lacks is named in words. */
-function keysOf(world: World): { reach: HandRestKeys; outM: number; midM: number; lightM: number } {
+function keysOf(world: World): { reach: HandRestKeys; outM: number; midM: number; lightM: number; nearM: number } {
   const engine = world.sources.config.engine as unknown as Record<string, unknown>;
   const read = (path: (typeof HELD_UP_PATHS)[number]): number => {
     const v = engine?.[path.slice(path.indexOf('.') + 1)];
@@ -76,7 +87,7 @@ function keysOf(world: World): { reach: HandRestKeys; outM: number; midM: number
   };
   const [side, down, far, near] = HELD_UP_PATHS.map(read);
   const midM = (near + far) / 2;
-  return { reach: { desktopHandSideM: side, desktopHandDownM: down / 2, desktopHandNearM: far }, outM: far, midM, lightM: midM + (far - midM) / 4 };
+  return { reach: { desktopHandSideM: side, desktopHandDownM: down / 2, desktopHandNearM: far }, outM: far, midM, lightM: midM + (far - midM) / 4, nearM: near };
 }
 
 /** The slot of the same walker with both hands held up into his own view, the table as the given slot has it. */
@@ -100,6 +111,10 @@ export function heldUpSlot(world: World, slot: HandsSlot): HandsSlot {
       pose.q = nearer.q;
       // The lantern hangs under the hand: the hand goes up by that hang.
       pose.p[1] += pose.p[1] - heldPose(world, tool, [pose]).p[1];
+      // Its arm runs toward a point out to its own side at his shoulder's height, ahead of his middle: across his
+      // view, not along the line to his eyes.
+      const arm = buildOf(world).arm;
+      hands[held[0]].armTo = onBody(body, held[0], [arm.shoulderToSideM + arm.upperArmM, body.eyesUpM - arm.shoulderBelowEyesM, keys.nearM - keys.lightM]);
     } else if (kind === 'blade') {
       // The fist with the blade is held in the middle of a reach, and the blade is aimed from it at the place straight
       // ahead of his eyes at the far end of a reach: up and inward across his view.
