@@ -1,0 +1,34 @@
+Take 143: the hung moss in bunches (boardwalk and crossing). KEPT.
+Dec 7, 2026. Laid 6:10 PM MT, frames 6:12 to 6:24 PM MT (film tier, 1360x765, built first, each 0), seen 6:25 PM MT
+beside the look picture, the crossing's picture and take 141's frames, unmarked.
+
+Files beside this one:
+- look-LOOK-and-take-143-film.jpg: the look picture left, our frame of boardwalk.look right.
+- crossing-test-S03-and-take-143-film.jpg: the crossing's picture left, our frame of crossing.test right.
+- look-top-LOOK-and-take-141-and-take-143.jpg: the top of the frame (across 0.1 to 0.9, down 0 to 0.36): the look
+  picture, take 141, take 143, one under the other.
+
+What was done. hang_moss.py (no bpy) reads a new key hangMoss.bunch of shapes.json. Without the key it writes take
+141's four files byte for byte (MEASURED before the key was written and again after the last change to the step).
+With it: a share bare01 (0.35) of the places is left bare; the first tress of a place is the bunch's long middle,
+1.0 to 3.2 m, one draw raised to 1.5 (most short, a few long); 8 to 14 tresses to a bunch; every other tress hangs up
+to 0.18 m aside of the middle, is 35 to 90 % of it long and narrower by that share's root; none shorter than 0.35 m.
+Why: take 141 hung 5 to 9 tresses at every place, each as long as a draw of its own, so the longest tress of every
+place came out nearly alike and the places stood every 0.35 m: even teeth, a comb. Take 142 had shown that neither
+the sheet's drawing nor the cards' narrowing is the cause.
+
+MEASURED: 138 places, 48 left bare, 928 tresses hung on the four trunk files of the crossing (128, 377, 206, 217;
+take 141: 865); lengths 0.36 to 2.9 m, the middle one about 1.0 m; none within 0.6 m of the way under 1.9 m. A first
+run (bare01 0.35, middle 0.5 to 2.8 m, skew 1.8, sides 25 to 75 %, 5 to 9 to a bunch) hung 536 tresses about 0.6 m
+long: stubs; it was not laid.
+
+Seen. Left of the left head the moss now hangs as strands of very unlike length with gaps between, a few long ones
+reaching well down: it reads as ragged beards, no longer as an even fringe. In crossing.test the group at the upper
+right is finer and uneven in length where take 141 had a dark even row.
+
+Still wrong beside the pictures, plainly:
+- The group right of the right pillar is thinner and paler than take 141's, where both pictures hang dark, heavy
+  clumps. Bunches need more body at their top.
+- Every tress still hangs plumb and straight; the pictures' beards curl and are thick at the limb.
+- The look picture's heaviest moss hangs at the upper left corner and right of the right trunk; ours has little there.
+- No moss yet on limbs seen in landing.test (the deputy's note of 5:11 PM MT: "no moss in the trees"): next.

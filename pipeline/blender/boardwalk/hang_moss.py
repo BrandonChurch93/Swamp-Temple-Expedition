@@ -23,6 +23,12 @@ The step takes a trunk's file as it lies and, with no Blender:
 - shortens a tress that would end lower than `lowestM` to end there (one that would be shorter than the least of
   `lengthM` is not hung), and does not hang one that the view's camera sees before a solid of the layout of a kind of
   thickenMoss.leftAsItIsBeforeKinds (the pictures have no moss before the faces of the great stone heads).
+With `bunch` (take 143; without the key the step writes take 141's bytes), a place is a bunch as the pictures have
+them: a share `bunch.bare01` of the places is left bare, so that bunches stand apart with gaps; the first tress of a
+place is the bunch's long middle, its length one draw from `bunch.longM` raised to `bunch.longSkew` (most bunches
+short, a few long); every other tress of the place hangs up to `bunch.asideM` aside of it, is a share from
+`bunch.sideShare` of the middle long and narrower by that share's root, and may be as short as `bunch.shortestM`.
+`bunch.perPlace`, where it stands, is the number of tresses of a bunch in place of `perPlace`.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
@@ -39,7 +45,7 @@ sys.path.insert(0, HERE)
 from thicken_moss import camera, seen, in_frame, boxes, pieces, KIND, WIDE  # noqa: E402
 
 SHAPES = json.load(open(os.path.join(HERE, 'shapes.json'), encoding='utf8'))
-STEP = SHAPES['hangMoss']; ROWS = SHAPES['moss']['tressRows'] + 1; SKIN = STEP.get('skin'); TIP = STEP.get('tip01'); GS = np.arange(ROWS) / (ROWS - 1)
+STEP = SHAPES['hangMoss']; ROWS = SHAPES['moss']['tressRows'] + 1; SKIN = STEP.get('skin'); TIP = STEP.get('tip01'); BUNCH = STEP.get('bunch'); GS = np.arange(ROWS) / (ROWS - 1)
 
 def main(src, out, root):
     cfg = json.load(open(os.path.join(root, 'config', 'showcase.json'), encoding='utf8'))
@@ -105,18 +111,29 @@ def main(src, out, root):
             if all(np.linalg.norm(at - q) >= STEP['everyM'] for q, _ in places): places.append((at, cam))
     lists = {name: [data[pr['attributes'][name]]] for name in names}; more_tris = []; base = count
     hung = 0; too_short = 0; long_ = []; wide_ = []; where = []; also_seen = {name: [] for name, _ in also}
+    bare = 0
     for at, cam in places:
-        for _ in range(int(rng.integers(STEP['perPlace'][0], STEP['perPlace'][1] + 1))):
+        if BUNCH and rng.uniform() < BUNCH['bare01']: bare += 1; continue
+        # A bunch (take 143): its long middle's length is one draw for the place, skewed toward the short end.
+        long_b = BUNCH['longM'][0] + (BUNCH['longM'][1] - BUNCH['longM'][0]) * rng.uniform() ** BUNCH['longSkew'] if BUNCH else None
+        per = BUNCH.get('perPlace', STEP['perPlace']) if BUNCH else STEP['perPlace']
+        for j in range(int(rng.integers(per[0], per[1] + 1))):
             c, order = readable[int(rng.integers(len(readable)))]; R = P[order]; mid = R.mean(axis=1); half = (R[:, 1] - R[:, 0]) / 2
             long0 = float(mid[0, 1] - mid[-1, 1]); wide0 = float(np.linalg.norm(half[0]) * 2)
             deg = rng.uniform(0, 360); length = rng.uniform(*STEP['lengthM']); wide = rng.uniform(*STEP['wideM']); co = math.cos(math.radians(deg)); si = math.sin(math.radians(deg))
             wet = rng.uniform(*SKIN['wet']) if SKIN else 0.0; open_ = rng.uniform(*SKIN['open']) if SKIN else 1.0
+            hang_at = at; least = STEP['lengthM'][0]
+            if BUNCH:
+                # The first tress of the place is the bunch's long middle; each other hangs a little aside of it, is a share of it long and narrower with it.
+                share = 1.0 if j == 0 else rng.uniform(*BUNCH['sideShare']); aside = 0.0 if j == 0 else rng.uniform(0, BUNCH['asideM']); way = rng.uniform(0, 2 * math.pi)
+                length = long_b * share; wide = wide * share ** 0.5; least = BUNCH['shortestM']
+                hang_at = at + np.array([aside * math.cos(way), 0.0, aside * math.sin(way)])
             length = min(length, float(at[1]) - STEP['lowestM'])
-            if length < STEP['lengthM'][0]: too_short += 1; continue
+            if length < least: too_short += 1; continue
             def turned(a):
                 """Vectors turned about the upright line by this tress's angle."""
                 return np.stack([a[..., 0] * co + a[..., 2] * si, a[..., 1], -a[..., 0] * si + a[..., 2] * co], axis=-1)
-            rel = (mid - mid[0]) * (length / long0); m2 = at + turned(rel); h2 = turned(half) * (wide / wide0)
+            rel = (mid - mid[0]) * (length / long0); m2 = hang_at + turned(rel); h2 = turned(half) * (wide / wide0)
             if TIP is not None:
                 # tip01 (take 142): how wide the hung tress is at its lower end, as a share of its top; the rows between follow the bake's own line (1 - (1 - tip) g^1.5).
                 was = np.linalg.norm(half, axis=1) / np.linalg.norm(half[0]); h2 = h2 * ((1 - (1 - TIP) * GS ** 1.5) / np.where(was > 1e-6, was, 1.0))[:, None]
@@ -152,7 +169,7 @@ def main(src, out, root):
     def box(rows): return {'tresses': len(rows), 'across': [r3(min(q[0] for q in rows)), r3(max(q[1] for q in rows))] if rows else None,
                            'down': [r3(min(q[2] for q in rows)), r3(max(q[3] for q in rows))] if rows else None, 'nearestM': round(min(q[4] for q in rows), 1) if rows else None}
     said = {'file': os.path.basename(src), 'views': STEP['views'], 'seed': cfg['seed'], 'stemAt': [r3(stem[0]), r3(stem[1])], 'barkTrianglesInBand': in_band, 'places': len(places),
-            'hung': hung, 'notHungTooShort': too_short, 'notHungBefore': before, 'tressesHungAgainFrom': len(readable), 'skin': SKIN, 'tip01': TIP, 'longM': three(long_), 'wideAtTopM': three(wide_),
+            'hung': hung, 'notHungTooShort': too_short, 'notHungBefore': before, 'tressesHungAgainFrom': len(readable), 'skin': SKIN, 'tip01': TIP, 'bunch': BUNCH, 'placesLeftBare': bare, 'longM': three(long_), 'wideAtTopM': three(wide_),
             'inTheFrameOfItsView': box(where), 'judgedAlsoIn': {name: box(rows) for name, rows in also_seen.items()}, 'mossTrianglesBefore': int(len(I))}
     if not hung:
         open(out, 'wb').write(b); said.update({'mossTrianglesNow': int(len(I)), 'bytes': len(b), 'sameBytes': True})
