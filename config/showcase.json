@@ -177,7 +177,7 @@
     "agentWaitMinutes": 120,
     "heartbeatMinutes": 20,
     "retries": 3,
-    "statusMaxGapMinutes": 30,
+    "statusMaxGapMinutes": 60,
     "statusMinGapMinutes": 10,
     "agentsAtOnce": 10,
     "renderProcessesPerMachine": 2,
