@@ -3,7 +3,8 @@
 // holds courses of cut stone inside that box, the stone alone (sculpt_head.py --plinth and plinth.py on the
 // bake branch); the scene sets it at the box's foot. Held here: the table against the layout and the config,
 // each file against its record and the box, its height sheets, and where the set plinth's points stand in the
-// world. Each guard is shown to fail on a broken copy.
+// world; and, since take 48, that each is darker than its row and damp on its upright faces. Each guard is shown
+// to fail on a broken copy.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,14 +12,14 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { modelFaults, plinthFaults, plinthRingFaults, plinthsDue, pointCountFaults, sheetFaults, standingFaults, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
+import { modelFaults, plinthDampFaults, plinthDarkFaults, plinthFaults, plinthRingFaults, plinthsDue, pointCountFaults, readGlb, sheetFaults, standingFaults, toneFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type PlinthDark, type PlinthRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, plinth, plinthRecord, plinthSolids, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
 const keys = sampleHeadKeys(sources);
 const TIERS = tierNames(sources);
 const FULL = fullTier(sources);
-const data = JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')) as HeadData & { materials: { stone: string; roots: string; plant: string }; heightSheet: { ending: string } };
+const data = JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')) as HeadData & { materials: { stone: string; roots: string; plant: string }; heightSheet: { ending: string }; attributes: { tone: string } };
 const numberOf = <T = number>(name: string): T => data.numbers[name].v as T;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const area = areaOf(sources, UNIT);
@@ -119,6 +120,92 @@ describe('the plinths of the causeway: the carved ring', () => {
     expect(has(plinthRingFaults(fresh(), [ring[0], ring[1], 0], groove, kept), /is not a height between 0 and 1/)).toBe(true);
     expect(has(plinthRingFaults(fresh(), ring, [groove[0], 0], kept), /is not a width and a depth over 0/)).toBe(true);
     expect(has(plinthRingFaults(fresh(), ring, groove, [0.5, kept[1]]), /is not a factor of 1 or more/)).toBe(true);
+  });
+});
+
+describe('the plinths of the causeway: dark and damp', () => {
+  it("has every plinth darker than its row and damp on its upright faces as the data has it (take 48; the plinth under the near left head of S04 is dark wet stone, darkest at the water, where a plinth in its row's own colour stood as pale as the head on it): the record of every tier says the data's plinthTone and plinthWet and the tones its bake wrote, and every file bears them, each point's tone the data's at its height, darkest at the foot, no upright face drier than the data's wet at its height; told from a record that is silent, from one darkened or wetted by other numbers or under another name, from tones the data does not bound, from a file without the row, of one tone, with dry sides, of another material, and from data that is no tone", () => {
+    const [tone, wet, test] = [numberOf<number[]>('plinthTone'), numberOf<number[]>('plinthWet'), numberOf<number[]>('plinthDarkTest')];
+    const row = data.attributes.tone;
+    const tol = numberOf('toneRowTolerance');
+    const [uprightMost, toneTol, wetTol] = test;
+    const stone = data.materials.stone;
+    expect(plinthDarkFaults(fresh(), tone, wet, row, tol)).toEqual([]);
+    // the take's own numbers: darker than the row's own colour, darkest at the foot; damp, most at the foot
+    expect(tone[0]).toBeLessThan(tone[1]);
+    expect(tone[1]).toBeLessThan(1);
+    expect(wet[0]).toBeGreaterThan(wet[1]);
+    expect(wet[1]).toBeGreaterThan(0);
+    const damp = (b: Uint8Array, tall: number, t = tone, w = wet): string[] => plinthDampFaults(b, stone, row, t, w, tall, uprightMost, toneTol, wetTol);
+    expect(made.length).toBeGreaterThanOrEqual(names.length);
+    for (const { record } of made) {
+      const b = bytesOf(record.file);
+      const said = record.plinth!.dark!.stone!;
+      const tall = record.plinth!.tall;
+      // the file bears the least and the greatest tone its record says, and each point the data's at its height
+      expect(toneFaults(b, stone, row, [said[0], said[2]], tol), record.file).toEqual([]);
+      expect(damp(b, tall), record.file).toEqual([]);
+      // told from data that has the plinth palest at its foot, and from data that has it wet through
+      expect(has(damp(b, tall, [tone[1], tone[0]]), /bear a tone that is not the data's at their height/), record.file).toBe(true);
+      expect(has(damp(b, tall, tone, [1, 1]), /are drier than the data's wet at their height/), record.file).toBe(true);
+    }
+    // broken copies of the table
+    const first = names[0];
+    const lightest = TIERS.find((t) => plinths[first].tiers[t].tier === t)!;
+    const withDark = (change: (d: PlinthDark) => void): ReturnType<typeof fresh> => {
+      const c = fresh();
+      const p = c[first].tiers[lightest].plinth!;
+      const d = JSON.parse(JSON.stringify(p.dark)) as PlinthDark;
+      change(d);
+      c[first].tiers[lightest] = { ...c[first].tiers[lightest], plinth: { ...p, dark: d } };
+      return c;
+    };
+    const faults = (c: ReturnType<typeof fresh>): string[] => plinthDarkFaults(c, tone, wet, row, tol);
+    const c = fresh();
+    c[first].tiers[lightest] = { ...c[first].tiers[lightest], plinth: { ...c[first].tiers[lightest].plinth!, dark: undefined } };
+    expect(has(faults(c), /does not say how its stone was darkened/)).toBe(true);
+    expect(has(faults(withDark((d) => { d.tone = [tone[0], 1]; })), /its stone was darkened by/)).toBe(true);
+    expect(has(faults(withDark((d) => { d.wet = [0, 0]; })), /its upright faces were wetted by/)).toBe(true);
+    expect(has(faults(withDark((d) => { d.attribute = 'COLOR_0'; })), /its tone stands under/)).toBe(true);
+    expect(has(faults(withDark((d) => { d.stone = null; })), /names no least, mean and greatest tone of its stone that rise/)).toBe(true);
+    expect(has(faults(withDark((d) => { d.stone = [d.stone![2], d.stone![1], d.stone![0]]; })), /names no least, mean and greatest tone of its stone that rise/)).toBe(true);
+    expect(has(faults(withDark((d) => { d.stone = [d.stone![0], d.stone![1], 1]; })), /the data has them from/)).toBe(true);
+    expect(has(plinthDarkFaults(fresh(), [0, tone[1]], wet, row, tol), /is not two numbers over 0 and up to 1/)).toBe(true);
+    expect(has(plinthDarkFaults(fresh(), tone, [wet[0], 1.5], row, tol), /is not two shares from 0 to 1/)).toBe(true);
+    // broken copies of one file: the row taken off, every point of one tone, the sides dried, the stone under another name
+    const record = plinths[first].tiers[lightest];
+    const whole = bytesOf(record.file);
+    const tall = record.plinth!.tall;
+    const broken = (change: (g: Glb) => void): Uint8Array => {
+      const g = readGlb(whole);
+      const copy: Glb = { json: JSON.parse(JSON.stringify(g.json)) as Glb['json'], bin: new Uint8Array(g.bin) };
+      change(copy);
+      return writeGlb(copy);
+    };
+    const primOf = (g: Glb) => g.json.meshes!.flatMap((m) => m.primitives).find((q) => g.json.materials?.[q.material ?? -1]?.name === stone)!;
+    // one number of every point of an accessor, written in place: a float, or a part of 65,535 kept in two bytes (the point colour of the made file)
+    const setEach = (g: Glb, index: number, part: number, value: number): void => {
+      const a = g.json.accessors![index];
+      const bv = g.json.bufferViews![a.bufferView];
+      const size = a.componentType === 5126 ? 4 : 2;
+      const width = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[a.type as 'SCALAR' | 'VEC2' | 'VEC3' | 'VEC4'];
+      const view = new DataView(g.bin.buffer, g.bin.byteOffset, g.bin.byteLength);
+      const start = (bv.byteOffset ?? 0) + (a.byteOffset ?? 0);
+      const stride = bv.byteStride ?? width * size;
+      for (let i = 0; i < a.count; i += 1) {
+        if (size === 4) view.setFloat32(start + i * stride + part * size, value, true);
+        else view.setUint16(start + i * stride + part * size, Math.round(value * 65535), true);
+      }
+    };
+    expect(has(damp(broken((g) => { delete primOf(g).attributes[row]; }), tall), new RegExp(`has no ${row}`))).toBe(true);
+    expect(has(toneFaults(broken((g) => { delete primOf(g).attributes[row]; }), stone, row, tone, tol), new RegExp(`has no ${row}`))).toBe(true);
+    expect(has(damp(broken((g) => setEach(g, primOf(g).attributes[row], 0, tone[1])), tall), /bear a tone that is not the data's at their height/)).toBe(true);
+    expect(has(toneFaults(broken((g) => setEach(g, primOf(g).attributes[row], 0, tone[1])), stone, row, tone, tol), /run from/)).toBe(true);
+    expect(has(damp(broken((g) => setEach(g, primOf(g).attributes.COLOR_0, 1, 0)), tall), /are drier than the data's wet at their height/)).toBe(true);
+    expect(has(damp(broken((g) => setEach(g, primOf(g).attributes.NORMAL, 1, 1)), tall), /no point of .* stands on an upright face/)).toBe(true);
+    expect(has(damp(broken((g) => { g.json.materials!.find((m) => m.name === stone)!.name = 'some-other-stone'; }), tall), /has no mesh of the material/)).toBe(true);
+    expect(has(damp(whole, 0), /is not over 0/)).toBe(true);
+    expect(has(plinthDampFaults(whole, stone, row, tone, wet, tall, 0, toneTol, wetTol), /are not a share between 0 and 1 and two numbers over 0/)).toBe(true);
   });
 });
 

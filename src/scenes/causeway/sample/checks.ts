@@ -1103,9 +1103,74 @@ export function wetOf(bytes: Uint8Array, material: string): { mean: number; leas
 /** What a bake says of the roots it laid: how many lines, how each was eased, and which roots were laid thicker. */
 /** One line of roots that a bake found lying over an eye, the nose or the mouth: its name, the data's list it comes from, where it crosses that height (metres from the head's middle). */
 export interface RootOver { line: string; list: string; at: number }
-export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; flare?: number[]; flat?: number[]; ridges?: number[]; lump?: number; bark?: number[]; wet?: number; over?: Record<string, RootOver[]> }
+export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; flare?: number[]; flat?: number[]; ridges?: number[]; lump?: number; bark?: number[]; wet?: number; over?: Record<string, RootOver[]>; foot?: RootFootSaid }
 /** The eye as a bake carved it (take 35): the hollow's depth under the brow's edge, the almonds of the lids and of the ball, the cut line round the lids and the deep inner corner, each as the data had it for that head. */
 export interface EyeSaid { socketDepthM: number; lidOuterM: number[]; lidInnerM: number[]; lidLine: number[]; cornerPit: number[] }
+
+/**
+ * How the feet of an upright head's roots were laid, as its bake says it (take 48): the data's `rootFoot` (`at`) and
+ * `rootGroundTaperM` as the bake had them, how many lines ran on over the platform before they went into it, and the
+ * longest such run in metres, as the bake measured them along each line.
+ */
+export interface RootFootSaid { at: number[]; groundTaperM: number; onPlatform: number; runMostM: number }
+
+/**
+ * Where the roots' feet end, as the records say it (take 48; the deputy's picture note of 6:18 AM MT, Dec 8, 2026, on
+ * take 46 beside `S04`: the feet ran over the plinth's edge and down onto the sunlit paving and ended like long toes;
+ * they are to be shorter, thinner and darker and to end in the joints, not on the open paving). What is wrong.
+ * Nothing where: the data's `rootFoot` begins with a run of 0 m or more and a share of the root's thickness over 0
+ * and up to 1, `rootGroundTaperM` and `rootStepM` are over 0; and every record that says how its roots were laid says
+ * its feet: laid by the data's `rootFoot` and thinned over the data's `rootGroundTaperM`, a whole count of lines that
+ * ran on over the platform, no more than the record's lines, and a longest run that ends where the data ends it,
+ * one step of a line at most beyond. A record without roots says nothing and is left alone (a head that bears none).
+ */
+export function rootEndFaults(records: Record<string, { roots?: RootsSaid }>, at: readonly number[], groundTaperM: number, stepM: number): string[] {
+  const faults: string[] = [];
+  if (!(at.length >= 2 && at.every((v) => Number.isFinite(v)) && at[0] >= 0 && at[1] > 0 && at[1] <= 1)) faults.push(`the data's foot of a root, [${at.join(', ')}], does not begin with a run of 0 m or more and a share of the root's thickness over 0 and up to 1`);
+  if (!(groundTaperM > 0)) faults.push(`the data thins a root to its end over ${String(groundTaperM)} m: no length over 0`);
+  if (!(stepM > 0)) faults.push(`the data's step of a root's line, ${String(stepM)} m, is not over 0`);
+  if (faults.length > 0) return faults;
+  for (const [name, r] of Object.entries(records)) {
+    if (!r.roots) continue;
+    const said = r.roots.foot;
+    if (said === undefined) { faults.push(`"${name}": the record does not say how its roots' feet were laid`); continue; }
+    if (!(Array.isArray(said.at) && said.at.length === at.length && said.at.every((v, i) => v === at[i]))) faults.push(`"${name}": its roots' feet were laid by [${String(said.at)}], the data has [${at.join(', ')}]`);
+    if (said.groundTaperM !== groundTaperM) faults.push(`"${name}": its roots thin to their ends over ${String(said.groundTaperM)} m, the data has ${String(groundTaperM)} m`);
+    if (!(Number.isInteger(said.onPlatform) && said.onPlatform >= 0 && said.onPlatform <= r.roots.lines)) faults.push(`"${name}": ${String(said.onPlatform)} of its ${String(r.roots.lines)} lines of roots ran on over the platform: no whole count from 0 to its lines`);
+    if (!(Number.isFinite(said.runMostM) && said.runMostM >= 0 && said.runMostM <= at[0] + stepM)) faults.push(`"${name}": a root's foot ran on ${String(said.runMostM)} m over the platform before it went in: the data ends it after ${String(at[0])} m, one step of ${String(stepM)} m at most beyond`);
+    else if ((said.onPlatform === 0) !== (said.runMostM === 0)) faults.push(`"${name}": ${String(said.onPlatform)} lines ran on over the platform and the longest run is ${String(said.runMostM)} m: the two do not go together`);
+  }
+  return faults;
+}
+
+/**
+ * No foot on the open paving (take 48), held on the file itself. An upright head's file has its foot at 0 and the
+ * middle of its foot at the origin; under it stands its plinth, `half` wide and deep from its middle, and under the
+ * plinth the platform. What is wrong: the mesh of `material` (the roots) is missing; no point of it stands under the
+ * head's foot where `must` is set (no root comes down the plinth); or a point under the head's foot stands further
+ * out of the plinth's box sideways than `reachM`, the room the data gives a root that lies on the plinth's side and
+ * ends at its foot.
+ */
+export function rootFootReachFaults(bytes: Uint8Array, material: string, half: readonly [number, number], reachM: number, must = true): string[] {
+  if (!(half[0] > 0 && half[1] > 0)) return [`the plinth's half width and depth, [${half.join(', ')}] m, are not over 0.`];
+  if (!(reachM > 0)) return [`the data's room for a root's foot beside the plinth, ${String(reachM)} m, is not over 0.`];
+  const glb = readGlb(bytes);
+  let [found, under, most] = [false, 0, Number.NEGATIVE_INFINITY];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      found = true;
+      for (const p of rowsOf(glb, prim.attributes.POSITION)) {
+        if (!(p[1] < 0)) continue;
+        under += 1;
+        most = Math.max(most, Math.abs(p[0]) - half[0], Math.abs(p[2]) - half[1]);
+      }
+    }
+  }
+  if (!found) return [`the file has no mesh of the material "${material}".`];
+  if (under === 0) return must ? [`no point of "${material}" stands under the head's foot: no root comes down the plinth.`] : [];
+  return most > reachM ? [`a root stands ${most.toFixed(3)} m out of the plinth's box under the head's foot: the data gives a foot ${String(reachM)} m there, and what lies further out lies on the open paving.`] : [];
+}
 
 /**
  * The roots as the data has them (head.json; take 22): a record that says how its roots were laid says the
@@ -2187,8 +2252,10 @@ export function othersFaults(
 /** One record of a plinth: the stone alone, its foot at the origin, with the box's own measures as the bake wrote them. */
 /** The ring carved on a plinth's front as a bake cut it: the data's `plinthRing`, `plinthRingGrooveM` and `plinthRingKept`. */
 export interface PlinthRing { at: number[]; grooveM: number[]; kept: number[] }
+/** A plinth's stone as its bake darkened it (take 48): under which name the file bears the maker's tone, the data's `plinthTone` and `plinthWet` as the bake had them, and the least, the mean and the greatest tone it wrote. */
+export interface PlinthDark { attribute?: string; tone?: number[] | null; wet?: number[] | null; stone?: number[] | null }
 export interface PlinthRecord extends TierRecord {
-  plinth?: { wide: number; tall: number; deep: number; ring?: PlinthRing };
+  plinth?: { wide: number; tall: number; deep: number; ring?: PlinthRing; dark?: PlinthDark };
   stone?: { wide: number; tall: number; deep: number };
   variant?: { head: string; seedAdd: number };
 }
@@ -2233,6 +2300,81 @@ export function plinthRingFaults(plinths: Record<string, { tiers: Record<string,
       if (!same(said.kept, kept)) faults.push(`"${name}", ${tier}: the ring's face was kept by [${String(said.kept)}], the data has [${kept.join(', ')}]`);
     }
   }
+  return faults;
+}
+
+/**
+ * A plinth darker than its row and damp on its upright faces, as the records say it (take 48; the plinth under the
+ * near left head of `S04` is dark wet stone, darkest at the water, where a plinth in its row's own colour stood as
+ * pale as the head on it). What is wrong. Nothing where: the data's `plinthTone` is two numbers over 0 and up to 1
+ * (the maker's tone at the plinth's foot and at its top) and `plinthWet` two shares from 0 to 1 (the wet added on an
+ * upright face at the foot and at the top); and the record of every tier of every plinth says its dark: the file's
+ * row of the tone under the data's name for it, the two lists as the data has them, and a least, a mean and a
+ * greatest tone that rise and lie between the lesser and the greater of the data's two within `tolerance`.
+ */
+export function plinthDarkFaults(plinths: Record<string, { tiers: Record<string, PlinthRecord | undefined> }>, tone: readonly number[], wet: readonly number[], row: string, tolerance: number): string[] {
+  const faults: string[] = [];
+  if (!(tone.length === 2 && tone.every((v) => Number.isFinite(v) && v > 0 && v <= 1))) faults.push(`the data's tone of a plinth, [${tone.join(', ')}], is not two numbers over 0 and up to 1`);
+  if (!(wet.length === 2 && wet.every((v) => Number.isFinite(v) && v >= 0 && v <= 1))) faults.push(`the data's wet of a plinth's upright faces, [${wet.join(', ')}], is not two shares from 0 to 1`);
+  if (faults.length > 0) return faults;
+  const same = (a: readonly number[] | null | undefined, b: readonly number[]): boolean => Array.isArray(a) && a.length === b.length && a.every((v, i) => v === b[i]);
+  const [least, most] = [Math.min(...tone), Math.max(...tone)];
+  for (const [name, entry] of Object.entries(plinths)) {
+    for (const [tier, r] of Object.entries(entry.tiers)) {
+      if (!r?.plinth) continue;
+      const said = r.plinth.dark;
+      if (said === undefined) { faults.push(`"${name}", ${tier}: the record does not say how its stone was darkened`); continue; }
+      if (said.attribute !== row) faults.push(`"${name}", ${tier}: its tone stands under "${String(said.attribute)}", the data names the row "${row}"`);
+      if (!same(said.tone, tone)) faults.push(`"${name}", ${tier}: its stone was darkened by [${String(said.tone)}], the data has [${tone.join(', ')}]`);
+      if (!same(said.wet, wet)) faults.push(`"${name}", ${tier}: its upright faces were wetted by [${String(said.wet)}], the data has [${wet.join(', ')}]`);
+      const s = said.stone;
+      if (!(Array.isArray(s) && s.length === 3 && s.every((v) => Number.isFinite(v)) && s[0] <= s[1] && s[1] <= s[2])) faults.push(`"${name}", ${tier}: the record names no least, mean and greatest tone of its stone that rise: ${JSON.stringify(s ?? null)}`);
+      else if (s[0] < least - tolerance || s[2] > most + tolerance) faults.push(`"${name}", ${tier}: its stone's tones run from ${String(s[0])} to ${String(s[2])}, the data has them from ${String(least)} to ${String(most)}`);
+    }
+  }
+  return faults;
+}
+
+/**
+ * A plinth darker than its row and damp on its upright faces, held on the file itself (take 48). A plinth's file has
+ * its foot at 0 and stands `tall` high. What is wrong on the mesh of `material`: it is missing, or bears no row of
+ * the tone under `row`, no point colour, or no point on an upright face; a point's tone stands further than
+ * `toneTolerance` from the data's at its height (`tone`: at the foot and at the top, straight between); or a point
+ * on an upright face (its normal's upward part no more than `uprightMost`) is drier than the data's wet at its height
+ * (`wet`: at the foot and at the top, straight between; the green of the point colour) by more than `wetTolerance`.
+ * A face may be wetter: the top's own wet and the stone's hollows add to it.
+ */
+export function plinthDampFaults(bytes: Uint8Array, material: string, row: string, tone: readonly number[], wet: readonly number[], tall: number, uprightMost: number, toneTolerance: number, wetTolerance: number): string[] {
+  if (!(tall > 0)) return [`the plinth's height, ${String(tall)} m, is not over 0.`];
+  if (!(uprightMost > 0 && uprightMost < 1 && toneTolerance > 0 && wetTolerance > 0)) return [`the data's measures for the test of a plinth's dark, ${String(uprightMost)}, ${String(toneTolerance)} and ${String(wetTolerance)}, are not a share between 0 and 1 and two numbers over 0.`];
+  const glb = readGlb(bytes);
+  const faults: string[] = [];
+  let found = false;
+  let [points, offTone, upright, dry] = [0, 0, 0, 0];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      found = true;
+      const [t, colour, normal] = [prim.attributes[row], prim.attributes.COLOR_0, prim.attributes.NORMAL];
+      if (t === undefined) { faults.push(`the mesh of "${material}" has no ${row}: the page draws the plinth in its row's own colour alone.`); continue; }
+      if (colour === undefined || normal === undefined) { faults.push(`the mesh of "${material}" has no point colour or no normals: its wet cannot be read.`); continue; }
+      const [at, tones, colours, normals] = [rowsOf(glb, prim.attributes.POSITION), rowsOf(glb, t), rowsOf(glb, colour), rowsOf(glb, normal)];
+      if (tones.length !== at.length || colours.length !== at.length || normals.length !== at.length) { faults.push(`the rows of "${material}" do not hold a number for every one of its ${at.length} points.`); continue; }
+      for (let i = 0; i < at.length; i += 1) {
+        const h = Math.min(Math.max(at[i][1] / tall, 0), 1);
+        points += 1;
+        if (Math.abs(tones[i][0] - (tone[0] + (tone[1] - tone[0]) * h)) > toneTolerance) offTone += 1;
+        if (Math.abs(normals[i][1]) > uprightMost) continue;
+        upright += 1;
+        if (colours[i][1] < wet[0] + (wet[1] - wet[0]) * h - wetTolerance) dry += 1;
+      }
+    }
+  }
+  if (!found) return [`the file has no mesh of the material "${material}".`];
+  if (faults.length > 0) return faults;
+  if (offTone > 0) faults.push(`${offTone} of ${points} points of "${material}" bear a tone that is not the data's at their height (${String(tone[0])} at the foot, ${String(tone[1])} at the top).`);
+  if (upright === 0) faults.push(`no point of "${material}" stands on an upright face: the plinth's wet cannot be read.`);
+  if (dry > 0) faults.push(`${dry} of ${upright} points on the upright faces of "${material}" are drier than the data's wet at their height (${String(wet[0])} at the foot, ${String(wet[1])} at the top).`);
   return faults;
 }
 
