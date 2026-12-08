@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:30 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:46 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:46 PM MT, Dec 8: the four run on
+
+- The four run alone since 3:09:51 PM MT on `22845f6271d461d49694abd94e6b55b45d1b1033`. MEASURED from their status at 3:46:53 PM MT: tsc exit 0, build exit 0; the tests run. Nothing runs beside them but waiting, text and pushes.
+- Free on the work disk, MEASURED: 947 MB at 3:46:53 PM MT; the least read so far 613 MB (3:30 PM and 3:42 PM MT).
+- Beside the four I write the texts of the report for the limit of 4:55 PM MT. No picture is opened or made beside them.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 3:30 PM MT, Dec 8: slip 316; the four run on
 
 - Slip 316, mine (about 3:24 to 3:26 PM MT, Dec 8, the four running): after a cut of my memory I went on before the reread of my saved brief, in two commands: one wrote a text of my next report in scratch, read the clock and the free space, wrote a line of my state file and read the four's status; one polled the wait once. No picture seen or made, no mail, no commit, no push, nothing removed, no file of the repo touched, nothing that moves the take. The reread was then done whole, beside the running four, as reads of text alone. Slips since my report of 2:47 PM MT: three (314, 315, 316).
