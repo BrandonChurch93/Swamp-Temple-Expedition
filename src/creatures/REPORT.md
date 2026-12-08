@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:56 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:12 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:12 PM MT, Dec 7: the machine was silent inside the four, and one line of mine to the deputy said too much (the four have not run on this commit)
+
+- The machine answered no command from shortly after 4:57 PM MT to about 5:11 PM MT (MEASURED by my clock's readings before and after): about fifteen polls, commands and one read of a file timed out, inside the page tests of my four. It answers again. The four go on: `npm test` runs on `2e5707ea`.
+- In that silence I sent one low line to `/root/lead_deputy`, as the lead's mail of 9:36 AM MT asks for a silent machine. It said that the push due by 5:16 PM MT and what follows "are late for this cause alone". I wrote that without the clock, which did not answer, and it was not so: when the clock answered it read 5:11 PM MT, and this push goes out before it is due. My sense of the time ran ahead, as it does. I correct it here and to the deputy in one line.
+- A line of the deputy reached me, sent 5:03 PM MT, a picture note on `spider.test` on main at batch 90 beside picture 08 (STATED by it; I saved it word for word): the drawn bend reads well, knees up and the front pair raised; weak beside the picture: the whole animal reads as one dark brown shape with a dotted coat, no light catches the hairs' edges, the body has no sheen, no face shows (eyes, fangs), and the room has no webs. What of it is mine goes into my list (the coat and the face's shapes); the light on the hairs' edges and the sheen are the look's, and the webs are the room's. My report at 6:55 PM MT names each.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 4:56 PM MT, Dec 7: slip 247 said; the four still run on `2e5707ea` (the four have not run on this commit)
 
 - Slip 247, mine. My memory was cut at about 4:49 PM MT, right after the push of the merge of main. I went on before the reread of my saved brief: three lines of my state file, reads of main's record by git, of my script for the four and of the free disk and memory, the start of the four, the text and the push of entry 329, a wait on the four, and a read of my report's fill script. No picture was opened, no mail sent, no code changed, nothing pushed that moves the performer's whole take. The reread is done whole now, beside the four, as reads of text alone. Entry 329 stands as written: I read it again and each line of it holds.
