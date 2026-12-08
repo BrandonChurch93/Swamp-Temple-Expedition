@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:06 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:26 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:26 PM MT, Dec 7: slip 259 said; the spider's twenty-ninth take is laid (`adb69538`, a drawing alone); the four run on the tip (not ended)
+
+- Slip 259, mine (about 8:17 PM MT, Dec 7, right after the twenty-ninth take was laid in my work tree): after a cut of my memory I went on before the reread that my brief puts first: two listings of the disk, the site's build folder cleared (the build makes it again; the disk stood under 2 GB), the lay's check started, one line of my state file, a wait on the check with one poll, and a read of my last report's text. No picture opened, no mail, nothing committed or pushed before the reread, nothing that moves the take. The reread was then done whole, beside the check, as reads of text alone. It is logged in my state file and goes into the report of 8:55 PM MT with slips 250 to 258.
+- The lay, `adb69538027eca68d44e6602464c4abc74157850`: the spider's built body of bake `211f4591dd000a6dae133a28736603d2f03b4825` (trial 56): the short coat at a leg's joint stands on the skin and reaches over the joint, and the skin that a raised knee bares is dark. SEEN in the film still of tick 520 of the hall's run from my scratch camera set back, beside picture 08, unmarked: the pale band at the raised knee now reads as a dark crease with a faint lighter strip left. MEASURED: 34,729 hairs at the film tier (two more than before), 8,920 at the thin tier; `spider.glb` 9,519,520 bytes; a second bake at the bake's commit wrote the same bytes.
+- It does not move the performer's whole take: MEASURED on the tree of the lay before its commit, 40634 ticks, sum `e38b8978bc74ff07ba26777c7647f4d5c92826540b5bc961c56c56bbba94adff`, as before it; tsc, my six near test files (54 tests), the whole-take test (23) and the performer's test (109) passed there.
+- The four run alone on `13f90d5b8fc52b419a485383ed43e18e75fee50c` (the lay with main `e2dc686b`) since 8:26 PM MT; not ended.
+- This commit is report text alone; the four have not run on it. Main holds `2e5707ea` since batch 91 (STATED by the record on main); no newer head is offered until the four end. It does not move the performer's whole take.
 ## 8:06 PM MT, Dec 7: slip 258 said; the film still of trial 56 is under way (the four have not run on this commit)
 
 - Slip 258, mine (about 8:01 PM MT, Dec 7, with the film still of trial 56 under way): after a cut of my memory I started a wait on the still and made one poll of it before the reread that my brief puts first. Nothing else went before the reread: no picture opened, no mail, no commit, no push, no edit. The reread was then done whole, beside the still, as reads of text alone. It is logged in my state file and goes into the report of 8:55 PM MT with slips 250 to 257.
