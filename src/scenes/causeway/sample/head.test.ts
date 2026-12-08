@@ -904,8 +904,22 @@ describe('the sample causeway head: a file for each tier', () => {
     const ownToned = order.filter((name, at) => toneEach[at] !== 1 && rooted(name));
     expect(ownToned.length).toBeGreaterThan(0);
     const fileOf = (name: string): string => standing.find(([n]) => n === name)![1].tiers[TIERS[0]].file;
-    expect(rootFaults(read(fileOf(ownToned[0])), false).length).toBeGreaterThan(0);
-    expect(rootFaults(read(headRecord(sources, TIERS[0]).file), true, ownRootTone(ownToned[0])).length).toBeGreaterThan(0);
+    // take 46: the bark is paler (rootTone nearer 1), and the greatest tone the data allows is then the row's own colour, 1, for the whole bark and for a head's own tone
+    // alike. Where the two bounds part, the two copies above are held as before; where they do not, a file's bounds cannot tell the one tone from the other, and that is
+    // said plainly here and in REPORT.md and not passed over: the record of such a head still says its own tone (held above), and the stronger hold, the record naming the
+    // bark's least, mean and greatest tone as it names the stone's, with the file held to them, waits for the bake branch's next step
+    const parted = rootRunOf(ownRootTone(ownToned[0]))[1] !== rootRun[1];
+    if (parted) {
+      expect(rootFaults(read(fileOf(ownToned[0])), false).length).toBeGreaterThan(0);
+      expect(rootFaults(read(headRecord(sources, TIERS[0]).file), true, ownRootTone(ownToned[0])).length).toBeGreaterThan(0);
+    }
+    // broken copies that hold with any numbers: each of the two files held to the data's least tone as if it were the whole bark's (points paler than that tone's bounds
+    // allow), and held to the row's own colour as the whole bark's tone (no point paler than it)
+    expect(rootRunOf(vary[6])[1]).toBeLessThan(1);
+    for (const file of [fileOf(ownToned[0]), headRecord(sources, TIERS[0]).file]) {
+      expect(rootFaults(read(file), false, vary[6]).length, file).toBeGreaterThan(0);
+      expect(toneUnevenFaults(read(file), roots, row, 1 + tol, rootSpreadOf(rootTone), false).length, file).toBeGreaterThan(0);
+    }
     // the unit's fallen heads: the stone from the least to the most, the roots where a head lies in roots
     const lying = filesOf(headTable.fallen);
     expect(lying.length).toBeGreaterThan(0);

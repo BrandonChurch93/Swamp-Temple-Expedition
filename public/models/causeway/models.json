@@ -78,7 +78,7 @@
     "height": "near-right-head-flat-disc-and-fringe.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1266367
+     "height": 1268175
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -599,8 +599,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2010448,
-   "sha256": "66260e95524dfceef6f6fd95638dba28380f8dcaec3f3fc9ce181b6ad2091f9f",
+   "bytes": 2057284,
+   "sha256": "c773cb3c0247b7dd76e4972d83cbfa5f901eb1cc8bb7b81c60248baeb8a83e7a",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -611,8 +611,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 8285,
-     "points": 4101
+     "triangles": 8149,
+     "points": 4208
     },
     {
      "material": "fern",
@@ -622,8 +622,8 @@
    ],
    "plantFeet": [
     [
-     0.7612,
-     -0.591,
+     0.7946,
+     -0.6234,
      0.923
     ],
     [
@@ -678,7 +678,7 @@
      2.5704545974731445,
      7.488036155700684
     ],
-    "roots": 0.4,
+    "roots": 0.8,
     "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
    },
    "flakes": {
@@ -703,7 +703,7 @@
     ],
     "thickFrom": [
      0.022,
-     1.4
+     1.8
     ],
     "openLead": 0.25,
     "bridgeM": 0.12,
@@ -740,7 +740,7 @@
       {
        "line": "1/4",
        "list": "rootsNotHeldOff",
-       "at": -0.28
+       "at": -0.248
       }
      ],
      "noseBaseZ": [],
@@ -761,8 +761,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5478168,
-   "sha256": "0c22bdbc5b47d9c6c201f4f2b41559186d20d8141bbf76d1040ba62dc0c805d8",
+   "bytes": 5623116,
+   "sha256": "3226809fe65992679455d989db77324c9b6586f4fd532eec6b447ff26870d501",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -773,8 +773,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 25723,
-     "points": 12820
+     "triangles": 25587,
+     "points": 12927
     },
     {
      "material": "fern",
@@ -784,8 +784,8 @@
    ],
    "plantFeet": [
     [
-     0.7622,
-     -0.592,
+     0.8016,
+     -0.6301,
      0.923
     ],
     [
@@ -840,7 +840,7 @@
      1.8674087524414062,
      7.488036155700684
     ],
-    "roots": 0.4,
+    "roots": 0.8,
     "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
    },
    "flakes": {
@@ -865,7 +865,7 @@
     ],
     "thickFrom": [
      0.022,
-     1.4
+     1.8
     ],
     "openLead": 0.25,
     "bridgeM": 0.12,
@@ -902,7 +902,7 @@
       {
        "line": "1/4",
        "list": "rootsNotHeldOff",
-       "at": -0.28
+       "at": -0.248
       }
      ],
      "noseBaseZ": [],
@@ -923,20 +923,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9558652,
-   "sha256": "6b9d68752dba4c7a0bb6d4aaef993d06b2519e97cbdda216bcf7c5579896e73b",
+   "bytes": 9656984,
+   "sha256": "a7b2baffa26629c3c67fb9a5f25611bc35a01069dec544ef418dd0fde3301fb5",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 98682,
-     "points": 51212
+     "triangles": 97001,
+     "points": 50374
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 65842,
-     "points": 32881
+     "triangles": 65705,
+     "points": 32988
     },
     {
      "material": "fern",
@@ -946,8 +946,8 @@
    ],
    "plantFeet": [
     [
-     0.7618,
-     -0.5917,
+     0.8023,
+     -0.6308,
      0.923
     ],
     [
@@ -999,10 +999,10 @@
     "attribute": "_TONE",
     "stone": [
      1.0,
-     1.5785390138626099,
+     1.5818982124328613,
      7.488036155700684
     ],
-    "roots": 0.4,
+    "roots": 0.8,
     "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
    },
    "flakes": {
@@ -1014,7 +1014,7 @@
      121,
      304
     ],
-    "triangles": 3884,
+    "triangles": 3885,
     "meanEdgeM": 0.021498771324928202,
     "note": "The pale spots of this head as flakes of white lichen (the data's lichenFlakes): found: how many the fine mesh bears, the large ones and the small ones about them, the same at every tier of a head; laid: how many of each keep a triangle on this tier's kept skin (a flake drawn in to nothing at an edge of the stone or a seam of the sheet is left out); triangles: what they add to the stone's mesh, taken from the count the stone is thinned to; meanEdgeM: the mean edge of the kept skin the flakes were cut by, in metres."
    },
@@ -1027,7 +1027,7 @@
     ],
     "thickFrom": [
      0.022,
-     1.4
+     1.8
     ],
     "openLead": 0.25,
     "bridgeM": 0.12,
@@ -1064,7 +1064,7 @@
       {
        "line": "1/4",
        "list": "rootsNotHeldOff",
-       "at": -0.28
+       "at": -0.248
       }
      ],
      "noseBaseZ": [],
@@ -1078,12 +1078,12 @@
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 99119,
-    "unseen": 12178,
-    "thinnedFrom": 5760,
-    "gone": 4321,
-    "turns": 1,
-    "ringKept": 5821,
-    "nearestEyePlaceM": 0.462,
+    "unseen": 14931,
+    "thinnedFrom": 8004,
+    "gone": 6003,
+    "turns": 2,
+    "ringKept": 6106,
+    "nearestEyePlaceM": 0.434,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,
     "cameIntoSight": 0
@@ -1106,7 +1106,7 @@
      "tier": "rough",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
      "bytes": 2051604,
-     "sha256": "b0afcc3e28fd662629003f526be1b7999cf0ec5e1bfb0a9c4a2dd9b74fb65a1c",
+     "sha256": "2b14a5e6195433d3f23c5b99456daafa6648fd05f3604c1a8e74d2a0bf4e3535",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1297,7 +1297,7 @@
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
      "bytes": 5695872,
-     "sha256": "f35d3793d1402256c80932e7a6556d8edf4729e0884abb69a7b8a5b7fbbf05f7",
+     "sha256": "231c243283456864a1587716c4d39394ca2d204bbff727243a05a040c7583f8f",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1488,7 +1488,7 @@
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
      "bytes": 5695872,
-     "sha256": "f35d3793d1402256c80932e7a6556d8edf4729e0884abb69a7b8a5b7fbbf05f7",
+     "sha256": "231c243283456864a1587716c4d39394ca2d204bbff727243a05a040c7583f8f",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -2089,7 +2089,7 @@
      "tier": "rough",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
      "bytes": 1778844,
-     "sha256": "ecd4b3a5f1cec027d71666126db51a00016113733ac888945b9467db0103b120",
+     "sha256": "6402ed3b5566ed75e39d5e30a2c8d69e1b2761f717ac84c2fdbb0317639cff3e",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
@@ -2257,7 +2257,7 @@
        3.08199143409729,
        7.488481521606445
       ],
-      "roots": 0.4,
+      "roots": 0.8,
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "flakes": {
@@ -2330,7 +2330,7 @@
      "tier": "preview",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
      "bytes": 4857672,
-     "sha256": "7bc0a8e3e0d33fdcb1ccd8292a8ebd316abd209ecbc6d5da5a0d96eae1b80cd7",
+     "sha256": "3f5294cea79473d247597cafccd19db44b09695030eee435575b1d830fcf83d3",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
@@ -2498,7 +2498,7 @@
        2.1029577255249023,
        7.488481521606445
       ],
-      "roots": 0.4,
+      "roots": 0.8,
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "flakes": {
@@ -2570,8 +2570,8 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
-     "bytes": 8388352,
-     "sha256": "46c3309a2ccfcbc5e35144fb1a9f50a9ced79cfc5226862c83be7add2b6c17c9",
+     "bytes": 8387888,
+     "sha256": "d20b8a00ea9af42b6f7bf7ceff5960da51fe943b46189c2cea5a5bab78cd5af9",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
@@ -2736,10 +2736,10 @@
       "attribute": "_TONE",
       "stone": [
        1.0,
-       1.742917537689209,
+       1.7429168224334717,
        7.488481521606445
       ],
-      "roots": 0.4,
+      "roots": 0.8,
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "flakes": {
@@ -2802,8 +2802,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1266367,
-      "sha256": "3d2693de997b7cd8516db67522f8d5ba8431e4033168a6de1a190dd2083842a5",
+      "bytes": 1268175,
+      "sha256": "3164567e699a233d93fe0f898afc6129a04820330a111288ba43a1e7361bcb16",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2819,7 +2819,7 @@
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
      "bytes": 1948556,
-     "sha256": "600abd92403af5c017d33db796d8501b57d8ef3ae989cf0e486815d05274ee28",
+     "sha256": "ab6a838260ece1c6177bbc6c96396fecdcd84273642f2c6f084246a190d93c3b",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2961,7 +2961,7 @@
        0.5630098448436881,
        3.0
       ],
-      "roots": 0.4,
+      "roots": 0.8,
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "lying": {
@@ -3028,7 +3028,7 @@
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
      "bytes": 5447508,
-     "sha256": "528332f97453d51119898587294e15016e011fe29be2393d3985664c4fa1583c",
+     "sha256": "679f38555af14346728e29f837c33c4f405ed39912f984654a668024c348b9f5",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -3170,7 +3170,7 @@
        0.5670886695112529,
        3.0
       ],
-      "roots": 0.4,
+      "roots": 0.8,
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "lying": {
@@ -3237,7 +3237,7 @@
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
      "bytes": 5447508,
-     "sha256": "528332f97453d51119898587294e15016e011fe29be2393d3985664c4fa1583c",
+     "sha256": "679f38555af14346728e29f837c33c4f405ed39912f984654a668024c348b9f5",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -3379,7 +3379,7 @@
        0.5670886695112529,
        3.0
       ],
-      "roots": 0.4,
+      "roots": 0.8,
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "lying": {
