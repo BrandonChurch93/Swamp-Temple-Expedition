@@ -303,8 +303,11 @@ describe('a surface of the look', () => {
     // Laid in courses, as S05 has the tiers: a seam between courses, each a block high (between a hand and a stride),
     // where the door is one round slab with no seam (the lead's note n3040 of Dec 5: the gate's side light and bark; the
     // light showed a flat face).
-    expect(front.seamM).toBeGreaterThan(0.25);
-    expect(front.seamM).toBeLessThan(1);
+    // Restated Dec 8, 2026 (the deputy's note n3084: 'the gate's front blocks read as courses of clean stacked
+    // bricks, where S05 has large worn blocks'; the far builder's finding of Dec 7: drawn seams every 0.55 m over
+    // laid stones): the front is laid stone by stone by the maker now and carries its own joints, so the look draws
+    // no seam over it, as it draws none on the door. Before: over 0.25 and under 1.
+    expect(front.seamM).toBe(0);
     expect(door.seamM).toBe(0);
   });
 
