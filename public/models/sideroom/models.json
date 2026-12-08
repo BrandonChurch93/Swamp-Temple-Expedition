@@ -12,7 +12,7 @@
    ],
    "triangles": 2500,
    "bytes": 99344,
-   "sha256": "60f0f4caf32eb6c54efae48de4a3a8045a777f6c1acd522aab6a719ac7972166"
+   "sha256": "7ad42168ca7ccb2579aa15089ef93fc41698ffc723160ff6912f1c2cbb4b73ec"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -77,7 +77,7 @@
    ],
    "triangles": 48429,
    "bytes": 3717244,
-   "sha256": "55899262b4857dacc3273c3b85371319ae7964ee817cb2a9730ae67cfa47188b"
+   "sha256": "af03c7d3d81dca5b1f2a44fa136e301ef195b58a8093e1ad418ae3cb230c6358"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -96,8 +96,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 7340,
-   "bytes": 302408,
-   "sha256": "c02c1ad0f68c812488c01531b28f1ce347920d0e913eb7a0e39a391a2e710d90"
+   "bytes": 302404,
+   "sha256": "4faf6effdd8b7daf5ed7e64a34e16d80d4cdd585952b1f7ab94e6146e78ec2dc"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -107,7 +107,7 @@
    ],
    "triangles": 29526,
    "bytes": 1139216,
-   "sha256": "155e4da3e5c21a31d2e7a55821fc3e094e2bfd901f1cbd53a3bbb1df0e18e1db"
+   "sha256": "9ae08cebf4c7ec331c2939a88e26631f7aaa21b9e1ceafaec22fe4b2ffa61131"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -140,7 +140,7 @@
    ],
    "triangles": 912,
    "bytes": 60720,
-   "sha256": "41cb3f7ffebc6e91c745b61e8abc4bbe7aecdb797d5a4297b55fc333d9b672aa"
+   "sha256": "acc76317c23590f6841b95224ed357d3e61c9da90345aae9c0b9d4884e077b98"
   },
   {
    "part": "sideroom.side-passage-floor-wet-end",
@@ -240,7 +240,7 @@
    ],
    "triangles": 30534,
    "bytes": 1350044,
-   "sha256": "a04ec58ae50d5edec8de5fa1be69c4c53a270126e4e797b030743a3f20c181a0"
+   "sha256": "76c7de2526b03fe26007cf8662299a82e7ab06f8abf97ff470dcf30e0be24828"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -250,7 +250,7 @@
    ],
    "triangles": 28630,
    "bytes": 1244900,
-   "sha256": "609555f38da54162b432ffa10fc9b41d42b94b7e170ca1af18e44e31ad3dec5e"
+   "sha256": "b627b0f85bb226fe622b6e6ca68337ec312da31a515c6d4bf75e18bf842afba0"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 71161,
-   "bytes": 4555512,
-   "sha256": "4aec23facae5dac47d706265f56871e494daf904cf29983e97ebce7c79a33f08"
+   "triangles": 70986,
+   "bytes": 4538620,
+   "sha256": "585e50aeef250a6f9b1ed742f0384b8161b318eb08edf9e9d811523e62de5692"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 370885,
+ "triangles": 370710,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -309,13 +309,13 @@
     "drape": {
      "points": 1968,
      "held": 848,
-     "farthestM": 0.0971
+     "farthestM": 0.0659
     }
    },
    "cage": {
-    "hole": 232,
+    "hole": 384,
     "ribs": 20,
-    "backBones": 13
+    "backBones": 14
    },
    "jacketFront": {
     "pieces": 14,
@@ -326,7 +326,7 @@
      72,
      96
     ],
-    "radiusM": 0.082,
+    "radiusM": 0.092,
     "pockets": 3,
     "teeth": 24
    },
@@ -335,29 +335,29 @@
     "ribs": 8
    },
    "folds": {
-    "sleeveL": 70,
+    "sleeveL": 73,
     "trouserL": 88,
     "sleeveR": 84,
     "trouserR": 84
    },
    "drape": {
     "sleeveL": {
-     "points": 2410,
+     "points": 2560,
      "held": 792,
-     "farthestM": 0.0801
+     "farthestM": 0.0702
     },
     "trouserL": {
-     "points": 3065,
+     "points": 3102,
      "held": 504,
      "farthestM": 0.1045
     },
     "sleeveR": {
-     "points": 2922,
+     "points": 2958,
      "held": 900,
      "farthestM": 0.0906
     },
     "trouserR": {
-     "points": 2923,
+     "points": 2960,
      "held": 504,
      "farthestM": 0.1484
     }
