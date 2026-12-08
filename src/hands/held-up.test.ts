@@ -1,6 +1,7 @@
 // The hands held up into the walker's own view (./held-up.ts): in the frame of the hands' own view of the config
 // both hands, the lantern whole with its flame and the blade's tip stand inside the picture, and the elbow of the
-// arm with the light stands outside it; the table and the walker are as the state has them; nothing of the given
+// arm with the light stands outside it; that arm runs across his view toward the point the slot states for it, and
+// no arm's far end stands in the frame; the table and the walker are as the state has them; nothing of the given
 // slot is changed. Each test here fails on a broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
 import { faultsOf, type DrawThing } from '../core/draw.ts';
@@ -12,7 +13,7 @@ import { HELD_UP_PATHS, heldUpSlot } from './held-up.ts';
 import { lightTool } from './light.ts';
 import { HAND_NAMES, buildOf } from './numbers.ts';
 import { bladeEnds, kindOf } from './places.ts';
-import { elbowAt } from './rig.ts';
+import { armEnd, elbowAt, elbowOf } from './rig.ts';
 import { handsHolding } from './slot.ts';
 import { Walk, sources } from './testing.ts';
 
@@ -123,6 +124,55 @@ describe('the hands held up into the walker\'s own view', () => {
     expect(dot(flat, toEyes), 'the flat faces his eyes').toBeGreaterThan(0);
     // What the deputy's note n3058 found is mended: he sees more of the flat than the blade's length hides of it.
     expect(dot(flat, toEyes), 'the flat shows more than the length hides').toBeGreaterThan(Math.abs(dot(runs, toEyes)));
+  });
+
+  it('lead the arm of the hand with the light across his view, not along it: the slot states the point that arm runs toward, out to that hand\'s side by the shoulder and an upper arm, at his shoulder\'s height, as far ahead of his middle as that fist is held past where a reach starts; the arm\'s far end stays outside the frame; the state\'s own slot states no such point', () => {
+    const w = new Walk({ preset: view.state.preset });
+    const slot = w.hands;
+    const [, , farM, nearM] = HELD_UP_PATHS.map((p) => at(p) as number);
+    const midM = (nearM + farM) / 2;
+    const lightM = midM + (farM - midM) / 4;
+    const arm = buildOf(w.world).arm;
+    const up = heldUpSlot(w.world, slot);
+    const light = lightTool(w.world);
+    const blade = w.world.table.tools.find((t) => kindOf(w.world, t.id) === 'blade');
+    if (!light || !blade) throw new Error('The table has no light or no blade.');
+    const lightHand = handsHolding(up, light.id)[0];
+    const bladeHand = handsHolding(up, blade.id)[0];
+    // The state's own slot states no point for either arm, and the held-up slot none for the hand with the blade.
+    for (const h of HAND_NAMES) expect(slot.hands[h].armTo, `the state's ${h} hand`).toBeUndefined();
+    expect(up.hands[bladeHand].armTo, 'the hand with the blade').toBeUndefined();
+    const to = up.hands[lightHand].armTo;
+    if (!to) throw new Error('The held-up slot states no point for the arm of the hand with the light.');
+    // Where the point lies, by the config's keys alone.
+    const eyesY = up.body.feet[1] + up.body.eyesUpM;
+    const s = seen(up, to);
+    const wrist = seen(up, up.hands[lightHand].pose.p);
+    expect(s.aheadM, 'ahead of his middle').toBeCloseTo(lightM - nearM, 9);
+    expect(Math.abs(s.across * acrossTan * s.aheadM), 'to its side').toBeCloseTo(arm.shoulderToSideM + arm.upperArmM, 9);
+    expect(Math.sign(s.across), 'on the hand\'s own side').toBe(Math.sign(wrist.across));
+    expect(eyesY - to[1], 'under his eyes').toBeCloseTo(arm.shoulderBelowEyesM, 9);
+    // The rig reads it: the point the arm aims at is the stated one in the held-up slot, and the point behind him in the state's own.
+    expect(elbowOf(w.world, up, lightHand)).toEqual(to);
+    expect(seen(slot, elbowOf(w.world, slot, lightHand)).aheadM, 'the state\'s own point lies behind him').toBeLessThan(0);
+    expect(seen(up, elbowOf(w.world, up, bladeHand)).aheadM, 'the point of the hand with the blade lies behind him').toBeLessThan(0);
+    // The forearm runs across his view more than along it, where the state's own point led it along his line of sight.
+    const [fx, fz] = facing(up.body.yawDeg);
+    const runs = (from: Vec3, toward: Vec3): { along: number; across: number } => {
+      const d: Vec3 = [toward[0] - from[0], toward[1] - from[1], toward[2] - from[2]];
+      const along = d[0] * fx + d[2] * fz;
+      return { along: Math.abs(along), across: Math.sqrt(Math.max(0, d[0] * d[0] + d[1] * d[1] + d[2] * d[2] - along * along)) };
+    };
+    const now = runs(up.hands[lightHand].pose.p, elbowAt(w.world, up, lightHand));
+    expect(now.across, `the forearm: ${JSON.stringify(now)}`).toBeGreaterThan(now.along);
+    const bare = { ...up, hands: { ...up.hands, [lightHand]: { ...up.hands[lightHand], armTo: undefined } } };
+    const before = runs(bare.hands[lightHand].pose.p, elbowAt(w.world, bare, lightHand));
+    expect(before.along, `the forearm led to the point behind him: ${JSON.stringify(before)}`).toBeGreaterThan(before.across);
+    // His arm's far end is never seen (the lead's note n2140, point 5): no point of it stands in the frame.
+    for (const h of HAND_NAMES) {
+      const end = armEnd(w.world, up, h).map((p) => seen(up, p));
+      expect(end.filter(inFrame), `the far end of the ${h} hand's arm`).toEqual([]);
+    }
   });
 
   it('move nothing of the state: the table, the body, what rides and what waits stay; the given slot is not changed; the same slot gives the same hands; and the list drawn is whole', () => {
