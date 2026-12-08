@@ -850,9 +850,17 @@ def lay_flakes(N, lo, rows, seed, edge):
                     l[uvl].uv = c[1]
                 mine.append(f)
     tiny = float(N("meshNoAreaM"))
+    sliver = float(N("lichenFlakeSliverM"))
+
+    def no_area(f):
+        """Whether a triangle of a flake is taken out: one of no area (meshNoAreaM), as a flake drawn in to nothing leaves, and a sliver, whose three points lie so nearly in one line
+        (its least height, twice its area over its longest edge, under lichenFlakeSliverM) that the leaning of the head and the file's shorter numbers may leave it without area."""
+        area = f.calc_area()
+        return area < tiny * tiny or 2.0 * area < sliver * max(e.calc_length() for e in f.edges)
+
     laid, gone, loose = [0, 0], [], []  # the flakes laid, large and small: those that keep a triangle
     for row, mine, mine_points in zip(rows, new_faces, new_points):
-        flat = [f for f in mine if f.calc_area() < tiny * tiny]  # a flake drawn in to nothing leaves no triangle of no area (meshNoAreaM)
+        flat = [f for f in mine if no_area(f)]
         gone += flat
         if len(flat) < len(mine):
             laid[1 if row[5] else 0] += 1
