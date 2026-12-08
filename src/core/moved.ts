@@ -14,8 +14,8 @@ export type Box = readonly [number, number, number, number, number, number];
 /** How many balls a frame's gathering takes one by one: told more, it counts everything as moved. */
 export const MOVED_MOST = 32;
 
-/** How many boxes it takes beside them. */
-export const BOXES_MOST = 8;
+/** How many boxes it takes beside them: the whole world holds eleven sheets of water, and all are told while a mark draws. */
+export const BOXES_MOST = 16;
 
 /**
  * How much further than a point the way from the eyes to it is asked for a box, as a share of the way: the depth
