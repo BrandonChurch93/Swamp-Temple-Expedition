@@ -1705,7 +1705,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1744,7 +1744,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1783,7 +1783,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1822,7 +1822,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1861,7 +1861,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1963,7 +1963,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2002,7 +2002,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2037,11 +2037,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-left.glb",
-              "sha256": "3c2e6a6dc9054f347a317a7e46bcd0d34867e7413b935bb4a0eae52cc95e10a5"
+              "sha256": "5ad312bdcdb280e8ed06ab34950c99503201b2d541b9e90e556fd08bc7e45f72"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2076,11 +2076,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-right-1.glb",
-              "sha256": "95a2b180ae6008e955c86371c9f8301d1e7bb3a67461c34387e89cfb2162a643"
+              "sha256": "a88dba26ae64e53e92423ff2c62d5a69001c6f0b22c2f43d6d05eaa8b4d3a07e"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2115,11 +2115,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-right-2.glb",
-              "sha256": "77b27fb1af19a9c478706f18a8a24de416fe241a8ba1ee378c41fbea66dd5a01"
+              "sha256": "2c24a08d00c2782b5571e10fabb104fc794646c1d0bf91c183d78b98d72e267c"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2154,11 +2154,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-left-far.glb",
-              "sha256": "546a29cce0e3fbb3b0092f779b2f94976c5c9d06e2e5242ffd2df3d659951363"
+              "sha256": "ba086a4d2f67e1c2b247a01641eb93b5da98f0b8a02e1e547280779a86125c3c"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2197,7 +2197,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2236,7 +2236,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -2275,7 +2275,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "fdaba4a2ff6dcc799eb9c51431f02f81105fd1c8fc01a46faa7d5b31b5e4974a"
+              "sha256": "08a0d29654f2950921eec76d57deb562cd45d47a2cbafe12f90b4f8a47fe28af"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
