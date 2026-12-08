@@ -49,6 +49,15 @@ by draws from `wet` and `open`. Its draws come from a generator of their own, af
 and twins stay where they hang; a crown card ends higher than its tress, so none hangs lower than the bake let a tress
 hang. Without the key the step writes what it wrote before, byte for byte (MEASURED before the key was written).
 
+Take 149 (Dec 8, 2026; WRITTEN 1:13 AM MT beside a four, NOT RUN when this line is written; its python was never
+run: a first error may come). Why: with take 148 each hank has a dark clump at its top, but under it the hank still
+ends in a long fan of thin pale threads, where S05's moss is short, dark and ragged all the way down. `tail`, if the
+step holds it: every tress of the bake and its twins come up toward the tress's top by one share drawn from
+`longShare` (no top moves, every row stays where it is across, so none hangs lower than before), and every such card
+gets one draw from `open` for the blue of its vertex colour (less open draws darker; wet stays as baked, dry, so
+nothing shines). Its draws come from a generator of their own, after every other draw; the crown's cards are not
+touched (their length is a share of the tress as baked). Without the key the step writes what it wrote before.
+
   python3 pipeline/blender/gate/narrow_moss.py <hanging-moss.glb in> <hanging-moss.glb out> [<tree whose config is read>]
 """
 import json, os, random, struct, sys
@@ -146,6 +155,20 @@ def main(src, out, root):
             lists['TEXCOORD_0'].append(uv0[on])
             col = np.array(col0); col[..., 1] = np.round(wet * full).astype(col.dtype)[:, None] if full > 1 else wet[:, None]; col[..., 2] = np.round(open_ * full).astype(col.dtype)[:, None] if full > 1 else open_[:, None]
             lists['COLOR_0'].append(col[on]); crown_cards += int(on.sum())
+    if 'tail' in STEP:                                                                                     # take 149: the threads under a crown shorter and darker
+        # Its own generator, after every other draw. One share of its length per tress of the bake, the same for its
+        # twins: every row keeps its place across and comes up toward its card's top (no top moves, none hangs lower);
+        # and per card one draw of `open` for the blue of COLOR_0. The first twins + 1 lists are the tresses and twins.
+        tl = STEP['tail']; rt = np.random.default_rng(random.Random(f"{cfg['seed']}:gate:narrow-moss:tail").getrandbits(32))
+        ct = g['accessors'][pr['attributes']['COLOR_0']]; full_t = {5123: 65535.0, 5121: 255.0, 5126: 1.0}[ct['componentType']]
+        share_t = rt.uniform(*tl['longShare'], size=count)
+        for k in range(twins + 1):
+            a = lists['POSITION'][k].reshape(count, ROWS, 2, 3).astype(np.float64); top_y = a[:, :1, :, 1]
+            a[..., 1] = top_y - (top_y - a[..., 1]) * share_t[:, None, None]
+            lists['POSITION'][k] = a.reshape(count, per, 3).astype(np.float32)
+            open_t = rt.uniform(*tl['open'], size=count); col = np.array(lists['COLOR_0'][k])
+            col[..., 2] = np.round(open_t * full_t).astype(col.dtype)[:, None] if full_t > 1 else open_t[:, None]
+            lists['COLOR_0'][k] = col
     for name in names:
         i = pr['attributes'][name]; old = data[i]; new = np.concatenate(lists[name], axis=0).reshape(-1, old.shape[1]).astype(old.dtype)
         data[i] = np.ascontiguousarray(new); g['accessors'][i]['count'] = int(len(new))
@@ -172,7 +195,7 @@ def main(src, out, root):
     now = data[pr['attributes']['POSITION']].astype(np.float64)
     def r3(v): return round(float(v), 3)
     print('NARROW', json.dumps({'narrowTo': narrow, 'tip01': tip, 'twins': twins, 'twinTurnDeg': STEP['twinTurnDeg'], 'twinLength': STEP['twinLength'], 'twinSplayM': STEP.get('twinSplayM'), 'seed': cfg['seed'],
-                                'crown': STEP.get('crown'), 'crownCards': crown_cards,
+                                'crown': STEP.get('crown'), 'crownCards': crown_cards, 'tail': STEP.get('tail'),
                                 'tressesBefore': count, 'tressesNow': count * (twins + 1) + crown_cards, 'trianglesBefore': int(len(I)), 'trianglesNow': int(len(I2)), 'points': points, 'bytes': total,
                                 'wideAtTopBeforeM': [r3(wide_before.min()), r3(np.median(wide_before)), r3(wide_before.max())],
                                 'wideAtTopNowM': [r3(wide_before.min() * narrow), r3(np.median(wide_before) * narrow), r3(wide_before.max() * narrow)],
