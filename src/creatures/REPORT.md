@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:51 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:59 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:59 PM MT, Dec 8: the knees' coat, second trial seen in scratch; a third (the knee's curve) runs
+
+- The second trial of entry 450 (scratch alone, nothing committed): its still of the fight at tick 520, preview tier, ran alone 1:50:59 to 1:57:46 PM MT, Dec 8 (the build exit 0, the still exit 0; after it my working tree differed in 0 files).
+- SEEN, three cuts of the same frame side by side, unmarked (the thirty-sixth take, the first trial, the second), and the second trial beside picture 08: no stripe stands at a joint, and each joint wears a faint soft paler fuzz where the first trial had a dark fringe. At the cuff it reads nearer picture 08 than the thirty-sixth take and than the first trial. It is a small gain: the knee itself is still a mitred kink of two straight tubes, where picture 08's legs arch.
+- A third trial runs alone since 1:58:33 PM, scratch alone: the second trial's coat, and the skin running through each joint on a longer curve (`legs.bandRadii` 1.7 for 1.0 and `legs.bandMost01` 0.32 for 0.2; the bones and the joints stand where they stood). MEASURED of its bake: the film file 9,616,376 bytes, under its cap. What it shows comes in the next entry.
+- Main moved twice since entry 449, each read before its merge: `3a627478` (the kit's clock alone), merged with entry 450 (pushed 1:51:35 PM MT), and `f3526c10` (the kit's record and clock alone), merged with this entry. The record's new line says the deputy drew `spider.test` on batch 100 at the preview tier and opened it unmarked: "the spider's body is one dark mass". That is my third gap of entry 448 (the body under the head) and the first (no lit edge); the knees come before it by the deputy's own order of 10:04 AM MT, and the body's masses are next after them. Both merges were made in a second tree while a trial's still ran in my working tree, which stayed untouched; I name it.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 1:51 PM MT, Dec 8: the knees' coat, first trial seen in scratch; a second runs
 
 - The first trial of entry 449 (scratch alone, nothing committed): its still of the fight at tick 520, preview tier, ran alone 1:43:06 to 1:50:04 PM MT, Dec 8 (the build exit 0, the still exit 0; after it my working tree differed in 0 files).
