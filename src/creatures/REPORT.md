@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:58 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:12 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:12 PM MT, Dec 7: both red page tests are green alone on `2e5707ea`: it counts as green and is the head I offer; the fish's names checked in the code (the four have not run on this commit)
+
+- MEASURED, alone on `2e5707eacf4d9405c7a7a802230927571167eb4b`, one after the other, nothing beside them but text and a push:
+  - `tests/tools/determinism.test.mjs`: exit 0, 475 s (5:40:25 to 5:48:19 PM MT), "Tests  3 passed (3)", "Duration  473.58s"; in the four red by two tests of 3 (the browser ended; the file 1,183 s there).
+  - `tests/core/page.test.mjs`: exit 0, 1,381 s (5:48:19 to 6:11:20 PM MT), "Tests  79 passed (79)", "Duration  1379.66s"; in the four red by one test of 79 (a limit of time; the file 2,352 s there).
+- How I read it: by n2780 a red by an ended browser is no red and no green and is run again alone; by n3030, point C, a red by a limit of time alone that is green alone counts as green, with both times given. With tsc, the build, `npm run determinism` and the other 248 test files green in the four (entry 333), `2e5707ea` counts as green. It is not green whole in one run, and I say so wherever I name it.
+- The head I offer to the batch from now: `2e5707eacf4d9405c7a7a802230927571167eb4b`. MEASURED by git against main (`e01bdc12a5136b938ef1dd4bccf7a2ac64c878e4`): beside main's own newer kit text it adds five files alone, all of my folders, the fish (`src/creatures/config-paths.ts` 2 lines, `src/creatures/fish.json`, `src/creatures/fish-shape.ts`, `src/creatures/fish.ts`, `tests/creatures/fish.test.ts`), and the long report's text. It does not move the performer's whole take (MEASURED before the fish's commit, entry 329).
+- The fish's names, checked now in the code of that head against what entry 329 named: they hold. From `src/creatures/fish.ts`: `SMALL_FISH`, `schoolNumbers()`, `lengthsM()`, `fishRow(world)`, `schoolOf(seed)`, `schoolDrawn(school, where, tick, tickHz)`, `schoolThings(drawn, { file, part, unit })`. From `src/creatures/fish-shape.ts`: `shapeNumbers()`, `nodeOf(size)`, `fishMesh(lengthM)`, `fishFile(lengthsM)`. In the file that `fishFile` writes: one material named `small-fish`, the attribute `_TONE` (one number a point), and one node for each of five lengths, `fish-0` (the shortest) to `fish-4`.
+- Free on the work disk: 2137 MB (MEASURED at this entry's writing). It is over 2 GB again without my clearing anything: the page tests' own builds were gone when the run alone ended.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 5:58 PM MT, Dec 7: the first of the two red page tests is green alone on `2e5707ea`; the second runs (the four have not run on this commit)
 
 - MEASURED, alone on `2e5707eacf4d9405c7a7a802230927571167eb4b`, nothing beside it but text and a push: `tests/tools/determinism.test.mjs` exit 0, 475 s (5:40:25 to 5:48:19 PM MT), "Test Files  1 passed (1)", "Tests  3 passed (3)", "Duration  473.58s". Inside the four the same file was red by two tests of 3, "determinism: page.evaluate: Target crashed", the browser ended (the file 1,183 s there).
