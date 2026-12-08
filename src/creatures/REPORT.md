@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:40 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:42 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:42 PM MT, Dec 7: the report sent again with the four's result; main's batch 92 merged in (the four have not run on this commit)
+
+- The report for the limit of 8:55 PM MT went a second time onto `agent/creatures-report` at 9:41 PM MT (`097eeba3096bc60a11a102086fb53a7e1d78e0b8`) with the four's result; its batch line names `13f90d5b8fc52b419a485383ed43e18e75fee50c`, green whole in one run (entry 355).
+- The deputy's line of 9:41 PM MT (data; no reply owed): batch 92 is on main. With this entry main is merged into my branch. The offered head `13f90d5b` stands on batch 91; the four have not run on the tip with batch 92. I run my near checks on the merged tip next, to read the whole take's count and sum as batch 92 leaves them, before any new lay is measured against them.
+- Next of mine beside picture 08: the thinner coat of the preview tier, which reads as dots.
+- This commit is report text alone, with the merge of main after it; the four have not run on it. It does not move the performer's whole take by anything of mine.
 ## 9:40 PM MT, Dec 7: the four are GREEN whole in one run on `13f90d5b` (the knee's lay and the fish's mend on batch 91); offered for the batch (the four have not run on this commit)
 
 - MEASURED, the four alone on `13f90d5b8fc52b419a485383ed43e18e75fee50c`, 8:26:21 to 9:39:29 PM MT, nothing beside them but text, pushes and waiting:
