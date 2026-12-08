@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { bareFaults, discCarveFaults, discFaults, fringeBandFaults, fringeRowFaults, fringeUnderBandFaults, modelFaults, otherRootsFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, stoneOutOfBox, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
+import { bareFaults, discCarveFaults, discFaults, fringeBandFaults, fringeRowFaults, fringeUnderBandFaults, modelFaults, mossMostOf, otherMossFaults, otherRootsFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, stoneOutOfBox, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, otherHead, otherHeadRecord, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -257,6 +257,82 @@ describe('the other heads of the causeway: roots of each head\'s own thickness a
     expect(has(faultsOf(c), /count as open from/)).toBe(true);
     expect(has(faultsOf(table(), thickEach.slice(0, -1)), /the data has no thickness over 0/)).toBe(true);
     expect(has(faultsOf(table(), thickEach, reachEach.slice(0, -1)), /the data has no reach over 0/)).toBe(true);
+  });
+
+  it('lays the roots of the far left head\'s sides and back thicker, the roots of its face as they were (take 41), every other upright head as it was baked: a head whose number of the data is not 1 and that keeps roots says that number at every tier, and a head whose number is 1 says nothing of it; told from a record with another number, from one silent on it, from a head that says a number though the data has 1 for it, and from data short by a head', () => {
+    const sample = sampleHeadSolid(sources);
+    const order = area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    const [thickEach, reachEach, sideEach, reachOfOthers] = [numberOf<number[]>('variantRootThickEach'), numberOf<number[]>('variantRootHollowReachEach'), numberOf<number[]>('variantRootSideThickEach'), numberOf('variantRootHollowReachM')];
+    expect(sideEach.length).toBe(order.length);
+    type Said = Parameters<typeof otherRootsFaults>[0];
+    const table = (): Said => JSON.parse(JSON.stringify(others)) as Said;
+    const faultsOf = (t: Said = table(), side = sideEach): string[] => otherRootsFaults(t, (head) => thickEach[order.indexOf(head)], (head) => reachEach[order.indexOf(head)], reachOfOthers, (head) => side[order.indexOf(head)]);
+    expect(faultsOf()).toEqual([]);
+    // the take's own numbers: one head at least bears thicker roots at its sides and back and says so at every tier; one at least is as it was baked and silent
+    const own = order.filter((name, at) => sideEach[at] !== 1);
+    const kept = order.filter((name, at) => sideEach[at] === 1);
+    expect(own.length).toBeGreaterThan(0);
+    expect(kept.length).toBeGreaterThan(0);
+    for (const name of own) {
+      expect(sideEach[order.indexOf(name)]).toBeGreaterThan(1);
+      for (const tier of TIERS) expect(table()[name].tiers[tier].variant?.rootSideThick).toBe(sideEach[order.indexOf(name)]);
+    }
+    for (const name of kept) for (const tier of TIERS) expect(table()[name].tiers[tier].variant?.rootSideThick).toBeUndefined();
+    let c = table();
+    c[own[0]].tiers[TIERS[0]].variant!.rootSideThick = 1;
+    expect(has(faultsOf(c), /the roots of its sides and back are thicker by 1,/)).toBe(true);
+    c = table();
+    delete c[own[0]].tiers[FULL].variant!.rootSideThick;
+    expect(has(faultsOf(c), /the roots of its sides and back are thicker by undefined,/)).toBe(true);
+    c = table();
+    c[kept[0]].tiers[TIERS[0]].variant!.rootSideThick = sideEach[order.indexOf(own[0])];
+    expect(has(faultsOf(c), /the roots of its sides and back are thicker by/)).toBe(true);
+    expect(has(faultsOf(table(), sideEach.slice(0, -1)), /the data has no thickness over 0 for the roots of this head's sides and back/)).toBe(true);
+  });
+
+  it('leaves the far heads a share of their moss alone, the near right head all of it (take 42; the far heads of the picture are grey stone nearly bare of green): a head whose share of the data is not 1 says that share at every tier and no point of its stone carries more moss than it, and a head whose share is 1 says nothing of it; told from a record with another share, from one silent on it, from a head that says a share though the data has 1 for it, from a file whose stone carries more moss than its share, and from data short by a head', () => {
+    const sample = sampleHeadSolid(sources);
+    const order = area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    const shareEach = numberOf<number[]>('variantMossShareEach');
+    const tol = numberOf('toneRowTolerance'); // the data's own tolerance of a number read from a point's row
+    expect(shareEach.length).toBe(order.length);
+    type Said = Parameters<typeof otherMossFaults>[0];
+    const table = (): Said => JSON.parse(JSON.stringify(others)) as Said;
+    const mostOf = (file: string): number => mossMostOf(new Uint8Array(readFileSync(join(ROOT, file))), data.materials.stone);
+    const faultsOf = (t: Said = table(), share = shareEach): string[] => otherMossFaults(t, (head) => share[order.indexOf(head)], mostOf, tol);
+    expect(faultsOf()).toEqual([]);
+    // the take's own numbers: one head at least keeps a share alone and says so at every tier; one at least keeps all its moss and is silent
+    const own = order.filter((name, at) => shareEach[at] !== 1);
+    const kept = order.filter((name, at) => shareEach[at] === 1);
+    expect(own.length).toBeGreaterThan(0);
+    expect(kept.length).toBeGreaterThan(0);
+    for (const name of own) {
+      expect(shareEach[order.indexOf(name)]).toBeGreaterThan(0);
+      expect(shareEach[order.indexOf(name)]).toBeLessThan(1);
+      for (const tier of TIERS) {
+        expect(table()[name].tiers[tier].variant?.mossShare).toBe(shareEach[order.indexOf(name)]);
+        expect(mostOf(table()[name].tiers[tier].file)).toBeLessThanOrEqual(shareEach[order.indexOf(name)] + tol);
+      }
+    }
+    for (const name of kept) {
+      for (const tier of TIERS) expect(table()[name].tiers[tier].variant?.mossShare).toBeUndefined();
+      // a head that keeps all its moss carries more than the least share somewhere: the measure tells the two apart
+      expect(mostOf(table()[name].tiers[FULL].file)).toBeGreaterThan(Math.max(...own.map((n) => shareEach[order.indexOf(n)])) + tol);
+    }
+    let c = table();
+    c[own[0]].tiers[TIERS[0]].variant!.mossShare = 1;
+    expect(has(faultsOf(c), /it keeps a share of 1 of its moss,/)).toBe(true);
+    c = table();
+    delete c[own[0]].tiers[FULL].variant!.mossShare;
+    expect(has(faultsOf(c), /it keeps a share of undefined of its moss,/)).toBe(true);
+    c = table();
+    c[kept[0]].tiers[TIERS[0]].variant!.mossShare = shareEach[order.indexOf(own[0])];
+    expect(has(faultsOf(c), /it keeps a share of/)).toBe(true);
+    c = table();
+    c[own[0]].tiers[FULL].file = c[kept[0]].tiers[FULL].file; // the file of a head that keeps all its moss in its place
+    expect(has(faultsOf(c), /a point of its stone carries moss of/)).toBe(true);
+    expect(has(faultsOf(table(), shareEach.slice(0, -1)), /the data has no share over 0 and up to 1/)).toBe(true);
+    expect(has(faultsOf(table(), shareEach.map(() => 0)), /the data has no share over 0 and up to 1/)).toBe(true);
   });
 });
 

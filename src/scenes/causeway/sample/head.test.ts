@@ -832,10 +832,12 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(vary.length).toBe(8);
     expect(vary[6]).toBeGreaterThan(0);
     expect(vary[6]).toBeLessThan(rootTone);
-    const rootRun = [vary[6], Math.min(1, rootTone * (1 + vary[1]) * (1 + vary[3]))];
-    const rootSpread = rootTone * Math.max(vary[1], vary[3]);
-    expect(rootSpread).toBeGreaterThan(tol);
-    const rootFaults = (b: Uint8Array, must = true): string[] => [...toneFaults(b, roots, row, rootRun, tol, must, false), ...toneUnevenFaults(b, roots, row, rootTone, rootSpread, must)];
+    // (take 42: an upright other head may bear bark of its own tone, the data's variantRootToneEach times rootTone; the bounds go by the head's own tone)
+    const rootRunOf = (tone: number): number[] => [vary[6], Math.min(1, tone * (1 + vary[1]) * (1 + vary[3]))];
+    const rootSpreadOf = (tone: number): number => tone * Math.max(vary[1], vary[3]);
+    const rootRun = rootRunOf(rootTone);
+    expect(rootSpreadOf(rootTone)).toBeGreaterThan(tol);
+    const rootFaults = (b: Uint8Array, must = true, tone = rootTone): string[] => [...toneFaults(b, roots, row, rootRunOf(tone), tol, must, false), ...toneUnevenFaults(b, roots, row, tone, rootSpreadOf(tone), must)];
     expect(fallenTone[0]).toBeLessThan(1);
     expect(beforeTone).toEqual([1, 1]);
     const filesOf = (table: Record<string, { tiers: Record<string, { file: string }> }> | undefined): string[] => [...new Set(Object.values(table ?? {}).flatMap((head) => Object.values(head.tiers).map((r) => r.file)))];
@@ -878,16 +880,32 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(proudEach.length).toBe(order.length);
     const standing = Object.entries(headTable.others ?? {});
     expect(standing.length).toBe(order.length);
+    // take 42: the bark of an upright other head bears the whole bark's tone times its own number of the data's variantRootToneEach (the far left head of S04 stands in
+    // grey-brown roots near its stone's tone); a head whose number is not 1 says its tone in its record (variant.rootTone), a head with 1 says nothing of it
+    const toneEach = data.numbers.variantRootToneEach.v as number[];
+    expect(toneEach.length).toBe(order.length);
+    const ownRootTone = (name: string): number => Math.round(rootTone * toneEach[order.indexOf(name)] * 1e4) / 1e4;
+    type RootToneSaid = { variant?: { rootTone?: number; rootKeep?: number; bare?: boolean } };
     for (const [name, head] of standing) {
       const [whole, gain] = proudEach[order.indexOf(name)];
       expect(whole).toBeGreaterThan(0);
       expect(gain).toBeGreaterThan(0);
+      expect(ownRootTone(name)).toBeGreaterThan(vary[6]);
+      expect(ownRootTone(name)).toBeLessThan(1);
       for (const t of TIERS) {
         const record = head.tiers[t];
-        expect(rootFaults(read(record.file), false), record.file).toEqual([]);
+        expect(rootFaults(read(record.file), false, ownRootTone(name)), record.file).toEqual([]);
+        expect((record as RootToneSaid).variant?.rootTone, record.file).toBe(toneEach[order.indexOf(name)] === 1 ? undefined : ownRootTone(name));
         expect(stoneFaults(record.file, record as ToneSaid, whole, gain), record.file).toEqual([]);
       }
     }
+    // broken copies: the file of a head with bark of its own tone held to the whole bark's tone, and the sample head's file, whose bark bears the whole bark's tone, held to that head's
+    const rooted = (name: string): boolean => standing.some(([n, head]) => n === name && TIERS.every((t) => (head.tiers[t] as RootToneSaid).variant?.bare !== true && ((head.tiers[t] as RootToneSaid).variant?.rootKeep ?? 0) > 0));
+    const ownToned = order.filter((name, at) => toneEach[at] !== 1 && rooted(name));
+    expect(ownToned.length).toBeGreaterThan(0);
+    const fileOf = (name: string): string => standing.find(([n]) => n === name)![1].tiers[TIERS[0]].file;
+    expect(rootFaults(read(fileOf(ownToned[0])), false).length).toBeGreaterThan(0);
+    expect(rootFaults(read(headRecord(sources, TIERS[0]).file), true, ownRootTone(ownToned[0])).length).toBeGreaterThan(0);
     // the unit's fallen heads: the stone from the least to the most, the roots where a head lies in roots
     const lying = filesOf(headTable.fallen);
     expect(lying.length).toBeGreaterThan(0);

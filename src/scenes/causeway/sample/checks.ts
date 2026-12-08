@@ -1190,20 +1190,29 @@ export function rootReachFaults(records: Record<string, { roots?: RootsSaid }>, 
  * `roots.hollowReachM`, metres: the blue of the roots' point colour, which the look's recipe shades by). A
  * record that says either says its head's own number; and a head whose reach is not the other heads' common one
  * (`reachOfOthers`: it was baked anew for it) and that keeps roots has to say its reach at every tier. A head the
- * data has no number for is a fault. Nothing where it holds.
+ * data has no number for is a fault. Where `sideThickOf` is given (take 41, `variantRootSideThickEach`, the
+ * record's `variant.rootSideThick`: by what the roots of a head's sides and back alone are multiplied once more):
+ * a record that says it says its head's own number, and a head that keeps roots and whose number is not 1 (it was
+ * baked anew for it) has to say it at every tier. Nothing where it holds.
  */
-export function otherRootsFaults(table: Record<string, { tiers: Record<string, { variant?: { rootKeep?: number; rootThick?: number; bare?: boolean }; roots?: RootsSaid }> }>, thickOf: (head: string) => number | undefined, reachOf: (head: string) => number | undefined, reachOfOthers: number): string[] {
+export function otherRootsFaults(table: Record<string, { tiers: Record<string, { variant?: { rootKeep?: number; rootThick?: number; rootSideThick?: number; bare?: boolean }; roots?: RootsSaid }> }>, thickOf: (head: string) => number | undefined, reachOf: (head: string) => number | undefined, reachOfOthers: number, sideThickOf?: (head: string) => number | undefined): string[] {
   const faults: string[] = [];
   for (const [head, row] of Object.entries(table)) {
     const [thick, reach] = [thickOf(head), reachOf(head)];
+    const side = sideThickOf?.(head);
     if (thick === undefined || !(thick > 0)) faults.push(`"${head}": the data has no thickness over 0 for this head's roots (${String(thick)})`);
     if (reach === undefined || !(reach > 0)) faults.push(`"${head}": the data has no reach over 0 for the shade under this head's roots (${String(reach)})`);
+    if (sideThickOf !== undefined && (side === undefined || !(side > 0))) faults.push(`"${head}": the data has no thickness over 0 for the roots of this head's sides and back (${String(side)})`);
     for (const [tier, record] of Object.entries(row.tiers)) {
       const v = record.variant;
       if (v?.rootThick !== undefined && v.rootThick !== thick) faults.push(`"${head}" at ${tier}: its roots are thicker by ${String(v.rootThick)}, the data has ${String(thick)}`);
       const rooted = v?.bare !== true && (v?.rootKeep ?? 0) > 0;
       const said = record.roots?.hollowReachM;
       if (said === undefined ? rooted && reach !== reachOfOthers : said !== reach) faults.push(`"${head}" at ${tier}: its roots count as open from ${String(said)} m off the stone, the data has ${String(reach)} m for this head`);
+      if (sideThickOf !== undefined) {
+        const saidSide = v?.rootSideThick;
+        if (saidSide === undefined ? rooted && side !== 1 : saidSide !== side) faults.push(`"${head}" at ${tier}: the roots of its sides and back are thicker by ${String(saidSide)}, the data has ${String(side)} for this head`);
+      }
     }
   }
   return faults;
@@ -1748,6 +1757,52 @@ export function apartFaults(apart: { leastM: number; nearest: string }, limits: 
   if (Math.abs(limits.turnDeg) > limits.turnMostDeg) faults.push(`the head is turned ${limits.turnDeg} degrees beyond the layout's turn: the scan tries ${limits.turnMostDeg} to either side at most.`);
   const steps = limits.turnDeg / limits.turnStepDeg;
   if (Math.abs(steps - Math.round(steps)) > 1e-9) faults.push(`the head's turn of ${limits.turnDeg} degrees is no whole count of the scan's step of ${limits.turnStepDeg}: the scan did not set it.`);
+  return faults;
+}
+
+/**
+ * The greatest moss any point of a model's stone carries, read from its point colour (red is moss), 0 to 1. A file
+ * with no mesh of the material, or whose stone has no point colour, throws.
+ */
+export function mossMostOf(bytes: Uint8Array, stone: string): number {
+  const glb = readGlb(bytes);
+  let most = -1;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      if (prim.attributes.COLOR_0 === undefined) throw new Error(`the stone of the .glb has no COLOR_0.`);
+      for (const colour of rowsOf(glb, prim.attributes.COLOR_0)) if (colour[0] > most) most = colour[0];
+    }
+  }
+  if (most < 0) throw new Error(`the .glb has no mesh of the material "${stone}".`);
+  return most;
+}
+
+/**
+ * The moss the other upright heads keep (take 42, the data's `variantMossShareEach`, the record's
+ * `variant.mossShare`: the share of all its moss a head's stone keeps; the far heads of `S04` are grey stone,
+ * nearly bare of green, where ours bore green caps and green at the lips). What is wrong with the heads' records
+ * and files against the data: a head the data has no share over 0 and up to 1 for is a fault; a record that says a
+ * share says its head's own; a head whose share is not 1 (it was baked anew for it) says it at every tier, and no
+ * point of its stone in that tier's file carries more moss than the share, within `tolerance` (`mostOf` reads the
+ * file: `mossMostOf`). A head whose share is 1 says nothing of it. Nothing where it holds.
+ */
+export function otherMossFaults(table: Record<string, { tiers: Record<string, { file: string; variant?: { mossShare?: number } }> }>, shareOf: (head: string) => number | undefined, mostOf: (file: string) => number, tolerance: number): string[] {
+  const faults: string[] = [];
+  for (const [head, row] of Object.entries(table)) {
+    const share = shareOf(head);
+    if (share === undefined || !(share > 0 && share <= 1)) {
+      faults.push(`"${head}": the data has no share over 0 and up to 1 of this head's moss (${String(share)})`);
+      continue;
+    }
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const said = record.variant?.mossShare;
+      if (said === undefined ? share !== 1 : said !== share) faults.push(`"${head}" at ${tier}: it keeps a share of ${String(said)} of its moss, the data has ${String(share)} for this head`);
+      if (share === 1) continue;
+      const most = mostOf(record.file);
+      if (!(most <= share + tolerance)) faults.push(`"${head}" at ${tier}: a point of its stone carries moss of ${most.toFixed(4)}, over the share of ${String(share)} the data leaves this head`);
+    }
+  }
   return faults;
 }
 
