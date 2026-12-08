@@ -533,7 +533,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true; shown?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -1254,6 +1254,11 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
     p.gaze = null;
   }
   const [least, most] = p.n.lookSeconds;
+  // The hand that went down for his look at an animal on the water (below) comes up as that look ends; where the
+  // look that is made last at this stop is still his (`lookAhead`, hands low as well), it stays down until that
+  // look has ended: a hand on its way up is not asked down anew, and would stand in the picture's view.
+  const lowOn = r.lates[i] && aheadDue(p, r, i);
+  const shownUp = (): void => { if (r.low !== null && r.low.shown === true && r.low.until === null) r.low.until = p.state.tick; };
   // At the foot of a climb down into water (the crossing's first stop; n2930, point 3 (4)): his look goes down at
   // the water before his feet, as far down as a head tilts, and then across, along the way he will wade, half of
   // what is left of the stop each.
@@ -1277,7 +1282,13 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   }
   for (let left = r.stops[i] - stoodBy(p, r, i); left > 0; left = r.stops[i] - stoodBy(p, r, i)) {
     const it = showsItself(p);
-    if (it) { p.gaze = it; p.wait(Math.min(left, least)); continue; }
+    // His look follows it down to the water under him: the hand at his right goes down for as long and the blade
+    // hangs (`lowTick`), as at every look that goes down to a thing (n3030, point 3: "hands and what they carry rest
+    // low; at most a tip shows at the frame's lower edge"; in the frame of tick 4,880 of the take of 12:04 AM MT,
+    // Dec 8, the hand stood right of the middle of his view and the blade half way up to its upper edge, over the
+    // water the animal swam in). It comes up as his look leaves the animal.
+    if (it) { if (rightHand !== undefined && r.low === null) r.low = { hand: rightHand, from: p.state.tick, until: null, shown: true }; p.gaze = it; p.wait(Math.min(left, least)); continue; }
+    if (!lowOn) shownUp();
     const before = p.state.tick;
     lookAround(p, 1);
     // While the lantern is up his look stays where it went (n2610, point 2); he looks about him once the hand is down.
@@ -1285,10 +1296,12 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
     // A last look is cut short where the stop is over before it.
     if ((p.state.tick - before) * p.dt > left + most) break;
   }
+  if (!lowOn) shownUp();
   p.gaze = null;
   lanternBack(p, r, took);
   // Last, where the picture of the next place was taken over a place his eyes do not come up to (`overSightOf`): the look as that picture looks, before he goes on.
   if (r.lates[i]) lookAhead(p, r, i);
+  shownUp();
 }
 
 /**
