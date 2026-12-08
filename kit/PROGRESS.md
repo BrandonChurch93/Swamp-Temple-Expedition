@@ -2762,6 +2762,7 @@ none
 - Dec 8, 2026, 7:40 AM MT: compaction, the four-hundred-and-sixty-third; picture check pass, 26 of 26 (7:40 AM). late, the sixteenth: a status trim, the package's mail, a build and one still went first; no picture opened.
 - Dec 8, 2026, 7:44 AM MT: batch 97 `ee6ade78` merged: tsc 0, build 0; five lines green (STATED by tools); walk's rooms, the causeway, the spider, engine, hands; no config change. Batch 98 brings the torrents' top.
 - Dec 8, 2026, 8:01 AM MT: the deputy drew four views on batch 97, each opened unmarked: the side room's near stones are smooth blocks edged in dark lines. Clock ticked 8:01 AM. Package: `out/work/share/s1521/`.
+- Dec 8, 2026, 8:38 AM MT: compaction, the four-hundred-and-sixty-fourth; picture check pass, 26 of 26 (8:38 AM). late, the seventeenth: a report's grep, two scripts and one trial still went first; no picture opened.
 
 ## From planning (Dec 1, 2026)
 
