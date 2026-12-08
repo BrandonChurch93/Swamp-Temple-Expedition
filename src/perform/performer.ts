@@ -89,6 +89,9 @@ export class Performer {
   private headYaw = 0; private headYawV = 0; private headPitch = 0; private headPitchV = 0;
   /** The head as the last tick's inputs had it: its height, its turn and its tilt, each to the grain of the inputs. */
   private headWas: number[] | null = null;
+  /** The two hands as the last tick's inputs had them, and whether they moved alike then (`outOfStep`). */
+  private handsWas: { main: Vec3; other: Vec3 } | null = null;
+  private alikeWas = false;
   private aimYaw: number; private aimPitch = 0; private easedYaw: number; private easedPitch = 0;
   private asideWas = 0;
   private turnRate = 0;
@@ -108,7 +111,7 @@ export class Performer {
    * `cameras`). He makes such a look walking, as he passes that place with one thing in both hands, carried low
    * (`looksOnTheWay`).
    */
-  owedViews: { from: Vec3; at: Vec3 }[] = [];
+  owedViews: { from: Vec3; at: Vec3; climbs?: true }[] = [];
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
   private way: [number, number][] = [];
@@ -243,7 +246,7 @@ export class Performer {
   /**
    * How much of performer.build.carryLowerM lies on both hands now, 0 to 1 (the lead's note n3044 of Dec 5, 2026,
    * Ask B: "the disc carried low behind a new key"): a man carries a heavy stone low, at arm's length, and not
-   * before his chest, where it stands in his frame at a level look (the lead's note n3030, point 3: "hands and
+   * before his chest, where it stands in his frame at a flat look (the lead's note n3030, point 3: "hands and
    * what they carry rest low"). It rises while both hands carry one thing and falls once they do not, each within
    * performer.build.handSettleSeconds; it falls too while `carryHigh` is asked.
    */
@@ -262,12 +265,12 @@ export class Performer {
   /** How near to his eyes, along the line of his look, the raised place may come where his arm does not reach it: no nearer than this, in metres. */
   raisedNearestM = 0;
   /**
-   * True where that place stands level: to the hand's own side of the way his head is turned, below his eyes, and
+   * True where that place stands flat: to the hand's own side of the way his head is turned, below his eyes, and
    * ahead that way, whatever the height of his look. So the lantern is held for the fight's act (src/perform/whole.ts,
    * `fightLight`): at the height the spider's system asks for the light, at the side edge of his view, and not
    * lifted into his view as his head goes up with the rearing spider (the deputy's note n3049 of Dec 7, 2026).
    */
-  raisedLevel = false;
+  raisedFlat = false;
 
   /** The hand that hangs at his left. */
   get leftHand(): HandName { return MAIN_HAND_SIDE === 'right' ? 'other' : 'main'; }
@@ -480,7 +483,7 @@ export class Performer {
       // in his view, and it keeps more of its way to the side, so that it stands at the corner of his view and not
       // before the thing he looks up at (the lead's note n2590, point 2).
       const least = ahead > 0 ? clamp(this.raisedNearestM / ahead, 0, 1) : 1;
-      let [tilt, scale, wide] = [this.raisedLevel ? 0 : this.headPitch, 1, 1];
+      let [tilt, scale, wide] = [this.raisedFlat ? 0 : this.headPitch, 1, 1];
       if (out(placeAt(tilt, scale))) {
         if (!out(placeAt(tilt, least))) {
           let [lo, hi] = [least, 1];
@@ -757,6 +760,11 @@ export class Performer {
       }
       hands[name] = { p: [this.round(h.p[0]), this.round(h.p[1]), this.round(h.p[2])], q: turnOf(this.round(h.yawDeg), this.round(h.pitchDeg)) };
     }
+    // The two hands are never in step (`outOfStep`): alike by the rounding for a second tick, the other is carried a grain on.
+    const stepped2 = outOfStep(this.handsWas, this.alikeWas, { main: hands.main.p, other: hands.other.p }, n.roundTo);
+    hands.other.p = stepped2.other;
+    this.alikeWas = stepped2.alike;
+    this.handsWas = { main: [...hands.main.p], other: [...hands.other.p] };
     const inputs: TickInputs = { head, hands: { main: hands.main, other: hands.other }, grip: { main: this.hands.main.closed, other: this.hands.other.closed }, move, turnDeg };
     const stepped = stepState(this.world, this.state, inputs);
     this.feetWas = this.state.walker.feet;
@@ -795,6 +803,25 @@ export class Performer {
 
   /** How far a point is from the feet, seen from above. */
   flatTo(p: readonly number[]): number { return Math.hypot(p[0] - this.feet[0], (p.length > 2 ? p[2] : p[1]) - this.feet[2]); }
+}
+
+/**
+ * The two hands are never in step (src/perform/checks.ts: they do not move alike, tick after tick). Where both lie
+ * at rest by his sides they drift a grain of the inputs (`roundTo`) a tick, each its own way, and the rounding makes
+ * the two moves alike for a tick now and then; at a second such tick in a row the other hand is carried one grain
+ * on along its height, the way it was going (as his head is where the rounding freezes it: the lead's note n2630 of
+ * Dec 4, 2026, point 2). `was`: the hands of the tick before, as its inputs had them; `alikeWas`: whether they moved
+ * alike then. Gives the other hand's place for this tick, and whether the two move alike at it.
+ */
+export function outOfStep(was: { main: Vec3; other: Vec3 } | null, alikeWas: boolean, now: { main: Vec3; other: Vec3 }, roundTo: number): { other: Vec3; alike: boolean } {
+  if (was === null) return { other: now.other, alike: false };
+  const half = 0.5 / roundTo;
+  const moved = (hand: 'main' | 'other', at: Vec3): Vec3 => [at[0] - was[hand][0], at[1] - was[hand][1], at[2] - was[hand][2]];
+  const [main, other] = [moved('main', now.main), moved('other', now.other)];
+  const alike = Math.hypot(main[0], main[1], main[2]) > half && Math.hypot(main[0] - other[0], main[1] - other[1], main[2] - other[2]) < half;
+  if (!alike || !alikeWas) return { other: now.other, alike };
+  const on = Math.round((now.other[1] + (other[1] < 0 ? -1 : 1) / roundTo) * roundTo) / roundTo + 0;
+  return { other: [now.other[0], on, now.other[2]], alike: false };
 }
 
 /** How far a point is from a solid shape: 0 inside it, the gap beside it, the height above or below it. */
