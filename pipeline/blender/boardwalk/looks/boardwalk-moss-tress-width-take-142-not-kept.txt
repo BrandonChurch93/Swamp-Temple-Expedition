@@ -1,0 +1,40 @@
+The hung moss's tresses kept wide to their lower end, take 142: tried once, NOT kept, taken back.
+Written Dec 7, 2026, 5:47 PM MT (clock read 17:47:11). The deputy's note n3074 ("Carry on with your list of n3071 meanwhile"),
+on down my own list: my worst place 1, the hanging moss reads as a comb of straight threads.
+
+A word of mine put right first. Of takes 140 and 141 I wrote that the comb comes from "the sheet's drawing (straight
+strokes)". I had not looked at the sheet. VIEWED 4:42 PM MT: its five sprigs are curled, tangled, ragged strands with wisps.
+That word was wrong; it stands in crossing-moss-wisps-take-140-not-kept.txt and in boardwalk-moss-from-limbs-take-141.txt
+beside this file, and in the take-141 section of src/scenes/REPORT-near.md on the scenes' branch. Those are left as pushed.
+
+What I then took to be the cause, MEASURED by reading build.py (the lines that lay a tress): a tress is one card that wears
+one whole sprig, as wide as its length x the sprig's own shape x a draw from moss.tressWide (0.16 to 0.3), narrowed to
+moss.tressTip01 (0.2) of that at its lower end. So a sprig is drawn squeezed sideways and its ragged end runs to a point.
+
+What it was. The step hang_moss.py beside shapes.json (no Blender) reads one more key, hangMoss.tip01: how wide a hung tress
+is at its lower end, as a share of its top; the rows between follow the bake's own line. MEASURED first (5:30 PM MT): without
+the key the step writes take 141's four files byte for byte. The run: tip01 0.9, every other number as take 141's.
+  MEASURED: 864 tresses (865: one on right-2 would now hang before a stone head's face and is not hung); the same places,
+  lengths and widths at the top (0.2 to 0.5 m); triangles 18,792, 20,888, 23,056, 25,224; no moss point within 0.6 m of the
+  walker's way lower than 1.9 m; parts 0, tsc 0, 34 files / 211 tests, build 0.
+  Seen (frames drawn 5:33 to 5:46 PM MT, built first, beside the look picture, the crossing's picture and take 141's
+  frames, unmarked): each hung tress draws as a dark slat with a square lower end; together they read as rows of hung
+  boards or rags, darker and heavier than take 141's.
+  Differs from the pictures: their moss hangs in bunches that thin out downward into ragged wisps; no square end anywhere.
+  Take 141's tresses, narrowed to a point, read as thin threads, which is nearer both pictures. Worse. Not kept.
+
+Taken back: the six files in the scenes' worktree by git checkout (MEASURED: the four trunk files equal take 141's again),
+the tree built again (0). The key does not stand in shapes.json (a note there says why); the step keeps the lines that read
+it. Nothing of take 142 is committed on the scenes' branch.
+
+What was learnt, plainly:
+- The sheet is not the cause of the comb, and the cards' narrowing is not either. Seen from 13 to 23 m a sprig fills its
+  card: the card's own outline is what shows. Narrowed to a point it shows a thread; not narrowed, a slat.
+- What the pictures have and ours lacks is the bunch: tresses of very unlike length hung close together from one twig, long
+  in the middle and short at the sides, with gaps between bunches, some bunches nearer and darker than others. Ours hang at
+  even steps along a limb, each plumb and much the same.
+- Next try, by rule in this step: bunches (uneven steps along the limb, a long middle and short sides in each bunch).
+
+Pictures beside this file (unmarked; the approved picture left):
+- look-LOOK-and-take-142-not-kept-film.jpg: the look picture and our frame with take 142.
+- crossing-test-S03-and-take-142-not-kept-film.jpg: the crossing's picture and our frame with take 142.

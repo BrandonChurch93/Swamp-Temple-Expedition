@@ -39,7 +39,7 @@ sys.path.insert(0, HERE)
 from thicken_moss import camera, seen, in_frame, boxes, pieces, KIND, WIDE  # noqa: E402
 
 SHAPES = json.load(open(os.path.join(HERE, 'shapes.json'), encoding='utf8'))
-STEP = SHAPES['hangMoss']; ROWS = SHAPES['moss']['tressRows'] + 1; SKIN = STEP.get('skin')
+STEP = SHAPES['hangMoss']; ROWS = SHAPES['moss']['tressRows'] + 1; SKIN = STEP.get('skin'); TIP = STEP.get('tip01'); GS = np.arange(ROWS) / (ROWS - 1)
 
 def main(src, out, root):
     cfg = json.load(open(os.path.join(root, 'config', 'showcase.json'), encoding='utf8'))
@@ -117,6 +117,9 @@ def main(src, out, root):
                 """Vectors turned about the upright line by this tress's angle."""
                 return np.stack([a[..., 0] * co + a[..., 2] * si, a[..., 1], -a[..., 0] * si + a[..., 2] * co], axis=-1)
             rel = (mid - mid[0]) * (length / long0); m2 = at + turned(rel); h2 = turned(half) * (wide / wide0)
+            if TIP is not None:
+                # tip01 (take 142): how wide the hung tress is at its lower end, as a share of its top; the rows between follow the bake's own line (1 - (1 - tip) g^1.5).
+                was = np.linalg.norm(half, axis=1) / np.linalg.norm(half[0]); h2 = h2 * ((1 - (1 - TIP) * GS ** 1.5) / np.where(was > 1e-6, was, 1.0))[:, None]
             Q = np.stack([m2 - h2, m2 + h2], axis=1).reshape(-1, 3)
             stands = None
             for cam2, rows in shields:
@@ -149,7 +152,7 @@ def main(src, out, root):
     def box(rows): return {'tresses': len(rows), 'across': [r3(min(q[0] for q in rows)), r3(max(q[1] for q in rows))] if rows else None,
                            'down': [r3(min(q[2] for q in rows)), r3(max(q[3] for q in rows))] if rows else None, 'nearestM': round(min(q[4] for q in rows), 1) if rows else None}
     said = {'file': os.path.basename(src), 'views': STEP['views'], 'seed': cfg['seed'], 'stemAt': [r3(stem[0]), r3(stem[1])], 'barkTrianglesInBand': in_band, 'places': len(places),
-            'hung': hung, 'notHungTooShort': too_short, 'notHungBefore': before, 'tressesHungAgainFrom': len(readable), 'skin': SKIN, 'longM': three(long_), 'wideAtTopM': three(wide_),
+            'hung': hung, 'notHungTooShort': too_short, 'notHungBefore': before, 'tressesHungAgainFrom': len(readable), 'skin': SKIN, 'tip01': TIP, 'longM': three(long_), 'wideAtTopM': three(wide_),
             'inTheFrameOfItsView': box(where), 'judgedAlsoIn': {name: box(rows) for name, rows in also_seen.items()}, 'mossTrianglesBefore': int(len(I))}
     if not hung:
         open(out, 'wb').write(b); said.update({'mossTrianglesNow': int(len(I)), 'bytes': len(b), 'sameBytes': True})
