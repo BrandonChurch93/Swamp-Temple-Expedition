@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 19,950 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 70,986 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 65,318 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 3,486 |
 
-The triangles above are take 51's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 52's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -727,3 +727,13 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take it back: set the numbers back from the `take51Note`s in the bake's shapes (take 50's stand in each).
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 4 files new, 21 the same bytes (MEASURED). 25 files. The full set 370,710 triangles and 18,954,908 bytes, the smaller set 42,959 triangles and 2,565,452 bytes.
+
+## Take 52 (Dec 7, 2026, 7:07 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `1b20d4c2`; the same command as take 1.
+- The page's still of take 51 beside S11 (its gap line above), gap 1: `his sleeves and trouser legs are dark blotched lumps, mottled all over, with ragged ends, where S11's are an even dull olive cloth with a few long soft folds`; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones, with folds`.
+- His sleeves and trouser legs (`things.skeleton.folds.drape`, numbers alone): the fallen cloth is stiffer against bending (`bending` 0.4 to 1.5), so that the modelling program's cloth solver lets it fall into fewer, longer folds; its net is a little wider (`stepM` 0.009 to 0.012 m); a fold's bottom is darkened less and only where it is deeper (`dark01` 0.35 to 0.15, `darkM` 0.006 to 0.012 m).
+- What the working look in the modelling program shows (lamp at the eye; never a frame of the page): the sleeves and legs smoother, in a few rounder folds, the fine crumple gone. Still wrong there, plainly: the legs are still thick rolls with no knee or cuff that is read, the forearm on the raised knee is one clump with the hand, and the jacket is as in take 51 (a smooth shell with a rim round its opening; no lapel, collar, pocket or button that is read). The page's still decides.
+- To take it back: set the four numbers back from `take52Note` in the bake's shapes (take 51's stand in it).
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 365,042 triangles and 18,741,312 bytes, the smaller set 42,959 triangles and 2,565,452 bytes.
