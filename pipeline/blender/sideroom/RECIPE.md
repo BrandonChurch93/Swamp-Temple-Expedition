@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 19,950 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 71,391 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 70,986 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 3,486 |
 
-The triangles above are take 50's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 51's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -712,3 +712,15 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take it back: set the numbers back from `take50Note`, `take50NoteBones`, `take50NoteWebs` and the lantern's `take50Note` in the bake's shapes (take 49's stand in each).
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 8 files new, 17 the same bytes (MEASURED). 25 files. The full set 371,115 triangles and 18,977,980 bytes, the smaller set 42,933 triangles and 2,564,276 bytes.
+
+## Take 51 (Dec 7, 2026, 5:15 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `1db6817d`; the same command as take 1.
+- The page's still of take 50 beside S11 (its gap line above): `the near jambs are bulging boulders stamped all over with pits of one size`, `the jacket is shut round a small upright window of ribs`, `the webs hard white threads`; the deputy's picture note of 2:31 PM MT, Dec 7, on take 48 on `main`: `the torso reads as a solid mannequin`.
+- The jacket's opening (`things.skeleton.body.cage`: `halfDeg` 29 to 40, `waist01` 1.0 to 1.2, `from01` 0.24 to 0.14, so that the spine is seen under the ribs; the dark bowl and the spine follow the opening). With it the cloth's fall starts further round (`body.drape.skinFrontDeg` [34, 58] to [52, 70]), the four pockets and their flaps lie further out (`fromDeg`/`toDeg` [37, 72], [36, 73], [37, 74], [36, 75] to [54, 84], [53, 85], [57, 87], [56, 88]), the skirt begins at 52 degrees (was 24) and the flaps' buttons sit at 69 and 72 degrees (were 54.5 and 55.5).
+- The skull (`skull.radiusM` 0.082 to 0.092 m, `upM` 0.105 to 0.113 m): S11's is about half as wide as the cage.
+- The two jambs (`stone.faces`, the row `^Jamb`, numbers of `of.near`, keys the stone script holds already; no line of that script changed): `hewnM` 0.024 to 0.014, `hewnScaleM` 0.16 to 0.3, `pitM` 0.028 to 0.012, `pitScaleM` 0.08 to 0.045, `pitFrom01` 0.2 to 0.35. Their courses stay the kind's: the still shows four on the lit face, as S11 does. A lower course (`courseM` 0.26 to 0.34 m on that row) stood as text for some minutes and was taken out before any bake.
+- Every web's threads dimmer (`thread01` times 0.6); their width and the fine gauze stay.
+- To take it back: set the numbers back from the `take51Note`s in the bake's shapes (take 50's stand in each).
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 4 files new, 21 the same bytes (MEASURED). 25 files. The full set 370,710 triangles and 18,954,908 bytes, the smaller set 42,959 triangles and 2,565,452 bytes.
