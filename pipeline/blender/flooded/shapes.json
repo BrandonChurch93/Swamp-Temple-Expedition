@@ -2475,19 +2475,20 @@
      "Ring under the surface"
     ],
     "material": "Green bronze ring",
-    "around": 28,
+    "around": 64,
     "roughAround": 14,
-    "sides": 10,
+    "sides": 16,
     "roughSides": 6,
     "wornShare01": 0.34,
-    "wornScaleM": 0.03,
-    "wet01": 0.5,
+    "wornScaleM": 0.02,
+    "wet01": 0.2,
     "note": "Take 5 (the lead's note n2930, point 6): the four pull rings, each of the layout's width and thickness (0.3 across, 0.05 thick), hanging upright as T-I's ring hangs in the mouth, its flat toward the way the layout pulls it. Each is one file, built where the layout has the ring at rest; the page moves it by what the stand-in is moved, as it moves the far door's block. The look's green bronze (`green-bronze-ring`). The heads of the back wall that two of them hang before are not built: that step is stopped.",
-    "tone": 0.68,
-    "toneM": 0.6,
-    "toneScaleM": 0.035,
+    "tone": 0.42,
+    "toneM": 1.3,
+    "toneScaleM": 0.06,
     "take49Note": "Take 49 (Dec 8, 2026; S10; the deputy's picture note of 4:47 AM MT, Dec 8, on `flooded.under` of `main` beside S10: `The jade ring: large, smooth and one even green`, where `S10 has a worn, stained ring`): the pool's ring dull and stained by the maker's tone as the three over the water are since take 42 (`tone` 0.45, `toneM` 0.5, `toneScaleM` 0.045 m: optional keys the script holds; new on this row) and worn deeper along its bar (`wornShare01` 0.14 to 0.28). No moss mask on it: green under the room's water is the lead's to allow (its mail of 4:48 PM MT, Dec 7: `Anything beyond this: ask me first`). The ring's place, its box and its bar's thickness stay the layout's; what holds it is not changed here (named in the report). Taken back by removing the three keys and setting `wornShare01` to 0.14.",
-    "take50Note": "Take 50 (Dec 8, 2026; S10; the page's still of `flooded.under` with take 49 beside S10: the ring is `an olive bronze with faint darker stains along its bar`, `still smooth`, `and it is now less green than S10's, a green patina with paler worn patches`): paler in the mean and more unlike from place to place by the maker's tone (`tone` 0.45 to 0.68, `toneM` 0.5 to 0.6, in patches `toneScaleM` 0.045 to 0.035 m across), so that pale worn patches stand beside dark stains, and worn a little deeper along its bar (`wornShare01` 0.28 to 0.34). Numbers alone; the ring's place, its box and its bar's thickness stay the layout's. Taken back by setting the four numbers to take 49's."
+    "take50Note": "Take 50 (Dec 8, 2026; S10; the page's still of `flooded.under` with take 49 beside S10: the ring is `an olive bronze with faint darker stains along its bar`, `still smooth`, `and it is now less green than S10's, a green patina with paler worn patches`): paler in the mean and more unlike from place to place by the maker's tone (`tone` 0.45 to 0.68, `toneM` 0.5 to 0.6, in patches `toneScaleM` 0.045 to 0.035 m across), so that pale worn patches stand beside dark stains, and worn a little deeper along its bar (`wornShare01` 0.28 to 0.34). Numbers alone; the ring's place, its box and its bar's thickness stay the layout's. Taken back by setting the four numbers to take 49's.",
+    "take51Note": "Take 51 (Dec 8, 2026; S10; the deputy's picture note of 8:54 AM MT, Dec 8, on `flooded.under` of `main` (take 48) beside S10: `the jade ring reads as a clean pale tube floating free in the middle of the frame`, where in S10 `it sits dark and worn in the great head's mouth at the right edge`; the page's still of take 50 beside S10: the ring is paler than take 49's, a smooth even green tube with a sheen, the stains of takes 49 and 50 do not read). Take 50's paler mean was the wrong way and is taken back past take 49's: `tone` 0.68 to 0.42. The stains stronger and broader so that they read from the eye of S10 through the room's water: `toneM` 0.6 to 1.3, `toneScaleM` 0.035 to 0.06 m. Less of the wet sheen: `wet01` 0.5 to 0.2. The worn bar's knobs finer, on more points so that they are not drawn as flats: `wornScaleM` 0.03 to 0.02 m, `around` 28 to 64, `sides` 10 to 16 (the smaller set keeps its 14 by 6). Numbers alone, of keys the script holds. The ring's place, its box, its width across and its bar's thickness stay the layout's (the lead's note n3043: `no change to the ring in the mouth now`): that it hangs before the head's brow and how large it stands against its head are the layout's and the camera's, measured by code in the report. Taken back by setting the seven numbers to take 50's."
    }
   ],
   "frames": [
