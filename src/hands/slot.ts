@@ -15,6 +15,12 @@ export interface HandPart {
   closed: boolean;
   /** The id of the thing in this hand, or null. A thing carried in both hands stands in both. */
   holds: string | null;
+  /**
+   * The point in the world this hand's arm runs toward from the wrist, where a slot states one: the slot of the
+   * hands held up into his own view states it for the hand with the light (./held-up.ts), and ./rig.ts (elbowOf)
+   * reads it in place of the point behind him. No slot of a state carries it: the state's arms stay as they are.
+   */
+  armTo?: Vec3;
 }
 
 export interface ThingPart {
