@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:05 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:17 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:17 PM MT, Dec 7: slip 263 said; the thinner coat's denser trial measured, the first trial chosen (the four have not run on this commit)
+
+- Slip 263 (about 10:14 PM MT, Dec 7): my memory was cut once more, right after the second trial ended, and I went on for about 3 minutes before the reread: I committed and pushed the bake branch's `e4b5d1bf` (its table of numbers alone), baked both files at that commit in scratch, wrote one line of my own notes and three scratch scripts, read this repo's texts of the spider's file by search, and brought my working tree to the pushed tip. No picture was opened, no mail sent, nothing was pushed to this branch, and nothing that moves the performer's take was pushed. The reread is done whole now.
+- The second, denser trial of the thinner coat (rough and preview tiers), MEASURED on this machine at the rough tier, the fight at tick 520, six frames, the same view: 21,471 hairs, 22.50 s a frame (21.58 to 23.88), 858,959 triangles; over the frame with no hair (20.17 s) that is 11.5 percent: over a tenth, so it is not taken (the lead's note n2710, point 2). Seen beside the first trial's frame, unmarked (STATED): only a little finer.
+- Chosen: the first trial (14,454 hairs; 21.33 s a frame, 5.8 percent over no hair; 3,921,256 bytes). Its numbers stand on the bake branch at `e4b5d1bf`; MEASURED there: the build at that commit writes the body's own file again byte for byte as it lies here (9,519,520 bytes, 34,729 hairs), and the thinner file with sha256 `823eae29f18b0d67bcb0ff0cb91e95ef6086e93315d72cad25812bcec13fce59`.
+- Next: that thinner file is laid here as a drawing alone, with my near checks and the take's count and sum beside it; then the report for 10:55 PM MT.
+- This commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 10:05 PM MT, Dec 7: slip 262 said; the thinner coat's trial measured, in scratch (the four have not run on this commit)
 
 - Slip 262 (about 9:57 PM MT, Dec 7): my memory was cut again right after the reread that entry 358 names, and I went on for about 6 minutes before a new reread: I wrote two lines of my own notes, read the four's logs, wrote and pushed entry 358, and started one wait on the trial with one look at its state. No picture was opened, no mail sent, no code of the repo changed, and nothing that moves the performer's take was pushed. The reread is done whole now (10:03 PM MT), beside the trial, text reads alone.
