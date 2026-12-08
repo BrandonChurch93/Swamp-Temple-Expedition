@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:26 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:30 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:30 PM MT, Dec 7: slip 264 said (steps before the reread after a cut); the four still run on the thirtieth take
+
+- Slip 264, mine: my memory was cut at about 10:26 PM MT, right after the four's start, and I went on before the reread that my brief puts first, for about 4 minutes (10:26 to 10:30 PM MT): I read the clock, the four's status file and my last report's text; wrote and pushed entry 361 of this report; wrote one line of my state; read my push tree by git (its head, whether main holds the offered head, the kept take's file) and listed three pictures' sizes; wrote the fill script and the texts of the report for 10:55 PM MT and ran one fill of it, not pushed. No picture opened, no mail, no code of the repo changed, nothing heavy beside the four, nothing that moves the take (report text alone). The reread is done whole now, beside the four, as reads of text alone. My state file's count stands at 264, twenty-five of them today.
+- Entry 361's text is checked again after the reread against my state file and the lay's check file: it holds.
+- The four run alone on `eeec9f7b0b11959ec977b19b93a1f3aae903dabf` since 10:26 PM MT (tsc and the build ended with exit 0; the tests run). This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 10:26 PM MT, Dec 7: the spider's thirtieth take laid (the thinner file with more and slimmer hairs; a drawing alone); the four run on it
 
 - Laid and pushed at 10:25 PM MT: `eeec9f7b0b11959ec977b19b93a1f3aae903dabf`, the spider's thirtieth take beside the fight's picture, by my own recommendation (the lead's n3045, point 2), where one revert takes it back. Six files: `public/models/spider/spider.rough.glb` (the file of the rough and preview tiers: 14,454 hairs where it had 8,920, each 1.45 times the film hair's breadth where it had 1.8; 3,921,256 bytes; sha256 `823eae29f18b0d67bcb0ff0cb91e95ef6086e93315d72cad25812bcec13fce59`), its record (`body.json`, `model.json`, `parts.json`), the row in `ASSETS.md` and the unit's recipe. No code and no test. The body's own file of the film tier is unchanged, byte for byte. From the bake branch at `e4b5d1bf14308622bdbdde2c7aa4b743e427d816`.
