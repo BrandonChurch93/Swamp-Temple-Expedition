@@ -296,7 +296,10 @@ describe('a surface of the look', () => {
     expect(front.lichen01).toBeGreaterThan(hall.lichen01);
     // More moss than the door's own face, on its ledges and in its joints.
     expect(front.moss01).toBeGreaterThan(door.moss01);
-    expect(front.mossMaskTimes).toBeGreaterThan(door.mossMaskTimes);
+    // Restated Dec 8, 2026 (the deputy's note n3084: the built door beside S05 is 'one flat even tan', where S05's has
+    // 'moss in its grooves and darker damp low down'): the door's moss stands twice over where the maker's mask puts it,
+    // as the front's does, and no more than the front's; its share stays under the front's (the line above).
+    expect(front.mossMaskTimes).toBeGreaterThanOrEqual(door.mossMaskTimes);
     // Laid in courses, as S05 has the tiers: a seam between courses, each a block high (between a hand and a stride),
     // where the door is one round slab with no seam (the lead's note n3040 of Dec 5: the gate's side light and bark; the
     // light showed a flat face).
@@ -755,6 +758,34 @@ describe('a surface of the look', () => {
     expect(door.glow).toBe(0);
     expect(door.through01).toBe(0);
     expect(door.clear01).toBe(0);
+  });
+
+  it('lays moss low on the round door, where the maker\'s mask puts it, in a stain and not a coat, and keeps the door\'s row to the door: a look read with another row for it differs in that one row alone (the deputy\'s note n3084 of Dec 8: the gate beside S05)', () => {
+    const door = look.surfaces.byName['round-door-stone'];
+    const hall = look.surfaces.byName['wet-wall-block-stone'];
+    // More moss than the hall's stone in the dark, by the mask more than once over; a stain, not a coat: at the whole
+    // share three times over the door stood as one even olive disc (a rough trial of Dec 8, 4:20 AM MT).
+    expect(door.moss01).toBeGreaterThan(hall.moss01);
+    expect(door.moss01).toBeLessThanOrEqual(0.6);
+    expect(door.mossMaskTimes).toBeGreaterThan(1);
+    expect(door.mossMaskTimes).toBeLessThan(3);
+    // No more lichen than it had: at half the share in larger flecks the door wore hard white chips (the same trials).
+    expect(door.lichen01).toBeLessThanOrEqual(0.25);
+    // Another row for the door: every number of the look but that row's own is what it was, the water's among them
+    // (outdoor water does not change) and every other surface's.
+    const file = read(config.look.file);
+    const row = file.surfaces.byName['round-door-stone'];
+    row.moss01 = row.moss01 / 2;
+    row.mossMaskTimes = 1;
+    const other = readLook(file, config.look.lightGroups, areaIds);
+    expect(other.surfaces.byName['round-door-stone'].moss01).not.toEqual(door.moss01);
+    expect(other.water).toEqual(look.water);
+    const without = (l: typeof look) => {
+      const { 'round-door-stone': _own, ...rest } = l.surfaces.byName;
+      return { ...l, surfaces: { ...l.surfaces, byName: rest } };
+    };
+    expect(without(other)).toEqual(without(look));
+    expect(Object.keys(other.surfaces.byName)).toEqual(Object.keys(look.surfaces.byName));
   });
 
   it('gives the alligator three rows by part: a dark hide that takes little of the sun\'s rim, a wet glossy eye, dull ivory teeth (the lead\'s note n3030 of Dec 5, point 4b)', () => {
