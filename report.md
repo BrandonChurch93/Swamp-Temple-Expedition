@@ -1,17 +1,17 @@
 # perform_builder: report
 
-Time: 1:08 PM MT, Dec 8, 2026 (from the clock). The report of the limit of 2:49 PM MT (the deputy's note n3118 of 12:49 PM MT) and of 2:55 PM MT (note n3045, point 1; the deputy's notes n3048, n3062). The next limit: 4:55 PM MT. MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
+Time: 2:26 PM MT, Dec 8, 2026 (from the clock). The report of the limit of 2:49 PM MT (the deputy's note n3118 of 12:49 PM MT) and of 2:55 PM MT (note n3045, point 1; the deputy's notes n3048, n3062). The next limits: 4:12 PM MT (n3131, the trial of the fight at 3.1 m, by mail) and 4:55 PM MT. MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
-- Branch `agent/perform`, head `0d13687f`, pushed 1:01 PM MT, Dec 8: **mend 7** (`25cb936c`) over `4386f4c2`, and `main` as it stood then (two text files of the kit since batch 99). **New in this report: mend 7, the next step named in the report of 12:33 PM MT, is built: the hand that put the blade away at the idol no longer comes up to lie across the lower edge of his look; it goes from his belt straight to the idol (p1, p2, p3).** The bend at the idol (`5356f122`, the four green on it) stays offered below; by n3118 it rides in batch 101 and nothing more is asked of it.
+- Branch `agent/perform`, head `0d13687f`, pushed 1:01 PM MT, Dec 8: **mend 7** (`25cb936c`) over `4386f4c2`, and `main` as it stood then (two text files of the kit since batch 99). **The whole four is green on it (below) and it is offered on the line for the batch.** **New in this report: mend 7, the next step named in the report of 12:33 PM MT, is built: the hand that put the blade away at the idol no longer comes up to lie across the lower edge of his look; it goes from his belt straight to the idol (p1, p2, p3).** The bend at the idol (`5356f122`, the four green on it) stays offered below; by n3118 it rides in batch 101 and nothing more is asked of it.
 
 ## Green or red, and by which lines
 
-- **Neither green nor red yet on the head `0d13687f`: the whole four runs on it**, alone, one worker, since 1:06 PM MT (`gates/batchc-0d13687f-one.log`); it ends at about 2:25 PM MT.
-- **GREEN, this folder's lines on mend 7** (the same source as the head; the merge after them brought two text files of the kit only): build 0; `tsc` clean; `src/perform`: 2 of 2 files, **149 of 149**; the take whole, 41,080 ticks, `1854c0d3` (MEASURED 12:51 PM to 1:00 PM MT, `gates/vt-m7b.log`). `tests/hands/reading.test.mjs` is left out of the four, as ruled.
-- **GREEN, the whole four on `5356f122`** (the bend `1ec4cd54`, mend 6 `71ef4d7b`, batch 98), alone, one worker, 10:57 AM to 12:15 PM MT (MEASURED, `gates/four-5356f122-green-1216.log`): build 0; the take before the lines 0; `npx vitest run` without `tests/hands/reading.test.mjs`: **252 of 252 files, 2,740 passed, 1 expected fail, 2 skipped**; determinism 0; the take whole, 41,026 ticks, `3efd926b`. Batch 99 was not in that four; this folder's lines on the merge with it: 147 of 147 (`gates/vt-b99.log`, 12:17 to 12:25 PM MT).
-- Seen in the lines' print, a measure and no fault by the check's own words (`src/perform/checks.ts`): the hand at his right inside his own column at the bent looks (0.146 to 0.165 m from his axis; left as it is, see the correction above) and on its way from his belt to the idol (0.178 m, 30 ticks).
+- **GREEN on the head: the whole four on `0d13687f`** (mend 7 `25cb936c`, the bend, mend 6, and `main` with batch 99), alone, one worker, 1:06 PM to 2:25 PM MT (MEASURED, `gates/four-0d13687f-green-1426.log`): build 0; `tsc` clean; the take before the lines 0; `npx vitest run` without `tests/hands/reading.test.mjs` (left out as ruled): **252 of 252 files, 2,743 passed, 1 expected fail, 2 skipped**; determinism 0; the take whole, 41,080 ticks, `1854c0d3`.
+- Before it, this folder's lines on mend 7 (the same source; the merge after them brought two text files of the kit only): `src/perform` 2 of 2 files, **149 of 149** (MEASURED 12:51 PM to 1:00 PM MT, `gates/vt-m7b.log`).
+- Before that, green too: the whole four on `5356f122` (the bend `1ec4cd54`, mend 6 `71ef4d7b`, batch 98), alone, one worker, 10:57 AM to 12:15 PM MT (MEASURED, `gates/four-5356f122-green-1216.log`): build 0; the take before the lines 0; `npx vitest run` without `tests/hands/reading.test.mjs`: **252 of 252 files, 2,740 passed, 1 expected fail, 2 skipped**; determinism 0; the take whole, 41,026 ticks, `3efd926b`. Batch 99 was not in that four; this folder's lines on the merge with it: 147 of 147 (`gates/vt-b99.log`, 12:17 to 12:25 PM MT).
+- Seen in the lines' print, a measure and no fault by the check's own words (`src/perform/checks.ts`): the hand at his right inside his own column at the bent looks (0.146 to 0.165 m from his axis; left as it is, see the correction above) and at his belt and on its way from there to the idol (0.200 m at the belt, 0.178 m on the way, ticks 34,090 to 34,149).
 - No red of mine known on the head.
 
 ## The take (its count of ticks and the first tick that moves)
@@ -79,7 +79,9 @@ The ticks at which he holds each look are MEASURED on that take (`gates/hold-063
 4. 12:47 to 12:51 PM MT: the test and its broken copy written and run alone, the prints kept (`gates/m7-print.log`). 12:49 PM MT: note n3118 saved word for word (the bend rides in batch 101; carry on with my own list; limit 2:49 PM MT).
 5. 12:51 PM to 1:00 PM MT: this folder's lines again with the new tests, 149 of 149 (`gates/vt-m7b.log`). 1:00 PM MT: committed `25cb936c` with its section in `src/perform/REPORT.md`; `main` had moved by two text files of the kit: merged; pushed `0d13687f` at 1:01 PM MT.
 6. 1:02 to 1:06 PM MT: the first input that differs measured (`gates/firstdiff-1302.log`); one low line each to the walk's and the hands' builders; his frame at ticks 34,100 and 34,186 of the new take drawn, paired and opened, unmarked (p1, p2, p3).
-7. 1:06 PM MT: the whole four started on `0d13687f`, alone, one worker. Beside it, text only: this report.
+7. 1:06 PM MT: the whole four started on `0d13687f`, alone, one worker. Beside it, text only: the report of 1:08 PM MT.
+8. 2:12 PM MT: note n3131 saved word for word (one scratch trial of the fight at 3.1 m, returned by mail; limit 4:12 PM MT); nothing of it run beside the four; the layout, the config and the sound list read for it.
+9. 2:25 PM MT: the four ended green; its log kept, its scratch cleared. This report; one short mail to the deputy (a head is ready).
 
 ## Pictures (unmarked)
 
@@ -89,9 +91,9 @@ The ticks at which he holds each look are MEASURED on that take (`gates/hold-063
 
 ## What comes next
 
-1. The whole four on `0d13687f` runs since 1:06 PM MT (about 79 minutes). When it ends green: that head on the `FOR THE BATCH` line and one short mail to the deputy. If it is red by a line of mine: mend it first.
+1. **Now, by n3131 (the deputy, 2:12 PM MT; limit 4:12 PM MT): one scratch trial of the fight at 3.1 m.** A copy off every branch on `5356f122`; in that copy alone the walker's place in the fight (the hall's path point after the cut webs, z -16.0) goes 0.6 m back to z -15.4: one row of the layout, and it brings his eyes nearer the place picture 08 was taken from (z -15.09), while the spider's place and the picture's camera stay. The layout is never committed or pushed; its sha256 said before and after; the copy removed after; nothing under `sound/` touched. Returned by mail: the pair beside Picture 08 at 3.1 m and at 2.5 m, the take's ticks and hash, the ticks that move, the rows and words that would move, the tests that go red.
 2. Then the next worst fault of my part beside its picture: the blade's tip in his look from the stair's foot in the flooded room and at the crossing's foot (measured on the head's take first; the hand asked down for those looks). After it: the fingers of the hand at his left at the lower left corner at his looks down with empty hands; the pier's edge at the look along the murals; the lantern over the disc-and-crescent panel at the act (ask R).
-3. Nothing changes at the fight (the deputy's words of 7:19 and 11:16 PM MT, Dec 7). Nothing more at the bend (n3118). Asks O, P, Q, R, T, U, V, W, X, Y, Z, AA stand with my recommendations; I go by (a) in each until a word comes.
+3. Nothing more at the bend (n3118). Asks O, P, Q, R, T, U, V, W, X, Y, Z, AA stand with my recommendations; I go by (a) in each until a word comes. Ask S (the fight's gap) is with the lead: the trial above.
 
 ## Asks, one line each, with my recommendation (n3045, point 2: I go by my recommendation, on my branch, where it can be taken back)
 
@@ -123,7 +125,7 @@ The ticks at which he holds each look are MEASURED on that take (`gates/hold-063
 - Z (not mine, named; new). The take's last 5.5 seconds show a near trunk and no crown: from about tick 40,700 to the end (41,032) the layout's "Near trunk right of the break" stands across the line from his eye to the top of the tree (MEASURED from the layout by code, `gates/last-0910.log`, `gates/end-0916.log`: a cylinder 2.8 m wide at the water, centre x 4.7, z 38.0; the boat goes from the last stop at x 2.3, z 38.0 toward x 8.3, z 58.0, and so behind that trunk as seen from the temple; at tick 41,028 the trunk stands from -0.24 to 0.08 of his half frame, the tree's top at 0.00; by 0.4 of that width, which the layout's note gives the trunk above its buttress, it is across from about 40,830). The line is clear for 3.3 of the stop's 6 seconds only (40,500 to about 40,700). Seen in this report's picture of tick 41,000. (a) an addendum bends the boat's last line so that it stays left of that trunk (straight on from the stop, at x 2.3, would do), and the film ends on the crown as SP12 says; (b) the trunk is moved; (c) it stays. I recommend (a). Where he looks is mine and mends nothing here: the trunk is between. The idol is in his hand at that look and out of his frame, as `world/inventory.json` has it ("In the walker's hand at the last look back (outline). Not in frame."): nothing changed.
 - AA (mine; new). Two things at the bend at the idol. (1) The config has no key for the most share of his frame's height a thing may fill at a close look; the 0.42 of n3099 stands once in `src/perform/whole.ts` (`CLOSE_SHARE_MOST`, the note cited beside it). (a) a key in the config, for instance under `performer.build`, and I read it by code; (b) it stays in my code. I recommend (a); until then (b). (2) I read 0.42 as the share at his look resting on the idol (MEASURED 0.419 to 0.420). At his looks about him from the same bent place the flat frame draws the idol up to 0.432 where it stands a third of the half width aside (before the bend: 0.340 against 0.332). (a) as built; (b) the bend comes down until no tick with the idol in frame is past 0.42: about 0.408 resting. I recommend (a): his eye stands in one place, no step is nearer.
 
-FOR THE BATCH: 5356f122 (the whole four green on it, 10:57 AM to 12:15 PM MT, on batch 98). It holds, over `1479255d` which batch 99 took: the look under the water where picture 10 was taken held with his head at rest (`71ef4d7b`) and the bend at the idol, 0.33 to 0.42 of his frame's height, by the deputy's note n3099 (`1ec4cd54`).
+FOR THE BATCH: 0d13687f (the whole four green on it, 1:06 PM to 2:25 PM MT, on `main` with batch 99). It holds all of `5356f122` (the bend at the idol by n3099 and the look under the water, which n3118 says ride in batch 101) and over it mend 7 (`25cb936c`): the hand that put the blade away at the idol goes from his belt straight to the idol and no longer lies across the lower edge of his look. The take: 41,080 ticks, `1854c0d3`.
 
 ## Open points, carried
 
@@ -201,4 +203,4 @@ FOR THE BATCH: 5356f122 (the whole four green on it, 10:57 AM to 12:15 PM MT, on
 
 ## Disk
 
-- Free 5002 MB.
+- Free 5039 MB.
