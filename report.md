@@ -1,6 +1,6 @@
 # perform_builder: report
 
-Time: 12:37 AM MT, Dec 8, 2026 (from the clock). The report of the limit of 12:55 AM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067, its words of 7:19 and 9:41 PM MT and its picture note of 11:16 PM MT, Dec 7). The next limit: 2:55 AM MT. MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
+Time: 1:31 AM MT, Dec 8, 2026 (from the clock). The report of the limit of 12:55 AM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067, its words of 7:19 and 9:41 PM MT and its picture note of 11:16 PM MT, Dec 7). The next limit: 2:55 AM MT. MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
@@ -8,9 +8,8 @@ Time: 12:37 AM MT, Dec 8, 2026 (from the clock). The report of the limit of 12:5
 
 ## Green or red, and by which lines
 
-- **Neither green nor red on the head: the whole four runs on `26910a11` (both mends above) since 12:17 AM MT, alone, one worker; it has not ended** (about 73 minutes; log `gates/batchc-26910a11-one.log`). The head named above is that commit or text over it (`src/perform/REPORT.md`, `main`'s kit text).
-- My folder's lines on the head's code, run alone, 12:04 to 12:11 AM MT (MEASURED, `gates/vt-line.log`): build 0, `tsc` clean, `npx vitest run src/perform` **141 of 141**; the take whole, 41,034 ticks, `ab98de1d`.
-- The last whole four that ended: **GREEN on `25c2d0fa`** (it holds `main`'s batch 92; the alligator's turn and picture 04's look on the climb), alone, one worker, 10:18 to 11:31 PM MT, Dec 7 (MEASURED, `gates/four-25c2d0fa-green-2331.log`): build 0; `npx vitest run` without `tests/hands/reading.test.mjs` (left out as ruled): 250 of 250 files, 2,716 passed, 1 expected fail, 2 skipped; determinism 0. **The two mends of this report have no whole four behind them yet.**
+- **GREEN on the head's code: the whole four on `26910a11`** (both mends at picture 04; `main` as of `9efea471`, kit text over batch 92), alone, one worker, 12:17 to 1:31 AM MT, Dec 8 (MEASURED, `gates/four-26910a11-green-0131.log`): build 0; `npx vitest run` without `tests/hands/reading.test.mjs` (left out as ruled): **250 of 250 files, 2,719 passed, 1 expected fail, 2 skipped**; determinism 0 (9 draws in 4 fresh browser processes, the same bytes); the take whole, 41,034 ticks, `ab98de1d`. The head named above is that commit and text over it (`src/perform/REPORT.md`, `main`'s kit text).
+- **Not yet run: `main`'s batch 93 (`1278cce7`, the deputy's words of 12:58 AM MT).** It is merged on my machine only (`14d26a2a`: code of the creatures, the hands, the scenes and the world, models, two config files); my folder's lines and then a whole four run on it next; nothing of it is pushed before.
 - No red of mine known on the head.
 
 ## The take (its count of ticks and the first tick that moves)
@@ -106,7 +105,7 @@ The ticks at which he holds each look are MEASURED (`gates/hold-2008.log`, `gate
 - For the lead, a row and no ask of mine: the crossing's stop at `[0.6, -2.2, 28.0]` has three seconds with the note "The alligator eyes shine once more, off to the right (3 s)", but the animal comes up only once the table has moved to `crossing.shallows`, when he stands 2.3 m further on with his back to it (read from `world/layout.json` and the cues by code; STATED by me, the print not kept). The cue's timing against the stop.
 - V (new; I go by (a): nothing built). At the log run's sill (picture 06, taken 0.82 m over the floor, at the logs' height; his eyes stand 0.83 m over it and see the logs from above: MEASURED from the layout, `gates/logrun06-2257.log`): (a) he stays upright, as answered at the spider (ask L) and with ask N; (b) he lowers his head to the camera's height for one longest look along the picture's line and rises to pick his moment (as on the landing of the side room). I recommend (a) and go by it: both like asks were answered so. Say (b) and I build it.
 
-FOR THE BATCH: 8c2dd9c1 (unchanged since 11:31 PM MT, Dec 7: its code is `25c2d0fa`, whole four green on it; over it only text and `main`'s kit text). The two mends of this report (`49b2009c`, `8da9b99f`) are NOT offered yet: their whole four runs since 12:17 AM MT.
+FOR THE BATCH: 5596227e (its code is `26910a11`: the whole four ended GREEN on it at 1:31 AM MT, Dec 8; over it only `src/perform/REPORT.md` text and `main`'s kit text as of `9efea471`). It holds both mends at picture 04 (`49b2009c`, `8da9b99f`). `main`'s batch 93 (`1278cce7`) is not in it: that merge lies on my machine (`14d26a2a`), unpushed until this folder's lines have run on it.
 
 ## Open points, carried
 
@@ -172,7 +171,8 @@ FOR THE BATCH: 8c2dd9c1 (unchanged since 11:31 PM MT, Dec 7: its code is `25c2d0
 - Slip 16 (9:07 PM MT, Dec 7, from the clock): after my memory was cut at about 9:06 PM I ran a still (tick 4,800) and wrote a state line before I read the saved notes again; read whole at 9:07 PM, two commands late. No note was missed.
 - Slip 17 (10:21 PM MT, Dec 7, from the clock): after my memory was cut at about 10:19 PM I read four of my own scratch files by script (the stills' records and the take's page; nothing run beside the four, nothing written, nothing pushed) before I read the saved notes again; read whole at 10:21 PM, four commands late. No note was missed.
 - Slip 18 (10:50 PM MT, Dec 7, from the clock): after my memory was cut at about 10:45 PM I pushed a text commit with `main`'s kit text (`f8ac8587`), pushed the report again and polled the four before I read the saved notes again; read whole at 10:50 PM, six commands late. No note was missed; nothing ran beside the four.
+- Slip 19 (12:42 AM MT, Dec 8, from the clock): after my memory was cut at about 12:38 AM I polled the running four once (a read of its state; nothing run beside it, nothing written, nothing pushed) before I read the saved notes again; read whole at 12:42 AM, one command late. No note was missed.
 
 ## Disk
 
-- Free 3664 MB.
+- Free 4723 MB.
