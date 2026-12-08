@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 21,830 |
 
-The triangles above are take 60's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 61's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -846,3 +846,13 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - Seen in working looks in the modelling program, never as frames of the page (the made files under the maker's tone alone, from S11's eye, unmarked; kept outside the repo): the book lies askew on the slab, its right side nearer the eye, as S11's does, a little less than S11's. The joints' masks are not shown there. MEASURED from the made files instead: the tenth part of the points of each jamb that is most shut stood at a blue of 0.23 and stands at 0.38; the back wall's at 0.07 and 0.22. What the page makes of the joints is read from its next still.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 21 files new, 4 the same bytes (MEASURED). 25 files. The full set 444,118 triangles and 22,572,040 bytes, the smaller set 58,577 triangles and 3,491,868 bytes.
+
+## Take 61 (Dec 8, 2026, 11:17 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `6f9f4fc9`; the same command as take 1.
+- The page's still of take 59 beside S11 (this RECIPE, its gap line): `his cloth is one mottled brown-ochre mass, lumped on the thighs, with no collar, flap or button to be read`; and of the back wall: `Of the look: the yellow light on him and the dark back wall, against S11's pale shaft on mid-grey stone`.
+- The back wall is not the look's alone (the row `^Cell (back wall|wall, left)` of `stone.faces`, its `take61Note`). MEASURED from the made files: the middle point of the back wall's file stood at a blue of 0.35 in take 59 and at 0.48 in take 60, where the wall left of the camera stands at 1.0: the hewn, pitted skin of this row reaches the whole back wall and shut its hollows by the look's blue mask and by the maker's tone both. Three numbers of `of.near`: `hewnShut01` 0.6 to 0.35, `pitShut01` 0.75 to 0.5, `tone01` 0.8 to 0.5. No point moves. MEASURED after the bake: the middle point of the back wall's file stands at a blue of 0.54 (0.48 in take 60) and its tenth most shut at 0.36 (0.22); the maker's tone there has its middle at 0.89 (0.78).
+- His cloth (`things.skeleton.take61Note`): every fold's bottom drew as dark as a sewn edge, so that the folds were the mottle and no seam was told from them. `clothStain.fold01` 0.6 to 0.45, `body.front.seamTone01` 0.45 to 0.65, `body.front.buttons.rM` 0.016 to 0.02 m. The cloth's colour and the light on it stay the look's. Not taken here: trousers told from the jacket, the jambs' skin, the tins, the lantern (ask 25).
+- Seen in working looks in the modelling program, never as frames of the page (the made files under the maker's tone alone, from S11's eye, unmarked; kept outside the repo): the jacket's fronts, its collar and the edge of a pocket are told as darker lines on the cloth, and the cloth is less of one mottle; a button is still not read from the judged eye. The walls' masks are not shown there: what the page makes of the back wall is read from its next still.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 3 files new, 22 the same bytes (MEASURED). 25 files. The full set 444,118 triangles and 22,571,980 bytes, the smaller set 58,577 triangles and 3,491,868 bytes.
