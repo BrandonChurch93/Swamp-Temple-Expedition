@@ -216,3 +216,19 @@ three cases and the file stand again where they stood in batch 91, with one case
 brought them back is UNKNOWN: the batch holds the engine's `293e56d0` (a page at rest cuts the look's cards
 as a film frame does), which changes `src/core/renderer.ts` and `src/core/sampler.ts`, and five other heads;
 none was run apart. Ask 29 in `report.md` is updated with these numbers.
+
+## After the lines: `main` merged
+
+`origin/main` moved while the lines ran, by kit text alone: `880c3b6e` (four commits over `f589073d`).
+Merged into the batch (`a7a63826`) after the report's commit (`bff66f3a`): against the head the lines ran on
+it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 14 in, 6 out, and no other file. The fourteen
+test files that read those two files and the runner's own test ran again on the merge: 15 of 15 files, 267
+of 267 tests; `npx tsc --noEmit -p .` 0. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 95 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid (the deputy's
+notes of 1:43 and 2:45 AM MT, Dec 8, name the engine's `e0f9a736`, the walk's `9240911f` and perform's
+`5596227e`, each by its own line).
