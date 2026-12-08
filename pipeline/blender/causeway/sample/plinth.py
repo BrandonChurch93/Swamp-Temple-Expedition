@@ -47,13 +47,18 @@ def build(N, size, vox, seed=0):
     if count > 0:
         zc, R = share_z * H, share_r * min(W, H)
         rho = np.sqrt(X * X + (Z - zc) ** 2)
-        front = Y < -D / 2 + 2.0 * max(depth, gd)
+        slab = -D / 2 + 2.0 * max(depth, gd)
+        front = Y < slab
         whole = form.rbox(X, Y, Z, mid, half, N("plinthEdgeRoundM")).astype(np.float32)
         disc = front & (rho < R + gw)
         F = np.where(disc, whole, F).astype(np.float32)  # the round face is one block: no joint crosses it
         for k in range(1, int(count) + 1):
             r = R * k / count * (1.0 + rng.uniform(-0.04, 0.04))
-            slot = np.minimum(gw / 2 - np.abs(rho - r), np.minimum(-Y, F + gd))
+            # cut from the front alone, inside the slab the round face stands in. Held to the front half alone (as it was to
+            # take 48), a ring whose top or bottom came within its depth of the plinth's top or bed cut a thin slot on under
+            # that skin to the block's middle: unseen from outside, and it turned the normals there (found Dec 8, 2026, when
+            # the ring went 0.03 m deep: the near right plinth's rough file had 0.642 of its normals outward, 0.866 with this)
+            slot = np.minimum(gw / 2 - np.abs(rho - r), np.minimum(slab - Y, F + gd))
             F = form.smax(F, slot.astype(np.float32), soft)
     g.F = F.astype(np.float32)
     # wear: the stone's skin moves in and out a little, large and small, by the seed, as the head's does
