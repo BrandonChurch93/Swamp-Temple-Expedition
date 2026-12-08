@@ -1686,13 +1686,13 @@
     "note": "Take 15: the sleeves and the trouser legs are no smooth pipes: every stepM along its way a ring whose girth swells and draws in by amp01 (two waves, longM and shortM long), which sags sagM off its line and stands in three soft ridges round (ridge01). By eye beside S11, unmarked.",
     "drape": {
      "sides": 36,
-     "stepM": 0.009,
+     "stepM": 0.012,
      "frames": 30,
      "steps": 10,
      "massKg": 0.02,
      "tension": 40,
      "shear": 10,
-     "bending": 0.4,
+     "bending": 1.5,
      "slack01": 0.03,
      "air": 1.0,
      "clearM": 0.003,
@@ -1702,12 +1702,13 @@
      "seatWideM": 2.0,
      "heldPastM": 0.03,
      "farM": 0.3,
-     "dark01": 0.35,
-     "darkM": 0.006,
+     "dark01": 0.15,
+     "darkM": 0.012,
      "torn": {
       "M": 0.025,
       "waves": 2
-     }
+     },
+     "take52Note": "Take 52 (Dec 7, 2026; the page's still of take 51 beside S11, gap 1: `his sleeves and trouser legs are dark blotched lumps, mottled all over, with ragged ends, where S11's are an even dull olive cloth with a few long soft folds`; numbers alone): the fallen cloth is stiffer against bending (`bending` 0.4 to 1.5), so that it falls into fewer, longer folds and no fine crumple; its net is a little wider (`stepM` 0.009 to 0.012 m); a fold's bottom is darkened less and only where it is deeper (`dark01` 0.35 to 0.15, `darkM` 0.006 to 0.012 m). Taken back by setting the four numbers back."
     },
     "take51Note": "Take 51 (Dec 7, 2026; the page's still of take 50 beside S11, gap 2: his sleeves and trouser legs draw as a dark ragged shag where the jacket's body, with `body.drape.dark01` 0.5, draws even): the fallen sleeves' and legs' creases are darkened less (`drape.dark01` 0.75 to 0.35) and their hems are torn less deeply (`drape.torn.M` 0.045 to 0.025 m). Numbers alone. Taken back by setting them back."
    },
