@@ -37,8 +37,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 21256,
-   "bytes": 1425836
+   "triangles": 22616,
+   "bytes": 1529196
   },
   {
    "part": "crossing.trunk-crossing-left-far",
@@ -49,8 +49,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 18664,
-   "bytes": 1231336
+   "triangles": 19288,
+   "bytes": 1278760
   },
   {
    "part": "crossing.trunk-crossing-right-1",
@@ -61,8 +61,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 23016,
-   "bytes": 1558944
+   "triangles": 24544,
+   "bytes": 1675072
   },
   {
    "part": "crossing.trunk-crossing-right-2",
@@ -73,8 +73,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 25536,
-   "bytes": 1692960
+   "triangles": 26024,
+   "bytes": 1730048
   },
   {
    "part": "crossing.trunk-crossing-right-far",

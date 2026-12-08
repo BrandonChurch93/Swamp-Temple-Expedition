@@ -33,6 +33,7 @@ export interface SchoolNumbers {
   wideM: number;
   highM: number;
   apartLengths: number;
+  apartAcrossLengths: number;
   tries: number;
   yawSpreadDegrees: number;
   pitchSpreadDegrees: number;
@@ -66,7 +67,7 @@ export function schoolNumbers(from: unknown = data.school): SchoolNumbers {
   const whole = (key: keyof SchoolNumbers): void => { over0(key); if (!Number.isInteger(s[key])) throw fault(key, `${s[key]} is no whole number`); };
   const from0 = (key: keyof SchoolNumbers): void => { if (typeof s[key] !== 'number' || !Number.isFinite(s[key]) || s[key] < 0) throw fault(key, `${String(s[key])} is no number from 0`); };
   whole('countLeast'); whole('countMost'); whole('sizes'); whole('tries');
-  over0('lengthLeastM'); over0('lengthMostM'); over0('longM'); over0('wideM'); over0('highM'); over0('apartLengths');
+  over0('lengthLeastM'); over0('lengthMostM'); over0('longM'); over0('wideM'); over0('highM'); over0('apartLengths'); over0('apartAcrossLengths');
   from0('yawSpreadDegrees'); from0('pitchSpreadDegrees'); from0('swayDegrees'); from0('swayHz');
   if (s.countMost < s.countLeast) throw fault('countMost', 'the most is not under the least');
   if (s.lengthMostM < s.lengthLeastM) throw fault('lengthMostM', 'the longest is not under the shortest');
@@ -88,15 +89,18 @@ export function fishRow(world: Pick<World, 'sources'>): SmallCreature {
 
 /**
  * The school of a seed: the same seed gives the same school, to the last number. Each fish is laid where, of the
- * places the seed offers it, it lies furthest from the fish laid before it; so the school is loose and even, as
- * picture 10 has it, and no two fish lie in one another (`apartLengths`: a school that cannot keep it stops, by
- * the number's name).
+ * places the seed offers it, it lies furthest from the fish laid before it. Two fish are clear of one another by
+ * `clearOf`: a fish is long and thin, so another may lie close over or beside it and not close before or behind it
+ * (`apartLengths` along the heading, `apartAcrossLengths` across it and up). A school that cannot keep it stops, by
+ * the number's name.
  */
 export function schoolOf(seed: number, numbers: SchoolNumbers = schoolNumbers()): FishOf[] {
   const stream = new Stream(seed, `creatures/${SMALL_FISH}`);
   const lengths = lengthsM(numbers);
   const half: Vec3 = [numbers.wideM / 2, numbers.highM / 2, numbers.longM / 2];
-  const apartM = numbers.apartLengths * numbers.lengthMostM;
+  // How clear two middles are of one another: 1 where they are just clear, each distance in its own least.
+  const least: Vec3 = [numbers.apartAcrossLengths * numbers.lengthMostM, numbers.apartAcrossLengths * numbers.lengthMostM, numbers.apartLengths * numbers.lengthMostM];
+  const clearOf = (p: Vec3, q: Vec3): number => Math.hypot((p[0] - q[0]) / least[0], (p[1] - q[1]) / least[1], (p[2] - q[2]) / least[2]);
   const offered = (): Vec3 => {
     // A point of a ball, evenly: of a cube's points the first that lies in the ball.
     for (;;) {
@@ -111,12 +115,12 @@ export function schoolOf(seed: number, numbers: SchoolNumbers = schoolNumbers())
     let at: Vec3 = [0, 0, 0];
     let clear = -1;
     // The places the seed offers it; more of them, up to the school's count times as many, while none is clear of the others.
-    for (let tried = 0; tried < numbers.tries || (clear < apartM && tried < numbers.tries * count); tried += 1) {
+    for (let tried = 0; tried < numbers.tries || (clear < 1 && tried < numbers.tries * count); tried += 1) {
       const p = offered();
-      const nearest = school.reduce((least, other) => Math.min(least, Math.hypot(p[0] - other.at[0], p[1] - other.at[1], p[2] - other.at[2])), Infinity);
+      const nearest = school.reduce((best, other) => Math.min(best, clearOf(p, other.at)), Infinity);
       if (nearest > clear) { clear = nearest; at = p; }
     }
-    if (clear < apartM) throw fault('apartLengths', `fish ${index} of seed ${seed} finds no place ${apartM} m from the others in the school's room`);
+    if (clear < 1) throw fault('apartLengths', `fish ${index} of seed ${seed} finds no place clear of the others in the school's room`);
     school.push({ index, size, lengthM: lengths[size], at, yawDegrees: numbers.yawSpreadDegrees * stream.bell(), riseDegrees: numbers.pitchSpreadDegrees * stream.bell(), phase01: stream.next() });
   }
   return school;
