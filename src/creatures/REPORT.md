@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:47 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:59 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:59 AM MT, Dec 8: slimmer legs and a softer paler hair at the joints, three trials in scratch beside picture 08
+
+- The largest gap of entry 389 taken first: the legs as thick fur columns. Three trials on the bake branch's tree, nothing committed, each baked (film and thinner) and drawn in a scratch tree at the fight, tick 520 of the hall's run, preview tier, from the scratch camera set back and from the walker's eyes, beside picture 08, unmarked.
+- Trial 63c (the legs' thickest radius 2.2 times the config's leg thickness, where it was 3.0; the joints' hair a little paler, tip 0.95 and root 0.36 where the leg's coat has 0.6 and 0.2): STATED from the pairs: the legs read as slender jointed limbs and the standing legs' arches are told; nearer the picture than the thirty-second take. The paler joints are hardly seen at this tier.
+- Trial 63d (radius 1.9; joints' tip 1.1, root 0.45): STATED: the legs begin to read as sticks beside the picture's; 2.2 is the nearer.
+- Trial 63e (radius 2.2 with the joints' tip 1.1 and root 0.45) is baked and its frame is being drawn at this writing: film file 9,520,444 bytes, 34,672 hairs; thinner 3,934,988 bytes, 14,456 hairs (MEASURED from the bake's log; the thirty-second take has 9,466,336 bytes and 34,457 hairs, 3,912,096 and 14,354). UNKNOWN yet why the count of hairs rose by 215 with the thinner legs; it is read from the script before any lay.
+- What still reads wrong in all three, plainly: the raised forelegs are straight rods in a V where the picture's bend twice; the feelers stand as two stubby tubes over the head; body and head one dark mass with no lit hair edge (the edge's light is the look's part); the eyes small pale dots.
+- Next: if 63e reads as 63c does, it is laid as a drawing alone (a thirty-third take), its lay check first; then the four on a tip that holds batch 94.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 3:47 AM MT, Dec 8: trial 63b seen at the film tier beside picture 08; slip 277
 
 - Slip 277, said as it was: after a cut of my memory (about 3:36 AM MT) I polled the waiting loop of the running film still once before the reread of my brief and notes. No other step came before the reread: no status read, no git, no picture, no mail, no edit, nothing that moves the take. The reread was then done whole, as reads of text alone, beside the running still. Slips since my last report: two (276 and 277).
