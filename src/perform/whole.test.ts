@@ -1213,7 +1213,7 @@ function carriedFaults(places: typeof pictured.places, reads: typeof pictured.re
  * its own (the lead's note n3040 of Dec 5, 2026, 1:16 PM MT: "Ask 1 (a look up the flight before he bends for the
  * disc, 4 s): yes"): the first camera of the next area stands within this area's bounds, seen from above, and no
  * other stop of this area's way lies nearer to it. With each: where that camera looks. And the stops beside which
- * the picture of the area ITSELF was taken, where its camera looks level or up (`own`, below; quality first, the
+ * the picture of the area ITSELF was taken, where its camera looks flat or up (`own`, below; quality first, the
  * lead's notes n3040, point 3, and n3045, point 1): `next` is then the stop's own unit.
  */
 const aheadStops = stopsIn.flatMap((stop) => {
@@ -1221,7 +1221,7 @@ const aheadStops = stopsIn.flatMap((stop) => {
   const laid = (unit: string | undefined): Laid => world.sources.layout.areas.find((a) => a.unit === unit) as unknown as Laid;
   const next = world.table.areas[world.table.areas.findIndex((a) => a.unit === stop.unit) + 1]?.unit;
   const [min, max, from, to] = [laid(stop.unit)?.bounds?.min, laid(stop.unit)?.bounds?.max, laid(next)?.cameras?.[0]?.p, laid(next)?.cameras?.[0]?.look_at];
-  // The area's own picture, where its camera stands within the area's own bounds and looks level or up: the stop
+  // The area's own picture, where its camera stands within the area's own bounds and looks flat or up: the stop
   // of the area's own way nearest that camera; what it looks at is the end of the camera's line of sight in its
   // own area: the last point of the line, read at every width of a body from the camera on, that is clear of
   // every solid of the still world by half a width and lies within the area's bounds.

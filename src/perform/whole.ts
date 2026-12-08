@@ -241,7 +241,7 @@ function overSightOf(p: Performer, area: unknown, next: unknown, point: unknown)
 }
 
 /**
- * Where the picture of an area was taken inside the area itself and looks level or up (world/layout.json: the
+ * Where the picture of an area was taken inside the area itself and looks flat or up (world/layout.json: the
  * area's first camera stands within the area's own bounds, seen from above, and its `look_at` lies no lower than
  * the camera), the stop of the area's own way that lies nearest that camera has the picture's look too, made as
  * the look where the picture of a next place looks is made (`lookAhead`), his hands low: as he goes on from that
@@ -674,7 +674,7 @@ function lanternUp(p: Performer, r: Route, where: string, seconds: number): bool
   r.up = { hand, from: p.state.tick, until: p.state.tick + Math.round((held + k.easeSeconds) / p.dt) };
   p.raisedTo = [k.leftM, k.belowM, k.aheadM];
   p.raisedNearestM = k.nearestM;
-  p.raisedLevel = false;
+  p.raisedFlat = false;
   return took;
 }
 
@@ -682,7 +682,7 @@ function lanternUp(p: Performer, r: Route, where: string, seconds: number): bool
 const FLINCH: SpiderAction = 'flinch';
 
 /**
- * Where the hand at his left holds the lantern for the fight's act, from his eyes, level (`Performer.raisedLevel`):
+ * Where the hand at his left holds the lantern for the fight's act, from his eyes, flat (`Performer.raisedFlat`):
  * to his left, below his eyes, ahead. As high as the spider's system asks for the light to count
  * (`creatures.spider.build.lightHeightM` over his feet, for the lantern that hangs under the hand as it hangs now),
  * and an eighth of the lantern's height over that; on the side edge of his view (`formats.captureFovDegrees`), so
@@ -718,7 +718,7 @@ function lightAtIt(p: Performer, r: Route): boolean {
   r.up = { hand, from: p.state.tick, until: Number.MAX_SAFE_INTEGER, fight: true };
   p.raisedTo = fightLight(p);
   p.raisedNearestM = p.raisedTo[2];
-  p.raisedLevel = true;
+  p.raisedFlat = true;
   return true;
 }
 
@@ -1152,7 +1152,7 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   const coming = p.walking && r.goal === at;
   // What the words of the stop name is looked at for the stop's seconds, once, whatever he has stood by it already.
   const sight = r.looked[i] ? null : r.sights[i];
-  // Where the picture of the area itself was taken beside this stop and looks level or up (`ownSightOf`): before he
+  // Where the picture of the area itself was taken beside this stop and looks flat or up (`ownSightOf`): before he
   // goes on from it, whatever he has stood by it already, he comes to stand on the stop, the hand at his right
   // going down as he comes, and looks where that picture looks (`lookAhead`).
   if (r.owns[i] && aheadDue(p, r, i) && (coming || p.flatTo(at) <= byM(p))) {
@@ -3404,7 +3404,7 @@ function backFromDoor(p: Performer): Vec3 | null {
 }
 
 /**
- * With empty hands he looks along the way he opened, level, for one breath (performer.build.breathSeconds); his
+ * With empty hands he looks along the way he opened, flat, for one breath (performer.build.breathSeconds); his
  * feet stand. Where the way goes on through a door of the place he steps back from it first and looks at its
  * middle (`backFromDoor`).
  */

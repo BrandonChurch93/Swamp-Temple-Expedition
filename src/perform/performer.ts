@@ -243,7 +243,7 @@ export class Performer {
   /**
    * How much of performer.build.carryLowerM lies on both hands now, 0 to 1 (the lead's note n3044 of Dec 5, 2026,
    * Ask B: "the disc carried low behind a new key"): a man carries a heavy stone low, at arm's length, and not
-   * before his chest, where it stands in his frame at a level look (the lead's note n3030, point 3: "hands and
+   * before his chest, where it stands in his frame at a flat look (the lead's note n3030, point 3: "hands and
    * what they carry rest low"). It rises while both hands carry one thing and falls once they do not, each within
    * performer.build.handSettleSeconds; it falls too while `carryHigh` is asked.
    */
@@ -262,12 +262,12 @@ export class Performer {
   /** How near to his eyes, along the line of his look, the raised place may come where his arm does not reach it: no nearer than this, in metres. */
   raisedNearestM = 0;
   /**
-   * True where that place stands level: to the hand's own side of the way his head is turned, below his eyes, and
+   * True where that place stands flat: to the hand's own side of the way his head is turned, below his eyes, and
    * ahead that way, whatever the height of his look. So the lantern is held for the fight's act (src/perform/whole.ts,
    * `fightLight`): at the height the spider's system asks for the light, at the side edge of his view, and not
    * lifted into his view as his head goes up with the rearing spider (the deputy's note n3049 of Dec 7, 2026).
    */
-  raisedLevel = false;
+  raisedFlat = false;
 
   /** The hand that hangs at his left. */
   get leftHand(): HandName { return MAIN_HAND_SIDE === 'right' ? 'other' : 'main'; }
@@ -480,7 +480,7 @@ export class Performer {
       // in his view, and it keeps more of its way to the side, so that it stands at the corner of his view and not
       // before the thing he looks up at (the lead's note n2590, point 2).
       const least = ahead > 0 ? clamp(this.raisedNearestM / ahead, 0, 1) : 1;
-      let [tilt, scale, wide] = [this.raisedLevel ? 0 : this.headPitch, 1, 1];
+      let [tilt, scale, wide] = [this.raisedFlat ? 0 : this.headPitch, 1, 1];
       if (out(placeAt(tilt, scale))) {
         if (!out(placeAt(tilt, least))) {
           let [lo, hi] = [least, 1];
