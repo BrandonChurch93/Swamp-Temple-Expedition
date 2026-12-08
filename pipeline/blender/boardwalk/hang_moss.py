@@ -33,6 +33,8 @@ With `bunch.crown` (take 145; without the key no draw is made for it and the ste
 has body at its top: after its own tresses a number drawn from `crown.count` of short ones hang up to
 `crown.asideM` aside of the place, each as long as a draw from `crown.longM` and as wide at its top as a draw from
 `wideM` times `crown.wideTimes`; with `skin`, their masks are a draw each from `crown.wet` and `crown.open`.
+A view's row that says `"crown": false` leaves the crown off every file that row holds for (no draw is made for
+it there): take 145 keeps the crown at the crossing's four files and leaves the landing's as take 144 wrote them.
 A view's row may name `files` (take 144): it then holds for those files alone, so a view added for the landing's
 trunks leaves the crossing's files as they were written.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
@@ -125,7 +127,7 @@ def main(src, out, root):
         long_b = BUNCH['longM'][0] + (BUNCH['longM'][1] - BUNCH['longM'][0]) * rng.uniform() ** BUNCH['longSkew'] if BUNCH else None
         per = BUNCH.get('perPlace', STEP['perPlace']) if BUNCH else STEP['perPlace']
         # A crown (take 145; without the key no draw is made for it): short, wide, darker tresses at the bunch's top, hung after the bunch's own.
-        n_own = int(rng.integers(per[0], per[1] + 1)); n_crown = int(rng.integers(CROWN['count'][0], CROWN['count'][1] + 1)) if CROWN else 0
+        n_own = int(rng.integers(per[0], per[1] + 1)); n_crown = int(rng.integers(CROWN['count'][0], CROWN['count'][1] + 1)) if CROWN and all(row.get('crown', True) for row, _ in cams) else 0
         for j in range(n_own + n_crown):
             c, order = readable[int(rng.integers(len(readable)))]; R = P[order]; mid = R.mean(axis=1); half = (R[:, 1] - R[:, 0]) / 2
             long0 = float(mid[0, 1] - mid[-1, 1]); wide0 = float(np.linalg.norm(half[0]) * 2)
