@@ -1,0 +1,15 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 tests/core/page.test.mjs -t packed with gzip
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/wt-m[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/core/page.test.mjs [2m([22m[2m4 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m[33m 23150[2mms[22m[39m
+     [33m[2m✓[22m[39m autopilot plays a take that is packed with gzip: told by its bytes, under its own name and under a plain one, unpacked by the browser, and the same take inside, by its id and its end [33m 16341[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (4)[39m
+[2m   Start at [22m 05:07:53
+[2m   Duration [22m 25.43s[2m (transform 1.22s, setup 0ms, import 1.92s, tests 23.15s, environment 0ms)[22m
+

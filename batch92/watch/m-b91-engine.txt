@@ -1,0 +1,18 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 tests/core/page.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/wt-m[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/core/page.test.mjs [2m([22m[2m4 tests[22m[2m)[22m[33m 270717[2mms[22m[39m
+     [33m[2m✓[22m[39m autopilot plays a take that is handed in as a file of the site named in the address: it ends in the state and at the tick that `npm run walk` gives for its inputs, and holds there; the page makes no take [33m 102030[2mms[22m[39m
+     [33m[2m✓[22m[39m autopilot with a take that is not there, or a word that is no file of the site: the page says that it is not played, and the walker stands at the start [33m 135856[2mms[22m[39m
+     [33m[2m✓[22m[39m autopilot plays a take that is packed with gzip: told by its bytes, under its own name and under a plain one, unpacked by the browser, and the same take inside, by its id and its end [33m 16123[2mms[22m[39m
+     [33m[2m✓[22m[39m autopilot with a file of the site that cannot be played, a packed file cut short or a file that holds no take: the page says the fault and plays nothing [33m 10091[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 04:46:24
+[2m   Duration [22m 272.97s[2m (transform 1.16s, setup 0ms, import 1.90s, tests 270.72s, environment 0ms)[22m
+
