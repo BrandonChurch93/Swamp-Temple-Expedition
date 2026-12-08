@@ -68,11 +68,14 @@ of its middle; with high shares a long hank keeps body down its length and does 
 Take 152, AS IT STANDS (Dec 8, 2026, 5:38 AM MT): RUN ONCE, NOT KEPT. The step's lines read `sideShare` and
 `raggedCut` from the row of a place whether or not the row says `own`, so the first row may say them too; it said
 them for one run and does not say them now. No line of the step changed for it. See bodyNote in shapes.json.
-Take 154 (written Dec 8, 2026, 7:35 AM MT, beside a four; NOT RUN when this is written; its python was never run):
+Take 154 (written Dec 8, 2026, 7:35 AM MT, beside a four; RUN ONCE 8:45 to 8:47 AM MT, Dec 8, without an error;
+framed and seen; NOT KEPT, taken back: the row's four keys are out of shapes.json again; these lines of code stay,
+and with no such key in any row the landing's seven files came out byte for byte as laid, MEASURED in that run):
 a row may say its own `bare01` (in place of bunch.bare01), `perPlace` (in place of bunch.perPlace), `asideM` (in
 place of bunch.asideM) and `wideM` (in place of the step's wideM, for a bunch's own tresses; the crown's keep the
 step's), so that one row may hang fewer, heavier bunches. Without those keys in a row no draw changes and the step
-writes the laid files byte for byte (to be MEASURED before anything is laid). See heavyNote in shapes.json.
+writes the laid files byte for byte (MEASURED for the landing's seven in the run of take 154; for the crossing's
+four to be MEASURED before the next take: `hang_moss.sh` must say SAME). See heavyNote in shapes.json.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
