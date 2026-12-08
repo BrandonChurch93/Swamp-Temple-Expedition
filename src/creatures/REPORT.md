@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:50 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:09 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:09 PM MT, Dec 8: the four on `93a57149` ended with one test ended by a closed browser; that file runs again alone
+
+- MEASURED: the four run alone on `93a57149404ad692fdfa5eb0325d4957ccdf5e95` (started 12:03:00 PM MT) ended at 1:07:46 PM MT, Dec 8. `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; `npm test` exit 1: "Test Files  1 failed | 252 passed (253)", "Tests  1 failed | 2739 passed | 1 expected fail | 2 skipped (2743)", "Duration  3818.38s".
+- The one test that failed is not of my folder: `tests/hands/reading.test.mjs`, the pick-up messages in the desktop view. Its printed fault: "Error: page.evaluate: Target page, context or browser has been closed", after the test's own line "ended by the machine and run once more". That is an ended browser: no red and no green (n2780). I name no result for this head yet.
+- Free on the work disk while the four ran: 943 MB at the least I read (12:27 PM and 1:03 PM MT); 1,326 MB at their end. The build's cache of packed models held 842 files before the build and 842 after it: none of the files I removed for room at noon was made again.
+- Room made at 1:08 PM MT (the build's folder and the tests' two built sites, each made again by a command): 1,996 MB free, 7,105 MB of memory available. `tests/hands/reading.test.mjs` runs again alone on the same head since 1:08 PM MT; in the four it took 538 s. I give both runs when it ends.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 12:50 PM MT, Dec 8: slip 307 said; the four still run alone on `93a57149`
 
 - Slip 307 (mine, between 12:45 and 12:50 PM MT, Dec 8, the four running alone on `93a57149`): after a cut of my memory I polled the wait of the running four once before the reread of my saved brief, though the summary I carried said in its first line that the reread comes before even one poll. Nothing else went before the reread: no push, no write, no picture, no mail, no read of code, my working tree untouched, nothing that moves the take. The reread was then done whole, beside the running four, as reads of text alone. My state file's count of slips stands at 307.
