@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:33 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:40 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:40 AM MT, Dec 8: slip 303 said; trial 66 on the bake branch at `6da60a0c`; the thirty-sixth take laid in scratch, its check running
+
+- Slip 303 (about 11:36 to 11:38 AM MT, Dec 8, nothing running): after a cut of my memory I went on before the reread of my saved brief. Before it I baked the chosen trial once more, wrote two lines of my own state, committed the trial's numbers on the bake branch and pushed that branch, baked a third time, wrote the scratch script of the lay and ran it on my working tree, where the seven files of the lay stand uncommitted. No picture was opened, no mail sent, nothing committed or pushed on `agent/creatures`, nothing that moves the take pushed. The reread was then done whole, with nothing running. It is the sixth slip since my report of 10:24 AM MT.
+- The bake branch `agent/creatures-bake` stands at `6da60a0c4dbecf2f42c84a1002c7e46485e1e88d` (pushed 11:36:47 AM MT): `proportions.json` alone, the numbers of trial 66 (t66f) with four notes that say what was tried and seen beside the fight's picture. MEASURED: three runs of both lines wrote the same bytes, two before the commit and one at it: `spider.glb` 9,634,956 bytes, sha256 `3d8c5a8934011ace49f7715f7d083116075be01862ddcd069d807dc4e1eb6e30`; the thinner file 3,970,192 bytes, sha256 `01e4171c2512c3672fcb3d8f6f645d7c542e550d64272fc36a743af5ca2c84fc`. Under 10,000,000 bytes.
+- The lay (the thirty-sixth take beside the fight's picture: the head as two dark lobes, smaller dark eyes, the thighs as pelt) is NOT on this branch yet. It stands uncommitted on my tree; my scratch check runs on it since 11:39:47 AM MT. It is committed only if the performer's whole take equals the pair of entry 433 (41,032 ticks, sum `d30db305…d4f5`) and the check's four lines are 0.
+- Next: the check's end, the lay's commit, the four alone on it, then the report of 12:55 PM MT.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 11:33 AM MT, Dec 8: slip 302 said; the take measured afresh on my tip with batch 99 in, before the next lay
 
 - Slip 302 (about 11:26 to 11:28 AM MT, Dec 8, a scratch check of the take running): after a cut of my memory I went on before the reread of my saved brief. I read the eight texts of my last report, opened the check's wait, wrote the first draft of the next report's section on slips and polled the wait once. No picture was opened, no mail sent, no git command run, no code read, no tree edited, nothing that moves the take. The reread was then done whole, beside the running check, as reads of text alone. It is the fifth slip since my report of 10:24 AM MT.
