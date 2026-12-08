@@ -44,9 +44,9 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
 | Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 65,274 |
 | Bedroll | `bedroll.glb` | 2,500 |
-| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 26,332 |
+| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 21,830 |
 
-The triangles above are take 59's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 60's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -835,3 +835,14 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - Seen in a working look in the modelling program, never as a frame of the page (the made files under the maker's tone alone, from S11's eye, beside S11, unmarked; kept outside the repo): his left leg lies out beside the right with the knee a little raised and the hand on it, as S11's man has it; the cloth of the thigh is still thick and lumped at the knee; the book's fore edges show their leaves as thin lines and the book is lower; the hat is no darker there than his cloth; the flags of the floor are dark beside the pale raised slab. What the page makes of it is read from the page's still, which follows with its gap line.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 11 files new, 14 the same bytes (MEASURED). 25 files. The full set 448,620 triangles and 22,767,296 bytes, the smaller set 58,693 triangles and 3,506,492 bytes.
+
+## Take 60 (Dec 8, 2026, 9:54 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `8a3c43c1`; the same command as take 1.
+- The deputy's picture note of 8:03 AM MT, Dec 8, on `sideroom.test` of `main` (take 56) beside S11: `The near stones, both jambs in the foreground: broad smooth faces whose cracks read as drawn dark lines; S11's are rough and pitted, chipped at the arrises, with moss in the joints and web from the jamb to the lamp`; its note of 1:09 AM MT: `black drawn seams, like a cartoon's outline`. The page's still of take 59 (this RECIPE, its gap line) still shows the left jamb's joints as black strokes on the orange-lit stone.
+- Two numbers of the room's stone (`stone.take60Note`): `masks.shut01` 0.55 to 0.4 (a joint's and a worn edge's blue stood at 0.45 and stands at 0.6); the blue of `behind.masks` 0 to 0.4 (what stands behind the blocks and is seen deep in a joint was fully shut, which the look draws black and holds the room's soft light off: READ in `src/world/surfaces.ts`, not changed). Every laid stone of the side room takes them. No point moves. Not taken here: the jambs' skin rougher, moss in the joints of the jambs, the web from the jamb to the lamp.
+- The journal (`things.journal.take60Note`): `turnDeg` 0 to -8, `acrossM` 0.43 to 0.39, `tallM` 0.33 to 0.30. S11's book lies askew on its slab; the layout's way ends at the journal's own place, so the turned book is made a little smaller and leaves its box no farther than before. MEASURED from the made file: 0.048 m out of its box at the most, along z (0.048 m since take 4); its top 0.037 m over its box.
+- A correction of take 59's line on the journal above, made with this take: it said the journal stood 0.048 m out of its box `upward`. It stood 0.048 m out along z, as since take 4 (the book's width across both pages lies along z, where its box is 0.35 m); its top stood 0.033 m over its box (0.055 m in take 58). MEASURED from the made files. The line above now says so.
+- Seen in working looks in the modelling program, never as frames of the page (the made files under the maker's tone alone, from S11's eye, unmarked; kept outside the repo): the book lies askew on the slab, its right side nearer the eye, as S11's does, a little less than S11's. The joints' masks are not shown there. MEASURED from the made files instead: the tenth part of the points of each jamb that is most shut stood at a blue of 0.23 and stands at 0.38; the back wall's at 0.07 and 0.22. What the page makes of the joints is read from its next still.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 21 files new, 4 the same bytes (MEASURED). 25 files. The full set 444,118 triangles and 22,572,040 bytes, the smaller set 58,577 triangles and 3,491,868 bytes.

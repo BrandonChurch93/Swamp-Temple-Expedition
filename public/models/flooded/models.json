@@ -302,9 +302,9 @@
    "materials": [
     "green-bronze-ring"
    ],
-   "triangles": 560,
-   "bytes": 26732,
-   "sha256": "e7c1e9ffc47ecd22b76dc2aace42abafa448ddb06f1f609ea3daac8ac8663d0c"
+   "triangles": 2048,
+   "bytes": 85352,
+   "sha256": "99cb2319bd311de2aba13248b0cf1c14db46ecd55a519001c297f7948974c100"
   },
   {
    "part": "flooded.roof-slabs-back-left-edge",
@@ -554,7 +554,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 807554,
+ "triangles": 809042,
  "dressing": [],
  "stone": {
   "solids": 38,
