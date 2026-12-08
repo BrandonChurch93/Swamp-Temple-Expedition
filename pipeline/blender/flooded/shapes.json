@@ -151,7 +151,7 @@
    "wornLine01": 0.0,
    "lowOverM": 2.4,
    "patchM": 0.7,
-   "jointHigh01": 0.35,
+   "jointHigh01": 0.9,
    "faceLow01": 0.3,
    "faceUp01": 0.08,
    "poolM": 1.3,
@@ -606,7 +606,8 @@
   "faceNormalsNote": "Take 25 (Dec 6, 2026): as the side room's take 29 (pipeline/blender/sideroom/shapes.json, `stone.faceNormalsNote`): a laid stone's corners take the way their largest faces look, so that a flat face is shaded flat up to its worn edge. No point moves and no triangle is added.",
   "facesTake29Note": "Take 29 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 28 beside S09: `the side walls' stones are clean and smooth as cut clay where S09's are rough hewn, stained and mossed in their joints`): the masks (moss, wet, the runs and stains down a wall) and the maker's tone stand at the corners of a face's cells and run evenly between them; with cells of 0.3 m a run of 0.35 m across could not draw. The left wall's three parts and the right wall take cells of 0.4 of the tier's (`of.cell01`, a new optional key of the stone script's `block`; 0.12 m at the film tier; the rough set keeps its own cells, `tiers.rough.fineCells` false, so that it grows no heavier), and the tone's mottle is stronger (`tone.M` 0.2 to 0.3). No stone moves: no draw of a stone's numbers is added or dropped. To take it back: remove `cell01` from the four rows.",
   "take32Note": "Take 32 (Dec 6, 2026; gap 3 of the page's still of take 31 beside S09: `each is a smooth plain face with no stain, moss or wet streak`): `streak` in the `of` of the four rows of the side walls, a new optional key read by the shared stone script: dark runs down the wall in the maker's tone (`_TONE`), bands 0.22 m wide and 3 m long from the hall's place alone, that run on over the joints, darker by up to 0.55. No point moves; the side walls' files alone are new by it. A step of walk_builder's own on n3045, point 2; it is taken back by removing the key from the four rows.",
-  "take33Note": "Take 33 (Dec 6, 2026, text before a look; gap 3 of the page's still of take 31 beside S09: `the hewn skin of the nearest stones is not to be found in the page`): `tone01` 0.5 in the `of.near` of the four rows of the side walls, a new optional key read by the shared stone script (the side room's take 36): the hollows of the hewn, pitted skin are darker by the maker's tone too. No point moves. It is taken back by removing the key."
+  "take33Note": "Take 33 (Dec 6, 2026, text before a look; gap 3 of the page's still of take 31 beside S09: `the hewn skin of the nearest stones is not to be found in the page`): `tone01` 0.5 in the `of.near` of the four rows of the side walls, a new optional key read by the shared stone script (the side room's take 36): the hollows of the hewn, pitted skin are darker by the maker's tone too. No point moves. It is taken back by removing the key.",
+  "masksTake47Note": "Take 47 of `walk_builder` in the flooded room (Dec 7, 2026; the deputy's picture note of 8:29 PM MT on `flooded.test` beside S09: `walls blotched grey, no green in the joints`; its note of 2:31 PM MT: `the walls flat grey`; the lead's note n3047, line 4: S09's side walls have `moss in the joints`; one number alone): the moss mask in a joint fell to `jointHigh01` 0.35 of its full strength 2.4 m over the room's floor, which is the height S09's eye stands at, so the joints of every wall the eye sees carried little. Now 0.9: a joint is mossed at every height, in the moss's own patches. Masks alone: no point moves and no count of triangles changes. The moss's colour is the look's. Taken back by setting the number back to 0.35."
  },
  "fullTier": "film",
  "tiers": {
