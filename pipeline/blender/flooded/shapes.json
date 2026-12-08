@@ -2294,7 +2294,7 @@
      "aroundM": 0.45
     },
     "tone": {
-     "base": 0.6,
+     "base": 0.45,
      "blotch": 0.4,
      "blotchScaleM": 0.06,
      "blotchFrom01": 0.62,
@@ -2446,7 +2446,8 @@
     },
     "take41Note": "Take 41 (S10; the deputy's note n3057 read as another agent's words and weighed: `The jade ring floats before a yellow dome`). The pool's ring head was a relief on a block: from S10's eye and from the walker's at the kerb, both over it, it showed a plain dome. It is a whole head in the round now, as the wall heads are (`whole`), with a ring head's open eyes (the lead's n3010, point 5), turned a little toward S10's eye (`yawDeg`) and leaning back (`whole.leanBackDeg`, a new optional key), so that the eye over it meets its face, its brow under the layout's own ring. It stands on its plinth inside its own box; no solid moves; the ring is the layout's and is not touched (the lead's n3043: `no change to the ring in the mouth now`).",
     "take42Note": "Take 42 (Dec 7, 2026; the page's still of `flooded.under` of take 41 beside S10: the ring head `too yellow, too smooth`): darker by the maker's tone (`tone.base` 1.15 to 0.8), more moss (`moss01` 0.5 to 0.7), more and deeper pits that are dark (`whole.stone.pitM` 0.012 to 0.02, `pitFrom01` 0.42 to 0.34, `pitTone01` 0.55 to 0.75), its carving shaded deeper (`whole.carve.shade01` 0.6 to 0.75). Its size is its box's, the layout's.",
-    "take43Note": "Take 43, text before a look (Dec 7, 2026; the page's still of `flooded.under` of take 42 on 45611ae1 beside S10: the ring head is still a mustard-yellow face, where S10's is dark grey stone with green in patches): the yellow is the look's moss under the pool's light, which take 42 had made more of; `moss01` 0.7 to 0.15, and darker by the maker's tone (`tone.base` 0.8 to 0.6). The moss's colour is the look's."
+    "take43Note": "Take 43, text before a look (Dec 7, 2026; the page's still of `flooded.under` of take 42 on 45611ae1 beside S10: the ring head is still a mustard-yellow face, where S10's is dark grey stone with green in patches): the yellow is the look's moss under the pool's light, which take 42 had made more of; `moss01` 0.7 to 0.15, and darker by the maker's tone (`tone.base` 0.8 to 0.6). The moss's colour is the look's.",
+    "take53Note": "Take 53, text before a look (Dec 8, 2026; S10; the page's still of `flooded.under` with takes 51 and 52 on 407df63b beside S10). The pool's ring head still stands a yellow-olive in the beam's light, where S10's great head is dark grey stone. One number of `tone`, no point moves: darker by the maker's tone (`base` 0.6 to 0.45). Its moss (`moss01` 0.15 since take 43) and the moss's colour, which is the look's, are not touched. Take 52 had: {\"base\": 0.6}. Taken back by setting that number back."
    }
   ],
   "rings": [
