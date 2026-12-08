@@ -1312,6 +1312,7 @@ function downLowWatch(of: typeof world) {
   const foot: typeof lowLooks = [];
   const both: typeof lowLooks = [];
   const alone: typeof lowLooks = [];
+  const bare: typeof lowLooks = [];
   const held: Record<string, string | null> = {};
   const last = { step: null as string | null, tick: 0 };
   // Its own watch of the thing a picture was taken close to: a copy of the take run for this watch alone is judged by its own ticks.
@@ -1323,6 +1324,8 @@ function downLowWatch(of: typeof world) {
     taken: (): typeof lowLooks => both.filter((row) => row.where === last.step),
     /** The rows at that step after the last of those, the hand at his left empty: until what the hand at his right holds is put away. */
     away: (): typeof lowLooks => { const from = both.filter((row) => row.where === last.step).pop()?.tick ?? Infinity; return alone.filter((row) => row.where === last.step && row.tick > from); },
+    /** The rows at that step after the hand at his right has put away what it held, until a hand of his holds the thing he takes there. */
+    empty: (): typeof lowLooks => { const from = alone.filter((row) => row.where === last.step).pop()?.tick ?? Infinity; return bare.filter((row) => row.where === last.step && row.tick > from && row.tick < last.tick); },
     see(was: WorldState, _inputs: unknown, state: WorldState): void {
       const w = state.walker;
       const hands = (state.slots[HANDS] as HandsSlot | undefined)?.hands;
@@ -1338,8 +1341,8 @@ function downLowWatch(of: typeof world) {
       const near = close.rows[close.rows.length - 1];
       const bent = near !== undefined && near.tick === state.tick && near.off <= n.idleHeadDeg;
       if (was.walker.feet[0] !== w.feet[0] || was.walker.feet[2] !== w.feet[2] || !(pitchOf(w.head) < -halfDeg || bent)) return;
-      if ((hands[pictured.right].holds ?? null) === null) return;
       if (typeof w.waterYM === 'number' && w.head.p[1] <= w.waterYM) return;
+      if ((hands[pictured.right].holds ?? null) === null) { lowSee(state, w.table.at, true, bare); return; }
       const at = feet.find((point) => Math.hypot(point.p[0] - w.feet[0], point.p[2] - w.feet[2]) <= n.passWithinM);
       if (at !== undefined) lowSee(state, `the foot of the climb down to [${at.p.join(', ')}]`, true, foot);
       if ((hands[pictured.left].holds ?? null) !== null) lowSee(state, w.table.at, true, both); else lowSee(state, w.table.at, true, alone);
@@ -1382,6 +1385,21 @@ function awayFaults(rows: typeof lowLooks): string[] {
   const high = rows.filter((row) => [...handEnds(row.right), ...toolPoints(row.right)].some((at) => { const f = framed(world, row.head, at); return inFrame(f) && f.y > -1 + 2 / 10; }));
   if (high.length === 0) return [];
   return [`before he puts away what the hand at his right holds, ticks ${rows[0].tick} to ${rows[rows.length - 1].tick} (\`${rows[0].where}\`), still looking down at the thing he takes, that hand, or what it carries, stands in his frame above the lowest tenth of its height at ${high.length} of the ${rows.length} ticks, first at tick ${high[0].tick}: it comes up between its low rest and where the thing rides`];
+}
+/**
+ * What the watch holds against him from the tick after the hand at his right has put away what it held to the tick
+ * before a hand of his holds the thing he takes last on his way in (`empty`), still looking down at it: a point of
+ * that hand stands in his frame above the lowest tenth of its height at fewer ticks than a least look lasts
+ * (performer.build.lookSeconds, the first). It comes into his view on its way to the thing; it does not come up to
+ * its rest first and lie across the lower edge of his look (SEEN at tick 34,100 and MEASURED Dec 8, 2026, 12:34 PM
+ * MT: at its rest from tick 34,090 to 34,130, then on to the idol). A take with no such tick is named too.
+ */
+function emptyFaults(rows: typeof lowLooks): string[] {
+  if (rows.length === 0) return ['at no tick does he stand looking down at the thing he takes last on his way in, the hand at his right empty, before he takes it'];
+  const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
+  const high = rows.filter((row) => handEnds(row.right).some((at) => { const f = framed(world, row.head, at); return inFrame(f) && f.y > -1 + 2 / 10; }));
+  if (high.length < least) return [];
+  return [`after it has put away what it held, ticks ${rows[0].tick} to ${rows[rows.length - 1].tick} (\`${rows[0].where}\`), still looking down at the thing he takes, the hand at his right stands empty in his frame above the lowest tenth of its height at ${high.length} of the ${rows.length} ticks (a least look lasts ${least}), first at tick ${high[0].tick}: it comes up to its rest between where the thing rides and the thing it takes`];
 }
 const WATER_AT_FOOT = 'the water at the foot of a climb down';
 const THING_TAKEN = 'the thing he takes last on his way in';
@@ -3233,6 +3251,32 @@ describe('the first whole take', () => {
     console.info(`the whole take, its rows at the thing he takes last, the hand held an arm before his eyes: ${lifted.join('; ')}`);
     expect(lifted.some((line) => line.includes(`at his look down at ${THING_TAKEN}`) && line.includes('it does not rest low'))).toBe(true);
     expect(faults.some((line) => line.includes('before he puts away what the hand at his right holds') && line.includes('it comes up between its low rest and where the thing rides'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('takes the thing he takes last on his way in with the hand that has just put its tool away, from where the tool rides: between the two that hand does not come up to its rest and lie across the lower edge of his look down at the thing (the lead\'s note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame\'s lower edge"; the deputy\'s note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it")', () => {
+    const rows = downLow.empty();
+    const high = rows.filter((row) => handEnds(row.right).some((at) => { const f = framed(world, row.head, at); return inFrame(f) && f.y > -1 + 2 / 10; }));
+    console.info(`the whole take: at \`${downLow.last.step}\` he stands looking down at ${THING_TAKEN}, the hand at his right empty, at ${rows.length} ticks, ${rows[0]?.tick} to ${rows[rows.length - 1]?.tick}, and takes it at tick ${downLow.last.tick}; a point of that hand stands in his frame above the lowest tenth of its height at ${high.length} of them, ${high[0]?.tick} to ${high[high.length - 1]?.tick} (a least look lasts ${Math.round(n.lookSeconds[0] / world.tickSeconds)} ticks)`);
+    expect(emptyFaults(rows)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer whose hand sets out for its rest whenever it lets go of a thing is named at the thing he takes last on his way in: the hand at his right comes up to its rest between where its tool rides and the thing it takes', () => {
+    class Enough extends Error {}
+    const watch = downLowWatch(world);
+    // The same take until the first tick after his last look down at the thing with a thing in each hand: broken from there.
+    const from = downLow.away()[0]?.tick ?? Infinity;
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        // Until a longest look after the tick of the kept take at which he took it.
+        if (state.tick > downLow.last.tick + Math.round(n.lookSeconds[1] / world.tickSeconds)) throw new Enough();
+      }, (performer) => { const grip = performer.grip.bind(performer); performer.grip = (hand, closed) => { grip(hand, closed); if (!closed && performer.state.tick >= from) performer.reach(hand, null); }; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = emptyFaults(watch.empty());
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('after it has put away what it held') && line.includes('it comes up to its rest between where the thing rides and the thing it takes'))).toBe(true);
   }, NO_CLOCK);
 
   it('a broken copy fails: a performer who does not know of the alligators keeps his look where it was as the two make off, and is named: the nearer of the two never stands in the middle third of his view', () => {
