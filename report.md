@@ -2,7 +2,12 @@
 
 Written Dec 7, 2026, 7:37 PM MT (clock read 19:37:42), whole, ahead of the limit of 8:32 PM MT, beside the four of `8bfbb687` (the edit tool alone; nothing else runs). The whole report before it: 6:32 PM MT, Dec 7, added to at 6:48, 7:02, 7:21, 7:25 and 7:36 PM MT. Every section below is brought up to this minute; the five additions are folded into the sections and still stand, as they were written, under their own headings right below the next paragraph (older than this writing; where a section and an addition differ, the section holds). Nothing of the log run's stone take 20 is carried or reopened (the deputy's note n3071). What happens between now and the next whole report is added under the next paragraph, newest first. The next whole report: by 9:37 PM MT, Dec 7. Asked by the lead's notes n3045 and n3046.
 
-The saved notes were read again after the cut of my memory at about 6:53 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Five low notes of the deputy (2:24, 3:12, 3:18, 3:45 and 5:11 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
+The saved notes were read again after the cut of my memory at about 6:53 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Six low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11 and, entered after this writing, 7:44 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
+
+## Added 7:44 PM MT, Dec 7 (clock read 19:44:22)
+
+- The deputy's low note of 7:44 PM MT on fault (t) is saved word for word (git-ignored, under `out/work/`) and answered here, not by mail: the four of `8bfbb687` counts as alone; if it ends green the batch line names `8bfbb687` with the fault in the bracket; it is not run again for this. It is entered under "The deputy's lines" as the sixth low note. No new item.
+- The four runs (`build 0`; MEASURED 7:44 PM MT). `FOR THE BATCH` is unchanged (`0c66de3f`).
 
 ## Added 7:43 PM MT, Dec 7 (clock read 19:43:44)
 
@@ -158,6 +163,7 @@ Each take's words, with its pairs, lie on the bake branch under `pipeline/blende
   - "blank white fog at the right": the fog is the look's (asks p, q). Moss hung from seen limbs may break it a little; no more is mine there.
   - "In hands.test the far left trunks are flat pale slabs with a flat orange foot": ANOTHER'S, the look's far trunks. MEASURED for my side, STATED for theirs (Done 11).
   - "The red bark and the posts read well": noted; they stay.
+- The low note of 7:44 PM MT (the sixth; on my fault (t); saved word for word; no new item): "the four of 8bfbb687 counts as alone. If it ends green, name 8bfbb687 on FOR THE BATCH with the fault in the bracket, as you recommend; do not run it again for this." So it stands: I do not run that four again for (t); the line moves only when the four has ended green, with (t) named in its bracket.
 
 ## Pictures (the approved picture left, our frame right, film tier, unmarked)
 
