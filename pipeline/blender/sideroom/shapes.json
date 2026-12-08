@@ -188,7 +188,11 @@
       "pitShut01": 0.3,
       "hewnShut01": 0.25
      },
-     "toneFine": 0.06
+     "toneFine": 0.06,
+     "toneBlock": [
+      0.5,
+      1.0
+     ]
     }
    },
    {
@@ -208,7 +212,11 @@
       "pitShut01": 0.3,
       "hewnShut01": 0.25
      },
-     "toneFine": 0.06
+     "toneFine": 0.06,
+     "toneBlock": [
+      0.5,
+      1.0
+     ]
     }
    },
    {
@@ -529,7 +537,12 @@
       "hewnShut01": 0.25
      },
      "toneFine": 0.06,
-     "take47Note": "Take 47 (Dec 7, 2026; the page's still of take 46 as it stands in the RECIPE: `the floor a patchwork of straight-edged patches`): on the cell's floor, the landing, the passage's steps and the raised slab the near cells are finer (`near.cell01` 0.12: 0.048 m in the full set; before 0.22: 0.088 m), the hewn skin's and the pits' fields broader than a cell (`hewnScaleM` 0.22, `pitScaleM` 0.16; before 0.09 and 0.07) and shallower (`pitM` 0.008; before 0.013), and the fine mottle of the tone weaker (`toneFine` 0.06, a new optional key of the shared stone script; the set's `tone.fine` is 0.2 at 0.06 m, finer than the old cells, so it fell on single corners). Text before a look."
+     "take47Note": "Take 47 (Dec 7, 2026; the page's still of take 46 as it stands in the RECIPE: `the floor a patchwork of straight-edged patches`): on the cell's floor, the landing, the passage's steps and the raised slab the near cells are finer (`near.cell01` 0.12: 0.048 m in the full set; before 0.22: 0.088 m), the hewn skin's and the pits' fields broader than a cell (`hewnScaleM` 0.22, `pitScaleM` 0.16; before 0.09 and 0.07) and shallower (`pitM` 0.008; before 0.013), and the fine mottle of the tone weaker (`toneFine` 0.06, a new optional key of the shared stone script; the set's `tone.fine` is 0.2 at 0.06 m, finer than the old cells, so it fell on single corners). Text before a look.",
+     "toneBlock": [
+      0.5,
+      1.0
+     ],
+     "take59Note": "Take 59 (Dec 8, 2026; S11; the deputy's picture note of 8:03 AM MT, Dec 8, on `sideroom.test` beside S11: `The floor: flat pale slabs; S11's is wet, dark, littered`): `toneBlock` [0.5, 1.0] on the cell's floor, the landing and the passage's steps (an optional key the shared stone script reads since take 44; the set's range is 0.6 to 1.45): the flags are darker by the maker's tone and none is paler than the sheet. The wet mask stays as it is: world/inventory.json, area 7a, calls the cell `dry block stone with moss in the joints`. No point moves. Taken back by removing the key from the three rows."
     },
     "note": "Take 27 (S11: `the cell's floor is of broken flags, where mine is of whole flat slabs`): two in five of the cell's flags lie cracked in two, off their middle, across their longer way; and the flags within `near.withinM` of S11's eye take the hewn, pitted skin in finer cells, as the passage's walls do. By eye in a working look in the modelling program beside S11, unmarked."
    }
