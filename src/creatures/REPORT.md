@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:22 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:37 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:37 AM MT, Dec 8: the four still run on the thirty-first take's head
+
+- The four run alone on `5e57d67b03dceb64eef27c48de5202502d38e2fe` since 12:17:38 AM MT (the type check and the build exit 0; the tests under way at this writing). Beside them: waiting, this text, and the texts for the report's second sending, which goes out with the four's end.
+- A line of the deputy reached me (its stamp 12:36 AM MT, Dec 8; saved word for word in my notes): a picture note on my report's `p2.jpg`, the spider from the walker's eyes, no new task and no reply owed. In my words: the bristles read; the body and the head are one dark mass with no eye seen; the coat is of one tone; the legs' joints read as plain tubes with a band. What it misses most beside picture 08: the eyes, and the lighter hair on the joints. Both are mine and stand first in my list after the four: the face, then the joints' paler hair.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 12:22 AM MT, Dec 8: the report for the limit of 12:55 AM MT is out; the four run on the thirty-first take's head
 
 - The report for the limit of 12:55 AM MT, Dec 8, was pushed on `agent/creatures-report` at 12:20 AM MT (its first sending): the thirty-first take with its pair beside picture 08 and what still reads wrong; the changed tip line of my own test as its first ask, with its way back; four slips said (265 to 268). The head I offer stays `eeec9f7b` there.
