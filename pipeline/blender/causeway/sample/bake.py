@@ -958,9 +958,13 @@ def bake_bark(N, hi, lo, mat, out_dir, stem):
     return p
 
 
+BARK_SAID = {}  # what the newest bake of roots wrote as the bark's tone: its least, its mean and its greatest (empty where it wrote none)
+
+
 def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir=None, stem=None):
     """The trunk and the roots as one mesh, from their field. kept: the lighter mesh with its unwrap and its bark map, for the file."""
     import roots
+    BARK_SAID.clear()
     L = roots.ground(N, g, size, foot)
     lines = roots.lay(N, L, size, foot, seed)
     R = roots.field(N, L, lines, size, N("rootVoxelFineM") if fine else N("rootVoxelM"), seed)
@@ -1032,6 +1036,15 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
         # the maker's tone of the bark (the look lays it onto the row's own colour): the picture's roots are dark wood, as dark as the stone they lie on, where the row alone drew them pale
         ta = me.attributes.new(N.j["attributes"]["tone"], "FLOAT", "POINT")
         tone = np.full(len(me.vertices), N("rootTone"), np.float32)
+        foot_tone = 1.0
+        if "rootFootTone" in N.n and "lyingUp" not in N.j:
+            # the feet of an upright head's roots, where they leave the head and run out over the plinth and the platform, far from the head's skin: darker there
+            # (the data's rootFootTone: the share of the tone taken off at the lowest, the height over the head's foot from which that begins, and over how many
+            # metres downward it grows to the whole share); a lying head's roots have no such feet
+            f_share, f_from, f_over = N("rootFootTone")
+            low = np.clip((f_from - co[:, 2]) / f_over, 0.0, 1.0)  # 0 where a point stands over that height, 1 where the whole share holds
+            foot_tone = (1.0 - f_share * low).astype(np.float32)
+            print("ROOT FOOT TONE %s: %d of %d points darker by it, %d of them by the whole share" % (list(N("rootFootTone")), int((low > 0.0).sum()), len(low), int((low >= 1.0).sum())))
         if "rootToneVary" in N.n:
             # bark is not of one tone: darker where a root lies against the stone, in long patches along it, and in streaks that run with the wood
             # (the data's rootToneVary: how much darker at the stone's skin, the patches' share and length in metres, the streaks' share and
@@ -1047,9 +1060,12 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
             across = co - (1.0 - 1.0 / s_long) * (co * run0).sum(1)[:, None] * run0  # a point moved along the wood keeps nearly its place here: streaks
             stk = np.sin(across @ ws.T * (2.0 * np.pi / s_wide) + vr.uniform(0, 2 * np.pi, 6)).mean(1) / 0.35
             tone = tone * (1.0 - at_stone * (1.0 - col[:, 2])) * (1.0 + p_share * np.clip(pat, -1.0, 1.0)) * (1.0 + s_share * np.clip(stk, -1.0, 1.0))
-            tone = np.clip(tone, least, 1.0).astype(np.float32)
+            tone = np.clip(tone * foot_tone, least, 1.0).astype(np.float32)
             print("ROOT TONE VARY %s: least %.3f, mean %.3f, greatest %.3f" % (list(N("rootToneVary")), float(tone.min()), float(tone.mean()), float(tone.max())))
+        else:
+            tone = (tone * foot_tone).astype(np.float32)
         ta.data.foreach_set("value", tone)
+        BARK_SAID["run"] = [float(tone.min()), float(tone.mean()), float(tone.max())]  # for the record: the bark's tone as this bake wrote it (take 47)
         print("ROOT TONE %s at %d points" % (N("rootTone"), len(me.vertices)))
     if kept:
         # the way the wood runs at each point, for the look's grain: in the file's own space (its y up), as the file's other rows stand
