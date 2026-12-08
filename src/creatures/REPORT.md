@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:35 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:47 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:47 AM MT, Dec 8: trial 64 of the raised legs' bend, in scratch: a longer foot's part drawn once, rows probed; slip 283
+
+- Still scratch alone, nothing laid, nothing on the bake branch: the trial with the longer foot's part (`legs.footLong01` 0.34 where it is 0.18) was laid uncommitted into my working tree and drawn once at the preview tier (trial 64a, tick 520 of the hall's run, the rows of `bend.json` as they are laid). SEEN by me, unmarked beside S08: from the camera set back the two forelegs now show a knee and an upturned end, a modest gain over take 33; from the walker's eyes the second pair reads as two short stumps where S08's inner pair rise to a high knee and come down beside the face as arches, and the forelegs leave the frame at its upper corners. Not kept as drawn.
+- MEASURED by a scratch probe on the trial's body at the rear's hold (tick 521; the leg's parts 1.25 m, 1.02 m and 0.53 m of 2.80 m): with the laid row the first pair's knee stands open 148 degrees and its ankle 133. Rows that carry the drawn tip about 0.3 m down give a knee of 110 to 121 degrees and an ankle of 110 to 114: a leg that bends twice. Rows that carry the tip in and curl it inward stretch the knee straight and are dropped. For the second pair, rows with the knee carried up and back and the tip brought down ahead of the face give a knee of 61 to 77 degrees with the ankle ahead of the body: the arch that S08 shows. These rows are drawn next (trial 64b).
+- If a trial is kept it is laid as the thirty-fourth take: the bake branch's number, the files, `bend.json`'s rows and a test line with its broken copy; the lay's check on the take comes before any push (the take reads the rig, not the file).
+- SLIP 283, said plainly: after a cut of my memory at about 5:43 AM, with nothing running, I went on before the reread of my brief, at 5:44 and 5:46 AM: I wrote two scratch files of trial rows and ran the scratch probe twice. No picture was opened, nothing was committed or pushed, no mail sent, nothing that moves the take went out. The reread is done whole since. It is the second slip since my last report.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 5:35 AM MT, Dec 8: the report's second sending is out; the raised forelegs' second bend begun in scratch; slip 282
 
 - The report for the limit of 4:55 AM went out a second time at 5:30:08 AM (report branch `ef40b0b05446cb587a2e50d091cafb2880ee9930`): the four green on `20864d40ed3a68b81da64ccf22422dc11915c9eb`, the lay's check on the tip with batch 95, six slips said. The head offered stays `20864d40ed3a68b81da64ccf22422dc11915c9eb`.
