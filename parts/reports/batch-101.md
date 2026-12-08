@@ -247,3 +247,22 @@ All green, inside their limits; no case was loosened, skipped or changed by the 
 half a second and a third of a second longer than in batch 100, the third 5.0 s shorter; the file is 16 s
 longer and stands inside the spread of the four runs before it. Ask 29 in `report.md` is updated with
 these numbers.
+
+## After the lines: `main` merged
+
+`origin/main` moved while the lines ran: `6243ce84`, which holds this batch (the deputy's merge `d9250b19`
+of `e0601f9f`) and, over `3a627478`, the lead's own commits: `kit/CLOCK.json` and `kit/PROGRESS.md` (text),
+and one key of `config/showcase.json`, `work.statusMaxGapMinutes` 30 to 60 (`c341a59c`, "one status an
+hour"; one line in, one out; not the tools' and not a builder's). Merged into the branch (`6596eae3`) after
+the report's commit (`96e622b1`): against `main` the branch then holds this report's file alone. The
+fourteen test files that read the kit's two status files and the runner's own test ran again on the merge:
+15 of 15 files, 267 of 267 tests; `npx tsc --noEmit -p .` 0. The four have not run on the merge, nor with
+that key at 60: batch 102's lines will. The check whether `main` lay under the head was made as a step of
+its own, before any push. MEASURED, 3:18 PM MT.
+
+Next: batch 102 over `main`, by the deputy's notes n3134 (2:32 PM MT) and n3143 (3:02 PM MT, Dec 8), "at
+4:30 PM MT at the latest, sooner if the look's new head is there": the look's new green head when the
+deputy passes it on (else `9c1c325e` as it stands, without `02d49898`), perform's `0d13687f`, the
+creatures' `93a57149`, walk's `f5b5857f` "only if walk has called it green", and a head of far, near,
+hands, engine or hero only if the deputy names it before the laying. Left out as before: `64af221f`,
+`4adbff91`, `64608453`, `17bd5b9d`, `0d4910d5`, `15292937`, `2241df2f`, and `agent/look-a` by itself.
