@@ -146,7 +146,17 @@ describe('the outside\'s air and sky by place', () => {
     // rays, well over the file's own (the lead's note n3040 of Dec 5, 2026, point 3).
     expect(fog.densityPerM).toBeLessThan(look.fog.densityPerM * 0.8);
     expect(fog.densityPerM).toBeGreaterThan(look.fog.densityPerM * 0.3);
-    expect(fog.sunScatter).toBeGreaterThan(look.fog.sunScatter * 1.5);
+    // Restated at 9:54 AM MT, Dec 8, 2026 (the lead's words of Dec 8, 7:38 AM, by the helper's note n3092, step 1: the
+    // far white air). It stood as: over one and a half times the file's own. MEASURED: at 0.6 the upper half of
+    // the crossing's judged view was blown white over 11.9 percent of its points against 3.9 in S03, and the
+    // causeway's, whose eye stands in this row's ground, over 9.3 against 5.1 in S04. So: still over the file's
+    // own (the rays stay in the mist), and under one and a half times it (no white wall behind the heads).
+    expect(fog.sunScatter).toBeGreaterThan(look.fog.sunScatter * 1.1);
+    expect(fog.sunScatter).toBeLessThan(look.fog.sunScatter * 1.5);
+    // The causeway's judged view stands in the crossing's ground: this row holds there nearly whole, the causeway's
+    // own row not at all (MEASURED by bytes on Dec 8, 2026: the causeway's row moved, the view drew the same).
+    expect(placeShare(areas.find((a) => a.id === id)!.bounds, raw().fog.byArea[id].fromEdgeM, cameraOf('causeway.test'))).toBeGreaterThan(0.95);
+    expect(placeShare(areas.find((a) => a.id === '3')!.bounds, raw().fog.byArea['3'].fromEdgeM, cameraOf('causeway.test'))).toBe(0);
     expect(fog.ambientTint[0]).toBeGreaterThan(fog.ambientTint[1]);
     expect(fog.ambientTint[1]).toBeGreaterThan(fog.ambientTint[2]);
     expect(sky.horizonColour[0]).toBeGreaterThan(sky.horizonColour[1]);
