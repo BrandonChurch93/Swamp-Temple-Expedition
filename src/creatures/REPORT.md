@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:46 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:04 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:04 PM MT, Dec 8: the four run on; the deputy's note n3168 read
+
+- The four run alone since 3:09:51 PM MT on `22845f6271d461d49694abd94e6b55b45d1b1033`. MEASURED from their status at 4:03:52 PM MT: tsc exit 0, build exit 0; the tests run. Nothing runs beside them but waiting, text and pushes.
+- The deputy's note n3168 (3:59 PM MT, Dec 8) is saved word for word and read: one scratch draw of the spider's hall, off every branch, nothing committed, moving two existing keys of area 6 in `config/look.json` alone, with the hall's frame, `roots.test` and `escape.test` each beside its picture and beside main's. I begin it when the four have ended and my report for 4:55 PM MT is pushed; nothing heavy runs beside the four.
+- Free on the work disk, MEASURED: 1286 MB at 4:03:52 PM MT; the least read so far 613 MB.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
+- Main moved once more before this push, to `7a8832d38c789c1f14db3f3134be7e4882f161ec`: the kit's record (one row of its table of helpers) and its clock alone, MEASURED by git and read before the merge. It is merged over this entry in my scratch tree for pushes; the four's head `22845f62` does not hold it, and it touches no file that the four read from my folders.
 ## 3:46 PM MT, Dec 8: the four run on
 
 - The four run alone since 3:09:51 PM MT on `22845f6271d461d49694abd94e6b55b45d1b1033`. MEASURED from their status at 3:46:53 PM MT: tsc exit 0, build exit 0; the tests run. Nothing runs beside them but waiting, text and pushes.
