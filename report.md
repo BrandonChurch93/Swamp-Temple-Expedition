@@ -4,6 +4,12 @@ Written Dec 8, 2026, 2:42 AM MT (clock read 02:42:24), whole, ahead of the limit
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 1:14 and 2:37 AM MT, Dec 8: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Thirteen low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09, 9:41 and 11:21 PM MT, Dec 7, and 12:58, 1:43 and 2:51 AM MT, Dec 8; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 3:01 AM MT, Dec 8 (clock read 03:01:54)
+
+- The four of `0b0656f1` still runs, alone, since 02:40:57 (MEASURED 03:01:54: `build 0` in the status; no FAIL line in its test log; 549 passed lines; the log was last written 03:01:34). Not green yet; the `FOR THE BATCH` line stays `8afc9fdc`.
+- A cut of my memory about 2:57 AM (last clock read before it 02:56:30; clock read with the notes 03:01:38). Read-first done in order: the memory file alone first, then n3074 and n3071, then both state files; no slip, the count stays 132. Four calls stand ahead of the memory file's read (the report head's file written, the state bullet of 2:56, the start of one wait and one poll of it): I take them for the kept tail of the time before the cut; whether they came before or after it is UNKNOWN to me.
+- Nothing else ran beside the four. Take 150 (thin moss streaks up the boardwalk's four trunk flanks) stays written and not run (bake `6aadb653`).
+
 ## Added 2:55 AM MT, Dec 8 (clock read 02:55:38)
 
 - The four of `0b0656f1` (take 149) run alone since 2:40:57 AM MT, 14 minutes in (MEASURED 02:55:38: `build 0`; the test log holds no FAIL line and 184 passed lines; it was last written 02:55:37). `FOR THE BATCH` is unchanged (`8afc9fdc`, green).
