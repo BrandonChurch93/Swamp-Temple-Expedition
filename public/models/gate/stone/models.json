@@ -12,7 +12,7 @@
    ],
    "triangles": 675,
    "bytes": 35740,
-   "sha256": "efa1eb66b0feda91481c745f1feabf39ed10e191df9d5c21e45cf47063d9c84d"
+   "sha256": "772bd3e78bf3853f387900c192f2c01ff1f4252d20951231bdf543547cd45918"
   },
   {
    "part": "gate.door-jamb-right",
@@ -21,8 +21,8 @@
     "gate-front-stone"
    ],
    "triangles": 1065,
-   "bytes": 60164,
-   "sha256": "c131cfaf77e5a87c2544d313ac83b165e9a52f6ac2203adc04eefea85e7c10b7"
+   "bytes": 59984,
+   "sha256": "b1124d7f41c198274f8959653d5cfa023caa8186027dee9008e968b23a71b210"
   },
   {
    "part": "gate.door-lintel",
@@ -2083,9 +2083,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 14780,
-   "bytes": 656460,
-   "sha256": "2a814dcce2d0cd4f35bf08bac9b6ce9a7a485cab8b80f53743d47fb3c83509c2"
+   "triangles": 12919,
+   "bytes": 554336,
+   "sha256": "1dae36e1c259d6d9551c6f33d7887cdd9df12e965f9f7df12fc20c7981f156e0"
   },
   {
    "part": "gate.temple-front-base-tier-right",
@@ -2093,9 +2093,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 19708,
-   "bytes": 907436,
-   "sha256": "556f5d5fc3fe278fd7ab546bfdad1269b022647d19601e86173cfefb4513b435"
+   "triangles": 19023,
+   "bytes": 839548,
+   "sha256": "a5a5a05516624ac47d78b64d2299eef6fb6f701f8aa6f23e29416563e316603b"
   },
   {
    "part": "gate.temple-front-second-tier-left",
@@ -2103,9 +2103,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 13336,
-   "bytes": 590256,
-   "sha256": "ffcbbd6a63db769ce7354bcb20bd929fcdb580705bb6858f1d11307ed4a6ea5f"
+   "triangles": 12020,
+   "bytes": 515636,
+   "sha256": "2911c368a775c77770fc21c1aba614d768e1cd890a7be7208ada539517262ddf"
   },
   {
    "part": "gate.temple-front-second-tier-right",
@@ -2113,9 +2113,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 11891,
-   "bytes": 518348,
-   "sha256": "cc5d189f157aaaa1964f5bb10b631cb034ad99dd6e3c5661efea37d3d57e00bb"
+   "triangles": 12275,
+   "bytes": 528512,
+   "sha256": "c22759e933f0a4e13dc8e7e61b4bfeac336abf80f99f62ed00c2b47b489f1246"
   },
   {
    "part": "gate.temple-front-third-tier-left",
@@ -2123,9 +2123,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 3510,
-   "bytes": 185332,
-   "sha256": "ef1a9fe5659a4045ccdf662a82603cc7a9e12f22dc67239548e23d50f95cf27b"
+   "triangles": 3042,
+   "bytes": 158284,
+   "sha256": "b7c4fa3bbbc30abe5abbdb05a34d8221507609271b5c57ce518b6e4f0072b7e2"
   },
   {
    "part": "gate.temple-front-third-tier-right",
@@ -2133,9 +2133,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 3378,
-   "bytes": 177944,
-   "sha256": "611c9b152151ecf3b2299b9442a3ff6cd782f5e6c214ce57d8a096ccdd89451e"
+   "triangles": 2364,
+   "bytes": 122412,
+   "sha256": "5468cb479b6a7bb9deb5e319096039bb566e2dc4c43ba7161eb590039725600b"
   },
   {
    "part": "gate.top-blocks-left",
@@ -2143,9 +2143,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 3076,
-   "bytes": 165660,
-   "sha256": "6d0280a052611ccb9c3f18df9fb808675334f40a289ee8f510b00ce6958ff86b"
+   "triangles": 2188,
+   "bytes": 116172,
+   "sha256": "5a3431e9acd1c5bea42ca867a056cfdc451b6488b775112298537c1c7bf4663c"
   },
   {
    "part": "gate.top-blocks-right",
@@ -2153,9 +2153,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 2970,
-   "bytes": 161064,
-   "sha256": "c34ca7d1169f8f6d84c7b3e52a9814dc14de2298e79b8e7c2883c42c0ecb3249"
+   "triangles": 2248,
+   "bytes": 120372,
+   "sha256": "e46ebf8afd4494c61250578beb7bfaa24d0f5c6e4de4d03508fefb7458c1e18a"
   },
   {
    "part": "gate.trunk-in-the-fog-left-of-the-front",
@@ -2183,14 +2183,14 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 2258,
-   "bytes": 119720,
-   "sha256": "a485cd5f9da0418b49d9b6810e285f7acd800ca7fae2e52302f87124883a7e02"
+   "triangles": 1920,
+   "bytes": 100052,
+   "sha256": "07d92a94f9749bdda9061398b9d8be1538e83e17f68a2c935fdfc3b13ac35c6e"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 284491,
+ "triangles": 277583,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2271,7 +2271,7 @@
  ],
  "stone": {
   "solids": 14,
-  "blocks": 295,
+  "blocks": 233,
   "leftOpen": [
    "Pocket for the round door"
   ],
