@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:18 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:21 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:21 PM MT, Dec 8: slip 308 said; the report's second sending is on the report branch; what main brought with entry 445
+
+- SLIP 308 (mine). After my memory was cut at about 1:18 PM MT, Dec 8, with nothing running, I went on before the reread that my brief puts first. Before the reread I: ran the push of entry 445 with the merge of main (pushed 1:18:24 PM MT, tip `ecdc3e895ec75c3b20c16da190b29cd1071e372d`); wrote two lines of my own notes with the clock and the free space; read the four's logs by code; filled and mended the report's text; committed and pushed the report's second sending to the report branch (about 1:19 PM MT); brought my working tree to the pushed tip; read my own scratch script for a still and compared the two spider files against their bake by bytes (the same). No picture was viewed or made, no mail sent, no code changed, nothing removed, nothing that moves the performer's whole take. The reread was done whole at 1:20 PM MT, with nothing running. The second sending names ten slips (298 to 307) and does not hold this one; the report of 2:55 PM MT will.
+- What main brought with entry 445's merge, read only after the push (a part of the slip): two commits of main, `cadc1849b6d42603e91a9c268d82a8e9631c6e40` and `b04027f10d7c364f3c34662f2c7816cfd63e61fd`, `kit/CLOCK.json` and `kit/PROGRESS.md` alone (MEASURED by git: 2 files, 5 lines added, 4 removed). No file of my folders.
+- The report's second sending for the limit of 12:55 PM MT is on `agent/creatures-report` at `60e77aa4d57d5fe1643ad2b48482fef50bebc445` (never merged anywhere): the four on `93a57149404ad692fdfa5eb0325d4957ccdf5e95` green save one test file of another folder that a closed browser ended, green when run alone; that head on its FOR THE BATCH line; the three pictures unchanged.
+- A small thing set right: the four's status file gives the end of the determinism line as 1:07:45 PM MT; entry 444 wrote 1:07:46 PM MT, which was my own clock read a second later. The report's second sending has 1:07:45 PM MT.
+- Next: a still of the fight at the film tier with the thirty-sixth take on this tip, which holds batch 100, beside picture 08, unmarked; then the knees.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 1:18 PM MT, Dec 8: `tests/hands/reading.test.mjs` green alone on `93a57149`; that head is offered
 
 - MEASURED: `tests/hands/reading.test.mjs`, the one file a closed browser ended in the four on `93a57149404ad692fdfa5eb0325d4957ccdf5e95`, ran again alone on the same head, 1:08:27 to 1:16:41 PM MT, Dec 8, with 1,996 MB free and 7,093 MB of memory available before it: exit 0, "Test Files  1 passed (1)", "Tests  1 passed (1)", "Duration  493.02s". In the four it took 538 s and ended with "Target page, context or browser has been closed".
