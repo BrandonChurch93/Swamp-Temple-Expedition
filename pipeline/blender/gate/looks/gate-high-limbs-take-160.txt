@@ -1,0 +1,34 @@
+Takes 158, 159 and 160: two limbs high on a trunk in the fog at the right of gate.test, with hanging moss.
+Take 160 is KEPT; takes 158 and 159 were run, framed and not kept.
+Dec 8, 2026, Mountain Time, every time from the clock or from a status file. These words written 3:06 PM MT.
+
+Why: beside the gate's picture (Picture 05) the frame's upper right was bare pale fog; the picture hangs large soft grey
+moss there from boughs at the frame's top. No limb of this unit stood above 7.7 m in either upper corner (MEASURED by
+code on the laid files).
+
+What is made (build.py, high_limbs; shapes.json, highLimbs; join_moss.py): the trunk is chosen by code through the
+layout's camera (the fog trunk at x 10.7, z -17.6, about 31 m from the eye, 0.877 across the frame). The limbs go into
+the part of the thin bare limbs, their moss into the part of the hanging moss; the new tresses are joined to the moss
+as it lies, NOT narrowed (narrowed moss that far away drew as whiskers before), so no tress that lay before changes.
+
+- Take 158 (bake 2:28:21 to 2:28:32 PM, frame 2:31:26 to 2:38:51 PM): limbs 0.07 and 0.151 down the frame; 84 tresses
+  hung evenly along them. Seen: moss and boughs where there was bare fog, but the moss an even comb (one width, nearly
+  one length, even spacing) on pale smooth hoops, and none of it left the frame's top. Not kept.
+- Take 159 (bake 2:44:33 to 2:44:43 PM, frame 2:46:54 to 2:54:19 PM): the moss in bunches with open air between them,
+  the higher limb just over the frame's top (11.64 m high), the limbs more crooked, their mask as in a hollow; 98
+  tresses, 1.6 m long in the middle of them. Seen: the comb gone, moss in from the frame's top in uneven groups, but
+  short and thin. Not kept.
+- Take 160 (bake 2:55:15 to 2:55:25 PM, frame 2:57:26 to 3:04:57 PM): the same with longer and fuller bunches; 124
+  tresses, 0.8 to 5.2 m long, 2.5 m in the middle of them, the lowest point 5.74 m high. Seen beside the gate's picture,
+  unmarked: grey moss hangs in from the frame's top at the upper right in uneven groups of unlike length, some to
+  about a fifth of the frame's height and one group at the right edge lower. Plainly nearer than the bare fog. KEPT.
+
+Still reads wrong, plainly: each tress is a narrow upright stroke with a blunt foot, where the picture's moss is soft
+and feathery and thins into the fog; it hangs less far down than the picture's (about a third of the frame there);
+the lower limb draws pale, lighter than the fog, where the picture's boughs are darker than the fog (the hollow mask
+made no difference I can see); the trunk that carries the limbs draws near black against the pale fog, as it did
+before these takes.
+
+Files beside this one (the gate's picture left, our frame of gate.test right, film tier, unmarked):
+- gate-test-S05-and-take-160-film.jpg: the whole frames.
+- gate-upper-right-S05-and-take-160-film.jpg: the upper right of each (0.6 to 1.0 across, 0 to 0.5 down).
