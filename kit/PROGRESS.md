@@ -2753,6 +2753,7 @@ none
 - Dec 8, 2026, 5:58 AM MT: batch 96 `97f84646` merged: tsc 0, build 0; five lines green (STATED by tools); the torrents' water colour (`torrent-water.colour` in the look's file), the gate's moss and door, the spider, engine, hands, perform.
 - Dec 8, 2026, 6:15 AM MT: the deputy drew `escape.test`, `gate.test`, `roots.murals`, `spider.test` on batch 96, each opened unmarked: the gate's new door reads clean and unpitted. Batch 97 is laid. Clock ticked 6:15 AM. Package: `out/work/share/s1221/`.
 - Dec 8, 2026, 6:16 AM MT: fault of the deputy's: the 6:15 AM tick came 66 minutes after the last and added no time; the quality clock under-reads by 1.1 hours; told to the lead, nothing changed by hand.
+- Dec 8, 2026, 6:44 AM MT: compaction, the four-hundred-and-sixty-second; picture check pass, 26 of 26 (6:44 AM). late, the fifteenth: one poll of the running wait went first; nothing was written or sent.
 
 ## From planning (Dec 1, 2026)
 
