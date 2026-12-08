@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:03 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:20 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:20 AM MT, Dec 8: the four GREEN whole on the thirty-third take's head; it is the head offered now
+
+- GREEN whole in one run. MEASURED, the four alone on `20864d40ed3a68b81da64ccf22422dc11915c9eb` (the thirty-third take `5b402f5f` with one entry of this report over it; it holds main's batch 94), 4:17:56 to 5:19:15 AM: tsc exit 0; the build exit 0; the tests exit 0, "Test Files  252 passed (252)", "Tests  2727 passed | 1 expected fail | 2 skipped (2730)", "Duration  3612.54s"; determinism exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. Nothing ran beside them but waiting, text and pushes.
+- It takes the place of `8046624b` as the head I offer; the report's second sending says so in its line FOR THE BATCH. Over main as it stands it adds the thirty-second and the thirty-third take, both drawings alone, and this report's text. It does not hold batch 95, which came onto main while its four ran; this branch's tip holds batch 95 by a merge, and the four have not run on that tip.
+- Read by git after the merge: between the head that ran and this tip nothing of the spider's or the alligator's files differs but this report.
+- Disk: 1,880 MB free before the four, 1,484 MB after, 1,817 MB after the build folder was cleared (the build makes it again); under 2 GB, said by n3030, point F.
+- Now: the lay's check on this tip (does the printed take move with batch 95?), alone; then the raised forelegs' second bend.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 5:03 AM MT, Dec 8: the four still run on the thirty-third take's tip (45 minutes in)
 
 - The four run alone on `20864d40ed3a68b81da64ccf22422dc11915c9eb` since 4:17:56 AM. MEASURED from their own status file at 5:03 AM: tsc exit 0, the build exit 0; the tests run; no end yet. The last four took about an hour whole. Nothing else runs beside them, and no picture is opened beside them.
