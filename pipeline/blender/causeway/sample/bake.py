@@ -480,9 +480,20 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
     if N.j.get("stone") and "stoneJointMoss" in N.n and getattr(g, "slabs", None) and float(N("stoneJointMoss")[0]) != 0.0:
         # moss and silt lie in the joints of a top, as in the joints of the approved picture's way: how much at a joint's middle, its reach in metres from the joint's middle, and how far the
         # slow noise of the moss breaks the line (0: an even line; 1: none where that noise is lowest). Where the data names none, or names 0, the moss is what it was before these lines.
+        # A point's colour is spread over the triangles round it: where their edges are longer than the reach (a coarse tier), a point carries only the share of them that the line of moss
+        # covers (the reach over the mean length of the edges that meet at it, 1 at most), so that a tier of few triangles carries the same moss by area as a fine one and not more.
         jm = N("stoneJointMoss")
         _, edge_m = slab_of(g, co)
-        moss = np.clip(moss + float(jm[0]) * np.clip(1.0 - edge_m / float(jm[1]), 0.0, 1.0) * np.clip(1.0 - float(jm[2]) * (1.0 - np.clip(patch, -1.0, 1.0)), 0.0, 1.0), 0, 1)
+        ev = np.empty(len(me.edges) * 2, np.int32)
+        me.edges.foreach_get("vertices", ev)
+        ev = ev.reshape(-1, 2)
+        e_len = np.linalg.norm(co[ev[:, 0]] - co[ev[:, 1]], axis=1)
+        e_sum, e_n = np.zeros(nv), np.zeros(nv)
+        for k in (0, 1):
+            np.add.at(e_sum, ev[:, k], e_len)
+            np.add.at(e_n, ev[:, k], 1.0)
+        carry = np.clip(float(jm[1]) / np.maximum(e_sum / np.maximum(e_n, 1.0), 1e-9), 0.0, 1.0)
+        moss = np.clip(moss + float(jm[0]) * carry * np.clip(1.0 - edge_m / float(jm[1]), 0.0, 1.0) * np.clip(1.0 - float(jm[2]) * (1.0 - np.clip(patch, -1.0, 1.0)), 0.0, 1.0), 0, 1)
     if "faceMoss" in N.n and not lies and not N.j.get("stone") and not N.j.get("plinth"):
         # the face of a standing head (no lying head, no stone of the way, no plinth) stays clear of moss, as the picture's faces are: bare carved stone, the moss on the crown, the band and the sides
         fk = N("faceMoss")  # the share of the moss kept on the face, the face's half width in metres, from which share of the height it begins (it ends at the band's lower edge), the fade of its edge in metres
