@@ -17,7 +17,7 @@ import { boarding } from '../scenes/escape/system.ts';
 import { sinkingOf } from '../scenes/escape/sinking.ts';
 import { buildOf as unitBuild } from '../scenes/area.ts';
 import { bodyShapes, spiderShapes } from '../creatures/reach.ts';
-import { ALLIGATOR, alligatorNumbers, noseOf, piecesOf, shows, type Animal, type AlligatorNumbers, type AlligatorSlot } from '../creatures/alligator/rig.ts';
+import { alligatorNumbers, noseOf, piecesOf, shows, type Animal, type AlligatorNumbers } from '../creatures/alligator/rig.ts';
 import { handsRead } from '../creatures/hands.ts';
 import { SPIDER, spiderNumbers, spiderPose, standing, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
 import { glide, toward as easedTo, wrap } from './motion.ts';
@@ -241,7 +241,7 @@ function overSightOf(p: Performer, area: unknown, next: unknown, point: unknown)
 }
 
 /**
- * Where the picture of an area was taken inside the area itself and looks level or up (world/layout.json: the
+ * Where the picture of an area was taken inside the area itself and looks flat or up (world/layout.json: the
  * area's first camera stands within the area's own bounds, seen from above, and its `look_at` lies no lower than
  * the camera), the stop of the area's own way that lies nearest that camera has the picture's look too, made as
  * the look where the picture of a next place looks is made (`lookAhead`), his hands low: as he goes on from that
@@ -674,7 +674,7 @@ function lanternUp(p: Performer, r: Route, where: string, seconds: number): bool
   r.up = { hand, from: p.state.tick, until: p.state.tick + Math.round((held + k.easeSeconds) / p.dt) };
   p.raisedTo = [k.leftM, k.belowM, k.aheadM];
   p.raisedNearestM = k.nearestM;
-  p.raisedLevel = false;
+  p.raisedFlat = false;
   return took;
 }
 
@@ -682,7 +682,7 @@ function lanternUp(p: Performer, r: Route, where: string, seconds: number): bool
 const FLINCH: SpiderAction = 'flinch';
 
 /**
- * Where the hand at his left holds the lantern for the fight's act, from his eyes, level (`Performer.raisedLevel`):
+ * Where the hand at his left holds the lantern for the fight's act, from his eyes, flat (`Performer.raisedFlat`):
  * to his left, below his eyes, ahead. As high as the spider's system asks for the light to count
  * (`creatures.spider.build.lightHeightM` over his feet, for the lantern that hangs under the hand as it hangs now),
  * and an eighth of the lantern's height over that; on the side edge of his view (`formats.captureFovDegrees`), so
@@ -718,7 +718,7 @@ function lightAtIt(p: Performer, r: Route): boolean {
   r.up = { hand, from: p.state.tick, until: Number.MAX_SAFE_INTEGER, fight: true };
   p.raisedTo = fightLight(p);
   p.raisedNearestM = p.raisedTo[2];
-  p.raisedLevel = true;
+  p.raisedFlat = true;
   return true;
 }
 
@@ -1050,15 +1050,15 @@ const stoodBy = (p: Performer, r: Route, i: number): number => r.held[i] * p.dt;
 
 /** An alligator that shows on the water within the fog of the place he stands in: where its nose is, tick by tick; null where none shows. */
 function showsItself(p: Performer): (() => Vec3) | null {
-  const slot = p.state.slots[ALLIGATOR] as AlligatorSlot | undefined;
-  if (!slot) return null;
+  const slot = { animals: p.alligators() };
+  if (slot.animals.length === 0) return null;
   const n = alligatorNumbers(p.world);
   const fog = p.world.sources.layout.areas.map((a) => a as unknown as { bounds?: { min: number[]; max: number[] }; fog_end_m?: number }).find((a) => a.bounds !== undefined && a.fog_end_m !== undefined && p.feet[0] >= a.bounds.min[0] && p.feet[0] <= a.bounds.max[0] && p.feet[2] >= a.bounds.min[2] && p.feet[2] <= a.bounds.max[2])?.fog_end_m;
   if (fog === undefined) return null;
   let seen = -1;
   slot.animals.forEach((animal, k) => { if (shows(animal, n) && apart(noseOf(animal, n), p.feet) <= fog && (seen < 0 || apart(noseOf(animal, n), p.feet) < apart(noseOf(slot.animals[seen], n), p.feet))) seen = k; });
   if (seen < 0) return null;
-  return () => { const now = (p.state.slots[ALLIGATOR] as AlligatorSlot).animals[seen]; return now ? noseOf(now, n) : p.state.walker.head.p; };
+  return () => { const now = p.alligators()[seen]; return now ? noseOf(now, n) : p.state.walker.head.p; };
 }
 
 /**
@@ -1103,6 +1103,20 @@ function clearTo(p: Performer, to: Vec3): boolean {
   return true;
 }
 
+/**
+ * True where his eyes stand under the place a picture was taken from by more than a step is long (walk.stepLengthM);
+ * with `side` −1, where they stand over it by more than that.
+ * The picture of the causeway steps was taken over the crossing's water, 1.5 m over his eyes as he stands in the
+ * shallows beside it (`aheadSightOf`): his standing look from there goes up at the flight's face, and the paved way
+ * the picture shows lies over his head. His eyes come up to that camera's height only as he climbs the flight, a
+ * thing in both hands; there he makes the picture's look walking, along its own line (`looksOnTheWay`, the look of
+ * the kind `picture`). Quality first (the lead's note n3045, point 1, and the deputy's n3048, point 2: "Take the
+ * worst fault you can see in your part beside its picture, mend it").
+ */
+function underOf(p: Performer, from: readonly number[], side: 1 | -1 = 1): boolean {
+  return side * (from[1] - p.state.walker.head.p[1]) > p.world.sources.config.walk.stepLengthM;
+}
+
 /** True where the look of `lookAhead` is still his to make at a stop: the layout gives it one, he has not made it, and no thing lies in both of his hands. */
 function aheadDue(p: Performer, r: Route, i: number): boolean {
   if (r.aheads[i] === null || r.aheadSeen[i]) return false;
@@ -1129,8 +1143,9 @@ function lookAhead(p: Performer, r: Route, i: number): void {
   if (!open) { if (due && (r.firsts[i] === null || r.framed[i]) && r.low !== null && r.low.until === null) r.low.until = p.state.tick; return; }
   const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
   if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
-  // Made standing, it is owed no longer on the walk past the place the picture was taken from (`looksOnTheWay`, the look of the kind `picture`).
-  p.owedViews = p.owedViews.filter((view) => view.at !== to);
+  // Made standing, it is owed no longer on the walk past the place the picture was taken from (`looksOnTheWay`, the look of the kind `picture`):
+  // but for one he makes from far under its camera (`underOf`), which he still owes on his way up past it.
+  p.owedViews = p.owedViews.flatMap((view) => (view.at !== to ? [view] : underOf(p, view.from) ? [{ ...view, climbs: true as const }] : []));
   p.gaze = to;
   p.wait(lowLeft(p, r) + p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
   p.gaze = null;
@@ -1152,7 +1167,7 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   const coming = p.walking && r.goal === at;
   // What the words of the stop name is looked at for the stop's seconds, once, whatever he has stood by it already.
   const sight = r.looked[i] ? null : r.sights[i];
-  // Where the picture of the area itself was taken beside this stop and looks level or up (`ownSightOf`): before he
+  // Where the picture of the area itself was taken beside this stop and looks flat or up (`ownSightOf`): before he
   // goes on from it, whatever he has stood by it already, he comes to stand on the stop, the hand at his right
   // going down as he comes, and looks where that picture looks (`lookAhead`).
   if (r.owns[i] && aheadDue(p, r, i) && (coming || p.flatTo(at) <= byM(p))) {
@@ -1643,15 +1658,28 @@ function handTo(p: Performer, hand: HandName, at: Vec3 | (() => Vec3), withinM: 
   if (!p.until(() => !p.handBusy(hand) && apart(p.handAt(hand), where()) <= withinM && p.handSpeed(hand) < 0.15, 8)) throw new Missed(`the ${hand} hand did not come within ${withinM.toFixed(2)} m of where it reached`);
 }
 
-/** Puts a thing away where it rides: the hand goes to the place and opens there. */
+/**
+ * Puts a thing away where it rides: the hand goes to the place and opens there. An alligator that shows itself on
+ * the water of the place he stands in as he does it has his eyes, wherever it lies, and his body comes round after
+ * his head (`showsItself`; config/showcase.json, the big alligator: "its eyes shine once more in the crossing, off
+ * to one side": it comes up behind his back there as he stands to put his tools away, and a walker who looked on
+ * at the steps before him never saw it). His look is his own again once the thing rides.
+ */
 function stow(p: Performer, thing: string): void {
   const hand = handsOf(p).hands.main.holds === thing ? 'main' : 'other';
   const ride = (): Vec3 => handsOf(p).rides[thing];
   if (!ride()) throw new Missed(`\`${thing}\` rides nowhere`);
+  const was = p.gaze;
+  // It may come up while his hand is on its way: asked again at each step of the putting away.
+  const turn = (): void => { if (was !== null) return; const it = showsItself(p); if (it !== null) p.gaze = it; };
+  turn();
   handTo(p, hand, ride, handsBuild(p.world).stowReachM * p.n.gripWithin01, 1.2);
+  turn();
   p.grip(hand, false);
   p.wait(0.3 + 0.2 * p.stream('stow').next());
+  turn();
   p.reach(hand, null);
+  p.gaze = was;
 }
 
 /** Draws a thing from where it rides: the hand goes there, closes, and lifts it out. */
@@ -1750,6 +1778,10 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
   const kept = (p.wayLooks ??= { turn: Math.floor(3 * s.next()), side: s.next() < 0.5 ? 1 : -1, seen: new Set<Shape>(), heads: new Set<string>(), held: new Set<string>(), log: [] });
   let was: Vec3 = [...p.feet];
   let heading: [number, number] | null = null;
+  // How fast his feet go over the ground at this tick, in metres a second.
+  let pace = 0;
+  // Of a picture's look he climbs to (`underOf`): the place its camera stood at, while the look lasts.
+  let climb: Vec3 | null = null;
   let mine: Vec3 | (() => Vec3) | null = null;
   // Of a look aside (at a trunk, at the water): the point, the trunk itself, the tick it began at, and whether it is one he turned to from a look cut short.
   let aside: { at: Vec3; own: Shape | null; from: number; second: boolean } | null = null;
@@ -1847,6 +1879,7 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     if (mine !== null && p.gaze === mine) p.gaze = null;
     mine = null;
     aside = null;
+    climb = null;
     p.paceNow = 1;
     p.carryHigh = false;
   };
@@ -1942,11 +1975,13 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     const seconds = n.lookSeconds[1];
     const reach = walk.walkSpeedMps * seconds;
     for (let k = 0; k < p.owedViews.length; k += 1) {
-      const { from, at: on } = p.owedViews[k];
+      const { from, at: on, climbs } = p.owedViews[k];
       const d: [number, number] = [from[0] - p.feet[0], from[2] - p.feet[2]];
       const along = d[0] * h[0] + d[1] * h[1];
       if (Math.hypot(d[0], d[1]) > reach) { if (along < 0) { p.owedViews.splice(k, 1); k -= 1; } continue; }
       if (along > walk.walkSpeedMps * (n.aimEaseSeconds + n.headSettleSeconds)) continue;
+      // Where he climbs to the height the picture was taken at, it waits until his eyes are no further under the camera's than a step is long (`underOf`).
+      if (underOf(p, from)) continue;
       const far = apart(from, on);
       if (!(far > 0)) continue;
       const u: Vec3 = [(on[0] - from[0]) / far, (on[1] - from[1]) / far, (on[2] - from[2]) / far];
@@ -1955,13 +1990,19 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
         const t = Math.max(0, (eyes[0] - from[0]) * u[0] + (eyes[1] - from[1]) * u[1] + (eyes[2] - from[2]) * u[2]) + far;
         return [from[0] + u[0] * t, from[1] + u[1] * t, from[2] + u[2] * t];
       };
-      if (farTo(to) - standM < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0]) || !clearTo(p, at())) continue;
+      // The one he climbs to (`underOf`): the legs of a flight are short and he climbs them slower than he walks, so
+      // what is left of the leg is read at his own pace, and it must hold his head's way to the look and a least
+      // look; it lasts while his eyes pass the camera's height, from a step under it to a step over it, or to the leg's end.
+      const left = climbs === true && pace > 0 ? (farTo(to) - standM) / pace : 0;
+      if (climbs === true ? left < n.aimEaseSeconds + n.headSettleSeconds + n.lookSeconds[0] : farTo(to) - standM < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0])) continue;
+      if (!clearTo(p, at())) continue;
       p.owedViews.splice(k, 1);
       mine = at;
       p.gaze = at;
       aside = null;
       p.paceNow = between(n.wayLookAsidePaceTimes);
-      until = tick + ticksOf(seconds);
+      until = climbs === true ? Infinity : tick + ticksOf(seconds);
+      climb = climbs === true ? from : null;
       kept.log.push({ tick, until: -1, kind: 'picture' });
       return true;
     }
@@ -1971,6 +2012,7 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     const feet = p.feet;
     const moved = Math.hypot(feet[0] - was[0], feet[2] - was[2]);
     if (moved > p.n.arriveWithinM * p.dt) heading = [(feet[0] - was[0]) / moved, (feet[2] - was[2]) / moved];
+    pace = moved / p.dt;
     was = [...feet];
     const tick = p.state.tick;
     if (mine !== null) {
@@ -1979,7 +2021,7 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
       // as the shortest look does (the low end of wayLookFootingSeconds), he turns to the next thing in turn, once;
       // later than that the look ends early.
       const faced = aside !== null && filled(aside.at, aside.own) === Infinity;
-      if (tick < until && p.gaze === mine && !faced) return;
+      if (tick < until && p.gaze === mine && !faced && !(climb !== null && underOf(p, climb, -1))) return;
       const turns = faced && aside !== null && !aside.second && heading !== null && p.walking && (tick - aside.from) * p.dt < n.wayLookFootingSeconds[0];
       const left = (until - tick) * p.dt;
       end();
@@ -3404,7 +3446,7 @@ function backFromDoor(p: Performer): Vec3 | null {
 }
 
 /**
- * With empty hands he looks along the way he opened, level, for one breath (performer.build.breathSeconds); his
+ * With empty hands he looks along the way he opened, flat, for one breath (performer.build.breathSeconds); his
  * feet stand. Where the way goes on through a door of the place he steps back from it first and looks at its
  * middle (`backFromDoor`).
  */
