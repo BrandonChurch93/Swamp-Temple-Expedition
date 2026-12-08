@@ -2043,8 +2043,8 @@
     "hanging-root-curtain"
    ],
    "triangles": 29152,
-   "bytes": 1570900,
-   "sha256": "89442f47213ccd9d9895ec7a42836433f203274d730b0c2eccfed45e5d18a57b"
+   "bytes": 1662360,
+   "sha256": "0d59d9e8890322fca8a6c73c646d70e695b10857a5fef3b44fa461d3a17e0272"
   },
   {
    "part": "gate.round-stone-door",
@@ -2240,7 +2240,7 @@
    ],
    "min": [
     -5.3315,
-    -0.0264,
+    -0.0209,
     -2.7635
    ],
    "max": [
