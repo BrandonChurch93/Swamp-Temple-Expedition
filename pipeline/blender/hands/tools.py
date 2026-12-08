@@ -554,14 +554,15 @@ def idol():
         lump = [(0, 0)] + [(r * math.cos(k / C['round'] * math.pi / 2), h * math.sin(k / C['round'] * math.pi / 2)) for k in range(C['round'])] + [(0, h)] if C.get('round') else [(0, 0), (r, 0), (r, h * 0.8), (r * 0.8, h), (0, h)]       # round: a lump, a dome of that many steps, in the place of a flat plate
         sh.lathe(lump, 'jade', A, head_turn(Vector((side * C.get('side01', 0) * hx, C['at'][0] * hy, C['at'][1] * hz))), head_axis)
     E = N['ear']; wire = E['wire01'] * hx; side_x = max(rx for z, rx, ry, cy in N['head']['rings']) * hx
+    mids = []; plain = 1.0 if E.get('plainOut01') is not None else None       # plainOut01: the rings and the skin round them are marked, and the layers that name notOn stay off the mark (the ring in the stone's own colour)
     skin = sh; sh = Shape() if N.get('oneStone') else sh                # one stone: the rings on the head's sides are no part of the melted skin; they are laid onto it after
     for side in (1, -1):
         mid = head_turn(Vector((side * (side_x - E.get('sink01', 0.0) * hx), E['at'][0] * hy, E['at'][1] * hz)))       # sink01: the rings sunk that far into the head's side, so that they read as cut into it and not laid on it
         for r01 in E['radii01']:
             ring = [mid + Vector((0, r01 * hy * math.cos(a), r01 * hz * math.sin(a))) for a in [k / E['around'] * 2 * math.pi for k in range(E['around'])]]
-            sh.tube(ring, 'jade', wire, wire, E['sides'], up=X, closed_path=True)
+            sh.tube(ring, 'jade', wire, wire, E['sides'], up=X, closed_path=True, worn=plain)
         d = E['dot01'] * hx
-        sh.lathe([(0, 0), (d, 0), (d * 0.7, wire * 0.8), (0, wire)], 'jade', E['sides'] * 2, mid, Matrix.Rotation(side * math.pi / 2, 3, 'Y'))
+        sh.lathe([(0, 0), (d, 0), (d * 0.7, wire * 0.8), (0, wire)], 'jade', E['sides'] * 2, mid, Matrix.Rotation(side * math.pi / 2, 3, 'Y'), worn=plain); mids.append(mid)
         for name in [n for n in ('arm', 'hand', 'thigh', 'shin', 'foot') if n in N]:
             L = N[name]; pts = [Vector((side * x * hx, y * hy, z * hz)) for x, y, z in L['path']]
             skin.tube(smooth_path(pts, L['smooth']) if L['smooth'] else pts, 'jade', L['wide01'] * hx, L['deep01'] * hz, L['sides'], up=Z if L.get('up') == 'z' else X, square=L['square'], taper=L.get('taper'))
@@ -588,6 +589,18 @@ def idol():
         for m in list(cut.modifiers): cut.modifiers.remove(m)
         bpy.ops.object.select_all(action='DESELECT'); cut.select_set(True); ob.select_set(True); bpy.context.view_layer.objects.active = ob; bpy.ops.object.join()
         for f in ob.data.polygons: f.use_smooth = True; f.material_index = 0
+        if plain:                                                         # the skin round each ring is marked too, whole up to the outer ring and fading out past it: no stain between the rings, none under them
+            wa = ob.data.attributes.get('worn')
+            if wa is None or wa.domain != 'POINT' or len(wa.data) != len(ob.data.vertices): raise SystemExit('the idol: the mark of its rings did not come through the joining')
+            ring = sum(1 for a in wa.data if a.value > 0.5); R = max(E['radii01']); far = 1.0 + E['plainOut01']; round_it = 0
+            if not ring: raise SystemExit('the idol: no point of its rings is marked')
+            for k, v in enumerate(ob.data.vertices):
+                for mid in mids:
+                    dv = v.co - mid
+                    if abs(dv.x) > side_x: continue       # this ring's own side of the head alone
+                    m = max(0.0, min(1.0, (far - math.hypot(dv.y / (R * hy), dv.z / (R * hz))) / (far - 1.0)))
+                    if m > wa.data[k].value: wa.data[k].value = m; round_it += 1
+            print('the idol: %d points of its rings marked, %d points of the skin round them' % (ring, round_it))
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=rad(66), island_margin=0.003); bpy.ops.object.mode_set(mode='OBJECT')
     lo = [min(v.co[i] for v in ob.data.vertices) for i in range(3)]; hi = [max(v.co[i] for v in ob.data.vertices) for i in range(3)]
     for i, half in enumerate((hx, hy, hz)):

@@ -1396,7 +1396,8 @@
      "hollow": [
       0.05,
       0.34
-     ]
+     ],
+     "notOn": "worn"
     },
     {
      "note": "the pale grey chalky skin of the weathered crust, on the faces that look up, so that it lies on the crown, the shoulders and the tops of the limbs as the picture has it; after the view of the twelfth form beside T-D (a soft chalky skin over the tops in broad zones, not small patches with hard rims): broader, its rims soft; after the view of the one stone beside T-D (the built stone read as an even green, the picture's crown, shoulders and the tops of its limbs are pale grey over broad faces): paler, and far more of it on the faces that look up After the view of the tenth pass beside T-D (under the heart's warm light the built stone stood a pale olive and tan, the picture's is a cold grey-white crust over deep, wet blue-green): whiter and cooler, its rim harder. After the view of that cooler stone beside T-D (the built stone stood an even emerald with white caps as of snow on its tops; the picture's crust is a soft grey over broad zones, its green duller): greyer, its rim soft again, and some of it on the sides. After the next view beside T-D (the built stone stood pale cream nearly all over, green in the lap alone): more of it, in patches. After the next view (the pale skin lay as one even fade from the crown down, the picture's lies in broad mottled zones with the green between): its place set by the noise first, in broader zones, and only a little by the face's direction. After the measure of the fourteenth pass beside T-D by code (the built stone's middle stood at 0.413, 0.392, 0.259 of 1 with a middle brightness of 0.359 and a middle saturation of 0.408; the picture's at 0.310, 0.300, 0.253, 0.276 and 0.203): darker, bluer and less strong in colour. After the next measure (0.350, 0.315, 0.217; still more red and less blue than the picture, its zones soft and broad where the picture's are small and crisp): bluer, in smaller zones with harder rims. After the measure of the sixteenth pass beside T-D (0.342, 0.316, 0.232 against the picture's 0.310, 0.300, 0.253: under the heart's warm light still more red and less blue): a little bluer and less red. After the view of the seventeenth pass beside T-D (dark green lay over most of the stone in large soft zones with pale patches on top, as a hide in two tones; the picture's green is a light dull jade, near the pale skin in brightness, and the dark is in thin veins and small flecks alone): a little darker, on more of the stone. After the measure of that lighter stone beside T-D (0.374, 0.352, 0.262, middle brightness 0.325, middle saturation 0.313, against the picture's 0.310, 0.300, 0.253, 0.276 and 0.203: too light, too yellow under the heart's warm light, its dark marks gone): darker and bluer. After the view of the eighteenth pass beside T-D (the picture's crown and shoulder are nearly white, the built ones mid grey): paler, and more of it on the faces that look up. After the view of the nineteenth pass beside T-D (the built stone lighter than the picture's in the middle and with no true darks: lum p10/50/90 0.218/0.325/0.518 against 0.144/0.276/0.484; the pale skin lay over the sides too): less of the pale skin off the tops, and bluer under the warm light. After the view of the stone with its height sheet beside T-D (the built stone mid green-grey over most of it, lighter in its darks than the picture: light at the tenth part 0.200 against 0.144; its lichen small dots, the picture's crisp white clusters): the pale skin lighter. After the view of the twentieth pass beside T-D (Dec 5, 2026: the built green a dark moss with blue in it; the picture's patches are a light, clear jade green, and its figure stands in shade where the built one is lit from the front, so that a measure of the two middles had drawn the stone too dark): the pale skin a little greener. Then (the same view: the pale skin lay in patches with firm rims): its rims soft. Then (k122: beside the picture the planes met in edges as dark as the planes; the picture's edges between two planes are worn pale): the pale skin gathers on the ridges of the shape too (`edge`), and is a little paler.",
@@ -1418,7 +1419,8 @@
       0.505,
       0.56,
       0.35
-     ]
+     ],
+     "notOn": "worn"
     },
     {
      "colour": [
@@ -1486,7 +1488,8 @@
       0.06,
       0.85
      ],
-     "note": "take k159: orange-brown earth, over the pale skin: whole in the hollows of the shape (between arm, thigh and shin, under the head) and in a few patches on the open planes, as T-D has it on the back and the thigh; the earth of the layer above the pale skin did not show in the sheet at all (MEASURED: no warm pixel)"
+     "note": "take k159: orange-brown earth, over the pale skin: whole in the hollows of the shape (between arm, thigh and shin, under the head) and in a few patches on the open planes, as T-D has it on the back and the thigh; the earth of the layer above the pale skin did not show in the sheet at all (MEASURED: no warm pixel)",
+     "notOn": "worn"
     },
     {
      "colour": [
@@ -1503,7 +1506,8 @@
       0.58,
       0.45
      ],
-     "note": "take k159: the bright worn ridges: a pale, nearly white skin on the edges of the shape alone (the crest, the arm's edge, the knee), over green and earth alike"
+     "note": "take k159: the bright worn ridges: a pale, nearly white skin on the edges of the shape alone (the crest, the arm's edge, the knee), over green and earth alike",
+     "notOn": "worn"
     },
     {
      "note": "dark veins of the stone once more, over the pale skin too, thin and many: in the picture they run over green and crust alike and are the stone's clearest marks After the view of the sixteenth pass (they lay on the pale skin as a net of cracks in dried mud): thinner and fainter. After the measure of that lighter stone beside T-D (0.374, 0.352, 0.262, middle brightness 0.325, middle saturation 0.313, against the picture's 0.310, 0.300, 0.253, 0.276 and 0.203: too light, too yellow under the heart's warm light, its dark marks gone): stronger again. After the view of the nineteenth pass beside T-D (the built stone lighter than the picture's in the middle and with no true darks: lum p10/50/90 0.218/0.325/0.518 against 0.144/0.276/0.484; the pale skin lay over the sides too): the thin veins fully dark.",
@@ -1532,7 +1536,8 @@
      "hollow": [
       0.045,
       0.9
-     ]
+     ],
+     "notOn": "worn"
     },
     {
      "note": "pale patches of lichen the size of a thumbnail, hard at their rims, strewn over crust and green alike (T-D: crisp grey-white speckles, not soft zones). After the view of the eighteenth pass beside T-D (its lichen stands white in crisp clusters): whiter. After the view of the stone with its height sheet beside T-D (the built stone mid green-grey over most of it, lighter in its darks than the picture: light at the tenth part 0.200 against 0.144; its lichen small dots, the picture's crisp white clusters): the patches larger, ragged at their rims and whiter, so that they stand as clusters. After the same view (two or three pale blotches on the figure, the picture has many): on more of the stone. Then (k122: the patches few and grey, small dots from his eyes; the picture's are clear white clusters on thigh and shin): more of them and whiter.",
@@ -3054,7 +3059,9 @@
    "around": 28,
    "sides": 8,
    "note": "the rings cut on each side of the head, here raised: the middle [back, high], each ring's radius, how thick a ring is, the dot in the middle. After the view of the seventeenth pass beside T-D (the rings stood proud as wires laid on; the picture's are cut shallow): smaller, thinner, and sunk into the side by sink01. Then (still bold): thinner again, standing a millimetre over the side.",
-   "sink01": 0.014
+   "sink01": 0.014,
+   "plainOut01": 0.6,
+   "plainOutNote": "Take k162 (Dec 8, 2026), the idol beside picture 12b from the walker's close look: the ring on the temple read as a painted target, white bands with dark ones between, where the picture's is a shallow carved ring and a boss in the stone's own colour, told by shade alone. The cause lies in the layers that paint by the shape itself: the pale ones gather on ridges (the key edge), and a thin wire is all ridge; the stains gather in hollows (the key hollow), and the gap between two wires is a hollow. So the rings and the boss are marked (the points' number worn, 1), and the skin round each ring is marked too, whole up to the outer ring's radius and fading to nothing at 1 + plainOut01 times that radius; the layers of the stone that name notOn stay off the mark. The stone's own pattern (its bands, veins and specks) runs on over the ring. Where the key is absent nothing is marked."
   },
   "arm": {
    "path": [
