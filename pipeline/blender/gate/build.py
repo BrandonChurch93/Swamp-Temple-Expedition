@@ -336,10 +336,14 @@ def fog_rows(made):
     print('FOG ROWS', sum(r_['trunks'] for r_ in rows), 'trunks in', len(rows), 'rows; room x', x0, x1, 'z', z0, z1, '; beyond the box', beyond, 'm', '(config/look.json)' if far else '(the shapes file)')
     return rows
 
-def tress(msh, cards, r, base, rad, most, lengths):
-    """One tress of hanging moss: a card of the sheet that hangs from a point of a limb, its top inside the limb, no longer than `most`."""
+def tress(msh, cards, r, base, rad, most, lengths, foot=None, wide=None):
+    """One tress of hanging moss: a card of the sheet that hangs from a point of a limb, its top inside the limb, no longer than `most`.
+    Take 161 (the high limbs alone ask for it): with `wide` the card is that many times as wide at its top, and with `foot` it narrows to that share
+    of its width at its foot, slowly at first and faster lower down, so that a tress far away ends in a point and not in a blunt foot. Without them
+    every number is as it was, and every other tress is written as before."""
     M = G['moss']; card = cards[r.randrange(len(cards))]; u0, v0, u1, v1 = card['uv']
     Hc = min(r.uniform(*lengths), most); Wc = Hc * card['px'][0] / card['px'][1] * r.uniform(*M['tressWide'])
+    if wide is not None: Wc *= wide
     if Hc <= 0.2: return 0
     if r.random() < 0.5: u0, u1 = u1, u0
     ya = r.uniform(0, math.pi); side = Vector((math.cos(ya), 0, math.sin(ya))); across = Vector((-side.z, 0, side.x)); k2 = r.random() * 99
@@ -347,7 +351,8 @@ def tress(msh, cards, r, base, rad, most, lengths):
     Pm, UVm, Cm = [], [], []
     for st in range(M['tressRows'] + 1):
         g = st / M['tressRows']; cen = o + Vector((0, -Hc * g, 0)) + across * (M['tressBowM'] * g * nz(k2, g * 2, 0)) + side * (M['tressBowM'] * g * nz(0, g * 2, k2))
-        Pm.append([tuple(cen - side * (Wc / 2)), tuple(cen + side * (Wc / 2))]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
+        Wg = Wc if foot is None else Wc * (1 - (1 - foot) * g ** 1.6)
+        Pm.append([tuple(cen - side * (Wg / 2)), tuple(cen + side * (Wg / 2))]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
     msh.grid(Pm, UVm, Cm, tuple(o + across))
     return 1
 
@@ -438,7 +443,7 @@ def high_limbs(extra):
                 for ti in range(rm.randint(*L['tresses'])):
                     off = max(-1.0, min(1.0, rm.gauss(0, 0.4))); g = max(0.0, min(1.0, (s + off * wide / 2) / ln)) * n; i = min(n - 1, int(g)); base = pts[i].lerp(pts[i + 1], g - i)
                     lg = lo + (long_ - lo) * (1 - abs(off) ** 0.7)
-                    own += tress(msh, cards, rm, base, rad[i], base.y - WATER_Y - M['endAboveWaterM'], (lg * 0.6, lg))
+                    own += tress(msh, cards, rm, base, rad[i], base.y - WATER_Y - M['endAboveWaterM'], (lg * 0.6, lg), Hl.get('tressFootOfWidth'), Hl.get('tressWideTimes'))
             run = ln
         while run < ln:
             i = min(n, int(run / ln * n)); base = pts[i]; rm = rng_for(f'high moss:{k}:{round(run, 3)}')
