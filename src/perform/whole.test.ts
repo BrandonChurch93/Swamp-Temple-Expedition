@@ -33,6 +33,7 @@ import { perform, type Performed } from './take.ts';
 import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, fightLookFaults, fightStandFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
 import { stayFaults, stayWatch } from './stay.ts';
 import { backShotsOf, middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
+import { restedOn, stillThings, type Thing } from './route.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const world = worldOf(root);
@@ -1027,6 +1028,30 @@ function offTheWay(at: readonly number[]): number {
   }
   return least;
 }
+/** The things of the places that stand still, and the ticks at which the middle of one stands in the middle half of his frame, his feet still. */
+const thingsStill = stillThings(world);
+const thingRows: { tick: number; thing: number }[] = [];
+function thingsSee(was: WorldState, state: WorldState): void {
+  if (was.walker.feet[0] !== state.walker.feet[0] || was.walker.feet[2] !== state.walker.feet[2]) return;
+  for (let k = 0; k < thingsStill.length; k += 1) if (inFrame(framed(world, state.walker.head, thingsStill[k].centre), 1 / 2)) thingRows.push({ tick: state.tick, thing: k });
+}
+/**
+ * What his looks about him owe the things of the places, one line for each fault (the deputy's note n3048, point 2:
+ * the worst fault beside its picture; picture 11 has the skeleton of the side room, his look about him there lay on
+ * its wall): a look about him rests on a thing of a place at least once in the take, and each thing such a look
+ * went to stands with its middle in the middle half of his frame, his feet still, for half a shortest look at the
+ * least.
+ */
+function thingFaults(rested: readonly Thing[], rows: typeof thingRows, dt: number): string[] {
+  const out: string[] = [];
+  if (rested.length === 0) out.push('no look about him rests on a thing of a place');
+  for (const thing of rested) {
+    const k = thingsStill.indexOf(thing);
+    const ticks = rows.filter((row) => row.thing === k).length;
+    if (!(ticks * dt >= n.lookSeconds[0] / 2)) out.push(`his look about him went to \`${thing.name ?? k}\` and its middle stands in the middle half of his frame, his feet still, for ${(ticks * dt).toFixed(2)} s: under half a shortest look (${(n.lookSeconds[0] / 2).toFixed(2)} s)`);
+  }
+  return out;
+}
 function websSee(state: WorldState): void {
   const spider = state.slots[SPIDER] as SpiderSlot | undefined;
   if (spider === undefined || webs.strained >= 0) return;
@@ -1613,6 +1638,7 @@ beforeAll(() => {
     aheadWalkSee(was, state);
     footSee(was, state);
     websSee(state);
+    thingsSee(was, state);
     if (!wayOut.has(state.walker.table.at)) handsIn.push(state.tick, ...state.walker.hands.main.p, ...state.walker.hands.other.p);
     if (!wayOut.has(state.walker.table.at)) for (const stop of stopsIn) if (Math.hypot(state.walker.feet[0] - stop.at[0], state.walker.feet[2] - stop.at[2]) <= stopNear) {
       stop.byTicks += 1;
@@ -2071,6 +2097,23 @@ describe('the first whole take', () => {
     const aside = websRows.filter((row) => row.off >= wide && row.seen);
     console.info(`the whole take: the webs strain at tick ${webs.strained}; before it he is in the spider's area for ${websRows.length} ticks, aside of the way's line with its body in his frame at ${aside.length} (${(aside.length * dt).toFixed(1)} s, ticks ${aside[0]?.tick ?? -1} to ${aside[aside.length - 1]?.tick ?? -1}), the furthest ${websRows.reduce((most, row) => Math.max(most, row.off), 0).toFixed(2)} m from the line; at the strain his feet stand ${(websRows[websRows.length - 1]?.off ?? NaN).toFixed(2)} m from it.`);
     expect(websFaults(websRows, webs.strained, dt)).toEqual([]);
+  });
+
+  it('his looks about him rest on the things of the places where they stand in his sight (the deputy\'s note n3048, point 2; the look of tick 29,180 of the take of 4:03 PM MT, Dec 7, lay on the side room\'s wall with the skeleton at the frame\'s edge): one such look at the least, and each thing it goes to in the middle half of his frame, his feet still, for half a shortest look or more', () => {
+    const dt = run.performer.dt;
+    const rested = restedOn(run.performer);
+    console.info(`the whole take: his looks about him rest on ${rested.length} things of the places: ${rested.map((thing) => { const rows = thingRows.filter((row) => row.thing === thingsStill.indexOf(thing)); return `\`${thing.name ?? '?'}\` (in the middle half of his frame, his feet still, ${(rows.length * dt).toFixed(2)} s, from tick ${rows[0]?.tick ?? -1})`; }).join('; ')}`);
+    expect(thingFaults(rested, thingRows, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): looks about him that go to no thing are named; and a head that never comes round to the thing a look went to is named', () => {
+    const dt = run.performer.dt;
+    const rested = restedOn(run.performer);
+    const none = thingFaults([], thingRows, dt);
+    const blind = thingFaults(rested, [], dt);
+    console.info(`the whole take, broken: ${none.join('; ')}; ${blind.join('; ')}`);
+    expect(none.some((line) => line.includes('no look about him rests on a thing of a place'))).toBe(true);
+    expect(blind.some((line) => line.includes('under half a shortest look'))).toBe(true);
   });
 
   it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who cuts from where he stood aside is named: he does not cut on the line; and one who never has the body in his frame is named: he does not look at it from the side', () => {
