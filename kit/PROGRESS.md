@@ -24,12 +24,10 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it. Owed: row 1's takes to him as one listening file.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
 - Open step: `ASSETS.md` rows for `@fontsource/literata` 5.3.0, `opentype.js` 2.0.0, `iwer` 2.9.2 and the audiomap packages, asked of the idle `terms_reader`; the literals in two tests of the tools.
-- Open step: stills of four more set-back places go to Brandon, drawn fresh on `main`.
-- Open step: owed: the stone's place for Phase 3's clip (addendum 008, rule 15).
+- Open step: owed: the stone's place for Phase 3's clip (addendum 008, rule 15); stills of four more set-back places to Brandon, drawn fresh on `main`.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
-- Open step: layout asks: addendum 017 is a draft, not in force; the causeway's water is parked and asked of Brandon (the lead, 1:31 PM); walk's owed.
-- Open step: asked of Brandon, unanswered: may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
+- Open step: layout: addendum 017 is a draft, not in force; three scratch trials on Brandon's word of 1:55 PM (the causeway's water, the spider's distance, the flooded room's wall); nothing under `world/` before the lead's word.
 - Open step: batches: 100 on `main`; 101 is laid next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
@@ -974,6 +972,7 @@ Later calls:
 - Dec 6, 2026, 10:01 PM MT, in this chat: "Continue working for another 36 hours, updating everything until it matches the quality bar". Applied: 36 hours added to the quality clock (`kit/shared/quality-bar.md`, rule 24), the new limit 72.0 hours; the builders are told; the work goes on by rules 11 to 17.
 - Dec 7, 2026, 8:02 AM MT, in this chat: "I’ll go with your recommendation". Applied: it answers the status's first-line question (keep the helper that does the lead's hands-on work, or stop it). The lead had stated no recommendation in words; it reads his words as keep and tells him so. Nothing widens: no stop is lifted by them.
 - Dec 8, 2026, 1:11 AM MT, Partner's mail to the lead (house rule 23), quoting house rule 22: "The build keeps working on whatever is not blocked." Partner's reading, his to undo. Applied: the look's helper works on; the room's water colour stays aside.
+- Dec 8, 2026, 1:55 PM MT, in this chat: "I'll go with your recommendations on everything that is open. Please continue working until you are finished." Applied: the lead's reading, the layout's line under Status; the helper stays; one status an hour.
 
 ## Blocked turns
 
@@ -1002,7 +1001,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 223 MB free (MEASURED Dec 8, 1:57 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1666 MB free (MEASURED Dec 8, 2:09 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -1048,12 +1047,12 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 101 | batch 100 `3ebd2710` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `659f98b1` on `main` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3086, n3087: the torrents' top; the idol's roots | `e59eda9b` on `main` |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3114, n3119: the falls; the heart | `e59eda9b` on `main` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Note n3090: the idol first, then the hand | `7a7007bc` on `main` |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider's bend, hang and held feet; the fish of `S10` | `cdbe2d72` on `main`; the hang stays out |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider; the fish of `S10` | `cdbe2d72` on `main`; the hang stays out |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `1479255d` on `main` |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Notes n3091, n3092: the escape's torrents; the far air | `137251ca` on `main` |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Take 47; the water is parked | `ac871c93` on `main` |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3125: the far air | `137251ca` on `main` |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3124: the plinths' rings | `ac871c93` on `main` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
