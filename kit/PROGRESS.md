@@ -285,17 +285,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 1:40 AM MT, for the status the lead delivers next (files in `out/work/share/s0720/`): `causeway.test` and `heart.test` drawn on `main` `1278cce7` (batch 93's world) by the deputy, preview tier, 1280x720 (sha256 `e1a72022e465d1eac67c45d34d44b5f57fa774305b2860f4c5adc6418de70fc6` and `8e05d596d4d4aa60ecda86ac0787366bfca2b5e3caa5e4732eb3e9d1b80d1ad4`), each beside its picture (04, 12) as a plain pair, 1874x525, unmarked. Stand-ins in part. The causeway: the strongest view; the paved way's slabs differ in tone and their joints stray; no water at the steps (parked), a pale blank sky. The heart: the tree over its plinth, spiral walls, the fallen stone, ferns and flowers; the walls are flat planes with drawn spirals, the sky a flat pale green, the idol hardly reads.
 - Dec 8, 2026, 2:35 AM MT, for the status the lead delivers next (files in `out/work/share/s0820/`): `flooded.under` and `spider.test` drawn on `main` `1278cce7` (batch 93's world) by the deputy, preview tier, 1280x720 (sha256 `b6c2fe7db771faf0d87ba306c2db448008388ab0a45bbb269a5dba4b7d51376f` and `db3739825646e7a56773fb013082fb7fc474841a2d6ff84d37ea877540065cba`), each beside its picture (10, 08) as a plain pair, 1874x525, unmarked. Stand-ins in part. Under the water: pale green haze, the surface drawn as bands, a bare bed; none of the picture's rays, silt, coins or fish. The spider: it fills the frame, its upper legs cut by the top edge, a dark brown mass with no face, eyes or sheen; the hall's blocks clean and dry, no webs.
 - Dec 8, 2026, 3:26 AM MT, for the status the lead delivers next (files in `out/work/share/s0921/`): `flooded.test` and `spider.test` drawn on `main` `fd2f8c4d` (batch 94) by the deputy, preview tier, 1280x720 (sha256 `be503c22a4dd8ed6cb2163219135a8e330adab7e9cb98f8c59282f2031ea0f09` and `f98349b17a88b4ead2b7bf57e9eeb5ce978eea7d91de38ae032e6138770e15e4`), each beside its picture (09, 08) as a plain pair, 1874x525, unmarked. Stand-ins in part. The flooded room: the water is a closed brown sheet now, the bed's tiles no longer show through; five heads; the roof still carries too bright a net of light; walls dry checkered blocks. The spider: the whole animal stands in the frame, forelegs raised, hair along every leg; body and head one dark mass, no eyes, no lit edge; no webs.
+- Dec 8, 2026, 4:19 AM MT, for the status the lead delivers next (files in `out/work/share/s1021/`): `landing.test` and `gate.test` drawn on `main` (batch 94; `fd2f8c4d`, `fe5a017b`) by the deputy, preview tier, 1280x720 (sha256 `0710e8a18209f6815d88f64dcf4bd1bc3cfee7e88b9f04344be0b472cde78550` and `8c4ddc2231dfa0274b03f9a7984cf1583668ff1dc3a17a9df50b312ea785e89f`), each beside its picture (01, 05) as a plain pair, 1874x525, unmarked. Stand-ins in part. The landing: hanks of moss hang lower along the top; bark, boards, posts, lantern and blade as before; black mirror water; no boat's bow or rope, no gold sun. The gate: the tree's roots wrap it as wood, vines hang with leaves, the ring door reads carved; the sky is a white wall, the door a flat tan with no moss or weathering, the courses read as stacked bricks, no wet floor.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 3:26 AM MT. 51 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 53.5 of 72.0 hours used, 18.5 left (running).
+- Clock tick, Dec 8, 2026, 4:19 AM MT. 46 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 54.4 of 72.0 hours used, 17.6 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 87.4 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 81.8).
+- Build time so far, measured only (build work has no hour cap): 88.3 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 82.6).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -988,7 +989,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1633 MB free (MEASURED Dec 8, 3:26 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1620 MB free (MEASURED Dec 8, 4:19 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -1037,8 +1038,8 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3053 to n3063: the escape, then the murals | `9820db7b` on `main` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `2080ec36` on `main` |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider's bend, hang and held feet; the fish of `S10` | `eeec9f7b` on `main`; the hang stays out |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `8c2dd9c1` on `main`; `5596227e` offered |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Note n3081: the escape's torrent row | `3ade03f7` on `main` (`agent/look-roof`) |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `8c2dd9c1` on `main`; `3bad7ce8` offered |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3084: the gate's door and front stone | `3ade03f7` on `main`; `327d6a15` offered |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Take 44; the water is parked | `4a0af35c` on `main` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -2743,6 +2744,7 @@ none
 - Dec 8, 2026, 2:50 AM MT: batch 94 `189ddc71` merged: tsc 0, build 0; five lines green (STATED by tools); the look's room sight (`water.roomSightOverM`), near's take 146, far, the spider's take 30, engine, perform.
 - Dec 8, 2026, 3:26 AM MT: the deputy drew four views on batch 94, each opened unmarked: the spider stands whole in its frame. Batch 95 in its lines. Clock ticked 3:26 AM. Package: `out/work/share/s0921/`.
 - Dec 8, 2026, 3:33 AM MT: compaction, the four-hundred-and-sixtieth; picture check pass, 26 of 26 (3:33 AM). late, the thirteenth: one poll of the running wait went first; nothing was written or sent.
+- Dec 8, 2026, 4:19 AM MT: the deputy drew `gate.test`, `escape.test`, `causeway.test`, `heart.test` on batch 94, each opened unmarked: the gate's sky is a white wall. Batch 95 in its lines. Clock ticked 4:19 AM. Package: `out/work/share/s1021/`.
 
 ## From planning (Dec 1, 2026)
 
