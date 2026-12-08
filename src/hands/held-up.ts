@@ -10,8 +10,14 @@
 //   (engine.desktopHandDownM), and held out as far as a hand is reached (engine.desktopHandFarM): by the engine's
 //   own sum of a reach (src/capture/hand-rest.ts, handHeld). The two keys of the hand that nothing holds are the
 //   engine's alone and are not read here (tests/core/hand-rest.test.ts holds that no other folder names them).
-// - The hand with the light is lifted by the lantern's own hang under a hand (./places.ts, heldPose), so that the
-//   lantern's middle, not the fist over it, lies that far under the eyes: the flame stands in the view.
+// - The hand with the light is held nearer than the far end of a reach: a quarter of the way from the middle of a
+//   reach to its far end. At the far end the arm asked for was longer than the drawn arm (./rig.ts), which then
+//   stood straight with its elbow inside the picture, so that upper arm and forearm read as one forearm (the
+//   deputy's line of Dec 7, 2026, 11:13 PM MT: "a forearm far too thick and long"); nearer, the elbow stands
+//   outside the picture and the forearm alone comes in from his side.
+// - That hand is lifted by the lantern's own hang under a hand (./places.ts, heldPose), so that the lantern's
+//   middle, not the fist over it, is what lies under the eyes, and half as far under them as the other hand:
+//   nearer, a lantern lower than that would leave the picture by its lower edge. Fist and lantern stand whole.
 // - The hand with the blade is held nearer: in the middle of a reach, half way between where a reach starts
 //   (engine.desktopHandNearM) and where it ends (engine.desktopHandFarM). The blade is aimed from the fist at the
 //   place straight ahead of his eyes at the far end of a reach, so that it rises up and inward across the view,
@@ -60,8 +66,8 @@ function turnOfAxes(x: Vec3, y: Vec3, z: Vec3): Quat {
   return [(z[0] + x[2]) / s, (z[1] + y[2]) / s, s / 4, (x[1] - y[0]) / s];
 }
 
-/** The numbers of those keys as the engine's sum of a reach takes them, the hand half as far under the eyes, how far out a hand is held and how far the hand with the blade (the middle of a reach); a key the config lacks is named in words. */
-function keysOf(world: World): { reach: HandRestKeys; outM: number; midM: number } {
+/** The numbers of those keys as the engine's sum of a reach takes them, the hand half as far under the eyes, how far out a hand is held, how far the hand with the blade (the middle of a reach) and how far the hand with the light (a quarter of the way from there to the far end); a key the config lacks is named in words. */
+function keysOf(world: World): { reach: HandRestKeys; outM: number; midM: number; lightM: number } {
   const engine = world.sources.config.engine as unknown as Record<string, unknown>;
   const read = (path: (typeof HELD_UP_PATHS)[number]): number => {
     const v = engine?.[path.slice(path.indexOf('.') + 1)];
@@ -69,7 +75,8 @@ function keysOf(world: World): { reach: HandRestKeys; outM: number; midM: number
     return v;
   };
   const [side, down, far, near] = HELD_UP_PATHS.map(read);
-  return { reach: { desktopHandSideM: side, desktopHandDownM: down / 2, desktopHandNearM: far }, outM: far, midM: (near + far) / 2 };
+  const midM = (near + far) / 2;
+  return { reach: { desktopHandSideM: side, desktopHandDownM: down / 2, desktopHandNearM: far }, outM: far, midM, lightM: midM + (far - midM) / 4 };
 }
 
 /** The slot of the same walker with both hands held up into his own view, the table as the given slot has it. */
@@ -86,6 +93,11 @@ export function heldUpSlot(world: World, slot: HandsSlot): HandsSlot {
     const pose = hands[held[0]].pose;
     const kind = kindOf(world, tool.id);
     if (kind === 'light') {
+      // The fist with the light is held nearer than the far end of a reach, so that the elbow stands outside his view,
+      // and half as far under the eyes again as the other hand.
+      const nearer = handHeld(held[0], head.p, look.yawDeg, { ...keys.reach, desktopHandDownM: keys.reach.desktopHandDownM / 2 }, { yawDeg: 0, pitchDeg: look.pitchDeg, reachM: keys.lightM });
+      pose.p = nearer.p;
+      pose.q = nearer.q;
       // The lantern hangs under the hand: the hand goes up by that hang.
       pose.p[1] += pose.p[1] - heldPose(world, tool, [pose]).p[1];
     } else if (kind === 'blade') {
