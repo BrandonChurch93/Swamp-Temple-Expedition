@@ -480,7 +480,7 @@ def knot_for(rng):
     K = SH['roots']['knots']
     return {'cords': rng.choice(K['cords']), 'cord01': rng.uniform(*K['cord01']), 'turnsPerM': rng.uniform(*K['turnsPerM']) * rng.choice((-1, 1)), 'phase': rng.uniform(0, 2 * math.pi), 'lump01': K['lump01'], 'lumpM': K['lumpM'], 'fromSides': K['fromSides'], 'least01': K['least01']}
 
-def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None, flat=None, bark=None, shade=None):
+def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None, flat=None, bark=None, shade=None, rtone=False):
     """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`).
     With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy.
     With `flat` the ring is pressed against what the root lies on: thinner the way `off` looks (off the stone), wider across, its underside where a round root's was.
@@ -497,7 +497,7 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
     its bark's share of the radius and its place between two cords (None where the root has no cords); the tip takes its last ring's mean. A call without it is made as before."""
     V, F, UV, C, along = [], [], [], [], 0.0
     T = SH['roots'].get('tone') if tone else None
-    RT = (SH.get('wallGrowth') or {}).get('rootTone') if not lies else None   # the gate, take 58: each root a tone of its own (the maker's tone, `_TONE`): a number for the whole root from the place it starts at, darker in the bed of a bark furrow and in places along its length. No seed draws for it. A unit without the key: as before
+    RT = (SH.get('wallGrowth') or {}).get('rootTone') if (not lies or rtone) else None   # (the heart's take 49: with `rtone` a root that passes `lies` carries it too: the tree's roots down its trunk)   # the gate, take 58: each root a tone of its own (the maker's tone, `_TONE`): a number for the whole root from the place it starts at, darker in the bed of a bark furrow and in places along its length. No seed draws for it. A unit without the key: as before
     TNs = []
     if RT: hq = math.sin(pts[0][0] * 12.9898 + pts[0][1] * 78.233 + pts[0][2] * 37.719) * 43758.5453; rt0 = lerp(RT['root01'][0], RT['root01'][1], hq - math.floor(hq))
     if T:
@@ -1667,12 +1667,13 @@ def build_tree(T, seed_of='tree'):
     cx, cz = tr['centre'][0], tr['centre'][2]; rng = rng_for(seed_of); seed = rng.uniform(0, 1000); turn0 = rng.uniform(0, 2 * math.pi); t_foot = f_hi[1]
     FB = None if TIER.get('treeNoBark') else T.get('fine')   # the heart's take 35 (the lead's note n3047 of Dec 6, 2026, line 5: the trunk is smooth; S12's is furrowed): a second, fine bark in the skin's own shape, see ring(); a set without bark, and a tree that names none, is made as before
     sides = max(8, round((FB['sides'] if FB else T['sides']) * TIER.get('treeSides01', 1))); every = TIER.get('treeEveryRing', 1); H = t_hi[1] - t_foot; smooth = lambda v: v * v * (3 - 2 * v)
+    TN = T.get('tone')   # the heart's take 49 (the deputy's note n3087: the bark behind the idol read as 'big pale green-tan lobes like melted wax'; 12b's is dark furrowed bark): the skin carries the maker's tone (`_TONE`, one number a point, which the look lays onto the surface's own colour): a plate of bark a number by the patch it lies in (plate01), less in a furrow of the bark (furrow01) and between two ribs (rib01). No number is drawn for it. A tree that names none is made as before
     def ring(y):
         if y < f_hi[1] - 1e-9:
             s = (y - f_lo[1]) / (f_hi[1] - f_lo[1]); R = lerp(Rf, Rt, 1 - (1 - s) ** T['flarePower']); A = lerp(T['skirtCut01'], T['flareCut01'], s / T['deepestAt01']) if s < T['deepestAt01'] else lerp(T['flareCut01'], T['trunkCut01'], (s - T['deepestAt01']) / (1 - T['deepestAt01']))
         else:
             h = y - t_foot; R = Rt * lerp(1.0, T['above01'], smooth(min(1.0, h / T['thinsOverM']))) * lerp(1.0, T['top01'], h / H); A = lerp(T['trunkCut01'], T['highCut01'], min(1.0, h / T['ribsFadeOverM']))
-        V, UV, C = [], [], []
+        V, UV, C, TNl = [], [], [], []
         for k in range(sides + 1):
             a = 2 * math.pi * (k % sides) / sides; w = T['ribs'] * a + turn0 + T['twistPerM'] * y + T['wander'] * noise.noise(Vector((seed, y / T['wanderScaleM'], math.cos(a) * 2)))
             cut = (0.5 + 0.5 * math.cos(w)) ** T['furrowPower']                                                      # 1 in a furrow, 0 on a rib
@@ -1703,13 +1704,15 @@ def build_tree(T, seed_of='tree'):
                 moss = max(0.0, min(1.0, T['mossLow01'] * max(0.0, 1 - up / T['mossOverM']) + T['moss01'] * (0.5 + 0.5 * noise.noise(Vector((p[0] / T['mossScaleM'], y / T['mossScaleM'] + 27.4, p[2] / T['mossScaleM'])))) + T.get('mossInFurrow01', 0.0) * cut))   # green low on the trunk, in patches, and in the furrows between the ribs
             shut = max(0.0, min(1.0, T.get('shutInFurrow01', 0.0) * cut + T.get('shutInBark01', 0.0) * (0.0 if TIER.get('treeNoBark') else bark) + (FB['shut01'] * fine if FB else 0.0)))                               # the look's third mask: the skin lies less open in a furrow
             V.append(p); UV.append((T['tilesRound'] * k / sides, up / T['tileM'])); C.append((moss, max(0.0, min(1.0, T['wetLow01'] * (1 - up / T['wetOverM']))), OPEN[2] * (1 - shut)))
-        return V, UV, C
+            if TN: TNl.append(lerp(TN['plate01'][0], TN['plate01'][1], max(0.0, min(1.0, 0.5 + TN['patchGain'] * noise.noise(Vector((p[0] / TN['patchScaleM'] + 5.3, y / TN['patchScaleM'], p[2] / TN['patchScaleM'] + seed)))))) * (1 - TN['furrow01'] * max(bark, fine)) * (1 - TN['rib01'] * cut))
+        return V, UV, C, TNl
     def loft(part, ys, cap):
-        sh = shape(part, mat); V, UV, C, F = [], [], [], []; n = sides + 1
-        for y in ys: v, uv, c = ring(y); V += v; UV += uv; C += c
+        sh = shape(part, mat); V, UV, C, F, TNs = [], [], [], [], []; n = sides + 1
+        for y in ys: v, uv, c, tn = ring(y); V += v; UV += uv; C += c; TNs += tn
         for i in range(len(ys) - 1):
             for k in range(sides): a = i * n + k; F.append([a, a + n, a + n + 1, a + 1])
         if cap: V.append((cx, ys[-1], cz)); UV.append((0.5, 0.5)); C.append(OPEN); last = (len(ys) - 1) * n; F += [[last + k, len(V) - 1, last + k + 1] for k in range(sides)]
+        if TN: sh.tone = (getattr(sh, 'tone', None) or [1.0] * len(sh.v)) + TNs + [sum(TN['plate01']) / 2] * (len(V) - len(TNs))   # take 49: the skin's tone after what the shape held before it; the cap's middle point: a plate's mean
         sh.add(V, F, UV, C); return len(ys)
     def heights(lo, hi, step):
         m = max(2, round((hi - lo) / step)); ys = [lerp(lo, hi, i / m) for i in range(m + 1)]; keep = sorted(set(range(0, m + 1, every)) | {m}); return [ys[i] for i in keep]
@@ -1804,7 +1807,7 @@ def tree_roots(T, K, seed_of, solids, mat, mid, f_lo, f_hi, t_foot, H, Rf, Rt, s
     BKr = None if 'bark' not in K else ({**K['bark'], 'fromM': 1e9} if TIER.get('treeNoBark') else K['bark'])   # take 35 (the lead's note n3047, line 5: thin smooth roots; S12's are thick and ridged): the roots carry bark in their shape and end in a point, as the gate's do (tube, `bark`); a set without bark keeps the pointed end alone
     def lay(G, pts, radii):
         if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
-        tube(sh, pts, radii, max(4, round(G['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False, lies=lies if 'shutAtSkin01' in K else None, bark=BKr)
+        tube(sh, pts, radii, max(4, round(G['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False, lies=lies if 'shutAtSkin01' in K else None, bark=BKr, rtone=bool(T.get('tone')))
         facts['longestM'] = max(facts['longestM'], round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
     for kind in K.get('kinds', ('thick', 'thin')):                                                          # take 10: the shapes may name further kinds (stout roots low on the trunk)
         G = K[kind]; facts.setdefault(kind, 0); rl = rng_for(seed_of + ':roots:lean:' + kind) if 'leanOutM' in G else None   # take 44: the lean is drawn from a seed of the kind's own
