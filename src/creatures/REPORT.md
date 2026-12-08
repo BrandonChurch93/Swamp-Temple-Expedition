@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:01 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:07 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:07 AM MT, Dec 8: slip 267 said (steps before the reread after a cut); the third scratch still of the raised pairs opened beside picture 08: the inner pair reads as two short arches
+
+- Slip 267, mine: my memory was cut at about 12:01 AM MT, right after entry 369's push, and I went on before the reread that my brief puts first, for about 3 minutes (12:01 to 12:04 AM MT): I started the third scratch trial (a build and one preview still), wrote one line of my state, read my last report's text, its fill script and one listing (text alone), and waited for the trial with one poll. No picture opened, no mail, no commit, nothing pushed, nothing that moves the take. The reread is done whole now. My state file's count stands at 267.
+- A correction to entry 369: the third trial that it names as next was not running then; its start at 11:53 PM MT had failed by a fault of my command, and it ran from 12:01 to 12:05 AM MT.
+- Scratch trial three (uncommitted, preview tier, the fight at tick 520, from my scratch camera set back and from the walker's eyes, each beside picture 08, unmarked), opened by me: the first raised pair shows its knee as in trial one; the second pair now stands as two short arches over the head, between the forelegs, each a thing of its own, where trial two merged them with the forelegs and trial one hid them. Nearer to the picture's two inner arches than the pushed head, where that pair runs wide and low (STATED from my own eye).
+- What still reads wrong in it, plainly, its three largest gaps: the animal is one dull dark brown shape with no light on its edges and no webs round it; the inner arches are short thick stumps where the picture's are slender and jointed, with tips that come down outward, and every leg is a thick column of one width, four standing close in where the picture has six spread wide; no eye reads, and the hind body is a ball under the body.
+- What the trial needs: the first row's `curlDeg` (numbers alone), and for the second pair the drawn tip of a held leg carried from the rig's held place by the row's own metres times the leg's share: the drawing alone, but my own test of the skin holds the drawn tip to the rig's, so that line would hold for every standing leg and for a row with no carry, and a new line with its broken copy would hold the carried tip. I measure before any push that the performer's whole take does not move by it.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 12:01 AM MT, Dec 8: two scratch stills of the raised pairs' bend opened beside picture 08; what the picture has, read anew
 
 - Scratch trial one (uncommitted, preview tier, the fight at tick 520, from my scratch camera set back and from the walker's eyes, each beside picture 08, unmarked), opened by me: the first raised pair now shows its knee, a steep thigh and a shin that goes on outward to the tip, as the picture's forelegs: nearer than the pushed head, where the pair stands as two straight rods (STATED from my own eye). That part needs numbers alone (the first row's `curlDeg` 10 in place of 50). In the same trial the second pair folded behind the first and is not seen.
