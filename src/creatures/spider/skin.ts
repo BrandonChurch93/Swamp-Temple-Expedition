@@ -49,8 +49,8 @@ export interface BuiltLeg { hip: Vec3; knee: Vec3; ankle: Vec3; tip: Vec3; over0
 /** How a leg carried by a reared body is bent (./bend.json), in the world: the side its knee is carried to, the way its tip curls, by how many degrees the foot's part is turned at the ankle, and the share of all that at this tick (nought: the leg as it is without). */
 export interface LegBend { kneeWay: Vec3; curlWay: Vec3; curlDeg: number; share01: number }
 
-/** A row of ./bend.json: the ways as [out to the leg's own side, up, ahead] of the body's heading. */
-export interface BendRow { kneeWay: readonly number[]; curlWay: readonly number[]; curlDeg: number }
+/** A row of ./bend.json: the ways as [out to the leg's own side, up, ahead] of the body's heading. `tipM`, where a row has it, is told in the same ways, in metres: by it the drawn tip of the held leg is carried from the rig's held tip, by the share of the bend. */
+export interface BendRow { kneeWay: readonly number[]; curlWay: readonly number[]; curlDeg: number; tipM?: readonly number[] }
 
 /** A fang of the built body at a tick, in the world: its joint, its tip, and by how many degrees it is folded back under the body. */
 export interface BuiltFang { head: Vec3; tail: Vec3; foldDeg: number }
@@ -250,12 +250,14 @@ export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRec
   const reared01 = n.rearPitchDeg <= 0 ? 0 : Math.min(1, Math.max(0, pose.carry.pitchDeg / n.rearPitchDeg));
   record.legs.forEach((names, leg) => {
     const hip = add(pose.p, turned(pose.q, [names.hip[0], names.hip[1], names.hip[2]]));
-    const tip = pose.legs[leg].tip;
+    const heldTip = pose.legs[leg].tip;
     // A leg the rig holds up while the body is reared is bent by its pair's row: by the share the body is pitched up of its reared pitch, and the share the foot is lifted to where it is held.
     const row = bends[leg % PAIRS];
     const side = leg < PAIRS ? -1 : 1;
     const way = (w: readonly number[]): Vec3 => turned(heading, [side * w[0], w[1], -w[2]]);
     const bend = row === undefined || reared01 <= 0 ? undefined : { kneeWay: way(row.kneeWay), curlWay: way(row.curlWay), curlDeg: row.curlDeg, share01: reared01 * Math.min(1, Math.max(0, pose.carry.lift[leg])) };
+    // Where its row says so (`tipM`), the drawn tip of a leg held up is carried from the rig's held tip by the row's metres times that share: the drawing alone. The rig's own tip stays where it is, and a foot that is not lifted is never carried.
+    const tip = row === undefined || bend === undefined || row.tipM === undefined ? heldTip : add(heldTip, scale(way(row.tipM), bend.share01));
     const built = builtLeg(hip, pose.legs[leg].knee, tip, pose.legs[leg].pole, pose.p, tip[1] - floorUnder(world, n, tip[0], tip[2]), legLengths(record, leg), record.foot, bend);
     legs.push(built);
     const joints = [built.hip, built.knee, built.ankle, built.tip].map(into);
