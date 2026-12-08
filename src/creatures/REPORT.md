@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:33 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:49 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:49 AM MT, Dec 8: the report stands at its limit; the four still run
+
+- The report for the limit of 2:55 AM MT stands on `agent/creatures-report`, sent again at 2:48 AM MT with slip 275 said in it; its `FOR THE BATCH:` line stays the head offered before, since the four on my tip have not ended.
+- The four run alone on `8046624b` since 2:05:14 AM MT: tsc and the build ended with exit 0; the tests run. Beside them: text, pushes and waiting alone.
+- Main moved by kit text and the clock alone (`880c3b6e`), merged with this entry and read: the record's line of 2:35 AM MT on `spider.test` drawn on batch 93's main names the animal filling the frame, its upper legs cut by the frame's top, a dark brown mass with no face, eyes or sheen, and no webs. Batch 93 holds my `13f90d5b`, from before the thirtieth to thirty-second takes; the eyes of the thirty-second answer one part of that line a step, as my report says; the frame's place is the view's, the sheen and the webs are not mine.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 2:33 AM MT, Dec 8: the four still run on the tip with the thirty-second take
 
 - The four run alone on `8046624b` since 2:05:14 AM MT: tsc and the build ended with exit 0; the tests run and have not ended at this writing. Beside them: text, pushes and waiting alone. Their result goes into the report's second sending for the limit of 2:55 AM MT and into the next entry here.
