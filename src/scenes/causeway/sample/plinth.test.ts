@@ -93,33 +93,43 @@ describe('the plinths of the causeway: the table', () => {
 });
 
 describe('the plinths of the causeway: the carved ring', () => {
-  it("has the ring on every plinth as the data has it (take 32; the layout's note on the near left plinth: carved with ripple rings): eight rings or more that leave stone between them and stay on the front, and the record of every tier says how they were cut; told from a record that is silent, from one cut by other numbers, from rings too wide for their count, from a ring larger than the front, and from data that is no ring", () => {
+  it("has the ring on every plinth as the data has it (take 32; the layout's note on the near left plinth: carved with ripple rings): rings, or since take 49 the turns of one wound line, that leave stone between them and stay on the front, and the record of every tier says how they were cut, how far a ring strays and whether the carving is one wound line; told from a record that is silent, from one cut by other numbers, from rings too wide for their count, from a ring larger than the front, and from data that is no ring", () => {
     const [ring, groove, kept] = [numberOf<number[]>('plinthRing'), numberOf<number[]>('plinthRingGrooveM'), numberOf<number[]>('plinthRingKept')];
-    expect(plinthRingFaults(fresh(), ring, groove, kept)).toEqual([]);
-    // the take's own number: S04 has eight or nine fine even rings under the near left head, where four broad ones stood
-    expect(ring[2]).toBeGreaterThanOrEqual(8);
+    const [stray, wound] = [numberOf<number>('plinthRingStray'), numberOf<number>('plinthRingSpiral')];
+    expect(plinthRingFaults(fresh(), ring, groove, kept, stray, wound)).toEqual([]);
+    // the take's own numbers (take 49): one line wound outward in five turns or more, where take 32 had eight rings round one middle (my reading of S04 then: eight or nine fine even rings; my reading now, beside the trials: one wound line of about six turns; both named in REPORT.md)
+    expect(wound).not.toBe(0);
+    expect(ring[2]).toBeGreaterThanOrEqual(5);
     const first = names[0];
     const lightest = TIERS.find((t) => plinths[first].tiers[t].tier === t)!;
-    const withRing = (change: (r: { at: number[]; grooveM: number[]; kept: number[] }) => void): ReturnType<typeof fresh> => {
+    const withRing = (change: (r: { at: number[]; grooveM: number[]; kept: number[]; stray?: number; wound?: number }) => void): ReturnType<typeof fresh> => {
       const c = fresh();
       const p = c[first].tiers[lightest].plinth!;
-      const r = JSON.parse(JSON.stringify(p.ring)) as { at: number[]; grooveM: number[]; kept: number[] };
+      const r = JSON.parse(JSON.stringify(p.ring)) as { at: number[]; grooveM: number[]; kept: number[]; stray?: number; wound?: number };
       change(r);
       c[first].tiers[lightest] = { ...c[first].tiers[lightest], plinth: { ...p, ring: r } };
       return c;
     };
     let c = fresh();
     c[first].tiers[lightest] = { ...c[first].tiers[lightest], plinth: { ...c[first].tiers[lightest].plinth!, ring: undefined } };
-    expect(has(plinthRingFaults(c, ring, groove, kept), /does not say how its ring was cut/)).toBe(true);
-    expect(has(plinthRingFaults(withRing((r) => { r.at[2] -= 1; }), ring, groove, kept), /its ring is cut by/)).toBe(true);
-    expect(has(plinthRingFaults(withRing((r) => { r.grooveM[1] += 0.001; }), ring, groove, kept), /wide and deep, the data has/)).toBe(true);
-    expect(has(plinthRingFaults(withRing((r) => { r.kept[0] += 1; }), ring, groove, kept), /the ring's face was kept by/)).toBe(true);
+    expect(has(plinthRingFaults(c, ring, groove, kept, stray, wound), /does not say how its ring was cut/)).toBe(true);
+    expect(has(plinthRingFaults(withRing((r) => { r.at[2] -= 1; }), ring, groove, kept, stray, wound), /its ring is cut by/)).toBe(true);
+    expect(has(plinthRingFaults(withRing((r) => { r.grooveM[1] += 0.001; }), ring, groove, kept, stray, wound), /wide and deep, the data has/)).toBe(true);
+    expect(has(plinthRingFaults(withRing((r) => { r.kept[0] += 1; }), ring, groove, kept, stray, wound), /the ring's face was kept by/)).toBe(true);
     const least = Math.min(...names.map((n) => Math.min(plinths[n].tiers[lightest].plinth!.wide, plinths[n].tiers[lightest].plinth!.tall)));
-    expect(has(plinthRingFaults(fresh(), ring, [(ring[1] * least) / ring[2], groove[1]], kept), /leave no stone between them/)).toBe(true);
-    expect(has(plinthRingFaults(fresh(), [ring[0], 1 - ring[0] + 0.01, ring[2]], groove, kept), /does not stay on a front/)).toBe(true);
-    expect(has(plinthRingFaults(fresh(), [ring[0], ring[1], 0], groove, kept), /is not a height between 0 and 1/)).toBe(true);
-    expect(has(plinthRingFaults(fresh(), ring, [groove[0], 0], kept), /is not a width and a depth over 0/)).toBe(true);
-    expect(has(plinthRingFaults(fresh(), ring, groove, [0.5, kept[1]]), /is not a factor of 1 or more/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), ring, [(ring[1] * least) / ring[2], groove[1]], kept, stray, wound), /leave no stone between them/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), [ring[0], 1 - ring[0] + 0.01, ring[2]], groove, kept, stray, wound), /does not stay on a front/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), [ring[0], ring[1], 0], groove, kept, stray, wound), /is not a height between 0 and 1/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), ring, [groove[0], 0], kept, stray, wound), /is not a width and a depth over 0/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), ring, groove, [0.5, kept[1]], stray, wound), /is not a factor of 1 or more/)).toBe(true);
+    // take 49: the stray and the winding, each told from a record that says another, from one that says none, and from data that is none
+    expect(has(plinthRingFaults(withRing((r) => { r.stray = stray + 0.01; }), ring, groove, kept, stray, wound), /stray by .* of their radius, the data has/)).toBe(true);
+    expect(has(plinthRingFaults(withRing((r) => { delete r.stray; }), ring, groove, kept, stray, wound), /stray by undefined of their radius/)).toBe(true);
+    expect(has(plinthRingFaults(withRing((r) => { r.wound = wound === 0 ? 1 : 0; }), ring, groove, kept, stray, wound), /its carving is wound by/)).toBe(true);
+    expect(has(plinthRingFaults(withRing((r) => { delete r.wound; }), ring, groove, kept, stray, wound), /its carving is wound by undefined/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), ring, groove, kept, 1 / (2 * ring[2] + 1), wound), /two of its .* rings could cross/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), ring, groove, kept, -0.01, wound), /two of its .* rings could cross/)).toBe(true);
+    expect(has(plinthRingFaults(fresh(), ring, groove, kept, stray, 2), /is not 1 or -1 \(one wound line\) or 0 \(rings\)/)).toBe(true);
   });
 });
 

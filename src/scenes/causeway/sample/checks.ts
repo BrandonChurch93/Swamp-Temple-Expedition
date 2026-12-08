@@ -1112,7 +1112,7 @@ export interface EyeSaid { socketDepthM: number; lidOuterM: number[]; lidInnerM:
  * `rootGroundTaperM` as the bake had them, how many lines ran on over the platform before they went into it, and the
  * longest such run in metres, as the bake measured them along each line.
  */
-export interface RootFootSaid { at: number[]; groundTaperM: number; onPlatform: number; runMostM: number }
+export interface RootFootSaid { at: number[]; groundTaperM: number; onPlatform: number; runMostM: number; upright?: number | null }
 
 /**
  * Where the roots' feet end, as the records say it (take 48; the deputy's picture note of 6:18 AM MT, Dec 8, 2026, on
@@ -1139,6 +1139,32 @@ export function rootEndFaults(records: Record<string, { roots?: RootsSaid }>, at
     if (!(Number.isInteger(said.onPlatform) && said.onPlatform >= 0 && said.onPlatform <= r.roots.lines)) faults.push(`"${name}": ${String(said.onPlatform)} of its ${String(r.roots.lines)} lines of roots ran on over the platform: no whole count from 0 to its lines`);
     if (!(Number.isFinite(said.runMostM) && said.runMostM >= 0 && said.runMostM <= at[0] + stepM)) faults.push(`"${name}": a root's foot ran on ${String(said.runMostM)} m over the platform before it went in: the data ends it after ${String(at[0])} m, one step of ${String(stepM)} m at most beyond`);
     else if ((said.onPlatform === 0) !== (said.runMostM === 0)) faults.push(`"${name}": ${String(said.onPlatform)} lines ran on over the platform and the longest run is ${String(said.runMostM)} m: the two do not go together`);
+  }
+  return faults;
+}
+
+/**
+ * How a root goes down a plinth's upright side, as the records say it (take 49; scratch trials T2 and T3 of Dec 8,
+ * 2026, by the bake's own lines: the sample head's old main root crossed the near left plinth's front 0.33 m
+ * sideways on 0.64 m of fall and read from the camera of `S04` as a thin stick leaning on the plinth; straight
+ * down it reads as a cord that clings, as the picture's do). What is wrong. Nothing where: the data's
+ * `rootFootUpright` (the share of the foot's swing aside that a root of the sample head keeps on an upright side)
+ * and the share kept for the other heads are from 0 to 1; every record of the sample head that says its roots'
+ * feet says the data's share; and every such record of an other head says the share kept for it, where a record
+ * that names none was baked before the number stood and kept the whole swing (1). A record without roots says
+ * nothing and is left alone.
+ */
+export function rootUprightFaults(sample: Record<string, { roots?: RootsSaid }>, others: Record<string, { roots?: RootsSaid }>, upright: number, keptUpright: number): string[] {
+  const faults: string[] = [];
+  if (!(Number.isFinite(upright) && upright >= 0 && upright <= 1)) faults.push(`the data keeps ${String(upright)} of a foot's swing on a plinth's upright side: no share from 0 to 1`);
+  if (!(Number.isFinite(keptUpright) && keptUpright >= 0 && keptUpright <= 1)) faults.push(`the data keeps ${String(keptUpright)} of a foot's swing on a plinth's upright side for the other heads: no share from 0 to 1`);
+  if (faults.length > 0) return faults;
+  for (const [records, want, whose] of [[sample, upright, 'the sample head'], [others, keptUpright, 'an other head']] as const) {
+    for (const [name, r] of Object.entries(records)) {
+      if (!r.roots?.foot) continue;
+      const said = r.roots.foot.upright ?? 1;
+      if (said !== want) faults.push(`"${name}": its roots kept ${String(said)} of the foot's swing on the plinth's upright sides, the data has ${String(want)} for ${whose}`);
+    }
   }
   return faults;
 }
@@ -2251,7 +2277,7 @@ export function othersFaults(
 }
 /** One record of a plinth: the stone alone, its foot at the origin, with the box's own measures as the bake wrote them. */
 /** The ring carved on a plinth's front as a bake cut it: the data's `plinthRing`, `plinthRingGrooveM` and `plinthRingKept`. */
-export interface PlinthRing { at: number[]; grooveM: number[]; kept: number[] }
+export interface PlinthRing { at: number[]; grooveM: number[]; kept: number[]; stray?: number; wound?: number }
 /** A plinth's stone as its bake darkened it (take 48): under which name the file bears the maker's tone, the data's `plinthTone` and `plinthWet` as the bake had them, and the least, the mean and the greatest tone it wrote. */
 export interface PlinthDark { attribute?: string; tone?: number[] | null; wet?: number[] | null; stone?: number[] | null }
 export interface PlinthRecord extends TierRecord {
@@ -2277,14 +2303,21 @@ export function plinthsDue(solids: readonly LayoutSolid[], sampleName: string): 
  * 0; `plinthRingKept` is a factor of 1 or more and a multiple over 0; on every plinth of the table the ring
  * stays on the front (its middle's height less its radius is 0 or more, plus its radius the plinth's height
  * at most) and the rings leave stone between them (the radius divided by the count is more than a ring's
- * width); and the record of every tier says the three as the data has them.
+ * width); and the record of every tier says the three as the data has them. Since take 49 (the carving as one
+ * line wound outward round the middle, as the near left plinth of `S04` has it by my eye, where rings round one
+ * middle stood; the layout's note names the motif "ripple rings") also: the data's `plinthRingStray` is a part
+ * of a ring's radius from 0 on, so small that two neighbouring rings cannot cross (under 1 in twice the count
+ * and 1); `plinthRingSpiral` is 1 or -1 (one wound line, and which way it winds) or 0 (rings); and the record of
+ * every tier says both as the data has them.
  */
-export function plinthRingFaults(plinths: Record<string, { tiers: Record<string, PlinthRecord | undefined> }>, ring: readonly number[], grooveM: readonly number[], kept: readonly number[]): string[] {
+export function plinthRingFaults(plinths: Record<string, { tiers: Record<string, PlinthRecord | undefined> }>, ring: readonly number[], grooveM: readonly number[], kept: readonly number[], stray: number, wound: number): string[] {
   const faults: string[] = [];
   const [shareZ, shareR, count] = ring;
   if (!(ring.length === 3 && shareZ > 0 && shareZ < 1 && shareR > 0 && Number.isInteger(count) && count >= 1)) faults.push(`the data's ring of a plinth, [${ring.join(', ')}], is not a height between 0 and 1, a radius over 0 and a whole count of 1 or more`);
   if (!(grooveM.length === 2 && grooveM[0] > 0 && grooveM[1] > 0)) faults.push(`the data's cut of a ring, [${grooveM.join(', ')}] m, is not a width and a depth over 0`);
   if (!(kept.length === 2 && kept[0] >= 1 && kept[1] > 0)) faults.push(`the data's keeping of the ring's face, [${kept.join(', ')}], is not a factor of 1 or more and a multiple over 0`);
+  if (!(Number.isFinite(stray) && stray >= 0 && stray < 1 / (2 * count + 1))) faults.push(`the data lets a ring's radius stray by ${String(stray)} of it: not a part from 0 on under 1 in ${String(2 * count + 1)}, so two of its ${String(count)} rings could cross`);
+  if (!(wound === 1 || wound === -1 || wound === 0)) faults.push(`the data's winding of a plinth's carving, ${String(wound)}, is not 1 or -1 (one wound line) or 0 (rings)`);
   if (faults.length > 0) return faults;
   const same = (a: readonly number[] | undefined, b: readonly number[]): boolean => a !== undefined && a.length === b.length && a.every((v, i) => v === b[i]);
   for (const [name, entry] of Object.entries(plinths)) {
@@ -2298,6 +2331,8 @@ export function plinthRingFaults(plinths: Record<string, { tiers: Record<string,
       if (!same(said.at, ring)) faults.push(`"${name}", ${tier}: its ring is cut by [${String(said.at)}], the data has [${ring.join(', ')}]`);
       if (!same(said.grooveM, grooveM)) faults.push(`"${name}", ${tier}: its rings are cut [${String(said.grooveM)}] m wide and deep, the data has [${grooveM.join(', ')}] m`);
       if (!same(said.kept, kept)) faults.push(`"${name}", ${tier}: the ring's face was kept by [${String(said.kept)}], the data has [${kept.join(', ')}]`);
+      if (said.stray !== stray) faults.push(`"${name}", ${tier}: its rings stray by ${String(said.stray)} of their radius, the data has ${String(stray)}`);
+      if (said.wound !== wound) faults.push(`"${name}", ${tier}: its carving is wound by ${String(said.wound)}, the data has ${String(wound)}`);
     }
   }
   return faults;
