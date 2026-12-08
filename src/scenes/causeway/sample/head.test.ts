@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, toneUnevenFaults, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, toneUnevenFaults, flakeFaults, type FlakesSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -1031,6 +1031,65 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(tierFaults(headTable, { ...keys, triangles: { ...keys.triangles, [t]: 1 } }, TIERS, FULL), /over the config's/)).toBe(true);
   });
 
+  it("bears the pale spots of the sample head, and of every other upright head the data frees for them, as flakes: the same found at every tier, a point of a flake's whole tone for each laid and no sliver among their triangles; told from a record that names more, from one with more laid than found, from a file with none and from a higher bound for a sliver", () => {
+    // take 45: held beside S04 at twice the size the spots of take 44 read at the preview tier as white angular shards (a paler tone at the points of a thinned skin);
+    // S04's lichen is roundish flakes in clusters. The bake lays them as thin crusts of the stone's own mesh (the data's lichenFlakes), found on the fine mesh so that every
+    // tier bears the same ones
+    const stone = data.materials.stone;
+    const row = data.attributes.tone;
+    const tol = numberOf('toneRowTolerance');
+    const flakes = data.numbers.lichenFlakes.v as number[];
+    const spots = data.numbers.paleSpots.v as number[];
+    expect(flakes[0]).toBeGreaterThan(0);
+    expect(flakes[7]).toBeGreaterThan(0);
+    expect(flakes[7]).toBeLessThanOrEqual(1);
+    const least = 1 + (spots[4] - 1) * flakes[7]; // the tone of the darkest flake
+    // no triangle of a flake is a sliver (lichenFlakeSliverM; the first bake of take 45 left ten in one file, one of them without area); the slack is the length the data calls none
+    const sliver = { leastM: numberOf('lichenFlakeSliverM'), slackM: numberOf('meshNoAreaM') };
+    expect(sliver.leastM).toBeGreaterThan(sliver.slackM);
+    const proud = data.numbers.proudTone.v as number[];
+    expect(least).toBeGreaterThan(proud[0] + proud[1] + tol); // no point of the stone's own reaches a flake's tone
+    type Said = { flakes?: FlakesSaid };
+    const read = (file: string): Uint8Array => new Uint8Array(readFileSync(join(ROOT, file)));
+    const area = areaOf(sources, UNIT);
+    const sample = sampleHeadSolid(sources);
+    const order = area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    const free = data.numbers.variantKeptFreeEach.v as string[][];
+    expect(free.length).toBe(order.length);
+    expect((data.numbers.variantKept.v as Record<string, unknown>).lichenFlakes).toEqual([]);
+    const bearing: [string, Record<string, { file: string }>][] = [[sample.name, Object.fromEntries(TIERS.map((t) => [t, headRecord(sources, t)]))]];
+    for (const [name, head] of Object.entries(headTable.others ?? {})) {
+      if (free[order.indexOf(name)].includes('lichenFlakes')) bearing.push([name, head.tiers]);
+      else for (const t of TIERS) expect((head.tiers[t] as Said).flakes, `${name} ${t}`).toBeUndefined();
+    }
+    expect(bearing.length).toBeGreaterThan(1);
+    for (const [name, tiers] of bearing) {
+      const first = (tiers[TIERS[0]] as Said).flakes;
+      for (const t of TIERS) {
+        const said = (tiers[t] as Said).flakes;
+        expect(flakeFaults(read(tiers[t].file), stone, row, said, least, tol, sliver), `${name} ${t}`).toEqual([]);
+        expect(said!.found, `${name} ${t}`).toEqual(first!.found);
+      }
+    }
+    // broken copies: a record that names one flake more laid than the file has points of a flake's tone; one with more laid than found; no record; a file that bears none
+    const [, tiers] = bearing[0];
+    const said = (tiers[TIERS[0]] as Said).flakes!;
+    const bytes = read(tiers[TIERS[0]].file);
+    const glbOf = readGlb(bytes);
+    const prim = primOf(glbOf, stone);
+    const tones = rowsOf(glbOf, prim.attributes[row]);
+    const colours = rowsOf(glbOf, prim.attributes.COLOR_0);
+    const middles = tones.filter((v, k) => v[0] >= least - tol && colours[k][0] <= tol && colours[k][1] <= tol).length;
+    expect(has(flakeFaults(bytes, stone, row, { ...said, found: [middles + 1, 0], laid: [middles + 1, 0], triangles: middles + 1 }, least, tol), /points of a flake's whole tone/)).toBe(true);
+    expect(has(flakeFaults(bytes, stone, row, { ...said, laid: [said.found![0] + 1, said.laid![1]] }, least, tol), /flakes laid of/)).toBe(true);
+    expect(has(flakeFaults(bytes, stone, row, undefined, least, tol), /names no flakes/)).toBe(true);
+    // and a sliver is told: the same file held to a least height as large as a spot's least radius, under which many a sound triangle of a flake lies
+    expect(has(flakeFaults(bytes, stone, row, said, least, tol, { leastM: spots[2], slackM: sliver.slackM }), /of the flakes' triangles on the mesh of .* are slivers/)).toBe(true);
+    const none = Object.entries(headTable.others ?? {}).find(([name]) => !free[order.indexOf(name)].includes('lichenFlakes'));
+    expect(none).toBeDefined();
+    expect(has(flakeFaults(read(none![1].tiers[TIERS[0]].file), stone, row, said, least, tol), /points of a flake's whole tone/)).toBe(true);
+  });
+
   it("keeps the stone of every tier's file under the data file's count of points, its triangles naming their points in two bytes each; told from a lower count and from a copy whose list is four bytes a point", () => {
     const under = numberOf('stonePointsUnder');
     for (const t of TIERS) {
@@ -1179,6 +1238,14 @@ describe('the sample causeway head: what no eye of the walker sees', () => {
     expect(set((u) => { u.cameIntoSight = 2; })).toMatch(/brought 2 new triangles into sight/);
     expect(set((u) => { u.floorsSha256 = u.floorsSha256.replace(/^./, (c) => (c === '0' ? '1' : '0')); })).toMatch(/another table/);
     expect(set((u) => { u.gone += 1; })).toMatch(/the stone has/);
+    // the flakes of lichen are laid after the thinning (take 45): the stone's count holds them, by the record's own word
+    const flaked = copy();
+    const said = (flaked.tiers[FULL] as { flakes?: { triangles?: number } }).flakes;
+    expect(said?.triangles).toBeGreaterThan(0);
+    said!.triangles! += 1;
+    expect(faults(flaked).join(' ')).toMatch(/the stone has \d+ triangles, the thinning left \d+ and the flakes laid after it are \d+/);
+    said!.triangles = 0.5;
+    expect(faults(flaked).join(' ')).toMatch(/no whole count/);
     expect(set((u) => { u.thinnedFrom = u.gone - 1; })).toMatch(/counts do not hold/);
     expect(set((u) => { u.eyePlaces = 0; })).toMatch(/no eye place/);
     expect(set((u) => { u.nearestEyePlaceM = 0; })).toMatch(/nearest eye place/);
