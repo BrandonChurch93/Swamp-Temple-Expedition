@@ -7,14 +7,21 @@
 // that stands on the floor stands as steep as the bake stood it, a foot lifted its own length is the rig's straight
 // lower leg; a leg stretched far has its foot's part laid over further and is still whole; a fang's tip
 // hangs no lower over the floor than at the stand, or the fang is folded as far as it folds;
-// and at the rig's stand the whole skeleton is the file's own at rest. Each check is shown once failing on a broken
-// copy of what it guards.
+// and at the rig's stand the whole skeleton is the file's own at rest. A leg that the rig holds up while the body is
+// reared is bent in the drawing by its pair's row of src/creatures/spider/bend.json (the deputy's note n3073, point 1:
+// "it holds for the stand and for every standing leg; a new line with its broken copy holds the bend"): every line
+// above is held on the skeleton laid with no row, the leg as it is without the bend, at every tick; the skeleton as
+// it is drawn is that one wherever the body is not reared or the foot not lifted, and where a leg is bent its tip and
+// its hip are still the rig's, its foot's part is turned at the ankle by the share of its row's degrees with the tip
+// curling the row's way, and its knee is on the side its row carries it to. Each check is shown once failing on a
+// broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
 import type { Quat, Vec3, World } from '../../src/walk/contract.ts';
-import { add, dist, dot, len, quatTimes, scale, sub, turned, unit } from '../../src/creatures/math.ts';
+import { add, cross, dist, dot, facing, len, mix3, quatTimes, scale, sub, turned, unit } from '../../src/creatures/math.ts';
+import bendOf from '../../src/creatures/spider/bend.json';
 import body from '../../src/creatures/spider/body.json';
-import { floorUnder, spiderNumbers, spiderPose, standing, type SpiderNumbers, type SpiderPose } from '../../src/creatures/spider/rig.ts';
-import { FOLD_MOST_DEG, builtLeg, legLengths, spiderSkin, type BuiltLeg, type SpiderRecord, type SpiderSkin } from '../../src/creatures/spider/skin.ts';
+import { PAIRS, floorUnder, spiderNumbers, spiderPose, standing, type SpiderNumbers, type SpiderPose } from '../../src/creatures/spider/rig.ts';
+import { FOLD_MOST_DEG, builtLeg, legLengths, spiderSkin, type BendRow, type BuiltLeg, type SpiderRecord, type SpiderSkin } from '../../src/creatures/spider/skin.ts';
 import { atCutWebs, fighter, hallWorld, run, sources } from './hall.ts';
 
 const record: SpiderRecord = body;
@@ -35,6 +42,12 @@ const KNEE_M = 0.3;
 const STRETCH_01 = 0.99;
 /** How many bones the file has: the body's, the abdomen's, two fangs', and three for each of eight legs. */
 const BONES = 28;
+/** How far the turn of a bent leg's foot's part at the ankle may be from the share of its row's degrees, in degrees: the test's own. */
+const BEND_DEG = 1e-3;
+
+/** The rows of the bend, one for each pair the rig raises, and no row at all: the leg as it is without the bend. */
+const rows: readonly BendRow[] = bendOf.pairs;
+const NO_ROWS: readonly BendRow[] = [];
 
 const q4 = (q: readonly number[]): Quat => [q[0], q[1], q[2], q[3]];
 const v3 = (v: readonly number[]): Vec3 => [v[0], v[1], v[2]];
@@ -113,6 +126,77 @@ function skinFaults(pose: SpiderPose, skin: SpiderSkin, kneeM = KNEE_M): string[
   return faults;
 }
 
+/** The share by which a leg is asked to bend at a pose: the share the body is pitched up of its reared pitch, times the share its foot is lifted to where it is held. */
+function askedOf(pose: SpiderPose, leg: number): number {
+  if (n.rearPitchDeg <= 0) return 0;
+  return Math.min(1, Math.max(0, pose.carry.pitchDeg / n.rearPitchDeg)) * Math.min(1, Math.max(0, pose.carry.lift[leg]));
+}
+
+/** A row's way in the world for a leg: [out to the leg's own side, up, ahead] of the body's heading, the side read from where the leg's hip lies. */
+function wayOf(pose: SpiderPose, leg: number, way: readonly number[]): Vec3 {
+  const ahead = facing(pose.yawDeg);
+  const side = cross([0, 1, 0], ahead);
+  const out = scale(side, dot(side, turned(pose.q, v3(record.legs[leg].hip))) >= 0 ? 1 : -1);
+  return add(add(scale(out, way[0]), [0, way[1], 0]), scale(ahead, way[2]));
+}
+
+/** The angle between two ways, in degrees. */
+const degreesBetween = (a: Vec3, b: Vec3): number => (Math.atan2(len(cross(a, b)), dot(a, b)) * 180) / Math.PI;
+
+/**
+ * What is wrong with the bend of the legs at a tick: `skin` the skeleton as it is drawn, `plain` the same pose laid
+ * with no row (every leg as it is without the bend), `bends` the rows the drawn one is held to.
+ */
+function bendFaults(pose: SpiderPose, skin: SpiderSkin, plain: SpiderSkin, bends: readonly BendRow[] = rows): string[] {
+  const faults: string[] = [];
+  const names = record.bones.map((bone) => bone.name).filter((name) => name !== record.body);
+  for (const name of names) {
+    const bone = skin.bones[name];
+    if (bone === undefined) { faults.push(`${name}: not set`); continue; }
+    if (!(Math.abs(Math.hypot(...bone.q) - 1) <= TURN_01)) faults.push(`${name}: a turn of length ${Math.hypot(...bone.q)}`);
+  }
+  if (faults.length > 0) return faults;
+  const turns = (name: string): Quat => skin.bones[name].q;
+  // What is no leg's is as it is without the bend.
+  for (const name of [record.abdomen, ...record.fangs]) {
+    const [a, b] = [turns(name), plain.bones[name].q];
+    if (Math.abs(Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]) - 1) > TURN_01) faults.push(`${name}: turned by the legs' bend`);
+  }
+  record.legs.forEach((_bones, leg) => {
+    const rig = pose.legs[leg];
+    const built = skin.legs[leg];
+    const was = plain.legs[leg];
+    const [hip, knee, ankle, tip] = jointsOf(pose, turns, leg);
+    const asked = askedOf(pose, leg);
+    const row = bends[leg % PAIRS];
+    if (dist(tip, rig.tip) > JOINT_M) faults.push(`leg ${leg}: its tip ${dist(tip, rig.tip)} m from the rig's`);
+    if (dist(hip, was.hip) > JOINT_M) faults.push(`leg ${leg}: its hip off the file's`);
+    if (dist(knee, built.knee) > JOINT_M || dist(ankle, built.ankle) > JOINT_M) faults.push(`leg ${leg}: its bones lay the knee ${dist(knee, built.knee)} m and the ankle ${dist(ankle, built.ankle)} m from where the leg was found`);
+    if (over(knee) <= 0 || over(ankle) <= 0) faults.push(`leg ${leg}: its knee ${over(knee)} m and its ankle ${over(ankle)} m over the floor`);
+    if (row === undefined || asked <= 0) {
+      // Not carried by a reared body: the leg is the leg without the bend, on which every line of skinFaults is held.
+      if (built.bend01 !== 0 || dist(knee, was.knee) > JOINT_M || dist(ankle, was.ankle) > JOINT_M) faults.push(`leg ${leg}: bent by ${built.bend01}, its knee ${dist(knee, was.knee)} m from the knee without the bend, and the body is not reared or its foot not lifted`);
+      return;
+    }
+    if (!(built.bend01 > 0)) faults.push(`leg ${leg}: carried by a reared body by a share of ${asked} and not bent`);
+    if (built.bend01 > asked + TURN_01) faults.push(`leg ${leg}: bent by ${built.bend01}, asked ${asked}`);
+    // The foot's part is turned at the ankle, about the tip, by the share of its row's degrees; the tip curls the row's way.
+    const stood = unit(sub(was.ankle, tip), [0, 1, 0]);
+    const turnedDeg = degreesBetween(sub(ankle, tip), stood);
+    if (Math.abs(turnedDeg - built.bend01 * row.curlDeg) > BEND_DEG) faults.push(`leg ${leg}: its foot's part turned ${turnedDeg} degrees at the ankle, ${built.bend01 * row.curlDeg} by its row`);
+    const moved = sub(ankle, was.ankle);
+    if (built.bend01 > 0 && dot(sub(moved, scale(stood, dot(moved, stood))), wayOf(pose, leg, row.curlWay)) >= 0) faults.push(`leg ${leg}: its tip curls away from its row's way`);
+    // The knee between the side it had and the side its row carries it to, by the share asked: across the line from the hip to the ankle.
+    const line = unit(sub(ankle, hip), [0, -1, 0]);
+    const across = (v: Vec3): Vec3 => sub(v, scale(line, dot(v, line)));
+    const own = unit(across(sub(was.knee, hip)), [0, 1, 0]);
+    const carried = unit(across(wayOf(pose, leg, row.kneeWay)), own);
+    const between = mix3(own, carried, asked);
+    if (dot(across(sub(knee, hip)), len(between) < JOINT_M ? carried : between) < -JOINT_M) faults.push(`leg ${leg}: its knee off the side its row carries it to`);
+  });
+  return faults;
+}
+
 /** What is wrong with the skeleton at the rig's stand against the file's own rest. */
 function restFaults(pose: SpiderPose, skin: SpiderSkin): string[] {
   const faults: string[] = [];
@@ -132,7 +216,7 @@ function restFaults(pose: SpiderPose, skin: SpiderSkin): string[] {
 }
 
 const ticks = run(world, atCutWebs(world, sources.config.seed), 1500, fighter(world, { hits: true, stepsBack: true }));
-const posed = ticks.map((tick) => { const pose = spiderPose(tick.spider, tick.state.tick, world); return { tick, pose, skin: spiderSkin(pose, n, record, world) }; });
+const posed = ticks.map((tick) => { const pose = spiderPose(tick.spider, tick.state.tick, world); return { tick, pose, skin: spiderSkin(pose, n, record, world), plain: spiderSkin(pose, n, record, world, NO_ROWS) }; });
 const standPose = ((w: World, numbers: SpiderNumbers): SpiderPose => spiderPose(standing(w, 'standOff', 0, { p: [numbers.fight[0], numbers.floorY + numbers.standM, numbers.fight[2]], yawDeg: 0 }, 0), 0, w))(world, n);
 
 describe('the spider\'s skeleton as the rig sets it', () => {
@@ -150,6 +234,8 @@ describe('the spider\'s skeleton as the rig sets it', () => {
   it('is the file\'s own at rest where the rig stands', () => {
     const skin = spiderSkin(standPose, n, record, world);
     expect(skinFaults(standPose, skin)).toEqual([]);
+    expect(bendFaults(standPose, skin, spiderSkin(standPose, n, record, world, NO_ROWS))).toEqual([]);
+    expect(skin.legs.map((leg) => leg.bend01)).toEqual(skin.legs.map(() => 0));
     expect(restFaults(standPose, skin)).toEqual([]);
     expect(skin.fangs.map((fang) => fang.foldDeg)).toEqual([0, 0]);
     // A broken copy: the body a hand lower than the rig stands it. The legs are then not the file's at rest.
@@ -161,11 +247,39 @@ describe('the spider\'s skeleton as the rig sets it', () => {
     expect(posed.length).toBeGreaterThan(900);
     const actions = new Set(posed.map((at) => at.tick.spider.action));
     for (const action of ['rear', 'strike', 'standOff', 'hurt']) expect(actions.has(action as never), action).toBe(true);
-    const faults = posed.flatMap((at) => skinFaults(at.pose, at.skin).map((fault) => `tick ${at.tick.state.tick} (${at.tick.spider.action}): ${fault}`));
+    // Every line on the leg as it is without the bend; the skeleton as it is drawn is that one wherever no leg is carried by a reared body.
+    const faults = posed.flatMap((at) => [...skinFaults(at.pose, at.plain), ...bendFaults(at.pose, at.skin, at.plain)].map((fault) => `tick ${at.tick.state.tick} (${at.tick.spider.action}): ${fault}`));
     expect(faults).toEqual([]);
     // What the fight asks of the rules: feet are lifted, fangs are folded.
     expect(posed.some((at) => at.skin.legs.some((leg) => leg.lift01 > 0))).toBe(true);
     expect(posed.some((at) => at.skin.fangs.some((fang) => fang.foldDeg > 0))).toBe(true);
+  });
+
+  it('bends the legs that a reared body carries by their pairs\' rows, the tips and the hips still the rig\'s, and no other leg', () => {
+    // The tick at which every leg that has a row is asked to bend the most: the rear's hold.
+    const most = (at: (typeof posed)[number]): number => Math.min(...at.pose.legs.map((_leg, i) => (rows[i % PAIRS] === undefined ? 1 : askedOf(at.pose, i))));
+    const at = posed.reduce((best, each) => (most(each) > most(best) ? each : best));
+    expect(most(at)).toBeGreaterThan(1 - TURN_01);
+    const carried = at.pose.legs.map((_leg, i) => i).filter((i) => askedOf(at.pose, i) > 1 - TURN_01);
+    expect(carried.length).toBe(rows.length * 2);
+    expect(bendFaults(at.pose, at.skin, at.plain)).toEqual([]);
+    for (const i of carried) expect(at.skin.legs[i].bend01, `leg ${i}`).toBeGreaterThan(0);
+    // The legs that stand are the legs without the bend, at that tick and at every tick.
+    expect(posed.every((each) => each.skin.legs.every((leg, i) => askedOf(each.pose, i) > 0 || leg.bend01 === 0))).toBe(true);
+    // Broken copies. No row: the carried legs are not bent.
+    expect(bendFaults(at.pose, at.plain, at.plain).filter((fault) => fault.includes('not bent')).length).toBe(carried.length);
+    // The knees carried to the other side.
+    const about = rows.map((row) => ({ ...row, kneeWay: row.kneeWay.map((x) => -x) }));
+    expect(bendFaults(at.pose, spiderSkin(at.pose, n, record, world, about), at.plain).some((fault) => fault.includes('off the side'))).toBe(true);
+    // The tips curled the other way.
+    const away = rows.map((row) => ({ ...row, curlWay: row.curlWay.map((x) => -x) }));
+    expect(bendFaults(at.pose, spiderSkin(at.pose, n, record, world, away), at.plain).some((fault) => fault.includes('curls away'))).toBe(true);
+    // The foot's part turned by half the row's degrees.
+    const half = rows.map((row) => ({ ...row, curlDeg: row.curlDeg / 2 }));
+    expect(bendFaults(at.pose, spiderSkin(at.pose, n, record, world, half), at.plain).some((fault) => fault.includes('degrees at the ankle'))).toBe(true);
+    // The bent legs kept where the body is not reared.
+    const down: SpiderPose = { ...at.pose, carry: { ...at.pose.carry, pitchDeg: 0 } };
+    expect(bendFaults(down, at.skin, at.plain).filter((fault) => fault.includes('not reared')).length).toBe(carried.length);
   });
 
   it('lays the foot\'s part of a leg stretched far over further than it is lifted, the leg still whole', () => {
@@ -195,7 +309,7 @@ describe('the spider\'s skeleton as the rig sets it', () => {
 
   it('fails on broken copies', () => {
     const at = posed.find((each) => each.skin.fangs.some((fang) => fang.foldDeg > 1))!;
-    const whole = at.skin;
+    const whole = at.plain;
     const withBone = (name: string, q: Quat): SpiderSkin => ({ ...whole, bones: { ...whole.bones, [name]: { q } } });
     // A foot's bone left at its rest: the tip is not the rig's.
     expect(skinFaults(at.pose, withBone(record.legs[0].foot, restOf(record.legs[0].foot))).some((fault) => fault.includes('its tip'))).toBe(true);
@@ -216,7 +330,7 @@ describe('the spider\'s skeleton as the rig sets it', () => {
     const { each, leg, i } = high!;
     const hip = add(each.pose.p, turned(each.pose.q, v3(record.legs[i].hip)));
     const stood = builtLeg(hip, leg.knee, leg.tip, leg.pole, each.pose.p, 0, legLengths(record, i), record.foot);
-    const legs = each.skin.legs.map((built, k) => (k === i ? stood : built));
-    expect(skinFaults(each.pose, { ...each.skin, legs }).some((fault) => fault.startsWith(`leg ${i}:`))).toBe(true);
+    const legs = each.plain.legs.map((built, k) => (k === i ? stood : built));
+    expect(skinFaults(each.pose, { ...each.plain, legs }).some((fault) => fault.startsWith(`leg ${i}:`))).toBe(true);
   });
 });
