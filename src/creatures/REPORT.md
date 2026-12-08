@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:17 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:29 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:29 AM MT, Dec 8: the four run on the tip with the thirty-third take; the report's first sending is out; main's batch 95 merged; slip 280
+
+- The four run alone on `20864d40ed3a68b81da64ccf22422dc11915c9eb` (the thirty-third take with one entry of this report over it; it holds main's batch 94) since 4:17:56 AM. MEASURED so far from their own status file: tsc exit 0, the build exit 0; the tests run. Nothing else runs beside them.
+- The report for the limit of 4:55 AM stands on the report branch as a first sending since 4:22 AM (`85365fb6`): its green-or-red line for this tip says NOT KNOWN YET; a second sending follows when the four have ended. Its line FOR THE BATCH stays `8046624bb076f49b843bac2765e1c5b6c10bd1d0` until then.
+- From the deputy, 4:26 AM (a line of data, no reply owed): batch 95 is on main and main is to be merged before my next four. Read by git before this push: main stands at `b27216ca2e6d2dbef2e9eba88f94f4fe39b64a28`; of mine it now holds `5e57d67b` (the thirty-first take); the thirty-second and thirty-third takes are not on main yet; the kept take's file was written anew there (the performer's head `5596227e` came in), so the printed take may move by main, not by a commit of mine. This entry's push merges main. The four that run began before it, on the tip as it stood; after them the lay's check runs on the merged tip and says whether the printed take moves with batch 95.
+- SLIP 280, said plainly: after a cut of my memory at about 4:22 AM I went on before the reread of my brief, for about five minutes: I read one line of the report's text, the four's status file and the clock, mended one stale line in the report's fill script, filled the report, committed and pushed its first sending on the report branch, wrote one line of my state, and began the wait on the four with one poll. No picture was opened, no mail sent, nothing went to this branch, nothing that moves the take went out. The first sending names four slips since the last report; with this one they are five, and the second sending says so. The reread is done whole since, beside the running four, as reads of text alone.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 4:17 AM MT, Dec 8: the thirty-third take is laid (slimmer legs, the joints' hair a little paler; a drawing alone); slip 279
 
 - Laid and pushed as `5b402f5f`: the two files of the built body from the bake branch at `fdbb5063`, with the record, the model's table, the parts' table, the recipe and the row. MEASURED from the bake's own log and the record: film file 9,520,444 bytes, 34,672 hairs; thinner file 3,934,988 bytes, 14,456 hairs; the box of the build's rest across from -1.418 to 1.421 m (it was -1.454 to 1.462) and up to 1.156 m (1.207); the lowest hair 0.006 m under the floor, as it was.
