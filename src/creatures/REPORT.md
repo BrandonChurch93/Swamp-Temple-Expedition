@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:45 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:50 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:50 PM MT, Dec 8: slip 307 said; the four still run alone on `93a57149`
+
+- Slip 307 (mine, between 12:45 and 12:50 PM MT, Dec 8, the four running alone on `93a57149`): after a cut of my memory I polled the wait of the running four once before the reread of my saved brief, though the summary I carried said in its first line that the reread comes before even one poll. Nothing else went before the reread: no push, no write, no picture, no mail, no read of code, my working tree untouched, nothing that moves the take. The reread was then done whole, beside the running four, as reads of text alone. My state file's count of slips stands at 307.
+- MEASURED at 12:50:49 PM MT, Dec 8: the four started at 12:03:00 PM MT still run (tsc and the build ended with exit 0; `npm test` is under way). Free on the work disk: 1276 MB then; the least I have read while they run is 943 MB (12:27 PM MT).
+- Beside them: text alone. The report's second sending waits for the four's printed ends; it will say slip 307 too.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 12:45 PM MT, Dec 8: the four still run alone on `93a57149`
 
 - MEASURED at 12:44:32 PM MT, Dec 8: the four started at 12:03:00 PM MT still run (tsc and the build ended with exit 0; `npm test` is under way). Free on the work disk: 1,276 MB then; the least I have read while they run is 943 MB (12:27 PM MT).
