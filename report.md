@@ -1,6 +1,6 @@
 # hero_second_builder: report of 10:47 PM MT, Dec 7, 2026
 
-Branch `agent/hero`, tip `4a2bb455` (it holds `main` at `cc0a7f59`). Since the last report `main` has not moved (MEASURED by git: `cc0a7f59` then and now). All of `main` is merged into the tip. Bake scripts: `agent/hero-bake` at `75d158c21474a750f85d31d7bc8327d15ffc61df`. Free disk 3438M.
+Branch `agent/hero`, tip `4a2bb455` (it holds `main` at `cc0a7f59`). Since the last report (9:13 PM MT) `main` moved from `427e0dba` to `cc0a7f59` (MEASURED by git: 95 files; 17 of them in my three folders; `world/layout.json` unchanged). All of `main` is merged into the tip. Bake scripts: `agent/hero-bake` at `75d158c21474a750f85d31d7bc8327d15ffc61df`. Free disk 3438M.
 
 ## Heads, green or red, by which lines
 
