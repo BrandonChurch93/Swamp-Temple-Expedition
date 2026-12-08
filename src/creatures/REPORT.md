@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:04 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:08 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:08 PM MT, Dec 8: slip 306 said; the four run alone on `93a57149`
+
+- Slip 306, mine (about 12:04 to 12:07 PM MT, Dec 8, the four running alone on `93a57149`): after a cut of my memory I went on before the reread of my saved brief, though the summary I carried said in its first line that the reread comes before the clock, the free space and even entry 439. What I did before it: I read the clock, the free space and the four's status, the sizes of three pictures and lines of two logs; wrote, committed and pushed entry 439 of this report (report text alone); wrote one line of my state file; and wrote the texts and the script of my report for the limit of 12:55 PM MT. No picture, no mail, no read of code, my working tree untouched, nothing deleted, nothing that moves the take. The reread was then done whole, beside the running four, as reads of text alone.
+- MEASURED after the reread: entry 439's lines stand against my state file and the clock's print (the four's start at 12:03:00 PM MT, 2,000 MB free before them, tsc and the build ended with exit 0 by 12:04:12 PM MT, 1,656 MB free then).
+- The four still run (started 12:03:00 PM MT; about 65 minutes). Free at 12:07:56 PM MT: 1,655 MB.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 12:04 PM MT, Dec 8: the four run again alone since 12:03:00 PM MT, on `93a57149`
 
 - MEASURED: the four were started again, alone, at 12:03:00 PM MT, Dec 8, on `93a57149404ad692fdfa5eb0325d4957ccdf5e95` (the thirty-sixth take of the spider's body with entries 435 to 438 of this report and main `843e2660` merged, which holds batch 99). Free on the work disk before them: 2,000 MB; memory free: 7,088 MB. At 12:04:12 PM MT `npx tsc --noEmit -p .` and `npm run build` had ended with exit 0 and 1,656 MB were free. They take about 65 minutes.
