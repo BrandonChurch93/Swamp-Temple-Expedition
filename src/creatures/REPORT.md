@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:26 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:45 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:45 PM MT, Dec 8: the four still run alone on `93a57149`
+
+- MEASURED at 12:44:32 PM MT, Dec 8: the four started at 12:03:00 PM MT still run (tsc and the build ended with exit 0; `npm test` is under way). Free on the work disk: 1,276 MB then; the least I have read while they run is 943 MB (12:27 PM MT).
+- Beside them: text alone. The texts of the report's second sending are written and wait for the four's printed ends.
+- Main moved once more, by `kit/CLOCK.json` alone (`0c05be1da37b6079b06b1fe8d0394898f4da1ec2`), merged with entry 441 at 12:27 PM MT. It moved again by the kit's record and clock alone (`51ba5b01f840e4b551aa94ae71f7c46409afcbcb`), merged with this entry.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 12:26 PM MT, Dec 8: the report for 12:55 PM MT is on the report branch; the four still run
 
 - MEASURED: my report for the limit of 12:55 PM MT went onto `agent/creatures-report` at 12:09 PM MT, Dec 8 (report head `892b2e88db18834722765587df00f31e650e78e1`), a first sending: the four are named there as running, the head I offer stays `cdbe2d72b59a511eae606fa90997b5e4f7aa2cbe` (the thirty-fifth take), and nine slips are said (298 to 306). Its three pictures are the scratch stills of the thirty-sixth take beside picture 08, unmarked, at the preview tier; the third was made 1,600 px wide by code for the branch and was not opened again.
