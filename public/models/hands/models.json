@@ -106,8 +106,8 @@
    "height": "walker-skin.height.png",
    "sizePx": 2048,
    "bytes": {
-    "colour": 3723111,
-    "height": 2247796
+    "colour": 3719755,
+    "height": 2247143
    },
    "wornBy": [
     "hand"
@@ -274,8 +274,8 @@
     "height": "walker-skin.height.rough.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1212922,
-     "height": 659661
+     "colour": 1212403,
+     "height": 659529
     },
     "of": "hand"
    }
@@ -286,8 +286,8 @@
     "height": "walker-skin.height.rough.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1212922,
-     "height": 659661
+     "colour": 1212403,
+     "height": 659529
     },
     "of": "hand"
    }
