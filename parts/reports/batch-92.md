@@ -190,3 +190,18 @@ grew by 5 s. All three are green, inside their limits. Which head does it is NOT
 MEASURED by git: of the six heads, the engine's alone changes files under `src/core` (`moved.ts`,
 `renderer.ts`, `standins.ts`, `models.ts`, `look-hook.ts`); that is no proof. The tools measure it next,
 one case on a tree with and without that head, and name the answer in `report.md`.
+
+## After the lines: `main` merged
+
+`origin/main` moved while the lines ran, by kit text alone: `427e0dba` (three commits over `f352d082`).
+Merged into the batch (`c245f518`) after the report's commit (`efd30ee9`): against the head the lines ran on
+it brings `kit/CLOCK.json` 4 in, 4 out and `kit/PROGRESS.md` 9 in, 4 out, and no other file. The fourteen
+test files that read those two files and the runner's own test ran again on the merge: 15 of 15 files, 267
+of 267 tests; `npx tsc --noEmit -p .` 0. The four have not run on the merge. MEASURED.
+
+By the note n3048 (4:58 AM MT, Dec 7, from the lead's deputy, `/root/lead_deputy`), the batch's five lines
+on the batch's tree serve as the gate while `main` moved by kit text alone, and a green batch is named to
+the deputy in one line; it is named in `report.md` on the branch `agent/tools-report` as before.
+
+Next: batch 93 on this head, from the `FOR THE BATCH:` lines as they stand when it is laid; of the look's
+heads, `afb834b4` on `agent/look-roof` alone, by the deputy's note of 9:24 PM MT, Dec 7.
