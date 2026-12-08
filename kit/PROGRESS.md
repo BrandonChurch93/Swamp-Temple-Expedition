@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout asks: addendum 017 is a draft, not in force; the causeway's water is parked and asked of Brandon (the lead, 1:31 PM); walk's owed.
 - Open step: asked of Brandon, unanswered: may the superseded working pictures leave this chat's attached files? The planning days' folders (3.7 GB)? One status an hour?
-- Open step: batches: 97 on `main`; 98 is laid next.
+- Open step: batches: 98 on `main`; 99 is laid next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1037,17 +1037,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `2b474aef` on `main` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `6003aa9a` on `main`; `e636ff0d` offered |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 98 | batch 97 `ee6ade78` on `main` |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `cc60f90b` on `main` |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Notes n3057 to n3060: `flooded.under`; `S11`'s trial | `e636ff0d` on `main` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 99 | batch 98 `b9cfabba` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `0b0656f1` on `main` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3086, n3087: the torrents' top; the idol's roots | `53966cce` on `main`; `e59eda9b` offered |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Note n3090: the idol first, then the hand | `6720462f` on `main` |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider's bend, hang and held feet; the fish of `S10` | `20864d40` on `main`; the hang stays out |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `3bad7ce8` on `main`; `a9faf863` offered |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Notes n3091, n3092: the escape's torrents; the far air | `327d6a15` on `main`; `601da01e` offered |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Take 47; the water is parked | `6471f299` on `main` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `9e462432` on `main` |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Notes n3086, n3087: the torrents' top; the idol's roots | `e59eda9b` on `main` |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Note n3090: the idol first, then the hand | `6720462f` on `main`; `025b2e5d` offered |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider's bend, hang and held feet; the fish of `S10` | `e9a5df03` on `main`; the hang stays out |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `a9faf863` on `main`; `1479255d` offered |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Notes n3091, n3092: the escape's torrents; the far air | `601da01e` on `main`; `137251ca` offered |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Take 47; the water is parked | `7d8c96fa` on `main` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2767,6 +2767,7 @@ none
 - Dec 8, 2026, 8:38 AM MT: compaction, the four-hundred-and-sixty-fourth; picture check pass, 26 of 26 (8:38 AM). late, the seventeenth: a report's grep, two scripts and one trial still went first; no picture opened.
 - Dec 8, 2026, 8:40 AM MT: the deputy drew six more views on batch 97, each opened unmarked: the landing lacks the boat's bow; a red speckle on its water. Clock ticked 8:39 AM. Package: `out/work/share/s1621/`.
 - Dec 8, 2026, 9:23 AM MT: the deputy drew `flooded.under`, `escape.test`, `heart.test` on batch 97, each opened unmarked: under the water an even green murk, a pale ring floating free. Clock ticked 9:23 AM. Package: `out/work/share/s1721/`.
+- Dec 8, 2026, 9:30 AM MT: batch 98 `b9cfabba` merged: tsc 0, build 0; five lines green (STATED by tools); the falls' top under 3.0 m, the gate front's `seamM` 0.55 to 0, walk's rooms, the spider, hero.
 
 ## From planning (Dec 1, 2026)
 
