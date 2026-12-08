@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:37 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:48 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:48 AM MT, Dec 8: the report's second sending is on its branch; slip 288; scratch stills of the thirty-fourth take from the side are drawn; main's batch 97 comes in
+
+- The report for the limit of 6:55 AM MT, Dec 8, stands on `agent/creatures-report` in its second sending (pushed 7:38:36 AM MT, Dec 8, report head `45f0f5d38fdac16eabf837c026d7030e6dab60bd`): the four green on `e9a5df030aa68ac6e842c4bdac31a08fe9042a73`, which its `FOR THE BATCH:` line offers. Its three pictures are those of the first sending, unchanged.
+- Slip 288 (about 7:37 to 7:40 AM MT, Dec 8, nothing running at its start). After a cut of my memory the reread of my saved brief and notes comes first, before any other step. I went on before it: I read what main brought to the kit's text, pushed entry 408 with its merge of main, brought my working tree to the tip, wrote three lines of my state file, made, committed and pushed the report's second sending, read two scratch scripts, wrote two new ones and started the scratch still named below. No picture was opened, no mail was sent, nothing that moves the take was touched, and nothing but text was committed. The reread is done whole since (7:41 AM MT), beside the running still, as reads of text alone. Entry 408 and the report's second sending do not say this slip; this entry does, and the report for 8:55 AM MT will. Slips so far: 288.
+- Drawn (scratch, never pushed), 7:39:57 to 7:48:05 AM MT, Dec 8, on my tip with the thirty-fourth take: the fight at the rear's hold (tick 520 of the hall's run), preview tier, from the walker's eyes and from a scratch camera set back, from the side, from three quarters and from behind and above, to see by eye how the second pair's thigh lies against the body's back and how thick the legs read from the side. Not opened yet: UNKNOWN until seen.
+- Main moved while it was drawn: the deputy's line of 7:47 AM MT says batch 97 is on main with my `20864d40` (the thirty-third take). This entry's push merges main. Whether the printed take moved with batch 97 is UNKNOWN until my lay's check has run on the merged tip; it runs before my next lay.
+- Next, in the order of the deputy's line of 6:47 AM MT: the legs stout at the thigh and tapering (a bake on the bake branch; my skeleton test's bounds stay as they are; a drawing alone); the fallen spider seen from the camera of `escape.test` first, then its curled pose in scratch alone; of the dark mass what is the spider's own (the hair's tone on body and head, the eyes).
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 7:37 AM MT, Dec 8: the four GREEN whole, alone, on the thirty-fourth take's head `e9a5df03`; it is the head I offer now
 
 - MEASURED, the four alone on `e9a5df030aa68ac6e842c4bdac31a08fe9042a73` (the spider's thirty-fourth take over entry 402, on main `a2ce7996093227ef2251f3085d358e59b7ad7b7a`, which holds batch 96), 6:32:29 to 7:37:00 AM MT, Dec 8:
