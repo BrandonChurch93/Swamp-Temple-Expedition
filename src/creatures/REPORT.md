@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:36 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:40 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:40 AM MT, Dec 8: slip 287 said; the four still run alone on the thirty-fourth take's head; the report's first sending is out
+
+- Slip 287, mine (about 6:36 to 6:39 AM MT, Dec 8, beside the running four): after a cut of my memory I went on before the reread. Before it I read lines of my state file and of this report's older entries, wrote the report's fill script, wrote and pushed entry 403 above (text alone; it does not say this slip), wrote two lines of my state, filled the report, copied its three pictures without opening one, committed and pushed the report's first sending on the report branch (`7e4ad02088ef5cabf3b6a5168e0425386060f232`, 6:37:48 AM MT; it names five slips and could not name this one), and wrote a script for its second sending. No picture opened, no mail, nothing in the tree the four run in, nothing that moves the take. The reread was then done whole, as reads of text alone beside the four. The count of my slips stands at 287, seventeen of them since 1:22 AM MT today; the rule stays: after a cut the reread comes before any other step.
+- Entry 403's numbers were read again after the reread from the check's log, the four's status file and my state file: they hold.
+- The four run alone on `e9a5df030aa68ac6e842c4bdac31a08fe9042a73` since 6:32:29 AM MT, Dec 8; so far tsc exit 0 and the build exit 0. Beside them only text, pushes and waiting.
+- The report for the limit of 6:55 AM MT: its first sending is on `agent/creatures-report` since 6:37:48 AM MT, with the thirty-fourth take's two pairs beside picture 08 (preview tier, unmarked) and what still looks wrong in them. A second sending follows when the four have ended, with their result, the head then offered and this slip.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 6:36 AM MT, Dec 8: the spider's thirty-fourth take is on my branch (a drawing alone, the take unmoved); the four run alone on its head
 
 - The thirty-fourth take: `e9a5df030aa68ac6e842c4bdac31a08fe9042a73`, pushed 6:32:08 AM MT, Dec 8. One file, `src/creatures/spider/bend.json`: the two rows' numbers and their notes (10 lines in, 9 out). No bake, no file of the body, no line of code, no test changed. MEASURED by the lay's check with the rows laid, before the commit (6:23:14 to 6:30:32 AM MT, entry 402): the whole take's test prints the same 41,036 ticks and the same sum as on the tip before the lay, and the performer's tests 120 passed. It does not move the performer's whole take. Taken on my own recommendation (the lead's n3045, point 2); one revert takes it back.
