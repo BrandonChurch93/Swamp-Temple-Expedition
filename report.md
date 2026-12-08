@@ -1,10 +1,10 @@
 # perform_builder: report
 
-Time: 10:45 PM MT, Dec 7, 2026 (from the clock). The report of the limit of 10:55 PM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067 and its word of 7:19 PM MT). The next limit: 12:55 AM MT, Dec 8. MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
+Time: 11:04 PM MT, Dec 7, 2026 (from the clock). The report of the limit of 10:55 PM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067 and its word of 7:19 PM MT). The next limit: 12:55 AM MT, Dec 8. MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
-- Branch `agent/perform`, head `f8ac8587`, pushed 10:45 PM MT, Dec 7. Since the last report (8:40 PM MT, head `e672cf85`), two mends of mine, each held beside a frame and written below with what is still wrong: **(1) `bc825be3`: he turns to the alligator that comes up behind his back at the crossing (p1); (2) `25c2d0fa`: as he climbs the causeway's flight past the height picture 04 was taken at, he looks where the picture looks (p2, p3).** The tools' batches 91 and 92 and `main`'s later text are merged (the deputy's word of 9:41 PM MT); the head holds `main` at `cc0a7f59` (kit text over batch 92).
+- Branch `agent/perform`, head `bda26cb8`, pushed 11:04 PM MT, Dec 7. Since the last report (8:40 PM MT, head `e672cf85`), two mends of mine, each held beside a frame and written below with what is still wrong: **(1) `bc825be3`: he turns to the alligator that comes up behind his back at the crossing (p1); (2) `25c2d0fa`: as he climbs the causeway's flight past the height picture 04 was taken at, he looks where the picture looks (p2, p3).** The tools' batches 91 and 92 and `main`'s later text are merged (the deputy's word of 9:41 PM MT); the head holds `main` at `cc0a7f59` (kit text over batch 92).
 
 ## Green or red, and by which lines
 
@@ -68,6 +68,7 @@ The ticks at which he holds each look are MEASURED (`gates/hold-2008.log`, `gate
 9. 10:18 PM MT: **the whole four started on `25c2d0fa`**, alone, one worker. Beside it text and git only (`afe8559c`: what the pair shows, in `src/perform/REPORT.md`).
 10. 10:21 PM MT: after my memory was cut I read four of my scratch files before the notes: the seventeenth late reading, in the slips.
 11. 10:30 to 10:45 PM MT, beside the four (the layout read by code, no scene; text and git): where the two near heads stand from the camera, from the disc's stop, from under the camera and from the flight (`gates/heads04-2230.log`); which stops of the whole way have the next picture's camera beside them (`gates/aheads-2230.log`: one off his way, the crossing's; the gate's and the log run's stand on his way); the next mend drafted on my tree. Text pushed 10:22, 10:25, 10:31, 10:36 and 10:45 PM MT (`f8ac8587` holds `main`'s kit text of 10:42 PM MT).
+12. 10:57 PM MT, beside the four (the layout read by code): picture 06, the log run (`gates/logrun06-2257.log`, MEASURED): its camera stands 0.82 m over the floor, at the height of the logs, and looks 4.5 degrees up; his eyes on the sill stand 0.83 m over it and see the logs from above (the first one 23 to 41 degrees under a flat look, under his frame). Written in `src/perform/REPORT.md` (`bda26cb8`), with what I mean to try once two frames of his holds there are made.
 
 ## Pictures (unmarked)
 
@@ -172,7 +173,8 @@ FOR THE BATCH: none (`93a868d7` is on `main` with the tools' batch 92; the next 
 - Dec 7, 9:00 PM MT: no push of the work branch between 7:38 and 8:59 PM MT, against the rule of 20 minutes: from 8:25 PM MT the mend lay uncommitted on my tree (a red line of my own folder with it, then `main`'s batch 91 to merge and my folder's lines to run on the merge), and I pushed no text meanwhile. The report branch was pushed at 8:40 PM MT.
 - Slip 16 (9:07 PM MT, Dec 7, from the clock): after my memory was cut at about 9:06 PM I ran a still (tick 4,800) and wrote a state line before I read the saved notes again; read whole at 9:07 PM, two commands late. No note was missed.
 - Slip 17 (10:21 PM MT, Dec 7, from the clock): after my memory was cut at about 10:19 PM I read four of my own scratch files by script (the stills' records and the take's page; nothing run beside the four, nothing written, nothing pushed) before I read the saved notes again; read whole at 10:21 PM, four commands late. No note was missed.
+- Slip 18 (10:50 PM MT, Dec 7, from the clock): after my memory was cut at about 10:45 PM I pushed a text commit with `main`'s kit text (`f8ac8587`), pushed the report again and polled the four before I read the saved notes again; read whole at 10:50 PM, six commands late. No note was missed; nothing ran beside the four.
 
 ## Disk
 
-- Free 3723 MB.
+- Free 3041 MB.
