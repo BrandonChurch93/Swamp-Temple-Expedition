@@ -416,14 +416,30 @@ def high_limbs(extra):
         found.sort(key=lambda t: t[0]); depth, x, z, R, root, fr = found[0]
         rng = rng_for(f'high limb:{k}'); ln = L['lengthM']; n = Hl['steps']; kk = rng.random() * 99
         d = r * (L['acrossFrame'] * math.cos(L['towardEyeRad'])) - flat * math.sin(L['towardEyeRad']); d = Vector((d.x, 0, d.z)).normalized()
-        pts = [Vector((root.x + d.x * ln * q + 0.3 * nz(kk, q * 3, 0) * q, root.y + L['riseM'] * math.sin(math.pi * min(q * 1.4, 1) / 2) - L['droopM'] * q * q + 0.15 * nz(kk, q * 5, 4) * q, root.z + d.z * ln * q + 0.3 * nz(0, q * 3, kk) * q)) for q in [i / n for i in range(n + 1)]]
+        c_h, c_v = L.get('crookM', [0.3, 0.15]); t_h, t_v = L.get('crookTurns', [3, 5])  # take 159: how far and how often a limb leaves its line (the numbers of take 158 where none is given)
+        pts = [Vector((root.x + d.x * ln * q + c_h * nz(kk, q * t_h, 0) * q, root.y + L['riseM'] * math.sin(math.pi * min(q * 1.4, 1) / 2) - L['droopM'] * q * q + c_v * nz(kk, q * t_v, 4) * q, root.z + d.z * ln * q + c_h * nz(0, q * t_h, kk) * q)) for q in [i / n for i in range(n + 1)]]
+        dark = [Hl['hollow01']] * (n + 1) if Hl.get('hollow01') else None  # take 159: the limbs' own mask reads them as in a hollow, so that the look draws them darker than the fog behind them
         rad = [L['radiusM'][0] + (L['radiusM'][1] - L['radiusM'][0]) * (i / n) ** 0.7 for i in range(n + 1)]
         if any(in_a_room(q_.x, q_.y, q_.z, Hl['clearOfRoomsM']) for q_ in pts): raise SystemExit(f'high limb {k} would reach into a room: it is not built')
-        B.tube(lsh, pts, rad, segs=Hl['around'], tile=Hl['uvTileM'], lump=0.15, moss=0.3)
+        B.tube(lsh, pts, rad, segs=Hl['around'], tile=Hl['uvTileM'], lump=0.15, moss=0.3, hollow=dark)
         for ti in range(rng.randint(*Hl['twigs'])):
             j = rng.randint(n // 3, n - 2); ta = math.atan2(d.z, d.x) + rng.uniform(0.5, 1.1) * rng.choice((-1, 1)); tl = rng.uniform(*Hl['twigLengthM'])
             B.tube(lsh, [pts[j] + Vector((math.cos(ta) * tl * q, (0.25 * q - 0.5 * q * q) * tl, math.sin(ta) * tl * q)) for q in (0, 0.25, 0.5, 0.75, 1)], [rad[j] * 0.6 * (1 - 0.7 * q) for q in (0, 0.25, 0.5, 0.75, 1)], segs=5, tile=Hl['uvTileM'])
         own = 0; run = ln * L['mossFromOfLength']
+        if L.get('bunches'):
+            # Take 159: the moss hangs in bunches with open air between them (take 158 hung it evenly along the limb, and it drew as a comb): each bunch
+            # has its own place, width and length; its tresses are long in its middle and short at its edges, no two alike.
+            rb = rng_for(f'high bunches:{k}'); at = []; tries = 0; want = rb.randint(*L['bunches']); lo, hi = L['mossLengthM']
+            while len(at) < want and tries < 400:
+                tries += 1; s = rb.uniform(L['mossFromOfLength'], 1.0) * ln
+                if all(abs(s - o_) >= L['bunchApartM'] for o_ in at): at.append(s)
+            for bi, s in enumerate(sorted(at)):
+                rm = rng_for(f'high bunch:{k}:{bi}'); wide = rm.uniform(*L['bunchWideM']); long_ = lo + (hi - lo) * rm.uniform(*L['bunchLongOf'])
+                for ti in range(rm.randint(*L['tresses'])):
+                    off = max(-1.0, min(1.0, rm.gauss(0, 0.4))); g = max(0.0, min(1.0, (s + off * wide / 2) / ln)) * n; i = min(n - 1, int(g)); base = pts[i].lerp(pts[i + 1], g - i)
+                    lg = lo + (long_ - lo) * (1 - abs(off) ** 0.7)
+                    own += tress(msh, cards, rm, base, rad[i], base.y - WATER_Y - M['endAboveWaterM'], (lg * 0.6, lg))
+            run = ln
         while run < ln:
             i = min(n, int(run / ln * n)); base = pts[i]; rm = rng_for(f'high moss:{k}:{round(run, 3)}')
             for ti in range(rm.randint(*L['tresses'])): own += tress(msh, cards, rm, base, rad[i], base.y - WATER_Y - M['endAboveWaterM'], L['mossLengthM'])
