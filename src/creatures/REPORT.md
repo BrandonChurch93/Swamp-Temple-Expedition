@@ -1,9 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:24 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:37 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:37 AM MT, Dec 8: the four GREEN whole, alone, on the thirty-fourth take's head `e9a5df03`; it is the head I offer now
+
+- MEASURED, the four alone on `e9a5df030aa68ac6e842c4bdac31a08fe9042a73` (the spider's thirty-fourth take over entry 402, on main `a2ce7996093227ef2251f3085d358e59b7ad7b7a`, which holds batch 96), 6:32:29 to 7:37:00 AM MT, Dec 8:
+  - `npx tsc --noEmit -p .`: exit 0.
+  - `npm run build`: exit 0.
+  - `npm test`: exit 0. "Test Files  252 passed (252)"; "Tests  2735 passed | 1 expected fail | 2 skipped (2738)"; "Duration  3808.00s".
+  - `npm run determinism`: exit 0. "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+  - Nothing ran beside them but waiting, text and pushes. No red by a time limit, by the disk, by a browser or by a signal; nothing was run again alone. It is my first four on a tree with batches 95 and 96.
+- So the head I offer for the tools' next batch is `e9a5df030aa68ac6e842c4bdac31a08fe9042a73`, in the place of `20864d40ed3a68b81da64ccf22422dc11915c9eb`. Against main it adds the spider's thirty-third take `5b402f5fd395e1dde21c84ae4f5b8fb0cf5dc162` and its thirty-fourth take, both drawings alone, both MEASURED not to move the performer's whole take on their own trees, and this report's text. Over that head my tip holds entries 403 to this one and merges of main (kit text and the clock) alone; the four have not run on the tip.
+- Free on the work disk: 1,378 MB after the four, 1,712 MB after the build folder was cleared (MEASURED 7:37 AM MT): under 2 GB; nothing else that a command makes again was left to clear.
+- Next: the report's second sending with this result; then, in the order of the deputy's line of 6:47 AM MT, the legs' taper, the fallen spider from the camera of `escape.test`, and a film still of the thirty-fourth take beside picture 08.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 7:24 AM MT, Dec 8: the four still run alone on the thirty-fourth take's head; nothing else since entry 406
 
 - The four run alone on `e9a5df030aa68ac6e842c4bdac31a08fe9042a73` since 6:32:29 AM MT, Dec 8: tsc exit 0, the build exit 0, `npm test` running. Beside them only text, pushes and waiting.
