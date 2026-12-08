@@ -11,8 +11,9 @@ import { makeWorld, presetPlace } from '../walk/state.ts';
 import { flatFloor } from '../walk/testworld.ts';
 import { START_PRESET } from '../capture/presets.ts';
 import { Performer } from './performer.ts';
-import { floorUnder, OPEN_M, opensTo, openTurn, ridesIn } from './route.ts';
+import { floorUnder, OPEN_M, opensTo, openTurn, ridesIn, thingsToSee, type Thing } from './route.ts';
 import { motionOf, motionWatch, reachFaults, type Played } from './checks.ts';
+import { viewOf } from './view.ts';
 import { configPaths } from './config-paths.ts';
 import { buildOf } from './numbers.ts';
 import { worldOf } from './perform-node.ts';
@@ -264,6 +265,56 @@ describe('a look about him', () => {
       const turn = openTurn(solids, eye, YAW, side, 45, 0);
       for (const by of [-8, 0, 8]) expect(opensTo(solids, eye, YAW + turn + by, 0)).toBe(OPEN_M);
     }
+  });
+
+  // A thing of the test's own: a box 1 m wide and 0.8 m high on the floor, `off` metres from him, `turnDeg` to a side of the way he faces.
+  const thingAt = (side: number, turnDeg = 20, off = 2, size: Vec3 = [1, 0.8, 0.6]): Thing => {
+    const [x, z] = facing(YAW + side * turnDeg);
+    return { centre: [x * off, size[1] / 2, z * off], size };
+  };
+  const FLOOR = 0;
+  const TILT = n.headMaxPitchDeg;
+  const VIEW = viewOf(world);
+
+  it('rests on a thing of the place that stands in his sight before it goes by where the place lies open (the look of tick 29,180 of the take of 4:03 PM MT, Dec 7: the side room\'s wall, the skeleton cut by the frame\'s lower edge); the look by the open place alone, a broken copy, has the thing outside its frame', () => {
+    for (const side of [1, -1]) {
+      const thing = thingAt(side);
+      const solids = [wall(-side)];
+      expect(thingsToSee([thing], solids, eye, YAW, FLOOR, TILT, VIEW)).toEqual([thing]);
+      // The broken copy: the look as it went before, by the open place alone: the thing's middle stands outside half the view's width from it.
+      const turn = openTurn(solids, eye, YAW, side, TURN, RISE);
+      expect(Math.abs(turn - side * 20)).toBeGreaterThan((Math.atan(VIEW.halfWide) * 180) / Math.PI);
+    }
+  });
+
+  it('leaves out a thing behind a wall, behind him, under the floor he stands on, lower than his head tilts, too far off, too near to stand whole in his frame, or a speck in it; each beside the same thing where it counts', () => {
+    for (const side of [1, -1]) {
+      const sees = (thing: Thing, solids: { shape: Shape }[] = [], floor = FLOOR): number => thingsToSee([thing], solids, eye, YAW, floor, TILT, VIEW).length;
+      // Behind a wall one metre to that side: the thing 60 degrees round, 2 m off, stands 1.7 m to that side.
+      expect(sees(thingAt(side, 60), [wall(side)])).toBe(0);
+      expect(sees(thingAt(side, 60))).toBe(1);
+      expect(sees(thingAt(side, 60), [wall(-side)])).toBe(1);
+      // Behind him.
+      expect(sees(thingAt(side, 130))).toBe(0);
+      expect(sees(thingAt(side, 80))).toBe(1);
+      // Under the floor he stands on: its top 0.8 m over the test's ground, his floor a metre over it.
+      expect(sees(thingAt(side), [], 1)).toBe(0);
+      expect(sees(thingAt(side), [], 0.7)).toBe(1);
+      // Lower than his head tilts: 1 m off, its middle 1.2 m under his eyes.
+      expect(sees(thingAt(side, 20, 1))).toBe(0);
+      // Too far off.
+      expect(sees(thingAt(side, 20, 6.5, [3, 2.4, 1]))).toBe(0);
+      expect(sees(thingAt(side, 20, 5.5, [3, 2.4, 1]))).toBe(1);
+      // Too near to stand whole in his frame: 3 m high from 3 m.
+      expect(sees(thingAt(side, 20, 3, [1, 3, 1]))).toBe(0);
+      // A speck: a tenth of a metre from 4 m.
+      expect(sees(thingAt(side, 20, 4, [0.1, 0.1, 0.1]))).toBe(0);
+    }
+  });
+
+  it('of two things in his sight names first the one that takes more of his frame', () => {
+    const [near, far] = [thingAt(1, 30, 2), thingAt(-1, 30, 4)];
+    expect(thingsToSee([far, near], [], eye, YAW, FLOOR, TILT, VIEW)).toEqual([near, far]);
   });
 
   it('between two walls takes the turn that sees furthest', () => {

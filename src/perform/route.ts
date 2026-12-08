@@ -9,6 +9,7 @@ import { gripPoint } from '../hands/places.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { apart, clearOf, plus, type Performer } from './performer.ts';
+import { viewOf } from './view.ts';
 
 /** A fault of the play: the walk's state did not come to what the script waited for. The take is not written. */
 export class Missed extends Error {}
@@ -105,15 +106,93 @@ export function openTurn(solids: readonly { shape: Shape }[], eye: Vec3, yawDeg:
   return best;
 }
 
+/** A thing of a place that a look about him may rest on: its middle and its size, as world/layout.json has them. */
+export interface Thing { centre: Vec3; size: Vec3; name?: string }
+/** The kinds of the layout's solids that are the things of a place, not its walls, floors and steps (world/layout.json, `kind`). */
+const THING_KINDS: readonly string[] = ['prop', 'statue'];
+/** The furthest such a thing stands from his eyes, over the ground, for a look about him to rest on it, in metres. */
+const THING_FAR_M = 6;
 /**
- * A point to one side of the way he faces, a little up or down, as far off and as far round as the stream draws;
- * where that look would end on a wall from near, as far round as the place lies open (`openTurn`).
+ * What such a thing takes of his frame, as a share of its width and of its height, the greater of the two: the most
+ * (it stands whole in the frame, with room about it) and the least (it is more than a speck in it).
+ */
+const THING_SHARE: [number, number] = [0.1, 0.6];
+
+/**
+ * The things of the place that a look about him may rest on from where his eyes are, the one that takes most of
+ * his frame first (the lead's deputy, note n3048, point 2: the look of tick 29,180 of the take of 4:03 PM MT,
+ * Dec 7, 2026, lay open on the side room's wall, the skeleton cut by the frame's lower edge). A thing counts where
+ * it stands no further than `THING_FAR_M`, not behind him (`yawDeg`: the way he faces), not under the floor he
+ * stands on (`feetY`: a plank under the water), where his head tilts as far as its middle (`pitchDeg`), where it
+ * stands whole in his frame and is more than a speck in it (`view`: the tangents of half his view's width and
+ * height), and where no solid stands on the line from his eyes to it (`solids`: those of this tick, the ones that
+ * move among them: the vines across the boardwalk hid the loose plank beyond them, MEASURED Dec 7, 2026, 5:32 PM MT).
+ */
+export function thingsToSee(things: readonly Thing[], solids: readonly { shape: Shape }[], eye: Vec3, yawDeg: number, feetY: number, pitchDeg: number, view: { halfWide: number; halfHigh: number }): Thing[] {
+  const [fx, fz] = facing(yawDeg);
+  const [least, most] = THING_SHARE;
+  const found: { thing: Thing; share: number }[] = [];
+  for (const thing of things) {
+    const d: Vec3 = [thing.centre[0] - eye[0], thing.centre[1] - eye[1], thing.centre[2] - eye[2]];
+    const flat = Math.hypot(d[0], d[2]);
+    const far = Math.hypot(flat, d[1]);
+    if (flat > THING_FAR_M || flat <= 0 || fx * d[0] + fz * d[2] < 0) continue;
+    if (thing.centre[1] + thing.size[1] / 2 < feetY) continue;
+    if (Math.abs(Math.atan2(d[1], flat)) > (pitchDeg * Math.PI) / 180) continue;
+    const half = Math.max(thing.size[0], thing.size[2]) / 2;
+    const share = Math.max(half / far / view.halfWide, thing.size[1] / 2 / far / view.halfHigh);
+    if (share < least || share > most) continue;
+    // The line from his eyes to its middle, read as a look's line is (`opensTo`), as far as the thing itself.
+    const own = OPEN_STEP_M + OPEN_WITHIN_M;
+    let open = true;
+    for (let k = 1; k * OPEN_STEP_M < far; k += 1) {
+      const q: Vec3 = [eye[0] + (d[0] * k * OPEN_STEP_M) / far, eye[1] + (d[1] * k * OPEN_STEP_M) / far, eye[2] + (d[2] * k * OPEN_STEP_M) / far];
+      if (Math.hypot(q[0] - thing.centre[0], q[2] - thing.centre[2]) <= half + own && Math.abs(q[1] - thing.centre[1]) <= thing.size[1] / 2 + own) break;
+      if (solids.some((solid) => clearOf(solid.shape, q) < OPEN_WITHIN_M)) { open = false; break; }
+    }
+    if (open) found.push({ thing, share });
+  }
+  return found.sort((a, b) => b.share - a.share).map((f) => f.thing);
+}
+
+/** The things of the world's places that stand still (world/layout.json: the solids of the kinds `THING_KINDS` that do not move), read once for a world. */
+const thingsKept = new WeakMap<object, Thing[]>();
+export function stillThings(world: Performer['world']): Thing[] {
+  let kept = thingsKept.get(world);
+  if (!kept) {
+    kept = [];
+    const areas = world.sources.layout.areas as unknown as { solids?: { name?: string; kind?: string; moves?: boolean; centre?: number[]; size?: number[] }[] }[];
+    for (const area of areas) for (const solid of area.solids ?? []) {
+      const { centre, size } = solid;
+      if (solid.kind === undefined || !THING_KINDS.includes(solid.kind) || solid.moves === true || centre?.length !== 3 || size?.length !== 3) continue;
+      kept.push({ centre: [centre[0], centre[1], centre[2]], size: [size[0], size[1], size[2]], name: solid.name });
+    }
+    thingsKept.set(world, kept);
+  }
+  return kept;
+}
+/** The things his looks about him have rested on in this take: each once. */
+const lookedAt = new WeakMap<Performer, Set<Thing>>();
+/** Those things, in the order of his looks (of `stillThings`, the same objects). */
+export function restedOn(p: Performer): Thing[] {
+  return [...(lookedAt.get(p) ?? [])];
+}
+
+/**
+ * Where a look about him goes: to a thing of the place that stands in his sight and that no look about him has
+ * rested on yet (`thingsToSee`), on its middle; else to a point to one side of the way he faces, a little up or
+ * down, as far off and as far round as the stream draws, and where that look would end on a wall from near, as far
+ * round as the place lies open (`openTurn`). The stream is drawn from alike in both.
  */
 function aside(p: Performer, s: { next(): number }, side: number): Vec3 {
   const turn = TURN_DEG[0] + TURN_DEG[1] * s.next();
   const far = 6 + 10 * s.next();
   const rise = 0.35 * s.next() - 0.12;
   const eye = p.state.walker.head.p;
+  const seen = lookedAt.get(p) ?? new Set<Thing>();
+  lookedAt.set(p, seen);
+  const thing = thingsToSee(stillThings(p.world), p.solids().map((shape) => ({ shape })), eye, p.state.walker.rig.yawDeg, p.feet[1], p.n.headMaxPitchDeg, viewOf(p.world)).find((t) => !seen.has(t));
+  if (thing) { seen.add(thing); return [thing.centre[0], thing.centre[1], thing.centre[2]]; }
   const yaw = p.state.walker.rig.yawDeg + openTurn(p.world.ground.solids, eye, p.state.walker.rig.yawDeg, side, turn, rise);
   const [fx, fz] = facing(yaw);
   return [eye[0] + fx * far, eye[1] + far * rise, eye[2] + fz * far];
