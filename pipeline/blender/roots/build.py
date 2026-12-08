@@ -3096,6 +3096,8 @@ def build_torrents():
                 ur = -1 + 2 * (r + 0.5 + tr.uniform(-TR['jitter01'], TR['jitter01'])) / nr; prof_g = max(TR['least01'], max(0.0, 1 - ur * ur) ** K['roundPower'])
                 vr = v * (1 + TR.get('faster01', 0.0) + tr.uniform(-TR['speed01'], TR['speed01'])); yr = y0 + h0 * TR['high01'] * tr.uniform(-1, 1) * prof_g; Tr = math.sqrt(2 * (yr - floor) / g); sd = tr.uniform(0, 100); rt, rb, alr, wasr, gqs = [], [], 0.0, None, []
                 SL = TR.get('slow'); slow = bool(SL) and tr.random() < SL['share']; ride = tr.uniform(*TR['ride01']) if TR.get('ride01') and not slow else 0.0; peel = tr.uniform(0.0, TR['peelM']) if TR.get('peelM') and not slow else 0.0   # take 21 (the deputy's note n3067: then the edges): where the shapes give them, a ribbon rides on the body's face (ride01) and peels off it as it falls (peelM), and a share of the ribbons (slow) leaves the lip slower and falls under the arc; without the keys the bytes as before
+                WD = TR.get('widths'); wq = tq = 1.0   # take 39 (the deputy's note n3114 of Dec 8, 2026, 12:38 PM MT, the lead's word in it: "break the evenness (strands of unlike width, gaps between them, a few thicker ropes)"): where the shapes give it (torn.widths), each ribbon draws its own width from numbers of its own (so that no other draw moves): a share ropes01 of them are ropes, ropeTimes as wide and ropeThick as thick; the others are thin strands between thinTimes' two ends, as thick as their width to the power thickPower; without the key the bytes as before
+                if WD: wdr = rng_for('torrents-widths:' + E['wall'] + ':' + str(r)); rope = wdr.random() < WD['ropes01']; wq = wdr.uniform(*WD['ropeTimes']) if rope else WD['thinTimes'][0] * (WD['thinTimes'][1] / WD['thinTimes'][0]) ** wdr.random(); tq = WD['ropeThick'] if rope else wq ** WD['thickPower']
                 if slow: vr = v * tr.uniform(*SL['speed01'])
                 for i in range(n + 1):
                     s = i / n; tau = Tr * s; cx, cy = x0 + d * vr * tau, yr - 0.5 * g * tau * tau; L = math.hypot(vr, g * tau); nx, ny = d * g * tau / L, vr / L
@@ -3104,10 +3106,10 @@ def build_torrents():
                     zc = z0 + ur * half + TR['wanderM'] * s * noise.noise(Vector((s * TR['wanderAlong'] + sd, sd, 5.0)))
                     wr = half / nr * fill * (1 - TR['narrower01'] * s) * (1 + TR['uneven01'] * noise.noise(Vector((s * 3.0 + sd, 9.0, sd))))
                     GO = TR.get('gouts'); gq = 1.0 if not GO else max(GO['least01'], 1 - GO['deep01'] * min(1.0, s / GO['byS']) * min(1.0, max(0.0, 0.5 + GO['gain'] * noise.noise(Vector((s * GO['along'] + sd * 1.7, sd, 13.0))))))   # take 12: a ribbon pinched and swollen along its fall, torn into gouts (without the key as before)
-                    wr *= gq
+                    wr *= gq * wq
                     if slow: wr *= SL.get('wider', 1.0)
                     if ride or peel or TR.get('flutterM'): lift = ride * lerp(h0, K['upM'], s) * prof_g + peel * s * s + (TR['flutterM'] * s * noise.noise(Vector((s * TR['flutterAlong'] + sd * 2.3, sd, 17.0))) if TR.get('flutterM') else 0.0); cx += nx * lift; cy += ny * lift   # take 24: where the shapes give it (torn.flutterM), a ribbon swings off its arc as it falls, so that no strand is a straight line; without the key as before
-                    thin = (1 - TR['thinner01'] * s) * prof_g * gq ** 0.5 * (SL.get('flat01', 1.0) if slow else TR.get('flat01', 1.0)); up_m, dn_m = lerp(h0, K['upM'], s) * thin, lerp(h0, K['downM'], s) * thin; ta, ba = [], []
+                    thin = (1 - TR['thinner01'] * s) * prof_g * gq ** 0.5 * (SL.get('flat01', 1.0) if slow else TR.get('flat01', 1.0)) * tq; up_m, dn_m = lerp(h0, K['upM'], s) * thin, lerp(h0, K['downM'], s) * thin; ta, ba = [], []
                     for m in range(kr + 1):
                         ul = -1 + 2 * m / kr; prof = max(0.0, 1 - ul * ul) ** 0.5; ug = ur + ul / nr; z = zc + ul * wr
                         streak = K['streakM'] * noise.noise(Vector((ug * K['streaks'] + seed, s * K['streakAlong'], seed)))
