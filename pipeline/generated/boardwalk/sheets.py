@@ -72,6 +72,24 @@ def tile(material, P):
     return {**files, 'sizePx': n, 'reliefSizePx': m, 'tileM': P['tileM'], 'reliefM': P['reliefM'], 'bytes': sizes, 'from': P['from'],
             'reads': 'colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/' + os.path.basename(HERE) + '/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats.'}
 
+def bodied(bit, B, solid_over, gen):
+    """A sprig with a body (take 157, Dec 8, 2026): where the sprig's own threads lie close together the gaps between them are closed, so that
+    the sprig reads as a full ragged hank that tapers with its threads, and not as a comb of single threads. The share of the sprig's alpha
+    within `reachPx` (a soft mean) is taken at every pixel, made uneven by `fuzz01` of a fine noise `fuzzPx` wide (a ragged, fuzzy edge), and
+    where it is `fromShare` or more the pixel becomes solid. A pixel that was clear gets the mean colour of the threads near it, `shade`
+    times as bright (the threads stay lighter than the ground between them) and streaked down the hank by `grain01` of a noise `grainPx`
+    long and wide; a thread's own pixel keeps its colour. The box, its size and the sprig's place stay as they are."""
+    a = bit[..., 3].astype(np.float64) / 255; rgb = bit[..., :3].astype(np.float64) / 255
+    near = ndimage.gaussian_filter(a, B['reachPx'])
+    mean = np.stack([ndimage.gaussian_filter(rgb[..., c] * a, B['reachPx']) for c in range(3)], axis=-1) / np.maximum(near, 1e-4)[..., None]
+    fuzz = ndimage.gaussian_filter(gen.standard_normal(a.shape), B['fuzzPx']); fuzz /= fuzz.std()
+    grain = ndimage.gaussian_filter(gen.standard_normal(a.shape), B['grainPx']); grain /= grain.std()
+    full = near * (1 + B['fuzz01'] * fuzz) >= B['fromShare']
+    ground = np.clip(mean * B['shade'] * (1 + B['grain01'] * grain[..., None]), 0, 1)
+    out = bit.copy(); mixed = rgb * a[..., None] + ground * (1 - a[..., None])
+    out[..., :3] = np.where(full[..., None], np.round(mixed * 255), bit[..., :3]).astype(np.uint8); out[..., 3] = np.where(full, 255, bit[..., 3])
+    return out
+
 def cards(material, P):
     src = np.asarray(Image.open(os.path.join(HERE, P['from'])).convert('RGBA')); h, w = src.shape[:2]
     seen = ndimage.binary_dilation(src[..., 3] > 127, iterations=P['joinPx'])
@@ -85,7 +103,12 @@ def cards(material, P):
     bits.sort(key=lambda b: (b[0], b[1]))
     # The sprigs are laid out again in rows, each in a box of its own, on a sheet of the picture's size.
     out = np.zeros_like(src); pad = P['padPx']; x = y = pad; row = 0; boxes = []
+    # body (take 157): a row may give its sprigs a body (see bodied above); a unit named in body.notFor keeps the sheet without it (made with
+    # --for <unit>); without the key no draw is made and the sheet is the one written before, byte for byte.
+    body = P.get('body') if P.get('body') and FOR not in P.get('body', {}).get('notFor', []) else None
+    gen = np.random.default_rng([int(CFG['seed']), len(material), len(bits)]) if body else None
     for _, _, bit in sorted(bits, key=lambda b: -b[2].shape[0]):
+        if body: bit = bodied(bit, body, P['solidOver'], gen)
         bh, bw = bit.shape[:2]
         if x + bw + pad > w: x = pad; y += row + 2 * pad; row = 0
         if y + bh + pad > h: raise SystemExit(f'the sprigs of {material} do not fit a sheet of the size of the picture')

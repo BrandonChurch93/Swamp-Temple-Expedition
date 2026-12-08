@@ -61,8 +61,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 26440,
-   "bytes": 1819172
+   "triangles": 25480,
+   "bytes": 1746208
   },
   {
    "part": "crossing.trunk-crossing-right-2",
@@ -73,8 +73,8 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 26368,
-   "bytes": 1756192
+   "triangles": 26160,
+   "bytes": 1740384
   },
   {
    "part": "crossing.trunk-crossing-right-far",
