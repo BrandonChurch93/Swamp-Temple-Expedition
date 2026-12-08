@@ -32,8 +32,8 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage wall, south | `side-passage-wall-south.glb` | 43,517 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
 | Cell floor | `cell-floor.glb` | 15,588 |
-| Cell back wall | `cell-back-wall.glb` | 31,852 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 48,429 |
+| Cell back wall | `cell-back-wall.glb` | 30,628 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 47,351 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,896 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 10,012 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 60,844 |
@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 3,512 |
 
-The triangles above are take 56's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 57's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -795,3 +795,14 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take it back: set the numbers back from `stone.take56Note` in the bake's shapes and remove `streak` from that row.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 21 files new, 4 the same bytes (MEASURED). 25 files. The full set 428,246 triangles and 21,817,552 bytes, the smaller set 59,043 triangles and 3,522,748 bytes.
+
+## Take 57 (Dec 8, 2026, 4:57 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `82ccf4ef`; the same command as take 1.
+- The page's still of take 56 beside S11 (drawn on `f3600596`), gap 2 as this RECIPE has it: `the back wall is still flat: thin straight dark joints on dark even faces, where S11's blocks are paler grey, each of its own tone, with worn rounded edges that catch the light`.
+- The row of the cell's back wall and left wall in the bake's shapes (`stone.faces`, the row that matches those two walls): `of.toneBlock` 0.4 to 1.15 becomes 0.6 to 1.7, a stone's own tone by the maker's tone, wider and paler; `of.edgeM` 0.002 to 0.006 becomes 0.005 to 0.012, the arrises rounder. Take 43 had 0.005 to 0.012 over a hewn skin of 0.03 m and read as `smooth pillows`; the skin is 0.04 m deep and pitted since take 44. The old numbers stand in that row's `take57Note`.
+- What the working look in the modelling program shows (lamp at the eye, toned by the maker's tone; it draws no mask and none of the look's light; never a frame of the page): behind him the back wall's blocks stand in different tones, some pale, some dark, where take 56's were one dark tone. Still wrong there, plainly: the joints are straight dark lines yet; the near jambs are unchanged (the right one a dark mossed pier); the book is unchanged (two smooth swells). Whether the wall reads paler under the look's light, the page's still decides; it is not drawn yet.
+- Not in this take: the right jamb's moss (it reads nearly black in the page's still: the moss's colour is the look's, ask 22), the book's single leaves (a new form: after a green four on the head), the lantern's size (ask 25).
+- To take it back: set the two numbers back from that row's `take57Note`.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 2 files new, 23 the same bytes (MEASURED). 25 files. The full set 425,944 triangles and 21,723,704 bytes, the smaller set 58,683 triangles and 3,506,012 bytes.
