@@ -4,6 +4,11 @@ Written Dec 8, 2026, 7:32 AM MT (clock read 07:32:16), whole, early (the limit w
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 7:15 AM MT, Dec 8 (and before that report at about 5:15 and 5:58 AM MT): my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Sixteen low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09, 9:41 and 11:21 PM MT, Dec 7, and 12:58, 1:43, 2:51, 4:26, 4:50 and 5:59 AM MT, Dec 8; none asks a reply, none is a new item; the fifteenth asks one line in this report, which stands under "The deputy's lines": the tone on the gate's stone is on no file of mine) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 8:24 AM MT, Dec 8 (clock read 08:24:12)
+
+- The four of `9a8cbef6` runs: 54 minutes in (started 07:30:11); `build 0` stands in its status; the test log holds no line with FAIL and 651 lines with a tick (569 at 08:06:19); the log was last written 08:17:19. MEASURED by reading only. Expected end about 8:44 AM MT. Beside it since 8:06: nothing but the wait. `FOR THE BATCH` stays `9e462432`.
+- A slip of the pen, the fifth: at 8:06 I headed a bullet of my own state file (git-ignored, not this report) "8:07 AM" when the clock had read 08:06:49: eleven seconds ahead of the clock. Put right in the next call.
+
 ## Added 8:06 AM MT, Dec 8 (clock read 08:06:19)
 
 - The four of `9a8cbef6` runs: 36 minutes in (started 07:30:11); `build 0` stands in its status; the test log holds no line with FAIL and 569 lines with a tick (the same count as at 07:54:12; the log was last written 08:03:01; why the count stands still is not measured: UNKNOWN, though the four before this one also stood near one count for a long stretch and ended green). The counts and times are MEASURED by reading only. Expected end about 8:44 AM MT. `FOR THE BATCH` stays `9e462432`.
