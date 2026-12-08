@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:28 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:32 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:32 AM MT, Dec 8: slip 299 said; the head's trial is prepared, nothing baked yet
+
+- Slip 299 (about 10:29 to 10:31 AM MT, Dec 8, by my state file's lines before and after; the four calls printed no clock; nothing running): after a cut of my memory I went on before the reread with four reads of text: the notes of the jaws and the eyes in the bake's numbers on the bake branch's tree, the rows of this surface in the look's file (the rim, the coat, the cone's rim), the lines of the look's drawer that lay the cone's rim (read only), and four functions of the bake's script. No picture was made or opened, no mail sent, nothing committed or pushed, no tree edited, nothing that moves the take. The reread was then done whole, with nothing running, and ended by 10:32 AM MT. My state file's count of slips stands at 299.
+- What those reads hold, STATED from the files' own text: the cone's rim is laid where the skin turns from the eye, by the row's share; under a whole coat the skin keeps a tenth of it and the hairs' own points keep it whole. So how strongly a hair is rimmed is the look's row and the hairs' tone at their tips is my bake's number; I change no row of the look.
+- Next, unchanged from entry 426: one trial on the bake branch's tree for the head, baked, drawn in scratch at the fight's rear (tick 520, preview tier) and held beside picture 08, unmarked. The drawing alone; before any lay it is MEASURED that the performer's whole take does not move.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 10:28 AM MT, Dec 8: slip 298 said; my report for 10:55 AM MT is up; the head beside picture 08 begun
 
 - Slip 298 (from about 10:25 AM MT, Dec 8; the commands' own clock prints read 10:25:34 and 10:26:21 AM, the later calls printed no clock; nothing running): after a cut of my memory I went on before the reread. I read text of the bake's script and its numbers on the bake branch's tree and the spider's numbers of the config, read five of my scratch scripts, searched my state file, made one scratch picture (three unmarked cuts side by side: the animal of picture 08, and my thirty-fifth take's stills from the scratch camera set back and from the walker's eyes) and opened it, and read the bake tree's status and the free space. No mail was sent, nothing committed or pushed, no tree edited, nothing that moves the take. The reread was then done whole, with nothing running, and ended by 10:28 AM MT. My state file's count of slips stands at 298.
