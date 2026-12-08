@@ -394,7 +394,17 @@
     "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped.",
     "take40Note": "Take 40 (Dec 6, 2026; S11; gap 2 of the page's still of take 39 as it stands in the RECIPE: `the passage's walls and jambs, a third of the frame, are huge smooth tan faces with dark gaps`): the hewn, pitted skin reaches every stone within 3.2 m of the judged eye (take 39: 1.1 m), on cells of 0.2 of the set's (0.15), deeper (`hewnM` 0.03, `pitM` 0.035; take 39: 0.016, 0.02; `hewnScaleM` 0.13; take 39: 0.11) and darker in its hollows (`hewnShut01` 0.7, `tone01` 0.8; take 39: 0.6, 0.55), and the stones stand less even (`proudM` -0.012 to 0.006, `edgeM` 0.004 to 0.009; take 39: -0.004 to 0.003, 0.003 to 0.006). The build's own numbers, text before a look, then seen in one working look in the modelling program from S11's eye beside S11, unmarked. Taken back by setting them as take 39 had them.",
     "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11, gap 2 as it stands in the RECIPE: `the near jamb: a pale smooth mottled face with a few dark joints, where S11's is rough sandy blocks lit orange with moss at their feet`): the hewn skin near the judged eye deeper and broader (`of.near.hewnM` 0.014 to 0.024, `hewnScaleM` 0.13 to 0.16 m), its pits deeper (`pitM` 0.02 to 0.028), its hollows shut further in the look's blue mask (`hewnShut01` 0.35 to 0.5, `pitShut01` 0.4 to 0.55). Numbers of keys the stone script holds already; no line of that script is changed.",
-    "take51Note": "Take 51 (Dec 7, 2026; the page's still of take 50 beside S11, gap 1: the near jambs read as bulging boulders stamped all over with pits of one size, where S11's are flat-faced square blocks with a fine weathered grain and thin joints): numbers of `of.near` alone: the hewn swell lower and broader (`hewnM` 0.024 to 0.014, `hewnScaleM` 0.16 to 0.3), the pits shallower, finer and fewer (`pitM` 0.028 to 0.012, `pitScaleM` 0.08 to 0.045, `pitFrom01` 0.2 to 0.35). The courses stay the kind's: counted in the still, the lit face shows four, as S11's. No key is new."
+    "take51Note": "Take 51 (Dec 7, 2026; the page's still of take 50 beside S11, gap 1: the near jambs read as bulging boulders stamped all over with pits of one size, where S11's are flat-faced square blocks with a fine weathered grain and thin joints): numbers of `of.near` alone: the hewn swell lower and broader (`hewnM` 0.024 to 0.014, `hewnScaleM` 0.16 to 0.3), the pits shallower, finer and fewer (`pitM` 0.028 to 0.012, `pitScaleM` 0.08 to 0.045, `pitFrom01` 0.2 to 0.35). The courses stay the kind's: counted in the still, the lit face shows four, as S11's. No key is new.",
+    "courseM": [
+     0.22,
+     0.3
+    ],
+    "run": 2,
+    "blockM": [
+     0.5,
+     0.8
+    ],
+    "take53Note": "Take 53 (Dec 7, 2026; the page's still of take 51 beside S11, gap 3: `the left jamb's lit face is two tall slabs where S11's shows four courses of worn orange blocks`; numbers of this row alone, by keys the stone script reads from a row already): the jambs' courses are lower (`courseM` 0.22 to 0.3 m, near the cell walls' 0.24 to 0.3; the kind's own 0.4 to 0.62 m gave two stones in the frame's height), and the broad jamb right of the camera is laid of two or three blocks a course along its length (`run` 2, `blockM` 0.5 to 0.8 m), no longer one slab 1.7 m long; the narrow jamb left of the camera, 0.2 m that way, stays one stone a course. No box moves. Taken back by removing the three keys from this row."
    },
    {
     "match": "^Cell (back wall|wall, left)",
@@ -1436,9 +1446,9 @@
       "from01": 0.3,
       "to01": 0.99,
       "fromDeg": 60,
-      "toDeg": 68,
-      "rollM": 0.005,
-      "proudM": 0.009,
+      "toDeg": 80,
+      "rollM": 0.008,
+      "proudM": 0.014,
       "alongEdge": true,
       "foot01": 0.15,
       "taper": 0.7
@@ -1449,30 +1459,30 @@
        "to01": 0.7,
        "fromDeg": 54,
        "toDeg": 84,
-       "proudM": 0.007
+       "proudM": 0.012
       },
       {
        "from01": 0.66,
        "to01": 0.745,
        "fromDeg": 53,
        "toDeg": 85,
-       "proudM": 0.011,
-       "tone01": 0.85
+       "proudM": 0.017,
+       "tone01": 0.75
       },
       {
        "from01": 0.08,
        "to01": 0.26,
        "fromDeg": 57,
        "toDeg": 87,
-       "proudM": 0.007
+       "proudM": 0.012
       },
       {
        "from01": 0.23,
        "to01": 0.3,
        "fromDeg": 56,
        "toDeg": 88,
-       "proudM": 0.011,
-       "tone01": 0.85
+       "proudM": 0.017,
+       "tone01": 0.75
       }
      ],
      "collar": {
@@ -1525,12 +1535,13 @@
         72.0
        ]
       ],
-      "rM": 0.013,
+      "rM": 0.016,
       "proudM": 0.005,
       "sides": 8,
       "tone": 0.12,
       "onFlapM": 0.011
-     }
+     },
+     "take53Note": "Take 53 (Dec 7, 2026; the page's still of take 51 beside S11, gap 2: `the jacket is a smooth hard shell with a raised rim round the opening, where S11's hangs loose off the shoulders with turned lapels, a collar, two flapped breast pockets and buttons`; numbers alone): the turned-back fronts are broad at the collar, no rim (`lapel.toDeg` 68 to 80: 20 degrees wide at the collar, where they were 8; `proudM` 0.009 to 0.014 m, `rollM` 0.005 to 0.008 m); the four pockets stand further off the cloth (`proudM` 0.007 to 0.012 m), their flaps further and darker (`proudM` 0.011 to 0.017 m, `tone01` 0.85 to 0.75); the buttons larger (`buttons.rM` 0.013 to 0.016 m). Taken back by setting the numbers back."
     },
     "cage": {
      "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; gap 3 of the still of take 26 beside S11: `his cloth is closed over him, where S11's jacket hangs open`): the jacket stands open wider and lower (`halfDeg` 45 to 60, `from01` 0.34 to 0.24: the bones of his back show under the ribs), its turned-back fronts, pockets and skirts moved out with the opening's edge (`front.lapel` 60 to 76 degrees, the pockets 15 degrees farther round, `front.skirt.fromDeg` 45). By eye in a working look in the modelling program beside S11, unmarked.",
