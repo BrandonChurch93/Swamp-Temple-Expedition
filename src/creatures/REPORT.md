@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:33 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:39 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:39 AM MT, Dec 8: slip 292 said; the four run on the thirty-fifth take's head
+
+- SLIP 292, said plainly: after a cut of my memory (about 8:34 AM MT, beside the running four) I polled the four's wait loop once before the reread of my saved brief and notes; the poll answered "running" and nothing else was done before the reread. The reread is done whole since (the saved brief with its sum checked, the lead's notes from n2170 on, the peers' lines, the newest lines of my own log); no lead note newer than the mail of 9:36 AM MT, Dec 7; the deputy's newest line is that of 7:46 AM MT, Dec 8. It goes into the report's second sending too (five slips since the last report's second sending: 288 to 292).
+- The four run alone on `cdbe2d72b59a511eae606fa90997b5e4f7aa2cbe` since 8:26:14 AM MT: tsc 0 and the build 0 so far, `npm test` running. Nothing runs beside them but waiting, text and pushes.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 8:33 AM MT, Dec 8: the report for the limit of 8:55 AM MT is up (first sending); one line of entry 413 corrected; the four run on the thirty-fifth take's head
 
 - CORRECTED, a line of entry 413 and of the thirty-fifth take's commit text. Both say the lay's check printed the same ticks and sum "as the base check on that tip before the lay" (the commit: "the same as before the lay on this tip"). Exactly: the base check ran on `85d0fa3a734d32b49d0db8491aea4adca115a123`, clean; the lay's check ran on `f0e364ab1e92dfb7007dacb0f325437dfbb8efac` with the lay's seven files on the tree. MEASURED by git: between those two trees lie `src/creatures/REPORT.md`, `kit/PROGRESS.md` and `kit/CLOCK.json` alone, so the base holds for the lay's tree; the take's commit itself stands on entry 412, which adds the long report's text alone. The numbers are as written: 41036 ticks, the sum `afffdce1f49f403ed63d7b16899820bf6a3e5e2bce4328778121010aca11bd14`, in both.
