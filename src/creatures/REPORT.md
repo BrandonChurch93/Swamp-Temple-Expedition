@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:26 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:43 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:43 PM MT, Dec 7: the still of trial 55: the preview tier is drawn, the film tier is under way (the four have not run on this commit)
+
+- The still of the knee's trial 55 (tick 520 of the hall's run, my scratch camera set back; my tree at `765eecb7` with the two model files and the body's record of trial 55 laid uncommitted): the preview tier ended at 7:28 PM MT; the film tier is being drawn. I have opened neither yet: both are judged together beside picture 08 when the film tier ends.
+- Beside it I wrote only text for the report of 8:55 PM MT (the slips 250 to 255 by name; the fish's mend).
+- Nothing else has changed since entry 345.
+- This commit is report text alone; the four have not run on it nor on `2fb4ce05`; the head offered stays `2e5707ea`. It does not move the performer's whole take.
 ## 7:26 PM MT, Dec 7: slip 255 said; the still of trial 55 is being drawn (the four have not run on this commit)
 
 - Slip 255, mine (about 7:23 PM MT, Dec 7, right after the knee's trial g was chosen): after a cut of my memory I went on before the reread that my brief puts first. Before it I wrote a scratch script and ran it (it laid trial 55 on the bake tree's script and its numbers, uncommitted), read the change's size, ran the words' gate and a parse check, wrote the bake's scratch script, read the free disk and memory, started the bake and waited on it, read an earlier lay's commit, two scratch scripts and listings, laid three files uncommitted in my tree by a script (the two model files and the body's record), read the tree's state, started the still, wrote and pushed entry 344 (report text alone), wrote three lines of my state, read the last report's fill script and texts, and read the clock several times. No picture opened, no mail, no code committed, nothing that moves the take went out. The reread was then done whole, beside the running still, as reads of text alone. It is logged in my state file and goes into the report of 8:55 PM MT with slips 250 to 254.
