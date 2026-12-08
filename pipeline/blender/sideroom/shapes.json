@@ -1100,8 +1100,8 @@
      0.0925
     ],
     "elbowL": [
-     -0.1,
-     0.27,
+     -0.12,
+     0.25,
      0.4
     ],
     "elbowR": [
@@ -1110,9 +1110,9 @@
      0.08
     ],
     "handL": [
-     0.05,
-     0.525,
-     0.49
+     0.008,
+     0.337,
+     0.604
     ],
     "handR": [
      0.31,
@@ -1130,9 +1130,9 @@
      0.22
     ],
     "kneeL": [
-     0.07,
-     0.44,
-     0.5
+     0.019,
+     0.27,
+     0.647
     ],
     "kneeR": [
      0.254,
@@ -1140,9 +1140,9 @@
      0.635
     ],
     "ankleL": [
-     0.299,
+     0.189,
      0.14,
-     0.727
+     1.032
     ],
     "ankleR": [
      0.399,
@@ -1150,9 +1150,9 @@
      1.004
     ],
     "toeL": [
-     0.348,
+     0.238,
      0.22,
-     0.798
+     1.103
     ],
     "toeR": [
      0.435,
@@ -1933,7 +1933,8 @@
    "take50NoteBones": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11: `his ribs a flat pale ladder`, `the lap one dark lump with the left hand lost in it`; the deputy's picture note of 2:31 PM MT on take 48: `the torso reads as a solid mannequin`): his left hand lies on top of the raised knee's cloth, not in it (`joints.handL` [0.04, 0.49, 0.45] to [0.05, 0.525, 0.49]); the bones a little darker with deeper stains (`boneStain.base` 0.46 to 0.4, `dark` 0.35 to 0.3; their colour is the look's); the cage rounder to the front (`body.cage.barrel.proudM` 0.03 to 0.045 m). Taken back by setting the numbers back.",
    "take51Note": "Take 51, text before a look (Dec 7, 2026; the working look of take 50 beside S11: `the jacket is shut round the cage as a tube, where S11's hangs open off the shoulders with the spine and the pelvis seen under the ribs`; the deputy's picture note of 2:31 PM MT: `the torso reads as a solid mannequin`): the jacket stands open wider and falls apart toward the waist (`body.cage.halfDeg` 29 to 40 degrees at the collar, `waist01` 1.0 to 1.2: 48 degrees at the waist, where the cage, `halfWideM` wide, about fills it; the opening begins lower, `from01` 0.24 to 0.14), so that the cage is seen round and the spine under it; the pockets, their flaps' buttons, the skirt and the skin under the fronts are moved round with the opening's edge. The skull is larger (`skull.radiusM` 0.082 to 0.092 m, `upM` 0.105 to 0.113 m; the working look of take 50 beside S11: `the skull is small over the shoulders, where S11's is as broad as half the cage`). Take 50 had: {\"cage.halfDeg\": 29, \"cage.waist01\": 1.0, \"cage.from01\": 0.24, \"drape.skinFrontDeg\": [34, 58], \"pockets\": [[37, 72], [36, 73], [37, 74], [36, 75]], \"skirt.fromDeg\": 24, \"buttons.flaps\": [[0.695, 54.5], [0.262, 55.5]]}. Taken back by setting those numbers back.",
    "take54Note": "Take 54, text before a look (Dec 7, 2026; S11; the deputy's picture note of 10:02 PM MT on `sideroom.test` of `main` beside picture 11: `wears only scraps (the picture: jacket and trousers)`; the page's still of takes 52 and 53 beside S11, gap 1 as it stands in the RECIPE: `the jacket is a dark blotched shell round the cage`, `the sleeves and the trouser legs are dark mottled lumps with ragged ends`). The maker's tone of his cloth alone; no point moves. Outside the patch of light his cloth drew near black, so that what is cloth was not read as a jacket and trousers at all: the look's `khaki-cloth` is 0.2, 0.185, 0.1 (READ) and the cloth's tone stood at 0.34 of it before its stains. The cloth is lighter and evener: `clothStain.base` 0.34 to 0.52; the broad stains fainter (`dark` 0.75 to 0.85), the fine run fainter (`fine.dark` 0.92 to 0.95), the dirt from the floor lighter (`low.dark` 0.7 to 0.8), the dust less pale on the lighter cloth (`dust.pale` 1.25 to 1.15); a fold's bottom and a sewn edge a little darker against it (`fold01` 0.55 to 0.6), so that seams, pockets and folds are drawn on the cloth. Take 48's cloth, at a tone near 1, read `one flat glowing ochre` in the ray (the deputy's note n3072); this stands at half of that. Take 53 had: {\"base\": 0.34, \"dark\": 0.75, \"fold01\": 0.55, \"low.dark\": 0.7, \"fine.dark\": 0.92, \"dust.pale\": 1.25}. Taken back by setting those numbers back.",
-   "take54NoteJacket": "Take 54, the jacket's fronts (Dec 8, 2026; S11; the deputy's picture note of 10:02 PM MT: `wears only scraps (the picture: jacket and trousers)`; the page's still of takes 52 and 53: the cage fills his chest from side to side and the jacket is a rim round it, where S11's fronts cover the outer thirds of his chest with their pockets toward the eye): the opening is narrower (`body.cage.halfDeg` 40 to 32 degrees at the collar, `waist01` 1.2 to 1.15: 37 degrees at the waist; it begins a little higher, `from01` 0.14 to 0.18), half way back to take 50's, which read as a tube; the turned-back fronts, the four pockets, their flaps' buttons, the skirt and the skin under the fronts are moved 8 degrees in with the opening's edge. Take 53 had: {\"cage.halfDeg\": 40, \"cage.waist01\": 1.2, \"cage.from01\": 0.14, \"lapel\": [60, 80], \"pockets\": [[54, 84], [53, 85], [57, 87], [56, 88]], \"skirt\": [52, 100], \"buttons.flaps\": [[0.695, 69.0], [0.262, 72.0]], \"drape.skinFrontDeg\": [52, 70]}. Taken back by setting those numbers back."
+   "take54NoteJacket": "Take 54, the jacket's fronts (Dec 8, 2026; S11; the deputy's picture note of 10:02 PM MT: `wears only scraps (the picture: jacket and trousers)`; the page's still of takes 52 and 53: the cage fills his chest from side to side and the jacket is a rim round it, where S11's fronts cover the outer thirds of his chest with their pockets toward the eye): the opening is narrower (`body.cage.halfDeg` 40 to 32 degrees at the collar, `waist01` 1.2 to 1.15: 37 degrees at the waist; it begins a little higher, `from01` 0.14 to 0.18), half way back to take 50's, which read as a tube; the turned-back fronts, the four pockets, their flaps' buttons, the skirt and the skin under the fronts are moved 8 degrees in with the opening's edge. Take 53 had: {\"cage.halfDeg\": 40, \"cage.waist01\": 1.2, \"cage.from01\": 0.14, \"lapel\": [60, 80], \"pockets\": [[54, 84], [53, 85], [57, 87], [56, 88]], \"skirt\": [52, 100], \"buttons.flaps\": [[0.695, 69.0], [0.262, 72.0]], \"drape.skinFrontDeg\": [52, 70]}. Taken back by setting those numbers back.",
+   "take59Note": "Take 59 (Dec 8, 2026; S11; the deputy's note n3050: `legs straight out, jacket open; yours slumps sideways with one huge raised thigh`; its note n3056: `No arm bones and no hand rest on the thigh`; the page's still of takes 57 and 58 beside S11: his left knee stands as high as his chest, a lump of cloth beside it, with the hand dark at its top). Numbers of `joints` alone: his left leg lies nearly straight out, the knee a little raised (`kneeL` 0.44 to 0.27 m over the seat), the thigh and the shin as long as they were (0.476 and 0.44 m), the foot on the raised slab beside his right foot, 0.2 m from it; his left hand lies on the thigh at the knee, the fingers over the knee (`handL`), the elbow a little lower (`elbowL`). Take 58 had: {\"kneeL\": [0.07, 0.44, 0.5], \"ankleL\": [0.299, 0.14, 0.727], \"toeL\": [0.348, 0.22, 0.798], \"handL\": [0.05, 0.525, 0.49], \"elbowL\": [-0.1, 0.27, 0.4]}. Taken back by setting those five rows back."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
@@ -2022,7 +2023,7 @@
     },
     "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 23 beside S11: `the hat is orange`): the hat wears the look's khaki cloth again in the place of its sheath leather. Two lines read against each other: take 11's line here (`S11's hat is darker than the bedroll: the hat in the look's dark leather`) and the look's own note on `khaki-cloth` (`the explorer's jacket and trousers, the hat and the bedroll`). The look names the hat's surface, so the look's line holds; in the page's still the leather drew the hat orange, further from S11's olive felt than the cloth is. By eye in a working look in the modelling program beside S11, unmarked.",
     "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the hat is a turned bowl with a round brim, where S11's is a slouch hat with a creased crown and a bent brim`): `slouch`: the crown is pinched across (`pinch01`, from `pinchFromM` up) and creased along its top (`creaseM` deep, `creaseWideM` wide); the whole is narrower across than along (`oval01`); the brim, outside `brimFromM`, is lifted in two waves (`brimWaveM`, `phase`) and curled up at its sides (`brimCurlM`). It only draws in and up: it stays inside its turned outline. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
-    "tone": 0.55,
+    "tone": 0.38,
     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the hat is not to be told from the bedroll it lies on, where S11's is a darker olive felt`): `tone`, the maker's tone on the hat's points alone (the hat and the bedroll are one surface in one file). Taken back by removing the key.",
     "take32Note": "Take 32 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 31 beside S11: `the hat is a low dark shape on the bedroll that reads as a stain`): the crown a fifth taller (0.103 m to 0.122 m at its rim) and the cloth paler than the bedroll's (`tone` 0.55 to 0.8), so that it stands off the cloth it lies on. To take it back: `tone` 0.55 and the profile's five last rows to [0.016, 0.095], [0.06, 0.09], [0.09, 0.082], [0.103, 0.06], [0.098, 0.03], [0.094, 0.0] from its fourth.",
     "take34Note": "Take 34 (Dec 6, 2026, text before a look; gap 2 of the page's still of take 33 beside S11 as it stands in the RECIPE: `the hat is a dark ring on the dark bedroll, hardly found`): the hat's cloth carries no darkening of the maker's (`tone` 1), where the bedroll's stands at 0.55 and under: S11's hat is a khaki paler than the bedroll it lies beside.",
@@ -2036,7 +2037,8 @@
     "take48Note": "Take 48 (Dec 7, 2026; the page's still of take 47 beside S11: the hat is a dark dome in the shade beside the thigh, where S11's lies on the bedroll's near corner, behind the lantern, in the light): its place on the bedroll from [0.67, 1.0, 0.611] to [0.843, 1.0, 0.756], toward the passage and the left wall, and `size` 1.2, a new optional key (S11's hat is about 0.4 m across its brim, mine was 0.34 m); 0.6 m or more from the walker's way (world/layout.json, by code). By eye beside S11.",
     "size": 1.15,
     "take49Note": "Take 49 (Dec 7, 2026; the working look beside S11: the hat stood paler than his clothes once those were darkened, where S11's hat is the darkest cloth of the picture): `tone` 0.6 to 0.34, the band's `tone01` 0.4 to 0.5.",
-    "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11: `lantern and hat two small dark shapes in the shade`, where S11's hat is a grey-green felt that takes the light): the hat paler by the maker's tone (`tone` 0.34 to 0.55). The cloth's colour is the look's."
+    "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11: `lantern and hat two small dark shapes in the shade`, where S11's hat is a grey-green felt that takes the light): the hat paler by the maker's tone (`tone` 0.34 to 0.55). The cloth's colour is the look's.",
+    "take59Note": "Take 59 (Dec 8, 2026; S11; the page's still of takes 57 and 58 beside S11: `the hat has the floor's colour`, where S11's is a dark olive felt, darker than his jacket): darker by the maker's tone (`tone` 0.55 to 0.38). Taken back by that number."
    },
    "can": {
     "on": "Raised slab",
