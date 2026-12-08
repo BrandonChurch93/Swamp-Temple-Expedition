@@ -327,6 +327,15 @@ bool wasThere(ivec2 q, float deep) {
   float off = hi / 1024.0;
   return deep >= lo - off && deep <= hi + off;
 }
+// The rim of a thing: by how much of its depth one of a pixel's nine must lie before or behind the pixel itself.
+const float EDGE_DEEPER = 0.1;
+// The least share of the new frame at such a rim while the eyes move.
+const float EDGE_SHARE = 0.5;
+// How far the light on the two sides of a rim must stand apart, as a share of their sum, for the rim to count: under
+// EDGE_FAINT not at all (a thing lost behind a shaft of light: a new frame's grain alone tells its sides apart), from
+// EDGE_PLAIN up in full.
+const float EDGE_FAINT = 0.1;
+const float EDGE_PLAIN = 0.3;
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   vec4 now = texelFetch(tNow, p, 0);
@@ -365,12 +374,26 @@ void main() {
   }
   vec3 lo = now.rgb;
   vec3 hi = now.rgb;
+  vec3 here = vec3(0.0);
+  vec3 beyond = vec3(0.0);
+  float heres = 0.0;
+  float beyonds = 0.0;
   ivec2 last = ivec2(uSize) - 1;
   for (int j = -1; j <= 1; j++) {
     for (int i = -1; i <= 1; i++) {
-      vec3 c = texelFetch(tNow, clamp(p + ivec2(i, j), ivec2(0), last), 0).rgb;
+      ivec2 q = clamp(p + ivec2(i, j), ivec2(0), last);
+      vec3 c = texelFetch(tNow, q, 0).rgb;
       lo = min(lo, c);
       hi = max(hi, c);
+      vec4 w = uBackToWorld * vec4((vec2(q) + 0.5) / uSize * 2.0 - 1.0, texelFetch(tDepth, q, 0).r * 2.0 - 1.0, 1.0);
+      float d = 1.0 / w.w;
+      if (abs(d - deep) > EDGE_DEEPER * min(d, deep)) {
+        beyond += c;
+        beyonds += 1.0;
+      } else {
+        here += c;
+        heres += 1.0;
+      }
     }
   }
   vec4 was = uWorldToBefore * (world / world.w);
@@ -389,7 +412,19 @@ void main() {
   if (!stood && !rode) return;
   vec3 held = rode ? own : before(at);
   if (any(isnan(held)) || any(isinf(held))) return;
-  outColor = vec4(mix(clamp(held, lo, hi), now.rgb, uShare), deep);
+  // At the rim of a thing (some of the nine pixels lie more than EDGE_DEEPER of their depth before or behind this
+  // one) what was gathered is read between pixels as it is carried, frame after frame, and a thin thing fades
+  // into what stands behind it: there the new frame counts for EDGE_SHARE at least, by as much as the light on
+  // the rim's two sides stands apart.
+  float share = uShare;
+  if (beyonds > 0.5 && heres > 0.5) {
+    vec3 a = here / heres;
+    vec3 b = beyond / beyonds;
+    vec3 apart = abs(a - b) / max(a + b, vec3(1e-6));
+    float plain = smoothstep(EDGE_FAINT, EDGE_PLAIN, max(apart.r, max(apart.g, apart.b)));
+    share = mix(uShare, max(uShare, EDGE_SHARE), plain);
+  }
+  outColor = vec4(mix(clamp(held, lo, hi), now.rgb, share), deep);
 }
 `;
 
