@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:37 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:54 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:54 AM MT, Dec 8: the four still run on the thirty-first take's head
+
+- The four run alone on `5e57d67b03dceb64eef27c48de5202502d38e2fe` since 12:17:38 AM MT (the type check and the build exit 0; the tests under way at this writing). Beside them: waiting and text alone.
+- No line has reached me since the deputy's picture note of 12:36 AM MT.
+- Main moved to `f589073d7f61e80f019e0b254947a25adb4ffdbf`: batch 93 (its record, read: merged 12:47 AM MT). It holds my head `13f90d5b8fc52b419a485383ed43e18e75fee50c` (the fish's mend and the spider's twenty-ninth take), MEASURED by git; the thirtieth take `eeec9f7b` and the thirty-first `c60bc0ec` are not on main yet. It is merged with this entry. The running four are on `5e57d67b`, which holds main as it was before batch 93; the four have not run on the merge.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 12:37 AM MT, Dec 8: the four still run on the thirty-first take's head
 
 - The four run alone on `5e57d67b03dceb64eef27c48de5202502d38e2fe` since 12:17:38 AM MT (the type check and the build exit 0; the tests under way at this writing). Beside them: waiting, this text, and the texts for the report's second sending, which goes out with the four's end.
