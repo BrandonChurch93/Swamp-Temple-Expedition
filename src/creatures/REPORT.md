@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:43 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:58 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:58 PM MT, Dec 7: the first of the two red page tests is green alone on `2e5707ea`; the second runs (the four have not run on this commit)
+
+- MEASURED, alone on `2e5707eacf4d9405c7a7a802230927571167eb4b`, nothing beside it but text and a push: `tests/tools/determinism.test.mjs` exit 0, 475 s (5:40:25 to 5:48:19 PM MT), "Test Files  1 passed (1)", "Tests  3 passed (3)", "Duration  473.58s". Inside the four the same file was red by two tests of 3, "determinism: page.evaluate: Target crashed", the browser ended (the file 1,183 s there).
+- `tests/core/page.test.mjs` runs alone on the same head since 5:48:19 PM MT. Not ended; inside the four the file took 2,352 s. Until it ends the head is not offered.
+- Free on the work disk: 1472 MB (MEASURED at this entry's writing), under 2 GB; nothing cleared yet: the largest scratch a command makes again is the page tests' own builds, which this run reads.
+- For the report due at 6:55 PM MT the text is written in parts beside the run; no code is read or changed beside it.
+- This commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 5:43 PM MT, Dec 7: slip 248 said; the two page tests still run alone on `2e5707ea` (the four have not run on this commit)
 
 - SLIP 248, said here as my brief asks. My memory was cut about 5:40 PM MT, right after the four ended. Before the reread that my brief puts first I: listed and sized scratch folders; started the run of the two red files alone (5:40 PM MT); wrote three lines of my state; wrote and pushed entry 333 of this report; read one count from the four's log; started the wait on the run; wrote two parts of the next report's text; read the last report's asks. No picture opened, no mail, no code changed, nothing that moves the performer's whole take. The reread was then done whole, beside the run, as reads of text alone: my saved brief (its sum checked), every note of the lead from n2170 on, the peers' lines, the deputy's lines to 5:03 PM MT, my state's newest lines. I read entry 333 again after it: each line of it holds.
