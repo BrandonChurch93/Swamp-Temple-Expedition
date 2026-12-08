@@ -33,9 +33,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 5348,
-   "bytes": 314564,
-   "sha256": "0d1fb4cf8bd3642ca0366febbdd77500d3b50c64ab6c6914b6b91603b5f3d1a9"
+   "triangles": 5054,
+   "bytes": 298640,
+   "sha256": "799643e2ce08d62b9fb96a9260699a0f24a8d3a9d93c4c312a9863dd3257ba5f"
   },
   {
    "part": "sideroom.cell-floor",
@@ -43,9 +43,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1610,
-   "bytes": 91108,
-   "sha256": "baee04599e16a0e3a7b810c40b7380e3008898f6732df571005207e096ac30ff"
+   "triangles": 4036,
+   "bytes": 200408,
+   "sha256": "f827927ad1ff7ccade681c8f4f20d6f30152a9d796ebe307bf8f36565b562556"
   },
   {
    "part": "sideroom.cell-roof-edge",
@@ -75,9 +75,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 4973,
-   "bytes": 324264,
-   "sha256": "4eccc3c674c75431a77dc54e59b053c01f29ff62ecf3d498339b52402b32013d"
+   "triangles": 4767,
+   "bytes": 312584,
+   "sha256": "775386393ee4db39e2fc76903c3ada6303b892bb1958a7852acb3c386ce68dfd"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -85,9 +85,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2874,
-   "bytes": 184536,
-   "sha256": "ac64c69634ed1d2086d69ca72b3a713138ee7134e29366c6709d6bef9017a729"
+   "triangles": 2499,
+   "bytes": 160144,
+   "sha256": "95dcbae901b2e70f68403e2efb87cc9f45e1a3cb0d7727a42db165c101855bc1"
   },
   {
    "part": "sideroom.jamb-left-of-the-camera",
@@ -267,11 +267,11 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 58577,
+ "triangles": 60128,
  "dressing": [],
  "stone": {
   "solids": 19,
-  "blocks": 387,
+  "blocks": 377,
   "leftOpen": [
    "Opening in the cell roof"
   ],
