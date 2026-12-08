@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:53 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:57 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:57 PM MT, Dec 7: slip 261 said; the thinner coat's trial under way in scratch (the four have not run on this commit)
+
+- Slip 261 (about 9:40 PM MT, Dec 7, right after the four ended green): my memory was cut there, and I went on for about 17 minutes before the reread of my saved brief and notes. In that time I wrote and pushed entries 355, 356 (with the merge of main's batch 92) and 357 (with a merge of main's record text), mended and pushed the second sending of the report of 8:55 PM MT, saved the deputy's line of 9:41 PM MT, ran my near checks on the tip, read the bake's script and my own drawing code, changed the thinner coat's numbers in the bake tree (a trial, not committed), baked two scratch files and started the trial below with one wait on it. No picture was opened, no mail sent, and nothing that moves the performer's take was pushed: report text and merges of main alone. The reread is done whole now (9:57 PM MT), beside the trial, text reads alone. The printed ends of the four in entry 355 and in the report's second sending were written from carried numbers; MEASURED again now against the four's logs: they hold as written.
+- The trial of the thinner coat (entry 357) runs in scratch: a rough frame of the fight with the file as laid takes about 21 s on this machine now, with 821,306 triangles in the frame (MEASURED, six frames, 20.60 to 21.80 s). The times with no hair and with the trial's file follow, then a preview frame beside picture 08.
+- This commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 9:53 PM MT, Dec 7: the whole take as batch 92 leaves it, read on my tip; a trial of the preview tier's thinner coat begun in scratch (the four have not run on this commit)
 
 - MEASURED by my near checks on the tip `703fad97f63c010a0e7a70d6115e869d415f27af` (main `71d729f2` with batch 92 in; my tree clean), 9:42:59 to 9:49:11 PM MT: `npx tsc --noEmit -p .` exit 0; the six near files of the spider 54 tests passed; `tests/creatures/whole-take.test.ts` 23 passed; `src/perform/whole.test.ts` 111 passed. The whole take now has 40648 ticks and the sum `b4a4bb9808cd60528751e293800b776e488a482b00570181520a4d277a524b09` (40634 and `e38b8978…` on batch 91). Batch 92 moved it, by the performer's own files (`src/perform/route.ts`, `src/perform/whole.ts`; `tools/kept-take.json` reads 40648 ticks there); nothing of mine is in that change. Every lay of mine from here is measured against the new count and sum.
