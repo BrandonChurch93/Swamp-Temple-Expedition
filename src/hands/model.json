@@ -282,8 +282,8 @@
     "sha256": "ec37e5d8f44f848cb69bcccd0b1480a02119703a799b07e76f6040c4eb8d0914"
    },
    "idol-stone-mottled-green.colour.png": {
-    "bytes": 915632,
-    "sha256": "c340877def97b223f734636b6d8a6842b60e1250740fa18dcad42b11445937c3"
+    "bytes": 1106058,
+    "sha256": "35f95c6dbcc439159a6bef64ebfcac4ec0266847e3bea3ce10b66f8c457a0002"
    },
    "idol-stone-mottled-green.height.png": {
     "bytes": 419725,
@@ -291,8 +291,8 @@
    }
   },
   "table": {
-   "bytes": 8650,
-   "sha256": "4522d677a5945c998e0693c62ba2d9a7da0dacc6ea453e09b5c9d4f2b2e919c9",
+   "bytes": 8652,
+   "sha256": "16d03cd9535bd522f9b90185ba1a138200281beb1ade8e6f06794b405488f245",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -540,7 +540,7 @@
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "b2c7c678",
+   "commit": "cac31625",
    "things": [
     "beltHook",
     "postHook",
