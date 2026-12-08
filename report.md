@@ -4,6 +4,13 @@ Written Dec 7, 2026, 4:56 PM MT (clock read 16:56:22), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 3:52 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Four low notes of the deputy (2:24, 3:12, 3:18 and 3:45 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 6:11 PM MT, Dec 7 (clock read 18:11:18)
+
+- **Take 143, a trial, lies in my worktree uncommitted: the hung moss in bunches** (the same four trunk files of the crossing as take 141, their table, `parts/PARTS.json`). What take 142 taught is used: take 141 hangs 5 to 9 tresses at every place, each as long as a draw of its own, so the longest of every place comes out nearly alike and the places stand every 0.35 m: even teeth. Now (`hangMoss.bunch` in the bake's `shapes.json`, read by `hang_moss.py`, no bpy): 35 % of the places are left bare; a place's first tress is the bunch's long middle, 1.0 to 3.2 m, drawn so that most are short and a few long; 8 to 14 tresses to a bunch, the others up to 0.18 m aside, 35 to 90 % of the middle long and narrower with it.
+- MEASURED: without the key the step writes take 141's four files byte for byte (checked before the key was written and again after the last change to the step). With it: 138 places, 48 left bare, 928 tresses hung (128, 377, 206, 217; take 141: 865); lengths 0.36 to 2.9 m, the middle one about 1.0 m (take 141: 0.8 to 2.6); none within 0.6 m of the way under 1.9 m. A first run (shorter numbers) hung 536 tresses about 0.6 m long: stubs, not laid. Checks on the laid trial: parts 0, tsc 0, 34 files / 211 tests passed, build 0.
+- Frames of `boardwalk.look` and `crossing.test` start right after this push (about 13 minutes; nothing beside them). Kept only if it reads less like a comb beside `LOOK`, `S03` and take 141's frames.
+- Heads unchanged: logrun `15cc9bc2` (green, on the batch line), bake `d13360e6`.
+
 ## Added 6:07 PM MT, Dec 7 (clock read 18:07:20)
 
 - The 5:11 PM note's two places, measured to the end. Neither is mine. No trial frame was needed.
