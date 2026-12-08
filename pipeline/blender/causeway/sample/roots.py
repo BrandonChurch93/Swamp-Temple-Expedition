@@ -193,6 +193,7 @@ def lay(N, L, size, foot, seed):
     te = N("rootTopEnd") if "rootTopEnd" in N.n else None  # thin roots that end on the plinth's top, where the data names it: the share of them that do, the radius under which a root counts as thin there in metres, how far over the top such a root runs before it goes into the stone (least, most, in metres), and the name of that chance's own stream (a count no fork of a root reaches), so that no other chance of any root moves
     slow = N("rootSlowSwell") if "rootSlowSwell" in N.n else None  # a root's thickness swells and thins slowly along it, where the data names it: by which share of its radius, over which length in metres (least, most, by the root's own chance), and the name of that chance's own stream (a count no fork of a root reaches), so that no other chance of any root moves
     upright = N("rootFootUpright") if "rootFootUpright" in N.n else None  # the share of the foot's swing aside that a root keeps on the plinth's upright sides, where the data names it (without the name: the whole swing, as before)
+    dkeep = N("rootDiveKeep") if "rootDiveKeep" in N.n else None  # the share of its thickness a root keeps at the end of its dive into the stone, thinned evenly over the dive's steps, where the data names it (without the name: the whole thickness to the end, as before); no chance of any root moves with it
     todo = []
     FOOT.clear()
     FOOT.update({"onPlatform": 0, "runMostM": 0.0})
@@ -264,6 +265,8 @@ def lay(N, L, size, foot, seed):
             lumped = r * (1.0 + N("rootLump") * rng.uniform(-1, 1))
             if slow_of is not None:  # the slow swell; a thin root is not thinned under the thinnest root the data allows
                 lumped = max(lumped * (1.0 + slow[0] * float(np.sin(slow_of[0] + 2 * np.pi * len(pts) * step / slow_of[1]))), min(lumped, fk[6]))
+            if dkeep is not None and dive >= 0:  # in its dive a root thins to a point's share, so that a thick root does not go into the stone as a stub
+                lumped *= 1.0 + (dkeep - 1.0) * float(dive + 1) / dv[0]
             rad.append(lumped)
             lie.append(n.copy())
             if dive >= 0:
