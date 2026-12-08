@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, toneUnevenFaults, flakeFaults, type FlakesSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootFootFaults, rootSkinFaults, eyeFaults, type EyeSaid, windowMossOf, clearFaceFaults, type FaceWindow, rootsOverFaults, noseOf, noseFaults, rootReachFaults, type RootsSaid, toneFaults, toneUnevenFaults, toneSaidFaults, flakeFaults, type FlakesSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -849,6 +849,17 @@ describe('the sample causeway head: a file for each tier', () => {
     const proudEach = data.numbers.variantProudToneEach.v as number[][];
     const spotTone = (data.numbers.paleSpots.v as number[])[4];
     type ToneSaid = { tone?: { stone?: number[] | null } };
+    // take 47: the record of every file that bears bark names the least, the mean and the greatest tone its bake laid on the bark (tone.rootsRun), and the file holds
+    // them: the least and the greatest as a float holds them, the mean over the mesh's places within the data's rootToneMeanTolerance. A record that names no tone of
+    // the bark names no such three
+    const meanTol = numberOf('rootToneMeanTolerance');
+    expect(meanTol).toBeGreaterThan(0);
+    expect(meanTol).toBeLessThan(rootSpreadOf(rootTone));
+    type RunSaid = { file: string; tone?: { roots?: number | null; rootsRun?: number[] | null } };
+    const runFaults = (record: RunSaid): string[] => {
+      if (record.tone?.roots == null) return record.tone?.rootsRun == null ? [] : ['the record names the tones of bark and no tone of the whole bark.'];
+      return toneSaidFaults(read(record.file), roots, row, record.tone.rootsRun, tol, meanTol);
+    };
     const saidFaults = (record: ToneSaid, whole: number, gain: number): string[] => {
       const said = record.tone?.stone;
       if (!Array.isArray(said) || said.length !== 3 || !said.every((v) => Number.isFinite(v))) return ['the record names no least, mean and greatest tone of the standing stone.'];
@@ -870,6 +881,8 @@ describe('the sample causeway head: a file for each tier', () => {
     for (const t of TIERS) {
       const record = headRecord(sources, t);
       expect(rootFaults(read(record.file)), record.file).toEqual([]);
+      expect((record as RunSaid).tone?.roots, record.file).toBe(rootTone);
+      expect(runFaults(record as RunSaid), record.file).toEqual([]);
       expect(stoneFaults(record.file, record as ToneSaid, proud[0], proud[1]), record.file).toEqual([]);
       expect(toneFaults(read(record.file), plant, row, null, tol), record.file).toEqual([]);
     }
@@ -896,6 +909,7 @@ describe('the sample causeway head: a file for each tier', () => {
         const record = head.tiers[t];
         expect(rootFaults(read(record.file), false, ownRootTone(name)), record.file).toEqual([]);
         expect((record as RootToneSaid).variant?.rootTone, record.file).toBe(toneEach[order.indexOf(name)] === 1 ? undefined : ownRootTone(name));
+        expect(runFaults(record as RunSaid), record.file).toEqual([]);
         expect(stoneFaults(record.file, record as ToneSaid, whole, gain), record.file).toEqual([]);
       }
     }
@@ -906,8 +920,8 @@ describe('the sample causeway head: a file for each tier', () => {
     const fileOf = (name: string): string => standing.find(([n]) => n === name)![1].tiers[TIERS[0]].file;
     // take 46: the bark is paler (rootTone nearer 1), and the greatest tone the data allows is then the row's own colour, 1, for the whole bark and for a head's own tone
     // alike. Where the two bounds part, the two copies above are held as before; where they do not, a file's bounds cannot tell the one tone from the other, and that is
-    // said plainly here and in REPORT.md and not passed over: the record of such a head still says its own tone (held above), and the stronger hold, the record naming the
-    // bark's least, mean and greatest tone as it names the stone's, with the file held to them, waits for the bake branch's next step
+    // said plainly here and in REPORT.md and not passed over: the record of such a head still says its own tone (held above). Since take 47 the stronger hold stands:
+    // the record names the bark's least, mean and greatest tone as it names the stone's, and the file is held to them (runFaults, above and below)
     const parted = rootRunOf(ownRootTone(ownToned[0]))[1] !== rootRun[1];
     if (parted) {
       expect(rootFaults(read(fileOf(ownToned[0])), false).length).toBeGreaterThan(0);
@@ -920,10 +934,25 @@ describe('the sample causeway head: a file for each tier', () => {
       expect(rootFaults(read(file), false, vary[6]).length, file).toBeGreaterThan(0);
       expect(toneUnevenFaults(read(file), roots, row, 1 + tol, rootSpreadOf(rootTone), false).length, file).toBeGreaterThan(0);
     }
+    // broken copies of take 47's hold: the file of the head with bark of its own tone held to the sample head's record and the sample head's file held to that head's
+    // (another head's bake laid under this name); a record whose mean stands off by twice the tolerance; a record that names the whole bark's tone and no three tones
+    const ownRecord = standing.find(([n]) => n === ownToned[0])![1].tiers[TIERS[0]] as RunSaid;
+    const sampleRecord = headRecord(sources, TIERS[0]) as RunSaid;
+    expect(runFaults({ ...ownRecord, tone: sampleRecord.tone }).length, ownRecord.file).toBeGreaterThan(0);
+    expect(runFaults({ ...sampleRecord, tone: ownRecord.tone }).length, sampleRecord.file).toBeGreaterThan(0);
+    for (const record of [ownRecord, sampleRecord]) {
+      const said = record.tone!.rootsRun!;
+      expect(runFaults({ ...record, tone: { ...record.tone, rootsRun: [said[0], said[1] + 2 * meanTol, said[2]] } }), record.file).toEqual([expect.stringMatching(/^the mean tone of /)]);
+      expect(runFaults({ ...record, tone: { roots: record.tone!.roots } }), record.file).toEqual([expect.stringMatching(/names no least, mean and greatest tone/)]);
+      expect(runFaults({ ...record, tone: { roots: null, rootsRun: said } }), record.file).toEqual([expect.stringMatching(/no tone of the whole bark/)]);
+    }
     // the unit's fallen heads: the stone from the least to the most, the roots where a head lies in roots
     const lying = filesOf(headTable.fallen);
     expect(lying.length).toBeGreaterThan(0);
     for (const file of lying) expect(rootFaults(read(file), false), file).toEqual([]);
+    const lyingRun = Object.values(headTable.fallen ?? {}).flatMap((head) => Object.values(head.tiers) as RunSaid[]);
+    for (const record of lyingRun) expect(runFaults(record), record.file).toEqual([]);
+    expect(lyingRun.some((record) => record.tone?.roots != null)).toBe(true);
     // take 40: a fallen head bears pale spots where the data's fallenPaleSpotsEach has nine numbers for its side (the head left of the walker's way, then the head right of
     // it; S04's fallen heads bear white lichen flakes, n3050 and the note of 12:54 PM MT, Dec 7), and none where it has 0. With spots its record says so (variant.lyingSpots)
     // and names the least, the mean and the greatest tone its bake wrote: none under the lying stone's own least, none over a spot's middle, some point paler than the lying

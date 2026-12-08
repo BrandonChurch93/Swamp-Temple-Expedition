@@ -571,6 +571,45 @@ export function toneUnevenFaults(bytes: Uint8Array, material: string, row: strin
   return faults;
 }
 
+/**
+ * The bark's tone as its record says it (take 47): the bake writes into a head's record the least, the mean and the
+ * greatest tone it laid on the bark of that file (`tone.rootsRun`), as it does for the stone. What is wrong between
+ * one file and what its record says: `said` is three numbers that rise, and the mesh of `material` bears the row with
+ * that least and that greatest within `tolerance` and that mean within `meanTolerance`. The mean is taken over the
+ * places of the mesh, each once: a file holds a point of the bake several times where its sheet is cut, each with
+ * the same place and the same tone. A head's bark of its own tone, feet darker than the rest, a bake laid under
+ * another head's name: each moves the mean, which bounds alone cannot tell where the palest tone the data allows
+ * is the row's own colour (take 46).
+ */
+export function toneSaidFaults(bytes: Uint8Array, material: string, row: string, said: unknown, tolerance: number, meanTolerance: number): string[] {
+  if (!Array.isArray(said) || said.length !== 3 || !said.every((v) => typeof v === 'number' && Number.isFinite(v)) || !(said[0] <= said[1] && said[1] <= said[2])) {
+    return [`the record names no least, mean and greatest tone of "${material}" that rise: ${JSON.stringify(said ?? null)}.`];
+  }
+  const glb = readGlb(bytes);
+  const places = new Map<string, number>();
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      const index = prim.attributes[row];
+      if (index === undefined) continue;
+      const tones = rowsOf(glb, index);
+      const at = rowsOf(glb, prim.attributes.POSITION);
+      if (tones.length !== at.length) return [`${row} of "${material}" has ${tones.length} numbers for ${at.length} points.`];
+      for (let i = 0; i < at.length; i += 1) places.set(`${at[i][0]} ${at[i][1]} ${at[i][2]}`, tones[i][0]);
+    }
+  }
+  if (places.size === 0) return [`the file has no point of "${material}" that bears ${row}, and its record names the bark's tones.`];
+  let [least, most, sum] = [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, 0];
+  for (const v of places.values()) {
+    if (v < least) least = v;
+    if (v > most) most = v;
+    sum += v;
+  }
+  const got = [least, sum / places.size, most];
+  const names = ['least', 'mean', 'greatest'];
+  return got.flatMap((v, i) => (Math.abs(v - (said[i] as number)) > (i === 1 ? meanTolerance : tolerance) ? [`the ${names[i]} tone of "${material}" is ${v.toFixed(4)} over ${places.size} places: the record says ${said[i]}.`] : []));
+}
+
 /** What a record says of the flakes of pale lichen its bake laid (take 45; the data's `lichenFlakes`). */
 export type FlakesSaid = { found?: number[]; laid?: number[]; triangles?: number };
 
