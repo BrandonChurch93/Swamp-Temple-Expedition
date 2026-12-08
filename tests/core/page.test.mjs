@@ -791,6 +791,8 @@ part('window', 'the page in a window', () => {
    * page's worst frame of a round stand from the frame of the film tier there, and at how many of the places the
    * page's bytes change within a round. `init`, where given, runs in the page before its own code; the page then
    * also tells how many times the graphics side refused the kept frames and how many buffers `init` left empty.
+   * Under `leaf` the same four numbers for the leaf of the tests' scene, which a frame of one sample draws whole
+   * and a frame of more draws at its cover.
    */
   const strandAtRest = async (size, init) => {
     const over = CONFIG.tiers.film.samples;
@@ -847,7 +849,36 @@ part('window', 'the page in a window', () => {
       lone += Math.abs(light(alone, p) - light(film, p));
       worst += Math.max(...run.map((shown) => Math.abs(light(shown, p) - light(film, p))));
     }
-    return { over, whole, places, height, lone, worst, stirred, refused, empty };
+    // The leaf is the darkest thing of the scene and of one colour: where a frame alone meets it, the pixel has
+    // the bytes of the frame's darkest pixel, in the next frame too.
+    let darkest = 0;
+    for (let p = 1; p < width * height; p += 1) if (light(alone, p) < light(alone, darkest)) darkest = p;
+    const leaf = { places: 0, lone: 0, worst: 0, stirred: 0 };
+    for (let p = 0; p < width * height; p += 1) {
+      if (!same(alone, p, alone, darkest) || !same(later, p, alone, darkest)) continue;
+      leaf.places += 1;
+      if (run.some((shown) => !same(shown, p, run[0], p))) leaf.stirred += 1;
+      leaf.lone += Math.abs(light(alone, p) - light(film, p));
+      leaf.worst += Math.max(...run.map((shown) => Math.abs(light(shown, p) - light(film, p))));
+    }
+    return { over, whole, places, height, lone, worst, stirred, refused, empty, leaf };
+  };
+
+  /**
+   * What holds of the leaf (`strandAtRest`) in a page at rest that keeps frames whole: a frame of one sample draws
+   * it whole, the frame of the film tier at its cover, and the page stands near the film frame and stands still.
+   */
+  const leafAtItsCover = (size, whole, leaf) => {
+    // The leaf is a square of many pixels, and no more than a small part of the picture.
+    expect(leaf.places, 'places where a frame alone draws the leaf').toBeGreaterThan(100);
+    expect(leaf.places).toBeLessThan((size.width * size.height) / 20);
+    console.log(`A card of less than a whole cover (${size.width} x ${size.height}, ${whole} frames kept): ${leaf.places} places; a frame alone stands ${(leaf.lone / leaf.places).toFixed(2)} from the film frame there, the picture at its worst frame of a round ${(leaf.worst / leaf.places).toFixed(2)} (sum of three colours, 0 to 765).`);
+    // The film frame shows the wall through the leaf, in the share of its samples that are cut over the leaf's cover.
+    expect(leaf.lone / leaf.places, 'how far a frame alone stands from the film frame at the leaf').toBeGreaterThan(30);
+    // The page at rest is cut at every step of its round once, as the film frame is: it stands within a quarter of that.
+    expect(leaf.worst).toBeLessThan(leaf.lone / 4);
+    // And it is the plain mean of the round kept whole: the same bytes at the leaf in every frame.
+    expect(leaf.stirred, 'places of the leaf whose bytes change within a round of frames at rest').toBe(0);
   };
 
   test('a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests\' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does', async () => {
@@ -881,6 +912,15 @@ part('window', 'the page in a window', () => {
     expect(found.worst).toBeLessThan(found.lone);
     // Twice round the half: the same bytes at the strand in every frame.
     expect(found.stirred, 'places of the strand whose bytes change within a round of frames at rest').toBe(0);
+    // Half a round is cut at every step of the half once: the leaf stands at its cover there too.
+    leafAtItsCover({ width, height }, found.whole, found.leaf);
+  });
+
+  test('a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests\' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still', async () => {
+    const size = { width: 2 * SIZE.width, height: 2 * SIZE.height };
+    const { over, whole, leaf } = await strandAtRest(size);
+    expect(whole, 'frames at rest kept whole').toBe(over);
+    leafAtItsCover(size, whole, leaf);
   });
 
   test('where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark', async () => {

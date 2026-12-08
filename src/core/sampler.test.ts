@@ -71,6 +71,33 @@ describe('the sampler', () => {
     expect(gatherSample(0, over).pixel).toEqual(whole[0].pixel);
     for (const turn of [-1, 0.5, Number.NaN]) expect(() => gatherSample(turn, over), String(turn)).toThrow(/whole number/);
   });
+  it('cuts a frame at rest as one of the round, every step once a round and high and low by turns, and a frame of moving eyes as before', () => {
+    const { rough, preview, film } = raw.tiers;
+    for (const over of [...new Set([preview.samples, film.samples])].filter((n) => n > rough.samples)) {
+      const whole = samplesOf(over);
+      const rest = Array.from({ length: over }, (_, turn) => gatherSample(turn, over, true));
+      rest.forEach((sample, turn) => {
+        // Its place and its noise, its weight, lens and shutter are what they are as the eyes move.
+        expect({ ...sample, index: 0, count: 1 }, `turn ${turn} of ${over}`).toEqual(gatherSample(turn, over));
+        // It is cut as one of the round's samples, at the step of its own noise.
+        expect(sample.count).toBe(over);
+        expect(sample.index).toBe(Math.floor(whole[turn].dither * over));
+      });
+      // A round is cut at every step once, as one frame of that many samples is: its plain mean covers what that frame covers.
+      expect(rest.map((sample) => sample.index).sort((a, b) => a - b), `steps of ${over}`).toEqual(whole.map((sample) => sample.index));
+      // The steps do not climb one by one with the turns: any two frames in a row are cut at least a quarter of
+      // the round apart, so what is gathered before the round is whole does not swell and thin with the round.
+      for (let turn = 0; turn < over; turn++) {
+        const [a, b] = [rest[turn].index, rest[(turn + 1) % over].index];
+        expect(Math.abs(a - b) >= over / 4, `turns ${turn} and ${turn + 1} of ${over}: steps ${a} and ${b}`).toBe(true);
+      }
+      // It goes round, and not at rest is the same as unsaid.
+      expect(gatherSample(over + 1, over, true)).toEqual(gatherSample(1, over, true));
+      expect(gatherSample(1, over, false)).toEqual(gatherSample(1, over));
+    }
+    // A round of one frame is cut as a frame of one sample is, at rest or not.
+    expect(gatherSample(0, 1, true)).toEqual(gatherSample(0, 1));
+  });
   it('lays a new frame into what was gathered at the share of a mean over that many frames', () => {
     const over = raw.tiers.film.samples;
     const share = gatherShare(over);
