@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:45 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:51 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:51 PM MT, Dec 8: slip 314 said; the fifth knee trial's numbers committed on the bake branch; the lay check of the base runs
+
+- Slip 314, mine: after a cut of my memory (about 2:48 PM MT, nothing running) I went on before the reread of my saved brief and notes. Six commands went first: two that read my bake script, the bake's logs and the record's texts; one that added a note to `proportions.json` on the bake tree (no number changed by it); one that committed it there and ran the bake again; one that pushed the bake branch and wrote a line of my state; one that wrote the scratch script of the next lay (not run) and began the lay check of the base. No picture was viewed or made, no mail sent, nothing deleted, nothing committed on this branch, nothing that moves the performer's whole take. The reread was then done whole, beside the running check, as reads of text alone. Slips since my report of 2:55 PM MT: one.
+- The bake branch `agent/creatures-bake` stands at `1f6a8532` (pushed; never merged anywhere): the numbers of the fifth knee trial, no script changed, with one note (`legs.hair.jointPeltNote`) on what was tried and seen beside picture 08. MEASURED: the bake run again at that commit wrote the same bytes as the run before it (`spider.glb` 9,634,952 bytes, the thinner file 3,970,192 bytes, the same sha256 each time; 35,112 and 14,601 hairs, the points and triangles as in the thirty-sixth take). Against the thirty-sixth take's record only the bytes, the sums and the top of the box of the build's rest differ (the hairs at the raised knees are shorter).
+- The lay check of the base (my pushed tip, clean) runs alone since 2:50 PM MT; beside it only this entry. Then the lay of the thirty-seventh take (the body's files alone, a drawing alone), the lay check again, which must give the same whole take, and the four.
+- Its three largest gaps beside picture 08 stand as entry 456 names them: no lit hair edge (the look's); the legs (a near-black band at each joint, coarse streaks, one thickness, the forelegs a straight V); the body one wide mass with the hind body round and low.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 2:45 PM MT, Dec 8: the fifth knee trial seen at the film tier: the striped cuff is gone there too; not laid yet
 
 - The fifth knee trial's still at the film tier ran alone 2:24:46 to 2:44:14 PM MT (build 0, still 0; after it my working tree differed in 0 files; the build folder cleared, which a build makes again). SEEN with nothing running, unmarked: the fight at the rear's hold (tick 520 of the hall's run), from the walker's eyes and from the scratch camera set back, each beside picture 08, and one raised elbow and one standing knee cut close from the same frame, the thirty-sixth take's film still beside the fifth trial's.
