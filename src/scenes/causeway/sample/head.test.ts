@@ -726,7 +726,41 @@ describe('the sample causeway head: a file for each tier', () => {
     // take 39: the sample head's hollow lies deeper; every other standing head says the hollow it was baked with, the data's own with what `variantKept` keeps laid over it, until it is baked anew
     const keptNumbers = ('variantKept' in data.numbers ? (data.numbers as unknown as Record<string, { v: unknown }>).variantKept.v : {}) as Record<string, unknown>;
     const asBaked = eyeOf(keptNumbers);
-    expect(eyeFaults(upright, asBaked)).toEqual([]);
+    // take 40: an upright other head that has been held beside the picture with the sample head's value of a kept number takes it (the data's variantKeptFreeEach, a list of
+    // names for each upright other head in the layout's order; today the near right head's eye hollow and pale spots). Each head's record says the eye of the data with what
+    // is still kept for it, and names what it was freed of (variant.keptFree), no more and no fewer
+    const freeEach = ('variantKeptFreeEach' in data.numbers ? (data.numbers as unknown as Record<string, { v: unknown }>).variantKeptFreeEach.v : []) as string[][];
+    const sampleSolid = sampleHeadSolid(sources);
+    const uprightOrder = areaOf(sources, UNIT).solids.filter((s) => s.kind === sampleSolid.kind && s.name !== sampleSolid.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    type FreeRow = Row & { tiers: Record<string, { eye?: EyeSaid; variant?: { keptFree?: string[] } }> };
+    const freeFaults = (free: string[][] = freeEach, others = (table.others ?? {}) as Record<string, FreeRow>): string[] => {
+      if (free.length !== 0 && free.length !== uprightOrder.length) return [`variantKeptFreeEach names ${free.length} heads, the layout has ${uprightOrder.length} upright other heads`];
+      const faults = free.flatMap((names, at) => names.filter((name) => !(name in keptNumbers)).map((name) => `variantKeptFreeEach frees ${uprightOrder[at]} of ${name}, which variantKept does not keep`));
+      for (const [name, row] of Object.entries(others)) {
+        const freed = free[uprightOrder.indexOf(name)] ?? [];
+        const kept = Object.fromEntries(Object.entries(keptNumbers).filter(([key]) => !freed.includes(key)));
+        faults.push(...eyeFaults(recordsOf({ [name]: row }), eyeOf(kept)));
+        for (const [t, record] of Object.entries(row.tiers)) {
+          const said = [...(record.variant?.keptFree ?? [])].sort().join(', ');
+          if (said !== [...freed].sort().join(', ')) faults.push(`${name}, ${t}: its record says it was freed of [${said}], the data frees it of [${[...freed].sort().join(', ')}]`);
+        }
+      }
+      return faults;
+    };
+    expect(freeFaults()).toEqual([]);
+    // broken data: a list that frees no head, one that frees every head of every kept number, one of another length, and one that names a number nothing keeps
+    const freed = freeEach.findIndex((names) => names.includes(NAMES.socketDepthM));
+    if (freed >= 0 && asBaked.socketDepthM !== standing.socketDepthM) {
+      expect(has(freeFaults(freeEach.map(() => [])), /its eye's hollow is/)).toBe(true);
+      expect(has(freeFaults(freeEach.map(() => [])), /its record says it was freed of/)).toBe(true);
+      expect(has(freeFaults(freeEach.map(() => Object.keys(keptNumbers))), /its eye's hollow is/)).toBe(true);
+      expect(has(freeFaults([...freeEach, []]), /upright other heads/)).toBe(true);
+      expect(has(freeFaults(freeEach.map((names, at) => (at === freed ? [...names, 'someOtherNumber'] : names))), /which variantKept does not keep/)).toBe(true);
+      // and a broken record: the freed head silent on what it was freed of
+      const silent = JSON.parse(JSON.stringify(table.others ?? {})) as Record<string, FreeRow>;
+      delete silent[uprightOrder[freed]].tiers[TIERS[0]].variant!.keptFree;
+      expect(has(freeFaults(freeEach, silent), /its record says it was freed of \[\]/)).toBe(true);
+    }
     if (asBaked.socketDepthM !== standing.socketDepthM) expect(has(eyeFaults(upright, standing), /its eye's hollow is/)).toBe(true);
     expect(eyeFaults(fallen, lying)).toEqual([]);
     // the take's own: a line is cut round the standing heads' lids, and the ball stands over half as tall as its lids: an open eye, no slit
@@ -857,9 +891,52 @@ describe('the sample causeway head: a file for each tier', () => {
     // the unit's fallen heads: the stone from the least to the most, the roots where a head lies in roots
     const lying = filesOf(headTable.fallen);
     expect(lying.length).toBeGreaterThan(0);
-    for (const file of lying) {
-      expect(toneFaults(read(file), fallenStone, row, fallenTone, tol), file).toEqual([]);
-      expect(rootFaults(read(file), false), file).toEqual([]);
+    for (const file of lying) expect(rootFaults(read(file), false), file).toEqual([]);
+    // take 40: a fallen head bears pale spots where the data's fallenPaleSpotsEach has nine numbers for its side (the head left of the walker's way, then the head right of
+    // it; S04's fallen heads bear white lichen flakes, n3050 and the note of 12:54 PM MT, Dec 7), and none where it has 0. With spots its record says so (variant.lyingSpots)
+    // and names the least, the mean and the greatest tone its bake wrote: none under the lying stone's own least, none over a spot's middle, some point paler than the lying
+    // stone's palest, the mean no paler than that (few flecks, no wash: scratch trial P read as splashed paint), and the file holds what the record says
+    const spotsEach = ('fallenPaleSpotsEach' in data.numbers ? (data.numbers as unknown as Record<string, { v: unknown }>).fallenPaleSpotsEach.v : [0, 0]) as (number[] | 0)[];
+    const way = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
+    const sideOf = (name: string): number => (area.solids.find((s) => s.name === name)!.centre[0] < way ? 0 : 1);
+    type LyingSaid = ToneSaid & { file: string; variant?: { lyingSpots?: boolean } };
+    const lyingStoneFaults = (b: Uint8Array, record: LyingSaid, spots: number[] | 0 | undefined): string[] => {
+      const says = record.variant?.lyingSpots === true;
+      if (spots === 0 || spots === undefined) return [...(says ? ['the record says pale spots on this lying head, and the data names none for it.'] : []), ...toneFaults(b, fallenStone, row, fallenTone, tol)];
+      if (!says) return ['the data names pale spots for this lying head, and its record does not say they were laid.'];
+      const said = record.tone?.stone;
+      if (!Array.isArray(said) || said.length !== 3 || !said.every((v) => Number.isFinite(v))) return ['the record names no least, mean and greatest tone of the lying stone.'];
+      const most = Math.max(fallenTone[1], spots[4]);
+      const faults: string[] = [];
+      if (!(said[0] <= said[1] && said[1] <= said[2])) faults.push(`the record's tones of the lying stone, ${JSON.stringify(said)}, do not rise from the least to the greatest.`);
+      if (said[0] < fallenTone[0] - tol || said[2] > most + tol) faults.push(`the record's tones of the lying stone run from ${said[0]} to ${said[2]}: the data bounds them by ${fallenTone[0]} and ${most}.`);
+      if (!(said[2] > fallenTone[1] + tol)) faults.push(`no point of the lying stone stands paler than its own palest, ${fallenTone[1]}: no spot.`);
+      if (!(said[1] <= fallenTone[1] + tol)) faults.push(`the mean tone of the lying stone, ${said[1]}, is paler than its own palest, ${fallenTone[1]}: a wash, no flecks.`);
+      return faults.length > 0 ? faults : toneFaults(b, fallenStone, row, [said[0], said[2]], tol);
+    };
+    const lyingRecords = Object.entries((headTable.fallen ?? {}) as unknown as Record<string, { tiers: Record<string, LyingSaid> }>).flatMap(([name, head]) => Object.values(head.tiers).map((record) => ({ name, record })));
+    expect(spotsEach.length).toBe(2);
+    for (const { name, record } of lyingRecords) expect(lyingStoneFaults(read(record.file), record, spotsEach[sideOf(name)]), record.file).toEqual([]);
+    // broken copies, of a head with spots where the data has one: data that names none for it, a record silent on the spots, one silent on its tones, one paler than a spot's
+    // middle, one with no spot, one washed pale, and a file whose stone is not as its record says
+    const spotted = lyingRecords.find(({ name }) => spotsEach[sideOf(name)] !== 0);
+    if (spotted) {
+      const spots = spotsEach[sideOf(spotted.name)] as number[];
+      const [b, r] = [read(spotted.record.file), spotted.record];
+      const saidStone = r.tone!.stone!;
+      const withStone = (stone: number[] | null): LyingSaid => ({ ...r, tone: { stone } });
+      expect(spots.length).toBe((data.numbers.paleSpots.v as number[]).length);
+      expect(spots[4]).toBeGreaterThan(fallenTone[1]);
+      expect(has(lyingStoneFaults(b, r, 0), /the data names none for it/)).toBe(true);
+      expect(has(lyingStoneFaults(b, r, 0), /bear a tone outside the data's/)).toBe(true);
+      expect(has(lyingStoneFaults(b, { ...r, variant: {} }, spots), /does not say they were laid/)).toBe(true);
+      expect(has(lyingStoneFaults(b, withStone(null), spots), /names no least, mean and greatest tone of the lying stone/)).toBe(true);
+      expect(has(lyingStoneFaults(b, withStone([saidStone[0], saidStone[1], spots[4] * 2]), spots), /the data bounds them/)).toBe(true);
+      expect(has(lyingStoneFaults(b, withStone([saidStone[0], saidStone[1], fallenTone[1]]), spots), /no spot/)).toBe(true);
+      expect(has(lyingStoneFaults(b, withStone([saidStone[0], (fallenTone[1] + spots[4]) / 2, saidStone[2]]), spots), /a wash, no flecks/)).toBe(true);
+      expect(has(lyingStoneFaults(b, withStone([saidStone[2], saidStone[1], saidStone[0]]), spots), /do not rise/)).toBe(true);
+      const plain = (() => { const g = readGlb(b); const copy: Glb = { json: JSON.parse(JSON.stringify(g.json)) as Glb['json'], bin: new Uint8Array(g.bin) }; changeRows(copy, primOf(copy, fallenStone).attributes[row], (v) => v.map((x) => Math.min(x, fallenTone[1]))); return writeGlb(copy); })();
+      expect(has(lyingStoneFaults(plain, r, spots), /run from/)).toBe(true);
     }
     // the fallen head of the unit before this one keeps its row's colour whole
     const before = filesOf(headTable.fallenBefore);

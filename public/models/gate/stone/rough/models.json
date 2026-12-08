@@ -11,8 +11,8 @@
     "gate-front-stone"
    ],
    "triangles": 313,
-   "bytes": 19276,
-   "sha256": "e6e03b3062bb38a003d99ca06bc0066ab374e1a6358fe98077be9ca726ddfe02"
+   "bytes": 20544,
+   "sha256": "8019afb0bc285471e3189cc22f231651224dca9ae113dee2952108e1c7458df6"
   },
   {
    "part": "gate.door-jamb-right",
@@ -21,8 +21,8 @@
     "gate-front-stone"
    ],
    "triangles": 663,
-   "bytes": 40360,
-   "sha256": "d21c785d91ccf61be59b7896e7bdfdd32646c0960575a96f50ad2d4c729ed054"
+   "bytes": 42984,
+   "sha256": "c2cf8b6d7fbe34ace6df8ddf1012a1a37f25dc49dedbec7209a87caa37f16301"
   },
   {
    "part": "gate.door-lintel",
@@ -31,8 +31,8 @@
     "gate-front-stone"
    ],
    "triangles": 256,
-   "bytes": 14772,
-   "sha256": "8ec6443820f6b6881d0142bf95b4bd2b2c4a1f17aa1bb6930b1d91b7797745cd"
+   "bytes": 15744,
+   "sha256": "52591b2f7099dc52bb39661dc4b1974d39b153b10b4c921da5b01070d4dc01de"
   },
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2053,8 +2053,8 @@
     "round-door-stone"
    ],
    "triangles": 11648,
-   "bytes": 738900,
-   "sha256": "cf918c1696b839348ec9ddbb7ebf7182f58982aff339f8b2fb073ccf82e118a2"
+   "bytes": 786716,
+   "sha256": "49726746ed57f7a391ff7617ff1399bd4c71740bec82caebbb1e41418f5e6894"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2084,8 +2084,8 @@
     "gate-front-stone"
    ],
    "triangles": 4554,
-   "bytes": 233764,
-   "sha256": "6f6a5a91fe8e7ff454d7e00bb03fc0d57465e9c7dc95b4adcd686f640d3b3347"
+   "bytes": 248536,
+   "sha256": "041849f04700791b6b11de8d58dcf7f4543e78d7e02ee80b2270cb0c4f62b432"
   },
   {
    "part": "gate.temple-front-base-tier-right",
@@ -2094,8 +2094,8 @@
     "gate-front-stone"
    ],
    "triangles": 7882,
-   "bytes": 403700,
-   "sha256": "8ec36e8efdd821458d1155fcbcf38a758fa2b957dfc8127e96bfc5a094d83b06"
+   "bytes": 429184,
+   "sha256": "01de06bff49ddaf3bb48fab5499d91413eef857268545a9c2b263faefff91272"
   },
   {
    "part": "gate.temple-front-second-tier-left",
@@ -2104,8 +2104,8 @@
     "gate-front-stone"
    ],
    "triangles": 4094,
-   "bytes": 200988,
-   "sha256": "a0ae4d17aee1f10c8c424f004e0162bf4ff2fc0d9e0858f64952074aaa6d4cf2"
+   "bytes": 213616,
+   "sha256": "db2622c635e6ca1a22d4a228e93dc65749162a00d7622ed983c6205ae46a80d5"
   },
   {
    "part": "gate.temple-front-second-tier-right",
@@ -2114,8 +2114,8 @@
     "gate-front-stone"
    ],
    "triangles": 3811,
-   "bytes": 181596,
-   "sha256": "f59d76c9a498b9995a274e61c899103463cc4bf9be5f59f030f6e905b47d4cba"
+   "bytes": 192960,
+   "sha256": "6426da2e4b8bca05bfc7d6254eb280497ef1edfcc47d028a968f8ea432e849cb"
   },
   {
    "part": "gate.temple-front-third-tier-left",
@@ -2124,8 +2124,8 @@
     "gate-front-stone"
    ],
    "triangles": 1818,
-   "bytes": 102596,
-   "sha256": "92f404964343a98a1c4376ea36e1f2b635662064d278243c467496478c55627e"
+   "bytes": 109168,
+   "sha256": "571155a7647706c8e1349b85dec6f6061a944efc1cf909469320862a7306480c"
   },
   {
    "part": "gate.temple-front-third-tier-right",
@@ -2134,8 +2134,8 @@
     "gate-front-stone"
    ],
    "triangles": 1704,
-   "bytes": 96540,
-   "sha256": "7b77c8c4b8cad3479e85f419d0bd6a9c727ce8935f8fb013ce0227d17981f27c"
+   "bytes": 102728,
+   "sha256": "679259ba2256d65f56e2ad764752450d38d928cdd5faa08feeeade6e14c3b2c6"
   },
   {
    "part": "gate.top-blocks-left",
@@ -2144,8 +2144,8 @@
     "gate-front-stone"
    ],
    "triangles": 1722,
-   "bytes": 98412,
-   "sha256": "ba50d5f1dee4a12b75c6e6a53a9cc4ce1b6493fb264767be8441774d8c9bcfcc"
+   "bytes": 104728,
+   "sha256": "99264b10cac3ed475b94aa4485778a7f5dc4a7a987d3c83facaa978a22899c56"
   },
   {
    "part": "gate.top-blocks-right",
@@ -2154,8 +2154,8 @@
     "gate-front-stone"
    ],
    "triangles": 1722,
-   "bytes": 98412,
-   "sha256": "f81b65082d2823b98d78193ed17450ff5b0d27945ada0bf2cdc548a4c9a465d5"
+   "bytes": 104732,
+   "sha256": "f1e495d91adf1c53caeaa7255b087c8116fc6585b0e722b0f12d535ccc25088d"
   },
   {
    "part": "gate.trunk-in-the-fog-left-of-the-front",
@@ -2184,8 +2184,8 @@
     "gate-front-stone"
    ],
    "triangles": 1236,
-   "bytes": 69516,
-   "sha256": "16a1740221b650242c7e2bb84413dfc55189767b66f2f31cb545a2505a36754c"
+   "bytes": 73976,
+   "sha256": "7c96ef0a569a76520231b360c99e79bc4c31189b43d18c5144a4e3ae373f54c9"
   }
  ],
  "held": [],
