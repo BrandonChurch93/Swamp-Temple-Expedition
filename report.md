@@ -4,6 +4,11 @@ Written Dec 7, 2026, 6:32 PM MT (clock read 18:32:03), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 6:27 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Five low notes of the deputy (2:24, 3:12, 3:18, 3:45 and 5:11 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 7:25 PM MT, Dec 7 (clock read 19:25:25)
+
+- Take 144, moss in the landing's trees (the deputy's note of 5:11 PM MT: "no moss in the trees"; n2260's "hung where a limb is seen"), lies in my worktree as a TRIAL, not committed. MEASURED: the step of takes 141 and 143, with a row for `landing.test`, was run on the landing's seven trunk files as they lie at `0c66de3f`; with the new row the crossing's four files still come out byte for byte as take 143 laid them. It hung 618 tresses in bunches from limbs that stand in the top band of `landing.test`'s frame (far left 34, far right 212, left far 21, left 237, right of the boardwalk 95, the giant trunk 19; right near 0, its file unchanged); 589 of them stand in that frame, across 0.0 to 0.42 at the left, 0.40 to 0.57 in the middle and 0.61 to 0.87 at the right, in the top fifth; the nearest 8.6 m from the camera. Six files laid, 4,944 triangles more in all. No point of the moss lower than 2.2 m over the way comes within 0.6 m of it. After laying: `npm run parts` 0, tsc 0, my small run 34 files / 211 tests passed, `npm run build` 0.
+- Not yet seen: its frame is drawn next (`landing.test`, film tier) and laid beside `S01`, unmarked. It is kept only if it reads nearer `S01`.
+
 ## Added 7:21 PM MT, Dec 7 (clock read 19:21:16)
 
 - `0c66de3fb3c804cd0df05fbf34fdceb42fa04a34` (take 143) IS GREEN by its four, alone, 6:30:49 to 7:20:13 PM MT, every line 0: 249 of 249 files; 2,683 passed, 1 expected fail, 2 skipped; determinism PASS, the same take hash. Its lines stand under "Green or red".
