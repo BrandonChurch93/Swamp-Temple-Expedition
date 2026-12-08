@@ -1,0 +1,40 @@
+Take 146: the landing's hung moss let lower down the upper left of the frame. KEPT as its second run.
+Dec 7, 2026. First run 10:20 PM MT, frame 10:23 to 10:28 PM MT; second run 10:29 PM MT, frame 10:30 to 10:36 PM MT
+(film tier, 1360x765, built first, each 0); each seen beside the landing's picture and against take 144's frame,
+unmarked.
+
+Files beside this one:
+- landing-test-S01-and-take-146-film.jpg: the landing's picture left, our frame of landing.test right (second run).
+- landing-upper-left-S01-and-take-144-and-take-146-two-runs.jpg: the upper left quarter of the frame, four pictures
+  side by side and one pair under the other: the landing's picture, take 144; take 146's first run, its second run.
+
+MEASURED before it (10:17 PM MT), by code through the layout's camera of landing.test: the camera sees no limb's
+underside lower than 0.18 of its frame in any of the landing's seven trunk files (the left trunk: 679 triangles, all
+in the top band, 2.4 to 5.8 m high, 12.4 to 19.8 m away, across 0.01 to 0.40 of the frame). A point 1.6 m high (the
+least height a hung tress might end at) lies 0.18 down the frame 15 m away and 0.20 at 20 m; a point 0.5 m high lies
+0.28 down. So a second, lower band of places finds nothing. What reaches down the frame is longer hanks from the same
+limbs, let lower over the water.
+
+What was done. hang_moss.py (no bpy): a view's row may say "own" (its places and tresses are drawn from a generator
+of its own, after the other rows', which stay byte for byte). Such a row keeps its places everyM apart among
+themselves alone, and may say its own everyM, longM, lowestM, across (a part of the frame's width) and raggedCut (a
+bunch's side tress is cut to its own share of the room over lowestM). shapes.json, hangMoss.views, third row:
+landing.test, the three left trunk files (left, far left, left far), band -0.1 to 0.18, across 0.0 to 0.3, crown
+off, places 0.6 m apart, long middles 2.0 to 4.5 m, no lower than 0.5 m (the water stands at -1.2 m), raggedCut.
+
+MEASURED on the second run: the crossing's four trunk files and the landing's other four come out byte for byte as
+laid. The three files: left trunk 22,212 triangles and 1,513,968 bytes (21,716 and 1,476,268 before); far left
+17,846 and 1,217,512 (17,758 and 1,210,840); left far 18,106 and 1,208,436 (17,994 and 1,199,940). The nearest moss
+point lower than 2.2 m over the landing's way: 1.336 m from it in plan (the same point as before the take) for the
+left trunk, 8.324 m for the far left one, 4.344 m for the left far one; none within 0.6 m.
+
+Seen. First run: moss hangs down the upper left to about three tenths of the frame, where the picture has it; but
+one bunch reads as a thick dark bar with a square foot (every tress of a bunch that reached the least height was cut
+at the same height). Second run: no bar; a few hanks of unlike lengths reach to about a quarter of the frame at the
+upper left and end ragged. A small step toward the picture; kept.
+
+Still wrong, plainly. The hanks are thin, dark, straight and plumb, and few. The picture's moss is grey, thick and
+ragged, draped along side limbs at many heights down to the middle of the frame, and it clings to the flank of the
+great left trunk. Ours hangs from the limbs at the frame's top alone.
+
+Not drawn for this take: boardwalk.look, crossing.test, gate.test (their files come out byte for byte as laid).
