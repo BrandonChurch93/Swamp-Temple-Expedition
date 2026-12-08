@@ -863,6 +863,7 @@
     0.0,
     0.03
    ],
+   "take79Note": "Hand take 79: the cords of the back are joined by the greatest of them at each point, not by their sum, and fade in along their length by fadeAlong (before: a fixed 0 to 0.25, and this key was not read). Summed, the four cords made a knob where they run together near the wrist. The builder's change.",
    "fadeAlong": [
     0.1,
     0.3
@@ -953,6 +954,17 @@
    "hollow": 0.5,
    "take70Note": "Hand take 70 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: creases that hold shade): under the swamp's flat light the hollows between the root knuckles were 16 in 100 darker than the knuckles' domes by the mask and the tone together (read from the file), and on the fist no shade lay between the knuckles. A hollow is closed in more (detail.mask.hollow 0.25 to 0.38) and its tone is darker (detail.tone.hollow 0.12 to 0.2). The build's starting numbers.",
    "hollowAt": 0.004,
+   "wristClear": {
+    "along": [
+     -0.06,
+     0.0,
+     0.12,
+     0.24
+    ],
+    "backFrom": 0.3,
+    "share": 1.0
+   },
+   "wristClearNote": "Hand take 79: where the hollow of the mask is cleared: on the back of the wrist. along: shares of the hand's length from the wrist toward the fingers: the clearing comes in between the first two and goes between the last two; backFrom: the share of the normal that points out of the back from which a point counts as the back; share: how much of the hollow is taken away there (1 all). The measure of the hollow (the skin under the mean of its neighbours) took the dip between the forearm's end and the rise of the hand's back for a hollow of the skin, and its dark read as a line drawn across the wrist. MEASURED in trial frames of the view hands.test at the preview tier: the mean light of the band across the back rose from 53 to 55 to 60, beside 63 to 65 on the forearm next to it. The builder's numbers.",
    "smoothTimes": 3,
    "nailGloss": 0.85,
    "nailGlossNote": "Hand take 66 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: nails that catch light): the look gives the whole skin one roughness, so a nail could not shine more than the skin round it. nailGloss is the share of COLOR_0's green the nail's plate takes: the look draws such a place smoother and darker; the sheet's nail is paler by as much (skin.sheet.marks.nail.tint was [1.18, 1.27, 1.36]), so that the nail keeps its colour. The build's starting number.",
@@ -1008,8 +1020,9 @@
      -0.07
     ],
     "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The bone at the wrist is a clearer swell again, still wide and no knob (take 47 had it lower after the lead's note n2484 named a knob on the outline: height 0.02, wide 0.08; were 0.014, 0.085); the two cords on the palm's side stand higher (0.009, was 0.006).",
-    "height": 0.025,
-    "wide": 0.085,
+    "take79Note": "Hand take 79 (the lead's note n3047 of Dec 6, 2026, line 1: no wrist bones; and the dark line across the back at the wrist in the judged view): height 0.018 and wide 0.042, were 0.025 and 0.085. The wide swell made a shoulder in the forearm's outline at the wrist and did not read as a bone (MEASURED and seen in trial frames of the view hands.test, unmarked). The builder's numbers.",
+    "height": 0.018,
+    "wide": 0.042,
     "take47Note": "Hand take 47 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (c): the bump on the forearm's upper outline gone). Held up before the eyes, the bone at the wrist stood on the arm's upper outline as a knob. It is lower and wider, a swell of the wrist and no knob: height was 0.032, wide 0.05.",
     "take46Note": "Hand take 46 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (a): the skin read smooth as wax from the walker's own eyes). The bone at the wrist stands higher, so that it is seen as a bump on the little finger's side: height was 0.022. This is in the skin's shape, not in the sheet."
    },
@@ -1070,6 +1083,7 @@
   "arm": {
    "note": "The arm's own relief, pressed into the skin with the hand's (the same note of the lead's). Each form lies along a line on the arm: behind is how far behind the wrist the line starts and ends, in hands; roundDeg is where round the arm it starts and ends (0 the little finger's side, 90 the back, 180 the thumb's side, 270 the palm's side; a line with one place is a spot); height is how far the skin stands out along it (negative sinks in), wide how far to each side it reaches; fade01 is the share of the line over which it comes in and goes out at its ends; fold says the form is a fold of the skin and how deep the tone takes it for a crease (detail.tone). from is how far behind the wrist the arm's forms are whole. As the hand lies in its file, palm down, the hollow of the elbow faces the thumb's side and the back, and the elbow's point the little finger's side and the palm's side. The builder's starting numbers, by eye.",
    "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The forms of the arm stand out more, so that the forearm is no smooth cone: the two ends of the bones at the wrist (0.018 and 0.016 high, 0.06 and 0.05 wide; were 0.012, 0.014, 0.05, 0.045), the bone's line (0.011, was 0.008), the furrow down the back (0.009 deep, was 0.006), the muscles of the thumb's side (0.035, was 0.028); and seven stretches of three veins stand out of the skin (0.0055 high, 0.014 to each side): up the thumb's side, over the back, and up the palm's side with one branch.",
+   "take79Note": "Hand take 79: three forms changed. 'the fold across the back of the wrist' is off (height 0 and fold 0, were -0.0025 and 0.3): at the size the walker sees his wrist it read as a line drawn across it. The two bone ends are small knobs now (thumb's side height 0.008, was 0.024; little finger's side 0.014, was 0.022): at the old heights they made a shoulder in the outline where the forearm meets the hand. The builder's numbers.",
    "from": 0.02,
    "forms": [
     {
@@ -1110,9 +1124,9 @@
       50,
       130
      ],
-     "height": -0.0025,
+     "height": 0.0,
      "wide": 0.012,
-     "fold": 0.3
+     "fold": 0.0
     },
     {
      "name": "the end of the bone on the thumb's side",
@@ -1124,7 +1138,7 @@
       172,
       172
      ],
-     "height": 0.024,
+     "height": 0.008,
      "wide": 0.065
     },
     {
@@ -1137,7 +1151,7 @@
       40,
       40
      ],
-     "height": 0.022,
+     "height": 0.014,
      "wide": 0.06
     },
     {"name": "a vein up the thumb's side of the forearm, its first stretch", "behind": [0.12, 0.55], "roundDeg": [166, 140], "height": 0.01, "wide": 0.016, "vein": 1.0},

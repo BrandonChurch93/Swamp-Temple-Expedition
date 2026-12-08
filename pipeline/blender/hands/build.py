@@ -253,7 +253,7 @@ def detail(hand, CH):
             Q = N['sheen']; long = s1 - s0
             sheen = np.maximum(sheen, plate * bump(a - half * Q['at01'], half * Q['wide01']) * sstep(s0 + long * Q['from01'] * 0.5, s0 + long * Q['from01'], s) * (1 - sstep(s0 + long * Q['to01'], s0 + long * (Q['to01'] + (1 - Q['to01']) * 0.8), s)))
     # the tendons on the back of the hand, from the wrist toward each knuckle
-    T = D['tendon']; p2 = co[:, :2]; top = sstep(0.0, m(0.03), co[:, 2])
+    T = D['tendon']; p2 = co[:, :2]; top = sstep(0.0, m(0.03), co[:, 2]); cord = np.zeros(n)
     for name, c in CH.items():
         if name == 'thumb': continue
         b = np.array(c.base)[:2]; a0 = np.array([m(T['from'][0]), m(T['from'][1])]); b = b - (b - a0) / np.linalg.norm(b - a0) * m(T['endBeforeKnuckle'])
@@ -261,7 +261,8 @@ def detail(hand, CH):
         E = T.get('each', {}).get(name, {}); ab = b - a0; aside = np.array([ab[1], -ab[0]]) / np.linalg.norm(ab)
         # a cord of its own: it bows aside on its way, is as high and as wide as its share says, and fades out where its share says
         d = np.where((t > 0) & (t < 1), np.abs((p2 - a0) @ aside - m(E.get('bow', 0.0)) * np.sin(np.pi * t)), d)
-        move += m(T['height']) * E.get('height01', 1.0) * bump(d, m(T['wide']) * E.get('wide01', 1.0)) * top * sstep(0.0, 0.25, t) * (1 - sstep(E.get('fadeFrom01', 0.8), 1.0, t))
+        cord = np.maximum(cord, m(T['height']) * E.get('height01', 1.0) * bump(d, m(T['wide']) * E.get('wide01', 1.0)) * top * sstep(T['fadeAlong'][0], T['fadeAlong'][1], t) * (1 - sstep(E.get('fadeFrom01', 0.8), 1.0, t)))
+    move += cord          # where the cords run together near the wrist they are one band, not a knob of four heights
     TIP['nail'] = np.clip(tip, 0, 1); TIP['moon'] = np.clip(moon, 0, 1); TIP['sheen'] = np.clip(sheen, 0, 1)
     # the veins that stand out on the back of the hand, between the cords
     HV = D.get('handVein')
@@ -371,6 +372,8 @@ def masks(hand, crease, nail):
     for _ in range(12): wide = mean(wide)                      # where the skin lies under the mean of its neighbourhood, it is a hollow
     hollow = np.clip(((wide - co) * no).sum(axis=1) / m(M['hollowAt']), 0, 1)
     for _ in range(M['smoothTimes']): hollow = mean(hollow)
+    if 'wristClear' in M:          # the back of the wrist: the dip between the forearm's end and the rise of the hand's back is no hollow of the skin; darkened, it reads as a line drawn across the wrist
+        C = M['wristClear']; a = C['along']; hollow = hollow * (1 - C['share'] * sstep(m(a[0]), m(a[1]), co[:, 1]) * (1 - sstep(m(a[2]), m(a[3]), co[:, 1])) * sstep(0.0, C['backFrom'], no[:, 2]))
     blue = M['open'] - (M['open'] - M['inCrease']) * crease - M['hollow'] * hollow
     blue = np.clip(blue, 0, 1)
     att = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
