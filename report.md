@@ -4,6 +4,11 @@ Written Dec 7, 2026, 4:56 PM MT (clock read 16:56:22), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 3:52 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Four low notes of the deputy (2:24, 3:12, 3:18 and 3:45 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 5:32 PM MT, Dec 7 (clock read 17:32:35)
+
+- Take 142, a trial, lies in my worktree uncommitted: the hung tresses of take 141 nearly as wide at their lower end as at their top (one number, 0.9, where the bake narrows a tress to 0.2). MEASURED first: without the number the step writes take 141's four files byte for byte. With it: 864 tresses (one fewer: it would now hang before a stone head's face), the same places, lengths and widths at the top; no moss point within 0.6 m of the walker's way; parts 0, tsc 0, the small run 34 files and 211 tests passed, build 0.
+- Frames of `boardwalk.look` and `crossing.test` are drawn next and seen beside `LOOK`, `S03` and take 141's frames, unmarked. Kept only if the beards read less like a comb.
+
 ## Added 5:29 PM MT, Dec 7 (clock read 17:29:29)
 
 - **`15cc9bc2119f2d9b606835dd7c2e5f67aee68fd6` is GREEN by its four**, alone, 4:40:18 to 5:28:32 PM MT, every line 0, MEASURED from its status file and logs: build 0; test 0 (249 of 249 files; 2,673 passed, 1 expected fail, 2 skipped; 2,827.95 s); tsc 0; determinism 0, PASS, the same take hash.
