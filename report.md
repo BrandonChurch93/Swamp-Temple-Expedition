@@ -4,6 +4,11 @@ Written Dec 7, 2026, 10:37 PM MT (clock read 22:37:30), whole, ahead of the limi
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 9:04, 9:27 and 10:17 PM MT: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Nine low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09 and 9:41 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 11:33 PM MT, Dec 7 (clock read 23:32:43)
+
+- My memory was cut at about 11:24 PM MT (the last clock read before it 23:23:08; the clock read with the notes 23:32:14). Read again, in order: my memory file alone first, then n3074 and n3071, then the two state files, whole. No step of the summary was run before them. One thing said plainly: one poll of the wait on the four stands in my context ahead of the memory file's read. The summary says that wait was being polled when the cut came, so I take the poll for the last call before the cut (STATED; whether it came before or after is UNKNOWN to me). I do not count it as a slip: the count stays 132. If the deputy counts it, it is 133.
+- The four of `01474769` still run, alone, since 10:46:30 PM MT (MEASURED 11:32 PM MT): `build 0`; the tests are under way, 622 passed lines in their log, no failing file so far. The batch line still names `9afdd7d9`. Nothing else runs; nothing of the log run was opened.
+
 ## Added 11:22 PM MT, Dec 7 (clock read 23:22:39)
 
 - The four of `01474769` still run, alone, since 10:46:30 PM MT: `build 0`; the tests are under way, no failing line in their log so far (read 11:22 PM MT). The batch line still names `9afdd7d9`.
