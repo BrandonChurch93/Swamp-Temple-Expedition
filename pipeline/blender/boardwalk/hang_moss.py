@@ -37,6 +37,10 @@ A view's row that says `"crown": false` leaves the crown off every file that row
 it there): take 145 keeps the crown at the crossing's four files and leaves the landing's as take 144 wrote them.
 A view's row may name `files` (take 144): it then holds for those files alone, so a view added for the landing's
 trunks leaves the crossing's files as they were written.
+A view's row may say `"own": "<a name>"` (take 146, written Dec 7, 2026, 9:09 PM MT, not run then): its places are
+found after those of every row without it, and they and their tresses are drawn from a generator of the row's own
+(the config's seed, the file's name and that name), so every tress the other rows hang stays byte for byte and a
+second band of the same view may be added lower in its frame. Without such a row the step writes take 145's bytes.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
@@ -112,16 +116,19 @@ def main(src, out, root):
     assert readable, 'no tress of the file reads as rows of two points'
     # The places.
     places = []; in_band = {}
-    for row, cam in cams:
+    # A row with `own` (take 146) comes after every row without it and draws from a generator of its own, so that what the other rows hang stays byte for byte.
+    for row, cam in [c for c in cams if not c[0].get('own')] + [c for c in cams if c[0].get('own')]:
+        own = row.get('own'); gen = np.random.default_rng(random.Random(f"{cfg['seed']}:boardwalk:hang-moss:{os.path.basename(src)}:{own}").getrandbits(32)) if own else rng
         fx, fy, depth = seen(mid_t, cam); lo, hi = row['band']
-        ok = limb & (depth > 0.1) & (fx >= 0) & (fx <= 1) & (fy >= lo) & (fy <= hi); idx = np.nonzero(ok)[0]; in_band[row['view']] = int(len(idx))
-        for t in rng.permutation(idx):
+        ok = limb & (depth > 0.1) & (fx >= 0) & (fx <= 1) & (fy >= lo) & (fy <= hi); idx = np.nonzero(ok)[0]; in_band[row['view'] + (':' + own if own else '')] = int(len(idx))
+        for t in gen.permutation(idx):
             at = mid_t[t]
-            if all(np.linalg.norm(at - q) >= STEP['everyM'] for q, _ in places): places.append((at, cam))
+            if all(np.linalg.norm(at - q) >= STEP['everyM'] for q, _, _ in places): places.append((at, cam, gen))
     lists = {name: [data[pr['attributes'][name]]] for name in names}; more_tris = []; base = count
     hung = 0; too_short = 0; long_ = []; wide_ = []; where = []; also_seen = {name: [] for name, _ in also}
     bare = 0; crown_hung = 0
-    for at, cam in places:
+    for at, cam, rng in places:
+        # (`rng` is the place's generator: the file's for a row without `own`, in the order drawn before take 146; the row's own after them.)
         if BUNCH and rng.uniform() < BUNCH['bare01']: bare += 1; continue
         # A bunch (take 143): its long middle's length is one draw for the place, skewed toward the short end.
         long_b = BUNCH['longM'][0] + (BUNCH['longM'][1] - BUNCH['longM'][0]) * rng.uniform() ** BUNCH['longSkew'] if BUNCH else None
