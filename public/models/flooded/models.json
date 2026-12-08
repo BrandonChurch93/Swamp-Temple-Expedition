@@ -236,6 +236,16 @@
    "sha256": "66ee5b82cd77546af8e8152aaea30fca18cbd00d61529627d9039bf865893c14"
   },
   {
+   "part": "flooded.left-wall-near-part-foot-in-the-pool",
+   "file": "left-wall-near-part-foot-in-the-pool.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 10860,
+   "bytes": 452304,
+   "sha256": "229a4d6deb141a6fcd55d58e7d0a79fb7d613b5a4b035547a71bc3edf442ee48"
+  },
+  {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
    "file": "pale-roots-on-the-floor-under-the-water.glb",
    "materials": [
@@ -554,11 +564,11 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 809042,
+ "triangles": 819902,
  "dressing": [],
  "stone": {
-  "solids": 38,
-  "blocks": 382,
+  "solids": 39,
+  "blocks": 390,
   "leftOpen": [
    "Hole in the roof, back left"
   ],

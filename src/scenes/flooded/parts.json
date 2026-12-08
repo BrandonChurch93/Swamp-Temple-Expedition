@@ -897,6 +897,21 @@
       }
     },
     {
+      "id": "flooded.left-wall-near-part-foot-in-the-pool",
+      "name": "Left wall, near part, foot in the pool",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/left-wall-near-part-foot-in-the-pool.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
+        ]
+      }
+    },
+    {
       "id": "flooded.floor-joined-where-the-layout-lists-none-1",
       "name": "Floor joined where the layout lists none, 1",
       "method": "The places",
