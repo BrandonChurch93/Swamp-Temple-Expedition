@@ -90,10 +90,11 @@ widest a quarter down, to a point at the foot: a hank, not a board); with `skin`
 `mass.wet` and `mass.open`. Every draw for it comes from a generator of its own (the config's seed, the file's name
 and `mass`), so without the key, or with no row that says `mass`, no draw is made and the step writes the laid files
 byte for byte (MEASURED 11:33 AM MT before the key stood, and again after it went out). See massNote in shapes.json.
-Take 157, the hanging's part (written Dec 8, 2026, 12:24 PM MT; NOT RUN when this is written): a row may say its own
+Take 157, the hanging's part (written Dec 8, 2026, 12:24 PM MT; RUN TWICE, 12:25 and 12:33 PM MT, Dec 8; KEPT as its
+second run, see drapeNote): a row may say its own
 `skin` (wet and open, in place of the step's, for a bunch's own tresses; the crown's keep the crown's). Without the
-key in a row no draw changes (the draws stay two for a tress) and the step writes the laid files byte for byte (to be
-MEASURED in the run: the landing's seven and the crossing's two left files must come out SAME). See drapeNote in
+key in a row no draw changes (the draws stay two for a tress) and the step writes the laid files byte for byte (MEASURED
+in both runs: the landing's seven and the crossing's two left files came out SAME). See drapeNote in
 shapes.json.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the

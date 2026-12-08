@@ -1,0 +1,23 @@
+Take 157: the hung moss's sprigs with a body, and the crossing's right drape more bare (Dec 8, 2026; words written 1:01 PM MT).
+
+What it is. The moss sheet of the boardwalk's unit is made again by rule from the same generated picture (no new picture, nothing paid): where a sprig's own threads lie close together the gaps between them are closed (scenes branch: pipeline/generated/boardwalk/sheets.py, the row key body of sheets.params.json: reachPx 9, fromShare 0.5, fuzzPx 2.5, fuzz01 0.35, grainPx 14 by 1.2, grain01 0.25, shade 1.0, notFor gate). The cards are drawn cut out at an alpha of 0.5, so a sprig of single threads drew as thin hard lines; with a body it draws as a hank. With it the hanging's part (this branch: hang_moss.py reads a row's skin; shapes.json hangMoss.views, the fourth row: bare01 0.6, skin wet 0.05 to 0.3 and open 0.75 to 1.0; see drapeNote), because the body alone made the drape at the crossing's right edge a heavy dark mass. Four runs; kept as the fourth. The gate's own sheet is not touched.
+
+crossing-test-S03-and-take-157-film.jpg (the crossing's picture, then our frame, film tier, unmarked)
+Seen: left of the left head the moss hangs as fuller, darker hanks with gaps of fog; at the upper right separate dark ragged hanks hang with holes of fog between them.
+Differs from the picture: our hanks are hard-edged dark blades that taper to points; the picture's are soft, feathery, grey-green and lit from behind; the left group still hangs as a row of curtains with level feet; the right drape is darker than the picture's.
+Mend next: a softer edge for the sprigs (the cut-out's rule is the look's: ask), a ragged foot for the left group.
+
+crossing-test-take-153-and-take-157-film.jpg (take 153's frame, then this take's)
+Seen: the difference shows at once in the whole frame, which no hanging take (152, 154, 156) did.
+Differs from the picture: as above.
+Mend next: as above.
+
+look-LOOK-and-take-157-film.jpg (the look picture, then our frame)
+Seen: the veils at the frame's top are darker and fuller, as ragged shapes.
+Differs from the picture: the picture's moss hangs longer and softer, in more places, and from limbs nearer the eye.
+Mend next: nothing of the hanging before the edge is softer.
+
+landing-test-S01-and-take-157-film.jpg (the landing's picture, then our frame)
+Seen: the fringe at the frame's top is darker and fuller; at the upper middle its hanks read as dark pointed blades.
+Differs from the picture: the picture's moss there is thin grey wisps; ours is heavier. Judged no worse than before, not better.
+Mend next: if the lead finds the landing's fringe too heavy, the landing's rows can say a paler skin of their own (the step reads it now).
