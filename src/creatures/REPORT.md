@@ -1,9 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:26 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:40 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:40 PM MT, Dec 7: the four are GREEN whole in one run on `13f90d5b` (the knee's lay and the fish's mend on batch 91); offered for the batch (the four have not run on this commit)
+
+- MEASURED, the four alone on `13f90d5b8fc52b419a485383ed43e18e75fee50c`, 8:26:21 to 9:39:29 PM MT, nothing beside them but text, pushes and waiting:
+  - `npx tsc --noEmit -p .`: exit 0, no output.
+  - `npm run build`: exit 0.
+  - `npm test`: exit 0; "Test Files  251 passed (251)"; "Tests  2695 passed | 1 expected fail | 2 skipped (2698)"; "Duration  4324.51s".
+  - `npm run determinism`: exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- No page test fell this time. The run went with the runner's file as batch 91 brought it; it took 73 minutes where my four before it took 50, with two page files red that were green alone.
+- The head holds, on main `e2dc686b` (batch 91): the fish's mend `2fb4ce05` and the spider's twenty-ninth take `adb69538` (the knee's coat; a drawing alone). Neither moves the performer's whole take: MEASURED before each commit, 40634 ticks and the sum `e38b8978bc74ff07ba26777c7647f4d5c92826540b5bc961c56c56bbba94adff`, as before; the performer's whole test printed 40634 ticks in this four as well.
+- Over that head my tip holds report text and main's record text alone (MEASURED by git: `kit/CLOCK.json`, `kit/PROGRESS.md`, `src/creatures/REPORT.md`).
+- Next: a second sending of the report of 8:55 PM MT with this result and the head on the batch's line; then the thinner coat of the preview tier beside picture 08.
+- This commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 9:26 PM MT, Dec 7: the four still run on `13f90d5b`, an hour in (not ended) (the four have not run on this commit)
 
 - The four run alone on `13f90d5b8fc52b419a485383ed43e18e75fee50c` since 8:26 PM MT. MEASURED from the run's status file at this writing: `npx tsc --noEmit -p .` exit 0, `npm run build` exit 0; `npm test` runs. Not ended. They run with the runner's file as batch 91 brought it, so my earlier times of a whole four do not bound this one. Beside them nothing but text, pushes and waiting.
