@@ -54,10 +54,10 @@
    "height": {
     "cellM": 0.0018,
     "cellSoft": 0.3,
-    "cell01": 0.4,
+    "cell01": 0.15,
     "lineM": 0.0065,
     "lineSoft": 0.1,
-    "line01": 0.2,
+    "line01": 0.1,
     "grainM": 0.0009,
     "depth01": 0.55
    },
@@ -137,6 +137,7 @@
       1.26
      ]
     },
+    "take81Note": "Hand take 81 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: the arms; it asks for marks that read as skin): in the judged view of both hands the forearm at his left read as a branch with bark. Found by scratch trials, each measured against the frame before it and seen beside it, unmarked: the dense dark specks were the fine hairs (hair.share 0.9 with a dark tint); the scales were the height's net of cells and lines (cell01 0.4, line01 0.2) and the raised veins of the sheet (vein.rise 0.9). Now: hair.share 0.55, hair.arm.share 0.4 (was 0.85) and hair.arm.wide01 0.1 (was 0.15); vein.rise 0.35; the height's cell01 0.15 and line01 0.1; the spatter's four shares 0.3, 0.3, 0.4, 0.3 (were 0.75, 0.8, 0.85, 0.8); the freckles' three shares 0.2, 0.25, 0.5 (were 0.3, 0.4, 0.75); scratch.share 0.5 (was 0.85). With the fine hairs at 0.3 the specks were gone and the arm stood near one tone again, so they stay at a middle share. The builder's numbers.",
     "vein": {
      "cellM": 0.03,
      "along": 0.42,
@@ -150,7 +151,7 @@
       0.56
      ],
      "lessUnder": 0.1,
-     "rise": 0.9,
+     "rise": 0.35,
      "share": 0.9,
      "tint": [
       0.66,
@@ -179,9 +180,9 @@
       0.0,
       0.36
      ],
-     "share": 0.9,
+     "share": 0.55,
      "tint": [0.36, 0.27, 0.22],
-     "arm": {"acrossM": 0.0022, "alongM": 0.1, "wide01": 0.15, "sets": [{"turnDeg": 22, "long01": 1.0, "drawn": 0.7}, {"turnDeg": 34, "long01": 0.8, "drawn": 0.55}, {"turnDeg": 12, "long01": 1.2, "drawn": 0.45}, {"turnDeg": 40, "long01": 0.6, "drawn": 0.4}, {"turnDeg": -8, "long01": 0.9, "drawn": 0.2}], "from": [0.1, -0.25], "share": 0.85, "tint": [0.33, 0.25, 0.2], "note": "Hand take 61 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: no hairs that read at this size). Held up from his eyes a pixel of the frame is about half a millimetre of the forearm, and the fine hairs above are thinner than that: there they give a tone and no hairs. On the forearm alone a second, coarser set is drawn over them, as the eye sees the hairs of an arm from that far: fewer, each about two thirds of a millimetre wide at its foot. Its keys read as the fine set's; from is where it comes in, in hands before the wrist (negative is behind it): none at from[0], whole at from[1]. The build's starting numbers, by eye."}
+     "arm": {"acrossM": 0.0022, "alongM": 0.1, "wide01": 0.1, "sets": [{"turnDeg": 22, "long01": 1.0, "drawn": 0.7}, {"turnDeg": 34, "long01": 0.8, "drawn": 0.55}, {"turnDeg": 12, "long01": 1.2, "drawn": 0.45}, {"turnDeg": 40, "long01": 0.6, "drawn": 0.4}, {"turnDeg": -8, "long01": 0.9, "drawn": 0.2}], "from": [0.1, -0.25], "share": 0.4, "tint": [0.33, 0.25, 0.2], "note": "Hand take 61 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: no hairs that read at this size). Held up from his eyes a pixel of the frame is about half a millimetre of the forearm, and the fine hairs above are thinner than that: there they give a tone and no hairs. On the forearm alone a second, coarser set is drawn over them, as the eye sees the hairs of an arm from that far: fewer, each about two thirds of a millimetre wide at its foot. Its keys read as the fine set's; from is where it comes in, in hands before the wrist (negative is behind it): none at from[0], whole at from[1]. The build's starting numbers, by eye."}
     },
     "hairNote": "Take 41 (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 3: from the walker's eyes the bare forearm read large and smooth beside the built vines): short hairs drawn into the sheet's colour, along the arm, on its back and its sides, none on the palm's side. Each lies in a cell acrossM wide and alongM long; it is wide01 of a cell wide at its foot and soft to half of that; drawn is the share of the cells that hold one; they thin out over the back of the hand between fadeAt[0] and fadeAt[1] of a hand before the wrist; share and tint as for the other marks. The colour alone: the height is not changed by them. The builder's numbers, by eye from the page's frames at the walker's eye.",
     "mottle": {
@@ -198,9 +199,9 @@
     "armVein": {"share": 1.0, "tint": [0.78, 0.9, 0.94], "take80Note": "Hand take 80: share 1.0 and tint [0.78, 0.9, 0.94], were 0.5 and [0.82, 0.89, 0.92], together with the higher and narrower veins of detail.arm.forms. Seen in a trial frame of the view hands.test, unmarked: the tone does not read as a drawn blue line; what reads is the raised cord. The builder's numbers.", "take60Note": "Hand take 60: in take 59 the vein down the forearm at his right read as a dark drawn stroke; its shade is laid on thinner and paler (share was 0.6, tint [0.78, 0.86, 0.9]).", "note": "Hand take 59 (the same line of n3047: no veins that read at this size). The veins of the forearm stood out of the skin as low ridges alone and did not read. Along each of them (the forms of detail.arm that carry vein) the skin has a soft cooler shade now, as a vein shows through it: share is how much of the tint is laid on at the vein's middle.", "take74Note": "Hand take 74 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: no veins that read at this size, no wrist bones; line 2: creases that hold shade): seen at 11:17 AM MT, Dec 7, in the judged view of both hands held up (preview tier) after take 73, the forearm at his left was a long even tube under its hairs, the wrist showed no bone and the fist at the lantern's bail read as one mass with no shade between its fingers. So the swell of the bone at the wrist stands higher and a little wider (detail.wrist.bone 0.02 by 0.08 -> 0.025 by 0.085: a swell and no knob; the knob the lead named in n2484 was 0.032 by 0.05), the two bone ends of the arm's forms likewise (0.018 by 0.06 -> 0.024 by 0.065; 0.016 by 0.05 -> 0.022 by 0.06), the cords on the palm's side (0.009 -> 0.012), the seven stretches of vein on the forearm are higher and wider (0.007 by 0.014 -> 0.01 by 0.016) and their tint in the sheet is stronger (share 0.42 -> 0.5; at 0.6 take 59 read as a dark drawn stroke), the bone's line, the furrow and the two muscle masses of the forearm stand out more (0.011 -> 0.014, -0.009 -> -0.013, 0.035 -> 0.045, 0.024 -> 0.03), and the sides of two fingers that face each other are darker in the skin's tone (detail.tone.between 0.08 -> 0.14). The build's starting numbers, by eye from the frame at the walker's eye."},
     "along": {"at": [-0.1, -1.0], "share": 1.0, "tint": [0.7, 0.64, 0.6]},
     "sun": {"from": 0.1, "to": 0.8, "share": 1.0, "tint": [0.86, 0.81, 0.76]},
-    "freckle": {"sets": [{"cellM": 0.006, "drawn": 0.35, "size": [0.07, 0.16], "soft": 0.5, "share": 0.3, "tint": [0.62, 0.5, 0.42], "lessUnder": 0.85}, {"cellM": 0.016, "drawn": 0.25, "size": [0.05, 0.1], "soft": 0.6, "share": 0.4, "tint": [0.55, 0.42, 0.36], "lessUnder": 0.7}, {"cellM": 0.045, "drawn": 0.3, "size": [0.02, 0.04], "soft": 0.75, "share": 0.75, "tint": [0.38, 0.27, 0.22], "lessUnder": 0.3}]},
-    "spatter": {"take80Note": "Hand take 80 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: the arms): the fourth set (cells of 8 mm) was blue-grey (tint [0.62, 0.66, 0.72], half width 0.3 to 0.8 of its cell, soft 0.3). In the judged view of both hands its soft round dots lay in clusters on the forearm and read as mould: darker and cooler than the skin round them (MEASURED in the frame of take 79: 11.0% of the arm's skin lay under 0.90 of its surround, and there the ratio was r 0.807, g 0.824, b 0.853; the other sets and the freckles are warm). It is dried mud now, paler than the skin, in small flecks with an edge: tint [1.15, 1.35, 1.31], size [0.12, 0.4], soft 0.75. The builder's numbers.", "sets": [{"cellM": 0.004, "drawn": 0.5, "size": [0.08, 0.22], "soft": 0.7, "share": 0.75, "tint": [0.42, 0.38, 0.33], "lessUnder": 0.2, "patchM": 0.05, "patchAt": [0.52, 0.62], "from": [0.2, -0.3]}, {"cellM": 0.014, "drawn": 0.3, "size": [0.06, 0.16], "soft": 0.8, "share": 0.8, "tint": [0.4, 0.36, 0.31], "lessUnder": 0.2, "patchM": 0.07, "patchAt": [0.55, 0.65], "from": [0.2, -0.3]}, {"cellM": 0.035, "drawn": 0.5, "size": [0.35, 0.75], "soft": 0.3, "share": 0.85, "tint": [0.62, 0.66, 0.72], "lessUnder": 0.0, "patchM": 0.1, "patchAt": [0.42, 0.56], "from": [-0.25, -0.7]}, {"cellM": 0.008, "drawn": 0.5, "size": [0.12, 0.4], "soft": 0.75, "share": 0.8, "tint": [1.15, 1.35, 1.31], "lessUnder": 0.0, "patchM": 0.06, "patchAt": [0.4, 0.55], "from": [-0.15, -0.5]}]},
-    "scratch": {"acrossM": 0.02, "alongM": 0.5, "wide01": 0.04, "sets": [{"turnDeg": 62, "long01": 1.0, "drawn": 0.35}, {"turnDeg": -48, "long01": 0.7, "drawn": 0.3}, {"turnDeg": 84, "long01": 0.5, "drawn": 0.25}], "from": [-0.05, -0.3], "share": 0.85, "tint": [0.55, 0.33, 0.3]},
+    "freckle": {"sets": [{"cellM": 0.006, "drawn": 0.35, "size": [0.07, 0.16], "soft": 0.5, "share": 0.2, "tint": [0.62, 0.5, 0.42], "lessUnder": 0.85}, {"cellM": 0.016, "drawn": 0.25, "size": [0.05, 0.1], "soft": 0.6, "share": 0.25, "tint": [0.55, 0.42, 0.36], "lessUnder": 0.7}, {"cellM": 0.045, "drawn": 0.3, "size": [0.02, 0.04], "soft": 0.75, "share": 0.5, "tint": [0.38, 0.27, 0.22], "lessUnder": 0.3}]},
+    "spatter": {"take80Note": "Hand take 80 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: the arms): the fourth set (cells of 8 mm) was blue-grey (tint [0.62, 0.66, 0.72], half width 0.3 to 0.8 of its cell, soft 0.3). In the judged view of both hands its soft round dots lay in clusters on the forearm and read as mould: darker and cooler than the skin round them (MEASURED in the frame of take 79: 11.0% of the arm's skin lay under 0.90 of its surround, and there the ratio was r 0.807, g 0.824, b 0.853; the other sets and the freckles are warm). It is dried mud now, paler than the skin, in small flecks with an edge: tint [1.15, 1.35, 1.31], size [0.12, 0.4], soft 0.75. The builder's numbers.", "sets": [{"cellM": 0.004, "drawn": 0.5, "size": [0.08, 0.22], "soft": 0.7, "share": 0.3, "tint": [0.42, 0.38, 0.33], "lessUnder": 0.2, "patchM": 0.05, "patchAt": [0.52, 0.62], "from": [0.2, -0.3]}, {"cellM": 0.014, "drawn": 0.3, "size": [0.06, 0.16], "soft": 0.8, "share": 0.3, "tint": [0.4, 0.36, 0.31], "lessUnder": 0.2, "patchM": 0.07, "patchAt": [0.55, 0.65], "from": [0.2, -0.3]}, {"cellM": 0.035, "drawn": 0.5, "size": [0.35, 0.75], "soft": 0.3, "share": 0.4, "tint": [0.62, 0.66, 0.72], "lessUnder": 0.0, "patchM": 0.1, "patchAt": [0.42, 0.56], "from": [-0.25, -0.7]}, {"cellM": 0.008, "drawn": 0.5, "size": [0.12, 0.4], "soft": 0.75, "share": 0.3, "tint": [1.15, 1.35, 1.31], "lessUnder": 0.0, "patchM": 0.06, "patchAt": [0.4, 0.55], "from": [-0.15, -0.5]}]},
+    "scratch": {"acrossM": 0.02, "alongM": 0.5, "wide01": 0.04, "sets": [{"turnDeg": 62, "long01": 1.0, "drawn": 0.35}, {"turnDeg": -48, "long01": 0.7, "drawn": 0.3}, {"turnDeg": 84, "long01": 0.5, "drawn": 0.25}], "from": [-0.05, -0.3], "share": 0.5, "tint": [0.55, 0.33, 0.3]},
     "take75Note": "Hand take 75 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: the arms are smooth as wax, one tone from wrist to elbow): seen at 1:54 PM MT, Dec 7, in the judged view of both hands held up (preview tier) after take 74, the forearm at his left was still of one even orange-brown tone under its hairs: by code its middle read (65,42,25) and its far part (61,42,25), fine contrast 3.0 and 3.1 of 255. So the sheet alone changes, no shape: the tint along the arm comes in sooner and goes deeper (along.at, along.tint); the last sets of spatter are dried mud in patches the size of a thumb, none near the wrist and whole from a hand's breadth behind it, on every side of the arm; `scratch` is new: a few thin red-brown lines across the forearm, as vines and thorns leave them, read by the same keys as the arm's hairs (acrossM, alongM, wide01, sets, from, share, tint); and colour.overAll takes a little red out and lets a little blue in, a duller skin. The build's starting numbers, by eye.",
     "take73Note": "Hand take 73 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: the arms are smooth as wax, one tone from wrist to elbow, no hairs that read at this size): seen at 10:59 AM MT, Dec 7, in the judged view of both hands held up (preview tier) after take 72, the forearm at his left stood as one saturated orange brown from the wrist to the frame's edge, like plastic: its middle read (75,47,26) of 255 with its light between 44 and 57 from the 5th to the 95th hundredth, and no hair, freckle or dirt read at half size. So the sheet's ground is duller and less red (skin.sheet.colour.overAll), the hairs of the hand and of the arm are darker, the arm's thinner and longer and in five sets that lean one way (marks.hair), the soft wide changes of tone are wider and stronger (marks.flush, marks.mottle.darker), the arm darkens more toward the elbow and on its sunned side (marks.along, marks.sun), the knuckles are redder (marks.knuckle.share), and two new kinds of small round marks are drawn by new code in build.py: marks.freckle (three sets: fine freckles, larger spots, a few moles; fewer on the palm's side) and marks.spatter (dried specks of mud in patches, on the arm behind the wrist alone). Tried four times in scratch before it was written here (trials a to d; a's hairs drew as fat dark dashes like fur, b's ground stayed as orange as before). MEASURED in trial d's frame beside take 72's, the same view: the wrist (81,55,32) -> (72,54,35), the forearm's middle (75,47,26) -> (62,42,25), toward the elbow (75,44,24) -> (58,40,25); the sheet's mean over its used texels (155.4,116.3,96.2) -> (139.5,112.8,99.5). The shape and the sheet's lie are take 72's. The build's starting numbers, by eye beside take 72's frame; the kit shows the arms in no picture.",
     "groundNote": "Hand take 44 (the same note and fault): wide, soft change in the ground itself, so that the skin is not one even tone where the light washes the marks out. flush: patches sizeM wide go from a cooler to a redder tint. sun: the skin that faces up as the hand lies in its file, palm down (the back of the hand, of the fingers and of the arm), is browner by tint, from where its normal leans up by from to where it leans up by to. The knuckles' share went from 0.4 to 0.5 with them."
@@ -1084,6 +1085,7 @@
    "note": "The arm's own relief, pressed into the skin with the hand's (the same note of the lead's). Each form lies along a line on the arm: behind is how far behind the wrist the line starts and ends, in hands; roundDeg is where round the arm it starts and ends (0 the little finger's side, 90 the back, 180 the thumb's side, 270 the palm's side; a line with one place is a spot); height is how far the skin stands out along it (negative sinks in), wide how far to each side it reaches; fade01 is the share of the line over which it comes in and goes out at its ends; fold says the form is a fold of the skin and how deep the tone takes it for a crease (detail.tone). from is how far behind the wrist the arm's forms are whole. As the hand lies in its file, palm down, the hollow of the elbow faces the thumb's side and the back, and the elbow's point the little finger's side and the palm's side. The builder's starting numbers, by eye.",
    "take50Note": "Hand take 50 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: from the walker's own eyes the arms read smooth as wax, of one tone from wrist to elbow, with no hairs or veins that read at the frame's size and no wrist bones). At that size a pixel of the frame is about half a millimetre of the arm, so every mark is made wide enough and strong enough to stand in it. The forms of the arm stand out more, so that the forearm is no smooth cone: the two ends of the bones at the wrist (0.018 and 0.016 high, 0.06 and 0.05 wide; were 0.012, 0.014, 0.05, 0.045), the bone's line (0.011, was 0.008), the furrow down the back (0.009 deep, was 0.006), the muscles of the thumb's side (0.035, was 0.028); and seven stretches of three veins stand out of the skin (0.0055 high, 0.014 to each side): up the thumb's side, over the back, and up the palm's side with one branch.",
    "take79Note": "Hand take 79: three forms changed. 'the fold across the back of the wrist' is off (height 0 and fold 0, were -0.0025 and 0.3): at the size the walker sees his wrist it read as a line drawn across it. The two bone ends are small knobs now (thumb's side height 0.008, was 0.024; little finger's side 0.014, was 0.022): at the old heights they made a shoulder in the outline where the forearm meets the hand. The builder's numbers.",
+   "take81Note": "Hand take 81 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: the arms): the hard ridge along the middle of the forearm and the notch near its far end, which made it read as a branch in the judged view of both hands, came from these forms. The four stretches of the veins up the thumb's side and over the back are lower and a little wider (height 0.009, wide 0.012 of the hand's length; take 80 had 0.014 and 0.011): a soft cord that still has a lit and a shaded side; at 0.005 no vein read at all. The veins of the palm's side 0.007 (were 0.01). The bone's line is half as high and wider (0.007 at 0.05, was 0.014 at 0.028), the furrow shallower and wider (-0.007 at 0.05, was -0.013 at 0.04), the elbow's point lower and wider (0.01 at 0.14, was 0.018 at 0.11), its dimple -0.004 (was -0.007). The builder's numbers.",
    "take80Note": "Hand take 80 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 1: no veins that read at this size): the four stretches of the veins up the thumb's side and over the back of the forearm are higher and narrower (height 0.014 and wide 0.011 of the hand's length, were 0.01 and 0.016): about twice the slope, so that each has a lit and a shaded side at the size the walker sees his forearm. Seen in a trial frame of the view hands.test, unmarked, beside the frame before: near the wrist a narrow raised cord where a soft ridge was, and a fainter one beside it toward the elbow. The veins of the palm's side are as they were. The builder's numbers.",
    "from": 0.02,
    "forms": [
@@ -1155,13 +1157,13 @@
      "height": 0.014,
      "wide": 0.06
     },
-    {"name": "a vein up the thumb's side of the forearm, its first stretch", "behind": [0.12, 0.55], "roundDeg": [166, 140], "height": 0.014, "wide": 0.011, "vein": 1.0},
-    {"name": "a vein up the thumb's side of the forearm, its second stretch", "behind": [0.55, 1.15], "roundDeg": [140, 152], "height": 0.014, "wide": 0.011, "vein": 1.0},
-    {"name": "a vein over the back of the forearm, its first stretch", "behind": [0.2, 0.6], "roundDeg": [102, 80], "height": 0.014, "wide": 0.011, "vein": 1.0},
-    {"name": "a vein over the back of the forearm, its second stretch", "behind": [0.6, 1.0], "roundDeg": [80, 106], "height": 0.014, "wide": 0.011, "vein": 1.0},
-    {"name": "a vein up the palm's side of the forearm, its first stretch", "behind": [0.14, 0.6], "roundDeg": [252, 232], "height": 0.01, "wide": 0.016, "vein": 1.0},
-    {"name": "a vein up the palm's side of the forearm, its second stretch", "behind": [0.6, 1.2], "roundDeg": [232, 246], "height": 0.01, "wide": 0.016, "vein": 1.0},
-    {"name": "a branch of the vein of the palm's side toward the thumb's side", "behind": [0.6, 0.95], "roundDeg": [232, 204], "height": 0.01, "wide": 0.016, "vein": 1.0},
+    {"name": "a vein up the thumb's side of the forearm, its first stretch", "behind": [0.12, 0.55], "roundDeg": [166, 140], "height": 0.009, "wide": 0.012, "vein": 1.0},
+    {"name": "a vein up the thumb's side of the forearm, its second stretch", "behind": [0.55, 1.15], "roundDeg": [140, 152], "height": 0.009, "wide": 0.012, "vein": 1.0},
+    {"name": "a vein over the back of the forearm, its first stretch", "behind": [0.2, 0.6], "roundDeg": [102, 80], "height": 0.009, "wide": 0.012, "vein": 1.0},
+    {"name": "a vein over the back of the forearm, its second stretch", "behind": [0.6, 1.0], "roundDeg": [80, 106], "height": 0.009, "wide": 0.012, "vein": 1.0},
+    {"name": "a vein up the palm's side of the forearm, its first stretch", "behind": [0.14, 0.6], "roundDeg": [252, 232], "height": 0.007, "wide": 0.016, "vein": 1.0},
+    {"name": "a vein up the palm's side of the forearm, its second stretch", "behind": [0.6, 1.2], "roundDeg": [232, 246], "height": 0.007, "wide": 0.016, "vein": 1.0},
+    {"name": "a branch of the vein of the palm's side toward the thumb's side", "behind": [0.6, 0.95], "roundDeg": [232, 204], "height": 0.007, "wide": 0.016, "vein": 1.0},
     {
      "name": "the bone's line down the little finger's side, from the wrist to the elbow's point",
      "behind": [
@@ -1172,8 +1174,8 @@
       35,
       -25
      ],
-     "height": 0.014,
-     "wide": 0.028,
+     "height": 0.007,
+     "wide": 0.05,
      "fade01": 0.15
     },
     {
@@ -1186,8 +1188,8 @@
       95,
       70
      ],
-     "height": -0.013,
-     "wide": 0.04,
+     "height": -0.007,
+     "wide": 0.05,
      "fade01": 0.2
     },
     {
@@ -1228,8 +1230,8 @@
       330,
       330
      ],
-     "height": 0.018,
-     "wide": 0.11
+     "height": 0.01,
+     "wide": 0.14
     },
     {
      "name": "the dimple beside the elbow's point",
@@ -1241,7 +1243,7 @@
       20,
       20
      ],
-     "height": -0.007,
+     "height": -0.004,
      "wide": 0.07
     },
     {
