@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:17 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:26 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:26 PM MT, Dec 7: the spider's thirtieth take laid (the thinner file with more and slimmer hairs; a drawing alone); the four run on it
+
+- Laid and pushed at 10:25 PM MT: `eeec9f7b0b11959ec977b19b93a1f3aae903dabf`, the spider's thirtieth take beside the fight's picture, by my own recommendation (the lead's n3045, point 2), where one revert takes it back. Six files: `public/models/spider/spider.rough.glb` (the file of the rough and preview tiers: 14,454 hairs where it had 8,920, each 1.45 times the film hair's breadth where it had 1.8; 3,921,256 bytes; sha256 `823eae29f18b0d67bcb0ff0cb91e95ef6086e93315d72cad25812bcec13fce59`), its record (`body.json`, `model.json`, `parts.json`), the row in `ASSETS.md` and the unit's recipe. No code and no test. The body's own file of the film tier is unchanged, byte for byte. From the bake branch at `e4b5d1bf14308622bdbdde2c7aa4b743e427d816`.
+- MEASURED on its tree before the commit (10:18 to 10:25 PM MT): tsc exit 0; my near files 54 passed; the whole take's test 23 passed with 40648 ticks and the sum `b4a4bb9808cd60528751e293800b776e488a482b00570181520a4d277a524b09`, the same as on the tip before it (main's batch 92 moved the take to that count and sum, by the performer's files, not by a commit of mine); the performer's whole test 111 passed. It does not move the performer's whole take.
+- Its cost, MEASURED at the rough tier (the fight at tick 520, six frames each, the same view, this machine): 21.08 s a frame before, 21.33 s after, 20.17 s with no hair at all: 5.8 percent over no hair where it was 4.5, under a tenth.
+- The four run alone on `eeec9f7b` since 10:26 PM MT (tsc and the build have ended with exit 0; the tests run). This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 10:17 PM MT, Dec 7: slip 263 said; the thinner coat's denser trial measured, the first trial chosen (the four have not run on this commit)
 
 - Slip 263 (about 10:14 PM MT, Dec 7): my memory was cut once more, right after the second trial ended, and I went on for about 3 minutes before the reread: I committed and pushed the bake branch's `e4b5d1bf` (its table of numbers alone), baked both files at that commit in scratch, wrote one line of my own notes and three scratch scripts, read this repo's texts of the spider's file by search, and brought my working tree to the pushed tip. No picture was opened, no mail sent, nothing was pushed to this branch, and nothing that moves the performer's take was pushed. The reread is done whole now.
