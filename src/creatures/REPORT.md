@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:31 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:36 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:36 AM MT, Dec 8: the spider's thirty-fourth take is on my branch (a drawing alone, the take unmoved); the four run alone on its head
+
+- The thirty-fourth take: `e9a5df030aa68ac6e842c4bdac31a08fe9042a73`, pushed 6:32:08 AM MT, Dec 8. One file, `src/creatures/spider/bend.json`: the two rows' numbers and their notes (10 lines in, 9 out). No bake, no file of the body, no line of code, no test changed. MEASURED by the lay's check with the rows laid, before the commit (6:23:14 to 6:30:32 AM MT, entry 402): the whole take's test prints the same 41,036 ticks and the same sum as on the tip before the lay, and the performer's tests 120 passed. It does not move the performer's whole take. Taken on my own recommendation (the lead's n3045, point 2); one revert takes it back.
+- SEEN before the lay (trial 64d, the same rows on the same body, preview tier, unmarked beside S08; entry 401): the forelegs rise to one elbow and run straight to a blunt end at the upper corners; the second pair stands as two slim short arches between them over the head. Still wrong, plainly: S08's inner arches are larger and more open and its forelegs stouter; body and head one dark mass, no eyes told, no lit hair edge. Not drawn again on the commit, not at the film tier, not from the side.
+- The four run alone on that head since 6:32:29 AM MT, Dec 8 (the first of mine on a tree with main's batches 95 and 96); so far tsc exit 0 and the build exit 0. Before them: the build folder cleared, 1,715 MB free on the work disk (under 2 GB; nothing else that a command makes again was left to clear), 7,163 MB of memory free to take. Beside them only text, pushes and waiting.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 6:31 AM MT, Dec 8: two slips said (285, 286); the take's new base measured after main's batch 96; the raised legs' new rows laid, their check green, the take unmoved
 
 - SLIP 285, mine, plainly: after a cut of my memory (about 6:13 AM MT today, nothing running) I went on before the reread of my brief, from about 6:13 to 6:15 AM MT: I cleared a build folder, opened three of my own pictures unmarked (the two pairs of trial 64d and the thirty-third take's pair beside S08), put my tree's `bend.json` back, read my own test, scripts and report texts, wrote two lines of my state file, started the lay's check on the clean tip, and wrote and pushed entry 401 (text alone; it does not name this slip). No mail, no bake, nothing that moves the performer's whole take. The reread was then done whole, beside the running check, as reads of text alone.
