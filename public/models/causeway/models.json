@@ -78,7 +78,7 @@
     "height": "near-right-head-flat-disc-and-fringe.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1262969
+     "height": 1259252
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -88,7 +88,7 @@
     "height": "near-right-head-flat-disc-and-fringe.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1373358
+     "height": 1380843
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -98,7 +98,7 @@
     "height": "near-right-head-flat-disc-and-fringe.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 476430
+     "height": 469849
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -248,7 +248,7 @@
     "height": "causeway-deck-paved-way.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1615633
+     "height": 1635603
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -258,7 +258,7 @@
     "height": "causeway-deck-paved-way.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1767236
+     "height": 1814323
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -268,7 +268,7 @@
     "height": "causeway-deck-paved-way.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 309507
+     "height": 309978
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -2049,20 +2049,20 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
-     "bytes": 1741884,
-     "sha256": "0afa8bc2e6dfb5051f98b8e6d7078812add58d2e5760e302e7eb4e6d1e1c9cb7",
+     "bytes": 1735656,
+     "sha256": "d70e371f23e7c4c5122639340a4df7c3e22f561985fac20fc66e22918c0e5db4",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 10724,
-       "points": 5335
+       "triangles": 10727,
+       "points": 5337
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8416,
-       "points": 4209
+       "triangles": 8423,
+       "points": 4216
       },
       {
        "material": "fern",
@@ -2077,8 +2077,8 @@
        0.923
       ],
       [
-       0.8944,
-       -0.1815,
+       0.8955,
+       -0.1819,
        1.378
       ]
      ],
@@ -2214,7 +2214,7 @@
       "attribute": "_TONE",
       "stone": [
        1.0,
-       1.5602844900761141,
+       1.5541946990667284,
        9.0
       ],
       "roots": 0.4,
@@ -2267,8 +2267,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 476430,
-      "sha256": "3072b983c4859a5b6693533eba0828bebd4d9efda5ac6cb54e927e20d4f7f84f",
+      "bytes": 469849,
+      "sha256": "b7e24930d13b398de1876d5d4b01c884e47eb59dc0063ac711904f6436e4b726",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2276,20 +2276,20 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
-     "bytes": 4781192,
-     "sha256": "51929db0ddaf56f7aca8e9a20cf28469d2f90f31bc6d38daeef8525c70bef059",
+     "bytes": 4769588,
+     "sha256": "ab89f7096cb6f37c45f2dd3f04a28214929790ce058fdd8b9b462ed302bdd91d",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 32926,
-       "points": 16432
+       "points": 16434
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25854,
-       "points": 12928
+       "triangles": 25859,
+       "points": 12935
       },
       {
        "material": "fern",
@@ -2299,13 +2299,13 @@
      ],
      "plantFeet": [
       [
-       0.6971,
-       -0.5292,
+       0.6969,
+       -0.529,
        0.923
       ],
       [
-       0.8961,
-       -0.1822,
+       0.8956,
+       -0.182,
        1.378
       ]
      ],
@@ -2441,7 +2441,7 @@
       "attribute": "_TONE",
       "stone": [
        1.0,
-       1.5279818553146718,
+       1.523860240342567,
        9.0
       ],
       "roots": 0.4,
@@ -2494,8 +2494,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1373358,
-      "sha256": "a9681b0dc26306270f6b932488e6a13b2c57c54072d205c6ae314983b5c81d90",
+      "bytes": 1380843,
+      "sha256": "9aa0e9adc18adacb1cc04b0d1e29555cbdedbbca95cdef10481eaaecf7fe43c3",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2503,20 +2503,20 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
-     "bytes": 8432800,
-     "sha256": "e5886304cb9fbe81b0ee558bda18d8fe30bf41dc1db670d698df406cb5db1d06",
+     "bytes": 8454408,
+     "sha256": "2e77ea8d7776bacf4e080c2d82e9aadd068e4719f0016e949918ce5504b1a590",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 89992,
-       "points": 44964
+       "points": 44966
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 65977,
-       "points": 32989
+       "triangles": 65981,
+       "points": 32996
       },
       {
        "material": "fern",
@@ -2526,13 +2526,13 @@
      ],
      "plantFeet": [
       [
-       0.697,
-       -0.5291,
+       0.6969,
+       -0.529,
        0.923
       ],
       [
-       0.8966,
-       -0.1823,
+       0.8955,
+       -0.1819,
        1.378
       ]
      ],
@@ -2668,7 +2668,7 @@
       "attribute": "_TONE",
       "stone": [
        1.0,
-       1.5129471565441293,
+       1.5105324132637035,
        9.0
       ],
       "roots": 0.4,
@@ -2721,8 +2721,8 @@
       "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1262969,
-      "sha256": "162de71304fc817dbc653e966a449d744bf9897ea241b1115b41a641ac6131b7",
+      "bytes": 1259252,
+      "sha256": "865d70f138245f4076670356524d31f8cdebe3d07253114a39deeece65ed24b4",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5336,15 +5336,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/causeway-deck-paved-way.rough.glb",
-     "bytes": 457524,
-     "sha256": "4abf0e198b4d4978019354b0797c6c0d660e1c75268fef8486f07398f8a6d765",
+     "bytes": 421636,
+     "sha256": "d736cbb27d1b09825f082b76eda25f63a52adf856aed2d447c923f7be866bf03",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 4422,
-       "points": 2651
+       "triangles": 4472,
+       "points": 2826
       }
      ],
      "plantFeet": [],
@@ -5392,7 +5392,10 @@
        "stoneJointDepthM",
        "stoneJointEdgeM",
        "stoneJointWidthM",
+       "stoneSlabDropM",
        "stoneSlabM",
+       "stoneSlabTone",
+       "stoneSlabWet",
        "stoneWear"
       ]
      },
@@ -5406,8 +5409,8 @@
       "file": "public/models/causeway/causeway-deck-paved-way.rough.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 1024,
-      "bytes": 309507,
-      "sha256": "c13524615af32a531623189805cc57c7385e7f067c1d3312297fd9e507874a22",
+      "bytes": 309978,
+      "sha256": "8e3bf95e3a224769d62f57b2e2f71083480abc9f04a6b1c240179242ec423fca",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5415,15 +5418,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/causeway-deck-paved-way.preview.glb",
-     "bytes": 1894592,
-     "sha256": "090af52464b70b5b83db44177bec46fad153a70964af4454b090c48278bb5aec",
+     "bytes": 1922048,
+     "sha256": "93c2918f90adcff39fa0caade08ed702b86f13fa189575fc237d08cf85d92956",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 12272,
-       "points": 7034
+       "triangles": 12477,
+       "points": 7297
       }
      ],
      "plantFeet": [],
@@ -5471,7 +5474,10 @@
        "stoneJointDepthM",
        "stoneJointEdgeM",
        "stoneJointWidthM",
+       "stoneSlabDropM",
        "stoneSlabM",
+       "stoneSlabTone",
+       "stoneSlabWet",
        "stoneWear"
       ]
      },
@@ -5485,8 +5491,8 @@
       "file": "public/models/causeway/causeway-deck-paved-way.preview.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 2048,
-      "bytes": 1767236,
-      "sha256": "f3ebf58f1dec73879ecc87ab3a8756e10fda280e960649947f7505e5fac6947d",
+      "bytes": 1814323,
+      "sha256": "eeada5cba2f71e940907aaa5f1984a2cb13ab4b4a7db3cbcfe2f0e74f00c2abd",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5494,15 +5500,15 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/causeway-deck-paved-way.glb",
-     "bytes": 2691532,
-     "sha256": "b56cc82b9aa975be5ad00f240a51cd86e9c6e852f536518a58fde20ce6835854",
+     "bytes": 2672244,
+     "sha256": "5c13f05c8b4dab0f33f8b7b74396e03b4bbacde382fe04ac4ff223bd75e9f074",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-paving",
-       "triangles": 34248,
-       "points": 18709
+       "triangles": 34329,
+       "points": 18870
       }
      ],
      "plantFeet": [],
@@ -5550,7 +5556,10 @@
        "stoneJointDepthM",
        "stoneJointEdgeM",
        "stoneJointWidthM",
+       "stoneSlabDropM",
        "stoneSlabM",
+       "stoneSlabTone",
+       "stoneSlabWet",
        "stoneWear"
       ]
      },
@@ -5564,8 +5573,8 @@
       "file": "public/models/causeway/causeway-deck-paved-way.stone-height.png",
       "material": "causeway-paving",
       "sizePx": 2048,
-      "bytes": 1615633,
-      "sha256": "e3acdfb90e81894f3cc61887cb0f13442ba31d5b71e7b9eee405f035fe024d63",
+      "bytes": 1635603,
+      "sha256": "f3227966272733b27e89a596ff80385618cad0c1017b3819149511f2929cca74",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -5577,8 +5586,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 586920,
-     "sha256": "6f46c3d5c81763cc1a8dc1ebd532f1248449b09fc7460e89302b521348440cf2",
+     "bytes": 605844,
+     "sha256": "cf1ce9cf9a9f0cbda54bc8efb5bb12ffd283651cfce2d86df9ee811c058f5c10",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -5629,8 +5638,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -5652,8 +5663,8 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 586920,
-     "sha256": "6f46c3d5c81763cc1a8dc1ebd532f1248449b09fc7460e89302b521348440cf2",
+     "bytes": 605844,
+     "sha256": "cf1ce9cf9a9f0cbda54bc8efb5bb12ffd283651cfce2d86df9ee811c058f5c10",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -5704,8 +5715,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -5727,8 +5740,8 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 586920,
-     "sha256": "6f46c3d5c81763cc1a8dc1ebd532f1248449b09fc7460e89302b521348440cf2",
+     "bytes": 605844,
+     "sha256": "cf1ce9cf9a9f0cbda54bc8efb5bb12ffd283651cfce2d86df9ee811c058f5c10",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -5779,8 +5792,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -5806,8 +5821,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 595124,
-     "sha256": "3ba4ee73f5ff4f7bc61ca43d924b4172632ac694d79d3a583b77b470546ad62c",
+     "bytes": 615860,
+     "sha256": "1a6cbfc7d712f3296145a2b25db603b0283b8eeecead2fcc60d647b67af57bb9",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -5857,8 +5872,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -5880,8 +5897,8 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 595124,
-     "sha256": "3ba4ee73f5ff4f7bc61ca43d924b4172632ac694d79d3a583b77b470546ad62c",
+     "bytes": 615860,
+     "sha256": "1a6cbfc7d712f3296145a2b25db603b0283b8eeecead2fcc60d647b67af57bb9",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -5931,8 +5948,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -5954,8 +5973,8 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 595124,
-     "sha256": "3ba4ee73f5ff4f7bc61ca43d924b4172632ac694d79d3a583b77b470546ad62c",
+     "bytes": 615860,
+     "sha256": "1a6cbfc7d712f3296145a2b25db603b0283b8eeecead2fcc60d647b67af57bb9",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -6005,8 +6024,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -8927,8 +8948,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/kerb-left.rough.glb",
-     "bytes": 570504,
-     "sha256": "32b1db52515220d3133fe4922038439088596daa8469dfb342514e2805f100ab",
+     "bytes": 585272,
+     "sha256": "a733aa839bf6aa8fcdef77026573f57522e66780a1bfecc5560bc558353724c9",
      "layoutSolid": "Kerb, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -8980,8 +9001,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -9003,8 +9026,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/kerb-left.preview.glb",
-     "bytes": 1695212,
-     "sha256": "7e12d1554a06f664bbd04ba840f4389cdc6842cf1f74165370e85cae72e09a96",
+     "bytes": 1728996,
+     "sha256": "a8aa0ce9a0541993e998eec76508a056590d50ea24dafebac1fd08aa3b5bb4a3",
      "layoutSolid": "Kerb, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -9056,8 +9079,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -9079,8 +9104,8 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/kerb-left.glb",
-     "bytes": 2316960,
-     "sha256": "b4479da363e15950ecc5337391869f675dee39236d367edc1ade6e9ddf31401a",
+     "bytes": 2400740,
+     "sha256": "a2f161fb9f8fda1e76dbb27fce93964036e13dd1217e3baf67a7fdb4083b416d",
      "layoutSolid": "Kerb, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -9132,8 +9157,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -9159,8 +9186,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/kerb-right.rough.glb",
-     "bytes": 572636,
-     "sha256": "4af90011e3943b29751b86bcfc42de4dc8fc301d23543a1fbbe9f77739716fe6",
+     "bytes": 587292,
+     "sha256": "a7d842cc2c1075fdbcb4f16b479dfe737b34558c1187ff56516b0ea04d6b6eea",
      "layoutSolid": "Kerb, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -9210,8 +9237,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -9233,8 +9262,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/kerb-right.preview.glb",
-     "bytes": 1670468,
-     "sha256": "3f83c06bd074a8308f9492fa796445548927508cd1f977b22bb7cc3e30bae403",
+     "bytes": 1704728,
+     "sha256": "25420b7794fbc2fe1700ad205d793a071e23ff9bbbaf7546e32fe1afe2254897",
      "layoutSolid": "Kerb, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -9284,8 +9313,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
@@ -9307,8 +9338,8 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/kerb-right.glb",
-     "bytes": 2291080,
-     "sha256": "d85e671b3f9bf1b05c29d1c67df60c147a4187204b6650fb1ccc4228fabb3a60",
+     "bytes": 2375564,
+     "sha256": "9d7b96e44b50558ba16fdb62146778b27e87bab95c53098e368c6495da6c2fed",
      "layoutSolid": "Kerb, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -9358,8 +9389,10 @@
       "stoneOwn": [
        "stoneJointDepthM",
        "stoneJointEdgeM",
+       "stoneMossTop",
        "stoneSlabDropM",
-       "stoneSlabM"
+       "stoneSlabM",
+       "stoneSlabTone"
       ]
      },
      "stone": {
