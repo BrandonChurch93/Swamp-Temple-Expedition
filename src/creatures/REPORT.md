@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:31 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:41 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:41 PM MT, Dec 8: the thirty-sixth take at the film tier beside picture 08, on a tree with batch 100: what is seen
+
+- Drawn alone, 1:21:56 to 1:41:06 PM MT, Dec 8, on `7a4248cf86e97b16e0b1cc33c49aa99758e6549c` (main `b04027f1` in, with batch 100): the build exit 0, the still exit 0; the hall's run at tick 520 (the rear's hold), film tier, from the scratch camera set back and from the walker's eyes. After it my working tree differed in 0 files; the build folder is cleared again (a build makes it again).
+- SEEN, each beside picture 08, unmarked, by my own eye (nothing here is called finished). From the walker's eyes the animal fills the frame: two dark lobes with a parting, thin dark fangs under them, the body a broad brown pelt, the legs thick brown furred columns. From the camera set back the whole animal stands with all its feet: the two forelegs raised to the upper corners, the second pair small between them, the hind body round and low.
+- Its three largest gaps at the film tier, the furthest first:
+  1. No hair's edge is lit. The animal is one mid-brown shape before a pale grey-blue hall, where picture 08's coat glows warm along every leg and over the body against gold light from behind. The light and the hall's air are the look's; the lit edge is asked of it by the deputy (its note n3121).
+  2. The legs. Each joint wears a hard ring of dark and pale bristles, a striped cuff, where picture 08 has a rounded knee with soft paler hair. The raised forelegs are straight poles with one kink; picture 08's bend at two places and thin toward a curled tip. The legs are one thickness of dense pelt; picture 08's are slimmer under a loose long fringe.
+  3. The body. Under the lobes it is one wide furred mass with no part told; picture 08 has a dark shield with a sheen, and a large round hind body lit from behind.
+- Next: the knees (the cuff's bristles), by the bake's numbers, in scratch first.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 1:31 PM MT, Dec 8: a film-tier still of the fight with the thirty-sixth take on a tree with batch 100 is being drawn
 
 - Under way since 1:21:56 PM MT, Dec 8, alone, in my working tree at `7a4248cf86e97b16e0b1cc33c49aa99758e6549c` (entry 446; main `b04027f10d7c364f3c34662f2c7816cfd63e61fd` in, with batch 100): the build and one still of the fight at the rear's hold (tick 520) at the film tier, from the scratch camera set back and from the walker's eyes, each to be put beside picture 08, unmarked. The two spider files on the tree are the thirty-sixth take's (MEASURED by bytes against their bake before the start). No result yet; nothing has been seen.
