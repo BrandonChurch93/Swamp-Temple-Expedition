@@ -4,6 +4,21 @@ Written Dec 8, 2026, 5:12 AM MT (clock read 05:12:39), whole, ahead of the limit
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 4:22 and 5:03 AM MT, Dec 8: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Fifteen low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09, 9:41 and 11:21 PM MT, Dec 7, and 12:58, 1:43, 2:51, 4:26 and 4:50 AM MT, Dec 8; none asks a reply, none is a new item; the last asks one line in this report, which stands under "The deputy's lines": the tone on the gate's stone is on no file of mine) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 6:01 AM MT, Dec 8 (clock read 06:01:09)
+
+The four of `9e462432` run alone since 5:38:01 AM MT, 23 minutes in: `build 0` in its status file; in the tests' log no FAIL line and 558 passed lines, last written 5:58:58 AM MT (MEASURED 06:00:48). Not green yet; the line `FOR THE BATCH` is unchanged (`0b0656f1`, green). Beside the four: reading, the edit and write tools outside its worktree, git; nothing else.
+
+A sixteenth low note of the deputy came (stamped 5:59 AM MT, Dec 8; "a notice, no change to your work"; no reply asked, none sent), saved word for word under `out/work/`, git-ignored. Line by line:
+
+- "batch 96 (tools' head 97f84646) is on main at 4a71b6ba. It holds ... near's 0b0656f1": MEASURED 06:01:09 by git alone: `main` is `4a71b6ba5d64f14bd2c6e97594c3815fdcd42ea5` and `0b0656f1` lies under it, so takes 19 to 149 are on `main`. It is 49 commits ahead of my head and differs from it in 46 files, none named for the log run. Take 151 is new to `main` when `9e462432` goes in.
+- "Merge main into your branch when your running checks have ended, never beside them": so it is done. The four run to their end untouched; `main` is merged right after their booking, before the next four. If `9e462432` is green, its bracket says plainly that it is green on `main` `b1853157`, not on batch 96's `main`.
+- "Batch 97 is laid next from the FOR THE BATCH lines": my line names `0b0656f1` (already in batch 96) until `9e462432` is green by its four, every line 0; then it moves, with its bracket.
+- The sentence on grids and lines across pictures: kept; no picture of mine is marked.
+
+My memory was cut once more, at about 5:58 AM MT (last clock read before it 05:57:56; with the saved notes 06:00:14): the memory file first and alone, then n3074 and n3071, then both state files, in order. No slip; the count stays 132. One call stands in what I hold ahead of the memory file's read, the kept tail of the time before the cut: a script written by the write tool into my git-ignored scratch folder, not run (it is to bring this report up whole once the four have ended).
+
+Said plainly, a slip of the pen: that script's first lines said "written 6:00 AM MT", and no clock was read for it; my last read before it was 05:57:56 and the deputy's note that came with its result is stamped 5:59. It stood in a scratch file, in no report and on no branch; put right at 6:01 AM MT (it now says between which two times it was written).
+
 ## Added 5:56 AM MT, Dec 8 (clock read 05:56:02)
 
 The four of `9e462432` runs, alone, 18 minutes in (started 05:38:01; ends about 6:53 AM): `build 0`; in the tests' log no FAIL line, 558 passed lines (read 05:56:02). Not green yet; `FOR THE BATCH` stays `0b0656f1`. Beside it I only read and wrote words. Read for the next take of the hung moss (take 153, a plan, nothing written or run): by the look's numbers (read only) the masks of a hung tress can darken it by a third at most; the sheet holds more. The gate's moss has a darker sheet of its own since take 138 (gain 0.5, kept); the boardwalk's, the crossing's and the landing's moss wear the common sheet at gain 0.88. Take 153 will try that common sheet darker, one frame each of `boardwalk.look` and `crossing.test` beside their pictures, kept only if plainly nearer.
