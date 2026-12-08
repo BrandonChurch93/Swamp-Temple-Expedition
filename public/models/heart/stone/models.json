@@ -233,7 +233,7 @@
    ],
    "triangles": 7680,
    "bytes": 298268,
-   "sha256": "186ed9d78e73c66c6ac8ac66e23bd57f30c67174c93beae6bc09e92acebe37bb"
+   "sha256": "24737cbe68879a393479f074956184c1ec5c1c257ab2fb7cfb385e71160b6541"
   },
   {
    "part": "heart.giant-tree-of-the-heart-trunk",
@@ -243,7 +243,7 @@
    ],
    "triangles": 81600,
    "bytes": 2976020,
-   "sha256": "88a277d26065ebf3416ba7832da45432c7fe84b49c0aceee13439ee025b42d06"
+   "sha256": "b0f6f53e352546c7b4c620c891ae34fcc47108a4f19e728ff1465e947c926fcc"
   },
   {
    "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
@@ -254,7 +254,7 @@
    ],
    "triangles": 33498,
    "bytes": 1592104,
-   "sha256": "8ca9975be0c354b65b46046c8728ca8e538e90601b643e3d3873cf54e7bd6cdf"
+   "sha256": "5493094cc1a3bda3bb5d66469b5d953513c87a749ad4e964210a94dc72ff31e5"
   },
   {
    "part": "heart.orchids-at-the-foot-of-the-tree",
@@ -326,7 +326,7 @@
    ],
    "triangles": 66456,
    "bytes": 2643260,
-   "sha256": "52ac477ffb701e29e9d4521972e7d5b1b68c8138dfe62ddf92bde9f72d65eaee"
+   "sha256": "f413305a2bba17c51b4c9bed6082e580d03d6b7d8a35ba0d3806bae7e2363cec"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1148,7 +1148,7 @@
    ],
    "triangles": 8980,
    "bytes": 401416,
-   "sha256": "e68fa2135963050e0bf48bab24476110ffe15c79324666d7887906988f21c3bd"
+   "sha256": "9dfd3c39cc69c5d6dfb6f1e49633b37153cbb618e3eeaece08d5a63720c2d738"
   },
   {
    "part": "heart.step-up-to-the-heart-1",
@@ -1229,7 +1229,7 @@
    ],
    "triangles": 2580,
    "bytes": 111012,
-   "sha256": "50884c3bd4a5d81844ddf098991fcd4b815181740be166f63b75d0ac85b904d9"
+   "sha256": "32b833b54f284ed38690dc5d37917ade480eb0a1e3dd0bf20b4d0b253a9f549a"
   }
  ],
  "held": [],
