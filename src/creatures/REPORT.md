@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:00 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:14 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:14 AM MT, Dec 8: slip 301 said; the head's fourth trial seen; a fifth for the thighs' pale thorns (scratch, nothing laid)
+
+- SLIP 301, said plainly: after a cut of my memory (about 11:08 AM MT, nothing running) I went on before the reread of my saved brief: one read of two values in the bake's `proportions.json` on the bake's tree, the edit of two values there for trial t66e (uncommitted), two lines of my own state file, the bake of t66e, the start of its scratch drawing and one poll of its wait. No picture, no mail, no commit, no push, nothing that moves the take. The reread was then done whole, beside the running scratch drawing, as reads of text alone; no later note of the lead's lies there.
+- Trial t66d was drawn in scratch at the fight's rear (tick 520, preview tier), ended 11:06 AM MT; the tree was put back with no file differing.
+- SEEN by my own eye, one scratch cut of three heads side by side (picture 08, t66c, t66d) and one enlarged cut of my own frame, unmarked: the eyes are now small and dark and the head reads as two dark furred lobes with a parting, nearer picture 08: kept. The pale thorns on the thick raised thighs stand as before though no long hair is left on the legs: they are the coat's own hairs that lean least (`legs.hair.leanDiffer01` 0.45 lets a hair stand as low as about half the lean), a whole side turned to the carried light. In the preview tier's thinner coat the thigh reads as a near-black tube with sparse pale broad thorns.
+- Trial t66e (over t66d: the coat's hairs on the legs all lean nearly alike, `legs.hair.leanDiffer01` 0.15 for 0.45; the long hairs back at `legs.hair.guardShare01` 0.15, finer and darker as in t66c) is baked (MEASURED by its print: the film tier's file 9,634,956 bytes with 35,112 hairs, the thinner 3,970,192 with 14,601) and is being drawn in scratch as this entry is written. Nothing is laid on this branch yet.
+- Still wrong beside picture 08, worst first: no lit hair edge on legs and body (the rim's strength is the look's row); the thighs' pale thorns; knees not told.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 11:00 AM MT, Dec 8: the head and the legs' long hairs, third and fourth trial (scratch, nothing laid)
 
 - Trial t66c (over t66b: the legs' long hairs finer, laid nearer the limb and their tips nearly the coat's tone, `legs.hair.guardTipTone` 0.75 for 1.2, `guardWide01` 0.35 for 0.45, `guardLeanDeg` 80 for 76; the jaws' hair darker at its tip, `jaws.hair.tipTone` 0.9 for 1.8) was baked and drawn in scratch at the fight's rear (tick 520, preview tier), ended 10:58 AM MT; the tree was put back with no file differing.
