@@ -517,17 +517,20 @@ export class StandInWorld implements DrawableScene {
 
   /**
    * The water a look draws the picture's marks in, where the look does not say where it draws them: a box round
-   * every sheet of water the drawer holds, from its face down as deep as it is. Null where a sheet names no depth
-   * or a mark that draws lies over no sheet in plan: then no box tells where it draws.
+   * every sheet of water the drawer holds, from its face down as deep as it is. A sheet that names no depth is
+   * told by its face alone: from over it, all that lies in it is seen through the face. Null where the eyes lie
+   * under such a face, or a mark that draws lies over no sheet in plan: then no box tells where it draws.
    */
-  private sheetsOf(picture: Pick<WorldPicture, 'waterMarks' | 'tick'>): readonly Box[] | null {
+  private sheetsOf(picture: Pick<WorldPicture, 'waterMarks' | 'tick' | 'eyes'>): readonly Box[] | null {
+    const eyes = picture.eyes.p;
     const boxes: Box[] = [];
     for (const kept of this.kept.values()) {
       if (kept.thing.shape.kind !== 'water') continue;
       const deep = kept.thing.shape.depthM;
       kept.mesh.updateMatrixWorld();
-      const box = deep === null ? null : boxOfShape(kept.mesh, deep);
+      const box = boxOfShape(kept.mesh, deep ?? 0);
       if (box === null) return null;
+      if (deep === null && eyes[1] < box[4] && eyes[0] >= box[0] && eyes[0] <= box[3] && eyes[2] >= box[2] && eyes[2] <= box[5]) return null;
       boxes.push(box);
     }
     const over = (mark: WaterMark): boolean => boxes.some((b) => mark.at[0] >= b[0] && mark.at[0] <= b[3] && mark.at[2] >= b[2] && mark.at[2] <= b[5]);

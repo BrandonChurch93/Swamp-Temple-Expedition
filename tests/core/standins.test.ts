@@ -414,10 +414,20 @@ describe('the drawer of stand-ins and the marks on the water, as the gathering o
     expect(shown(world, 6, 2, [mark(1, { at: [30, 0, 1] })])).toBeNull();
     expect(shown(world, 7, 2, [])).toBeNull();
     expect(shown(world, 8, 2, [])).toEqual([]);
-    // A sheet that names no depth: no box round it. (The sheet built anew is told as a thing that came, by its ball.)
+    // A sheet that names no depth is told by its face alone, where the eyes stand over it.
     const other = new StandInWorld(numbers);
     expect(shown(other, 0, null, [])).toBeNull();
     expect(shown(other, 1, null, [])).toEqual([]);
-    expect(shown(other, 2, null, [mark(1)])).toBeNull();
+    expect(shown(other, 2, null, [mark(1)])).toEqual([pools[0], [-4, 0, -6, 4, 0, 6]]);
+    // Eyes under such a face (the small world's eyes stand at the middle of the plan): nothing tells what they see in the water.
+    const under = new StandInWorld(numbers);
+    const lifted = (tick: number, marks: readonly WaterMark[]) => {
+      const base = picture(0);
+      under.show({ ...base, things: [...base.things, { ...sheet(null), pose: { p: [0, base.eyes.p[1] + 1, 0], q: NO_TURN } }], tick, waterMarks: marks });
+      return under.takeMoved();
+    };
+    expect(lifted(0, [])).toBeNull();
+    expect(lifted(1, [])).toEqual([]);
+    expect(lifted(2, [mark(1)])).toBeNull();
   });
 });
