@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 19,950 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 65,318 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 65,418 |
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 3,486 |
 
-The triangles above are take 53's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 54's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -750,3 +750,15 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take it back: set the jacket's numbers back from `take53Note` in the bake's shapes and remove `courseM`, `run` and `blockM` from the row `^Jamb`.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 3 files new, 22 the same bytes (MEASURED). 25 files. The full set 380,900 triangles and 19,458,008 bytes, the smaller set 45,563 triangles and 2,714,644 bytes.
+
+## Take 54 (Dec 8, 2026, 12:32 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `3e9539fe`; the same command as take 1.
+- The deputy's picture note of 10:02 PM MT, Dec 7, on `sideroom.test` of `main` beside picture 11: `wears only scraps (the picture: jacket and trousers)`; the page's still of takes 52 and 53 beside S11 (its gap line above), gap 1: `the jacket is a dark blotched shell round the cage`, `the sleeves and the trouser legs are dark mottled lumps with ragged ends`.
+- The cloth's tone (`things.skeleton.clothStain`, the maker's tone alone, no point moves by it): outside the patch of light his cloth drew near black, so that it was not read as a jacket and trousers at all; the look's `khaki-cloth` is 0.2, 0.185, 0.1 (READ, not changed) and the cloth stood at 0.34 of it before its stains. `base` 0.34 to 0.52; the broad stains fainter (`dark` 0.75 to 0.85), the fine run fainter (`fine.dark` 0.92 to 0.95), the dirt from the floor lighter (`low.dark` 0.7 to 0.8), the dust less pale (`dust.pale` 1.25 to 1.15); a fold's bottom and a sewn edge a little darker against it (`fold01` 0.55 to 0.6).
+- The jacket's fronts (`things.skeleton.body`, numbers alone): the opening is narrower (`cage.halfDeg` 40 to 32 degrees at the collar, `waist01` 1.2 to 1.15: 37 degrees at the waist; `from01` 0.14 to 0.18), half way back to take 50's, which read as a tube; the turned-back fronts, the four pockets, their flaps' buttons, the skirt and the skin under the fronts are moved 8 degrees in with the opening's edge.
+- What the working look in the modelling program shows (lamp at the eye; never a frame of the page), in two rounds, the tone first: the jacket and the trousers read as whole cloth of one even tone with folds drawn on it, the fronts lie a little further in over the ribs and a breast pocket is seen on the front toward the eye. Still wrong there, plainly: the fronts are still a rim beside the cage where S11's cover the outer thirds of his chest; no collar, flap or button is read from S11's eye; the sleeves are lumpy at the elbow; the hems are ragged teeth. The lamp at the eye says nothing of the room's light: whether the cloth reads as a dull olive jacket on the page, the page's still decides.
+- MEASURED from the baked files: the skeleton stands 0.713 m out of its box at most (`units.sideroom.build.leavesM` holds 0.881) and comes no nearer the walker's way than 0.406 m.
+- To take it back: set the numbers back from `take54Note` and `take54NoteJacket` in the bake's shapes.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 381,000 triangles and 19,460,408 bytes, the smaller set 45,563 triangles and 2,714,524 bytes.
