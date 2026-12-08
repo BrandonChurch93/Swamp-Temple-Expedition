@@ -1,0 +1,6 @@
+start 00:50:38 26e54630ba5b9b88df659533cd44fac773000d45
+build 0 00:50:43
+oom-before 4
+test-others 143 01:09:59
+oom-after-others 4
+stopped at 01:19:48

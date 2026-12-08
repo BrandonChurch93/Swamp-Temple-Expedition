@@ -1,0 +1,23 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 tests/core/page.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+[90mstdout[2m | tests/core/page.test.mjs[2m > [22m[2mthe page in a window[2m > [22m[2mwhat moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place
+[22m[39mWhat moves by itself: 6248 places; the picture stands 1.97 from a frame alone and 26.95 from the past held within nine pixels (mean colour, 0 to 255).
+
+[90mstdout[2m | tests/core/page.test.mjs[2m > [22m[2mthe page in a window[2m > [22m[2ma thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does
+[22m[39mA thing thinner than a pixel: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 0.03 (sum of three colours, 0 to 765).
+
+[90mstdout[2m | tests/core/page.test.mjs[2m > [22m[2mthe page in a window[2m > [22m[2min a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too
+[22m[39mHalf a round kept (960 x 2185): 263 places; a frame alone stands 28.33 from the film frame there, the picture at its worst frame 4.38.
+A card of less than a whole cover (960 x 2185, 8 frames kept): 3066 places; a frame alone stands 143.49 from the film frame there, the picture at its worst frame of a round 12.34 (sum of three colours, 0 to 765).
+
+[90mstdout[2m | tests/core/page.test.mjs[2m > [22m[2mthe page in a window[2m > [22m[2ma card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still
+[22m[39mA card of less than a whole cover (640 x 360, 16 frames kept): 1372 places; a frame alone stands 145.33 from the film frame there, the picture at its worst frame of a round 9.55 (sum of three colours, 0 to 765).
+
+[90mstdout[2m | tests/core/page.test.mjs[2m > [22m[2mthe page in a window[2m > [22m[2mwhere the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark
+[22m[39mThe kept frames refused: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 14.35.
+

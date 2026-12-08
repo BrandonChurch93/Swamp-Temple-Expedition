@@ -1,0 +1,5 @@
+walk: out/work/takes/whole.inputs.json: preset `start`, seed 1936, 1 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.away` at [6.221, -1.100, 50.243] after 40814 ticks: 680.23 s (11.34 min) at 60 ticks a second.
+walk: 0 set-backs, 508 cues, 202 steps of the table, 0 refused.
+walk: take of 40814 inputs and 20408 frames; first entered: `landing` at tick 0, `boardwalk` at tick 2913, `crossing` at tick 5407, `causeway` at tick 8478, `gate` at tick 11010, `logrun` at tick 13881, `roots` at tick 15823, `flooded` at tick 24573, `sideroom` at tick 28092, `heart` at tick 31324, `escape` at tick 33961.
+walk: report in out/work/walk/whole.inputs.report.json; take and areas in out/work/walk/whole.inputs.take.json.
