@@ -2415,7 +2415,7 @@ def build_cut_vines():
                     for i in range(m + 1):
                         at = cum[-1] * i / m
                         while j < N - 1 and cum[j + 1] < at: j += 1
-                        q = fine[j].lerp(fine[j + 1], (at - cum[j]) / max(1e-12, cum[j + 1] - cum[j])); pts.append((max(lo[0] + r0, min(hi[0] - r0, q.x)), max(lo[1] + r0, min(hi[1] - r0, q.y)), max(lo[2] + r0, min(hi[2] - r0, q.z))))
+                        q = fine[j].lerp(fine[j + 1], (at - cum[j]) / max(1e-12, cum[j + 1] - cum[j])); pts.append((max(lo[0] + r0, min(hi[0] - r0, q.x)), max(lo[1] + r0, min(hi[1] - r0, q.y)), max(lo[2] + r0 - wy.get('backM', 0.0), min(hi[2] - r0, q.z))))   # the heart's take 68 (the deputy's note n3154 of Dec 8, 2026, the lead's order in it: "the idol HELD. Roots as thick as its arm or thicker, touching it behind, at both sides and under it"): a way may name how far behind its thing's box its middle may stand (backM, metres: the thing's box lies before what the roots hold; the page's own rule lets a made file stand out of its box by the config's proudM), and a place of its `via` may then lie under 0 in depth; without the key the box's back holds every point, as before
                     x, z = pts[0][0], pts[0][2]; top, foot = max(p[1] for p in pts), min(p[1] for p in pts); floor = floor_at(x, z)
                 else:
                     top, foot = (lerp(lo[1] + r0, hi[1] - r0, s) for s in wy['y01']); xa, xb = (lerp(lo[0] + r0, hi[0] - r0, s) for s in wy['x01']); z = lerp(lo[2] + r0, hi[2] - r0, wy['deep01']); x = (xa + xb) / 2; floor = floor_at(x, z)
@@ -2448,6 +2448,7 @@ def build_cut_vines():
             if wy and wy.get('cutAt01') is not None: ic = max(2, min(m - 2, round(m * wy['cutAt01']))); dc = (Vector(pts[ic + 1]) - Vector(pts[ic - 1])).normalized()   # take 48: a way may name where the blade goes through it (a share of its length; the draw before it is kept, so that every other root is made as before), and its bare wood lies across the way there
             name = f'hang-{k:02d}'; key = f'{cut}@{name}'; pv = Vector(pts[0]); a = rng.uniform(-S['axisTurnDeg'], S['axisTurnDeg']) * math.pi / 180
             NODES[key] = {'node': name, 'p': pv, 'q': Quaternion((1, 0, 0, 0)), 'pivot': pv, 'moves': {'kind': 'swing', 'startShare': round(rng.uniform(*S['startShare01']), 3), 'axis': [round(math.sin(a), 6), 0.0, round(math.cos(a), 6)], 'deg': round(rng.uniform(*S['deg']) * rng.choice((-1, 1)), 2), 'turns': round(rng.uniform(*S['turns']), 2)}}
+            if wy and wy.get('still'): NODES[key]['moves']['deg'] = 0.0   # the heart's take 68: a way may say that its stub holds still after the cut (still): what holds the idol does not swing through it; every number is drawn as before; without the key as before
             tube(shape(key, mat), pts[:ic + 1], radii[:ic + 1], kind['sides'], kind.get('tileM', K['tileM']), both=bool(kind.get('ways')), tone=False, lies=lies, bark={**BKk, 'tipM': BKk['tornM'], 'tipLeast01': BKk['tornLeast01']} if BKk else None, way=kind.get('along') or False, rtone=kind.get('ownTone') or False); disc(shape(key, slug(K['cutMaterial'])), pts[ic], radii[ic] * (BKk['tornLeast01'] ** BKk['tipPower'] if BKk else 1.0), kind['sides'], -1, dc)
             for i, V, Fc, UV in leaves:
                 if i < ic: shape(key, slug(L['material'])).add(V, Fc, UV)
