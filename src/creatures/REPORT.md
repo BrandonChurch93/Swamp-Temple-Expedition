@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:14 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:24 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:24 AM MT, Dec 8: main's batch 99 merged; the thighs' pale thorns gone in the sixth trial of the head and legs (scratch, nothing laid)
+
+- The merge before this entry (`b22488af`) brought main `961e1c0d`, batch 99 (42 files; none under my folders). With it main's kept take is 41,032 ticks (41,036 before; STATED by `tools/kept-take.json`): that move is main's, by no commit of mine. My own measure of the take on this tip is owed before the next lay and is not made yet.
+- Trial t66e was drawn in scratch at the fight's rear (tick 520, preview tier). SEEN by my own eye, unmarked cuts side by side: the pale thorns on the thick raised thighs stood as before, now all leaning alike; so neither the long hairs nor the spread of the lean made them. They are the thigh's own coat: broad short hairs, sparse over a thick limb in the preview tier's thinner coat, each far paler than the near-black skin between them.
+- Trial t66f (over t66e: the legs' skin a tone nearer its hairs, `tone.byKind.leg` 0.28 for 0.18; the thigh's hairs less pale at the tip, a new `tipTone` 0.42 in the thigh's table of `legs.hair.byPart` for the coat's 0.6) is baked (MEASURED by its print: the film tier's file 9,634,956 bytes with 35,112 hairs, the thinner 3,970,192 with 14,601) and drawn, ended 11:23 AM MT; the tree was put back with no file differing.
+- SEEN by my own eye (three heads side by side with picture 08, one enlarged cut of my own frame, and the two pairs beside picture 08, all unmarked): the thorns are gone; the raised thighs read as brown pelt with a faint grain, nearer the picture's warm brown limbs, and the head's two dark lobes now stand out from the paler legs. Trial 54d's worry (a pale torn band at an opened knee with a paler leg skin) did not come back: the joint's own dark skin (`tone.jointSkin`) holds it; each knee shows a striped cuff of paler fringe.
+- Still wrong beside picture 08, worst first: no lit hair edge on legs and body, where the picture's every leg is rimmed with pale lit hair (the rim's strength is the look's row); the raised forelegs stand as straight poles from the set-back camera, where the picture's bend at the knee and arch inward; the body under the head is one plain brown mass.
+- Next: t66f's notes into the bake's `proportions.json`, the bake branch's commit, then the lay as the thirty-sixth take with its measure that the take does not move, and the four alone.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 11:14 AM MT, Dec 8: slip 301 said; the head's fourth trial seen; a fifth for the thighs' pale thorns (scratch, nothing laid)
 
 - SLIP 301, said plainly: after a cut of my memory (about 11:08 AM MT, nothing running) I went on before the reread of my saved brief: one read of two values in the bake's `proportions.json` on the bake's tree, the edit of two values there for trial t66e (uncommitted), two lines of my own state file, the bake of t66e, the start of its scratch drawing and one poll of its wait. No picture, no mail, no commit, no push, nothing that moves the take. The reread was then done whole, beside the running scratch drawing, as reads of text alone; no later note of the lead's lies there.
