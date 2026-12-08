@@ -76,6 +76,18 @@ place of bunch.asideM) and `wideM` (in place of the step's wideM, for a bunch's 
 step's), so that one row may hang fewer, heavier bunches. Without those keys in a row no draw changes and the step
 writes the laid files byte for byte (MEASURED for the landing's seven in the run of take 154; for the crossing's
 four to be MEASURED before the next take: `hang_moss.sh` must say SAME). See heavyNote in shapes.json.
+Take 156 (written Dec 8, 2026, 11:32 AM MT; NOT RUN when this is written): a body of its own for a bunch. What takes
+152 and 154 taught: longer side tresses and more of the same thin card do not make a clump; a clump wants a mass. With
+`bunch.mass`, at a place of a row that says `"mass": true`, after the bunch's own tresses and its crown a number drawn
+from `mass.count` of wide dark cards hang crossed about the bunch's middle line (the first at an angle of its own, the
+others turned on by equal parts of a half turn, each give or take `mass.turnDeg`), up to `mass.asideM` aside of the
+place, each a share from `mass.longShare` of the bunch's long middle (cut to the room over lowestM; not hung if shorter
+than bunch.shortestM), as wide at its widest as a draw from `mass.wideM`, and with an outline of its own in place of
+the tress's narrowing: `mass.outline` says how wide each of its rows is as a share of that widest (narrow at the limb,
+widest a quarter down, to a point at the foot: a hank, not a board); with `skin`, its masks are a draw each from
+`mass.wet` and `mass.open`. Every draw for it comes from a generator of its own (the config's seed, the file's name
+and `mass`), so without the key, or with no row that says `mass`, no draw is made and the step writes the laid files
+byte for byte (to be MEASURED before anything is laid: both runners must say SAME). See massNote in shapes.json.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
@@ -92,7 +104,7 @@ sys.path.insert(0, HERE)
 from thicken_moss import camera, seen, in_frame, boxes, pieces, KIND, WIDE  # noqa: E402
 
 SHAPES = json.load(open(os.path.join(HERE, 'shapes.json'), encoding='utf8'))
-STEP = SHAPES['hangMoss']; ROWS = SHAPES['moss']['tressRows'] + 1; SKIN = STEP.get('skin'); TIP = STEP.get('tip01'); BUNCH = STEP.get('bunch'); CROWN = BUNCH.get('crown') if BUNCH else None; CURL = BUNCH.get('curl') if BUNCH else None; GS = np.arange(ROWS) / (ROWS - 1)
+STEP = SHAPES['hangMoss']; ROWS = SHAPES['moss']['tressRows'] + 1; SKIN = STEP.get('skin'); TIP = STEP.get('tip01'); BUNCH = STEP.get('bunch'); CROWN = BUNCH.get('crown') if BUNCH else None; CURL = BUNCH.get('curl') if BUNCH else None; MASS = BUNCH.get('mass') if BUNCH else None; GS = np.arange(ROWS) / (ROWS - 1)
 
 def main(src, out, root):
     cfg = json.load(open(os.path.join(root, 'config', 'showcase.json'), encoding='utf8'))
@@ -168,6 +180,9 @@ def main(src, out, root):
     bare = 0; crown_hung = 0; curled = 0
     # (take 147; without the key `bunch.curl` nothing is drawn for it and no point moves) The curl's draws come from a generator of their own, so the places, the bunches and every tress's length and width stay as they were hung without it.
     curl_gen = np.random.default_rng(random.Random(f"{cfg['seed']}:boardwalk:hang-moss:{os.path.basename(src)}:curl").getrandbits(32)) if CURL else None
+    # (take 156; without the key `bunch.mass` nothing is drawn for it) The mass's draws come from a generator of their own, so every other tress stays as it was hung without it.
+    mass_gen = np.random.default_rng(random.Random(f"{cfg['seed']}:boardwalk:hang-moss:{os.path.basename(src)}:mass").getrandbits(32)) if MASS else None; mass_hung = 0
+    if MASS: assert len(MASS['outline']) == ROWS, 'mass.outline says one share for each row of a tress'
     for at, cam, rng, of_row in places:
         lean = float(curl_gen.uniform(0, 2 * math.pi)) if CURL else 0.0  # one way for the bunch to lean; each tress leans near it
         # (`rng` is the place's generator: the file's for a row without `own`, in the order drawn before take 146; the row's own after them.)
@@ -180,7 +195,11 @@ def main(src, out, root):
         per = of_row.get('perPlace', BUNCH.get('perPlace', STEP['perPlace'])) if BUNCH else STEP['perPlace']
         # A crown (take 145; without the key no draw is made for it): short, wide, darker tresses at the bunch's top, hung after the bunch's own.
         n_own = int(rng.integers(per[0], per[1] + 1)); n_crown = int(rng.integers(CROWN['count'][0], CROWN['count'][1] + 1)) if CROWN and all(row.get('crown', True) for row, _ in cams) else 0
-        for j in range(n_own + n_crown):
+        # (take 156) A mass: wide dark cards crossed about the bunch's middle line, hung after its own tresses and its crown, drawn from the mass's own generator.
+        n_mass = int(mass_gen.integers(MASS['count'][0], MASS['count'][1] + 1)) if MASS and of_row.get('mass') else 0; turn0 = float(mass_gen.uniform(0, 180)) if n_mass else 0.0
+        for j in range(n_own + n_crown + n_mass):
+            is_mass = j >= n_own + n_crown; place_gen = rng
+            if is_mass: rng = mass_gen  # every draw of a mass card comes from the mass's generator; the place's own is put back at the loop's foot
             c, order = readable[int(rng.integers(len(readable)))]; R = P[order]; mid = R.mean(axis=1); half = (R[:, 1] - R[:, 0]) / 2
             long0 = float(mid[0, 1] - mid[-1, 1]); wide0 = float(np.linalg.norm(half[0]) * 2)
             deg = rng.uniform(0, 360); length = rng.uniform(*STEP['lengthM']); wide = rng.uniform(*(of_row.get('wideM', STEP['wideM']) if BUNCH else STEP['wideM'])); co = math.cos(math.radians(deg)); si = math.sin(math.radians(deg))
@@ -191,20 +210,29 @@ def main(src, out, root):
                 # The first tress of the place is the bunch's long middle; each other hangs a little aside of it, is a share of it long and narrower with it.
                 share = 1.0 if j == 0 else rng.uniform(*of_row.get('sideShare', BUNCH['sideShare'])); aside = 0.0 if j == 0 else rng.uniform(0, of_row.get('asideM', BUNCH['asideM'])); way = rng.uniform(0, 2 * math.pi)
                 length = long_b * share; wide = wide * share ** 0.5; least = BUNCH['shortestM']
-                if j >= n_own:
+                if j >= n_own and not is_mass:
                     # A tress of the crown: its own short length, wider than a draw of wideM, close to the place; with skin, wetter and less open than the rest, so darker.
                     length = rng.uniform(*CROWN['longM']); wide = rng.uniform(*STEP['wideM']) * CROWN['wideTimes']; aside = rng.uniform(0, CROWN['asideM'])
                     if SKIN and 'wet' in CROWN: wet = rng.uniform(*CROWN['wet']); open_ = rng.uniform(*CROWN['open'])
+                if is_mass:
+                    # A card of the mass: its own turn (crossed with the others of its bunch), its own share of the bunch's long middle, its own width at its widest, close to the place, dark.
+                    deg = turn0 + 180.0 * (j - n_own - n_crown) / n_mass + rng.uniform(-MASS['turnDeg'], MASS['turnDeg']); co = math.cos(math.radians(deg)); si = math.sin(math.radians(deg))
+                    share = rng.uniform(*MASS['longShare']); length = long_b * share; wide = rng.uniform(*MASS['wideM']); aside = rng.uniform(0, MASS['asideM'])
+                    if SKIN: wet = rng.uniform(*MASS['wet']); open_ = rng.uniform(*MASS['open'])
                 hang_at = at + np.array([aside * math.cos(way), 0.0, aside * math.sin(way)])
             room = float(at[1]) - of_row.get('lowestM', STEP['lowestM'])
             # (take 146, second run) A row that says `raggedCut` cuts a bunch's side tress to its own share of the room, so a bunch cut at lowestM ends ragged and not as a bar with a square foot.
             length = min(length, room * share) if of_row.get('raggedCut') and BUNCH and 0 < j < n_own else min(length, room)
+            rng = place_gen
             if length < least: too_short += 1; continue
             def turned(a):
                 """Vectors turned about the upright line by this tress's angle."""
                 return np.stack([a[..., 0] * co + a[..., 2] * si, a[..., 1], -a[..., 0] * si + a[..., 2] * co], axis=-1)
             rel = (mid - mid[0]) * (length / long0); m2 = hang_at + turned(rel); h2 = turned(half) * (wide / wide0)
-            if CURL and of_row.get('curl', True):
+            if is_mass:
+                # The mass card's outline: each row as wide as its share (mass.outline) of the card's widest, in place of the tress's own narrowing.
+                was = np.linalg.norm(half, axis=1) / np.linalg.norm(half[0]); h2 = h2 * (np.asarray(MASS['outline'], dtype=np.float64) / np.where(was > 1e-6, was, 1.0))[:, None]
+            if CURL and of_row.get('curl', True) and not is_mass:
                 # (take 147) A tress no longer hangs as a plumb straight strip: its middle line is carried sideways as it goes down (driftPerM for each metre of its
                 # length, by the row's share of the way down to the power `power`) the way its bunch leans, give or take spreadDeg, and waves across that way
                 # (waveM wide at the foot, `waves` waves down its length). The top row stays at its place; no row's height changes, so lowestM holds as before.
@@ -240,7 +268,8 @@ def main(src, out, root):
                     a[:, 1] = np.asarray(round(wet * top_of) if a.dtype.kind == 'u' else wet, dtype=a.dtype); a[:, 2] = np.asarray(round(open_ * top_of) if a.dtype.kind == 'u' else open_, dtype=a.dtype)
                 lists[name].append(a)
             more_tris.append(np.vectorize(place.get)(tris) + base); base += len(flat); hung += 1; long_.append(length); wide_.append(wide)
-            if j >= n_own: crown_hung += 1
+            if is_mass: mass_hung += 1
+            elif j >= n_own: crown_hung += 1
             ok, fx, fy, depth = in_frame(Q, cam)
             if ok.any(): where.append((float(fx[ok].min()), float(fx[ok].max()), float(fy[ok].min()), float(fy[ok].max()), float(depth[ok].min())))
             for name, cam3 in also:
@@ -251,7 +280,7 @@ def main(src, out, root):
     def box(rows): return {'tresses': len(rows), 'across': [r3(min(q[0] for q in rows)), r3(max(q[1] for q in rows))] if rows else None,
                            'down': [r3(min(q[2] for q in rows)), r3(max(q[3] for q in rows))] if rows else None, 'nearestM': round(min(q[4] for q in rows), 1) if rows else None}
     said = {'file': os.path.basename(src), 'views': STEP['views'], 'seed': cfg['seed'], 'stemAt': [r3(stem[0]), r3(stem[1])], 'barkTrianglesInBand': in_band, 'places': len(places),
-            'hung': hung, 'notHungTooShort': too_short, 'notHungBefore': before, 'tressesHungAgainFrom': len(readable), 'skin': SKIN, 'tip01': TIP, 'bunch': BUNCH, 'placesLeftBare': bare, 'hungAsCrown': crown_hung, 'curled': curled, 'longM': three(long_), 'wideAtTopM': three(wide_),
+            'hung': hung, 'notHungTooShort': too_short, 'notHungBefore': before, 'tressesHungAgainFrom': len(readable), 'skin': SKIN, 'tip01': TIP, 'bunch': BUNCH, 'placesLeftBare': bare, 'hungAsCrown': crown_hung, 'hungAsMass': mass_hung, 'curled': curled, 'longM': three(long_), 'wideAtTopM': three(wide_),
             'inTheFrameOfItsView': box(where), 'judgedAlsoIn': {name: box(rows) for name, rows in also_seen.items()}, 'mossTrianglesBefore': int(len(I))}
     if not hung:
         open(out, 'wb').write(b); said.update({'mossTrianglesNow': int(len(I)), 'bytes': len(b), 'sameBytes': True})
