@@ -157,7 +157,11 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         if SGN:   # the hall's take 54 (the murals): ring signs cut into the face as round grooves, each (across, up, middle radius, half width) from the carving's middle; `rs` turns the face's own way across into the right hand of one who faces the stone
             if axis_up(carve['axis']) != b: u, v = v, u
             a2 = v / SGN['rs']
-            return max([max(0.0, min(1.0, 0.5 + (hw - abs(math.hypot(a2 - ca, u - cb) - rm)) / (2 * SGN['edgeM']))) for ca, cb, rm, hw in SGN['rings']] + [0.0])
+            g = max([max(0.0, min(1.0, 0.5 + (hw - abs(math.hypot(a2 - ca, u - cb) - rm)) / (2 * SGN['edgeM']))) for ca, cb, rm, hw in SGN['rings']] + [0.0])
+            for ca, cb, rm, em in SGN.get('dots', ()): g = max(g, max(0.0, min(1.0, 0.5 + (rm - math.hypot(a2 - ca, u - cb)) / (2 * em))))   # the hall's take 57: round cups (across, up, radius, soft edge) and straight strokes (from, to, half width, soft edge) cut beside the ring signs; absent keys: the ring signs alone, as before
+            for xa, ya, xb, yb, hw, em in SGN.get('lines', ()):
+                ex, ey = xb - xa, yb - ya; f = max(0.0, min(1.0, ((a2 - xa) * ex + (u - ya) * ey) / (ex * ex + ey * ey + 1e-12))); g = max(g, max(0.0, min(1.0, 0.5 + (hw - math.hypot(a2 - xa - f * ex, u - ya - f * ey)) / (2 * em))))
+            return g
         G = carve.get('figure')
         if G:   # a figure left standing in a sunk field: the field is cut away round a disc and, under it, a crescent with its horns up
             soft = lambda x: max(0.0, min(1.0, 0.5 + x / (2 * G['edgeM'])))                              # 0 outside an edge, 1 inside, over the edge's width
@@ -1339,6 +1343,14 @@ def build_murals():
         d = O['dotOffM']; DOTS = {1: [(0, 0)], 2: [(-d, 0), (d, 0)], 3: [(0, d), (-d, -0.7 * d), (d, -0.7 * d)], 4: [(-0.8 * d, 0.8 * d), (0.8 * d, 0.8 * d), (-0.8 * d, -0.8 * d), (0.8 * d, -0.8 * d)]}
         if len(rings) not in DOTS: raise SystemExit(f'the mural counts a ring\'s turn in 1 to {len(DOTS)} dots; the walk has {len(rings)} rings')
         return {'names': names, 'at': at, 'r0': r0, 'r1': r1, 'DOTS': DOTS, 'room': room, 'bm': bm, 'sb': sb}
+    def water_line(G2):
+        """The hall's take 57: the strokes of the water's wavy line on the stone of the order, (from across, from up, to across, to up) each, none where a ring's sign lies on the line: the numbers the paint's own lines draw."""
+        O = P['order']; Wl = O['water']; wb = (G2['room']['water_level_y'] - G2['bm']) * G2['sb']; half = O['fieldHalfM'][0] + G2['r1']; n = max(2, round(2 * half / (Wl['lengthM'] / 2))); got = []
+        for k in range(n):
+            x0, x1 = -half + 2 * half * k / n, -half + 2 * half * (k + 1) / n; y0, y1 = wb + Wl['waveM'] * (1 if k % 2 else -1) / 2, wb + Wl['waveM'] * (-1 if k % 2 else 1) / 2
+            if any(math.hypot((x0 + x1) / 2 - ca, wb - cb) < G2['r1'] + O['clearM'] for ca, cb in G2['at']): continue
+            got.append((x0, y0, x1, y1))
+        return got
     for name in (U['material'], U['paint']):
         if name not in [m['name'] for m in INV['materials']]: raise SystemExit(f'shapes.json names the material "{name}" for the murals, which world/inventory.json does not list')
     for s in AREA['solids']:
@@ -1361,6 +1373,8 @@ def build_murals():
             if K['figure'] == 'patches' and painted and PF.get('sunk'):   # the hall's take 54: in the full set the ring signs of the order are cut into the stone, and their paint lies in the cuts
                 SG = order_signs(); S2 = PF['sunk']
                 carve = {'signs': {'rings': [(ca, cb, (SG['r0'] + SG['r1']) / 2, abs(SG['r1'] - SG['r0']) / 2) for ca, cb in SG['at']], 'edgeM': S2['edgeM'], 'rs': (-inner if thin == 0 else inner)}, 'rings': 1, 'pitchM': P['order']['fieldHalfM'][0] + max(SG['r0'], SG['r1']) + S2['marginM'], 'deepM': S2['deepM'], 'moss01': S2['moss01'], 'cellM': S2['cellM'], 'axis': thin, 'sgn': inner, 'centre': centre}
+                if S2.get('dots'): carve['signs']['dots'] = [(ca + da, cb + db, S2['dots']['roundM'], S2['dots']['edgeM']) for turn, (ca, cb) in enumerate(SG['at'], 1) for da, db in SG['DOTS'][turn]]   # the hall's take 57: each dot of a ring's turn is a cup cut into the stone, and the water's line a cut (paintOn.film.sunk.dots, .water); absent keys: as before
+                if S2.get('water'): carve['signs']['lines'] = [(x0, y0, x1, y1, S2['water']['halfM'], S2['water']['edgeM']) for x0, y0, x1, y1 in water_line(SG)]
             if carve and FM.get('pit'): carve['pit'] = FM['pit']   # the hall's take 54b: the full set's carved faces are pitted (murals.film.pit)
             v0 = len(sh.v)
             block(sh, l2, h2, rng, of=U, unseen=((thin, -inner),), seen=((thin, inner), (1, -1), (1, 1), (run, -1), (run, 1)), carve=carve); facts['stones'] += 1
@@ -1392,7 +1406,7 @@ def build_murals():
             # The paint: flat pieces in the plane of the stone's carved face, `a` toward the right hand of one who faces the stone, `b` up, from the stone's middle;
             # `out` how far before the face (under 0: behind it, in a groove, where the stone itself hides what does not lie in the groove).
             psh = shape(part, P['surface']); face = h2[thin] if inner > 0 else l2[thin]; rs = (-inner if thin == 0 else inner); prng = rng_for(f"{s['name']}:paint:{i}"); n0 = len(psh.f)
-            def tri(q, tint, out):
+            def tri(q, tint, out, dull=1.0):
                 W3 = []
                 for a, b in q:
                     w = [0.0, 0.0, 0.0]; w[run] = centre[run] + a * rs; w[1] = centre[1] + b; w[thin] = face + inner * out; W3.append(tuple(w))
@@ -1402,25 +1416,28 @@ def build_murals():
                 if P.get('fade') and tint < 0.5:   # the hall's take 54b: the red is faded in patches: a share of the second tint by a noise of the piece's place (paintOn.fade); no number is drawn for it. An absent key: as before
                     FD = P['fade']; ma, mb = sum(a for a, _ in q) / 3, sum(b_ for _, b_ in q) / 3; tint = lerp(FD['tint01'][0], FD['tint01'][1], max(0.0, min(1.0, 0.5 + 0.8 * noise.noise(Vector((ma / FD['patchM'], mb / FD['patchM'], 5.7 + 17.0 * i))))))
                 if P.get('fade', {}).get('tone01'):   # the hall's take 54b, second form: the paint's own tone, by a second noise of the piece's place: duller and darker in patches
-                    FD = P['fade']; ma, mb = sum(a for a, _ in q) / 3, sum(b_ for _, b_ in q) / 3; pt = lerp(FD['tone01'][0], FD['tone01'][1], max(0.0, min(1.0, 0.5 + 0.8 * noise.noise(Vector((ma / FD['patchM'] + 31.7, mb / FD['patchM'], 2.3 + 17.0 * i))))))
+                    FD = P['fade']; ma, mb = sum(a for a, _ in q) / 3, sum(b_ for _, b_ in q) / 3; TN_ = FD['whiteTone01'] if (tint >= 0.5 and 'whiteTone01' in FD) else FD['tone01']; pt = dull * lerp(TN_[0], TN_[1], max(0.0, min(1.0, 0.5 + 0.8 * noise.noise(Vector((ma / FD['patchM'] + 31.7, mb / FD['patchM'], 2.3 + 17.0 * i))))))
                     psh.tone = getattr(psh, 'tone', []) + ([pt * (1.0 - FD['fine01'] * max(0.0, min(1.0, 0.5 + 0.8 * noise.noise(Vector((a_ / FD['fineM'] + 3.1, b_ / FD['fineM'], 7.7 + 17.0 * i)))))) for a_, b_ in q] if FD.get('fineM') else [pt] * 3)   # the hall's take 56: with fineM the tone differs from point to point inside a piece, by a fine noise of the place; an absent key: one tone a piece, as before
                 psh.add(W3, [[0, 1, 2]], [(a, b) for a, b in q]); psh.tint += [tint] * 3
-            FLK = P.get('flake')
+            FLK = {**P['flake'], **PF.get('flake', {})} if P.get('flake') else None   # the hall's take 57: the full set may flake in its own, finer patches (paintOn.film.flake); a piece may be duller (`dull`, times its tone) and white has its own tone (fade.whiteTone01). Absent keys: as before
             def gone(a, b, fl):
                 """The hall's take 54: whether the paint has flaked away at a place of the face: in patches, by a noise of the place, the more the nearer `fl` is to 1. No number is drawn for it."""
                 if not FLK or fl <= 0: return False
                 val = (1 - FLK['fine01']) * (0.5 + 0.5 * noise.noise(Vector((a / FLK['patchM'], b / FLK['patchM'], 3.3 + 17.0 * i)))) + FLK['fine01'] * (0.5 + 0.5 * noise.noise(Vector((4 * a / FLK['patchM'], 4 * b / FLK['patchM'], 9.1 + 17.0 * i))))
                 return val > 1 - (1 - FLK['keep01']) * fl
-            def annulus(ca, cb, r0, r1, n, tint, out, worn, fl=0.0):
+            def annulus(ca, cb, r0, r1, n, tint, out, worn, fl=0.0, lanes=1, dull=1.0):
                 for k in range(n):
                     if prng.random() < worn: continue
                     t0, t1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
-                    if gone(ca + (r0 + r1) / 2 * math.cos((t0 + t1) / 2), cb + (r0 + r1) / 2 * math.sin((t0 + t1) / 2), fl): continue
-                    A = [(ca + r * math.cos(t), cb + r * math.sin(t)) for t in (t0, t1) for r in (r0, r1)]
-                    tri([A[0], A[1], A[3]], tint, out); tri([A[0], A[3], A[2]], tint, out)
-            def disc(ca, cb, r, n, tint, out):
+                    for j in range(lanes):   # the hall's take 57: a band is laid in `lanes` lanes side by side, each flaking for itself, so that it ends ragged and not on one ruled line; one lane: as before
+                        q0, q1 = (r0, r1) if lanes == 1 else (lerp(r0, r1, j / lanes), lerp(r0, r1, (j + 1) / lanes))
+                        if gone(ca + (q0 + q1) / 2 * math.cos((t0 + t1) / 2), cb + (q0 + q1) / 2 * math.sin((t0 + t1) / 2), fl): continue
+                        A = [(ca + r * math.cos(t), cb + r * math.sin(t)) for t in (t0, t1) for r in (q0, q1)]
+                        tri([A[0], A[1], A[3]], tint, out, dull); tri([A[0], A[3], A[2]], tint, out, dull)
+            def disc(ca, cb, r, n, tint, out, fl=0.0):
                 for k in range(n):
                     t0, t1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+                    if fl and gone(ca + 0.6 * r * math.cos((t0 + t1) / 2), cb + 0.6 * r * math.sin((t0 + t1) / 2), fl): continue   # the hall's take 57: a dot may flake, piece by piece; 0: whole, as before
                     tri([(ca, cb), (ca + r * math.cos(t0), cb + r * math.sin(t0)), (ca + r * math.cos(t1), cb + r * math.sin(t1))], tint, out)
             def cells(inside, a0, a1, b0, b1, tint, out, worn):
                 c = P['cellM']; na = max(1, round((a1 - a0) / c)); nb = max(1, round((b1 - b0) / c))
@@ -1442,7 +1459,7 @@ def build_murals():
                             if abs((t3[1][0] - t3[0][0]) * (t3[2][1] - t3[0][1]) - (t3[2][0] - t3[0][0]) * (t3[1][1] - t3[0][1])) > 1e-9: tri(t3, tint, out)
             if K['figure'] == 'rings':                                  # red in the grooves: a band in each groove, set behind the face at a share of the groove's depth
                 R = RI; Gp = {**P['grooves'], **PF.get('grooves', {})}   # the hall's take 54: in the full set the band lies just over the groove's flat floor (liftM), finer, and flakes in patches
-                for k in range(R['rings']): annulus(0.0, 0.0, R['pitchM'] * (k + 0.5 - Gp['halfWidthOfPitch']), R['pitchM'] * (k + 0.5 + Gp['halfWidthOfPitch']), Gp['segments'], 0.0, (-R['deepM'] + Gp['liftM']) if 'liftM' in Gp else -R['deepM'] * Gp['depth01'], PF.get('worn01', P['worn01']), 1.0)
+                for k in range(R['rings']): annulus(0.0, 0.0, R['pitchM'] * (k + 0.5 - Gp['halfWidthOfPitch']), R['pitchM'] * (k + 0.5 + Gp['halfWidthOfPitch']), Gp['segments'], 0.0, (-R['deepM'] + Gp['liftM']) if 'liftM' in Gp else -R['deepM'] * Gp['depth01'], PF.get('worn01', P['worn01']), 1.0, Gp.get('lanes', 1), Gp.get('dull', 1.0))
             elif K['figure'] == 'disc over crescent':                   # the red disc and, under it, the white crescent, on the figure that is left standing
                 F = FI; rd = F['discM'] - F['edgeM']; ro = F['moonM'] - F['edgeM']; ri = F['moonM'] * F['moonInner01'] + F['edgeM']
                 if P.get('strips'):   # the hall's take 54: true round edges; where the figure is cut in (the full set), the paint lies just over the cut's flat floor
@@ -1455,13 +1472,23 @@ def build_murals():
             elif K['figure'] == 'patches':                              # the order of the rings, as the walk has it (ORDER: read by code from the walk, never written here)
                 O = P['order']; G2 = SG or order_signs(); names, at, r0, r1, DOTS, room, bm, sb = (G2[k_] for k_ in ('names', 'at', 'r0', 'r1', 'DOTS', 'room', 'bm', 'sb'))
                 for turn, (ca, cb) in enumerate(at, 1):                 # a red ring for each ring of the room, where one who faces the room's far end sees it; in it, white dots: its turn
-                    annulus(ca, cb, r0, r1, PF.get('orderSegments', O['segments']) if SG else O['segments'], 0.0, -PF['sunk']['deepM'] * PF['sunk']['paintDepth01'] if SG else P['proudM'], (PF.get('worn01', P['worn01']) if SG else P['worn01']) * O['wornShare01'], PF.get('orderFlake01', 0.0) if SG else 0.0)   # the hall's take 54: where the sign is cut into the stone (the full set), its red lies in the cut, behind the face
-                    for da, db in DOTS[turn]: disc(ca + da, cb + db, O['dotM'], O['dotSides'], 1.0, P['proudM'])
+                    annulus(ca, cb, r0, r1, PF.get('orderSegments', O['segments']) if SG else O['segments'], 0.0, -PF['sunk']['deepM'] * PF['sunk']['paintDepth01'] if SG else P['proudM'], (PF.get('worn01', P['worn01']) if SG else P['worn01']) * O['wornShare01'], PF.get('orderFlake01', 0.0) if SG else 0.0, PF.get('orderLanes', 1) if SG else 1, PF['sunk'].get('dull', 1.0) if SG else 1.0)   # the hall's take 54: where the sign is cut into the stone (the full set), its red lies in the cut, behind the face
+                    for da, db in DOTS[turn]:
+                        if SG and PF['sunk'].get('dots'): disc(ca + da, cb + db, O['dotM'], O['dotSides'], 1.0, -PF['sunk']['deepM'] + PF['liftM'], PF['sunk']['dots']['flake01'])   # the hall's take 57: the dot's white lies in its cup, just over the cup's floor
+                        else: disc(ca + da, cb + db, O['dotM'], O['dotSides'], 1.0, P['proudM'])
                 Wl = O['water']; wb = (room['water_level_y'] - bm) * sb; half = O['fieldHalfM'][0] + r1; n = max(2, round(2 * half / (Wl['lengthM'] / 2)))
-                for k in range(n):                                      # the water's surface as a white wavy line, broken where a ring's sign lies on it
-                    x0, x1 = -half + 2 * half * k / n, -half + 2 * half * (k + 1) / n; y0, y1 = wb + Wl['waveM'] * (1 if k % 2 else -1) / 2, wb + Wl['waveM'] * (-1 if k % 2 else 1) / 2
-                    if any(math.hypot((x0 + x1) / 2 - ca, wb - cb) < r1 + O['clearM'] for ca, cb in at): continue
-                    tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2)], 1.0, P['proudM']); tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2), (x0, y0 + Wl['widthM'] / 2)], 1.0, P['proudM'])
+                if SG and PF['sunk'].get('water'):   # the hall's take 57: the water's line lies in its cut, just over the cut's floor, each stroke in `pieces` pieces that flake for themselves
+                    WS = PF['sunk']['water']; dep = -PF['sunk']['deepM'] + PF['liftM']; hw_ = Wl['widthM'] / 2
+                    for x0, y0, x1, y1 in water_line(SG):
+                        for j in range(WS['pieces']):
+                            xa, ya, xb, yb = lerp(x0, x1, j / WS['pieces']), lerp(y0, y1, j / WS['pieces']), lerp(x0, x1, (j + 1) / WS['pieces']), lerp(y0, y1, (j + 1) / WS['pieces'])
+                            if gone((xa + xb) / 2, (ya + yb) / 2, WS['flake01']): continue
+                            tri([(xa, ya - hw_), (xb, yb - hw_), (xb, yb + hw_)], 1.0, dep); tri([(xa, ya - hw_), (xb, yb + hw_), (xa, ya + hw_)], 1.0, dep)
+                else:
+                    for k in range(n):                                      # the water's surface as a white wavy line, broken where a ring's sign lies on it
+                        x0, x1 = -half + 2 * half * k / n, -half + 2 * half * (k + 1) / n; y0, y1 = wb + Wl['waveM'] * (1 if k % 2 else -1) / 2, wb + Wl['waveM'] * (-1 if k % 2 else 1) / 2
+                        if any(math.hypot((x0 + x1) / 2 - ca, wb - cb) < r1 + O['clearM'] for ca, cb in at): continue
+                        tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2)], 1.0, P['proudM']); tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2), (x0, y0 + Wl['widthM'] / 2)], 1.0, P['proudM'])
                 facts['paint']['order'] = names; facts['paint']['waterLineUpM'] = round(wb, 4)
                 facts['paint']['signs'] = [{'ring': names[k], 'turn': k + 1, 'dots': k + 1, 'rightM': round(at[k][0], 4), 'upM': round(at[k][1], 4)} for k in range(len(at))]
             facts['paint']['triangles'] += len(psh.f) - n0
