@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:04 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:20 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:20 PM MT, Dec 8: the four run on; the deputy's note n3174 read
+
+- The four run alone since 3:09:51 PM MT on `22845f6271d461d49694abd94e6b55b45d1b1033`. MEASURED from their status at 4:20:14 PM MT: tsc exit 0, build exit 0, the tests exit 0 (ended 4:19:29 PM MT); the determinism line runs. I have not yet read the tests' printed end. Nothing runs beside them but waiting, text and pushes.
+- The deputy's note n3174 (4:14 PM MT, Dec 8) is saved word for word and read: it corrects its note n3168. The scratch draw of the spider's hall moves the hall's thrown-back light alone (`inside.bounceTimesByArea.6`, and `inside.bounceTintByArea.6` if blue is short); no draw is spent on `exposure.byArea.6`; the keys it names as stopped are never touched. I begin it when the four have ended.
+- Free on the work disk, MEASURED: 1332 MB at 4:20:14 PM MT; the least read so far 613 MB.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
+- Main moved once more before this push, to `720abbc65b52b5af607fafcda01d30086c6355f4`: the kit's record (the clock's tick of 4:04 PM MT, the lead's free disk, one line of its hourly package) and its clock alone, MEASURED by git and read before the merge. It is merged over this entry in my scratch tree for pushes; the four's head `22845f62` does not hold it, and it touches no file that the four read from my folders.
 ## 4:04 PM MT, Dec 8: the four run on; the deputy's note n3168 read
 
 - The four run alone since 3:09:51 PM MT on `22845f6271d461d49694abd94e6b55b45d1b1033`. MEASURED from their status at 4:03:52 PM MT: tsc exit 0, build exit 0; the tests run. Nothing runs beside them but waiting, text and pushes.
