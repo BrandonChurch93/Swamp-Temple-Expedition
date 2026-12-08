@@ -374,11 +374,11 @@
      "near": {
       "withinM": 3.2,
       "cell01": 0.2,
-      "hewnM": 0.024,
-      "hewnScaleM": 0.16,
-      "pitM": 0.028,
-      "pitScaleM": 0.08,
-      "pitFrom01": 0.2,
+      "hewnM": 0.014,
+      "hewnScaleM": 0.3,
+      "pitM": 0.012,
+      "pitScaleM": 0.045,
+      "pitFrom01": 0.35,
       "pitShut01": 0.55,
       "hewnShut01": 0.5,
       "tone01": 0.8
@@ -393,7 +393,8 @@
     },
     "take30Note": "Take 30 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 29 beside S11: `the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them, where S11's jambs are rough, pitted blocks, tightly laid`): S11's eye stands 0.477 m from this wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide: joints and worn edges are now 0.003 to 0.006 m, and the skin is cut into the seen faces alone (pipeline/blender/roots/build.py, `block`: until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left the stone's rim standing as a thin lip); the hewn skin is deeper (`hewnM` 0.009 to 0.016, `pitM` 0.013 to 0.02) and its cells are finer than its own grain (`cell01` 0.22 to 0.15: cells of 0.06 m under a grain of 0.11 m, where cells of 0.088 m under a grain of 0.09 m drew facets and no skin). No stone leaves its box; no draw of a stone's numbers is added or dropped.",
     "take40Note": "Take 40 (Dec 6, 2026; S11; gap 2 of the page's still of take 39 as it stands in the RECIPE: `the passage's walls and jambs, a third of the frame, are huge smooth tan faces with dark gaps`): the hewn, pitted skin reaches every stone within 3.2 m of the judged eye (take 39: 1.1 m), on cells of 0.2 of the set's (0.15), deeper (`hewnM` 0.03, `pitM` 0.035; take 39: 0.016, 0.02; `hewnScaleM` 0.13; take 39: 0.11) and darker in its hollows (`hewnShut01` 0.7, `tone01` 0.8; take 39: 0.6, 0.55), and the stones stand less even (`proudM` -0.012 to 0.006, `edgeM` 0.004 to 0.009; take 39: -0.004 to 0.003, 0.003 to 0.006). The build's own numbers, text before a look, then seen in one working look in the modelling program from S11's eye beside S11, unmarked. Taken back by setting them as take 39 had them.",
-    "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11, gap 2 as it stands in the RECIPE: `the near jamb: a pale smooth mottled face with a few dark joints, where S11's is rough sandy blocks lit orange with moss at their feet`): the hewn skin near the judged eye deeper and broader (`of.near.hewnM` 0.014 to 0.024, `hewnScaleM` 0.13 to 0.16 m), its pits deeper (`pitM` 0.02 to 0.028), its hollows shut further in the look's blue mask (`hewnShut01` 0.35 to 0.5, `pitShut01` 0.4 to 0.55). Numbers of keys the stone script holds already; no line of that script is changed."
+    "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11, gap 2 as it stands in the RECIPE: `the near jamb: a pale smooth mottled face with a few dark joints, where S11's is rough sandy blocks lit orange with moss at their feet`): the hewn skin near the judged eye deeper and broader (`of.near.hewnM` 0.014 to 0.024, `hewnScaleM` 0.13 to 0.16 m), its pits deeper (`pitM` 0.02 to 0.028), its hollows shut further in the look's blue mask (`hewnShut01` 0.35 to 0.5, `pitShut01` 0.4 to 0.55). Numbers of keys the stone script holds already; no line of that script is changed.",
+    "take51Note": "Take 51 (Dec 7, 2026; the page's still of take 50 beside S11, gap 1: the near jambs read as bulging boulders stamped all over with pits of one size, where S11's are flat-faced square blocks with a fine weathered grain and thin joints): numbers of `of.near` alone: the hewn swell lower and broader (`hewnM` 0.024 to 0.014, `hewnScaleM` 0.16 to 0.3), the pits shallower, finer and fewer (`pitM` 0.028 to 0.012, `pitScaleM` 0.08 to 0.045, `pitFrom01` 0.2 to 0.35). The courses stay the kind's: counted in the still, the lit face shows four, as S11's. No key is new."
    },
    {
     "match": "^Cell (back wall|wall, left)",
@@ -1246,8 +1247,8 @@
    "clothLongNote": "Take 5: S11 shows the sleeves down to the wrists and the trousers down over the shins. The sleeve runs on past the elbow over this share of the forearm, the trouser past the knee over this share of the shin; the bones show below. The build's own starting numbers, by eye.",
    "skull": {
     "note": "Take 8 (Dec 5, 2026, after the working look of take 7 in the modelling program: the turned skull with its bands read as a cap with a brim): the skull as one shape, a ball drawn out by a field of its ways (x across, y up, z toward the face; each `At` a way from the skull's middle, each `01` a share of the radius): the brain case, longer behind and tucked in under; the face drawn down to the chin; the hollows of the eyes and the nose, shut to the light by the look's blue mask; the brow, the cheekbones, the temples, the line of the teeth. The turned skull, its bands and its flat rounds are not built while this key stands. The build's own starting numbers, by eye.",
-    "radiusM": 0.082,
-    "upM": 0.105,
+    "radiusM": 0.092,
+    "upM": 0.113,
     "turnDeg": 64,
     "cuts": [
      72,
@@ -1446,30 +1447,30 @@
       {
        "from01": 0.46,
        "to01": 0.7,
-       "fromDeg": 37,
-       "toDeg": 72,
+       "fromDeg": 54,
+       "toDeg": 84,
        "proudM": 0.007
       },
       {
        "from01": 0.66,
        "to01": 0.745,
-       "fromDeg": 36,
-       "toDeg": 73,
+       "fromDeg": 53,
+       "toDeg": 85,
        "proudM": 0.011,
        "tone01": 0.85
       },
       {
        "from01": 0.08,
        "to01": 0.26,
-       "fromDeg": 37,
-       "toDeg": 74,
+       "fromDeg": 57,
+       "toDeg": 87,
        "proudM": 0.007
       },
       {
        "from01": 0.23,
        "to01": 0.3,
-       "fromDeg": 36,
-       "toDeg": 75,
+       "fromDeg": 56,
+       "toDeg": 88,
        "proudM": 0.011,
        "tone01": 0.85
       }
@@ -1494,7 +1495,7 @@
      "skirt": {
       "from01": -0.08,
       "to01": 0.36,
-      "fromDeg": 24,
+      "fromDeg": 52,
       "toDeg": 100,
       "topM": 0.012,
       "flareM": 0.065,
@@ -1517,11 +1518,11 @@
       "flaps": [
        [
         0.695,
-        54.5
+        69.0
        ],
        [
         0.262,
-        55.5
+        72.0
        ]
       ],
       "rM": 0.013,
@@ -1534,9 +1535,9 @@
     "cage": {
      "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; gap 3 of the still of take 26 beside S11: `his cloth is closed over him, where S11's jacket hangs open`): the jacket stands open wider and lower (`halfDeg` 45 to 60, `from01` 0.34 to 0.24: the bones of his back show under the ribs), its turned-back fronts, pockets and skirts moved out with the opening's edge (`front.lapel` 60 to 76 degrees, the pockets 15 degrees farther round, `front.skirt.fromDeg` 45). By eye in a working look in the modelling program beside S11, unmarked.",
      "note": "Take 17 (S11; gap 2 of take 16: `the ribs are a ladder of bars on a trunk where S11 has an open cage with the spine behind it`): the jacket's faces over the chest are left out, between `from01` and `to01` of the line from pelvis to chest and within `halfDeg` to each side of the front; inside lies a dark bowl `deepM` deep (`bowl`: the power its fall is raised to; the look's blue mask shuts its skin), the bones of the back before it (`spineBackM` behind the jacket's front, each `spineM` in radius, one every `spinePitchM`), the ribs round from the back to the breastbone (`ribs`: `inM` inside the jacket's round, no wider than `halfWideM`; `frontDeg` where a rib meets the breastbone, `freeDeg` where the lowest ends free, `backDeg` where it is lost in the jacket; `droopM` how far it falls on its way round), and the breastbone (`breast`: from and to; `breastM`). The ribs, the breastbone and the dark of `face` are not built while this key stands. The build's own starting numbers, by eye beside S11, unmarked.",
-     "from01": 0.24,
+     "from01": 0.14,
      "to01": 1.07,
-     "halfDeg": 29,
+     "halfDeg": 40,
      "rows": 10,
      "cols": 10,
      "roughRows": 4,
@@ -1568,7 +1569,7 @@
        1.25
       ]
      },
-     "waist01": 1.0,
+     "waist01": 1.2,
      "straight": true,
      "barrel": {
       "proudM": 0.045,
@@ -1623,8 +1624,8 @@
      "smooth01": 0.5,
      "skinInM": 0.012,
      "skinFrontDeg": [
-      34,
-      58
+      52,
+      70
      ],
      "crumple": {
       "M": 0.007,
@@ -1701,13 +1702,14 @@
      "seatWideM": 2.0,
      "heldPastM": 0.03,
      "farM": 0.3,
-     "dark01": 0.75,
+     "dark01": 0.35,
      "darkM": 0.006,
      "torn": {
-      "M": 0.045,
+      "M": 0.025,
       "waves": 2
      }
-    }
+    },
+    "take51Note": "Take 51 (Dec 7, 2026; the page's still of take 50 beside S11, gap 2: his sleeves and trouser legs draw as a dark ragged shag where the jacket's body, with `body.drape.dark01` 0.5, draws even): the fallen sleeves' and legs' creases are darkened less (`drape.dark01` 0.75 to 0.35) and their hems are torn less deeply (`drape.torn.M` 0.045 to 0.025 m). Numbers alone. Taken back by setting them back."
    },
    "take16Note": "Take 16 (the still of take 15 beside S11: `the legs are two thick straight pipes where S11 has one knee up and the shin bones bare`): the left knee is raised (kneeL, ankleL, toeL), the left hand lies on that thigh, the trouser legs are thinner (trouserM) and end halfway down the shins (trouserLong01), so that more of the shin bones shows. Numbers only; by eye beside S11, unmarked.",
    "take17Note": "Take 17 (Dec 5, 2026, the lead's note n3043: the skull's sockets and teeth first; gap 2 of take 16: `the skull has no sockets and no teeth cut into it`). In `skull`: `cuts` finer, so that a hollow has points enough to stand; `sharp` (a hollow's floor is flat and its wall steep: the power its fall is raised to); `rim01`, `rimWide` (the bone standing up round each eye's hollow, a share of the radius and of the hollow's width); `noseWide` as [across, up]; `hollow01`, `hollowAt`, `hollowWide` (the cheek fallen in under its bone); `teeth` (each tooth a peg of its own: how many in a row, `upper` and `lower` as the ways' heights each row runs between, `acrossDeg` half the sweep of a row round the face, `M` a peg's radius, `proudM` how far it stands off the bone). The build's own starting numbers, by eye beside S11, unmarked.",
@@ -1844,7 +1846,8 @@
    "take49Note": "Take 49 (Dec 7, 2026; S11; the lead's note n3047, line 1: `sleeves and legs are stuffed felt tubes. S11's cloth hangs empty over the bones`; gap 1 of the page's still of take 48 as it stands in the RECIPE: `shoulders as two broad round pads`, `the lap and trousers one dark mottled lump with no knee, thigh or hand to be told`). Text before a look. Measured from the joints: his shoulders stood 0.44 m apart and 0.56 m with the sleeves, 3.4 skulls wide, where S11's man is near 2.4 skulls wide. The shoulders stand 0.33 m apart now (`joints.shoulderL`, `shoulderR`), the jacket's body is as much narrower at the breast and the shoulders (`body.rings` from 0.72 of the trunk up), the sleeves and the trouser legs thinner (`sleeveM` 0.05, `trouserM` 0.076). His upper arms were 0.37 m long; they are 0.31 and 0.24 m now (`elbowR`, `handR`, `elbowL`). The left knee stands higher (0.44 m over his seat) with the shin falling to the heel on the slab, and his left hand lies on that knee (`kneeL`, `ankleL`, `toeL`, `handL`), as S11 has them. Take 48 had shoulderL [-0.17, 0.497, 0.355]; shoulderR [0.15, 0.515, 0.055]; elbowL [-0.24, 0.257, 0.335]; elbowR [0.36, 0.24, 0.07]; handL [0.0, 0.34, 0.44]; handR [0.3, 0.03, 0.38]; kneeL [0.07, 0.36, 0.53]; ankleL [0.376, 0.14, 0.804]; toeL [0.425, 0.22, 0.875]; `body.rings` [[-0.06, 0.1, 0.07], [0.08, 0.135, 0.084], [0.32, 0.15, 0.084], [0.5, 0.175, 0.086], [0.72, 0.225, 0.1], [0.87, 0.245, 0.115], [0.95, 0.23, 0.105], [1.01, 0.15, 0.075], [1.06, 0.085, 0.052], [1.1, 0.055, 0.045]]; `sleeveM` 0.06, `trouserM` 0.088. Also in take 49 (the deputy's note n3065 of Dec 7, 2026, 9:15 AM MT: `bones and cloth are one tan`): the bones paler and the cloth darker, so that the two part (`boneStain.base` 0.34 to 0.46, `clothStain.base` 0.42 to 0.32); the colours themselves are the look's. Tried in a working look in the modelling program and TAKEN BACK before any hand-in: the man seated in the corner of the back wall and the left wall (`alongM` -0.55 with `turn` 45 degrees about 0.2 m; the key `alongM` stays in the bake's code as an optional key and is not used): from the layout's eye he stood higher in the frame and smaller than in take 48, against the deputy's `the man is small at the upper left`, and the lead's note n2700, point 3, has him `against the left wall`, `from the centre of its box`. He sits as in take 48 (`turn` 20 degrees about 0.36 m; `elbowR`, `handR`, `ankleL`, `toeL` as they stood).",
    "take49NoteCloth": "Take 49, the clothes (Dec 7, 2026; the deputy's note n3072, 11:33 AM MT, on take 48 beside S11, its first line: `His clothes are one flat glowing ochre without folds, seams or dirt; S11's are a dull olive jacket and trousers with creases and dust`): `clothStain` takes four optional keys of the bake's code, each taken back by removing it: `fold01` 0.65 (the cloth's own tone falls by that share at the bottom of a fold and along a sewn edge, where the look's blue mask is shut, so that folds and seams are read under the ray's flat light too), `low` (dirt from the floor up: down to 0.6 of the tone at the floor, none 0.3 m above it), `fine` (a second, finer run of stains 0.018 m wide), `dust` (paler by 1.45 where the cloth looks up: shoulders, thighs, the sleeves' tops); the broad stains darker and wider (`dark` 0.75 to 0.45, `from01` 0.6 to 0.55) and smaller (`scaleM` 0.22 to 0.14 m). The cloth's colour itself (`Khaki cloth`) is the look's. Text before a look. The jacket's body: `body.drape.crumple` (optional key of the bake's code, taken back by removing it): creases across the body after its fall, up to 0.01 m deep, 0.09 m apart up the trunk and 0.25 m long round it, their bottoms shut in the look's blue mask. A fold's bottom shut further in the look's blue mask (`body.drape.dark01` and `folds.drape.dark01` 0.5 to 0.75).",
    "take50Note": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11, gap 1 as it stands in the RECIPE: `his cloth: a dark blotched shag with ragged sleeves and no collar, pocket, button or crease that is read, the lap one dark lump, where S11's is an even dull olive, creased`). Take 49 went too far: the broad stains were strong and small and read as blots, not as dirt. The cloth's tone is evened: the broad stains weaker and larger (`clothStain.dark` 0.45 to 0.75, `scaleM` 0.14 to 0.3 m), the fine run fainter (`fine.dark` 0.82 to 0.92), the dirt from the floor lighter (`low.dark` 0.6 to 0.7), the dust less pale (`dust.pale` 1.45 to 1.25), the fold's fall a little less (`fold01` 0.65 to 0.55), the base a little up (`base` 0.32 to 0.34); the jacket's creases fewer, longer and shallower (`body.drape.crumple` M 0.01 to 0.007, `alongM` 0.09 to 0.13, `acrossM` 0.25 to 0.35, `dark01` 0.7 to 0.5). Take 49 had `clothStain` {base: 0.32, dark: 0.45, scaleM: 0.14, from01: 0.55, edge01: 0.3, seed: 11, fold01: 0.65, low: {overM: 0.3, dark: 0.6}, fine: {scaleM: 0.018, dark: 0.82, from01: 0.5, edge01: 0.25, seed: 5}, dust: {pale: 1.45, from01: 0.55}} and `crumple` {M: 0.01, alongM: 0.09, acrossM: 0.25, sharp: 2.0, dark01: 0.7, easeCells: 3, seed: 2}.",
-   "take50NoteBones": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11: `his ribs a flat pale ladder`, `the lap one dark lump with the left hand lost in it`; the deputy's picture note of 2:31 PM MT on take 48: `the torso reads as a solid mannequin`): his left hand lies on top of the raised knee's cloth, not in it (`joints.handL` [0.04, 0.49, 0.45] to [0.05, 0.525, 0.49]); the bones a little darker with deeper stains (`boneStain.base` 0.46 to 0.4, `dark` 0.35 to 0.3; their colour is the look's); the cage rounder to the front (`body.cage.barrel.proudM` 0.03 to 0.045 m). Taken back by setting the numbers back."
+   "take50NoteBones": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11: `his ribs a flat pale ladder`, `the lap one dark lump with the left hand lost in it`; the deputy's picture note of 2:31 PM MT on take 48: `the torso reads as a solid mannequin`): his left hand lies on top of the raised knee's cloth, not in it (`joints.handL` [0.04, 0.49, 0.45] to [0.05, 0.525, 0.49]); the bones a little darker with deeper stains (`boneStain.base` 0.46 to 0.4, `dark` 0.35 to 0.3; their colour is the look's); the cage rounder to the front (`body.cage.barrel.proudM` 0.03 to 0.045 m). Taken back by setting the numbers back.",
+   "take51Note": "Take 51, text before a look (Dec 7, 2026; the working look of take 50 beside S11: `the jacket is shut round the cage as a tube, where S11's hangs open off the shoulders with the spine and the pelvis seen under the ribs`; the deputy's picture note of 2:31 PM MT: `the torso reads as a solid mannequin`): the jacket stands open wider and falls apart toward the waist (`body.cage.halfDeg` 29 to 40 degrees at the collar, `waist01` 1.0 to 1.2: 48 degrees at the waist, where the cage, `halfWideM` wide, about fills it; the opening begins lower, `from01` 0.24 to 0.14), so that the cage is seen round and the spine under it; the pockets, their flaps' buttons, the skirt and the skin under the fronts are moved round with the opening's edge. The skull is larger (`skull.radiusM` 0.082 to 0.092 m, `upM` 0.105 to 0.113 m; the working look of take 50 beside S11: `the skull is small over the shoulders, where S11's is as broad as half the cage`). Take 50 had: {\"cage.halfDeg\": 29, \"cage.waist01\": 1.0, \"cage.from01\": 0.24, \"drape.skinFrontDeg\": [34, 58], \"pockets\": [[37, 72], [36, 73], [37, 74], [36, 75]], \"skirt.fromDeg\": 24, \"buttons.flaps\": [[0.695, 54.5], [0.262, 55.5]]}. Taken back by setting those numbers back."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
@@ -2120,7 +2123,7 @@
      "roughRings": 3,
      "scallop01": 0.32,
      "sagM": 0.06,
-     "thread01": 0.51,
+     "thread01": 0.31,
      "gauze01": 0.12,
      "note": "The web in the corner between the left jamb, the left wall and the lantern (S11, lower left): its holds on the jamb's edge, at its foot, on the lantern and on the wall, in the layout's frame. It keeps within `proudM` of the left wall's box and 0.3 m from the walker's way.",
      "strandM": 0.00143,
@@ -2191,7 +2194,7 @@
      "roughRings": 3,
      "scallop01": 0.32,
      "sagM": 0.06,
-     "thread01": 0.33,
+     "thread01": 0.2,
      "gauze01": 0.1,
      "note": "The web behind the skeleton's head, from the corner of the back wall and the left wall to his shoulder (S11). It hangs from him and is built into his file, inside the allowance `units.sideroom.build.leavesM` holds for him.",
      "strandM": 0.00117,
@@ -2258,7 +2261,7 @@
      "roughRings": 3,
      "scallop01": 0.32,
      "sagM": 0.05,
-     "thread01": 0.33,
+     "thread01": 0.2,
      "gauze01": 0.1,
      "note": "Take 20 (Dec 5, 2026; gap 2 of the still of take 19 beside S11: `the webs are a few threads`): a second web on his right, the side the judged view sees: from his skull and his right shoulder to the left wall beside and over him, as S11 has the webs spread from his head over the wall. Its holds in the layout's frame, each over the skeleton's own box or on the wall's face behind it, so that it comes no nearer to the walker's way than he does.",
      "strandM": 0.00117,
@@ -2322,7 +2325,7 @@
      "roughRings": 3,
      "scallop01": 0.32,
      "sagM": 0.06,
-     "thread01": 0.51,
+     "thread01": 0.31,
      "gauze01": 0.12,
      "note": "The web in the corner between the left jamb, the left wall and the lantern (S11, lower left): its holds on the jamb's edge, at its foot, on the lantern and on the wall, in the layout's frame. It keeps within `proudM` of the left wall's box and 0.3 m from the walker's way.",
      "strandM": 0.00143,
@@ -2354,7 +2357,8 @@
      "take37Note": "Take 37 (Dec 6, 2026; gap 3 of the page's still of take 35 beside S11: `hard white lines on the left wall, where S11's are soft dusty sheets`): this web hangs 1.3 m from the judged eye, where a thread 0.0025 m wide is three to four points of the picture wide: its own threads 0.0012 m wide, its fine ones 0.0006 m and 60 rings of them (36 before). The two webs by the skeleton: their own threads 0.0018 m (0.0025 before)."
     }
    ],
-   "take50NoteWebs": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11: `the web hard white lines`, where S11's webs are dim veils): every web's threads thinner (`strandM` times 0.65) and dimmer (`thread01` times 0.6); the fine gauze stays. 4 webs."
+   "take50NoteWebs": "Take 50, text before a look (Dec 7, 2026; the page's still of take 49 beside S11: `the web hard white lines`, where S11's webs are dim veils): every web's threads thinner (`strandM` times 0.65) and dimmer (`thread01` times 0.6); the fine gauze stays. 4 webs.",
+   "take51NoteWebs": "Take 51 (Dec 7, 2026; the page's still of take 50 beside S11: the webs at the left jamb and behind him still draw as hard white threads, where S11's are dim grey veils): every web's threads dimmer again (`thread01` times 0.6: 0.51 to 0.31, 0.33 to 0.2); their width and the fine gauze stay. Taken back by setting the numbers back."
   }
  },
  "fullTier": "film",
