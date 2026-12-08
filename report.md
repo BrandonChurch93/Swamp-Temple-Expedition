@@ -4,6 +4,12 @@ Written Dec 8, 2026, 1:11 AM MT (clock read 01:11:31), whole, ahead of the limit
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 12:03 and 12:42 AM MT, Dec 8: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Eleven low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09, 9:41 and 11:21 PM MT, Dec 7, and 12:58 AM MT, Dec 8; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 2:26 AM MT, Dec 8 (clock read 02:26:46)
+
+- Take 149 of the gate's moss (the threads under each clump shorter and darker) is RUN and lies in my worktree UNCOMMITTED, A TRIAL; it is on no head. MEASURED: without its key the step wrote take 148's file byte for byte (02:24:50); with the key (`tail`: each tress and its twins come up to 0.45 to 0.8 of their length, drawn; each such card less open, 0.2 to 0.6, drawn) it ran without an error at the first go: 70,960 triangles and 5,820,344 bytes as before; the lowest point 3.428 m (was 2.6 m), the highest 9.426 m unchanged. Laid: the gate's moss file and `parts/PARTS.json` by `npm run parts` (0); tsc 0; the small run 34 files and 211 tests passed; `npm run build` 0.
+- Its frame of `gate.test` is drawn now, alone (about 7 minutes); then the cuts beside S05 and beside take 148's frame, unmarked, and the verdict here.
+- Said plainly: the push of 2:24:31 came 20 minutes and 4 seconds after the one before it (2:04:27).
+
 ## Added 2:24 AM MT, Dec 8 (clock read 02:24:01)
 
 - `8afc9fdc7870d6acf8719214033f6a2d6612e5fe` IS GREEN by its four, alone, 1:09:21 to 2:22:26 AM MT, Dec 8, every line 0 (MEASURED from its status file and logs at 2:22 AM MT): `npm run build` 0; `npm test` 0 (252 of 252 files; 2,719 passed, 1 expected fail, 2 skipped; 4,320.27 s; no FAIL line); `npx tsc --noEmit -p .` 0; `npm run determinism` 0, PASS, the same take hash `03a35478...`.
