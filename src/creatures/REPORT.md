@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:30 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:40 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:40 PM MT, Dec 8: the scratch draw: the stand-off's first tick found by code; my first still of it was wrong and is drawn again
+
+- MEASURED on main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, my working tree set apart at it, nothing committed: the build ends 0; the performer's whole take is made anew (41,026 ticks, 515 cues). The stand-off's first tick, by code: the first cue `C13` with the spider as its sender falls at tick 21,996 (the spider's body at z -19.81). A frame of the take stands for two ticks, so that tick is frame 10,998.
+- A fault of mine, said plainly: my first still of that frame (4:33 to 4:39 PM MT, 336 s at the film tier) was wrong. I handed the still tool the performer's file as it lies; the tool reads a take from a file that is the take alone, found no inputs, and drew the walker standing at the first preset for 21,996 ticks. Its numbers are thrown away and the picture was not opened. Mended: the take alone is written to a scratch file and the frame is drawn again now.
+- The measure, my own, by code (the deputy's own definitions are UNKNOWN to me): a pixel's value is the plain mean of its three channels; dark is the share under 40, bright the share over 170, white the share over 240. On Picture 08 at its own size that gives mean 76.2, dark 29.3%: the deputy's numbers for it are 75.8 and 29.3%.
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 4:30 PM MT, Dec 8: slip 318 (eight commands before the reread); the deputy's scratch draw of the spider's hall has begun
 
 - Slip 318, said plainly. After a cut of my memory at about 4:26 PM MT, Dec 8 (nothing running), eight commands went before the reread of my saved brief: I read by code the look's numbers for the hall, the views and the kept take, read lines of the stand-off's test and of the still and perform tools, wrote three scratch scripts outside the repo, and started the first of them (my working tree set apart at main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, a build, the performer's whole take, the search for the stand-off's first tick). No picture was seen or made in those steps, no mail went out, no commit, no push, nothing was removed, no tracked file was edited, nothing moves the take. The reread is done whole now, beside that running script, as reads of text alone.
