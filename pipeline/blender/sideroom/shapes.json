@@ -474,12 +474,14 @@
       "tone01": 0.8
      },
      "toneBlock": [
-      0.6,
-      1.7
+      0.95,
+      1.9
      ],
+     "toneFine": 0.4,
+     "nearWallsTake1ToneNote": "The near builder's first take of the walls, its tone (Dec 8, 2026; the deputy's notes n3172 and n3179 for the lead: against Picture 11 the lower half of the frame is darker, 48.7 against 62.4, and its fine detail less, 3.37 against 7.28; `they stay the stone's: floor and lower walls of 7a`): on the back wall and the left wall each stone's own tone lies between 0.95 and 1.9 (0.6 and 1.7 before), the fine mottle's share is 0.4 (the set's 0.2), and the dark runs down the wall darken by 0.35 at most (`streak.by01`, 0.6 before). No key new to the stone script.",
      "take44Note": "Take 44 (Dec 6, 2026; S11; the lead's note n3047, line 3: `the hat is a flat disc, the wall blocks smooth pillows`; the gap line of take 43's still as it stands in the RECIPE: `the cell's back wall behind him is smooth pale blue-grey pillows with wide soft joints under a hard white ray`): the cell's back wall and the wall he sits against are cut sharper at their edges (`edgeM` 0.002 to 0.006; take 43: 0.005 to 0.012), chipped at more corners (`chipM` 0.035, `chipShare01` 0.45; take 43: 0.025, 0.2), their hewn skin deeper and darker in its hollows (`near.hewnM` 0.04, `near.pitM` 0.035, `near.tone01` 0.8; take 43: 0.03, 0.028, 0.65), and no two stones of one tone (`toneBlock` 0.4 to 1.15, a new optional key of the shared stone script: a kind of stone's own range for a stone's tone over `stone.tone.block`, here 0.6 to 1.45). The build's own numbers, text before a look, then seen in working looks in the modelling program with the lamp over the wall (rounds a to e): the faces are rough and mottled, the joints narrow dark lines, no pillow; what the page makes of it under its ray is read from the still. Taken back by removing `toneBlock` and setting the numbers to take 43's.",
      "streak": {
-      "by01": 0.6,
+      "by01": 0.35,
       "wideM": 0.1,
       "longM": 2.0,
       "from01": 0.18,
@@ -532,7 +534,7 @@
       0.7
      ],
      "near": {
-      "withinM": 1.9,
+      "withinM": 3.4,
       "cell01": 0.12,
       "hewnM": 0.009,
       "hewnScaleM": 0.22,
@@ -542,11 +544,12 @@
       "pitShut01": 0.3,
       "hewnShut01": 0.25
      },
-     "toneFine": 0.06,
+     "toneFine": 0.25,
+     "nearWallsTake1FloorNote": "The near builder's first take in area 7a, the cell's floor (Dec 8, 2026; the deputy's note n3179 for the lead: `they stay the stone's: floor and lower walls of 7a`; lower half of the frame 48.7 against Picture 11's 62.4, fine detail 3.37 against 7.28): the floor's stones are paler (`toneBlock` 0.8 to 1.4; take 59: 0.5 to 1.0), the fine mottle's share is 0.25 (take 47: 0.06), and the fine cells with the worn, pitted skin reach the stones within 3.4 m of the judged eye (1.9 m before), so that the fine mottle falls on fine cells and not on single corners (take 47's fault). The landing and the passage's steps stay as they were. No key new to the stone script.",
      "take47Note": "Take 47 (Dec 7, 2026; the page's still of take 46 as it stands in the RECIPE: `the floor a patchwork of straight-edged patches`): on the cell's floor, the landing, the passage's steps and the raised slab the near cells are finer (`near.cell01` 0.12: 0.048 m in the full set; before 0.22: 0.088 m), the hewn skin's and the pits' fields broader than a cell (`hewnScaleM` 0.22, `pitScaleM` 0.16; before 0.09 and 0.07) and shallower (`pitM` 0.008; before 0.013), and the fine mottle of the tone weaker (`toneFine` 0.06, a new optional key of the shared stone script; the set's `tone.fine` is 0.2 at 0.06 m, finer than the old cells, so it fell on single corners). Text before a look.",
      "toneBlock": [
-      0.5,
-      1.0
+      0.8,
+      1.4
      ],
      "take59Note": "Take 59 (Dec 8, 2026; S11; the deputy's picture note of 8:03 AM MT, Dec 8, on `sideroom.test` beside S11: `The floor: flat pale slabs; S11's is wet, dark, littered`): `toneBlock` [0.5, 1.0] on the cell's floor, the landing and the passage's steps (an optional key the shared stone script reads since take 44; the set's range is 0.6 to 1.45): the flags are darker by the maker's tone and none is paler than the sheet. The wet mask stays as it is: world/inventory.json, area 7a, calls the cell `dry block stone with moss in the joints`. No point moves. Taken back by removing the key from the three rows."
     },
