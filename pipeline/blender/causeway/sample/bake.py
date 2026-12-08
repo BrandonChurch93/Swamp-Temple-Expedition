@@ -532,6 +532,9 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         wet = np.clip(wet + top_wet * np.clip(no[:, 2], 0.0, 1.0), 0, 1)
         if "stoneWetUpright" in N.n:  # and runs down its upright faces: the risers of S04 are wet
             wet = np.clip(wet + N("stoneWetUpright") * upright, 0, 1)
+    if N.j.get("plinth") and "plinthWet" in N.n:  # a plinth stands at the water's edge: its upright faces are damp, most at its foot (the plinth under the near left head of the approved picture is dark wet stone); without the name, as before
+        pw = N("plinthWet")  # the wet added on an upright face at the plinth's foot, and at its top
+        wet = np.clip(wet + (float(pw[0]) + (float(pw[1]) - float(pw[0])) * np.clip(co[:, 2] / H, 0.0, 1.0)) * upright, 0, 1)
     marks = fine_hollow(N, lo, height_name) if height_name and "pitShade" in N.n else np.zeros(nv)  # the moss and the wet keep the shape's own measure; the blue alone knows the marks
     if sheet and "pitShadeUnderSheet" in N.n:
         marks = marks * N("pitShadeUnderSheet")  # where a height sheet goes with the file, the page darkens the marks by the sheet: the blue is turned down so that the two do not double
@@ -583,6 +586,10 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         tone = np.where(which_t >= 0, tones[np.clip(which_t, 0, None)] * (1.0 - (1.0 - t_joint) * np.clip(1.0 - edge_t / reach, 0.0, 1.0)), t_under)
         tone = tone * (1.0 + cloud * np.clip(patch, -1.0, 1.0))
         said["slabs"] = len(g.slabs)
+    if N.j.get("plinth") and "plinthTone" in N.n:  # a plinth: darker than its row, and darkest at its foot, where the picture's plinths stand dark and wet at the water; without the name no row is written, as before
+        pl = N("plinthTone")  # the tone at the plinth's foot, and at its top
+        if float(pl[0]) != 1 or float(pl[1]) != 1:  # where both stand at 1 the row's colour stays whole and no row is written
+            tone = float(pl[0]) + (float(pl[1]) - float(pl[0])) * np.clip(co[:, 2] / H, 0.0, 1.0)
     if not lies and "proudTone" in N.n and not N.j.get("stone") and not N.j.get("plinth"):
         # a standing head: paler where the carving stands proud and is worn (the nose's ridge, the lips, the lids, the brow's edge, the band's ribs), as the faces of the approved
         # picture are; a flat face and a hollow keep the tone of the whole. Proud is measured on the form's own field, so every tier says the same: round the point, in the plane

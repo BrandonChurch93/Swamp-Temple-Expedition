@@ -7,6 +7,7 @@ import numpy as np
 
 from form import Grid, rbox, smin
 
+FOOT = {}  # what the newest call of lay() found of the roots' feet on the platform: how many lines ran on over it before they went in, and the longest such run in metres (take 48); sculpt_head.py writes it into the bake's record
 OVER = {}  # what the newest call of lay() found lying over an eye, the nose and the mouth: by the data's name of the height each is measured at, every line that crosses there (its name, the list it comes from, where it crosses); sculpt_head.py writes it into the bake's record
 
 
@@ -192,6 +193,8 @@ def lay(N, L, size, foot, seed):
     te = N("rootTopEnd") if "rootTopEnd" in N.n else None  # thin roots that end on the plinth's top, where the data names it: the share of them that do, the radius under which a root counts as thin there in metres, how far over the top such a root runs before it goes into the stone (least, most, in metres), and the name of that chance's own stream (a count no fork of a root reaches), so that no other chance of any root moves
     slow = N("rootSlowSwell") if "rootSlowSwell" in N.n else None  # a root's thickness swells and thins slowly along it, where the data names it: by which share of its radius, over which length in metres (least, most, by the root's own chance), and the name of that chance's own stream (a count no fork of a root reaches), so that no other chance of any root moves
     todo = []
+    FOOT.clear()
+    FOOT.update({"onPlatform": 0, "runMostM": 0.0})
     named = []
 
     def root_of(entry):
@@ -289,6 +292,8 @@ def lay(N, L, size, foot, seed):
                 grun += step
                 if grun >= my_run:
                     dive = 0
+                    FOOT["onPlatform"] += 1  # for the record: this line's foot lay on the platform, and this far over it, before it went in (take 48)
+                    FOOT["runMostM"] = max(FOOT["runMostM"], float(grun))
             if end_over is not None and dive < 0 and p[2] < end_over:  # a head that lies: nothing lies under its foot, so the root goes into the stone over the break
                 dive = 0
             dn = down - np.dot(down, n) * n
