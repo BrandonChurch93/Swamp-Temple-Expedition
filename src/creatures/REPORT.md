@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:43 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:50 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:50 AM MT, Dec 8: slip 300 said; the head's second trial seen beside picture 08 (scratch, nothing laid)
+
+- SLIP 300, said plainly: after a cut of my memory, with the scratch trial t66b being drawn, I went on before the reread of my saved brief: I wrote one line into my own state file, opened the trial's wait in the same command and asked it once whether it had ended. Nothing else: no picture, no mail, no git, no code read, no edit of any tree, nothing that moves the take. The reread was then done whole, beside the running trial, as reads of text alone.
+- Trial t66b (over t66a: the jaws' bristles finer, shorter and closer set) was drawn in scratch at the fight's rear (tick 520, preview tier), ended 10:50 AM MT; the tree was put back with no file differing.
+- SEEN by my own eye, the pair beside picture 08 from the scratch camera set back and one scratch cut of three heads side by side (picture 08, t66a, t66b), all unmarked: on t66b the two lobes wear a closer, finer coat whose outline is nearly smooth, where t66a's was a brush of thick spikes: nearer picture 08. Its three largest gaps: (1) the legs' longer hairs stand off as pale thorns over the whole animal, where the picture's legs are velvet with a fine lit fuzz at the edge: this is now what the eye meets first, and it is a number of my bake; (2) the lobes' coat is still stippled with pale tips, where the picture has dark brushed velvet whose upper rim alone is lit; (3) no edge is lit against the light behind: the strength of that rim is the look's row for this surface, not a number of mine.
+- Next: one trial for gap (1) over t66b (the legs' longer hairs fewer, finer, darker at the tip and laid closer), then the nearest of the trials is laid as my thirty-sixth take with its lay check (the take unmoved) and the four alone.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 10:43 AM MT, Dec 8: the head, first trial seen beside picture 08 (scratch, nothing laid)
 
 - Trial t66a, on the bake branch's tree, uncommitted, baked 10:35 AM MT and drawn in scratch at the fight's rear (tick 520, preview tier) from the walker's eyes and from the scratch camera set back. Its numbers over my thirty-fifth take: the jaws narrower and nearer each other (`jaws.atWide01` 0.09 for 0.105, `jaws.halfWide01` 0.125 for 0.2), no bristle over a jaw's upper fifth (`jaws.hair.skipHigh01` 0.2 for 0.05), the jaws' skin darker and without the coat (`tone.byKind.jaw` 0.09 for 0.13, `coat.byKind.jaw` 0 for 0.7), the eyes smaller with a duller shine (`eyes.radiusWide01` 0.018 for 0.024, `eyes.glint.tone` 2.0 for 2.8), the fangs thinner (`jaws.fangThick01` 0.35 for 0.5). MEASURED by the bake's own print: the film tier's file 9,211,932 bytes with 33,485 hairs, the thinner 3,823,296 with 13,994; the lowest point 0.006 m under the floor, as before.
