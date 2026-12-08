@@ -270,7 +270,32 @@ void main() {
 }
 `;
 
-const GATHER_FRAG = /* glsl */ `
+/**
+ * The numbers of the gathering's rules at the rim of a thing and in calm air while the eyes move, spliced into the
+ * gathering's shader below. They stay here, named and commented, by the deputy's word of Dec 8 on ask Q; no key of
+ * the config holds them. tests/core/gather-rim.test.ts pins them and the lines of the shader that use them.
+ */
+export const GATHER_RIM = {
+  /** The rim of a thing: by how much of its depth one of a pixel's nine must lie before or behind the pixel itself. */
+  deeper: 0.1,
+  /** The least share of the new frame on the nearer side of such a rim while the eyes move. */
+  share: 0.3,
+  /** How far the light on a rim's two sides must stand apart, as a share of their sum, for the rim to count at all. */
+  faint: 0.1,
+  /** From how far apart the rim counts in full. */
+  plain: 0.3,
+  /** How many times the spread of the light inside the two sides is taken off what sets them apart. */
+  grain: 2,
+  /** By how much the new frame's share falls, while the eyes move, at a pixel that stood and has no rim in its nine. */
+  calm: 0.5,
+} as const;
+
+/** A number as the shader's language writes a float: with its point. */
+function asFloat(n: number): string {
+  return Number.isInteger(n) ? n.toFixed(1) : String(n);
+}
+
+export const GATHER_FRAG = /* glsl */ `
 precision highp float;
 precision highp sampler2DArray;
 uniform sampler2D tNow;
@@ -328,14 +353,21 @@ bool wasThere(ivec2 q, float deep) {
   return deep >= lo - off && deep <= hi + off;
 }
 // The rim of a thing: by how much of its depth one of a pixel's nine must lie before or behind the pixel itself.
-const float EDGE_DEEPER = 0.1;
-// The least share of the new frame at such a rim while the eyes move.
-const float EDGE_SHARE = 0.5;
+const float EDGE_DEEPER = ${asFloat(GATHER_RIM.deeper)};
+// The least share of the new frame on the nearer side of such a rim while the eyes move.
+const float EDGE_SHARE = ${asFloat(GATHER_RIM.share)};
 // How far the light on the two sides of a rim must stand apart, as a share of their sum, for the rim to count: under
 // EDGE_FAINT not at all (a thing lost behind a shaft of light: a new frame's grain alone tells its sides apart), from
 // EDGE_PLAIN up in full.
-const float EDGE_FAINT = 0.1;
-const float EDGE_PLAIN = 0.3;
+const float EDGE_FAINT = ${asFloat(GATHER_RIM.faint)};
+const float EDGE_PLAIN = ${asFloat(GATHER_RIM.plain)};
+// While the eyes move, by how much the new frame's share falls at a pixel that stood and whose nine lie at one
+// depth (lit air before a far thing, the inside of a broad thing): no rim is near to fade there, and the grain of
+// one frame is gathered away over twice as many frames.
+const float CALM_SHARE = ${asFloat(GATHER_RIM.calm)};
+// How many times the spread of the light inside the two sides is taken off what sets them apart: the grain of one
+// frame of lit air is no rim.
+const float EDGE_GRAIN = ${asFloat(GATHER_RIM.grain)};
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   vec4 now = texelFetch(tNow, p, 0);
@@ -374,10 +406,15 @@ void main() {
   }
   vec3 lo = now.rgb;
   vec3 hi = now.rgb;
+  vec3 loHere = now.rgb;
+  vec3 hiHere = now.rgb;
   vec3 here = vec3(0.0);
   vec3 beyond = vec3(0.0);
+  vec3 here2 = vec3(0.0);
+  vec3 beyond2 = vec3(0.0);
   float heres = 0.0;
   float beyonds = 0.0;
+  bool nearer = true;
   ivec2 last = ivec2(uSize) - 1;
   for (int j = -1; j <= 1; j++) {
     for (int i = -1; i <= 1; i++) {
@@ -389,13 +426,21 @@ void main() {
       float d = 1.0 / w.w;
       if (abs(d - deep) > EDGE_DEEPER * min(d, deep)) {
         beyond += c;
+        beyond2 += c * c;
         beyonds += 1.0;
+        if (d < deep) nearer = false;
       } else {
+        loHere = min(loHere, c);
+        hiHere = max(hiHere, c);
         here += c;
+        here2 += c * c;
         heres += 1.0;
       }
     }
   }
+  // Behind the rim of a nearer thing what was gathered is held to the light of the pixels at this pixel's own
+  // depth: the nearer thing's light does not bleed into what stands behind it.
+  if (!nearer) { lo = loHere; hi = hiHere; }
   vec4 was = uWorldToBefore * (world / world.w);
   vec2 at = was.w > 0.0 ? was.xy / was.w * 0.5 + 0.5 : vec2(-1.0);
   bool seen = was.w > 0.0 && all(greaterThanEqual(at, vec2(0.0))) && all(lessThanEqual(at, vec2(1.0)));
@@ -414,16 +459,22 @@ void main() {
   if (any(isnan(held)) || any(isinf(held))) return;
   // At the rim of a thing (some of the nine pixels lie more than EDGE_DEEPER of their depth before or behind this
   // one) what was gathered is read between pixels as it is carried, frame after frame, and a thin thing fades
-  // into what stands behind it: there the new frame counts for EDGE_SHARE at least, by as much as the light on
-  // the rim's two sides stands apart.
+  // into what stands behind it. On the rim's nearer side (no pixel of the nine lies before this one: the thin
+  // thing itself) the new frame counts for EDGE_SHARE at least, by as much as the light on the rim's two sides
+  // stands apart once EDGE_GRAIN times the spread inside the two sides is taken off it. The side behind keeps the
+  // gathering's own share: lit air behind a strand is gathered as lit air is elsewhere.
   float share = uShare;
-  if (beyonds > 0.5 && heres > 0.5) {
+  if (beyonds > 0.5 && heres > 0.5 && nearer) {
     vec3 a = here / heres;
     vec3 b = beyond / beyonds;
-    vec3 apart = abs(a - b) / max(a + b, vec3(1e-6));
+    vec3 within = sqrt(max(here2 - heres * a * a + beyond2 - beyonds * b * b, vec3(0.0)) / max(heres + beyonds - 2.0, 1.0));
+    vec3 apart = max(abs(a - b) - EDGE_GRAIN * within, vec3(0.0)) / max(a + b, vec3(1e-6));
     float plain = smoothstep(EDGE_FAINT, EDGE_PLAIN, max(apart.r, max(apart.g, apart.b)));
     share = mix(uShare, max(uShare, EDGE_SHARE), plain);
   }
+  // Where no rim is near and the pixel stood, the eyes' own way carries what was gathered truly: the new frame
+  // counts for less, and the grain of lit air that a rim's larger share lets through elsewhere is made up for.
+  if (uRest == 0 && stood && beyonds < 0.5) share = uShare * CALM_SHARE;
   outColor = vec4(mix(clamp(held, lo, hi), now.rgb, share), deep);
 }
 `;
