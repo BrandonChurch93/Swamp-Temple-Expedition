@@ -4,6 +4,14 @@ Written Dec 8, 2026, 5:12 AM MT (clock read 05:12:39), whole, ahead of the limit
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 4:22 and 5:03 AM MT, Dec 8: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Fifteen low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09, 9:41 and 11:21 PM MT, Dec 7, and 12:58, 1:43, 2:51, 4:26 and 4:50 AM MT, Dec 8; none asks a reply, none is a new item; the last asks one line in this report, which stands under "The deputy's lines": the tone on the gate's stone is on no file of mine) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 6:17 AM MT, Dec 8 (clock read 06:17:01)
+
+The four of `9e462432` run alone since 5:38:01 AM MT, 39 minutes in: `build 0` in its status file; in the tests' log no FAIL line and 636 passed lines, last written 6:16:10 AM MT (MEASURED 06:17:01). Not green yet; the line `FOR THE BATCH` is unchanged (`0b0656f1`, green). Beside the four I only read, wrote words outside its worktree and used git.
+
+Written beside the four, not run (nothing of it is on a branch): a runner for take 153 in my git-ignored scratch folder. It first makes both laid moss sheets again with the numbers as they are and stops unless each comes out byte for byte; then the common sheet's gain alone goes from 0.88 to the number given, the gate's own sheet must come out untouched, the new sheet is laid at the boardwalk unit with its byte count, and the parts list, tsc, the small run and the build follow. It draws no frame and commits nothing. It runs only after the four have ended and been booked and `main` is merged in.
+
+Said plainly, a second slip of the pen of the same kind: that runner's heading said "Written 6:07 AM MT" when the clock, read right after, stood at 06:05:26. Ahead of the clock, in a scratch file, in no report and on no branch; put right at once (it now names the two clock reads it was written between). What I do about it: no time goes into any file of mine unless the clock was read in the call before.
+
 ## Added 6:01 AM MT, Dec 8 (clock read 06:01:09)
 
 The four of `9e462432` run alone since 5:38:01 AM MT, 23 minutes in: `build 0` in its status file; in the tests' log no FAIL line and 558 passed lines, last written 5:58:58 AM MT (MEASURED 06:00:48). Not green yet; the line `FOR THE BATCH` is unchanged (`0b0656f1`, green). Beside the four: reading, the edit and write tools outside its worktree, git; nothing else.
