@@ -1,20 +1,22 @@
 // The hands held up into the walker's own view (./held-up.ts): in the frame of the hands' own view of the config
 // both hands, the lantern whole with its flame and the blade's tip stand inside the picture, and the elbow of the
 // arm with the light stands outside it; that arm runs across his view toward the point the slot states for it, and
-// no arm's far end stands in the frame; the table and the walker are as the state has them; nothing of the given
+// no arm's far end stands in the frame; the hand with the light lies along that arm, its wrist near straight, and
+// the lantern hangs where it hung and turns with the hand; the table and the walker are as the state has them; nothing of the given
 // slot is changed. Each test here fails on a broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
 import { faultsOf, type DrawThing } from '../core/draw.ts';
-import type { Vec3 } from '../walk/contract.ts';
-import { facing, turnedBy } from '../walk/geometry.ts';
+import type { Quat, Vec3 } from '../walk/contract.ts';
+import { facing, quatOfYaw, turnedBy, yawOf } from '../walk/geometry.ts';
 import { configPaths } from './config-paths.ts';
 import { drawing } from './draw.ts';
 import { HELD_UP_PATHS, heldUpSlot } from './held-up.ts';
 import { lightTool } from './light.ts';
 import { HAND_NAMES, buildOf } from './numbers.ts';
-import { bladeEnds, kindOf } from './places.ts';
-import { armEnd, elbowAt, elbowOf } from './rig.ts';
-import { handsHolding } from './slot.ts';
+import { bladeEnds, heldPose, kindOf } from './places.ts';
+import { armEnd, elbowAt, elbowOf, sideOfHand, skinPose } from './rig.ts';
+import skin from './skin.json';
+import { handsHolding, type HandsSlot } from './slot.ts';
 import { Walk, sources } from './testing.ts';
 
 const config = sources.config as unknown as Record<string, unknown>;
@@ -26,6 +28,8 @@ const fovDeg = at(view.fovDegrees) as number;
 const format = at(view.format) as { width: number; height: number };
 const acrossTan = Math.tan((fovDeg * Math.PI) / 360);
 const upTan = (acrossTan * format.height) / format.width;
+/** A quarter of a turn, in degrees. */
+const RIGHT_ANGLE_DEG = 90;
 
 /** A point as the walker's eyes see it, looking straight ahead along his body: how far ahead, and its place in the frame as shares of the half frame (1 = the frame's edge). */
 function seen(slot: { body: { feet: Vec3; yawDeg: number; eyesUpM: number } }, p: Vec3): { aheadM: number; across: number; up: number } {
@@ -173,6 +177,38 @@ describe('the hands held up into the walker\'s own view', () => {
       const end = armEnd(w.world, up, h).map((p) => seen(up, p));
       expect(end.filter(inFrame), `the far end of the ${h} hand's arm`).toEqual([]);
     }
+  });
+
+  it('lay the hand with the light along its own arm: its wrist is near straight, where a hand held flat along his body is bent hard; the lantern hangs where it hung and turns about its upright with the hand', () => {
+    const w = new Walk({ preset: view.state.preset });
+    const up = heldUpSlot(w.world, w.hands);
+    const light = lightTool(w.world);
+    if (!light) throw new Error('The table has no light.');
+    const h = handsHolding(up, light.id)[0];
+    const lies = (skin.hands as unknown as Record<string, { arm: { elbow: number[] } }>)[sideOfHand(h)].arm.elbow as unknown as Vec3;
+    /** The bend at the wrist, in degrees: between the forearm as the rig leads it and the forearm as the hand's own file has it. */
+    const bendDeg = (s: HandsSlot): number => {
+      const sp = skinPose(w.world, s, h);
+      const e = elbowAt(w.world, s, h, sp);
+      const led: Vec3 = [e[0] - sp.p[0], e[1] - sp.p[1], e[2] - sp.p[2]];
+      const own = turnedBy(lies, sp.q as unknown as Quat);
+      const cos = (led[0] * own[0] + led[1] * own[1] + led[2] * own[2]) / Math.hypot(led[0], led[1], led[2]) / Math.hypot(own[0], own[1], own[2]);
+      return (Math.acos(Math.max(-1, Math.min(1, cos))) * RIGHT_ANGLE_DEG * 2) / Math.PI;
+    };
+    // The same slot with that hand as a reach leaves a hand: flat, its fingers along his body's heading, the lantern hung from it.
+    const flatPose = { p: up.hands[h].pose.p, q: quatOfYaw(up.body.yawDeg) };
+    const flat: HandsSlot = { ...up, hands: { ...up.hands, [h]: { ...up.hands[h], pose: flatPose } }, things: { ...up.things, [light.id]: { ...up.things[light.id], pose: heldPose(w.world, light, [flatPose]) } } };
+    const now = bendDeg(up);
+    const before = bendDeg(flat);
+    expect(now, `the wrist's bend: ${now} now, ${before} flat`).toBeLessThan(RIGHT_ANGLE_DEG / 10);
+    expect(now, `the wrist's bend: ${now} now, ${before} flat`).toBeLessThan(before / 4);
+    // The lantern hangs from the same point, and it turns about its upright as the hand does.
+    const lantern = up.things[light.id].pose;
+    const hung = flat.things[light.id].pose;
+    if (!lantern || !hung) throw new Error('The held-up slot has no lantern.');
+    for (const i of [0, 1, 2]) expect(lantern.p[i], `the lantern's place, axis ${i}`).toBeCloseTo(hung.p[i], 9);
+    expect(lantern).toEqual(heldPose(w.world, light, [up.hands[h].pose]));
+    expect(Math.abs(yawOf(up.hands[h].pose.q as unknown as Quat) - up.body.yawDeg), 'the hand is turned off his body\'s heading').toBeGreaterThan(0);
   });
 
   it('move nothing of the state: the table, the body, what rides and what waits stay; the given slot is not changed; the same slot gives the same hands; and the list drawn is whole', () => {
