@@ -4,6 +4,10 @@ Written Dec 8, 2026, 1:11 AM MT (clock read 01:11:31), whole, ahead of the limit
 
 The saved notes were read again after each cut of my memory since the last whole report, at about 12:03 and 12:42 AM MT, Dec 8: my memory file alone first, then n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT), then the two state files. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Eleven low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29, 9:09, 9:41 and 11:21 PM MT, Dec 7, and 12:58 AM MT, Dec 8; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 2:04 AM MT, Dec 8 (clock read 02:04:09)
+
+- The four of `8afc9fdc` still runs alone, 55 minutes in (MEASURED 02:04:09: `build 0`; the test log holds no FAIL line and 631 passed lines). Nothing new is laid beside it. `FOR THE BATCH` is unchanged (`01474769`, green).
+
 ## Added 1:45 AM MT, Dec 8 (clock read 01:45:26)
 
 - The four of `8afc9fdc` still runs alone, 36 minutes in (MEASURED 01:45:15 and 01:45:26: `build 0`; the test log holds no FAIL line and 550 passed lines; the log was last written 01:43:03; the run's processes stand). `FOR THE BATCH` is unchanged (`01474769`, green).
