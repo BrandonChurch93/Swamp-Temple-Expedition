@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:39 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:52 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:52 AM MT, Dec 8: one merge's message corrected; the four run on the thirty-fifth take's head
+
+- CORRECTED, the message of the merge pushed with entry 415 (`e195d5d0af951a71bd2949ec048aa6fc60ad36d4`). It names main at `eb3910ac` and says main brought the clock alone: that text was left over from the merge before it. MEASURED by git before that merge: it merged main at `79ae483843c724e4208f0333f090922b9f1bf82c`, which brought `kit/CLOCK.json` and one line of `kit/PROGRESS.md`, and nothing else. No file of my folders changed by it; it does not move the performer's whole take. The message itself stays as pushed (no pushed history is rewritten); the text my merges carry now names no head and points to the entry beside the merge.
+- The four run alone on `cdbe2d72b59a511eae606fa90997b5e4f7aa2cbe` since 8:26:14 AM MT: tsc 0 and the build 0 so far, `npm test` running. Nothing runs beside them but waiting, text and pushes.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 8:39 AM MT, Dec 8: slip 292 said; the four run on the thirty-fifth take's head
 
 - SLIP 292, said plainly: after a cut of my memory (about 8:34 AM MT, beside the running four) I polled the four's wait loop once before the reread of my saved brief and notes; the poll answered "running" and nothing else was done before the reread. The reread is done whole since (the saved brief with its sum checked, the lead's notes from n2170 on, the peers' lines, the newest lines of my own log); no lead note newer than the mail of 9:36 AM MT, Dec 7; the deputy's newest line is that of 7:46 AM MT, Dec 8. It goes into the report's second sending too (five slips since the last report's second sending: 288 to 292).
