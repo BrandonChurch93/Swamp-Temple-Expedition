@@ -585,7 +585,7 @@ def things():
     return facts
 
 def algae():
-    """Green under the room's water (the lead's own mail of 4:48 PM MT, Dec 7, 2026, on S10's mossed walls: `the moss mask raised in patches, one optional key in your own shapes.json; no point moves, no new surface`): on the laid stone of the solids that a row of `things.algae.rows` names, the look's moss mask (the vertex colour's red, src/core/draw.ts) is raised in patches at every point that lies under the layout's water level and, where the row says so, `belowTopM` under the solid's own top (a ledge's top is walked on and stays as laid). The hall's stone script is not read differently: this runs on what it has laid, before anything is written. Without the key nothing changes, to the same bytes."""
+    """Green under the room's water (the lead's own mail of 4:48 PM MT, Dec 7, 2026, on S10's mossed walls: `the moss mask raised in patches, one optional key in your own shapes.json; no point moves, no new surface`): on the laid stone of the solids that a row of `things.algae.rows` names, the look's moss mask (the vertex colour's red, src/core/draw.ts) is raised in patches at every point that lies under the layout's `water_level_y` and, where the row says so, `belowTopM` under the solid's own top (a ledge's top is walked on and stays as laid). The hall's stone script is not read differently: this runs on what it has laid, before anything is written. Without the key nothing changes, to the same bytes."""
     SH, AREA, UNIT = G['SH'], G['AREA'], G['UNIT']; slug, noise, Vector = G['slug'], G['noise'], G['Vector']
     K = (SH.get('things') or {}).get('algae')
     if not K: return None
