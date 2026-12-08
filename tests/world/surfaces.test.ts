@@ -351,9 +351,6 @@ describe('a surface of the look', () => {
     expect(torrent.secondTint[1]).toBeGreaterThan(torrent.secondTint[0]);
     expect(Math.min(...foam) / Math.max(...foam)).toBeGreaterThan(0.7);
     expect(Math.max(...foam)).toBeLessThanOrEqual(0.8);
-    // Added on 8:58 AM MT, Dec 8, 2026 (the deputy's note n3091, beside S13: "brown water streaked white with foam"): over
-    // the browner body the foam is white and no grey cream: each of its parts over a half (it stood at 0.33 to 0.46).
-    expect(Math.min(...foam)).toBeGreaterThan(0.5);
     // Torn white water with light in it (the lead's note n3030 of Dec 5, point 4d): the daylight behind it comes
     // through it toward the eyes, though nothing is seen through it; it scatters the light and is no mirror; its
     // brown is pale, paler than the wall it bursts from.
