@@ -6,13 +6,14 @@ import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Shape, System, TickInputs, Vec3 } from '../walk/contract.ts';
 import { playList, takeOf, TAKE_FORMAT } from '../walk/play.ts';
-import { quatOfYaw, topOf, yawOf } from '../walk/geometry.ts';
+import { facing, quatOfYaw, topOf, yawOf } from '../walk/geometry.ts';
 import { makeWorld, presetPlace } from '../walk/state.ts';
 import { flatFloor } from '../walk/testworld.ts';
 import { START_PRESET } from '../capture/presets.ts';
 import { Performer } from './performer.ts';
-import { floorUnder, ridesIn } from './route.ts';
+import { floorUnder, OPEN_M, opensTo, openTurn, ridesIn, thingsToSee, type Thing } from './route.ts';
 import { motionOf, motionWatch, reachFaults, type Played } from './checks.ts';
+import { viewOf } from './view.ts';
 import { configPaths } from './config-paths.ts';
 import { buildOf } from './numbers.ts';
 import { worldOf } from './perform-node.ts';
@@ -210,6 +211,120 @@ describe('the ride in', () => {
     expect(ridesIn(p, was, ahead)).toBe(0);
     expect(p.inputs.length).toBe(before);
     expect(offPlace(p)).toBeLessThan(n.arriveWithinM);
+  });
+});
+
+describe('a look about him', () => {
+  // Solids of the test's own, none of the site's: a long wall one metre to a side of where he stands, along the way he faces.
+  const eye: Vec3 = [0, 1.6, 0];
+  const YAW = 0;
+  const TURN = 60;
+  const RISE = 0.05;
+  // `end`: how far ahead of him the wall ends (it then lies from there back, 40 m long); without it the wall lies 20 m to either hand.
+  const wall = (side: number, off = 1, thick = 0.2, end?: number): { shape: Shape } => {
+    const [sx, sz] = facing(YAW + side * 90);
+    const [fx, fz] = facing(YAW);
+    const along = end === undefined ? 0 : end - 20;
+    return { shape: { kind: 'box', centre: [sx * off + fx * along, 1.5, sz * off + fz * along], size: Math.abs(sx) > 0.5 ? [thick, 3, 40] : [40, 3, thick], turnYDeg: 0 } };
+  };
+
+  it('goes as the stream draws where no solid stands near (a take in the open draws as before)', () => {
+    for (const side of [1, -1]) expect(openTurn([], eye, YAW, side, TURN, RISE)).toBe(side * TURN);
+    expect(openTurn([wall(-1)], eye, YAW, 1, TURN, RISE)).toBe(TURN);
+  });
+
+  it('goes where the place lies open where the drawn look would end on a wall from near (the look at tick 16,500 of the take of 1:08 PM MT, Dec 7); the drawn look, a broken copy, is named', () => {
+    for (const side of [1, -1]) {
+      const solids = [wall(side)];
+      // The broken copy: the look as it was drawn, by its angle alone.
+      expect(opensTo(solids, eye, YAW + side * TURN, RISE)).toBeLessThan(OPEN_M);
+      const turn = openTurn(solids, eye, YAW, side, TURN, RISE);
+      expect(opensTo(solids, eye, YAW + turn, RISE)).toBe(OPEN_M);
+      expect(Math.sign(turn)).toBe(-side);
+    }
+  });
+
+  it('sees a wall as thin as the murals\' own solid (0.05 m), from straight before it (the looks at ticks 16,320 to 16,520 and 29,160 to 29,220 of the take of 2:35 PM MT, Dec 7, went through a wall and a jamb read every quarter metre)', () => {
+    for (const side of [1, -1]) for (const off of [1.1, 1.13, 1.17, 1.84]) {
+      const solids = [wall(side, off, 0.05)];
+      const sees = opensTo(solids, eye, YAW + side * 90, 0);
+      expect(sees).toBeLessThan(off);
+      expect(sees).toBeGreaterThan(off - 0.2);
+      expect(Math.sign(openTurn(solids, eye, YAW, side, 90, 0))).toBe(-side);
+    }
+  });
+
+  it('does not look past the end of a wall that stands near beside the look\'s line (the look of tick 16,375 of the take of 2:35 PM MT, Dec 7: its line passed the end of the hall\'s wall by 0.03 m); the line alone, a broken copy, is named open', () => {
+    for (const side of [1, -1]) {
+      // The wall's near face 1.5 m to his side, ending 1.4 m ahead of him: the line 45 degrees to that side passes its end by 0.1 m.
+      const solids = [wall(side, 1.5 + 0.4, 0.8, 1.4)];
+      // The broken copy: the look judged by its line alone.
+      expect(opensTo(solids, eye, YAW + side * 45, 0)).toBe(OPEN_M);
+      expect(opensTo(solids, eye, YAW + side * 53, 0)).toBeLessThan(OPEN_M);
+      expect(openTurn(solids, eye, YAW, side, 45, 0)).not.toBe(side * 45);
+      const turn = openTurn(solids, eye, YAW, side, 45, 0);
+      for (const by of [-8, 0, 8]) expect(opensTo(solids, eye, YAW + turn + by, 0)).toBe(OPEN_M);
+    }
+  });
+
+  // A thing of the test's own: a box 1 m wide and 0.8 m high on the floor, `off` metres from him, `turnDeg` to a side of the way he faces.
+  const thingAt = (side: number, turnDeg = 20, off = 2, size: Vec3 = [1, 0.8, 0.6]): Thing => {
+    const [x, z] = facing(YAW + side * turnDeg);
+    return { centre: [x * off, size[1] / 2, z * off], size };
+  };
+  const FLOOR = 0;
+  const TILT = n.headMaxPitchDeg;
+  const VIEW = viewOf(world);
+
+  it('rests on a thing of the place that stands in his sight before it goes by where the place lies open (the look of tick 29,180 of the take of 4:03 PM MT, Dec 7: the side room\'s wall, the skeleton cut by the frame\'s lower edge); the look by the open place alone, a broken copy, has the thing outside its frame', () => {
+    for (const side of [1, -1]) {
+      const thing = thingAt(side);
+      const solids = [wall(-side)];
+      expect(thingsToSee([thing], solids, eye, YAW, FLOOR, TILT, VIEW)).toEqual([thing]);
+      // The broken copy: the look as it went before, by the open place alone: the thing's middle stands outside half the view's width from it.
+      const turn = openTurn(solids, eye, YAW, side, TURN, RISE);
+      expect(Math.abs(turn - side * 20)).toBeGreaterThan((Math.atan(VIEW.halfWide) * 180) / Math.PI);
+    }
+  });
+
+  it('leaves out a thing behind a wall, behind him, under the floor he stands on, lower than his head tilts, too far off, too near to stand whole in his frame, or a speck in it; each beside the same thing where it counts', () => {
+    for (const side of [1, -1]) {
+      const sees = (thing: Thing, solids: { shape: Shape }[] = [], floor = FLOOR): number => thingsToSee([thing], solids, eye, YAW, floor, TILT, VIEW).length;
+      // Behind a wall one metre to that side: the thing 60 degrees round, 2 m off, stands 1.7 m to that side.
+      expect(sees(thingAt(side, 60), [wall(side)])).toBe(0);
+      expect(sees(thingAt(side, 60))).toBe(1);
+      expect(sees(thingAt(side, 60), [wall(-side)])).toBe(1);
+      // Behind him.
+      expect(sees(thingAt(side, 130))).toBe(0);
+      expect(sees(thingAt(side, 80))).toBe(1);
+      // Under the floor he stands on: its top 0.8 m over the test's ground, his floor a metre over it.
+      expect(sees(thingAt(side), [], 1)).toBe(0);
+      expect(sees(thingAt(side), [], 0.7)).toBe(1);
+      // Lower than his head tilts: 1 m off, its middle 1.2 m under his eyes.
+      expect(sees(thingAt(side, 20, 1))).toBe(0);
+      // Too far off.
+      expect(sees(thingAt(side, 20, 6.5, [3, 2.4, 1]))).toBe(0);
+      expect(sees(thingAt(side, 20, 5.5, [3, 2.4, 1]))).toBe(1);
+      // Too near to stand whole in his frame: 3 m high from 3 m.
+      expect(sees(thingAt(side, 20, 3, [1, 3, 1]))).toBe(0);
+      // A speck: a tenth of a metre from 4 m.
+      expect(sees(thingAt(side, 20, 4, [0.1, 0.1, 0.1]))).toBe(0);
+    }
+  });
+
+  it('of two things in his sight names first the one that takes more of his frame', () => {
+    const [near, far] = [thingAt(1, 30, 2), thingAt(-1, 30, 4)];
+    expect(thingsToSee([far, near], [], eye, YAW, FLOOR, TILT, VIEW)).toEqual([near, far]);
+  });
+
+  it('between two walls takes the turn that sees furthest', () => {
+    const solids = [wall(1), wall(-1)];
+    const turn = openTurn(solids, eye, YAW, 1, TURN, RISE);
+    const sees = opensTo(solids, eye, YAW + turn, RISE);
+    expect(sees).toBeLessThan(OPEN_M);
+    // The turns it tries: every ten degrees from the drawn one, within the span a look about him is drawn from.
+    for (let t = TURN - 20; t <= TURN + 30; t += 10) for (const side of [1, -1]) expect(opensTo(solids, eye, YAW + side * t, RISE)).toBeLessThanOrEqual(sees);
+    expect(Math.abs(turn)).toBe(TURN - 20);
   });
 });
 
