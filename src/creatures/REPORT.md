@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:16 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:30 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:30 PM MT, Dec 8: slip 316; the four run on
+
+- Slip 316, mine (about 3:24 to 3:26 PM MT, Dec 8, the four running): after a cut of my memory I went on before the reread of my saved brief, in two commands: one wrote a text of my next report in scratch, read the clock and the free space, wrote a line of my state file and read the four's status; one polled the wait once. No picture seen or made, no mail, no commit, no push, nothing removed, no file of the repo touched, nothing that moves the take. The reread was then done whole, beside the running four, as reads of text alone. Slips since my report of 2:47 PM MT: three (314, 315, 316).
+- The four run alone since 3:09:51 PM MT on `22845f6271d461d49694abd94e6b55b45d1b1033`. MEASURED from their status at 3:29:33 PM MT: tsc exit 0, build exit 0; the tests run. Nothing runs beside them but waiting, text and pushes.
+- Free on the work disk, MEASURED: 1,679 MB before the four; 657 MB at 3:16:27 PM MT; 614 MB at 3:29:33 PM MT, the least read so far. If a test ends red by a full disk it is no red and no green (n2780): I make room from what a command makes again, run again alone, and say so.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
+- Main moved once more before this push, to `28486090292a885ef3387c46a2139621610723cf`: the kit's record (one line, the lead's reading of 3:26 PM MT) and its clock alone, MEASURED by git and read before the merge. It is merged over this entry in my scratch tree for pushes; the four's head `22845f62` does not hold it, and it touches no file that the four read from my folders.
 ## 3:16 PM MT, Dec 8: slip 315; the four run alone on the head with the thirty-seventh take and batch 101
 
 - Slip 315, mine (about 3:09 to 3:15 PM MT, Dec 8, nothing running at its start): after a cut of my memory I went on before the reread of my saved brief, in six commands: I read the last four's first line and a listing, wrote a line of my state file and started the four on `22845f62`; started the wait on them; copied the last report's texts into a new scratch folder and wrote the script that fills the next report (not run); read those texts; read two sections of my last report by code; polled the wait once. No picture seen or made, no mail, no commit, no push, nothing removed, no file of the repo touched, nothing that moves the take. The reread was then done whole, beside the running four, as reads of text alone. Slips since my report of 2:55 PM MT: two (314, 315).
