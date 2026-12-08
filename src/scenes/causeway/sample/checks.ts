@@ -1761,6 +1761,52 @@ export function apartFaults(apart: { leastM: number; nearest: string }, limits: 
 }
 
 /**
+ * The greatest moss any point of a model's stone carries, read from its point colour (red is moss), 0 to 1. A file
+ * with no mesh of the material, or whose stone has no point colour, throws.
+ */
+export function mossMostOf(bytes: Uint8Array, stone: string): number {
+  const glb = readGlb(bytes);
+  let most = -1;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      if (prim.attributes.COLOR_0 === undefined) throw new Error(`the stone of the .glb has no COLOR_0.`);
+      for (const colour of rowsOf(glb, prim.attributes.COLOR_0)) if (colour[0] > most) most = colour[0];
+    }
+  }
+  if (most < 0) throw new Error(`the .glb has no mesh of the material "${stone}".`);
+  return most;
+}
+
+/**
+ * The moss the other upright heads keep (take 42, the data's `variantMossShareEach`, the record's
+ * `variant.mossShare`: the share of all its moss a head's stone keeps; the far heads of `S04` are grey stone,
+ * nearly bare of green, where ours bore green caps and green at the lips). What is wrong with the heads' records
+ * and files against the data: a head the data has no share over 0 and up to 1 for is a fault; a record that says a
+ * share says its head's own; a head whose share is not 1 (it was baked anew for it) says it at every tier, and no
+ * point of its stone in that tier's file carries more moss than the share, within `tolerance` (`mostOf` reads the
+ * file: `mossMostOf`). A head whose share is 1 says nothing of it. Nothing where it holds.
+ */
+export function otherMossFaults(table: Record<string, { tiers: Record<string, { file: string; variant?: { mossShare?: number } }> }>, shareOf: (head: string) => number | undefined, mostOf: (file: string) => number, tolerance: number): string[] {
+  const faults: string[] = [];
+  for (const [head, row] of Object.entries(table)) {
+    const share = shareOf(head);
+    if (share === undefined || !(share > 0 && share <= 1)) {
+      faults.push(`"${head}": the data has no share over 0 and up to 1 of this head's moss (${String(share)})`);
+      continue;
+    }
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const said = record.variant?.mossShare;
+      if (said === undefined ? share !== 1 : said !== share) faults.push(`"${head}" at ${tier}: it keeps a share of ${String(said)} of its moss, the data has ${String(share)} for this head`);
+      if (share === 1) continue;
+      const most = mostOf(record.file);
+      if (!(most <= share + tolerance)) faults.push(`"${head}" at ${tier}: a point of its stone carries moss of ${most.toFixed(4)}, over the share of ${String(share)} the data leaves this head`);
+    }
+  }
+  return faults;
+}
+
+/**
  * How much moss a head's stone carries, read from its point colour (red is moss): on its face and on the whole
  * stone, each a mean by area, 0 to 1. The face here is the builder's measure that the lead's note n2930 names:
  * the triangles of the stone whose own flat side looks within `faceDeg` degrees of the head's front, the file's

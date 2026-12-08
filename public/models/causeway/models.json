@@ -1067,7 +1067,7 @@
      "tier": "rough",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
      "bytes": 2051604,
-     "sha256": "ac99158be5b519113ddf041b76191d0d61eaa069a74ec937e7a84511f1312f98",
+     "sha256": "b0afcc3e28fd662629003f526be1b7999cf0ec5e1bfb0a9c4a2dd9b74fb65a1c",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1130,6 +1130,8 @@
        0.68,
        0.6
       ],
+      "rootTone": 0.7,
+      "mossShare": 0.1,
       "place": 1,
       "rootKeep": 1.0,
       "rootThick": 0.84,
@@ -1175,7 +1177,7 @@
        0.9677017152592207,
        5.0
       ],
-      "roots": 0.4,
+      "roots": 0.7,
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "roots": {
@@ -1256,7 +1258,7 @@
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
      "bytes": 5695872,
-     "sha256": "0e4c33f3e702c04df117e27aef5ab7d8e6639ea8c8d8c454366989ca4755ccb8",
+     "sha256": "f35d3793d1402256c80932e7a6556d8edf4729e0884abb69a7b8a5b7fbbf05f7",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1319,6 +1321,8 @@
        0.68,
        0.6
       ],
+      "rootTone": 0.7,
+      "mossShare": 0.1,
       "place": 1,
       "rootKeep": 1.0,
       "rootThick": 0.84,
@@ -1364,7 +1368,7 @@
        0.9534605338830906,
        5.0
       ],
-      "roots": 0.4,
+      "roots": 0.7,
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "roots": {
@@ -1445,7 +1449,7 @@
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
      "bytes": 5695872,
-     "sha256": "0e4c33f3e702c04df117e27aef5ab7d8e6639ea8c8d8c454366989ca4755ccb8",
+     "sha256": "f35d3793d1402256c80932e7a6556d8edf4729e0884abb69a7b8a5b7fbbf05f7",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1508,6 +1512,8 @@
        0.68,
        0.6
       ],
+      "rootTone": 0.7,
+      "mossShare": 0.1,
       "place": 1,
       "rootKeep": 1.0,
       "rootThick": 0.84,
@@ -1553,7 +1559,7 @@
        0.9534605338830906,
        5.0
       ],
-      "roots": 0.4,
+      "roots": 0.7,
       "note": "The maker's tone as this bake wrote it into the file, one number a point, which the look lays onto the row's own colour: on the stone its least, its mean and its greatest (a lying head by the data's fallenStoneTone, darkest at its lowest point as it lies; a standing head by the data's proudTone, paler where the carving stands proud), on the roots the data's rootTone, the tone of the whole bark, which the bake makes uneven from point to point where the data has a rootToneVary (take 38: darker at the stone, in patches along a root, in streaks with the wood; no point under that list's least tone); null where the file's mesh carries none."
      },
      "roots": {
@@ -1638,7 +1644,7 @@
      "tier": "rough",
      "file": "public/models/causeway/far-right-head-plain-brow-band.rough.glb",
      "bytes": 795948,
-     "sha256": "f65d83afdeade9235fe61c5b5b42b7944f27fcd9c80562c9047c55c8ad90635a",
+     "sha256": "3ae244054a93ce4894624dc8aafa79120ea8ea2f0785d6d959e30afbb87b88b1",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1709,6 +1715,7 @@
        0.55,
        0.6
       ],
+      "mossShare": 0.25,
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
@@ -1771,7 +1778,7 @@
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
      "bytes": 2418484,
-     "sha256": "d056ee0c9a9fcd502d208f93d62d30f292cce2e129e8ec8115d02e5a70836375",
+     "sha256": "330a645268dbf40c4856eb7f8bc474b1de6ba93c53b223a4503eb420283552cf",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1842,6 +1849,7 @@
        0.55,
        0.6
       ],
+      "mossShare": 0.25,
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
@@ -1904,7 +1912,7 @@
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
      "bytes": 2418484,
-     "sha256": "d056ee0c9a9fcd502d208f93d62d30f292cce2e129e8ec8115d02e5a70836375",
+     "sha256": "330a645268dbf40c4856eb7f8bc474b1de6ba93c53b223a4503eb420283552cf",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1975,6 +1983,7 @@
        0.55,
        0.6
       ],
+      "mossShare": 0.25,
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,

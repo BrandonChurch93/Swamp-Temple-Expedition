@@ -2137,6 +2137,22 @@
    ],
    "note": "Starting number. One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right), as the other lists that end in Each. By what the thickness of a root of that head's sides and back is multiplied once more, after `variantRootThick` and `variantRootThickEach` (variants.py): a root that lies `variantRootSideDeg` or more from the face's middle at both its ends, the same roots that are turned about the head; a root of the face keeps its thickness, so the face stays as open as it was. 1 leaves a head's roots as they were, and its data says nothing of it. New in take 41 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the layout names the far left head wrapped in roots, and in take 40's frame it bore a few thin dark lines where the picture's stands in a web of roots; scratch trial T, the far left head baked twice at `preview` with numbers changed in memory alone, each drawn once by the page from the camera of `S04` and held beside the tip's frame and the picture, unmarked). STATED by eye from those frames: with every root twice as thick (T1) the head read as wrapped in dark brown bands of uneven thickness, but two thick roots lay as dark bars across the eye on the side toward the way (the lead's words: eyes, nose and mouth left free): not kept; with the roots of the sides and the back alone twice as thick (T2) the crown's and the sides' roots read as dark bands that frame the head, and the face stays as open as in take 40, both eyes free. The far left head's number is 2 by that trial; no root is added, moved or taken out, and none lies over an eye, the nose or the mouth that did not before. 1 in its place and one bake of that head at its two tiers take it back."
   },
+  "variantMossShareEach": {
+   "v": [
+    1.0,
+    0.1,
+    0.25
+   ],
+   "note": "Starting number. One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right), as the other lists that end in Each. The share of all its moss that head's stone keeps (variants.py writes it into the head's own data as `mossShare`, which bake.py multiplies the moss of every point by, after the face's own share; the head's record says it as `variant.mossShare`). 1 leaves a head's moss as it was, and its data says nothing of it. New in take 42 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the deputy's note n3050 of Dec 7: the far heads pale, waxy, smooth where the picture's are dark and weathered). STATED from take 41's frame held close beside the unit's approved picture, unmarked: the picture's far left head is grey stone with no green on it, and ours bore a bright green cap on its crown and band and green patches at its lips and under its eyes; the picture's far right head is warm brown-grey with a dark top, and ours bore a green tint at its mouth. Scratch trial U (a quarter for both, laid nowhere) took the green from both faces and left the far left head's crown green: so a tenth there, a quarter on the far right head."
+  },
+  "variantRootToneEach": {
+   "v": [
+    1.0,
+    1.75,
+    1.0
+   ],
+   "note": "Starting number. One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right), as the other lists that end in Each. By what the tone of that head's bark (`rootTone`, the maker's tone the look lays onto the row's own colour) is multiplied (variants.py; the head's record says the product as `variant.rootTone` and as `tone.roots`). 1 leaves a head's bark as dark as the others', and its data says nothing of it. New in take 42 (Dec 7, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture; the deputy's note n3050 of Dec 7: the far heads pale, waxy, smooth where the picture's are dark and weathered). STATED from take 41's frame held close beside the unit's approved picture, unmarked: the picture's far left head stands in a web of grey-brown roots near its stone's own tone, and ours bore dark brown cords on pale stone. Scratch trial U (0.7 of the row's colour where the others bear `rootTone`, laid nowhere) brought them nearer the stone's tone."
+  },
   "variantTrunkEach": {
    "v": [
     0.0,

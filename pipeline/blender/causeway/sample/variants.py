@@ -193,6 +193,16 @@ def variant(data, seed, name, place=None, roots=None):
     if place is not None and "variantProudToneEach" in n and "proudTone" in n:  # an upright other head has its own tone of the whole stone and its own gain where the carving stands proud (take 37: the far heads darker, with less gain)
         n["proudTone"]["v"][0], n["proudTone"]["v"][1] = (float(x) for x in v("variantProudToneEach")[place])
         said["proudTone"] = list(n["proudTone"]["v"][:2])
+    if place is not None and "variantRootToneEach" in n and "rootTone" in n:  # an upright other head may bear paler or darker bark than the others (take 42: the far left head, whose roots in the picture stand near its stone's own tone); no draw is added for it
+        tone_more = float(v("variantRootToneEach")[place])
+        if tone_more != 1.0:  # said only where it changes the bark, so that a head baked before the number stood says what it said
+            n["rootTone"]["v"] = round(float(n["rootTone"]["v"]) * tone_more, 4)
+            said["rootTone"] = n["rootTone"]["v"]
+    if place is not None and "variantMossShareEach" in n:  # an upright other head may keep a share of its moss alone (take 42: the far heads, grey in the picture); bake.py reads the name where it stands
+        moss_share = float(v("variantMossShareEach")[place])
+        if moss_share != 1.0:  # the name is written only where it changes the moss, so that a head with 1 bakes as it was baked
+            n["mossShare"] = {"v": moss_share, "note": "The share of all its moss this head's stone keeps (the data's variantMossShareEach, by its place among the upright other heads)."}
+            said["mossShare"] = moss_share
     if place is not None and "variantRootHollowReachEach" in n:  # an upright other head may be shaded from as far off the stone as the sample head (take 27: the far left head); no draw is added for it
         n["rootHollowReachM"]["v"] = v("variantRootHollowReachEach")[place]
     if place is not None:
