@@ -11,8 +11,9 @@
 // reared is bent in the drawing by its pair's row of src/creatures/spider/bend.json (the deputy's note n3073, point 1:
 // "it holds for the stand and for every standing leg; a new line with its broken copy holds the bend"): every line
 // above is held on the skeleton laid with no row, the leg as it is without the bend, at every tick; the skeleton as
-// it is drawn is that one wherever the body is not reared or the foot not lifted, and where a leg is bent its tip and
-// its hip are still the rig's, its foot's part is turned at the ankle by the share of its row's degrees with the tip
+// it is drawn is that one wherever the body is not reared or the foot not lifted, and where a leg is bent its hip is
+// still the rig's, its tip is the rig's or, where its row carries it (`tipM`), the rig's held tip and the row's
+// metres by the share asked, no further and no nearer, its foot's part is turned at the ankle by the share of its row's degrees with the tip
 // curling the row's way, and its knee is on the side its row carries it to. Each check is shown once failing on a
 // broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
@@ -165,11 +166,14 @@ function bendFaults(pose: SpiderPose, skin: SpiderSkin, plain: SpiderSkin, bends
   record.legs.forEach((_bones, leg) => {
     const rig = pose.legs[leg];
     const built = skin.legs[leg];
-    const was = plain.legs[leg];
     const [hip, knee, ankle, tip] = jointsOf(pose, turns, leg);
     const asked = askedOf(pose, leg);
     const row = bends[leg % PAIRS];
-    if (dist(tip, rig.tip) > JOINT_M) faults.push(`leg ${leg}: its tip ${dist(tip, rig.tip)} m from the rig's`);
+    // The tip is the rig's. Only where a leg is carried by a reared body and its row carries its tip (`tipM`) is it the rig's held tip and the row's metres by the share asked; the leg without the bend is then the leg laid to that tip.
+    const carriedTip = row === undefined || row.tipM === undefined || asked <= 0 ? undefined : add(rig.tip, scale(wayOf(pose, leg, row.tipM), asked));
+    const was = carriedTip === undefined ? plain.legs[leg] : builtLeg(plain.legs[leg].hip, rig.knee, carriedTip, rig.pole, pose.p, over(carriedTip), legLengths(record, leg), record.foot);
+    if (carriedTip === undefined && dist(tip, rig.tip) > JOINT_M) faults.push(`leg ${leg}: its tip ${dist(tip, rig.tip)} m from the rig's`);
+    if (carriedTip !== undefined && dist(tip, carriedTip) > JOINT_M) faults.push(`leg ${leg}: its tip ${dist(tip, carriedTip)} m from where its row carries it`);
     if (dist(hip, was.hip) > JOINT_M) faults.push(`leg ${leg}: its hip off the file's`);
     if (dist(knee, built.knee) > JOINT_M || dist(ankle, built.ankle) > JOINT_M) faults.push(`leg ${leg}: its bones lay the knee ${dist(knee, built.knee)} m and the ankle ${dist(ankle, built.ankle)} m from where the leg was found`);
     if (over(knee) <= 0 || over(ankle) <= 0) faults.push(`leg ${leg}: its knee ${over(knee)} m and its ankle ${over(ankle)} m over the floor`);
@@ -255,7 +259,7 @@ describe('the spider\'s skeleton as the rig sets it', () => {
     expect(posed.some((at) => at.skin.fangs.some((fang) => fang.foldDeg > 0))).toBe(true);
   });
 
-  it('bends the legs that a reared body carries by their pairs\' rows, the tips and the hips still the rig\'s, and no other leg', () => {
+  it('bends the legs that a reared body carries by their pairs\' rows, the hips still the rig\'s, the tips the rig\'s or carried by their rows\' metres, and no other leg', () => {
     // The tick at which every leg that has a row is asked to bend the most: the rear's hold.
     const most = (at: (typeof posed)[number]): number => Math.min(...at.pose.legs.map((_leg, i) => (rows[i % PAIRS] === undefined ? 1 : askedOf(at.pose, i))));
     const at = posed.reduce((best, each) => (most(each) > most(best) ? each : best));
@@ -277,6 +281,15 @@ describe('the spider\'s skeleton as the rig sets it', () => {
     // The foot's part turned by half the row's degrees.
     const half = rows.map((row) => ({ ...row, curlDeg: row.curlDeg / 2 }));
     expect(bendFaults(at.pose, spiderSkin(at.pose, n, record, world, half), at.plain).some((fault) => fault.includes('degrees at the ankle'))).toBe(true);
+    // The tips that a row carries, left on the rig's: each such leg is named. And the carried tips held to rows that carry none: the line of the rig's tip names them.
+    const uncarried = rows.map((row) => ({ kneeWay: row.kneeWay, curlWay: row.curlWay, curlDeg: row.curlDeg }));
+    const tipsCarried = carried.filter((i) => rows[i % PAIRS].tipM !== undefined).length;
+    expect(tipsCarried).toBeGreaterThan(0);
+    expect(bendFaults(at.pose, spiderSkin(at.pose, n, record, world, uncarried), at.plain).filter((fault) => fault.includes('from where its row carries it')).length).toBe(tipsCarried);
+    expect(bendFaults(at.pose, at.skin, at.plain, uncarried).filter((fault) => fault.includes('m from the rig\'s')).length).toBe(tipsCarried);
+    // The tips carried half as far as their rows say.
+    const halfway = rows.map((row) => (row.tipM === undefined ? row : { ...row, tipM: row.tipM.map((x) => x / 2) }));
+    expect(bendFaults(at.pose, spiderSkin(at.pose, n, record, world, halfway), at.plain).filter((fault) => fault.includes('from where its row carries it')).length).toBe(tipsCarried);
     // The bent legs kept where the body is not reared.
     const down: SpiderPose = { ...at.pose, carry: { ...at.pose.carry, pitchDeg: 0 } };
     expect(bendFaults(down, at.skin, at.plain).filter((fault) => fault.includes('not reared')).length).toBe(carried.length);
