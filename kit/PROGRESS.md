@@ -295,17 +295,19 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 9:23 AM MT, for the status the lead delivers next (files in `out/work/share/s1721/`): `flooded.under` and `escape.test` drawn on `main` (batch 97) by the deputy, preview tier, 1280x720 (sha256 `56f5d3165e6ea135d75f528840a11dcc5cf0732abe459c463ce1156f859a955e`, `438cf00b215bb80bce9858e3e523cf343e721e4e342f25c506d103c885c6f471`), each beside its picture (10, 13) as a plain pair, 1874x525, unmarked. Stand-ins in part: the waters.
 - Dec 8, 2026, 9:50 AM MT, for the status the lead delivers next (files in `out/work/share/s1821/`): the gate beside Picture 05 and the escape beside Picture 13, drawn on batch 98, unmarked, working stills.
 - Dec 8, 2026, 10:32 AM MT, for the status the lead delivers next (files in `out/work/share/s1921/`): the causeway beside Picture 04 and the crossing beside Picture 03, drawn on batch 98, unmarked, working stills.
+- Dec 8, 2026, 11:16 AM MT, for the status the lead delivers next (files in `out/work/share/s2021/`): the crossing beside Picture 03 and the causeway beside Picture 04 at the film tier, drawn on batch 98, unmarked, working stills.
+- Dec 8, 2026, 12:01 PM MT, for the status the lead delivers next (files in `out/work/share/s2121/`): the gate beside Picture 05 at the film tier, drawn on batch 99, and the performer's close look at the idol beside Picture 12b, a trial drawn by its helper, not `main`'s state; unmarked, working stills.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 10:31 AM MT. 21 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 59.5 of 72.0 hours used, 12.5 left (running).
+- Clock tick, Dec 8, 2026, 12:01 PM MT. 16 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 61.0 of 72.0 hours used, 11.0 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 93.4 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 87.8).
+- Build time so far, measured only (build work has no hour cap): 94.9 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 89.2).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -998,7 +1000,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 734 MB free (MEASURED Dec 8, 10:32 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 670 MB free (MEASURED Dec 8, 12:01 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2774,6 +2776,10 @@ none
 - Dec 8, 2026, 9:50 AM MT: the deputy drew `gate.test`, `escape.test`, `landing.test`, `flooded.test` on batch 98, each opened unmarked: the gate's right tiers read as larger blocks. Clock ticked 9:46 AM. Package: `out/work/share/s1821/`.
 - Dec 8, 2026, 10:32 AM MT: the deputy drew six more views on batch 98, each opened unmarked: the spider is one dark shape; the look's first far-air step drawn as a trial. Clock ticked 10:31 AM. Package: `out/work/share/s1921/`.
 - Dec 8, 2026, 11:13 AM MT: batch 99 `47d498b1` merged: tsc 0, build 0; five lines green (STATED by tools); the round door's pitting row, the hung moss darker, walk's rooms, engine, hands, perform.
+- Dec 8, 2026, 11:16 AM MT: the deputy drew `crossing.test`, `causeway.test` at the film tier, `heart.test`, `roots.test`, `logrun.test` on batch 98, each opened unmarked: film and preview agree in tone. Clock ticked 11:15 AM. Package: `out/work/share/s2021/`.
+- Dec 8, 2026, 11:23 AM MT: compaction, the four-hundred-and-sixty-sixth; picture check pass, 26 of 26 (11:23 AM). late, the nineteenth: the package's mail, two note lines and a draw's start went first; no picture opened.
+- Dec 8, 2026, 12:01 PM MT: the deputy drew `gate.test` at the film tier and three views on batch 99, each opened unmarked: the door's pitting does not read at that size. Clock ticked 12:01 PM. Package: `out/work/share/s2121/`.
+- Dec 8, 2026, 12:34 PM MT: compaction, the four-hundred-and-sixty-seventh; picture check pass, 26 of 26 (12:34 PM). late, the twentieth: the falls' pair and its mail, two notes and a door cut-out went first; two pairs opened.
 
 ## From planning (Dec 1, 2026)
 
