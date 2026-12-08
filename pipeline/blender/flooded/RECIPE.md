@@ -12,14 +12,14 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 53 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 31 of `walk_builder`'s takes 1 to 45, which read `stand-in`: a row's word changes on the lead's word only. 4 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 53 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 31 of `walk_builder`'s takes 1 to 46, which read `stand-in`: a row's word changes on the lead's word only. 4 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
 | Carved head on the back wall, left (ring) | `carved-head-on-the-back-wall-left-ring.glb` | 62,884 |
 | Carved head on the back wall, middle (no ring) | `carved-head-on-the-back-wall-middle-no-ring.glb` | 58,896 |
 | Carved head on the back wall, right (ring) | `carved-head-on-the-back-wall-right-ring.glb` | 59,756 |
-| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 40,072 |
+| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 39,652 |
 | Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 138,732 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 13,884 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 41,310 |
@@ -664,5 +664,17 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - Not built: coins (no row for gold in the look); larger, lower back heads (three entries of `leavesM`, not answered); a thicker bar of the rings; the far head of the right wall below its box (ask 10, the next take).
 - To take it back: remove `things.algae` from the bake's shapes; the bake is then take 44's.
 - 53 files. The full set 802,538 triangles and 34,633,732 bytes, the smaller set 81,338 triangles and 4,478,544 bytes. 5 files new or changed, 48 the same bytes as take 44 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1810 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`. The back wall's middle and right head stand 0.0001 m out of their boxes at most: inside them; the left head's roots stand 0.122 m over its box at the wall (`proudM` 0.15), the head itself inside it. The silt and its weed stand 0.142 m over the pool's floors' boxes at most (`proudM` 0.15); the boulder 0.0000 m and the pool's ring head 0.0000 m out of theirs. The toppled head with its roots and weed stands 0.0021 m out of its box at most.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 46 of `walk_builder` (Dec 7, 2026, 8:09 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `958d740c`; the same command as above, in that branch's tree.
+- Ask 10, a trial. My ask as it stood in my reports: the head `would have to be drawn about 0.15 to 0.2 m below its box, under the water alone, where no walker goes`; the deputy's note n3050 answered `10: yes, a third entry of leavesM, on trial`, and the lead's own mail of 7:53 AM MT, Dec 7, holds it: `its yes to your asks 8 and 10 stands`. The lead's note n3047, line 5: `The far head is far too small beside S09's`; the gap line of take 44, from the page's still of `flooded.test` beside S09: `a small dark face plate hung aslant on the wall over the water, with its ring's tip in the water, where S09's is a round head nearly as large as the near one, standing in the water to its lips with the ring in its mouth`.
+- The far head (`things.heads`, the row of the far head): `tall01` 0.9 to 1.19, `up01` -1.0 to 1.0 (it stands at its box's top), `whole.wideM` 0.68 to 0.8 m. MEASURED from the baked files of both sets: its lowest point lies 0.191 m below its box; every point that leaves the box lies under the layout's `water_level_y`, none toward the room past its box's own face, none past the box's ends along the wall, none over its top.
+- `config/showcase.json`, `units.flooded.build.leavesM`: a third entry, `flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water`: 0.191 (the measure rounded up to a millimetre), with its line in the key's note; on trial, on the word above. `src/scenes/flooded/made.test.ts`: a point under the room's water that is no nearer the walker's way than its box's own face does not count as a point that left its box at a walker's height; the ledge's clear width is still held at every point; a broken copy (the water taken to stand at the room's floor) is caught.
+- The ring before its mouth is a solid of the layout and is not moved (the lead's note n3043).
+- What the working look in the modelling program shows (from S09's eye, lamp at the eye, no water drawn; never a frame of the page): the far head is a long whole face now, about as large as the near one in the frame, its crown at its box's top and its chin below the look's lower edge; the layout's ring stands at its cheek on the eye's side, at the height of its mouth. Still wrong there, plainly: the face is long and narrow, smooth, with shallow eyes and no ear, where S09's is a round worn head; whether the water stands at its lips is seen only in the page's still, which decides.
+- To take it back: set `tall01` 0.9, `up01` -1.0 and `whole.wideM` 0.68 on that head in the bake's shapes, remove the third entry of `leavesM` and its line, and set the test's three places back (this commit's diff).
+- 53 files. The full set 802,118 triangles and 34,622,748 bytes, the smaller set 81,326 triangles and 4,478,472 bytes. 1 files new or changed, 52 the same bytes as take 45 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1810 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`; the far head of the right wall 0.191 m below its box, under the room's water alone and no nearer the walker's way than its box's own face (the third entry of `leavesM`, on trial). The back wall's middle and right head stand 0.0001 m out of their boxes at most: inside them; the left head's roots stand 0.122 m over its box at the wall (`proudM` 0.15), the head itself inside it. The silt and its weed stand 0.142 m over the pool's floors' boxes at most (`proudM` 0.15); the boulder 0.0000 m and the pool's ring head 0.0000 m out of theirs. The toppled head with its roots and weed stands 0.0021 m out of its box at most.
 - Every row of these takes stays `stand-in` and names its made files.
 

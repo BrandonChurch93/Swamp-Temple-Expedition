@@ -35,8 +35,8 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Cell back wall | `cell-back-wall.glb` | 31,831 |
 | Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 48,429 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,854 |
-| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 7,340 |
-| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 29,526 |
+| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 8,128 |
+| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 44,596 |
 | Cell roof, main | `cell-roof-main.glb` | 1,668 |
 | Cell roof, edge | `cell-roof-edge.glb` | 476 |
 | Raised slab | `raised-slab.glb` | 19,950 |
@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 2,500 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 3,486 |
 
-The triangles above are take 52's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 53's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -737,3 +737,14 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - To take it back: set the four numbers back from `take52Note` in the bake's shapes (take 51's stand in it).
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 365,042 triangles and 18,741,312 bytes, the smaller set 42,959 triangles and 2,565,452 bytes.
+
+## Take 53 (Dec 7, 2026, 8:09 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `958d740c`; the same command as take 1.
+- The page's still of take 51 beside S11 (its gap line above), gap 2: `the jacket is a smooth hard shell with a raised rim round the opening, where S11's hangs loose off the shoulders with turned lapels, a collar, two flapped breast pockets and buttons`; gap 3: `the left jamb's lit face is two tall slabs where S11's shows four courses of worn orange blocks with moss at their feet`; the deputy's note n3072, line 2: `The near jambs left and right are smooth flat tan-orange slabs without block joints, chips or moss.`
+- The jacket (`things.skeleton.body.front`, numbers alone): the turned-back fronts are broad at the collar, no rim (`lapel.toDeg` 68 to 80: 20 degrees wide at the collar, where they were 8; `proudM` 0.009 to 0.014 m, `rollM` 0.005 to 0.008 m); the four pockets stand further off the cloth (`proudM` 0.007 to 0.012 m), their flaps further and darker (`proudM` 0.011 to 0.017 m, `tone01` 0.85 to 0.75); the buttons larger (`buttons.rM` 0.013 to 0.016 m).
+- The two jambs (`stone.faces`, the row `^Jamb`; three keys the stone script reads from a row already, set on this row for the first time): lower courses (`courseM` 0.22 to 0.3 m; the kind's own 0.4 to 0.62 m gave two stones in the frame's height), and the broad jamb right of the camera laid of two or three blocks a course along its 1.7 m (`run` 2, `blockM` 0.5 to 0.8 m); the narrow jamb left of the camera stays one stone a course. The hall's stone script is not touched or staged. MEASURED: a fourth file, the cell's back wall, came out of this bake with 3 bytes of its tangents different and every other number the same (the modelling program's own rounding); the file in place is kept.
+- What the working look in the modelling program shows (lamp at the eye; never a frame of the page): the jamb left of the camera stands in five courses where it stood in two tall slabs, and the broad jamb right of the camera is broken into blocks; the jacket's fronts are a little broader beside the cage. Still wrong there, plainly: no pocket, flap, collar or button is read from S11's eye; the jacket is still a shell round the cage; the jambs' blocks are plain and pale with wide dark gaps. The page's still decides.
+- To take it back: set the jacket's numbers back from `take53Note` in the bake's shapes and remove `courseM`, `run` and `blockM` from the row `^Jamb`.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 3 files new, 22 the same bytes (MEASURED). 25 files. The full set 380,900 triangles and 19,458,008 bytes, the smaller set 45,563 triangles and 2,714,644 bytes.
