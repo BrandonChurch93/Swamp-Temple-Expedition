@@ -592,15 +592,16 @@
   "facesTake23Note": "Take 23 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; the page's still of take 22 beside S09: `my side walls are flat clean blocks with hair-line joints, where S09's are rough blocks with dark open joints and worn arrises, the same masonry as its back wall`): the left wall's three parts and the right wall take joints of 0.014 to 0.034 (were 0.008 to 0.02), worn edges of 0.012 to 0.032 (were 0.006 to 0.016), on the left wall faces that stand back by up to 0.03 (was 0.012; none farther forward than before: a block stands back from its solid's face or up to it, never past it, so no way is narrower), on the right wall as before (0.012), so that no slit opens behind the rims of its two heads, lean 0.012 and wear 0.014 (were 0.006 and 0.008): about half way to the numbers the back wall is laid with. The kerbs keep theirs. In the first working look the blocks stood a little pillowed, so joints of 0.012 to 0.028 and edges of 0.01 to 0.022 hold. By eye in a working look in the modelling program beside S09, unmarked.",
   "tone": {
    "block": [
-    0.6,
-    1.5
+    0.72,
+    1.08
    ],
    "M": 0.3,
    "scaleM": 0.35,
    "fine": 0.1,
    "fineScaleM": 0.07,
    "note": "Take 24 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 23 beside S09: `the side walls are flat clean blocks, all of one tone, where no two of S09's stones are of one tone and each is mottled`): every laid stone carries the maker's tone, one number a point beside the look's masks (`_TONE`; src/world/surfaces.ts, `toneOf`: 1 leaves the surface's colour as it is, less darkens it, more makes it paler; the look multiplies it onto its sheet, as it does for the alligator's hide by the lead's ruling of Dec 3, 2026, 4:52 PM MT). A stone's own tone lies between the two numbers of `block`, by its place alone; over its faces it is mottled by `M` in patches of `scaleM` and by `fine` in specks of `fineScaleM`. It evens out to 1: the room is neither lighter nor darker by it, and the look's colour stays the look's. No shape changes by it. MEASURED from the baked set: on the left wall's near part the tone runs from 0.609 to 1.443, 0.984 on the mean. A grey working look does not show it; the page's still does.",
-   "take31Note": "Take 31 (Dec 6, 2026, text before a look; the same gap line): a stone's own tone runs wider (`block` 0.72 to 1.28 before, 0.6 to 1.5 now), so that no two stones are of one tone in the page's low light either. It still evens out near 1."
+   "take31Note": "Take 31 (Dec 6, 2026, text before a look; the same gap line): a stone's own tone runs wider (`block` 0.72 to 1.28 before, 0.6 to 1.5 now), so that no two stones are of one tone in the page's low light either. It still evens out near 1.",
+   "take50Note": "Take 50 (Dec 8, 2026; S09; the deputy's picture note of 8:03 AM MT, Dec 8, on `flooded.test` beside S09: `the walls read as a checker of pale and dark big blocks, the tone jumping block by block`; S09's walls are `one dark wet stone with green in the joints`): `block` [0.6, 1.5] to [0.72, 1.08]: a stone's own tone differs from its neighbour's by a third of what it did, and the palest stones are gone. The mean falls from 1.05 to 0.9: the room's stone is a little darker. The kerbs keep their own range (`of.toneBlock`). Numbers alone; no point moves. Taken back by the two numbers."
   },
   "faceNormals": 50,
   "faceNormalsNote": "Take 25 (Dec 6, 2026): as the side room's take 29 (pipeline/blender/sideroom/shapes.json, `stone.faceNormalsNote`): a laid stone's corners take the way their largest faces look, so that a flat face is shaded flat up to its worn edge. No point moves and no triangle is added.",
