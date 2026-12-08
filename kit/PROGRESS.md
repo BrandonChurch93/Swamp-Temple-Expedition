@@ -282,17 +282,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 7, 2026, 11:11 PM MT, for the status the lead delivers next (files in `out/work/share/s0420/`): (1) a TRIAL, not `main`'s state: `flooded.test`, film tier, the look's builder's take 17 on its own branch with a second sight number for the eye over the room's water (1.2 m), beside picture 09, a plain pair, 1920x540, unmarked, opened by the deputy: the tiled bed is gone from the water; it reads as a polished orange floor that mirrors nothing, without the picture's roots and slab. (2) `spider.test` drawn on `main` `7a0f691b` (batch 92's world) by the deputy, preview tier, 1280x720 (sha256 `4ddafd0d4d4d4b7135056bf4461e66fe9a1524995f96aaad0b270ebbff3becce`), beside picture 08, a plain pair, 1874x525, unmarked. Stand-in in part: the whole animal stands in the frame; it is flat and dark, with no rim light, no webs.
 - Dec 8, 2026, 12:01 AM MT, for the status the lead delivers next (files in `out/work/share/s0520/`): `landing.test` and `logrun.test` drawn on `main` `135e7eca` (batch 92's world) by the deputy, preview tier, 1280x720 (sha256 `a4d6a4a88fd28c9f4914e807959fbe8146f2b1605dd32a143849bc65c9a29896` and `ec659cba21b8a84467122b213fd91a64488e062fc57f0391bb5666aa8d1552e0`), each beside its picture (01, 06) as a plain pair, 1874x525, unmarked. Stand-ins in part. The landing: trunks, hung moss, posts and lantern read; the blade stands stuck upright in the post, the water is a still mirror, no boat's bow, white haze. The log run: logs, ropes and carved spirals read; the walls are clean and dry where the picture is dark, mossy and wet.
 - Dec 8, 2026, 12:56 AM MT, for the status the lead delivers next (files in `out/work/share/s0620/`): `gate.test` and `flooded.test` drawn on `main` `f589073d` (batch 93's world) by the deputy, preview tier, 1280x720 (sha256 `8c4ddc2231dfa0274b03f9a7984cf1583668ff1dc3a17a9df50b312ea785e89f` and `87abdc0b0788881295ee4fb9fe51679477a65a05598c00ca35fc3e73e3f4cfce`), each beside its picture (05, 09) as a plain pair, 1874x525, unmarked. Stand-ins in part. The gate: thick roots over the lintel, ivy, the round door with its notched hole; the disc reads as wood, the sky is a white blank. The flooded room: five heads, the far right one in the water to its lips; the roof's thrown light is a bright yellow net, far stronger than the picture's; the water an orange sheet with the bed's tiles showing, no roots, no slab.
+- Dec 8, 2026, 1:40 AM MT, for the status the lead delivers next (files in `out/work/share/s0720/`): `causeway.test` and `heart.test` drawn on `main` `1278cce7` (batch 93's world) by the deputy, preview tier, 1280x720 (sha256 `e1a72022e465d1eac67c45d34d44b5f57fa774305b2860f4c5adc6418de70fc6` and `8e05d596d4d4aa60ecda86ac0787366bfca2b5e3caa5e4732eb3e9d1b80d1ad4`), each beside its picture (04, 12) as a plain pair, 1874x525, unmarked. Stand-ins in part. The causeway: the strongest view; the paved way's slabs differ in tone and their joints stray; no water at the steps (parked), a pale blank sky. The heart: the tree over its plinth, spiral walls, the fallen stone, ferns and flowers; the walls are flat planes with drawn spirals, the sky a flat pale green, the idol hardly reads.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 12:56 AM MT. 21 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 51.0 of 72.0 hours used, 21.0 left (running).
+- Clock tick, Dec 8, 2026, 1:40 AM MT. 1 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 51.8 of 72.0 hours used, 20.2 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 84.9 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 79.3).
+- Build time so far, measured only (build work has no hour cap): 85.7 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 80.0).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -956,6 +957,7 @@ Later calls:
 - Dec 5, 2026, 7:28 PM MT, in this chat: "Are you blocked? Please keep working until the project is finished". Applied: answered here: not blocked, slowed by the re-readings after memory cuts; the build carries on.
 - Dec 6, 2026, 10:01 PM MT, in this chat: "Continue working for another 36 hours, updating everything until it matches the quality bar". Applied: 36 hours added to the quality clock (`kit/shared/quality-bar.md`, rule 24), the new limit 72.0 hours; the builders are told; the work goes on by rules 11 to 17.
 - Dec 7, 2026, 8:02 AM MT, in this chat: "I’ll go with your recommendation". Applied: it answers the status's first-line question (keep the helper that does the lead's hands-on work, or stop it). The lead had stated no recommendation in words; it reads his words as keep and tells him so. Nothing widens: no stop is lifted by them.
+- Dec 8, 2026, 1:11 AM MT, Partner's mail to the lead (house rule 23), quoting house rule 22: "The build keeps working on whatever is not blocked." Partner's reading, his to undo. Applied: the look's helper works on; the room's water colour stays aside.
 
 ## Blocked turns
 
@@ -970,7 +972,7 @@ A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that
 - Dec 4, 2026, 2:31 PM MT: `scenes_far_builder`. The same notice, six minutes after its mail that named its next step: the ray and the three carved heads on the flooded room's back wall; cause UNKNOWN. Stopped; the second way: `walk_builder` carves the heads (n3050).
 - Dec 7, 2026, 10:41 AM MT: `scenes_near_builder`. The same notice, at the log run's stone, take 20; cause UNKNOWN. That step is ended (the lead, 10:44 AM MT); no second way.
 - Dec 7, 2026, 1:39 PM MT: `look_builder`. The same notice, at the heart's lit air; cause UNKNOWN. That step is ended (the lead, 1:41 PM MT); its two commits enter no batch.
-- Dec 8, 2026, 12:24 AM MT: `look_builder`. The same notice, at the flooded room's water colour, its second; cause UNKNOWN. Stopped until Brandon's word (the lead, 12:27 AM MT); no second way.
+- Dec 8, 2026, 12:24 AM MT: `look_builder`. The same notice, at the flooded room's water colour, its second; cause UNKNOWN. That step stays aside until Brandon's word; it works on (Partner, 1:11 AM MT).
 
 ## Probe results
 
@@ -984,7 +986,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1687 MB free (MEASURED Dec 8, 12:56 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1666 MB free (MEASURED Dec 8, 1:40 AM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -1034,7 +1036,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Notes n3056, n3058: the blade, the hand | `2080ec36` on `main` |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider's bend, hang and held feet; the fish of `S10` | `13f90d5b` on `main`; the hang stays out |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `93a868d7` on `main`; `8c2dd9c1` offered |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Stopped: the notice, Dec 8, 12:24 AM MT | `afb834b4` on `main`; `agent/look-roof` `3ade03f7` offered |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look` | Note n3081: the escape's torrent row | `afb834b4` on `main`; `agent/look-roof` `3ade03f7` offered |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Take 44; the water is parked | `4a0af35c` on `main` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -2734,6 +2736,7 @@ none
 - Dec 8, 2026, 12:47 AM MT: batch 93 `db6829cc` merged: tsc 0, build 0; five lines green (STATED by tools); the look's roof and room water, walk's third `leavesM` entry on trial, hero, near, far, creatures, hands.
 - Dec 8, 2026, 12:56 AM MT: the deputy drew `gate.test`, `flooded.test` on batch 93, each opened unmarked: the room's roof carries too bright a net of light; batch 94 is laid. Clock ticked 12:56 AM. Package: `out/work/share/s0620/`.
 - Dec 8, 2026, 1:39 AM MT: compaction, the four-hundred-and-fifty-ninth; picture check pass, 26 of 26 (1:39 AM). late, the twelfth: seen lines and a note line were written, a wait and two stills begun first.
+- Dec 8, 2026, 1:40 AM MT: the look's helper works on by Partner's word (1:11 AM), the room's water colour aside. The deputy drew seven views on batch 93, each opened unmarked. Clock ticked 1:40 AM. Package: `out/work/share/s0720/`.
 
 ## From planning (Dec 1, 2026)
 
