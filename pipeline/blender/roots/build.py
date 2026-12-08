@@ -3123,13 +3123,33 @@ def build_torrents():
                             row.append(((x, y, z), (z / K['tileM'], alr / K['tileM']), tw if row is ta else tw * (FT['under01'] if FT else 0), (d * vr / L, -g * tau / L, 0.0))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
                     rt.append(ta); rb.append(ba); gqs.append(gq)
                 sheets.append((rt, rb, kr, gqs))
+                SPL = TR.get('splash')   # take 48 (the deputy's note n3149 of Dec 8, 2026, the lead's order in it: "a modelled foot where they strike (broken water; no new look key)"): where the shapes give it (torn.splash), each ribbon throws `each` short tatters up from where it strikes the floor: each flies its own small arc (highM high, on01 of the ribbon's speed onward, a share back01 of them thrown back toward the wall, sideMps to either side, flight01 of its whole flight), narrow and thin, torn by gouts of its own and pale with foam; numbers of its own, so that no other draw moves; without the key nothing here, the bytes as before
+                if SPL and not slow:
+                    sp = rng_for('torrents-splash:' + E['wall'] + ':' + str(r)); ns, ks = max(3, SPL['steps'] // coarse), max(2, SPL['acrossSteps'] // coarse)
+                    for b in range(sp.randint(*SPL['each'])):
+                        xs = x0 + d * vr * Tr; xs = mid - d * max(K['wayClearM'] + SPL['clearM'], (mid - xs) * d); vy = math.sqrt(2 * g * sp.uniform(*SPL['highM'])); vh = vr * sp.uniform(*SPL['on01']) * (-1 if sp.random() < SPL['back01'] else 1); vz = sp.uniform(-1, 1) * SPL['sideMps']; Ts = 2 * vy / g * sp.uniform(*SPL['flight01'])
+                        sd2 = sp.uniform(0, 100); zs = zc + sp.uniform(-1, 1) * SPL['scatterM']; ws = sp.uniform(*SPL['widthM']); st, sb, sg, als, wass = [], [], [], 0.0, None
+                        for i in range(ns + 1):
+                            s = i / ns; tau = Ts * s; cx, cy, cz = xs + d * vh * tau, floor + vy * tau - 0.5 * g * tau * tau, zs + vz * tau; vyt = vy - g * tau; L = math.hypot(vh, vyt); nx, ny = -d * vyt / L, abs(vh) / L
+                            if vh < 0: nx = -nx
+                            if wass: als += math.hypot(cx - wass[0], cy - wass[1])
+                            wass = (cx, cy); gq = max(SPL['least01'], 1 - SPL['deep01'] * min(1.0, max(0.0, 0.5 + SPL['gain'] * noise.noise(Vector((s * SPL['along'] + sd2 * 1.7, sd2, 23.0))))))
+                            wr = ws * (1 - SPL['narrower01'] * s) * gq; th = SPL['thickM'] * (1 - SPL['thinner01'] * s) * gq ** 0.5; ta, ba = [], []
+                            for m in range(ks + 1):
+                                ul = -1 + 2 * m / ks; prof = max(0.0, 1 - ul * ul) ** 0.5; z = cz + ul * wr; tw = min(1.0, lerp(SPL['tint01'][0], SPL['tint01'][1], s) + SPL['edgeTint'] * abs(ul))
+                                for row, off in ((ta, th * prof), (ba, -th * prof)):
+                                    x, y = cx + nx * off, max(floor, cy + ny * off)
+                                    x = face + d * max(SPL['clearM'], (x - face) * d); x = mid - d * max(K['wayClearM'], (mid - x) * d)   # second form: no point of a tatter behind the wall's face or nearer it than clearM
+                                    row.append(((x, y, z), (z / K['tileM'], als / K['tileM']), tw if row is ta else tw * (FT['under01'] if FT else 0), (d * vh / L, vyt / L, 0.0))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
+                            st.append(ta); sb.append(ba); sg.append(gq)
+                        sheets.append((st, sb, ks, sg, 'splash')); facts['splashes'] = facts.get('splashes', 0) + 1
             facts['ribbons'] = facts.get('ribbons', 0) + nr
         bcut = (K.get('fray') or {}).get('cut01')   # take 29: the body's own cut (fray.cut01); None without the key
         for sheet in sheets:
             g_top, g_bot, kk = sheet[:3]; cut = (TR.get('gouts') or {}).get('cut01') if TR and len(sheet) > 3 else None   # take 24: where the shapes give it (torn.gouts.cut01), a ribbon has no face where its gout is thinner than that at both ends of the face: torn into tatters; without the key every face, as before
             for grid, sign in ((g_top, 1), (g_bot, -1)):
                 P = [q[0] for line in grid for q in line]; idx = lambda i, m: i * (kk + 1) + m
-                F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(kk) if (not cut or max(sheet[3][i], sheet[3][i + 1]) > cut) and (bcut is None or len(sheet) > 3 or max(BFQ.get((i, m), 1.0), BFQ.get((i, m + 1), 1.0), BFQ.get((i + 1, m), 1.0), BFQ.get((i + 1, m + 1), 1.0)) > bcut)]
+                F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0) if len(sheet) < 5 else (0.0, float(sign), 0.0)) for i in range(len(grid) - 1) for m in range(kk) if (not cut or max(sheet[3][i], sheet[3][i + 1]) > cut) and (bcut is None or len(sheet) > 3 or max(BFQ.get((i, m), 1.0), BFQ.get((i, m + 1), 1.0), BFQ.get((i + 1, m), 1.0), BFQ.get((i + 1, m + 1), 1.0)) > bcut)]
                 lay(water, P, F, [q[1] for line in grid for q in line], [wm] * len(P), [q[2] for line in grid for q in line], [q[3] for line in grid for q in line], [(q[1][0] * K['tileM'], q[1][1] * K['tileM']) for line in grid for q in line])
         facts['torrents'] += 1; foot_x, foot_half = x0 + d * v * T, w0 / 2 + K['spreadM'] / 2
         for j in range(J['count']):                                                                                       # thin jets from the same hole, beside the sheet
