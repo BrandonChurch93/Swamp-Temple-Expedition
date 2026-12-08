@@ -4,6 +4,14 @@ Written Dec 7, 2026, 4:56 PM MT (clock read 16:56:22), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 3:52 PM MT: n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Four low notes of the deputy (2:24, 3:12, 3:18 and 3:45 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 5:47 PM MT, Dec 7 (clock read 17:47:58)
+
+- **Take 142: NOT KEPT, taken back.** Frames of `boardwalk.look` and `crossing.test` (5:33 to 5:46 PM MT, built first, each 0), seen beside `LOOK`, `S03` and take 141's frames, unmarked: each hung tress, kept wide to its lower end, draws as a dark slat with a square end; together they read as rows of hung boards or rags. Worse than take 141's thin threads beside both pictures. My worktree is at `15cc9bc2` again (MEASURED: the four trunk files equal take 141's; built again, 0). The head and the batch line do not move.
+- What I said at 4:43 PM MT is therefore only half right, and I say so: the sheet is not the cause of the comb (that stands), but the cards' narrowing is not the cause either. Seen from 13 to 23 m a sprig fills its card, so the card's outline is what shows: narrowed to a point it shows a thread, not narrowed a slat.
+- What the pictures have and ours lacks, by looking again: the bunch. Tresses of very unlike length close together from one twig, long in the middle and short at the sides, gaps between bunches. Ours hang at even steps along a limb, each much the same. Next try (take 143): bunches by rule in the step of take 141.
+- On the bake branch `d13360e6` (pushed 5:47 PM MT): the words of take 142 with its two unmarked pairs, and the step's new key (not set; without it the step writes take 141's bytes, MEASURED).
+- Before take 143: the two measures of the deputy's 5:11 note (the patch at the lower right of `landing.test`; the far left trunks of `hands.test`).
+
 ## Added 5:32 PM MT, Dec 7 (clock read 17:32:35)
 
 - Take 142, a trial, lies in my worktree uncommitted: the hung tresses of take 141 nearly as wide at their lower end as at their top (one number, 0.9, where the bake narrows a tress to 0.2). MEASURED first: without the number the step writes take 141's four files byte for byte. With it: 864 tresses (one fewer: it would now hang before a stone head's face), the same places, lengths and widths at the top; no moss point within 0.6 m of the walker's way; parts 0, tsc 0, the small run 34 files and 211 tests passed, build 0.
