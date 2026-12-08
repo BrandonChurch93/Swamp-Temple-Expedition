@@ -223,8 +223,8 @@
     "hanging-moss",
     "swamp-trunk-bark"
    ],
-   "triangles": 17758,
-   "bytes": 1210840
+   "triangles": 17846,
+   "bytes": 1217512
   },
   {
    "part": "landing.trunk-far-right",
@@ -245,8 +245,8 @@
     "hanging-moss",
     "swamp-trunk-bark"
    ],
-   "triangles": 21716,
-   "bytes": 1476268
+   "triangles": 22212,
+   "bytes": 1513968
   },
   {
    "part": "landing.trunk-left-far",
@@ -256,8 +256,8 @@
     "hanging-moss",
     "swamp-trunk-bark"
    ],
-   "triangles": 17994,
-   "bytes": 1199940
+   "triangles": 18106,
+   "bytes": 1208436
   },
   {
    "part": "landing.trunk-right-near",
