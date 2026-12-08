@@ -68,6 +68,11 @@ of its middle; with high shares a long hank keeps body down its length and does 
 Take 152, AS IT STANDS (Dec 8, 2026, 5:38 AM MT): RUN ONCE, NOT KEPT. The step's lines read `sideShare` and
 `raggedCut` from the row of a place whether or not the row says `own`, so the first row may say them too; it said
 them for one run and does not say them now. No line of the step changed for it. See bodyNote in shapes.json.
+Take 154 (written Dec 8, 2026, 7:35 AM MT, beside a four; NOT RUN when this is written; its python was never run):
+a row may say its own `bare01` (in place of bunch.bare01), `perPlace` (in place of bunch.perPlace), `asideM` (in
+place of bunch.asideM) and `wideM` (in place of the step's wideM, for a bunch's own tresses; the crown's keep the
+step's), so that one row may hang fewer, heavier bunches. Without those keys in a row no draw changes and the step
+writes the laid files byte for byte (to be MEASURED before anything is laid). See heavyNote in shapes.json.
 No tress of the file moves; every other list of the file stays byte for byte; nothing of world/layout.json is
 changed. The draws come from a generator seeded with the config's seed and the file's name, so two runs write the
 same bytes. A file with no such place comes out byte for byte as it went in. The numbers stand in shapes.json beside
@@ -163,24 +168,25 @@ def main(src, out, root):
     for at, cam, rng, of_row in places:
         lean = float(curl_gen.uniform(0, 2 * math.pi)) if CURL else 0.0  # one way for the bunch to lean; each tress leans near it
         # (`rng` is the place's generator: the file's for a row without `own`, in the order drawn before take 146; the row's own after them.)
-        if BUNCH and rng.uniform() < BUNCH['bare01']: bare += 1; continue
+        # (take 154) A row may say its own `bare01`, `perPlace`, `asideM` and `wideM` in place of the bunch's and the step's; without them no draw changes.
+        if BUNCH and rng.uniform() < of_row.get('bare01', BUNCH['bare01']): bare += 1; continue
         # A bunch (take 143): its long middle's length is one draw for the place, skewed toward the short end.
         # (take 146) A row may say its own `longM` in place of bunch.longM, and its own `lowestM` (below).
         long_m = of_row.get('longM', BUNCH['longM']) if BUNCH else None
         long_b = long_m[0] + (long_m[1] - long_m[0]) * rng.uniform() ** BUNCH['longSkew'] if BUNCH else None
-        per = BUNCH.get('perPlace', STEP['perPlace']) if BUNCH else STEP['perPlace']
+        per = of_row.get('perPlace', BUNCH.get('perPlace', STEP['perPlace'])) if BUNCH else STEP['perPlace']
         # A crown (take 145; without the key no draw is made for it): short, wide, darker tresses at the bunch's top, hung after the bunch's own.
         n_own = int(rng.integers(per[0], per[1] + 1)); n_crown = int(rng.integers(CROWN['count'][0], CROWN['count'][1] + 1)) if CROWN and all(row.get('crown', True) for row, _ in cams) else 0
         for j in range(n_own + n_crown):
             c, order = readable[int(rng.integers(len(readable)))]; R = P[order]; mid = R.mean(axis=1); half = (R[:, 1] - R[:, 0]) / 2
             long0 = float(mid[0, 1] - mid[-1, 1]); wide0 = float(np.linalg.norm(half[0]) * 2)
-            deg = rng.uniform(0, 360); length = rng.uniform(*STEP['lengthM']); wide = rng.uniform(*STEP['wideM']); co = math.cos(math.radians(deg)); si = math.sin(math.radians(deg))
+            deg = rng.uniform(0, 360); length = rng.uniform(*STEP['lengthM']); wide = rng.uniform(*(of_row.get('wideM', STEP['wideM']) if BUNCH else STEP['wideM'])); co = math.cos(math.radians(deg)); si = math.sin(math.radians(deg))
             wet = rng.uniform(*SKIN['wet']) if SKIN else 0.0; open_ = rng.uniform(*SKIN['open']) if SKIN else 1.0
             hang_at = at; least = STEP['lengthM'][0]
             if BUNCH:
                 # (take 151, second run) A row may say its own sideShare in place of bunch.sideShare.
                 # The first tress of the place is the bunch's long middle; each other hangs a little aside of it, is a share of it long and narrower with it.
-                share = 1.0 if j == 0 else rng.uniform(*of_row.get('sideShare', BUNCH['sideShare'])); aside = 0.0 if j == 0 else rng.uniform(0, BUNCH['asideM']); way = rng.uniform(0, 2 * math.pi)
+                share = 1.0 if j == 0 else rng.uniform(*of_row.get('sideShare', BUNCH['sideShare'])); aside = 0.0 if j == 0 else rng.uniform(0, of_row.get('asideM', BUNCH['asideM'])); way = rng.uniform(0, 2 * math.pi)
                 length = long_b * share; wide = wide * share ** 0.5; least = BUNCH['shortestM']
                 if j >= n_own:
                     # A tress of the crown: its own short length, wider than a draw of wideM, close to the place; with skin, wetter and less open than the rest, so darker.
