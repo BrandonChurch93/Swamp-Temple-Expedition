@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:51 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:09 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:09 PM MT, Dec 8: the thirty-seventh take laid (one coat through a leg's joints); the take does not move; batch 101 merged; the four begin
+
+- Laid as commit `6a6f0da3`: the thirty-seventh take of the spider's built body, the two files of the bake branch at `1f6a8532` with their record, the recipe and the row of `ASSETS.md`. Numbers of the bake's `proportions.json` alone: the hairs of a ring that two bones hold are half as long and near the thigh's tone, so that one coat runs through a leg's joints and the cuff of long pale hairs is gone. `spider.glb` 9,634,952 bytes, the thinner file 3,970,192; no hair added or left out; every bone as before.
+- MEASURED, the lay check, each run alone: on the tip before the lay (2:50:34 to 2:58:53 PM MT) and on the laid tree (2:59:43 to 3:07:55 PM MT) alike: tsc 0; the near tests 6 files, 54 passed; my whole-take test passing on the laid tree (23 passed); the performer's test 122 passed; the performer's whole take 41,032 ticks with the same sum both times. So the lay is a drawing alone: it does not move the performer's whole take.
+- Main moved and is merged with this entry: batch 101 (`d9250b19`), 27 files, none of my folders: the escape's torrents, the idol's bend and ring, the far air's first step in the look's table, the hands' and the performer's heads, the kept take written anew by the tools, the kit's record and clock. Read before the merge; nothing ran beside it. The whole take on the merged head may differ from the one named above by what main brought, not by my commit: UNKNOWN until the four's own lines have run.
+- The four begin alone on the merged head at once; the batch after 101 is laid at 4:30 PM MT at the latest by the deputy's word.
+- Its three largest gaps beside picture 08 stand as entry 456 names them: no lit hair edge (the look's); the legs (a near-black band at each joint, coarse streaks, one thickness, the forelegs a straight V); the body one wide mass with the hind body round and low.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 2:51 PM MT, Dec 8: slip 314 said; the fifth knee trial's numbers committed on the bake branch; the lay check of the base runs
 
 - Slip 314, mine: after a cut of my memory (about 2:48 PM MT, nothing running) I went on before the reread of my saved brief and notes. Six commands went first: two that read my bake script, the bake's logs and the record's texts; one that added a note to `proportions.json` on the bake tree (no number changed by it); one that committed it there and ran the bake again; one that pushed the bake branch and wrote a line of my state; one that wrote the scratch script of the next lay (not run) and began the lay check of the base. No picture was viewed or made, no mail sent, nothing deleted, nothing committed on this branch, nothing that moves the performer's whole take. The reread was then done whole, beside the running check, as reads of text alone. Slips since my report of 2:55 PM MT: one.
