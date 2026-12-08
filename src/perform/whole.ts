@@ -352,12 +352,12 @@ function viewFirst(p: Performer, r: Route): void {
     p.until(() => !p.walking || p.flatTo(r.points[i]) <= byM(p), p.n.comeSeconds);
     p.duckM = Math.max(p.duckM, lower);
     r.roofBase = Math.max(r.roofBase, lower);
-    if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+    if (right !== undefined) askLow(p, r, right);
     p.until(() => !p.walking, p.n.comeSeconds);
   }
   p.duckM = Math.max(p.duckM, lower);
   r.roofBase = Math.max(r.roofBase, lower);
-  if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+  if (right !== undefined) askLow(p, r, right);
   halt(p);
   p.gaze = view.to;
   p.wait(lowLeft(p, r) + p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
@@ -501,7 +501,7 @@ function passLook(p: Performer, r: Route, target: number, run: boolean, changed:
   const lower = Math.min(Math.max(0, pass.foot[1] + cfg.walk.eyeHeightM - pass.eyeY), cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM);
   const base = r.roofBase;
   const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
-  if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+  if (right !== undefined) askLow(p, r, right);
   const up = (): void => { r.roofBase = base; p.duckM = Math.max(base, r.roof); if (r.low !== null && r.low.until === null) r.low.until = p.state.tick; };
   p.gaze = null;
   if (p.flatTo(pass.foot) > p.n.passWithinM) {
@@ -519,6 +519,22 @@ function passLook(p: Performer, r: Route, target: number, run: boolean, changed:
   p.gaze = null;
   up();
   return changed();
+}
+
+/**
+ * Asks the hand at his right down (`Route.low`) for a look, also where it is on its way up from a look before: it
+ * turns round from where it is, at the share of its way that `lowTick` gives it at this tick, with no leap. Before,
+ * a look that asked while the hand came up from another was not heard, and the hand stood up through that look
+ * (MEASURED Dec 8, 2026, 4:14 AM MT: at the place the boardwalk's picture was taken from, ticks 4,275 to 4,465,
+ * after a cut whose look down had asked the hand low and let it go 5 ticks before).
+ */
+function askLow(p: Performer, r: Route, hand: HandName, shown = false): void {
+  const mark = shown ? { shown: true as const } : {};
+  if (r.low === null) { r.low = { hand, from: p.state.tick, until: null, ...mark }; return; }
+  if (r.low.until === null) return;
+  const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
+  const done = Math.max(0, Math.min(r.low.until - r.low.from, ease - (p.state.tick - r.low.until), ease));
+  r.low = { hand: r.low.hand, from: p.state.tick - done, until: null, ...(r.low.both === undefined ? {} : { both: r.low.both }), ...mark };
 }
 
 /** The seconds the hand that is asked down (`Route.low`) still needs to come to its low rest; 0 where none is asked down. */
@@ -1142,7 +1158,7 @@ function lookAhead(p: Performer, r: Route, i: number): void {
   const open = due && (r.owns[i] ? clearStill(p, to) : clearTo(p, to));
   if (!open) { if (due && (r.firsts[i] === null || r.framed[i]) && r.low !== null && r.low.until === null) r.low.until = p.state.tick; return; }
   const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
-  if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+  if (right !== undefined) askLow(p, r, right);
   // Made standing, it is owed no longer on the walk past the place the picture was taken from (`looksOnTheWay`, the look of the kind `picture`):
   // but for one he makes from far under its camera (`underOf`), which he still owes on his way up past it.
   p.owedViews = p.owedViews.flatMap((view) => (view.at !== to ? [view] : underOf(p, view.from) ? [{ ...view, climbs: true as const }] : []));
@@ -1218,7 +1234,7 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   // going down as he comes, and looks where that picture looks (`lookAhead`).
   if (r.owns[i] && aheadDue(p, r, i) && (coming || p.flatTo(at) <= byM(p))) {
     const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
-    if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+    if (right !== undefined) askLow(p, r, right);
     // His eyes leave what the work of his hands held them on: he walks to the stop looking where he goes.
     p.gaze = null;
     if (p.flatTo(at) > p.n.passWithinM) { p.walk([at], { stop: true, run }); p.until(() => !p.walking, p.n.comeSeconds); }
@@ -1233,7 +1249,7 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   // again as his head goes up from the picture's look.
   const framedFirst = sight !== null && r.firsts[i] !== null;
   const rightHand = HAND_NAMES.find((hand) => hand !== p.leftHand);
-  if (((framedFirst && !r.framed[i]) || (aheadDue(p, r, i) && !r.lates[i])) && rightHand !== undefined && r.low === null) r.low = { hand: rightHand, from: p.state.tick, until: null };
+  if (((framedFirst && !r.framed[i]) || (aheadDue(p, r, i) && !r.lates[i])) && rightHand !== undefined) askLow(p, r, rightHand);
   lookFromUnder(p, r, i, run);
   if (p.flatTo(at) > p.n.passWithinM) { p.walk([at], { stop: true, run }); p.until(() => !p.walking, p.n.comeSeconds); }
   halt(p);
@@ -1273,8 +1289,13 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
     if (far > 0) {
       const eyesOver = Math.max(0, p.state.walker.head.p[1] - waterY);
       const [ux, uz] = [(on[0] - p.feet[0]) / far, (on[2] - p.feet[2]) / far];
+      // His look down at the water: the hand at his right goes down for it and the blade hangs, and comes up as he
+      // looks across (n3030, point 3; MEASURED Dec 8, 2026, 3:49 AM MT, ticks 5,460 to 5,570: the hand stood right
+      // of the middle of his view and the blade from there up over its middle).
+      if (rightHand !== undefined) askLow(p, r, rightHand, r.low === null || r.low.until !== null);
       p.gaze = [p.feet[0] + ux * eyesOver, waterY, p.feet[2] + uz * eyesOver];
       p.wait(left / 2);
+      if (!lowOn) shownUp();
       p.gaze = [on[0], p.state.walker.head.p[1], on[2]];
       p.wait(left / 2);
       p.gaze = null;
@@ -3268,6 +3289,17 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       // without a tool the hand at his left stays down, the lantern where he carries it, so that it does not stand
       // over what the picture of the place shows beside the slab. At his other stays the raise holds.
       if (i === 0) { if (!reads) took = lanternUp(p, c.r, `stay ${p.state.walker.table.at}`, p.n.lookSeconds[1] * times); bendFor(p, at[1]); }
+      // A look at the thing itself that goes down to it, lower than his look on his way
+      // (performer.build.walkLookDownDeg): the hand at his right goes down for it and the blade hangs (`lowTick`),
+      // as at his looks about him that go down to a thing (below) and at a picture's look (n3030, point 3: "hands
+      // and what they carry rest low; at most a tip shows at the frame's lower edge"), and stays down until he
+      // turns from the thing: at the idol, the roots cut, the hand stood in the lower right of his view and the
+      // whole blade from there to the middle of it, its tip at the idol, at each of his five looks at it (MEASURED
+      // and SEEN Dec 8, 2026, 3:51 AM MT, tick 33,300).
+      const eye = p.state.walker.head.p;
+      const steep = Math.atan2(eye[1] - at[1], Math.hypot(at[0] - eye[0], at[2] - eye[2])) > (p.n.walkLookDownDeg * Math.PI) / 180;
+      const rightHand = HAND_NAMES.find((hand) => hand !== p.leftHand);
+      if (steep && rightHand !== undefined) askLow(p, c.r, rightHand);
       lookAt(p, at, times);
       if (i === 0) { lanternDown(p, c.r); p.duckM = 0; }
     }
