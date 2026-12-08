@@ -1,16 +1,16 @@
 # perform_builder: report
 
-Time: 6:39 PM MT, Dec 7, 2026 (from the clock). The report of the limit of 6:55 PM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067). The next limit, 8:55 PM MT, stands. MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
+Time: 7:17 PM MT, Dec 7, 2026 (from the clock). The report of the limit of 6:55 PM MT (pushed 6:39 PM MT), laid again as the four ended green: the lines on the four, the `FOR THE BATCH` line and the gap's second run are new; the rest stands as at 6:39 PM MT (note n3045, point 1; the deputy's notes n3048, n3062, n3067). The next limit, 8:55 PM MT, stands. MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
-- Branch `agent/perform`, head `c9d7bc63`, pushed 6:02 PM MT, Dec 7. Since the last report (4:37 PM MT, head `a346e4ee`): the whole four ended green on `b8827693`; `main` merged with the tools' batch 90 (the spider's drawn bend is on it); the look named as open in that report is mended (a look about him rests first on a thing of the place, hands low); **the gap of the fight measured as n3067 asks, no number changed (below, and p1).**
+- Branch `agent/perform`, head `93a868d7`, pushed 7:16 PM MT, Dec 7. Since the last report (4:37 PM MT, head `a346e4ee`): the whole four ended green on `b8827693`; `main` merged with the tools' batch 90 (the spider's drawn bend is on it); the look named as open in that report is mended (a look about him rests first on a thing of the place, hands low); **the gap of the fight measured as n3067 asks, no number changed (below, and p1).**
 
 ## Green or red, and by which lines
 
-- **GREEN, the whole four on `b8827693`** (it holds `main`'s batch 89), alone, one worker, 4:10:01 to 5:23:40 PM MT (MEASURED): build 0; `npx vitest run` without `tests/hands/reading.test.mjs` (left out as ruled): **248 of 248 files, 2,679 passed, 1 expected fail, 2 skipped**; determinism 0; the take whole, 40,656 ticks. The log: `gates/four-b8827693-green-1723.log`.
-- The head named above differs from `b8827693` by `main`'s batch 90 and its status texts, the two mends of this report (`207e3bc9`, `55981c65`) and report text. On that code, alone, 5:50 to 5:57 PM MT (MEASURED): build 0, `tsc` clean, the take whole, `npx vitest run src/perform` **133 of 133**.
-- **The whole four on `d1e88e63` (the same code) runs alone, one worker, since 6:00 PM MT; not ended at this report (no failing line in its log so far, read at 6:39 PM MT): no red and no green yet.**
+- **GREEN, the whole four on `d1e88e63`** (it holds `main`'s batch 90), alone, one worker, 6:00 to 7:13 PM MT (MEASURED): build 0; `npx vitest run` without `tests/hands/reading.test.mjs` (left out as ruled): **248 of 248 files, 2,692 passed, 1 expected fail, 2 skipped**; determinism 0; the take whole, 40,648 ticks, `37e4ecbf`. The log: `gates/four-d1e88e63-green-1913.log`.
+- The head named above differs from `d1e88e63` by text alone (`src/perform/REPORT.md`, three looks under `out/look/`, `main`'s progress text; MEASURED by `git diff --stat`). The four has not run on it.
+- Before it: green on `b8827693` (4:10 to 5:23 PM MT).
 - No red of mine open.
 
 ## The take (its count of ticks and the first tick that moves)
@@ -22,7 +22,7 @@ Time: 6:39 PM MT, Dec 7, 2026 (from the clock). The report of the limit of 6:55 
 ## The gap of the fight (n3067): the number, and what it rests on
 
 - On `main` since batch 90: the spider's drawn bend (STATED by `kit/PROGRESS.md`; "the hang stays out"). Measured on the bend alone; the hung body is not on `main`.
-- **The print of this measure was not kept in a log (my fault, in the slips): the numbers stand as I noted them at 5:42 PM MT. It runs again with a log when the four has ended; the next report says whether they hold.**
+- MEASURED 5:42 PM MT, the print not kept then (my fault, in the slips); **run again alone, 7:14 to 7:15 PM MT, the print kept (`gates/gap-1914.log`): every number below holds.** The measure moves his eyes back along the line from the spider's place and leaves the animal as it stands at 2.50 m; whether it stands otherwise at a wider gap is the creatures', UNKNOWN to me.
 - The last tick of the stand-off before it falls: 23,199. His eyes 2.50 m from its place, looking 31.7 degrees down. Read: the rig's hips, knees and tips, the body's corners, and the built legs' hips, knees, ankles and tips as the skin draws them (72 points; middle lines, not the legs' thickness).
 - From 2.50 m as it is: left 0.83, right 0.77 of the half frame; 1.02 below the middle, 1.31 above it (1 is the edge).
 - **The whole of it stands inside his frame from 3.35 m with his look as it is (3.74 m with a tenth of the half frame free); from 2.83 m with his look on the middle of what is drawn (3.08 m with a tenth free).**
@@ -32,9 +32,9 @@ Time: 6:39 PM MT, Dec 7, 2026 (from the clock). The report of the limit of 6:55 
 
 1. 5:23 PM MT: the whole four ended **green** on `b8827693`; the `FOR THE BATCH` line names it; one short mail to the deputy (5:24 PM MT).
 2. 5:05 PM MT: `main` merged with batch 90 (pushed with the next head, 5:40 PM MT).
-3. **5:25 to 5:40 PM MT: the open look of the last report mended** (`207e3bc9`): a look about him goes first to a still prop or statue of the layout no further than 6 m from his eyes, not behind him, within his head's tilt, whole in his frame and more than a speck in it, with no solid of that tick on the line to it; each thing once in the take. Three small tests and one over the whole take's record, with broken copies. Two looks change: at the boardwalk after the cut (ticks 3,816 to 3,972, the loose plank on end at the break, from 5.5 m) and in the side room (ticks 28,858 to 28,998, the skeleton, from 2.0 m) (noted at 5:41 PM MT from a script of my own; its print was not kept either; run again after the four).
+3. **5:25 to 5:40 PM MT: the open look of the last report mended** (`207e3bc9`): a look about him goes first to a still prop or statue of the layout no further than 6 m from his eyes, not behind him, within his head's tilt, whole in his frame and more than a speck in it, with no solid of that tick on the line to it; each thing once in the take. Three small tests and one over the whole take's record, with broken copies. Two looks change: at the boardwalk after the cut (ticks 3,816 to 3,972, the loose plank on end at the break, from 5.5 m) and in the side room (ticks 28,858 to 28,998, the skeleton, from 2.0 m) (a script of my own; run again at 7:15 PM MT with its print kept: the same).
 4. **5:48 to 5:59 PM MT: hands low at such a look where it goes down** (`55981c65`): at tick 3,900 the blade stood up to a third of the frame's height before the break; it is out of the frame now (one pair before and after opened; kept on my machine, not shown: the after is the left of p3).
-5. 5:42 PM MT: the gap measure (above). 6:00 PM MT: the whole four started on `d1e88e63`.
+5. 5:42 PM MT: the gap measure (above). 6:00 to 7:13 PM MT: the whole four on `d1e88e63`: **green**.
 6. 6:01 PM MT: the words in `src/perform/REPORT.md`, with the three built frames under `out/look/`; corrected at 6:02 PM MT where I had written measures as kept that were not.
 
 ## Pictures (unmarked)
@@ -45,8 +45,8 @@ Time: 6:39 PM MT, Dec 7, 2026 (from the clock). The report of the limit of 6:55 
 
 ## What comes next
 
-1. The whole four on `d1e88e63` ends (about 7:15 PM MT); if green, its head goes into the `FOR THE BATCH` line and one short mail to the deputy; if red by a line of mine, that is mended first.
-2. Then, alone: the gap measure and the measure of the changed looks run again, their prints kept in logs; the next report says whether the numbers above hold.
+1. The four is green and the two measures hold (above): one short mail to the deputy.
+2. Nothing changes at the fight before the deputy's look at p1 (ask S).
 3. The side room's look on the skeleton (p2): aim at what is drawn, not at the layout box's middle, and see whether a look from his stop can hold more of the camp.
 4. The boardwalk's look about him (p3): held beside picture 02 it turns away from the temple. I try the plank low in the frame with the temple over it, or leave that look where it lay open; shown as a pair either way.
 5. After that: the pier's fifth at the near-side look along the murals; the lantern over the disc-and-crescent panel at the act; the blade's tip at the flooded room's look; his hands at the look down at the crossing's foot.
@@ -71,9 +71,9 @@ Time: 6:39 PM MT, Dec 7, 2026 (from the clock). The report of the limit of 6:55 
 - P (new; I go by (a) until the creatures' head with the bent legs is on `main`). His look at the stand-off before a cut: (a) on its eyes, as now (a strike from there ends inside his frame); (b) on the middle of the animal as it is drawn at that tick, about 5 degrees higher, so that the whole of it stands in his frame from the shortest gap (today 2.64 m in place of 3.29 m). I recommend (b) together with the measured gap, decided on the one pair beside picture 08 that n3067 asks for. (b) reads against the lead's note of Dec 3, 10:04 AM MT, by this much: a strike from the stand-off would end at 0.73 of the way from the middle of his frame to its lower edge in place of 0.50 (computed from the measured look); still inside his frame.
 - Q (new; I go by (a)). The fastest turns of his eyes (MEASURED over the whole take: peak 276 degrees a second at the look back in the escape, 64 degrees turned in 0.32 s; 68 turns pass 120 degrees a second, 30 pass 180; all ease in and out; the kit names no most rate): (a) they stay as the config's `headSettleSeconds` and `aimEaseSeconds` make them; (b) a most rate of turn for his eyes, about 180 degrees a second (it needs a new key, which I may not add). I recommend (a) until someone has watched the take in motion.
 - R (new; I go by (a)). The lantern's act at the murals. Two lines read against each other (rule 8): the layout's stop for it, `[0.8, 0, −16.0]` "Hold the lantern up to the murals (5 s)", lies 1.45 m from the painted face (his arm is 0.62 m); the scene tells the table of `light murals` only where the lantern is within its margin of the murals' solid. (a) he raises the lantern at the layout's stop, into the lower left of his frame (n2500, point 1), and looks along the painted wall from there: the table has no step for the act (it had none in any kept take either); (b) he steps from the stop to the wall, holds the lantern against the paint so that the table has the act, and steps back for his looks: the lantern then stands across what he looks at for that moment, against n2500, point 1. I recommend (a).
-- S (new; n3067; nothing changes before the deputy's look at p1). The gap of the fight at the last cut, 2.50 m now (`fightGapM`, the layout's two places of the fight as the spider's code reads them). The whole animal stands inside his frame: (a) from 3.08 m with his look on the middle of the animal and a tenth of the half frame free (2.83 m with none free); (b) from 3.74 m with his look as it is (3.35 m with none free); (c) 2.50 m stays. I recommend (a): the nearest gap that holds all of it with room; it joins ask P (b). It asks an addendum for the layout's place and the creatures' word on what it costs the strike (UNKNOWN to me). The numbers' print was not kept; they are run again after the four.
+- S (new; n3067; nothing changes before the deputy's look at p1). The gap of the fight at the last cut, 2.50 m now (`fightGapM`, the layout's two places of the fight as the spider's code reads them). The whole animal stands inside his frame: (a) from 3.08 m with his look on the middle of the animal and a tenth of the half frame free (2.83 m with none free); (b) from 3.74 m with his look as it is (3.35 m with none free); (c) 2.50 m stays. I recommend (a): the nearest gap that holds all of it with room; it joins ask P (b). It asks an addendum for the layout's place and the creatures' word on what it costs the strike (UNKNOWN to me). The numbers hold in a second run with the print kept (7:14 PM MT).
 
-FOR THE BATCH: b8827693 (his looks about him go where the place lies open, a frame and not a line; it holds `main`'s batch 89; the whole four green on it alone, 4:10 to 5:23 PM MT; the take 40,656 ticks)
+FOR THE BATCH: 93a868d7 (a look about him rests first on a thing of the place, hands low where it goes down; it holds `main`'s batch 90; the whole four green alone on `d1e88e63`, 6:00 to 7:13 PM MT, and `93a868d7` adds text and three looks alone, MEASURED by `git diff --stat`; the take 40,648 ticks)
 
 ## Open points, carried
 
@@ -136,4 +136,4 @@ FOR THE BATCH: b8827693 (his looks about him go where the place lies open, a fra
 
 ## Disk
 
-- Free 3269 MB.
+- Free 5196 MB.
