@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:24 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:33 AM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:33 AM MT, Dec 8: slip 302 said; the take measured afresh on my tip with batch 99 in, before the next lay
+
+- Slip 302 (about 11:26 to 11:28 AM MT, Dec 8, a scratch check of the take running): after a cut of my memory I went on before the reread of my saved brief. I read the eight texts of my last report, opened the check's wait, wrote the first draft of the next report's section on slips and polled the wait once. No picture was opened, no mail sent, no git command run, no code read, no tree edited, nothing that moves the take. The reread was then done whole, beside the running check, as reads of text alone. It is the fifth slip since my report of 10:24 AM MT.
+- The measure that entry 432 named as owed is made. My scratch check ran on the clean tip `28acc618` (batch 99 in, take 35 as it is, nothing laid), 11:25:02 to 11:32:49 AM MT, alone. MEASURED: `npx tsc --noEmit -p .` exit 0; the near tests 6 files, 54 passed; my whole-take test 23 passed; the performer's test 122 passed. The performer's whole take on this tip, as my test prints it: 41,032 ticks, sum `d30db30529536b0f5973702a145808fcdbcce2482c2669c7af49c70795a4d4f5`. The count equals what main's kept take states since batch 99. The move from the pair I held before (41,036 ticks) is main's, by no commit of mine.
+- This pair is what the lay of the thirty-sixth take (trial t66f: the head's two lobes, the smaller dark eyes, the thighs' pelt) must equal: a drawing alone, the take as it is.
+- Next: t66f's notes into the bake's `proportions.json`, the bake branch's commit, the lay, the same check again on the laid tree, then the four alone.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 11:24 AM MT, Dec 8: main's batch 99 merged; the thighs' pale thorns gone in the sixth trial of the head and legs (scratch, nothing laid)
 
 - The merge before this entry (`b22488af`) brought main `961e1c0d`, batch 99 (42 files; none under my folders). With it main's kept take is 41,032 ticks (41,036 before; STATED by `tools/kept-take.json`): that move is main's, by no commit of mine. My own measure of the take on this tip is owed before the next lay and is not made yet.
