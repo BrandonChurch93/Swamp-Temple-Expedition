@@ -1,0 +1,48 @@
+Take 155 (Dec 8, 2026): the bed under the landing carries its moss mask full under the water line.
+
+Asked by the deputy's note n3095 (the lead's ruling of 9:29 AM MT, Dec 8, on my answer (1) to the deputy's note n3094):
+"The landing's red speckle is mended YOUR way: the bed's moss mask, inside your own part only (the bed under the
+landing). The look's wet gloss, its under-water stain and the outdoor water's settings stay as they are; no key of the
+config, nothing under `world/` or `references/`. ONE commit."
+
+What the speckle was (n3094, answer 1, by code): the sun mirrored in the bed under the landing, seen through the
+water. Every straight sight through the red-orange points of the landing's test view first meets
+public/models/boardwalk/landing-bed-under-the-landing.glb, 0.83 to 0.97 m under the water line. The look (read, not
+changed) takes whatever lies under the water line as wet, makes a wet face of the silt glossy and lets the sun be
+mirrored in it; the water's stain leaves the red of that mirror. Quick frames proved it: as it lay 535 red-orange
+points in the lower right; the bed away 0; the bed's wet mask at 0 everywhere 535; the bed's moss mask at 1: 0.
+
+The step: pipeline/blender/boardwalk/bed_moss.py (no Blender), numbers in shapes.json (bedMoss). On the laid file it
+sets the red of COLOR_0 to 1 for every point under the water line of the landing's area in world/layout.json.
+MEASURED on its run: 7,905 points, all under the water line (y -1.2), the mask moved on all 7,905; 15,456 triangles
+and 536,956 bytes as before; no point moves; green and blue stay. Run again on its own output: the same bytes
+(sha256 c7ff3ecd967547d6189bae6b999b6ab3728b8cfc94071423eb4f1e4e53fc0c2d; before it
+6c9c3f5bd00dc7c2618d47c17bccf3ba24a64dedd19163e61416d566bd3a07c9).
+
+  python3 pipeline/blender/boardwalk/bed_moss.py <the laid bed file> <out> <the scenes worktree>
+
+MEASURED on frames of one tree before and after the mask (the head 550f2be8 of agent/scenes-near-logrun, a merge of
+main 658e72af; before 9:33:50 to 9:45:15 AM MT, after 9:46:07 to 9:57:54 AM MT; 1360 by 765), the red-orange points
+counted by one rule (red over 110 of 255, over 1.6 times green and 2.2 times blue):
+- landing.test at film: 466 in the frame and 432 in the lower right before; 34 and 0 after.
+- landing.test at the quick tier: 571 and 533 before; 38 and 0 after.
+- boardwalk.test, boardwalk.look and crossing.test at the quick tier, before against after, point for point: no
+  point differs in any of the three (the frames' own pixel hashes are the same). At the film tier those three were
+  not drawn for this take.
+
+SEEN, unmarked, the landing beside its approved picture before and after, and before beside after: the red-orange
+speckle at the lower right, in the sun's stripes under the dock, is gone; a faint dull dark red stays in a few
+patches there, not bright. The rest of the frame reads the same to my eye (by code the water's lower half moves a
+little where the bed lies under it: 7,356 points by more than 8 of 255, all in the frame's lower two fifths).
+
+Still reads wrong at the landing, plainly, and not mended by this take: the boat's bow with its coil of rope is not
+in the foreground (the layout's camera stands over the boat: 0.15 m of the bow lie in the frame; the layout's); the
+lamp hangs small on the post's far side, its flame not to be seen (the hands'); the water is flat and green with
+duckweed where the picture's is dark and rippled (the look's).
+
+SEEN also, unmarked, the frame's lower right before beside after at one and a half times the size: where the bright
+red-orange blotches lay there are dull dark red-brown blotches of the same outline, hard to tell from the dark water;
+the yellow-green patches where the sun falls stay as they were.
+
+Pictures beside this file: landing-test-S01-and-before-take-155-film.jpg, landing-test-S01-and-take-155-film.jpg,
+landing-lower-right-before-and-take-155-film.jpg.

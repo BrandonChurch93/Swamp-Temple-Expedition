@@ -534,6 +534,12 @@
   "cellM": 0.5,
   "bumpM": 0.14
  },
+ "bedMoss": {
+  "note": "Take 155 (Dec 8, 2026; the deputy's note n3095, the lead's ruling on the landing's red speckle: 'mended YOUR way: the bed's moss mask, inside your own part only (the bed under the landing)'). The step bed_moss.py beside this file, with no Blender, on the laid file: the red of COLOR_0 (where moss gathers) set to moss01 for every point of the file that lies under the water line of its unit's area in world/layout.json; green and blue stay; no point moves. Why: the look gives no gloss where moss lies, so the bed mirrors no sun through the water (the look's wet gloss, its stain and the water's settings stay as they are).",
+  "unit": "landing",
+  "file": "landing-bed-under-the-landing.glb",
+  "moss01": 1
+ },
  "render": {
   "masks": {
    "mossShown01": 0.7
