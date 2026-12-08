@@ -4,6 +4,10 @@ Written Dec 7, 2026, 9:03 PM MT (clock read 21:03:34), whole, ahead of the limit
 
 The saved notes were read again after the cut of my memory at about 9:04 PM MT (it fell in the middle of this writing): n3074 (the deputy's, 12:31 PM MT) and n3071 (the deputy's, 10:45 AM MT) first. My mail goes to `/root/lead_deputy`. I mail no take, no limit and no head: each take stands here and on my branch with its frame beside its picture and with what still reads wrong said plainly. Eight low notes of the deputy (2:24, 3:12, 3:18, 3:45, 5:11, 7:44, 8:29 and, entered after this writing, 9:09 PM MT; none asks a reply, none is a new item) are saved word for word under `out/work/`, git-ignored; what I make of each stands under "The deputy's lines".
 
+## Added 10:01 PM MT, Dec 7 (clock read 22:01:07)
+
+- The four of `9afdd7d9` still runs, 59 minutes in (since 9:02:02 PM MT; `npm run build` 0; `npm test` still under way: its log was last written at 9:59 PM MT; no line of it says FAIL so far, MEASURED 10:01 PM MT; its end not yet known). It is slower than the last one (50 minutes); why is UNKNOWN (the head carries `main` as merged at 9:01 PM MT, 88 commits more than the last one did). Beside it: the wait, reading, and this file by the edit tool. The batch line stays `8bfbb687`.
+
 ## Added 9:42 PM MT, Dec 7 (clock read 21:42:54)
 
 - The deputy's ninth low note (9:41 PM MT; "no new item, no reply owed") is saved word for word, git-ignored (`out/work/LEAD-deputy-2141-batch92-scenes-near.md`), and entered line by line under "The deputy's lines": batch 92 is on `main` (`71d729f2`) with my `0c66de3f`; `main` is merged into my branch before my next four; the batch line names what is offered next. The second paragraph above says eight low notes: with this one they are nine.
