@@ -71,9 +71,9 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 40072,
-   "bytes": 1534628,
-   "sha256": "23640a12630e9a25d46c1b94723fc0badd0716fc4657203b6cf19a08c083a612"
+   "triangles": 39652,
+   "bytes": 1523644,
+   "sha256": "f40e3541f47fa9995ed5687a22fc6d4510d1398acab40c5029bac6b604d2eb55"
   },
   {
    "part": "flooded.carved-head-on-the-right-wall-near-no-ring",
@@ -158,7 +158,7 @@
    ],
    "triangles": 3336,
    "bytes": 156724,
-   "sha256": "c41892d1a46edc5f3291b7e7832ca3b97b8eb453d9e8ccb018fad95e62cb4e0a"
+   "sha256": "378afe33c6f7acd41dd3e9aa9d2984fd98ceab6a3aa4a6d4e1b13d4f8c62ef31"
   },
   {
    "part": "flooded.kerb-along-the-landing",
@@ -168,7 +168,7 @@
    ],
    "triangles": 6828,
    "bytes": 293088,
-   "sha256": "f84af911b9f413b28b445fea6ec359caeb2f6e98eb093062d880f3ad8eb372f4"
+   "sha256": "4a8f8251c71996c92b9c10f20ba733735d1a0dff81134c8fcd066d6a38bedece"
   },
   {
    "part": "flooded.kerb-along-the-right-ledge",
@@ -179,7 +179,7 @@
    ],
    "triangles": 13720,
    "bytes": 614332,
-   "sha256": "674ea33f67b33f1bcef85edf4d3cab51228cb7478a70bf4ff1768877c5a3fd4b"
+   "sha256": "721e5649ca1fb9a486a54a60d8b1b3f6560eca38173ce50d2a09869bc06073fa"
   },
   {
    "part": "flooded.kerb-along-the-widened-left-end-front",
@@ -190,7 +190,7 @@
    ],
    "triangles": 6142,
    "bytes": 281648,
-   "sha256": "8e9940e1be6d5c0232802873aa82452bc9d3fcdaf13355fe6192211842397de3"
+   "sha256": "1527e669443adbe64a633914519a97faeec7696bf606cc90d0b794000f6186be"
   },
   {
    "part": "flooded.kerb-along-the-widened-left-end-side",
@@ -201,7 +201,7 @@
    ],
    "triangles": 5064,
    "bytes": 230828,
-   "sha256": "0ce3fa20ba5c554fe942fee91d4cf3149d3022a806ef9950a53f66e5509b024c"
+   "sha256": "a501f54df612cbb308aea47d7008834ec6f72ed954807cb23c237464e01639f2"
   },
   {
    "part": "flooded.left-wall-above-the-doorway",
@@ -554,7 +554,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 802538,
+ "triangles": 802118,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -678,7 +678,7 @@
       160,
       160
      ],
-     "faces": 20196
+     "faces": 19986
     },
     {
      "thing": "Carved head on the back wall, left (ring)",
@@ -762,7 +762,11 @@
      "thing": "Sunken head, pitted, on its side",
      "blades": 127
     }
-   ]
+   ],
+   "algae": {
+    "pointsUnderWater": 17051,
+    "pointsRaised": 5016
+   }
   }
  }
 }
