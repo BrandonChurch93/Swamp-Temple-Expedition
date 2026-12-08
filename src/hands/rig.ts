@@ -297,8 +297,13 @@ const toUnit = (v: Vec3): Vec3 | null => { const n = length(v); return n > 1e-9 
  * the standing height it stood 0.60 m over the eyes of a walker ducked under the water, and the forearm of a
  * hand in his view ran up out of the top of it (MEASURED by perform_builder on `agent/perform` `5c7f71ae`, 18
  * ticks). It moves with the body alone: nothing is kept from tick to tick.
+ *   Where a slot states the point a hand's arm runs toward (./slot.ts, `armTo`: the hand with the light held up
+ * into his own view, ./held-up.ts), that point is taken in its place. No slot of a state states one, so every
+ * tick of a take keeps the point behind him.
  */
 export function elbowOf(world: World, slot: HandsSlot, hand: HandName): Vec3 {
+  const stated = slot.hands[hand].armTo;
+  if (stated) return [stated[0], stated[1], stated[2]];
   const arm = buildOf(world).arm;
   return onBody(slot.body, hand, [arm.elbowToSideM, slot.body.eyesUpM - arm.elbowBelowEyesM, arm.elbowBehindM]);
 }
