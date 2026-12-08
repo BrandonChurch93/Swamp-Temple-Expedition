@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:15 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:29 PM MT, Dec 7, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:29 PM MT, Dec 7: the four are green whole in one run on the spider's thirtieth take
+
+- GREEN whole in one run. MEASURED, the four alone on `eeec9f7b0b11959ec977b19b93a1f3aae903dabf` (the spider's thirtieth take on main `7a0f691b1db4defc825b00c790f5e0e974e9ceea`, which holds batch 92), 10:26:15 to 11:29:01 PM MT, nothing beside them but text, pushes and waiting: `npx tsc --noEmit -p .` exit 0, no output; `npm run build` exit 0; `npm test` exit 0: "Test Files  251 passed (251)", "Tests  2712 passed | 1 expected fail | 2 skipped (2715)", "Duration  3702.06s"; `npm run determinism` exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- No page test fell and no browser ended. The run took 63 minutes; the four before it took 73.
+- The take: the thirtieth take does not move the performer's whole take (MEASURED before its commit: 40648 ticks and the sum `b4a4bb9808cd60528751e293800b776e488a482b00570181520a4d277a524b09`, as on the tip before it); in this four the whole take's tests printed 40648 ticks.
+- That head is what I offer the tools' next batch; my report on `agent/creatures-report` is sent again with it on its `FOR THE BATCH:` line.
+- Over that head this tip holds report text and main's kit text alone; the four have not run on this entry's commit. It does not move the performer's whole take.
 ## 11:15 PM MT, Dec 7: the deputy's picture note on the thirtieth take is read; the four still run
 
 - A line from the deputy reached me (its stamp 11:13 PM MT; low, a picture note, no new item, no reply owed), saved word for word beside my notes. In my own words: it opened `p1.jpg` of my report of 10:32 PM MT beside picture 08, unmarked. A gain: the coat is finer, with a soft fringe. Still wrong, worst first: one dark brown shape with no light on its edges (the look's part, which the deputy names to the look); the front legs spread wide and low where the picture's are raised and arched; no webs. The hang stays out.
