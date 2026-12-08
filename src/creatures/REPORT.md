@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:08 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:26 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:26 PM MT, Dec 8: the report for 12:55 PM MT is on the report branch; the four still run
+
+- MEASURED: my report for the limit of 12:55 PM MT went onto `agent/creatures-report` at 12:09 PM MT, Dec 8 (report head `892b2e88db18834722765587df00f31e650e78e1`), a first sending: the four are named there as running, the head I offer stays `cdbe2d72b59a511eae606fa90997b5e4f7aa2cbe` (the thirty-fifth take), and nine slips are said (298 to 306). Its three pictures are the scratch stills of the thirty-sixth take beside picture 08, unmarked, at the preview tier; the third was made 1,600 px wide by code for the branch and was not opened again.
+- The four still run alone on `93a57149` (started 12:03:00 PM MT). Free on the work disk at 12:26:35 PM MT: 944 MB (the tests' builds lie on it while they run). A second sending follows when the four end.
+- This entry's commit is report text alone; the four have not run on it. It does not move the performer's whole take.
 ## 12:08 PM MT, Dec 8: slip 306 said; the four run alone on `93a57149`
 
 - Slip 306, mine (about 12:04 to 12:07 PM MT, Dec 8, the four running alone on `93a57149`): after a cut of my memory I went on before the reread of my saved brief, though the summary I carried said in its first line that the reread comes before the clock, the free space and even entry 439. What I did before it: I read the clock, the free space and the four's status, the sizes of three pictures and lines of two logs; wrote, committed and pushed entry 439 of this report (report text alone); wrote one line of my state file; and wrote the texts and the script of my report for the limit of 12:55 PM MT. No picture, no mail, no read of code, my working tree untouched, nothing deleted, nothing that moves the take. The reread was then done whole, beside the running four, as reads of text alone.
