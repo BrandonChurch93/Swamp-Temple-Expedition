@@ -16,6 +16,19 @@
    ],
    "triangles": 58452,
    "bytes": 5820452
+  },
+  {
+   "part": "causeway.thick-vines-that-close-the-way",
+   "piece": "cut",
+   "file": "causeway-thick-vines-that-close-the-way.cut.glb",
+   "materials": [
+    "canopy-leaf",
+    "cut-vine-wood",
+    "thick-hanging-vine-bark",
+    "vine-leaf"
+   ],
+   "triangles": 59164,
+   "bytes": 5871844
   }
  ],
  "maps": {}

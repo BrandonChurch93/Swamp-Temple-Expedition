@@ -676,6 +676,7 @@
       "madeOf": {
         "by": "script",
         "files": [
+          "public/models/boardwalk/causeway-thick-vines-that-close-the-way.cut.glb",
           "public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb",
           "public/models/boardwalk/causeway.models.json",
           "src/scenes/causeway/draw.ts"
