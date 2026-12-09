@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:55 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:08 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:08 PM MT, Dec 8: the four still run on the head that holds the flood's change
+
+- THE FOUR STILL RUN, alone, on `3a970a8678226e1e2aaaa39f445beff5d700861b` (begun 6:24:32 PM MT, Dec 8): tsc 0 and the build 0 are printed; the tests are under way. Beside them I run only the wait, this text and my state file's lines; no picture is opened or made and no code is read.
+- Free room on my machine: 864 MB, read with this entry's clock; under 2 GB. I clear nothing beside a running four.
+- The deputy's note n3260 (7:06 PM MT) is saved word for word beside my brief: on paper alone, by git reads at main `9cc2a3ad` and at the scratch head it names, one line on what a lift of the causeway's water by 0.9 m would change in `tests/creatures/alligator-judged.test.ts` and in what my code reads of the two sheets of my units. By my own rule I read no code beside a running four: the reads come when the four have ended, and the line goes to the deputy by mail.
+- Main has not moved since entry 482.
+- This entry's commit is report text alone over the four's head; it does not move the performer's whole take.
 ## 6:55 PM MT, Dec 8: the four still run on the head that holds the flood's change; main's kit text merged
 
 - THE FOUR STILL RUN, alone, on `3a970a8678226e1e2aaaa39f445beff5d700861b` (begun 6:24:32 PM MT, Dec 8): tsc 0 and the build 0 are printed; the tests are under way. Beside them I run only the wait, this text and my state file's lines; no picture is opened or made and no code is read.
