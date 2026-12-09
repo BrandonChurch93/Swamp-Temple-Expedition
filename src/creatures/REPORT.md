@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:17 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:19 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:19 PM MT, Dec 8: slip 324 said; the deputy's note n3239; the whole take measured again on batch 102
+
+- SLIP 324 (mine, about 6:16 PM to 6:18 PM MT, Dec 8, nothing running at its start): after a cut of my memory I took ten commands before the reread of my saved brief, though the cut's first line said to read first. What they did: read the last four's status and a listing; moved the last four's logs aside, cleared the build folder `dist` and started the four on `f7af4239`; reworded entry 477 and ran its push, which stopped because main had moved; read what main brought (batch 102); stopped the four by a signal (no red, no green); mended entry 477; pushed it with the merge of main (`dd9ed6cb6032c7a2a2c127e7d959491a21ca7d5a`: report text and the merge alone); brought my working tree to that tip, put a print for the measure into my own test part (not committed) and started the whole take's test; read the texts of my last report twice. No picture seen or made, no mail, nothing removed but `dist`, nothing pushed that moves the take. The reread was then done whole, beside the running test, as reads of text alone.
+- The deputy's note n3239 reached me at 6:18 PM MT, Dec 8 (saved word for word): batch 102 is on main at `7119454024f79e9ddecd17261fc615191a8dbf14`; my change for the fallen spider is to stand on it, on my own branch, with the tests run here, and its head is mailed to the deputy with the test's lines named, for batch 103 after the deputy's own look. The hall's thrown-back light stays 3.0 and its stopped keys stay stopped (STATED by the deputy as the lead's word). My branch's tip holds that main since entry 477's merge.
+- The whole take's test runs now, alone, on `dd9ed6cb6032c7a2a2c127e7d959491a21ca7d5a` with batch 102 in it (begun 6:17:50 PM MT), to read the ticks anew on the take of 41,080 ticks. Its numbers come in the next entry. Then the four, alone, on the tip.
+- Main has not moved since entry 477.
+- This entry's commit is report text alone; the four have not run on it; it does not move the performer's whole take.
 ## 6:17 PM MT, Dec 8: the flood takes the fallen spider: the state's code and its test laid; the take does not move
 
 - LAID on this branch in the commit `4cb20be27e656e039f8d234922b47461d9346a55` (pushed 6:15 PM MT under the merge `f7af4239c38e04c0545661545d525cd2578f9f6a`, which brings the pushed tip's two report entries in), for the deputy's note n3183 (the lead's ruling of 4:48 PM MT, Dec 8, as that note gives it): `src/creatures/spider/rig.ts` (the slot's optional mark `taken`; `states.flood`, the first state of the area whose water rises inside the spider's hall, found by code from `world/layout.json` and the walk's table, null where there is none), `src/creatures/spider/system.ts` (a body that lies fallen is taken from the first tick the table stands at that state or past it on the route; a state made at a preset there carries the mark too), `src/creatures/spider/draw.ts` (a taken body hands nothing to the drawing), and the test part `tests/creatures/spider-flood-take.part.ts`, a part of `tests/creatures/whole-take.test.ts`. No file under `world/`, no key of the look, no key of the config, no file of another folder.
