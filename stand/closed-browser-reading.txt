@@ -1,0 +1,56 @@
+PERFORM: WHAT CLOSED THE BROWSER, BY READING ALONE (n3459, point 2). Written 9:47 AM MT, Dec 9, 2026 (the clock).
+Nothing was run for this file: logs, the tool's and the driver's source, and the kernel's counters were read.
+
+A. THE STILL (try 1 of the after half; head 152cdb5fa; stand/B38/film-logrun.test.try1.log, 98 lines)
+ 1. The words (MEASURED, lines 5 to 9): "still: page.evaluate: Target page, context or browser has been closed",
+    then "Browser logs:", "<launching> ...chrome-headless-shell ...", "<launched> pid=21413", then 89 lines of the
+    browser's own error output: 27 of the session bus (dbus) within 0.1 s of the launch, 62 "handshake failed ...
+    net_error -100" from 09:31:44 to 09:33:22.49 MT. No line names a crash, a signal, a kill or a limit.
+ 2. What closed (MEASURED in the driver's source, playwright-core 1.65.1, lib/coreBundle.js): these words with
+    "Browser logs:" behind them are made only when the driver's line to the browser closes (lines 36682 to 36686,
+    36729, 13146, 13206). A page that crashes alone gives other words, "Page crashed" (lines 36714, 23966); a
+    limit of the tool gives a timeout's words (tools/lib/capture.mjs sets 180 s on the load alone; the draw has
+    none). So: THE BROWSER'S PROCESS ENDED, or closed its line; not the page alone, not a limit of the tool.
+    Its exit code and signal are UNKNOWN: the driver writes "<process did exit: exitCode=, signal=>" (line 10375)
+    after it has gathered the log for the error, and the tool does not print it.
+ 3. The step (MEASURED by the tool's source and the clock; the sample STATED by division). tools/still.mjs calls
+    the page several times; a failure while it becomes ready has other words ("The page did not become ready"). The
+    load of this view takes about 2 s (before half: 1.81 s). The browser was launched 09:31:38.9 and its last line
+    is 09:33:22.5; the tool ended 09:33:28. So it ended 104 to 109 s after launch, inside the one long call
+    (tools/lib/capture.mjs, readDrawn: the page's still(view) then pixels()): after the load, in the drawing.
+    The film tier takes 16 samples; the before half took 1,377 s, 86 s a sample; the rough still of this row
+    (1 sample) took 78 to 84 s with its run to tick 135. By that division it ended in the first or the second
+    sample. Which of the two, and whether the run to tick 135 had ended: UNKNOWN from this log; the page's
+    console was not kept by the tool.
+
+B. THE FOUR'S ONE FAILURE (head 23670d067; stand/four-23670d067-1.log, lines 1326 and 1346 to 1387)
+ 1. The words (MEASURED): "seq: page.evaluate: Target page, context or browser has been closed", "Browser logs:",
+    "<launching> ...", "<launched> pid=17578", 27 lines of the session bus, no "handshake failed" line, no line
+    of a crash, a signal or a kill. The same making as A.2: the browser's process ended or closed its line.
+ 2. The step (MEASURED by the print; the rest UNKNOWN): tests/tools/seq.test.mjs, the blockout trial, failed after
+    58.5 s; green it takes 93 to 108 s (107.8 s alone on the same tree, 8:41 AM). It plays a short take file in
+    the world and draws each frame once at the trial's size. The words are not the load's, so the page had become
+    ready; it ended in a later call, the take's loading or a frame's drawing. Which: UNKNOWN; no record was written.
+
+C. WHAT IS RULED OUT (MEASURED)
+ 1. A kill by the kernel for memory. The machine's memory group (limit 8,209,612,800 bytes, no swap) counts
+    oom_kill 5 in all; the kernel's log names exactly five killed processes, all "chrome": Dec 5 09:42:44,
+    19:14:04, 21:00:59, Dec 6 03:23:32, 22:25:13 MT. None today. Free memory at the still's end: 5,333 MB.
+ 2. The disk: 3,554 MB free at the still's end (1,201 MB at the four's least).
+ 3. A limit of the tool or of the driver: no timeout's words.
+ 4. A second process at the same time: nothing else ran beside either (a deciding run runs alone).
+
+D. THE COUNT OF DRAWS ON THIS MACHINE, Dec 9, same tool, one at a time (MEASURED, stand/draw-*.log)
+    main 1ae62470a (no hold):         25 draws, 25 whole (22 rough, film sideroom.test, film logrun.test, ids).
+    23670d067 (the hold, the stand):  25 draws, 25 whole (the same 25); in its four 1 browser closed (B above),
+                                      and that file alone again: 32 of 32.
+    4b2fbc469 (take 38, no hold):      1 draw, 1 whole (film logrun.test, 1,382 s).
+    152cdb5fa (hold + take 38):        1 draw, 0 whole (A above, closed after 104 to 109 s).
+    Closed browsers in my logs before today: Dec 3, Dec 4 (two), Dec 5 09:43, Dec 6 22:35; the last two stand
+    within minutes of a kill named in C.1. Today's two stand beside none.
+
+E. NOT KNOWN
+    Why the browser's process ended; its exit code and signal; the exact step. The one diagnostic draw of
+    n3459, point 3, is made to read them: the driver's own switch (DEBUG=pw:browser,pw:protocol,pw:api,pw:error
+    on the tool.s error output) writes the browser.s output, its exit line, the page's console and the crash and close
+    events to a file; no tracked file is edited and no copy of the tool is needed.
