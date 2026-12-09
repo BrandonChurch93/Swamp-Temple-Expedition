@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:24 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:36 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:36 PM MT, Dec 8: the scratch draw: the step's `roots.test` measured
+
+- MEASURED, film tier, 1,360 by 765, the scratch copy alone (`inside.bounceTimesByArea.6.times` 3.0 to 4.0 on main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, nothing committed), by my own measure: `roots.test` has mean 79.4, dark 18.1%, bright 2.2%, white 0.00%. Main's: 72.2, 25.3%, 1.8%, 0.00%. Picture 07: 83.2, 21.4%, 5.7%, 0.41%.
+- Read against the picture: the mean comes nearer (11.0 under to 3.8 under) and the bright share a little nearer; the dark share crosses the picture's, from 3.9 points over it to 3.3 points under it. My two likeness numbers: the correlation of values 0.471 to 0.459, the overlap of the histograms 0.882 to 0.895.
+- The step's `escape.test` runs now, the last of the six frames. Then my working tree is put back onto my branch, the six pairs are made and opened, and the pairs go to the deputy.
+- Main moved once since entry 471, to `9e8b0bbf0c0a49b1baaf59c600d96cc1c97c0554`: its record and its clock file alone (read before the merge); it is merged into this push and moves nothing of mine.
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 5:24 PM MT, Dec 8: the scratch draw: the step's spider frame measured
 
 - MEASURED, film tier, the scratch copy alone (`inside.bounceTimesByArea.6.times` 3.0 to 4.0 on main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, nothing committed), by my own measure: the spider's frame at tick 21,996 has mean 76.0, dark 22.5%, bright 1.0%, white 0.00%. Main's frame: 69.0, 30.2%, 0.7%, 0.00%. Picture 08: 76.2, 28.8%, 5.8%, 0.37%.
