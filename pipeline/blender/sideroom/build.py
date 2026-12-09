@@ -807,7 +807,7 @@ def things():
             ground(on, bones[1], DP['seatWideM'])
             held = dist(pts[0], pts[1]) + DP['heldPastM']; pin = [i * n_ + k for i, (q_, s_) in enumerate(Q) if s_ <= held for k in range(n_)]
             before_ = list(cloth.v[rings[0]:]); far_ = drape(cloth, rings[0], len(cloth.v), cloth.f[f0:], n_, pin, on, DP, AREA['floor_y'] + DP['clearM'])
-            CRL = DP.get('crumple')   # `folds.drape.crumple` (the near builder's take 4 of the skeleton, S11; the lead's word of 7:07 PM MT, Dec 8, 2026: `thin cloth with folds`; optional): a sleeve or a trouser leg is no smooth skin after its fall: creases run round it, `alongM` apart along the limb and `acrossM` long round it. Each free point is moved along its own way out from the middle of its ring: between two creases out by up to `M` (a ridge), on a crease's line in by `in01` of `M` (so that no bone comes through), least beside a held ring (`easeRows`); a crease's bottom is shut in the look's blue mask by `dark01`. No point ends under the floor. No point and no face is added
+            CRL = DP.get('crumple')   # `folds.drape.crumple` (the near builder's take 4 of the skeleton, S11; the lead's word of 7:07 PM MT, Dec 8, 2026: `thin cloth with folds`; optional): a sleeve or a trouser leg is no smooth skin after its fall: folds run round it, `alongM` apart along the limb and `acrossM` long round it, slantwise by `slant` (so that a fold runs down one side of the limb and up the other). The cloth between them stays as it fell. Each free point is moved along its own way out from the middle of its ring: on a fold's line out by `M`, with a sharp top (the cloth falls away from it at once, the faster the larger `sharp`: a pinched fold of thin cloth), on a crease's line (a second pattern, between the folds) in by `in01` of `M` (so that no bone comes through), least beside a held ring (`easeRows`); a crease's bottom is shut in the look's blue mask by `dark01`. No point ends under the floor. No point and no face is added
             if CRL:
                 noise, Vector = G['noise'], G['Vector']; nR = (len(cloth.v) - rings[0]) // n_; held_rows = sorted({j // n_ for j in pin}); low_ = AREA['floor_y'] + DP['clearM']; off_ = CRL.get('seed', 0) * 5.7 + sum(ord(ch) for ch in str(key)) % 17
                 for i in range(min(nR, len(Q))):
@@ -817,9 +817,10 @@ def things():
                     for k in range(n_):
                         j = rings[0] + i * n_ + k; b_ = before_[i * n_ + k]; p = cloth.v[j]; o_ = tuple(p[a] - cm_[a] for a in range(3))
                         if sum(c * c for c in o_) < 1e-12: continue
-                        nr_ = unit(o_); w_ = noise.noise(Vector(((b_[0] - q_[0]) / CRL['acrossM'] + off_, (b_[1] - q_[1]) / CRL['acrossM'] + s_ / CRL['alongM'], (b_[2] - q_[2]) / CRL['acrossM'])))
-                        rg_ = 1.0 - 2.0 * min(1.0, abs(w_) * CRL.get('sharp', 2.0))   # 1 on a crease's line, -1 between two
-                        d_ = -CRL['M'] * near_ * rg_ * (CRL.get('in01', 0.3) if rg_ > 0 else 1.0)
+                        nr_ = unit(o_); al_ = (s_ + CRL.get('slant', 0.0) * ((b_[0] - q_[0]) * 0.6 + (b_[1] - q_[1]) * 0.5 + (b_[2] - q_[2]) * 0.62)) / CRL['alongM']
+                        w_ = noise.noise(Vector(((b_[0] - q_[0]) / CRL['acrossM'] + off_, (b_[1] - q_[1]) / CRL['acrossM'] + al_, (b_[2] - q_[2]) / CRL['acrossM']))); w2_ = noise.noise(Vector(((b_[0] - q_[0]) / CRL['acrossM'] + off_ + 31.7, (b_[1] - q_[1]) / CRL['acrossM'] + al_, (b_[2] - q_[2]) / CRL['acrossM'] + 11.3)))
+                        up_ = max(0.0, 1.0 - abs(w_) * CRL.get('sharp', 2.0)); rg_ = max(0.0, 1.0 - abs(w2_) * CRL.get('sharp', 2.0)) * (1.0 - up_)   # `up_`: 1 on a fold's line; `rg_`: 1 on a crease's line; both 0 on the flat cloth between
+                        d_ = CRL['M'] * near_ * (up_ - CRL.get('in01', 0.3) * rg_)
                         cloth.v[j] = (p[0] + nr_[0] * d_, max(low_, p[1] + nr_[1] * d_), p[2] + nr_[2] * d_)
                         if rg_ > 0 and CRL.get('dark01'): c_ = cloth.col[j]; cloth.col[j] = (c_[0], c_[1], c_[2] * (1.0 - CRL['dark01'] * rg_ * near_))
             TR = DP.get('torn')   # `drape.torn`: the cloth's end is no clean ring: past a ragged line, `M` at most from its end and of `waves` waves round it, the cloth is gone

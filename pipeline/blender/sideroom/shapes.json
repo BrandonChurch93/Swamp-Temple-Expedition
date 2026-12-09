@@ -1932,12 +1932,13 @@
      "even": 2,
      "even01": 0.5,
      "crumple": {
-      "M": 0.014,
-      "alongM": 0.07,
-      "acrossM": 0.4,
-      "sharp": 4.0,
-      "in01": 0.35,
-      "dark01": 0.5,
+      "M": 0.016,
+      "alongM": 0.06,
+      "acrossM": 0.3,
+      "slant": 0.8,
+      "sharp": 3.5,
+      "in01": 0.3,
+      "dark01": 0.75,
       "easeRows": 4,
       "seed": 4
      }
