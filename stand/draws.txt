@@ -23,10 +23,34 @@ the two tries. One machine, one draw at a time; every draw's exit 0, no draw tri
    Why no other row can change at the film tier, one line: the stand and its tries change src/perform alone (what the
    performer does in the whole take), and the 22 rows are drawn from their presets and the layout's cameras, not from
    the take; at the rough tier all 22 are the same pixels.
-   Named, not drawn: the after tree also holds src/scenes/logrun/blockout.ts (+8, near's ceilings inside walk's hold;
-   not a file of mine). By rule C, 2 (ii) the film pair of logrun.test belongs to that part's proof; its rough pair
-   here is the same pixels. A film still at this size takes about 20 minutes on this machine: I draw that pair only
-   on the deputy's word.
+2b. FILM TIER, logrun.test, 2480 by 1395, drawn on the deputy's word (n3421, 6:24 AM MT; rule C, 2 (ii): the after
+   tree holds src/scenes/logrun/blockout.ts, +8, near's ceilings inside walk's hold; not a file of mine). Added
+   7:14 AM MT, Dec 9 (the clock). MEASURED: THE SAME BYTES before and after (cmp; no px differs).
+   file sha256, both: b4fd01ab7f568aeaaaaafa148a099877608cb600e739ace0dc3a8f25b8ff899e
+   pixel hash before: 1b2ab60d616b8925ff0b65956c88e5931c1ed2437f9a6e76689f45190da0782d
+   pixel hash after:  1b2ab60d616b8925ff0b65956c88e5931c1ed2437f9a6e76689f45190da0782d
+   (the pixel hashes as each still's own record gives them, pixelSha256)
+   Drawn 6:26:05 to 6:49:55 AM (1,430 s, exit 0) and 6:50:03 to 7:13:39 AM (1,416 s, exit 0), one at a time, nothing
+   beside either; no draw tried twice. Stills: stand/A/film-logrun.test.png, stand/B/film-logrun.test.png, each with
+   its record .json and its log. Both records name the same camera (the layout's S06 in area 5, place -0.076, 0.822,
+   -1.15) and the same state (the preset logrun at tick 135); each record's drawnBy.commit is its own tree's head.
+   Logs: stand/draw-A-film-logrun.log, stand/draw-B-film-logrun.log.
+   Least free disk (n3423, df, MB): before still: 3,683, read from 6:46 AM on only (the rule came at 6:38 AM; the
+   draw had begun 6:26 AM; not read before 6:46); after still: 3,681 before it began, least 3,644 while it ran (14
+   readings, stand/free-B-film-logrun.txt). The earlier draws of this list were not read for it (before the rule).
+   This pair came BEFORE the four on 23670d067.
+
+2c. The two lines of n3423 (6:38 AM MT), by git, MEASURED:
+   (1) Against main (1ae62470a, and e50a7ae63 alike) the tree 23670d067 changes two lines of config/showcase.json,
+       both added, none removed: walk.build.lowRoofMarginM = 0.5 and walk.build.lowRoofMarginNote (walk's hold
+       98d46760e).
+   (2) No judged row draws those lines at the film tier alone: the key is read by src/walk/state.ts alone (line 178,
+       a guard; line 205, in sunkOf, called once, line 389), declared in src/walk/sources.ts:70, listed in
+       src/walk/config-paths.ts:42 and read by the test src/walk/lowroof.test.ts:23; none of them names a tier; the
+       amount lowers the walker's head and hands by place, the same at every tier.
+
+2d. Proof (e) is redone by event (n3411, point 3): stand/e-ticks.txt; the list of 2:47 AM is kept as
+   stand/e-ticks-0247.txt and is withdrawn.
 
 3. (h), drawn last (n3417): one ids still from his eyes, preview tier, 1280 by 720, at the first tick that begins a
    frame at or after the bent-down middle tick found by the event.

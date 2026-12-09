@@ -1,397 +1,445 @@
-POINT 4 OF n3404, proof (e): every tracked file that names a whole-take tick after 28682. Written 2:47 AM MT, Dec 9, 2026.
-MEASURED by code on the stand's tree dc4eed2c0 (ticklist2.py: every tracked text line outside out/ and planning/ where
-the word tick or frame stands before a number from 28,683 to 41,200; tickderive.py: each derived anew from its state:
-old tick, the state it lies in in the kept take (main with 14019dd2, 41,080 ticks), ticks into the state, new tick =
-that state's begin in the stand's take + the ticks into it). A second search (gates/ticklist-bare.txt: such numbers
-with no word tick before them, in code and data files) finds 55 more; those of src/perform, config and the escape's
-test are the second ticks of the same dated spans ("ticks 33,905 to 33,980"), the others are no ticks (bytes,
-sound samples, model numbers).
+PROOF (e), redone by event (n3404 point 4; n3411 point 3: "every tick in proof (e) is found by its event, never by adding a
+number"). Written 6:27 AM MT, Dec 9, 2026 (the clock). MEASURED by code (evrun.mjs: the events of the whole take's table,
+ticks 28,000 to the end, on main 1ae62470a = the kept take, 41,080 ticks, and on 23670d067, 41,152 ticks).
 
-FOUND:
-1. sound/cues.json: no whole number from 28,683 to 41,200 in it; nothing under world/ has one (world/layout.json,
-   world/inventory.json: 0). Nothing there is named, nothing there is touched.
-2. ONE line is read as a number by a tool: tools/kept-take.json:4, "ticks": 41080, the kept take's count; new 41,152
-   on the stand's head. NOT written by me: it is written by its own tool in its own commit in the roof's batch (n3404).
-3. One line is no tick: tests/sound/fix.test.mjs:32 (32768, the range of a sound sample).
-4. The other 20 lines of part A are words: comments, tests' names and notes' text. Each names the dated take it was
-   SEEN or MEASURED on (Dec 4 to Dec 8); no code reads any of them as a number; no test is green or red by them.
-   Two lie in config/showcase.json (1224, 2281) and one in kit/FAULTS.md (88): not mine, not touched. Seventeen lie in
-   src/perform (whole.ts, whole.test.ts, route.ts, perform.test.ts) and one in src/scenes/escape/sinking.test.ts.
-   I change none: each is a record of what was seen on its own take, and says which. If the lead wants the
-   comments of src/perform to carry the new ticks beside the old, they are below; I recommend they stay.
-   kit/FAULTS.md:88 names tick 28722 (+0 by its state's begin, which does not move), but the new take differs there:
-   from tick 28682 he walks to the new stand.
-5. Part B, 343 lines: the folders' reports, kit/PROGRESS.md, parts/reports, ASSETS.md and the look's records: dated
-   records of earlier takes; many of their numbers are counts (triangles, a take's length), not ticks. Derived all the
-   same, for the list's sake; none is changed.
-Within one state the shift is not one constant either (point 3: a look on the way), so "new" is right at a state's
-begin and may be off by a few ticks further into it.
+The list of 2:47 AM MT (stand/e-ticks.txt as it was; kept beside this as stand/e-ticks-0247.txt) gave each tick a new
+tick by adding the ticks into its state to the state's new begin. That is withdrawn. Here no tick is made by adding:
+each old tick is placed between the two events of the take's table it lies between in the kept take (the last at or
+before it, the first after it), and those same two events are found in the new take, each at its own tick. Where an
+old tick IS an event's tick the line says AT. The table's events from tick 28,000 on are 55 in both takes, the
+same events in the same order (their text compared by code; only their ticks differ). A tick that lies between two
+events has no one new tick: the new take is drawn anew by the seed from the side room on, and is no shifted copy.
+
+WHAT STANDS AS BEFORE (found 2:47 AM MT, read again): sound/cues.json and the files under world/ name no whole-take tick
+after 28,682; nothing there is touched. ONE line is read as a number by a tool: tools/kept-take.json:4, "ticks": 41080,
+the kept take's count (41,152 on this head); it is written only by its own tool in its own commit in the roof's batch
+(n3404). tests/sound/fix.test.mjs:32 is no tick (32768, the range of a sound sample). The other lines of part A are
+words (comments, tests' names, notes' text), each naming the dated take it was SEEN or MEASURED on (Dec 4 to Dec 8);
+no code reads any of them as a number; I change none. Part B: the folders' reports and records, dated, none changed.
+
+THE EVENTS (kept tick, new tick, the event):
+  28275  28275  he comes from flooded.open into sideroom.cell [act flooded.open:turn aside]
+  28360  28360  the free act free:hand through:water [act free:hand through:water] (the 1. of them)
+  28363  28363  the free act free:hand through:water [act free:hand through:water] (the 2. of them)
+  28876  28980  the mechanism "Loose things" (area 7a) [act sideroom.cell:read:journal]
+  28876  28980  he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]
+  31091  31192  he comes from sideroom.read into flooded.open [act sideroom.read:walk back]
+  31530  31606  he comes from flooded.open into heart.chamber [act flooded.open:walk]
+  31530  31606  the beat of the insects (-1) [act flooded.open:walk]
+  32478  32547  he comes from heart.chamber into heart.altar [act heart.chamber:walk]
+  32518  32586  the mechanism "Idol and the flood" (area 8) [act heart.altar:cut:roots]
+  32518  32586  he comes from heart.altar into heart.freed [act heart.altar:cut:roots]
+  32634  32702  the lantern: held (hand)
+  33948  34016  the lantern: stowed (rides)
+  34034  34102  the machete: stowed (rides)
+  34204  34272  the idol: taken (hand) [act heart.freed:take:idol]
+  34204  34272  the mechanism "Idol and the flood" (area 9) [act heart.freed:take:idol]
+  34204  34272  he comes from heart.freed into escape.altar [act heart.freed:take:idol]
+  34472  34541  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.altar:run]
+  34472  34541  he comes from escape.altar into escape.heart [act escape.altar:run]
+  34999  35068  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.heart:run]
+  34999  35068  he comes from escape.heart into escape.farDoor [act escape.heart:run]
+  35000  35069  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.farDoor:run] (the 1. of them)
+  35000  35069  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.farDoor:run] (the 2. of them)
+  35000  35069  he comes from escape.farDoor into escape.flooded [act escape.farDoor:run]
+  35053  35123  the free act free:hand through:water [act free:hand through:water] (the 3. of them)
+  35053  35123  the free act free:hand through:water [act free:hand through:water] (the 4. of them)
+  35598  35667  the free act free:hand through:water [act free:hand through:water] (the 5. of them)
+  35599  35667  the free act free:hand through:water [act free:hand through:water] (the 6. of them)
+  35727  35796  the free act free:hand through:water [act free:hand through:water] (the 7. of them)
+  35727  35796  the free act free:hand through:water [act free:hand through:water] (the 8. of them)
+  35995  36064  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]
+  35995  36064  he comes from escape.flooded into escape.stairTop [act escape.flooded:run]
+  36011  36080  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.stairTop:run] (the 1. of them)
+  36011  36080  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.stairTop:run] (the 2. of them)
+  36011  36080  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.stairTop:run] (the 3. of them)
+  36011  36080  he comes from escape.stairTop into escape.roots [act escape.stairTop:run]
+  36011  36080  the beat of the bats (-1) [act escape.stairTop:run]
+  37185  37255  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]
+  37185  37255  he comes from escape.roots into escape.hallDoor [act escape.roots:run]
+  37186  37256  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.hallDoor:run]
+  37186  37256  the mechanism "Stone disc, socket and round door" (area 9) [act escape.hallDoor:run]
+  37186  37256  he comes from escape.hallDoor into escape.logrun [act escape.hallDoor:run]
+  37186  37256  the beat of the bats (-1) [act escape.hallDoor:run]
+  38596  38666  the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]
+  38596  38666  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.logrun:squeeze through:gap]
+  38596  38666  he comes from escape.logrun into escape.forecourt [act escape.logrun:squeeze through:gap]
+  38750  38820  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.forecourt:run]
+  38750  38820  he comes from escape.forecourt into escape.flight [act escape.forecourt:run]
+  39841  39913  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)
+  39841  39913  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 2. of them)
+  39841  39913  the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 3. of them)
+  39841  39913  he comes from escape.flight into escape.boat [act escape.flight:board:boat]
+  39841  39913  the beat of the alligator (3) [act escape.flight:board:boat]
+  39841  39913  the beat of the fireflies (-1) [act escape.flight:board:boat]
+  40422  40494  he comes from escape.boat into escape.away [act escape.boat:look back]
+  41080  41152  the take's end (its count of ticks)
 
 A. Files that code, a test or a tool reads, or the kit's own text: 22 lines
-config/showcase.json:1224: old 32413: heart.chamber, 883 ticks in, new 32489 (+76) | is on the way out. In the performer's whole take the escape begins at tick 32413 (MEASURED from out/work/walk/
-config/showcase.json:2281: old 38120: escape.logrun, 934 ticks in, new 38190 (+70) |  n2710 of Dec 4, 2026, 9:57 PM MT, point 4: from the walker's eyes at tick 38120 each shows what the escape's 
-kit/FAULTS.md:88: old 28722: sideroom.cell, 447 ticks in, new 28722 (+0) | 573): 746 ticks under the roof, none over, closest 0.08 m under it at tick 28722." The live walk's eye there: 
-src/perform/perform.test.ts:308: old 29180: sideroom.read, 304 ticks in, new 29284 (+104) | in his sight before it goes by where the place lies open (the look of tick 29,180 of the take of 4:03 PM MT, D
-src/perform/route.ts:123: old 29180: sideroom.read, 304 ticks in, new 29284 (+104) |  his frame first (the lead's deputy, note n3048, point 2: the look of tick 29,180 of the take of 4:03 PM MT,
-src/perform/whole.test.ts:1294: old 33300: heart.freed, 782 ticks in, new 33368 (+68) | he whole blade from there to its middle, its tip at the idol (SEEN at tick 33,300). `away`: after the
-src/perform/whole.test.ts:1298: old 33905: heart.freed, 1387 ticks in, new 33973 (+68) | e the idol, before it was put away (MEASURED Dec 8, 2026, 7:06 AM MT: ticks 33,905 to 33,980; SEEN at
-src/perform/whole.test.ts:1299: old 33940: heart.freed, 1422 ticks in, new 34008 (+68) |  * tick 33,940). A row for each
-src/perform/whole.test.ts:1404: old 34100: heart.freed, 1582 ticks in, new 34168 (+68) |  * its rest first and lie across the lower edge of his look (SEEN at tick 34,100 and MEASURED Dec 8, 2026, 12:
-src/perform/whole.test.ts:1405: old 34090: heart.freed, 1572 ticks in, new 34158 (+68) |  * MT: at its rest from tick 34,090 to 34,130, then on to the idol). A take with no such tick is named too.
-src/perform/whole.test.ts:1420: old 34031: heart.freed, 1513 ticks in, new 34099 (+68) |  * (MEASURED Dec 8, 2026, 6:11 PM MT: ticks 34,031 to 34,315, above the lowest tenth at 208 of them). A take w
-src/perform/whole.test.ts:2760: old 29180: sideroom.read, 304 ticks in, new 29284 (+104) | ey stand in his sight (the deputy\'s note n3048, point 2; the look of tick 29,180 of the take of 4:03 PM MT, D
-src/perform/whole.ts:530: old 33905: heart.freed, 1387 ticks in, new 33973 (+68) |  * second before it was put away (MEASURED Dec 8, 2026, 7:06 AM MT: ticks 33,905 to 33,980; SEEN at tick 33,94
-src/perform/whole.ts:530: old 33940: heart.freed, 1422 ticks in, new 34008 (+68) | ay (MEASURED Dec 8, 2026, 7:06 AM MT: ticks 33,905 to 33,980; SEEN at tick 33,940).
-src/perform/whole.ts:1048: old 34031: heart.freed, 1513 ticks in, new 34099 (+68) |  * ticks 34,031 to 34,315, above the lowest tenth at 208 of them; SEEN at tick 34,100; the lead's note n3
-src/perform/whole.ts:1048: old 34100: heart.freed, 1582 ticks in, new 34168 (+68) | icks 34,031 to 34,315, above the lowest tenth at 208 of them; SEEN at tick 34,100; the lead's note n3030, poin
-src/perform/whole.ts:1853: old 34090: heart.freed, 1572 ticks in, new 34158 (+68) |  * (SEEN and MEASURED Dec 8, 2026, 12:34 PM MT: ticks 34,090 to 34,130; the lead's note n3030, point 3: "hands
-src/perform/whole.ts:3567: old 33300: heart.freed, 782 ticks in, new 33368 (+68) |   // (MEASURED Dec 8, 2026, 8:46 AM MT, tick 33,300: 0.332; the picture's camera of the layout: 0.568).
-src/perform/whole.ts:3639: old 33300: heart.freed, 782 ticks in, new 33368 (+68) |       // and SEEN Dec 8, 2026, 3:51 AM MT, tick 33,300).
-src/scenes/escape/sinking.test.ts:231: old 38160: escape.logrun, 974 ticks in, new 38230 (+70) | lder on Dec 4, 2026, 6:47 AM MT: the world's page refused the take at ticks 38,160 and 38,520,
-tests/sound/fix.test.mjs:32: old 32768: heart.freed, 250 ticks in, new 32836 (+68) |     const v = Math.max(-32768, Math.min(32767, Math.round(fn(i, frames) * 32768)));
-tools/kept-take.json:4: old 41080: escape.away, 658 ticks in, new 41152 (+72) |  "ticks": 41080,
+config/showcase.json:1224: old tick 32413: after "the beat of the insects (-1) [act flooded.open:walk]": kept tick 31530, new tick 31606; before "he comes from heart.chamber into heart.altar [act heart.chamber:walk]": kept tick 32478, new tick 32547 | is on the way out. In the performer's whole take the escape begins at tick 32413 (MEASURED from out/work/walk/
+config/showcase.json:2281: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666 |  n2710 of Dec 4, 2026, 9:57 PM MT, point 4: from the walker's eyes at tick 38120 each shows what the escape's 
+kit/FAULTS.md:88: old tick 28722: after "the free act free:hand through:water [act free:hand through:water] (the 2. of them)": kept tick 28363, new tick 28363; before "the mechanism "Loose things" (area 7a) [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980 | 573): 746 ticks under the roof, none over, closest 0.08 m under it at tick 28722." The live walk's eye there: 
+src/perform/perform.test.ts:308: old tick 29180: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192 | in his sight before it goes by where the place lies open (the look of tick 29,180 of the take of 4:03 PM MT, D
+src/perform/route.ts:123: old tick 29180: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192 |  his frame first (the lead's deputy, note n3048, point 2: the look of tick 29,180 of the take of 4:03 PM MT,
+src/perform/whole.test.ts:1294: old tick 33300: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016 | he whole blade from there to its middle, its tip at the idol (SEEN at tick 33,300). `away`: after the
+src/perform/whole.test.ts:1298: old tick 33905: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016 | e the idol, before it was put away (MEASURED Dec 8, 2026, 7:06 AM MT: ticks 33,905 to 33,980; SEEN at
+src/perform/whole.test.ts:1299: old tick 33940: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016 |  * tick 33,940). A row for each
+src/perform/whole.test.ts:1404: old tick 34100: after "the machete: stowed (rides)": kept tick 34034, new tick 34102; before "the idol: taken (hand) [act heart.freed:take:idol]": kept tick 34204, new tick 34272 |  * its rest first and lie across the lower edge of his look (SEEN at tick 34,100 and MEASURED Dec 8, 2026, 12:
+src/perform/whole.test.ts:1405: old tick 34090: after "the machete: stowed (rides)": kept tick 34034, new tick 34102; before "the idol: taken (hand) [act heart.freed:take:idol]": kept tick 34204, new tick 34272 |  * MT: at its rest from tick 34,090 to 34,130, then on to the idol). A take with no such tick is named too.
+src/perform/whole.test.ts:1420: old tick 34031: after "the lantern: stowed (rides)": kept tick 33948, new tick 34016; before "the machete: stowed (rides)": kept tick 34034, new tick 34102 |  * (MEASURED Dec 8, 2026, 6:11 PM MT: ticks 34,031 to 34,315, above the lowest tenth at 208 of them). A take w
+src/perform/whole.test.ts:2760: old tick 29180: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192 | ey stand in his sight (the deputy\'s note n3048, point 2; the look of tick 29,180 of the take of 4:03 PM MT, D
+src/perform/whole.ts:530: old tick 33905: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016 |  * second before it was put away (MEASURED Dec 8, 2026, 7:06 AM MT: ticks 33,905 to 33,980; SEEN at tick 33,94
+src/perform/whole.ts:530: old tick 33940: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016 | ay (MEASURED Dec 8, 2026, 7:06 AM MT: ticks 33,905 to 33,980; SEEN at tick 33,940).
+src/perform/whole.ts:1048: old tick 34031: after "the lantern: stowed (rides)": kept tick 33948, new tick 34016; before "the machete: stowed (rides)": kept tick 34034, new tick 34102 |  * ticks 34,031 to 34,315, above the lowest tenth at 208 of them; SEEN at tick 34,100; the lead's note n3
+src/perform/whole.ts:1048: old tick 34100: after "the machete: stowed (rides)": kept tick 34034, new tick 34102; before "the idol: taken (hand) [act heart.freed:take:idol]": kept tick 34204, new tick 34272 | icks 34,031 to 34,315, above the lowest tenth at 208 of them; SEEN at tick 34,100; the lead's note n3030, poin
+src/perform/whole.ts:1853: old tick 34090: after "the machete: stowed (rides)": kept tick 34034, new tick 34102; before "the idol: taken (hand) [act heart.freed:take:idol]": kept tick 34204, new tick 34272 |  * (SEEN and MEASURED Dec 8, 2026, 12:34 PM MT: ticks 34,090 to 34,130; the lead's note n3030, point 3: "hands
+src/perform/whole.ts:3567: old tick 33300: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016 |   // (MEASURED Dec 8, 2026, 8:46 AM MT, tick 33,300: 0.332; the picture's camera of the layout: 0.568).
+src/perform/whole.ts:3639: old tick 33300: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016 |       // and SEEN Dec 8, 2026, 3:51 AM MT, tick 33,300).
+src/scenes/escape/sinking.test.ts:231: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666 | lder on Dec 4, 2026, 6:47 AM MT: the world's page refused the take at ticks 38,160 and 38,520,
+tests/sound/fix.test.mjs:32: old tick 32768: no tick (the range of a sound sample) |     const v = Math.max(-32768, Math.min(32767, Math.round(fn(i, frames) * 32768)));
+tools/kept-take.json:4: old tick 41080: the take's count of ticks: kept 41080, new 41152 (the take's end, by its own event; not written by me) |  "ticks": 41080,
 
 B. Reports and records of earlier takes (each line names the take it was measured on by its date): 343 lines
-ASSETS.md:945: old 35226: escape.flooded, 226 ticks in, new 35295 (+69)
-ASSETS.md:1151: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-ASSETS.md:1152: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-ASSETS.md:1153: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-ASSETS.md:1154: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-kit/PROGRESS.md:141: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-kit/PROGRESS.md:141: old 38520: escape.logrun, 1334 ticks in, new 38590 (+70)
-kit/PROGRESS.md:141: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-kit/PROGRESS.md:145: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-kit/PROGRESS.md:145: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-kit/PROGRESS.md:148: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-kit/PROGRESS.md:148: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-kit/PROGRESS.md:148: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-kit/PROGRESS.md:149: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-kit/PROGRESS.md:149: old 38150: escape.logrun, 964 ticks in, new 38220 (+70)
-kit/PROGRESS.md:153: old 30182: sideroom.read, 1306 ticks in, new 30286 (+104)
-kit/PROGRESS.md:155: old 30182: sideroom.read, 1306 ticks in, new 30286 (+104)
-kit/PROGRESS.md:163: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-kit/PROGRESS.md:180: old 30182: sideroom.read, 1306 ticks in, new 30286 (+104)
-kit/PROGRESS.md:183: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-kit/PROGRESS.md:183: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-kit/PROGRESS.md:205: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-kit/PROGRESS.md:205: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-kit/PROGRESS.md:208: old 30340: sideroom.read, 1464 ticks in, new 30444 (+104)
-kit/PROGRESS.md:208: old 30560: sideroom.read, 1684 ticks in, new 30664 (+104)
-kit/PROGRESS.md:212: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-kit/PROGRESS.md:376: old 31265: flooded.open, 174 ticks in, new 31366 (+101)
-kit/PROGRESS.md:380: old 29602: sideroom.read, 726 ticks in, new 29706 (+104)
-kit/PROGRESS.md:616: old 33252: heart.freed, 734 ticks in, new 33320 (+68)
-kit/PROGRESS.md:660: old 38000: escape.logrun, 814 ticks in, new 38070 (+70)
-kit/PROGRESS.md:676: old 38506: escape.logrun, 1320 ticks in, new 38576 (+70)
-kit/PROGRESS.md:711: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-kit/PROGRESS.md:737: old 38156: escape.logrun, 970 ticks in, new 38226 (+70)
-kit/PROGRESS.md:737: old 38282: escape.logrun, 1096 ticks in, new 38352 (+70)
-kit/PROGRESS.md:1703: old 39226: escape.flight, 476 ticks in, new 39296 (+70)
-kit/PROGRESS.md:1913: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-kit/PROGRESS.md:1931: old 36784: escape.roots, 773 ticks in, new 36853 (+69)
-kit/PROGRESS.md:1950: old 39344: escape.flight, 594 ticks in, new 39414 (+70)
-kit/PROGRESS.md:1960: old 39344: escape.flight, 594 ticks in, new 39414 (+70)
-kit/PROGRESS.md:2054: old 38034: escape.logrun, 848 ticks in, new 38104 (+70)
-kit/PROGRESS.md:2068: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-parts/reports/batch-101.md:104: old 41032: escape.away, 610 ticks in, new 41104 (+72)
-parts/reports/batch-27.md:37: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-parts/reports/batch-31.md:97: old 39302: escape.flight, 552 ticks in, new 39372 (+70)
-parts/reports/batch-31.md:101: old 38548: escape.logrun, 1362 ticks in, new 38618 (+70)
-parts/reports/batch-32.md:103: old 38548: escape.logrun, 1362 ticks in, new 38618 (+70)
-parts/reports/batch-32.md:109: old 38548: escape.logrun, 1362 ticks in, new 38618 (+70)
-parts/reports/batch-32.md:110: old 32411: heart.chamber, 881 ticks in, new 32487 (+76)
-parts/reports/batch-32.md:112: old 38036: escape.logrun, 850 ticks in, new 38106 (+70)
-parts/reports/batch-32.md:116: old 29774: sideroom.read, 898 ticks in, new 29878 (+104)
-parts/reports/batch-32.md:159: old 39302: escape.flight, 552 ticks in, new 39372 (+70)
-parts/reports/batch-32.md:164: old 36422: escape.roots, 411 ticks in, new 36491 (+69)
-parts/reports/batch-33.md:106: old 39298: escape.flight, 548 ticks in, new 39368 (+70)
-parts/reports/batch-33.md:124: old 39297: escape.flight, 547 ticks in, new 39367 (+70)
-parts/reports/batch-33.md:126: old 39776: escape.flight, 1026 ticks in, new 39846 (+70)
-parts/reports/batch-34.md:89: old 39297: escape.flight, 547 ticks in, new 39367 (+70)
-parts/reports/batch-34.md:357: old 38707: escape.forecourt, 111 ticks in, new 38777 (+70)
-parts/reports/batch-36.md:24: old 39776: escape.flight, 1026 ticks in, new 39846 (+70)
-parts/reports/batch-81.md:161: old 40090: escape.boat, 249 ticks in, new 40162 (+72)
-parts/reports/batch-86.md:180: old 40602: escape.away, 180 ticks in, new 40674 (+72)
-parts/reports/batch-99.md:97: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-pipeline/blender/look/records/report-look_builder.md:1623: old 30182: sideroom.read, 1306 ticks in, new 30286 (+104)
-pipeline/blender/look/records/report-look_builder.md:1643: old 37950: escape.logrun, 764 ticks in, new 38020 (+70)
-pipeline/blender/look/records/report-look_builder.md:1668: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-pipeline/blender/look/records/report-look_builder.md:1715: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-pipeline/blender/look/records/report-look_builder.md:1775: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-pipeline/blender/look/records/report-look_builder.md:1860: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-pipeline/blender/look/records/report-look_builder.md:1925: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/core/REPORT.md:376: old 36786: escape.roots, 775 ticks in, new 36855 (+69)
-src/core/REPORT.md:376: old 36784: escape.roots, 773 ticks in, new 36853 (+69)
-src/core/REPORT.md:376: old 36786: escape.roots, 775 ticks in, new 36855 (+69)
-src/core/REPORT.md:377: old 36786: escape.roots, 775 ticks in, new 36855 (+69)
-src/core/REPORT.md:377: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-src/core/REPORT.md:377: old 38520: escape.logrun, 1334 ticks in, new 38590 (+70)
-src/core/REPORT.md:377: old 39270: escape.flight, 520 ticks in, new 39340 (+70)
-src/core/REPORT.md:379: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-src/core/REPORT.md:383: old 39271: escape.flight, 521 ticks in, new 39341 (+70)
-src/core/REPORT.md:384: old 36786: escape.roots, 775 ticks in, new 36855 (+69)
-src/core/REPORT.md:384: old 36786: escape.roots, 775 ticks in, new 36855 (+69)
-src/core/REPORT.md:420: old 36784: escape.roots, 773 ticks in, new 36853 (+69)
-src/core/REPORT.md:471: old 39344: escape.flight, 594 ticks in, new 39414 (+70)
-src/core/REPORT.md:471: old 39344: escape.flight, 594 ticks in, new 39414 (+70)
-src/core/REPORT.md:472: old 36786: escape.roots, 775 ticks in, new 36855 (+69)
-src/core/REPORT.md:483: old 36786: escape.roots, 775 ticks in, new 36855 (+69)
-src/core/REPORT.md:483: old 39344: escape.flight, 594 ticks in, new 39414 (+70)
-src/core/REPORT.md:497: old 39344: escape.flight, 594 ticks in, new 39414 (+70)
-src/core/REPORT.md:500: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/core/REPORT.md:500: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/core/REPORT.md:500: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/core/REPORT.md:506: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/core/REPORT.md:506: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/core/REPORT.md:506: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/core/REPORT.md:531: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/core/REPORT.md:610: old 32413: heart.chamber, 883 ticks in, new 32489 (+76)
-src/core/REPORT.md:672: old 32413: heart.chamber, 883 ticks in, new 32489 (+76)
-src/core/REPORT.md:741: old 32413: heart.chamber, 883 ticks in, new 32489 (+76)
-src/creatures/REPORT.md:188: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-src/creatures/REPORT.md:965: old 40592: escape.away, 170 ticks in, new 40664 (+72)
-src/creatures/REPORT.md:1079: old 40733: escape.away, 311 ticks in, new 40805 (+72)
-src/creatures/REPORT.md:2031: old 29656: sideroom.read, 780 ticks in, new 29760 (+104)
-src/creatures/REPORT.md:2820: old 38790: escape.flight, 40 ticks in, new 38860 (+70)
-src/creatures/REPORT.md:2830: old 38790: escape.flight, 40 ticks in, new 38860 (+70)
-src/creatures/REPORT.md:2837: old 38790: escape.flight, 40 ticks in, new 38860 (+70)
-src/creatures/REPORT.md:3072: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/creatures/REPORT.md:3120: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/creatures/REPORT.md:3553: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/creatures/REPORT.md:3607: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3623: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3646: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3647: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3648: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3654: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3699: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3849: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3850: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3886: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3890: old 38036: escape.logrun, 850 ticks in, new 38106 (+70)
-src/creatures/REPORT.md:3890: old 38548: escape.logrun, 1362 ticks in, new 38618 (+70)
-src/creatures/REPORT.md:3924: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3925: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3926: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3927: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3928: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:3959: old 38036: escape.logrun, 850 ticks in, new 38106 (+70)
-src/creatures/REPORT.md:3959: old 38548: escape.logrun, 1362 ticks in, new 38618 (+70)
-src/creatures/REPORT.md:3967: old 37549: escape.logrun, 363 ticks in, new 37619 (+70)
-src/creatures/REPORT.md:3967: old 38034: escape.logrun, 848 ticks in, new 38104 (+70)
-src/creatures/REPORT.md:3981: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:4028: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:4028: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:4037: old 38034: escape.logrun, 848 ticks in, new 38104 (+70)
-src/creatures/REPORT.md:4131: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:4154: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/creatures/REPORT.md:4230: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-src/hands/REPORT.md:70: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/hands/REPORT.md:71: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/hands/REPORT.md:145: old 39238: escape.flight, 488 ticks in, new 39308 (+70)
-src/hands/REPORT.md:146: old 39238: escape.flight, 488 ticks in, new 39308 (+70)
-src/hands/REPORT.md:147: old 39238: escape.flight, 488 ticks in, new 39308 (+70)
-src/hands/REPORT.md:149: old 39238: escape.flight, 488 ticks in, new 39308 (+70)
-src/hands/REPORT.md:150: old 39238: escape.flight, 488 ticks in, new 39308 (+70)
-src/hands/REPORT.md:152: old 40090: escape.boat, 249 ticks in, new 40162 (+72)
-src/hands/REPORT.md:153: old 40090: escape.boat, 249 ticks in, new 40162 (+72)
-src/hands/REPORT.md:154: old 40090: escape.boat, 249 ticks in, new 40162 (+72)
-src/hands/REPORT.md:155: old 40080: escape.boat, 239 ticks in, new 40152 (+72)
-src/hands/REPORT.md:156: old 40080: escape.boat, 239 ticks in, new 40152 (+72)
-src/hands/REPORT.md:157: old 40080: escape.boat, 239 ticks in, new 40152 (+72)
-src/hands/REPORT.md:158: old 40080: escape.boat, 239 ticks in, new 40152 (+72)
-src/hands/REPORT.md:159: old 40602: escape.away, 180 ticks in, new 40674 (+72)
-src/hands/REPORT.md:160: old 40602: escape.away, 180 ticks in, new 40674 (+72)
-src/hands/REPORT.md:161: old 40602: escape.away, 180 ticks in, new 40674 (+72)
-src/hands/REPORT.md:162: old 40602: escape.away, 180 ticks in, new 40674 (+72)
-src/hands/REPORT.md:163: old 40602: escape.away, 180 ticks in, new 40674 (+72)
-src/hands/REPORT.md:164: old 40634: escape.away, 212 ticks in, new 40706 (+72)
-src/hands/REPORT.md:165: old 40634: escape.away, 212 ticks in, new 40706 (+72)
-src/hands/REPORT.md:166: old 40648: escape.away, 226 ticks in, new 40720 (+72)
-src/hands/REPORT.md:167: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-src/hands/REPORT.md:168: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-src/hands/REPORT.md:169: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-src/hands/REPORT.md:170: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-src/hands/REPORT.md:171: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-src/hands/REPORT.md:172: old 41032: escape.away, 610 ticks in, new 41104 (+72)
-src/hands/REPORT.md:173: old 41032: escape.away, 610 ticks in, new 41104 (+72)
-src/hands/REPORT.md:174: old 41032: escape.away, 610 ticks in, new 41104 (+72)
-src/hands/REPORT.md:175: old 41032: escape.away, 610 ticks in, new 41104 (+72)
-src/hands/REPORT.md:176: old 41026: escape.away, 604 ticks in, new 41098 (+72)
-src/hands/REPORT.md:839: old 38707: escape.forecourt, 111 ticks in, new 38777 (+70)
-src/hands/REPORT.md:848: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/hands/REPORT.md:848: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/hands/REPORT.md:848: old 39298: escape.flight, 548 ticks in, new 39368 (+70)
-src/hands/REPORT.md:848: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/hands/REPORT.md:863: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/perform/REPORT.md:30: old 38034: escape.logrun, 848 ticks in, new 38104 (+70)
-src/perform/REPORT.md:30: old 38154: escape.logrun, 968 ticks in, new 38224 (+70)
-src/perform/REPORT.md:31: old 38214: escape.logrun, 1028 ticks in, new 38284 (+70)
-src/perform/REPORT.md:33: old 38098: escape.logrun, 912 ticks in, new 38168 (+70)
-src/perform/REPORT.md:34: old 38034: escape.logrun, 848 ticks in, new 38104 (+70)
-src/perform/REPORT.md:34: old 38281: escape.logrun, 1095 ticks in, new 38351 (+70)
-src/perform/REPORT.md:36: old 38282: escape.logrun, 1096 ticks in, new 38352 (+70)
-src/perform/REPORT.md:36: old 38788: escape.flight, 38 ticks in, new 38858 (+70)
-src/perform/REPORT.md:98: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/perform/REPORT.md:106: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-src/perform/REPORT.md:137: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/perform/REPORT.md:140: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/perform/REPORT.md:144: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/perform/REPORT.md:155: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/perform/REPORT.md:170: old 38098: escape.logrun, 912 ticks in, new 38168 (+70)
-src/perform/REPORT.md:175: old 38087: escape.logrun, 901 ticks in, new 38157 (+70)
-src/perform/REPORT.md:176: old 38282: escape.logrun, 1096 ticks in, new 38352 (+70)
-src/perform/REPORT.md:178: old 38296: escape.logrun, 1110 ticks in, new 38366 (+70)
-src/perform/REPORT.md:180: old 38281: escape.logrun, 1095 ticks in, new 38351 (+70)
-src/perform/REPORT.md:185: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/perform/REPORT.md:199: old 38154: escape.logrun, 968 ticks in, new 38224 (+70)
-src/perform/REPORT.md:200: old 38165: escape.logrun, 979 ticks in, new 38235 (+70)
-src/perform/REPORT.md:204: old 38160: escape.logrun, 974 ticks in, new 38230 (+70)
-src/perform/REPORT.md:240: old 38097: escape.logrun, 911 ticks in, new 38167 (+70)
-src/perform/REPORT.md:241: old 38154: escape.logrun, 968 ticks in, new 38224 (+70)
-src/perform/REPORT.md:243: old 38156: escape.logrun, 970 ticks in, new 38226 (+70)
-src/perform/REPORT.md:244: old 38173: escape.logrun, 987 ticks in, new 38243 (+70)
-src/perform/REPORT.md:246: old 38088: escape.logrun, 902 ticks in, new 38158 (+70)
-src/perform/REPORT.md:246: old 38237: escape.logrun, 1051 ticks in, new 38307 (+70)
-src/perform/REPORT.md:247: old 38282: escape.logrun, 1096 ticks in, new 38352 (+70)
-src/perform/REPORT.md:249: old 38034: escape.logrun, 848 ticks in, new 38104 (+70)
-src/perform/REPORT.md:266: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/perform/REPORT.md:269: old 38150: escape.logrun, 964 ticks in, new 38220 (+70)
-src/perform/REPORT.md:275: old 38120: escape.logrun, 934 ticks in, new 38190 (+70)
-src/perform/REPORT.md:318: old 38608: escape.forecourt, 12 ticks in, new 38678 (+70)
-src/perform/REPORT.md:346: old 30182: sideroom.read, 1306 ticks in, new 30286 (+104)
-src/perform/REPORT.md:372: old 30182: sideroom.read, 1306 ticks in, new 30286 (+104)
-src/perform/REPORT.md:393: old 30182: sideroom.read, 1306 ticks in, new 30286 (+104)
-src/perform/REPORT.md:405: old 30182: sideroom.read, 1306 ticks in, new 30286 (+104)
-src/perform/REPORT.md:442: old 30273: sideroom.read, 1397 ticks in, new 30377 (+104)
-src/perform/REPORT.md:442: old 30490: sideroom.read, 1614 ticks in, new 30594 (+104)
-src/perform/REPORT.md:444: old 30000: sideroom.read, 1124 ticks in, new 30104 (+104)
-src/perform/REPORT.md:474: old 30340: sideroom.read, 1464 ticks in, new 30444 (+104)
-src/perform/REPORT.md:478: old 30560: sideroom.read, 1684 ticks in, new 30664 (+104)
-src/perform/REPORT.md:516: old 39776: escape.flight, 1026 ticks in, new 39846 (+70)
-src/perform/REPORT.md:587: old 40126: escape.boat, 285 ticks in, new 40198 (+72)
-src/perform/REPORT.md:602: old 31178: flooded.open, 87 ticks in, new 31279 (+101)
-src/perform/REPORT.md:653: old 29802: sideroom.read, 926 ticks in, new 29906 (+104)
-src/perform/REPORT.md:667: old 29799: sideroom.read, 923 ticks in, new 29903 (+104)
-src/perform/REPORT.md:667: old 29815: sideroom.read, 939 ticks in, new 29919 (+104)
-src/perform/REPORT.md:667: old 29988: sideroom.read, 1112 ticks in, new 30092 (+104)
-src/perform/REPORT.md:681: old 29880: sideroom.read, 1004 ticks in, new 29984 (+104)
-src/perform/REPORT.md:711: old 40324: escape.boat, 483 ticks in, new 40396 (+72)
-src/perform/REPORT.md:713: old 31376: flooded.open, 285 ticks in, new 31477 (+101)
-src/perform/REPORT.md:749: old 29972: sideroom.read, 1096 ticks in, new 30076 (+104)
-src/perform/REPORT.md:766: old 30136: sideroom.read, 1260 ticks in, new 30240 (+104)
-src/perform/REPORT.md:766: old 31094: flooded.open, 3 ticks in, new 31195 (+101)
-src/perform/REPORT.md:787: old 40324: escape.boat, 483 ticks in, new 40396 (+72)
-src/perform/REPORT.md:787: old 40316: escape.boat, 475 ticks in, new 40388 (+72)
-src/perform/REPORT.md:787: old 30310: sideroom.read, 1434 ticks in, new 30414 (+104)
-src/perform/REPORT.md:809: old 30128: sideroom.read, 1252 ticks in, new 30232 (+104)
-src/perform/REPORT.md:809: old 31086: sideroom.read, 2210 ticks in, new 31190 (+104)
-src/perform/REPORT.md:829: old 40316: escape.boat, 475 ticks in, new 40388 (+72)
-src/perform/REPORT.md:838: old 30038: sideroom.read, 1162 ticks in, new 30142 (+104)
-src/perform/REPORT.md:876: old 40316: escape.boat, 475 ticks in, new 40388 (+72)
-src/perform/REPORT.md:876: old 38939: escape.flight, 189 ticks in, new 39009 (+70)
-src/perform/REPORT.md:930: old 39788: escape.flight, 1038 ticks in, new 39858 (+70)
-src/perform/REPORT.md:947: old 39766: escape.flight, 1016 ticks in, new 39836 (+70)
-src/perform/REPORT.md:961: old 39147: escape.flight, 397 ticks in, new 39217 (+70)
-src/perform/REPORT.md:991: old 30570: sideroom.read, 1694 ticks in, new 30674 (+104)
-src/perform/REPORT.md:1000: old 29219: sideroom.read, 343 ticks in, new 29323 (+104)
-src/perform/REPORT.md:1000: old 29219: sideroom.read, 343 ticks in, new 29323 (+104)
-src/perform/REPORT.md:1034: old 39204: escape.flight, 454 ticks in, new 39274 (+70)
-src/perform/REPORT.md:1041: old 39230: escape.flight, 480 ticks in, new 39300 (+70)
-src/perform/REPORT.md:1046: old 39180: escape.flight, 430 ticks in, new 39250 (+70)
-src/perform/REPORT.md:1062: old 39200: escape.flight, 450 ticks in, new 39270 (+70)
-src/perform/REPORT.md:1063: old 39186: escape.flight, 436 ticks in, new 39256 (+70)
-src/perform/REPORT.md:1074: old 39466: escape.flight, 716 ticks in, new 39536 (+70)
-src/perform/REPORT.md:1094: old 30379: sideroom.read, 1503 ticks in, new 30483 (+104)
-src/perform/REPORT.md:1099: old 39780: escape.flight, 1030 ticks in, new 39850 (+70)
-src/perform/REPORT.md:1135: old 35990: escape.flooded, 990 ticks in, new 36059 (+69)
-src/perform/REPORT.md:1138: old 35926: escape.flooded, 926 ticks in, new 35995 (+69)
-src/perform/REPORT.md:1138: old 35870: escape.flooded, 870 ticks in, new 35939 (+69)
-src/perform/REPORT.md:1138: old 36093: escape.roots, 82 ticks in, new 36162 (+69)
-src/perform/REPORT.md:1143: old 35990: escape.flooded, 990 ticks in, new 36059 (+69)
-src/perform/REPORT.md:1143: old 35990: escape.flooded, 990 ticks in, new 36059 (+69)
-src/perform/REPORT.md:1164: old 30542: sideroom.read, 1666 ticks in, new 30646 (+104)
-src/perform/REPORT.md:1164: old 30542: sideroom.read, 1666 ticks in, new 30646 (+104)
-src/perform/REPORT.md:1165: old 33271: heart.freed, 753 ticks in, new 33339 (+68)
-src/perform/REPORT.md:1165: old 33271: heart.freed, 753 ticks in, new 33339 (+68)
-src/perform/REPORT.md:1176: old 30542: sideroom.read, 1666 ticks in, new 30646 (+104)
-src/perform/REPORT.md:1176: old 30400: sideroom.read, 1524 ticks in, new 30504 (+104)
-src/perform/REPORT.md:1176: old 30660: sideroom.read, 1784 ticks in, new 30764 (+104)
-src/perform/REPORT.md:1176: old 30660: sideroom.read, 1784 ticks in, new 30764 (+104)
-src/perform/REPORT.md:1182: old 30760: sideroom.read, 1884 ticks in, new 30864 (+104)
-src/perform/REPORT.md:1182: old 30760: sideroom.read, 1884 ticks in, new 30864 (+104)
-src/perform/REPORT.md:1209: old 35990: escape.flooded, 990 ticks in, new 36059 (+69)
-src/perform/REPORT.md:1212: old 35900: escape.flooded, 900 ticks in, new 35969 (+69)
-src/perform/REPORT.md:1212: old 35927: escape.flooded, 927 ticks in, new 35996 (+69)
-src/perform/REPORT.md:1215: old 35990: escape.flooded, 990 ticks in, new 36059 (+69)
-src/perform/REPORT.md:1215: old 35990: escape.flooded, 990 ticks in, new 36059 (+69)
-src/perform/REPORT.md:1239: old 40090: escape.boat, 249 ticks in, new 40162 (+72)
-src/perform/REPORT.md:1286: old 40632: escape.away, 210 ticks in, new 40704 (+72)
-src/perform/REPORT.md:1309: old 36490: escape.roots, 479 ticks in, new 36559 (+69)
-src/perform/REPORT.md:1323: old 31372: flooded.open, 281 ticks in, new 31473 (+101)
-src/perform/REPORT.md:1334: old 39871: escape.boat, 30 ticks in, new 39943 (+72)
-src/perform/REPORT.md:1351: old 33100: heart.freed, 582 ticks in, new 33168 (+68)
-src/perform/REPORT.md:1351: old 33500: heart.freed, 982 ticks in, new 33568 (+68)
-src/perform/REPORT.md:1351: old 33500: heart.freed, 982 ticks in, new 33568 (+68)
-src/perform/REPORT.md:1364: old 36525: escape.roots, 514 ticks in, new 36594 (+69)
-src/perform/REPORT.md:1395: old 29500: sideroom.read, 624 ticks in, new 29604 (+104)
-src/perform/REPORT.md:1396: old 32500: heart.altar, 22 ticks in, new 32569 (+69)
-src/perform/REPORT.md:1397: old 35300: escape.flooded, 300 ticks in, new 35369 (+69)
-src/perform/REPORT.md:1421: old 40602: escape.away, 180 ticks in, new 40674 (+72)
-src/perform/REPORT.md:1428: old 40602: escape.away, 180 ticks in, new 40674 (+72)
-src/perform/REPORT.md:1437: old 40602: escape.away, 180 ticks in, new 40674 (+72)
-src/perform/REPORT.md:1474: old 38300: escape.logrun, 1114 ticks in, new 38370 (+70)
-src/perform/REPORT.md:1488: old 28880: sideroom.read, 4 ticks in, new 28984 (+104)
-src/perform/REPORT.md:1489: old 28940: sideroom.read, 64 ticks in, new 29044 (+104)
-src/perform/REPORT.md:1489: old 28950: sideroom.read, 74 ticks in, new 29054 (+104)
-src/perform/REPORT.md:1489: old 29190: sideroom.read, 314 ticks in, new 29294 (+104)
-src/perform/REPORT.md:1490: old 29190: sideroom.read, 314 ticks in, new 29294 (+104)
-src/perform/REPORT.md:1492: old 38300: escape.logrun, 1114 ticks in, new 38370 (+70)
-src/perform/REPORT.md:1492: old 37986: escape.logrun, 800 ticks in, new 38056 (+70)
-src/perform/REPORT.md:1496: old 29160: sideroom.read, 284 ticks in, new 29264 (+104)
-src/perform/REPORT.md:1506: old 29180: sideroom.read, 304 ticks in, new 29284 (+104)
-src/perform/REPORT.md:1507: old 29180: sideroom.read, 304 ticks in, new 29284 (+104)
-src/perform/REPORT.md:1513: old 29180: sideroom.read, 304 ticks in, new 29284 (+104)
-src/perform/REPORT.md:1531: old 28858: sideroom.cell, 583 ticks in, new 28858 (+0)
-src/perform/REPORT.md:1533: old 28930: sideroom.read, 54 ticks in, new 29034 (+104)
-src/perform/REPORT.md:1533: old 29180: sideroom.read, 304 ticks in, new 29284 (+104)
-src/perform/REPORT.md:1600: old 40814: escape.away, 392 ticks in, new 40886 (+72)
-src/perform/REPORT.md:1611: old 41014: escape.away, 592 ticks in, new 41086 (+72)
-src/perform/REPORT.md:1635: old 32700: heart.freed, 182 ticks in, new 32768 (+68)
-src/perform/REPORT.md:1636: old 32700: heart.freed, 182 ticks in, new 32768 (+68)
-src/perform/REPORT.md:1640: old 33300: heart.freed, 782 ticks in, new 33368 (+68)
-src/perform/REPORT.md:1640: old 33900: heart.freed, 1382 ticks in, new 33968 (+68)
-src/perform/REPORT.md:1644: old 33940: heart.freed, 1422 ticks in, new 34008 (+68)
-src/perform/REPORT.md:1644: old 33905: heart.freed, 1387 ticks in, new 33973 (+68)
-src/perform/REPORT.md:1647: old 41036: escape.away, 614 ticks in, new 41108 (+72)
-src/perform/REPORT.md:1648: old 33940: heart.freed, 1422 ticks in, new 34008 (+68)
-src/perform/REPORT.md:1654: old 41032: escape.away, 610 ticks in, new 41104 (+72)
-src/perform/REPORT.md:1663: old 32518: heart.freed, 0 ticks in, new 32586 (+68)
-src/perform/REPORT.md:1663: old 33300: heart.freed, 782 ticks in, new 33368 (+68)
-src/perform/REPORT.md:1665: old 41028: escape.away, 606 ticks in, new 41100 (+72)
-src/perform/REPORT.md:1666: old 33300: heart.freed, 782 ticks in, new 33368 (+68)
-src/perform/REPORT.md:1670: old 34100: heart.freed, 1582 ticks in, new 34168 (+68)
-src/perform/REPORT.md:1670: old 34090: heart.freed, 1572 ticks in, new 34158 (+68)
-src/perform/REPORT.md:1672: old 34130: heart.freed, 1612 ticks in, new 34198 (+68)
-src/perform/REPORT.md:1672: old 34168: heart.freed, 1650 ticks in, new 34236 (+68)
-src/perform/REPORT.md:1672: old 34204: escape.altar, 0 ticks in, new 34272 (+68)
-src/perform/REPORT.md:1673: old 34071: heart.freed, 1553 ticks in, new 34139 (+68)
-src/perform/REPORT.md:1674: old 41026: escape.away, 604 ticks in, new 41098 (+72)
-src/scenes/gate/REPORT-stone.md:492: old 30340: sideroom.read, 1464 ticks in, new 30444 (+104)
-src/scenes/gate/REPORT-stone.md:493: old 28840: sideroom.cell, 565 ticks in, new 28840 (+0)
-src/scenes/gate/REPORT-stone.md:493: old 29760: sideroom.read, 884 ticks in, new 29864 (+104)
-src/scenes/gate/REPORT-stone.md:493: old 29719: sideroom.read, 843 ticks in, new 29823 (+104)
-src/scenes/gate/REPORT-stone.md:493: old 29770: sideroom.read, 894 ticks in, new 29874 (+104)
-src/scenes/gate/REPORT-stone.md:548: old 29719: sideroom.read, 843 ticks in, new 29823 (+104)
-src/scenes/gate/REPORT-stone.md:1143: old 29647: sideroom.read, 771 ticks in, new 29751 (+104)
-src/scenes/gate/REPORT-stone.md:1966: old 32500: heart.altar, 22 ticks in, new 32569 (+69)
-src/scenes/gate/REPORT-stone.md:1966: old 33300: heart.freed, 782 ticks in, new 33368 (+68)
-src/scenes/gate/REPORT-stone.md:1973: old 32500: heart.altar, 22 ticks in, new 32569 (+69)
-src/scenes/gate/REPORT-stone.md:1973: old 33300: heart.freed, 782 ticks in, new 33368 (+68)
-src/scenes/gate/REPORT-stone.md:2195: old 32800: heart.freed, 282 ticks in, new 32868 (+68)
-src/scenes/gate/REPORT-stone.md:2197: old 32517: heart.altar, 39 ticks in, new 32586 (+69)
-src/scenes/logrun/REPORT-far.md:72: old 34199: heart.freed, 1681 ticks in, new 34267 (+68)
-src/scenes/logrun/REPORT-far.md:72: old 34270: escape.altar, 66 ticks in, new 34338 (+68)
-src/walk/REPORT.md:49: old 38034: escape.logrun, 848 ticks in, new 38104 (+70)
-src/walk/REPORT.md:49: old 38506: escape.logrun, 1320 ticks in, new 38576 (+70)
-src/walk/REPORT.md:133: old 37800: escape.logrun, 614 ticks in, new 37870 (+70)
+ASSETS.md:945: old tick 35226: after "the free act free:hand through:water [act free:hand through:water] (the 4. of them)": kept tick 35053, new tick 35123; before "the free act free:hand through:water [act free:hand through:water] (the 5. of them)": kept tick 35598, new tick 35667
+ASSETS.md:1151: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+ASSETS.md:1152: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+ASSETS.md:1153: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+ASSETS.md:1154: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+kit/PROGRESS.md:141: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:141: old tick 38520: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:141: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:145: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:145: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:148: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:148: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:148: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:149: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:149: old tick 38150: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:153: old tick 30182: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+kit/PROGRESS.md:155: old tick 30182: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+kit/PROGRESS.md:163: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:180: old tick 30182: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+kit/PROGRESS.md:183: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:183: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:205: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:205: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:208: old tick 30340: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+kit/PROGRESS.md:208: old tick 30560: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+kit/PROGRESS.md:212: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:376: old tick 31265: after "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192; before "he comes from flooded.open into heart.chamber [act flooded.open:walk]": kept tick 31530, new tick 31606
+kit/PROGRESS.md:380: old tick 29602: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+kit/PROGRESS.md:616: old tick 33252: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+kit/PROGRESS.md:660: old tick 38000: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:676: old tick 38506: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:711: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:737: old tick 38156: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:737: old tick 38282: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:1703: old tick 39226: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+kit/PROGRESS.md:1913: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:1931: old tick 36784: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+kit/PROGRESS.md:1950: old tick 39344: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+kit/PROGRESS.md:1960: old tick 39344: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+kit/PROGRESS.md:2054: old tick 38034: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+kit/PROGRESS.md:2068: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+parts/reports/batch-101.md:104: old tick 41032: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+parts/reports/batch-27.md:37: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+parts/reports/batch-31.md:97: old tick 39302: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+parts/reports/batch-31.md:101: old tick 38548: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+parts/reports/batch-32.md:103: old tick 38548: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+parts/reports/batch-32.md:109: old tick 38548: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+parts/reports/batch-32.md:110: old tick 32411: after "the beat of the insects (-1) [act flooded.open:walk]": kept tick 31530, new tick 31606; before "he comes from heart.chamber into heart.altar [act heart.chamber:walk]": kept tick 32478, new tick 32547
+parts/reports/batch-32.md:112: old tick 38036: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+parts/reports/batch-32.md:116: old tick 29774: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+parts/reports/batch-32.md:159: old tick 39302: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+parts/reports/batch-32.md:164: old tick 36422: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+parts/reports/batch-33.md:106: old tick 39298: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+parts/reports/batch-33.md:124: old tick 39297: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+parts/reports/batch-33.md:126: old tick 39776: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+parts/reports/batch-34.md:89: old tick 39297: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+parts/reports/batch-34.md:357: old tick 38707: after "he comes from escape.logrun into escape.forecourt [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.forecourt:run]": kept tick 38750, new tick 38820
+parts/reports/batch-36.md:24: old tick 39776: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+parts/reports/batch-81.md:161: old tick 40090: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+parts/reports/batch-86.md:180: old tick 40602: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+parts/reports/batch-99.md:97: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+pipeline/blender/look/records/report-look_builder.md:1623: old tick 30182: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+pipeline/blender/look/records/report-look_builder.md:1643: old tick 37950: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+pipeline/blender/look/records/report-look_builder.md:1668: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+pipeline/blender/look/records/report-look_builder.md:1715: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+pipeline/blender/look/records/report-look_builder.md:1775: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+pipeline/blender/look/records/report-look_builder.md:1860: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+pipeline/blender/look/records/report-look_builder.md:1925: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/core/REPORT.md:376: old tick 36786: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/core/REPORT.md:376: old tick 36784: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/core/REPORT.md:376: old tick 36786: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/core/REPORT.md:377: old tick 36786: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/core/REPORT.md:377: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/core/REPORT.md:377: old tick 38520: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/core/REPORT.md:377: old tick 39270: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:379: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/core/REPORT.md:383: old tick 39271: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:384: old tick 36786: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/core/REPORT.md:384: old tick 36786: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/core/REPORT.md:420: old tick 36784: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/core/REPORT.md:471: old tick 39344: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:471: old tick 39344: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:472: old tick 36786: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/core/REPORT.md:483: old tick 36786: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/core/REPORT.md:483: old tick 39344: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:497: old tick 39344: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:500: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:500: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:500: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:506: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:506: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:506: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:531: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/core/REPORT.md:610: old tick 32413: after "the beat of the insects (-1) [act flooded.open:walk]": kept tick 31530, new tick 31606; before "he comes from heart.chamber into heart.altar [act heart.chamber:walk]": kept tick 32478, new tick 32547
+src/core/REPORT.md:672: old tick 32413: after "the beat of the insects (-1) [act flooded.open:walk]": kept tick 31530, new tick 31606; before "he comes from heart.chamber into heart.altar [act heart.chamber:walk]": kept tick 32478, new tick 32547
+src/core/REPORT.md:741: old tick 32413: after "the beat of the insects (-1) [act flooded.open:walk]": kept tick 31530, new tick 31606; before "he comes from heart.chamber into heart.altar [act heart.chamber:walk]": kept tick 32478, new tick 32547
+src/creatures/REPORT.md:188: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/creatures/REPORT.md:965: old tick 40592: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/creatures/REPORT.md:1079: old tick 40733: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/creatures/REPORT.md:2031: old tick 29656: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/creatures/REPORT.md:2820: old tick 38790: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/creatures/REPORT.md:2830: old tick 38790: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/creatures/REPORT.md:2837: old tick 38790: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/creatures/REPORT.md:3072: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/creatures/REPORT.md:3120: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/creatures/REPORT.md:3553: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/creatures/REPORT.md:3607: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3623: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3646: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3647: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3648: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3654: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3699: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3849: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3850: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3886: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3890: old tick 38036: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3890: old tick 38548: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3924: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3925: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3926: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3927: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3928: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3959: old tick 38036: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3959: old tick 38548: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3967: old tick 37549: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3967: old tick 38034: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:3981: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:4028: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:4028: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:4037: old tick 38034: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:4131: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:4154: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/creatures/REPORT.md:4230: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/hands/REPORT.md:70: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/hands/REPORT.md:71: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/hands/REPORT.md:145: old tick 39238: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/hands/REPORT.md:146: old tick 39238: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/hands/REPORT.md:147: old tick 39238: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/hands/REPORT.md:149: old tick 39238: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/hands/REPORT.md:150: old tick 39238: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/hands/REPORT.md:152: old tick 40090: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/hands/REPORT.md:153: old tick 40090: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/hands/REPORT.md:154: old tick 40090: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/hands/REPORT.md:155: old tick 40080: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/hands/REPORT.md:156: old tick 40080: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/hands/REPORT.md:157: old tick 40080: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/hands/REPORT.md:158: old tick 40080: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/hands/REPORT.md:159: old tick 40602: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:160: old tick 40602: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:161: old tick 40602: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:162: old tick 40602: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:163: old tick 40602: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:164: old tick 40634: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:165: old tick 40634: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:166: old tick 40648: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:167: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:168: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:169: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:170: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:171: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:172: old tick 41032: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:173: old tick 41032: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:174: old tick 41032: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:175: old tick 41032: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:176: old tick 41026: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/hands/REPORT.md:839: old tick 38707: after "he comes from escape.logrun into escape.forecourt [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.forecourt:run]": kept tick 38750, new tick 38820
+src/hands/REPORT.md:848: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/hands/REPORT.md:848: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/hands/REPORT.md:848: old tick 39298: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/hands/REPORT.md:848: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/hands/REPORT.md:863: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:30: old tick 38034: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:30: old tick 38154: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:31: old tick 38214: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:33: old tick 38098: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:34: old tick 38034: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:34: old tick 38281: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:36: old tick 38282: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:36: old tick 38788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:98: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:106: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:137: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:140: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:144: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:155: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:170: old tick 38098: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:175: old tick 38087: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:176: old tick 38282: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:178: old tick 38296: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:180: old tick 38281: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:185: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:199: old tick 38154: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:200: old tick 38165: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:204: old tick 38160: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:240: old tick 38097: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:241: old tick 38154: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:243: old tick 38156: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:244: old tick 38173: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:246: old tick 38088: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:246: old tick 38237: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:247: old tick 38282: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:249: old tick 38034: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:266: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:269: old tick 38150: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:275: old tick 38120: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:318: old tick 38608: after "he comes from escape.logrun into escape.forecourt [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.forecourt:run]": kept tick 38750, new tick 38820
+src/perform/REPORT.md:346: old tick 30182: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:372: old tick 30182: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:393: old tick 30182: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:405: old tick 30182: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:442: old tick 30273: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:442: old tick 30490: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:444: old tick 30000: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:474: old tick 30340: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:478: old tick 30560: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:516: old tick 39776: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:587: old tick 40126: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/perform/REPORT.md:602: old tick 31178: after "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192; before "he comes from flooded.open into heart.chamber [act flooded.open:walk]": kept tick 31530, new tick 31606
+src/perform/REPORT.md:653: old tick 29802: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:667: old tick 29799: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:667: old tick 29815: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:667: old tick 29988: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:681: old tick 29880: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:711: old tick 40324: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/perform/REPORT.md:713: old tick 31376: after "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192; before "he comes from flooded.open into heart.chamber [act flooded.open:walk]": kept tick 31530, new tick 31606
+src/perform/REPORT.md:749: old tick 29972: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:766: old tick 30136: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:766: old tick 31094: after "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192; before "he comes from flooded.open into heart.chamber [act flooded.open:walk]": kept tick 31530, new tick 31606
+src/perform/REPORT.md:787: old tick 40324: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/perform/REPORT.md:787: old tick 40316: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/perform/REPORT.md:787: old tick 30310: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:809: old tick 30128: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:809: old tick 31086: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:829: old tick 40316: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/perform/REPORT.md:838: old tick 30038: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:876: old tick 40316: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/perform/REPORT.md:876: old tick 38939: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:930: old tick 39788: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:947: old tick 39766: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:961: old tick 39147: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:991: old tick 30570: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1000: old tick 29219: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1000: old tick 29219: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1034: old tick 39204: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:1041: old tick 39230: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:1046: old tick 39180: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:1062: old tick 39200: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:1063: old tick 39186: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:1074: old tick 39466: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:1094: old tick 30379: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1099: old tick 39780: after "he comes from escape.forecourt into escape.flight [act escape.forecourt:run]": kept tick 38750, new tick 38820; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flight:board:boat] (the 1. of them)": kept tick 39841, new tick 39913
+src/perform/REPORT.md:1135: old tick 35990: after "the free act free:hand through:water [act free:hand through:water] (the 8. of them)": kept tick 35727, new tick 35796; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]": kept tick 35995, new tick 36064
+src/perform/REPORT.md:1138: old tick 35926: after "the free act free:hand through:water [act free:hand through:water] (the 8. of them)": kept tick 35727, new tick 35796; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]": kept tick 35995, new tick 36064
+src/perform/REPORT.md:1138: old tick 35870: after "the free act free:hand through:water [act free:hand through:water] (the 8. of them)": kept tick 35727, new tick 35796; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]": kept tick 35995, new tick 36064
+src/perform/REPORT.md:1138: old tick 36093: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/perform/REPORT.md:1143: old tick 35990: after "the free act free:hand through:water [act free:hand through:water] (the 8. of them)": kept tick 35727, new tick 35796; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]": kept tick 35995, new tick 36064
+src/perform/REPORT.md:1143: old tick 35990: after "the free act free:hand through:water [act free:hand through:water] (the 8. of them)": kept tick 35727, new tick 35796; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]": kept tick 35995, new tick 36064
+src/perform/REPORT.md:1164: old tick 30542: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1164: old tick 30542: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1165: old tick 33271: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1165: old tick 33271: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1176: old tick 30542: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1176: old tick 30400: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1176: old tick 30660: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1176: old tick 30660: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1182: old tick 30760: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1182: old tick 30760: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1209: old tick 35990: after "the free act free:hand through:water [act free:hand through:water] (the 8. of them)": kept tick 35727, new tick 35796; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]": kept tick 35995, new tick 36064
+src/perform/REPORT.md:1212: old tick 35900: after "the free act free:hand through:water [act free:hand through:water] (the 8. of them)": kept tick 35727, new tick 35796; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]": kept tick 35995, new tick 36064
+src/perform/REPORT.md:1212: old tick 35927: after "the free act free:hand through:water [act free:hand through:water] (the 8. of them)": kept tick 35727, new tick 35796; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]": kept tick 35995, new tick 36064
+src/perform/REPORT.md:1215: old tick 35990: after "the free act free:hand through:water [act free:hand through:water] (the 8. of them)": kept tick 35727, new tick 35796; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]": kept tick 35995, new tick 36064
+src/perform/REPORT.md:1215: old tick 35990: after "the free act free:hand through:water [act free:hand through:water] (the 8. of them)": kept tick 35727, new tick 35796; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.flooded:run]": kept tick 35995, new tick 36064
+src/perform/REPORT.md:1239: old tick 40090: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/perform/REPORT.md:1286: old tick 40632: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/perform/REPORT.md:1309: old tick 36490: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/perform/REPORT.md:1323: old tick 31372: after "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192; before "he comes from flooded.open into heart.chamber [act flooded.open:walk]": kept tick 31530, new tick 31606
+src/perform/REPORT.md:1334: old tick 39871: after "the beat of the fireflies (-1) [act escape.flight:board:boat]": kept tick 39841, new tick 39913; before "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494
+src/perform/REPORT.md:1351: old tick 33100: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1351: old tick 33500: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1351: old tick 33500: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1364: old tick 36525: after "the beat of the bats (-1) [act escape.stairTop:run]": kept tick 36011, new tick 36080; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.roots:run]": kept tick 37185, new tick 37255
+src/perform/REPORT.md:1395: old tick 29500: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1396: old tick 32500: after "he comes from heart.chamber into heart.altar [act heart.chamber:walk]": kept tick 32478, new tick 32547; before "the mechanism "Idol and the flood" (area 8) [act heart.altar:cut:roots]": kept tick 32518, new tick 32586
+src/perform/REPORT.md:1397: old tick 35300: after "the free act free:hand through:water [act free:hand through:water] (the 4. of them)": kept tick 35053, new tick 35123; before "the free act free:hand through:water [act free:hand through:water] (the 5. of them)": kept tick 35598, new tick 35667
+src/perform/REPORT.md:1421: old tick 40602: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/perform/REPORT.md:1428: old tick 40602: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/perform/REPORT.md:1437: old tick 40602: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/perform/REPORT.md:1474: old tick 38300: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:1488: old tick 28880: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1489: old tick 28940: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1489: old tick 28950: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1489: old tick 29190: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1490: old tick 29190: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1492: old tick 38300: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:1492: old tick 37986: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/perform/REPORT.md:1496: old tick 29160: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1506: old tick 29180: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1507: old tick 29180: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1513: old tick 29180: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1531: old tick 28858: after "the free act free:hand through:water [act free:hand through:water] (the 2. of them)": kept tick 28363, new tick 28363; before "the mechanism "Loose things" (area 7a) [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980
+src/perform/REPORT.md:1533: old tick 28930: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1533: old tick 29180: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/perform/REPORT.md:1600: old tick 40814: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/perform/REPORT.md:1611: old tick 41014: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/perform/REPORT.md:1635: old tick 32700: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1636: old tick 32700: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1640: old tick 33300: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1640: old tick 33900: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1644: old tick 33940: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1644: old tick 33905: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1647: old tick 41036: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/perform/REPORT.md:1648: old tick 33940: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1654: old tick 41032: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/perform/REPORT.md:1663: old tick 32518: AT its event "he comes from heart.altar into heart.freed [act heart.altar:cut:roots]": kept tick 32518, new tick 32586
+src/perform/REPORT.md:1663: old tick 33300: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1665: old tick 41028: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/perform/REPORT.md:1666: old tick 33300: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/perform/REPORT.md:1670: old tick 34100: after "the machete: stowed (rides)": kept tick 34034, new tick 34102; before "the idol: taken (hand) [act heart.freed:take:idol]": kept tick 34204, new tick 34272
+src/perform/REPORT.md:1670: old tick 34090: after "the machete: stowed (rides)": kept tick 34034, new tick 34102; before "the idol: taken (hand) [act heart.freed:take:idol]": kept tick 34204, new tick 34272
+src/perform/REPORT.md:1672: old tick 34130: after "the machete: stowed (rides)": kept tick 34034, new tick 34102; before "the idol: taken (hand) [act heart.freed:take:idol]": kept tick 34204, new tick 34272
+src/perform/REPORT.md:1672: old tick 34168: after "the machete: stowed (rides)": kept tick 34034, new tick 34102; before "the idol: taken (hand) [act heart.freed:take:idol]": kept tick 34204, new tick 34272
+src/perform/REPORT.md:1672: old tick 34204: AT its event "he comes from heart.freed into escape.altar [act heart.freed:take:idol]": kept tick 34204, new tick 34272
+src/perform/REPORT.md:1673: old tick 34071: after "the machete: stowed (rides)": kept tick 34034, new tick 34102; before "the idol: taken (hand) [act heart.freed:take:idol]": kept tick 34204, new tick 34272
+src/perform/REPORT.md:1674: old tick 41026: after "he comes from escape.boat into escape.away [act escape.boat:look back]": kept tick 40422, new tick 40494; before the take's end: kept tick 41080, new tick 41152
+src/scenes/gate/REPORT-stone.md:492: old tick 30340: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/scenes/gate/REPORT-stone.md:493: old tick 28840: after "the free act free:hand through:water [act free:hand through:water] (the 2. of them)": kept tick 28363, new tick 28363; before "the mechanism "Loose things" (area 7a) [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980
+src/scenes/gate/REPORT-stone.md:493: old tick 29760: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/scenes/gate/REPORT-stone.md:493: old tick 29719: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/scenes/gate/REPORT-stone.md:493: old tick 29770: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/scenes/gate/REPORT-stone.md:548: old tick 29719: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/scenes/gate/REPORT-stone.md:1143: old tick 29647: after "he comes from sideroom.cell into sideroom.read [act sideroom.cell:read:journal]": kept tick 28876, new tick 28980; before "he comes from sideroom.read into flooded.open [act sideroom.read:walk back]": kept tick 31091, new tick 31192
+src/scenes/gate/REPORT-stone.md:1966: old tick 32500: after "he comes from heart.chamber into heart.altar [act heart.chamber:walk]": kept tick 32478, new tick 32547; before "the mechanism "Idol and the flood" (area 8) [act heart.altar:cut:roots]": kept tick 32518, new tick 32586
+src/scenes/gate/REPORT-stone.md:1966: old tick 33300: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/scenes/gate/REPORT-stone.md:1973: old tick 32500: after "he comes from heart.chamber into heart.altar [act heart.chamber:walk]": kept tick 32478, new tick 32547; before "the mechanism "Idol and the flood" (area 8) [act heart.altar:cut:roots]": kept tick 32518, new tick 32586
+src/scenes/gate/REPORT-stone.md:1973: old tick 33300: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/scenes/gate/REPORT-stone.md:2195: old tick 32800: after "the lantern: held (hand)": kept tick 32634, new tick 32702; before "the lantern: stowed (rides)": kept tick 33948, new tick 34016
+src/scenes/gate/REPORT-stone.md:2197: old tick 32517: after "he comes from heart.chamber into heart.altar [act heart.chamber:walk]": kept tick 32478, new tick 32547; before "the mechanism "Idol and the flood" (area 8) [act heart.altar:cut:roots]": kept tick 32518, new tick 32586
+src/scenes/logrun/REPORT-far.md:72: old tick 34199: after "the machete: stowed (rides)": kept tick 34034, new tick 34102; before "the idol: taken (hand) [act heart.freed:take:idol]": kept tick 34204, new tick 34272
+src/scenes/logrun/REPORT-far.md:72: old tick 34270: after "he comes from heart.freed into escape.altar [act heart.freed:take:idol]": kept tick 34204, new tick 34272; before "the mechanism "Collapse, sinking and the wave" (area 9) [act escape.altar:run]": kept tick 34472, new tick 34541
+src/walk/REPORT.md:49: old tick 38034: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/walk/REPORT.md:49: old tick 38506: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
+src/walk/REPORT.md:133: old tick 37800: after "the beat of the bats (-1) [act escape.hallDoor:run]": kept tick 37186, new tick 37256; before "the mechanism "Stone disc, socket and round door" (area 9) [act escape.logrun:squeeze through:gap]": kept tick 38596, new tick 38666
