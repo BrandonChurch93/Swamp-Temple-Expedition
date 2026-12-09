@@ -122,6 +122,14 @@ def drape(sh, v0, v1, faces, n_, pin, on, DP, low):
     if len(P) != len(start) or any(c != c for p in P for c in p): raise SystemExit('the draped cloth came back broken')
     far = max(math.sqrt(sum((p[a] - q[a]) ** 2 for a in range(3))) for p, q in zip(P, start))
     if far > DP['farM']: raise SystemExit('the draped cloth flew %.3f m, farther than folds.drape.farM' % far)
+    held = set(pin)
+    for _ in range(DP.get('even', 0)):   # `even`, `even01` (the near builder's take 3 of the skeleton; the lead's word of 6:15 PM MT, Dec 8, 2026: `the cloth's folds as form with less mottling`): so many times each free point is drawn that share of the way to the middle of its four neighbours on the grid: the solver's fine crumple goes, its folds stay
+        P2 = list(P)
+        for j in range(rows * n_):
+            if j in held: continue
+            i, k = divmod(j, n_); nb = [P[i2 * n_ + k2 % n_] for i2, k2 in ((i - 1, k), (i + 1, k), (i, k - 1), (i, k + 1)) if 0 <= i2 < rows]
+            P2[j] = tuple(P[j][a] + DP['even01'] * (sum(q[a] for q in nb) / len(nb) - P[j][a]) for a in range(3))
+        P = P2
     h = hollow(P, N)
     for j, p in enumerate(P):
         sh.v[v0 + j] = (p[0], max(p[1], low), p[2])
@@ -570,7 +578,11 @@ def things():
                 wv = lambda t: SU['wave'] * (math.sin(SU['waves'] * t) + 0.5 * math.sin(2.3 * SU['waves'] * t + 1.0))
                 line = max(math.exp(-((x - wv(z)) / SU['wide']) ** 2) * (1.0 if z < SU['crossAt'] else 0.0), math.exp(-((z - SU['crossAt'] - wv(x) + SU['sweep'] * x * x) / SU['wide']) ** 2), math.exp(-((z - SU['backAt'] - wv(x) - SU['sweep'] * x * x) / SU['wide']) ** 2)) * min(1.0, (y - SU['fromUp']) / 0.1)
                 r -= SU['cut01'] * line
+            if 'pinch01' in SK: r -= SK['pinch01'] * min(1.0, max(0.0, (-y - SK['pinchFrom']) / SK['pinchOver'])) * abs(x) ** 1.5 * min(1.0, max(0.0, (z + 0.1) / 0.3))   # the near builder's take 3 of the skeleton (S11; the lead's word of 6:15 PM MT, Dec 8, 2026: `the skull as form`): under the cheekbones the face is far narrower than the brain case: the bone is drawn in at both sides, from `pinchFrom` down over `pinchOver`, the more the further to the side, in front only
+            if 'floor01' in SK and y < 0 and r * -y > SK['floor01']: r = SK['floor01'] / -y   # take 3: the skull ends flat under the upper jaw, that share of the radius under its middle; the lower jaw is a bone of its own, below (`jaw`)
             return r, max(0.0, min(1.0, 1.0 - 1.7 * eye - 1.7 * nose - 0.8 * teeth - (SU['dark01'] * line if SU else 0.0)))
+        PL = SK.get('plain'); keep_tone_at = bone.tone_at; first_of_skull = len(bone.v)
+        if PL: bone.tone_at = lambda p, PL=PL: PL['base'] * (1.0 - (1.0 - PL['dark']) * max(0.0, min(1.0, 0.5 + 0.5 * G['noise'].noise(G['Vector']((p[0] / PL['scaleM'] + 5.3, p[1] / PL['scaleM'], p[2] / PL['scaleM']))))))   # `plain` (take 3; the lead: `no spots on a ball`): the skull, its teeth and its jaw take no stain's spots: one tone, a little darker in broad faint patches `scaleM` wide; the sheet keeps the bone's pits and cracks
         V, UV, M, F_, SKD = [], [], [], [], []
         for i in range(nl + 1):
             th = math.pi * i / nl
@@ -615,7 +627,7 @@ def things():
         facts['skull'] = {'cuts': [nl, nm], 'radiusM': R}
         if pockets: facts['skull']['pockets'] = len(pockets)
         TE = SK.get('teeth')
-        if TE:   # take 17: the teeth, each a peg of its own on the bone, an upper row and a lower one with the dark line of the bite between them
+        if TE and not SK.get('jaw'):   # take 17: the teeth, each a peg of its own on the bone, an upper row and a lower one with the dark line of the bite between them
             def on(y, ph, proud):
                 q = math.sqrt(max(0.0, 1.0 - y * y)); x, z = q * math.sin(ph), q * math.cos(ph); r = field(x, y, z)[0]
                 return tuple(c[k] + (R * r + proud) * (x * rt[k] + y * sa[k] + z * fw[k]) for k in range(3))
@@ -626,6 +638,68 @@ def things():
                     ends = [on(y0, ph, TE['proudM']), on(y1, ph, TE['proudM'])]; a_, b_ = ends[root], ends[1 - root]; ln = dist(a_, b_)
                     lathe(bone, a_, way(a_, b_), [(0.0, TE['M'] * 0.75), (ln * 0.35, TE['M']), (ln, TE['M'] * 0.9)], TE['roughSides'] if rough else TE['sides'], smooth=True)
             facts['skull']['teeth'] = 2 * tm
+        JW = SK.get('jaw')
+        def jaw_of():   # in a room of its own, so that none of its names reaches the lines below
+            # `jaw` (the near builder's take 3 of the skeleton, S11; the lead's word of 6:15 PM MT, Dec 8, 2026: `the skull as form (sockets, nose opening, cheek bones, jaw and teeth cut in; no spots on a ball)`):
+            # the lower jaw is a bone of its own under the skull's flat end: a flat bar that runs from one hinge down its upright plate to the jaw's corner, forward round the chin and back up to the
+            # other hinge (`path`: degrees round the skull's up from the face's middle, height, distance from the up as a share of the upper teeth's, half its tall side, half its thin side, and how far
+            # its tall side lies forward (1) or up (0); all but the degrees in radii), swung open by `openDeg` about the line through both hinges (`hinge`: height and forward). The upper teeth hang as
+            # single pegs from the edge of the upper jaw, the lower ones stand on the bar; behind them stands a dark face (`dark`), so that the open mouth is dark and nothing behind shows through.
+            to_w = lambda q: tuple(c[k] + R * (q[0] * rt[k] + q[1] * sa[k] + q[2] * fw[k]) for k in range(3))
+            def rim_at(ph):   # the edge of the upper jaw at the angle `ph` round the skull's up, in the skull's own measure
+                y = -0.3
+                while y > -0.99:
+                    q = math.sqrt(1.0 - y * y); x, z = q * math.sin(ph), q * math.cos(ph); r = field(x, y, z)[0]
+                    if r * -y >= SK.get('floor01', 0.93) - JW['rootUp01']: break
+                    y -= 0.01
+                return (r * x, r * y, r * z)
+            tm = TE['roughCount'] if rough else TE['count']; ts = TE['roughSides'] if rough else TE['sides']; tl = JW['toothLong01']
+            def peg(a_, b_):
+                a_, b_ = to_w(a_), to_w(b_); ln = dist(a_, b_); lathe(bone, a_, way(a_, b_), [(0.0, TE['M'] * 0.75), (ln * 0.35, TE['M']), (ln, TE['M'] * 0.9)], ts, smooth=True)
+            for k in range(tm):   # the upper teeth
+                q = rim_at(math.radians(TE['acrossDeg']) * (2 * (k + 0.5) / tm - 1)); peg(q, (q[0], q[1] - tl, q[2]))
+            front = rim_at(0.0); f0 = math.sqrt(front[0] ** 2 + front[2] ** 2) - JW['behind01']
+            CT = [(dg, y, rd * f0, th, tn, bl) for dg, y, rd, th, tn, bl in JW['path']]; full = CT + [(-dg, y, rd, th, tn, bl) for dg, y, rd, th, tn, bl in reversed(CT[:-1])]
+            cr = lambda p0, p1, p2, p3, t: tuple(0.5 * (2 * p1[i] + (p2[i] - p0[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t * t + (3 * p1[i] - p0[i] - 3 * p2[i] + p3[i]) * t ** 3) for i in range(6))
+            sub = JW['roughCuts'] if rough else JW['cuts']; P6 = []
+            for i in range(len(full) - 1):
+                for s_ in range(sub): P6.append(cr(full[max(i - 1, 0)], full[i], full[i + 1], full[min(i + 2, len(full) - 1)], s_ / sub))
+            P6.append(full[-1]); oa = math.radians(JW['openDeg']); hy, hz = JW['hinge']
+            def swing(q): y_, z_ = q[1] - hy, q[2] - hz; return (q[0], hy + y_ * math.cos(oa) - z_ * math.sin(oa), hz + y_ * math.sin(oa) + z_ * math.cos(oa))
+            loc = [(rd * math.sin(math.radians(dg)), y, rd * math.cos(math.radians(dg))) for dg, y, rd, th, tn, bl in P6]; js = JW['roughSides'] if rough else JW['sides']; Vj, Fj, UVj = [], [], []; run = 0.0
+            for i, (dg, y, rd, th, tn, bl) in enumerate(P6):
+                a_, b_ = loc[max(i - 1, 0)], loc[min(i + 1, len(loc) - 1)]; d = unit(tuple(b_[k] - a_[k] for k in range(3))); t_ = (0.0, 1.0 - bl, bl); dt = sum(t_[k] * d[k] for k in range(3)); t_ = unit(tuple(t_[k] - dt * d[k] for k in range(3))); n_ = cross(d, t_)
+                if i: run += R * math.sqrt(sum((loc[i][k] - loc[i - 1][k]) ** 2 for k in range(3)))
+                for k in range(js):
+                    an = 2 * math.pi * k / js; Vj.append(to_w(swing(tuple(loc[i][j] + n_[j] * tn * math.cos(an) + t_[j] * th * math.sin(an) for j in range(3))))); UVj.append((R * (th + tn) * 3.0 * k / js, run))
+            for i in range(len(P6) - 1):
+                for k in range(js): k1 = (k + 1) % js; Fj.append([i * js + k, i * js + k1, (i + 1) * js + k1, (i + 1) * js + k])
+            for i, turned in ((0, True), (len(P6) - 1, False)):   # both ends shut, each by a fan of three-cornered faces round its middle
+                Vj.append(tuple(sum(Vj[i * js + k][j] for k in range(js)) / js for j in range(3))); UVj.append(UVj[i * js])
+                for k in range(js): k1 = (k + 1) % js; Fj.append([i * js + k1, i * js + k, len(Vj) - 1] if turned else [i * js + k, i * js + k1, len(Vj) - 1])
+            mid = len(P6) // 2; q0, q1, q2 = (Vj[i_] for i_ in Fj[mid * js][:3]); nrm = cross(tuple(q1[k] - q0[k] for k in range(3)), tuple(q2[k] - q0[k] for k in range(3))); cm = tuple(sum(Vj[mid * js + k][j] for k in range(js)) / js for j in range(3))
+            if sum(nrm[k] * (q0[k] - cm[k]) for k in range(3)) < 0: Fj = [f_[::-1] for f_ in Fj]   # wound so that it looks outward
+            bone.add(Vj, Fj, UVj, [OPEN] * len(Vj))
+            def jaw_at(dg):   # the bar at an angle between two of its named places
+                for p0, p1 in zip(CT, CT[1:]):
+                    if p1[0] <= abs(dg) <= p0[0]: f_ = (p0[0] - abs(dg)) / max(p0[0] - p1[0], 1e-9); return [p0[i] + (p1[i] - p0[i]) * f_ for i in range(1, 6)]
+                return list(CT[-1][1:])
+            for k in range(tm):   # the lower teeth
+                dg = TE['acrossDeg'] * (2 * (k + 0.5) / tm - 1); y, rd, th, tn, bl = jaw_at(dg); s_, c_ = math.sin(math.radians(dg)), math.cos(math.radians(dg))
+                peg(swing((rd * s_, y + th * 0.8, rd * c_)), swing((rd * s_, y + th + tl, rd * c_)))
+            DK = JW.get('dark')
+            if DK:
+                first_dark = len(bone.v); zq, hw = DK['at01'], DK['half01']
+                flat(bone, [to_w((-hw, DK['top01'], zq)), to_w((hw, DK['top01'], zq)), to_w((hw, DK['foot01'], zq)), to_w((-hw, DK['foot01'], zq))], to_w((0.0, DK['top01'], zq - 0.3)), mask=HOLLOW)
+                bone.tone += [None] * (len(bone.v) - len(bone.tone))
+                for i_ in range(first_dark, len(bone.v)): bone.tone[i_] = DK['tone']
+            facts['skull']['jaw'] = {'rings': len(P6), 'sides': js, 'openDeg': JW['openDeg']}; facts['skull']['teeth'] = 2 * tm
+        if JW and TE: jaw_of()
+        if PL:   # every point of the skull, its teeth and its jaw that was given no tone takes the skull's own; the other bones keep the stain's rule
+            bone.tone += [None] * (len(bone.v) - len(bone.tone))
+            for i_ in range(first_of_skull, len(bone.v)):
+                if bone.tone[i_] is None: bone.tone[i_] = bone.tone_at(bone.v[i_]) * SK.get('tone01', 1.0)
+            bone.tone_at = keep_tone_at
     F = K.get('face')
     if F:   # take 2 of the skeleton: the bones of the face over the turned skull, and the ribs in the open jacket
         dot = lambda a, b: sum(a[i] * b[i] for i in range(3)); out = local((0.0, 0.0, 1.0), origin=False)
