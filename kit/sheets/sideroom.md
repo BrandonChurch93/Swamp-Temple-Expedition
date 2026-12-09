@@ -147,9 +147,41 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("si
 
 ## Materials
 
+`kit/02-SUBJECT.md`, Materials, line 214:
+
+> - Metal (4): Green bronze ring; Rusted tin; Lantern: tin and glass; Machete steel
+
+`kit/02-SUBJECT.md`, Materials, line 216:
+
+> - Cloth, rope, leather and paper (4): Hemp rope; Khaki cloth; Sheath leather; Journal paper
+
+`kit/02-SUBJECT.md`, Materials, line 218:
+
+> - Creature and body (4): Spider web; Spider hair and fangs; Bone; Alligator hide
+
 `kit/02-SUBJECT.md`, Materials, line 220:
 
 > The picture and the crop that show each material best are in `world/inventory.json`.
+
+## What the walker can do
+
+`kit/02-SUBJECT.md`, What the walker can do, line 237:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Reads the journal | A hand | Pages turn. Its last page warns against taking the idol |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 239:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Picks up loose things: stones, the journal, old tools | A hand | A stone can be thrown in the water, and ripples spread where it lands |
+
+## The pick-up messages
+
+`kit/02-SUBJECT.md`, The pick-up messages, line 333:
+
+> - Things the walker does not need (the journal, stones, old tools) get no message.
 
 ## The units
 
@@ -221,6 +253,10 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("si
 
 > 11. Where the far door and the side passage are in the flooded room, and which of the outline's openings the one pictured doorway is.
 
+`kit/02-SUBJECT.md`, Points the pictures do not settle, line 459:
+
+> 17. What the journal's handwriting says.
+
 `kit/02-SUBJECT.md`, Points the pictures do not settle, line 461:
 
 > 19. The source of the orange light on the near walls in scenes 06, 07 and 11: it reads as the walker's lantern, which is not in frame.
@@ -236,6 +272,16 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("si
 `kit/02-SUBJECT.md`, Points the pictures do not settle, line 480:
 
 > - Points 21 and 22: from `world/layout.json`, the way in is 138.9 m, the escape on foot is 72.6 m, and the side room adds 8.2 m. A longer route is never a fault, and nothing is shortened to fit the film.
+
+## Pieces
+
+`kit/02-SUBJECT.md`, Pieces, line 492:
+
+> Used once: 39 (Flat boat, Coiled mooring rope in the boat, Landing platform of the dock, Iron hook on the mooring post, Boardwalk - one run broken off at its end, Vine curtain across the boardwalk, Fallen branch across the boardwalk, Loose plank standing on end at the break, Flight of steps rising out of the water, Stone disc, Stepped temple front, Door frame: two jambs and a lintel, Round stone door with its socket, Giant tree on the temple roof, Web mass across the far end of the hall, Painted murals, Giant spider, Doorway with a carved frame in the flooded room, Carved band on the back wall of the flooded room, Far door of the flooded room, Sunken step in the flooded room, Ring head under the surface - with ring eyes, Skeleton in khaki, Bush hat, Bedroll, Rusted hurricane lantern, Journal, Tin mug, Candle stub, Giant tree of the heart, Altar, Idol, Root that grips the idol, Fluted pier, Root-wrapped pier at the near right of the heart, Puddle in front of the altar, Machete, Machete sheath, Lantern)
+
+`kit/02-SUBJECT.md`, Pieces, line 494:
+
+> Reused: 45 (Giant trunks with buttressed bases, Hanging moss strands, Dock and mooring posts - and old posts in the water, Deck planks, Duckweed patches, Pale roots under the surface, Sunken planks, Thick hanging vines, Leafy vines on the door, Bracket fungi, Pale mushrooms, Carved heads on plinths - root-wrapped type and disc-and-fringe type, Fallen heads, Plinths carved with ripple rings, Kerb stones, Paving slabs, Wall blocks, Wall piers, Ripple-ring reliefs on walls, Top blocks of the temple, Sill slabs under the door, Wall heads in the flooded room, Pull rings, Thin hanging roots, Roots on floors and over stone, Holes that let daylight in, Spiked logs, Log ropes, Cobweb clusters, Ferns, Orchid blooms, Fallen pieces carved with ripple rings, Stepping slabs in front of the altar, Fallen leaves, Broken wood on the floor, Food cans, Gold coins and rings, Water weed tufts, Small fish, Snails, Fireflies, Stars, Alligators, Falling blocks, Torrents through the hall walls)
 
 ## Framing checks
 
