@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:00 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:15 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:15 PM MT, Dec 8: the scratch draw: main's three frames measured; the one step runs
+
+- MEASURED on main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, film tier, by my own measure (entry 469 gives it), nothing committed. Each line: the frame, then its picture.
+- The spider's frame (tick 21,996): mean 69.0, dark 30.2%, bright 0.7%, white 0.00%; Picture 08: 76.2, 28.8%, 5.8%, 0.37%.
+- `roots.test`: mean 72.2, dark 25.3%, bright 1.8%, white 0.00%; Picture 07: 83.2, 21.4%, 5.7%, 0.41%.
+- `escape.test`: mean 76.7, dark 21.2%, bright 1.2%, white 0.00%; Picture 13: 84.8, 23.9%, 5.7%, 0.20%.
+- The two views were drawn at 1,360 by 765, half their own size: a film frame of the hall takes 9 to 14 minutes on this machine at either size (MEASURED: 549.6 s, 590.9 s, and 13.6 minutes for the escape's), so there is room for one step and no trial before the deputy's limit.
+- The one step, running now in the scratch copy alone: `inside.bounceTimesByArea.6.times` 3.0 to 4.0. The tint row is left as it is: by the mean of each channel the frame is short in red (78.7 against 93.3) far more than in blue (57.5 against 60.2). The number stands over the bound the look's own test holds for that row; it is a scratch number, offered to nobody.
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 5:00 PM MT, Dec 8: the scratch draw: main's spider frame measured; the deputy's note n3183 read
 
 - MEASURED on main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, film tier, 1280 by 720, nothing committed: the spider's frame at the stand-off's first tick (tick 21,996 of the performer's whole take, frame 10,998; the still's record: 41,026 inputs taken, all handled; 549.6 s to draw). By my own measure (a pixel's value is the plain mean of its three channels; dark under 40, bright over 170, white over 240; both images brought to 937 by 527): the frame has mean 69.0, dark 30.2%, bright 0.7%, white 0.00%; Picture 08 has mean 76.2, dark 28.8%, bright 5.8%, white 0.37%. The deputy's numbers for main's frame (57.4, 41.8%, 1.2%) are not met by my measure; which frame or which measure gives them is UNKNOWN to me, and I say so in the mail with the pairs.
