@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: 103 and the record batch on `main`; the creatures' take next.
+- Open step: batches: 103, the record batch, the creatures' take 38 on `main`; the roof's hold, far's disc or perform's next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2857,6 +2857,8 @@ none
 - Dec 9, 2026, 7:24 AM MT: Fault 42: 7:21 to 7:23 AM MT, the deputy's: the 488th reading came after two notes to builders, a mail to the lead, a saved mail and three log entries. Mend: none new; the rule stands as written.
 - Dec 9, 2026, 8:31 AM MT: compaction, the four-hundred-and-eighty-ninth; picture check pass, 26 of 26 (8:30 AM). late, the forty-third: one poll of the disk list's running command went first; no picture opened.
 - Dec 9, 2026, 8:31 AM MT: Fault 43: 8:30 AM MT, the deputy's: the 489th reading came after one poll of the running command that lists /tmp. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 8:33 AM MT: Removed to make room, on the lead's word (7:59 AM MT): four model copies (in git) and a take's json in /tmp, 52 MB; the npm cache. Free: 1,649 MB before, 1,795 MB after.
+- Dec 9, 2026, 9:32 AM MT: Turn 1 on `main`, the lead's word (9:32 AM MT): the creatures' take 38, `4b2fbc469`, by fast-forward, eight files, the spider's; eight film pairs pass his measure, `roots.walker` and `escape.test` by written exception (lead-0900, lead-0923).
 
 ## From planning (Dec 1, 2026)
 
