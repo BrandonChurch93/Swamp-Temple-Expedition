@@ -1,0 +1,19 @@
+row gate.test, side B, head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+build: npm run build (in the scratch tree, at that head)
+command: npm run still -- --scene world --view gate.test --tier film --out out/work/pairs-t1/B/gate.test.png
+start: 7:58:00 AM MT
+free before: 978 MB (df -m)
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view gate.test --tier film --out out/work/pairs-t1/B/gate.test.png
+
+still: out/work/pairs-t1/B/gate.test.png
+  the world, the view gate.test in the state it names: the preset gate at tick 0; from the camera of S05 in area 4; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 1347.93 s to draw, 3.51 s to load
+  sha256 ae74114f1386054453cd7aeb8432f1f1611eef41ef5a5aa952d011125464a00f
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+end: 8:20:42 AM MT
+seconds by the clock (date +%s): 1362
+exit code: 0
+cut for the disk: 0
+least free while drawing: 964 MB (df -m, read every 5 s)

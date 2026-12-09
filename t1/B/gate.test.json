@@ -1,0 +1,305 @@
+{
+ "made": "2026-12-09T15:20:36.479Z",
+ "code": {
+  "commit": "84ccf40d59186aaaf8ff218db1478d13c3b7ee64",
+  "commitDirty": false,
+  "config": "7dabc9b87f16a97cbba9c5dd50ac4942b53064baacc842e82889f117a16a9d77",
+  "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+  "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+ },
+ "versions": {
+  "app": "0.0.0",
+  "three": "0.185.0",
+  "vite": "8.4.1",
+  "typescript": "7.0.2"
+ },
+ "browser": {
+  "build": 1255,
+  "kind": "shell",
+  "version": "159.0.8154.6"
+ },
+ "graphics": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "extensionsUsed": [
+   "EXT_color_buffer_float",
+   "EXT_color_buffer_half_float"
+  ],
+  "extensionsRefused": [
+   "WEBGL_clip_cull_distance",
+   "OES_texture_float_linear",
+   "WEBGL_multisampled_render_to_texture",
+   "WEBGL_render_shared_exponent",
+   "OCULUS_multiview"
+  ]
+ },
+ "machine": {
+  "host": "space-sandbox",
+  "platform": "linux 6.1.155",
+  "cpus": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "memoryGb": 8.3,
+  "freeMemoryGb": 4.6,
+  "node": "v20.20.2"
+ },
+ "seed": 1936,
+ "scene": "world",
+ "standIns": [
+  {
+   "part": "boardwalk.swamp-water-boardwalk",
+   "unit": "boardwalk",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.swamp-water-causeway-left",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.swamp-water-causeway-right",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.bed-beside-the-causeway",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.swamp-water-crossing",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.bed-under-the-crossing",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.water-of-the-flooded-room",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-1",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-2",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.water-round-the-forecourt-left",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.water-round-the-forecourt-right",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.water-at-the-foot-of-the-steps",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.puddle-in-front-of-the-altar",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.swamp-water-landing",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.water-in-the-side-passage",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  }
+ ],
+ "what": "one view of the world, in the state the view names",
+ "file": "out/work/pairs-t1/B/gate.test.png",
+ "sha256": "ae74114f1386054453cd7aeb8432f1f1611eef41ef5a5aa952d011125464a00f",
+ "pixelSha256": "eb15c478dd365387777b406be78054448605f81583de3ed050acd08d040510b5",
+ "width": 2720,
+ "height": 1530,
+ "tier": "film",
+ "diagnostic": null,
+ "seconds": 1347.927,
+ "loadSeconds": 3.508,
+ "drawn": {
+  "kind": "still",
+  "view": "gate.test",
+  "tick": 0,
+  "standIn": true,
+  "standsInFor": null,
+  "camera": {
+   "key": "S05",
+   "area": "4",
+   "p": [
+    -0.08,
+    1.07,
+    12.5
+   ],
+   "lookAt": [
+    -0.076,
+    1.43,
+    7.513
+   ],
+   "vfovDeg": 29.16
+  },
+  "state": {
+   "preset": "gate",
+   "tick": 0
+  },
+  "tickAsked": null,
+  "ofState": true,
+  "note": "From the camera of S05 in area 4 of the layout. The world in the state the view names: the preset \"gate\" with the config's seed and no inputs, at tick 0.",
+  "handsLeftOut": {
+   "parts": [
+    "hands.beltHook",
+    "hands.disc",
+    "hands.lantern",
+    "hands.machete",
+    "hands.main",
+    "hands.other",
+    "hands.sheath"
+   ],
+   "words": 0,
+   "waiting": [
+    "hands.idol",
+    "hands.postHook"
+   ],
+   "why": "The still sits beside a picture and is made as the picture was made: the walker's hands, the tools and the messages are not drawn in it, and the walker's own light is (kit/04-LOOK.md, 4. The lens and camera; kit/02-SUBJECT.md, the test views)."
+  },
+  "carriedLight": {
+   "at": [
+    -0.29975930368329434,
+    0.5487099999999998,
+    12.199823637765007
+   ],
+   "from": "a walker whose eyes are at the camera, facing as the camera looks",
+   "standing": {
+    "x": -0.08,
+    "z": 12.5,
+    "yawDeg": -0.04595609964000692,
+    "eyesY": 1.07
+   },
+   "by": "eyes"
+  },
+  "seconds": 0,
+  "width": 2720,
+  "height": 1530,
+  "format": "2720x1530",
+  "tier": "film",
+  "samples": 16,
+  "diagnostic": null,
+  "seed": 1936,
+  "preset": "start",
+  "scene": "world",
+  "drawCalls": 9862,
+  "triangles": 114279418,
+  "modelsLeftOut": [],
+  "lookLeftOut": [
+   {
+    "file": "models/escape/made/",
+    "why": "no unit names a table of models for this folder"
+   }
+  ],
+  "drawnFrom": {
+   "p": [
+    -0.08,
+    1.07,
+    12.5
+   ],
+   "q": [
+    0.03602353327624883,
+    -0.0004007823142916821,
+    0.000014446973123078616,
+    0.9993508614171084
+   ],
+   "viewHeightDegrees": 29.16
+  }
+ },
+ "take": null,
+ "view": {
+  "id": "gate.test",
+  "state": {
+   "preset": "gate",
+   "tick": 0
+  },
+  "camera": {
+   "key": "S05",
+   "area": "4"
+  },
+  "note": "From the camera of S05 in area 4 of the layout. The world in the state the view names: the preset \"gate\" with the config's seed and no inputs, at tick 0.",
+  "tick": 0,
+  "tickAsked": null,
+  "ofState": true
+ },
+ "drawnBy": {
+  "commit": "84ccf40d59186aaaf8ff218db1478d13c3b7ee64",
+  "changed": false,
+  "tools": {
+   "files": 73,
+   "sha256": "fd77ca2fad171c1e9badd0801675419a88c1f1eef974a41edd5773d3d8c005ad"
+  }
+ },
+ "things": {
+  "standInPieces": 16,
+  "standInParts": 16,
+  "builtModels": 324,
+  "builtParts": 319,
+  "builtLeftOut": 0
+ },
+ "world": {
+  "address": {
+   "scene": "world"
+  },
+  "preset": null,
+  "presetBuilt": null,
+  "drawings": [
+   "alligator",
+   "spider",
+   "hands",
+   "boardwalk",
+   "causeway",
+   "crossing",
+   "escape",
+   "flooded",
+   "gate",
+   "heart",
+   "landing",
+   "logrun",
+   "roots",
+   "sideroom",
+   "walker on water"
+  ]
+ }
+}

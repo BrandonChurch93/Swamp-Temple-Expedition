@@ -1,0 +1,45 @@
+t1/pairs.txt: proof draws for turn 1 (the creatures' take) on the far builder's machine (notes n3424, n3429, n3439, n3440). Nothing is offered or judged here.
+before (t1/A/) = main 1ae62470a4108e88a644ba32346c424128668f49; after (t1/B/) = 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (origin/agent/creatures-take38). Each tree: a scratch tree detached at that head, `npm run build`, no source, config or test changed.
+machine: boot id 24f3c2bd-0a01-43c5-979e-33ad150bf1c4 [/proc/sys/kernel/random/boot_id], 4 cores [nproc].
+tools: file sha256 = python hashlib.sha256 over the file's bytes (the same figure as sha256sum); record sha256 and record pixelSha256 = the still tool's own record (.json beside the still);
+       pixel hash = python hashlib.sha256 over "<width>x<height>:" + the decoded RGBA bytes (PIL Image.convert("RGBA").tobytes()); differing px = numpy, any of the four channels unequal, with the box of them;
+       times = the clock (`TZ=America/Boise date`) and `date +%s`, written by the draw script into each still's log; free disk = `df -m --output=avail`, read before the draw and every 5 s (film) or 2 s (ids) while it ran.
+
+ROW gate.test, film still
+  A: t1/A/gate.test.png  5473605 B  2720x1530  tier film (16 samples), diagnostic None
+     file sha256 ae74114f1386054453cd7aeb8432f1f1611eef41ef5a5aa952d011125464a00f (the record's sha256: the same)
+     pixel hash  5e843deaf07f5207af8598e2495beba0ce8baeca1a55547f5fc62d779a26d9cf [PIL]; the record's pixelSha256 eb15c478dd365387777b406be78054448605f81583de3ed050acd08d040510b5 [the still tool]
+     record: code.commit 1ae62470a4108e88a644ba32346c424128668f49, code.commitDirty False, drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49, drawnBy.changed False; the tree's head 1ae62470a4108e88a644ba32346c424128668f49: the same
+     drawn 6:44:38 AM MT to 7:07:56 AM MT, 1398 s by the clock (1385.978 s to draw by the record); exit code 0; cut for the disk 0; free before 1330 MB, least free while drawing 984 MB
+     command: npm run still -- --scene world --view gate.test --tier film --out out/work/pairs-t1/A/gate.test.png
+     build: npm run build (in the scratch tree, at that head)
+     whole and in order: yes
+  B: t1/B/gate.test.png  5473605 B  2720x1530  tier film (16 samples), diagnostic None
+     file sha256 ae74114f1386054453cd7aeb8432f1f1611eef41ef5a5aa952d011125464a00f (the record's sha256: the same)
+     pixel hash  5e843deaf07f5207af8598e2495beba0ce8baeca1a55547f5fc62d779a26d9cf [PIL]; the record's pixelSha256 eb15c478dd365387777b406be78054448605f81583de3ed050acd08d040510b5 [the still tool]
+     record: code.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, code.commitDirty False, drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, drawnBy.changed False; the tree's head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64: the same
+     drawn 7:58:00 AM MT to 8:20:42 AM MT, 1362 s by the clock (1347.927 s to draw by the record); exit code 0; cut for the disk 0; free before 978 MB, least free while drawing 964 MB
+     command: npm run still -- --scene world --view gate.test --tier film --out out/work/pairs-t1/B/gate.test.png
+     build: npm run build (in the scratch tree, at that head)
+     whole and in order: yes
+  PAIR gate.test film: the same px for px: 0 px differ of 4161600 [numpy]; pixel hashes equal; the two records' machine, graphics, browser and versions: the same (machine.freeMemoryGb left out: it moves from draw to draw)
+
+ROW gate.test, ids still (the build's own ids draw, `--diagnostic ids`)
+  A: t1/A/gate.test.ids.png  151424 B  2720x1530  tier film (1 samples), diagnostic ids
+     file sha256 ddafa8495dbe5ceb29b9a4c5d4997156ebbea824e237844b483853e34964cfeb (the record's sha256: the same)
+     pixel hash  5f77fb2faf38ea89c064faaf7ec0e0649cddf575e02a716b5a9fe79d6b7f1925 [PIL]; the record's pixelSha256 3bfd410bd7f388d70b3406df419448aad2b523ab3dc51fa2ba977b3824057df4 [the still tool]
+     record: code.commit 1ae62470a4108e88a644ba32346c424128668f49, code.commitDirty False, drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49, drawnBy.changed False; the tree's head 1ae62470a4108e88a644ba32346c424128668f49: the same
+     drawn 7:55:19 AM MT to 7:55:29 AM MT, 10 s by the clock (4.044 s to draw by the record); exit code 0; cut for the disk 0; free before 979 MB, least free while drawing 977 MB
+     command: npm run still -- --scene world --view gate.test --tier film --diagnostic ids --out out/work/pairs-t1/A/gate.test.ids.png
+     build: npm run build (in the scratch tree, at that head); the build of the film still stands (not built again)
+     whole and in order: yes
+  B: t1/B/gate.test.ids.png  151424 B  2720x1530  tier film (1 samples), diagnostic ids
+     file sha256 ddafa8495dbe5ceb29b9a4c5d4997156ebbea824e237844b483853e34964cfeb (the record's sha256: the same)
+     pixel hash  5f77fb2faf38ea89c064faaf7ec0e0649cddf575e02a716b5a9fe79d6b7f1925 [PIL]; the record's pixelSha256 3bfd410bd7f388d70b3406df419448aad2b523ab3dc51fa2ba977b3824057df4 [the still tool]
+     record: code.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, code.commitDirty False, drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, drawnBy.changed False; the tree's head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64: the same
+     drawn 8:20:51 AM MT to 8:21:01 AM MT, 10 s by the clock (4.358 s to draw by the record); exit code 0; cut for the disk 0; free before 969 MB, least free while drawing 968 MB
+     command: npm run still -- --scene world --view gate.test --tier film --diagnostic ids --out out/work/pairs-t1/B/gate.test.ids.png
+     build: npm run build (in the scratch tree, at that head); the build of the film still stands (not built again)
+     whole and in order: yes
+  PAIR gate.test ids: the same px for px: 0 px differ of 4161600 [numpy]; pixel hashes equal; the two records' machine, graphics, browser and versions: the same (machine.freeMemoryGb left out: it moves from draw to draw)
+
