@@ -125,30 +125,40 @@
       "id": "sideroom.side-passage-wall-north",
       "name": "Side passage wall, north",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/side-passage-wall-north.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.side-passage-wall-south",
       "name": "Side passage wall, south",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/side-passage-wall-south.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
@@ -182,45 +192,60 @@
       "id": "sideroom.cell-floor",
       "name": "Cell floor",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/cell-floor.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.cell-back-wall",
       "name": "Cell back wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/cell-back-wall.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "6f9f4fc9",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.cell-wall-left-of-the-camera",
       "name": "Cell wall, left of the camera",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/cell-wall-left-of-the-camera.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "6f9f4fc9",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
@@ -242,30 +267,40 @@
       "id": "sideroom.jamb-left-of-the-camera",
       "name": "Jamb, left of the camera",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/jamb-left-of-the-camera.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.jamb-right-of-the-camera",
       "name": "Jamb, right of the camera",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/jamb-right-of-the-camera.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
@@ -302,90 +337,120 @@
       "id": "sideroom.skeleton-sitting-against-the-back-wall",
       "name": "Skeleton sitting against the back wall",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/skeleton-sitting-against-the-back-wall.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "6f9f4fc9",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.bedroll",
       "name": "Bedroll",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/bedroll.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.raised-slab",
       "name": "Raised slab",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/raised-slab.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.journal-on-the-raised-slab",
       "name": "Journal on the raised slab",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/journal-on-the-raised-slab.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.rusted-lantern-on-its-side",
       "name": "Rusted lantern on its side",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/rusted-lantern-on-its-side.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "0b932f39",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.cans-mug-and-candle-stub",
       "name": "Cans, mug and candle stub",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/cans-mug-and-candle-stub.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "9a3ca101",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     }
   ]

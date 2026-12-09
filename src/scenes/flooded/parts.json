@@ -486,60 +486,80 @@
       "id": "flooded.left-wall-near-part",
       "name": "Left wall, near part",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/left-wall-near-part.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.left-wall-beyond-the-doorway",
       "name": "Left wall, beyond the doorway",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/left-wall-beyond-the-doorway.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.left-wall-above-the-doorway",
       "name": "Left wall, above the doorway",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/left-wall-above-the-doorway.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.right-wall",
       "name": "Right wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/right-wall.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
@@ -660,90 +680,120 @@
       "id": "flooded.roof-slabs-back-left-edge",
       "name": "Roof slabs, back left edge",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/roof-slabs-back-left-edge.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.carved-head-on-the-back-wall-left-ring",
       "name": "Carved head on the back wall, left (ring)",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/carved-head-on-the-back-wall-left-ring.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "ce8aca2b",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.carved-head-on-the-back-wall-middle-no-ring",
       "name": "Carved head on the back wall, middle (no ring)",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/carved-head-on-the-back-wall-middle-no-ring.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "ce8aca2b",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.carved-head-on-the-back-wall-right-ring",
       "name": "Carved head on the back wall, right (ring)",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/carved-head-on-the-back-wall-right-ring.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "ce8aca2b",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water",
       "name": "Carved head on the right wall, far (ring half in the water)",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/carved-head-on-the-right-wall-far-ring-half-in-the-water.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "60aa94bd",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.carved-head-on-the-right-wall-near-no-ring",
       "name": "Carved head on the right wall, near (no ring)",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/carved-head-on-the-right-wall-near-no-ring.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "6f9f4fc9",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
@@ -765,45 +815,60 @@
       "id": "flooded.ring-back-wall-left-head",
       "name": "Ring, back wall left head",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/ring-back-wall-left-head.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "d15ebf6d",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.ring-back-wall-right-head",
       "name": "Ring, back wall right head",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/ring-back-wall-right-head.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "d15ebf6d",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.ring-right-wall-far-head-half-in-the-water",
       "name": "Ring, right wall far head (half in the water)",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/ring-right-wall-far-head-half-in-the-water.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "d15ebf6d",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
