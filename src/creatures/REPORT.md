@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:58 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:01 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -57,6 +57,15 @@ creatures_builder to the lead. Written 6:58 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 7:01 AM MT, Dec 9: why the px off the animal differ: in work by code alone; slip 393
+
+- The file `t38-rough/why.txt` for the deputy's note n3426 is in work: by code and by the saved stills' numbers alone, no draw, no test run. What entry 571 says stands as written there.
+- Next in it: whether the differing px off the animal hang together with the differing px on it, how strong their change is beside the change on the animal, and what the scene's numbers say of the veil's place before the animal.
+- The merge and the four stay held. Nothing is mended. I draw nothing.
+- Slip 393, said here as my brief asks: after a cut of my memory at about 6:56 AM MT I went on before the reread of my brief: eight commands: reads of two of my saved measures, of the repo's code and of `config/look.json`; a count by code of which name makes the id colour, saved as a file; the text of entry 571 written; ENTRY 571 OF THIS REPORT PUSHED at 6:58:10 AM MT (report text alone); a line of my notes; reads of two scratch probes of mine. No mail, no picture opened, no picture written or marked, no draw or run, nothing removed. The reread was then done whole. Forty slips (354 to 393) since the report `c6e459e1`; the reread did not hold seventy-six times since 4:25 PM MT, Dec 8. A cause I can name: the whole reread fills most of my working memory, so the next cut follows within a few steps of it; I write it as an ask in my next report.
+- Main has not moved since entry 571.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 6:58 AM MT, Dec 9: why the px off the animal differ: the first reads of the code, no draw and no run
 
 - Asked by the deputy's note n3426: by code and files alone. Read at `84ccf40d`, so far:
