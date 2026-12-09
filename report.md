@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 3:17 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. Branch `agent/hands-sheets`: head `9a71f73aa90acd6b9babcedc7df60c03dbb70048`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`.
+Written 3:29 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. Branch `agent/hands-sheets`: head `9a71f73aa90acd6b9babcedc7df60c03dbb70048`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`.
 
 ## Since the last report (2:27 PM MT): two unit sheets, gathered for far (the deputy's note n3538)
 
@@ -26,6 +26,20 @@ Written 3:17 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e871
 - Pairs of lines that read against each other, named, none settled silently: (1) the brief's "Never change a file under `references/`, `world/`, `sound/`, `kit/` or `config/`" and "You edit only your folders" against n3538, point 4 ("this note is my word for those two files only"); the deputy says the lead is asked to rule, and a no takes the branch back whole. (2) "Push only to your own branch" against the new branch `agent/hands-sheets`. (3) n3538's two mails against n3045 and the lead's mail of 10:12 PM, Dec 6 ("no mail for a take or a limit"). (4) The rule on the three barred words against a sheet's "a quoted line is the kit's own, word for word": 8 copied rows of logrun's sheet and 9 of roots' hold one of them, as the kit and the four sheets on main do; none stands in my own words.
 - Nothing of the recording is removed (n3505 point 4, n3538 point 6). Free space now: 1235 MB.
 
+## The removal of two scratch pages, on the lead's own mail of 3:25 PM MT (after the deputy's note n3568 of 3:18 PM)
+
+All MEASURED; reported to the deputy by one mail at 3:29 PM MT, the kept list attached as a copy.
+
+- n3568: the proofs on the base are taken and go to the lead, who measures; with 488 MB free, under the 600 line, no draw and no page test is begun; a removal needs a mail of the lead itself. I sent the two paths and sizes in one line.
+- The lead's mail gave his word on six terms, followed in their order:
+  1. The kept list was written first, outside both folders: `out/work/hands/kept-list-test-hands-pair-1526.tsv` (git-ignored), 1,436 lines: 1,384 files (692 a folder), 700,811,185 bytes, each with its size, hard links, sha256 and path. The list's own sha256: `501563069478750fca7f1f3e12eb4ad4ed15d4bc3f875b87f779b33f701f0321`.
+  2. Nothing was copied out, because nothing of that kind was there: both folders held the built page alone (index.html, the scripts, the models as the build packs them, one notices text). No still, no take, no measure. The pair's pictures and records lie under `out/work/hands/proof` and on `agent/hands-proof`. No register row, fault row, proof file or mail names a file inside them; the pair's test names the folder as its page, and it makes the page again.
+  3. Removed: `/home/user/workspace/hands-base-tree/out/work/test-hands-pair` and `/home/user/workspace/hands-merged-tree/out/work/test-hands-pair`, those two alone, by full path. No git clean, no prune, no stash touched, nothing outside those paths.
+  4. Free space by df: 487 MB before (3:28:29 PM MT), 1,159 MB after (3:28:35 PM MT).
+  5. That is over 600 MB; nothing further is cleared.
+- After it: the main clone's status is clean; the recording's files under `out/work/hands/prev/` (74 files) and `send/` stand; the two scratch trees stand without their pages.
+- The lead's word for these two folders reads, in words only, against n3505 point 4 and n3538 point 6 ("Remove nothing"), which are of the recording's parts: both named.
+
 ## The deputy's note n3557 (3:00 PM MT; the lead's rulings of 2:58 PM), answered by two mails (3:05 PM and 3:16 PM MT)
 
 All MEASURED by code; no cut between the note and the answers.
@@ -50,7 +64,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- I wait for the deputy's mail: the lead's own measure of the hands' head (his a to e), main's head at my turn, the word on the tool's reader for my own sheet, and whether the two scratch pages may go. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
+- I wait for the deputy's mail: the lead's own measure of the hands' head (his a to e), main's head at my turn, and the word on the tool's reader for my own sheet. No draw is begun without a note. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
 
 ## Asks
 
