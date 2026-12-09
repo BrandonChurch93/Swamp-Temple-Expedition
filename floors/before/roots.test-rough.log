@@ -1,0 +1,12 @@
+command: npm run still -- --scene world --view roots.test --tier rough  --out out/work/floors-turn/before/roots.test-rough.png
+head: 0dedd700020e2f990426081772fa338a505b4e10; try 1; start 4:10:05 PM MT, Dec 9
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view roots.test --tier rough --out out/work/floors-turn/before/roots.test-rough.png
+
+still: out/work/floors-turn/before/roots.test-rough.png
+  the world, the view roots.test in the state it names: the preset roots at tick 0; from the camera of S07 in area 6; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), 91.55 s to draw, 2.21 s to load
+  sha256 0224caede27f32f929383ad5bb389b96c8b154f83cda163943950c3f54f53318
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+end 4:11:43 PM MT, Dec 9; exit 0; seconds 97.85408; least free disk 817 MB (df -m /, read every 2 s)

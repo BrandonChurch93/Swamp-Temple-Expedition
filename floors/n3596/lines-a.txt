@@ -1,0 +1,31 @@
+names of the register on the tree in the clone (0dedd7000): 347
+
+== logrun.test
+rough pair: 359 px differ, box x 1209 to 1310, y 999 to 1005
+stand-ins pair (preview tier, the same frame and size): 327 px differ, box x 1211 to 1307, y 1000 to 1005; of them in the BEFORE still (0dedd7000) 327 read as a share of the mark colour and in the AFTER still (4b89e4027) 0
+of the 359 px that differ in the rough pair: 327 lie on px that differ in the stand-ins pair, 32 do not; of those that do not, 31 lie within 2 px of one that does
+px of the whole stand-ins still that read as a share of the mark: before 327, after 0; px where the mark stood before and not after: 327 (box x 1211 to 1307, y 1000 to 1005); after and not before: 0
+at the stand-ins pair's differing px the AFTER still reads most often: (77, 77, 77) 327 px
+
+== roots.test
+rough pair: 548 px differ, box x 1339 to 1473, y 1139 to 1146
+stand-ins pair (preview tier, the same frame and size): 523 px differ, box x 1339 to 1469, y 1139 to 1146; of them in the BEFORE still (0dedd7000) 523 read as a share of the mark colour and in the AFTER still (4b89e4027) 0
+of the 548 px that differ in the rough pair: 523 lie on px that differ in the stand-ins pair, 25 do not; of those that do not, 24 lie within 2 px of one that does
+px of the whole stand-ins still that read as a share of the mark: before 523, after 0; px where the mark stood before and not after: 523 (box x 1339 to 1469, y 1139 to 1146); after and not before: 0
+at the stand-ins pair's differing px the AFTER still reads most often: (77, 77, 77) 523 px
+
+== logrun.test, the ids still I hold of the same view (t1/A, tree 1ae62470a (main before the creatures' take; the floors as main had them); tier film, 2720x1530, commit 1ae62470a4108e88a644ba32346c424128668f49): at the 359 px that differ in the rough pair:
+  (104, 129, 97) 232 px: no name of the register within 1.5 of 255; as a name colour times one factor (a shaded stand-in), the nearest: flooded.floor-joined-where-the-layout-lists-none-1 (unit flooded) times 0.585, off by 0.0 of 255; the next nearest name is off by 0.5
+  (152, 189, 142) 95 px: no name of the register within 1.5 of 255; as a name colour times one factor (a shaded stand-in), the nearest: flooded.floor-joined-where-the-layout-lists-none-1 (unit flooded) times 0.856, off by 0.2 of 255; the next nearest name is off by 0.4
+  (125, 218, 185) 14 px: nearest name flooded.back-wall-right-of-the-far-door (unit flooded; off by 0.5 of 255; the next nearest is off by 6.5)
+  (164, 119, 193) 11 px: nearest name roots.floor-slabs (unit roots; off by 0.5 of 255; the next nearest is off by 20.5)
+  (204, 249, 179) 6 px: nearest name flooded.back-wall-left-of-the-far-door (unit flooded; off by 0.2 of 255; the next nearest is off by 14.0)
+  (209, 124, 174) 1 px: nearest name roots.webs-across-the-far-end (unit roots; off by 0.5 of 255; the next nearest is off by 13.2)
+
+== logrun.test, the ids still I hold of the same view (t1/B, tree 84ccf40d5; tier film, 2720x1530, commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64): at the 359 px that differ in the rough pair:
+  (104, 129, 97) 232 px: no name of the register within 1.5 of 255; as a name colour times one factor (a shaded stand-in), the nearest: flooded.floor-joined-where-the-layout-lists-none-1 (unit flooded) times 0.585, off by 0.0 of 255; the next nearest name is off by 0.5
+  (152, 189, 142) 95 px: no name of the register within 1.5 of 255; as a name colour times one factor (a shaded stand-in), the nearest: flooded.floor-joined-where-the-layout-lists-none-1 (unit flooded) times 0.856, off by 0.2 of 255; the next nearest name is off by 0.4
+  (125, 218, 185) 14 px: nearest name flooded.back-wall-right-of-the-far-door (unit flooded; off by 0.5 of 255; the next nearest is off by 6.5)
+  (164, 119, 193) 11 px: nearest name roots.floor-slabs (unit roots; off by 0.5 of 255; the next nearest is off by 20.5)
+  (204, 249, 179) 6 px: nearest name flooded.back-wall-left-of-the-far-door (unit flooded; off by 0.2 of 255; the next nearest is off by 14.0)
+  (209, 124, 174) 1 px: nearest name roots.webs-across-the-far-end (unit roots; off by 0.5 of 255; the next nearest is off by 13.2)

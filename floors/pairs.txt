@@ -1,0 +1,122 @@
+== The 22 rows at the rough tier: before (tree of 0dedd7000) against after (4b89e4027)
+
+flooded.test-rough before: before/flooded.test-rough.png sha256 70ade91cd17febf6240c4f5c792b25f5cdd2cc7b9059813cf2590682d6f1329e pixelSha256 0b7fdefd773e434ad7bc5bb41909cfc52dc94f90dc4240cfa51f137c7689d443 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 100.506
+flooded.test-rough after: after/flooded.test-rough.png sha256 fa5affaba353da2c9c892098359fe8d7f26037c01d238dbb34791343c3993890 pixelSha256 a126a1ab3680feef02e80f024e6601d644c1a040619c1247e697767b6a270045 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 99.908
+flooded.test-rough PAIR before against after: pixel hashes DIFFER; 2053 px differ of 4161600; box x 1200 to 1540, y 1247 to 1269; largest step 18 of 255
+
+flooded.under-rough before: before/flooded.under-rough.png sha256 a710118ec6d1373cf465b6015f77a97cda22708c95c5e75e150e169bafb831f1 pixelSha256 21e91710431901d8669e5174a30df5d01eacdb28220ee1238a4191441132f92c commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 71.635
+flooded.under-rough after: after/flooded.under-rough.png sha256 24d4a37ca7930f132f346befc99da9138a166c0823fa76ba7de7b35b39a93f25 pixelSha256 f33a62a9483ef99e86a5d36ed2ec1d63c55d04e747bf0723579e9afcbf66abe7 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 74.051
+flooded.under-rough PAIR before against after: pixel hashes DIFFER; 1399 px differ of 4161600; box x 1114 to 1485, y 662 to 671; largest step 15 of 255
+
+landing.test-rough before: before/landing.test-rough.png sha256 de17892174a9b3431521fe1eba6a2c1bb9aa61fd89be8d2bada051db44d216af pixelSha256 dfd4c30b3bd2c973e9887496eafea79a357b057356b579c49258a7a909ae797a commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 107.323
+landing.test-rough after: after/landing.test-rough.png sha256 de17892174a9b3431521fe1eba6a2c1bb9aa61fd89be8d2bada051db44d216af pixelSha256 dfd4c30b3bd2c973e9887496eafea79a357b057356b579c49258a7a909ae797a commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 123.069
+landing.test-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+boardwalk.test-rough before: before/boardwalk.test-rough.png sha256 3a0ead08ea8775b4b2536705beb3e0e94b9cd73a325a2d795124ae27945be9b3 pixelSha256 8d209500c67bd907873f2fbd7a89d7678410487b61c2f725663980b6aeaa99ed commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 97.585
+boardwalk.test-rough after: after/boardwalk.test-rough.png sha256 3a0ead08ea8775b4b2536705beb3e0e94b9cd73a325a2d795124ae27945be9b3 pixelSha256 8d209500c67bd907873f2fbd7a89d7678410487b61c2f725663980b6aeaa99ed commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 109.389
+boardwalk.test-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+boardwalk.look-rough before: before/boardwalk.look-rough.png sha256 c4acf26d01dd4a8e9ddf591fd644adb769380c2442193fc6eb6d9129eddd0e6e pixelSha256 e1be67b0e0e11229b2a74039416d52b45c52ff0e43b8180b1c075b91314ae8f7 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 116.574
+boardwalk.look-rough after: after/boardwalk.look-rough.png sha256 c4acf26d01dd4a8e9ddf591fd644adb769380c2442193fc6eb6d9129eddd0e6e pixelSha256 e1be67b0e0e11229b2a74039416d52b45c52ff0e43b8180b1c075b91314ae8f7 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 128.664
+boardwalk.look-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+crossing.test-rough before: before/crossing.test-rough.png sha256 8134a344b0b779ae13c5a384f03b7a737c41354f77c4896227de990d6def910f pixelSha256 e0b4ed2ace145ff8e8a40bfa32e6fc7f0e64503981b45033184f2d1a0d233bc8 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 110.554
+crossing.test-rough after: after/crossing.test-rough.png sha256 8134a344b0b779ae13c5a384f03b7a737c41354f77c4896227de990d6def910f pixelSha256 e0b4ed2ace145ff8e8a40bfa32e6fc7f0e64503981b45033184f2d1a0d233bc8 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 122.463
+crossing.test-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+crossing.walker-rough before: before/crossing.walker-rough.png sha256 a189099ebd8ac7ba13492751b0863cedd2174f1ba5f7e15cdd70090f424d99f8 pixelSha256 9301eaa42d4f9e8e8bd282576f097a53e0af801c7cfd21621404cf844da1e654 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 56.186
+crossing.walker-rough after: after/crossing.walker-rough.png sha256 a189099ebd8ac7ba13492751b0863cedd2174f1ba5f7e15cdd70090f424d99f8 pixelSha256 9301eaa42d4f9e8e8bd282576f097a53e0af801c7cfd21621404cf844da1e654 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 61.125
+crossing.walker-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+causeway.test-rough before: before/causeway.test-rough.png sha256 10f22d897f930daafd4278239ef479ae20194b7ad8965c1c319b3f6cf8cd4c1b pixelSha256 1b2d2f95daa0583ae77c1146c45e326f86031ad4ccbe113014f6b21d6045d3fa commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 106.479
+causeway.test-rough after: after/causeway.test-rough.png sha256 10f22d897f930daafd4278239ef479ae20194b7ad8965c1c319b3f6cf8cd4c1b pixelSha256 1b2d2f95daa0583ae77c1146c45e326f86031ad4ccbe113014f6b21d6045d3fa commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 111.69
+causeway.test-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+causeway.head-rough before: before/causeway.head-rough.png sha256 bdb42b0c086b82c041e9e0b2d94211a27e845fd55e8abb819228a291138023d8 pixelSha256 1bedbd9107276ad257f09b2397c2e99ce7f2aff75ffca6b62015fdeb9507d33f commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 109.442
+causeway.head-rough after: after/causeway.head-rough.png sha256 bdb42b0c086b82c041e9e0b2d94211a27e845fd55e8abb819228a291138023d8 pixelSha256 1bedbd9107276ad257f09b2397c2e99ce7f2aff75ffca6b62015fdeb9507d33f commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 115.195
+causeway.head-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+gate.test-rough before: before/gate.test-rough.png sha256 148398414a2300797458df43c0193b6b1c659f920f351dcf4f9b691846f62878 pixelSha256 eeb627577e4ae26b3879de8187d26ece2d0bbf7dd0ec67d2705b2c52598f5f10 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 124.359
+gate.test-rough after: after/gate.test-rough.png sha256 148398414a2300797458df43c0193b6b1c659f920f351dcf4f9b691846f62878 pixelSha256 eeb627577e4ae26b3879de8187d26ece2d0bbf7dd0ec67d2705b2c52598f5f10 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 122.309
+gate.test-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+logrun.test-rough before: before/logrun.test-rough.png sha256 0ec8501a9554b64bf803b46e06ef6ce297b4b09ed5705a381bea54fa3c612050 pixelSha256 9896cac9ae9e9471727a0923baca62c295469c49fdcfadd3fc982b63ece28e51 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 94.146
+logrun.test-rough after: after/logrun.test-rough.png sha256 1d68fe873e6f0630e32ae8c427981a174e0c5bbf84dd333baa918aaa95474a76 pixelSha256 ad71a278be071de044a519cc3ea728fab0808363bd461fa4a3f47faeb4cc1b15 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 96.137
+logrun.test-rough PAIR before against after: pixel hashes DIFFER; 359 px differ of 4161600; box x 1209 to 1310, y 999 to 1005; largest step 50 of 255
+
+roots.test-rough before: before/roots.test-rough.png sha256 0224caede27f32f929383ad5bb389b96c8b154f83cda163943950c3f54f53318 pixelSha256 62f939c9dc7c2045c1551c75ac490a2fb31b6f8b33f12066c0bce9593b8094fb commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 91.552
+roots.test-rough after: after/roots.test-rough.png sha256 95dd45b42e962207a9077f61083e03c5d37392ecf6c812a0bae6a4d99e4c3c74 pixelSha256 79d6172ab7adf5689b873e9dd4cbcdcdc846a3adc29f08210c1d04b5cbeb849d commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 91.306
+roots.test-rough PAIR before against after: pixel hashes DIFFER; 548 px differ of 4161600; box x 1339 to 1473, y 1139 to 1146; largest step 15 of 255
+
+roots.walker-rough before: before/roots.walker-rough.png sha256 b405009b2baf84591263948e6728923491d4eefc5ad6d779eaf5be3c857dc712 pixelSha256 2c02ba6d41e29bfd735f741052e2106205b94882a5ff4b92a459a7c11f7c06dc commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 95.229
+roots.walker-rough after: after/roots.walker-rough.png sha256 0723536d657850c97a87aed085f591f30c86231e07941ba5cdb444228fccba82 pixelSha256 074fa3a02a41ca147072fb60e03ea8a467514be4c3a7f4c5e921d8afddb4463f commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 97.537
+roots.walker-rough PAIR before against after: pixel hashes DIFFER; 3355 px differ of 4161600; box x 1330 to 1516, y 1001 to 1023; largest step 129 of 255
+
+roots.murals-rough before: before/roots.murals-rough.png sha256 ef8710aafa1c281ff3e2b7c8887dd403f3b03d7677af0a032befbc5d0710a8f3 pixelSha256 d2971b9031b5cefbb77c054a0dd2e79a73c55c079340a6cef3da729de1a33d58 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 50.766
+roots.murals-rough after: after/roots.murals-rough.png sha256 ef8710aafa1c281ff3e2b7c8887dd403f3b03d7677af0a032befbc5d0710a8f3 pixelSha256 d2971b9031b5cefbb77c054a0dd2e79a73c55c079340a6cef3da729de1a33d58 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 51.858
+roots.murals-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+sideroom.test-rough before: before/sideroom.test-rough.png sha256 3968137407253c9c8b363abc32048c4c990b8575be0c8616293ae45e01ea4798 pixelSha256 f1790eed3d1988c097b5263986eecebcc4e066665278ff927da89a92e35ca085 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 56.902
+sideroom.test-rough after: after/sideroom.test-rough.png sha256 3968137407253c9c8b363abc32048c4c990b8575be0c8616293ae45e01ea4798 pixelSha256 f1790eed3d1988c097b5263986eecebcc4e066665278ff927da89a92e35ca085 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 57.254
+sideroom.test-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+heart.test-rough before: before/heart.test-rough.png sha256 26382b82a8b3c9411c45f72b5c3a246860a644bbfd4535e0cf997f74725ffd32 pixelSha256 2c994db128d89c5b7b42e654363fb5aa48255fce8a14ac8213bee3c656d103cc commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 91.278
+heart.test-rough after: after/heart.test-rough.png sha256 26382b82a8b3c9411c45f72b5c3a246860a644bbfd4535e0cf997f74725ffd32 pixelSha256 2c994db128d89c5b7b42e654363fb5aa48255fce8a14ac8213bee3c656d103cc commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 89.934
+heart.test-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+escape.test-rough before: before/escape.test-rough.png sha256 76d44b56ae8f9937b2ff3df5d4ec392627f5e990b918f29bb53f2382f97b0b9f pixelSha256 1aed53109f38f0d6df0010616f16adf3f36a1434607a4127675f291969665410 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 134.708
+escape.test-rough after: after/escape.test-rough.png sha256 c32d5bd39428a02900a51c9d2257009bc5ade2aabbf8788c7f7afcdcab492ffc pixelSha256 bf959a6a829a269f67f311c6eb2174303bc112dfd875ef9a08f5b010dd31e26e commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 132.463
+escape.test-rough PAIR before against after: pixel hashes DIFFER; 391 px differ of 4161600; box x 1339 to 1473, y 1139 to 1146; largest step 15 of 255
+
+escape.walker-rough before: before/escape.walker-rough.png sha256 8c0ffd4cadd5317c617990e00b27d9809cdd00f6039f2b33bb9d4a90ac2488c4 pixelSha256 413cbbcccbad1df2cd0c569fc13c7c68bffce2d90bdda65cc07e05a3dac863a9 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 143.935
+escape.walker-rough after: after/escape.walker-rough.png sha256 69f31b131831bc177f7500f2a0270fb15b8c1c459a4e2a124cf056715ebbe037 pixelSha256 217f2618989080fe2c2207316f1c36a2155e8dcbcf034eb2b0a3b16fca58970a commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 143.948
+escape.walker-rough PAIR before against after: pixel hashes DIFFER; 3172 px differ of 4161600; box x 1330 to 1516, y 1001 to 1023; largest step 134 of 255
+
+alligator.test-rough before: before/alligator.test-rough.png sha256 570be171b59aee4accea677ea1c9e6136bc46b67c74427f987c415eac22aece6 pixelSha256 3e7eb42600e6fde01b3152ba58b00aa7219dd33af3ebc6fb26a730c1e2bff9a7 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 71.76
+alligator.test-rough after: after/alligator.test-rough.png sha256 570be171b59aee4accea677ea1c9e6136bc46b67c74427f987c415eac22aece6 pixelSha256 3e7eb42600e6fde01b3152ba58b00aa7219dd33af3ebc6fb26a730c1e2bff9a7 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 73.209
+alligator.test-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+spider.test-rough before: before/spider.test-rough.png sha256 71697886718ced58ccd08abca3d1bc9ac28ae182c3f22e88ade8789608b24c20 pixelSha256 3894628ad1f703e74075190e344e3f4b9ebb8303566bd00b8743fbb049cb3523 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 91.029
+spider.test-rough after: after/spider.test-rough.png sha256 71697886718ced58ccd08abca3d1bc9ac28ae182c3f22e88ade8789608b24c20 pixelSha256 3894628ad1f703e74075190e344e3f4b9ebb8303566bd00b8743fbb049cb3523 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 92.779
+spider.test-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+spider.walker-rough before: before/spider.walker-rough.png sha256 8d0d63b3ab27f8c1600379e03a7357250540b05cb12f7581849c469033835ba7 pixelSha256 7b7c4c4a272dd3f1528e3a4a482e984ee8df63ca0717d5a4f0857f947f5e50fe commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 101.054
+spider.walker-rough after: after/spider.walker-rough.png sha256 8d0d63b3ab27f8c1600379e03a7357250540b05cb12f7581849c469033835ba7 pixelSha256 7b7c4c4a272dd3f1528e3a4a482e984ee8df63ca0717d5a4f0857f947f5e50fe commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 101.915
+spider.walker-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+hands.test-rough before: before/hands.test-rough.png sha256 87dc015b5944337638fb11c96db7fbd00df67607f4ad51dcc7fe6a55a99d50bd pixelSha256 6176a0986d6a29a8d65f6e8f63c26c5370adfb9d8a8ac718c3e2c36e09657cc7 commit 0dedd700020e2f990426081772fa338a505b4e10 tier rough 2720x1530 samples None diagnostic None draw seconds 113.344
+hands.test-rough after: after/hands.test-rough.png sha256 87dc015b5944337638fb11c96db7fbd00df67607f4ad51dcc7fe6a55a99d50bd pixelSha256 6176a0986d6a29a8d65f6e8f63c26c5370adfb9d8a8ac718c3e2c36e09657cc7 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier rough 2720x1530 samples None diagnostic None draw seconds 116.374
+hands.test-rough PAIR before against after: pixel hashes THE SAME; 0 px differ
+
+ROUGH: the same: landing.test, boardwalk.test, boardwalk.look, crossing.test, crossing.walker, causeway.test, causeway.head, gate.test, roots.murals, sideroom.test, heart.test, alligator.test, spider.test, spider.walker, hands.test
+ROUGH: differ: flooded.test, flooded.under, logrun.test, roots.test, roots.walker, escape.test, escape.walker
+ROUGH: not whole: none
+
+== The four preview stills: before the turn (02a5577f1) against after the turn (4b89e4027)
+
+flooded.test-standins-preview before the turn: pre/flooded.test-standins-preview.png sha256 b28c4bf2bcfe93d3055c092e2c4a7f7bb827f2bf621a2236f135eb736c1fa94e pixelSha256 e0b094461b76ad29ddf5ef91fbce25689c93001f43a901b7443d2e05dca6ac68 commit 02a5577f154fc6e93ee8d3e276e38e276411595b tier preview 2720x1530 samples None diagnostic standins draw seconds 6.813
+flooded.test-standins-preview after the turn: after/flooded.test-standins-preview.png sha256 b28c4bf2bcfe93d3055c092e2c4a7f7bb827f2bf621a2236f135eb736c1fa94e pixelSha256 e0b094461b76ad29ddf5ef91fbce25689c93001f43a901b7443d2e05dca6ac68 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier preview 2720x1530 samples None diagnostic standins draw seconds 2.839
+flooded.test-standins-preview PAIR before the turn against after the turn: pixel hashes THE SAME; 0 px differ
+
+flooded.test-ids-preview before the turn: pre/flooded.test-ids-preview.png sha256 61b76ad86554ada3ececcd4ebe8fd4088da41185ad5bb8dd1dbcb4d8ea5d7ab2 pixelSha256 4aad9458bf1f0822bfa6b72b2908917be4b1894772d1419ebb5e29b93b178e23 commit 02a5577f154fc6e93ee8d3e276e38e276411595b tier preview 2720x1530 samples None diagnostic ids draw seconds 6.639
+flooded.test-ids-preview after the turn: after/flooded.test-ids-preview.png sha256 61b76ad86554ada3ececcd4ebe8fd4088da41185ad5bb8dd1dbcb4d8ea5d7ab2 pixelSha256 4aad9458bf1f0822bfa6b72b2908917be4b1894772d1419ebb5e29b93b178e23 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier preview 2720x1530 samples None diagnostic ids draw seconds 2.669
+flooded.test-ids-preview PAIR before the turn against after the turn: pixel hashes THE SAME; 0 px differ
+
+flooded.under-standins-preview before the turn: pre/flooded.under-standins-preview.png sha256 8f201fd8c5842e9ef55ddce1040de351f6e47625b205dfd3beabb932a6212454 pixelSha256 393256db9bd909f0c24d3c656cb810ad871d1551b8f3f31a25975b141fd87558 commit 02a5577f154fc6e93ee8d3e276e38e276411595b tier preview 2720x1530 samples None diagnostic standins draw seconds 3.312
+flooded.under-standins-preview after the turn: after/flooded.under-standins-preview.png sha256 8f201fd8c5842e9ef55ddce1040de351f6e47625b205dfd3beabb932a6212454 pixelSha256 393256db9bd909f0c24d3c656cb810ad871d1551b8f3f31a25975b141fd87558 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier preview 2720x1530 samples None diagnostic standins draw seconds 2.956
+flooded.under-standins-preview PAIR before the turn against after the turn: pixel hashes THE SAME; 0 px differ
+
+flooded.under-ids-preview before the turn: pre/flooded.under-ids-preview.png sha256 31a06619874a7185299554dbafe243679d2839a030873a84e30868fb65286da4 pixelSha256 2c3dbb77ffbf55a75ba205e031804b7b9f355a1ae0bd5e38b849975d06f35e4a commit 02a5577f154fc6e93ee8d3e276e38e276411595b tier preview 2720x1530 samples None diagnostic ids draw seconds 3.287
+flooded.under-ids-preview after the turn: after/flooded.under-ids-preview.png sha256 31a06619874a7185299554dbafe243679d2839a030873a84e30868fb65286da4 pixelSha256 2c3dbb77ffbf55a75ba205e031804b7b9f355a1ae0bd5e38b849975d06f35e4a commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier preview 2720x1530 samples None diagnostic ids draw seconds 2.81
+flooded.under-ids-preview PAIR before the turn against after the turn: pixel hashes THE SAME; 0 px differ
+
+== The stand-ins stills of logrun.test and roots.test at the preview tier: before (0dedd7000) against after (4b89e4027)
+
+logrun.test-standins-preview before: before/logrun.test-standins-preview.png sha256 8a7ca1d8680b6d047e5cd6f098d7e15d152a4d9549b0ee8b5ecab045699561fd pixelSha256 c488d56a08776a79efac403f870f34bb9cf82f3059dc90cf423a49a52fad1c22 commit 0dedd700020e2f990426081772fa338a505b4e10 tier preview 2720x1530 samples None diagnostic standins draw seconds 3.338
+logrun.test-standins-preview after: after/logrun.test-standins-preview.png sha256 7060ade7a95cbc6cb032b5aff5280c8907d088afedfa8ed1fbda428b9eb42d82 pixelSha256 ab2185d4f7ae9b4b2f9149f11fc95bb223124f0f505123768e17b4efedc99e31 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier preview 2720x1530 samples None diagnostic standins draw seconds 3.08
+logrun.test-standins-preview PAIR before against after: pixel hashes DIFFER; 327 px differ of 4161600; box x 1211 to 1307, y 1000 to 1005; largest step 142 of 255
+
+roots.test-standins-preview before: before/roots.test-standins-preview.png sha256 098c20991dd85e95750c668f8462b651f1066a815567bd2d0a9c29152212f67f pixelSha256 74b09f23730c361e3678ab0adc85ea978e4f0139b5b822596bdeeca32789aabf commit 0dedd700020e2f990426081772fa338a505b4e10 tier preview 2720x1530 samples None diagnostic standins draw seconds 3.073
+roots.test-standins-preview after: after/roots.test-standins-preview.png sha256 868fbc6b99e834f25d6a3a1cdfdc44749cd6027fb98956f327c9e072455a958b pixelSha256 9ad12f375d39f0e169d9bb69c848435da7351a1b996eb75524fd44da8dd38f38 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711 tier preview 2720x1530 samples None diagnostic standins draw seconds 3.225
+roots.test-standins-preview PAIR before against after: pixel hashes DIFFER; 523 px differ of 4161600; box x 1339 to 1469, y 1139 to 1146; largest step 142 of 255
+

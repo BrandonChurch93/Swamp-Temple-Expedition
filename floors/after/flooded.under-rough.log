@@ -1,0 +1,12 @@
+command: npm run still -- --scene world --view flooded.under --tier rough  --out out/work/floors-turn/after/flooded.under-rough.png
+head: 4b89e4027a9185a9f35feac0aef4303d0cb80711; try 1; start 3:11:24 PM MT, Dec 9
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view flooded.under --tier rough --out out/work/floors-turn/after/flooded.under-rough.png
+
+still: out/work/floors-turn/after/flooded.under-rough.png
+  the world, the view flooded.under in the state it names: the preset flooded at tick 0; from the camera of S10 in area 7; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), 74.05 s to draw, 2.23 s to load
+  sha256 24d4a37ca7930f132f346befc99da9138a166c0823fa76ba7de7b35b39a93f25
+  STAND-IN in part: the list the picture is drawn from names 327 built models of 322 parts, and 13 stand-in pieces of 13 parts drawn grey beside them, which stand in for what is not built yet.
+end 3:12:43 PM MT, Dec 9; exit 0; seconds 79.66559; least free disk 1017 MB (df -m /, read every 2 s)

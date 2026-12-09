@@ -1,0 +1,40 @@
+#!/bin/bash
+# n3405 / n3560: the floors' turn. Draws stills in the main clone at the head it stands on, one at a time. No source is changed here.
+# usage: run.sh <label> <expected head> <build yes|no> <spec>...   spec = row:tier[:diagnostic]
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 1
+L=$1; HEAD=$2; BUILD=$3; shift 3
+O=out/work/floors-turn/$L; mkdir -p $O; S=out/work/floors-turn/status-$L.txt
+now() { TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d'; }
+free() { df -m / | tail -1 | awk '{print $4}'; }
+echo "started $(now); label $L; head $(git rev-parse HEAD); tree $(git rev-parse 'HEAD^{tree}'); tracked changes [$(git status --porcelain --untracked-files=no | tr '\n' ';')]; free $(free) MB" >> $S
+[ "$(git rev-parse HEAD)" = "$HEAD" ] || { echo "head is not the named head $HEAD: nothing drawn"; echo ended; } >> $S
+[ "$(git rev-parse HEAD)" = "$HEAD" ] || exit 1
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "tree not clean: nothing drawn" >> $S; echo ended >> $S; exit 1; }
+if [ "$BUILD" = yes ]; then
+  [ "$(free)" -ge 600 ] || { echo "under 600 MB before the build: nothing drawn" >> $S; echo ended >> $S; exit 1; }
+  npm run build > $O/build.log 2>&1; E=$?; echo "build exit $E, ended $(now), free $(free) MB" >> $S; [ $E -eq 0 ] || { echo ended >> $S; exit 1; }
+fi
+for SPEC in "$@"; do
+  ROW=${SPEC%%:*}; REST=${SPEC#*:}; TIER=${REST%%:*}; DIAG=""; [ "$REST" != "$TIER" ] && DIAG=${REST#*:}
+  N=$ROW${DIAG:+-$DIAG}-$TIER
+  F=$(free); [ "$F" -ge 600 ] || { echo "$N: under 600 MB ($F): not drawn; the run ends" >> $S; break; }
+  OK=0
+  for TRY in 1 2; do
+    CMD="npm run still -- --scene world --view $ROW --tier $TIER ${DIAG:+--diagnostic $DIAG} --out $O/$N.png"
+    echo "command: $CMD" > $O/$N.log; echo "head: $(git rev-parse HEAD); try $TRY; start $(now)" >> $O/$N.log
+    ST="$(now)"; T0=$(date +%s.%N); MIN=$(free)
+    $CMD >> $O/$N.log 2>&1 & P=$!
+    while kill -0 $P 2>/dev/null; do F=$(free); [ "$F" -lt "$MIN" ] && MIN=$F
+      if [ "$F" -lt 300 ]; then echo "$N: UNDER 300 MB ($F): draw stopped" >> $S; pkill -P $P; kill $P; wait $P; for Q in png json; do if [ -f $O/$N.$Q ]; then mv $O/$N.$Q $O/$N.$Q.left-try$TRY; fi; done; echo "stopped under 300 MB" >> $O/$N.log; echo ended >> $S; exit 2; fi
+      sleep 2; done
+    wait $P; E=$?; T1=$(date +%s.%N); EN="$(now)"; SEC=$(echo "$T1 - $T0" | bc | cut -c1-8)
+    echo "end $EN; exit $E; seconds $SEC; least free disk $MIN MB (df -m /, read every 2 s)" >> $O/$N.log
+    H=$(node -e "try{const r=JSON.parse(require('fs').readFileSync('$O/$N.json','utf8'));console.log(r.pixelSha256+' commit '+(r.drawnBy&&r.drawnBy.commit))}catch(e){console.log('no-record')}")
+    echo "STILL $L $N try $TRY exit $E start [$ST] end [$EN] seconds $SEC leastFreeMB $MIN pixelSha256 $H" >> $S
+    [ $E -eq 0 ] && [ -f $O/$N.png ] && [ "$H" != "no-record" ] && { OK=1; break; }
+    for Q in png json; do if [ -f $O/$N.$Q ]; then mv $O/$N.$Q $O/$N.$Q.left-try$TRY; fi; done
+  done
+  [ $OK -eq 1 ] || echo "$N: failed twice, left" >> $S
+done
+echo "disk after: $(free) MB free; head $(git rev-parse HEAD); tracked changes [$(git status --porcelain --untracked-files=no | tr '\n' ';')]; ended $(now)" >> $S
+echo ended >> $S

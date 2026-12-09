@@ -1,0 +1,16 @@
+pre flooded.test 2720x1530: px of the stand-ins still that read as a share of the mark colour (1.0, 0.12, 0.55): 1098746 of 4161600
+  floor 1 ((177.8, 220.5, 165.8)): 0 px in the ids still
+  floor 2 ((124.5, 224.2, 165.8)): 0 px in the ids still
+  floor 3 ((206.2, 222.8, 165.8)): 0 px in the ids still
+pre flooded.under 2720x1530: px of the stand-ins still that read as a share of the mark colour (1.0, 0.12, 0.55): 893905 of 4161600
+  floor 1 ((177.8, 220.5, 165.8)): 0 px in the ids still
+  floor 2 ((124.5, 224.2, 165.8)): 0 px in the ids still
+  floor 3 ((206.2, 222.8, 165.8)): 1210 px in the ids still (box x 1114 to 1483, y 662 to 671); at those px the stand-ins still: grey 1210, a share of the mark colour 0, other 0; most frequent there: (77, 77, 77) 1210 px
+after flooded.test 2720x1530: px of the stand-ins still that read as a share of the mark colour (1.0, 0.12, 0.55): 1098746 of 4161600
+  floor 1 ((177.8, 220.5, 165.8)): 0 px in the ids still
+  floor 2 ((124.5, 224.2, 165.8)): 0 px in the ids still
+  floor 3 ((206.2, 222.8, 165.8)): 0 px in the ids still
+after flooded.under 2720x1530: px of the stand-ins still that read as a share of the mark colour (1.0, 0.12, 0.55): 893905 of 4161600
+  floor 1 ((177.8, 220.5, 165.8)): 0 px in the ids still
+  floor 2 ((124.5, 224.2, 165.8)): 0 px in the ids still
+  floor 3 ((206.2, 222.8, 165.8)): 1210 px in the ids still (box x 1114 to 1483, y 662 to 671); at those px the stand-ins still: grey 1210, a share of the mark colour 0, other 0; most frequent there: (77, 77, 77) 1210 px

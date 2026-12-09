@@ -1,0 +1,12 @@
+command: npm run still -- --scene world --view escape.test --tier rough  --out out/work/floors-turn/after/escape.test-rough.png
+head: 4b89e4027a9185a9f35feac0aef4303d0cb80711; try 1; start 3:37:08 PM MT, Dec 9
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.test --tier rough --out out/work/floors-turn/after/escape.test-rough.png
+
+still: out/work/floors-turn/after/escape.test-rough.png
+  the world, the view escape.test in the state it names: the preset escape at tick 900; from the camera of S13 in area 9; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), 132.46 s to draw, 1.99 s to load
+  sha256 c32d5bd39428a02900a51c9d2257009bc5ade2aabbf8788c7f7afcdcab492ffc
+  STAND-IN in part: the list the picture is drawn from names 327 built models of 322 parts, and 13 stand-in pieces of 13 parts drawn grey beside them, which stand in for what is not built yet.
+end 3:39:27 PM MT, Dec 9; exit 0; seconds 138.5301; least free disk 925 MB (df -m /, read every 2 s)
