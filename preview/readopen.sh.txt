@@ -1,0 +1,19 @@
+#!/bin/sh
+# The SHORT reading after a memory cut (n3479, the lead's ruling of 12:02 PM MT, Dec 9): the open notes, newest first,
+# whole, with the rules block at the end of each, then the last lines of STATE. Run ALONE, max_output_tokens 40000,
+# before any other step. It writes out/work/read-stamp when every open note was printed.
+W=/home/user/workspace/Swamp-Temple-Expedition/out/work
+B=$W/briefs
+echo "SHORT RE-READ (n3479); clock $(TZ=America/Boise date '+%-I:%M:%S %p') MT; $(wc -l < $B/ORDER.txt) notes in ORDER.txt, the newest $(head -1 $B/ORDER.txt)"
+NEW=$(cd $B && ls -t *to-tools-builder.md | head -1); TOP=$(head -1 $B/ORDER.txt)
+case "$NEW" in "$TOP"*) ;; *) echo "WARNING: the newest saved file is $NEW, the top of ORDER.txt is $TOP";; esac
+cat $W/OPEN-NOTES.txt
+MISS=0
+for n in $(awk '/^OPEN$/{p=1;next} /^READ WHEN/{p=0} p' $W/OPEN-NOTES.txt); do
+  f=$(ls $B/*-${n}-to-tools-builder.md 2>/dev/null | head -1)
+  echo "== $n"
+  if [ -z "$f" ]; then echo "MISSING FILE"; MISS=1; else head -n 1 "$f" | cut -c1-420; tail -n +2 "$f"; fi
+done
+case "$TOP" in *$(awk '/^OPEN$/{getline; print; exit}' $W/OPEN-NOTES.txt)*) ;; *) echo "WARNING: the newest note $TOP is not the first of the open list: read it too (cat its file) and mend OPEN-NOTES.txt"; MISS=1;; esac
+echo "== STATE (last 12 lines)"; tail -12 $W/STATE.md | cut -c1-1100
+if [ $MISS = 0 ]; then touch $W/read-stamp; echo "== OPEN NOTES PRINTED: read-stamp written $(TZ=America/Boise date '+%-I:%M:%S %p') MT"; else echo "== NOT STAMPED: mend the list, read the missing note, run again"; fi

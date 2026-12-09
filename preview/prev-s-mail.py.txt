@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""The figures of a whole sweep of range 6 for its mail: copies into out/work/attach/, sums, ffprobe, repeats, stand-ins. Usage: prev-s-mail.py <sweep> [<k> <fromIndex> <toIndex>]  (default 6 15872 18024)"""
+import hashlib, json, os, shutil, subprocess, sys
+R='/home/user/workspace/Swamp-Temple-Expedition/out/work'; A=f'{R}/attach'; W=f'{R}/pairs/wt'
+sw=int(sys.argv[1]); K=sys.argv[2] if len(sys.argv)>2 else '6'; FA=int(sys.argv[3]) if len(sys.argv)>3 else 15872; FB=int(sys.argv[4]) if len(sys.argv)>4 else 18024
+O=f'{R}/prev/r{K}'
+def sha(p): return hashlib.sha256(open(p,'rb').read()).hexdigest()
+out=[f'range {K}, sweep {sw}: take frames {FA} to {FB} (ticks {2*FA} to {2*FB})']
+mp4=f'{O}/r{K}-s{sw}.mp4'
+files=[mp4]
+seams=json.load(open(f'{O}/seams.json'))
+if sw==1: files+= [seams['first']['file'], seams['extra']['file']]
+for f in files:
+    c=f'{A}/' + (os.path.basename(f) if os.path.basename(f).startswith('r') else f'r{K}-' + os.path.basename(f)); shutil.copyfile(f,c)
+    a,b=sha(f),sha(c)
+    out.append(f"{os.path.basename(c)}: {os.path.getsize(f)} bytes; sha256 in its place {a}; the copy {'the same' if a==b else 'DIFFERS '+b}")
+for k in ('first','extra'):
+    s=seams[k]; out.append(f"seam {k}: tick {s['tick']}, index {s['index']}; file sha256 {s['sha256']} (the record's {'the same' if s['sha256']==s['recordSha256'] else s['recordSha256']}); pixelSha256 {s['pixelSha256']}")
+p=subprocess.run(['ffprobe','-v','error','-count_frames','-select_streams','v:0','-show_entries','stream=codec_name,width,height,r_frame_rate,avg_frame_rate,nb_read_frames,duration,pix_fmt:format=duration,size,bit_rate,nb_streams','-of','default=nw=1',mp4],capture_output=True,text=True).stdout.split()
+out.append('ffprobe: '+'; '.join(p))
+rep=json.load(open(f'{O}/repeats.json')) if os.path.exists(f'{O}/repeats.json') else []
+out.append(f"runs repeated: {len(rep)}"+''.join(f"\n  sweep {r['sweep']} run {r['run']} try {r['try']}: closed browser {r.get('closedBrowser')}; {r.get('message','')[-300:]}" for r in rep))
+t=json.load(open(f'{O}/frames-s{sw}.json')); secs=sorted(x['seconds'] for x in t)
+out.append(f"sweep {sw}: {len(t)} drawn frames in the table; seconds a frame: median {secs[len(secs)//2]:.1f}, least {secs[0]:.1f}, most {secs[-1]:.1f}; first drawn {min(x['at'] for x in t)}, last {max(x['at'] for x in t)} (UTC)")
+areas=json.load(open(f'{W}/out/work/takes/whole.take.json'))['areas']
+by={}
+for d in sorted(os.listdir(f'{W}/out/work/seq')):
+    if d.startswith(f'r{K}-s{sw}-') and os.path.exists(f'{W}/out/work/seq/{d}/record.json'):
+        for s in json.load(open(f'{W}/out/work/seq/{d}/record.json')).get('standIns',[]): by.setdefault(s['unit'],set()).add(f"{s['part']} ({s['pieces']})")
+mine=[a['unit'] for i,a in enumerate(areas) if a['tick']<2*FB and (areas[i+1]['tick'] if i+1<len(areas) else 10**9)>2*FA]
+out.append(f"units of the range by the take's areas: {', '.join(mine)}")
+out.append("stand-ins the records of the page name (standIns), by unit (part, pieces): ")
+for u in sorted(by, key=lambda u:(u not in mine,u)): out.append(f"  {u}{'' if u in mine else ' (not a unit of this range)'}: {'; '.join(sorted(by[u]))}")
+for u in mine:
+    if u not in by: out.append(f"  {u}: none named by the records")
+open(f'{A}/r{K}-s{sw}-figures.txt','w').write('\n'.join(out)+'\n'); print('\n'.join(out))
