@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: 102 on `main`; 103 is laid next.
+- Open step: batches: 103 on `main`; the record batch next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1054,7 +1054,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `a244f4fc` on `main` |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3132: the wall's trial | `fa1e8c4e` on `main` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 103 | batch 102 `b9205df3` on `main` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | The records | batch 103 `e944d992` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `597691ae` on `main` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3127: falls, heart, gate | `5a15fa94` on `main` |
@@ -2838,6 +2838,12 @@ none
 - Dec 8, 2026, 11:29 PM MT: Fault 36: 11:25 PM MT, the deputy's: the 482nd reading came after a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk. Mend: none new; the rule stands as written.
 - Dec 8, 2026, 11:32 PM MT: Removed to make room, on the lead's word (11:28 PM MT): the deputy's scratch copy out/work/trial, 384 MB; its stills and notes moved to out/work/stills/from-trial first. Free: 1,499 MB before, 1858 MB after. A logged command lays it again.
 - Dec 8, 2026, 11:36 PM MT: kit/FAULTS.md, sideroom-1, added on the lead's word: the live walk carries him upright under the side passage's roof (two code places read; walk's probe STATED, 37 of 37 ticks over its face). Open; not graded; the lead's reading: severe.
+- Dec 9, 2026, 1:21 AM MT: compaction, the four-hundred-and-eighty-third; reading never made, picture check not run before the next cut. late, the thirty-seventh; no picture opened.
+- Dec 9, 2026, 1:21 AM MT: Fault 37: 12:11 to 12:58 AM MT, the deputy's: the 483rd reading was never made; mails and notes went on until the next cut. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 1:21 AM MT: compaction, the four-hundred-and-eighty-fourth; picture check pass, 26 of 26 (1:02 AM). late, the thirty-eighth: notes and a mail went first; no picture opened.
+- Dec 9, 2026, 1:21 AM MT: Fault 38: 12:58 AM MT, the deputy's: the 484th reading came after a file read, two notes to builders, a mail to the lead, a saved mail and a fetch. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 1:21 AM MT: Batch 103 on `main`, the lead's word: tools' `e944d992`, 22 files (the hands' idol, the gate's take 160, the flooded room's takes 53, 54); the four green on that tree.
+- Dec 9, 2026, 1:23 AM MT: Listed in kit/FAULTS.md on the lead's order (12:23 and 12:43 AM MT): flooded-1, open: no part stands beside the stair's sill; 32,261 px with no part on one frame of main. Not graded; no mend now.
 
 ## From planning (Dec 1, 2026)
 
