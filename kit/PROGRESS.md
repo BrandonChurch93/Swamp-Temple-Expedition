@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: 101 on `main`; 102 is laid next.
+- Open step: batches: 102 on `main`; 103 is laid next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1048,15 +1048,15 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `a244f4fc` on `main` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3132: the wall's trial | `7904e084` on `main` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 102 | batch 101 `e0601f9f` on `main` |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3132: the wall's trial | `fa1e8c4e` on `main` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 103 | batch 102 `b9205df3` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `659f98b1` on `main` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `597691ae` on `main` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3127: falls, heart, gate | `5a15fa94` on `main` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Note n3090: the idol first, then the hand | `a31dfd5e` on `main` |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider; the fish of `S10` | `cdbe2d72` on `main`; the hang stays out |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `5356f122` on `main` |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3125: the far air | `165a1437` on `main` |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider; the fish of `S10` | `22845f62` on `main`; the hang stays out |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `0d13687f` on `main` |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3125: the far air | `57ce1677` on `main` |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3124: the plinths' rings | `ac871c93` on `main` |
 | `look_a_photoreal_artist` | Dec 8, 2026, 2:32 PM MT | 120 min | none | Note n3153: the room's depth under water, the side room's light | at work |
 
@@ -2803,6 +2803,8 @@ none
 - Dec 8, 2026, 5:24 PM MT: compaction, the four-hundred-and-seventy-third; picture check pass, 26 of 26 (5:24 PM). late, the twenty-fourth: three mails to the lead, a note, two saved mails and a scratch removal went first.
 - Dec 8, 2026, 5:25 PM MT: the deputy removed its own unit run's test output from the scratch copy (`out/work/trial/out/work/test-site`): 1,005 MB freed (addendum 004, rule 10). Scratch branches: `scratch/trial132` `857752e9`, `scratch/trial4` `0b862fcb`. Clock ticked 5:25 PM.
 - Dec 8, 2026, 5:47 PM MT: Hourly package; the landing at film tier on batch 102's tree, the falls' third trial and the side room's walls take 2 opened, unmarked. Clock ticked 5:46 PM. Package: `out/work/share/s2821/`.
+- Dec 8, 2026, 6:14 PM MT: batch 102 `b9205df3` merged: tsc 0, build 0; four lines green (STATED by tools; its raw output read).
+- Dec 8, 2026, 6:15 PM MT: compaction, the four-hundred-and-seventy-fourth; picture check pass, 26 of 26 (6:15 PM). late, the twenty-sixth: a mail, a note, merge steps first. The cut before it was never read: the twenty-fifth.
 
 ## From planning (Dec 1, 2026)
 
