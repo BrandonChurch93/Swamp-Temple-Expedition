@@ -1,0 +1,17 @@
+SEQ-ALONE START 08:41:43 on 23670d067874814c165de5d7ed53dde2e09021d7
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/tools/seq.test.mjs [2m([22m[2m32 tests[22m[2m)[22m[33m 305239[2mms[22m[39m
+     [33m[2m✓[22m[39m the command refuses a handed figure for a run of frames at another tier, before a folder is made or a page opened [33m 694[2mms[22m[39m
+     [33m[2m✓[22m[39m reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame [33m 82196[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses the whole preview of a take that enters one area only, and a file of another format name, each in words and with a code that is not 0 [33m 3418[2mms[22m[39m
+     [33m[2m✓[22m[39m the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them [33m 107794[2mms[22m[39m
+     [33m[2m✓[22m[39m the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused [33m 111068[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 15:41:44
+[2m   Duration [22m 305.62s[2m (transform 332ms, setup 0ms, import 190ms, tests 305.24s, environment 0ms)[22m
+
+SEQ-ALONE EXIT 0 08:46:50
