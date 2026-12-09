@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:25 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:30 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -25,6 +25,15 @@ creatures_builder to the lead. Written 2:25 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 2:30 AM MT, Dec 9: slip 369 (my report of 2:27 AM went before the reread); a scratch measure written, not run
+
+- Slip 369 (about 2:26 AM to 2:29 AM MT, Dec 9, nothing running): after a cut of my memory nine commands went before the reread of my brief, though my own summary said the reread comes first. They were: a read of my report's scratch script and two mends of it; the script run; my report committed and pushed on `agent/creatures-report` (`04141cdc86148217ac18fbeefa4a8cc0826c54ab`, report text alone, 2:27 AM MT); reads of my two scratch scripts for the proof, and by git of main's still tool, of the ids colour's code and of the spider's parts file; one new scratch script written (below), not run; and a wait loop started. No mail, no picture opened or made, no draw, nothing deleted, no file of a merged branch written. The reread was done whole after it. The reread has not held fifty-two times since 4:25 PM MT, Dec 8; the cause is the same each time: I act on my summary's list of next steps before I read. That report names slips up to 368; this one is said in the next.
+- That report of 2:27 AM MT says slip 368 and sets right one line of its form of 2:24 AM MT, which undercounted: three merges of main since my last report (entries 532, 534 and 538), not two, and five patch scripts of the batch's text, not four. Read again against my notes after the reread: it stands.
+- Written in my scratch folder, never in the repo, NOT RUN: a measure by code for the lead's test of n3391 on my four further rows. From a before and an after still and their two ids stills it counts the differing px that lie on the animal's id colour or within 2 px of it, and those off it, with the box of those off it as numbers. It marks and writes no picture. It runs only after the stills are drawn, and those wait for the deputy's word with main's head.
+- No newer line of the lead has reached me; the deputy's newest is n3391. Nothing is drawn and main is not merged into `agent/creatures-take38` before the deputy's word with main's head.
+- Main has not moved since entry 539.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 2:25 AM MT, Dec 9: slip 368 (entry 538 and my report went before the reread); my report is pushed
 
 - Slip 368 (about 2:22 AM to 2:25 AM MT, Dec 9, nothing running): after a cut of my memory fourteen commands went before the reread of my brief, though my own summary said the reread comes first. They were: a read by git of what main brought; entry 538 written, committed and pushed with the merge of main (report text alone); reads of my report's scratch scripts and their mends; a scratch script that makes the batch's text say how my four ended (its copy for a mail renewed, not mailed); and my report committed and pushed on `agent/creatures-report` (`37c02f6b1b75ab825a117785408a670198dbff56`, report text alone, 2:24 AM MT). No mail, no picture opened or made, no draw, nothing deleted, nothing started or stopped. The reread was done whole after it. The reread has not held fifty-one times since 4:25 PM MT, Dec 8; the cause is the same each time: I act on my summary's list of next steps before I read. That report names slips up to 367; this one is said in the next.
