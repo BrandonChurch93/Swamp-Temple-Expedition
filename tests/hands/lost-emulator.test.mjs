@@ -17,6 +17,7 @@
 // (the disc, the idol), and the reading of the lines as pictures in the brightest and the darkest place. The
 // walker who arrives at the shut way without a thing is held by tests/hands/arrive-emulator.test.mjs, the
 // stone disc set down while he cuts beside it by tests/hands/disc-emulator.test.mjs.
+// The same loss at a desktop, with no device and no session: tests/hands/desk-run.test.mjs.
 // The test hands the page's display frames out itself, as tests/hands/page.test.mjs does: a frame is asked
 // after each change of the emulator and the page says that the device read it. It waits for that frame itself,
 // never for a time. A page whose graphics context the machine lost is taken once more, and no third time

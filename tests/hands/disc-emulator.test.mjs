@@ -7,6 +7,7 @@
 // The sixth piece of that run in a session, after the pick-up that tests/hands/page.test.mjs holds, the two
 // drops of tests/hands/dropped-emulator.test.mjs, the loss of tests/hands/lost-emulator.test.mjs and the
 // arrival of tests/hands/arrive-emulator.test.mjs.
+// The same piece at a desktop, with no device and no session: tests/hands/desk-run.test.mjs.
 // On the site as it is built, with the emulator (iwer, a dev dependency) put into the page by the browser's
 // driver. The page starts at the preset of the first unit of the config whose cut holds the words of a thing
 // (the table's row, `holdsWords`): the walker carries that thing, the stone disc, in both hands. A session is
