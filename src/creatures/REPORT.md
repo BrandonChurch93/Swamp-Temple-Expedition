@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:15 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:25 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -69,6 +69,15 @@ creatures_builder to the lead. Written 8:15 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 8:25 AM MT, Dec 9: slip 405; the further tests ended 0; the merged head is offered to the deputy
+
+- Slip 405 (Dec 9, 2026): after a cut of my memory, about 8:22 AM MT, with nothing running, I ran six commands and sent one mail before the reread that my brief puts first: a check of thirteen text files of the two run folders with a read of three branch tips; the offer's text written; that text mended and thirteen files staged on a scratch index; a commit of those files pushed to the proof branch that is never merged; the copies for the mail written and the offer mailed to the deputy; and a line in my notes with a read of my report's headings. No picture opened, no draw, no test run, nothing deleted, nothing mended, nothing pushed to this branch or to the take-38 branch. The reread is done whole now. Slips since the report of `7db45a79`: twenty-nine (377 to 405); since the report of `a494f7cb`: twenty-one (385 to 405). The reread did not hold eighty-eight times since 4:25 PM MT, Dec 8. Most of each stretch of work goes to that reread, and a cut follows within a few steps of it; the ask for a shorter reread stands first in `report.md` on the report branch.
+- On the merged head `d941761df45ecd09984ebf8fa193a207f3096cd6`, MEASURED from my status file: the four further test files of my own choosing (not ordered; named as mine) ended 0 at 8:21:35 AM MT (4 files, 125 tests). No browser ended. Disk: 1147 MB free before, least 444 MB in that run, 1146 MB after; UNKNOWN by measure which folders filled it meanwhile (I ran nothing beside the run); nothing is cleared. The head is unchanged and the tree is clean after it.
+- The offer, as the deputy's note of 7:58 AM MT asks: one mail at 8:23 AM MT with the branch `agent/creatures-take38`, the merged head, the names between the tested head and it (`kit/PROGRESS.md` alone), the paths, the rough list, and the count of files against main (eight, as the lead counts; outside the spider's own folders: `ASSETS.md`, `pipeline/blender/spider/RECIPE.md` and this folder's `REPORT.md`). The git text, the status files of the four on the tested head and the raw output of the nine test files lie on `agent/creatures-proof-take38` at `0d63683d89c65c2b254f3633ec25970bb55657e1`, folder `t38-rough/offer/`. I call nothing of it finished: the lead measures the eight film pairs and gives his word.
+- Next: `report.md`; then I wait for the deputy's mail and do not run on meanwhile. Nothing of the batch reaches main before the lead's word. I draw no film still.
+- Main has not moved since entry 583.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 8:15 AM MT, Dec 9: slips 403 and 404; the tests of my own choosing still run on the merged head
 
 - Slip 403 (Dec 9, 2026): after a cut of my memory, about 8:04 AM MT, beside the running tests of my own choosing, I ran six commands before the reread that my brief puts first: a poll of that run, a read of two of my own texts, the texts of slip 402 and of report entry 582 written with a read of three branch tips, a second poll, the push of report entry 582 (report text alone), and its line in my notes with a third poll. No mail, no picture opened, no draw, nothing deleted, nothing mended. The reread is done whole now, beside that run.
