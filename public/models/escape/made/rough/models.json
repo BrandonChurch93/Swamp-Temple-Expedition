@@ -11,8 +11,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 1200,
-   "bytes": 89380,
-   "sha256": "a52a799e8b67043612330a670ad8699c84bb7656291cea40b9f3491387cc014e"
+   "bytes": 80644,
+   "sha256": "a30adb8fc4231d69e748216fd4cc755a67b62b3bdcf767f23835cd3536525b38"
   },
   {
    "part": "escape.flat-boat-waiting",
