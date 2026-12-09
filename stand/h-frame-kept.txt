@@ -1,0 +1,37 @@
+the journal's top by the layout: middle -5.91,-0.7949999999999999,-36.93, 0.45 by 0.35 m; the reading's stand: feet -5.207,-0.845,-36.787, ticks 28876 to 30792 (1917)
+bent down (eyes under 1.3 m over his feet): 334 ticks (28876 to 29209); its middle inside the frame at 334 ticks; all 63 points inside at 0, none inside at 0; mean share inside 0.873; its middle's y in the frame -0.89 to -0.54 (mean -0.58)
+upright: 1583 ticks (29210 to 30792); its middle inside the frame at 2 ticks; all 63 points inside at 0, none inside at 847; mean share inside 0.144; its middle's y in the frame -16.42 to -0.92 (mean -3.81)
+the whole stand: 1917 ticks (28876 to 30792); its middle inside the frame at 336 ticks; all 63 points inside at 0, none inside at 847; mean share inside 0.271; its middle's y in the frame -16.42 to -0.54 (mean -3.24)
+the stand's middle tick 29834: its middle at x 1.087, y -6.597 of his frame; 0 of 63 points inside; the top spans 134.83 percent of the frame's area (all of it, inside or not)
+T 28876 eyes 1.02 m over his feet; middle x 0.19 y -0.55; inside 56/63; spans 9.04%
+T 28936 eyes 1.02 m over his feet; middle x 0.18 y -0.55; inside 56/63; spans 8.97%
+T 28996 eyes 1.02 m over his feet; middle x 0.17 y -0.55; inside 56/63; spans 8.95%
+T 29056 eyes 1.23 m over his feet; middle x 0.14 y -0.78; inside 49/63; spans 7.68%
+T 29116 eyes 1.02 m over his feet; middle x 0.16 y -0.54; inside 56/63; spans 8.95%
+T 29176 eyes 1.02 m over his feet; middle x 0.17 y -0.54; inside 56/63; spans 8.95%
+T 29236 eyes 1.62 m over his feet; middle x 0.37 y -1.75; inside 0/63; spans 8.64%
+T 29296 eyes 1.65 m over his feet; middle x 0.39 y -1.76; inside 0/63; spans 8.54%
+T 29356 eyes 1.65 m over his feet; middle x 0.26 y -1.28; inside 9/63; spans 6.36%
+T 29416 eyes 1.65 m over his feet; middle x 0.14 y -1.15; inside 21/63; spans 5.80%
+T 29476 eyes 1.65 m over his feet; middle x -0.48 y -4.56; inside 0/63; spans 43.31%
+T 29536 eyes 1.65 m over his feet; middle x -0.79 y -6.81; inside 0/63; spans 136.84%
+T 29596 eyes 1.65 m over his feet; middle x 0.02 y -1.23; inside 12/63; spans 5.99%
+T 29656 eyes 1.65 m over his feet; middle x 0.12 y -1.14; inside 21/63; spans 5.76%
+T 29716 eyes 1.65 m over his feet; middle x 0.12 y -1.15; inside 21/63; spans 5.75%
+T 29776 eyes 1.65 m over his feet; middle x 0.41 y -2.45; inside 0/63; spans 12.76%
+T 29836 eyes 1.65 m over his feet; middle x 1.09 y -6.61; inside 0/63; spans 135.37%
+T 29896 eyes 1.65 m over his feet; middle x 1.00 y -6.11; inside 0/63; spans 105.82%
+T 29956 eyes 1.65 m over his feet; middle x 0.14 y -1.15; inside 21/63; spans 5.79%
+T 30016 eyes 1.65 m over his feet; middle x 0.13 y -1.15; inside 21/63; spans 5.77%
+T 30076 eyes 1.65 m over his feet; middle x -1.07 y -11.10; inside 0/63; spans 893.00%
+T 30136 eyes 1.65 m over his feet; middle x -1.70 y -16.16; inside 0/63; spans NaN%
+T 30196 eyes 1.65 m over his feet; middle x -0.12 y -2.16; inside 0/63; spans 10.11%
+T 30256 eyes 1.65 m over his feet; middle x 0.12 y -1.14; inside 21/63; spans 5.74%
+T 30316 eyes 1.65 m over his feet; middle x 0.12 y -1.14; inside 21/63; spans 5.77%
+T 30376 eyes 1.65 m over his feet; middle x 0.35 y -2.13; inside 0/63; spans 10.43%
+T 30436 eyes 1.65 m over his feet; middle x 1.08 y -6.94; inside 0/63; spans 156.84%
+T 30496 eyes 1.65 m over his feet; middle x 0.17 y -1.20; inside 14/63; spans 5.96%
+T 30556 eyes 1.65 m over his feet; middle x 0.13 y -1.15; inside 21/63; spans 5.77%
+T 30616 eyes 1.65 m over his feet; middle x 0.14 y -1.15; inside 21/63; spans 5.80%
+T 30676 eyes 1.65 m over his feet; middle x -0.47 y -4.56; inside 0/63; spans 43.67%
+T 30736 eyes 1.65 m over his feet; middle x -0.83 y -7.24; inside 0/63; spans 165.75%

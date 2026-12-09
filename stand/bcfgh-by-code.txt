@@ -1,0 +1,45 @@
+The reading's stand: proofs (b), (c), (f), (g) by code, and where the journal falls in his frame, by code (towards (h); nothing drawn).
+Written 3:01 AM MT, Dec 9, 2026. MEASURED on the stand's tree dc4eed2c0 (src/perform the same on 033862ff2, by git) and on the kept
+take's tree K = 9d001f73f (main b902d90cd with the batch 14019dd2; local). Raw: the files named at each line, in this folder.
+The layout's journal: box, centre (-5.91, -0.82, -36.93), 0.45 by 0.05 by 0.35 m (top at -0.795). performer.build.armReachM 0.62.
+
+(b) bg-trace-stand.txt, b-roofnear-stand.txt
+  He stands still at feet (-5.804, -1.000, -36.414) for 2,043 ticks (28854 to 30896): at every one sunk 0.000, his head 0.604 m
+  outside the plan of "Side passage roof". Way in (28682 to 28853): no tick with a sunk amount.
+  Ticks with a sunk amount: 15, 30919 to 30933, all while he walks out, his head 0.494 falling to 0.323 m outside the roof's plan
+  (inside the margin of 0.5 m); most 0.021 m (30926, 30927).
+
+(c) cf-read-stand.txt, cf-read-kept.txt
+  The reading's ticks at the stand: kept 1,917 (28876 to 30792), stand 1,917 (28980 to 30896). (The kept take then stands 18 more
+  ticks 0.001 m away, 30793 to 30810: the wait of point 3.)
+  Words shown there (step.messagesShowing, from 300 ticks before the state to its end): none in either take.
+  From his eyes to the journal's middle:
+    bent down:  kept 334 ticks, 1.225 to 1.460 m, 54.1 to 60.5 deg under straight ahead, 14.1 to 21.3 deg off the line of his look;
+                stand 330 ticks, 1.122 to 1.236 m, 62.0 to 64.8 deg under, 21.2 to 26.2 deg off the line of his look.
+    upright:    kept 1,583 ticks, 1.481 to 1.780 m, 61.0 to 66.2 deg under; stand 1,587 ticks, 1.254 to 1.565 m, 65.2 to 70.3 deg under
+                (he looks about the cell then: 22 to 82 deg off his look in the kept take, 27 to 96 with the stand).
+
+(f) cf-read-stand.txt, cf-read-kept.txt, cf-reach-*.txt
+  The journal's middle from the middle of his body, seen from above: kept 0.718 m, stand 0.527 m (reach 0.62). Its plan: 0.478 / 0.341 m.
+  The furthest a hand goes from the middle of his body in the state: kept 0.388 m, stand 0.398 m.
+  Each hand's least distance to the journal's box: kept main 0.181 m (tick 29121), other 0.156 m (28876);
+  stand main 0.146 m (29060), other 0.077 m (29232). Said plainly: in neither take does a hand come onto the journal's box;
+  with the stand it comes nearer.
+
+(g) bg-trace-stand.txt (the least distance of his feet's point to each thing's plan)
+                     way in (28682-28853)   at the stand      way out (30897-31191)
+  lying lantern      0.213 m                0.213 m           0.213 m
+  left jamb          0.233 m (28744)        0.345 m           0.244 m (30930)
+  the slab's side    0.047 m (28727)        0.146 m           0.035 m (30943)
+  His feet are on the slab at 0 ticks.
+
+Towards (h), by the frame's geometry alone (h-frame-stand.txt, h-frame-kept.txt; 63 points spread over the journal's top; nothing
+that stands in front of it is counted; no px counted, nothing drawn):
+  at the reading's middle tick (kept 29834, stand 29938): 0 of 63 points inside his frame in BOTH takes: he is upright and looks
+  about the cell. An ids still at that tick would, by this, show no journal before or after.
+  bent down over it: kept: its middle inside the frame at 334 of 334 ticks, mean share of the 63 points inside 0.873, its middle at
+  y -0.89 to -0.54 of the frame (1 is the edge; mean -0.58); stand: its middle inside at 314 of 330 ticks, mean share 0.564, its
+  middle at y -1.13 to -0.92 (mean -0.94): the journal lies at the lower edge of his frame, a third less of it inside.
+  upright: kept: none of the 63 inside at 847 of 1,583 ticks (mean share 0.144); stand: none inside at 1,582 of 1,587.
+  Why, by the numbers above: the stand is 0.19 m nearer to the journal seen from above, so it lies 4 to 8 deg further under him,
+  and his look goes no further down than it did.
