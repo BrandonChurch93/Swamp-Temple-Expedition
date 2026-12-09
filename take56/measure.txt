@@ -1,0 +1,18 @@
+take56/sill-frame177-main-standin-floors.png  1280x720 RGB  sha256 5f531e2ba575c44a4d2ad8c11199bd6025668f7d5dc7f737a5fa4be5ece5922d
+take56/ids-sill-frame177-main.png  1280x720 RGB  sha256 127b5a4746afee63348df20f73cc3c3fcacbc038ec8203065f85fc5c6b9c324f
+take56/sill-frame177-walk-built-floors-take56.png  1280x720 RGB  sha256 be76eced4895fc164695d86e29f569e2faaa9e87e53c7de5fc966cfb4ae7fbbe
+take56/standins-sill-frame177-walk-take56.png  1280x720 RGB  sha256 794fca071d7558a47d8eb82e63faa7dfa402349a40082cd06f0874290a88e43d
+take56/ids-sill-frame177-walk-take56.png  1280x720 RGB  sha256 e291d810e98922f94a0a46154298973b3250241f5496b11d414761de9794c0bf
+main now (b902d90cd) against main before (6bb9734b), plain: px that differ 0 (none); ids: px that differ 0
+THE PAIR, main b902d90cd against walk 30618e2b (take 56): px that differ 223305, box x 208 to 1046, y 260 to 569
+dark (brightest channel 8 or less): main 34249, walk 31463, both 31463, main alone 2786, WALK ALONE 0
+  main-alone blob: 2037 px, x 208 to 283, y 372 to 483
+  main-alone blob: 748 px, x 213 to 245, y 486 to 535
+  main-alone blob: 1 px, x 1034 to 1034, y 535 to 535
+no part in the ids still: main 32261, walk 29442; main alone 2819, walk alone 0
+THE HOLE (no part in the ids still AND dark in the plain still): main 31786, walk 29001, both 29001; filled with take 56 (hole on main, not on walk) 2785; new with take 56 (hole on walk, not on main) 0
+  filled blob: 2036 px, x 208 to 283, y 372 to 483
+  filled blob: 748 px, x 213 to 245, y 486 to 535
+  filled blob: 1 px, x 1034 to 1034, y 535 to 535
+for the record, the first pair (take 55; main 6bb9734b against 7f2aef59): px that differ 217679; dark main 34249, walk 34829, walk alone 580
+ids stills, colours: main 19, walk 16; stand-ins still: colours 2
