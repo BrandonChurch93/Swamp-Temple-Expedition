@@ -1,0 +1,10 @@
+start side A head 1ae62470a4108e88a644ba32346c424128668f49 at 06:44:59 free 3733 MB
+checkout rc 0
+build rc 0 seconds 14 free 1839 MB
+head 1ae62470a4108e88a644ba32346c424128668f49 status [?? node_modules;]
+roots.test rc 0 start 06:45:35 end 07:20:08 seconds 2073 least free 1833 MB files [view-roots.test-film-2720x1530.json view-roots.test-film-2720x1530.png ]
+done
+start side A head 1ae62470a4108e88a644ba32346c424128668f49 at 07:20:24 free 1828 MB
+head 1ae62470a4108e88a644ba32346c424128668f49 status [?? node_modules;]
+roots.test.ids rc 0 start 07:20:24 end 07:20:34 seconds 10 least free 1828 MB files [view-roots.test-ids-film-2720x1530.json view-roots.test-ids-film-2720x1530.png ]
+done

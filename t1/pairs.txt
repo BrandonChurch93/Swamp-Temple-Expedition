@@ -1,0 +1,32 @@
+pairs.txt of scenes_near_builder, turn 1 (the creatures' take), n3424, n3429, n3433 of the deputy. Written 07:22:47 MT, Dec 9, 2026 (clock read by this script).
+Machine: 4 cores (os.cpu_count), boot id b1a1429c-38b2-4350-81db-c3ba821ddd78 (/proc/sys/kernel/random/boot_id). One draw at a time; no test and no build beside a draw.
+Share (n3433): the row roots.test ALONE, four stills: before film, before ids, after film, after ids. Nothing of roots.walker is drawn here.
+Worktree: /home/user/workspace/ste-pairs, ONE scratch worktree, detached at the named head, built there by `npm run build` before its stills; no source, config or test changed; nothing committed.
+Tools: file sha256 = python hashlib.sha256 over the file's bytes; pixel hash = python hashlib.sha256 over PIL Image.convert("RGB").tobytes() (the same figure the still tool writes as pixelSha256 in its record, where both are given they are compared); differing px = numpy, a px differs when any of its three channels differs; times = the script's clock (date, TZ America/Boise) around the command; least free = df -m of /home/user/workspace, read before the draw and every 5 s while it runs.
+No still was opened as a picture.
+
+== t1/A/ : BEFORE, main 1ae62470a4108e88a644ba32346c424128668f49 ==
+roots.test film: t1/A/view-roots.test-film-2720x1530.png (5654804 bytes, 2720x1530, PNG) + record t1/A/view-roots.test-film-2720x1530.json + log t1/A/roots.test.log
+  file sha256 24e33f83e34798b024006c3057a04e20c05728ebf1c1623bfce98233d2fce5ae (record says the same)
+  pixel hash  4fbfcad835f32bd7464bb09db0f00270df381f9ff2e2daa8a31b31a14c0b327e (record pixelSha256 the same)
+  clock: start 06:45:35, end 07:20:08 MT, 2073 s (rc 0); least free 1833 MB; the record's own seconds 2057.57, loadSeconds 7.652
+  command (from the worktree /home/user/workspace/ste-pairs at 1ae62470a4108e88a644ba32346c424128668f49): npm run still -- --scene world --view roots.test --tier film
+  record: tier film, diagnostic None, drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49 (its own tree's head), changed False, tools sha256 fd77ca2fad171c1e9badd0801675419a88c1f1eef974a41edd5773d3d8c005ad
+  record: machine space-sandbox, linux 6.1.155, 4 cpus, Intel(R) Xeon(R) Processor @ 2.90GHz, node v20.20.2; graphics ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); browser {"build": 1255, "kind": "shell", "version": "159.0.8154.6"}; versions {"app": "0.0.0", "three": "0.185.0", "vite": "8.4.1", "typescript": "7.0.2"}
+roots.test ids: t1/A/view-roots.test-ids-film-2720x1530.png (146390 bytes, 2720x1530, PNG) + record t1/A/view-roots.test-ids-film-2720x1530.json + log t1/A/roots.test.ids.log
+  file sha256 89c7fc90c458348a8a98be602c9c8f364aad1d9f91aa5d156d0b52a3d26295e3 (record says the same)
+  pixel hash  1237194bcb7c6fe00bc3c9ba907e97923ebe716488497b80af52839d0394cd76 (record pixelSha256 the same)
+  clock: start 07:20:24, end 07:20:34 MT, 10 s (rc 0); least free 1828 MB; the record's own seconds 3.529, loadSeconds 2.459
+  command (from the worktree /home/user/workspace/ste-pairs at 1ae62470a4108e88a644ba32346c424128668f49): npm run still -- --scene world --view roots.test --tier film --diagnostic ids
+  record: tier film, diagnostic ids, drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49 (its own tree's head), changed False, tools sha256 fd77ca2fad171c1e9badd0801675419a88c1f1eef974a41edd5773d3d8c005ad
+  record: machine space-sandbox, linux 6.1.155, 4 cpus, Intel(R) Xeon(R) Processor @ 2.90GHz, node v20.20.2; graphics ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); browser {"build": 1255, "kind": "shell", "version": "159.0.8154.6"}; versions {"app": "0.0.0", "three": "0.185.0", "vite": "8.4.1", "typescript": "7.0.2"}
+
+== t1/B/ : AFTER, the creatures' head (origin/agent/creatures-take38) 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 ==
+roots.test film: NOT DRAWN YET (no file) at 07:22:47 MT
+roots.test ids: NOT DRAWN YET (no file) at 07:22:47 MT
+
+== pairs: before against after, the count of differing px (numpy) ==
+roots.test film: NO PAIR YET (after not drawn) at 07:22:47 MT
+roots.test ids: NO PAIR YET (after not drawn) at 07:22:47 MT
+
+I offer nothing and judge nothing: the offer stays with creatures.
