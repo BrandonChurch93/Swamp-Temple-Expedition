@@ -61,3 +61,9 @@ build B exit 0, ended 8:02:41 AM MT, Dec 9, free 1348 MB
 STILL B logrun.test try 1 exit 0 start [8:02:41 AM MT, Dec 9] end [8:32:21 AM MT, Dec 9] seconds 1780.503 leastFreeMB 1316 pixelSha256 4a8e1adb86b802521ee4a83e470dd2708f6b62e2b7f9231fd8a4d7b69ed9f690
 STILL B logrun.test-ids try 1 exit 0 start [8:32:22 AM MT, Dec 9] end [8:32:37 AM MT, Dec 9] seconds 15.09595 leastFreeMB 1318 pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e
 ROW logrun.test: after half ended 8:32:37 AM MT, Dec 9; script 4 waits for /tmp/pairs-go-escape (push and mail first)
+go for escape.walker read 8:34:53 AM MT, Dec 9
+STILL B escape.walker try 1 exit 0 start [8:34:53 AM MT, Dec 9] end [9:21:53 AM MT, Dec 9] seconds 2819.734 leastFreeMB 1278 pixelSha256 b55f8aec9dd164ca722d43497cb2b8fef377abf9b0304ad2b3042d10a196d0f7
+STILL B escape.walker-ids try 1 exit 0 start [9:21:53 AM MT, Dec 9] end [9:22:03 AM MT, Dec 9] seconds 10.04963 leastFreeMB 1277 pixelSha256 84a322102df9d892ace70b90a13032a61d3258b78cab69f8475de2db53b89191
+worktree back on: scratch/trial132 94f0d35ac33871249e8e6057e90c0fd45ca1805d; tracked changes []
+disk after: 1280 MB free; ended 9:22:05 AM MT, Dec 9
+ended4

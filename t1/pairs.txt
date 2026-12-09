@@ -50,16 +50,38 @@ ROW escape.walker (film still)
      record t1/A/escape.walker.json: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49 (its tree's head), changed False; tier film; diagnostic None; state {"preset": "escape", "tick": 900}
      start [7:14:20 AM MT, Dec 9] end [8:02:00 AM MT, Dec 9] seconds 2860.546 leastFreeMB 1352 pixelSha256 c2ae13b506aed015239dea7007196166d823133620c524792a6e8a2c9b328892 (exit 0, try 1)
      log t1/A/escape.walker.log; command: npm run still -- --scene world --view escape.walker --tier film --out out/work/pairs-t1/t1/A/escape.walker.png
-  B: no still (not drawn)
-  PAIR escape.walker: not whole (A drawn)
+  B: t1/B/escape.walker.png  file sha256 109066a02cfc4c049e197dffa676b1834caa6079f953062a7a8ffd8b511ea2d3  pixelSha256 b55f8aec9dd164ca722d43497cb2b8fef377abf9b0304ad2b3042d10a196d0f7  2720x1530  samples 16  bytes 4811237
+     record t1/B/escape.walker.json: drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (its tree's head), changed False; tier film; diagnostic None; state {"preset": "escape", "tick": 900}
+     start [8:34:53 AM MT, Dec 9] end [9:21:53 AM MT, Dec 9] seconds 2819.734 leastFreeMB 1278 pixelSha256 b55f8aec9dd164ca722d43497cb2b8fef377abf9b0304ad2b3042d10a196d0f7 (exit 0, try 1)
+     log t1/B/escape.walker.log; command: npm run still -- --scene world --view escape.walker --tier film --out out/work/pairs-t1/t1/B/escape.walker.png
+  PAIR escape.walker: 47825 px differ of 4161600 (box: x 246 to 1080, y 723 to 1373); pixelSha256 not the same
+  records of the pair: machine the same (space-sandbox, linux 6.1.155, 4, Intel(R) Xeon(R) Processor @ 2.90GHz, 8.3, v20.20.2); graphics the same (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver), Google Inc. (Google), WebGL 2.0 (OpenGL ES 3.0 Chromium)); browser the same ({"build": 1255, "kind": "shell", "version": "159.0.8154.6"}); versions the same ({"app": "0.0.0", "three": "0.185.0", "typescript": "7.0.2", "vite": "8.4.1"})
+  the command of the two stills: the same but for the folder A or B in --out
+  the 47825 differing px of the film pair in three kinds, by the pair's own ids stills (tools: PIL, numpy; git; the rule is this script's, the judging is the lead's):
+     kind 1, A's or B's ids colour is a part of a unit the two trees differ in (spider): 46888 px (box: x 246 to 1080, y 723 to 1373)
+     kind 2, not kind 1, and A's or B's ids colour is a part whose .glb holds a see-through surface (clear01 over 0 in config/look.json: lantern-glass, spider-web): 0 px (box: none)
+     kind 3, neither: 937 px (box: x 246 to 1080, y 723 to 1372)
+     px carrying a kind 1 ids colour in A's or B's ids still: 253722 (box: x 220 to 1166, y 712 to 1529). Distance of the differing px from them (scipy.ndimage.distance_transform_edt, px): 0: 46888; over 0 to 2: 937; over 2 to 4: 0; over 4: 0; farthest 1.41 px
+     largest step of a channel (of 255) among all differing px: 50; among those over 2 px off: none; those over 2 px off: 0 of 47825 differing px (0.0 in 100), box: none
+  ids colours under those px (A's colour, B's colour, px; a name where a register id of that tree gives that colour by the ids view's rule, else the bytes alone); 5 pairs of colours, the 5 largest:
+     A (176, 218, 242) spider.body [a unit the two trees differ in] | B (176, 218, 242) spider.body [a unit the two trees differ in] | 46888 px
+     A (183, 94, 229) (no register id gives this colour) | B (183, 94, 229) (no register id gives this colour) | 894 px
+     A (227, 222, 144) roots.roots-from-the-vault-to-the-floor-before-the-webs-left | B (227, 222, 144) roots.roots-from-the-vault-to-the-floor-before-the-webs-left | 18 px
+     A (177, 127, 78) (no register id gives this colour) | B (177, 127, 78) (no register id gives this colour) | 14 px
+     A (243, 169, 80) roots.root-mass-down-the-left-wall-at-the-far-end | B (243, 169, 80) roots.root-mass-down-the-left-wall-at-the-far-end | 11 px
 
 ROW escape.walker (ids still, --diagnostic ids, film tier)
   A: t1/A/escape.walker-ids.png  file sha256 d9906aa7fc8b5de707664013e62154c3e2c89d75a0e7b9d9e922a203b7bba738  pixelSha256 84a322102df9d892ace70b90a13032a61d3258b78cab69f8475de2db53b89191  2720x1530  samples 1  bytes 117455
      record t1/A/escape.walker-ids.json: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49 (its tree's head), changed False; tier film; diagnostic ids; state {"preset": "escape", "tick": 900}
      start [8:02:18 AM MT, Dec 9] end [8:02:33 AM MT, Dec 9] seconds 15.06660 leastFreeMB 1351 pixelSha256 84a322102df9d892ace70b90a13032a61d3258b78cab69f8475de2db53b89191 (exit 0, try 1)
      log t1/A/escape.walker-ids.log; command: npm run still -- --scene world --view escape.walker --tier film --diagnostic ids --out out/work/pairs-t1/t1/A/escape.walker-ids.png
-  B: no still (not drawn)
-  PAIR escape.walker-ids: not whole (A drawn)
+  B: t1/B/escape.walker-ids.png  file sha256 d9906aa7fc8b5de707664013e62154c3e2c89d75a0e7b9d9e922a203b7bba738  pixelSha256 84a322102df9d892ace70b90a13032a61d3258b78cab69f8475de2db53b89191  2720x1530  samples 1  bytes 117455
+     record t1/B/escape.walker-ids.json: drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (its tree's head), changed False; tier film; diagnostic ids; state {"preset": "escape", "tick": 900}
+     start [9:21:53 AM MT, Dec 9] end [9:22:03 AM MT, Dec 9] seconds 10.04963 leastFreeMB 1277 pixelSha256 84a322102df9d892ace70b90a13032a61d3258b78cab69f8475de2db53b89191 (exit 0, try 1)
+     log t1/B/escape.walker-ids.log; command: npm run still -- --scene world --view escape.walker --tier film --diagnostic ids --out out/work/pairs-t1/t1/B/escape.walker-ids.png
+  PAIR escape.walker-ids: 0 px differ of 4161600 (box: none); pixelSha256 the same
+  records of the pair: machine the same (space-sandbox, linux 6.1.155, 4, Intel(R) Xeon(R) Processor @ 2.90GHz, 8.3, v20.20.2); graphics the same (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver), Google Inc. (Google), WebGL 2.0 (OpenGL ES 3.0 Chromium)); browser the same ({"build": 1255, "kind": "shell", "version": "159.0.8154.6"}); versions the same ({"app": "0.0.0", "three": "0.185.0", "typescript": "7.0.2", "vite": "8.4.1"})
+  the command of the two stills: the same but for the folder A or B in --out
 
 The status text of the scripts, whole:
   started 6:44:59 AM MT, Dec 9; machine space-sandbox; worktree /home/user/wt-trial132
@@ -121,3 +143,9 @@ The status text of the scripts, whole:
   STILL B logrun.test try 1 exit 0 start [8:02:41 AM MT, Dec 9] end [8:32:21 AM MT, Dec 9] seconds 1780.503 leastFreeMB 1316 pixelSha256 4a8e1adb86b802521ee4a83e470dd2708f6b62e2b7f9231fd8a4d7b69ed9f690
   STILL B logrun.test-ids try 1 exit 0 start [8:32:22 AM MT, Dec 9] end [8:32:37 AM MT, Dec 9] seconds 15.09595 leastFreeMB 1318 pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e
   ROW logrun.test: after half ended 8:32:37 AM MT, Dec 9; script 4 waits for /tmp/pairs-go-escape (push and mail first)
+  go for escape.walker read 8:34:53 AM MT, Dec 9
+  STILL B escape.walker try 1 exit 0 start [8:34:53 AM MT, Dec 9] end [9:21:53 AM MT, Dec 9] seconds 2819.734 leastFreeMB 1278 pixelSha256 b55f8aec9dd164ca722d43497cb2b8fef377abf9b0304ad2b3042d10a196d0f7
+  STILL B escape.walker-ids try 1 exit 0 start [9:21:53 AM MT, Dec 9] end [9:22:03 AM MT, Dec 9] seconds 10.04963 leastFreeMB 1277 pixelSha256 84a322102df9d892ace70b90a13032a61d3258b78cab69f8475de2db53b89191
+  worktree back on: scratch/trial132 94f0d35ac33871249e8e6057e90c0fd45ca1805d; tracked changes []
+  disk after: 1280 MB free; ended 9:22:05 AM MT, Dec 9
+  ended4

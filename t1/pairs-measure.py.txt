@@ -87,6 +87,8 @@ def under(mask,n):
         xa=tuple(int(x) for x in u[i][:3]); xb=tuple(int(x) for x in u[i][3:])
         L.append('     A %s %s | B %s %s | %d px'%(xa,tag(NA,xa),xb,tag(NB,xb),int(c[i])))
     return L,(int(S.sum()),int(T.sum()),int(R.sum()),boxof(T),boxof(R))
+# a sentence of the lead's for a row's record, by the deputy's note; letter for letter, marked as his
+LEAD={'logrun.test':"  THE LEAD'S MEASURE of this row (the lead's word of 8:38 AM MT, Dec 9, by the deputy's note n3451; his sentence, letter for letter; not a figure of this script): logrun.test, film: by the lead's measure against the scratch ids stills of creatures, 422 px differ, 343 on the animal, 79 in its 2 px ring, 0 off. The count of 163 off above is against this folder's normal ids stills and is not the rule's measure."}
 for r,d in items:
     n=r+('-ids' if d else ''); out.append(''); out.append('ROW '+r+(' (ids still, --diagnostic ids, film tier)' if d else ' (film still)'))
     have={}
@@ -121,6 +123,7 @@ for r,d in items:
         kinds=None
         if k and not d:
             L,kinds=under(m,n); out+=L
+            if n in LEAD: out.append(LEAD[n])
         summary.append('%s: %s, %d px%s%s'%(n,'differs' if k else 'does not differ',k,'' if k==0 else ' ('+box+')','' if not kinds else '; kinds 1/2/3: %d/%d/%d; kind 2 box %s; kind 3 box %s'%kinds))
     else:
         out.append('  PAIR %s: not whole (%s drawn)'%(n,' and '.join(sorted(have)) or 'nothing'))
