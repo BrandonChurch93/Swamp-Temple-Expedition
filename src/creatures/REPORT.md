@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:26 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:42 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:42 PM MT, Dec 8: the report for the 8:55 PM limit is on the report branch; the four run on (second run)
+
+- The report branch holds the report for the limit of 8:55 PM MT: `643be59785faa02d817a69d257ea05f884257cbe`, pushed 8:29 PM MT (`report.md` and three unmarked pictures of the thirty-eighth take: from a scratch camera set back and from the walker's eyes, each beside picture 08, and one standing knee close, the thirty-seventh take beside the thirty-eighth). Its `FOR THE BATCH:` line stays the green head `3a970a8678226e1e2aaaa39f445beff5d700861b`. It names the void run, the cache I cleared, slips 328 to 332 and my deviation beside the first run.
+- The four run on, alone, on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (their second run, begun 8:26:02 PM MT): tsc 0, build 0, the tests running; at 8:42:12 PM MT their log held 605 lines with a pass mark and no failure line, and no line of a full disk. They have not ended; the head is not offered before they end green.
+- Free room on my machine: 847 MB, read with this entry (2,133 MB before the run; 1,557 MB after its build).
+- A correction to entry 491: it said the build packs every model anew "so the run takes longer". MEASURED from the status file: tsc and the build together ended within 32 seconds of the start; the packing costs seconds, not minutes.
+- Slip 333 (mine): after a cut of my memory at about 8:38 PM MT I polled the wait loop of the running four once before the reread of my brief, which comes first (the answer: still running). Nothing else was done before it: no picture, no commit, no push, no mail, nothing deleted, no code read. The reread was then done whole, as reads of text alone.
+- Main moved to `f5cae908554c219df8b08198bbc5eef422bb03a5` since entry 491, by `kit/CLOCK.json` and `kit/PROGRESS.md` alone (MEASURED by git: the clock's tick of 8:27 PM MT, 69.4 of 72.0 hours of the quality clock used; the hourly package's lines; faults 27 to 32 of the record, none of them of my folder). No code, no config and no model came with it: it is merged with this entry and moves nothing of mine.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 8:26 PM MT, Dec 8: the four on the thirty-eighth take ended void by a full disk; room is made; they run again
 
 - The four on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`, begun alone at 8:10 PM MT, ended at 8:22:04 PM MT by a full disk: no red and no green (the lead's note n2780). MEASURED from their record: tsc 0; build 0; the tests' line ended with 1, its log cut off at 155,648 bytes, its last lines naming files that ran no test at all; the determinism line ended with 228, its log reading "npm error code ENOSPC" and "no space left on device, write". The record of that run is kept aside.
