@@ -1,0 +1,4 @@
+./tests/core/page.test.mjs
+./tests/tools/hostcheck.test.mjs
+./tests/tools/judged.test.mjs
+./tests/tools/unit-sheet.test.mjs

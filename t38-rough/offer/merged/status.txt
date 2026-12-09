@@ -1,0 +1,7 @@
+head d941761df45ecd09984ebf8fa193a207f3096cd6 tree 0903113d6e4b64356cbdb6e069ae9603248333c0 start 8:01:01 AM
+list a before: memory available 7036 MB; disk free 1147 MB; 8:01:01 AM
+list a test=0 8:01:11 AM; after: memory available 7012 MB; disk free 1147 MB; least: memory 6493 MB, disk 1145 MB
+list b before: memory available 7010 MB; disk free 1147 MB; 8:01:11 AM
+list b test=0 8:21:35 AM; after: memory available 7036 MB; disk free 1146 MB; least: memory 4477 MB, disk 444 MB
+end 8:21:35 AM; head d941761df45ecd09984ebf8fa193a207f3096cd6 changed files 0
+DONE

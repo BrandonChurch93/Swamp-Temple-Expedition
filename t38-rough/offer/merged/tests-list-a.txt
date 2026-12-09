@@ -1,0 +1,50 @@
+raw output: the test files of list a on the merged head d941761df45ecd09984ebf8fa193a207f3096cd6, 8:01:01 AM MT, Dec 9, 2026
+list a: $ rg -l "PROGRESS\.md" --glob '*.test.*' . | sort   (every test file that names kit/PROGRESS.md)
+./tests/tools/gate-phase1.test.mjs
+./tests/tools/gate-phase2.test.mjs
+./tests/tools/gate-phase3.test.mjs
+./tests/tools/gate.test.mjs
+./tests/tools/look.test.mjs
+./tests/tools/parts.test.mjs
+./tests/tools/status-check.test.mjs
+./tests/tools/status.test.mjs
+./tests/tools/working-review.test.mjs
+before: memory available 7036 MB; disk free 1147 MB
+$ NO_COLOR=1 npm test -- ./tests/tools/gate-phase1.test.mjs ./tests/tools/gate-phase2.test.mjs ./tests/tools/gate-phase3.test.mjs ./tests/tools/gate.test.mjs ./tests/tools/look.test.mjs ./tests/tools/parts.test.mjs ./tests/tools/status-check.test.mjs ./tests/tools/status.test.mjs ./tests/tools/working-review.test.mjs 
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs ./tests/tools/gate-phase1.test.mjs ./tests/tools/gate-phase2.test.mjs ./tests/tools/gate-phase3.test.mjs ./tests/tools/gate.test.mjs ./tests/tools/look.test.mjs ./tests/tools/parts.test.mjs ./tests/tools/status-check.test.mjs ./tests/tools/status.test.mjs ./tests/tools/working-review.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓ |others| tests/tools/status-check.test.mjs (21 tests) 1259ms
+     ✓ exits 0 on a status that keeps the rules and 1 on one that breaks them, naming each line  1059ms
+ ✓ |others| tests/tools/gate-phase3.test.mjs (41 tests) 1076ms
+ ✓ |others| tests/tools/gate-phase2.test.mjs (35 tests) 724ms
+ ✓ |others| tests/tools/status.test.mjs (13 tests) 5201ms
+     ✓ gathers the newest 4, reduced to at most 1280 px and never enlarged  1323ms
+     ✓ leaves out a diagnostic view and a file that is no PNG, and says how many it found  374ms
+     ✓ names a stand-in scene as one, and passes over the same picture twice  380ms
+     ✓ takes out what the run before gathered, and nothing else  515ms
+     ✓ takes the newest finished preview and passes over one still being written  1672ms
+     ✓ takes the words given for What landed, and reads the real progress file  317ms
+ ✓ |others| tests/tools/working-review.test.mjs (13 tests) 772ms
+ ✓ |others| tests/tools/gate-phase1.test.mjs (12 tests) 256ms
+ ✓ |others| tests/tools/gate.test.mjs (16 tests) 50ms
+ ✓ |others| tests/tools/parts.test.mjs (35 tests) 280ms
+ ✓ |others| tests/tools/look.test.mjs (22 tests) 8583ms
+     ✓ gives the same bytes for the same look  463ms
+     ✓ names a diagnostic view and keeps it apart  305ms
+     ✓ draws 12 looks of a part in a round and then nothing, and says so  2613ms
+     ✓ counts each part and each round by itself  2915ms
+     ✓ says so when the engine drew a stand-in scene in place of the view, and counts the look  373ms
+     ✓ says no, with the reason the engine gives, where nothing of the part is drawn or the camera is not turned  575ms
+     ✓ never reads silence as a yes: a record with no word of the part is UNKNOWN  320ms
+
+ Test Files  9 passed (9)
+      Tests  208 passed (208)
+   Start at  15:01:01
+   Duration  9.07s (transform 889ms, setup 0ms, import 3.19s, tests 18.20s, environment 1ms)
+
+[exit 0, 8:01:11 AM MT; memory available 7012 MB; disk free 1147 MB]

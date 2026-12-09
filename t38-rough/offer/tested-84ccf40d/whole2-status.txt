@@ -1,0 +1,6 @@
+head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 tree ca7eaa8f46aa9f1a7ad03fff09f143a8ca68b2e8 start 5:24:55 AM
+before: memory available 7020 MB of 7957 MB, swap 0 MB; disk free 1219 MB
+test=0 6:32:26 AM
+after: memory available 7032 MB; disk free 1215 MB
+least in the run: memory available 3885 MB; disk free 367 MB
+DONE
