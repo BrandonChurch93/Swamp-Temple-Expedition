@@ -209,6 +209,11 @@ This sheet gathers what the kit says of this one unit, each line with its file a
   "unit": "spider",
   "camera": "world/layout.json, the camera of S08",
   "beside": "S08",
+  "state": {
+    "preset": "roots.rears",
+    "tick": 60,
+    "note": "The lead's note n3043 of Dec 5, 2026, 3:31 PM MT: the world made anew from the walk's preset `roots.rears` (the fight: the webs cut, the walker backed to the near end of the hall, the spider down and reared before its strike) at tick 60, with the config's seed and no inputs. The walk gives ticks 24 to 89 for the reared spider (walk_builder, 3:44 PM MT, Dec 5, 2026: risen by tick 24, the strike at tick 90) and the lead rules 60. The same state and the same tick as the walker's still of its pair (views.spider.walker.state). To be checked beside its picture (S08). Before it: the preset `setback.roots.cutWebs` at tick 120. Set 3:47 PM MT, Dec 5, 2026."
+  },
   "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; spider.walker is judged by every other critic."
 }
 ```
@@ -223,6 +228,15 @@ This sheet gathers what the kit says of this one unit, each line with its file a
   "tier": "film",
   "format": "formats.sceneStill",
   "beside": "none",
+  "state": {
+    "preset": "roots.rears",
+    "tick": 60,
+    "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick: the state and the tick of its pair (views.spider.test.state; the lead's note n2205, a pair has one state and one tick), moved with it by the lead's note n3043 of Dec 5, 2026, 3:31 PM MT, to the walk's preset `roots.rears` at tick 60: the fight, the spider down and reared 2.5 m before the walker. Before it: the preset `setback.roots.cutWebs` at tick 120. Set 3:47 PM MT, Dec 5, 2026."
+  },
+  "place": {
+    "ofView": "spider.test",
+    "note": "The place in plan and the heading of the camera of spider.test, read by code from world/layout.json (src/build/view-cameras.ts): a walker stands there, at walk.eyeHeightM over the floor, and looks straight ahead. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+  },
   "lookTargets": [
     "S08",
     "T-E"
@@ -233,7 +247,7 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 ## Its keys
 
-`config/showcase.json`, `units.spider.keys`: `S08`, `T-E`. `units.spider.pending`: []. `keysPending`, the entries that name the unit: {}.
+`config/showcase.json`, `units.spider.keys`: `S08`, `T-E`. `units.spider.pending`: []. `keysPending`: {}.
 
 `keys.S08`:
 
@@ -280,9 +294,9 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 ## Its area in `world/layout.json`
 
-Copied from `world/layout.json` by the script so that the sheet can be read; the layout stays the source and wins (`kit/02-SUBJECT.md`, The route). The unit's areas are 6 (`config/showcase.json`, `units.spider.area`). Of each area: its id, its name, its bounds, its water, and each of its solids that carries the unit's name, whole. The rest of each area is its place's and stands in the layout.
+Copied from `world/layout.json` by the script so that the sheet can be read; the layout stays the source and wins (`kit/02-SUBJECT.md`, The route). The unit's area is 6 (`config/showcase.json`, `units.spider.area`). Of the area: what it holds beside its lists, and its solids, one on a line; the solid that carries the unit's name is among them. The other lists of the area are its place's and stand in the layout.
 
-Area 6:
+The area:
 
 ```json
 {
@@ -300,35 +314,54 @@ Area 6:
       -13.0
     ]
   },
+  "note": "Straight hall on the axis, 15 long, 5 wide (CHOSEN from 4 to 5.5), 6.5 to the crown. Floor y 0. Escape: blocks fall from the roof, water bursts in through both side walls about 2.5 to 3 m up, floor awash; per ruling the round door is not here.",
+  "unit": "roots",
+  "floor_y": 0,
+  "floor_note": "floor slabs",
   "water_level_y": null,
-  "water_note": "Dry on the way in.",
-  "solids": [
-    {
-      "name": "Giant spider",
-      "kind": "prop",
-      "shape": "box",
-      "centre": [
-        0,
-        4.5,
-        -27.0
-      ],
-      "size": [
-        1.2,
-        0.8,
-        1.7
-      ],
-      "turn_y_deg": 0,
-      "moves": true,
-      "basis": "ESTIMATED",
-      "note": "Body about 1.2 wide, leg span about 2.6 (read from picture 08; the design study was not opened). Rest: in the webs at the far end, 4.5 up. Travel: drops 4 m to the floor, then comes up the hall about 8.5 m to the fight place at z -18.5 (picture 08). Rears before each strike. The walker's fight stop is at z -16.0, 2.5 m before it.",
-      "travel": [
-        0,
-        -3.9,
-        8.5
-      ]
-    }
-  ]
+  "water_note": "Dry on the way in."
 }
+```
+
+`solids` (36):
+
+```json
+{"name": "Floor slabs", "kind": "floor", "shape": "box", "centre": [0.0, -0.15, -20.5], "size": [5.0, 0.3, 15.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Left wall", "kind": "wall", "shape": "box", "centre": [-2.9, 3.25, -20.5], "size": [0.8, 6.5, 15.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Right wall, lower", "kind": "wall", "shape": "box", "centre": [2.9, 2.45, -20.5], "size": [0.8, 4.9, 15.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Right wall, upper, near", "kind": "wall", "shape": "box", "centre": [2.9, 5.7, -15.0], "size": [0.8, 1.6, 4.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": "Ninth pass (addendum 014): the slot between this box and \"Right wall, upper, far\", at z -18 to -17, is no opening. It lies behind the vault's courses and no light comes in through it. The gap is the void \"Gap high in the right wall\"."}
+{"name": "Right wall, upper, far", "kind": "wall", "shape": "box", "centre": [2.9, 5.7, -23.0], "size": [0.8, 1.6, 10.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Gap high in the right wall", "kind": "void", "shape": "box", "centre": [2.9, 2.72, -18.05], "size": [0.8, 1.0, 1.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": "1 across (inventory). A second shaft comes in here and lands on the floor mid hall. Placed from picture 07 by its solved camera, so it is not a check on that camera."}
+{"name": "Stepped vault, course 1, left", "kind": "ceiling", "shape": "box", "centre": [-2.2, 4.415, -20.5], "size": [0.6, 0.83, 15.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": "Stepped stone vault, crown at 6.5 (CHOSEN from 6 to 7)."}
+{"name": "Stepped vault, course 1, right", "kind": "ceiling", "shape": "box", "centre": [2.2, 4.415, -20.5], "size": [0.6, 0.83, 15.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Stepped vault, course 2, left", "kind": "ceiling", "shape": "box", "centre": [-1.9, 5.245, -20.5], "size": [1.2, 0.83, 15.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Stepped vault, course 2, right", "kind": "ceiling", "shape": "box", "centre": [1.9, 5.245, -20.5], "size": [1.2, 0.83, 15.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Stepped vault, course 3, left", "kind": "ceiling", "shape": "box", "centre": [-1.6, 6.075, -20.5], "size": [1.8, 0.83, 15.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Stepped vault, course 3, right", "kind": "ceiling", "shape": "box", "centre": [1.6, 6.075, -20.5], "size": [1.8, 0.83, 15.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Vault crown, entry end", "kind": "ceiling", "shape": "box", "centre": [0.0, 6.7, -17.25], "size": [1.4, 0.4, 8.5], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Vault crown, middle", "kind": "ceiling", "shape": "box", "centre": [0.0, 6.7, -24.75], "size": [1.4, 0.4, 2.9], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Near hole in the roof", "kind": "void", "shape": "box", "centre": [0.3, 6.7, -21.95], "size": [1.4, 0.4, 1.8], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": "1.5 to 2 across (inventory). Its place along the hall is CHOSEN from picture 07. Placed from picture 07 by its solved camera, so it is not a check on that camera."}
+{"name": "Hole in the roof above the webs", "kind": "void", "shape": "box", "centre": [0.0, 6.7, -27.1], "size": [1.4, 0.4, 1.8], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Far wall, left of the way on", "kind": "wall", "shape": "box", "centre": [-1.85, 3.25, -28.3], "size": [1.3, 6.5, 0.6], "turn_y_deg": 0, "moves": false, "basis": "CHOSEN", "note": "No picture shows what is behind the webs."}
+{"name": "Far wall, right of the way on", "kind": "wall", "shape": "box", "centre": [1.85, 3.25, -28.3], "size": [1.3, 6.5, 0.6], "turn_y_deg": 0, "moves": false, "basis": "CHOSEN", "note": ""}
+{"name": "Far wall, above the way on", "kind": "wall", "shape": "box", "centre": [0.0, 4.95, -28.3], "size": [2.4, 3.1, 0.6], "turn_y_deg": 0, "moves": false, "basis": "CHOSEN", "note": ""}
+{"name": "Entry wall, left of the way in", "kind": "wall", "shape": "box", "centre": [-1.875, 3.25, -12.7], "size": [1.25, 6.5, 0.6], "turn_y_deg": 0, "moves": false, "basis": "CHOSEN", "note": "The join to the log run is not pictured."}
+{"name": "Entry wall, right of the way in", "kind": "wall", "shape": "box", "centre": [1.875, 3.25, -12.7], "size": [1.25, 6.5, 0.6], "turn_y_deg": 0, "moves": false, "basis": "CHOSEN", "note": ""}
+{"name": "Entry wall, above the way in", "kind": "wall", "shape": "box", "centre": [0.0, 4.85, -12.7], "size": [2.5, 3.3, 0.6], "turn_y_deg": 0, "moves": false, "basis": "CHOSEN", "note": ""}
+{"name": "Square pier, left 1", "kind": "pillar", "shape": "box", "centre": [-2.35, 2.0, -15.0], "size": [0.3, 4.0, 0.8], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": "0.8 wide (inventory), 0.3 proud (CHOSEN). Ripple-ring reliefs on the left ones."}
+{"name": "Square pier, left 2", "kind": "pillar", "shape": "box", "centre": [-2.35, 2.0, -19.5], "size": [0.3, 4.0, 0.8], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Square pier, left 3", "kind": "pillar", "shape": "box", "centre": [-2.35, 2.0, -24.0], "size": [0.3, 4.0, 0.8], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Square pier, right 1", "kind": "pillar", "shape": "box", "centre": [2.35, 2.0, -15.0], "size": [0.3, 4.0, 0.8], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Square pier, right 2", "kind": "pillar", "shape": "box", "centre": [2.35, 2.0, -19.5], "size": [0.3, 4.0, 0.8], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Square pier, right 3", "kind": "pillar", "shape": "box", "centre": [2.35, 2.0, -24.0], "size": [0.3, 4.0, 0.8], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": ""}
+{"name": "Hanging roots, thick, near left", "kind": "root", "shape": "box", "centre": [-1.7, 2.75, -15.25], "size": [1.4, 5.5, 2.5], "turn_y_deg": 0, "moves": true, "basis": "ESTIMATED", "note": "About 40 thick strands, 3 to 6 long. Cut by the walker; pieces fall."}
+{"name": "Hanging roots, thin, across the hall", "kind": "root", "shape": "box", "centre": [0.0, 3.15, -20.45], "size": [4.4, 5.7, 0.3], "turn_y_deg": 0, "moves": true, "basis": "ESTIMATED", "note": "About 60 thin strands across the hall. Cut by the walker."}
+{"name": "Hanging roots, thick, right (over the murals)", "kind": "root", "shape": "box", "centre": [2.05, 2.75, -16.1], "size": [0.7, 5.5, 3.0], "turn_y_deg": 0, "moves": true, "basis": "ESTIMATED", "note": "5 thick strands in front of the painted reliefs on the right wall. Cut to uncover the murals."}
+{"name": "Murals on the right wall", "kind": "prop", "shape": "box", "centre": [2.475, 1.7, -16.1], "size": [0.05, 1.8, 3.0], "turn_y_deg": 0, "moves": false, "basis": "ESTIMATED", "note": "Three painted reliefs and blocks, 0.7 to 1.0 across each."}
+{"name": "Roots sprawling over the floor on the path", "kind": "root", "shape": "box", "centre": [0.3, 0.05, -16.5], "size": [3.0, 0.1, 0.4], "turn_y_deg": 30, "moves": false, "basis": "ESTIMATED", "note": "About 12 in all, up to 0.12 thick; the path steps over them. Ninth pass (addendum 014): this box is a start. The roots are laid by picture 07, where 4 to 5 run from the left wall's roots over the floor to about x -0.1 at z -16.2 (ESTIMATED), and the floor under the gap's bright patch stays bare."}
+{"name": "Webs across the far end", "kind": "prop", "shape": "box", "centre": [0.0, 2.5, -27.05], "size": [5.0, 5.0, 0.3], "turn_y_deg": 0, "moves": true, "basis": "ESTIMATED", "note": "5 wide (seventh pass: spans the full 5 m hall between the walls; inventory read 3 to 4), 5 high. Cut into by the walker."}
+{"name": "Web sheets on the left wall", "kind": "prop", "shape": "box", "centre": [-2.4, 2.5, -20.0], "size": [0.2, 4.0, 4.0], "turn_y_deg": 0, "moves": true, "basis": "ESTIMATED", "note": "Picture 08."}
+{"name": "Giant spider", "kind": "prop", "shape": "box", "centre": [0, 4.5, -27.0], "size": [1.2, 0.8, 1.7], "turn_y_deg": 0, "moves": true, "basis": "ESTIMATED", "note": "Body about 1.2 wide, leg span about 2.6 (read from picture 08; the design study was not opened). Rest: in the webs at the far end, 4.5 up. Travel: drops 4 m to the floor, then comes up the hall about 8.5 m to the fight place at z -18.5 (picture 08). Rears before each strike. The walker's fight stop is at z -16.0, 2.5 m before it.", "travel": [0, -3.9, 8.5]}
 ```
 
 ## Where else the kit speaks of the unit
