@@ -48,37 +48,28 @@ The world's clock is fixed: the state steps 60 times a second and nothing is dec
 
 ## What is built today, by method
 
-`parts/PARTS.json` holds 347 rows: 314 built, 31 stand-in, 2 ended, 0 fallback. A stand-in is a plain shape that holds the place of a thing not built yet. An ended row is a part that an addendum ended. Each row names the section of `kit/03-METHOD.md` that plans how its part is made:
+Some parts of the world are built and some are still stand-ins. This file holds no count of them: the register moves with the build, and a count written here would be an old one. The register is `parts/PARTS.json`, written by `npm run parts`:
 
-| Method | Rows | Built | Stand-in | Ended |
-| --- | --- | --- | --- | --- |
-| The places | 250 | 241 | 9 | 0 |
-| Scenery from the pictures | 18 | 15 | 3 | 0 |
-| Hero things | 30 | 29 | 1 | 0 |
-| Water | 11 | 0 | 11 | 0 |
-| The creatures | 5 | 3 | 2 | 0 |
-| Rooms that break | 5 | 1 | 4 | 0 |
-| The hands and the tools | 24 | 22 | 0 | 2 |
-| Words in the world | 1 | 0 | 1 | 0 |
-| Determinism and simulation caching | 3 | 3 | 0 | 0 |
+- `counts` gives the rows by state: built, stand-in, fallback, ended.
+- Each row names its part, its `state`, a `mark` where an addendum ended it, and under `method` the section of `kit/03-METHOD.md` that plans how its part is made. The rows of one method, counted by state, say what of that method is built on the day.
 
-"Built" is the register's own word for a row that is no longer a stand-in. It says nothing of how the part looks.
+A stand-in is a plain shape that holds the place of a thing not built yet. An ended row is a part that an addendum ended. "Built" is the register's own word for a row that is no longer a stand-in. It says nothing of how the part looks.
 
 ## For each method, what would have to change
 
-Each line "The kit" is the reading of `kit/03-METHOD.md`, not a measurement (its line 361). Each line "This build" says what stands on `main` today.
+Each line "The kit" is the reading of `kit/03-METHOD.md`, not a measurement (its line 361). Each line "This build" says what stands on `main` today, without the counts of parts: those are in the register, by method.
 
-1. The places (line 121). The kit: the kind of scenery a headset draws most cheaply, but not at this weight; fewer triangles, smaller maps, fewer scattered pieces; how far down is UNKNOWN. This build: 241 of 250 rows built. One rough frame draws 0.7 to 6.3 million triangles in 225 to 1,540 draw calls (the table above), against 200,000 and 100.
-2. Scenery from the pictures (line 149). The kit: UNKNOWN, and the main risk for the Quest stage, if splats are ever used. This build: splats are off (`method.scenery` is `baseline`); of the 18 rows that carry this heading 15 are built and 3 are stand-ins.
-3. Hero things (line 170). The kit: yes, with lighter copies; how light is UNKNOWN. This build: 29 of 30 rows built. The site carries its models in a smaller written form (batch 54: 531 models, 507 written smaller, 302 MB before and 178 MB after; `src/core/REPORT.md`).
-4. Light and the carried light (line 181). The kit: the baked groups carry over in kind, at a cost in memory; the carried light with shadows may be too dear. This build: an early estimate of the baked groups' memory stands in the table above; no row of the register carries this heading.
+1. The places (line 121). The kit: the kind of scenery a headset draws most cheaply, but not at this weight; fewer triangles, smaller maps, fewer scattered pieces; how far down is UNKNOWN. This build: one rough frame draws 0.7 to 6.3 million triangles in 225 to 1,540 draw calls (the table above), against 200,000 and 100.
+2. Scenery from the pictures (line 149). The kit: UNKNOWN, and the main risk for the Quest stage, if splats are ever used. This build: splats are off (`method.scenery` is `baseline`).
+3. Hero things (line 170). The kit: yes, with lighter copies; how light is UNKNOWN. This build: the site carries its models in a smaller written form (batch 54: 531 models, 507 written smaller, 302 MB before and 178 MB after; `src/core/REPORT.md`).
+4. Light and the carried light (line 181). The kit: the baked groups carry over in kind, at a cost in memory; the carried light with shadows may be too dear. This build: an early estimate of the baked groups' memory stands in the table above.
 5. Fog and sun shafts (line 196). The kit: UNKNOWN; the likely step down is fog by distance and height with shafts on cards. This build: in `spider.test` at the preview tier the room's air took one quarter of a sample (the table above).
-6. Water (line 210). The kit: not as it is; the mirrored pass draws the world a second time for each eye; the likely form is a stored reflection and simpler ripples. This build: all 11 rows are stand-ins today. In `boardwalk.look` the mirror, drawn at 640 by 360, took a little under a third of a sample.
-7. The creatures (line 241). The kit: the motion can come down as it is in kind; the surface is what must come down. This build: 3 of 5 rows built.
-8. Rooms that break (line 264). The kit: partly; stored falls are cheap, the moving surface with spray and foam is not. This build: 1 of 5 rows built.
-9. The hands and the tools (line 279). The kit: the grips and the tool code carry over; the drawn hand snapping to the authored grip as a real hand grabs is built nowhere yet; tracked hands, controllers and comfort are UNKNOWN. This build: 22 of 24 rows built, 2 ended. The page shows one button, "Enter with a headset", and a switch for smooth turning (`index.html`); the address word `turn=smooth` sets the same.
+6. Water (line 210). The kit: not as it is; the mirrored pass draws the world a second time for each eye; the likely form is a stored reflection and simpler ripples. This build: in `boardwalk.look` the mirror, drawn at 640 by 360, took a little under a third of a sample.
+7. The creatures (line 241). The kit: the motion can come down as it is in kind; the surface is what must come down. This build: what of them is built is in the register.
+8. Rooms that break (line 264). The kit: partly; stored falls are cheap, the moving surface with spray and foam is not. This build: what of them is built is in the register.
+9. The hands and the tools (line 279). The kit: the grips and the tool code carry over; the drawn hand snapping to the authored grip as a real hand grabs is built nowhere yet; tracked hands, controllers and comfort are UNKNOWN. This build: the page shows one button, "Enter with a headset", and a switch for smooth turning (`index.html`); the address word `turn=smooth` sets the same.
 10. The performer (line 297). The kit: nothing to bring down; in a headset a person is the walker. This build: the performer's whole take is 684.67 s long; `?mode=autopilot` plays a take of his that the address names with `take=`.
-11. Words in the world (line 314). The kit: yes, as it is; whether it is comfortable and readable on a real Quest is UNKNOWN. This build: the one row is a stand-in today.
+11. Words in the world (line 314). The kit: yes, as it is; whether it is comfortable and readable on a real Quest is UNKNOWN. This build: what of them is built is in the register.
 
 The other sections of `kit/03-METHOD.md` (Determinism and simulation caching, Sound and music, The prompt opening, The live picture, The interface) carry no "On the headset later" line.
 

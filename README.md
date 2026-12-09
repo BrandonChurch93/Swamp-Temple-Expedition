@@ -4,7 +4,7 @@ A walk-through adventure in virtual reality, and the film made from it. The walk
 
 It is a web page built on three.js, in the build of it that Meta's Immersive Web SDK is pinned to; a headset is entered through WebXR itself, and the SDK is installed and is not in the page. A visitor walks it at a desktop with mouse and keys, or enters the same page from a headset through WebXR. This repo holds the showcase version: the world at the highest picture quality, and a film of at most 180 seconds recorded from that world. The version that runs smoothly on Quest headsets is a later stage with its own plan.
 
-Stage: the build is running. It began on Dec 2, 2026. `parts/PARTS.json` holds 347 rows: 314 built, 31 stand-in, 2 ended, 0 fallback. A stand-in is a plain shape that holds the place of a thing not built yet; the record of every drawn frame names the stand-ins in it. "Built" is the register's own word for a row that is no longer a stand-in, and it says nothing of how the part looks. An ended row is a part that an addendum ended. The heavy test scene of the first days, made of plain test pieces, is kept for measuring the tools and the timings. Nothing of a stand-in ships.
+Stage: the build is running. It began on Dec 2, 2026. Some parts of the world are built and some are still stand-ins. How many of each is in the register, `parts/PARTS.json`, under `counts`, with a row for every part; this file holds no count of them, since the register moves with the build. A stand-in is a plain shape that holds the place of a thing not built yet; the record of every drawn frame names the stand-ins in it. "Built" is the register's own word for a row that is no longer a stand-in, and it says nothing of how the part looks. An ended row is a part that an addendum ended. The heavy test scene of the first days, made of plain test pieces, is kept for measuring the tools and the timings. Nothing of a stand-in ships.
 
 The build's log is `kit/PROGRESS.md`. The plan is the kit: `AGENTS.md`, `kit/`, `config/showcase.json`, `world/` and `sound/`.
 
@@ -116,7 +116,7 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run animatic -- --number 02` | Makes the rough cut from the pictures on the cut list, with no 3D. |
 | `npm run sound` | The one command that buys sound. With no flag it is a dry run: it makes no call and prints every call it would make. |
 
-With `dev`, `build` and `test` above, these are the 32 commands of `package.json`.
+With `dev`, `build` and `test` above, these are all the commands of `package.json`.
 
 Not in `package.json` today: `render:local`, `mix`. The kit plans `render:local` for the final render on a machine with a graphics card, with steps for the MacBook Pro in this file (`kit/05-ARCHITECTURE.md`, line 259; `kit/01-BRIEF.md`, line 178), and `mix` for the soundtrack (`kit/05-ARCHITECTURE.md`, line 214). Neither is built, so this file gives no steps for them.
 
