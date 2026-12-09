@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:44 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:53 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:53 PM MT, Dec 8: a scratch trial on the joints' dark band runs; slip 329
+
+- In scratch alone (the bake branch's tree, nothing committed, nothing laid): a trial that keeps a leg joint's darker skin to the inside of the bend and gives the rest of the joint's ring the limb's own tone, with every hair as the thirty-seventh take has it. Its bake ended at 7:47 PM MT (MEASURED from its record: the film tier's file 9,634,952 bytes with 35,112 hairs, the thinner one 3,970,192 bytes with 14,601 hairs; the same counts and sizes as the thirty-seventh take). Its still at the preview tier beside picture S08 is being drawn now; I have not opened it yet, so nothing is SEEN.
+- SLIP 329, mine (about 7:47 to 7:52 PM MT): after one more cut of my memory I went on before the reread of my saved brief: five commands: a line in my notes and the start of that scratch bake; a wait on it and a read of its record; the start of the trial's still and a line in my notes; the start of the wait on it; one poll. No picture opened, no commit, no push, no mail, nothing deleted, no code read or changed, nothing that moves the take. The reread is done whole now, beside the running still, as reads of text alone.
+- Free room on my machine: 1148 MB, read with this entry; under 2 GB. The build folder and the tests' builds were cleared at 7:41 PM MT (scratch that a command makes again); the trial's own build is cleared when it ends.
+- Main has not moved since entry 487.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:44 PM MT, Dec 8: the report branch offers the green head for batch 103; slip 328
 
 - The report branch was rewritten and pushed at 7:41 PM MT (its head `af68950ce6ffc116f6cc69f6282f1793e6b5c67a`): its batch line offers `3a970a8678226e1e2aaaa39f445beff5d700861b` (the flood takes the fallen spider; green by its four, entry 485) for batch 103, and it names slips 318 to 327 and my paper answer to the deputy's note n3260.
