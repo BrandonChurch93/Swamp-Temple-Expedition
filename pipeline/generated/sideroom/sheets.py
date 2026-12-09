@@ -25,8 +25,8 @@ from PIL import Image
 
 SIZE = 256
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'models', 'sideroom')
-CLOTH = (0.43, 0.465, 0.415)   # sRGB, 0 to 1: grey olive, about as bright as the look's khaki, its red and blue all but level (a first sheet, 0.455, 0.47, 0.385, still drew yellow under the room's warm light: the still k270)
-BONE = (0.6, 0.57, 0.505)      # sRGB, 0 to 1: grey tan; the look's ivory is 0.74, 0.69, 0.58 (a first sheet, 0.6, 0.555, 0.475 with stronger stains, drew orange and spotted on the skull: the still k272)
+CLOTH = (0.4, 0.445, 0.45)   # take 4 (the lead's word of 7:07 PM MT, Dec 8, 2026: `far more orange than its picture`): a grey green with its blue over its red, since the room's light is warm (0.43, 0.465, 0.415 before). Before that: sRGB, 0 to 1: grey olive, about as bright as the look's khaki, its red and blue all but level (a first sheet, 0.455, 0.47, 0.385, still drew yellow under the room's warm light: the still k270)
+BONE = (0.7, 0.7, 0.695)      # take 4 (the lead's word of 7:07 PM MT, Dec 8, 2026: `ribs curved and bone-pale`): pale and all but grey (0.6, 0.57, 0.505 before; under the room's warm light that drew orange: the still k277). Before that: sRGB, 0 to 1: grey tan; the look's ivory is 0.74, 0.69, 0.58 (a first sheet, 0.6, 0.555, 0.475 with stronger stains, drew orange and spotted on the skull: the still k272)
 
 
 def waves(rng, lo, hi, count):
@@ -58,7 +58,7 @@ def cloth(folder):
     thread = np.cos(2 * math.pi * x / 2.0) * 0.5 + np.cos(2 * math.pi * y * 43 / SIZE) * 0.5   # threads both ways
     grit = rng.uniform(-1.0, 1.0, (SIZE, SIZE))        # dust, point by point
     # Take 3 (the lead's word of 6:15 PM MT, Dec 8, 2026: `the cloth's folds as form with less mottling`): the stains, the mottle and the wear fainter (0.13, 0.1, 0.13 before), the darker patches too (0.35 before); the weave and the dust stay.
-    tone = 1.0 + 0.07 * broad + 0.04 * mid + 0.06 * small + 0.022 * twill + 0.02 * thread + 0.11 * grit   # the rib and the threads faint (at 0.06 and 0.03 the cloth drew as a coarse net in the still k270)
+    tone = 1.0 + 0.07 * broad + 0.04 * mid + 0.06 * small + 0.022 * twill + 0.02 * thread + 0.06 * grit   # take 4: the dust fainter (0.11 before: it drew as speckle on the cloth in the still k277), so that the folds are read and not the grain. the rib and the threads faint (at 0.06 and 0.03 the cloth drew as a coarse net in the still k270)
     tone = tone * (1.0 - 0.15 * np.clip(broad * mid - 0.25, 0.0, 1.0) / 0.75)   # a few darker patches where both fall together
     warm = 0.03 * waves(rng, 1, 4, 8)                  # a stain is a little browner, clean cloth a little greener
     save(np.stack([CLOTH[0] * tone * (1.0 + warm), CLOTH[1] * tone, CLOTH[2] * tone * (1.0 - warm)], axis=-1), 'khaki-cloth-grey-olive.colour.png', folder)
@@ -70,11 +70,11 @@ def bone(folder):
     broad = waves(rng, 1, 4, 12)                       # stains of a hand's width
     small = waves(rng, 16, 50, 60)                     # blotches of a finger's width
     grit = rng.uniform(0.0, 1.0, (SIZE, SIZE))
-    pits = (grit > 0.93).astype(float)                 # pores, a point each
+    pits = (grit > 0.975).astype(float)                # pores, a point each (take 4: fewer, 0.93 before, and fainter, 0.38 before: they drew as dots on the skull in the still k277)
     crack = (np.abs(np.sin(math.pi * (x * 9.0 / SIZE * 2.0 + 0.35 * small))) < 0.035).astype(float)   # thin cracks along the shaft, wavering
-    tone = (1.0 + 0.11 * broad + 0.07 * small + 0.06 * (grit - 0.5)) * (1.0 - 0.38 * pits) * (1.0 - 0.3 * crack)
+    tone = (1.0 + 0.11 * broad + 0.07 * small + 0.06 * (grit - 0.5)) * (1.0 - 0.25 * pits) * (1.0 - 0.3 * crack)
     stain = np.clip(0.5 - 0.5 * broad - 0.35 * small, 0.0, 1.0)   # where it is darker it is browner
-    save(np.stack([BONE[0] * tone * (1.0 + 0.05 * stain), BONE[1] * tone * (1.0 - 0.03 * stain), BONE[2] * tone * (1.0 - 0.1 * stain)], axis=-1), 'bone-old-stained.colour.png', folder)
+    save(np.stack([BONE[0] * tone * (1.0 + 0.05 * stain), BONE[1] * tone * (1.0 - 0.03 * stain), BONE[2] * tone * (1.0 - 0.07 * stain)], axis=-1), 'bone-old-stained.colour.png', folder)
 
 
 if __name__ == '__main__':
