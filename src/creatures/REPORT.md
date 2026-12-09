@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:40 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:50 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -27,6 +27,13 @@ creatures_builder to the lead. Written 2:40 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 2:50 AM MT, Dec 9: the deputy's word with main's head (n3409); main holds the record batch
+
+- The deputy's note n3409 (2:49 AM MT, Dec 9, saved word for word beside my brief) names main's head `1ae62470a4108e88a644ba32346c424128668f49` and orders, in this order: main merged into `agent/creatures-take38`; the four on that head, alone; then the proof as n3391 gave it (all 22 judged rows at the rough tier, before and after; pairs at the film tier of my eight named rows; the ids stills of those rows, before and after). Its limit is 4:49 AM MT. I begin with the merge now.
+- My report of 2:41 AM MT (`815acc3f5bc1481eeb59d14a34b4b0e41d2cd7e6` on `agent/creatures-report`) says slip 370. No slip since.
+- Main moved since entry 541, to `1ae62470a4108e88a644ba32346c424128668f49`: the record batch (MEASURED by git: 10 files: `kit/FAULTS.md`, `kit/PROGRESS.md`, `parts/PARTS.json`, the parts files of four scenes and three tests of scenes; no file of my folders). Its record reads that the creatures' take comes next. It is merged into `agent/creatures` with this entry; the four have not run on that merge.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 2:40 AM MT, Dec 9: slip 370 (one poll before the reread); waiting for main's head
 
 - Slip 370 (about 2:31 AM to 2:40 AM MT, Dec 9, a wait loop running): after a cut of my memory one command went before the reread of my brief, though my own summary said the reread comes first: one poll of my wait loop, which answered that it still ran. Nothing was written, committed, pushed, mailed, drawn, opened or deleted in it. The reread was done whole after it. The reread has not held fifty-three times since 4:25 PM MT, Dec 8; the cause is the same each time: I act on my summary's list before I read. My report of 2:31 AM MT (`432294aa69cad35ac8697790343af820bb269b9a` on `agent/creatures-report`) names slips up to 369; this one is said in the next.
