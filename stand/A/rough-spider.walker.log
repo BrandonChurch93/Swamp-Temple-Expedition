@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view spider.walker --tier rough --width 2720 --height 1530 --out out/work/probe/rough-spider.walker.png
+
+still: out/work/probe/rough-spider.walker.png
+  the world, the view spider.walker in the state it names: the preset roots.rears at tick 60; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), 99.61 s to draw, 2.07 s to load
+  sha256 c50414870fd4bb62b7bee0d4d09058fa82e3af17fab4a93c68e44d03b81cbf5a
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.

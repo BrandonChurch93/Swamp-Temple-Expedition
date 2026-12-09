@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --take out/work/t.json --frame 14522 --tier preview --width 1280 --height 720 --diagnostic ids --out out/work/probe/ids-frame-14522.png
+
+still: out/work/probe/ids-frame-14522.png
+  the world, the walker at the preset start, which the page says is built; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier preview (1 sample), diagnostic ids, 6.85 s to draw, 2.28 s to load
+  sha256 3b42b2a2e8e53f7cbe63ad46f1746b34f08896f7da06d1d9b6e5dcdbeb465127
+  STAND-IN in part: the list the picture is drawn from names 317 built models of 313 parts, and 25 stand-in pieces of 18 parts drawn grey beside them, which stand in for what is not built yet.

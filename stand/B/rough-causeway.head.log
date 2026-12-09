@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view causeway.head --tier rough --width 2720 --height 1530 --out out/work/probe/rough-causeway.head.png
+
+still: out/work/probe/rough-causeway.head.png
+  the world, the view causeway.head in the state it names: the preset causeway at tick 0; from the eyes of a walker who stands at the place the view names (x -1.8, z 21.05, facing 45.91 degrees), looking at the point [-3.4,1.9,19.5]; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), 119.31 s to draw, 2.26 s to load
+  sha256 bdb42b0c086b82c041e9e0b2d94211a27e845fd55e8abb819228a291138023d8
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.

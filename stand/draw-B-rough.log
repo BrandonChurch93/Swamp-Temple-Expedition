@@ -1,0 +1,44 @@
+DRAW B rough-landing.test START 04:59:13
+DRAW B rough-landing.test EXIT 0 05:01:08 115 s de17892174a9b3431521fe1eba6a2c1bb9aa61fd89be8d2bada051db44d216af
+DRAW B rough-boardwalk.test START 05:01:08
+DRAW B rough-boardwalk.test EXIT 0 05:02:54 106 s 3a0ead08ea8775b4b2536705beb3e0e94b9cd73a325a2d795124ae27945be9b3
+DRAW B rough-boardwalk.look START 05:02:54
+DRAW B rough-boardwalk.look EXIT 0 05:05:10 136 s c4acf26d01dd4a8e9ddf591fd644adb769380c2442193fc6eb6d9129eddd0e6e
+DRAW B rough-crossing.test START 05:05:10
+DRAW B rough-crossing.test EXIT 0 05:07:18 128 s 8134a344b0b779ae13c5a384f03b7a737c41354f77c4896227de990d6def910f
+DRAW B rough-crossing.walker START 05:07:18
+DRAW B rough-crossing.walker EXIT 0 05:08:27 69 s a189099ebd8ac7ba13492751b0863cedd2174f1ba5f7e15cdd70090f424d99f8
+DRAW B rough-causeway.test START 05:08:27
+DRAW B rough-causeway.test EXIT 0 05:10:32 125 s 10f22d897f930daafd4278239ef479ae20194b7ad8965c1c319b3f6cf8cd4c1b
+DRAW B rough-causeway.head START 05:10:32
+DRAW B rough-causeway.head EXIT 0 05:12:36 124 s bdb42b0c086b82c041e9e0b2d94211a27e845fd55e8abb819228a291138023d8
+DRAW B rough-gate.test START 05:12:36
+DRAW B rough-gate.test EXIT 0 05:14:51 135 s 148398414a2300797458df43c0193b6b1c659f920f351dcf4f9b691846f62878
+DRAW B rough-logrun.test START 05:14:51
+DRAW B rough-logrun.test EXIT 0 05:16:20 89 s 751b55c324d64d53306d51f843779e57270a241443a6ff67972e4965842db281
+DRAW B rough-roots.test START 05:16:20
+DRAW B rough-roots.test EXIT 0 05:18:03 103 s 606b20b582378ef08cb8b0f9da8fe1d14e1bfe7864f5d056137ba610c7370bc1
+DRAW B rough-roots.walker START 05:18:03
+DRAW B rough-roots.walker EXIT 0 05:19:47 104 s 493ad7e157a423f4c73ab0e58c0ec17acac16325a4ec67fc23d473d3949d875a
+DRAW B rough-roots.murals START 05:19:47
+DRAW B rough-roots.murals EXIT 0 05:20:43 56 s ef8710aafa1c281ff3e2b7c8887dd403f3b03d7677af0a032befbc5d0710a8f3
+DRAW B rough-flooded.test START 05:20:43
+DRAW B rough-flooded.test EXIT 0 05:22:25 102 s 70ade91cd17febf6240c4f5c792b25f5cdd2cc7b9059813cf2590682d6f1329e
+DRAW B rough-flooded.under START 05:22:25
+DRAW B rough-flooded.under EXIT 0 05:23:44 79 s a710118ec6d1373cf465b6015f77a97cda22708c95c5e75e150e169bafb831f1
+DRAW B rough-sideroom.test START 05:23:44
+DRAW B rough-sideroom.test EXIT 0 05:24:45 61 s 3968137407253c9c8b363abc32048c4c990b8575be0c8616293ae45e01ea4798
+DRAW B rough-heart.test START 05:24:45
+DRAW B rough-heart.test EXIT 0 05:26:28 103 s 26382b82a8b3c9411c45f72b5c3a246860a644bbfd4535e0cf997f74725ffd32
+DRAW B rough-escape.test START 05:26:28
+DRAW B rough-escape.test EXIT 0 05:28:57 149 s ab9f379fce1d527962d60406d0ab659b965d2f103e97562e682d66038e4dfbca
+DRAW B rough-escape.walker START 05:28:58
+DRAW B rough-escape.walker EXIT 0 05:31:36 159 s f047e298ba62c02aaf36918e0c6856f56ac573b544241c05379f32db87f17d23
+DRAW B rough-alligator.test START 05:31:36
+DRAW B rough-alligator.test EXIT 0 05:32:58 82 s 570be171b59aee4accea677ea1c9e6136bc46b67c74427f987c415eac22aece6
+DRAW B rough-spider.test START 05:32:58
+DRAW B rough-spider.test EXIT 0 05:34:37 99 s d5c32d45fc1fc2144c02d356c7d2949c42d2a03ee1cf238a013800788274d912
+DRAW B rough-spider.walker START 05:34:38
+DRAW B rough-spider.walker EXIT 0 05:36:26 108 s c50414870fd4bb62b7bee0d4d09058fa82e3af17fab4a93c68e44d03b81cbf5a
+DRAW B rough-hands.test START 05:36:26
+DRAW B rough-hands.test EXIT 0 05:38:29 123 s 87dc015b5944337638fb11c96db7fbd00df67607f4ad51dcc7fe6a55a99d50bd

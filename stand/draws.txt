@@ -1,0 +1,49 @@
+The stand's draws by rule C (n3389, n3411, n3414, n3416, n3417), written 6:23 AM MT, Dec 9, 2026 (the clock).
+Every still is a lossless PNG as the page wrote it, unmarked; none was opened by me as a picture (pixels read by code).
+
+Before (A): main 1ae62470a4108e88a644ba32346c424128668f49, clean; its take 41,080 ticks, sum 30401a0d..., THE SAME as
+the kept take (stand/A/take.txt). After (B): 23670d067874814c165de5d7ed53dde2e09021d7, tree a9f25fb79, clean; its take
+41,152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700 (stand/B/take.txt). The after tree
+carries walk's hold 98d46760e (with near's ceilings), my batch in hand 14019dd2, the stand e235976c6, ff6e8ec32 and
+the two tries. One machine, one draw at a time; every draw's exit 0, no draw tried twice.
+
+1. ROUGH TIER, all 22 judged rows, before and after (rule C, 1). MEASURED: 0 of 22 rows changed; the same pixels on
+   every pair, sideroom.test among them. The list of pixel hashes: stand/PIXELS-rough.txt. Stills: stand/A/rough-*.png,
+   stand/B/rough-*.png (each with its record .json and its log). Times by the clock: the first still (A, landing.test)
+   4:21:44 to 4:23:41 AM = 117 s; A's other 21: 4:24 to 4:59:04 AM (2,099 s); B's 22: 4:59:13 to 5:38:29 AM (2,355 s).
+   Logs: stand/draw-A-roughfirst.log, draw-A-roughrest.log, draw-B-rough.log.
+
+2. FILM TIER, sideroom.test (the one row named may-change), 2720 by 1530. MEASURED: THE SAME BYTES before and after.
+   file sha256, both: eed5ddb48bec25547d7e12da309e4c1c43aa80b97b798e490a5c1d5e0248591e
+   pixel hash before: 3321cd6e5df64b8235e52936abee7fa4a16473a2614d4c23c67189e170f0580a
+   pixel hash after:  3321cd6e5df64b8235e52936abee7fa4a16473a2614d4c23c67189e170f0580a
+   Drawn 5:39:24 to 5:59:36 AM (1,212 s) and 5:59:42 to 6:20:22 AM (1,240 s). Stills: stand/A/film-sideroom.test.png,
+   stand/B/film-sideroom.test.png. Both records name the same camera (the layout's S11, place -4.445, 0.25, -36.677)
+   and the same standing eyes (eyesY 0.25); each record's drawnBy.commit is its own tree's head.
+   Why no other row can change at the film tier, one line: the stand and its tries change src/perform alone (what the
+   performer does in the whole take), and the 22 rows are drawn from their presets and the layout's cameras, not from
+   the take; at the rough tier all 22 are the same pixels.
+   Named, not drawn: the after tree also holds src/scenes/logrun/blockout.ts (+8, near's ceilings inside walk's hold;
+   not a file of mine). By rule C, 2 (ii) the film pair of logrun.test belongs to that part's proof; its rough pair
+   here is the same pixels. A film still at this size takes about 20 minutes on this machine: I draw that pair only
+   on the deputy's word.
+
+3. (h), drawn last (n3417): one ids still from his eyes, preview tier, 1280 by 720, at the first tick that begins a
+   frame at or after the bent-down middle tick found by the event.
+   - The two ticks drawn: tick 29044 of the kept take (frame 14522; its record says drawn.tick 29044, take.inputs
+     41080) and tick 29146 of the second try's take (frame 14573; drawn.tick 29146, take.inputs 41152). The bent-down
+     middle ticks by the event are 29043 and 29145, both odd.
+   - The two ticks of a frame, read by code from config/showcase.json: clock.tickHz = 60, clock.captureFps = 30; the
+     records agree (41,080 inputs, 20,541 frames; 41,152 inputs, 20,577 frames).
+   - Each tick lies inside its own take's bent-down span: kept 28876 to 29209 (stand/h-frame-kept.txt), 29044 inside;
+     second try 28980 to 29309 (stand/try2/h-frame-try2.txt), 29146 inside.
+   Stills: stand/A/ids-frame-14522.png  file sha256 3b42b2a2e8e53f7cbe63ad46f1746b34f08896f7da06d1d9b6e5dcdbeb465127
+             pixel hash 777e2b9470bd5902b7e4e6ec1be8eb74bfb3051a4dcc8a214b7ad9bf9aa78ab6
+           stand/B/ids-frame-14573.png  file sha256 ece76d1a72c84cf24dac1233db8b3e00e9bd6b340a5164b190196eeba96c1ba9
+             pixel hash e37315d80f5eabbd93a3a65f574c2b3b29bb248e3c2174fd2a27bc59310ec450
+   The journal's count of px, MEASURED by code by me (the lead measures): the part sideroom.journal-on-the-raised-slab
+   is drawn in the colour of its name (colourOfName in src/core/standins.ts: 0.9265, 0.3000, 0.2794); the stills hold
+   one colour within 2 of it, (236, 77, 71): kept 48,691 px, second try 67,163 px, of 921,600. Not smaller.
+
+4. Not a draw: (a), (b), (c), (f), (g) and (h)'s other two lines by code are in stand/try2/second-try.txt; (d) is 1
+   and 2 above; (e) is redone by event after the draws (stand/e-ticks.txt).

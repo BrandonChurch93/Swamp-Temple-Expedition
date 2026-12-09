@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view hands.test --tier rough --width 2720 --height 1530 --out out/work/probe/rough-hands.test.png
+
+still: out/work/probe/rough-hands.test.png
+  the world, the view hands.test in the state it names: the preset boardwalk at tick 0; from the walker's eyes (the page has no camera for this view); 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), 110.80 s to draw, 1.89 s to load
+  sha256 87dc015b5944337638fb11c96db7fbd00df67607f4ad51dcc7fe6a55a99d50bd
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
