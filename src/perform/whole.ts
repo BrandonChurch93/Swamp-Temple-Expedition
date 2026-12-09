@@ -3477,14 +3477,19 @@ function highIn(p: Performer, shape: Shape, eye: Vec3, at: Vec3, tip: number): n
  * How far he bends his head down for a look from close by at a thing a picture was taken close to: down to the
  * height of that picture's eyes, as at a look from a picture's place (`viewFirst`), no further than a head goes
  * (engine.desktopLoweredHeadM), and no further than leaves the thing within `CLOSE_SHARE_MOST` of his frame's
- * height, however his head drifts about its aim (performer.build.idleHeadDeg).
+ * height, however his head drifts about its aim (performer.build.idleHeadDeg) and rises and falls with his breath
+ * (performer.build.breathM).
  */
 function closeLowerM(p: Performer, shape: Shape, at: Vec3, eyeY: number): number {
   const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number } };
   const most = Math.min(Math.max(0, p.feet[1] + cfg.walk.eyeHeightM - eyeY), cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM);
   const head = p.state.walker.head.p;
   const drift = (p.n.idleHeadDeg * Math.PI) / 180;
-  const share = (lower: number): number => Math.max(...[-drift, 0, drift].map((tip) => highIn(p, shape, [head[0], p.feet[1] + cfg.walk.eyeHeightM - lower, head[2]], at, tip)));
+  // His eyes rise and fall with his breath (performer.build.breathM) as he holds the look: the share is the most of
+  // both ends of it and of its middle. (Left out until Dec 9, 2026, the share came to rest at 0.4199 to 0.4200 of the
+  // frame's height on the takes kept, and at 0.4201, a step past what the lead allows, on a take whose way to the
+  // thing lay some mm aside: MEASURED 2:15 AM MT on the take with the reading's stand moved, n3386.)
+  const share = (lower: number): number => Math.max(...[-p.n.breathM, 0, p.n.breathM].flatMap((breath) => [-drift, 0, drift].map((tip) => highIn(p, shape, [head[0], p.feet[1] + cfg.walk.eyeHeightM - lower + breath, head[2]], at, tip))));
   if (share(most) <= CLOSE_SHARE_MOST) return most;
   let [low, high] = [0, most];
   for (let k = 0; k < 24; k += 1) { const mid = (low + high) / 2; if (share(mid) <= CLOSE_SHARE_MOST) low = mid; else high = mid; }
